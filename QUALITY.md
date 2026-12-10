@@ -103,17 +103,20 @@ A paired Node replay of the default rVSS-first cascade preserved all 43 final re
 
 ## Knowledge available to the chat
 
-The packaged build contains **72,936 SOP Lang wires** after counting identical SOP files once. A wire is one named SOP declaration. The language reader contributes 35,791 wires of schemas, lexical knowledge and grammar. Another 37,077 describe the agent, tools, skills, factual data, proof example and model metadata. Expanded packaging repeats some whole files for independently loadable components. Run `node scripts/count-knowledge.mjs` to reproduce the inventory from the shipped archives.
+The prepared `624a771` package contains **119,898 declarations across distinct SOP file contents** in 129,448 packaged wire occurrences. The language reader contributes 35,791 schema, lexical and grammar declarations. The Schema.org export contributes 46,778 declarations including its schema. The other 37,329 cover agent, tools, skills, factual data, proof examples and model metadata. This is file-level accounting, so different files can still encode related evidence. Run `node scripts/count-knowledge.mjs` with Node.js 22+ and Info-ZIP to count only the current release manifest and verify packed source digests.
 
 | Source | Available in the chat | Representation |
 | --- | ---: | --- |
 | Geography and chemistry | 3,486 country records, 826 element records and 55 aliases | 4,367 factual declarations plus field wires |
 | Animal, shape and colour worlds | 398 entities, 23 typed attributes, 3,021 values | 2,483 fact wires, each of which can carry multiple values |
 | Bulk typed world catalog | 32,331 entities and 154,030 values from 33 worlds | Compressed records retaining the identities and lines of 32,526 original SOP wires |
+| Pantheon 1.0 biography records | 11,341 people and 33,508 public field values | Indexed SQLite from 51 canonical SOP fact shards |
+| GeoNames cities15000 snapshot | 34,272 cities and 107,312 public field values | Indexed SQLite from 97 city shards; 252 companion country source rows support labelled geography |
+| Schema.org 30.1 | 3,259 ontology nodes, including 1,017 classes and 1,696 properties | Indexed vocabulary SQLite and a lossless SOP export of the same source |
 | Princeton WordNet 3.1 | 11,619 headwords and 29,520 senses | Compressed lexical data |
 | Simple English Wikipedia | 241,787 article leads | Source-attributed text retrieved from compressed shards |
 
-The geography, chemistry, and three-world SOP packs contain **6,850 explicit factual declarations**. The bulk catalog uses a separate projection and overlaps these packs. Adding its source-wire count to the SOP-text total would count some knowledge twice. Capability, schema, alias metadata and field wires serve different purposes. Counting all wires as independent pieces of world knowledge would overstate coverage. Source knowledge enters by dataset or schema projection. Search and planning bind a user's question to that knowledge at runtime.
+The geography, chemistry, and three-world SOP packs contain **6,850 explicit factual declarations**. The bulk catalog uses a separate projection and overlaps these packs. Adding its source-wire count to the SOP-text total would count some knowledge twice. The city and biography providers expose a subset of the preserved source columns, with indexed aliases counted separately. The Schema.org export and the database describe the same ontology release, including retired terms and external references. They do not add two sets of knowledge. Capability, schema, aliases, indexed values and field declarations serve different purposes. Counting all wires as independent pieces of world knowledge would overstate coverage. Source knowledge enters by dataset or schema projection. Search and planning bind a user's question to that knowledge at runtime.
 
 The pinned upstream catalog contains 43 knowledge worlds with 426,745 shard wires, including **417,018 wires across 37 `k.*` worlds**. The bulk importer checks every shard in the 37 worlds and retains supported, attributed scalar and set-valued assertions. Coverage varies by license, source identity and schema. The specialized three-world projection and the WordNet import remain available. The inventory above counts only data packaged for inference. [Upstream catalog](https://github.com/ml-circuits-research/sop-knowledge-worlds/blob/3b2deebd85aa6ca070b7dc2ce94ff775fc891658/docs/worlds/index.json)
 
