@@ -141,7 +141,8 @@ export async function startAgent(
       compiled
     );
   }
-  const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && articleSkill && await articleSkill;
+  const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace
+    ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
   const intents = article ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...article.rememberedArticleTools],
