@@ -2386,7 +2386,7 @@ var mathTools = [
       requireValue(Number.isFinite(mean) && Number.isFinite(m2), "Statistic numeric overflow");
     }
     const sorted = [...values].sort((a, b) => a - b), median = sorted.length % 2 ? sorted[Math.floor(sorted.length / 2)] : sorted[sorted.length / 2 - 1] / 2 + sorted[sorted.length / 2] / 2;
-    return result({ count, mean, median, minimum: sorted[0], maximum: sorted.at(-1), variancePopulation: Math.max(0, m2 / count), varianceSample: count > 1 ? Math.max(0, m2 / (count - 1)) : null }, "Descriptive statistics were computed for " + count + " observations.", { epistemic: "summary" });
+    return result({ count, mean, median, minimum: sorted[0], maximum: sorted.at(-1), variancePopulation: Math.max(0, m2 / count), varianceSample: count > 1 ? Math.max(0, m2 / (count - 1)) : null }, "Descriptive statistics were computed for " + count + " observations. Mean " + mean + ", median " + median + ".", { epistemic: "summary" });
   }, { values: [1, 2, 3, 4, 5] }),
   define2("math.unit.convert", "calculation", "Convert affine units only when their explicitly declared dimensions agree.", [field2("value", "number"), field2("from", "string"), field2("to", "string"), field2("units", "Records")], (input) => {
     requireValue(Number.isFinite(input.value) && Array.isArray(input.units) && input.units.length <= 1e3, "Use a finite value and a bounded unit registry");

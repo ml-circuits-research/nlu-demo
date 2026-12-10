@@ -1,137 +1,330 @@
 import {createLanguage} from './language.mjs';
 
-import {asset,startAgent,sampleWorkspace} from './agent.mjs';
+import {asset, startAgent, sampleWorkspace} from './agent.mjs';
 // Share immutable build resources and one sequential inference engine across
 // isolated evaluations. Semantic and dialogue memory belong to each session.
-export function createPipeline({resources = {readers:new Map()},workspace=sampleWorkspace,history=[]} = {}) {
-let language, agent, choices=[];
-const archive=structuredClone(history);
-async function correct(text) {
-  if (!resources.spellChecker) {
-    const {createSpellChecker} = await import('./build/spell/symbolic-spell.mjs');
-    resources.spellChecker = await createSpellChecker({assets: asset('spell/spell-assets.zip'), strategy: 'hybrid'});
-  }
-  return (await resources.spellChecker.check(text)).cleanText;
-}
-function describe(response) {
-  const observation=response.observation?.value;
-  if(observation?.records?.length && observation.records.every(row=>row.name && row.family)){
-    const families=new Map();
-    for(const row of observation.records){
-      if(!families.has(row.family))families.set(row.family,[]);
-      families.get(row.family).push(row.name);
+export function createPipeline({
+  resources = {readers: new Map()},
+  workspace = sampleWorkspace,
+  history = []
+} = {}) {
+  let language,
+    agent,
+    choices = [];
+  const archive = structuredClone(history);
+  async function correct(text) {
+    if (!resources.spellChecker) {
+      const {createSpellChecker} =
+        await import('./build/spell/symbolic-spell.mjs');
+      resources.spellChecker = await createSpellChecker({
+        assets: asset('spell/spell-assets.zip'),
+        strategy: 'hybrid'
+      });
     }
-    return [response.cnlText,...Array.from(families,([family,names])=>family+' · '+names.join(', '))].join('\n');
+    return (await resources.spellChecker.check(text)).cleanText;
   }
-  if (!observation?.rows?.length) return response.cnlText || response.status;
-  const rows=observation.rows.map(row=>row.text || (row.identity && row.value ? row.identity + ' · ' + JSON.stringify(row.value) : JSON.stringify(row)));
-  return [response.cnlText,...rows].join('\n');
-}
-async function handleTurn({id,text,reader,spell}, emit) {
-  const turn={order:(archive.at(-1)?.order??0)+1,text,status:'unmatched'};
-  let semantic;
-  const send = data => {
-    if(data.answer){
-      if(data.failed)turn.status='error';
-      if(semantic && agent?.checkGoal(semantic).ok)turn.original=semantic;
-      archive.push(turn);
-    }
-    emit({id,...data});
-  };
-  function recordResponse(plan,response){
-    const row=agent.session.dialogue.history.at(-1);
-    if(row && row.status!=='running' && !archive.some(r=>r.engineTurn===row.order || r.engineTurns?.includes(row.order))){
-      turn.engineTurns ??=[];
-      if(!turn.engineTurns.includes(row.order))turn.engineTurns.push(row.order);
-    }
-    turn.status=response.status;
-    agent.observe({plan,response});
-  }
-  const stage = (stage,summary,detail) => send({stage,summary,detail});
-  async function execute(plans){
-    const results=[],answers=[];
-    for(const plan of plans){
-      const response=await agent.session.submit({requestText:plan.requestText});
-      recordResponse(plan,response);
-      results.push({skill:plan.skill,tool:plan.tool,request:plan.requestText,status:response.status,
-        evidence:plan.evidence,calls:response.result?.calls,observation:response.observation,reply:response.responseText});
-      answers.push(describe(response));
-      if(response.status!=='solved')break;
-    }
-    stage(3,results.map(r=>r.tool+' · '+r.status).join(', '),JSON.stringify(results,null,2));
-    send({answer:answers.join('\n\n')});
-  }
-  try {
-    if(choices.length){
-      const index=/^(?:choose\s+)?([1-9]\d*)[.]?$/iu.exec(text.trim());
-      const pick=choices[index?Number(index[1])-1:/^yes[.!]?$/iu.test(text.trim())&&choices.length===1?0:-1];
-      if(pick){
-        for(const other of choices)if(other!==pick)await other.close();
-        choices=[];await pick.select();
-        stage(1,'Confirmed reading',pick.syntax.join('\n'));
-        stage(2,'Confirmed semantic goal',pick.goals.map(g=>g.sop).join('\n'));
-        await execute(pick.plans);return;
+  function describe(response) {
+    const observation = response.observation?.value;
+    if (
+      observation?.records?.length &&
+      observation.records.every((row) => row.name && row.family)
+    ) {
+      const families = new Map();
+      for (const row of observation.records) {
+        if (!families.has(row.family)) families.set(row.family, []);
+        families.get(row.family).push(row.name);
       }
-      for(const option of choices)await option.close();
-      choices=[];
-      if(/^(?:no|cancel|stop)[.!]?$/iu.test(text.trim())){send({answer:'Interpretation cancelled.'});return}
+      return [
+        response.cnlText,
+        ...Array.from(
+          families,
+          ([family, names]) => family + ' · ' + names.join(', ')
+        )
+      ].join('\n');
     }
-    const pending=agent?.session.dialogue.pendingQuestion;
-    const resume=agent?.session.activeJob && /^Continue[.]?$/iu.test(text.trim());
-    if(pending || resume || agent?.session.dialogue.suspendedExecution && /^Resume[.]?$/iu.test(text.trim())){
-      stage(0,'Dialogue control',text);
-      stage(2,pending?'Clarification reply':'Continue retained work',pending?.cnl || text);
-      const response=await agent.session.submitText(text);
-      recordResponse({tool:response.observation?.tool},response);
-      stage(3,response.status,JSON.stringify({status:response.status,calls:response.result?.calls,observation:response.observation,reply:response.responseText},null,2));
-      send({answer:describe(response)});
-      return;
+    if (!observation?.rows?.length) {
+      return response.cnlText || response.status;
     }
-    send({status:spell?'Loading spell checker and checking input…':'Reading input…'});
-    const clean = spell ? await correct(text) : text;
-    stage(0, spell ? clean === text ? 'Spelling preserved' : 'Correction applied' : 'Spell check off', clean);
-    send({status:'Loading ' + reader + ' and reading the request…'});
-    language ??= await createLanguage(reader,resources);
-    const {goals,error,syntax} = await language.read(clean);
-    stage(1, reader + ' · ' + syntax.length + ' syntax circuit(s)', syntax.join('\n\n'));
-    if (error) throw Error(error);
-    stage(2, goals.map(g=>g.kind).join(', ') || 'No goal returned', goals.map(g=>g.sop).join('\n\n'));
-    if (!goals.length) throw Error('The reader could not establish a semantic goal for this request.');
-    send({status:'Loading tool knowledge and planning…'});
-    semantic=goals.length===1?goals[0].sop:undefined;
-    agent ??= await startAgent(resources,workspace,()=>archive);
-    const plans=goals.map(goal=>agent.ground(goal.sop,{text:clean,syntax}));
-    const missing=plans.find(p=>!['grounded','needs_input'].includes(p.status));
-    if (missing) {
-      for(const alt of await language.alternatives()){
-        const plans=alt.goals.map(goal=>agent.ground(goal.sop,{text:clean,syntax:alt.syntax}));
-        if(!alt.error && plans.length && plans.every(p=>p.status==='grounded') &&
-            !choices.some(c=>JSON.stringify(c.plans.map(p=>p.requestText))===JSON.stringify(plans.map(p=>p.requestText)))) {
-          choices.push({...alt,plans});
-        } else await alt.close();
+    const rows = observation.rows.map(
+      (row) =>
+        row.text ||
+        (row.identity && row.value
+          ? row.identity + ' · ' + JSON.stringify(row.value)
+          : JSON.stringify(row))
+    );
+    return [response.cnlText, ...rows].join('\n');
+  }
+  async function handleTurn({id, text, reader, spell}, emit) {
+    const turn = {
+      order: (archive.at(-1)?.order ?? 0) + 1,
+      text,
+      status: 'unmatched'
+    };
+    let semantic;
+    const send = (data) => {
+      if (data.answer) {
+        if (data.failed) turn.status = 'error';
+        if (semantic && agent?.checkGoal(semantic).ok) turn.original = semantic;
+        archive.push(turn);
       }
-      agent.observe({plan:missing});
-      if(choices.length){
-        turn.status='needs_input';
-        const labels=choices.map((c,i)=>(i+1)+'. '+c.plans.map(p=>p.skill??p.tool).join(', '));
-        stage(3,'Confirm a reading',JSON.stringify({status:'needs_input',choices:labels}));
-        send({answer:'I found another reading. Which action did you mean?\n'+labels.join('\n')+'\nReply with the number or rephrase the request.'});
+      emit({id, ...data});
+    };
+    function recordResponse(plan, response) {
+      const row = agent.session.dialogue.history.at(-1);
+      if (
+        row &&
+        row.status !== 'running' &&
+        !archive.some(
+          (r) =>
+            r.engineTurn === row.order || r.engineTurns?.includes(row.order)
+        )
+      ) {
+        turn.engineTurns ??= [];
+        if (!turn.engineTurns.includes(row.order))
+          turn.engineTurns.push(row.order);
+      }
+      turn.status = response.status;
+      agent.observe({plan, response});
+    }
+    const stage = (stage, summary, detail) => send({stage, summary, detail});
+    async function execute(plans) {
+      const results = [],
+        answers = [];
+      for (const plan of plans) {
+        const response = await agent.session.submit({
+          requestText: plan.requestText
+        });
+        recordResponse(plan, response);
+        results.push({
+          skill: plan.skill,
+          tool: plan.tool,
+          request: plan.requestText,
+          status: response.status,
+          evidence: plan.evidence,
+          calls: response.result?.calls,
+          observation: response.observation,
+          reply: response.responseText
+        });
+        answers.push(
+          response.question
+            ? agent.questionText(response.question)
+            : describe(response)
+        );
+        if (response.status !== 'solved') break;
+      }
+      stage(
+        3,
+        results.map((r) => r.tool + ' · ' + r.status).join(', '),
+        JSON.stringify(results, null, 2)
+      );
+      send({answer: answers.join('\n\n')});
+    }
+    try {
+      if (choices.length) {
+        const index = /^(?:choose\s+)?([1-9]\d*)[.]?$/iu.exec(text.trim());
+        const pick =
+          choices[
+            index
+              ? Number(index[1]) - 1
+              : /^yes[.!]?$/iu.test(text.trim()) && choices.length === 1
+                ? 0
+                : -1
+          ];
+        if (pick) {
+          for (const other of choices) if (other !== pick) await other.close();
+          choices = [];
+          await pick.select();
+          stage(1, 'Confirmed reading', pick.syntax.join('\n'));
+          stage(
+            2,
+            'Confirmed semantic goal',
+            pick.goals.map((g) => g.sop).join('\n')
+          );
+          await execute(pick.plans);
+          return;
+        }
+        for (const option of choices) await option.close();
+        choices = [];
+        if (/^(?:no|cancel|stop)[.!]?$/iu.test(text.trim())) {
+          send({answer: 'Interpretation cancelled.'});
+          return;
+        }
+      }
+      const pending = agent?.session.dialogue.pendingQuestion;
+      const resume =
+        agent?.session.activeJob && /^Continue[.]?$/iu.test(text.trim());
+      if (
+        pending ||
+        resume ||
+        (agent?.session.dialogue.suspendedExecution &&
+          /^Resume[.]?$/iu.test(text.trim()))
+      ) {
+        stage(0, 'Dialogue control', text);
+        stage(
+          2,
+          pending ? 'Clarification reply' : 'Continue retained work',
+          pending?.cnl || text
+        );
+        let reply = text;
+        if (
+          pending &&
+          !/^(?:@|(?:cancel|stop|no|yes|choose|set)\b)/iu.test(text.trim())
+        ) {
+          const adapted = agent.answerInput(text, pending);
+          if (adapted.ok && adapted.questionId === pending.id)
+            reply = adapted.sop;
+          else if (adapted.handled) {
+            turn.status = 'needs_input';
+            stage(
+              3,
+              'Clarification · waiting',
+              JSON.stringify({
+                status: 'needs_input',
+                question: pending.id,
+                calls: []
+              })
+            );
+            send({answer: adapted.reason});
+            return;
+          }
+        }
+        const response = await agent.session.submitText(reply);
+        recordResponse({tool: response.observation?.tool}, response);
+        stage(
+          3,
+          response.status,
+          JSON.stringify(
+            {
+              tool: response.observation?.tool,
+              status: response.status,
+              calls: response.result?.calls,
+              observation: response.observation,
+              reply: response.responseText
+            },
+            null,
+            2
+          )
+        );
+        send({
+          answer: response.question
+            ? agent.questionText(response.question)
+            : describe(response)
+        });
         return;
       }
-      stage(3, 'Grounding · '+missing.status, JSON.stringify(missing,null,2));
-      send({answer:missing.message || 'I could not match this request to an available skill. Its reading is in the execution trace.'});
-      return;
+      send({
+        status: spell
+          ? 'Loading spell checker and checking input…'
+          : 'Reading input…'
+      });
+      const clean = spell ? await correct(text) : text;
+      stage(
+        0,
+        spell
+          ? clean === text
+            ? 'Spelling preserved'
+            : 'Correction applied'
+          : 'Spell check off',
+        clean
+      );
+      send({status: 'Loading ' + reader + ' and reading the request…'});
+      language ??= await createLanguage(reader, resources);
+      const {goals, error, syntax} = await language.read(clean);
+      stage(
+        1,
+        reader + ' · ' + syntax.length + ' syntax circuit(s)',
+        syntax.join('\n\n')
+      );
+      if (error) throw Error(error);
+      stage(
+        2,
+        goals.map((g) => g.kind).join(', ') || 'No goal returned',
+        goals.map((g) => g.sop).join('\n\n')
+      );
+      if (!goals.length)
+        throw Error(
+          'The reader could not establish a semantic goal for this request.'
+        );
+      send({status: 'Loading tool knowledge and planning…'});
+      semantic = goals.length === 1 ? goals[0].sop : undefined;
+      agent ??= await startAgent(resources, workspace, () => archive);
+      const plans = goals.map((goal) =>
+        agent.ground(goal.sop, {text: clean, syntax})
+      );
+      const missing = plans.find(
+        (p) => !['grounded', 'needs_input'].includes(p.status)
+      );
+      if (missing) {
+        for (const alt of await language.alternatives()) {
+          const plans = alt.goals.map((goal) =>
+            agent.ground(goal.sop, {text: clean, syntax: alt.syntax})
+          );
+          if (
+            !alt.error &&
+            plans.length &&
+            plans.every((p) => p.status === 'grounded') &&
+            !choices.some(
+              (c) =>
+                JSON.stringify(c.plans.map((p) => p.requestText)) ===
+                JSON.stringify(plans.map((p) => p.requestText))
+            )
+          ) {
+            choices.push({...alt, plans});
+          } else await alt.close();
+        }
+        agent.observe({plan: missing});
+        if (choices.length) {
+          turn.status = 'needs_input';
+          const labels = choices.map(
+            (c, i) =>
+              i + 1 + '. ' + c.plans.map((p) => p.skill ?? p.tool).join(', ')
+          );
+          stage(
+            3,
+            'Confirm a reading',
+            JSON.stringify({status: 'needs_input', choices: labels})
+          );
+          send({
+            answer:
+              'I found another reading. Which action did you mean?\n' +
+              labels.join('\n') +
+              '\nReply with the number or rephrase the request.'
+          });
+          return;
+        }
+        stage(
+          3,
+          'Grounding · ' + missing.status,
+          JSON.stringify(missing, null, 2)
+        );
+        send({
+          answer:
+            missing.message ||
+            'I could not match this request to an available skill. Its reading is in the execution trace.'
+        });
+        return;
+      }
+      await execute(plans);
+    } catch (error) {
+      agent?.observe();
+      send({answer: error.message || String(error), failed: true});
     }
-    await execute(plans);
-  } catch(error) {
-    agent?.observe();
-    send({answer:error.message || String(error), failed:true});
   }
-}
-return {handleTurn,async close(){for(const choice of choices)await choice.close();await language?.close();await agent?.store.close();}};
+  return {
+    handleTurn,
+    async close() {
+      for (const choice of choices) await choice.close();
+      await language?.close();
+      await agent?.store.close();
+    }
+  };
 }
 
-if(typeof WorkerGlobalScope!=='undefined' && self instanceof WorkerGlobalScope){
-  const pipeline=createPipeline();
-  self.onmessage=({data})=>pipeline.handleTurn(data,msg=>self.postMessage(msg));
+if (
+  typeof WorkerGlobalScope !== 'undefined' &&
+  self instanceof WorkerGlobalScope
+) {
+  const pipeline = createPipeline();
+  self.onmessage = ({data}) =>
+    pipeline.handleTurn(data, (msg) => self.postMessage(msg));
 }

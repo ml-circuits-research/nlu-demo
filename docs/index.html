@@ -1,33 +1,99 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Circuit Chat · SOP Lang</title>
-<link rel="icon" href="data:,">
-<script type="module" src="./style.mjs"></script>
-</head>
-<body>
-<header><a class="brand" href="./"><i aria-hidden="true">⌁</i>SOP Lang</a>
-<nav aria-label="Main"><a aria-current="page" href="./">Workbench</a><a href="./guide.html">Field guide</a></nav></header>
-<main>
-<div class="intro"><div><p class="eyebrow">Language workbench</p><h1>Circuit Chat<span>.</span></h1>
-<p class="lede">Explore how an English request becomes a tool call.</p></div>
-<label class="reader">Syntax reader <select id="reader"><option value="brainvss">brainVSS</option><option value="rvss">rVSS</option></select></label></div>
-<div class="layout">
-<section class="card chat" aria-label="Chat">
-<div class="bar"><h2>Conversation</h2><button class="quiet" id="reset">New session</button></div>
-<div class="scroll" id="scroll">
-<section id="welcome"><div class="motif" aria-hidden="true">⌁</div><h3>Try a request</h3>
-<p>Ask about the world, try a calculation or explore the sample workspace.</p>
-<div class="prompts">
-<button>What is the capital of France?</button><button>What is 12 plus 37?</button><button>List open questions.</button>
-</div></section>
-<div role="log" aria-label="Messages" id="messages"></div></div>
-<form id="composer"><label for="message" class="sr">Request in English</label>
-<textarea id="message" required maxlength="4000" rows="2" placeholder="Write a message in English…"></textarea>
-<div class="sendrow"><label><input type="checkbox" id="spell" checked> Spell check</label><button class="send" id="send">Send <b aria-hidden="true">↗</b></button></div></form>
-<p class="status" id="status" role="status">Ready for a request</p>
-</section>
-<aside class="card inspector"><div class="bar"><h2>Execution trace</h2><span id="turn"></span></div>
-<div id="trace"></div></aside></div>
-</main><script type="module" src="./chat.mjs"></script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Circuit Chat · SOP Lang</title>
+    <link rel="icon" href="data:," />
+    <script type="module" src="./style.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><i aria-hidden="true">⌁</i>SOP Lang</a>
+      <nav aria-label="Main">
+        <a aria-current="page" href="./">Workbench</a
+        ><a href="./guide.html">Field guide</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Language workbench</p>
+          <h1>Circuit Chat<span>.</span></h1>
+          <p class="lede">
+            Explore how an English request becomes a tool call.
+          </p>
+        </div>
+        <label class="reader"
+          >Syntax reader
+          <select id="reader">
+            <option value="brainvss">brainVSS</option>
+            <option value="rvss">rVSS</option>
+          </select></label
+        >
+      </div>
+      <div class="layout">
+        <section class="card chat" aria-label="Chat">
+          <div class="bar">
+            <h2>Conversation</h2>
+            <button class="quiet" id="reset">New session</button>
+          </div>
+          <div class="scroll" id="scroll">
+            <section id="welcome">
+              <div class="motif" aria-hidden="true">⌁</div>
+              <h3>Try a request</h3>
+              <p>
+                Ask about the world, try a calculation or explore the sample
+                workspace.
+              </p>
+              <div class="prompts">
+                <button>What is the capital of France?</button
+                ><button>What is 12 plus 37?</button
+                ><button>List open questions.</button>
+              </div>
+            </section>
+            <div role="log" aria-label="Messages" id="messages"></div>
+          </div>
+          <form id="composer">
+            <label for="message" class="sr">Request in English</label>
+            <textarea
+              id="message"
+              required
+              maxlength="4000"
+              rows="2"
+              placeholder="Write a message in English…"
+            ></textarea>
+            <div class="sendrow">
+              <label
+                ><input type="checkbox" id="spell" checked /> Spell check</label
+              ><button class="send" id="send">
+                Send <b aria-hidden="true">↗</b>
+              </button>
+            </div>
+          </form>
+          <p class="status" id="status" role="status">Ready for a request</p>
+        </section>
+        <aside class="card inspector">
+          <div class="bar">
+            <h2>Execution trace</h2>
+            <span id="turn"></span>
+          </div>
+          <div id="trace"></div>
+          <details id="example" hidden class="case-export">
+            <summary>Save a reading example</summary>
+            <label for="intention">What did you mean?</label
+            ><textarea
+              id="intention"
+              rows="2"
+              placeholder="Describe the missing meaning or the expected action."
+            ></textarea>
+            <button type="button" class="quiet" id="download">
+              Download example with preceding turns
+            </button>
+          </details>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="./chat.mjs"></script>
+  </body>
+</html>

@@ -15,15 +15,18 @@ import {
   registerToolDefinitions,
   result,
   workspaceRevisionText
-} from "./chunks/chunk-B26OJZIX.mjs";
+} from "./chunks/chunk-E6AWHXNY.mjs";
 import {
   loadCatalog,
+  matchesDatatype,
   readInterchangeSop,
   readZipFiles
 } from "./chunks/chunk-D46NYPYR.mjs";
 import {
   checkSemanticGoal,
+  createValueWriter,
   decodeValueReference,
+  emitSemantic,
   isRef,
   matchRecord,
   parseSop,
@@ -92,11 +95,11 @@ function compileSkillCatalog(catalogText, definitions) {
   for (const row of wires.filter((wire) => wire.type === "skill.spec")) {
     const definition = byName.get(row.tool);
     const actions = Array.isArray(row.action) ? row.action : [row.action];
-    const kinds = Array.isArray(row.kind) ? row.kind : [row.kind ?? "task"];
-    if (!definition || !["pure", "read"].includes(definition.kind) || kinds.some((kind) => !["task", "query"].includes(kind)) || actions.some((value) => typeof value !== "string" || !value.trim() || /\s/u.test(value)) || names.has(row.name))
+    const kinds2 = Array.isArray(row.kind) ? row.kind : [row.kind ?? "task"];
+    if (!definition || !["pure", "read"].includes(definition.kind) || kinds2.some((kind) => !["task", "query"].includes(kind)) || actions.some((value) => typeof value !== "string" || !value.trim() || /\s/u.test(value)) || names.has(row.name))
       throw new TypeError("Invalid read-only skill: " + row.name);
     names.add(row.name);
-    skills.set(row.id.$ref, { name: row.name, kinds, actions, definition, matches: [], allowed: [], arguments: /* @__PURE__ */ new Map() });
+    skills.set(row.id.$ref, { name: row.name, kinds: kinds2, actions, definition, matches: [], allowed: [], arguments: /* @__PURE__ */ new Map() });
   }
   for (const row of wires.filter((wire) => wire.type !== "skill.spec")) {
     const skill = skills.get(row.skill.$ref);
@@ -868,6 +871,248 @@ var conversationToolDefinitions = Object.freeze([
   ...factualTools,
   ...claimTools
 ]);
+
+// skills/clarification/index.mjs
+var NUMBER = "[+-]?(?:[0-9]+(?:\\.[0-9]+)?|\\.[0-9]+)(?:[eE][+-]?[0-9]+)?";
+var scalarNumber = new RegExp("^" + NUMBER + "$", "u");
+var numberList = new RegExp("^" + NUMBER + "(?:,\\s+" + NUMBER + ")*(?:,?\\s+and\\s+" + NUMBER + ")?$", "iu");
+var listDelimiter = /,?\s+and\s+|,\s+/iu;
+var MAX_TEXT = 65536;
+var plainLabel = (name) => name.replace(/([a-z0-9])([A-Z])/gu, "$1 $2").replace(/[-_]+/gu, " ").toLowerCase();
+function schemaQuestion(question, catalog) {
+  if (question?.kind !== "value" || typeof question.id !== "string" || typeof question.circuit !== "string" || !catalog?.types?.has(question.datatype)) return null;
+  let root;
+  try {
+    [root] = parseSop(question.circuit).wires;
+  } catch {
+    return null;
+  }
+  if (root?.type !== "semantic-goal.query" || root.concept !== "argument-value" || root.property !== question.datatype || typeof root.topic !== "string") return null;
+  const tool = catalog.tools?.find((tool2) => tool2.name === root.topic);
+  return { tool, type: catalog.types.get(question.datatype), types: catalog.types };
+}
+function baseType(type, types2) {
+  while (type?.kind === "scalar") type = types2.get(type.base);
+  return type;
+}
+function labelOf(question) {
+  const path = typeof question.inputPath === "string" && question.inputPath.startsWith("/") ? question.inputPath.slice(1).split("/").map((part) => part.replaceAll("~1", "/").replaceAll("~0", "~")) : [];
+  if (path.length > 1 && /^[0-9]{1,6}$/u.test(path.at(-1))) {
+    return "item " + (Number(path.at(-1)) + 1) + " in " + plainLabel(path.at(-2));
+  }
+  return plainLabel(path.at(-1) || question.label || question.role || "input");
+}
+function typeLabel(type, types2) {
+  if (!type) return "value";
+  if (type.kind === "list") return "list of " + pluralType(types2.get(type.item), types2);
+  if (type.kind === "record") return "JSON object";
+  if (type.kind === "union") return type.options.map((name2) => typeLabel(types2.get(name2), types2)).join(" or ");
+  const { name } = baseType(type, types2);
+  if (name === "integer") return "whole number";
+  if (name === "boolean") return "true or false";
+  if (name === "string") return "text";
+  return name;
+}
+function pluralType(type, types2) {
+  const label = typeLabel(type, types2);
+  if (label === "text") return "text values";
+  if (label === "true or false") return "true-or-false values";
+  if (type?.kind === "union") return "values of type " + label;
+  return label + "s";
+}
+function numeric(type, types2) {
+  return ["number", "integer"].includes(baseType(type, types2)?.name);
+}
+function constraints(type) {
+  if (type.kind === "scalar") {
+    if (type.values.length) return " Choose from " + type.values.map((value) => JSON.stringify(value)).join(", ") + ".";
+    if (type.minimum !== void 0 && type.maximum !== void 0) return " Use a value from " + type.minimum + " to " + type.maximum + ".";
+    if (type.minimum !== void 0) return " Use at least " + type.minimum + ".";
+    if (type.maximum !== void 0) return " Use at most " + type.maximum + ".";
+  }
+  if (type.kind === "list" && type.minimum > 0) {
+    return " Provide " + (type.minimum === type.maximum ? "exactly " : "at least ") + type.minimum + (type.minimum === 1 ? " item." : " items.");
+  }
+  return "";
+}
+function renderInputClarification(question, { catalog } = {}) {
+  const shown = schemaQuestion(question, catalog);
+  if (!shown) return question?.cnl ?? null;
+  const { type, types: types2 } = shown, label = labelOf(question);
+  if (type.kind === "record") {
+    const fields = [...type.fields].map(([key, field2]) => key + " (" + typeLabel(types2.get(field2.datatype), types2) + (field2.required ? ", required" : ", optional") + ")");
+    return "What should I use for " + label + "? Reply with a JSON object" + (fields.length ? " containing the relevant fields. Available fields are " + fields.join(", ") + "." : ".");
+  }
+  if (type.kind === "list" && numeric(types2.get(type.item), types2)) {
+    return "Which " + pluralType(types2.get(type.item), types2) + " should I use for " + label + "? Reply with a list like 3, 8 and 10." + constraints(type);
+  }
+  if (numeric(type, types2)) return "What " + typeLabel(type, types2) + " should I use for " + label + "?" + constraints(type);
+  return question.cnl;
+}
+function jsonValue(text) {
+  const value = JSON.parse(text);
+  const tokens2 = text.match(/"(?:[^"\\]|\\.)*"|[{}\[\]:,]|[^\s{}\[\]:,"]+/gu) ?? [];
+  const containers = [];
+  for (const [i, token] of tokens2.entries()) {
+    if (token === "{") containers.push(/* @__PURE__ */ new Set());
+    else if (token === "[") containers.push(null);
+    else if (token === "}" || token === "]") containers.pop();
+    else if (token.startsWith('"') && tokens2[i + 1] === ":") {
+      const key = JSON.parse(token), keys = containers.at(-1);
+      if (keys.has(key) || ["__proto__", "constructor", "prototype"].includes(key)) throw Error("Ambiguous object field");
+      keys.add(key);
+    }
+  }
+  return value;
+}
+function parseAnswer(text, type, types2) {
+  if (type.kind === "record" || type.kind === "list" && text.startsWith("[")) return jsonValue(text);
+  if (type.kind === "list" && numeric(types2.get(type.item), types2)) {
+    const list2 = text.replace(/^use\s+/iu, "").replace(/\.$/u, "");
+    if (!numberList.test(list2)) throw Error("Expected a numeric list");
+    return list2.split(listDelimiter).map(Number);
+  }
+  if (numeric(type, types2)) {
+    const number = text.replace(/\.$/u, "");
+    if (!scalarNumber.test(number)) throw Error("Expected one number");
+    return Number(number);
+  }
+  throw Error("No natural answer adapter for this type");
+}
+function interpretInputAnswer(text, question, { catalog } = {}) {
+  const shown = schemaQuestion(question, catalog);
+  if (!shown) return { ok: false, handled: false, reason: "There is no matching typed clarification." };
+  const { type, types: types2, tool } = shown;
+  if (!tool || tool.kind === "write" || !["list", "record"].includes(type.kind) && !numeric(type, types2)) {
+    return { ok: false, handled: false, reason: "Use the existing typed reply for this question." };
+  }
+  const failure = () => ({ ok: false, handled: true, reason: renderInputClarification(question, { catalog }) });
+  if (typeof text !== "string" || !text.trim() || text.length > MAX_TEXT) return failure();
+  try {
+    const value = parseAnswer(text.trim(), type, types2);
+    if (!matchesDatatype(value, type.name, types2)) return failure();
+    const writer = createValueWriter("clarifying_value");
+    const answer = { id: { $ref: "clarification_answer" }, type: "semantic-goal.answer", concept: "answer", theme: writer.lower("theme", value) };
+    return { ok: true, handled: true, questionId: question.id, sop: emitSemantic([answer, ...writer.wires]) };
+  } catch {
+    return failure();
+  }
+}
+
+// skills/skill-selection/index.mjs
+var kinds = ["semantic-goal.query", "semantic-goal.task"];
+var outOfDomain = "unmatched";
+function readSkillFeatures(source) {
+  if (typeof source !== "string" || source.length > 16384) return null;
+  const checked = checkSemanticGoal(source);
+  if (!checked.ok || checked.wires.length > 32) return null;
+  const { wires } = parseSop(source);
+  const root = wires[0];
+  if (!kinds.includes(root.type)) return null;
+  const signals = /* @__PURE__ */ new Set(["kind=" + root.type]);
+  const byId = new Map(wires.map((wire) => [wire.id.$ref, wire]));
+  const tokens2 = (value) => typeof value === "string" ? value.toLowerCase().split(/[^\p{L}\p{N}-]+/u).filter(Boolean) : [];
+  for (const [role, raw] of Object.entries(root)) {
+    if (["id", "type", "inferred"].includes(role)) continue;
+    signals.add("role=" + role);
+    for (const item of Array.isArray(raw) ? raw : [raw]) {
+      const linked = byId.get(item?.$ref);
+      for (const token of tokens2(linked?.concept ?? item)) signals.add(role + "=" + token);
+      for (const key of ["property", "name", "quantity", "location", "possessor"]) {
+        const value = linked?.[key];
+        for (const field2 of Array.isArray(value) ? value : [value])
+          for (const token of tokens2(field2)) signals.add(role + "." + key + "=" + token);
+      }
+    }
+  }
+  return { signals, root, wires };
+}
+function rankSkillLabels(source, model) {
+  const input = readSkillFeatures(source);
+  if (!input) return [];
+  const { signals } = input;
+  const scored = model.labels.map((label) => {
+    let score = label.bias;
+    for (const feature of signals) score += label.weights.get(feature) ?? 0;
+    return { label: label.tool, score };
+  }).sort((left, right) => right.score - left.score || left.label.localeCompare(right.label));
+  const normalizer = scored.reduce((sum, row) => sum + Math.exp(row.score - scored[0].score), 0);
+  return scored.map((row) => ({ label: row.label, confidence: Math.exp(row.score - scored[0].score) / normalizer }));
+}
+function loadSkillSelectionModel(source) {
+  const { wires } = parseSop(source);
+  const metadata = wires.filter((row) => row.type === "skill-selection.model");
+  if (metadata.length !== 1 || metadata[0].version !== 1) throw new TypeError("Unsupported skill selection model");
+  const { cutoff, margin, enabled } = metadata[0];
+  if (![cutoff, margin].every((value) => Number.isFinite(value) && value >= 0 && value <= 1) || typeof enabled !== "boolean")
+    throw new TypeError("Invalid skill selection gates");
+  const labels = /* @__PURE__ */ new Map();
+  for (const row of wires.filter((wire) => wire.type === "skill-selection.label")) {
+    if (typeof row.tool !== "string" || !Number.isFinite(row.bias) || labels.has(row.tool) || (row.tool === outOfDomain ? row.action !== void 0 : typeof row.action !== "string" || typeof row.prompt !== "string"))
+      throw new TypeError("Invalid skill selection label");
+    labels.set(row.tool, { tool: row.tool, action: row.action, prompt: row.prompt, bias: row.bias, weights: /* @__PURE__ */ new Map() });
+  }
+  for (const row of wires.filter((wire) => wire.type === "skill-selection.weight")) {
+    const label = labels.get(row.tool);
+    if (!label || typeof row.feature !== "string" || !Number.isFinite(row.weight) || label.weights.has(row.feature))
+      throw new TypeError("Invalid skill selection weight");
+    label.weights.set(row.feature, row.weight);
+  }
+  if (!labels.has(outOfDomain) || labels.size < 2 || wires.some((row) => !["skill-selection.model", "skill-selection.label", "skill-selection.weight"].includes(row.type)))
+    throw new TypeError("Incomplete skill selection model");
+  return { cutoff, margin, enabled, labels: [...labels.values()] };
+}
+async function loadSkillSelectionZip(bytes) {
+  const files = await readZipFiles(bytes, { maxFiles: 8, maxBytes: 1024 * 1024 });
+  const model = files.get("model.sop");
+  if (!model) throw new TypeError("Missing selection model");
+  return loadSkillSelectionModel(model);
+}
+function createSkillSuggester({ model, ground }) {
+  if (!model?.labels?.length || typeof ground !== "function") throw new TypeError("A selection model and symbolic grounder are required");
+  const pending = /* @__PURE__ */ new WeakMap();
+  function propose(source, gates = model) {
+    if (ground(source).status !== "unmatched") return null;
+    const input = readSkillFeatures(source);
+    if (!input || input.root.given || input.root.depends || input.root.polarity || input.root.agent !== void 0 && input.root.agent !== "assistant") return null;
+    const ranked = rankSkillLabels(source, model);
+    const [first, second] = ranked;
+    if (!first || first.label === outOfDomain || first.confidence < gates.cutoff || first.confidence - (second?.confidence ?? 0) < gates.margin) return null;
+    const label = model.labels.find((item) => item.tool === first.label);
+    const [root, ...children] = input.wires;
+    const revised = emitSemantic([{ ...root, concept: label.action }, ...children], { sourceText: source });
+    const plan = ground(revised);
+    return plan.tool === label.tool && ["grounded", "needs_input"].includes(plan.status) ? { plan, revised, label, confidence: first.confidence } : null;
+  }
+  return {
+    suggest(source) {
+      if (!model.enabled) return { status: "unmatched" };
+      const candidate = propose(source);
+      if (!candidate) return { status: "unmatched" };
+      const result2 = Object.freeze({
+        status: "needs_confirmation",
+        tool: candidate.label.tool,
+        message: candidate.label.prompt,
+        missing: Object.freeze([...candidate.plan.missing ?? []])
+      });
+      pending.set(result2, candidate);
+      return result2;
+    },
+    confirm(suggestion) {
+      const candidate = pending.get(suggestion);
+      if (!candidate) return { status: "unmatched" };
+      pending.delete(suggestion);
+      const plan = ground(candidate.revised);
+      return plan.tool === candidate.label.tool ? plan : { status: "unmatched" };
+    },
+    // Offline calibration may inspect whether the symbolic check admits a
+    // candidate independently of deployment thresholds.
+    evaluate(source, gates) {
+      const candidate = propose(source, gates);
+      return candidate ? { label: candidate.label.tool, confidence: candidate.confidence } : null;
+    }
+  };
+}
 export {
   answerFactualQuery,
   bindingSchemas,
@@ -884,16 +1129,20 @@ export {
   createConversationWorkspace,
   createDialogueGrounder,
   createSkillGrounder,
+  createSkillSuggester,
   defaultToolByName,
   defaultToolSchemas,
   defaultTools,
   factualTools,
   inspectToolBindings,
+  interpretInputAnswer,
   knowledgeTools,
+  loadSkillSelectionZip,
   loadToolBindings,
   loadToolZip,
   readFactualQuery,
   registerToolDefinitions,
+  renderInputClarification,
   skillSchemas,
   workspaceRevisionText
 };

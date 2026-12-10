@@ -1,9 +1,13 @@
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 const stages = [
   ['Input', 'Spell check', 'Check the words in the request.'],
   ['Syntax', 'Syntax circuit', 'Read the words and their relationships.'],
   ['Meaning', 'Semantic goal', 'Identify the requested action and its roles.'],
-  ['Action', 'Tool execution', 'Inspect the skill, tool call and returned evidence.']
+  [
+    'Action',
+    'Tool execution',
+    'Inspect the skill, tool call and returned evidence.'
+  ]
 ];
 const turns = [];
 let worker, current, selected;
@@ -14,26 +18,40 @@ const node = (tag, text, cls) => {
   return el;
 };
 function inspect(turn) {
+  if (selected !== turn) {
+    $('example').open = false;
+    $('intention').value = turn?.intention ?? '';
+  }
   selected = turn;
+  $('example').hidden = !turn?.done;
   $('turn').textContent = turn ? 'Turn ' + turn.id : '';
-  $('trace').replaceChildren(...stages.map(([label, title, hint], i) => {
-    const el = node('section', '', 'step');
-    el.append(node('div', label, 'step-label'), node('h3', title));
-    const value = turn?.trace[i];
-    if (!value) el.append(node('p', turn?.done ? 'Stage not reached' : hint));
-    else {
-      el.append(node('p', value.summary));
-      if (value.detail) {
-        const details = node('details', '');
-        details.append(node('summary', 'Inspect output'), node('pre', value.detail));
-        el.append(details);
+  $('trace').replaceChildren(
+    ...stages.map(([label, title, hint], i) => {
+      const el = node('section', '', 'step');
+      el.append(node('div', label, 'step-label'), node('h3', title));
+      const value = turn?.trace[i];
+      if (!value) el.append(node('p', turn?.done ? 'Stage not reached' : hint));
+      else {
+        el.append(node('p', value.summary));
+        if (value.detail) {
+          const details = node('details', '');
+          details.append(
+            node('summary', 'Inspect output'),
+            node('pre', value.detail)
+          );
+          el.append(details);
+        }
       }
-    }
-    return el;
-  }));
+      return el;
+    })
+  );
 }
 function message(text, author, turn) {
-  const el = node('article', '', 'msg ' + (author === 'You' ? 'user' : 'agent'));
+  const el = node(
+    'article',
+    '',
+    'msg ' + (author === 'You' ? 'user' : 'agent')
+  );
   el.append(node('div', author, 'author'), node('p', text));
   if (author !== 'You') {
     const button = node('button', 'Inspect turn ' + turn.id, 'trace-link');
@@ -46,6 +64,7 @@ function message(text, author, turn) {
 function complete(text, status) {
   if (!current) return;
   current.done = true;
+  current.answer = text;
   message(text, 'Circuit Chat', current);
   inspect(current);
   current = null;
@@ -54,7 +73,9 @@ function complete(text, status) {
   $('message').focus();
 }
 function startWorker() {
-  const instance = new Worker(new URL('./pipeline.mjs', import.meta.url), {type:'module'});
+  const instance = new Worker(new URL('./pipeline.mjs', import.meta.url), {
+    type: 'module'
+  });
   instance.onmessage = ({data}) => {
     if (instance !== worker || !current || current.id !== data.id) return;
     if (data.status) $('status').textContent = data.status;
@@ -62,13 +83,20 @@ function startWorker() {
       current.trace[data.stage] = data;
       if (selected === current) inspect(current);
     }
-    if (data.answer) complete(data.answer, data.failed ? 'Request stopped' : 'Ready for a request');
+    if (data.answer)
+      complete(
+        data.answer,
+        data.failed ? 'Request stopped' : 'Ready for a request'
+      );
   };
-  instance.onerror = event => {
+  instance.onerror = (event) => {
     if (instance !== worker) return;
     instance.terminate();
     worker = null;
-    complete(event.message || 'The local runtime could not start. Retry the request.', 'Runtime stopped');
+    complete(
+      event.message || 'The local runtime could not start. Retry the request.',
+      'Runtime stopped'
+    );
   };
   return instance;
 }
@@ -85,11 +113,17 @@ function reset() {
 }
 $('reset').onclick = reset;
 $('reader').onchange = reset;
-$('composer').onsubmit = event => {
+$('composer').onsubmit = (event) => {
   event.preventDefault();
   const text = $('message').value.trim();
   if (current || !text) return;
-  current = {id: turns.length + 1, trace: []};
+  current = {
+    id: turns.length + 1,
+    text,
+    reader: $('reader').value,
+    spell: $('spell').checked,
+    trace: []
+  };
   turns.push(current);
   $('welcome').hidden = true;
   $('send').disabled = true;
@@ -98,9 +132,14 @@ $('composer').onsubmit = event => {
   inspect(current);
   $('message').value = '';
   worker ??= startWorker();
-  worker.postMessage({id: current.id, text, spell: $('spell').checked, reader: $('reader').value});
+  worker.postMessage({
+    id: current.id,
+    text,
+    spell: $('spell').checked,
+    reader: $('reader').value
+  });
 };
-$('message').onkeydown = event => {
+$('message').onkeydown = (event) => {
   if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
     event.preventDefault();
     $('composer').requestSubmit();
@@ -113,3 +152,35 @@ for (const button of document.querySelectorAll('.prompts button')) {
   };
 }
 inspect(null);
+
+$('intention').oninput = () => {
+  if (selected) selected.intention = $('intention').value;
+};
+$('download').onclick = async () => {
+  const turn = selected;
+  if (!turn?.done) return;
+  const {default: manifest} = await import('./build/manifest.mjs');
+  const example = {
+    reader: turn.reader,
+    spell: turn.spell,
+    input: turn.text,
+    expected: turn.intention ?? '',
+    context: turns
+      .slice(0, turn.id - 1)
+      .map(({text, answer}) => ({text, answer})),
+    observedSemanticGoal: turn.trace[2]?.detail ?? null,
+    trace: turn.trace,
+    answer: turn.answer,
+    revisions: Object.fromEntries(
+      Object.entries(manifest).map(([name, entry]) => [name, entry.revision])
+    )
+  };
+  const link = document.createElement('a');
+  const blob = new Blob([JSON.stringify(example, null, 2) + '\n'], {
+    type: 'application/json'
+  });
+  link.href = URL.createObjectURL(blob);
+  link.download = 'reading-example-' + turn.reader + '-' + turn.id + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};

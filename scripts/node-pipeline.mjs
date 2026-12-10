@@ -2,21 +2,25 @@
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {createPipeline} from '../docs/pipeline.mjs';
-const base=new URL('../docs/build/',import.meta.url);
-let installed=false;
+const base = new URL('../docs/build/', import.meta.url);
+let installed = false;
 export function createNodePipeline(options) {
-  if(!installed) {
-    const fetchRemote=globalThis.fetch;
-    globalThis.fetch=async (input,init)=>{
-      const href=input instanceof Request?input.url:String(input);
-      if(href.startsWith(base.href)){
-        const path=fileURLToPath(href);
-        try {return new Response(await readFile(path));}
-        catch(error){if(error.code==='ENOENT')return new Response(null,{status:404});throw error;}
+  if (!installed) {
+    const fetchRemote = globalThis.fetch;
+    globalThis.fetch = async (input, init) => {
+      const href = input instanceof Request ? input.url : String(input);
+      if (href.startsWith(base.href)) {
+        const path = fileURLToPath(href);
+        try {
+          return new Response(await readFile(path));
+        } catch (error) {
+          if (error.code === 'ENOENT') return new Response(null, {status: 404});
+          throw error;
+        }
       }
-      return fetchRemote(input,init);
+      return fetchRemote(input, init);
     };
-    installed=true;
+    installed = true;
   }
   return createPipeline(options);
 }
