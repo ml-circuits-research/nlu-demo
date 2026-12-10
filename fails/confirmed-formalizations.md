@@ -11,3 +11,9 @@ References to arrays use zero-based positions. Natural Questions references use 
 | [Supplied passages](../benchmarks/diagnostics/supplied-passage-readings.json) | `rows[0, 1, 3, 5]` | A coordinated question gains an assertion, a single question becomes two disconnected queries, the main predicate changes, or the requested destination becomes a literal. |
 | [Natural Questions runtime readings](../benchmarks/diagnostics/nq-runtime-readings.json) | Primary source rows 364, 798, 850, 1001, 1408, 1550, 1782, 1821, 1884, 2213, 2694, 2729, 3267 | The selected pipeline emitted invalid semantic-goal circuits, including wrong value kinds, invalid references, and empty wires. Some change with spelling disabled. |
 | [Natural Questions routing contrasts](../benchmarks/diagnostics/nq-runtime-readings.json) | `routingContrasts` source rows 562, 2725, 2866 | Questions become claims or a public geography question acquires the user as possessor. |
+
+[Expected semantic-goal proposals](expected-semantic-proposals.json) reference
+all 33 indexed observations. A proposal may disclose an omitted type constraint
+where the schema only admits the bare interrogative role. Cases with ambiguous
+source identity, missing shared-participant bindings, or unrepresentable
+fractional constraints carry review notes instead of a circuit.

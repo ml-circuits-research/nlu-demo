@@ -12,7 +12,7 @@
       "spellOutput": "how much is 1  + 1 ?",
       "syntax": "@x0 syntax.clause form=interrogative modifier=\"how\" modifier=\"much\" verb=\"is\" subject=$x1\n@x1 syntax.nominal head=\"1  + 1\"",
       "originalSemanticGoal": "@g1 semantic-goal.query concept=\"amount\" quantity=asked possessor=$q1\n@q1 semantic-goal.query concept=\"1\" quantity=1",
-      "grounding": "math.rational.evaluate \u00b7 solved",
+      "grounding": "math.rational.evaluate · solved",
       "executed": [
         {
           "tool": "math.rational.evaluate",
@@ -36,7 +36,7 @@
       "spellOutput": "but one plus two?",
       "syntax": "@x0 syntax.clause form=fragment discourse=\"but\" complement=$x2\n@x1 syntax.nominal head=\"one\"\n@x2 syntax.coordination conjunction=\"plus\" conjunct=$x1 conjunct=$x3\n@x3 syntax.nominal head=\"two\"",
       "originalSemanticGoal": "@g1 semantic-goal.query concept=\"amount\" quantity=asked theme=1 theme=2 possessor=$q1\n@q1 semantic-goal.query concept=\"1\" quantity=1",
-      "grounding": "Grounding \u00b7 unmatched",
+      "grounding": "Grounding · unmatched",
       "executed": {
         "status": "unmatched"
       },
@@ -49,7 +49,7 @@
       "spellOutput": "how much is 1  + 1 ?",
       "syntax": "@x0 syntax.clause form=interrogative modifier=\"how\" modifier=\"much\" verb=\"is\" subject=$x1\n@x1 syntax.nominal head=\"1  + 1\"",
       "originalSemanticGoal": "@g1 semantic-goal.query concept=\"amount\" quantity=asked possessor=$q1\n@q1 semantic-goal.query concept=\"1\" quantity=1",
-      "grounding": "math.rational.evaluate \u00b7 solved",
+      "grounding": "math.rational.evaluate · solved",
       "executed": [
         {
           "tool": "math.rational.evaluate",
@@ -73,11 +73,19 @@
       "spellOutput": "but one plus two?",
       "syntax": "@x0 syntax.clause form=fragment discourse=\"but\" complement=$x2\n@x1 syntax.nominal head=\"one\"\n@x2 syntax.coordination conjunction=\"plus\" conjunct=$x1 conjunct=$x3\n@x3 syntax.nominal head=\"two\"",
       "originalSemanticGoal": "@g1 semantic-goal.query concept=\"amount\" quantity=asked theme=1 theme=2 possessor=$q1\n@q1 semantic-goal.query concept=\"1\" quantity=1",
-      "grounding": "Grounding \u00b7 unmatched",
+      "grounding": "Grounding · unmatched",
       "executed": {
         "status": "unmatched"
       },
       "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
     }
-  ]
+  ],
+  "proposedExpectedSemanticGoalsByTurn": {
+    "1": [
+      "@g semantic-goal.query concept=\"add\" theme=1 theme=1"
+    ],
+    "2": [
+      "@g semantic-goal.query concept=\"add\" theme=1 theme=2"
+    ]
+  }
 }

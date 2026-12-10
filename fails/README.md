@@ -9,3 +9,10 @@ Include a case here when a reviewed trace shows that semantic formalization mate
 - [Confirmed observations in mixed captures](confirmed-formalizations.md) identifies exact rows while preserving the original capture files.
 
 Keep new downloads and benchmark collections in local review until their cause is established. Mixed evidence belongs in the [diagnostic archive](../benchmarks/diagnostics/README.md), which also documents the collection and replay commands.
+
+[Expected semantic-goal proposals](expected-semantic-proposals.json) link the
+mixed captures to schema-checked reading proposals and explicit unresolved
+constraints. The individual failure fixtures also carry proposed expected
+semantic goals. These are reviewed meanings with possible alternative
+encodings. For cases whose original meaning survived formalization, see the
+[downstream obligation review](../benchmarks/diagnostics/downstream-obligations.md).

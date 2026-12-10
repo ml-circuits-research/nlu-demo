@@ -20,5 +20,8 @@
   ],
   "unread": [],
   "expectedMeaning": "Ask what tradition the previously mentioned Zen is a school of.",
-  "finding": "The query loses the school relation and its target even though the syntax contains the nominal. Detecting that a tool has no result would not distinguish this failure."
+  "finding": "The query loses the school relation and its target even though the syntax contains the nominal. Detecting that a tool has no result would not distinguish this failure.",
+  "proposedExpectedSemanticGoals": [
+    "@g semantic-goal.query concept=\"school\" possessor=\"Zen\" topic=asked"
+  ]
 }
