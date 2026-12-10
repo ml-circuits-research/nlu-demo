@@ -1,0 +1,35 @@
+{
+  "hostRevision": "244001e",
+  "input": "Do you know what an atlas is?",
+  "context": "New session, general chat, browser spelling mode.",
+  "expected": "The user requests a definition of the singular term “atlas”. The indefinite article and the copular clause identify the input term.",
+  "observed": "The syntax retains the complete subject. The semantic-goal reading loses its final letter and assigns plural quantity. The source-backed definition did not execute in this revision.",
+  "rows": [
+    {
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Do\" verb=\"know\" subject=$x1\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal head=\"what\"\n@x3 syntax.nominal dependent=\"an\" head=\"atlas\"\n@x5 syntax.clause form=declarative verb=\"is\" complement=$x2 subject=$x3\n@x4 syntax.relation from=$x0 to=$x5",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"know\" tense=present polarity=asked agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"atla\" quantity=several",
+      "answer": "I picked up “know” in your question. Which person, place, or thing should I connect it to?",
+      "attempts": [
+        {
+          "reader": "rvss",
+          "phase": "original",
+          "status": "unsupported-goal"
+        }
+      ]
+    },
+    {
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Do\" verb=\"know\" subject=$x1\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal head=\"what\"\n@x3 syntax.nominal dependent=\"an\" head=\"atlas\"\n@x5 syntax.clause form=declarative verb=\"is\" complement=$x2 subject=$x3\n@x4 syntax.relation from=$x0 to=$x5",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"know\" tense=present polarity=asked agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"atla\" quantity=several",
+      "answer": "I picked up “know” in your question. Which person, place, or thing should I connect it to?",
+      "attempts": [
+        {
+          "reader": "brainvss",
+          "phase": "original",
+          "status": "unsupported-goal"
+        }
+      ]
+    }
+  ]
+}

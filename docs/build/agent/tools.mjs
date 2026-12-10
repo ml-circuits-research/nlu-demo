@@ -5142,10 +5142,13 @@ function embeddedDefinition(root, byId, frame, consumed) {
   frame.used.add(edges[0].id.$ref);
   frame.used.add(inner.id.$ref);
   const predicate = comparable(inner.verb), operands = [inner.subject, ...list8(inner.complement)].filter(Boolean);
-  let lexicalTerm;
+  let lexicalTerm, targetNominal;
   if (["is", "are"].includes(predicate)) {
     if (operands.length !== 2 || operands.filter((ref6) => frame.lexical(ref6) === "what").length !== 1) return null;
     const target = operands.find((ref6) => frame.lexical(ref6) !== "what");
+    targetNominal = frame.byId.get(target.$ref);
+    if (list8(targetNominal?.dependent).some((value) => ["a", "an", "the"].includes(comparable(value))))
+      frame.partOfSpeech = "noun";
     frame.used.add(operands.find((ref6) => frame.lexical(ref6) === "what").$ref);
     lexicalTerm = attachNominal(target, frame);
   } else if (predicate === "means") {
@@ -5162,6 +5165,19 @@ function embeddedDefinition(root, byId, frame, consumed) {
     frame.used.add(subject.id.$ref);
   } else return null;
   let semanticTerm = term(root.theme, byId, consumed);
+  if (!semanticTerm && predicate === "is" && targetNominal?.type === nominal3 && list8(targetNominal.dependent).length === 1 && ["a", "an"].includes(comparable(list8(targetNominal.dependent)[0]))) {
+    const shortened = byId.get(root.theme?.$ref), head = comparable(targetNominal.head);
+    if (shortened?.type === query5 && only6(shortened, ["concept", "quantity"]) && shortened.quantity === "several" && typeof shortened.concept === "string" && /^[\p{L}]+s$/u.test(head) && head === comparable(shortened.concept) + "s") {
+      consumed.add(shortened.id.$ref);
+      semanticTerm = lexicalTerm;
+      frame.semanticMismatch = {
+        semanticConcept: shortened.concept,
+        semanticQuantity: "several",
+        surfaceTerm: lexicalTerm,
+        surfaceNumber: "singular"
+      };
+    }
+  }
   if (!semanticTerm && predicate === "means") {
     const innerGoal = byId.get(root.theme?.$ref);
     if (innerGoal?.type !== query5) return null;
@@ -5197,7 +5213,7 @@ function explicitMeaning(root, byId, consumed) {
     return { topic: term(root.agent, byId, consumed), definition: true };
   return null;
 }
-function plan2(sop, topic, definition, projection, availableIntents) {
+function plan2(sop, topic, definition, projection, availableIntents, partOfSpeech) {
   if (!topic || topic.length > 100 || !words4(topic).length || words4(topic).length > 12 || banned.test(topic)) return null;
   const intent = definition ? definitionIntent : overviewIntent;
   if (!availableIntents?.has(intent)) return null;
@@ -5205,7 +5221,7 @@ function plan2(sop, topic, definition, projection, availableIntents) {
     status: "grounded",
     reference: true,
     intent,
-    requestText: cognitiveRequest(intent, definition ? { word: topic, partOfSpeech: "noun" } : { topic }),
+    requestText: cognitiveRequest(intent, definition ? { word: topic, ...partOfSpeech && { partOfSpeech } } : { topic }),
     evidence: { originalSemanticGoal: sop, projection, topic }
   };
 }
@@ -5226,7 +5242,11 @@ function lowerReferenceRequest(sop, { text, syntax, wholeQuestion, sourceId, all
     const definition = frame.clauses.length === 2;
     const topic = (definition ? embeddedDefinition : overview)(root, byId, frame, used);
     if (used.size !== wires.length || frame.used.size !== frame.wires.length) return null;
-    return plan2(sop, topic, definition, "syntax-assisted", availableIntents);
+    const projected = plan2(sop, topic, definition, "syntax-assisted", availableIntents, frame.partOfSpeech);
+    return projected && frame.semanticMismatch ? { ...projected, evidence: {
+      ...projected.evidence,
+      semanticMismatch: frame.semanticMismatch
+    } } : projected;
   } catch {
     return null;
   }
@@ -5234,6 +5254,7 @@ function lowerReferenceRequest(sop, { text, syntax, wholeQuestion, sourceId, all
 
 // skills/reference-request/tools.mjs
 var overviewTool = "knowledge.lookup-topic-overview";
+var overviewDictionary = "knowledge.lookup-topic-senses";
 var dictionaryProvider = "knowledge.lookup-reference-senses";
 var articleProvider = "knowledge.lookup-term-explanation";
 var dictionary = lexicalTools.find((tool3) => tool3.name === "dictionary.define");
@@ -5289,7 +5310,11 @@ function brief(citation) {
   const content = lead(citation);
   return content.length <= 100 ? content : content.slice(0, 100).replace(/\s+\S*$/u, "") + "\u2026";
 }
-function bindingChoices(topic, passages) {
+function relatedTitle(title, topic) {
+  const wanted = comparable(topic);
+  return wanted && (" " + comparable(title) + " ").includes(" " + wanted + " ");
+}
+function bindingChoices(topic, passages, related = false) {
   return passages.slice(0, 6).map((row) => {
     const qualifiers = stems(row.title);
     const terms2 = [row.title, ...qualifiers ? [qualifiers[2]] : []];
@@ -5297,7 +5322,7 @@ function bindingChoices(topic, passages) {
       status: "grounded",
       reference: true,
       intent: overviewIntent,
-      requestText: cognitiveRequest(overviewIntent, { topic, selectedTitle: row.title, selectedId: row.id }),
+      requestText: cognitiveRequest(overviewIntent, { topic, selectedTitle: row.title, selectedId: row.id, ...related && { related: true } }),
       evidence: { selectedSource: row.id }
     } };
   });
@@ -5316,15 +5341,41 @@ var referenceRequestTools = [
     kind: "read",
     family: "knowledge",
     description: "Find directly named public articles or disambiguate a topic using sourced candidates.",
-    inputFields: [field("topic", "string"), field("selectedTitle", "string", false), field("selectedId", "string", false)],
+    inputFields: [field("topic", "string"), field("selectedTitle", "string", false), field("selectedId", "string", false), field("related", "boolean", false)],
     async run(input, context) {
-      if (!validTerm(input?.topic) || Boolean(input.selectedTitle) !== Boolean(input.selectedId) || input.selectedTitle && !validTerm(input.selectedTitle)) return unavailable("A complete public topic is required.", "invalid");
+      if (!validTerm(input?.topic) || Boolean(input.selectedTitle) !== Boolean(input.selectedId) || input.selectedTitle && !validTerm(input.selectedTitle) || input.related && !input.selectedTitle)
+        return unavailable("A complete public topic is required.", "invalid");
       const key = comparable(input.topic);
-      if (input.selectedTitle && ![comparable(input.selectedTitle), comparable(stems(input.selectedTitle)?.[1])].includes(key))
+      if (input.selectedTitle && !(input.related ? relatedTitle(input.selectedTitle, input.topic) : [comparable(input.selectedTitle), comparable(stems(input.selectedTitle)?.[1])].includes(key)))
         return unavailable("That article is outside the requested topic.", "invalid");
+      if (typeof context.passageSearch !== "function")
+        return unavailable("The public article index is unavailable for \u201C" + input.topic + "\u201D.", "invalid");
       const candidates = await search(input.selectedTitle ?? input.topic, context);
       const matched = input.selectedTitle ? exact(input.selectedTitle, candidates).filter((row) => row.id === input.selectedId) : candidates.filter((row) => comparable(row.title) === key || comparable(stems(row.title)?.[1]) === key).filter((row) => comparable(stems(row.title)?.[2]) !== "disambiguation");
-      if (!matched.length) return unavailable("I found no directly named public article for \u201C" + input.topic + "\u201D.");
+      if (!matched.length) {
+        if (!input.selectedTitle) {
+          const related = candidates.filter((row) => validTerm(row.title) && relatedTitle(row.title, input.topic) && comparable(stems(row.title)?.[2]) !== "disambiguation").slice(0, 6);
+          if (related.length > 1) {
+            const question = "I found no direct title for \u201C" + input.topic + "\u201D. Which related article would you like?";
+            return unavailable(question, "invalid", {
+              question,
+              disposition: "related-choices",
+              choices: bindingChoices(input.topic, related, true),
+              citations: related.map(excerpt)
+            });
+          }
+          if (related.length === 1) {
+            const citation2 = excerpt(related[0]);
+            return result(
+              { topic: input.topic, missing: ["direct-topic"], citations: [citation2] },
+              "I found no direct title for \u201C" + input.topic + "\u201D. A related article is " + citation2.title + " \u2014 " + quoted(citation2),
+              { status: "partial", epistemic: "summary", evidence: [citation2] }
+            );
+          }
+        }
+        if (input.selectedTitle) return unavailable("I could not verify the selected article.", "invalid");
+        return unavailable("The public article search found no direct or related title for \u201C" + input.topic + "\u201D.");
+      }
       if (matched.length > 1) {
         const choices = bindingChoices(input.topic, matched);
         return unavailable(
@@ -5335,6 +5386,20 @@ var referenceRequestTools = [
       }
       const citation = excerpt(matched[0]);
       return observed(citation.title, [citation], citation.title + " \u2014 " + quoted(citation));
+    }
+  },
+  {
+    ...dictionary,
+    name: overviewDictionary,
+    description: "Look up the exact topic in the English dictionary after an article search miss.",
+    inputFields: [field("topic", "string")],
+    async run(input, context) {
+      if (!validTerm(input?.topic) || input.selectedTitle || input.selectedId || input.related)
+        return unavailable("A complete unselected topic is required.", "invalid");
+      const lookup2 = await dictionary.run({ word: input.topic }, context);
+      if (lookup2.status === "not-found")
+        return unavailable("I found no article in the public article search and no exact English dictionary entry for \u201C" + input.topic + "\u201D.");
+      return lookup2;
     }
   },
   { ...dictionary, name: dictionaryProvider },

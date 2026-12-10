@@ -65,3 +65,30 @@ warm behavior.
 On Pages revision `c7df4ef`, a fresh headless Chromium profile made zero requests under `build/spell/` over five turns in the default **Browser** mode. The page kept a single module worker and performed one navigation. The first arithmetic reply took 7.20 seconds on that public run and the next took 0.71 seconds. The cold start still includes the semantic reader and agent assets.
 
 In one paired localhost run with fresh profiles and the same five inputs, the first reply took 2.25 seconds with Browser selected and 3.59 seconds with Symbolic. The warm arithmetic reply took 0.66 and 0.67 seconds respectively. Symbolic loaded one 107,659-byte module and one 4,281,268-byte model ZIP during the first turn. No subsequent turn fetched either file. These single runs establish which assets load and show example timings. Browser dictionaries and local settings control the spelling suggestions visible in the editor.
+
+## Source-backed topic and definition turns in Node
+
+A matched comparison used three fresh Node 22.23.2 worker processes per revision
+on the DGX Spark, alternating the two revisions. Each process ran the same
+two user turns with the default automatic reader, symbolic spelling, and
+ordinary filesystem caching. A second session reused the loaded resources.
+The table reports medians. The last row measures the sum within each run.
+
+| Measurement | `19fe81a` | `244001e` |
+| --- | ---: | ---: |
+| Worker creation to first chat event | 1,607 ms | 42 ms |
+| First topic question, cold | 7,204 ms | 4,691 ms |
+| First topic question, warm | 636 ms | 539 ms |
+| Next compound definition, first use | 351 ms | 3,513 ms |
+| Compound definition, warm | 310 ms | 433 ms |
+| Both turns from cold start | 7,585 ms | 8,167 ms |
+
+The first turn asked “What do you know about Dune?” and the second asked “Do
+you know what is a SF novel?” Both formerly produced generic clarification.
+The revised first turn reached the topic tool with rVSS, read 69.37 MB and
+returned three sourced choices. Selecting the book took 48 ms on a warm
+worker. The definition triggered the first brainVSS load and read 71.87 MB
+including lexical and article data. It returned separate evidence for the
+abbreviation and the head noun. The first turn improved while the two-turn
+total increased by 582 ms. These measurements cover those revisions and
+inputs. They do not estimate current network latency or general dialogue quality.

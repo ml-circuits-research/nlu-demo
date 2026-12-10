@@ -4,6 +4,8 @@ A static English chat workbench for the SOP Lang pipeline. Each turn exposes spe
 
 [Open Circuit Chat on GitHub Pages](https://ml-circuits-research.github.io/nlu-demo/) · [Documentation](https://ml-circuits-research.github.io/nlu-demo/guide.html)
 
+The permanent [functional and nonfunctional specifications](docs/specifications.html) describe the intended demo, its architecture, and how to verify each capability. Keep them current when requirements change.
+
 ## Run
 
 Serve the repository root with any static file server and open `/docs/`. For example, run `python3 -m http.server 8080` and open `http://localhost:8080/docs/`. The included build artifacts work without Python or Node.js on the host. Module workers and model fetching require HTTP on localhost or HTTPS.
