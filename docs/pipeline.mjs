@@ -24,6 +24,7 @@ function createScopedPipeline({
   selectedSourceSkill,
   sourcePreparationQueue,
   loadSelectedPassageOptions,
+  catalogEvidenceSkill,
 } = {}, archive = []) {
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
@@ -202,7 +203,7 @@ function createScopedPipeline({
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions));
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions, catalogEvidenceSkill));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
@@ -265,7 +266,7 @@ function createScopedPipeline({
           const {observation, dialogueObservation, stopped} = agent.referenceResult(response);
           const trace = {
             request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
-            ...(plan.evidence?.retainedArticle && {projection:plan.evidence}),
+            ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog) && {projection:plan.evidence}),
             observation, stopped, proof: response.result?.assessments,
             attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
           };

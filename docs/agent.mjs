@@ -55,7 +55,8 @@ export async function startAgent(
   supportingExcerptSkill,
   selectedSourceSkill,
   sourcePreparationQueue,
-  loadSelectedPassageOptions
+  loadSelectedPassageOptions,
+  catalogEvidenceSkill
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -151,6 +152,8 @@ export async function startAgent(
   const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && !selectedSource
     ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
+  const catalogEvidence=interpretationMode==='tolerant'&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
+    ? await catalogEvidenceSkill?.() : undefined;
   const canReadPassage=interpretationMode==='tolerant' && symbolicReference && reading &&
     compiled.routingText && typeof tools.prepareReferenceIntents==='function';
   const passageOptions=canReadPassage ? await loadSelectedPassageOptions?.() : undefined;
@@ -177,10 +180,10 @@ export async function startAgent(
     sourcePreparation=undefined;
   }
   const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
-    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[])];
+    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(catalogEvidence?.tools??[])];
   const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
-  const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText].filter(Boolean);
-  const intents = extraTools.length ? tools.prepareReferenceIntents(
+  const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,catalogEvidence?.routingText].filter(Boolean);
+  const intents = extraRouting.length ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...extraTools],
     [compiled.routingText,...extraRouting].join('\n'),compiled
   ) : symbolicReference && resources.referenceIntents;
@@ -265,7 +268,7 @@ export async function startAgent(
   const catalogPolicy=tools.createCatalogFactReader && !reading && !proofWorkspace && !selectedSource &&
     await (resources.loadCatalogReadPolicy?.() ?? compiled.catalogReadText);
   const catalogFacts=catalogPolicy ? tools.createCatalogFactReader({
-    source:catalogPolicy,
+    source:catalogPolicy,referenceGrammar:catalogEvidence?.referenceGrammar,
     open(name) {
       const handles=resources.catalogFactHandles ??= new Map();
       if (!handles.has(name)) {
@@ -418,13 +421,19 @@ export async function startAgent(
         evidence.text===evidence.originalText && catalogFacts?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
       if (catalog && intents) return {status:'grounded',plans:[{status:'grounded',reference:true,
         requestText:catalog,intent:'answer.source-question',evidence:{originalSemanticGoal:reading.goals[0].sop}}]};
+      const bound=reading.goals.length===1&&!reading.error&&!reading.unread?.length&&evidence.text===evidence.originalText
+        && catalogFacts?.context?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
+      if(bound&&intents)return {status:'grounded',plans:[bound]};
       const base=await project(reading,evidence);
       if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
         return base;
       const plan=evidence.text===evidence.originalText && rememberedArticle?.ground(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
       return plan ? {status:'grounded',plans:[plan]} : base;
     },
-    beginArticleTurn: order=>rememberedArticle?.beginTurn(order),
+    beginArticleTurn(order) {
+      rememberedArticle?.beginTurn(order);
+      catalogFacts?.context?.beginTurn(order);
+    },
     referencePlan,
     assistedReferenceRequest(sop, evidence) {
       if (!intents || reading || proofWorkspace || selectedSource) return null;
@@ -550,6 +559,7 @@ export async function startAgent(
     },
     observe(event) {
       rememberedArticle?.observe(event);
+      catalogFacts?.context?.observe(event);
       const observed=event?.response?.observation;
       if ((corroboration||supporting) && event.selectionEligible && event.response.status==='solved' &&
           selectedVerifier===observed?.tool && observed.complete && observed.epistemic==='observed') {

@@ -33,7 +33,7 @@ export function createNodePipeline(options) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, rememberCatalogEvidence=false, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -82,7 +82,17 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
   const lease=sourcePreparationQueue===undefined&&defaultPassageReads
     ? leaseSourcePreparation(resources,goalToToolRoot):undefined;
   const selectedSourceSkill=structuredTable===undefined ? options.selectedSourceSkill : prepareStructuredTable(structuredTable,goalToToolRoot,{allowSelectedSource,allowTableBinding});
-  const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,
+  const catalogEvidenceSkill=rememberCatalogEvidence&&options.interpretationMode!=='strict' ?
+    () => Promise.all([import(new URL('skills/catalog-read/continuation.mjs',goalToToolRoot)),
+      readFile(new URL('skills/catalog-read/continuation-routing.sop',goalToToolRoot),'utf8'),
+      readFile(new URL('skills/source-dialogue-grammar/grammar/pronouns.sop',goalToToolRoot),'utf8'),
+      readFile(new URL('skills/catalog-read/reference-forms.sop',goalToToolRoot),'utf8')
+    ]).then(([skill,routingText,forms,addendum])=>({tools:skill.retainedCatalogTools,routingText,
+      referenceGrammar:forms+'\n'+addendum})).catch(error=>{
+      if (error.code==='ERR_MODULE_NOT_FOUND'||error.code==='ENOENT') return undefined;
+      throw error;
+    }) : undefined;
+  const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
     sourcePreparationQueue:lease??sourcePreparationQueue});
   if (!lease&&!ownsResources) return pipeline;
   let closing;
