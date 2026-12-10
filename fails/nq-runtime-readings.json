@@ -1,0 +1,2053 @@
+{
+  "dataset": {
+    "split": "NQ-Open Original Dev",
+    "revision": "fb26a3073b1fe636c97302890a27b491d6530130",
+    "sha256": "f15567f38099f3615f5b8a685c0aef449c11ad90d3da3735e8d1b98115b40616",
+    "rows": 3610,
+    "indexing": "zero-based original source row",
+    "url": "https://raw.githubusercontent.com/google-research-datasets/natural-questions/fb26a3073b1fe636c97302890a27b491d6530130/nq_open/NQ-open.dev.jsonl",
+    "license": "CC-BY-SA-3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "release": {
+    "revision": "0f8def0c734179f48680d02a92e810c65d794fc0",
+    "reader": "brainvss",
+    "manifestSha256": "739c0cf2708d4e4dc4a129b3c67fdb4ba99b06dbbb8a892989b05df28bf15a44",
+    "pipelineSha256": "88cf8135423917451f57290d9d50a88d54080396712d2c15bafc1eb59258c8a7"
+  },
+  "originalFailureCounts": {
+    "error": 7,
+    "invalid_input": 13
+  },
+  "cases": [
+    {
+      "row": 358,
+      "sourceTextSha256": "1e9e1ee9f380eedf31c29d0a3dbee951081df8fc5acfeb85cc1453e0ea8889bb",
+      "reported": "error",
+      "replay": "error",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "1e9e1ee9f380eedf31c29d0a3dbee951081df8fc5acfeb85cc1453e0ea8889bb"
+      },
+      "syntax": "@x0 syntax.clause form=fragment modifier=\"how\" modifier=\"much\"\n@x1 syntax.relation marker=\"for\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"a\" head=\"passport\"\n@x3 syntax.relation marker=\"in\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"philippines\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "",
+      "semanticSummary": "No goal returned",
+      "trace": null,
+      "error": "The reader could not establish a semantic goal for this request.",
+      "category": "no_semantic_goal"
+    },
+    {
+      "row": 364,
+      "sourceTextSha256": "2fa847cf16e3a33c24f9b2e1cade29e80fedc38c564fff68992e8e644803d3a3",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "2fa847cf16e3a33c24f9b2e1cade29e80fedc38c564fff68992e8e644803d3a3"
+      },
+      "syntax": "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"first\" dependent=\"indian\" head=\"woman\"\n@x3 syntax.relation marker=\"to\" from=$x2 to=$x4\n@x4 syntax.clause form=nonfinite auxiliary=\"be\" verb=\"canonized\"\n@x5 syntax.relation marker=\"as\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"a\" head=\"saint\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"woman\" property=\"first\" property=\"indian\" purpose=$q1\n@q1 semantic-goal.query concept=\"canonize\" theme=$g1 manner=\"saint\" inferred=theme",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "goal-referred",
+            "wire": "g1"
+          }
+        ]
+      },
+      "category": "goal_root_back_edge"
+    },
+    {
+      "row": 424,
+      "sourceTextSha256": "03fab614a9f695dfc696c0e6520945a1f16ffde8a6a097d43fceb679c582e2d5",
+      "reported": "error",
+      "replay": "error",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "03fab614a9f695dfc696c0e6520945a1f16ffde8a6a097d43fceb679c582e2d5"
+      },
+      "syntax": "@x0 syntax.relation marker=\"during\" from=$x7 to=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"first\" dependent=\"world\" head=\"war\"\n@x2 syntax.relation marker=\"against\" from=$x6 to=$x3\n@x3 syntax.nominal dependent=\"which\" head=\"country\"\n@x4 syntax.nominal head=\"germany\"\n@x6 syntax.clause form=declarative auxiliary=\"did\" negation=\"not\" verb=\"fight\" subject=$x4\n@x5 syntax.relation from=$x1 to=$x6\n@x7 syntax.clause form=fragment",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "",
+      "semanticSummary": "No goal returned",
+      "trace": null,
+      "error": "The reader could not establish a semantic goal for this request.",
+      "category": "no_semantic_goal"
+    },
+    {
+      "row": 798,
+      "sourceTextSha256": "46e160a33ae853667940cb315a6504eb884f47be47ab68be9c53cdc18cc0d4d4",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Correction applied",
+        "corrected": true,
+        "sha256": "93da3853ada9408080f6a253a621bb1240caef9dc143cfaa17629de836f1bc47"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"what\" head=\"type\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"joint\"\n@x3 syntax.clause form=interrogative verb=\"connects\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"inc\"\n@x6 syntax.nominal head=\"us\"\n@x7 syntax.relation marker=\"with\" from=$x3 to=$x8\n@x8 syntax.nominal dependent=\"the\" head=\"males\"\n@x5 syntax.relation from=$x4 to=$x6",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"type\" property=$q1 possessor=\"joint\"\n@q1 semantic-goal.query concept=\"connect\" tense=present theme=$q2 accompanier=$q3\n@q2 semantic-goal.query concept=\"inc\" property=user\n@q3 semantic-goal.query concept=\"male\" quantity=several",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "wrong-value-kind",
+            "wire": "q2",
+            "key": "property",
+            "value": "user"
+          }
+        ]
+      },
+      "category": "invalid_property_role_atom"
+    },
+    {
+      "row": 850,
+      "sourceTextSha256": "dd84ab106ef00d1451343e6bf07576414bac9e1185cef366ff339f9c1d7baa89",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "dd84ab106ef00d1451343e6bf07576414bac9e1185cef366ff339f9c1d7baa89"
+      },
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"where\" auxiliary=\"are\" verb=\"located\" subject=$x1\n@x1 syntax.nominal dependent=\"more\" dependent=\"than\" dependent=\"half\" dependent=\"your\" head=\"bones\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"locate\" tense=present theme=$q1 location=asked\n@q1 semantic-goal.query concept=\"bone\" minimum=0.5 possessor=assistant",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "wrong-value-kind",
+            "wire": "q1",
+            "key": "minimum",
+            "value": "0.5"
+          }
+        ]
+      },
+      "category": "decimal_in_integer_slot"
+    },
+    {
+      "row": 936,
+      "sourceTextSha256": "b5c2fa1c8126486fb3a658ce6d737371d3fced0d47b12b4282d664b6e41f975e",
+      "reported": "error",
+      "replay": "error",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "b5c2fa1c8126486fb3a658ce6d737371d3fced0d47b12b4282d664b6e41f975e"
+      },
+      "syntax": "@x0 syntax.relation marker=\"in\" from=$x4 to=$x1\n@x1 syntax.nominal dependent=\"another\" head=\"world\"\n@x2 syntax.relation marker=\"with\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"my\" dependent=\"smartphone\" dependent=\"japanese\" head=\"title\"\n@x4 syntax.clause form=fragment",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "",
+      "semanticSummary": "No goal returned",
+      "trace": null,
+      "error": "The reader could not establish a semantic goal for this request.",
+      "category": "no_semantic_goal"
+    },
+    {
+      "row": 1001,
+      "sourceTextSha256": "866f6521c576255138bfb33017dedcc4cbbae9bfd72378704e99c57ca9217097",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "866f6521c576255138bfb33017dedcc4cbbae9bfd72378704e99c57ca9217097"
+      },
+      "syntax": "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"last\" dependent=\"nba\" head=\"player\"\n@x3 syntax.relation marker=\"to\" from=$x2 to=$x4\n@x4 syntax.clause form=nonfinite auxiliary=\"get\" verb=\"drafted\"\n@x5 syntax.relation marker=\"out of\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"high\" head=\"school\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"player\" property=\"last\" property=\"nba\" purpose=$q1\n@q1 semantic-goal.query concept=\"draft\" theme=$g1 source=$q2 inferred=theme\n@q2 semantic-goal.query concept=\"school\" property=\"high\"",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "goal-referred",
+            "wire": "g1"
+          }
+        ]
+      },
+      "category": "goal_root_back_edge"
+    },
+    {
+      "row": 1408,
+      "sourceTextSha256": "9d7d5af26ee743c59c140dc131d23276368cb9794b54a88cb6e00c0469fb7dd8",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Correction applied",
+        "corrected": true,
+        "sha256": "288c96555e361948ff62fa06193776f89d14ce949cfeb303b1bd6da6b7edec56"
+      },
+      "syntax": "@x0 syntax.nominal head=\"what\"\n@x1 syntax.clause form=interrogative verb=\"is\" subject=$x2\n@x2 syntax.nominal dependent=\"mercy\" head=\"mercy\"\n@x4 syntax.nominal head=\"me\"\n@x5 syntax.relation marker=\"by\" from=$x2 to=$x6\n@x6 syntax.nominal dependent=\"marvin\" head=\"gate\"\n@x7 syntax.relation marker=\"about\" from=$x1 to=$x0\n@x3 syntax.relation from=$x2 to=$x4",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query tense=present agent=$q1 topic=asked\n@q1 semantic-goal.query concept=\"mercy\" property=\"mercy\" property=user agent=$q2\n@q2 semantic-goal.query concept=\"gate\" property=\"marvin\"",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "wrong-value-kind",
+            "wire": "q1",
+            "key": "property",
+            "value": "user"
+          }
+        ]
+      },
+      "category": "invalid_property_role_atom"
+    },
+    {
+      "row": 1550,
+      "sourceTextSha256": "2e7df2197ae849ba823de4b2ce7e8b271a407263f31fcd5c04618cdac5121bfd",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "2e7df2197ae849ba823de4b2ce7e8b271a407263f31fcd5c04618cdac5121bfd"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"the\" dependent=\"first\" head=\"line\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"http\" dependent=\"request\" head=\"message\"\n@x3 syntax.clause form=declarative auxiliary=\"is\" verb=\"called\" subject=$x0 complement=$x4\n@x4 syntax.nominal head=\"____\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.info concept=\"call\" tense=present theme=$q1 theme=$i1\n@q1 semantic-goal.query concept=\"line\" property=\"first\" possessor=$i2\n@i2 semantic-goal.info concept=\"message\" property=\"http\" property=\"request\"\n@i1 semantic-goal.info",
+      "semanticSummary": "info",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "empty-wire",
+            "wire": "i1"
+          }
+        ]
+      },
+      "category": "empty_semantic_wire"
+    },
+    {
+      "row": 1782,
+      "sourceTextSha256": "0962829dc7d639e4c2b54c22ad1b4205b00fd78b67ea6d2b88a5ba14441e9106",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "0962829dc7d639e4c2b54c22ad1b4205b00fd78b67ea6d2b88a5ba14441e9106"
+      },
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"where\" auxiliary=\"is\" verb=\"supposed\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"lost\" head=\"dutchman\" dependent=\"'s\"\n@x3 syntax.nominal head=\"mine\"\n@x4 syntax.relation marker=\"to\" from=$x0 to=$x5\n@x5 syntax.clause form=nonfinite auxiliary=\"be\" verb=\"located\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"locate\" tense=present modality=necessity theme=$q1 location=asked\n@q1 semantic-goal.query concept=\"dutchman\" property=\"lost\" property=user",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "wrong-value-kind",
+            "wire": "q1",
+            "key": "property",
+            "value": "user"
+          }
+        ]
+      },
+      "category": "invalid_property_role_atom"
+    },
+    {
+      "row": 1821,
+      "sourceTextSha256": "d2bceaff79df0edc1a574b2945edf27bbf1119202b70558f645214c73c2b1d1a",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "d2bceaff79df0edc1a574b2945edf27bbf1119202b70558f645214c73c2b1d1a"
+      },
+      "syntax": "@x0 syntax.nominal head=\"what\"\n@x1 syntax.clause form=interrogative verb=\"'s\" modifier=\"up\" modifier=\"scotty\" subject=$x0\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"a\" head=\"beam\"\n@x5 syntax.nominal head=\"me\"\n@x4 syntax.relation from=$x3 to=$x5",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"scotty\" tense=present theme=asked location=$q1\n@q1 semantic-goal.query concept=\"beam\" property=user",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "wrong-value-kind",
+            "wire": "q1",
+            "key": "property",
+            "value": "user"
+          }
+        ]
+      },
+      "category": "invalid_property_role_atom"
+    },
+    {
+      "row": 1884,
+      "sourceTextSha256": "190cf48f52883bab663c180ca48ee04b1fd7704a04f73c2c4d381597ac6fd399",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "190cf48f52883bab663c180ca48ee04b1fd7704a04f73c2c4d381597ac6fd399"
+      },
+      "syntax": "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"first\" head=\"indian\"\n@x3 syntax.relation marker=\"to\" from=$x2 to=$x4\n@x4 syntax.clause form=nonfinite auxiliary=\"be\" verb=\"appointed\"\n@x5 syntax.relation marker=\"as\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"a\" head=\"judge\"\n@x7 syntax.relation marker=\"in\" from=$x6 to=$x8\n@x8 syntax.nominal dependent=\"the\" dependent=\"international\" head=\"court\"\n@x9 syntax.relation marker=\"of\" from=$x8 to=$x10\n@x10 syntax.nominal head=\"justice\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"indian\" property=\"first\" purpose=$q1\n@q1 semantic-goal.query concept=\"appoint\" theme=$g1 manner=$q2 inferred=theme\n@q2 semantic-goal.query concept=\"judge\" location=$q3\n@q3 semantic-goal.query concept=\"court\" property=\"international\" possessor=\"justice\"",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "goal-referred",
+            "wire": "g1"
+          }
+        ]
+      },
+      "category": "goal_root_back_edge"
+    },
+    {
+      "row": 2213,
+      "sourceTextSha256": "468afe1d649ee62a5d61393bf7f3686348ad08cd45bcf4df8fc5ee923c364ce0",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "468afe1d649ee62a5d61393bf7f3686348ad08cd45bcf4df8fc5ee923c364ce0"
+      },
+      "syntax": "@x0 syntax.nominal head=\"where\"\n@x2 syntax.nominal dependent=\"the\" head=\"water\"\n@x4 syntax.relation marker=\"from\" from=$x2 to=$x5\n@x1 syntax.clause form=interrogative auxiliary=\"does\" verb=\"come\" modifier=\"from\" subject=$x2\n@x5 syntax.nominal dependent=\"the\" dependent=\"california\" head=\"aqueduct\"\n@x3 syntax.relation from=$x2 to=$x0",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"come\" tense=present agent=$q1\n@q1 semantic-goal.query concept=\"water\" property=asked source=$q2\n@q2 semantic-goal.query concept=\"aqueduct\" property=\"california\"",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "wrong-value-kind",
+            "wire": "q1",
+            "key": "property",
+            "value": "asked"
+          }
+        ]
+      },
+      "category": "invalid_property_role_atom"
+    },
+    {
+      "row": 2694,
+      "sourceTextSha256": "b0e3bafa1cd5cc385ee68dcb921ed64cf9e9b0af3b9b145da46983a8406bdce9",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Correction applied",
+        "corrected": true,
+        "sha256": "f4296ff50d9609d57e9cde8557a86164a7485e93b63e05b3c4449f94317634ea"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"the\" head=\"site\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"secretion\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x5\n@x4 syntax.nominal head=\"+\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"col\"\n@x7 syntax.clause form=fragment complement=$x0",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"site\" possessor=$q1\n@q1 semantic-goal.query concept=\"secretion\" possessor=$q2 possessor=\"col\"\n@q2 semantic-goal.query",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "empty-wire",
+            "wire": "q2"
+          }
+        ]
+      },
+      "category": "empty_semantic_wire"
+    },
+    {
+      "row": 2729,
+      "sourceTextSha256": "63bc683dd0c54bc4a78fcf1cc8b7adcf85d8dadc54010f68ff83043358b7dc9b",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "63bc683dd0c54bc4a78fcf1cc8b7adcf85d8dadc54010f68ff83043358b7dc9b"
+      },
+      "syntax": "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"last\" head=\"person\"\n@x3 syntax.relation marker=\"to\" from=$x2 to=$x4\n@x4 syntax.clause form=nonfinite auxiliary=\"be\" verb=\"executed\"\n@x5 syntax.relation marker=\"in\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"us\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"person\" property=\"last\" purpose=$q1\n@q1 semantic-goal.query concept=\"execute\" theme=$g1 location=user inferred=theme",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "goal-referred",
+            "wire": "g1"
+          }
+        ]
+      },
+      "category": "goal_root_back_edge"
+    },
+    {
+      "row": 2839,
+      "sourceTextSha256": "0d97cc9eca88df8a99561b354e85539d82bf9f2d28ab0797d38a0b2cdfa2a946",
+      "reported": "error",
+      "replay": "error",
+      "spell": {
+        "summary": "Correction applied",
+        "corrected": true,
+        "sha256": "93640ced1d0de57ce7c75aac9d42636ac7449e4bfc1c5047a386e1381407bcc2"
+      },
+      "syntax": "@x0 syntax.relation marker=\"in\" from=$x10 to=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"honour\"\n@x2 syntax.relation marker=\"of\" from=$x6 to=$x3\n@x3 syntax.nominal head=\"which\"\n@x4 syntax.nominal head=\"god\"\n@x6 syntax.clause form=declarative verb=\"is\" subject=$x4 complement=$x7\n@x7 syntax.nominal dependent=\"an\" dependent=\"ant\" head=\"chaturdashi\"\n@x9 syntax.clause form=nonfinite verb=\"celebrated\"\n@x5 syntax.relation from=$x1 to=$x6\n@x8 syntax.relation from=$x7 to=$x9\n@x10 syntax.clause form=fragment",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "",
+      "semanticSummary": "No goal returned",
+      "trace": null,
+      "error": "The reader could not establish a semantic goal for this request.",
+      "category": "no_semantic_goal"
+    },
+    {
+      "row": 3188,
+      "sourceTextSha256": "435be9e0151a1072864deb9abe3133de5e652fd261521fdaa806c667de1be05c",
+      "reported": "error",
+      "replay": "error",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "435be9e0151a1072864deb9abe3133de5e652fd261521fdaa806c667de1be05c"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"how\" dependent=\"many\" head=\"episodes\"\n@x1 syntax.relation marker=\"in\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"game\"\n@x3 syntax.relation marker=\"if\" from=$x9 to=$x8\n@x4 syntax.nominal head=\"thrones\"\n@x5 syntax.nominal head=\"season\"\n@x7 syntax.nominal head=\"7\"\n@x6 syntax.relation from=$x5 to=$x7\n@x8 syntax.clause form=fragment complement=$x0 complement=$x4 complement=$x5\n@x9 syntax.clause form=fragment",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "",
+      "semanticSummary": "No goal returned",
+      "trace": null,
+      "error": "The reader could not establish a semantic goal for this request.",
+      "category": "no_semantic_goal"
+    },
+    {
+      "row": 3267,
+      "sourceTextSha256": "8178a2cf1e14bfc5a7d66ab1accd819005d312a13680ea40da6f9cc768d47e8e",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "8178a2cf1e14bfc5a7d66ab1accd819005d312a13680ea40da6f9cc768d47e8e"
+      },
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"when\" auxiliary=\"did\" modifier=\"first\" verb=\"appear\" subject=$x1\n@x1 syntax.nominal head=\"cybermen\"\n@x2 syntax.relation marker=\"in\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"doctor\"\n@x5 syntax.nominal head=\"who\"\n@x4 syntax.relation from=$x3 to=$x5",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"appear\" tense=past agent=\"cybermen\" location=$q1 time=asked manner=\"first\"\n@q1 semantic-goal.query concept=\"doctor\" property=asked",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "wrong-value-kind",
+            "wire": "q1",
+            "key": "property",
+            "value": "asked"
+          }
+        ]
+      },
+      "category": "invalid_property_role_atom"
+    },
+    {
+      "row": 3489,
+      "sourceTextSha256": "b65589b7ff04cf04a77ed8944b07d058a8bbcfb5c0c8347f07808b8880c978fd",
+      "reported": "error",
+      "replay": "error",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "b65589b7ff04cf04a77ed8944b07d058a8bbcfb5c0c8347f07808b8880c978fd"
+      },
+      "syntax": "@x0 syntax.relation marker=\"when\" from=$x10 to=$x2\n@x1 syntax.nominal head=\"boy\"\n@x2 syntax.clause form=declarative verb=\"meets\" subject=$x1 complement=$x3\n@x3 syntax.nominal head=\"girl\"\n@x5 syntax.clause form=nonfinite verb=\"waiting\"\n@x6 syntax.relation marker=\"for\" from=$x5 to=$x7\n@x7 syntax.nominal dependent=\"a\" head=\"star\"\n@x8 syntax.relation marker=\"to\" from=$x7 to=$x9\n@x9 syntax.clause form=nonfinite verb=\"fall\"\n@x4 syntax.relation from=$x3 to=$x5\n@x10 syntax.clause form=fragment",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "",
+      "semanticSummary": "No goal returned",
+      "trace": null,
+      "error": "The reader could not establish a semantic goal for this request.",
+      "category": "no_semantic_goal"
+    },
+    {
+      "row": 3490,
+      "sourceTextSha256": "16b67b134ec4b3c53f7e39cefb9a1f1a2350f18c78adb9667a4061aa7e4a9215",
+      "reported": "error",
+      "replay": "error",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "16b67b134ec4b3c53f7e39cefb9a1f1a2350f18c78adb9667a4061aa7e4a9215"
+      },
+      "syntax": "@x0 syntax.clause form=fragment modifier=\"christmas\"\n@x1 syntax.relation marker=\"though\" from=$x0 to=$x3\n@x2 syntax.nominal dependent=\"a\" dependent=\"christian\" head=\"holiday\"\n@x3 syntax.clause form=declarative verb=\"began\" modifier=\"of\" subject=$x2\n@x4 syntax.relation marker=\"as\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"a\" head=\"celebration\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "",
+      "semanticSummary": "No goal returned",
+      "trace": null,
+      "error": "The reader could not establish a semantic goal for this request.",
+      "category": "no_semantic_goal"
+    }
+  ],
+  "spellControls": [
+    {
+      "row": 798,
+      "sourceTextSha256": "46e160a33ae853667940cb315a6504eb884f47be47ab68be9c53cdc18cc0d4d4",
+      "reported": "invalid_input",
+      "replay": "tool_stopped",
+      "spell": {
+        "summary": "Spell check off",
+        "corrected": false,
+        "sha256": "46e160a33ae853667940cb315a6504eb884f47be47ab68be9c53cdc18cc0d4d4"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"what\" head=\"type\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"joint\"\n@x3 syntax.clause form=interrogative verb=\"connects\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"incus\"\n@x5 syntax.relation marker=\"with\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"the\" head=\"malleus\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"type\" property=$q1 possessor=\"joint\"\n@q1 semantic-goal.query concept=\"connect\" tense=present theme=$q2\n@q2 semantic-goal.query concept=\"incus\" property=$q3\n@q3 semantic-goal.query concept=\"malleus\"",
+      "semanticSummary": "query",
+      "trace": [
+        {
+          "skill": "encyclopedia-question",
+          "tool": "knowledge.verify-passage-answer",
+          "status": "tool_stopped",
+          "stopped": {
+            "tool": "knowledge.extract-passage-answer",
+            "status": "not-found"
+          },
+          "calls": [
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_1",
+              "handler": "knowledge.search-passages"
+            },
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_2",
+              "handler": "knowledge.extract-passage-answer"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 1408,
+      "sourceTextSha256": "9d7d5af26ee743c59c140dc131d23276368cb9794b54a88cb6e00c0469fb7dd8",
+      "reported": "invalid_input",
+      "replay": "invalid_input",
+      "spell": {
+        "summary": "Spell check off",
+        "corrected": false,
+        "sha256": "9d7d5af26ee743c59c140dc131d23276368cb9794b54a88cb6e00c0469fb7dd8"
+      },
+      "syntax": "@x0 syntax.nominal head=\"what\"\n@x1 syntax.clause form=interrogative verb=\"is\" subject=$x2\n@x2 syntax.nominal dependent=\"mercy\" head=\"mercy\"\n@x4 syntax.nominal head=\"me\"\n@x5 syntax.relation marker=\"by\" from=$x1 to=$x6\n@x6 syntax.nominal dependent=\"marvin\" head=\"gaye\"\n@x7 syntax.relation marker=\"about\" from=$x1 to=$x0\n@x3 syntax.relation from=$x2 to=$x4",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query tense=present agent=$q1 time=$q2 topic=asked\n@q1 semantic-goal.query concept=\"mercy\" property=\"mercy\" property=user\n@q2 semantic-goal.query concept=\"gaye\" property=\"marvin\"",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "invalid_input",
+        "findings": [
+          {
+            "code": "wrong-value-kind",
+            "wire": "q1",
+            "key": "property",
+            "value": "user"
+          }
+        ]
+      }
+    },
+    {
+      "row": 2694,
+      "sourceTextSha256": "b0e3bafa1cd5cc385ee68dcb921ed64cf9e9b0af3b9b145da46983a8406bdce9",
+      "reported": "invalid_input",
+      "replay": "unmatched",
+      "spell": {
+        "summary": "Spell check off",
+        "corrected": false,
+        "sha256": "b0e3bafa1cd5cc385ee68dcb921ed64cf9e9b0af3b9b145da46983a8406bdce9"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"the\" head=\"site\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"secretion\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x5\n@x4 syntax.nominal head=\"h+\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"cl\"\n@x7 syntax.clause form=fragment complement=$x0",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"site\" possessor=$q1\n@q1 semantic-goal.query concept=\"secretion\" possessor=\"h+\" possessor=\"cl\"",
+      "semanticSummary": "query",
+      "trace": {
+        "status": "unmatched"
+      }
+    },
+    {
+      "row": 2839,
+      "sourceTextSha256": "0d97cc9eca88df8a99561b354e85539d82bf9f2d28ab0797d38a0b2cdfa2a946",
+      "reported": "error",
+      "replay": "error",
+      "spell": {
+        "summary": "Spell check off",
+        "corrected": false,
+        "sha256": "0d97cc9eca88df8a99561b354e85539d82bf9f2d28ab0797d38a0b2cdfa2a946"
+      },
+      "syntax": "@x0 syntax.relation marker=\"in\" from=$x7 to=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"honour\"\n@x2 syntax.relation marker=\"of\" from=$x6 to=$x3\n@x3 syntax.nominal head=\"which\"\n@x4 syntax.nominal head=\"god\"\n@x6 syntax.clause form=declarative auxiliary=\"is\" modifier=\"anant\" modifier=\"chaturdashi\" verb=\"celebrated\" subject=$x4\n@x5 syntax.relation from=$x1 to=$x6\n@x7 syntax.clause form=fragment",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "",
+      "semanticSummary": "No goal returned",
+      "trace": null,
+      "error": "The reader could not establish a semantic goal for this request."
+    }
+  ],
+  "fullReportRouting": {
+    "claimsRecordTurns": 59,
+    "claimsRecordCalls": 62,
+    "claimsRecordRows": [
+      90,
+      140,
+      150,
+      221,
+      231,
+      243,
+      262,
+      361,
+      430,
+      522,
+      549,
+      562,
+      582,
+      626,
+      705,
+      772,
+      895,
+      990,
+      1200,
+      1284,
+      1297,
+      1318,
+      1374,
+      1648,
+      1725,
+      1904,
+      1926,
+      1937,
+      1942,
+      2004,
+      2088,
+      2136,
+      2215,
+      2428,
+      2451,
+      2525,
+      2628,
+      2704,
+      2709,
+      2725,
+      2769,
+      2795,
+      2850,
+      2859,
+      2942,
+      3004,
+      3005,
+      3021,
+      3108,
+      3140,
+      3207,
+      3235,
+      3279,
+      3290,
+      3298,
+      3329,
+      3352,
+      3508,
+      3553
+    ],
+    "claimsLookupTurns": 2,
+    "claimsLookupRows": [
+      2522,
+      2866
+    ]
+  },
+  "routingContrasts": [
+    {
+      "row": 90,
+      "sourceTextSha256": "75910ac58a6d69757176bbfc0c931a09668e28211b92c64a70037b29d0b15de1",
+      "reported": "solved",
+      "replay": "solved",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "75910ac58a6d69757176bbfc0c931a09668e28211b92c64a70037b29d0b15de1"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"jonny\" head=\"cash\"\n@x1 syntax.nominal dependent=\"one\" head=\"piece\"\n@x2 syntax.relation marker=\"at\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"a\" dependent=\"time\" head=\"car\"\n@x4 syntax.clause form=fragment complement=$x0 complement=$x1",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.info concept=\"cash\" property=\"jonny\"\n\n@g1 semantic-goal.info concept=\"piece\" quantity=1 rate=$i1\n@i1 semantic-goal.info concept=\"car\" property=\"time\"",
+      "semanticSummary": "info, info",
+      "trace": [
+        {
+          "skill": "record-user-statement",
+          "tool": "claims.record",
+          "status": "solved",
+          "calls": [
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_1",
+              "handler": "claims.record"
+            }
+          ]
+        },
+        {
+          "skill": "record-user-statement",
+          "tool": "claims.record",
+          "status": "solved",
+          "calls": [
+            {
+              "operation": "workbench_turn_2_attempt_1_operation_1",
+              "handler": "claims.record"
+            }
+          ]
+        }
+      ],
+      "category": "title_fragment_to_claim_write"
+    },
+    {
+      "row": 430,
+      "sourceTextSha256": "4d02b55b01581f19ceae092d1330b377a06951ead5ff176c0b0e697086255f37",
+      "reported": "solved",
+      "replay": "solved",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "4d02b55b01581f19ceae092d1330b377a06951ead5ff176c0b0e697086255f37"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"the\" head=\"group\"\n@x1 syntax.relation marker=\"that\" from=$x0 to=$x2\n@x2 syntax.clause form=declarative modifier=\"officially\" verb=\"elects\" complement=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"president\"\n@x4 syntax.relation marker=\"of\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"the\" dependent=\"united\" head=\"states\"\n@x6 syntax.clause form=declarative auxiliary=\"is\" verb=\"called\" subject=$x0",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.info concept=\"call\" tense=present theme=$q1\n@q1 semantic-goal.query concept=\"group\" property=$i1\n@i1 semantic-goal.info concept=\"elect\" tense=present theme=$q2 manner=\"officially\"\n@q2 semantic-goal.query concept=\"president\" possessor=$q3\n@q3 semantic-goal.query concept=\"state\" property=\"united\" quantity=several",
+      "semanticSummary": "info",
+      "trace": [
+        {
+          "skill": "record-user-statement",
+          "tool": "claims.record",
+          "status": "solved",
+          "calls": [
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_1",
+              "handler": "claims.record"
+            }
+          ]
+        }
+      ],
+      "category": "incomplete_definition_to_claim_write"
+    },
+    {
+      "row": 562,
+      "sourceTextSha256": "e920450e423b68420b7cd23f6df798b5d686a2bd8950cfed159a34ed72c1ae7a",
+      "reported": "solved",
+      "replay": "solved",
+      "spell": {
+        "summary": "Correction applied",
+        "corrected": true,
+        "sha256": "6617e69ccc1ae68f97d7c080f1eca6343cc88575a2f6346732fa654b0e009b7d"
+      },
+      "syntax": "@x0 syntax.nominal head=\"open\"\n@x1 syntax.clause form=declarative verb=\"is\" subject=$x0 complement=$x2\n@x2 syntax.nominal head=\"sponsor\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x6\n@x4 syntax.nominal dependent=\"which\" head=\"country\"\n@x5 syntax.relation marker=\"'s\" from=$x6 to=$x4\n@x6 syntax.nominal dependent=\"national\" dependent=\"cricket\" head=\"team\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.info concept=\"sponsor\" tense=present theme=\"open\" possessor=$q1\n@q1 semantic-goal.query concept=\"team\" property=\"national\" property=\"cricket\" possessor=\"country\"",
+      "semanticSummary": "info",
+      "trace": [
+        {
+          "skill": "record-user-statement",
+          "tool": "claims.record",
+          "status": "solved",
+          "calls": [
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_1",
+              "handler": "claims.record"
+            }
+          ]
+        }
+      ],
+      "category": "embedded_interrogative_to_claim_write_with_spell_edit"
+    },
+    {
+      "row": 1414,
+      "sourceTextSha256": "4970ed6ba18f5546caab63beff981fa9b6c901b05f4c8525ba22b637ef982971",
+      "reported": "solved",
+      "replay": "solved",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "4970ed6ba18f5546caab63beff981fa9b6c901b05f4c8525ba22b637ef982971"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"what\" head=\"kind\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"bird\"\n@x3 syntax.clause form=interrogative verb=\"is\" subject=$x0\n@x4 syntax.relation marker=\"in\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"the\" dependent=\"lion\" head=\"king\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"be\" tense=present agent=$q1 location=$q2\n@q1 semantic-goal.query concept=\"kind\" possessor=\"bird\"\n@q2 semantic-goal.query concept=\"king\" property=\"lion\"",
+      "semanticSummary": "query",
+      "trace": [
+        {
+          "skill": "encyclopedia-question",
+          "tool": "knowledge.verify-passage-answer",
+          "status": "solved",
+          "calls": [
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_1",
+              "handler": "knowledge.search-passages"
+            },
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_2",
+              "handler": "knowledge.extract-passage-answer"
+            },
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_3",
+              "handler": "knowledge.verify-passage-answer"
+            }
+          ]
+        }
+      ],
+      "category": "verified_passage_qa_miss"
+    },
+    {
+      "row": 2148,
+      "sourceTextSha256": "26850b01ae79cf2c1599e90319ace1d55070a4d37cc2601ca719eab8faad4069",
+      "reported": "tool_stopped",
+      "replay": "tool_stopped",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "26850b01ae79cf2c1599e90319ace1d55070a4d37cc2601ca719eab8faad4069"
+      },
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"when\" auxiliary=\"did\" verb=\"go\" subject=$x1\n@x1 syntax.nominal head=\"cricket\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal dependent=\"6\" dependent=\"ball\" head=\"overs\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"go\" tense=past agent=\"cricket\" time=asked destination=$q1\n@q1 semantic-goal.query concept=\"over\" property=\"ball\" quantity=6",
+      "semanticSummary": "query",
+      "trace": [
+        {
+          "skill": "encyclopedia-question",
+          "tool": "knowledge.verify-passage-answer",
+          "status": "tool_stopped",
+          "stopped": {
+            "tool": "knowledge.extract-passage-answer",
+            "status": "not-found"
+          },
+          "calls": [
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_1",
+              "handler": "knowledge.search-passages"
+            },
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_2",
+              "handler": "knowledge.extract-passage-answer"
+            }
+          ]
+        }
+      ],
+      "category": "passage_extraction_abstention"
+    },
+    {
+      "row": 2725,
+      "sourceTextSha256": "5ec0c11a9787ead9ec2ae9360d2c176e9bdb95697277f72e9c8615991c8defb0",
+      "reported": "solved",
+      "replay": "solved",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "5ec0c11a9787ead9ec2ae9360d2c176e9bdb95697277f72e9c8615991c8defb0"
+      },
+      "syntax": "@x0 syntax.relation marker=\"in\" from=$x5 to=$x1\n@x1 syntax.nominal head=\"photosynthesis\"\n@x2 syntax.nominal dependent=\"the\" head=\"carbon\"\n@x3 syntax.relation marker=\"in\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"co2\"\n@x5 syntax.clause form=declarative auxiliary=\"is\" modifier=\"initially\" verb=\"fixed\" subject=$x2\n@x6 syntax.relation marker=\"to\" from=$x5 to=$x7\n@x7 syntax.nominal dependent=\"what\" head=\"molecule\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.info concept=\"fix\" tense=present theme=$q1 location=\"photosynthesis\" destination=\"molecule\" manner=\"initially\"\n@q1 semantic-goal.query concept=\"carbon\" theme=\"co2\"",
+      "semanticSummary": "info",
+      "trace": [
+        {
+          "skill": "record-user-statement",
+          "tool": "claims.record",
+          "status": "solved",
+          "calls": [
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_1",
+              "handler": "claims.record"
+            }
+          ]
+        }
+      ],
+      "category": "embedded_interrogative_to_claim_write"
+    },
+    {
+      "row": 2866,
+      "sourceTextSha256": "3ac5b124a2ae39b252fa0f55010e40cb053cfa9df5fb4ec0b3a42ebea316c556",
+      "reported": "tool_stopped",
+      "replay": "tool_stopped",
+      "spell": {
+        "summary": "Spelling preserved",
+        "corrected": false,
+        "sha256": "3ac5b124a2ae39b252fa0f55010e40cb053cfa9df5fb4ec0b3a42ebea316c556"
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"what\" dependent=\"us\" head=\"state\"\n@x1 syntax.clause form=interrogative verb=\"forms\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"western\" head=\"boundary\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"montana\"",
+      "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"state\" property=$q1 possessor=user\n@q1 semantic-goal.query concept=\"form\" tense=present theme=$q2\n@q2 semantic-goal.query concept=\"boundary\" property=\"western\" possessor=\"montana\"",
+      "semanticSummary": "query",
+      "trace": [
+        {
+          "skill": "recall-user-statement",
+          "tool": "claims.lookup",
+          "status": "tool_stopped",
+          "stopped": {
+            "tool": "claims.lookup",
+            "status": "not-found"
+          },
+          "calls": [
+            {
+              "operation": "workbench_turn_1_attempt_1_operation_1",
+              "handler": "claims.lookup"
+            }
+          ]
+        }
+      ],
+      "category": "deictic_atom_to_claim_lookup"
+    }
+  ],
+  "currentClaimsGrounding": {
+    "method": "Read fresh with the current bundled brainVSS and hybrid spelling; inspect claims grounding on each successful primary and available alternate reading without execution.",
+    "fileSha256": {
+      "docs/agent.mjs": "ddd2a078510743d382500c26a5d8c6538fee82634bd0d10e69aa81783104f3f4",
+      "docs/pipeline.mjs": "e44a36f53433f2d3e49470d1ac771594529fa4b17c930356b71bf65893ba3617",
+      "docs/language.mjs": "e236ca0a08421884aedff85673df9204c8fc2cbf5f719b99715101e17b57531e",
+      "docs/build/manifest.mjs": "6515aa1868816c430c332e49677557e876db70023a625fd21a67e4530941f64b",
+      "docs/build/agent/tools.mjs": "eab7376c0d5b4bd503777f34c0d5a1062283a7a173f9cad1124510e144fdba84"
+    },
+    "candidateWriteRows": [
+      150,
+      243,
+      262,
+      522,
+      562,
+      705,
+      772,
+      990,
+      1200,
+      1297,
+      1318,
+      1374,
+      1926,
+      1937,
+      1942,
+      2004,
+      2215,
+      2428,
+      2451,
+      2525,
+      2704,
+      2725,
+      2795,
+      2850,
+      2859,
+      2942,
+      3004,
+      3005,
+      3140,
+      3207,
+      3279,
+      3329,
+      3508,
+      3553
+    ],
+    "primaryWriteRows": [
+      150,
+      243,
+      262,
+      522,
+      562,
+      705,
+      990,
+      1200,
+      1297,
+      1318,
+      1374,
+      1926,
+      1937,
+      1942,
+      2004,
+      2215,
+      2428,
+      2451,
+      2525,
+      2704,
+      2725,
+      2795,
+      2850,
+      2859,
+      2942,
+      3004,
+      3005,
+      3140,
+      3207,
+      3279,
+      3329,
+      3508,
+      3553
+    ],
+    "records": [
+      {
+        "row": 90,
+        "sourceTextSha256": "75910ac58a6d69757176bbfc0c931a09668e28211b92c64a70037b29d0b15de1",
+        "correctedTextSha256": "75910ac58a6d69757176bbfc0c931a09668e28211b92c64a70037b29d0b15de1",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": []
+      },
+      {
+        "row": 140,
+        "sourceTextSha256": "f9b17a916e5c4ed694c3c4faa14a0d620572b54a374c315147a72f629cb8cf60",
+        "correctedTextSha256": "f9b17a916e5c4ed694c3c4faa14a0d620572b54a374c315147a72f629cb8cf60",
+        "spellChanged": false,
+        "eligibleVariants": 3,
+        "totalVariants": 3,
+        "writeRoutes": []
+      },
+      {
+        "row": 150,
+        "sourceTextSha256": "df9b54b00cae113149854627d0f04959c6cd8b0da347fa6e39f2d235defaab62",
+        "correctedTextSha256": "df9b54b00cae113149854627d0f04959c6cd8b0da347fa6e39f2d235defaab62",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal head=\"derek\"\n@x1 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x2\n@x2 syntax.nominal head=\"meredith\"\n@x3 syntax.clause form=declarative verb=\"get\" modifier=\"back\" modifier=\"together\" subject=$x1 complement=$x4\n@x4 syntax.nominal head=\"season\"\n@x6 syntax.nominal head=\"3\"\n@x5 syntax.relation from=$x4 to=$x6"
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"get-back\" tense=present agent=\"derek\" agent=\"meredith\" theme=$i1 manner=\"together\"\n@i1 semantic-goal.info concept=\"season\" property=\"3\"",
+            "tool": "claims.record"
+          },
+          {
+            "candidate": 1,
+            "syntax": [
+              "@x0 syntax.nominal head=\"derek\"\n@x1 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x2\n@x2 syntax.nominal head=\"meredith\"\n@x3 syntax.clause form=declarative verb=\"get\" modifier=\"back\" modifier=\"together\" subject=$x1 complement=$x4\n@x4 syntax.nominal head=\"season\" dependent=\"3\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"get-back\" tense=present agent=\"derek\" agent=\"meredith\" theme=$i1 manner=\"together\"\n@i1 semantic-goal.info concept=\"season\" quantity=3",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 221,
+        "sourceTextSha256": "f3d12713fb61e39a15d8e5d25605b995b6b8e635973678b33b3dba0672cb167f",
+        "correctedTextSha256": "f3d12713fb61e39a15d8e5d25605b995b6b8e635973678b33b3dba0672cb167f",
+        "spellChanged": false,
+        "eligibleVariants": 3,
+        "totalVariants": 3,
+        "writeRoutes": []
+      },
+      {
+        "row": 231,
+        "sourceTextSha256": "901d5f09b7190513e060ddb6daa683349a94390dd1f5fed79d8b11a31ad046f1",
+        "correctedTextSha256": "901d5f09b7190513e060ddb6daa683349a94390dd1f5fed79d8b11a31ad046f1",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": []
+      },
+      {
+        "row": 243,
+        "sourceTextSha256": "c0c6452e2db5863720c8db18a32ce0308adc3e3b6eda7ec6b4b2f3324c7f0701",
+        "correctedTextSha256": "c0c6452e2db5863720c8db18a32ce0308adc3e3b6eda7ec6b4b2f3324c7f0701",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"a\" dependent=\"single\" head=\"period\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"precession\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x6\n@x4 syntax.nominal head=\"earth\"\n@x5 syntax.relation marker=\"'s\" from=$x6 to=$x4\n@x6 syntax.nominal head=\"axis\"\n@x7 syntax.clause form=declarative auxiliary=\"is\" verb=\"completed\" modifier=\"in\" modifier=\"about\" subject=$x0"
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"complete-in\" tense=present theme=$i1\n@i1 semantic-goal.info concept=\"period\" property=\"single\" possessor=$q1\n@q1 semantic-goal.query concept=\"precession\" possessor=$q2\n@q2 semantic-goal.query concept=\"axis\" possessor=\"earth\"",
+            "tool": "claims.record"
+          },
+          {
+            "candidate": 1,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"a\" dependent=\"single\" head=\"period\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"precession\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x6\n@x4 syntax.nominal head=\"earth\"\n@x5 syntax.relation marker=\"'s\" from=$x6 to=$x4\n@x6 syntax.nominal head=\"axis\"\n@x7 syntax.clause form=declarative auxiliary=\"is\" verb=\"completed\" subject=$x0\n@x8 syntax.relation marker=\"in\" from=$x7 to=$x9\n@x9 syntax.nominal head=\"about\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"complete\" tense=present theme=$i1 manner=\"about\"\n@i1 semantic-goal.info concept=\"period\" property=\"single\" possessor=$q1\n@q1 semantic-goal.query concept=\"precession\" possessor=$q2\n@q2 semantic-goal.query concept=\"axis\" possessor=\"earth\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 262,
+        "sourceTextSha256": "6a96e0ef6b4d4b6455f3772fbf181d16d0f3c41692e4de8b6d869febf8ae142c",
+        "correctedTextSha256": "6a96e0ef6b4d4b6455f3772fbf181d16d0f3c41692e4de8b6d869febf8ae142c",
+        "spellChanged": false,
+        "eligibleVariants": 3,
+        "totalVariants": 3,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.clause form=declarative modifier=\"other\" verb=\"has\" subject=$x3 complement=$x4\n@x1 syntax.relation marker=\"than\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"water\"\n@x3 syntax.nominal head=\"what\" dependent=\"else\"\n@x4 syntax.nominal dependent=\"hydrogen\" head=\"bonds\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"have\" tense=present agent=$i1 theme=$i2 manner=\"other\" standard=\"water\"\n@i1 semantic-goal.info concept=\"what\" property=\"else\"\n@i2 semantic-goal.info concept=\"bond\" property=\"hydrogen\" quantity=several",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 361,
+        "sourceTextSha256": "29ba759207b48ed5b0fdccaab87dbb4064e9e815ad7e23357b3bd4ec5c604cd8",
+        "correctedTextSha256": "29ba759207b48ed5b0fdccaab87dbb4064e9e815ad7e23357b3bd4ec5c604cd8",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": []
+      },
+      {
+        "row": 430,
+        "sourceTextSha256": "4d02b55b01581f19ceae092d1330b377a06951ead5ff176c0b0e697086255f37",
+        "correctedTextSha256": "4d02b55b01581f19ceae092d1330b377a06951ead5ff176c0b0e697086255f37",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": []
+      },
+      {
+        "row": 522,
+        "sourceTextSha256": "5325ab560077e4c382320316bc1691bc2e53b010e160586edc840f4136c03aa6",
+        "correctedTextSha256": "5325ab560077e4c382320316bc1691bc2e53b010e160586edc840f4136c03aa6",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"golden\" head=\"age\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"india\"\n@x3 syntax.clause form=declarative verb=\"took\" subject=$x0 complement=$x4\n@x4 syntax.nominal head=\"place\"\n@x5 syntax.relation marker=\"during\" from=$x3 to=$x6\n@x6 syntax.nominal dependent=\"the\" head=\"rule\"\n@x7 syntax.relation marker=\"of\" from=$x6 to=$x8\n@x8 syntax.nominal head=\"the\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"take\" tense=past agent=$q1 theme=\"place\" time=$q2\n@q1 semantic-goal.query concept=\"age\" property=\"golden\" possessor=\"india\"\n@q2 semantic-goal.query concept=\"rule\" relation=during possessor=\"the\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 549,
+        "sourceTextSha256": "124ce2c2fe175ad2a3d59a0eff14e23d6180a81aefcf4538c152ca3b16e6d599",
+        "correctedTextSha256": "124ce2c2fe175ad2a3d59a0eff14e23d6180a81aefcf4538c152ca3b16e6d599",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": []
+      },
+      {
+        "row": 562,
+        "sourceTextSha256": "e920450e423b68420b7cd23f6df798b5d686a2bd8950cfed159a34ed72c1ae7a",
+        "correctedTextSha256": "6617e69ccc1ae68f97d7c080f1eca6343cc88575a2f6346732fa654b0e009b7d",
+        "spellChanged": true,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal head=\"open\"\n@x1 syntax.clause form=declarative verb=\"is\" subject=$x0 complement=$x2\n@x2 syntax.nominal head=\"sponsor\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x6\n@x4 syntax.nominal dependent=\"which\" head=\"country\"\n@x5 syntax.relation marker=\"'s\" from=$x6 to=$x4\n@x6 syntax.nominal dependent=\"national\" dependent=\"cricket\" head=\"team\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"sponsor\" tense=present theme=\"open\" possessor=$q1\n@q1 semantic-goal.query concept=\"team\" property=\"national\" property=\"cricket\" possessor=\"country\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 582,
+        "sourceTextSha256": "edf80254751dede94446b8619f5bbbff48d380544e2f91331bf347ca020cb4ba",
+        "correctedTextSha256": "edf80254751dede94446b8619f5bbbff48d380544e2f91331bf347ca020cb4ba",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 626,
+        "sourceTextSha256": "f49ba42122c8b7718400626a23208c7a7976ec1003c1555a577e1b884af68c5f",
+        "correctedTextSha256": "f49ba42122c8b7718400626a23208c7a7976ec1003c1555a577e1b884af68c5f",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": []
+      },
+      {
+        "row": 705,
+        "sourceTextSha256": "a373e5a77adb9bb62ff565ce63cf7dff8770e692d2f4a4b226817dd7b7679786",
+        "correctedTextSha256": "a373e5a77adb9bb62ff565ce63cf7dff8770e692d2f4a4b226817dd7b7679786",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"world\" dependent=\"famous\" dependent=\"corn\" head=\"belt\"\n@x1 syntax.clause form=declarative verb=\"is\" subject=$x0\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"which\" head=\"country\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"be\" tense=present agent=$q1 location=\"country\"\n@q1 semantic-goal.query concept=\"belt\" property=\"world\" property=\"famous\" property=\"corn\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 772,
+        "sourceTextSha256": "be832c40cb44d738a0e8f3b1a13428c9153f0b225e2d30bbec87be97fc4cfc7d",
+        "correctedTextSha256": "64ac02f31228e0f462f51c3a5fff6cf84284cbb5bbd30492a661770ec61a08dc",
+        "spellChanged": true,
+        "eligibleVariants": 3,
+        "totalVariants": 3,
+        "writeRoutes": [
+          {
+            "candidate": 1,
+            "syntax": [
+              "@x0 syntax.clause form=declarative modifier=\"fast\" discourse=\"and\" modifier=\"furious\" verb=\"abu\" subject=$x1 complement=$x2\n@x1 syntax.nominal dependent=\"7\" dependent=\"red\" head=\"car\"\n@x2 syntax.nominal head=\"dubai\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"abu\" tense=present agent=$i1 theme=\"dubai\" manner=\"fast\" manner=\"furious\"\n@i1 semantic-goal.info concept=\"car\" property=\"red\" quantity=7",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 895,
+        "sourceTextSha256": "433c5d981397328cc39aa84982eb3eeb3cd2e97a4bb09fc3a8909f9a9a0ac499",
+        "correctedTextSha256": "6ccdc753d813692e0868e721aea501a1a8a9c53928506098485d043e0d3aaa99",
+        "spellChanged": true,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 990,
+        "sourceTextSha256": "af5870e2c9105293d19d63b106c66e617805dc4ce54953536c223cb26471d37d",
+        "correctedTextSha256": "af5870e2c9105293d19d63b106c66e617805dc4ce54953536c223cb26471d37d",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"another\" head=\"name\"\n@x1 syntax.relation marker=\"for\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"torso\"\n@x3 syntax.clause form=declarative verb=\"is\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"the\" dependent=\"blank\" head=\"region\"\n@x5 syntax.relation marker=\"of\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"the\" head=\"body\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"region\" property=\"blank\" tense=present theme=$i1 possessor=$q1\n@i1 semantic-goal.info concept=\"name\" property=\"another\" beneficiary=$q2\n@q2 semantic-goal.query concept=\"torso\"\n@q1 semantic-goal.query concept=\"body\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 1200,
+        "sourceTextSha256": "5859e2c4fd71931705dac528bfacea363e82846e9f0d58bcd13fe46f61e67a1d",
+        "correctedTextSha256": "5859e2c4fd71931705dac528bfacea363e82846e9f0d58bcd13fe46f61e67a1d",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"computer\" dependent=\"based\" head=\"models\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"real\" dependent=\"life\" head=\"situation\"\n@x3 syntax.clause form=declarative auxiliary=\"are\" verb=\"called\" subject=$x0"
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"call\" tense=present theme=$q1\n@q1 semantic-goal.query concept=\"model\" property=\"computer\" property=\"based\" quantity=several possessor=$i1\n@i1 semantic-goal.info concept=\"situation\" property=\"real\" property=\"life\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 1284,
+        "sourceTextSha256": "097cc98601990b394e95c27403fd3e81ecd1664b9103987cdab063cea22d411e",
+        "correctedTextSha256": "097cc98601990b394e95c27403fd3e81ecd1664b9103987cdab063cea22d411e",
+        "spellChanged": false,
+        "eligibleVariants": 3,
+        "totalVariants": 3,
+        "writeRoutes": []
+      },
+      {
+        "row": 1297,
+        "sourceTextSha256": "5952b70a98cdb4fdf5fc6addb364a1c36b6046c19f69322a5e98478691f1118b",
+        "correctedTextSha256": "5952b70a98cdb4fdf5fc6addb364a1c36b6046c19f69322a5e98478691f1118b",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"complete\" head=\"collection\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x3\n@x2 syntax.nominal head=\"dna\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"genes\"\n@x5 syntax.clause form=declarative auxiliary=\"is\" verb=\"called\" subject=$x0"
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"call\" tense=present theme=$q1\n@q1 semantic-goal.query concept=\"collection\" property=\"complete\" possessor=\"dna\" possessor=$i1\n@i1 semantic-goal.info concept=\"gene\" quantity=several",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 1318,
+        "sourceTextSha256": "bcb681b7921907e4f5f2693dd54ade8da4bb1ab2add77d2cf22775f893be7e41",
+        "correctedTextSha256": "55e287d80495cac62f17eb656b53120c56408ee614e87a3ccc53b90ddf131f3f",
+        "spellChanged": true,
+        "eligibleVariants": 1,
+        "totalVariants": 2,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.relation marker=\"during\" from=$x5 to=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"great\" head=\"depression\"\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"1930s the.s\"\n@x4 syntax.nominal head=\"economy\"\n@x5 syntax.clause form=declarative verb=\"experienced\" subject=$x4 complement=$x6\n@x6 syntax.nominal head=\"a\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"experience\" tense=past agent=\"economy\" theme=\"a\" time=$q1\n@q1 semantic-goal.query concept=\"depression\" property=\"great\" relation=during time=$q2\n@q2 semantic-goal.query concept=\"the.s\" property=\"1930s\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 1374,
+        "sourceTextSha256": "6b89232c72a0870d61f9b9cec080f689a8fbe8d387247948ad93475e6fdc8e4f",
+        "correctedTextSha256": "d919b35c3148306c64f1131a1d22e4f4c01465181f4e8ffa92b51b790e875203",
+        "spellChanged": true,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal head=\"dynamic\"\n@x1 syntax.clause form=declarative auxiliary=\"is\" verb=\"associated\" subject=$x0\n@x2 syntax.relation marker=\"with\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"which\" head=\"type\"\n@x4 syntax.relation marker=\"of\" from=$x3 to=$x5\n@x5 syntax.nominal head=\"vesicle\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"associate\" tense=present theme=\"dynamic\" accompanier=$q1\n@q1 semantic-goal.query concept=\"type\" possessor=\"vesicle\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 1648,
+        "sourceTextSha256": "d57ba76aa1b4bd5a70636b679b414396febcaf7a3efb218f993e41e86264b36d",
+        "correctedTextSha256": "d57ba76aa1b4bd5a70636b679b414396febcaf7a3efb218f993e41e86264b36d",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": []
+      },
+      {
+        "row": 1725,
+        "sourceTextSha256": "44ae4b56c0c07066b2ac151459587779fd9c750fa8f1e16466d09636d0cf4536",
+        "correctedTextSha256": "44ae4b56c0c07066b2ac151459587779fd9c750fa8f1e16466d09636d0cf4536",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 1904,
+        "sourceTextSha256": "78b64237df6a3eb4430a46ff9c89756a46789d97ab08629f8ee7cf0ad337d741",
+        "correctedTextSha256": "6ce5f7714c2e8889920ce5d96eb4f572dde4c0bcaafa8327047de6c1adb91887",
+        "spellChanged": true,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 1926,
+        "sourceTextSha256": "b1de83c1d7e8ea0217d813f61340e70f64ea1be4743685b25506cea4dfba96bf",
+        "correctedTextSha256": "3d842def8624f834066ec6b65d481e2d7756167c0e5de2f7a939e875c140f447",
+        "spellChanged": true,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"vikram\" dependent=\"sam\" dependent=\"vat\" head=\"calendar\"\n@x1 syntax.clause form=declarative verb=\"is\" modifier=\"official\" subject=$x0\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"which\" head=\"country\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"official\" tense=present theme=$i1 time=\"country\"\n@i1 semantic-goal.info concept=\"calendar\" property=\"vikram\" property=\"sam\" property=\"vat\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 1937,
+        "sourceTextSha256": "f1b2c4c0c770d15e97fb5a3a82947edb414970a1d92f73d4c3bd53f3bb70dc42",
+        "correctedTextSha256": "f1b2c4c0c770d15e97fb5a3a82947edb414970a1d92f73d4c3bd53f3bb70dc42",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"initial\" head=\"unification\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"upper\" dependent=\"and\" dependent=\"lower\" head=\"egypt\"\n@x3 syntax.clause form=declarative verb=\"took\" subject=$x0 complement=$x4\n@x4 syntax.nominal head=\"place\"\n@x5 syntax.relation marker=\"during\" from=$x3 to=$x6\n@x6 syntax.nominal dependent=\"which\" head=\"period\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"take\" tense=past agent=$q1 theme=\"place\" time=$i1\n@q1 semantic-goal.query concept=\"unification\" property=\"initial\" possessor=$i2\n@i2 semantic-goal.info concept=\"egypt\" property=\"lower\" more=\"up\"\n@i1 semantic-goal.info concept=\"period\" relation=during",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 1942,
+        "sourceTextSha256": "3d71543b8de44866333297832d78c0385592711252c9827fd9a4aba8005a850e",
+        "correctedTextSha256": "3d71543b8de44866333297832d78c0385592711252c9827fd9a4aba8005a850e",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal head=\"panda\"\n@x1 syntax.clause form=declarative verb=\"is\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"a\" dependent=\"national\" head=\"animal\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"which\" head=\"country\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"animal\" property=\"national\" tense=present theme=\"panda\" possessor=\"country\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2004,
+        "sourceTextSha256": "a1c6892db9067fc614e23cbf07a8d66e782322651012c1e1b5ba8fdd0bec9165",
+        "correctedTextSha256": "a1c6892db9067fc614e23cbf07a8d66e782322651012c1e1b5ba8fdd0bec9165",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal head=\"wal-mart\"\n@x1 syntax.clause form=declarative verb=\"is\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"a\" dependent=\"prime\" head=\"example\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"which\" dependent=\"type\" head=\"organization\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"example\" property=\"prime\" tense=present theme=\"wal-mart\" possessor=$i1\n@i1 semantic-goal.info concept=\"organization\" property=\"type\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2088,
+        "sourceTextSha256": "481da19e463cbc36f1df95c301c61c8078dbcc16cd7fae2aa1fa8060052e5e9d",
+        "correctedTextSha256": "05a2c95ca3d675f3ecae0a0c2e99bd06b9d5ebbd311c99fdb414765f39212860",
+        "spellChanged": true,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 2136,
+        "sourceTextSha256": "ee9cd043eb6149db53627aa4458f4210f373d102f4f011c83d213aafe876107c",
+        "correctedTextSha256": "ee9cd043eb6149db53627aa4458f4210f373d102f4f011c83d213aafe876107c",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 2215,
+        "sourceTextSha256": "ee4638404f1c34e8f64cbf302aa2d6d27229894d98d3b26c2c84a990e0c3894f",
+        "correctedTextSha256": "ee4638404f1c34e8f64cbf302aa2d6d27229894d98d3b26c2c84a990e0c3894f",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"phase\" head=\"change\"\n@x1 syntax.relation marker=\"from\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"gas\"\n@x3 syntax.relation marker=\"to\" from=$x0 to=$x4\n@x4 syntax.nominal head=\"solid\"\n@x5 syntax.clause form=declarative auxiliary=\"is\" verb=\"called\" subject=$x0"
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"call\" tense=present theme=$i1\n@i1 semantic-goal.info concept=\"change\" property=\"phase\" source=\"gas\" destination=\"solid\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2428,
+        "sourceTextSha256": "20bb1465a672b610def77322b55435828f1b763ea535160a58eb0dca33b2aa79",
+        "correctedTextSha256": "20bb1465a672b610def77322b55435828f1b763ea535160a58eb0dca33b2aa79",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" head=\"temperature\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"gas\"\n@x3 syntax.clause form=declarative verb=\"is\" modifier=\"proportional\" subject=$x0\n@x4 syntax.relation marker=\"to\" from=$x3 to=$x5\n@x5 syntax.nominal head=\"the\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"proportional\" tense=present theme=$q1 destination=\"the\"\n@q1 semantic-goal.query concept=\"temperature\" possessor=\"gas\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2451,
+        "sourceTextSha256": "2208204a5478381366a78c2959d1a6ea5db486641d35e0487d12e55306e92861",
+        "correctedTextSha256": "2208204a5478381366a78c2959d1a6ea5db486641d35e0487d12e55306e92861",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal head=\"glycogen\"\n@x1 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x2\n@x2 syntax.nominal head=\"amylopectin\"\n@x3 syntax.clause form=declarative verb=\"are\" subject=$x1 complement=$x4\n@x4 syntax.nominal dependent=\"long\" head=\"chains\"\n@x5 syntax.relation marker=\"of\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"which\" dependent=\"simple\" head=\"sugar(s\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"chain\" property=\"long\" tense=present theme=\"glycogen\" theme=\"amylopectin\" possessor=$i1\n@i1 semantic-goal.info concept=\"sugar(\" property=\"simple\" quantity=several",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2525,
+        "sourceTextSha256": "86f3237c7d30e88130b6bc64b0386543e271681ae78417acd2f3588b55533eb0",
+        "correctedTextSha256": "345cab7bbac393d0aae71300a1bcffdf635e7e5432f78ee76c5c8a72a79cdd70",
+        "spellChanged": true,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"mutual\" head=\"garden\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"rashtrapati\" head=\"bhutan\"\n@x3 syntax.clause form=declarative auxiliary=\"is\" verb=\"modelled\" subject=$x0\n@x4 syntax.relation marker=\"on\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"which\" head=\"garden\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"model\" tense=present theme=$q1 location=\"garden\"\n@q1 semantic-goal.query concept=\"garden\" property=\"mutual\" possessor=$i1\n@i1 semantic-goal.info concept=\"bhutan\" property=\"rashtrapati\"",
+            "tool": "claims.record"
+          },
+          {
+            "candidate": 1,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"mutual\" head=\"garden\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"rashtrapati\" head=\"bhutan\"\n@x3 syntax.clause form=declarative verb=\"is\" modifier=\"modelled\" subject=$x0\n@x4 syntax.relation marker=\"on\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"which\" head=\"garden\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"modelled\" tense=present theme=$q1 location=\"garden\"\n@q1 semantic-goal.query concept=\"garden\" property=\"mutual\" possessor=$i1\n@i1 semantic-goal.info concept=\"bhutan\" property=\"rashtrapati\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2628,
+        "sourceTextSha256": "9749d2dc8862955169c2933c996f815799cd06f8ceb6b47b998a3e3f2c931b8d",
+        "correctedTextSha256": "9749d2dc8862955169c2933c996f815799cd06f8ceb6b47b998a3e3f2c931b8d",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 2704,
+        "sourceTextSha256": "4cb679ec019cffe8473d26ce885198478f696b909fc2930c635d5663aa3eb0d4",
+        "correctedTextSha256": "4cb679ec019cffe8473d26ce885198478f696b909fc2930c635d5663aa3eb0d4",
+        "spellChanged": false,
+        "eligibleVariants": 3,
+        "totalVariants": 3,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" head=\"recipient\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"first\" dependent=\"jnanpith\" head=\"award\"\n@x3 syntax.clause form=declarative verb=\"was\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"an\" head=\"author\"\n@x6 syntax.nominal dependent=\"which\" head=\"language\"\n@x5 syntax.relation from=$x4 to=$x6"
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"author\" property=\"language\" tense=past theme=$q1\n@q1 semantic-goal.query concept=\"recipient\" possessor=$i1\n@i1 semantic-goal.info concept=\"award\" property=\"first\" property=\"jnanpith\"",
+            "tool": "claims.record"
+          },
+          {
+            "candidate": 1,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" head=\"recipient\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"first\" dependent=\"jnanpith\" head=\"award\"\n@x3 syntax.clause form=declarative verb=\"was\" subject=$x0 complement=$x4 complement=$x5\n@x4 syntax.nominal dependent=\"an\" head=\"author\"\n@x5 syntax.nominal dependent=\"which\" head=\"language\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"recipient\" property=\"language\" possessor=$i1\n@i1 semantic-goal.info concept=\"award\" property=\"first\" property=\"jnanpith\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2709,
+        "sourceTextSha256": "1f21f699693569c78bf42e328f3a035b26a5f912afe318096d7f65d95e695eaf",
+        "correctedTextSha256": "1f21f699693569c78bf42e328f3a035b26a5f912afe318096d7f65d95e695eaf",
+        "spellChanged": false,
+        "eligibleVariants": 3,
+        "totalVariants": 3,
+        "writeRoutes": []
+      },
+      {
+        "row": 2725,
+        "sourceTextSha256": "5ec0c11a9787ead9ec2ae9360d2c176e9bdb95697277f72e9c8615991c8defb0",
+        "correctedTextSha256": "5ec0c11a9787ead9ec2ae9360d2c176e9bdb95697277f72e9c8615991c8defb0",
+        "spellChanged": false,
+        "eligibleVariants": 3,
+        "totalVariants": 3,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.relation marker=\"in\" from=$x5 to=$x1\n@x1 syntax.nominal head=\"photosynthesis\"\n@x2 syntax.nominal dependent=\"the\" head=\"carbon\"\n@x3 syntax.relation marker=\"in\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"co2\"\n@x5 syntax.clause form=declarative auxiliary=\"is\" modifier=\"initially\" verb=\"fixed\" subject=$x2\n@x6 syntax.relation marker=\"to\" from=$x5 to=$x7\n@x7 syntax.nominal dependent=\"what\" head=\"molecule\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"fix\" tense=present theme=$q1 location=\"photosynthesis\" destination=\"molecule\" manner=\"initially\"\n@q1 semantic-goal.query concept=\"carbon\" theme=\"co2\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2769,
+        "sourceTextSha256": "9592d4b7a32f9f99956f66ea5b4b35f9dfb964103cae9994897cd5bbc9997c5d",
+        "correctedTextSha256": "9592d4b7a32f9f99956f66ea5b4b35f9dfb964103cae9994897cd5bbc9997c5d",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": []
+      },
+      {
+        "row": 2795,
+        "sourceTextSha256": "99e86582919161bb9cf6c4330a23cb7d37d5c4e2eb2be6883d8e423907e5bbbc",
+        "correctedTextSha256": "99e86582919161bb9cf6c4330a23cb7d37d5c4e2eb2be6883d8e423907e5bbbc",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal head=\"cat\"\n@x1 syntax.relation marker=\"in\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"hat\"\n@x3 syntax.clause form=declarative verb=\"knows\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"a\" head=\"lot\"\n@x5 syntax.relation marker=\"about\" from=$x3 to=$x6\n@x6 syntax.nominal dependent=\"space\" head=\"movie\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"know\" tense=present agent=$i1 theme=\"lot\" topic=$i2\n@i1 semantic-goal.info concept=\"cat\" location=$q1\n@q1 semantic-goal.query concept=\"hat\"\n@i2 semantic-goal.info concept=\"movie\" property=\"space\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2850,
+        "sourceTextSha256": "b1f5337bbaffdb9aceefbe150d15ac91bbedf88ebc0c76ac0554efc39054b21e",
+        "correctedTextSha256": "b1f5337bbaffdb9aceefbe150d15ac91bbedf88ebc0c76ac0554efc39054b21e",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal head=\"perth\"\n@x1 syntax.clause form=declarative verb=\"is\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"capital\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"which\" dependent=\"australian\" head=\"state\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"capital\" tense=present theme=\"perth\" possessor=$i1\n@i1 semantic-goal.info concept=\"state\" property=\"australian\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2859,
+        "sourceTextSha256": "6f3c27d931baf1e59106c6e5e40a65c6d894c9ebe720abdbf2258f84dc9477fa",
+        "correctedTextSha256": "6f3c27d931baf1e59106c6e5e40a65c6d894c9ebe720abdbf2258f84dc9477fa",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"vast\" dependent=\"interior\" dependent=\"rural\" head=\"area\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"australia\"\n@x3 syntax.clause form=declarative auxiliary=\"is\" verb=\"known\" subject=$x0\n@x4 syntax.relation marker=\"as\" from=$x3 to=$x5\n@x5 syntax.nominal head=\"the\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"know\" tense=present theme=$q1 manner=\"the\"\n@q1 semantic-goal.query concept=\"area\" property=\"vast\" property=\"interior\" property=\"rural\" possessor=\"australia\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 2942,
+        "sourceTextSha256": "c296f8ef67822b845e3e45fea067610f323a671625ddc53888ce53addbf074e9",
+        "correctedTextSha256": "c296f8ef67822b845e3e45fea067610f323a671625ddc53888ce53addbf074e9",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal head=\"author\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"hymn\"\n@x3 syntax.clause form=declarative modifier=\"great\" verb=\"is\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"thy\" head=\"faithfulness\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"great\" tense=present theme=$q1\n@q1 semantic-goal.query concept=\"author\" possessor=$q2\n@q2 semantic-goal.query concept=\"hymn\"",
+            "tool": "claims.record"
+          },
+          {
+            "candidate": 1,
+            "syntax": [
+              "@x0 syntax.nominal head=\"author\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"hymn\" dependent=\"great\"\n@x3 syntax.clause form=declarative verb=\"is\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"thy\" head=\"faithfulness\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"faithfulness\" property=\"thy\" tense=present theme=$q1\n@q1 semantic-goal.query concept=\"author\" possessor=$q2\n@q2 semantic-goal.query concept=\"hymn\" property=\"great\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 3004,
+        "sourceTextSha256": "5f29be3b76b3ed1f88a6217ceaad8c71b09ce401939b4712835b7f75a5f6d964",
+        "correctedTextSha256": "5f29be3b76b3ed1f88a6217ceaad8c71b09ce401939b4712835b7f75a5f6d964",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.clause form=declarative modifier=\"right\" verb=\"is\" subject=$x7\n@x1 syntax.relation marker=\"to\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"property\"\n@x3 syntax.relation marker=\"according to\" from=$x0 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"constitution\"\n@x5 syntax.relation marker=\"of\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"india\"\n@x7 syntax.nominal head=\"a\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"right\" tense=present theme=\"a\" source=$q1 destination=\"property\"\n@q1 semantic-goal.query concept=\"constitution\" possessor=\"india\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 3005,
+        "sourceTextSha256": "8934b2b9ca353792476728b5de04f4b781b55ed9e9851f0bd68b2cae82c0111c",
+        "correctedTextSha256": "6fff05243f9c95895e81c73550d94e0452e31aa64d73b04bdebc8eb7fdaf8a30",
+        "spellChanged": true,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.clause form=declarative modifier=\"today\" verb=\"are\" subject=$x1 complement=$x2\n@x1 syntax.nominal dependent=\"gestate\" dependent=\"psychology\" head=\"ideas\"\n@x2 syntax.nominal head=\"part\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"which\" head=\"branch\"\n@x5 syntax.relation marker=\"of\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"psychology\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"part\" tense=present theme=$i1 possessor=$q1 time=\"today\"\n@i1 semantic-goal.info concept=\"idea\" property=\"gestate\" property=\"psychology\" quantity=several\n@q1 semantic-goal.query concept=\"branch\" possessor=\"psychology\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 3021,
+        "sourceTextSha256": "5071a845e3f2e9ffe73f1ac44370383133f6420b071254194299d5a3256068ed",
+        "correctedTextSha256": "5071a845e3f2e9ffe73f1ac44370383133f6420b071254194299d5a3256068ed",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 3108,
+        "sourceTextSha256": "3e4237825f71765c5eb0467d97ff58321fff649d0f183be9d679bdd34b591f51",
+        "correctedTextSha256": "3e4237825f71765c5eb0467d97ff58321fff649d0f183be9d679bdd34b591f51",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": []
+      },
+      {
+        "row": 3140,
+        "sourceTextSha256": "aa690ea7b27c843d02459a2dfd109ce839220c79679023b2edc90cdd8c7cb5b3",
+        "correctedTextSha256": "aa690ea7b27c843d02459a2dfd109ce839220c79679023b2edc90cdd8c7cb5b3",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"three\" dependent=\"act\" dependent=\"puccini\" head=\"opera\"\n@x1 syntax.clause form=declarative modifier=\"first\" verb=\"performed\" subject=$x0\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"1900\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"perform\" tense=past agent=$i1 time=1900 manner=\"first\"\n@i1 semantic-goal.info concept=\"opera\" property=\"three\" property=\"act\" property=\"puccini\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 3207,
+        "sourceTextSha256": "cf60a69f3e7c915d7b8f17548fb5d3dcc1a997159873213ed6ea554d9f2b5dd6",
+        "correctedTextSha256": "cf60a69f3e7c915d7b8f17548fb5d3dcc1a997159873213ed6ea554d9f2b5dd6",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"very\" dependent=\"last\" head=\"episode\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"that\"\n@x3 syntax.clause form=declarative verb=\"'s\" modifier=\"so\" subject=$x0 complement=$x4\n@x4 syntax.nominal head=\"raven\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"be\" tense=present agent=$q1 cause=\"raven\"\n@q1 semantic-goal.query concept=\"episode\" property=\"last\" possessor=$q2\n@q2 semantic-goal.query quantity=1 animacy=nonhuman",
+            "tool": "claims.record"
+          },
+          {
+            "candidate": 1,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"very\" dependent=\"last\" head=\"episode\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"that\"\n@x3 syntax.clause form=declarative verb=\"'s\" modifier=\"so\" subject=$x0\n@x5 syntax.nominal head=\"raven\"\n@x4 syntax.relation from=$x2 to=$x5"
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"so\" tense=present theme=$q1\n@q1 semantic-goal.query concept=\"episode\" property=\"last\" possessor=$q2\n@q2 semantic-goal.query quantity=1 animacy=nonhuman",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 3235,
+        "sourceTextSha256": "6e05a9764b05a5f7867e7ba45791dce3e265a4e796f4de5a8e5a210f5173ceed",
+        "correctedTextSha256": "42f87e43cbc82d9f3cd70ffb020edab1f99d2d824b8888c5b3c554ae298e91d0",
+        "spellChanged": true,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 3279,
+        "sourceTextSha256": "e6f00a82cab4954564fbc35ed23e61db223b5b22258abb94ea3ae50b0546f093",
+        "correctedTextSha256": "e6f00a82cab4954564fbc35ed23e61db223b5b22258abb94ea3ae50b0546f093",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"most\" head=\"home\"\n@x1 syntax.clause form=declarative verb=\"runs\" subject=$x0\n@x2 syntax.relation marker=\"by\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"2\" head=\"teammates\"\n@x4 syntax.relation marker=\"in\" from=$x1 to=$x5\n@x5 syntax.nominal dependent=\"a\" head=\"season\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"run\" tense=present agent=$i1 time=\"season\" manner=$i2\n@i1 semantic-goal.info concept=\"home\" most=\"many\"\n@i2 semantic-goal.info concept=\"teammate\" quantity=2",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 3290,
+        "sourceTextSha256": "fed3f7ad944fa3fe11513bbc758831e106ff8cc0f283831076daf1cdbcca6e16",
+        "correctedTextSha256": "fed3f7ad944fa3fe11513bbc758831e106ff8cc0f283831076daf1cdbcca6e16",
+        "spellChanged": false,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 3298,
+        "sourceTextSha256": "d9d067255ca68b3f827409a6243fbefa0d5207cb5ce6afa76431ac9134210dfd",
+        "correctedTextSha256": "40f5f2308088b56c2773cc4685b03c04112aa39f825fa083d5592f7e77937c77",
+        "spellChanged": true,
+        "eligibleVariants": 2,
+        "totalVariants": 2,
+        "writeRoutes": []
+      },
+      {
+        "row": 3329,
+        "sourceTextSha256": "e7bfaaccae83e7f373bd536597f9b675c4ca9a613c89803cb2691703d0283521",
+        "correctedTextSha256": "730756098d80eb155eb0282f8d6e768014b8d9119a6f01b036c02635bddc6915",
+        "spellChanged": true,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"star\" head=\"cast\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"an\" dependent=\"tumhare\" dependent=\"haw\" head=\"ale\"\n@x3 syntax.clause form=declarative verb=\"want\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"an\" head=\"sathiyon\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"want\" tense=present agent=$q1 theme=\"sathiyon\"\n@q1 semantic-goal.query concept=\"cast\" property=\"star\" possessor=$i1\n@i1 semantic-goal.info concept=\"ale\" property=\"tumhare\" property=\"haw\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 3352,
+        "sourceTextSha256": "e1bb06fee52a7b6e59716c9889dc0210c902e9926155fa456f408e2877ffbf6d",
+        "correctedTextSha256": "e1bb06fee52a7b6e59716c9889dc0210c902e9926155fa456f408e2877ffbf6d",
+        "spellChanged": false,
+        "eligibleVariants": 3,
+        "totalVariants": 3,
+        "writeRoutes": []
+      },
+      {
+        "row": 3508,
+        "sourceTextSha256": "f07ca2f2a0e6f6e14b5036d7b38e04dc1fb847638c42a4e5fd8521adfc83482e",
+        "correctedTextSha256": "f07ca2f2a0e6f6e14b5036d7b38e04dc1fb847638c42a4e5fd8521adfc83482e",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"this\" head=\"type\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"nuclear\" head=\"decay\"\n@x3 syntax.clause form=declarative modifier=\"effectively\" verb=\"turns\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"a\" head=\"proton\"\n@x5 syntax.relation marker=\"into\" from=$x3 to=$x6\n@x6 syntax.nominal dependent=\"a\" head=\"neutron\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"turn\" tense=present agent=$q1 theme=\"proton\" destination=\"neutron\" manner=\"effectively\"\n@q1 semantic-goal.query concept=\"type\" possessor=$i1\n@i1 semantic-goal.info concept=\"decay\" property=\"nuclear\"",
+            "tool": "claims.record"
+          }
+        ]
+      },
+      {
+        "row": 3553,
+        "sourceTextSha256": "b337a5d52d47055fd45cb0360fea9076f8052089f7a596bae84fc165d4ef8ce4",
+        "correctedTextSha256": "b337a5d52d47055fd45cb0360fea9076f8052089f7a596bae84fc165d4ef8ce4",
+        "spellChanged": false,
+        "eligibleVariants": 1,
+        "totalVariants": 1,
+        "writeRoutes": [
+          {
+            "candidate": 0,
+            "syntax": [
+              "@x0 syntax.nominal dependent=\"the\" dependent=\"vascular\" head=\"layer\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"eye\"\n@x3 syntax.clause form=declarative verb=\"is\" subject=$x0 complement=$x4\n@x4 syntax.nominal head=\"the\""
+            ],
+            "semanticGoal": "@g1 semantic-goal.info concept=\"the\" tense=present theme=$q1\n@q1 semantic-goal.query concept=\"layer\" property=\"vascular\" possessor=$q2\n@q2 semantic-goal.query concept=\"eye\"",
+            "tool": "claims.record"
+          }
+        ]
+      }
+    ],
+    "fullHostConfirmations": [
+      {
+        "row": 562,
+        "sourceTextSha256": "e920450e423b68420b7cd23f6df798b5d686a2bd8950cfed159a34ed72c1ae7a",
+        "reported": "solved",
+        "replay": "solved",
+        "spell": {
+          "summary": "Correction applied",
+          "corrected": true,
+          "sha256": "6617e69ccc1ae68f97d7c080f1eca6343cc88575a2f6346732fa654b0e009b7d"
+        },
+        "syntax": "@x0 syntax.nominal head=\"open\"\n@x1 syntax.clause form=declarative verb=\"is\" subject=$x0 complement=$x2\n@x2 syntax.nominal head=\"sponsor\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x6\n@x4 syntax.nominal dependent=\"which\" head=\"country\"\n@x5 syntax.relation marker=\"'s\" from=$x6 to=$x4\n@x6 syntax.nominal dependent=\"national\" dependent=\"cricket\" head=\"team\"",
+        "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+        "semanticGoal": "@g1 semantic-goal.info concept=\"sponsor\" tense=present theme=\"open\" possessor=$q1\n@q1 semantic-goal.query concept=\"team\" property=\"national\" property=\"cricket\" possessor=\"country\"",
+        "semanticSummary": "info",
+        "trace": [
+          {
+            "skill": "record-user-statement",
+            "tool": "claims.record",
+            "status": "solved",
+            "calls": [
+              {
+                "operation": "workbench_turn_1_attempt_1_operation_1",
+                "handler": "claims.record"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "row": 705,
+        "sourceTextSha256": "a373e5a77adb9bb62ff565ce63cf7dff8770e692d2f4a4b226817dd7b7679786",
+        "reported": "solved",
+        "replay": "solved",
+        "spell": {
+          "summary": "Spelling preserved",
+          "corrected": false,
+          "sha256": "a373e5a77adb9bb62ff565ce63cf7dff8770e692d2f4a4b226817dd7b7679786"
+        },
+        "syntax": "@x0 syntax.nominal dependent=\"the\" dependent=\"world\" dependent=\"famous\" dependent=\"corn\" head=\"belt\"\n@x1 syntax.clause form=declarative verb=\"is\" subject=$x0\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"which\" head=\"country\"",
+        "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+        "semanticGoal": "@g1 semantic-goal.info concept=\"be\" tense=present agent=$q1 location=\"country\"\n@q1 semantic-goal.query concept=\"belt\" property=\"world\" property=\"famous\" property=\"corn\"",
+        "semanticSummary": "info",
+        "trace": [
+          {
+            "skill": "record-user-statement",
+            "tool": "claims.record",
+            "status": "solved",
+            "calls": [
+              {
+                "operation": "workbench_turn_1_attempt_1_operation_1",
+                "handler": "claims.record"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "row": 772,
+        "sourceTextSha256": "be832c40cb44d738a0e8f3b1a13428c9153f0b225e2d30bbec87be97fc4cfc7d",
+        "reported": "solved",
+        "replay": "needs_input",
+        "spell": {
+          "summary": "Correction applied",
+          "corrected": true,
+          "sha256": "64ac02f31228e0f462f51c3a5fff6cf84284cbb5bbd30492a661770ec61a08dc"
+        },
+        "syntax": "@x0 syntax.clause form=fragment modifier=\"fast\" discourse=\"and\" modifier=\"furious\" complement=$x1 complement=$x2\n@x1 syntax.nominal dependent=\"7\" dependent=\"red\" head=\"car\"\n@x2 syntax.nominal dependent=\"abu\" head=\"dubai\"",
+        "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+        "semanticGoal": "@g1 semantic-goal.info concept=\"car\" property=\"red\" quantity=7\n\n@g1 semantic-goal.info concept=\"dubai\" property=\"abu\"",
+        "semanticSummary": "info, info",
+        "trace": {
+          "status": "needs_input",
+          "choices": [
+            "1. Retain a user-reported statement with its source in this chat"
+          ]
+        }
+      },
+      {
+        "row": 2215,
+        "sourceTextSha256": "ee4638404f1c34e8f64cbf302aa2d6d27229894d98d3b26c2c84a990e0c3894f",
+        "reported": "solved",
+        "replay": "solved",
+        "spell": {
+          "summary": "Spelling preserved",
+          "corrected": false,
+          "sha256": "ee4638404f1c34e8f64cbf302aa2d6d27229894d98d3b26c2c84a990e0c3894f"
+        },
+        "syntax": "@x0 syntax.nominal dependent=\"phase\" head=\"change\"\n@x1 syntax.relation marker=\"from\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"gas\"\n@x3 syntax.relation marker=\"to\" from=$x0 to=$x4\n@x4 syntax.nominal head=\"solid\"\n@x5 syntax.clause form=declarative auxiliary=\"is\" verb=\"called\" subject=$x0",
+        "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+        "semanticGoal": "@g1 semantic-goal.info concept=\"call\" tense=present theme=$i1\n@i1 semantic-goal.info concept=\"change\" property=\"phase\" source=\"gas\" destination=\"solid\"",
+        "semanticSummary": "info",
+        "trace": [
+          {
+            "skill": "record-user-statement",
+            "tool": "claims.record",
+            "status": "solved",
+            "calls": [
+              {
+                "operation": "workbench_turn_1_attempt_1_operation_1",
+                "handler": "claims.record"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "row": 2725,
+        "sourceTextSha256": "5ec0c11a9787ead9ec2ae9360d2c176e9bdb95697277f72e9c8615991c8defb0",
+        "reported": "solved",
+        "replay": "solved",
+        "spell": {
+          "summary": "Spelling preserved",
+          "corrected": false,
+          "sha256": "5ec0c11a9787ead9ec2ae9360d2c176e9bdb95697277f72e9c8615991c8defb0"
+        },
+        "syntax": "@x0 syntax.relation marker=\"in\" from=$x5 to=$x1\n@x1 syntax.nominal head=\"photosynthesis\"\n@x2 syntax.nominal dependent=\"the\" head=\"carbon\"\n@x3 syntax.relation marker=\"in\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"co2\"\n@x5 syntax.clause form=declarative auxiliary=\"is\" modifier=\"initially\" verb=\"fixed\" subject=$x2\n@x6 syntax.relation marker=\"to\" from=$x5 to=$x7\n@x7 syntax.nominal dependent=\"what\" head=\"molecule\"",
+        "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+        "semanticGoal": "@g1 semantic-goal.info concept=\"fix\" tense=present theme=$q1 location=\"photosynthesis\" destination=\"molecule\" manner=\"initially\"\n@q1 semantic-goal.query concept=\"carbon\" theme=\"co2\"",
+        "semanticSummary": "info",
+        "trace": [
+          {
+            "skill": "record-user-statement",
+            "tool": "claims.record",
+            "status": "solved",
+            "calls": [
+              {
+                "operation": "workbench_turn_1_attempt_1_operation_1",
+                "handler": "claims.record"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "row": null,
+        "sourceTextSha256": "01f68f6ae62f363d368586f435ccb7fa820904258e7a503e868af527c3fc7c22",
+        "reported": null,
+        "replay": "solved",
+        "spell": {
+          "summary": "Spelling preserved",
+          "corrected": false,
+          "sha256": "01f68f6ae62f363d368586f435ccb7fa820904258e7a503e868af527c3fc7c22"
+        },
+        "syntax": "@x0 syntax.nominal dependent=\"the\" head=\"town\"\n@x1 syntax.clause form=declarative verb=\"is\" subject=$x0\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"which\" head=\"country\"",
+        "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+        "semanticGoal": "@g1 semantic-goal.info concept=\"be\" tense=present agent=$q1 location=\"country\"\n@q1 semantic-goal.query concept=\"town\"",
+        "semanticSummary": "info",
+        "trace": [
+          {
+            "skill": "record-user-statement",
+            "tool": "claims.record",
+            "status": "solved",
+            "calls": [
+              {
+                "operation": "workbench_turn_1_attempt_1_operation_1",
+                "handler": "claims.record"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "row": null,
+        "sourceTextSha256": "59edcd85544bde05140ce5a2252c394a7351ad98b5b8a43d43b41120956f3a9e",
+        "reported": null,
+        "replay": "solved",
+        "spell": {
+          "summary": "Spelling preserved",
+          "corrected": false,
+          "sha256": "59edcd85544bde05140ce5a2252c394a7351ad98b5b8a43d43b41120956f3a9e"
+        },
+        "syntax": "@x0 syntax.nominal dependent=\"this\" head=\"process\"\n@x1 syntax.clause form=declarative auxiliary=\"is\" verb=\"called\" subject=$x0",
+        "syntaxSummary": "brainvss · 1 syntax circuit(s)",
+        "semanticGoal": "@g1 semantic-goal.info concept=\"call\" tense=present theme=$q1\n@q1 semantic-goal.query concept=\"process\"",
+        "semanticSummary": "info",
+        "trace": [
+          {
+            "skill": "record-user-statement",
+            "tool": "claims.record",
+            "status": "solved",
+            "calls": [
+              {
+                "operation": "workbench_turn_1_attempt_1_operation_1",
+                "handler": "claims.record"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
