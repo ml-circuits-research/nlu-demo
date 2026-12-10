@@ -61,6 +61,15 @@ try {
     assert.equal(await inspect('document.querySelector("#message").maxLength'), 16000);
   }
   assert.equal(await inspect('document.querySelector("#copy-chat").disabled'), true);
+  assert.ok(await inspect(`
+    (() => {
+      const center = (selector) => {
+        const box = document.querySelector(selector).getBoundingClientRect();
+        return box.top + box.height / 2;
+      };
+      return Math.abs(center('.motif') - center('#welcome-title')) < 2;
+    })()
+  `));
 
   const example = 'document.querySelector("[data-prompt*=\'12 plus\']")';
   await inspect(example + '.click()');
@@ -72,6 +81,7 @@ try {
     document.querySelector('.trace-link').click();
   `);
   assert.ok(await inspect('document.querySelector("#trace-dialog").open'));
+  assert.ok(await inspect('document.querySelector("#trace-dialog").getBoundingClientRect().width / window.innerWidth >= 0.82'));
   assert.equal(await inspect('document.querySelector("#trace-status").textContent'), 'Starting request…');
   assert.equal(await inspect('document.activeElement.textContent'), 'Close');
   await wait('document.querySelector("#trace li details")');
@@ -98,7 +108,14 @@ try {
   assert.doesNotMatch(await inspect('document.querySelector("#trace").textContent'), /11 plus 12/u);
   await inspect('document.querySelector("#trace-dialog [method=dialog] button").click()');
 
-  // The visible fallback must contain the entire conversation if clipboard permission is denied.
+  // Check the same complete transcript over the clipboard and its visible fallback.
+  await send('Page.bringToFront');
+  await send('Browser.grantPermissions', {
+    origin: new URL(appUrl).origin, permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite']
+  });
+  await inspect('document.querySelector("#copy-chat").click()');
+  await wait('document.querySelector("#copy-chat").textContent === "Copied"');
+  const copied = await inspect('navigator.clipboard.readText()');
   await inspect(`
     document.execCommand = () => false;
     Object.defineProperty(navigator.clipboard, 'writeText', {value: async () => { throw Error('denied'); }});
@@ -106,6 +123,7 @@ try {
   `);
   await wait('document.querySelector("#transcript-dialog").open');
   const transcript = await inspect('document.querySelector("#transcript-text").value');
+  assert.equal(transcript, copied);
   for (const text of ['What is 12 plus 37?', '49', 'What is 11 plus 12?', '23', 'Turn 2'])
     assert.ok(transcript.includes(text));
   await inspect('document.querySelector("#transcript-dialog").close()');
@@ -122,11 +140,13 @@ try {
   assert.ok(await inspect('document.querySelector("#trace-dialog").getBoundingClientRect().width <= window.innerWidth'));
   await send('Page.navigate', {url: new URL('./guide.html', appUrl).href});
   await wait('document.querySelector("main h1")?.textContent.startsWith("Documentation")');
+  await wait('getComputedStyle(document.body).marginTop === "0px" && window.innerWidth === 390');
   assert.ok(await inspect(width) >= 0.8);
   assert.ok(await inspect(fits));
   await send('Emulation.setDeviceMetricsOverride', {
     width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false
   });
+  await wait('window.innerWidth === 1920 && getComputedStyle(document.querySelector(".guide-body")).display === "grid"');
   assert.ok(await inspect(width) >= 0.8);
   console.log('Desktop and mobile chat, live trace, focus, copy fallback, reset and documentation passed.');
 
@@ -135,24 +155,36 @@ try {
     await wait('document.querySelector("#composer")?.onsubmit instanceof Function');
     await inspect('document.querySelector("[data-prompt*=Mira]").click()');
     assert.equal(await inspect('document.querySelector("#message").value'),
-      '> Mira Bell was born in Geneva.\n\nWhere was Mira Bell born?');
+      'The note says “Mira Bell was born in Geneva. She later moved to Paris.” Where was Mira Bell born?');
     await inspect('document.querySelector("#composer").requestSubmit(); document.querySelector(".trace-link").click()');
     await wait('document.querySelector("#trace-status").textContent === "Reply received"');
     assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /Geneva/u);
     assert.match(await inspect('document.querySelector("#trace").textContent'), /Bound passage/u);
-    assert.equal(await inspect('document.querySelector(".msg.agent blockquote mark").textContent'), 'in Geneva');
+    assert.match(await inspect('document.querySelector(".msg.agent blockquote mark").textContent'), /^(?:in )?Geneva$/u);
     await inspect('document.querySelector("#trace-dialog [method=dialog] button").click()');
+    await inspect(`
+      document.querySelector('#message').value = 'What is 12 plus 37?';
+      document.querySelector('#composer').requestSubmit();
+    `);
+    await wait('!document.querySelector("#send").disabled');
+    assert.match(await inspect('document.querySelector(".msg.agent:last-child p").textContent'), /49/u);
     await inspect('document.querySelector("#reset").click()');
 
-    const proof = 'Premise: The vault is sealed.\nRule: If the vault is sealed, then the alarm is armed.\n' +
-      'Rule: If the alarm is armed, then the alarm is active.\nProve: The alarm is active.';
-    await inspect('document.querySelector("[data-prompt*=Premise]").click()');
+    const proof = 'The vault is sealed. If the vault is sealed, then the alarm is armed. ' +
+      'If the alarm is armed, then the alarm is active. Can you prove that the alarm is active?';
+    await inspect(`document.querySelector('[data-prompt*="vault is sealed"]').click()`);
     assert.equal(await inspect('document.querySelector("#message").value'), proof);
     await inspect('document.querySelector("#composer").requestSubmit()');
     await wait('!document.querySelector("#send").disabled');
-    assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /(?:proved|established)/iu);
-    assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /alarm is active/iu);
-    console.log('Automatic reader, plain-text passage citation, and explicit proof examples passed.');
+    assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /^Verified the alarm is active/iu);
+    assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /Rule 3 uses the alarm is armed/iu);
+    await inspect(`
+      document.querySelector('#message').value = 'What is 11 plus 12?';
+      document.querySelector('#composer').requestSubmit();
+    `);
+    await wait('!document.querySelector("#send").disabled');
+    assert.match(await inspect('document.querySelector(".msg.agent:last-child p").textContent'), /23/u);
+    console.log('Automatic reader, prose passage citation, full proof chain, and ordinary chat after both examples passed.');
   }
 } finally {
   socket.close();
