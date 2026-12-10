@@ -85,11 +85,14 @@ export async function startAgent(
   };
   const readingSource = tools.createReadingSource();
   const reading = readingText ? await readingSource.set(readingText) : null;
-  const worldFacts = reading ? undefined : (resources.worldFacts ??= await bytes(
-    'agent/world-facts.zip'
-  ).then(tools.loadWorldFactsZip));
+  const worldFacts = reading
+    ? undefined
+    : (resources.worldFacts ??= await bytes('agent/world-facts.zip').then(
+        tools.loadWorldFactsZip
+      ));
   const definitions = tools.conversationToolDefinitions;
   const passageDialogue = tools.createPassageDialogue({
+    readingSource,
     knowledgeText: compiled.passageDialogueText
   });
   const claimMemory = tools.createClaimMemory();
@@ -208,12 +211,18 @@ export async function startAgent(
   });
   return {
     ground,
+    isReadOnly(plan) {
+      return (
+        definitions.find((tool) => tool.name === plan.tool)?.kind === 'read'
+      );
+    },
     groundPassage(sop, evidence) {
       return tools.groundPassageQuestion(sop, {
         ...evidence,
         ...(reading && {sourceId: reading.id})
       });
     },
+    previousSource: passageDialogue.ground,
     recoverReading(input) {
       return tools.recoverSuppliedPassageQuestion({
         ...input,
@@ -274,6 +283,7 @@ export async function startAgent(
     session,
     store,
     checkGoal: runtime.checkSemanticGoal,
+    clarifyReading: tools.clarifySemanticReading,
     questionText: (q) =>
       tools.renderInputClarification(q, {catalog: session.registered.catalog}),
     answerInput: (s, q) =>

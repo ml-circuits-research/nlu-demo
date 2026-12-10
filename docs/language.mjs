@@ -45,6 +45,27 @@ export async function createLanguage(name, resources) {
     turn.records.flatMap((r) =>
       r.reading.candidates.slice(0, 1).map((c) => c.sop)
     );
+  async function previousTurns() {
+    const alternate = await open();
+    for (const past of history.slice(0, -1)) await replay(past, alternate);
+    return alternate;
+  }
+  function option(alternate, turn, result) {
+    return {
+      ...result,
+      text: turn.text,
+      syntax: syntaxOf(turn),
+      unread: turn.records
+        .filter((r) => !r.reading.candidates.length)
+        .map((r) => r.text),
+      async select() {
+        await session.close();
+        session = alternate;
+        history[history.length - 1] = turn;
+      },
+      close: () => alternate.close()
+    };
+  }
   return {
     async read(text) {
       records = [];
@@ -59,6 +80,23 @@ export async function createLanguage(name, resources) {
           .map((r) => r.text)
       };
     },
+    async originalReading(text) {
+      if (
+        !history.length ||
+        history.length > 16 ||
+        text === history.at(-1).text
+      )
+        return;
+      const alternate = await previousTurns();
+      try {
+        records = [];
+        const result = await alternate.send(text);
+        return option(alternate, {text, records}, result);
+      } catch (error) {
+        await alternate.close();
+        throw error;
+      }
+    },
     async alternatives() {
       const current = history.at(-1),
         options = [];
@@ -67,8 +105,7 @@ export async function createLanguage(name, resources) {
       for (const [piece, record] of current.records.entries()) {
         for (const candidate of record.reading.candidates.slice(1)) {
           if (options.length === 2) return options;
-          const alt = await open();
-          for (const past of history.slice(0, -1)) await replay(past, alt);
+          const alt = await previousTurns();
           const selected = current.records.slice();
           selected[piece] = {
             text: record.text,
@@ -80,16 +117,7 @@ export async function createLanguage(name, resources) {
           };
           const turn = {text: current.text, records: selected};
           const result = await replay(turn, alt);
-          options.push({
-            ...result,
-            syntax: syntaxOf(turn),
-            async select() {
-              await session.close();
-              session = alt;
-              history[history.length - 1] = turn;
-            },
-            close: () => alt.close()
-          });
+          options.push(option(alt, turn, result));
         }
       }
       return options;

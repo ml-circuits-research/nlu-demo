@@ -74,7 +74,8 @@ function message(text, author, turn) {
         details.append(quote);
       } else if (source.value !== undefined) {
         details.append(node('p', 'Recorded value: ' + source.value));
-        if (source.named) details.append(node('p', 'Attributed to ' + source.named));
+        if (source.named)
+          details.append(node('p', 'Attributed to ' + source.named));
       }
       const reference = node('a', source.title + ' · ' + source.source);
       reference.href = source.url;

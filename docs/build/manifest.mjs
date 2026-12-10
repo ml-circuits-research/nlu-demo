@@ -9,7 +9,7 @@ export default {
   },
   "nlu": {
     "repo": "soplang-nlu",
-    "revision": "e1f8dbc6502ec979cf359510644d7ca64500e323",
+    "revision": "666fb805faf182031a0deefe9fbc5a490f29a42a",
     "files": {
       "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
       "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
@@ -20,7 +20,7 @@ export default {
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "8b6db738d6aa608c98533cf8ad6b1cca07576e8f",
+    "revision": "e32f74e7bc6974d49c42bbfbd8d6786749734a17",
     "files": {
       "chunks/chunk-57I2FU3W.mjs": "7c356e8e178602180b4b7d874074b928e9b566fd4d3ce2ecdfd37190bb7a263e",
       "chunks/chunk-6T3GEF7J.mjs": "5862ecf63afa7c9e01558df62fe6952d91ee95faf4e012b952061dff8c8adfc6",
@@ -30,8 +30,8 @@ export default {
       "chunks/chunk-S4LXZF5I.mjs": "fea04a320da229222dee47eb6c29aa964ac571078f61ebbc572a222984015bb1",
       "chunks/chunk-UW34FR44.mjs": "3d3ec6b4fd2e1e4eb76147cc0eef19449b72bdd410b0e4b5cdb9ab906aa2aa9c",
       "chunks/intuition-2YNSXWZV.mjs": "19159e8377990967b7b8bbbfe32c7f530ee6aba18b141db539fca7aa16439fd6",
-      "conversation-knowledge.zip": "9c2a6687ba8a591eb3de8ed7fff15c81d3a51cf35bed4de018b31f099d730da7",
-      "conversation-tools.zip": "fe424dee1ec6f7d72d7b423c7fda18ccfefb333d2eaf24789973325c7dcc9a9f",
+      "conversation-knowledge.zip": "090a7c7cae027108a93745f674dd87adba207aa56f2b9d7729a71f3b94a61fde",
+      "conversation-tools.zip": "760a834cdfccffab895f73cd687a2653162eabcb7c320a8b475bac4c99cff219",
       "factual-knowledge.zip": "e20bc1dd084d5eac1a4a86bb32cfb74a8d2e7f79005ea3d48723dab6d3c267f7",
       "intuition-relevance-v3.zip": "bc9948365637a4691bd21344090b5c12448676683ce43f688d691b43a832d336",
       "knowledge.mjs": "2c5d62c77bb783f2ced479719d1fabb60417425691e0b26d5dbe17cfcc16b433",
@@ -1500,7 +1500,7 @@ export default {
       "qa-questions.zip": "c7f1f819f31b95af686d6047235a439330b52b333ce67e1591295835e7c921cb",
       "runtime.mjs": "b3b21a27cba4515ed896e52e2078bfc794aef5ed73c04f14c845e12167c1530c",
       "sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-      "tools.mjs": "eab7376c0d5b4bd503777f34c0d5a1062283a7a173f9cad1124510e144fdba84",
+      "tools.mjs": "1ffca6a72f222c795c218c7aea6ac617277901a198625adb47ac11790edffb13",
       "world-facts.zip": "cd2b282c2d51214b240df22b6a193f1f420271918c9718908d761d379dbada81"
     }
   }

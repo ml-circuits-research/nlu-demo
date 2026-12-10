@@ -16,8 +16,9 @@ export function createPipeline({
   const archive = structuredClone(history);
   async function correct(text) {
     if (!resources.spellChecker) {
-      const {createSpellChecker} =
-        await import('./build/spell/symbolic-spell.mjs');
+      const {createSpellChecker} = await import(
+        './build/spell/symbolic-spell.mjs'
+      );
       resources.spellChecker = await createSpellChecker({
         assets: asset('spell/spell-assets.zip'),
         strategy: 'hybrid'
@@ -405,10 +406,6 @@ export function createPipeline({
         return;
       }
       if (error) throw Error(error);
-      if (!goals.length && !readingText)
-        throw Error(
-          'The reader could not establish a semantic goal for this request.'
-        );
       send({status: 'Loading tool knowledge and planning…'});
       semantic = goals.length === 1 ? goals[0].sop : undefined;
       if (!agent) {
@@ -472,6 +469,19 @@ export function createPipeline({
         }
       }
       if (readingText) {
+        if (goals.length === 1 && !unread.length && agent.checkGoal(goals[0].sop).ok) {
+          const prior = agent.previousSource(goals[0].sop, {text, syntax});
+          if (prior.status === 'grounded') {
+            await execute([prior]);
+            return;
+          }
+          if (prior.reason === 'missing-verified-source') {
+            turn.status = 'needs_input';
+            stage(3, 'No earlier verified passage answer', JSON.stringify({status: turn.status, calls: []}));
+            send({answer: 'Which detail in the passage should I check? After a verified answer I can quote the words that support it.'});
+            return;
+          }
+        }
         async function selectPlan(reading) {
           if (reading.error || reading.unread?.length)
             return {status: 'unmatched'};
@@ -531,9 +541,20 @@ export function createPipeline({
         }
         return;
       }
-      const plans = goals.map((goal) =>
-        agent.ground(goal.sop, {text: clean, syntax, turn: turn.order, wholeQuestion: goals.length === 1 && clean === text})
+      const findings = goals.flatMap(
+        (goal) => agent.checkGoal(goal.sop).findings
       );
+      const rejected = !goals.length || findings.length > 0;
+      const plans = rejected
+        ? []
+        : goals.map((goal) =>
+            agent.ground(goal.sop, {
+              text: clean,
+              syntax,
+              turn: turn.order,
+              wholeQuestion: goals.length === 1 && clean === text
+            })
+          );
       const clarification = plans.find(
         (plan) => plan.status === 'needs_input' && !plan.requestText
       );
@@ -561,16 +582,89 @@ export function createPipeline({
         send({answer: clarification.message});
         return;
       }
-      const missing = plans.find(
-        (p) => !p.requestText || !['grounded', 'needs_input'].includes(p.status)
-      );
+      const missing = rejected
+        ? {
+            status: 'needs_input',
+            reason: goals.length
+              ? 'invalid-semantic-reading'
+              : 'missing-semantic-reading',
+            findings,
+            calls: []
+          }
+        : plans.find(
+            (p) =>
+              !p.requestText || !['grounded', 'needs_input'].includes(p.status)
+          );
       if (missing) {
+        if (rejected && clean !== text && !confirmedSource) {
+          const raw = await language.originalReading(text);
+          if (raw) {
+            let selected = false;
+            try {
+              if (
+                !raw.error &&
+                !raw.unread.length &&
+                raw.goals.length === 1 &&
+                agent.checkGoal(raw.goals[0].sop).ok
+              ) {
+                const sop = raw.goals[0].sop;
+                const evidence = {
+                  text,
+                  syntax: raw.syntax,
+                  turn: turn.order,
+                  wholeQuestion: true
+                };
+                let plan = agent.ground(sop, evidence);
+                if (plan.status === 'unmatched') {
+                  const archive = await agent.groundQuestion(sop, text);
+                  if (archive.status === 'grounded') plan = archive;
+                  else if (archive.status !== 'ambiguous')
+                    plan = agent.groundPassage(sop, evidence);
+                }
+                if (plan.status === 'grounded' && agent.isReadOnly(plan)) {
+                  await raw.select();
+                  selected = true;
+                  semantic = sop;
+                  plan.evidence = {
+                    ...plan.evidence,
+                    originalInput: text,
+                    correctedInput: clean,
+                    rejectedSemanticGoals: goals.map((goal) => goal.sop),
+                    findings,
+                    originalSyntax: raw.syntax
+                  };
+                  stage(
+                    2,
+                    'Recovered from the original spelling',
+                    sop +
+                      '\n\nEarlier reading: ' +
+                      (goals.map((goal) => goal.sop).join('\n') ||
+                        'No semantic goal')
+                  );
+                  await execute([plan]);
+                  return;
+                }
+              }
+            } finally {
+              if (!selected) await raw.close();
+            }
+          }
+        }
         for (const alt of await language.alternatives()) {
+          if (
+            alt.error ||
+            alt.unread?.length ||
+            !alt.goals.length ||
+            alt.goals.some((goal) => !agent.checkGoal(goal.sop).ok)
+          ) {
+            await alt.close();
+            continue;
+          }
           const plans = alt.goals.map((goal) =>
             agent.ground(goal.sop, {
-              text: clean,
+              text: alt.text,
               syntax: alt.syntax,
-              wholeQuestion: alt.goals.length === 1 && clean === text,
+              wholeQuestion: alt.goals.length === 1 && alt.text === text,
               turn: turn.order
             })
           );
@@ -607,6 +701,14 @@ export function createPipeline({
               'I found another reading. Which action did you mean?\n' +
               labels.join('\n') +
               '\nReply with the number or rephrase the request.'
+          });
+          return;
+        }
+        if (rejected) {
+          turn.status = 'needs_input';
+          stage(3, 'Clarify the reading', JSON.stringify(missing, null, 2));
+          send({
+            answer: agent.clarifyReading(findings)
           });
           return;
         }
