@@ -266,7 +266,7 @@ export async function startAgent(
     projectSemantic,
     referencePlan,
     assistedReferenceRequest(sop, evidence) {
-      return intents && !reading && !proofWorkspace && tools.lowerReferenceRequest?.(sop,
+      return intents && !reading && !proofWorkspace && intents.lowerReferenceRequest?.(sop,
         {...evidence, wholeQuestion:true, allowSyntax:true});
     },
     referenceResult,
