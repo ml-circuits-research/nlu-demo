@@ -280,8 +280,12 @@ export async function startAgent(
     beginArticleTurn: order=>rememberedArticle?.beginTurn(order),
     referencePlan,
     assistedReferenceRequest(sop, evidence) {
-      return intents && !reading && !proofWorkspace && intents.lowerReferenceRequest?.(sop,
-        {...evidence, wholeQuestion:true, allowSyntax:true});
+      if (!intents || reading || proofWorkspace) return null;
+      if (Array.isArray(sop)) {
+        const linked = tools.lowerRelationalIntent?.(sop, {...evidence, wholeQuestion:true});
+        return linked && {status:'grounded', reference:true, intent:'answer.composed-property', ...linked};
+      }
+      return intents.lowerReferenceRequest?.(sop, {...evidence, wholeQuestion:true, allowSyntax:true});
     },
     referenceResult,
     recoverFragment: math.recover,

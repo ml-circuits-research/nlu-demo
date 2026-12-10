@@ -606,13 +606,14 @@ function createScopedPipeline({
         }
         return;
       }
-      if (symbolicReference && !readingText && text === clean && goals.length === 1 && !unread.length) {
-        const assisted = !strict && agent.assistedReferenceRequest(goals[0].sop, {text, syntax});
+      if (symbolicReference && !readingText && !proof && text === clean && !error && !unread.length && goals.length) {
+        const original = goals.length === 1 ? goals[0].sop : goals.map(goal => goal.sop);
+        const assisted = !strict && agent.assistedReferenceRequest(original, {text, syntax});
         if (assisted) {
           await execute([assisted]);
           return;
         }
-        const reference = agent.referencePlan(goals[0].sop, {text, syntax});
+        const reference = goals.length === 1 && agent.referencePlan(goals[0].sop, {text, syntax});
         if (reference) {
           await execute([reference]);
           return;
