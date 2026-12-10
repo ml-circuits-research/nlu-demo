@@ -90,17 +90,18 @@ export async function startAgent(
       return resources.factualStore.query(...args);
     }
   };
-  function openWorldCatalog() {
-    resources.worldCatalog ??= tools.openWorldCatalog({
-      loadShard: (path) => bytes('agent/world-catalog/' + path)
-    }).catch(error => {
-      delete resources.worldCatalog;
-      throw error;
+  async function openWorldCatalog(signal) {
+    if (resources.worldCatalog) return resources.worldCatalog;
+    const opened = await tools.openWorldCatalog({
+      loadShard: (path, options) => fetch(asset('agent/world-catalog/' + path), options),
+      signal
     });
-    return resources.worldCatalog;
+    return (resources.worldCatalog ??= opened);
   }
   const worldCatalog = {
-    async lookup(...args) { return (await openWorldCatalog()).lookup(...args); }
+    async lookup(input, options) {
+      return (await openWorldCatalog(options?.signal)).lookup(input, options);
+    }
   };
   const readingSource = tools.createReadingSource();
   const reading = readingText ? await readingSource.set(readingText) : null;
@@ -246,8 +247,8 @@ export async function startAgent(
       const plan = tools.groundRelationalProof(sop, {text});
       if (plan.status !== 'grounded') return null;
       return tools.createRelationalCursor(plan, {
-        async resolveTargets(entity, targets) {
-          const found = await (await openWorldCatalog()).find(entity, {limit: 64, maxBytes: 48000});
+        async resolveTargets(entity, targets, options) {
+          const found = await (await openWorldCatalog(options.signal)).find(entity, {limit: 64, ...options});
           return {...found, candidates: (found.candidates ?? []).filter(row => targets.includes(row.type))};
         }
       });

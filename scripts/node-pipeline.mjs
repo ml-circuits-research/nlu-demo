@@ -12,7 +12,7 @@ export function createNodePipeline(options) {
       if (href.startsWith(base.href)) {
         const path = fileURLToPath(href);
         try {
-          return new Response(await readFile(path));
+          return new Response(await readFile(path, {signal: init?.signal ?? (input instanceof Request ? input.signal : undefined)}));
         } catch (error) {
           if (error.code === 'ENOENT') return new Response(null, {status: 404});
           throw error;

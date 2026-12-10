@@ -451,11 +451,15 @@ export function createPipeline({
       if (!readingText && text === clean && goals.length === 1 && !unread.length) {
         const cursor = agent.groundRelational(goals[0].sop, text);
         if (cursor) {
-          let request;
-          while ((request = cursor.next())) {
-            const response = await agent.session.submit({requestText: request.requestText});
-            recordResponse(request, response);
-            await cursor.observe(response);
+          try {
+            let request;
+            while ((request = cursor.next())) {
+              const response = await agent.session.submit({requestText: request.requestText, signal: cursor.signal});
+              recordResponse(request, response);
+              await cursor.observe(response);
+            }
+          } finally {
+            cursor.dispose();
           }
           agent.clearContinuation();
           const outcome = cursor.outcome();
