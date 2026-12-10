@@ -1,0 +1,462 @@
+{
+  "suite": "coqa",
+  "release": "8f26b2515e5074824c3ba76deb6a8009d5d323a1",
+  "sampleSha256": "ea26074a949bb82820478145f8be8cd67a02e29a227073875c3225e6bc7a52e1",
+  "conversations": 16,
+  "turns": 260,
+  "datasetSha256": "dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a",
+  "domains": {
+    "mctest": 4,
+    "race": 5,
+    "cnn": 4,
+    "gutenberg": 3
+  },
+  "namedDistractors": 11,
+  "node": "v22.23.2",
+  "jobs": 5,
+  "hostManifestSha256": "fdeead8ba6ad15a2d3514b42bfba72e9fc0a3e764892106b2f11cb9d9bb0549f",
+  "elapsedSeconds": 153.1,
+  "first": {
+    "disabled": {
+      "count": 16,
+      "exactMatch": 42.1875,
+      "f1": 43.4375,
+      "passageVerified": {
+        "count": 8,
+        "rate": 0.5
+      },
+      "wrongVerified": {
+        "count": 1,
+        "rate": 0.0625
+      },
+      "contextExamined": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualOpportunities": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualProposals": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerified": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerificationAbstentions": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualWrong": {
+        "count": 0,
+        "rate": 0
+      },
+      "withoutVerifiedSpan": {
+        "count": 8,
+        "rate": 0.5
+      },
+      "failureCount": 0,
+      "reasons": {
+        "not-reached": 16
+      }
+    },
+    "enabled": {
+      "count": 16,
+      "exactMatch": 42.1875,
+      "f1": 43.4375,
+      "passageVerified": {
+        "count": 8,
+        "rate": 0.5
+      },
+      "wrongVerified": {
+        "count": 1,
+        "rate": 0.0625
+      },
+      "contextExamined": {
+        "count": 16,
+        "rate": 1
+      },
+      "contextualOpportunities": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualProposals": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerified": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerificationAbstentions": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualWrong": {
+        "count": 0,
+        "rate": 0
+      },
+      "withoutVerifiedSpan": {
+        "count": 8,
+        "rate": 0.5
+      },
+      "failureCount": 0,
+      "reasons": {
+        "unsupported-frame": 16
+      }
+    },
+    "unanimousNegative": 0,
+    "sameVerifiedMajorityPrior": 0,
+    "changedVisible": 0,
+    "verifiedContextExactGains": 0,
+    "exactGains": 0,
+    "exactRegressions": 0,
+    "f1Gains": 0,
+    "f1Regressions": 0,
+    "newlyVerified": 0,
+    "lostVerification": 0,
+    "verifiedMajorityPriorEnabled": {
+      "count": 0,
+      "exactMatch": null,
+      "f1": null,
+      "passageVerified": {
+        "count": 0,
+        "rate": null
+      },
+      "wrongVerified": {
+        "count": 0,
+        "rate": null
+      },
+      "contextExamined": {
+        "count": 0,
+        "rate": null
+      },
+      "contextualOpportunities": {
+        "count": 0,
+        "rate": null
+      },
+      "contextualProposals": {
+        "count": 0,
+        "rate": null
+      },
+      "contextualVerified": {
+        "count": 0,
+        "rate": null
+      },
+      "contextualVerificationAbstentions": {
+        "count": 0,
+        "rate": null
+      },
+      "contextualWrong": {
+        "count": 0,
+        "rate": null
+      },
+      "withoutVerifiedSpan": {
+        "count": 0,
+        "rate": null
+      },
+      "failureCount": 0,
+      "reasons": {}
+    }
+  },
+  "later": {
+    "disabled": {
+      "count": 244,
+      "exactMatch": 9.221311475409836,
+      "f1": 12.6141477838851,
+      "passageVerified": {
+        "count": 43,
+        "rate": 0.1762295081967213
+      },
+      "wrongVerified": {
+        "count": 19,
+        "rate": 0.0778688524590164
+      },
+      "contextExamined": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualOpportunities": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualProposals": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerified": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerificationAbstentions": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualWrong": {
+        "count": 0,
+        "rate": 0
+      },
+      "withoutVerifiedSpan": {
+        "count": 201,
+        "rate": 0.8237704918032787
+      },
+      "failureCount": 0,
+      "reasons": {
+        "not-reached": 244
+      }
+    },
+    "enabled": {
+      "count": 244,
+      "exactMatch": 9.221311475409836,
+      "f1": 12.6141477838851,
+      "passageVerified": {
+        "count": 43,
+        "rate": 0.1762295081967213
+      },
+      "wrongVerified": {
+        "count": 19,
+        "rate": 0.0778688524590164
+      },
+      "contextExamined": {
+        "count": 244,
+        "rate": 1
+      },
+      "contextualOpportunities": {
+        "count": 3,
+        "rate": 0.012295081967213115
+      },
+      "contextualProposals": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerified": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerificationAbstentions": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualWrong": {
+        "count": 0,
+        "rate": 0
+      },
+      "withoutVerifiedSpan": {
+        "count": 201,
+        "rate": 0.8237704918032787
+      },
+      "failureCount": 0,
+      "reasons": {
+        "unsupported-frame": 236,
+        "reading-ineligible": 5,
+        "missing-receipt": 3
+      }
+    },
+    "unanimousNegative": 0,
+    "sameVerifiedMajorityPrior": 19,
+    "changedVisible": 0,
+    "verifiedContextExactGains": 0,
+    "exactGains": 0,
+    "exactRegressions": 0,
+    "f1Gains": 0,
+    "f1Regressions": 0,
+    "newlyVerified": 0,
+    "lostVerification": 0,
+    "verifiedMajorityPriorEnabled": {
+      "count": 19,
+      "exactMatch": 14.473684210526315,
+      "f1": 18.91832423869037,
+      "passageVerified": {
+        "count": 5,
+        "rate": 0.2631578947368421
+      },
+      "wrongVerified": {
+        "count": 2,
+        "rate": 0.10526315789473684
+      },
+      "contextExamined": {
+        "count": 19,
+        "rate": 1
+      },
+      "contextualOpportunities": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualProposals": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerified": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerificationAbstentions": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualWrong": {
+        "count": 0,
+        "rate": 0
+      },
+      "withoutVerifiedSpan": {
+        "count": 14,
+        "rate": 0.7368421052631579
+      },
+      "failureCount": 0,
+      "reasons": {
+        "unsupported-frame": 19
+      }
+    }
+  },
+  "all": {
+    "disabled": {
+      "count": 260,
+      "exactMatch": 11.25,
+      "f1": 14.510969458722935,
+      "passageVerified": {
+        "count": 51,
+        "rate": 0.19615384615384615
+      },
+      "wrongVerified": {
+        "count": 20,
+        "rate": 0.07692307692307693
+      },
+      "contextExamined": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualOpportunities": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualProposals": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerified": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerificationAbstentions": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualWrong": {
+        "count": 0,
+        "rate": 0
+      },
+      "withoutVerifiedSpan": {
+        "count": 209,
+        "rate": 0.8038461538461539
+      },
+      "failureCount": 0,
+      "reasons": {
+        "not-reached": 260
+      }
+    },
+    "enabled": {
+      "count": 260,
+      "exactMatch": 11.25,
+      "f1": 14.510969458722935,
+      "passageVerified": {
+        "count": 51,
+        "rate": 0.19615384615384615
+      },
+      "wrongVerified": {
+        "count": 20,
+        "rate": 0.07692307692307693
+      },
+      "contextExamined": {
+        "count": 260,
+        "rate": 1
+      },
+      "contextualOpportunities": {
+        "count": 3,
+        "rate": 0.011538461538461539
+      },
+      "contextualProposals": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerified": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerificationAbstentions": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualWrong": {
+        "count": 0,
+        "rate": 0
+      },
+      "withoutVerifiedSpan": {
+        "count": 209,
+        "rate": 0.8038461538461539
+      },
+      "failureCount": 0,
+      "reasons": {
+        "unsupported-frame": 252,
+        "reading-ineligible": 5,
+        "missing-receipt": 3
+      }
+    },
+    "unanimousNegative": 0,
+    "sameVerifiedMajorityPrior": 19,
+    "changedVisible": 0,
+    "verifiedContextExactGains": 0,
+    "exactGains": 0,
+    "exactRegressions": 0,
+    "f1Gains": 0,
+    "f1Regressions": 0,
+    "newlyVerified": 0,
+    "lostVerification": 0,
+    "verifiedMajorityPriorEnabled": {
+      "count": 19,
+      "exactMatch": 14.473684210526315,
+      "f1": 18.91832423869037,
+      "passageVerified": {
+        "count": 5,
+        "rate": 0.2631578947368421
+      },
+      "wrongVerified": {
+        "count": 2,
+        "rate": 0.10526315789473684
+      },
+      "contextExamined": {
+        "count": 19,
+        "rate": 1
+      },
+      "contextualOpportunities": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualProposals": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerified": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualVerificationAbstentions": {
+        "count": 0,
+        "rate": 0
+      },
+      "contextualWrong": {
+        "count": 0,
+        "rate": 0
+      },
+      "withoutVerifiedSpan": {
+        "count": 14,
+        "rate": 0.7368421052631579
+      },
+      "failureCount": 0,
+      "reasons": {
+        "unsupported-frame": 19
+      }
+    }
+  }
+}
