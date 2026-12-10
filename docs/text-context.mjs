@@ -60,6 +60,7 @@ export function conversationWithTextSources(makeSession, options = {}) {
     const mode = options.interpretationMode ?? 'tolerant';
     const reject = (reason, answer, attempts = []) => {
       const interpretation = {mode, path:'unresolved', reason, attempts};
+      archive.push({order:(archive.at(-1)?.order ?? 0) + 1, text, status:'needs_input'});
       emit({id,stage:3,summary:'Clarify the supplied evidence',detail:JSON.stringify({reason,calls:[]})});
       emit({id,answer,interpretation,error:{code:reason},calls:[]});
     };
@@ -89,7 +90,17 @@ export function conversationWithTextSources(makeSession, options = {}) {
   return {
     handleTurn(input, emit) {
       if (closed) return Promise.reject(Error('The conversation is closed.'));
-      const turn = pending.then(() => handleTurn(input, emit));
+      const turn = pending.then(async () => {
+        try {
+          await handleTurn(input, emit);
+        } catch (error) {
+          const reason = 'context-processing-error';
+          emit({id:input.id, stage:3, summary:'Context processing interrupted',
+            detail:JSON.stringify({reason, diagnostic:error.message})});
+          emit({id:input.id, failed:true, error:{code:reason},
+            answer:'This turn stopped while preparing its reading context. You can retry the request.'});
+        }
+      });
       pending = turn.catch(() => {});
       return turn;
     },
