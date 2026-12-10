@@ -37,7 +37,7 @@ try {
       const worker = new Worker(new URL('../pipeline.mjs', import.meta.url), {type: 'module'})
       try {
         for (const [i, turn] of scenario.turns.entries()) {
-          const output = await exchange(worker, {id: i + 1, reader, spell: Boolean(turn.spell), text: turn.text}, timeoutMs)
+          const output = await exchange(worker, {id: i + 1, reader, spell: Boolean(turn.spell), text: turn.text, readingText: scenario.readingText}, timeoutMs)
           await send('./record', {reader, scenario: scenario.id, turn: i, ...output})
           if (output.transportError) break
         }
