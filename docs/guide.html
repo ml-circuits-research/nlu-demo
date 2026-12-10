@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Field guide · SOP Lang</title>
+    <title>Documentation · SOP Lang</title>
     <link rel="icon" href="data:," />
     <script type="module" src="./style.mjs"></script>
   </head>
@@ -12,209 +12,211 @@
       <a class="brand" href="./"><i aria-hidden="true">⌁</i>SOP Lang</a>
       <nav aria-label="Main">
         <a href="./">Workbench</a
-        ><a aria-current="page" href="./guide.html">Field guide</a>
+        ><a aria-current="page" href="./guide.html">Documentation</a>
       </nav>
     </header>
     <main class="guide">
-      <p class="eyebrow">Circuit Chat</p>
-      <h1>Field guide<span>.</span></h1>
+      <h1>Documentation<span>.</span></h1>
       <p class="lede">
         Follow a request from the words on the screen to the evidence behind the
         answer.
       </p>
-      <h2>Reading a circuit</h2>
-      <p>
-        SOP Lang expresses a reading as connected typed records called wires. A
-        wire begins with an identifier and a type. Named roles hold values or
-        references to other wires. A schema describes which types, roles and
-        values a circuit accepts.
-      </p>
-      <pre>
+      <div class="guide-body">
+        <section>
+          <h2>Reading a circuit</h2>
+          <p>
+            SOP Lang expresses a reading as connected typed records called wires. A
+            wire begins with an identifier and a type. Named roles hold values or
+            references to other wires. A schema describes which types, roles and
+            values a circuit accepts.
+          </p>
+          <pre>
 @g1 semantic-goal.query concept="list" agent=assistant theme=$q1
 @q1 semantic-goal.query concept="fact" quantity=several</pre
-      >
-      <p>
-        In this reading of “List facts.” the first wire asks the assistant to
-        make a list. Its theme points to the second wire, which describes the
-        things to list.
-      </p>
-      <h2>From English to a goal</h2>
-      <p>
-        By default, the message editor uses your browser’s English spelling
-        suggestions. Accept an edit in the composer to include it in the
-        submitted text. The browser mode requires no spelling model download.
-        Choose Symbolic to apply the packaged checker after submission or
-        Off to disable spelling assistance in the editor and the pipeline.
-        The optional symbolic-spell hybrid checker scores alternative spellings
-        and spacing. The selected syntax reader, brainVSS or rVSS, builds a
-        circuit over the resulting English words. The semantic-goal rules
-        interpret those relationships and keep a session for later references.
-        Expand a stage in the execution trace to inspect the actual input or
-        circuit for that turn.
-      </p>
-      <h2>From a goal to an answer</h2>
-      <p>
-        A skill can translate a semantic goal into a desired fact. The
-        original goal-to-tool planner finds a provider for that fact, checks
-        its prerequisites, invokes it and records what happened. For a
-        supported factual query, an observed miss can enable a different
-        source. For a supported two-step property query, the value observed
-        in the first step supplies the subject of the second. Complete
-        arithmetic expressions and catalogued read skills also request a
-        result through a declared intent. Some specialized dialogue and
-        recovery paths still submit a named operation. The turn inspector
-        shows the actual requests and observations.
-      </p>
-      <h2>Evidence and session memory</h2>
-      <p>
-        “What is the capital of France?” uses a SQLite lookup with a
-        source-tagged answer. The world knowledge pack includes GeoNames country
-        attributes and PubChem element properties. “My name is Ada.” stores a
-        statement attributed to you for this session. “What is my name?” looks
-        up that statement. Conflicting user reports retain their separate
-        sources.
-      </p>
-      <p>
-        When the semantic goal loses an arithmetic operator, the arithmetic
-        skill can recover it from the validated syntax and the original request.
-        When several syntax readings remain plausible, the workbench can ask
-        which one you meant. A confirmed reading appears in the trace. The proof
-        ranker orders candidate premises for supported reasoning tools. A
-        verifier checks the resulting proof.
-      </p>
-      <p>
-        To keep a difficult reading, inspect the turn, open “Save a reading
-        example”, describe what you meant and download the JSON. The file
-        includes the preceding dialogue, the selected reader, its circuits, the
-        tool trace and the component revisions. Keep downloads locally until reviewed. The
-        <a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/diagnostics">diagnostic archive</a>
-        holds mixed captures for replay. The
-        <a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/fails">formalization error corpus</a>
-        indexes reviewed cases with a severe error in the semantic goal.
-      </p>
-      <h2>Proving a conclusion</h2>
-      <p>
-        Open “Explore a proof” to inspect a small board of named premises and
-        rules. Start the session and ask “Can you prove launch readiness?”.
-        You can edit the board and start a new session to try another set of
-        premises. Each rule derives its conclusion when all its premises hold.
-      </p>
-      <p>
-        Choose the compact model or the 57,841-parameter graph model to rank
-        candidate premises. A separate symbolic check follows the selected
-        rules to the requested conclusion and records its supporting premises.
-        An incomplete selection can leave a conclusion unproved. The
-        <a href="https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/intuition-graph">graph ranking experiment</a>
-        reports verified proofs at several premise budgets.
-      </p>
-      <h2>Looking up an attribute</h2>
-      <p>
-        Ask “How many sides does a hexagon have?” The world-fact skill matches
-        the complete semantic question to an entity and a typed attribute in
-        SOP Knowledge Worlds. Its local package covers 398 animals, shapes and
-        colours. Open the source to inspect the recorded value, its origin and
-        any derivation rule. Animal attributes marked typical describe a category.
-      </p>
-      <p>
-        The broader catalog imports declared properties in bulk from 33 worlds.
-        For a standalone property question, the chat checks the entity and
-        attribute against the complete reading and looks for an unambiguous
-        source record. The browser fetches small index and fact files as needed.
-        When several source records fit the same name, the chat asks which one
-        you mean. Reply with the distinguishing detail or a listed option number.
-        The source link opens the original SOP wire at its pinned revision.
-      </p>
-      <h2>Following a chain of facts</h2>
-      <p>Ask “What is the symbol of the base of time?” The first tool call
-        finds the base unit. Its verified observation identifies the unit
-        that the next tool call looks up. Open the source links to see both
-        recorded facts, or inspect the turn to see each request, observation
-        and stop reason. The agent stops when a link is missing or ambiguous,
-        or its shared read, time or data budget is exhausted.</p>
-      <h2>Reading an encyclopedia passage</h2>
-      <p>
-        Try “Who wrote Pride and Prejudice?” and open the source below the answer.
-        The planner searches the opening passages of 241,787 Simple English Wikipedia
-        articles, asks a local extractive reader to select a span and checks the
-        exact characters against the retrieved article. The source panel highlights
-        the words it used. A quotation can be exact even when the passage answers a
-        different question. The reader can abstain when evidence is weak.
-      </p>
-      <p>
-        The November 2023 snapshot loads in small compressed shards. The site
-        downloads the quantized reader and WebAssembly runtime on first use.
-        Article links lead to Wikipedia, where later edits may differ from
-        the stored passage. The execution trace retains the snapshot and source.
-      </p>
-      <h2>Reading your own text</h2>
-      <p>
-        Open “Read a passage”, paste up to 10,000 characters and start a passage
-        session. Ask questions about the text, then ask “Show me your source.” to recover the verified excerpt. The tool planner uses only the
-        selected passage as its source and highlights the words behind each
-        answer. Each passage has a content digest so an earlier citation cannot
-        silently refer to replacement text. Starting a new session clears the
-        passage. The text stays in the browser.
-      </p>
-      <h2>Definitions and follow-up questions</h2>
-      <p>
-        “What is a compass?” looks up the exact term in the lexical world from
-        sop-knowledge-worlds. Its archive contains 29,520 WordNet senses for
-        11,619 headwords. A result shows up to three senses and preserves their
-        source identifiers in the observation.
-      </p>
-      <p>
-        Try “Find the average for me.”, then “Use 4, 9, and 11.” and “Do the
-        same with 2, 4 and 6.”. The first reply asks for the number list
-        required by the tool. The next calculation can reuse the verified
-        operation with new operands. If there is no recent operation to repeat,
-        a recognized continuation asks which operation to apply and keeps the
-        numbers for one turn.
-      </p>
-      <h2>Planning and stopping</h2>
-      <p>
-        A tool request has a goal, typed arguments and a budget. The symbolic
-        loop chooses the next action, checks its observation and replans with
-        that evidence. It can finish, ask for missing input, exhaust its budget
-        or report that the goal is blocked. Expand Tool execution to inspect the
-        effective SOP request, calls and status. Some history and reasoning
-        tools use earlier observations as prerequisites.
-      </p>
-      <h2>Running on GitHub Pages</h2>
-      <p>
-        The page starts a JavaScript worker on the first request. The worker
-        loads the selected reader, model archives, tool implementations and
-        packaged knowledge from this site's build directory. SQLite runs locally
-        through WebAssembly. New session clears the dialogue and restores the
-        sample workspace. Switching readers also starts a new session. The
-        browser can cache the downloaded files.
-      </p>
-      <h2>Copying a conversation</h2>
-      <p>Choose <strong>Copy conversation</strong> to copy every turn, the answers, source links and timings. When clipboard access is unavailable, the workbench selects the transcript so you can copy it manually.</p>
-      <h2>Evaluation</h2>
-      <p>
-        The dialogue benchmark checks the actual calls, arguments, observations
-        and answers for successive turns. The classic probes run the same
-        pipeline in Node.js on sampled arithmetic and open-domain questions.
-        Results and observed failures are available in the
-        <a
-          href="https://github.com/ml-circuits-research/nlu-demo/blob/main/tests/ACCEPTANCE.md"
-          >dialogue report</a
-        >
-        and
-        <a
-          href="https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/classic/shipped-results.md"
-          >classic benchmark report</a
-        >.
-      </p>
-      <p>
-        For reading with a supplied passage, the
-        <a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/reading">SQuAD evaluation</a>
-        scores the answer and counts unresolved turns. The
-        <a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/coqa">CoQA evaluation</a>
-        keeps a conversation open across questions and uses the chat’s own
-        replies as history. Later turns measure a different capability from
-        answering one question about a paragraph.
-      </p>
+          >
+          <p>
+            In this reading of “List facts.” the first wire asks the assistant to
+            make a list. Its theme points to the second wire, which describes the
+            things to list.
+          </p>
+        </section>
+        <section>
+          <h2>From English to a goal</h2>
+          <p>
+            By default, the message editor uses your browser’s English spelling
+            suggestions. Accept an edit in the composer to include it in the
+            submitted text. The browser mode requires no spelling model download.
+            Choose Symbolic to apply the packaged checker after submission or
+            Off to disable spelling assistance in the editor and the pipeline.
+            The optional symbolic-spell hybrid checker scores alternative spellings
+            and spacing. The selected syntax reader, brainVSS or rVSS, builds a
+            circuit over the resulting English words. The semantic-goal rules
+            interpret those relationships and keep a session for later references.
+            Choose <strong>Execution trace</strong> below a reply to inspect the
+            recorded input, syntax, semantic goals and tool events. The dialog also
+            opens while a reply is pending, and new events appear as they arrive.
+          </p>
+        </section>
+        <section>
+          <h2>From a goal to an answer</h2>
+          <p>
+            A skill can translate a semantic goal into a desired fact. The
+            original goal-to-tool planner finds a provider for that fact, checks
+            its prerequisites, invokes it and records what happened. For a
+            supported factual query, an observed miss can enable a different
+            source. For a supported two-step property query, the value observed
+            in the first step supplies the subject of the second. Complete
+            arithmetic expressions and catalogued read skills also request a
+            result through a declared intent. Some specialized dialogue and
+            recovery paths still submit a named operation. The execution trace
+            shows the actual requests and observations.
+          </p>
+        </section>
+        <section>
+          <h2>Evidence and session memory</h2>
+          <p>
+            “What is the capital of France?” uses a SQLite lookup with a
+            source-tagged answer. The world knowledge pack includes GeoNames country
+            attributes and PubChem element properties. “My name is Ada.” stores a
+            statement attributed to you for this session. “What is my name?” looks
+            up that statement. Conflicting user reports retain their separate
+            sources.
+          </p>
+          <p>
+            When the semantic goal loses an arithmetic operator, the arithmetic
+            skill can recover it from the validated syntax and the original request.
+            When several syntax readings remain plausible, the workbench can ask
+            which one you meant. A confirmed reading appears in the trace. The proof
+            ranker orders candidate premises for supported reasoning tools. A
+            verifier checks the resulting proof.
+          </p>
+          <p>
+            To keep a difficult reading, open the execution trace, select “Save a reading
+            example”, describe what you meant and download the JSON. The file
+            includes the preceding dialogue, the selected reader, its circuits, the
+            tool trace and the component revisions. Keep downloads locally until reviewed. The
+            <a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/diagnostics">diagnostic archive</a>
+            holds mixed captures for replay. The
+            <a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/fails">formalization error corpus</a>
+            indexes reviewed cases with a severe error in the semantic goal.
+          </p>
+        </section>
+        <section>
+          <h2>Looking up an attribute</h2>
+          <p>
+            Ask “How many sides does a hexagon have?” The world-fact skill matches
+            the complete semantic question to an entity and a typed attribute in
+            SOP Knowledge Worlds. Its local package covers 398 animals, shapes and
+            colours. Open the source to inspect the recorded value, its origin and
+            any derivation rule. Animal attributes marked typical describe a category.
+          </p>
+          <p>
+            The broader catalog imports declared properties in bulk from 33 worlds.
+            For a standalone property question, the chat checks the entity and
+            attribute against the complete reading and looks for an unambiguous
+            source record. The browser fetches small index and fact files as needed.
+            When several source records fit the same name, the chat asks which one
+            you mean. Reply with the distinguishing detail or a listed option number.
+            The source link opens the original SOP wire at its pinned revision.
+          </p>
+        </section>
+        <section>
+          <h2>Following a chain of facts</h2>
+          <p>Ask “What is the symbol of the base of time?” The first tool call
+            finds the base unit. Its verified observation identifies the unit
+            that the next tool call looks up. Open the source links to see both
+            recorded facts, or inspect the turn to see each request, observation
+            and stop reason. The agent stops when a link is missing or ambiguous,
+            or its shared read, time or data budget is exhausted.</p>
+        </section>
+        <section>
+          <h2>Reading an encyclopedia passage</h2>
+          <p>
+            Try “Who wrote Pride and Prejudice?” and open the source below the answer.
+            The planner searches the opening passages of 241,787 Simple English Wikipedia
+            articles, asks a local extractive reader to select a span and checks the
+            exact characters against the retrieved article. The source panel highlights
+            the words it used. A quotation can be exact even when the passage answers a
+            different question. The reader can abstain when evidence is weak.
+          </p>
+          <p>
+            The November 2023 snapshot loads in small compressed shards. The site
+            downloads the quantized reader and WebAssembly runtime on first use.
+            Article links lead to Wikipedia, where later edits may differ from
+            the stored passage. The execution trace retains the snapshot and source.
+          </p>
+        </section>
+        <section>
+          <h2>Definitions and follow-up questions</h2>
+          <p>
+            “What is a compass?” looks up the exact term in the lexical world from
+            sop-knowledge-worlds. Its archive contains 29,520 WordNet senses for
+            11,619 headwords. A result shows up to three senses and preserves their
+            source identifiers in the observation.
+          </p>
+          <p>
+            Try “Find the average for me.”, then “Use 4, 9, and 11.” and “Do the
+            same with 2, 4 and 6.”. The first reply asks for the number list
+            required by the tool. The next calculation can reuse the verified
+            operation with new operands. If there is no recent operation to repeat,
+            a recognized continuation asks which operation to apply and keeps the
+            numbers for one turn.
+          </p>
+        </section>
+        <section>
+          <h2>Planning and stopping</h2>
+          <p>
+            A tool request has a goal, typed arguments and a budget. The symbolic
+            loop chooses the next action, checks its observation and replans with
+            that evidence. It can finish, ask for missing input, exhaust its budget
+            or report that the goal is blocked. Open the execution trace for the
+            effective SOP request, observed tool calls and status. Some history and reasoning
+            tools use earlier observations as prerequisites.
+          </p>
+        </section>
+        <section>
+          <h2>Running on GitHub Pages</h2>
+          <p>
+            The page starts a JavaScript worker on the first request. The worker
+            loads the selected reader, model archives, tool implementations and
+            packaged knowledge from this site's build directory. SQLite runs locally
+            through WebAssembly. New session clears the dialogue and restores the
+            sample workspace. Switching readers also starts a new session. The
+            browser can cache the downloaded files.
+          </p>
+        </section>
+        <section>
+          <h2>Copying a conversation</h2>
+          <p>Choose <strong>Copy conversation</strong> to copy every turn, the answers, source links and timings. When clipboard access is unavailable, the workbench selects the transcript so you can copy it manually.</p>
+        </section>
+        <section>
+          <h2>Evaluation</h2>
+          <p>
+            The dialogue benchmark checks the actual calls, arguments, observations
+            and answers for successive turns. The classic probes run the same
+            pipeline in Node.js on sampled arithmetic and open-domain questions.
+            Results and observed failures are available in the
+            <a
+              href="https://github.com/ml-circuits-research/nlu-demo/blob/main/tests/ACCEPTANCE.md"
+              >dialogue report</a
+            >
+            and
+            <a
+              href="https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/classic/shipped-results.md"
+              >classic benchmark report</a
+            >.
+          </p>
+          <p>
+            For reading with a supplied passage, the
+            <a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/reading">SQuAD evaluation</a>
+            scores the answer and counts unresolved turns. The
+            <a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/coqa">CoQA evaluation</a>
+            keeps a conversation open across questions and uses the chat’s own
+            replies as history. Later turns measure a different capability from
+            answering one question about a paragraph.
+          </p>
+        </section>
+      </div>
       <p><a href="./">Open the workbench →</a></p>
     </main>
   </body>

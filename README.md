@@ -2,13 +2,13 @@
 
 A static English chat workbench for the SOP Lang pipeline. Each turn exposes spelling, syntax, semantic goals, skill grounding and the tool observation. The browser loads local JavaScript modules, ZIP archives and SQLite WebAssembly. The published site needs only static file hosting.
 
-[Open Circuit Chat on GitHub Pages](https://ml-circuits-research.github.io/nlu-demo/) · [Field guide](https://ml-circuits-research.github.io/nlu-demo/guide.html)
+[Open Circuit Chat on GitHub Pages](https://ml-circuits-research.github.io/nlu-demo/) · [Documentation](https://ml-circuits-research.github.io/nlu-demo/guide.html)
 
 ## Run
 
 Serve the repository root with any static file server and open `/docs/`. For example, run `python3 -m http.server 8080` and open `http://localhost:8080/docs/`. The included build artifacts work without Python or Node.js on the host. Module workers and model fetching require HTTP on localhost or HTTPS.
 
-For GitHub Pages select **Deploy from a branch**, **main**, **/docs**. All application and model paths are relative to the site. The field guide is available from the workbench navigation.
+For GitHub Pages select **Deploy from a branch**, **main**, **/docs**. All application and model paths are relative to the site. Documentation is available from the workbench navigation.
 
 ## Refresh the packaged components
 
@@ -20,7 +20,7 @@ The [MVP parity audit](ARCHITECTURE-AUDIT.md) describes the original planner, mo
 
 ## Evaluate a build
 
-The [field guide](docs/guide.html) explains the execution stages, model archives, session memory, and how to export a difficult reading. The [formalization error corpus](fails/README.md) indexes confirmed severe errors. The [diagnostic archive](benchmarks/diagnostics/README.md) keeps mixed observations for replay.
+The [documentation](docs/guide.html) explains the execution stages, model archives, session memory, and how to export a difficult reading. The [formalization error corpus](fails/README.md) indexes confirmed severe errors. The [diagnostic archive](benchmarks/diagnostics/README.md) keeps mixed observations for replay.
 
 Run `node tests/benchmark.mjs` for the regression dialogues and `node tests/benchmark.mjs --fixtures tests/fixtures/acceptance-v2.json` for the cross-domain suite. The [acceptance report](tests/ACCEPTANCE.md) distinguishes first-run scores from replay after diagnosis. The [classic probes](benchmarks/classic/README.md) run the shipped pipeline against public benchmark questions in Node.js.
 

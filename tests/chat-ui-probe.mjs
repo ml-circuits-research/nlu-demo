@@ -1,0 +1,129 @@
+// Run against a local static docs server and an isolated Chromium CDP session.
+import assert from 'node:assert/strict';
+import {setTimeout} from 'node:timers/promises';
+
+const [cdpUrl, appUrl] = process.argv.slice(2);
+if (!cdpUrl || !appUrl) throw Error('Usage: node tests/chat-ui-probe.mjs CDP_URL APP_URL');
+const pages = await fetch(cdpUrl + '/json/list').then((response) => response.json());
+const socket = new WebSocket(pages.find(({type}) => type === 'page').webSocketDebuggerUrl);
+await new Promise((resolve, reject) => {
+  socket.onopen = resolve;
+  socket.onerror = reject;
+});
+const pending = new Map();
+let sequence = 0;
+socket.onmessage = ({data}) => {
+  const envelope = JSON.parse(data);
+  if (!envelope.id) return;
+  const callback = pending.get(envelope.id);
+  pending.delete(envelope.id);
+  if (!callback) return;
+  if (envelope.error) callback.reject(Error(envelope.error.message));
+  else callback.resolve(envelope.result);
+};
+function send(method, params = {}) {
+  return new Promise((resolve, reject) => {
+    pending.set(++sequence, {resolve, reject});
+    socket.send(JSON.stringify({id: sequence, method, params}));
+  });
+}
+async function inspect(expression) {
+  const reply = await send('Runtime.evaluate', {expression, returnByValue: true,
+    awaitPromise: true, userGesture: true});
+  if (reply.exceptionDetails)
+    throw Error(reply.exceptionDetails.exception?.description ?? reply.exceptionDetails.text);
+  return reply.result.value;
+}
+async function wait(expression) {
+  const limit = Date.now() + 90_000;
+  while (Date.now() < limit) {
+    if (await inspect(expression)) return;
+    await setTimeout(80);
+  }
+  throw Error('Timeout for ' + expression);
+}
+const width = '(document.querySelector("main").getBoundingClientRect().width / window.innerWidth)';
+const fits = 'document.documentElement.scrollWidth <= window.innerWidth';
+
+try {
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false
+  });
+  await send('Page.navigate', {url: appUrl});
+  await wait('document.querySelector("#composer")?.onsubmit instanceof Function');
+  assert.ok(await inspect(width) >= 0.8);
+  assert.ok(await inspect(fits));
+  assert.equal(await inspect('document.querySelector("nav a[href*=guide]").textContent'), 'Documentation');
+  assert.equal(await inspect('Boolean(document.querySelector("#reading-source, #proof-settings"))'), false);
+  assert.equal(await inspect('document.querySelector("#copy-chat").disabled'), true);
+
+  const example = 'document.querySelector("[data-prompt*=\'12 plus\']")';
+  await inspect(example + '.click()');
+  assert.equal(await inspect('document.querySelector("#message").value'), 'What is 12 plus 37?');
+  assert.equal(await inspect('document.querySelectorAll(".msg").length'), 0);
+  await inspect(`
+    document.querySelector('#reader').value = 'rvss';
+    document.querySelector('#composer').requestSubmit();
+    document.querySelector('.trace-link').click();
+  `);
+  assert.ok(await inspect('document.querySelector("#trace-dialog").open'));
+  assert.equal(await inspect('document.querySelector("#trace-status").textContent'), 'Starting request…');
+  assert.equal(await inspect('document.activeElement.textContent'), 'Close');
+  await wait('document.querySelector("#trace li details")');
+  await inspect('document.querySelector("#trace li details").open = true');
+  await wait('document.querySelector("#trace-status").textContent === "Reply received"');
+  assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /49/u);
+  assert.ok(await inspect('document.querySelector("#trace li details").open'));
+  assert.match(await inspect('document.querySelector("#trace").textContent'), /rational/u);
+  assert.match(await inspect('document.querySelector("#trace").textContent'), /observations/u);
+  assert.equal(await inspect('document.querySelector("#example").hidden'), false);
+
+  await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27});
+  await send('Input.dispatchKeyEvent', {type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27});
+  await wait('!document.querySelector("#trace-dialog").open');
+  await wait('document.activeElement.getAttribute("aria-label") === "Execution trace for turn 1"');
+
+  await inspect(`
+    document.querySelector('#message').value = 'What is 11 plus 12?';
+    document.querySelector('#composer').requestSubmit();
+    document.querySelector('.trace-link').click();
+  `);
+  await wait('!document.querySelector("#send").disabled');
+  assert.match(await inspect('document.querySelector("#turn").textContent'), /^Turn 1/u);
+  assert.doesNotMatch(await inspect('document.querySelector("#trace").textContent'), /11 plus 12/u);
+  await inspect('document.querySelector("#trace-dialog [method=dialog] button").click()');
+
+  // The visible fallback must contain the entire conversation if clipboard permission is denied.
+  await inspect(`
+    document.execCommand = () => false;
+    Object.defineProperty(navigator.clipboard, 'writeText', {value: async () => { throw Error('denied'); }});
+    document.querySelector('#copy-chat').click();
+  `);
+  await wait('document.querySelector("#transcript-dialog").open');
+  const transcript = await inspect('document.querySelector("#transcript-text").value');
+  for (const text of ['What is 12 plus 37?', '49', 'What is 11 plus 12?', '23', 'Turn 2'])
+    assert.ok(transcript.includes(text));
+  await inspect('document.querySelector("#transcript-dialog").close()');
+  await inspect('document.querySelector("#reset").click()');
+  assert.ok(await inspect('document.querySelector("#copy-chat").disabled'));
+
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 390, height: 844, deviceScaleFactor: 2, mobile: true
+  });
+  assert.ok(await inspect(width) >= 0.8);
+  assert.ok(await inspect(fits));
+  await inspect(example + '.click();document.querySelector("#composer").requestSubmit();document.querySelector(".trace-link").click()');
+  await wait('document.querySelector("#trace-status").textContent === "Reply received"');
+  assert.ok(await inspect('document.querySelector("#trace-dialog").getBoundingClientRect().width <= window.innerWidth'));
+  await send('Page.navigate', {url: new URL('./guide.html', appUrl).href});
+  await wait('document.querySelector("main h1")?.textContent.startsWith("Documentation")');
+  assert.ok(await inspect(width) >= 0.8);
+  assert.ok(await inspect(fits));
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false
+  });
+  assert.ok(await inspect(width) >= 0.8);
+  console.log('Desktop and mobile chat, live trace, focus, copy fallback, reset and documentation passed.');
+} finally {
+  socket.close();
+}
