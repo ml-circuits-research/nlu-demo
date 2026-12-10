@@ -236,26 +236,107 @@ var knowledgeTools = Object.freeze([{
   run: listCapabilities
 }]);
 
+// skills/arithmetic/numbers.mjs
+var digit = /^\d{1,128}$/u;
+var small = new Map([
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
+  "nineteen"
+].map((word2, value) => [word2, value]));
+var tens = new Map(["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"].map((word2, index) => [word2, (index + 2) * 10]));
+var scales = new Map(["thousand", "million", "billion", "trillion", "quadrillion", "quintillion"].map((word2, index) => [word2, 1000n ** BigInt(index + 1)]));
+var tokens = (text) => text.toLowerCase().match(/\d+|\p{L}+(?:-\p{L}+)?|[^\s]/gu) ?? [];
+function hyphenated(word2) {
+  if (!word2?.includes("-")) return null;
+  const [decade, unit] = word2.split("-");
+  const one2 = small.get(unit);
+  return tens.has(decade) && one2 > 0 && one2 < 10 ? [decade, unit] : null;
+}
+function evidenceTokens(text) {
+  return tokens(text).flatMap((word2) => hyphenated(word2) ?? [word2]);
+}
+function underHundred(input, start) {
+  const token = input[start], compact = hyphenated(token);
+  if (compact) return { value: tens.get(compact[0]) + small.get(compact[1]), end: start + 1 };
+  if (small.has(token)) return { value: small.get(token), end: start + 1 };
+  if (!tens.has(token)) return null;
+  const one2 = small.get(input[start + 1]);
+  return one2 > 0 && one2 < 10 ? { value: tens.get(token) + one2, end: start + 2 } : { value: tens.get(token), end: start + 1 };
+}
+function group(input, start) {
+  const head = underHundred(input, start);
+  if (!head || head.value < 1 || head.value > 9 || input[head.end] !== "hundred") return head;
+  const and = input[head.end + 1] === "and";
+  const tail = underHundred(input, head.end + (and ? 2 : 1));
+  if (tail?.value > 0) return { value: 100 * head.value + tail.value, end: tail.end };
+  return { value: 100 * head.value, end: head.end + 1 };
+}
+function readInteger(input, start) {
+  if (digit.test(input[start])) return { value: input[start], end: start + 1 };
+  let current = group(input, start), total = 0n, previous;
+  while (current) {
+    const scale = scales.get(input[current.end]);
+    if (!scale) return { value: String(total + BigInt(current.value)), end: current.end };
+    if (current.value === 0 || previous !== void 0 && scale >= previous) return null;
+    total += BigInt(current.value) * scale;
+    previous = scale;
+    const end = current.end + 1;
+    const and = input[end] === "and";
+    current = group(input, end + (and ? 1 : 0));
+    if (!current?.value) return { value: String(total), end };
+    if (and) return { value: String(total + BigInt(current.value)), end: current.end };
+  }
+  return null;
+}
+
 // skills/arithmetic/index.mjs
-var tokens = (text) => text.toLowerCase().match(/\d+|\p{L}+|[^\s]/gu) ?? [];
-var integer = /^\d{1,128}$/u;
 var unsupported = Object.freeze({ status: "unmatched" });
 var asList = (value) => Array.isArray(value) ? value : [value];
-function readExpression(input, operators) {
-  let at = 0;
+var unary = /* @__PURE__ */ new Set(["-", "minus", "negative"]);
+var lexicalSlots = /* @__PURE__ */ new Set(["head", "dependent", "modifier", "verb", "discourse", "marker", "conjunction"]);
+var syntaxTypes = /* @__PURE__ */ new Set(["syntax.clause", "syntax.nominal", "syntax.relation", "syntax.coordination"]);
+var punctuation = /* @__PURE__ */ new Set(["(", ")", ","]);
+function expressionReader(input, operators) {
+  let at = 0, operands = 0;
+  function literal() {
+    const negative = unary.has(input[at]);
+    if (negative) at++;
+    const number2 = readInteger(input, at);
+    if (!number2) return null;
+    at = number2.end;
+    operands++;
+    const leaf = { value: number2.value };
+    return negative ? { op: "negate", args: [leaf] } : leaf;
+  }
   function atom() {
     if (input[at] === "(") {
       at++;
-      const value2 = expression(0);
-      return input[at++] === ")" ? value2 : null;
+      const value = expression(0);
+      return input[at++] === ")" ? value : null;
     }
-    if (input[at] === "-") {
+    if (input[at] === "-" && input[at + 1] === "(") {
       at++;
       const child = atom();
       return child && { op: "negate", args: [child] };
     }
-    const value = input[at++];
-    return integer.test(value) ? { value } : null;
+    return literal();
   }
   function expression(minimum) {
     let left = atom();
@@ -269,58 +350,128 @@ function readExpression(input, operators) {
     }
     return left;
   }
-  const tree2 = expression(0);
-  return at === input.length && tree2?.op ? tree2 : null;
+  return {
+    literal,
+    done: () => at === input.length,
+    read() {
+      const tree2 = expression(0);
+      return at === input.length && operands >= 2 ? tree2 : null;
+    }
+  };
 }
 function matchFrame(frame, input, operators) {
-  const slots = {};
-  let at = 0;
-  for (const part of frame.pattern.split(" ")) {
-    if (part === "EXPR") return readExpression(input.slice(at), operators);
-    if (part === "A" || part === "B") {
-      const value = input[at++];
-      if (!integer.test(value)) return null;
-      slots[part] = { value };
-    } else if (input[at++] !== part) return null;
+  const parts = frame.pattern.split(" ");
+  if (parts.at(-1) === "EXPR") {
+    const prefix2 = parts.slice(0, -1);
+    return prefix2.every((word2, index) => input[index] === word2) ? expressionReader(input.slice(prefix2.length), operators).read() : null;
   }
-  return at === input.length && slots.A && slots.B ? { op: frame.op, args: [slots.A, slots.B] } : null;
+  const [verb, left, separator, right] = parts;
+  if (parts.length !== 4 || input[0] !== verb || !["AB", "BA"].includes(left + right)) return null;
+  const literal = (words3) => {
+    const reader = expressionReader(words3, operators), value = reader.literal();
+    return reader.done() ? value : null;
+  };
+  let expression;
+  for (let at = 2; at < input.length - 1; at++) {
+    if (input[at] !== separator) continue;
+    const first = literal(input.slice(1, at)), second = literal(input.slice(at + 1));
+    if (!first || !second) continue;
+    if (expression) return null;
+    expression = { op: frame.op, args: left === "A" ? [first, second] : [second, first] };
+  }
+  return expression ?? null;
+}
+function syntaxSupports(source2, input, kind) {
+  if (typeof source2 !== "string" || source2.length > 16384) return false;
+  const { wires } = parseSop(source2);
+  if (!wires.length || wires.length > 64 || wires.some((wire) => !syntaxTypes.has(wire.type))) return false;
+  const principal = wires.filter((wire) => wire.type === "syntax.clause" && wire.form !== "nonfinite");
+  const forms = kind === "task" ? ["imperative"] : ["interrogative", "fragment"];
+  if (principal.length !== 1 || !forms.includes(principal[0].form)) return false;
+  const links = new Map(wires.map((wire) => [wire.id.$ref, /* @__PURE__ */ new Set()]));
+  if (links.size !== wires.length) return false;
+  const available = /* @__PURE__ */ new Map();
+  for (const wire of wires) for (const [slot, field2] of Object.entries(wire)) {
+    if (slot === "id" || slot === "type") continue;
+    for (const value of asList(field2)) {
+      if (value?.$ref) {
+        if (!links.has(value.$ref)) return false;
+        links.get(wire.id.$ref).add(value.$ref);
+        links.get(value.$ref).add(wire.id.$ref);
+      } else if (lexicalSlots.has(slot) && typeof value === "string") {
+        for (const word2 of evidenceTokens(value)) {
+          if (!punctuation.has(word2)) available.set(word2, (available.get(word2) ?? 0) + 1);
+        }
+      }
+    }
+  }
+  const connected = /* @__PURE__ */ new Set([principal[0].id.$ref]);
+  for (const id of connected) for (const other of links.get(id)) connected.add(other);
+  if (connected.size !== wires.length) return false;
+  for (const word2 of input.flatMap(evidenceTokens)) {
+    if (punctuation.has(word2)) continue;
+    const count = available.get(word2) ?? 0;
+    if (!count) return false;
+    if (count === 1) available.delete(word2);
+    else available.set(word2, count - 1);
+  }
+  return !available.size;
 }
 function createArithmeticGrounder({ grammarText }) {
   const { wires } = parseSop(grammarText);
   const operators = wires.filter((w) => w.type === "arithmetic.operator").flatMap(
     (w) => asList(w.surface).map((surface) => ({ op: w.op, precedence: w.precedence, words: tokens(surface) }))
   ).sort((a, b) => b.words.length - a.words.length);
+  const wrappers = new Set(wires.filter((w) => w.type === "arithmetic.wrapper").flatMap((w) => asList(w.surface)));
   const frames2 = wires.filter((w) => w.type === "arithmetic.frame");
-  return (goal, { syntax, text }) => {
-    if (syntax?.length !== 1 || !checkSemanticGoal(goal).ok) return unsupported;
+  const ground = (goal, { syntax, text } = {}) => {
+    if (!Array.isArray(syntax) || syntax.length !== 1 || typeof text !== "string" || text.length > 16384 || !checkSemanticGoal(goal).ok) return unsupported;
     const { wires: meaning } = parseSop(goal);
     const kind = meaning[0].type.slice("semantic-goal.".length);
-    if (!["task", "query"].includes(kind) || meaning.some((w) => w.polarity || w.given || w.depends)) return unsupported;
+    if (!["task", "query", "suggestion"].includes(kind) || meaning.some((w) => w.polarity || w.given || w.depends)) return unsupported;
     const input = tokens(text);
     if (input.length > 96) return unsupported;
     if (["?", ".", "!"].includes(input.at(-1))) input.pop();
+    const evidence = input.slice();
     if (input[0] === "please") input.shift();
-    const numbers = input.filter((v) => integer.test(v));
-    if (numbers.length < 2) return unsupported;
-    const retained = meaning.flatMap((w) => Object.entries(w).filter(([k]) => !["id", "type"].includes(k)).flatMap(([, value]) => asList(value).filter((v) => typeof v === "number" || typeof v === "string").flatMap((v) => tokens(String(v)))));
-    if (!numbers.every((n) => retained.includes(n))) return unsupported;
-    const quoted = [...syntax[0].matchAll(/"(?:[^"\\]|\\.)*"/gu)].flatMap((m) => tokens(JSON.parse(m[0])));
-    if (!input.filter((w) => w !== "(" && w !== ")").every((w) => quoted.includes(w))) return unsupported;
+    if (kind !== "task" && wrappers.has(input[0])) {
+      input.shift();
+      if (input[0] === ",") input.shift();
+    }
     for (const frame of frames2.filter((f) => f.kind === kind)) {
       const expression = matchFrame(frame, input, operators);
-      if (expression) {
-        const tool2 = "math.rational.evaluate";
-        return {
-          status: "grounded",
-          skill: "arithmetic",
-          tool: tool2,
-          requestText: cognitiveRequest(tool2, { expression }),
-          evidence: { frame: frame.id.$ref, syntax: syntax[0], semanticGoal: goal }
-        };
+      if (!expression) continue;
+      const withoutCourtesy = evidence[0] === "please" ? evidence.slice(1) : evidence;
+      try {
+        if (!syntaxSupports(syntax[0], evidence, kind) && (withoutCourtesy === evidence || !syntaxSupports(syntax[0], withoutCourtesy, kind))) return unsupported;
+      } catch {
+        return unsupported;
       }
+      const tool2 = "math.rational.evaluate";
+      return {
+        status: "grounded",
+        skill: "arithmetic",
+        tool: tool2,
+        requestText: cognitiveRequest(tool2, { expression }),
+        evidence: { frame: frame.id.$ref, syntax: syntax[0], semanticGoal: goal }
+      };
     }
     return unsupported;
   };
+  ground.recover = ({ text, syntax, unread, goals }) => {
+    if (!Array.isArray(goals) || goals.length || !Array.isArray(unread) || unread.length)
+      return unsupported;
+    const semanticGoal = '@goal semantic-goal.query concept="amount" quantity=asked';
+    const plan = ground(semanticGoal, { text, syntax });
+    if (plan.status !== "grounded") return unsupported;
+    return { ...plan, evidence: {
+      ...plan.evidence,
+      semanticGoal,
+      originalGoals: [],
+      reconstruction: "complete arithmetic expression in the selected syntax"
+    } };
+  };
+  return ground;
 }
 
 // skills/dialogue/history-reference.mjs
@@ -604,7 +755,7 @@ var participant = (slot, name) => slot.kind === "atom" && slot.value === name;
 var items = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
 var lower3 = (value) => typeof value === "string" ? value.toLowerCase() : "";
 var detWords = /* @__PURE__ */ new Set(["the", "this", "these", "those", "all", "any", "which", "what"]);
-var syntaxTypes = new Map([
+var syntaxTypes2 = new Map([
   ...types,
   ["facts", types.get("fact")],
   ["questions", types.get("question")],
@@ -635,7 +786,7 @@ function syntaxEvidence(source2, tool2, scopeEvidence, projected) {
         const parent = byId.get(wire.from?.$ref);
         const marker = lower3(wire.marker);
         const inCurrentScope = isLocalScope(wire, target);
-        const nominalList = marker === "of" && lower3(parent?.head) === "list" && syntaxTypes.get(lower3(target?.head)) === tool2;
+        const nominalList = marker === "of" && lower3(parent?.head) === "list" && syntaxTypes2.get(lower3(target?.head)) === tool2;
         if (!inCurrentScope && !nominalList && !(marker === "for" && lower3(target?.head) === "me"))
           return { safe: false, referential: false };
         continue;
@@ -648,7 +799,7 @@ function syntaxEvidence(source2, tool2, scopeEvidence, projected) {
         return detWords.has(word2) || localDeterminers.has(word2) || scopeEvidence.has(`compound:${noun}:${word2}`);
       }))
         return { safe: false, referential: false };
-      const nominalTool = syntaxTypes.get(noun);
+      const nominalTool = syntaxTypes2.get(noun);
       if (nominalTool) {
         if (nominalTool !== tool2)
           return { safe: false, referential: false };
@@ -2078,228 +2229,6 @@ var evidenceTools = [
   }
 ];
 
-// skills/qa-retrieval/provenance.mjs
-var revision = "fb26a3073b1fe636c97302890a27b491d6530130";
-var source = "Natural Questions Open (train)";
-var dataPath = "nq_open/NQ-open.train.jsonl";
-var sourceURL = "https://raw.githubusercontent.com/google-research-datasets/natural-questions/" + revision + "/" + dataPath;
-var sourceSha256 = "0c93aaf13b12f855628489665e4ef85ffb8573ad444646f11f4fabdc57a0aabf";
-var datasetLicense = "https://creativecommons.org/licenses/by-sa/3.0/";
-var rows = 87925;
-var citationOf = (line) => "https://github.com/google-research-datasets/natural-questions/blob/" + revision + "/" + dataPath + "#L" + line;
-
-// skills/qa-retrieval/index.mjs
-var TOOL = "knowledge.answer-question";
-var WH = /^(?:who|what|when|where|which|why|how|whose|whom)\s/u;
-var WRAPPER = /^(?:please tell me|could you tell me|can you tell me|i would like to know)\s+/u;
-var VOLATILE = /\b(?:now|today|currently|current|latest|tomorrow|yesterday|(?:this|last|next) (?:week|month|year))\b/u;
-var DEICTIC = /\b(?:this|that|these|those) (?:person|place|thing|one|day|week|year)\b/u;
-var STOP = /* @__PURE__ */ new Set([
-  "a",
-  "an",
-  "the",
-  "is",
-  "was",
-  "are",
-  "were",
-  "in",
-  "of",
-  "on",
-  "by",
-  "at",
-  "for",
-  "to",
-  "does",
-  "did",
-  "do",
-  "has",
-  "have",
-  "had",
-  "who",
-  "what",
-  "which",
-  "where",
-  "when",
-  "why",
-  "how",
-  "with"
-]);
-var LIMIT = 0.84;
-var MARGIN = 0.04;
-var normalizeQuestion = (text) => text.normalize("NFC").trim().replace(/\s+/gu, " ").replace(/\s*\?$/u, "").toLowerCase();
-var terms = (text) => [...new Set((text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) ?? []).filter((word2) => !STOP.has(word2)))];
-var questionClass = (text) => text.startsWith("which person ") ? "who" : year.test(text) ? "when" : text.split(" ", 1)[0];
-var protectedScope = (text) => (text.match(/\b(?:[0-9]+|no|not|never|without|except|before|after|from|to|between|since|until)\b/gu) ?? []).join(" ");
-function sameSharedOrder(query5, candidate) {
-  const other = terms(candidate);
-  const left = query5.filter((word2) => other.includes(word2));
-  const right = other.filter((word2) => query5.includes(word2));
-  return left.every((word2, i) => word2 === right[i]);
-}
-function standAlone(sop) {
-  if (typeof sop !== "string" || sop.length > 8192 || !checkSemanticGoal(sop).ok) return false;
-  const wires = parseSop(sop).wires;
-  return wires[0]?.type === "semantic-goal.query" && wires.every((wire) => ["semantic-goal.query", "semantic-goal.info"].includes(wire.type) && !["given", "depends", "inferred", "speaker", "condition", "concession", "exception"].some((key) => wire[key] !== void 0));
-}
-var author = /^who (?:wrote|is the author of) (.+)$/u;
-var year = /^(?:in )?what year ((?:did|was|were|is|are|had|has|have|will) .+)$/u;
-var scopeWords = /\b(?:of|in|for|at|as|on|from|to|by|or|and|before|after|against|since|except|not|never|without|with|during|if|when|where|which|who|than)\b/u;
-var literalEntity = (name) => /^[\p{L}\p{N}][\p{L}\p{N} -]{0,120}$/u.test(name) && !scopeWords.test(name) && !/\b[0-9]{4}\b/u.test(name);
-function createEquivalence(roles) {
-  const role = "(" + roles.join("|") + ")";
-  const ofRole = new RegExp("^what is the " + role + " of (.+)$", "u");
-  const hasRole = new RegExp("^what is (.+)['\u2019]s " + role + "$", "u");
-  return (text) => {
-    const temporal = year.exec(text);
-    if (temporal) return JSON.stringify(["year", temporal[1]]);
-    const writer = author.exec(text);
-    if (writer && literalEntity(writer[1])) return JSON.stringify(["author", writer[1]]);
-    const of = ofRole.exec(text), possessive = hasRole.exec(text);
-    const parts = of ? [of[1], of[2]] : possessive ? [possessive[2], possessive[1]] : null;
-    return parts && literalEntity(parts[1]) ? JSON.stringify(parts) : null;
-  };
-}
-function questionText(text) {
-  if (typeof text !== "string" || text.length > 1024) return null;
-  const query5 = normalizeQuestion(text);
-  const unwrapped = query5.replace(WRAPPER, "");
-  const root = unwrapped === query5 ? query5 : unwrapped.replace(/^(?:"([^"]+)"|“([^”]+)”)$/u, (_, plain, curly) => normalizeQuestion(plain ?? curly));
-  return (WH.test(root) || year.test(root)) && !root.includes("?") && !VOLATILE.test(root) && !DEICTIC.test(root) ? { query: query5, root } : null;
-}
-function isQuestionCandidate(sop, text) {
-  return questionText(text) !== null && standAlone(sop);
-}
-function createIndex(records3, roles) {
-  const equivalence = createEquivalence(roles);
-  const exact = /* @__PURE__ */ new Map(), equivalents = /* @__PURE__ */ new Map(), posting = /* @__PURE__ */ new Map(), docNorm = [];
-  for (const [id, record] of records3.entries()) {
-    const key = normalizeQuestion(record.question);
-    if (!exact.has(key)) exact.set(key, []);
-    exact.get(key).push(id);
-    const pattern = equivalence(key);
-    if (pattern) {
-      if (!equivalents.has(pattern)) equivalents.set(pattern, []);
-      equivalents.get(pattern).push(id);
-    }
-    for (const term of terms(key)) {
-      if (!posting.has(term)) posting.set(term, []);
-      posting.get(term).push(id);
-    }
-    docNorm.push(0);
-  }
-  const weights = /* @__PURE__ */ new Map();
-  for (const [term, ids] of posting) {
-    const weight = Math.log1p((records3.length - ids.length + 0.5) / (ids.length + 0.5)) ** 2;
-    weights.set(term, weight);
-    for (const id of ids) docNorm[id] += weight;
-  }
-  function resultFor(ids, match) {
-    const first = records3[ids[0]];
-    const compatible = first.answer.find((answer) => ids.every((id) => records3[id].answer.some((candidate) => candidate.normalize("NFC").toLowerCase() === answer.normalize("NFC").toLowerCase())));
-    if (compatible === void 0) return { status: "ambiguous", sourceQuestion: first.question };
-    const line = ids[0] + 1;
-    return {
-      status: "answered",
-      match,
-      answer: compatible,
-      sourceQuestion: first.question,
-      source,
-      citation: citationOf(line),
-      recordId: "nq-open-train:" + line
-    };
-  }
-  function lookup(text, { exactOnly = false, threshold = LIMIT } = {}) {
-    const compatible = questionText(text);
-    if (!compatible) return { status: "unmatched" };
-    const { query: query5, root } = compatible;
-    if (exact.has(query5)) return resultFor(exact.get(query5), "exact");
-    if (exactOnly) return { status: "unmatched" };
-    if (query5 !== root && exact.has(root)) return resultFor(exact.get(root), "paraphrase");
-    const pattern = equivalence(root);
-    if (pattern && equivalents.has(pattern)) return resultFor(equivalents.get(pattern), "paraphrase");
-    const overlap = /* @__PURE__ */ new Map();
-    let norm = 0, known = 0;
-    const queryTerms = terms(root);
-    for (const term of queryTerms) {
-      const weight = weights.get(term) ?? Math.log1p(records3.length) ** 2;
-      norm += weight;
-      if (!posting.has(term)) continue;
-      known++;
-      for (const id of posting.get(term)) overlap.set(id, (overlap.get(id) ?? 0) + weight);
-    }
-    if (known < 2) return { status: "unmatched" };
-    const scope = protectedScope(root), kind = questionClass(root);
-    const ranked = [...overlap].map(([id, weight]) => ({ id, score: weight / Math.sqrt(norm * docNorm[id]) })).filter(({ id, score }) => {
-      if (score < threshold - MARGIN) return false;
-      const candidate = normalizeQuestion(records3[id].question);
-      return questionText(candidate) !== null && protectedScope(candidate) === scope && questionClass(candidate) === kind && sameSharedOrder(queryTerms, candidate);
-    }).sort((a, b) => b.score - a.score || a.id - b.id);
-    if (!ranked.length || ranked[0].score < threshold) return { status: "unmatched" };
-    const best = ranked[0], question = records3[best.id].question;
-    const next = ranked.find((candidate) => normalizeQuestion(records3[candidate.id].question) !== normalizeQuestion(question));
-    if (next && best.score - next.score < MARGIN) return { status: "unmatched" };
-    return { status: "related", sourceQuestion: question, score: best.score };
-  }
-  return Object.freeze({ size: records3.length, lookup });
-}
-async function loadQuestionIndex(bytes) {
-  const files = await readZipFiles(bytes, { maxBytes: 10 * 1024 * 1024, maxFiles: 4 });
-  const [metadata, ...extra] = parseSop(files.get("metadata.sop") ?? "").wires;
-  const data = files.get("NQ-open.train.jsonl");
-  if (metadata?.type !== "qa.archive" || extra.length || metadata.source !== source || metadata.revision !== revision || metadata.license !== datasetLicense || metadata.url !== sourceURL || (metadata.digest ?? metadata.sha256) !== sourceSha256 || metadata.sha256 !== void 0 && metadata.sha256 !== sourceSha256 || metadata.rows !== rows || !data || !files.get("NOTICE.txt") || await sha256(new TextEncoder().encode(data)) !== sourceSha256) {
-    throw Error("Expected the pinned Natural Questions Open training index");
-  }
-  const roleWires = parseSop(files.get("roles.sop") ?? "").wires;
-  const roles = roleWires.map((wire) => wire.phrase);
-  if (!roles.length || roles.length > 64 || new Set(roles).size !== roles.length || roleWires.some((wire) => wire.type !== "qa.role" || Object.keys(wire).length !== 3 || typeof wire.phrase !== "string" || !/^[a-z]+(?: [a-z]+)*$/u.test(wire.phrase))) {
-    throw Error("Invalid standalone question roles");
-  }
-  const records3 = data.trimEnd().split("\n").map((line) => JSON.parse(line));
-  if (records3.length !== rows || records3.some((row) => typeof row.question !== "string" || !Array.isArray(row.answer) || !row.answer.length || row.answer.some((answer) => typeof answer !== "string" || !answer.trim()))) {
-    throw Error("Invalid Natural Questions Open training rows");
-  }
-  return createIndex(records3, roles);
-}
-function createQuestionGrounder(questionIndex) {
-  return (sop, { text } = {}) => {
-    if (!isQuestionCandidate(sop, text)) return { status: "unmatched" };
-    const match = questionIndex.lookup(text);
-    if (match.status === "related" || match.status === "ambiguous") {
-      return {
-        status: match.status,
-        sourceQuestion: match.sourceQuestion,
-        message: match.status === "related" ? "I found a related question. Did you mean \u201C" + match.sourceQuestion + "\u201D?" : "The archived annotations disagree for this question."
-      };
-    }
-    if (match.status !== "answered") return { status: "unmatched" };
-    return {
-      status: "grounded",
-      tool: TOOL,
-      skill: "question-retrieval",
-      requestText: cognitiveRequest(TOOL, { sop, text })
-    };
-  };
-}
-var qaTools = Object.freeze([{
-  name: TOOL,
-  family: "knowledge",
-  kind: "read",
-  description: "Retrieve a source-attributed answer to a standalone question in the pinned training archive.",
-  semantics: "Answer an exact match or an explicitly recognized grammatical paraphrase. Lexical similarity only proposes a question for confirmation.",
-  limits: "Only the local NQ-Open training archive. One standalone semantic-goal query and at most 1,024 source-text characters.",
-  inputFields: [field("sop", "string"), field("text", "string")],
-  sample: { input: { sop: '@g semantic-goal.query concept="film" location=asked', text: "where did they film hot tub time machine" } },
-  run({ sop, text }, { questionIndex } = {}) {
-    const match = questionIndex && isQuestionCandidate(sop, text) ? questionIndex.lookup(text) : { status: "unmatched" };
-    if (match.status !== "answered") {
-      return result({}, "The training archive has no confirmed answer for this question.", { status: "not-found", epistemic: "summary" });
-    }
-    const { status: status2, ...value } = match;
-    const evidence = [{ recordId: value.recordId, source: value.source, citation: value.citation }];
-    return result(value, "The training annotation lists \u201C" + value.answer + "\u201D. Source " + source + ".", { epistemic: "observed", evidence });
-  }
-}]);
-
 // skills/lexicon/index.mjs
 var unmatched = Object.freeze({ status: "unmatched" });
 var nounPhrase = "[\\p{L}][\\p{L}'\u2019-]*(?:\\s+[\\p{L}][\\p{L}'\u2019-]*){0,4}";
@@ -2689,10 +2618,10 @@ var identity = (domain, entity) => stableKey([domain, entity]);
 var propertyKey = (domain, key) => domain + "." + key;
 var valuesBy = (map, key) => map.get(key) ?? [];
 var zipEntries = ["registry.sop", "projection.sop", "facts.sop", "aliases.sop", "ATTRIBUTION.txt"];
-var revision2 = "3b2deebd85aa6ca070b7dc2ce94ff775fc891658";
+var revision = "3b2deebd85aa6ca070b7dc2ce94ff775fc891658";
 var scopes = /* @__PURE__ */ new Set(["typical", "class", "definition", "convention"]);
 var licenses = Object.freeze({ license: "CC0-1.0", licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/" });
-var pin = "https://github.com/ml-circuits-research/sop-knowledge-worlds/blob/" + revision2 + "/";
+var pin = "https://github.com/ml-circuits-research/sop-knowledge-worlds/blob/" + revision + "/";
 var backend = /* @__PURE__ */ new WeakMap();
 function sourceField(row, current, legacy) {
   if (row[current] !== void 0 && row[legacy] !== void 0 && row[current] !== row[legacy])
@@ -2817,7 +2746,7 @@ async function loadWorldFactsZip(bytes) {
         url: row.url,
         source: "SOP Knowledge Worlds \xB7 " + row.source,
         title: "SOP Knowledge Worlds \xB7 " + entity.domain,
-        sourceRevision: revision2,
+        sourceRevision: revision,
         derived: row.derived,
         ...licenses,
         ...row.named && { named: row.named },
@@ -2921,7 +2850,6 @@ var conversationToolDefinitions = Object.freeze([
   ...factualTools,
   ...claimTools,
   ...lexicalTools,
-  ...qaTools,
   ...evidenceTools,
   ...passageDialogueTools,
   ...historySelectionTools
@@ -3210,9 +3138,9 @@ function syntaxGraph(wires, root) {
   function terms2(reference) {
     const node = byId.get(reference?.$ref);
     if (node?.type === "syntax.coordination") {
-      const group = pick(reference, "syntax.coordination", ["conjunct", "conjunction"]);
-      const conjuncts = list6(group?.conjunct);
-      if (!group || group.conjunction !== "and" || conjuncts.length < 2) return null;
+      const group2 = pick(reference, "syntax.coordination", ["conjunct", "conjunction"]);
+      const conjuncts = list6(group2?.conjunct);
+      if (!group2 || group2.conjunction !== "and" || conjuncts.length < 2) return null;
       const values = conjuncts.map(numericTerm);
       return values.includes(null) ? null : values;
     }
@@ -3521,6 +3449,228 @@ function createContinuationGrounder({ catalog, ground }) {
   }
   return { ground: groundContinuation, observe, beginTurn, retainPending, takePending };
 }
+
+// skills/qa-retrieval/provenance.mjs
+var revision2 = "fb26a3073b1fe636c97302890a27b491d6530130";
+var source = "Natural Questions Open (train)";
+var dataPath = "nq_open/NQ-open.train.jsonl";
+var sourceURL = "https://raw.githubusercontent.com/google-research-datasets/natural-questions/" + revision2 + "/" + dataPath;
+var sourceSha256 = "0c93aaf13b12f855628489665e4ef85ffb8573ad444646f11f4fabdc57a0aabf";
+var datasetLicense = "https://creativecommons.org/licenses/by-sa/3.0/";
+var rows = 87925;
+var citationOf = (line) => "https://github.com/google-research-datasets/natural-questions/blob/" + revision2 + "/" + dataPath + "#L" + line;
+
+// skills/qa-retrieval/index.mjs
+var TOOL = "knowledge.answer-question";
+var WH = /^(?:who|what|when|where|which|why|how|whose|whom)\s/u;
+var WRAPPER = /^(?:please tell me|could you tell me|can you tell me|i would like to know)\s+/u;
+var VOLATILE = /\b(?:now|today|currently|current|latest|tomorrow|yesterday|(?:this|last|next) (?:week|month|year))\b/u;
+var DEICTIC = /\b(?:this|that|these|those) (?:person|place|thing|one|day|week|year)\b/u;
+var STOP = /* @__PURE__ */ new Set([
+  "a",
+  "an",
+  "the",
+  "is",
+  "was",
+  "are",
+  "were",
+  "in",
+  "of",
+  "on",
+  "by",
+  "at",
+  "for",
+  "to",
+  "does",
+  "did",
+  "do",
+  "has",
+  "have",
+  "had",
+  "who",
+  "what",
+  "which",
+  "where",
+  "when",
+  "why",
+  "how",
+  "with"
+]);
+var LIMIT = 0.84;
+var MARGIN = 0.04;
+var normalizeQuestion = (text) => text.normalize("NFC").trim().replace(/\s+/gu, " ").replace(/\s*\?$/u, "").toLowerCase();
+var terms = (text) => [...new Set((text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) ?? []).filter((word2) => !STOP.has(word2)))];
+var questionClass = (text) => text.startsWith("which person ") ? "who" : year.test(text) ? "when" : text.split(" ", 1)[0];
+var protectedScope = (text) => (text.match(/\b(?:[0-9]+|no|not|never|without|except|before|after|from|to|between|since|until)\b/gu) ?? []).join(" ");
+function sameSharedOrder(query5, candidate) {
+  const other = terms(candidate);
+  const left = query5.filter((word2) => other.includes(word2));
+  const right = other.filter((word2) => query5.includes(word2));
+  return left.every((word2, i) => word2 === right[i]);
+}
+function standAlone(sop) {
+  if (typeof sop !== "string" || sop.length > 8192 || !checkSemanticGoal(sop).ok) return false;
+  const wires = parseSop(sop).wires;
+  return wires[0]?.type === "semantic-goal.query" && wires.every((wire) => ["semantic-goal.query", "semantic-goal.info"].includes(wire.type) && !["given", "depends", "inferred", "speaker", "condition", "concession", "exception"].some((key) => wire[key] !== void 0));
+}
+var author = /^who (?:wrote|is the author of) (.+)$/u;
+var year = /^(?:in )?what year ((?:did|was|were|is|are|had|has|have|will) .+)$/u;
+var scopeWords = /\b(?:of|in|for|at|as|on|from|to|by|or|and|before|after|against|since|except|not|never|without|with|during|if|when|where|which|who|than)\b/u;
+var literalEntity = (name) => /^[\p{L}\p{N}][\p{L}\p{N} -]{0,120}$/u.test(name) && !scopeWords.test(name) && !/\b[0-9]{4}\b/u.test(name);
+function createEquivalence(roles) {
+  const role = "(" + roles.join("|") + ")";
+  const ofRole = new RegExp("^what is the " + role + " of (.+)$", "u");
+  const hasRole = new RegExp("^what is (.+)['\u2019]s " + role + "$", "u");
+  return (text) => {
+    const temporal = year.exec(text);
+    if (temporal) return JSON.stringify(["year", temporal[1]]);
+    const writer = author.exec(text);
+    if (writer && literalEntity(writer[1])) return JSON.stringify(["author", writer[1]]);
+    const of = ofRole.exec(text), possessive = hasRole.exec(text);
+    const parts = of ? [of[1], of[2]] : possessive ? [possessive[2], possessive[1]] : null;
+    return parts && literalEntity(parts[1]) ? JSON.stringify(parts) : null;
+  };
+}
+function questionText(text) {
+  if (typeof text !== "string" || text.length > 1024) return null;
+  const query5 = normalizeQuestion(text);
+  const unwrapped = query5.replace(WRAPPER, "");
+  const root = unwrapped === query5 ? query5 : unwrapped.replace(/^(?:"([^"]+)"|“([^”]+)”)$/u, (_, plain, curly) => normalizeQuestion(plain ?? curly));
+  return (WH.test(root) || year.test(root)) && !root.includes("?") && !VOLATILE.test(root) && !DEICTIC.test(root) ? { query: query5, root } : null;
+}
+function isQuestionCandidate(sop, text) {
+  return questionText(text) !== null && standAlone(sop);
+}
+function createIndex(records3, roles) {
+  const equivalence = createEquivalence(roles);
+  const exact = /* @__PURE__ */ new Map(), equivalents = /* @__PURE__ */ new Map(), posting = /* @__PURE__ */ new Map(), docNorm = [];
+  for (const [id, record] of records3.entries()) {
+    const key = normalizeQuestion(record.question);
+    if (!exact.has(key)) exact.set(key, []);
+    exact.get(key).push(id);
+    const pattern = equivalence(key);
+    if (pattern) {
+      if (!equivalents.has(pattern)) equivalents.set(pattern, []);
+      equivalents.get(pattern).push(id);
+    }
+    for (const term of terms(key)) {
+      if (!posting.has(term)) posting.set(term, []);
+      posting.get(term).push(id);
+    }
+    docNorm.push(0);
+  }
+  const weights = /* @__PURE__ */ new Map();
+  for (const [term, ids] of posting) {
+    const weight = Math.log1p((records3.length - ids.length + 0.5) / (ids.length + 0.5)) ** 2;
+    weights.set(term, weight);
+    for (const id of ids) docNorm[id] += weight;
+  }
+  function resultFor(ids, match) {
+    const first = records3[ids[0]];
+    const compatible = first.answer.find((answer) => ids.every((id) => records3[id].answer.some((candidate) => candidate.normalize("NFC").toLowerCase() === answer.normalize("NFC").toLowerCase())));
+    if (compatible === void 0) return { status: "ambiguous", sourceQuestion: first.question };
+    const line = ids[0] + 1;
+    return {
+      status: "answered",
+      match,
+      answer: compatible,
+      sourceQuestion: first.question,
+      source,
+      citation: citationOf(line),
+      recordId: "nq-open-train:" + line
+    };
+  }
+  function lookup(text, { exactOnly = false, threshold = LIMIT } = {}) {
+    const compatible = questionText(text);
+    if (!compatible) return { status: "unmatched" };
+    const { query: query5, root } = compatible;
+    if (exact.has(query5)) return resultFor(exact.get(query5), "exact");
+    if (exactOnly) return { status: "unmatched" };
+    if (query5 !== root && exact.has(root)) return resultFor(exact.get(root), "paraphrase");
+    const pattern = equivalence(root);
+    if (pattern && equivalents.has(pattern)) return resultFor(equivalents.get(pattern), "paraphrase");
+    const overlap = /* @__PURE__ */ new Map();
+    let norm = 0, known = 0;
+    const queryTerms = terms(root);
+    for (const term of queryTerms) {
+      const weight = weights.get(term) ?? Math.log1p(records3.length) ** 2;
+      norm += weight;
+      if (!posting.has(term)) continue;
+      known++;
+      for (const id of posting.get(term)) overlap.set(id, (overlap.get(id) ?? 0) + weight);
+    }
+    if (known < 2) return { status: "unmatched" };
+    const scope = protectedScope(root), kind = questionClass(root);
+    const ranked = [...overlap].map(([id, weight]) => ({ id, score: weight / Math.sqrt(norm * docNorm[id]) })).filter(({ id, score }) => {
+      if (score < threshold - MARGIN) return false;
+      const candidate = normalizeQuestion(records3[id].question);
+      return questionText(candidate) !== null && protectedScope(candidate) === scope && questionClass(candidate) === kind && sameSharedOrder(queryTerms, candidate);
+    }).sort((a, b) => b.score - a.score || a.id - b.id);
+    if (!ranked.length || ranked[0].score < threshold) return { status: "unmatched" };
+    const best = ranked[0], question = records3[best.id].question;
+    const next = ranked.find((candidate) => normalizeQuestion(records3[candidate.id].question) !== normalizeQuestion(question));
+    if (next && best.score - next.score < MARGIN) return { status: "unmatched" };
+    return { status: "related", sourceQuestion: question, score: best.score };
+  }
+  return Object.freeze({ size: records3.length, lookup });
+}
+async function loadQuestionIndex(bytes) {
+  const files = await readZipFiles(bytes, { maxBytes: 10 * 1024 * 1024, maxFiles: 4 });
+  const [metadata, ...extra] = parseSop(files.get("metadata.sop") ?? "").wires;
+  const data = files.get("NQ-open.train.jsonl");
+  if (metadata?.type !== "qa.archive" || extra.length || metadata.source !== source || metadata.revision !== revision2 || metadata.license !== datasetLicense || metadata.url !== sourceURL || (metadata.digest ?? metadata.sha256) !== sourceSha256 || metadata.sha256 !== void 0 && metadata.sha256 !== sourceSha256 || metadata.rows !== rows || !data || !files.get("NOTICE.txt") || await sha256(new TextEncoder().encode(data)) !== sourceSha256) {
+    throw Error("Expected the pinned Natural Questions Open training index");
+  }
+  const roleWires = parseSop(files.get("roles.sop") ?? "").wires;
+  const roles = roleWires.map((wire) => wire.phrase);
+  if (!roles.length || roles.length > 64 || new Set(roles).size !== roles.length || roleWires.some((wire) => wire.type !== "qa.role" || Object.keys(wire).length !== 3 || typeof wire.phrase !== "string" || !/^[a-z]+(?: [a-z]+)*$/u.test(wire.phrase))) {
+    throw Error("Invalid standalone question roles");
+  }
+  const records3 = data.trimEnd().split("\n").map((line) => JSON.parse(line));
+  if (records3.length !== rows || records3.some((row) => typeof row.question !== "string" || !Array.isArray(row.answer) || !row.answer.length || row.answer.some((answer) => typeof answer !== "string" || !answer.trim()))) {
+    throw Error("Invalid Natural Questions Open training rows");
+  }
+  return createIndex(records3, roles);
+}
+function createQuestionGrounder(questionIndex) {
+  return (sop, { text } = {}) => {
+    if (!isQuestionCandidate(sop, text)) return { status: "unmatched" };
+    const match = questionIndex.lookup(text);
+    if (match.status === "related" || match.status === "ambiguous") {
+      return {
+        status: match.status,
+        sourceQuestion: match.sourceQuestion,
+        message: match.status === "related" ? "I found a related question. Did you mean \u201C" + match.sourceQuestion + "\u201D?" : "The archived annotations disagree for this question."
+      };
+    }
+    if (match.status !== "answered") return { status: "unmatched" };
+    return {
+      status: "grounded",
+      tool: TOOL,
+      skill: "question-retrieval",
+      requestText: cognitiveRequest(TOOL, { sop, text })
+    };
+  };
+}
+var qaTools = Object.freeze([{
+  name: TOOL,
+  family: "knowledge",
+  kind: "read",
+  description: "Retrieve a source-attributed answer to a standalone question in the pinned training archive.",
+  semantics: "Answer an exact match or an explicitly recognized grammatical paraphrase. Lexical similarity only proposes a question for confirmation.",
+  limits: "Only the local NQ-Open training archive. One standalone semantic-goal query and at most 1,024 source-text characters.",
+  inputFields: [field("sop", "string"), field("text", "string")],
+  sample: { input: { sop: '@g semantic-goal.query concept="film" location=asked', text: "where did they film hot tub time machine" } },
+  run({ sop, text }, { questionIndex } = {}) {
+    const match = questionIndex && isQuestionCandidate(sop, text) ? questionIndex.lookup(text) : { status: "unmatched" };
+    if (match.status !== "answered") {
+      return result({}, "The training archive has no confirmed answer for this question.", { status: "not-found", epistemic: "summary" });
+    }
+    const { status: status2, ...value } = match;
+    const evidence = [{ recordId: value.recordId, source: value.source, citation: value.citation }];
+    return result(value, "The training annotation lists \u201C" + value.answer + "\u201D. Source " + source + ".", { epistemic: "observed", evidence });
+  }
+}]);
 
 // skills/passage-search/index.mjs
 var stops = new Set("a an and are at be been being but by did do does for from had has have how i in is it its of on or s she that the their them they this to was were what when where which who why will with would you your".split(" "));

@@ -41,7 +41,8 @@ export async function startAgent(
   workspace,
   historySource,
   readingText,
-  proof
+  proof,
+  reportStatus = () => {}
 ) {
   const [runtime, tools, knowledge] = await Promise.all([
     import('./build/agent/runtime.mjs'),
@@ -65,6 +66,7 @@ export async function startAgent(
     resources.catalogSnapshot = store.exportDatabase();
   }
   async function openFacts() {
+    reportStatus('Opening the fact database…');
     const facts = await knowledge.loadKnowledgeZip(
       await bytes('agent/factual-knowledge.zip')
     );
@@ -203,21 +205,14 @@ export async function startAgent(
         })),
       async passageQA() {
         if (!resources.passageQA) {
+          reportStatus('Opening the passage reader…');
           const {openPassageQA} = await import('./build/agent/passage-qa.mjs');
           resources.passageQA = await openPassageQA({
             assets: await bytes('agent/passage-qa-assets.zip')
           });
         }
+        reportStatus('Reading passages…');
         return resources.passageQA;
-      },
-      questionIndex: {
-        lookup(text, options) {
-          return (
-            resources.questionIndex?.lookup(text, options) ?? {
-              status: 'unmatched'
-            }
-          );
-        }
       },
       claimMemory,
       lexicon: async () =>
@@ -233,6 +228,7 @@ export async function startAgent(
   });
   return {
     ground,
+    recoverFragment: math.recover,
     groundProof(sop, evidence) {
       return tools.groundProofQuery(sop, {
         ...evidence,
@@ -241,7 +237,7 @@ export async function startAgent(
     },
     isReadOnly(plan) {
       return (
-        definitions.find((tool) => tool.name === plan.tool)?.kind === 'read'
+        ['read', 'pure'].includes(definitions.find((tool) => tool.name === plan.tool)?.kind)
       );
     },
     groundPassage(sop, evidence) {
@@ -264,17 +260,6 @@ export async function startAgent(
     retainPending: continuation.retainPending,
     takePending: continuation.takePending,
     clearContinuation: () => continuation.observe(),
-    async groundQuestion(sop, text) {
-      if (!tools.isQuestionCandidate(sop, text)) return {status: 'unmatched'};
-      if (!resources.questionIndex)
-        resources.questionIndex = await tools.loadQuestionIndex(
-          await bytes('agent/qa-questions.zip')
-        );
-      resources.groundQuestion ??= tools.createQuestionGrounder(
-        resources.questionIndex
-      );
-      return resources.groundQuestion(sop, {text});
-    },
     describePlan(plan) {
       const definition = definitions.find((tool) => tool.name === plan.tool);
       const {wires} = runtime.parseSop(plan.requestText);

@@ -36,7 +36,10 @@
         <section class="card chat" aria-label="Chat">
           <div class="bar">
             <h2>Conversation</h2>
-            <button class="quiet" id="reset">New session</button>
+            <div class="conversation-actions">
+              <button type="button" class="quiet" id="copy-chat" aria-live="polite" disabled>Copy conversation</button>
+              <button type="button" class="quiet" id="reset">New session</button>
+            </div>
           </div>
           <div class="scroll" id="scroll">
             <section id="welcome">
@@ -114,6 +117,12 @@
         </aside>
       </div>
     </main>
+    <dialog id="transcript-dialog" aria-labelledby="transcript-title">
+      <h2 id="transcript-title">Copy conversation</h2>
+      <label for="transcript-text">Select and copy the transcript</label>
+      <textarea id="transcript-text" rows="11" readonly></textarea>
+      <form method="dialog"><button class="quiet">Close</button></form>
+    </dialog>
     <script type="module" src="./chat.mjs"></script>
   </body>
 </html>

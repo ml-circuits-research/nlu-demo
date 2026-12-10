@@ -28,7 +28,11 @@ function inspect(turn) {
   }
   selected = turn;
   $('example').hidden = !turn?.done;
-  $('turn').textContent = turn ? 'Turn ' + turn.id : '';
+  $('turn').textContent = turn
+    ? 'Turn ' +
+      turn.id +
+      (turn.elapsedMs === undefined ? '' : ' · ' + duration(turn.elapsedMs))
+    : '';
   $('trace').replaceChildren(
     ...stages.map(([label, title, hint], i) => {
       const el = node('section', '', 'step');
@@ -104,8 +108,67 @@ function message(text, author, turn) {
   $('messages').append(el);
   $('scroll').scrollTop = $('scroll').scrollHeight;
 }
+function duration(ms) {
+  return (ms / 1000).toFixed(1) + ' s';
+}
+function transcript() {
+  const blocks = ['Circuit Chat'];
+  if (readingText) blocks.push('Supplied passage\n' + readingText);
+  if (proofSession)
+    blocks.push(
+      'Proof workspace (' + proofSession.ranker + ')\n' + proofSession.text
+    );
+  for (const turn of turns) {
+    blocks.push('You\n' + turn.text);
+    blocks.push(
+      'Circuit Chat\n' + (turn.done ? turn.answer : '[Reply pending]')
+    );
+    const sources = (turn.sources ?? [])
+      .map((source) => {
+        if (source.sourceType === 'user') return 'Supplied passage';
+        return [source.title, source.url].filter(Boolean).join(' · ');
+      })
+      .filter(Boolean);
+    if (sources.length)
+      blocks.push('Sources\n' + [...new Set(sources)].join('\n'));
+  }
+  const diagnostics = turns.map((turn) =>
+    [
+      'Turn ' + turn.id,
+      turn.reader,
+      turn.spell ? 'spelling on' : 'spelling off',
+      turn.elapsedMs === undefined ? 'pending' : duration(turn.elapsedMs),
+      turn.trace[3]?.summary
+    ]
+      .filter(Boolean)
+      .join(' · ')
+  );
+  return blocks.concat('Turn details\n' + diagnostics.join('\n')).join('\n\n');
+}
+$('copy-chat').onclick = async () => {
+  const text = transcript();
+  try {
+    await navigator.clipboard.writeText(text);
+    $('copy-chat').textContent = 'Copied';
+  } catch {
+    $('transcript-text').value = text;
+    const dialog = $('transcript-dialog');
+    dialog.showModal();
+    $('transcript-text').focus();
+    $('transcript-text').select();
+    try {
+      if (document.execCommand('copy')) {
+        dialog.close();
+        $('copy-chat').textContent = 'Copied';
+      }
+    } catch {
+      // The selected transcript remains available for the browser's Copy action.
+    }
+  }
+};
 function complete(text, status, sources = []) {
   if (!current) return;
+  current.elapsedMs = performance.now() - current.started;
   current.done = true;
   current.answer = text;
   current.sources = sources;
@@ -113,8 +176,8 @@ function complete(text, status, sources = []) {
   inspect(current);
   current = null;
   $('send').disabled = false;
-  $('status').textContent = status;
-  $('message').focus();
+  $('status').textContent = status + ' · ' + duration(turns.at(-1).elapsedMs);
+  $('message').focus({preventScroll: true});
 }
 function startWorker() {
   const instance = new Worker(new URL('./pipeline.mjs', import.meta.url), {
@@ -166,6 +229,8 @@ function reset(source = null, proof = null) {
       ? 'Ask for a proof…'
       : 'Write a message in English…';
   turns.length = 0;
+  $('copy-chat').disabled = true;
+  $('copy-chat').textContent = 'Copy conversation';
   $('messages').replaceChildren();
   $('welcome').hidden = false;
   $('welcome-title').textContent = source
@@ -236,15 +301,20 @@ $('composer').onsubmit = (event) => {
   current = {
     id: turns.length + 1,
     text,
+    started: performance.now(),
     reader: $('reader').value,
     spell: $('spell').checked,
     ...(proofSession && {proofRanker: proofSession.ranker}),
     trace: []
   };
   turns.push(current);
+  $('copy-chat').disabled = false;
+  $('copy-chat').textContent = 'Copy conversation';
   $('welcome').hidden = true;
   $('send').disabled = true;
-  $('status').textContent = 'Starting local runtime…';
+  $('status').textContent = worker
+    ? 'Processing request…'
+    : 'Starting chat session…';
   message(text, 'You', current);
   inspect(current);
   $('message').value = '';

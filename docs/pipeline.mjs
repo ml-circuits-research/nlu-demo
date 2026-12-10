@@ -10,10 +10,10 @@ export function createPipeline({
   proof,
   history = []
 } = {}) {
+  let reportStatus;
   let language,
     agent,
-    choices = [],
-    pendingArchiveQuestion;
+    choices = [];
   const archive = structuredClone(history);
   async function correct(text) {
     if (!resources.spellChecker) {
@@ -86,6 +86,7 @@ export function createPipeline({
       }
       emit({id, ...data});
     };
+    reportStatus = (status) => send({status});
     function recordResponse(plan, response, selectionEligible = false) {
       const row = agent.session.dialogue.history.at(-1);
       if (
@@ -104,7 +105,7 @@ export function createPipeline({
       agent.observe({plan, response, turn: turn.order, selectionEligible});
     }
     const stage = (stage, summary, detail) => send({stage, summary, detail});
-    async function execute(plans, {replan, related} = {}) {
+    async function execute(plans, {replan} = {}) {
       const results = [],
         answers = [];
       const queue = [...plans],
@@ -176,15 +177,6 @@ export function createPipeline({
         const citations = response.observation?.value?.citations;
         if (response.status === 'solved' && Array.isArray(citations))
           sources.push(...citations);
-        if (related && stopped?.status === 'not-found') {
-          pendingArchiveQuestion = related.sourceQuestion;
-          turn.status = 'needs_input';
-          answers.push(
-            related.message +
-              ' Reply yes to look up its recorded answer, or rephrase your question.'
-          );
-          break;
-        }
         answers.push(
           response.question
             ? agent.questionText(response.question)
@@ -322,51 +314,30 @@ export function createPipeline({
         });
         return;
       }
-      let confirmedSource;
-      if (pendingArchiveQuestion) {
-        if (/^(?:yes|confirm)[.!]?$/iu.test(text.trim()))
-          confirmedSource = pendingArchiveQuestion;
-        pendingArchiveQuestion = undefined;
-        if (/^(?:no|cancel|stop)[.!]?$/iu.test(text.trim())) {
-          send({answer: 'Source question cancelled.'});
-          return;
-        }
-      }
       send({
         status: spell
-          ? 'Loading spell checker and checking input…'
+          ? resources.spellChecker
+            ? 'Checking spelling…'
+            : 'Opening spell checker…'
           : 'Reading input…'
       });
-      const clean = confirmedSource ?? (spell ? await correct(text) : text);
+      const clean = spell ? await correct(text) : text;
       stage(
         0,
-        confirmedSource
-          ? 'Confirmed source question'
-          : spell
-            ? clean === text
-              ? 'Spelling preserved'
-              : 'Correction applied'
-            : 'Spell check off',
+        spell
+          ? clean === text
+            ? 'Spelling preserved'
+            : 'Correction applied'
+          : 'Spell check off',
         clean
       );
-      send({status: 'Loading ' + reader + ' and reading the request…'});
-      language ??= await createLanguage(reader, resources);
-      async function readTurn() {
-        if (!confirmedSource) return language.read(clean);
-        // Archived search queries often omit sentence case and final punctuation.
-        // Confirmation selects this standalone source question without inheriting pronouns.
-        const standalone = await createLanguage(reader, resources);
-        const sentence =
-          confirmedSource[0].toUpperCase() +
-          confirmedSource.slice(1).replace(/[?.!]+$/u, '') +
-          '?';
-        try {
-          return await standalone.read(sentence);
-        } finally {
-          await standalone.close();
-        }
+      if (!language) {
+        if (!resources.readers.has(reader))
+          send({status: 'Opening ' + reader + '…'});
+        language = await createLanguage(reader, resources);
       }
-      const {goals, error, syntax, unread} = await readTurn();
+      send({status: 'Interpreting the request…'});
+      const {goals, error, syntax, unread} = await language.read(clean);
       stage(
         1,
         reader + ' · ' + syntax.length + ' syntax circuit(s)',
@@ -407,37 +378,21 @@ export function createPipeline({
         return;
       }
       if (error) throw Error(error);
-      send({status: 'Loading tool knowledge and planning…'});
+
       semantic = goals.length === 1 ? goals[0].sop : undefined;
       if (!agent) {
+        send({status: 'Opening the tool library…'});
         agent = await startAgent(
           resources,
           workspace,
           () => archive,
           readingText,
-          proof
+          proof,
+          (status) => reportStatus(status)
         );
         agent.beginTurn(turn.order);
       }
-      if (confirmedSource) {
-        const plan =
-          goals.length === 1
-            ? await agent.groundQuestion(goals[0].sop, confirmedSource)
-            : {status: 'unmatched'};
-        if (plan.status === 'grounded') await execute([plan]);
-        else {
-          agent.observe();
-          stage(
-            3,
-            'Source question unresolved',
-            JSON.stringify({status: 'unmatched', calls: []})
-          );
-          send({
-            answer: 'I could not verify the selected question in this context.'
-          });
-        }
-        return;
-      }
+      send({status: 'Planning the response…'});
       async function groundPassage() {
         // Preserve the spelling of names in independent source lookups. A correction
         // to an unfamiliar title or surname can otherwise change the requested subject.
@@ -577,6 +532,15 @@ export function createPipeline({
         }
         return;
       }
+      if (!goals.length && clean === text) {
+        const recovered = agent.recoverFragment({text, syntax, unread, goals});
+        if (recovered.status === 'grounded' && agent.isReadOnly(recovered)) {
+          semantic = recovered.evidence.semanticGoal;
+          stage(2, 'Recovered from a complete expression', semantic);
+          await execute([recovered]);
+          return;
+        }
+      }
       const findings = goals.flatMap(
         (goal) => agent.checkGoal(goal.sop).findings
       );
@@ -632,7 +596,7 @@ export function createPipeline({
               !p.requestText || !['grounded', 'needs_input'].includes(p.status)
           );
       if (missing) {
-        if (rejected && clean !== text && !confirmedSource) {
+        if (rejected && clean !== text) {
           const raw = await language.originalReading(text);
           if (raw) {
             let selected = false;
@@ -651,12 +615,8 @@ export function createPipeline({
                   wholeQuestion: true
                 };
                 let plan = agent.ground(sop, evidence);
-                if (plan.status === 'unmatched') {
-                  const archive = await agent.groundQuestion(sop, text);
-                  if (archive.status === 'grounded') plan = archive;
-                  else if (archive.status !== 'ambiguous')
-                    plan = agent.groundPassage(sop, evidence);
-                }
+                if (plan.status === 'unmatched')
+                  plan = agent.groundPassage(sop, evidence);
                 if (plan.status === 'grounded' && agent.isReadOnly(plan)) {
                   await raw.select();
                   selected = true;
@@ -749,48 +709,9 @@ export function createPipeline({
           return;
         }
         if (goals.length === 1 && missing.status === 'unmatched') {
-          const archivePlan = await agent.groundQuestion(goals[0].sop, text);
-          if (archivePlan.status === 'grounded') {
-            await execute([archivePlan]);
-            return;
-          }
           const passage = await groundPassage();
-          if (
-            passage.status === 'grounded' &&
-            archivePlan.status !== 'ambiguous'
-          ) {
-            await execute([passage], {
-              related:
-                archivePlan.status === 'related' ? archivePlan : undefined
-            });
-            return;
-          }
-          if (archivePlan.status === 'related') {
-            pendingArchiveQuestion = archivePlan.sourceQuestion;
-            turn.status = 'needs_input';
-            stage(
-              3,
-              'Confirm a source question',
-              JSON.stringify({
-                status: 'needs_input',
-                sourceQuestion: pendingArchiveQuestion,
-                calls: []
-              })
-            );
-            send({
-              answer:
-                archivePlan.message +
-                ' Reply yes to look up its recorded answer, or rephrase your question.'
-            });
-            return;
-          }
-          if (archivePlan.status === 'ambiguous') {
-            stage(
-              3,
-              'Conflicting source answers',
-              JSON.stringify({status: 'ambiguous', calls: []})
-            );
-            send({answer: archivePlan.message});
+          if (passage.status === 'grounded') {
+            await execute([passage]);
             return;
           }
         }

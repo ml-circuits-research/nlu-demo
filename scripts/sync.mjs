@@ -49,7 +49,6 @@ const components = [
       'factual-knowledge.zip',
       'world-facts.zip',
       'lexicon.zip',
-      'qa-questions.zip',
       'intuition-relevance-v3.zip',
       'intuition-graph.mjs',
       'intuition-graph.zip',

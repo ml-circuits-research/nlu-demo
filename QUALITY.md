@@ -22,3 +22,24 @@ These measurements use different cohorts and metrics. Their gaps cannot be added
 ## What has changed so far
 
 The latest complete NQ replay retained 77/3,610 exact matches and removed all 62 registered writes, seven runtime errors and thirteen invalid-input dispositions. That improved behavior without raising answer accuracy. The larger premise ranker improved independent bounded-proof solves from 226 to 244 of 288 at a 12-premise budget. That capability is available in the proof workspace; the dialogue gap above remains a separate engineering target. [NQ release comparison](benchmarks/classic/shipped-results.md) · [routing audit](fails/nq-runtime-audit.md) · [graph experiment](https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/intuition-graph)
+
+## Knowledge available to the chat
+
+The packaged build contains **72,738 SOP Lang wires** after counting identical SOP files once. A wire is one named SOP declaration. The language reader contributes 35,791 wires of schemas, lexical knowledge and grammar. Another 36,947 describe the agent, tools, skills, factual data, proof example and model metadata. Expanded packaging repeats some whole files for independently loadable components. Run `node scripts/count-knowledge.mjs` to reproduce the inventory from the shipped archives.
+
+| Source | Available in the chat | Representation |
+| --- | ---: | --- |
+| Geography and chemistry | 3,486 country records, 826 element records and 55 aliases | 4,367 factual declarations plus field wires |
+| Animal, shape and colour worlds | 398 entities, 23 typed attributes, 3,021 values | 2,483 fact wires, each of which can carry multiple values |
+| Princeton WordNet 3.1 | 11,619 headwords and 29,520 senses | Compressed lexical data |
+| Simple English Wikipedia | 241,787 article leads | Source-attributed text retrieved from compressed shards |
+
+This gives **6,850 factual declarations** across the two structured fact packs. Capability, schema, alias metadata and field wires serve different purposes. Counting all wires as independent pieces of world knowledge would overstate coverage. Source knowledge enters by dataset or schema projection. Search and planning bind a user's question to that knowledge at runtime.
+
+The pinned upstream catalog contains 43 knowledge worlds with 426,745 shard wires, including **417,018 wires across 37 `k.*` worlds**. The chat currently loads selected properties from three worlds plus a separate WordNet import. The inventory above counts only data packaged for inference. [Upstream catalog](https://github.com/ml-circuits-research/sop-knowledge-worlds/blob/3b2deebd85aa6ca070b7dc2ce94ff775fc891658/docs/worlds/index.json)
+
+## Recent checks
+
+- The reported arithmetic exchange exposed loss of an operator during grounding. The complete expression now supplies the operands and operator under a typed arithmetic grammar, even if the reader omits a goal. Both readers went from 1/8 to 8/8 on the frozen replay and controls. This measures a specific repair. [Original failure](fails/conversational-arithmetic.json) · [Replay](tests/fixtures/arithmetic-variants.json)
+- An independent 32-case encyclopedia retrieval experiment kept the correct source and relation first in 20 cases and in the top ten in 29. A change that helped on development exchanged one held-out gain for one loss. The deployed retriever was retained. [Independent evaluation](https://github.com/ml-circuits-research/goal-to-tool/tree/91db28a/skills/passage-retrieval-eval)
+- The chat now displays per-turn elapsed time and provides **Copy conversation**. Three fresh browser sessions recorded zero network requests for subsequent arithmetic turns. The first arithmetic turn transferred about 94 MB. [Latency measurements](benchmarks/latency/README.md)
