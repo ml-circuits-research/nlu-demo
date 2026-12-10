@@ -105,8 +105,9 @@ function summarize(rows, mode) {
 async function main() {
   const {values} = parseArgs({options:{
     host:{type:'string'},source:{type:'string'},output:{type:'string'},jobs:{type:'string'},
+    'reader-only':{type:'boolean'},
   }});
-  if (!values.host) throw Error('Usage: node run.mjs --host <pinned checkout> [--source path] [--output path] [--jobs 4]');
+  if (!values.host) throw Error('Usage: node run.mjs --host <pinned checkout> [--source path] [--output path] [--jobs 4] [--reader-only]');
   const host = resolve(values.host), jobs = Number(values.jobs ?? 4);
   if (!Number.isInteger(jobs) || jobs < 2 || jobs > 4) throw Error('Use 2–4 workers for this diagnostic');
   const git = args => execFileSync('git',['-C',host,...args],{encoding:'utf8'}).trim();
@@ -156,28 +157,41 @@ async function main() {
       worker.once('exit',code => code === 0 ? ok() : fail(Error('Diagnostic worker exit ' + code)));
     })));
   }
+  async function report(includeLive) {
+    const rows = [...observations.entries()].sort(([a],[b]) => a.localeCompare(b)).map(([,row]) => row);
+    if (rows.length !== 500 || rows.some(row => !row.direct || !row.teacher || includeLive && !row.live)) {
+      throw Error('Incomplete diagnostic outcomes');
+    }
+    const modes = includeLive ? ['live','direct','teacher'] : ['direct','teacher'];
+    const labels = ['yesNo','extractable','other'];
+    const summarizePanel = part => ({
+      historyIncluded:part.filter(row=>row.historyIncluded).length,
+      referenceTypes:Object.fromEntries(labels.map(label=>[label,part.filter(row=>row.label === label).length])),
+      scores:Object.fromEntries(modes.map(mode => [mode,Object.fromEntries([
+        ['all',part],['first',part.filter(row=>row.turn === 0)],['later',part.filter(row=>row.turn > 0)],
+      ].map(([name, subset])=>[name,summarize(subset,mode)]))])),
+      ...(includeLive && {liveByLabel:Object.fromEntries(labels.map(label=>[
+        label,summarize(part.filter(row=>row.label === label),'live'),
+      ]))}),
+    });
+    return JSON.stringify({release,node:process.version,jobs,datasetSha256,
+      archiveSha256:sha(await readFile(resolve(host,'docs/build/agent/passage-qa-assets.zip'))),
+      elapsedSeconds:Math.round((performance.now()-started)/100)/10,
+      panels:Object.fromEntries(panels.map(panel=>[panel.name,summarizePanel(rows.filter(row=>row.panel === panel.name))])),
+      combined:summarizePanel(rows)},null,2) + '\n';
+  }
   await run('reader',payload.map(item => ({
     ...item,contextual:item.questions.map((_, i) => historyQuery(selected[item.sample],i)),
   })));
+  const readers = await report(false);
+  if (values.output) await writeFile(values.output,readers);
+  if (values['reader-only']) {
+    process.stdout.write(readers);
+    return;
+  }
   console.error('Completed direct and teacher-forced reading');
   await run('live',payload);
-  const rows = [...observations.entries()].sort(([a],[b]) => a.localeCompare(b)).map(([,row]) => row);
-  if (rows.length !== 500 || rows.some(row => !row.live || !row.direct || !row.teacher)) throw Error('Incomplete diagnostic outcomes');
-  const summarizePanel = part => ({
-    historyIncluded:part.filter(row=>row.historyIncluded).length,
-    scores:Object.fromEntries(['live','direct','teacher'].map(mode => [mode,Object.fromEntries([
-      ['all',part],['first',part.filter(row=>row.turn === 0)],['later',part.filter(row=>row.turn > 0)],
-    ].map(([name, subset])=>[name,summarize(subset,mode)]))])),
-    liveByLabel:Object.fromEntries(['yesNo','extractable','other'].map(label=>[
-      label,summarize(part.filter(row=>row.label === label),'live'),
-    ])),
-  });
-  const report = {release,node:process.version,jobs,datasetSha256,
-    archiveSha256:sha(await readFile(resolve(host,'docs/build/agent/passage-qa-assets.zip'))),
-    elapsedSeconds:Math.round((performance.now()-started)/100)/10,
-    panels:Object.fromEntries(panels.map(panel=>[panel.name,summarizePanel(rows.filter(row=>row.panel === panel.name))])),
-    combined:summarizePanel(rows)};
-  const output = JSON.stringify(report,null,2) + '\n';
+  const output = await report(true);
   if (values.output) await writeFile(values.output,output);
   process.stdout.write(output);
 }
