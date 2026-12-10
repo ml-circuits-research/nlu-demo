@@ -35,3 +35,5 @@ and runtime file digests. The training questions are credited under
 The [world-attribute diagnostic](https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/world-facts) keeps the original natural-language questions, including a plural noun read as “vertice” and a modifier attached to the wrong entity. Its report identifies which failures involve the reading, the grounding frame, or the contents of the source.
 
 The [Natural Questions routing audit](nq-runtime-audit.md) replays all seven runtime errors and thirteen invalid-input turns from the full open-domain evaluation. It also documents separate cases where a question was interpreted as a claim to write into session memory. The [trace data](nq-runtime-readings.json) includes source row identifiers, syntax circuits, semantic goals and tool calls.
+
+The [conversational arithmetic report](conversational-arithmetic.json) keeps the two-turn exchange in which a spelled-out addition following an earlier sum was left unmatched by both readers. The expected calculation uses the current turn’s operands.

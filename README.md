@@ -14,6 +14,8 @@ For GitHub Pages select **Deploy from a branch**, **main**, **/docs**. All appli
 
 Keep the three source repositories beside this checkout. Build symbolic-spell with `npm run build:browser`, soplang-nlu with its `portableLib` build and installed research checkpoints, and goal-to-tool with `npm ci && npm run build`. Run `node scripts/sync.mjs` here to copy and fingerprint their distributions. The manifest records each source revision and each shipped file's SHA-256. Commit the resulting `docs/build` directory with the loader changes.
 
+The [quality report](QUALITY.md) ranks the main causes of missed answers and links to measured changes and independent evaluations.
+
 ## Evaluate a build
 
 The [field guide](docs/guide.html) explains the execution stages, model archives, session memory, and how to export a difficult reading. The [failure corpus](fails/README.md) keeps original observations for replay.
