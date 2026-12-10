@@ -22,6 +22,18 @@ A separate unchanged yes/no strategy was tested on round 4 (274 turns). It produ
 
 The [MVP audit](ARCHITECTURE-AUDIT.md) distinguishes restored native planning from workflows that still depend on the host.
 
+### What happened when the reader used earlier replies
+
+In a paired Node experiment, each arm followed its own replies through 791 CoQA turns. The candidate preserved the ordinary semantic-goal reading. After a failed read it could make one further attempt using a same-source reference from an earlier turn. All three panels used the same frozen implementation. Round 7 was unopened at freeze time.
+
+| Panel | Turns | Baseline token F1 | Candidate token F1 | Changed final answers |
+| --- | ---: | ---: | ---: | ---: |
+| Round 5, development | 258 | 21.64 | 22.79 | 4 |
+| Round 6, replay | 270 | 26.14 | 26.14 | 0 |
+| Round 7, held out | 263 | 25.34 | 25.34 | 0 |
+
+Review of all four changes found two exact answers and two supported answers with extra detail. Eleven retries ran across the three panels. Seven stopped without producing an answer. An earlier version that supplied verified assistant messages directly to the primary reader had displaced three previously cited answers on round 6. Keeping the ordinary reading intact eliminated those losses. The four gains occurred on the development panel and the released chat retains its existing reader. The remaining question is how often an unresolved turn contains a recoverable relation or referent before the planner commits to an answer type.
+
 ## Keeping evaluation independent
 
 - Keep evaluation prompts, answer keys and recorded failures in test and diagnostic data. Exclude them from runtime routing rules, inference knowledge, model fitting and synthetic training prompts. A regression fixture can reproduce a reported failure and its expected outcome.
