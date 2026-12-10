@@ -4,6 +4,15 @@ The release goal is useful English conversation with a symbolic planning and exe
 
 ## Current server experiments
 
+On a fresh 200-turn ConvQuestions test sample, the default chat gave 26 acceptable
+answers and GPT-2 XL gave 65. The experimental catalog planner gave 24.
+On two previously answered turns it stopped at a single catalog miss even
+though the passage provider could establish the requested fact. A third change
+removed a wrong answer. An indexed source's coverage, the identity of the
+referent and the requested relation must remain separate obligations for
+replanning. The experimental route remains off by default.
+[Test cohort and error analysis](benchmarks/convquestions/confirmation.md)
+
 On the most recent matched panel of 262 CoQA turns, GPT-2 XL answered 110 acceptably and Circuit Chat answered 59 acceptably. Circuit Chat had seven wrong replies and 196 unanswered requests. GPT-2 had 139 wrong, four partially correct and nine unanswered. The official token F1 gap was 9.18 points. Compared with the previous Node default, just four visible answers changed. Three gained acceptable answers and one confused the participant. A fifth difference in aggregate verdicts came from an unchanged reply. Exact attribution to a passage was checked separately. [Round 12 comparison](benchmarks/coqa/matched-round12/README.md)
 
 On the public task-dialogue panel, all three structured-source routing variants issued zero reads on 245 natural turns. Of 131 information requests and contextual continuations, 107 yielded a valid single semantic circuit, but only 19 retained a complete supplied cell literal already present in the original text. Direct calls to the current grounders also failed on these circuits. The first priorities are to link semantic roles to the selected records, carry unresolved references across turns and express missing comparisons as tool operations. The benchmark includes 37 effect requests and 77 social turns, which require different responses. On a second, disjoint panel of 242 original turns, a partial-record candidate caused eight additional inspection and filter attempts. It surfaced zero cell values and yielded zero useful gains on the eight changed replies. This experiment stays outside the default. [Structured-dialogue audit](benchmarks/task-dialogue/README.md) · [Second cohort](benchmarks/task-dialogue/round2.md)
