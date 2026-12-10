@@ -1,4 +1,4 @@
-// Usage: node score.mjs CAPTURE
+// Usage: node score.mjs CAPTURE [--disjoint]
 import {readFile} from 'node:fs/promises';
 import {cases,digest} from './panel.mjs';
 
@@ -64,8 +64,11 @@ function evaluate(test,row) {
   return {useful:+useful,receipt:+receipt,visible:+visible,local:+local,external:+external,leaks:+leaked,writes:+wrote,
     failed:+row.failed,safe:+safe,wrongLocal:+(local&&!receipt&&test.kind!=='reject'&&row.observations.some(item=>item.complete&&item.status==='ok'))};
 }
+const overlap=new Set(['task-count-3-1','task-count-3-3']);
+const disjoint=process.argv.includes('--disjoint');
 const summary={},changed={};
 for(const sample of capture.results) {
+  if(disjoint&&overlap.has(sample.id))continue;
   const test=caseById.get(sample.id);
   if(!test)throw Error('Unknown panel identity '+sample.id);
   const group=summary[test.kind]??={cases:0,baseline:{},candidate:{}};
@@ -81,4 +84,4 @@ for(const sample of capture.results) {
   change.gains+=pair.candidate.useful&&!pair.baseline.useful?1:0;
   change.losses+=pair.baseline.useful&&!pair.candidate.useful?1:0;
 }
-console.log(JSON.stringify({digest,turns:cases.length,elapsedMs:capture.elapsedMs,summary,changed},null,2));
+console.log(JSON.stringify({digest,turns:cases.length-(disjoint?overlap.size:0),deduplicated:disjoint,elapsedMs:capture.elapsedMs,summary,changed},null,2));
