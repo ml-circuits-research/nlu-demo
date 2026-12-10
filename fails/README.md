@@ -2,6 +2,8 @@
 
 Include a case here when a reviewed trace shows that semantic formalization materially changed or lost the request. Examples include losing an operator or an argument, reversing a role, changing a question to a claim, and emitting an invalid semantic-goal circuit. A later tool may still recover the intended answer. Preserve the original input, spelling and syntax stages, semantic goal, intended meaning, and run identifiers when available.
 
+- [Dialogue references and connective scope](discourse-reference-and-scope.json) records seven reviewed cases and seven control dialogues with both syntax readers. Each case includes a proposed goal circuit. Run `node benchmarks/diagnostics/replay-discourse.mjs` from the demo checkout to compare the current outputs with both captured versions. A changed reading warrants review.
+- [ConvQuestions role loss](convquestions-role-loss.json) preserves three development turns with their actual preceding chat replies and expected role constraints.
 - [Contextual relation loss](contextual-relation-loss.json) records a follow-up where the syntax retains the relation but the semantic circuit loses it.
 - [Arithmetic operator loss](operator-loss.json) preserves eight observations, including different operations with identical operands.
 - [Conversational arithmetic](conversational-arithmetic.json) preserves four observations across a two-turn exchange. The intended addition uses the current turn’s operands.

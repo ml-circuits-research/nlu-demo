@@ -1,0 +1,1021 @@
+{
+  "source": "Authored English component diagnostics. Prior user and assistant turns are supplied dialogue fixtures. These examples have no benchmark references and are excluded from runtime knowledge.",
+  "method": "One fresh goal session per dialogue, implementation and reader. Send context in the recorded role order and the input as a request. Each syntax call uses the portable reader with readings=3 and passes the original proposal, including hints, to the semantic rules. syntaxByTurn lists the first candidate per piece. Goals are the complete public send() output before planning. Compare the final turn and also inspect the preceding turns. Control judgments apply only to the listed relation.",
+  "bundleRevision": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
+  "bundleSha256": "1e834f3c9ede72d72d49f0624527b3388c2bbae16374b97250eb61691098f14c",
+  "researchGoalRulesRevision": "333e43e8251ab2071ff3f0fb335bdfe9b9aebce4",
+  "researchMethod": "Current checkout goalRules and createGoalSession with the same bundled syntax readers and proposals. This comparison isolates the goal stage from changes in the syntax model.",
+  "cases": [
+    {
+      "id": "event",
+      "context": [
+        {
+          "role": "request",
+          "text": "The bridge collapsed."
+        }
+      ],
+      "input": "When did that happen?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "The bridge collapsed.",
+                "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"bridge\"\n@x1 syntax.clause form=declarative verb=\"collapsed\" subject=$x0"
+              }
+            ],
+            [
+              {
+                "text": "When did that happen?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"happen\" subject=$x1\n@x1 syntax.nominal head=\"that\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"collapse\" tense=past agent=$q1\n@q1 semantic-goal.query concept=\"bridge\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"happen\" tense=past agent=$q1 time=asked\n@q1 semantic-goal.query concept=\"reply\" possessor=assistant inferred=concept inferred=possessor"
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "The bridge collapsed.",
+                "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"bridge\"\n@x1 syntax.clause form=declarative verb=\"collapsed\" subject=$x0"
+              }
+            ],
+            [
+              {
+                "text": "When did that happen?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"happen\" subject=$x1\n@x1 syntax.nominal head=\"that\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"collapse\" tense=past agent=$q1\n@q1 semantic-goal.query concept=\"bridge\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"happen\" tense=past agent=$q1 time=asked\n@q1 semantic-goal.query concept=\"reply\" possessor=assistant inferred=concept inferred=possessor"
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "observedIssue": "Both readers select an assistant reply even though no response occurred in this dialogue.",
+      "expectedMeaning": "Ask for the time of the bridge collapse. Leave its time open.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"collapse\" tense=past agent=\"bridge\" time=asked"
+    },
+    {
+      "id": "answer-ref",
+      "context": [
+        {
+          "role": "request",
+          "text": "What did Nora lend to Max?"
+        },
+        {
+          "role": "response",
+          "text": "Nora lent a compass to Max."
+        }
+      ],
+      "input": "When did he return it?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "What did Nora lend to Max?",
+                "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative auxiliary=\"did\" verb=\"lend\" complement=$x0 subject=$x2\n@x2 syntax.nominal head=\"Nora\"\n@x3 syntax.relation marker=\"to\" from=$x1 to=$x4\n@x4 syntax.nominal head=\"Max\""
+              }
+            ],
+            [
+              {
+                "text": "Nora lent a compass to Max.",
+                "syntax": "@x0 syntax.clause form=imperative discourse=\"Nora\" verb=\"lent\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"compass\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Max\""
+              }
+            ],
+            [
+              {
+                "text": "When did he return it?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"return\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"he\"\n@x2 syntax.nominal head=\"it\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"lend\" tense=past agent=\"Nora\" theme=asked destination=\"Max\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Max\" theme=\"compass\" time=asked"
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "What did Nora lend to Max?",
+                "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative auxiliary=\"did\" verb=\"lend\" complement=$x0 subject=$x2\n@x2 syntax.nominal head=\"Nora\"\n@x3 syntax.relation marker=\"to\" from=$x1 to=$x4\n@x4 syntax.nominal head=\"Max\""
+              }
+            ],
+            [
+              {
+                "text": "Nora lent a compass to Max.",
+                "syntax": "@x0 syntax.nominal head=\"Nora\"\n@x1 syntax.clause form=declarative verb=\"lent\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"a\" head=\"compass\"\n@x3 syntax.relation marker=\"to\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Max\""
+              }
+            ],
+            [
+              {
+                "text": "When did he return it?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"return\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"he\"\n@x2 syntax.nominal head=\"it\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"lend\" tense=past agent=\"Nora\" theme=asked destination=\"Max\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Nora\" theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"compass\" destination=\"Max\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "observedIssue": "With brainVSS the borrower is available in the response, but the follow-up assigns the return to the lender. rVSS produces the expected reading.",
+      "expectedMeaning": "Interpret the likely returner as Max and the item as the compass. The date is unknown.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"return\" tense=past agent=\"Max\" theme=\"compass\" time=asked inferred=agent inferred=theme",
+      "affectedReaders": [
+        "brainvss"
+      ],
+      "controlReaders": [
+        "rvss"
+      ]
+    },
+    {
+      "id": "latter-item",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira lent Theo a map and a compass."
+        }
+      ],
+      "input": "When did he return the latter?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira lent Theo a map and a compass.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.clause form=declarative verb=\"lent\" subject=$x0 complement=$x4\n@x2 syntax.nominal head=\"Theo\"\n@x3 syntax.nominal dependent=\"a\" head=\"map\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x3 conjunct=$x5\n@x5 syntax.nominal dependent=\"a\" head=\"compass\""
+              }
+            ],
+            [
+              {
+                "text": "When did he return the latter?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"return\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"he\"\n@x2 syntax.nominal dependent=\"the\" head=\"latter\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"Theo\" theme=\"map\" theme=\"compass\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Mira\" theme=$q1 time=asked given=$g2\n@q1 semantic-goal.query concept=\"latter\"\n@g2 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"Theo\" theme=\"map\" theme=\"compass\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira lent Theo a map and a compass.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.clause form=declarative verb=\"lent\" subject=$x0 complement=$x2 complement=$x4\n@x2 syntax.nominal head=\"Theo\"\n@x3 syntax.nominal dependent=\"a\" head=\"map\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x5\n@x5 syntax.nominal dependent=\"a\" head=\"compass\""
+              }
+            ],
+            [
+              {
+                "text": "When did he return the latter?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"return\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"he\"\n@x2 syntax.nominal dependent=\"the\" head=\"latter\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"map\" theme=\"compass\" recipient=\"Theo\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Mira\" theme=$q1 time=asked given=$g2\n@q1 semantic-goal.query concept=\"latter\"\n@g2 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"map\" theme=\"compass\" recipient=\"Theo\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "observedIssue": "Both readers leave an ordinal expression as the object and assign the return to the lender. In the preceding turn rVSS also lists the borrower as a theme.",
+      "expectedMeaning": "Resolve the ordered pair to the compass. The borrower Theo is the likely returner from the loan event; retain uncertainty if the participants are disputed.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"return\" tense=past agent=\"Theo\" theme=\"compass\" time=asked inferred=agent inferred=theme",
+      "contrast": "former-item"
+    },
+    {
+      "id": "former-item",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira lent Theo a map and a compass."
+        }
+      ],
+      "input": "When did he return the former?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira lent Theo a map and a compass.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.clause form=declarative verb=\"lent\" subject=$x0 complement=$x4\n@x2 syntax.nominal head=\"Theo\"\n@x3 syntax.nominal dependent=\"a\" head=\"map\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x3 conjunct=$x5\n@x5 syntax.nominal dependent=\"a\" head=\"compass\""
+              }
+            ],
+            [
+              {
+                "text": "When did he return the former?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"return\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"he\"\n@x2 syntax.nominal dependent=\"the\" head=\"former\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"Theo\" theme=\"map\" theme=\"compass\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Mira\" theme=$q1 time=asked given=$g2\n@q1 semantic-goal.query concept=\"former\"\n@g2 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"Theo\" theme=\"map\" theme=\"compass\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira lent Theo a map and a compass.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.clause form=declarative verb=\"lent\" subject=$x0 complement=$x2 complement=$x4\n@x2 syntax.nominal head=\"Theo\"\n@x3 syntax.nominal dependent=\"a\" head=\"map\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x5\n@x5 syntax.nominal dependent=\"a\" head=\"compass\""
+              }
+            ],
+            [
+              {
+                "text": "When did he return the former?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"return\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"he\"\n@x2 syntax.nominal dependent=\"the\" head=\"former\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"map\" theme=\"compass\" recipient=\"Theo\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Mira\" theme=$q1 time=asked given=$g2\n@q1 semantic-goal.query concept=\"former\"\n@g2 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"map\" theme=\"compass\" recipient=\"Theo\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "observedIssue": "Both readers leave an ordinal expression as the object and assign the return to the lender. In the preceding turn rVSS also lists the borrower as a theme.",
+      "expectedMeaning": "Resolve the ordered pair to the map. The borrower Theo is the likely returner from the loan event; retain uncertainty if the participants are disputed.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"return\" tense=past agent=\"Theo\" theme=\"map\" time=asked inferred=agent inferred=theme",
+      "contrast": "latter-item"
+    },
+    {
+      "id": "ambiguous",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira met Lena at the station."
+        }
+      ],
+      "input": "Where did she go next?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira met Lena at the station.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.clause form=declarative verb=\"met\" subject=$x0 complement=$x2\n@x2 syntax.nominal head=\"Lena\"\n@x3 syntax.relation marker=\"at\" from=$x1 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"station\""
+              }
+            ],
+            [
+              {
+                "text": "Where did she go next?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"Where\" auxiliary=\"did\" verb=\"go\" modifier=\"next\" subject=$x1\n@x1 syntax.nominal head=\"she\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"meet\" tense=past agent=\"Mira\" theme=\"Lena\" location=$q1\n@q1 semantic-goal.query concept=\"station\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"go\" tense=past agent=\"Mira\" location=asked time=\"next\" given=$g2\n@g2 semantic-goal.info concept=\"meet\" tense=past agent=\"Mira\" theme=\"Lena\" location=$q1\n@q1 semantic-goal.query concept=\"station\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira met Lena at the station.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.clause form=declarative verb=\"met\" subject=$x0 complement=$x2\n@x2 syntax.nominal head=\"Lena\"\n@x3 syntax.relation marker=\"at\" from=$x1 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"station\""
+              }
+            ],
+            [
+              {
+                "text": "Where did she go next?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"Where\" auxiliary=\"did\" verb=\"go\" modifier=\"next\" subject=$x1\n@x1 syntax.nominal head=\"she\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"meet\" tense=past agent=\"Mira\" theme=\"Lena\" location=$q1\n@q1 semantic-goal.query concept=\"station\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"go\" tense=past agent=\"Mira\" location=asked time=\"next\" given=$g2\n@g2 semantic-goal.info concept=\"meet\" tense=past agent=\"Mira\" theme=\"Lena\" location=$q1\n@q1 semantic-goal.query concept=\"station\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "observedIssue": "Both readers emit Mira as the sole agent. The output gives the planner no indication that Lena is a viable reading.",
+      "expectedMeaning": "Retain a human agent for the location question. Mira is a reasonable first hypothesis by subject continuity. Both Mira and Lena are available and either can be clarified.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"go\" tense=past agent=$p location=asked time=\"next\"\n@p semantic-goal.query concept=\"person\" animacy=human",
+      "unresolved": "The candidate set {Mira, Lena} is a review constraint. The proposed open-role circuit alone does not encode both alternatives."
+    },
+    {
+      "id": "before",
+      "context": [
+        {
+          "role": "request",
+          "text": "The bell rang before the gate opened."
+        }
+      ],
+      "input": "Which event happened first?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "The bell rang before the gate opened.",
+                "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"bell\"\n@x1 syntax.clause form=declarative verb=\"rang\" subject=$x0\n@x2 syntax.relation marker=\"before\" from=$x1 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"gate\"\n@x4 syntax.clause form=declarative verb=\"opened\" subject=$x3"
+              }
+            ],
+            [
+              {
+                "text": "Which event happened first?",
+                "syntax": "@x0 syntax.nominal dependent=\"Which\" head=\"event\"\n@x1 syntax.clause form=interrogative verb=\"happened\" modifier=\"first\" subject=$x0"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"ring\" tense=past agent=$q1 time=$i1\n@q1 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=before tense=past agent=$q2\n@q2 semantic-goal.query concept=\"gate\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"event\" property=$q1\n@q1 semantic-goal.query concept=\"happen\" tense=past manner=\"first\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "The bell rang before the gate opened.",
+                "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"bell\"\n@x1 syntax.clause form=declarative verb=\"rang\" subject=$x0\n@x2 syntax.relation marker=\"before\" from=$x1 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"gate\"\n@x4 syntax.clause form=declarative verb=\"opened\" subject=$x3"
+              }
+            ],
+            [
+              {
+                "text": "Which event happened first?",
+                "syntax": "@x0 syntax.nominal dependent=\"Which\" head=\"event\"\n@x1 syntax.clause form=interrogative verb=\"happened\" modifier=\"first\" subject=$x0"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"ring\" tense=past agent=$q1 time=$i1\n@q1 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=before tense=past agent=$q2\n@q2 semantic-goal.query concept=\"gate\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"event\" property=$q1\n@q1 semantic-goal.query concept=\"happen\" tense=past manner=\"first\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "observedIssue": "Both readers preserve the temporal edge in the first turn. Their follow-up goals for opposite orderings are identical and omit both events.",
+      "expectedMeaning": "Ask which of the two preceding events occurred first, keeping their relative order attached. The evidence supports the ringing event.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"event\" property=$first given=$ordering\n@first semantic-goal.query concept=\"happen\" tense=past manner=\"first\"\n@ordering semantic-goal.info concept=\"ring\" tense=past agent=$q1 time=$i1\n@q1 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=before tense=past agent=$q2\n@q2 semantic-goal.query concept=\"gate\"",
+      "contrast": "after",
+      "downstream": "A session that retains the first-turn circuit can still compute the answer. The handoff gap is the missing link from the current question to that comparison set."
+    },
+    {
+      "id": "after",
+      "context": [
+        {
+          "role": "request",
+          "text": "The bell rang after the gate opened."
+        }
+      ],
+      "input": "Which event happened first?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "The bell rang after the gate opened.",
+                "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"bell\"\n@x1 syntax.clause form=declarative verb=\"rang\" subject=$x0\n@x2 syntax.relation marker=\"after\" from=$x1 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"gate\"\n@x4 syntax.clause form=declarative verb=\"opened\" subject=$x3"
+              }
+            ],
+            [
+              {
+                "text": "Which event happened first?",
+                "syntax": "@x0 syntax.nominal dependent=\"Which\" head=\"event\"\n@x1 syntax.clause form=interrogative verb=\"happened\" modifier=\"first\" subject=$x0"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"ring\" tense=past agent=$q1 time=$i1\n@q1 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=after tense=past agent=$q2\n@q2 semantic-goal.query concept=\"gate\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"event\" property=$q1\n@q1 semantic-goal.query concept=\"happen\" tense=past manner=\"first\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "The bell rang after the gate opened.",
+                "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"bell\"\n@x1 syntax.clause form=declarative verb=\"rang\" subject=$x0\n@x2 syntax.relation marker=\"after\" from=$x1 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"gate\"\n@x4 syntax.clause form=declarative verb=\"opened\" subject=$x3"
+              }
+            ],
+            [
+              {
+                "text": "Which event happened first?",
+                "syntax": "@x0 syntax.nominal dependent=\"Which\" head=\"event\"\n@x1 syntax.clause form=interrogative verb=\"happened\" modifier=\"first\" subject=$x0"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"ring\" tense=past agent=$q1 time=$i1\n@q1 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=after tense=past agent=$q2\n@q2 semantic-goal.query concept=\"gate\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"event\" property=$q1\n@q1 semantic-goal.query concept=\"happen\" tense=past manner=\"first\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "observedIssue": "Both readers preserve the temporal edge in the first turn. Their follow-up goals for opposite orderings are identical and omit both events.",
+      "expectedMeaning": "Ask which of the two preceding events occurred first, keeping their relative order attached. The evidence supports the opening event.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"event\" property=$first given=$ordering\n@first semantic-goal.query concept=\"happen\" tense=past manner=\"first\"\n@ordering semantic-goal.info concept=\"ring\" tense=past agent=$q1 time=$i1\n@q1 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=after tense=past agent=$q2\n@q2 semantic-goal.query concept=\"gate\"",
+      "contrast": "before",
+      "downstream": "A session that retains the first-turn circuit can still compute the answer. The handoff gap is the missing link from the current question to that comparison set."
+    }
+  ],
+  "controls": [
+    {
+      "id": "pair",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira and Theo packed a tent."
+        }
+      ],
+      "input": "Where did they take it?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira and Theo packed a tent.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x2\n@x2 syntax.nominal head=\"Theo\"\n@x3 syntax.clause form=declarative verb=\"packed\" subject=$x1 complement=$x4\n@x4 syntax.nominal dependent=\"a\" head=\"tent\""
+              }
+            ],
+            [
+              {
+                "text": "Where did they take it?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"Where\" auxiliary=\"did\" verb=\"take\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"they\"\n@x2 syntax.nominal head=\"it\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"pack\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"take\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\" location=asked given=$g2\n@g2 semantic-goal.info concept=\"pack\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira and Theo packed a tent.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x2\n@x2 syntax.nominal head=\"Theo\"\n@x3 syntax.clause form=declarative verb=\"packed\" subject=$x1 complement=$x4\n@x4 syntax.nominal dependent=\"a\" head=\"tent\""
+              }
+            ],
+            [
+              {
+                "text": "Where did they take it?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"Where\" auxiliary=\"did\" verb=\"take\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"they\"\n@x2 syntax.nominal head=\"it\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"pack\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"take\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\" location=asked given=$g2\n@g2 semantic-goal.info concept=\"pack\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "checkedRelation": "Both agents and the tent are bound in the follow-up."
+    },
+    {
+      "id": "role",
+      "context": [
+        {
+          "role": "request",
+          "text": "Which couriers delivered the parcels?"
+        },
+        {
+          "role": "response",
+          "text": "Mira and Theo delivered the parcels."
+        }
+      ],
+      "input": "When did they deliver them?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Which couriers delivered the parcels?",
+                "syntax": "@x0 syntax.nominal dependent=\"Which\" head=\"couriers\"\n@x1 syntax.clause form=interrogative verb=\"delivered\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"parcels\""
+              }
+            ],
+            [
+              {
+                "text": "Mira and Theo delivered the parcels.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x2\n@x2 syntax.nominal head=\"Theo\"\n@x3 syntax.clause form=declarative verb=\"delivered\" subject=$x1 complement=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"parcels\""
+              }
+            ],
+            [
+              {
+                "text": "When did they deliver them?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"deliver\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"they\"\n@x2 syntax.nominal head=\"them\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"courier\" property=$q1 quantity=several\n@q1 semantic-goal.query concept=\"deliver\" tense=past theme=$q2\n@q2 semantic-goal.query concept=\"parcel\" quantity=several"
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"deliver\" tense=past agent=\"Mira\" agent=\"Theo\" theme=$q1 time=asked\n@q1 semantic-goal.query concept=\"parcel\" quantity=several"
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Which couriers delivered the parcels?",
+                "syntax": "@x0 syntax.nominal dependent=\"Which\" head=\"couriers\"\n@x1 syntax.clause form=interrogative verb=\"delivered\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"parcels\""
+              }
+            ],
+            [
+              {
+                "text": "Mira and Theo delivered the parcels.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x2\n@x2 syntax.nominal head=\"Theo\"\n@x3 syntax.clause form=declarative verb=\"delivered\" subject=$x1 complement=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"parcels\""
+              }
+            ],
+            [
+              {
+                "text": "When did they deliver them?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" verb=\"deliver\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"they\"\n@x2 syntax.nominal head=\"them\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"courier\" property=$q1 quantity=several\n@q1 semantic-goal.query concept=\"deliver\" tense=past theme=$q2\n@q2 semantic-goal.query concept=\"parcel\" quantity=several"
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"deliver\" tense=past agent=\"Mira\" agent=\"Theo\" theme=$q1 time=asked\n@q1 semantic-goal.query concept=\"parcel\" quantity=several"
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "checkedRelation": "Both couriers and the plural item carry over from the preceding response."
+    },
+    {
+      "id": "possessor",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira owns a bicycle."
+        }
+      ],
+      "input": "What color is her bicycle?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira owns a bicycle.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.clause form=declarative verb=\"owns\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"a\" head=\"bicycle\""
+              }
+            ],
+            [
+              {
+                "text": "What color is her bicycle?",
+                "syntax": "@x0 syntax.nominal dependent=\"What\" head=\"color\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"her\" head=\"bicycle\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"own\" tense=present agent=\"Mira\" theme=\"bicycle\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bicycle\" property=\"color\" possessor=\"Mira\" given=$g2\n@g2 semantic-goal.info concept=\"own\" tense=present agent=\"Mira\" theme=\"bicycle\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Mira owns a bicycle.",
+                "syntax": "@x0 syntax.nominal head=\"Mira\"\n@x1 syntax.clause form=declarative verb=\"owns\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"a\" head=\"bicycle\""
+              }
+            ],
+            [
+              {
+                "text": "What color is her bicycle?",
+                "syntax": "@x0 syntax.nominal dependent=\"What\" head=\"color\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"her\" head=\"bicycle\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.info concept=\"own\" tense=present agent=\"Mira\" theme=\"bicycle\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bicycle\" property=\"color\" possessor=\"Mira\" given=$g2\n@g2 semantic-goal.info concept=\"own\" tense=present agent=\"Mira\" theme=\"bicycle\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "checkedRelation": "The property question binds the owner of the bicycle."
+    },
+    {
+      "id": "if",
+      "context": [],
+      "input": "Close the gate if the bell rings.",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Close the gate if the bell rings.",
+                "syntax": "@x0 syntax.clause form=imperative verb=\"Close\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"gate\"\n@x2 syntax.relation marker=\"if\" from=$x0 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"bell\"\n@x4 syntax.clause form=declarative verb=\"rings\" subject=$x3"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.task concept=\"close\" agent=assistant theme=$q1 condition=$q2\n@q1 semantic-goal.query concept=\"gate\"\n@q2 semantic-goal.query concept=\"ring\" agent=$q3\n@q3 semantic-goal.query concept=\"bell\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Close the gate if the bell rings.",
+                "syntax": "@x0 syntax.clause form=imperative verb=\"Close\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"gate\"\n@x2 syntax.relation marker=\"if\" from=$x0 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"bell\"\n@x4 syntax.clause form=declarative verb=\"rings\" subject=$x3"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.task concept=\"close\" agent=assistant theme=$q1 condition=$q2\n@q1 semantic-goal.query concept=\"gate\"\n@q2 semantic-goal.query concept=\"ring\" agent=$q3\n@q3 semantic-goal.query concept=\"bell\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "checkedRelation": "Closing is conditional on the bell ringing."
+    },
+    {
+      "id": "unless",
+      "context": [],
+      "input": "Close the gate unless the bell rings.",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Close the gate unless the bell rings.",
+                "syntax": "@x0 syntax.clause form=imperative verb=\"Close\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"gate\"\n@x2 syntax.relation marker=\"unless\" from=$x0 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"bell\"\n@x4 syntax.clause form=declarative verb=\"rings\" subject=$x3"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.task concept=\"close\" agent=assistant theme=$q1 condition=$q2\n@q1 semantic-goal.query concept=\"gate\"\n@q2 semantic-goal.query concept=\"ring\" polarity=negative agent=$q3\n@q3 semantic-goal.query concept=\"bell\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Close the gate unless the bell rings.",
+                "syntax": "@x0 syntax.clause form=imperative verb=\"Close\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"gate\"\n@x2 syntax.relation marker=\"unless\" from=$x0 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"bell\"\n@x4 syntax.clause form=declarative verb=\"rings\" subject=$x3"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.task concept=\"close\" agent=assistant theme=$q1 condition=$q2\n@q1 semantic-goal.query concept=\"gate\"\n@q2 semantic-goal.query concept=\"ring\" polarity=negative agent=$q3\n@q3 semantic-goal.query concept=\"bell\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "checkedRelation": "Closing is conditional on the bell not ringing."
+    },
+    {
+      "id": "because",
+      "context": [],
+      "input": "Did the match stop because the lights failed?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Did the match stop because the lights failed?",
+                "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Did\" verb=\"stop\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"match\"\n@x2 syntax.relation marker=\"because\" from=$x0 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"lights\"\n@x4 syntax.clause form=declarative verb=\"failed\" subject=$x3"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"stop\" tense=past polarity=asked agent=$q1 cause=$i1\n@q1 semantic-goal.query concept=\"match\"\n@i1 semantic-goal.info concept=\"fail\" tense=past agent=$q2\n@q2 semantic-goal.query concept=\"light\" quantity=several"
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Did the match stop because the lights failed?",
+                "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Did\" verb=\"stop\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"match\"\n@x2 syntax.relation marker=\"because\" from=$x0 to=$x4\n@x3 syntax.nominal dependent=\"the\" head=\"lights\"\n@x4 syntax.clause form=declarative verb=\"failed\" subject=$x3"
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"stop\" tense=past polarity=asked agent=$q1 cause=$i1\n@q1 semantic-goal.query concept=\"match\"\n@i1 semantic-goal.info concept=\"fail\" tense=past agent=$q2\n@q2 semantic-goal.query concept=\"light\" quantity=several"
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "checkedRelation": "The stopping event has a cause edge to the failure of the lights."
+    },
+    {
+      "id": "contrast",
+      "context": [],
+      "input": "Although the gate was closed, did the train leave?",
+      "observations": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Although the gate was closed, did the train leave?",
+                "syntax": "@x0 syntax.relation marker=\"Although\" from=$x3 to=$x2\n@x1 syntax.nominal dependent=\"the\" head=\"gate\"\n@x2 syntax.clause form=declarative auxiliary=\"was\" verb=\"closed\" subject=$x1\n@x3 syntax.clause form=interrogative auxiliary=\"did\" verb=\"leave\" subject=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"train\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"leave\" tense=past polarity=asked agent=$q1 concession=$i1\n@q1 semantic-goal.query concept=\"train\"\n@i1 semantic-goal.info concept=\"close\" tense=past theme=$q2\n@q2 semantic-goal.query concept=\"gate\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "Although the gate was closed, did the train leave?",
+                "syntax": "@x0 syntax.relation marker=\"Although\" from=$x3 to=$x2\n@x1 syntax.nominal dependent=\"the\" head=\"gate\"\n@x2 syntax.clause form=declarative auxiliary=\"was\" verb=\"closed\" subject=$x1\n@x3 syntax.clause form=interrogative auxiliary=\"did\" verb=\"leave\" subject=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"train\""
+              }
+            ]
+          ],
+          "bundledGoalsByTurn": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"leave\" tense=past polarity=asked agent=$q1 concession=$i1\n@q1 semantic-goal.query concept=\"train\"\n@i1 semantic-goal.info concept=\"close\" tense=past theme=$q2\n@q2 semantic-goal.query concept=\"gate\""
+              ],
+              "error": null
+            }
+          ],
+          "researchMatchesBundle": true
+        }
+      },
+      "checkedRelation": "The departure question retains the preceding concession."
+    }
+  ]
+}

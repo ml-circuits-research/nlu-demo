@@ -39,3 +39,14 @@ series. Each record includes the preceding system replies, selected syntax,
 semantic circuit, a schema-checked proposed circuit and the constraint left
 for the planner. These development examples are diagnostic records outside the
 runtime and the held-out evaluation. [ConvQuestions role loss](../fails/convquestions-role-loss.json)
+
+Seven authored dialogue cases isolate references to people, ordered objects
+and prior events. A bridge collapse resolves to an assistant reply even when
+the transcript contains only a user statement. A before/after pair shows
+exactly where the temporal edge disappears. It survives the first turn but
+neither follow-up identifies the comparison set. In one loan dialogue rVSS
+correctly carries the borrower from the assistant response while brainVSS
+selects the lender. Seven controls preserve successful group, possession,
+causation, concession and conditional readings. Each case includes the full
+context, both syntax captures, the emitted goals and a checked proposal.
+[Dialogue references and connective scope](../fails/discourse-reference-and-scope.json)
