@@ -34,6 +34,10 @@ In a paired Node experiment, each arm followed its own replies through 791 CoQA 
 
 Review of all four changes found two exact answers and two supported answers with extra detail. Eleven retries ran across the three panels. Seven stopped without producing an answer. An earlier version that supplied verified assistant messages directly to the primary reader had displaced three previously cited answers on round 6. Keeping the ordinary reading intact eliminated those losses. The four gains occurred on the development panel and the released chat retains its existing reader. The remaining question is how often an unresolved turn contains a recoverable relation or referent before the planner commits to an answer type.
 
+### How much confidence tells us about yes/no answers
+
+A separate MiniLM reader trained on QuAC and BoolQ proposed yes/no answers from retrieved source windows. At a fixed confidence of 0.90, it proposed nine answers for 63 eligible unresolved turns on round 6. Replacing those nine final replies while holding earlier conversation history fixed raised exact match from 21.94 to 23.80 and token F1 from 26.14 to 27.99. Five answers matched the references. Only three had direct support in the chosen window. A fourth was reasonably inferable and a fifth depended on evidence elsewhere. The other four contradicted the source. On a separate 381-question QuAC validation subset, 35 of 47 emitted answers matched the polarity label and 21 also overlapped the annotated rationale. Neither answer class met the independent calibration criteria. This reader remains an offline experiment. Confidence and benchmark agreement alone would have admitted unsupported answers into the chat.
+
 ## Keeping evaluation independent
 
 - Keep evaluation prompts, answer keys and recorded failures in test and diagnostic data. Exclude them from runtime routing rules, inference knowledge, model fitting and synthetic training prompts. A regression fixture can reproduce a reported failure and its expected outcome.
