@@ -154,8 +154,12 @@ export function createTraceGraph(container) {
     button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
     if (row.snapshot) button.dataset.stage = String(row.snapshot.stage);
+    if (row.activity?.tool) button.dataset.tool = row.activity.tool;
     const children = node('ol', undefined, 'trace-graph-children');
-    button.append(node('span', undefined, 'trace-graph-label'), node('span', undefined, 'trace-graph-time'));
+    const label = node('span', undefined, 'trace-graph-label');
+    label.append(node('span'));
+    if (row.activity?.tool && row.activity.tool !== row.label) label.append(node('small', row.activity.tool));
+    button.append(label, node('span', undefined, 'trace-graph-time'));
     button.addEventListener('click', () => select(row.key));
     element.append(button, children);
     const created = {element, button, children};
@@ -185,7 +189,7 @@ export function createTraceGraph(container) {
       for (const row of rows.values()) {
         const {button} = displayed.get(row.key) ?? entry(row);
         const info = row.activity;
-        setText(button.firstChild, row.label + (row.snapshot ? ' · ' + row.snapshot.summary : ''));
+        setText(button.firstChild.firstChild, row.label + (row.snapshot ? ' · ' + row.snapshot.summary : ''));
         setText(button.lastChild, info?.elapsedMs !== undefined ? duration(info.elapsedMs) :
           info?.state === 'started' ? (done ? 'No completion reported' : 'In progress') : '');
       }

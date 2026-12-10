@@ -105,7 +105,7 @@ try {
   assert.match(await inspect('document.querySelector("#trace").textContent'), /rational/u);
   assert.match(await inspect('document.querySelector("#trace").textContent'), /Observations/u);
   if (measured) {
-    await inspect(`[...document.querySelectorAll('.trace-graph-node')].find(node => node.textContent.includes('rational') && !node.dataset.stage).click()`);
+    await inspect(`[...document.querySelectorAll('.trace-graph-node')].find(node => node.dataset.tool?.includes('rational')).click()`);
     const selected = await inspect('document.querySelector(".trace-graph-panel").textContent');
     assert.match(selected, /Tool ID/u);
     assert.match(selected, /Measured duration[\d.]+ (ms|s)/u);
