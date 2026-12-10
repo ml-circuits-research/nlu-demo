@@ -91,13 +91,16 @@ test('ordinary packaged Node chat retains workspace filters, scope and mode',
     return {answer,trace,record:trace.find(row=>row.skill==='workspace-read')};
   }
   const filtered=await ask('Which workspace tasks are suspended?');
-  assert.equal(filtered.record.evidence.projection,'syntax-corroborated');
+  assert.equal(filtered.record.evidence.projection,'semantic');
+  assert.match(filtered.record.evidence.originalSemanticGoal,/semantic-goal[.]query concept="suspend"/u);
   assert.deepEqual(filtered.record.calls.map(call=>call.handler),['task.list']);
   assert.deepEqual(filtered.record.calls[0].args.input,{status:'suspended'});
   assert.match(filtered.answer,/audit-lighting · suspended/u);
   assert.doesNotMatch(filtered.answer,/label-shelves|\{"id"/u);
 
   const questions=await ask('Which workspace questions are open?');
+  assert.equal(questions.record.evidence.projection,'syntax-corroborated');
+  assert.doesNotMatch(questions.record.evidence.originalSemanticGoal,/open/u);
   assert.deepEqual(questions.record.calls[0].args.input,{status:'open'});
   assert.match(questions.answer,/Which spare lock fits/u);
   assert.doesNotMatch(questions.answer,/poster/u);
@@ -109,7 +112,9 @@ test('ordinary packaged Node chat retains workspace filters, scope and mode',
     assert.equal(count.record.evidence.projection,'semantic');
   }
   const strict=await ask('Which workspace tasks are suspended?',{interpretationMode:'strict'});
-  assert.equal(strict.record,undefined);
+  assert.equal(strict.record.evidence.projection,'semantic');
+  assert.deepEqual(strict.record.calls[0].args.input,{status:'suspended'});
+  assert.equal(strict.answer,filtered.answer);
   const strictOpen=await ask('Which workspace questions are open?',{interpretationMode:'strict'});
   assert.equal(strictOpen.record,undefined);
   assert.doesNotMatch(strictOpen.answer,/spare lock|poster/u);
