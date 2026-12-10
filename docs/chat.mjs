@@ -1,0 +1,115 @@
+const $ = id => document.getElementById(id);
+const stages = [
+  ['Input', 'Spell check', 'Check the words in the request.'],
+  ['Syntax', 'Syntax circuit', 'Read the words and their relationships.'],
+  ['Meaning', 'Semantic goal', 'Identify the requested action and its roles.'],
+  ['Action', 'Tool execution', 'Inspect the skill, tool call and returned evidence.']
+];
+const turns = [];
+let worker, current, selected;
+const node = (tag, text, cls) => {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+};
+function inspect(turn) {
+  selected = turn;
+  $('turn').textContent = turn ? 'Turn ' + turn.id : '';
+  $('trace').replaceChildren(...stages.map(([label, title, hint], i) => {
+    const el = node('section', '', 'step');
+    el.append(node('div', label, 'step-label'), node('h3', title));
+    const value = turn?.trace[i];
+    if (!value) el.append(node('p', turn?.done ? 'Stage not reached' : hint));
+    else {
+      el.append(node('p', value.summary));
+      if (value.detail) {
+        const details = node('details', '');
+        details.append(node('summary', 'Inspect output'), node('pre', value.detail));
+        el.append(details);
+      }
+    }
+    return el;
+  }));
+}
+function message(text, author, turn) {
+  const el = node('article', '', 'msg ' + (author === 'You' ? 'user' : 'agent'));
+  el.append(node('div', author, 'author'), node('p', text));
+  if (author !== 'You') {
+    const button = node('button', 'Inspect turn ' + turn.id, 'trace-link');
+    button.onclick = () => inspect(turn);
+    el.append(button);
+  }
+  $('messages').append(el);
+  $('scroll').scrollTop = $('scroll').scrollHeight;
+}
+function complete(text, status) {
+  if (!current) return;
+  current.done = true;
+  message(text, 'Circuit Chat', current);
+  inspect(current);
+  current = null;
+  $('send').disabled = false;
+  $('status').textContent = status;
+  $('message').focus();
+}
+function startWorker() {
+  const instance = new Worker(new URL('./pipeline.mjs', import.meta.url), {type:'module'});
+  instance.onmessage = ({data}) => {
+    if (instance !== worker || !current || current.id !== data.id) return;
+    if (data.status) $('status').textContent = data.status;
+    if (data.stage !== undefined) {
+      current.trace[data.stage] = data;
+      if (selected === current) inspect(current);
+    }
+    if (data.answer) complete(data.answer, data.failed ? 'Request stopped' : 'Ready for a request');
+  };
+  instance.onerror = event => {
+    if (instance !== worker) return;
+    instance.terminate();
+    worker = null;
+    complete(event.message || 'The local runtime could not start. Retry the request.', 'Runtime stopped');
+  };
+  return instance;
+}
+function reset() {
+  worker?.terminate();
+  worker = current = null;
+  turns.length = 0;
+  $('messages').replaceChildren();
+  $('welcome').hidden = false;
+  $('message').value = '';
+  $('send').disabled = false;
+  $('status').textContent = 'Ready for a request';
+  inspect(null);
+}
+$('reset').onclick = reset;
+$('reader').onchange = reset;
+$('composer').onsubmit = event => {
+  event.preventDefault();
+  const text = $('message').value.trim();
+  if (current || !text) return;
+  current = {id: turns.length + 1, trace: []};
+  turns.push(current);
+  $('welcome').hidden = true;
+  $('send').disabled = true;
+  $('status').textContent = 'Starting local runtime…';
+  message(text, 'You', current);
+  inspect(current);
+  $('message').value = '';
+  worker ??= startWorker();
+  worker.postMessage({id: current.id, text, spell: $('spell').checked, reader: $('reader').value});
+};
+$('message').onkeydown = event => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+    event.preventDefault();
+    $('composer').requestSubmit();
+  }
+};
+for (const button of document.querySelectorAll('.prompts button')) {
+  button.onclick = () => {
+    $('message').value = button.textContent;
+    $('composer').requestSubmit();
+  };
+}
+inspect(null);

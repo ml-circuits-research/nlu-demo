@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Field guide · SOP Lang</title><link rel="icon" href="data:,"><script type="module" src="./style.mjs"></script></head><body>
+<header><a class="brand" href="./"><i aria-hidden="true">⌁</i>SOP Lang</a><nav aria-label="Main"><a href="./">Workbench</a><a aria-current="page" href="./guide.html">Field guide</a></nav></header>
+<main class="guide"><p class="eyebrow">Circuit Chat</p><h1>Field guide<span>.</span></h1>
+<p class="lede">Follow a request from the words on the screen to the evidence behind the answer.</p>
+<h2>Reading a circuit</h2><p>SOP Lang expresses a reading as connected typed records called wires. A wire begins with an identifier and a type. Named roles hold values or references to other wires. A schema describes which types, roles and values a circuit accepts.</p>
+<pre>@g1 semantic-goal.query concept="list" agent=assistant theme=$q1
+@q1 semantic-goal.query concept="fact" quantity=several</pre>
+<p>In this reading of “List facts.” the first wire asks the assistant to make a list. Its theme points to the second wire, which describes the things to list.</p>
+<h2>From English to a goal</h2><p>The optional symbolic-spell hybrid checker scores alternative spellings and spacing. The selected syntax reader, brainVSS or rVSS, builds a circuit over the resulting English words. The semantic-goal rules interpret those relationships and keep a session for later references. Expand a stage in the execution trace to inspect the actual input or circuit for that turn.</p>
+<h2>From a goal to an answer</h2><p>A skill describes how a supported semantic goal maps onto a tool contract. The planner uses these contracts to find prerequisites and choose a call. A handler returns an observation. The agent checks that evidence against the goal before reporting an outcome. For example, a history summary depends on retrieving the earlier turns. An unmatched goal stops at grounding and remains visible in the trace.</p>
+<h2>Running on GitHub Pages</h2><p>The page starts a JavaScript worker on the first request. The worker loads the selected reader, model archives, tool implementations and packaged knowledge from this site's build directory. SQLite runs locally through WebAssembly. New session clears the dialogue and restores the sample workspace. Switching readers also starts a new session. The browser can cache the downloaded files.</p>
+<p><a href="./">Open the workbench →</a></p></main></body></html>
