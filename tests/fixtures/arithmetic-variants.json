@@ -1,0 +1,180 @@
+[
+  {
+    "id": "user-arithmetic-followup",
+    "source": "reported-conversation",
+    "turns": [
+      {
+        "domain": "explicit arithmetic expression",
+        "text": "how much is 1  + 1 ?",
+        "spell": true,
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "2"
+          },
+          "answerIncludes": [
+            "The exact result is 2."
+          ]
+        }
+      },
+      {
+        "domain": "explicit arithmetic expression",
+        "text": "but one plus two?",
+        "spell": true,
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "3"
+          },
+          "answerIncludes": [
+            "The exact result is 3."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "word-arithmetic-conversation",
+    "source": "authored-variants",
+    "turns": [
+      {
+        "domain": "explicit arithmetic expression",
+        "text": "What is nine minus four?",
+        "spell": true,
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "5"
+          },
+          "answerIncludes": [
+            "The exact result is 5."
+          ]
+        }
+      },
+      {
+        "domain": "explicit arithmetic expression",
+        "text": "And three times eight?",
+        "spell": true,
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "24"
+          },
+          "answerIncludes": [
+            "The exact result is 24."
+          ]
+        }
+      },
+      {
+        "domain": "explicit arithmetic expression",
+        "text": "But six plus one?",
+        "spell": true,
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "7"
+          },
+          "answerIncludes": [
+            "The exact result is 7."
+          ]
+        }
+      },
+      {
+        "domain": "explicit arithmetic expression",
+        "text": "What about twelve divided by three?",
+        "spell": true,
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "4"
+          },
+          "answerIncludes": [
+            "The exact result is 4."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "fresh-word-arithmetic",
+    "source": "authored-variants",
+    "turns": [
+      {
+        "domain": "explicit arithmetic expression",
+        "text": "seven plus five?",
+        "spell": true,
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "12"
+          },
+          "answerIncludes": [
+            "The exact result is 12."
+          ]
+        }
+      },
+      {
+        "domain": "explicit arithmetic expression",
+        "text": "but 14 minus six?",
+        "spell": true,
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "8"
+          },
+          "answerIncludes": [
+            "The exact result is 8."
+          ]
+        }
+      }
+    ]
+  }
+]
