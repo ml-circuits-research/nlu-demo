@@ -10,7 +10,10 @@ The benchmark separates three stages.
 
 The held-out diagnostic uses 128 exact source indices hashed and frozen
 before the new pipeline was evaluated. This slice excludes all 256
-questions used in the classic report. The 96-row train calibration uses a
+questions in the earlier sampled classic run. The historic zero-receipt
+workbench had already evaluated all 3,610 development prompts. This slice
+is independent of the sampled 256 and stayed out of fitting for this
+experiment. [Historic full-development run](../classic/shipped-results.md). The 96-row train calibration uses a
 different seed and tests the archive as an in-corpus positive control.
 The independent BM25 diagnostic ranks training **questions only**. It
 excludes every normalized exact query from its pool in both cohorts.

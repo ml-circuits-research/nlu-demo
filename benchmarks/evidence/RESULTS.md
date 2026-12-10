@@ -3,7 +3,10 @@
 The sample and authored rubric were frozen in `c653317`. Top-k columns
 measure gold alias occurrence in candidates. They are upper bounds for an
 oracle selecting exact extractive answers. They give no credit for
-question relevance, source scope, or an actual response.
+question relevance, source scope, or an actual response. The 128-question
+diagnostic excludes the earlier inspected 256-question sample and stayed
+out of training. The historic zero-receipt run had already evaluated all
+3,610 development questions. [Historic baseline](../classic/shipped-results.md).
 
 ## Corpus coverage and retrieval
 
@@ -39,9 +42,12 @@ cues. [Pinned Wikipedia source](https://huggingface.co/datasets/wikimedia/wikipe
 | NQ diagnostic, standalone archive lookup | 0/128 | 0 | 0 | — |
 | NQ diagnostic, provisional standalone passage model | 9/128 | 64 | 55 | 14.1% |
 | NQ diagnostic, provisional full workbench | 5/128 | 45 | 40 | 11.1% |
+| NQ diagnostic, later guarded workbench | 3/128 | 26 | 23 | 11.5% |
+| Train calibration, final workbench | 79/96 | 81 | 2 | 97.5% |
 | Authored, provisional standalone passage model | 3/17 | 9 | 8 | 11.1% |
 | Authored, provisional full workbench | 3/17 | 4 | 3 | 25.0% |
 | Authored, later guarded workbench | 4/17 | 2 | 1 | 50.0% |
+| Authored, final workbench | 4/17 | 2 | 1 | 50.0% |
 
 The standalone model received the five candidates returned by the
 production extraction search. That batch contained an alias on 48 of
@@ -52,7 +58,12 @@ In the provisional workbench, 82 of 128 diagnostic questions reached
 both search and extraction. Forty-two reached verification and returned
 an attributed span. Five of those matched a gold alias exactly. Three
 other turns executed `claims.record` and are counted among the wrong
-emissions. Literal span verification confirms where a string came from.
+emissions. The guarded diagnostic still reached search and extraction
+on 82 rows. It verified 23 spans, of which three matched gold. Three
+other rows produced a claim tool response. Literal span verification
+confirms where a string came from. In the final build's in-corpus
+calibration, all 79 credited responses had verifiable archive receipts.
+The final calibration also counted two claim tool emissions as wrong.
 
 The authored set has eight answer requests, six truth-verification
 requests, and three expected abstentions. The scoped evidence screen
@@ -65,7 +76,10 @@ no-answer cases. It correctly answered the Frankenstein question. On
 the Dracula follow-up it emitted the correct name, Bram Stoker, and cited
 the 1931 movie article. The frozen novel-author source rule withheld
 credit for that source. The guarded run supplied no explicit correct
-truth verdict on the date, entity and scope controls.
+truth verdict on the date, entity and scope controls. The final
+`073f05d` tool build reproduced the authored scores and the Dracula
+source finding. Five authored turns reached search, four reached
+extraction, and two emitted verified spans.
 
 ## Fingerprints
 
@@ -78,4 +92,7 @@ truth verdict on the date, entity and scope controls.
 | Provisional workbench manifest | `0eebc64f4fa4d94a087981d8db06f7f4d4fe7e9325b84cf2fd4a95ff8ba28fc2` |
 | Provisional workbench pipeline | `b1553d227e1a1da3787abf42829e8fba2c62c7551c45c73154afb4de32b910cc` |
 | Guarded workbench manifest | `11164922c4ef0c6f0c8e6daf77f2394ca76bf21e405b78b6076f937ce07395ab` |
-| Guarded workbench pipeline | `a12d00f9641db1f07290bf20468ca48602b58a0e0b0b8661038a75fba926c2bb` |
+| Guarded diagnostic pipeline | `7e12d43ed9561a68867b6b0fe14a1c68e4dcca9cb9f574418c152228722de66c` |
+| Guarded authored pipeline | `a12d00f9641db1f07290bf20468ca48602b58a0e0b0b8661038a75fba926c2bb` |
+| Final manifest with tool revision `073f05d` | `739c0cf2708d4e4dc4a129b3c67fdb4ba99b06dbbb8a892989b05df28bf15a44` |
+| Final workbench pipeline | `88cf8135423917451f57290d9d50a88d54080396712d2c15bafc1eb59258c8a7` |
