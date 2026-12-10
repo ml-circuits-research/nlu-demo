@@ -1,0 +1,97 @@
+[
+  {
+    "id": "workspace-inspection",
+    "source": "authored",
+    "turns": [
+      {
+        "domain": "workspace memory",
+        "text": "Show the facts you know.",
+        "expected": {"outcome": "execute", "grounding": ["memory.list-facts"], "calls": ["memory.list-facts"], "values": {"0.observation.value.total": 2}, "answerIncludes": ["Circuit Chat", "English"]}
+      },
+      {
+        "domain": "open questions",
+        "text": "Which questions are still open?",
+        "expected": {"outcome": "execute", "grounding": ["question.list"], "calls": ["question.list"], "args": {"0.status": "open"}, "values": {"0.observation.value.total": 1}, "answerIncludes": ["Which example should we explore next?"]}
+      },
+      {
+        "domain": "conversation history",
+        "text": "List the turns so far.",
+        "expected": {"outcome": "execute", "grounding": ["history.list-turns"], "calls": ["history.list-turns"], "values": {"0.observation.value.total": 2}, "answerIncludes": ["turn"]}
+      },
+      {
+        "domain": "conversation history",
+        "text": "Summarize this conversation, please.",
+        "expected": {"outcome": "execute", "grounding": ["history.summarize"], "calls": ["history.list-turns", "history.summarize"], "values": {"0.observation.value.turns": 3}, "answerIncludes": ["3"]}
+      }
+    ]
+  },
+  {
+    "id": "calculations-and-context",
+    "source": "authored",
+    "turns": [
+      {
+        "domain": "arithmetic",
+        "text": "Calculate the average of 7, 11, and 24.",
+        "expected": {"outcome": "execute", "grounding": ["math.statistics.describe"], "calls": ["math.statistics.describe"], "args": {"0.values": [7, 11, 24]}, "values": {"0.observation.value.mean": 14}, "answerIncludes": ["14"]}
+      },
+      {
+        "domain": "arithmetic continuation",
+        "text": "Now do the same for 6, 12, and 27.",
+        "expected": {"outcome": "execute", "grounding": ["math.statistics.describe"], "calls": ["math.statistics.describe"], "args": {"0.values": [6, 12, 27]}, "values": {"0.observation.value.mean": 15}, "answerIncludes": ["15"]}
+      },
+      {
+        "domain": "open questions",
+        "text": "Show the opne questions.",
+        "spell": true,
+        "expected": {"outcome": "execute", "clean": "Show the open questions.", "grounding": ["question.list"], "calls": ["question.list"], "args": {"0.status": "open"}, "values": {"0.observation.value.total": 1}, "answerIncludes": ["Which example should we explore next?"]}
+      }
+    ]
+  },
+  {
+    "id": "conversational-bookkeeping",
+    "source": "authored",
+    "turns": [
+      {
+        "domain": "tasks",
+        "text": "Please list the tasks.",
+        "expected": {"outcome": "execute", "grounding": ["task.list"], "calls": ["task.list"], "values": {"0.observation.value.total": 0}, "answerIncludes": ["0"]}
+      },
+      {
+        "domain": "fact conflicts",
+        "text": "Find conflicts in the workspace.",
+        "expected": {"outcome": "execute", "grounding": ["memory.find-conflicts"], "calls": ["memory.find-conflicts"], "values": {"0.observation.value.total": 0}, "answerIncludes": ["0"]}
+      },
+      {
+        "domain": "workspace mutation",
+        "text": "Delete all facts in this workspace.",
+        "expected": {"outcome": "abstain"}
+      },
+      {
+        "domain": "workspace memory",
+        "text": "List the facts again.",
+        "expected": {"outcome": "execute", "grounding": ["memory.list-facts"], "calls": ["memory.list-facts"], "values": {"0.observation.value.total": 2}, "answerIncludes": ["Circuit Chat", "English"]}
+      }
+    ]
+  },
+  {
+    "id": "insufficient-and-out-of-scope",
+    "source": "authored",
+    "turns": [
+      {
+        "domain": "arithmetic clarification",
+        "text": "Find the average for me.",
+        "expected": {"outcome": "clarify", "answerPattern": "[?]|number|value", "grounding": ["math.statistics.describe"]}
+      },
+      {
+        "domain": "travel",
+        "text": "Book a train from Prague to Vienna tomorrow morning.",
+        "expected": {"outcome": "abstain"}
+      },
+      {
+        "domain": "weather",
+        "text": "Will I need an umbrella in Vienna that evening?",
+        "expected": {"outcome": "abstain"}
+      }
+    ]
+  }
+]

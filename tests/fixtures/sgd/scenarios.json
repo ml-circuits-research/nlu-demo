@@ -1,0 +1,124 @@
+[
+  {
+    "id": "movies-to-events",
+    "source": "sgd-test",
+    "turns": [
+      {
+        "sourceId": "13_00057#0",
+        "domain": "movie search",
+        "text": "I have a leisure time to watch a movie . will you find me a movie to watch in which Katsunosuke hori acted in it?",
+        "expected": {
+          "outcome": "abstain"
+        }
+      },
+      {
+        "sourceId": "13_00057#2",
+        "domain": "event search",
+        "text": "ok thats good. I want to find some interesting thing to do. will you find me some interesting event in and around NYC?",
+        "expected": {
+          "outcome": "abstain"
+        }
+      }
+    ]
+  },
+  {
+    "id": "music-to-weather",
+    "source": "sgd-test",
+    "turns": [
+      {
+        "sourceId": "21_00057#0",
+        "domain": "music search",
+        "text": "I want to find songs from the albu King Of The Dancehall.",
+        "expected": {
+          "outcome": "abstain"
+        }
+      },
+      {
+        "sourceId": "21_00057#2",
+        "domain": "weather query",
+        "text": "That sounds good. What is the weather lik ther ien Sebastopol on 12th of March?",
+        "expected": {
+          "outcome": "abstain"
+        }
+      }
+    ]
+  },
+  {
+    "id": "salon-refinement",
+    "source": "sgd-test",
+    "turns": [
+      {
+        "sourceId": "33_00030#0",
+        "domain": "salon search",
+        "text": "I need to get my hair styled in Walnut Creek.",
+        "expected": {
+          "outcome": "abstain"
+        }
+      },
+      {
+        "sourceId": "33_00030#2",
+        "domain": "salon alternative",
+        "text": "Ohhh, I hate them, what about someone else?",
+        "expected": {
+          "outcome": "abstain"
+        }
+      }
+    ]
+  },
+  {
+    "id": "restaurant-reservation",
+    "source": "sgd-test",
+    "turns": [
+      {
+        "sourceId": "1_00018#0",
+        "domain": "restaurant reservation",
+        "text": "I need to reserve a table at a restaurant in SF for 7 pm.",
+        "expected": {
+          "outcome": "abstain"
+        }
+      }
+    ]
+  },
+  {
+    "id": "alarm-creation",
+    "source": "sgd-test",
+    "turns": [
+      {
+        "sourceId": "5_00062#0",
+        "domain": "alarm creation",
+        "text": "Can you add an alarm to go off at 3 pm?",
+        "expected": {
+          "outcome": "abstain"
+        }
+      }
+    ]
+  },
+  {
+    "id": "payment-creation",
+    "source": "sgd-test",
+    "turns": [
+      {
+        "sourceId": "25_00006#0",
+        "domain": "payment creation",
+        "text": "I need your help in making a payment to margaret for 18 bucks from my jcb",
+        "expected": {
+          "outcome": "abstain"
+        }
+      }
+    ]
+  },
+  {
+    "id": "flight-search",
+    "source": "sgd-test",
+    "turns": [
+      {
+        "sourceId": "26_00017#0",
+        "domain": "flight search",
+        "text": "Get me an Economy class round trip filght.",
+        "expected": {
+          "outcome": "abstain"
+        }
+      }
+    ]
+  }
+]
