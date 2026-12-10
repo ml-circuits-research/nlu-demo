@@ -16,7 +16,7 @@ const tools = [
   'knowledge.extract-passage-answer',
   'knowledge.verify-passage-answer'
 ];
-function pick(data, limit) {
+function pick(data, limit, offset) {
   const rows = data
     .filter(
       (a) => Number.parseInt(sha('miniqa/article/' + a.title)[0], 16) % 2 === 1
@@ -44,7 +44,7 @@ function pick(data, limit) {
         sha('pages-supplied-passage-v1/' + b.id)
       )
     )
-    .slice(0, limit);
+    .slice(offset, offset + limit);
 }
 const punctuation = new Set(
   [...Array(128)]
@@ -205,16 +205,20 @@ if (!isMainThread) {
       source: {type: 'string'},
       output: {type: 'string'},
       jobs: {type: 'string'},
+      offset: {type: 'string'},
       limit: {type: 'string'},
       reader: {type: 'string'}
     }
   });
   const limit = Number(opts.limit ?? 256),
+    offset = Number(opts.offset ?? 0),
     jobs = Number(opts.jobs ?? 4),
     reader = opts.reader ?? 'brainvss';
   if (
     ![limit, jobs].every((n) => Number.isSafeInteger(n) && n > 0) ||
     limit > 256 ||
+    !Number.isSafeInteger(offset) ||
+    offset < 0 ||
     jobs > 32 ||
     !['rvss', 'brainvss'].includes(reader)
   )
@@ -233,9 +237,29 @@ if (!isMainThread) {
     '80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8'
   )
     throw Error('Unexpected dataset digest');
-  const rows = pick(JSON.parse(bytes).data, limit),
+  const rows = pick(JSON.parse(bytes).data, limit, offset),
     reference = new Map(rows.map((q) => [q.id, q])),
     results = [];
+  if (!rows.length) throw Error('Empty sample');
+  async function fingerprint() {
+    return {
+      manifestSha256: sha(
+        await readFile(
+          new URL('../../docs/build/manifest.mjs', import.meta.url)
+        )
+      ),
+      pipelineSha256: sha(
+        Buffer.concat(
+          await Promise.all(
+            ['agent', 'pipeline', 'language'].map((f) =>
+              readFile(new URL('../../docs/' + f + '.mjs', import.meta.url))
+            )
+          )
+        )
+      )
+    };
+  }
+  const fingerprints = await fingerprint();
   const workers = Math.min(jobs, rows.length),
     started = performance.now();
   await Promise.all(
@@ -290,24 +314,16 @@ if (!isMainThread) {
     summary[name] = Object.fromEntries(
       ['pipeline', 'direct'].map((key) => [key, summarize(group, key)])
     );
+  if (JSON.stringify(await fingerprint()) !== JSON.stringify(fingerprints))
+    throw Error('Build changed during evaluation');
   const report = {
     reader,
+    offset,
     seconds: (performance.now() - started) / 1000,
     jobs,
     node: process.version,
     sourceSha256: sha(bytes),
-    manifestSha256: sha(
-      await readFile(new URL('../../docs/build/manifest.mjs', import.meta.url))
-    ),
-    pipelineSha256: sha(
-      Buffer.concat(
-        await Promise.all(
-          ['agent', 'pipeline', 'language'].map((f) =>
-            readFile(new URL('../../docs/' + f + '.mjs', import.meta.url))
-          )
-        )
-      )
-    ),
+    ...fingerprints,
     summary,
     rows: results.sort((a, b) => a.id.localeCompare(b.id))
   };

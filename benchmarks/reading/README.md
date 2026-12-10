@@ -29,3 +29,5 @@ Release `d1d4335` processed all 256 frozen questions in Node v22.23.2. Five work
 The chat returned an exact span on 46 of 133 answerable questions and explicitly abstained on 78 of 123 impossible questions. It emitted four spans on impossible questions. The direct reader returned 72 exact spans on answerable questions and abstained on 117 impossible questions. The 88 unresolved chat turns received zero credit, including 41 impossible questions where the workbench never established an evidence-based abstention. The published zero-shot GPT-3 task reference is 59.5 F1.
 
 Asset manifest SHA-256 `5c950a5f3149b90834c6fd42e4a05552d98fdfa27de76db4e052b4a85cfb88a7`. Host pipeline SHA-256 `6ad9bf9192c782c42d3cde984e8366ed2f3d849f867130989a851275bb68f2ee`.
+
+Before evaluating reading repairs, reserve the next 256 question IDs in the identical frozen hash order as a second sample. Run with `--offset=256 --limit=256`. The two groups use disjoint IDs and the same calibration paragraph exclusions. They can include different questions from the same article or paragraph.
