@@ -35,3 +35,11 @@ Use an adjacent compatible goal-to-tool checkout, or set `goalToToolRoot` to its
 ```sh
 GOAL_STRUCTURED_TABLE_ROOT=/path/to/goal-to-tool node --test tests/structured-table-node.test.mjs
 ```
+
+## Optional implicit reference to the selected table
+
+Tolerant Node sessions can also pass `allowSelectedSource: true` beside the table. A complete original English question such as “What is the color of Orchid?” may then read a single cell when the field exists and the stated identity selects one row. The toolkit consumes the unchanged semantic goal and applies the same scope policy during execution. The host checks the original syntax for a complete interrogative with no competing provenance before permitting this path. A count, multi-field request, or unclear record identity still needs explicit source scope or clarification.
+
+The option defaults to false and is disabled in strict mode. The original explicit-only integration is reproducible at host commit `9c4797b` with toolkit commit `b5da46a`.
+
+For an unresolved request, the host may return a focused `clarification` containing the selected title, schema identifiers and the missing binding. For example, asking for “the color” can prompt for one row identified by the name field. Asking about an unrecognized explicitly scoped column can show available labels. A clarification does not include row values or the `sourceEvidence` field. Foreign, negative, mutating, or unverified requests receive no table details.

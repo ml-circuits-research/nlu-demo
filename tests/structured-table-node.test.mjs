@@ -152,3 +152,60 @@ test('explicit passage, proof and ordinary sessions take their existing paths',o
     assert.ok(response.calls.every(tool=>!tool.startsWith('table.')));
   });
 });
+
+test('implicit source is a separate tolerant option and works through a replacement provider',options,async()=>{
+  await runSessions(async start=>{
+    const question='What is the color of Orchid?';
+    const ordinary=start({structuredTable:descriptor()});
+    const strict=start({structuredTable:descriptor(),allowSelectedSource:true,interpretationMode:'strict'});
+    const opted=start({structuredTable:descriptor(),allowSelectedSource:true});
+    for (const session of [ordinary,strict]) {
+      const result=await turn(session,1,question);
+      assert.deepEqual(result.calls,[]);
+      assert.equal(result.final.sourceEvidence,undefined);
+      assert.doesNotMatch(result.final.answer,/Studio|purple/u);
+    }
+    const selected=await turn(opted,1,question);
+    assert.equal(selected.final.epistemic,'entailed');
+    assert.match(selected.final.answer,/purple/u);
+    assert.equal(selected.final.sourceEvidence[0].rowId,'studio-orchid');
+    const alternate=start({selectedSourceSkill:prepareStructuredTable(descriptor(),goalToToolRoot,{
+      allowSelectedSource:true,replaceProvider:tool=>({...tool,name:'table.optional-provider'})
+    })});
+    const replaced=await turn(alternate,1,question);
+    assert.equal(replaced.calls.at(-1),'table.optional-provider');
+    assert.equal(replaced.final.sourceEvidence[0].columnId,'color');
+  });
+});
+
+test('unresolved original reads expose focused selected-schema guidance but foreign and mutable requests stay private',options,async()=>{
+  await runSessions(async start=>{
+    const session=start({structuredTable:descriptor(),allowSelectedSource:true});
+    const missingRow=await turn(session,1,'What is the color?');
+    assert.deepEqual(missingRow.calls,[]);
+    assert.equal(missingRow.final.error.code,'table-row-identity-needed');
+    assert.match(missingRow.final.answer,/Studio table.*color.*row identified by name/u);
+    assert.doesNotMatch(missingRow.final.answer,/purple|Orchid|Quartz/u);
+    assert.equal(missingRow.final.sourceEvidence,undefined);
+    const missingColumn=await turn(session,2,'What is Orchid’s density in the Studio table?');
+    assert.deepEqual(missingColumn.calls,[]);
+    assert.match(missingColumn.final.answer,/density.*Studio table.*name, color, mass/u);
+    assert.doesNotMatch(missingColumn.final.answer,/purple|Quartz/u);
+    const scopedCount=await turn(session,3,'How many samples are there?');
+    assert.deepEqual(scopedCount.calls,[]);
+    assert.equal(scopedCount.final.error.code,'explicit-table-source-needed');
+    assert.match(scopedCount.final.answer,/count.*Studio table/u);
+    for(const [i,text] of [
+      'What is the color of Orchid in the Gallery table?',
+      'What is the color of Orchid according to the Gallery table?',
+      'Delete Orchid from the Studio table.',
+      'What should I delete from the Studio table?'
+    ].entries()){
+      const denied=await turn(session,i+4,text);
+      assert.deepEqual(denied.calls,[]);
+      assert.equal(denied.final.clarification,undefined);
+      assert.equal(denied.final.sourceEvidence,undefined);
+      assert.doesNotMatch(denied.final.answer,/Studio|purple|name, color/u);
+    }
+  });
+});
