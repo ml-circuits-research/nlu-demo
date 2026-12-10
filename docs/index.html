@@ -84,7 +84,7 @@
               </button>
             </div>
           </form>
-          <p class="status" id="status" role="status">Ready for a request</p>
+          <p class="status" id="status">Ready for a request</p>
         </section>
       </div>
     </main>
@@ -98,7 +98,8 @@
       </div>
       <div class="trace-body">
         <p class="trace-status" id="trace-status" role="status"></p>
-        <ol id="trace" aria-label="Observed stages" aria-live="polite" aria-relevant="additions"></ol>
+        <p class="trace-metrics"><span id="trace-elapsed" aria-live="off"></span><span id="first-status"></span></p>
+        <div id="trace"></div>
         <details id="example" hidden class="case-export">
           <summary>Save a reading example</summary>
           <label for="intention">What did you mean?</label>

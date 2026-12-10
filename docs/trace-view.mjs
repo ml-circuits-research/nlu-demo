@@ -46,15 +46,38 @@ function execution(value) {
   ];
 }
 
-export function traceEvent({stage, summary, detail}) {
+export function traceEvent({stage, summary, detail, activityKey}) {
   if (!Number.isInteger(stage) || stage < 0 || stage > 3 || typeof summary !== 'string')
     return null;
-  if (typeof detail !== 'string' || !detail) return {stage, summary};
-  if (stage !== 3) return {stage, summary, detail};
+  const entry = {stage, summary, ...(activityId(activityKey) && {activityKey: activityId(activityKey)})};
+  if (typeof detail !== 'string' || !detail) return entry;
+  if (stage !== 3) return {...entry, detail};
   try {
     const actions = execution(JSON.parse(detail));
-    return {stage, summary, ...(actions.length && {detail: JSON.stringify(actions, null, 2)})};
+    return {...entry, ...(actions.length && {detail: JSON.stringify(actions, null, 2)})};
   } catch {
-    return {stage, summary};
+    return entry;
   }
+}
+
+// Keep the worker's observable lifecycle fields separate from stage output.
+const measured = value => Number.isFinite(value) && value >= 0;
+const activityId = value => (typeof value === 'string' && value) ||
+  (Number.isSafeInteger(value) && value > 0 ? String(value) : '');
+
+export function activityEvent(value) {
+  const key = activityId(value?.key), parentKey = activityId(value?.parentKey);
+  if (!key ||
+      !['step', 'tool'].includes(value.kind) || typeof value.label !== 'string' || !value.label ||
+      !['started', 'finished', 'failed'].includes(value.state) || !measured(value.startedMs)) return null;
+  const {kind, label, state, startedMs} = value;
+  const dependsOn = asList(value.dependsOn).flatMap(source => {
+    const predecessor = activityId(source?.key);
+    return predecessor && typeof source.role === 'string' ? [{key: predecessor, role: source.role}] : [];
+  });
+  return {key, kind, label, state, startedMs,
+    ...fields(value, ['tool', 'method', 'operation', 'outcome', 'detail']),
+    ...(parentKey && {parentKey}),
+    ...(dependsOn.length && {dependsOn}),
+    ...(state !== 'started' && measured(value.elapsedMs) && {elapsedMs: value.elapsedMs})};
 }

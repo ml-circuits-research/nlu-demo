@@ -1,44 +1,77 @@
-import {traceEvent} from './trace-view.mjs';
+import {activityEvent, traceEvent} from './trace-view.mjs';
+import {createTraceGraph} from './trace-graph.mjs';
 
 const $ = (id) => document.getElementById(id);
-const stages = ['Input', 'Syntax circuit', 'Semantic goal', 'Tool execution'];
 const turns = [];
 const traceDialog = $('trace-dialog');
-let worker, current, selected, traceTrigger;
+let worker, current, selected, traceTrigger, timer, graph, graphFrame;
 const node = (tag, text, cls) => {
   const el = document.createElement(tag);
   el.textContent = text;
   if (cls) el.className = cls;
   return el;
 };
-function addTraceEvent(event) {
-  const item = node('li', '', 'step');
-  item.append(node('h3', stages[event.stage]), node('p', event.summary));
-  if (event.detail) {
-    const details = node('details', '');
-    details.append(node('summary', 'Inspect output'), node('pre', event.detail));
-    item.append(details);
-  }
-  $('trace').append(item);
+function timing(ms) {
+  return ms < 1000 ? Math.round(ms) + ' ms' : duration(ms);
+}
+function setText(element, value) {
+  if (element.textContent !== value) element.textContent = value;
+}
+function renderGraph() {
+  if (selected && graph) graph.render({
+    activities: [...selected.activities.values()],
+    events: selected.events,
+    done: selected.done,
+  });
+}
+function scheduleGraph(turn) {
+  if (selected !== turn || !traceDialog.open || graphFrame !== undefined) return;
+  graphFrame = requestAnimationFrame(() => {
+    graphFrame = undefined;
+    renderGraph();
+  });
 }
 function updateTraceStatus() {
   if (!selected) return;
-  const seconds = selected.done ? ' · ' + duration(selected.elapsedMs) : '';
-  $('turn').textContent = 'Turn ' + selected.id + seconds;
-  $('trace-status').textContent = selected.status;
+  setText($('turn'), 'Turn ' + selected.id);
+  setText($('trace-status'), selected.done ? selected.status : activeLabel(selected));
+  setText($('first-status'), selected.firstStatusMs === undefined
+    ? (selected.done ? 'No worker status received' : 'Waiting for worker status')
+    : 'First worker status ' + timing(selected.firstStatusMs));
   $('example').hidden = !selected.done;
+  updateElapsed(selected);
+}
+function activeLabel(turn) {
+  return [...turn.active.values()].at(-1)?.label ?? turn.status;
+}
+function updateElapsed(turn) {
+  const elapsed = duration(turn.elapsedMs ?? performance.now() - turn.started);
+  if (!turn.done) setText(turn.timerElement, elapsed);
+  if (selected === turn) setText($('trace-elapsed'), (turn.done ? 'Total ' : 'Elapsed ') + elapsed);
+}
+function showActivity(turn) {
+  setText(turn.activityElement, activeLabel(turn));
+  if (selected === turn && traceDialog.open) updateTraceStatus();
+}
+function stopTimer() {
+  clearInterval(timer);
+  timer = undefined;
 }
 function inspect(turn, trigger) {
   selected = turn;
   traceTrigger = trigger;
   $('example').open = false;
   $('intention').value = turn.intention ?? '';
-  $('trace').replaceChildren();
-  turn.events.forEach(addTraceEvent);
+  graph = createTraceGraph($('trace'));
   updateTraceStatus();
   traceDialog.showModal();
+  renderGraph();
 }
 traceDialog.addEventListener('close', () => {
+  if (graphFrame !== undefined) cancelAnimationFrame(graphFrame);
+  graphFrame = undefined;
+  graph?.destroy();
+  graph = undefined;
   selected = undefined;
   if (traceTrigger?.isConnected) traceTrigger.focus({preventScroll: true});
   traceTrigger = undefined;
@@ -53,13 +86,22 @@ function beginMessages(turn) {
   user.append(node('div', 'You', 'author'), node('p', turn.text));
   appendMessage(user);
   const reply = node('article', '', 'msg agent');
-  const answer = node('p', 'Reply pending…');
+  const answer = node('p', '');
+  answer.hidden = true;
+  const activity = node('div', '', 'reply-activity');
+  const activityLabel = node('span', turn.status);
+  activityLabel.setAttribute('role', 'status');
+  const activityTimer = node('span', '0.0 s', 'activity-time');
+  activityTimer.setAttribute('aria-hidden', 'true');
+  activity.append(activityLabel, activityTimer);
   const button = node('button', 'Execution trace', 'trace-link');
   button.type = 'button';
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-label', 'Execution trace for turn ' + turn.id);
   button.onclick = () => inspect(turn, button);
-  reply.append(node('div', 'Circuit Chat', 'author'), answer, button);
+  reply.append(node('div', 'Circuit Chat', 'author'), answer, activity, button);
+  turn.activityElement = activityLabel;
+  turn.timerElement = activityTimer;
   turn.replyElement = reply;
   turn.answerElement = answer;
   appendMessage(reply);
@@ -169,10 +211,16 @@ function complete(text, status, sources = []) {
   current.done = true;
   current.answer = text;
   current.sources = sources;
+  stopTimer();
+  current.activityElement.parentElement.hidden = true;
+  current.answerElement.hidden = false;
   current.answerElement.textContent = text;
   appendSources(current);
   current.status = status === 'Ready for a request' ? 'Reply received' : status;
-  if (selected === current && traceDialog.open) updateTraceStatus();
+  if (selected === current && traceDialog.open) {
+    updateTraceStatus();
+    scheduleGraph(current);
+  }
   current = null;
   $('scroll').scrollTop = $('scroll').scrollHeight;
   $('send').disabled = false;
@@ -185,16 +233,26 @@ function startWorker() {
   });
   instance.onmessage = ({data}) => {
     if (instance !== worker || !current || current.id !== data.id) return;
-    if (typeof data.status === 'string') {
-      current.status = data.status;
-      $('status').textContent = data.status;
-      if (selected === current && traceDialog.open) updateTraceStatus();
-    }
+    const receivedMs = performance.now() - current.started;
+    const activity = activityEvent(data.activity);
     const event = traceEvent(data);
+    if (activity || event || typeof data.status === 'string') {
+      current.firstStatusMs ??= receivedMs;
+      if (typeof data.status === 'string') current.status = data.status;
+      if (activity) {
+        const earlier = current.activities.get(activity.key);
+        activity.sequence = earlier?.sequence ?? ++current.sequence;
+        current.activities.set(activity.key, activity);
+        if (activity.state === 'started') current.active.set(activity.key, activity);
+        else current.active.delete(activity.key);
+        scheduleGraph(current);
+      }
+      showActivity(current);
+    }
     if (event) {
       current.trace[event.stage] = event;
-      current.events.push(event);
-      if (selected === current && traceDialog.open) addTraceEvent(event);
+      current.events.push({...event, sequence: ++current.sequence});
+      scheduleGraph(current);
     }
     if (typeof data.answer === 'string')
       complete(
@@ -216,6 +274,7 @@ function startWorker() {
 }
 function reset() {
   worker?.terminate();
+  stopTimer();
   worker = current = null;
   if (traceDialog.open) traceDialog.close();
   selected = undefined;
@@ -253,6 +312,9 @@ $('composer').onsubmit = (event) => {
     spellingMode: $('spell').value,
     spell: $('spell').value === 'symbolic',
     status: 'Starting request…',
+    sequence: 0,
+    active: new Map(),
+    activities: new Map(),
     trace: [],
     events: []
   };
@@ -265,15 +327,17 @@ $('composer').onsubmit = (event) => {
     ? 'Processing request…'
     : 'Starting chat session…';
   beginMessages(current);
+  timer = setInterval(() => updateElapsed(current), 200);
   $('message').value = '';
-  worker ??= startWorker();
-  worker.postMessage({
-    id: current.id,
-    text,
-    spellingMode: $('spell').value,
-    spell: $('spell').value === 'symbolic',
-    reader: current.reader
-  });
+  try {
+    worker ??= startWorker();
+    worker.postMessage({id: current.id, text, spellingMode: current.spellingMode,
+      spell: current.spell, reader: current.reader});
+  } catch {
+    worker?.terminate();
+    worker = null;
+    complete('The local runtime could not start. Retry the request.', 'Runtime stopped');
+  }
 };
 $('message').onkeydown = (event) => {
   if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {setTimeout} from 'node:timers/promises';
 
 const [cdpUrl, appUrl, mode] = process.argv.slice(2);
-const integrated = mode === 'integrated';
+const measured = mode === 'activity';
+const integrated = measured || mode === 'integrated';
 if (!cdpUrl || !appUrl) throw Error('Usage: node tests/chat-ui-probe.mjs CDP_URL APP_URL');
 const pages = await fetch(cdpUrl + '/json/list').then((response) => response.json());
 const socket = new WebSocket(pages.find(({type}) => type === 'page').webSocketDebuggerUrl);
@@ -84,13 +85,36 @@ try {
   assert.ok(await inspect('document.querySelector("#trace-dialog").getBoundingClientRect().width / window.innerWidth >= 0.82'));
   assert.equal(await inspect('document.querySelector("#trace-status").textContent'), 'Starting request…');
   assert.equal(await inspect('document.activeElement.textContent'), 'Close');
-  await wait('document.querySelector("#trace li details")');
-  await inspect('document.querySelector("#trace li details").open = true');
+  if (measured) {
+    await wait('document.querySelector(".reply-activity [role=status]").textContent !== "Starting request…"');
+    await wait('document.querySelector(".activity-time").textContent !== "0.0 s"');
+    assert.match(await inspect('document.querySelector("#trace").textContent'), /In progress/u);
+  }
+  assert.match(await inspect('document.querySelector(".reply-activity").textContent'), /[0-9]+\.[0-9] s/u);
+  await wait(`document.querySelector('#trace [data-stage="0"]')`);
+  await inspect(`document.querySelector('#trace [data-stage="0"]').click();
+    document.querySelector('#trace .trace-graph-panel details').open = true;`);
   await wait('document.querySelector("#trace-status").textContent === "Reply received"');
   assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /49/u);
-  assert.ok(await inspect('document.querySelector("#trace li details").open'));
+  assert.ok(await inspect('document.querySelector("#trace .trace-graph-panel details").open'));
+  assert.equal(await inspect('document.querySelector(".reply-activity").hidden'), true);
+  assert.match(await inspect('document.querySelector("#trace-elapsed").textContent'), /^Total [0-9.]+ s$/u);
+  assert.match(await inspect('document.querySelector("#first-status").textContent'), /^First worker status [0-9.]+ (ms|s)$/u);
+  await wait(`document.querySelector('#trace [data-stage="3"]')`);
+  await inspect(`[...document.querySelectorAll('#trace [data-stage="3"]')].at(-1).click()`);
   assert.match(await inspect('document.querySelector("#trace").textContent'), /rational/u);
-  assert.match(await inspect('document.querySelector("#trace").textContent'), /observations/u);
+  assert.match(await inspect('document.querySelector("#trace").textContent'), /Observations/u);
+  if (measured) {
+    await inspect(`[...document.querySelectorAll('.trace-graph-node')].find(node => node.textContent.includes('rational') && !node.dataset.stage).click()`);
+    const selected = await inspect('document.querySelector(".trace-graph-panel").textContent');
+    assert.match(selected, /Tool ID/u);
+    assert.match(selected, /Measured duration[\d.]+ (ms|s)/u);
+    assert.match(selected, /Method/u);
+    assert.ok(await inspect('Boolean(document.querySelector(".trace-graph-children button"))'));
+    await inspect('document.querySelector(".trace-graph-list button").focus()');
+    await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown'});
+    assert.equal(await inspect('document.activeElement === document.querySelectorAll(".trace-graph-list button")[1]'), true);
+  }
   assert.equal(await inspect('document.querySelector("#example").hidden'), false);
 
   await send('Input.dispatchKeyEvent', {type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27});
@@ -160,6 +184,18 @@ try {
     await wait('document.querySelector("#trace-status").textContent === "Reply received"');
     assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /Geneva/u);
     assert.match(await inspect('document.querySelector("#trace").textContent'), /Bound passage/u);
+    if (measured) {
+      await inspect(`(() => {
+        for (const node of document.querySelectorAll('.trace-graph-node')) {
+          if (node.dataset.stage) continue;
+          node.click();
+          if (document.querySelector('.trace-dependencies button')) return;
+        }
+      })()`);
+      assert.match(await inspect('document.querySelector(".trace-graph-panel").textContent'), /Evidence used/u);
+      await inspect('document.querySelector(".trace-dependencies button").click()');
+      assert.match(await inspect('document.querySelector(".trace-graph-panel").textContent'), /Tool ID/u);
+    }
     assert.match(await inspect('document.querySelector(".msg.agent blockquote mark").textContent'), /^(?:in )?Geneva$/u);
     await inspect('document.querySelector("#trace-dialog [method=dialog] button").click()');
     await inspect(`
