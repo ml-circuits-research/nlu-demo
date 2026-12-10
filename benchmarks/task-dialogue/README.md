@@ -30,3 +30,5 @@ for arm in table workspace; do
   node ../coqa/judge.mjs --partial --batch-turns 20 --source "/tmp/kvret/$arm-scenarios.json" --predictions "/tmp/kvret/$arm-predictions.json" --output "/tmp/kvret/$arm-grades.json"
 done
 ```
+
+A third preregistered arm supplies the same table as an explicitly selected structured source via the ordinary host entry point. It uses the source's declared first column as its identity and record label, the original table title, literal string cells including distance/temperature units, and dataset-independent internal row IDs. The table schemas, rows and user utterances are otherwise unchanged. The arm receives no domain synonyms, expected operations, rewritten questions, assistant responses, or inferred numeric conversions. Use `structured` as the source representation and optionally supply a separate host checkout after the output path to run a pinned experimental integration.

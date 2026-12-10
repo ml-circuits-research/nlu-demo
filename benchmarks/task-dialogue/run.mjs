@@ -2,10 +2,10 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {Worker,isMainThread,workerData,parentPort} from 'node:worker_threads';
-import {createWorkspacePipeline} from '../../scripts/node-pipeline.mjs';
 
-const [path,channel,toolkit,output]=process.argv.slice(2);
-if(!path||!['table','workspace'].includes(channel)||!toolkit||!output) throw Error('Pass panel, table or workspace, toolkit checkout, and new output path.');
+const [path,channel,toolkit,output,host]=process.argv.slice(2);
+if(!path||!['table','workspace','structured'].includes(channel)||!toolkit||!output)
+    throw Error('Pass panel, source representation, toolkit checkout, new output path and optional host checkout.');
 if(isMainThread){
     const {stories,...panel}=JSON.parse(await readFile(path));
     const groups=Array.from({length:3},(_,i)=>stories.filter((_,j)=>j%3===i));
@@ -20,11 +20,15 @@ if(isMainThread){
     console.log(rows.length,'visible replies');
 }else{
     globalThis.fetch=async()=>{throw Error('Remote services are disabled in this study.');};
+    const {createWorkspacePipeline}=await import(host?pathToFileURL(resolve(host,'scripts/node-pipeline.mjs')):new URL('../../scripts/node-pipeline.mjs',import.meta.url));
     const resources={readers:new Map()},rows=[];
     for(const {id,title,turns,items,domain,columns} of workerData){
         const table=items.length?items.map((row,i)=>'Record '+(i+1)+'. '+(columns??Object.keys(row)).filter(k=>Object.hasOwn(row,k)).map(k=>k.replaceAll('_',' ')+': '+row[k]).join('; ')+'.').join('\n'):'The '+title+' table has no supplied rows.';
         const facts=items.map((value,i)=>({id:'row_'+i,identity:'record '+(i+1),concept:String(title),value,source:'selected '+title+' table',status:'accepted'}));
-        const options=channel==='table'?{readingText:table}:{workspace:{facts,questions:[],tasks:[]}};
+        const structuredTable={id,title,record:columns[0].replaceAll('_',' '),identity:columns[0],
+            columns:columns.map(key=>({id:key,label:key.replaceAll('_',' '),type:'text'})),
+            rows:items.map((cells,i)=>({id:'row_'+i,cells}))};
+        const options=channel==='structured'?{structuredTable}:channel==='table'?{readingText:table}:{workspace:{facts,questions:[],tasks:[]}};
         const session=createWorkspacePipeline({resources,...options,goalToToolRoot:pathToFileURL(resolve(toolkit)+'/')});
         try {
             for(const [i,{ordinal,request}] of turns.entries()){
