@@ -133,11 +133,12 @@ function createScopedPipeline({
         articleStarted=true;
       }
     }
-    let semantic, corroborationInput, supportingExcerptInput;
+    let semantic, attestedOriginal, corroborationInput, supportingExcerptInput;
     const send = (data) => {
       if (data.answer) {
         if (data.failed) turn.status = 'error';
         if (semantic && agent?.checkGoal(semantic).ok) turn.original = semantic;
+        if(attestedOriginal&&!data.failed)agent.recordOriginalSourceMentions?.(attestedOriginal);
         engineOwner.set(turn, owner);
         archive.push(turn);
       }
@@ -267,7 +268,7 @@ function createScopedPipeline({
           const {observation, dialogueObservation, stopped} = agent.referenceResult(response);
           const trace = {
             request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
-            ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus) && {projection:plan.evidence}),
+            ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand) && {projection:plan.evidence}),
             observation, stopped, proof: response.result?.assessments,
             attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
           };
@@ -610,6 +611,8 @@ function createScopedPipeline({
       const clean = decision.text;
       const selectedReader = interpretation.reader;
       const {goals, error, syntax, unread} = decision.reading;
+      if(clean===text&&!error&&!unread.length&&goals.length===1)
+        attestedOriginal={sop:goals[0].sop,text,turn:turn.order};
       if (agent.corroboratesPassages && readingText && clean===text && !error && !unread.length && goals.length===1)
         corroborationInput={sop:goals[0].sop,text};
       if (agent.supportsPassageExcerpts && readingText && clean===text && !error && goals.length===1)

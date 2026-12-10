@@ -155,6 +155,8 @@ export async function startAgent(
     ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
   const nativeCatalog=Boolean(compiled.catalogGoalText)&&resources.nativeCatalogGoals===true&&symbolicReference;
+  const attestedCatalog=nativeCatalog&&Boolean(compiled.catalogAttestationText)&&resources.attestedSourceGoals===true&&
+    typeof tools.collectSourceMentions==='function'&&interpretationMode==='tolerant';
   const catalogEvidence=rememberCatalogEvidence&&interpretationMode==='tolerant'&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
     ? await catalogEvidenceSkill?.() ?? (tools.retainedCatalogTools?.length && compiled.catalogContinuationRoutingText &&
       compiled.catalogReferenceGrammarText ? {tools:tools.retainedCatalogTools,routingText:compiled.catalogContinuationRoutingText,
@@ -427,6 +429,11 @@ export async function startAgent(
         evidence.text===evidence.originalText && catalogFacts?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax,native:nativeCatalog});
       if (catalog && intents) return {status:'grounded',plans:[{status:'grounded',reference:true,
         requestText:catalog,intent:runtime.parseSop(catalog).wires[0].concept,evidence:{originalSemanticGoal:reading.goals[0].sop}}]};
+      const attested=attestedCatalog&&reading.goals.length===1&&!reading.error&&!reading.unread?.length&&
+        evidence.text===evidence.originalText&&catalogFacts?.lowerAttested?.(reading.goals[0].sop,
+          {text:evidence.text,syntax:reading.syntax,turn:evidence.turn});
+      if(attested)return {status:'grounded',plans:[{status:'grounded',reference:true,
+        intent:runtime.parseSop(attested.requestText).wires[0].concept,...attested}]};
       const focused=nativeCatalog&&interpretationMode==='tolerant'&&rememberCatalogEvidence&&
         reading.goals.length===1&&!reading.error&&!reading.unread?.length&&evidence.text===evidence.originalText&&
         catalogFacts?.lowerFocused?.(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax,turn:evidence.turn});
@@ -440,6 +447,11 @@ export async function startAgent(
         return base;
       const plan=evidence.text===evidence.originalText && rememberedArticle?.ground(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
       return plan ? {status:'grounded',plans:[plan]} : base;
+    },
+    recordOriginalSourceMentions(original) {
+      if(!attestedCatalog||!catalogFacts)return;
+      const facts=tools.collectSourceMentions({...original,scope:tools.mentionScope});
+      if(facts.length)session.dialogue.remember({domainContextText:tools.sourceMentionFacts(facts)});
     },
     beginArticleTurn(order) {
       rememberedArticle?.beginTurn(order);
@@ -537,6 +549,9 @@ export async function startAgent(
       continuation.beginTurn();
       historySelection.beginTurn(turn);
       catalogFacts?.beginTurn?.(turn);
+      if(attestedCatalog&&catalogFacts)session.dialogue.remember({
+        domainContextText:tools.sourceMentionFacts([tools.sourceAttestationWindow(turn)])
+      });
     },
     retainPending: continuation.retainPending,
     takePending: continuation.takePending,

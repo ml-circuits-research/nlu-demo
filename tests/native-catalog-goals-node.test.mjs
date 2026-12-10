@@ -5,8 +5,8 @@ import {createWorkspacePipeline} from '../scripts/node-pipeline.mjs';
 
 const liveSource=await access(new URL('../../goal-to-tool/tools/conversation-source.mjs',import.meta.url))
     .then(()=>true,()=>false);
-async function chat(body,{interpretationMode='tolerant'}={}) {
-    const pipeline=createWorkspacePipeline({resources:{nativeCatalogGoals:true},interpretationMode});
+async function chat(body,{interpretationMode='tolerant',attestedSourceGoals=false,readingText}={}) {
+    const pipeline=createWorkspacePipeline({resources:{nativeCatalogGoals:true,attestedSourceGoals},interpretationMode,readingText});
     let sequence=0;
     try {
         await body(async text=>{
@@ -53,4 +53,40 @@ test('selected contract readers support a named question and successive source-b
         const strict=await send('What was their birth year?');
         assert.equal(route(strict,'answer.focused-source-field'),undefined);
     },{interpretationMode:'strict'});
+});
+
+test('user-attested context seeks a source even when the preceding question yielded no fact', {
+    skip:!liveSource&&'Requires the source toolkit checkout adjacent to the demo.',
+},async()=>{
+    await chat(async send=>{
+        const initial=await send('How did Michael Faraday develop his ideas?');
+        assert.equal(initial.sources?.length??0,0);
+        const born=await send('Where was he born?');
+        assert.match(born.answer,/Recorded birthplace of Michael Faraday: Newington Butts/u);
+        assert.equal(born.sources[0].id,'19727');
+        const trace=route(born,'answer.attested-source-field');
+        assert.match(trace.request,/concept="eligible-source-attestation"/u);
+        assert.equal(trace.projection.attestedDemand.field,'birthplace');
+        assert.equal(trace.observation.value.recovery.epistemic,'hypothesis');
+        assert.equal(trace.observation.value.recovery.original,trace.projection.originalSemanticGoal);
+        assert.ok(trace.proof.some(row=>row.objective.trace.some(proof=>proof.concept==='eligible-source-attestation'&&
+            proof.support?.length)));
+    },{attestedSourceGoals:true});
+    await chat(async send=>{
+        const withoutMention=await send('Where was he born?');
+        assert.equal(withoutMention.sources?.length??0,0);
+    },{attestedSourceGoals:true});
+    await chat(async send=>{
+        await send('How did Michael Faraday develop his ideas?');
+        await send('How did Charles Darwin develop his ideas?');
+        const ambiguous=await send('Where was he born?');
+        assert.equal(ambiguous.sources?.length??0,0);
+        assert.equal(route(ambiguous,'answer.attested-source-field')?.calls.length??0,0);
+    },{attestedSourceGoals:true});
+    await chat(async send=>{
+        await send('How did Michael Faraday develop his ideas?');
+        const strict=await send('Where was he born?');
+        assert.equal(route(strict,'answer.attested-source-field'),undefined);
+        assert.equal(strict.sources?.some(source=>source.id==='19727')??false,false);
+    },{attestedSourceGoals:true,interpretationMode:'strict'});
 });
