@@ -12,3 +12,13 @@ The [shipped inventory](QUALITY.md#knowledge-available-to-the-chat) counts the p
 | Other licensed world records | Of 360,689 source wires excluded from the public-domain catalog profile, audited roles include 43,615 lexical and 12,048 graph records. Many others describe drawings. | Use a relation-aware loader for graph edges and a lexical loader for senses. Each optional pack needs its own provenance. [Audit by source and representation](https://github.com/ml-circuits-research/goal-to-tool/tree/9ad32e4/skills/world-catalog/optional) |
 
 For conversational coverage, start with English grammar and verified session evidence. For multi-step reasoning, start with procedure bindings and typed relations. The [paired chat measurements](benchmarks/world-catalog/README.md) show why both the knowledge and its path through the live reader need to be evaluated.
+
+A new server-side acquisition contains the complete raw Wikidata5M graph,
+with 21,354,359 triples over 828 property IDs, plus 4,813,491 entity alias
+records. It is being indexed independently of the evaluated questions.
+The compressed inputs total about 357 MiB and are stored in
+local-data/wikidata5m. Its graph has stable Q/P identifiers and lacks statement
+qualifiers and claim ranks. The imported alias alternatives can be ambiguous.
+The current Pages release inventory continues to describe the shipped assets.
+[Source format and release](https://deepgraphlearning.github.io/project/wikidata5m)
+[Acquisition and integration status](fail-proposal/missing-data.md#complete-wikidata5m-graph-acquisition)

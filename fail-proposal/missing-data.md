@@ -48,3 +48,38 @@ and conjectural rows distinct. Validate schemas, deduplicate against original
 data, and compare with held-out identities, predicates and ambiguity controls
 before publication. Start with local deterministic imports and fixtures.
 There is no paid job in this proposal.
+
+## Complete Wikidata5M graph acquisition
+
+The raw graph and complete entity/relation alias archive have been downloaded
+and scanned on the server. The graph has 21,354,359 valid triples across 828
+property identifiers. The alias archive has 4,813,491 entity rows with
+24,021,703 alias cells, and 825 property rows with 3,589 alias cells.
+These are the observed raw-release counts. The project page also describes
+smaller training/evaluation splits.
+[Upstream project and formats](https://deepgraphlearning.github.io/project/wikidata5m)
+
+The compressed inputs total 374,475,724 bytes. They live outside version
+control in local-data/wikidata5m. The acquisition manifest records exact
+input hashes, byte counts, original URLs and the pinned alias-mirror revision.
+The importer belongs to goal-to-tool/skills/knowledge-graph and builds a
+local indexed SQLite pack. Generated database and SOP exports are derived
+from the complete sources, independently of any benchmark question.
+
+Three graph properties have no alias row, namely P1962, P2439 and P3484.
+Retain them by stable ID. Preserve ambiguous aliases, the original ordering
+of each alias row, multivalued edges and exact source rows. The first alias
+has no guaranteed canonical-name status. The raw graph has no statement
+qualifiers or claim ranks. Answers need to identify the historical source
+snapshot and its limits.
+
+The structured graph originates from Wikidata, whose structured data is
+released under CC0. Preserve the upstream dataset and mirror provenance
+alongside that source license. Any future Wikipedia text corpus requires its
+own attribution.
+[Wikidata structured-data terms](https://www.wikidata.org/wiki/Wikidata:Database_download)
+
+The staged import addresses the evidence gaps measured over the 240-question
+public panel. A final chat outcome still depends on source identification,
+semantic role conservation, relation binding and the ordinary planner.
+[Extractor evidence audit](../benchmarks/popqa/extractor-audit.md)
