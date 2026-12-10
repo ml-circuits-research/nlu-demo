@@ -1,2 +1,13 @@
-# nlu-demo
-demo for SOP Lang tehnologies
+# Circuit Chat
+
+A static English chat workbench for the SOP Lang pipeline. Each turn exposes spelling, syntax, semantic goals, skill grounding and the tool observation. The browser loads local JavaScript modules, ZIP archives and SQLite WebAssembly. The published site needs only static file hosting.
+
+## Run
+
+Serve the repository root with any static file server and open `/docs/`. For example, run `python3 -m http.server 8080` and open `http://localhost:8080/docs/`. The included build artifacts work without Python or Node.js on the host. Module workers and model fetching require HTTP on localhost or HTTPS.
+
+For GitHub Pages select **Deploy from a branch**, **main**, **/docs**. All application and model paths are relative to the site. The field guide is available from the workbench navigation.
+
+## Refresh the packaged components
+
+Keep the three source repositories beside this checkout. Build symbolic-spell with `npm run build:browser`, soplang-nlu with its `portableLib` build and installed research checkpoints, and goal-to-tool with `npm ci && npm run build`. Run `node scripts/sync.mjs` here to copy and fingerprint their distributions. The manifest records each source revision and each shipped file's SHA-256. Commit the resulting `docs/build` directory with the loader changes.

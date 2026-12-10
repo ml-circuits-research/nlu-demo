@@ -1,0 +1,141 @@
+{
+  "manifestSha256": "3894eb555311c852c1f1056523cbac9ee695f9f7a8a13827f161d0cb03dcb831",
+  "evidence": [
+    {
+      "id": "arithmetic-coordination",
+      "context": [],
+      "input": "What is 12 plus 37?",
+      "expected": "Preserve the addition relation and both ordered operands.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x3\n@x2 syntax.nominal head=\"12\"\n@x3 syntax.coordination conjunction=\"plus\" conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"37\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"be\" tense=present theme=asked theme=12 theme=37",
+      "outcome": [
+        {
+          "skill": "arithmetic",
+          "tool": "math.rational.evaluate",
+          "status": "solved"
+        }
+      ],
+      "answer": "The exact result is 49."
+    },
+    {
+      "id": "arithmetic-relation",
+      "context": [],
+      "input": "What is 92 minus 13?",
+      "expected": "Preserve subtraction with 92 as the minuend and 13 as the subtrahend.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal head=\"92\"\n@x3 syntax.relation marker=\"minus\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"13\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"92\" topic=13",
+      "outcome": [
+        {
+          "skill": "arithmetic",
+          "tool": "math.rational.evaluate",
+          "status": "solved"
+        }
+      ],
+      "answer": "The exact result is 79."
+    },
+    {
+      "id": "arithmetic-noun",
+      "context": [],
+      "input": "What is 22 times 7?",
+      "expected": "Preserve multiplication of 22 by 7. The word times expresses the arithmetic operation.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal head=\"22\"\n@x3 syntax.relation marker=\"times\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"7\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"22\" topic=7",
+      "outcome": [
+        {
+          "skill": "arithmetic",
+          "tool": "math.rational.evaluate",
+          "status": "solved"
+        }
+      ],
+      "answer": "The exact result is 154."
+    },
+    {
+      "id": "operator-collision",
+      "context": [],
+      "input": "What is 22 minus 7?",
+      "expected": "Distinguish this subtraction from multiplication with the same operands.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal head=\"22\"\n@x3 syntax.relation marker=\"minus\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"7\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"22\" topic=7",
+      "outcome": [
+        {
+          "skill": "arithmetic",
+          "tool": "math.rational.evaluate",
+          "status": "solved"
+        }
+      ],
+      "answer": "The exact result is 15."
+    },
+    {
+      "id": "arithmetic-coordination",
+      "context": [],
+      "input": "What is 12 plus 37?",
+      "expected": "Preserve the addition relation and both ordered operands.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x3\n@x2 syntax.nominal head=\"12\"\n@x3 syntax.coordination conjunction=\"plus\" conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"37\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"be\" tense=present theme=asked theme=12 theme=37",
+      "outcome": [
+        {
+          "skill": "arithmetic",
+          "tool": "math.rational.evaluate",
+          "status": "solved"
+        }
+      ],
+      "answer": "The exact result is 49."
+    },
+    {
+      "id": "arithmetic-relation",
+      "context": [],
+      "input": "What is 92 minus 13?",
+      "expected": "Preserve subtraction with 92 as the minuend and 13 as the subtrahend.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal head=\"92\"\n@x3 syntax.relation marker=\"minus\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"13\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"92\" topic=13",
+      "outcome": [
+        {
+          "skill": "arithmetic",
+          "tool": "math.rational.evaluate",
+          "status": "solved"
+        }
+      ],
+      "answer": "The exact result is 79."
+    },
+    {
+      "id": "arithmetic-noun",
+      "context": [],
+      "input": "What is 22 times 7?",
+      "expected": "Preserve multiplication of 22 by 7. The word times expresses the arithmetic operation.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"22\" head=\"times\"\n@x4 syntax.nominal head=\"7\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"time\" property=\"7\" quantity=22",
+      "outcome": [
+        {
+          "skill": "arithmetic",
+          "tool": "math.rational.evaluate",
+          "status": "solved"
+        }
+      ],
+      "answer": "The exact result is 154."
+    },
+    {
+      "id": "operator-collision",
+      "context": [],
+      "input": "What is 22 minus 7?",
+      "expected": "Distinguish this subtraction from multiplication with the same operands.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal head=\"22\"\n@x3 syntax.relation marker=\"minus\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"7\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"22\" topic=7",
+      "outcome": [
+        {
+          "skill": "arithmetic",
+          "tool": "math.rational.evaluate",
+          "status": "solved"
+        }
+      ],
+      "answer": "The exact result is 15."
+    }
+  ]
+}
