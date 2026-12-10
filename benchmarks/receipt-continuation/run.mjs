@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 const [panelPath,host,toolkit,output,jobsText='4',modeText='tolerant',variant='baseline']=process.argv.slice(2);
 const jobs=Number(jobsText);
 if(!output||!Number.isInteger(jobs)||jobs<1||jobs>6||!['strict','tolerant'].includes(modeText)||
-    !['baseline','candidate','default','native'].includes(variant))throw Error('Usage: node run.mjs PANEL HOST TOOLKIT OUTPUT [WORKERS] [MODE] [baseline|candidate|default|native]');
+    !['baseline','candidate','default','native','attested'].includes(variant))throw Error('Usage: node run.mjs PANEL HOST TOOLKIT OUTPUT [WORKERS] [MODE] [baseline|candidate|default|native|attested]');
 
 if(isMainThread){
     const bytes=await readFile(panelPath),{partition,cases}=JSON.parse(bytes);
@@ -28,7 +28,8 @@ if(isMainThread){
 }else{
     globalThis.fetch=async()=>{throw Error('Network access is disabled for dialogue replay');};
     const {createWorkspacePipeline}=await import(pathToFileURL(resolve(host,'scripts/node-pipeline.mjs')));
-    const resources={readers:new Map(),...(variant==='native'&&{nativeCatalogGoals:true})};
+    const resources={readers:new Map(),...(['native','attested'].includes(variant)&&{nativeCatalogGoals:true}),
+        ...(variant==='attested'&&{attestedSourceGoals:true})};
     const outcomes=[];
     for(const {id,domain,table,questions} of workerData) {
         const selected=table&&{id,title:table.title,record:table.columns[0].replaceAll('_',' '),identity:table.columns[0],

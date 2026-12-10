@@ -46,10 +46,17 @@ export async function interpretTurn({text, language, readers, project, mode, cor
       ...(reading.error && {diagnostic: reading.error})});
     return entry;
   }
+  const quality = ({reason, reading}) => reason === 'invalid-semantic-goal' ? 1
+    : reading.error || reading.unread?.length ? 0 : reading.goals.length ? 3 : 2;
+  function originalReading(entry) {
+    const reading=entry?.reading;
+    return reading&&{reader:entry.reader,goals:reading.goals.map(goal=>goal.sop),incomplete:Boolean(reading.error||reading.unread?.length)};
+  }
   async function accept(entry, path) {
     await entry.reading.select();
     selected = entry;
-    return {reading: entry.reading, plans: entry.projection?.plans, text: entry.text, readingKey: entry.readingKey,
+    const original=entry.text===text?entry:candidates.find(item=>item.text===text&&item.reader===entry.reader);
+    return {reading: entry.reading, originalReading:originalReading(original), plans: entry.projection?.plans, text: entry.text, readingKey: entry.readingKey,
       interpretation: {mode, path, reader: entry.reader, attempts}};
   }
   try {
@@ -57,14 +64,13 @@ export async function interpretTurn({text, language, readers, project, mode, cor
       const entry = await inspect(reader, text, 'original');
       if (!entry.reason) return await accept(entry, 'semantic-goal');
     }
+    const bestOriginal=candidates.reduce((a,b) => quality(b) > quality(a) ? b : a);
     if (mode === 'strict') {
-      return {interpretation: {mode, path: 'unresolved', reason: attempts.at(-1).status, attempts}};
+      return {originalReading:originalReading(bestOriginal),interpretation: {mode, path: 'unresolved', reason: attempts.at(-1).status, attempts}};
     }
     // Prefer a complete original circuit for syntax assistance. Preserve the
     // primary reader on ties and avoid substituting an unread correction.
-    const quality = ({reason, reading}) => reason === 'invalid-semantic-goal' ? 1
-      : reading.error || reading.unread?.length ? 0 : reading.goals.length ? 3 : 2;
-    let best = candidates.reduce((a,b) => quality(b) > quality(a) ? b : a);
+    let best = bestOriginal;
     if (correct) {
       const revised = activity ? await activity.measure('Check the original spelling', 'spellChecker.check',
         () => correct(text), value => ({outcome:value === text ? 'unchanged' : 'revised', detail:value}))

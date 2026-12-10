@@ -2,6 +2,14 @@
 
 The release goal is useful English conversation with a symbolic planning and execution trace. A new skill or a larger knowledge pack earns priority according to how many real failures it can plausibly recover. Compare the complete chat before and after a change. Keep the same budget, measure wrong answers and unwanted writes, and report the result on disjoint conversations as well as known regressions.
 
+The optional reference recovery module preserves original and proposed
+circuits and the contextual evidence for each binding. On 24 authored
+follow-ups it raised verified source answers from zero to 16. On a paired
+200-turn public dialogue replay the switch changed no final reply or citation.
+This identifies a useful supported family while broader binding and relation
+coverage remain open.
+[Recovery transfer and public confirmation](benchmarks/receipt-continuation/attested-transfer.md)
+
 ## Current server experiments
 
 On 240 independent PopQA questions balanced across 16 relations, the

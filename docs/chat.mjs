@@ -1,3 +1,4 @@
+import {semanticDescriptionEntries} from './semantic-description.mjs';
 import {asset} from './build-paths.mjs';
 import {activityEvent, traceEvent} from './trace-view.mjs';
 import {createTraceGraph} from './trace-graph.mjs';
@@ -163,6 +164,8 @@ function transcript() {
     blocks.push(
       'Circuit Chat\n' + (turn.done ? turn.answer : '[Reply pending]')
     );
+    for(const {line,detail} of semanticDescriptionEntries(turn.interpretation))
+      blocks.push(detail?line+'\n'+detail:line);
     const sources = (turn.sources ?? [])
       .map((source) => {
         if (source.sourceType === 'user') return 'Supplied passage';
@@ -206,16 +209,25 @@ $('copy-chat').onclick = async () => {
     }
   }
 };
-function complete(text, status, sources = []) {
+function complete(text, status, sources = [], interpretation) {
   if (!current) return;
   current.elapsedMs = performance.now() - current.started;
   current.done = true;
   current.answer = text;
+  current.interpretation = interpretation;
   current.sources = sources;
   stopTimer();
   current.activityElement.parentElement.hidden = true;
   current.answerElement.hidden = false;
   current.answerElement.textContent = text;
+  let location=current.answerElement;
+  for(const {line,detail} of semanticDescriptionEntries(interpretation)) {
+    const section=node('div','', 'semantic-description');
+    section.append(node('p',line));
+    if(detail)section.append(node('small',detail));
+    location.after(section);
+    location=section;
+  }
   appendSources(current);
   current.status = status === 'Ready for a request' ? 'Reply received' : status;
   if (selected === current && traceDialog.open) {
@@ -259,7 +271,8 @@ function startWorker() {
       complete(
         data.answer,
         data.failed ? 'Request stopped' : 'Ready for a request',
-        data.sources
+        data.sources,
+        data.interpretation
       );
   };
   instance.onerror = (event) => {
@@ -371,6 +384,7 @@ $('download').onclick = async () => {
       .slice(0, turn.id - 1)
       .map(({text, answer}) => ({text, answer})),
     observedSemanticGoal: turn.trace[2]?.detail ?? null,
+    interpretation: turn.interpretation,
     trace: turn.trace,
     events: turn.events,
     answer: turn.answer,

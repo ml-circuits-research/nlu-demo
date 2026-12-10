@@ -62,6 +62,18 @@
             chosen reading and any recovery in the trace. If meanings disagree,
             offer a grounded read choice or ask the user to restate the request.
             A guessed reading must never authorize a write.</li>
+          <li><strong>Reference recovery is replaceable.</strong> Keep heuristics
+            for unresolved pronouns and vague references in an optional module.
+            Preserve the original semantic circuit, the proposed interpretation,
+            the context that supports it and any remaining ambiguity. Expose a
+            switch that bypasses recovery when evaluating the semantic reader.
+            A recovered mention still requires independent source verification.</li>
+          <li><strong>The semantic reading is visible.</strong> Show an English
+            description of the circuit supplied to planning alongside the final
+            reply. Describe a proposed recovery separately and label incomplete
+            descriptions. Preserve negation, requested roles and nested scope.
+            Keep diagnostic descriptions out of the dialogue facts and answer
+            history used by the next turn.</li>
           <li><strong>Strict is explicit.</strong> Validate the complete primary semantic
             reading and its supported scope before execution. An unresolved reading
             returns a machine-readable reason and no tool calls. Malformed, unread
@@ -78,6 +90,13 @@
           replay, the default cascade preserved every visible reply. Many ordinary
           requests still depended on tolerant recovery. Strict must preserve qualified
           direct capabilities while clearly identifying ungrounded readings.</p>
+
+        <p><strong>Evaluation attribution.</strong> Judge the final reply against
+          the original user request and also assess whether it resolves the
+          semantic goal actually supplied to the planner. A correct result for a
+          misread request is a downstream success and a reader failure. Report
+          both outcomes and preserve the actual circuits, interpretation
+          descriptions and supporting sources.</p>
 
         <h3>Planning, tools and observations</h3>
         <p><strong>Required.</strong> Translate accepted meanings into desired facts

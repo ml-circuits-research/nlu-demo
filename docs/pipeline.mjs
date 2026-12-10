@@ -2,6 +2,7 @@ import {conversationWithTextSources, refersToPassage} from './text-context.mjs';
 import {choiceQuestion, selectChoice} from './record-choice.mjs';
 import {interpretTurn, readerOrder} from './interpretation.mjs';
 import {createLanguage} from './language.mjs';
+import {describeSemanticGoals} from './semantic-description.mjs';
 import {renderProgress} from './progress.mjs';
 
 import {startAgent, sampleWorkspace} from './agent.mjs';
@@ -134,6 +135,14 @@ function createScopedPipeline({
       }
     }
     let semantic, attestedOriginal, corroborationInput, supportingExcerptInput;
+    function describeReading(goals,incomplete=false) {
+      return describeSemanticGoals(goals,{checkGoal:sop=>agent.checkGoal(sop),incomplete});
+    }
+    function describeRecovery(sop,kind,incomplete=false) {
+      const description=describeReading(sop,incomplete);
+      interpretation={...interpretation,recoveryDescription:{kind,reader:interpretation.reader,
+        ...(kind==='reference-proposal'&&{epistemic:'hypothesis'}),...description}};
+    }
     const send = (data) => {
       if (data.answer) {
         if (data.failed) turn.status = 'error';
@@ -266,6 +275,9 @@ function createScopedPipeline({
         });
         if (plan.reference) {
           const {observation, dialogueObservation, stopped} = agent.referenceResult(response);
+          const recovery=observation?.value?.recovery;
+          if(typeof recovery?.proposed==='string')
+            describeRecovery(recovery.proposed,'reference-proposal');
           const trace = {
             request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
             ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand) && {projection:plan.evidence}),
@@ -571,6 +583,7 @@ function createScopedPipeline({
         interpretation = {mode:interpretationMode, path:'semantic-goal', reader:board.reader, attempts:board.attempts};
         stage(0, 'Bound premises, rules and conclusion', text);
         const readings = board.readings ?? [];
+        interpretation={...interpretation,description:describeReading(readings.flatMap(row=>row.goals??[]))};
         stage(1, 'Proposition readings', readings.flatMap(row => row.syntax ?? []).join('\n\n'));
         stage(2, 'Formalized propositions and proof board',
           [...readings.flatMap(row => row.goals ?? []), board.proof.text].join('\n\n'));
@@ -600,6 +613,12 @@ function createScopedPipeline({
         correct: spell && !strict && !selectedSourceOnly ? correct : undefined
       });
       interpretation = decision.interpretation;
+      if(decision.originalReading)interpretation={...interpretation,
+        description:{reader:decision.originalReading.reader,
+          ...describeReading(decision.originalReading.goals,decision.originalReading.incomplete)}};
+      if(decision.reading&&decision.text!==text)
+        describeRecovery(decision.reading.goals.map(goal=>goal.sop),'spelling',
+          Boolean(decision.reading.error||decision.reading.unread?.length));
       if (!decision.reading) {
         turn.status = 'needs_input';
         stage(3, 'Semantic interpretation unresolved', JSON.stringify({...interpretation, calls: []}));

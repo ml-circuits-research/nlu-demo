@@ -42,3 +42,15 @@ and owner-slot admission conditions cover that family, while the sampled
 public dialogues require additional relations and discourse structures.
 The experimental mode remains explicit opt-in.
 [Public panel selection and interpretation](../convquestions/confirmation.md)
+
+The shared Node runner exposes the same switch-only comparison as `native`
+versus `attested`. With a frozen public panel, host and toolkit checkout,
+use separate output files.
+
+```sh
+node benchmarks/receipt-continuation/run.mjs PANEL HOST TOOLKIT off.json 4 tolerant native
+node benchmarks/receipt-continuation/run.mjs PANEL HOST TOOLKIT on.json 4 tolerant attested
+```
+
+Compare final reply text and citations independently of diagnostic descriptions
+and timings. Preserve source revisions alongside each result file.

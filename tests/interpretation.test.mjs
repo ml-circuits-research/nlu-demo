@@ -48,12 +48,22 @@ test('a rewrite may run only once both unchanged attempts have failed', async ()
   assert.equal(result.interpretation.path,'recovery');
 });
 
+test('a spelling recovery retains the original validated circuit separately',async()=>{
+  const {language}=harness({'rvss:raw':complete,'rvss:revised':{goals:[{sop:'recovery-goal'}],unread:[]}});
+  const decision=await interpretTurn({text:'raw',language,readers:['rvss'],mode:'tolerant',
+    project:reading=>reading.goals[0].sop==='goal'?{status:'unmatched'}:{status:'grounded',plans:[]},
+    correct:async()=> 'revised'});
+  assert.deepEqual(decision.originalReading,{reader:'rvss',goals:['goal'],incomplete:false});
+  assert.equal(decision.reading.goals[0].sop,'recovery-goal');
+});
+
 test('strict mode releases unaccepted reads without committing conversation state', async () => {
   const {language, log} = harness({'rvss:raw':complete});
   const result = await interpretTurn({text:'raw',language,readers:readerOrder('auto',false),
     project:()=>({status:'unmatched',reason:'unsupported-semantic-goal'}),mode:'strict',
     correct:()=>assert.fail('unexpected spelling pass')});
   assert.equal(result.interpretation.reason,'unsupported-semantic-goal');
+  assert.deepEqual(result.originalReading,{reader:'rvss',goals:['goal'],incomplete:false});
   assert.deepEqual(log,[['preview','rvss','raw'],['close','rvss','raw']]);
 });
 
