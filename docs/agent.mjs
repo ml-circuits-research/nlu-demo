@@ -56,7 +56,8 @@ export async function startAgent(
   selectedSourceSkill,
   sourcePreparationQueue,
   loadSelectedPassageOptions,
-  catalogEvidenceSkill
+  catalogEvidenceSkill,
+  rememberCatalogEvidence=false
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -152,8 +153,11 @@ export async function startAgent(
   const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && !selectedSource
     ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
-  const catalogEvidence=interpretationMode==='tolerant'&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
-    ? await catalogEvidenceSkill?.() : undefined;
+  const catalogEvidence=rememberCatalogEvidence&&interpretationMode==='tolerant'&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
+    ? await catalogEvidenceSkill?.() ?? (tools.retainedCatalogTools?.length && compiled.catalogContinuationRoutingText &&
+      compiled.catalogReferenceGrammarText ? {tools:tools.retainedCatalogTools,routingText:compiled.catalogContinuationRoutingText,
+        referenceGrammar:compiled.catalogReferenceGrammarText} : undefined)
+    : undefined;
   const canReadPassage=interpretationMode==='tolerant' && symbolicReference && reading &&
     compiled.routingText && typeof tools.prepareReferenceIntents==='function';
   const passageOptions=canReadPassage ? await loadSelectedPassageOptions?.() : undefined;

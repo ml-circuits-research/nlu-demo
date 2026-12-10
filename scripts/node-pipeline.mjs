@@ -8,7 +8,7 @@ import {prepareStructuredTable} from './structured-table.mjs';
 import {leaseSourcePreparation,selectedPassageOptions,workspaceResources} from './node-passage-defaults.mjs';
 const base = new URL('../docs/build/', import.meta.url);
 let installed = false;
-export function createNodePipeline(options) {
+export function createNodePipeline(options={}) {
   if (!installed) {
     const fetchRemote = globalThis.fetch;
     globalThis.fetch = async (input, init) => {
@@ -26,14 +26,14 @@ export function createNodePipeline(options) {
     };
     installed = true;
   }
-  return createPipeline(options);
+  return createPipeline({...options,rememberCatalogEvidence:options.rememberCatalogEvidence??true});
 }
 
 // Use sibling checkout sources for server development while retaining the
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, rememberCatalogEvidence=false, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -92,7 +92,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       if (error.code==='ERR_MODULE_NOT_FOUND'||error.code==='ENOENT') return undefined;
       throw error;
     }) : undefined;
-  const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
+  const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,rememberCatalogEvidence,
     sourcePreparationQueue:lease??sourcePreparationQueue});
   if (!lease&&!ownsResources) return pipeline;
   let closing;
