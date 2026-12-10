@@ -28,6 +28,7 @@ function createScopedPipeline({
   catalogEvidenceSkill,
   rememberCatalogEvidence=false,
   loadGraphKnowledge,
+  loadPropositionEvidence,
 } = {}, archive = []) {
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
@@ -215,7 +216,7 @@ function createScopedPipeline({
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions, catalogEvidenceSkill, rememberCatalogEvidence, loadGraphKnowledge));
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions, catalogEvidenceSkill, rememberCatalogEvidence, loadGraphKnowledge, loadPropositionEvidence));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
@@ -275,12 +276,13 @@ function createScopedPipeline({
           requestText: plan.requestText
         });
         if (plan.reference) {
-          const {observation, dialogueObservation, stopped, presentation, citations, supplied} = agent.referenceResult(response);
+          const {observation, dialogueObservation, stopped, presentation, citations, supplied, openGoal} = agent.referenceResult(response);
           const recovery=observation?.value?.recovery;
           if(typeof recovery?.proposed==='string')
             describeRecovery(recovery.proposed,'reference-proposal');
           const trace = {
             request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
+            ...(openGoal&&{openGoal:true}),
             ...(plan.evidence?.originalSemanticGoal&&{originalSemanticGoal:plan.evidence.originalSemanticGoal}),
             ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand) && {projection:plan.evidence}),
             observation, stopped, ...(supplied?.length&&{supplied}), proof: response.result?.assessments,
@@ -302,7 +304,7 @@ function createScopedPipeline({
           recordResponse(
             {tool: dialogueObservation?.tool, requestText: plan.requestText},
             {...response, observation: dialogueObservation},
-            Boolean(dialogueObservation)
+            Boolean(dialogueObservation)&&!openGoal
           );
           let fallback;
           if (!response.question && response.status==='tool_stopped' && stopped?.status==='not-found') {
@@ -325,7 +327,8 @@ function createScopedPipeline({
             answer: response.status === 'solved' && observation?.summary
               ? observation.summary
               : presentation || supportedPartial || describeResponse(response, stopped, results.flatMap((result) => result.calls ?? [])),
-            sources: observation?.value?.citations ?? citations ?? stopped?.value?.citations ?? []
+            sources: observation?.value?.citations ?? citations ?? stopped?.value?.citations ?? [],
+            ...(openGoal&&{status:'partial',epistemic:'candidate'})
           });
           return;
         }
@@ -1092,6 +1095,14 @@ function createScopedPipeline({
           }
           if (passage.status === 'grounded') {
             await execute([passage]);
+            return;
+          }
+        }
+        if(!strict&&missing.status==='unmatched'&&clean===text&&goals.length===1&&!unread.length&&
+            goals[0].sop===decision.originalReading?.goals[0]){
+          const evidence=agent.groundPropositionEvidence({text,sop:goals[0].sop,syntax});
+          if(evidence&&agent.isReadOnly(evidence)){
+            await execute([evidence]);
             return;
           }
         }

@@ -33,7 +33,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, publicPropositionEvidence=false, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -128,8 +128,12 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       }
     };
   })();
+  const loadPropositionEvidence=publicPropositionEvidence?()=>Promise.all([
+    import(new URL('skills/public-proposition-evidence/index.mjs',goalToToolRoot)),
+    readFile(new URL('skills/public-proposition-evidence/goal.sop',goalToToolRoot),'utf8')
+  ]).then(([skill,catalog])=>skill.createPublicPropositionStrategy(catalog)):undefined;
   const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
-    rememberCatalogEvidence,loadGraphKnowledge,
+    rememberCatalogEvidence,loadGraphKnowledge,loadPropositionEvidence,
     sourcePreparationQueue:lease??sourcePreparationQueue});
   if (!lease&&!ownsResources&&!loadGraphKnowledge) return pipeline;
   let closing;

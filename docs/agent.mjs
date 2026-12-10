@@ -59,7 +59,8 @@ export async function startAgent(
   loadSelectedPassageOptions,
   catalogEvidenceSkill,
   rememberCatalogEvidence=false,
-  loadGraphKnowledge
+  loadGraphKnowledge,
+  loadPropositionEvidence
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -167,6 +168,8 @@ export async function startAgent(
   const rememberedArticle=article?.createRememberedArticle();
   const graphKnowledge=compiled.catalogGoalText&&compiled.routingText&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
     ? await loadGraphKnowledge?.() : undefined;
+  const propositionEvidence=interpretationMode==='tolerant'&&symbolicReference&&compiled.routingText&&
+    !reading&&!proofWorkspace&&!selectedSource ? await loadPropositionEvidence?.() : undefined;
   const nativeCatalog=Boolean(compiled.catalogGoalText)&&(resources.nativeCatalogGoals===true||Boolean(graphKnowledge))&&symbolicReference;
   const attestedCatalog=nativeCatalog&&Boolean(compiled.catalogAttestationText)&&resources.attestedSourceGoals===true&&
     typeof tools.collectSourceMentions==='function'&&interpretationMode==='tolerant';
@@ -201,22 +204,24 @@ export async function startAgent(
     sourcePreparation=undefined;
   }
   const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
-    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(graphKnowledge?.tools??[]),...(!nativeCatalog?catalogEvidence?.tools??[]:[])];
+    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(graphKnowledge?.tools??[]),...(propositionEvidence?.tools??[]),...(!nativeCatalog?catalogEvidence?.tools??[]:[])];
   const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
   const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,(!nativeCatalog&&catalogEvidence?.routingText)].filter(Boolean);
   const intents = extraTools.length||extraRouting.length ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...extraTools],
-    [compiled.routingText,...extraRouting].join('\n'),compiled,{catalogExtensions:graphKnowledge?.catalogExtensions}
+    [compiled.routingText,...extraRouting].join('\n'),compiled,{
+      catalogExtensions:[...(graphKnowledge?.catalogExtensions??[]),...(propositionEvidence?[propositionEvidence.catalogText]:[])]
+    }
   ) : symbolicReference && resources.referenceIntents;
   const priorReceipts=[];
   let corroborationTurn, sentenceReadings;
-  async function readSentenceGoals(source,signal) {
+  async function readSentenceGoals(source,signal,{includeSyntax=false,limit=48}={}) {
     const sentences=[...new Intl.Segmenter('en',{granularity:'sentence'}).segment(source.text)]
       .filter(row=>row.segment.trim()).map(row=>{
         const start=row.index+row.segment.search(/\S/u), text=row.segment.trim();
         return {start,end:start+text.length,text};
       });
-    if (sentences.length>48) return undefined;
+    if (sentences.length>limit) return undefined;
     if (evidenceReadings) return evidenceReadings(source,{signal});
     const independent=await createLanguage('rvss',resources);
     try {
@@ -224,8 +229,12 @@ export async function startAgent(
         signal?.throwIfAborted();
         const preview=await independent.preview(sentence.text);
         try {
-          if (!preview.error && !preview.unread?.length)
-            sentence.goals=preview.goals.filter(goal=>runtime.checkSemanticGoal(goal.sop).ok).map(goal=>goal.sop);
+          sentence.goals=!preview.error&&!preview.unread?.length?
+            preview.goals.filter(goal=>runtime.checkSemanticGoal(goal.sop).ok).map(goal=>goal.sop):[];
+          if(includeSyntax){
+            sentence.syntax=preview.syntax;
+            sentence.unread=preview.unread??[];
+          }
         } finally {await preview.close();}
       }
       return sentences;
@@ -341,6 +350,9 @@ export async function startAgent(
       },
       semanticEvidenceReader: ()=>agentContext.passageQA()
     }),
+    ...(propositionEvidence&&{
+      preparePropositionSource:(source,{signal}={})=>readSentenceGoals(source,signal,{includeSyntax:true,limit:24})
+    }),
     historySelection,
     readingSource,
     passageSearch: () =>
@@ -365,7 +377,8 @@ export async function startAgent(
       ))
   };
   function referenceResult(response) {
-    const sourced=graphKnowledge?.readResult?.(response,{catalog:session.registered.catalog});
+    const context={catalog:session.registered.catalog};
+    const sourced=propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context);
     if(sourced)return sourced;
     const observation = tools.readReferenceIntentResult(response);
     return {
@@ -478,6 +491,7 @@ export async function startAgent(
       if(!nativeCatalog)catalogFacts?.context?.beginTurn(order);
     },
     referencePlan,
+    groundPropositionEvidence:input=>propositionEvidence?.project(input),
     assistedReferenceRequest(sop, evidence) {
       if (!intents || reading || proofWorkspace || selectedSource) return null;
       if (Array.isArray(sop)) {
