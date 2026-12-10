@@ -43,150 +43,287 @@ async function propose(engine, cache, text) {
   return reading;
 }
 
+function releaseProposals(engine, cache) {
+  if (--cache.active === 0) {
+    cache.entries.clear();
+    proposalCaches.delete(engine);
+  }
+}
+
+const openingReaders = new WeakMap();
+
+async function getReader(nlu, readers, name) {
+  if (readers.has(name)) return readers.get(name);
+  const strategy = nlu[name];
+  if (!strategy) throw Error('Unknown language reader: ' + name);
+  let opening = openingReaders.get(readers);
+  if (!opening) openingReaders.set(readers, opening = new Map());
+  if (!opening.has(name)) {
+    opening.set(name, Promise.resolve()
+      .then(() => nlu.createReader({strategy, readings: 3}))
+      .then(engine => {
+        readers.set(name, engine);
+        return engine;
+      })
+      .finally(() => opening.delete(name)));
+  }
+  return opening.get(name);
+}
+
 export async function createLanguage(name, resources) {
-  const nlu = await import('./build/nlu/soplang-nlu.mjs');
-  if (!resources.readers.has(name)) {
-    resources.readers.set(
-      name,
-      await nlu.createReader({strategy: nlu[name], readings: 3})
-    );
-  }
-  const engine = resources.readers.get(name);
-  // Syntax proposals depend only on the piece text and reader. Each goal
-  // session still resolves the circuit against its own conversational context.
-  const cache = acquireProposals(engine);
+  const nlu = resources.nlu ?? await import('./build/nlu/soplang-nlu.mjs');
+  const caches = new Map();
   const history = [];
-  let closed = false;
-  let session, queue, records;
-  function release() {
-    if (--cache.active === 0) {
-      cache.entries.clear();
-      proposalCaches.delete(engine);
-    }
+  const tentative = new Set();
+  let active, spare, cleanupError, closed = false, revision = 0;
+  let pending = Promise.resolve();
+
+  function exclusive(action) {
+    const promise = pending.then(action);
+    pending = promise.catch(() => {});
+    return promise;
   }
-  function open() {
-    return nlu.createGoalSession({
-      strategy: nlu.goalRules,
-      reader: {
-        async propose(text) {
-          if (queue) {
-            const saved = queue.shift();
-            if (saved?.text !== text)
-              throw Error(
-                'The selected syntax does not match its saved context.'
-              );
-            return saved.reading;
-          }
-          const reading = await propose(engine, cache, text);
-          records.push({text, reading});
-          return reading;
-        }
-      }
-    });
+  function assertOpen() {
+    if (closed) throw Error('The language session is closed.');
   }
-  try {
-    session = await open();
-  } catch (error) {
-    release();
-    throw error;
-  }
-  async function replay(turn, target) {
-    queue = turn.records.slice();
+  async function retire(target) {
     try {
-      return await target.send(turn.text);
-    } finally {
-      queue = null;
+      await target?.session.close();
+    } catch (error) {
+      // A failed cleanup must not undo a commit or mask the primary error.
+      cleanupError ??= error;
     }
   }
-  const syntaxOf = (turn) =>
-    turn.records.flatMap((r) =>
-      r.reading.candidates.slice(0, 1).map((c) => c.sop)
-    );
-  async function previousTurns() {
-    const alternate = await open();
-    for (const past of history.slice(0, -1)) await replay(past, alternate);
-    return alternate;
+  async function engineOf(readerName) {
+    const engine = await getReader(nlu, resources.readers, readerName);
+    if (!caches.has(engine)) caches.set(engine, acquireProposals(engine));
+    return engine;
   }
-  function option(alternate, turn, result) {
+  async function open() {
+    // Every goal session has an independent replay cursor and proposal collector.
+    const target = {committed: 0};
+    target.session = await nlu.createGoalSession({
+      strategy: nlu.goalRules,
+      reader: {async propose(text) {
+        const input = target.input;
+        if (!input) throw Error('The syntax reader has no active input.');
+        if (input.saved) {
+          const next = input.saved[input.index++];
+          if (next?.text !== text)
+            throw Error('The selected syntax does not match its saved context.');
+          return {...next.reading, candidates: next.reading.candidates.slice(0, 1)};
+        }
+        const reading = await propose(input.engine, caches.get(input.engine), text);
+        input.records.push({text, reading});
+        return reading;
+      }}
+    });
+    return target;
+  }
+  async function send(target, turn, {engine, replay = false} = {}) {
+    const input = replay ? {saved: turn.records, index: 0} : {engine, records: turn.records};
+    target.input = input;
+    try {
+      const result = await target.session.send(turn.role === 'response'
+        ? {role: 'response', text: turn.text}
+        : turn.text);
+      if (replay && input.index !== input.saved.length)
+        throw Error('The saved syntax was not completely consumed.');
+      return result;
+    } finally {
+      target.input = undefined;
+    }
+  }
+  async function replayThrough(target, count) {
+    while (target.committed < count) {
+      const turn = history[target.committed];
+      await send(target, turn, {replay: true});
+      if (turn.response) await send(target, turn.response, {replay: true});
+      target.committed++;
+    }
+    return target;
+  }
+  async function through(count, useSpare = false) {
+    const target = useSpare && spare && spare.committed <= count ? spare : await open();
+    if (target === spare) spare = undefined;
+    try {
+      return await replayThrough(target, count);
+    } catch (error) {
+      await retire(target);
+      throw error;
+    }
+  }
+  function readingOf(turn, result) {
     return {
       ...result,
-      text: turn.text,
-      syntax: syntaxOf(turn),
-      unread: turn.records
-        .filter((r) => !r.reading.candidates.length)
-        .map((r) => r.text),
-      async select() {
-        await session.close();
-        session = alternate;
-        history[history.length - 1] = turn;
-      },
-      close: () => alternate.close()
+      syntax: turn.records.flatMap(record => record.reading.candidates.slice(0, 1).map(candidate => candidate.sop)),
+      unread: turn.records.filter(record => !record.reading.candidates.length).map(record => record.text)
     };
   }
+  async function closeOption(state) {
+    if (state.status !== 'open') return;
+    state.status = 'closed';
+    tentative.delete(state);
+    await state.target.session.close();
+  }
+  function option(target, turn, result, replace = false) {
+    const snapshot = revision;
+    const state = {target, status: 'open'};
+    tentative.add(state);
+    const handle = {
+      ...readingOf(turn, result),
+      text: turn.text,
+      select: () => exclusive(async () => {
+        assertOpen();
+        if (state.status === 'selected') return;
+        if (state.status !== 'open') throw Error('The language preview is closed.');
+        if (snapshot !== revision) {
+          state.status = 'closed';
+          tentative.delete(state);
+          await retire(target);
+          throw Error('The language preview is stale.');
+        }
+        const previous = active;
+        const oldSpare = spare;
+        if (replace) {
+          history[history.length - 1] = turn;
+          spare = undefined;
+        } else {
+          history.push(turn);
+          spare = previous;
+        }
+        active = target;
+        active.committed = history.length;
+        revision++;
+        state.status = 'selected';
+        tentative.delete(state);
+        await retire(oldSpare);
+        if (replace) await retire(previous);
+      }),
+      close: () => exclusive(() => closeOption(state))
+    };
+    return {handle, state};
+  }
+  async function previewTurn(text, readerName, {replace = false} = {}) {
+    const engine = await engineOf(readerName);
+    const target = await through(history.length - Number(replace), true);
+    const turn = {text, records: [], readerName};
+    try {
+      return option(target, turn, await send(target, turn, {engine}), replace).handle;
+    } catch (error) {
+      await retire(target);
+      throw error;
+    }
+  }
+
+  await engineOf(name);
+  try {
+    active = await open();
+  } catch (error) {
+    for (const [engine, cache] of caches) releaseProposals(engine, cache);
+    throw error;
+  }
+
   return {
-    async read(text) {
-      records = [];
-      const result = await session.send(text);
-      const turn = {text, records};
-      history.push(turn);
-      return {
-        ...result,
-        syntax: syntaxOf(turn),
-        unread: records
-          .filter((r) => !r.reading.candidates.length)
-          .map((r) => r.text)
-      };
-    },
-    async originalReading(text) {
-      if (
-        !history.length ||
-        history.length > 16 ||
-        text === history.at(-1).text
-      )
-        return;
-      const alternate = await previousTurns();
+    read: text => exclusive(async () => {
+      assertOpen();
+      const engine = await engineOf(name);
+      active ??= await through(history.length, true);
+      const turn = {text, records: [], readerName: name};
+      let result;
       try {
-        records = [];
-        const result = await alternate.send(text);
-        return option(alternate, {text, records}, result);
+        result = readingOf(turn, await send(active, turn, {engine}));
       } catch (error) {
-        await alternate.close();
+        const dirty = active;
+        active = undefined;
+        await retire(dirty);
         throw error;
       }
-    },
-    async alternatives() {
-      const current = history.at(-1),
-        options = [];
-      // Preserve all previous context. Bound the cost of speculative replay.
-      if (history.length > 16) return options;
-      for (const [piece, record] of current.records.entries()) {
-        for (const candidate of record.reading.candidates.slice(1)) {
-          if (options.length === 2) return options;
-          const alt = await previousTurns();
-          const selected = current.records.slice();
-          selected[piece] = {
-            text: record.text,
-            reading: {
-              ...record.reading,
-              candidates: [candidate],
-              hints: undefined
-            }
-          };
-          const turn = {text: current.text, records: selected};
-          const result = await replay(turn, alt);
-          options.push(option(alt, turn, result));
-        }
+      history.push(turn);
+      active.committed++;
+      revision++;
+      return result;
+    }),
+    preview: (text, readerName = name) => exclusive(() => {
+      assertOpen();
+      return previewTurn(text, readerName);
+    }),
+    observeResponse: text => exclusive(async () => {
+      assertOpen();
+      const turn = history.at(-1);
+      if (!turn || turn.response || !text?.trim()) return;
+      const engine = await engineOf(turn.readerName);
+      active ??= await through(history.length, true);
+      const response = {text, role: 'response', records: []};
+      try {
+        await send(active, response, {engine});
+      } catch (error) {
+        const dirty = active;
+        active = undefined;
+        await retire(dirty);
+        throw error;
       }
-      return options;
-    },
-    async close() {
+      turn.response = response;
+      revision++;
+      // A spare at the full prefix has not observed this response.
+      if (spare?.committed === history.length) {
+        const stale = spare;
+        spare = undefined;
+        await retire(stale);
+      }
+    }),
+    originalReading: text => exclusive(() => {
+      assertOpen();
+      const turn = history.at(-1);
+      if (!turn || history.length > 16 || text === turn.text) return;
+      return previewTurn(text, turn.readerName, {replace: true});
+    }),
+    alternatives: () => exclusive(async () => {
+      assertOpen();
+      const turn = history.at(-1);
+      if (!turn || history.length > 16) return [];
+      const options = [];
+      const states = [];
+      // Replay all preceding turns with their committed syntax. Bound speculative choices.
+      try {
+        for (const [piece, record] of turn.records.entries()) {
+          for (const candidate of record.reading.candidates.slice(1)) {
+            if (options.length === 2) return options;
+            const target = await through(history.length - 1, true);
+            const records = turn.records.slice();
+            records[piece] = {text: record.text, reading: {
+              ...record.reading, candidates: [candidate], hints: undefined
+            }};
+            const alternate = {text: turn.text, readerName: turn.readerName, records};
+            try {
+              const {handle, state} = option(target, alternate, await send(target, alternate, {replay: true}), true);
+              options.push(handle);
+              states.push(state);
+            } catch (error) {
+              await retire(target);
+              throw error;
+            }
+          }
+        }
+        return options;
+      } catch (error) {
+        // These options have not escaped to the caller. Dispose them directly.
+        for (const state of states) {
+          state.status = 'closed';
+          tentative.delete(state);
+          await retire(state.target);
+        }
+        throw error;
+      }
+    }),
+    close: () => exclusive(async () => {
       if (closed) return;
       closed = true;
-      try {
-        await session.close();
-      } finally {
-        release();
-      }
-    }
+      await Promise.all([retire(active), retire(spare), ...[...tentative].map(state => retire(state.target))]);
+      for (const state of tentative) state.status = 'closed';
+      tentative.clear();
+      for (const [engine, cache] of caches) releaseProposals(engine, cache);
+      if (cleanupError) throw cleanupError;
+    })
   };
 }
