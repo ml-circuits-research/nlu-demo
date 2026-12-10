@@ -25,7 +25,7 @@ The latest complete NQ replay retained 77/3,610 exact matches and removed all 62
 
 ## Knowledge available to the chat
 
-The packaged build contains **72,865 SOP Lang wires** after counting identical SOP files once. A wire is one named SOP declaration. The language reader contributes 35,791 wires of schemas, lexical knowledge and grammar. Another 37,074 describe the agent, tools, skills, factual data, proof example and model metadata. Expanded packaging repeats some whole files for independently loadable components. Run `node scripts/count-knowledge.mjs` to reproduce the inventory from the shipped archives.
+The packaged build contains **72,867 SOP Lang wires** after counting identical SOP files once. A wire is one named SOP declaration. The language reader contributes 35,791 wires of schemas, lexical knowledge and grammar. Another 37,076 describe the agent, tools, skills, factual data, proof example and model metadata. Expanded packaging repeats some whole files for independently loadable components. Run `node scripts/count-knowledge.mjs` to reproduce the inventory from the shipped archives.
 
 | Source | Available in the chat | Representation |
 | --- | ---: | --- |
@@ -51,3 +51,5 @@ The pinned upstream catalog contains 43 knowledge worlds with 426,745 shard wire
 - A source identity can survive intact in syntax while its semantic goal separates a modifier from its head. For a fully read property question the host now checks that both readings agree on the entity and predicate before looking up the original words. On the frozen compound-name panel, value plus exact source line rose from 0/27 to 12/27 with rVSS and from 0/27 to 10/27 with brainVSS. All changed answers met this criterion. This targets identity grounding in a single English frame. [Paired outcomes](benchmarks/world-catalog/compound-results.csv)
 
 The [workspace knowledge inventory](KNOWLEDGE.md) links existing English discourse frames, procedural bindings and relation graphs to the corresponding gaps in dialogue and planning. A sealed 262-turn CoQA comparison of the narrow temporal/spatial fragment adapter produced identical answers in both arms. Only five later turns matched its surface family and none passed its live syntax gate. Broader source-derived grammar is now being investigated. [Paired CoQA report](https://github.com/ml-circuits-research/nlu-demo/blob/45190fb/tests/contextual-passage/COQA.md)
+
+- In an independent 20-world source sample, questions with multiple possible records often fell through to passage search. The chat now retains the unresolved lookup, asks which source record is intended using the distinguishing schema fields, and executes the selected read on the next turn. Source-line-verified dialogues went from 0/20 on both readers to 17/20 on rVSS and 16/20 on brainVSS. Exact slot names also take precedence over shorter aliases on the same entity. [Two-turn evaluation](benchmarks/world-catalog/clarification/PROTOCOL.md)
