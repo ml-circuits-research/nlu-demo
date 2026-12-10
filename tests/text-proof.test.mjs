@@ -56,6 +56,16 @@ test('the released formalizer and registered proof verifier prove typed premises
     assert.equal(cycle.observation.value.proofStatus,'unknown');
     assert.deepEqual(cycle.observation.value.proof,[]);
 
+    const paragraph='The permit is approved. If the permit is approved, then the gate is open. Can you prove that the gate is open?';
+    assert.equal(isTextProof(paragraph),true);
+    const natural=await compile(paragraph);
+    assert.equal(natural.readings[0].text,'Can you prove that the gate is open?');
+    const gate=await execute(natural);
+    assert.equal(gate.observation.value.proofStatus,'proved');
+    assert.equal(gate.observation.value.proof.length,2);
+    assert.equal(isTextProof('The permit is approved. Can you prove that the gate is open?'),false);
+    assert.equal((await compile('The permit is approved or expired. If the permit is approved, then the gate is open. Can you prove that the gate is open?')).reason,'unreadable-premise');
+
     assert.equal((await compile(proofText.replace('is sealed.','is not sealed.'))).reason,'unreadable-premise');
     assert.equal((await compile(proofText.replace('then the alarm is armed.', 'or the alarm is armed.'))).reason,'invalid-rule');
     assert.equal((await compile(proofText+'\nProve: The vault is sealed.')).reason,'missing-or-multiple-conclusions');

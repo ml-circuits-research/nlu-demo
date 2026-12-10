@@ -1,6 +1,9 @@
 // A text submission builds a temporary propositional board. The language reader
 // supplies atom identity. The registered proof tool checks the result.
 const line = /^(premise|rule|prove|conclusion)\s*:\s*(.+)$/iu;
+const labelled = /^[ \t]*(?:premise|rule|prove|conclusion)\s*:/imu;
+const proofRequest = /^(?:(?:can|could)\s+you\s+)?prove\s+that\s+(.+?)[?.]$/iu;
+const sentences = new Intl.Segmenter('en',{granularity:'sentence'});
 const implication = /^if\s+(.+?)[,]?\s+then\s+(.+)$/iu;
 const unsupported = /(?:\b(?:not|never|unless|except|without|and|or|it|he|she|they|this|that|every|all|some|any|none|if|then)\b|n['’]t\b)/iu;
 const atomRoles = new Set(['concept','name','property','theme','agent','recipient','possessor',
@@ -11,22 +14,35 @@ const fail = reason => ({status:'unmatched',reason});
 const normalize = value => value.normalize('NFKC').trim().toLowerCase().replace(/\s+/gu,' ');
 
 export function isTextProof(text) {
-  return typeof text==='string' && /^[ \t]*(?:premise|rule|prove|conclusion)\s*:/imu.test(text);
+  if (typeof text!=='string' || text.length>6000) return false;
+  if (labelled.test(text)) return true;
+  const parts=[...sentences.segment(text)].map(({segment})=>segment.trim());
+  return parts.length>=2 && proofRequest.test(parts.at(-1)) &&
+    parts.slice(0,-1).some(part=>implication.test(part));
 }
 
-function atomIdentity(reading,runtime) {
+function atomIdentity(reading,runtime,proving=false) {
   if (reading?.error || !Array.isArray(reading?.unread) || reading.unread.length ||
       !Array.isArray(reading.goals) || reading.goals.length!==1 ||
       typeof reading.goals[0].sop!=='string') return null;
   const checked=runtime.checkSemanticGoal(reading.goals[0].sop);
-  const root=checked.wires[0];
-  if (!checked.ok || root?.type!=='semantic-goal.info' ||
+  if (!checked.ok) return null;
+  const index=new Map(checked.wires.map(wire=>[wire.id,wire]));
+  let root=checked.wires[0], requestId;
+  if (proving) {
+    if (!['semantic-goal.task','semantic-goal.query'].includes(root?.type) ||
+        root.attrs.concept!=='prove' || root.attrs.agent!=='assistant' ||
+        root.slots.length!==3 || !root.attrs.theme?.$ref) return null;
+    requestId=root.id;
+    root=index.get(root.attrs.theme.$ref);
+  }
+  if (!(proving ? ['semantic-goal.task','semantic-goal.info','semantic-goal.query'] : ['semantic-goal.info']).includes(root?.type) ||
       typeof root.attrs.concept!=='string' || !root.slots.some(slot=>
         !['concept','tense'].includes(slot.key))) return null;
-  const index=new Map(checked.wires.map(wire=>[wire.id,wire]));
-  const active=new Set(), used=new Set();
+  const active=new Set(), used=new Set(requestId ? [requestId] : []);
   function visit(wire,rootWire=false) {
-    if (!wire || active.has(wire.id) || !['semantic-goal.info','semantic-goal.query'].includes(wire.type)) return null;
+    if (!wire || active.has(wire.id) || !['semantic-goal.info','semantic-goal.query'].includes(wire.type) &&
+        !(rootWire && proving && wire.type==='semantic-goal.task')) return null;
     active.add(wire.id);
     used.add(wire.id);
     const fields=[];
@@ -52,12 +68,23 @@ function statement(value) {
 
 export async function compileTextProof(text,{read,runtime,tools}={}) {
   if (!isTextProof(text) || text.length>6000 || typeof read!=='function') return fail('unsupported-proof-submission');
-  const rows=text.trim().split(/\r?\n/u).filter(row=>row.trim()).map(row=>line.exec(row.trim()));
+  let rows, finalRequest;
+  if (labelled.test(text)) rows=text.trim().split(/\r?\n/u).filter(row=>row.trim()).map(row=>line.exec(row.trim()));
+  else {
+    const parts=[...sentences.segment(text)].map(({segment})=>segment.trim());
+    finalRequest=parts.pop();
+    const requested=proofRequest.exec(finalRequest);
+    if (!requested) return fail('unreadable-proof-request');
+    rows=parts.map(part=>!part.endsWith('.') ? null : ['',/^if\s/iu.test(part)?'rule':'premise',part]);
+    rows.push(['','prove',requested[1]]);
+  }
   if (rows.length<2 || rows.length>33 || rows.includes(null)) return fail('invalid-proof-sections');
   const targets=rows.filter(row=>['prove','conclusion'].includes(row[1].toLowerCase()));
   if (targets.length!==1 || rows.at(-1)!==targets[0]) return fail('missing-or-multiple-conclusions');
   const wires=[{id:ref('board'),type:'proof-board.workspace',name:'Submitted proof'}];
   const byMeaning=new Set(), byText=new Map(), readings=[], candidates=[], known=new Set();
+  const capture=(text,reading)=>readings.push({text,goals:reading.goals.map(goal=>goal.sop),
+    syntax:Array.isArray(reading.syntax)?reading.syntax.filter(value=>typeof value==='string'):[]});
   async function proposition(raw) {
     const label=statement(raw);
     if (!label) return null;
@@ -74,11 +101,17 @@ export async function compileTextProof(text,{read,runtime,tools}={}) {
     byMeaning.add(identity);
     byText.set(key,atom);
     wires.push({id:ref(atom),type:'proof-board.proposition',label});
-    readings.push({text,goals:reading.goals.map(goal=>goal.sop),
-      syntax:Array.isArray(reading.syntax)?reading.syntax.filter(value=>typeof value==='string'):[]});
+    capture(text,reading);
     return atom;
   }
   try {
+    if (finalRequest) {
+      // The wrapper establishes the speech act. Read the exact target span
+      // separately so its identity uses the same standalone form as premises.
+      const reading=await read(finalRequest);
+      if (!atomIdentity(reading,runtime,true)) return fail('unreadable-proof-request');
+      capture(finalRequest,reading);
+    }
     for (const [i,row] of rows.slice(0,-1).entries()) {
       const id='step_'+(i+1), kind=row[1].toLowerCase();
       if (kind==='premise') {
