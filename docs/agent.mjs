@@ -43,7 +43,7 @@ export async function startAgent(
   readingText,
   proof,
   reportStatus = () => {},
-  symbolicReference = false
+  symbolicReference = true
 ) {
   const [runtime, tools, knowledge] = await Promise.all([
     import('./build/agent/runtime.mjs'),
@@ -126,10 +126,10 @@ export async function startAgent(
     intuitionRanker = (input) =>
       rankGraphCandidates({...input, model: resources.graphModel});
   }
-  if (symbolicReference && !resources.referenceIntents) {
+  if (symbolicReference && compiled.routingText && !resources.referenceIntents) {
     resources.referenceIntents = tools.prepareReferenceIntents(
       tools.conversationToolDefinitions,
-      new TextDecoder().decode(await bytes('agent/routing.sop')),
+      compiled.routingText,
       compiled
     );
   }

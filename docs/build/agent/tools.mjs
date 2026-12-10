@@ -62,7 +62,7 @@ async function loadToolZip(input) {
     compiled[field2] = files.get(name);
     parseSop(compiled[field2]);
   }
-  for (const [field2, name] of [["skillsText", "skills.sop"], ["arithmeticText", "arithmetic.sop"], ["passageDialogueText", "passage-dialogue.sop"]]) {
+  for (const [field2, name] of [["skillsText", "skills.sop"], ["arithmeticText", "arithmetic.sop"], ["passageDialogueText", "passage-dialogue.sop"], ["routingText", "routing.sop"]]) {
     if (!files.has(name)) continue;
     compiled[field2] = files.get(name);
     parseSop(compiled[field2]);

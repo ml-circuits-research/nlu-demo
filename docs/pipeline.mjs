@@ -9,7 +9,7 @@ export function createPipeline({
   workspace = sampleWorkspace,
   readingText,
   proof,
-  symbolicReference = false,
+  symbolicReference = true,
   history = []
 } = {}) {
   let reportStatus;
