@@ -33,7 +33,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, publicPropositionEvidence=false, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, publicPropositionEvidence=false, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -132,8 +132,10 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     import(new URL('skills/public-proposition-evidence/index.mjs',goalToToolRoot)),
     readFile(new URL('skills/public-proposition-evidence/goal.sop',goalToToolRoot),'utf8')
   ]).then(([skill,catalog])=>skill.createPublicPropositionStrategy(catalog)):undefined;
+  const titleDirectory=passageTitleIndexDirectory===undefined?undefined:resolve(passageTitleIndexDirectory);
+  const loadPassageTitleShard=titleDirectory===undefined?undefined:path=>readFile(resolve(titleDirectory,path));
   const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
-    rememberCatalogEvidence,loadGraphKnowledge,loadPropositionEvidence,
+    rememberCatalogEvidence,loadGraphKnowledge,loadPropositionEvidence,loadPassageTitleShard,
     sourcePreparationQueue:lease??sourcePreparationQueue});
   if (!lease&&!ownsResources&&!loadGraphKnowledge) return pipeline;
   let closing;

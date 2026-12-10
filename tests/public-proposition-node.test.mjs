@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import {access} from 'node:fs/promises';
+import {access,cp,mkdtemp,rename,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import test from 'node:test';
 import {createWorkspacePipeline} from '../scripts/node-pipeline.mjs';
 
@@ -47,3 +49,35 @@ test('ordinary and strict Node modes leave public proposition recovery off',{ski
         }finally{await pipeline.close();}
     }
 });
+
+test('two Node turns reuse the loaded title shards and isolate different index directories',
+    {skip:!live||!process.env.SOP_PASSAGE_TITLE_INDEX_DIR},async t=>{
+        const temp=await mkdtemp(join(tmpdir(),'node-title-pack-'));
+        t.after(()=>rm(temp,{recursive:true,force:true}));
+        const firstDirectory=join(temp,'first');
+        const secondDirectory=join(temp,'second');
+        await cp(process.env.SOP_PASSAGE_TITLE_INDEX_DIR,firstDirectory,{recursive:true});
+        const resources={readers:new Map()};
+        const open=directory=>createWorkspacePipeline({resources,publicPropositionEvidence:true,
+            passageTitleIndexDirectory:directory});
+        const pipeline=open(firstDirectory);
+        try{
+            const {final,trace}=await exchange(pipeline,'Did Mary Shelley write Frankenstein?',1);
+            assert.equal(final.status,'partial');
+            assert.ok(final.sources.some(row=>row.title==='Mary Shelley'&&
+                row.text.slice(row.start,row.end)===row.quote));
+            assert.match(JSON.stringify(trace),/"titleMatch":"exact-index"/);
+            // The second turn needs the same title. Make a new disk load impossible.
+            await rename(firstDirectory,secondDirectory);
+            const repeated=await exchange(pipeline,'Did Mary Shelley write Frankenstein?',2);
+            assert.equal(repeated.final.status,'partial');
+            assert.match(JSON.stringify(repeated.trace),/"titleMatch":"exact-index"/);
+            // A separately configured pipeline may load a title absent from the first cache.
+            const separate=open(secondDirectory);
+            try{
+                const next=await exchange(separate,'Is Lake Como larger than Lake Garda?',1);
+                assert.equal(next.final.status,'partial');
+                assert.match(JSON.stringify(next.trace),/"titleMatch":"exact-index"/);
+            }finally{await separate.close();}
+        }finally{await pipeline.close();}
+    });

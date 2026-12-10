@@ -5,6 +5,7 @@ import {createSemanticProjector} from './semantic-projector.mjs';
 import {asset} from './build-paths.mjs';
 export {asset};
 const factualProvenance = new WeakMap();
+const titleSearchByResources = new WeakMap();
 async function bytes(path) {
   const response = await fetch(asset(path));
   if (!response.ok)
@@ -60,7 +61,8 @@ export async function startAgent(
   catalogEvidenceSkill,
   rememberCatalogEvidence=false,
   loadGraphKnowledge,
-  loadPropositionEvidence
+  loadPropositionEvidence,
+  loadPassageTitleShard
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -319,6 +321,18 @@ export async function startAgent(
       return handles.get(name);
     }
   }) : undefined;
+  function passageSearch() {
+    const loadShard=path=>fetch(asset('agent/passage-search/' + path));
+    if(!loadPassageTitleShard)return resources.passageSearch ??= tools.createPassageSearch({loadShard});
+    let searches=titleSearchByResources.get(resources);
+    if(!searches) {
+      searches=new WeakMap();
+      titleSearchByResources.set(resources,searches);
+    }
+    if(!searches.has(loadPassageTitleShard))
+      searches.set(loadPassageTitleShard,tools.createPassageSearch({loadShard,loadTitleShard:loadPassageTitleShard}));
+    return searches.get(loadPassageTitleShard);
+  }
   const agentContext = {
     catalogFacts,
     graphStore:graphKnowledge?.store,
@@ -355,10 +369,7 @@ export async function startAgent(
     }),
     historySelection,
     readingSource,
-    passageSearch: () =>
-      (resources.passageSearch ??= tools.createPassageSearch({
-        loadShard: (path) => fetch(asset('agent/passage-search/' + path))
-      })),
+    passageSearch,
     async passageQA() {
       if (!resources.passageQA) {
         reportStatus('Opening the passage reader…');
