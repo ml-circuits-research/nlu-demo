@@ -6,12 +6,6 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ARCHIVE_SHA256 = "8cb9ef96a1278f16bac4f1b44980eaee60e6a878649647e9249e57e9a764bcc4"
-PANEL_SHA256 = "bb79286d8361bfb653945c8e9ff6a7df8ff6304d87a5bd44d67b355159616e22"
-CONFIRMATION_SHA256 = "cb90d3c5507cbaeb9a809b70771bc347e1d87d33fdf75e769895be5ee2a00800"
-REFERENCE_HASHES = {
-    PANEL_SHA256: "1c85e6ea86a90dde23196ab00b3d21364ecd28284e0a7ea21d5a3d7feaae1673",
-    CONFIRMATION_SHA256: "babacc9ff75be4fa91e9e9e1f2692b7fb7ceccfbaec0d9d59b9610e037b3bf5d",
-}
 CONTEXT = (
     "Public English factual dialogue. Human reference answers may use different names or dates. "
     "The assistant sees original questions and its own prior replies. Accept equivalent answers, "
@@ -28,7 +22,20 @@ def encode(data):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
 
 
-def sample(archive, output):
+def write_panel(output, partition, cases, references, selection):
+    data = encode(dict(partition=partition, cases=cases)) + b"\n"
+    answers = encode(references) + b"\n"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "input.json").write_bytes(data)
+    (output / "references.json").write_bytes(answers)
+    (output / "manifest.json").write_bytes(encode(dict(
+        inputSha256=sha(data), referencesSha256=sha(answers), selection=selection
+    )) + b"\n")
+
+
+def sample(archive, output, seed, per_domain):
+    if per_domain < 1:
+        raise ValueError("Expected at least one conversation per domain")
     if sha(archive.read_bytes()) != ARCHIVE_SHA256:
         raise ValueError("Changed ConvQuestions development archive")
     with ZipFile(archive) as source:
@@ -36,7 +43,7 @@ def sample(archive, output):
     cases, references = [], {}
     for domain in sorted({row["domain"] for row in dialogues}):
         def order(row):
-            return sha(("convquestions-dialogue-review-v1/" + str(row["conv_id"])).encode())
+            return sha((seed + "/" + str(row["conv_id"])).encode())
         seen = set()
         for row in sorted((r for r in dialogues if r["domain"] == domain), key=order):
             if row["seed_entity"] in seen:
@@ -48,21 +55,23 @@ def sample(archive, output):
                 dict(question=t["question"], role="public") for t in turns
             ]))
             references[key] = [dict(answer_text=t["answer_text"], answer=t["answer"]) for t in turns]
-            if len(seen) == 8:
+            if len(seen) == per_domain:
                 break
-    panel = encode(dict(partition="convquestions-dev-sample-v1", cases=cases)) + b"\n"
-    if sha(panel) != PANEL_SHA256:
-        raise ValueError("Changed dialogue selection")
-    output.mkdir(parents=True, exist_ok=True)
-    (output / "input.json").write_bytes(panel)
-    (output / "references.json").write_bytes(encode(references) + b"\n")
+        if len(seen) != per_domain:
+            raise ValueError(f"Too few distinct conversations in {domain}")
+    write_panel(output, "convquestions-dev-sample-v1", cases, references,
+                dict(split="dev", seed=seed, perDomain=per_domain))
 
 
 def prepare(output, run_path, predictions_path):
     data = (output / "input.json").read_bytes()
     panel_hash = sha(data)
-    if panel_hash not in REFERENCE_HASHES:
-        raise ValueError("Changed panel file")
+    answers = (output / "references.json").read_bytes()
+    manifest_path = output / "manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_bytes())
+        if manifest["inputSha256"] != panel_hash or manifest["referencesSha256"] != sha(answers):
+            raise ValueError("Panel questions or references differ from the selection manifest")
     run = json.loads(run_path.read_bytes())
     if run["panelSha256"] != panel_hash:
         raise ValueError("Predictions came from another panel")
@@ -72,13 +81,16 @@ def prepare(output, run_path, predictions_path):
     if interrupted:
         print(f"Retaining all predictions including {interrupted} interrupted turns.")
     values = {(r["id"], r["turn"]): r["answer"] for r in run["outcomes"]}
-    if len(values) != 200 or len(run["outcomes"]) != 200:
-        raise ValueError("Expected 200 distinct turn predictions")
-    references = json.loads((output / "references.json").read_bytes())
-    if sha((output / "references.json").read_bytes()) != REFERENCE_HASHES[panel_hash]:
-        raise ValueError("Changed reference answers")
+    cases = json.loads(data)["cases"]
+    references = json.loads(answers)
+    ids = {row["id"] for row in cases}
+    keys = {(row["id"], turn) for row in cases for turn in range(1, len(row["turns"]) + 1)}
+    if not keys or len(ids) != len(cases) or keys != values.keys() or len(values) != len(run["outcomes"]):
+        raise ValueError("Missing, duplicated or unexpected conversations or predictions")
+    if ids != references.keys() or any(len(references[row["id"]]) != len(row["turns"]) for row in cases):
+        raise ValueError("References do not cover the panel")
     stories, predictions = [], []
-    for row in json.loads(data)["cases"]:
+    for row in cases:
         key = row["id"]
         questions = [dict(turn_id=i, input_text=t["question"]) for i, t in enumerate(row["turns"], 1)]
         stories.append(dict(id=key, story=CONTEXT, questions=questions,
@@ -98,11 +110,13 @@ if __name__ == "__main__":
     selection = commands.add_parser("sample")
     selection.add_argument("archive", type=Path)
     selection.add_argument("output", type=Path)
+    selection.add_argument("--seed", default="convquestions-dialogue-review-v1")
+    selection.add_argument("--per-domain", type=int, default=8)
     judging = commands.add_parser("prepare")
     for label in ("output", "run", "predictions"):
         judging.add_argument(label, type=Path)
     args = parser.parse_args()
     if args.command == "sample":
-        sample(args.archive, args.output)
+        sample(args.archive, args.output, args.seed, args.per_domain)
     else:
         prepare(args.output, args.run, args.predictions)

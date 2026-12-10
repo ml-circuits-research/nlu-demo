@@ -24,7 +24,7 @@ The same local Qwen judge graded both arms in seven batches of whole conversatio
 
 ## Reproduction
 
-Download the authors’ [development archive](https://qa.mpi-inf.mpg.de/convex/ConvQuestions_dev.zip). The command verifies its fingerprint and pins the panel digest `bb79286d8361bfb653945c8e9ff6a7df8ff6304d87a5bd44d67b355159616e22`. Keep the local source archive and predictions outside the runtime data.
+Download the authors’ [development archive](https://qa.mpi-inf.mpg.de/convex/ConvQuestions_dev.zip). The default selection reproduces the reported lot. Use `--seed` and `--per-domain` to draw a different sample. Each selection writes its question and reference digests to a local manifest. Only the question file enters the chat or GPT-2. Keep source archives, references and predictions outside the runtime data.
 
 ```sh
 python3 benchmarks/convquestions/panel.py sample DEV_ZIP OUT

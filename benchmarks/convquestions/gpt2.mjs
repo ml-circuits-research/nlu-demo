@@ -10,8 +10,6 @@ if (!input || !output || !Number.isInteger(port) || port < 1 || port > 65535)
 const bytes = await readFile(input);
 const {cases} = JSON.parse(bytes);
 const panelSha256 = createHash('sha256').update(bytes).digest('hex');
-if (panelSha256 !== 'bb79286d8361bfb653945c8e9ff6a7df8ff6304d87a5bd44d67b355159616e22')
-    throw Error('Changed ConvQuestions sample');
 
 async function post(path, body) {
     const response = await fetch('http://127.0.0.1:' + port + '/' + path, {
@@ -48,7 +46,8 @@ async function runSlot(slot) {
     return records;
 }
 const outcomes = (await Promise.all(Array.from({length: slots}, (_, i) => runSlot(i)))).flat();
-if (outcomes.length !== 200 || new Set(outcomes.map(r => r.id + '/' + r.turn)).size !== 200)
+const expected = cases.reduce((count, item) => count + item.turns.length, 0);
+if (!expected || outcomes.length !== expected || new Set(outcomes.map(r => r.id + '/' + r.turn)).size !== expected)
     throw Error('Incomplete dialogue results');
 await writeFile(output, JSON.stringify({
     host: 'GPT-2-XL-Q8_0', toolkit: 'llama.cpp-1579b025', panelSha256, outcomes
