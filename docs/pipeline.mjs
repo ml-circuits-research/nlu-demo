@@ -96,6 +96,7 @@ function createScopedPipeline({
     return [response.cnlText, ...rows].join('\n');
   }
   function describeWorkspaceRead(plan, response) {
+    if (plan.evidence?.view && agent?.describeWorkspaceView) return agent.describeWorkspaceView(plan,response);
     if (plan.skill!=='workspace-read' || response.status!=='solved') return undefined;
     const observation=response.observation;
     const {total,rows}=observation?.value ?? {};

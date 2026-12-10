@@ -376,6 +376,7 @@ export async function startAgent(
   prepareSelectedSource();
   return {
     ground,
+    describeWorkspaceView:tools.describeWorkspaceView,
     releaseSourcePreparation,
     corroboratesPassages:Boolean(corroboration),
     supportsPassageExcerpts:Boolean(supporting),
