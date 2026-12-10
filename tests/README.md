@@ -1,0 +1,39 @@
+# Dialogue benchmark
+
+Build and sync the portable assets as described in the repository README.
+The default benchmark sends 25 frozen user turns across 12 independent
+dialogues through the workbench's JavaScript pipeline in Node.js. Each
+dialogue has a fresh semantic and tool session. Later turns keep the state
+created by the earlier turns in that dialogue.
+
+```sh
+node tests/benchmark.mjs --out /tmp/nlu-dialogue-results.json
+node --test tests/score.test.mjs
+node tests/benchmark.mjs --browser-smoke
+```
+
+Use `--reader rvss` or `--reader brainvss` for one reader. The Chromium smoke
+runs two positive turns over HTTP against the real module worker, including the
+spell check and SQLite initialization. Set `CHROMIUM` or pass `--chrome` if
+Chromium is installed under a different name. In containers that cannot use
+Chromium's sandbox, pass `--no-sandbox` to the browser smoke.
+
+The [authored scenarios](fixtures/authored.json) specify expected skill and
+tool names, the sequence of calls, typed arguments where relevant, structured
+observations, and what the answer must convey. All requirements must pass for
+an execution to count. Clarification requires an explicit input request and
+zero calls. An unsupported turn counts as correct only when the workbench
+explicitly stops at grounding with zero calls. Missing goals and runtime errors
+have their own outcomes. No benchmark samples enter training.
+
+The [SGD test scenarios](fixtures/sgd/ATTRIBUTION.md) use the first held-out
+user turn and, in three dialogues, its next held-out user turn. The workbench
+produces all system responses. The service annotations determine the domains
+that the workbench's read-only catalog cannot serve. This portion measures
+abstention and unexpected calls in an unsupported setting. It does not
+measure task completion on the original SGD service APIs.
+
+The optional JSON output gives per-turn traces, timings, model and asset
+fingerprints, correctness by stage, and expected versus observed outcomes.
+The Node run reports scores and errors so it can measure improvements and
+regressions. The two positive browser checks exit nonzero on failure.
