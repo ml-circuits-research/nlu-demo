@@ -46,6 +46,29 @@ Complete arithmetic expressions and declarative read skills now lower to desired
 
 All 650 original MVP cases mapped to current executable cases. The fresh original-file cohort passed 650/650 in the reorganized toolkit and 649/650 in the unmodified archive; the latter used incompatible clocks for a facility import. All 74 original modules and 100 original default tool names were accounted for. [Per-case test audit](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/review/mvp-test-parity.md) · [Capability audit](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/review/mvp-capability-parity.md)
 
+## Toolkit review at `1ee14b2`
+
+All 114 definitions in the conversation registry return checked
+`semantic-goal.info` circuits. The original 100 default tool scenarios made
+131 calls. Replaying them before and after the output migration preserved
+the tool order, outcome, completeness, value and evidence. The historical
+cohort passed 650/650 on the migrated tool boundary at `d780f2e`.
+
+Returning a circuit is the first step towards composition. Of the 114
+conversation definitions, only the rational evaluator also declares a
+domain-specific result fact through `observedFacts` at this revision.
+Other definitions can publish the common result record. Separately installed
+catalog read providers declare source-record and source-field facts. Further
+integration needs to show a later goal consuming the appropriate facts through
+the normal English entry point.
+
+The optional plan scorer ranks feasible, equal-cost candidates by structural
+features. In a two-turn Node test, changing the weight of observed premise
+roles changes the actual provider, even after exchanging provider names and
+registration order. Both providers compute the same exact result. This
+exercise covers symbolic request submission in the toolkit. The outstanding
+host decisions above still require separate migration and testing. [Plan intervention](https://github.com/ml-circuits-research/goal-to-tool/blob/1ee14b2/tests/plan-intuition.test.mjs)
+
 ## Evaluation boundaries
 
 The original test cohort measures historical core behavior. Host tests must also exercise formalization, recoverable bad readings, alternative providers, multi-step execution, clarification, budgets, write authorization and the final observed result. An increase in total test count alone cannot establish any of these properties. Open-domain results belong in the [quality report](QUALITY.md). Its evaluation data and the confirmed [formalization errors](fails/) and [diagnostic captures](benchmarks/diagnostics/) stay outside the inference knowledge.
