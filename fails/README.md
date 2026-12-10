@@ -12,3 +12,5 @@ To collect missed cases from a frozen dialogue benchmark, supply its JSON report
 node tests/benchmark.mjs --fixtures tests/fixtures/acceptance-v2.json --out /tmp/acceptance.json
 node fails/collect.mjs /tmp/acceptance.json /tmp/reading-failures.json tests/fixtures/acceptance-v2.json
 ```
+
+[Encyclopedia readings](encyclopedia-readings.json) records the lowercase question about The Night Watch, the conjunction inside the title Pride and Prejudice, and a spelling change to two names. Each entry includes the original input, spell output, syntax circuit, semantic goal and actual tool outcome. These are diagnostic examples for future reader work.

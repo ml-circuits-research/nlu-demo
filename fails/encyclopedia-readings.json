@@ -1,0 +1,69 @@
+{
+  "revisions": {
+    "spell": "253b3dcb70da700c711a6c48080d6c67355d09b0",
+    "nlu": "f4ce9c1dfbee7e7ace38aa0c3fa64d73ff53c3f9",
+    "agent": "073f05d95bbcd7329b4f15d15db104889860cd35"
+  },
+  "rows": [
+    {
+      "reader": "brainvss",
+      "context": [],
+      "input": "who painted the night watch",
+      "intended": "Request the painter of one named artwork. The lowercase form still asks a question.",
+      "spell": false,
+      "spellOutput": "who painted the night watch",
+      "syntax": "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=nonfinite verb=\"painted\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"night\" head=\"watch\"",
+      "semanticGoal": "@g1 semantic-goal.info concept=\"paint\" tense=past agent=asked theme=$q1\n@q1 semantic-goal.query concept=\"watch\" property=\"night\"",
+      "outcome": [
+        {
+          "skill": "encyclopedia-question",
+          "status": "solved",
+          "tool": "knowledge.verify-passage-answer",
+          "evidence": {
+            "originalSemanticGoal": "@g1 semantic-goal.info concept=\"paint\" tense=past agent=asked theme=$q1\n@q1 semantic-goal.query concept=\"watch\" property=\"night\"",
+            "recoveredQuestion": true
+          }
+        }
+      ],
+      "answer": "Rembrandt"
+    },
+    {
+      "reader": "brainvss",
+      "context": [],
+      "input": "Who wrote Pride and Prejudice?",
+      "intended": "Request the author of one book. Pride and Prejudice is a single title.",
+      "spell": false,
+      "spellOutput": "Who wrote Pride and Prejudice?",
+      "syntax": "@x0 syntax.nominal head=\"Who\"\n@x1 syntax.clause form=interrogative verb=\"wrote\" subject=$x0 complement=$x3\n@x2 syntax.nominal head=\"Pride\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"Prejudice\"",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"write\" tense=past agent=asked theme=\"Pride\" theme=\"Prejudice\"",
+      "outcome": [
+        {
+          "skill": "encyclopedia-question",
+          "status": "solved",
+          "tool": "knowledge.verify-passage-answer",
+          "evidence": {
+            "originalSemanticGoal": "@g1 semantic-goal.query concept=\"write\" tense=past agent=asked theme=\"Pride\" theme=\"Prejudice\"",
+            "recoveredQuestion": false
+          }
+        }
+      ],
+      "answer": "Jane Austen"
+    },
+    {
+      "reader": "brainvss",
+      "context": [],
+      "input": "when is it revealed that luke and leia are siblings",
+      "intended": "Keep the names Luke and Leia when interpreting the timing question.",
+      "spell": true,
+      "spellOutput": "when is it revealed that lake and left are siblings",
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"when\" auxiliary=\"is\" verb=\"revealed\" subject=$x1\n@x1 syntax.nominal head=\"it\"\n@x2 syntax.relation marker=\"that\" from=$x0 to=$x6\n@x3 syntax.nominal head=\"lake\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x5\n@x5 syntax.nominal head=\"left\"\n@x6 syntax.clause form=declarative verb=\"are\" subject=$x4 complement=$x7\n@x7 syntax.nominal head=\"siblings\"",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"reveal\" tense=present theme=$q1 time=asked\n@q1 semantic-goal.query concept=\"sibling\" tense=present theme=\"lake\" theme=\"left\"",
+      "outcome": {
+        "status": "needs_input",
+        "reason": "unresolved-encyclopedia-reference",
+        "calls": []
+      },
+      "answer": "Which person or subject do you mean? Please restate the question using their name."
+    }
+  ]
+}

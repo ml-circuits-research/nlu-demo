@@ -24,7 +24,19 @@ export function createPipeline({
     }
     return (await resources.spellChecker.check(text)).cleanText;
   }
+  function stoppedRead(response) {
+    if (response.status !== 'tool_stopped') return null;
+    const handler = response.result?.calls?.at(-1)?.handler;
+    return response.result?.facts?.findLast(
+      (fact) =>
+        fact.concept === 'cognition-result' &&
+        fact.tool === handler &&
+        fact.status !== 'ok'
+    );
+  }
   function describe(response) {
+    const stop = stoppedRead(response);
+    if (stop?.status === 'not-found' && stop.summary) return stop.summary;
     const observation = response.observation?.value;
     if (
       observation?.records?.length &&
@@ -89,10 +101,12 @@ export function createPipeline({
       agent.observe({plan, response});
     }
     const stage = (stage, summary, detail) => send({stage, summary, detail});
-    async function execute(plans) {
+    async function execute(plans, {replan, related} = {}) {
       const results = [],
         answers = [];
-      for (const plan of plans) {
+      const queue = [...plans],
+        sources = [];
+      for (const plan of queue) {
         let response = await agent.session.submit({
           requestText: plan.requestText
         });
@@ -108,6 +122,7 @@ export function createPipeline({
             : plan,
           response
         );
+        const stopped = stoppedRead(response);
         results.push({
           skill: plan.skill,
           tool: plan.tool,
@@ -118,8 +133,54 @@ export function createPipeline({
             : plan.evidence,
           calls: response.result?.calls,
           observation: response.observation,
+          ...(plan.tool === 'knowledge.verify-passage-answer' && {
+            sourceObservations: response.result?.facts
+              ?.filter(
+                (fact) =>
+                  fact.concept === 'cognition-result' &&
+                  [
+                    'knowledge.search-passages',
+                    'knowledge.extract-passage-answer'
+                  ].includes(fact.tool)
+              )
+              .map(({tool, status, value, summary}) => ({
+                tool,
+                status,
+                value: value?.$data,
+                summary
+              }))
+          }),
+          ...(stopped && {
+            stopped: {
+              tool: stopped.tool,
+              status: stopped.status,
+              summary: stopped.summary
+            }
+          }),
           reply: response.responseText
         });
+        if (replan && queue.length === 1 && stopped?.status === 'not-found') {
+          const next = await replan();
+          if (next?.status === 'grounded') {
+            queue.push({
+              ...next,
+              evidence: {...next.evidence, previousLookup: plan.tool}
+            });
+            continue;
+          }
+        }
+        const citations = response.observation?.value?.citations;
+        if (response.status === 'solved' && Array.isArray(citations))
+          sources.push(...citations);
+        if (related && stopped?.status === 'not-found') {
+          pendingArchiveQuestion = related.sourceQuestion;
+          turn.status = 'needs_input';
+          answers.push(
+            related.message +
+              ' Reply yes to look up its recorded answer, or rephrase your question.'
+          );
+          break;
+        }
         answers.push(
           response.question
             ? agent.questionText(response.question)
@@ -133,7 +194,7 @@ export function createPipeline({
         results.map((r) => r.tool + ' · ' + r.status).join(', '),
         JSON.stringify(results, null, 2)
       );
-      send({answer: answers.join('\n\n')});
+      send({answer: answers.join('\n\n'), sources});
     }
     try {
       if (choices.length) {
@@ -368,6 +429,38 @@ export function createPipeline({
         }
         return;
       }
+      async function groundPassage() {
+        // Preserve the spelling of names in independent source lookups. A correction
+        // to an unfamiliar title or surname can otherwise change the requested subject.
+        if (
+          clean === text ||
+          !/^(?:who|what|which|where|when|whose|whom|why|how)\b/iu.test(
+            text.trim()
+          )
+        ) {
+          return agent.groundPassage(goals[0].sop, {text: clean, syntax});
+        }
+        const original = await createLanguage(reader, resources);
+        try {
+          const reading = await original.read(text);
+          if (reading.error || reading.goals.length !== 1)
+            return {status: 'unmatched'};
+          const plan = agent.groundPassage(reading.goals[0].sop, {
+            text,
+            syntax: reading.syntax
+          });
+          if (plan.status === 'grounded')
+            plan.evidence = {
+              ...plan.evidence,
+              originalInput: text,
+              correctedInput: clean,
+              originalSyntax: reading.syntax
+            };
+          return plan;
+        } finally {
+          await original.close();
+        }
+      }
       const plans = goals.map((goal) =>
         agent.ground(goal.sop, {text: clean, syntax})
       );
@@ -377,7 +470,11 @@ export function createPipeline({
       if (
         clarification &&
         plans.length === 1 &&
-        agent.retainPending(clarification)
+        (agent.retainPending(clarification) ||
+          [
+            'missing-verified-source',
+            'unresolved-encyclopedia-reference'
+          ].includes(clarification.reason))
       ) {
         turn.status = 'needs_input';
         agent.observe();
@@ -443,6 +540,17 @@ export function createPipeline({
             await execute([archivePlan]);
             return;
           }
+          const passage = await groundPassage();
+          if (
+            passage.status === 'grounded' &&
+            archivePlan.status !== 'ambiguous'
+          ) {
+            await execute([passage], {
+              related:
+                archivePlan.status === 'related' ? archivePlan : undefined
+            });
+            return;
+          }
           if (archivePlan.status === 'related') {
             pendingArchiveQuestion = archivePlan.sourceQuestion;
             turn.status = 'needs_input';
@@ -484,7 +592,12 @@ export function createPipeline({
         });
         return;
       }
-      await execute(plans);
+      const replan =
+        plans.length === 1 &&
+        ['knowledge.lookup-fact', 'dictionary.define'].includes(plans[0].tool)
+          ? groundPassage
+          : undefined;
+      await execute(plans, {replan});
     } catch (error) {
       agent?.observe();
       send({answer: error.message || String(error), failed: true});

@@ -79,6 +79,9 @@ export async function startAgent(resources, workspace, historySource) {
     }
   };
   const definitions = tools.conversationToolDefinitions;
+  const passageDialogue = tools.createPassageDialogue({
+    knowledgeText: compiled.passageDialogueText
+  });
   const claimMemory = tools.createClaimMemory();
   const claims = tools.createClaimGrounder({memory: claimMemory});
   const exact = tools.createSkillGrounder({
@@ -90,6 +93,8 @@ export async function startAgent(resources, workspace, historySource) {
     grammarText: compiled.arithmeticText
   });
   const match = (sop, evidence) => {
+    const priorPassage = passageDialogue.ground(sop, evidence);
+    if (priorPassage.status === 'grounded') return priorPassage;
     const common = dialogue.ground(sop, evidence);
     if (common.status !== 'unmatched') return common;
     const claim = claims(sop, evidence);
@@ -109,7 +114,7 @@ export async function startAgent(resources, workspace, historySource) {
         requestText: tools.cognitiveRequest(tool, {sop})
       };
     }
-    return common;
+    return priorPassage.status === 'needs_input' ? priorPassage : common;
   };
   const ground = (sop, evidence) => {
     const direct = match(sop, evidence);
@@ -145,6 +150,20 @@ export async function startAgent(resources, workspace, historySource) {
     context: {
       knowledgeStore: store,
       factualStore,
+      passageDialogue,
+      passageSearch: () =>
+        (resources.passageSearch ??= tools.createPassageSearch({
+          loadShard: (path) => fetch(asset('agent/passage-search/' + path))
+        })),
+      async passageQA() {
+        if (!resources.passageQA) {
+          const {openPassageQA} = await import('./build/agent/passage-qa.mjs');
+          resources.passageQA = await openPassageQA({
+            assets: await bytes('agent/passage-qa-assets.zip')
+          });
+        }
+        return resources.passageQA;
+      },
       questionIndex: {
         lookup(text, options) {
           return (
@@ -168,6 +187,7 @@ export async function startAgent(resources, workspace, historySource) {
   });
   return {
     ground,
+    groundPassage: tools.groundPassageQuestion,
     beginTurn: continuation.beginTurn,
     retainPending: continuation.retainPending,
     takePending: continuation.takePending,
@@ -212,6 +232,7 @@ export async function startAgent(resources, workspace, historySource) {
       );
     },
     observe(event) {
+      passageDialogue.observe(event);
       dialogue.observe(event);
       continuation.observe(event);
     },

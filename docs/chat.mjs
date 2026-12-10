@@ -54,6 +54,31 @@ function message(text, author, turn) {
   );
   el.append(node('div', author, 'author'), node('p', text));
   if (author !== 'You') {
+    for (const source of turn.sources ?? []) {
+      if (!source.url?.startsWith('https://')) continue;
+      const details = node('details', ''),
+        quote = node('blockquote', '');
+      details.append(node('summary', 'Source · ' + source.title));
+      quote.append(
+        source.text.slice(0, source.start),
+        node('mark', source.text.slice(source.start, source.end)),
+        source.text.slice(source.end)
+      );
+      const reference = node('a', source.title + ' · ' + source.source);
+      reference.href = source.url;
+      details.append(quote, reference);
+      if (source.contributorsUrl?.startsWith('https://')) {
+        const credit = node('a', 'Article contributors');
+        credit.href = source.contributorsUrl;
+        details.append(' · ', credit);
+      }
+      if (source.licenseUrl?.startsWith('https://')) {
+        const license = node('a', source.license);
+        license.href = source.licenseUrl;
+        details.append(' · ', license);
+      }
+      el.append(details);
+    }
     const button = node('button', 'Inspect turn ' + turn.id, 'trace-link');
     button.onclick = () => inspect(turn);
     el.append(button);
@@ -61,10 +86,11 @@ function message(text, author, turn) {
   $('messages').append(el);
   $('scroll').scrollTop = $('scroll').scrollHeight;
 }
-function complete(text, status) {
+function complete(text, status, sources = []) {
   if (!current) return;
   current.done = true;
   current.answer = text;
+  current.sources = sources;
   message(text, 'Circuit Chat', current);
   inspect(current);
   current = null;
@@ -86,7 +112,8 @@ function startWorker() {
     if (data.answer)
       complete(
         data.answer,
-        data.failed ? 'Request stopped' : 'Ready for a request'
+        data.failed ? 'Request stopped' : 'Ready for a request',
+        data.sources
       );
   };
   instance.onerror = (event) => {

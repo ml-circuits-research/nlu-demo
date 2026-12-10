@@ -42,6 +42,8 @@ const components = [
       'runtime.mjs',
       'knowledge.mjs',
       'tools.mjs',
+      'passage-qa.mjs',
+      'passage-qa-assets.zip',
       'conversation-tools.zip',
       'conversation-knowledge.zip',
       'factual-knowledge.zip',
@@ -82,8 +84,10 @@ try {
     const staged = join(temp, 'build', name);
     await mkdir(staged, {recursive: true});
     for (const file of required) await cp(join(dir, file), join(staged, file));
-    if (name === 'agent')
-      await cp(join(dir, 'chunks'), join(staged, 'chunks'), {recursive: true});
+    if (name === 'agent') {
+      for (const folder of ['chunks', 'passage-search'])
+        await cp(join(dir, folder), join(staged, folder), {recursive: true});
+    }
     manifest[name] = {
       repo,
       revision: execFileSync('git', ['rev-parse', 'HEAD'], {

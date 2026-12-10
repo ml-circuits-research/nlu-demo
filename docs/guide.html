@@ -84,6 +84,21 @@
         >
         contains reviewed examples for replay.
       </p>
+      <h2>Reading an encyclopedia passage</h2>
+      <p>
+        Try “Who wrote Pride and Prejudice?” and open the source below the answer.
+        The planner searches the opening passages of 241,787 Simple English Wikipedia
+        articles, asks a local extractive reader to select a span and checks the
+        exact characters against the retrieved article. The source panel highlights
+        the words it used. A quotation can be exact even when the passage answers a
+        different question. The reader can abstain when evidence is weak.
+      </p>
+      <p>
+        The November 2023 snapshot loads in small compressed shards. The site
+        downloads the quantized reader and WebAssembly runtime on first use.
+        Article links lead to Wikipedia, where later edits may differ from
+        the stored passage. The execution trace retains the snapshot and source.
+      </p>
       <h2>Questions from a recorded source</h2>
       <p>
         For a standalone question that available skills cannot ground, the

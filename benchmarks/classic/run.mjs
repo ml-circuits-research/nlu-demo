@@ -6,6 +6,7 @@ import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {readFile,writeFile} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {createNodePipeline} from '../../scripts/node-pipeline.mjs';
+import {verifiedPassageReceipt} from '../evidence/metrics.mjs';
 import {exactMatch,factualReceiptAnswer,retrievedReceipt} from './scoring.mjs';
 import {auditTrainingOverlap,exactTrainingMatch,loadTrainingReference,verifyRetrievedReceipt} from './nq-reference.mjs';
 
@@ -21,19 +22,20 @@ const suites={
 };
 const hash=s=>createHash('sha256').update(s).digest('hex');
 async function evaluate({index,text,reader},resources){
-  let answer='',trace=[],failed=false,cleanText=text;
+  let answer='',trace=[],sources=[],failed=false,cleanText=text;
   const session=createNodePipeline({resources});
   try{
     await session.handleTurn({id:1,text,reader,spell:true},event=>{
       if(event.stage===0&&typeof event.detail==='string')cleanText=event.detail;
       if(event.stage===3)trace=JSON.parse(event.detail);
-      if('answer' in event){answer=event.answer;failed=Boolean(event.failed)}
+      if('answer' in event){answer=event.answer;sources=event.sources??[];failed=Boolean(event.failed)}
     });
   }finally{await session.close()}
   const calls=Array.isArray(trace)?trace.flatMap(p=>(p.calls??[]).map(c=>c.handler??c.tool)): [];
   const receipt=Array.isArray(trace) && trace.at(-1)?.observation?.value;
   const exact=receipt?.exact;
   return {index,answer,exact,calls,cleanText,receiptAnswer:failed?null:factualReceiptAnswer(trace,answer),
+    passage:failed?null:verifiedPassageReceipt(trace,answer,sources)?.answer??null,
     retrieved:failed?null:retrievedReceipt(trace,answer),
     status:failed?'error':Array.isArray(trace)?trace.at(-1)?.status??'empty':trace.status??'unmatched'};
 }
@@ -42,6 +44,7 @@ if(!isMainThread){
   for(const item of workerData)parentPort.postMessage(await evaluate(item,resources));
   await Promise.all([...resources.readers.values()].map(r=>r.close()));
   await resources.spellChecker?.close();
+  await resources.passageQA?.close();
 }else{
   await run();
 }
@@ -120,7 +123,7 @@ async function run(){
     if(id!=='nq')return {suite:id,row,correct,status:result.status,calls:result.calls};
     const verified=Boolean(training&&verifyRetrievedReceipt(training,text,result.retrieved,result.cleanText));
     if(result.retrieved)suite.retrievalReceipts[verified?result.retrieved.match:'unverified']++;
-    const receiptAnswer=verified?result.retrieved.answer:result.receiptAnswer;
+    const receiptAnswer=verified?result.retrieved.answer:result.passage??result.receiptAnswer;
     const receiptEligible=result.status==='solved'&&receiptAnswer!==null;
     const receiptCorrect=receiptEligible&&exactMatch(receiptAnswer,gold);
     const exactTrainingOverlap=training?exactTrainingMatch(training,text):null;
@@ -133,7 +136,7 @@ async function run(){
       group.receiptCorrect+=Number(receiptCorrect);
     }
     return {suite:id,row,correct,status:result.status,calls:result.calls,receiptEligible,receiptCorrect,
-      exactTrainingOverlap,receiptKind:verified?result.retrieved.match:receiptEligible?'factual':null};
+      exactTrainingOverlap,receiptKind:verified?result.retrieved.match:result.passage?'passage':receiptEligible?'factual':null};
   });
   const report={reader,offset,limit,jobs,node:process.version,wallSeconds:Math.round((performance.now()-started)/1000),
     manifestSha256:hash(manifest),pipelineSha256:hash(Buffer.concat(sources)),groups,cases};
