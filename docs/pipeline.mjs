@@ -107,13 +107,50 @@ export function createPipeline({
       agent.observe({plan, response, turn: turn.order, selectionEligible});
     }
     const stage = (stage, summary, detail) => send({stage, summary, detail});
-    function askForRecord(pending, previous = []) {
+    function askForRecord(pending, previous = [], proofTrace) {
       pendingRecord = pending.choices?.length ? pending : undefined;
       turn.status = 'needs_input';
-      stage(3, 'Clarify the source record', JSON.stringify({
-        status: turn.status, previous, choices: pending.choices?.map(c => c.label) ?? []
-      }));
-      send({answer: choiceQuestion(pending)});
+      const choices = pending.choices?.map(choice => choice.label) ?? [];
+      if (proofTrace) {
+        const {choices: ignored, ...trace} = proofTrace;
+        stage(3, 'Relational proof · paused', JSON.stringify({...trace, choices}, null, 2));
+      } else {
+        stage(3, 'Clarify the source record', JSON.stringify({
+          status: turn.status, previous, choices
+        }));
+      }
+      send({answer: choiceQuestion(pending), ...(proofTrace && {sources: proofTrace.citations})});
+    }
+    async function executeRelational(cursor) {
+      let outcome;
+      try {
+        let request;
+        while ((request = cursor.next())) {
+          const response = await agent.session.submit({
+            requestText: request.requestText, signal: cursor.signal
+          });
+          recordResponse(request, response);
+          await cursor.observe(response);
+        }
+        outcome = cursor.outcome();
+        if (!outcome) throw Error('The relational proof did not reach a disposition.');
+      } finally {
+        if (outcome?.status !== 'paused') cursor.dispose();
+      }
+      agent.clearContinuation();
+      turn.status = outcome.status === 'proved' ? 'solved' : 'needs_input';
+      if (outcome.status === 'paused') {
+        askForRecord({...outcome.choices, cursor}, undefined, outcome);
+        return;
+      }
+      stage(3, 'Relational proof · ' + outcome.status, JSON.stringify(outcome, null, 2));
+      const answer = outcome.status === 'proved'
+        ? 'The cited records give ' + outcome.values.join(', ') + '.'
+        : outcome.reason === 'incompatible-record-scope'
+          ? 'That record does not match the scope of the original question.'
+          : 'I could not establish the full chain for “' + outcome.input.attribute + '” of “' +
+              outcome.input.entity + '”.';
+      send({answer, sources: outcome.citations});
     }
     async function execute(plans, {replan} = {}) {
       const results = [],
@@ -208,22 +245,45 @@ export function createPipeline({
     }
     try {
       if (pendingRecord) {
-        const selection = selectChoice(pendingRecord, text);
+        const retained = pendingRecord;
+        const selection = selectChoice(retained, text);
+        const cursor = retained.cursor;
         pendingRecord = undefined;
         if (selection.cancel) {
+          cursor?.cancel();
+          if (cursor) {
+            turn.status = 'cancelled';
+            stage(3, 'Relational proof · cancelled', JSON.stringify(cursor.outcome(), null, 2));
+          }
           send({answer: 'Lookup cancelled.'});
           return;
         }
+        const outcome = cursor?.outcome();
+        if (outcome?.reason === 'expired-record-selection' && (selection.pending || selection.plan)) {
+          turn.status = 'needs_input';
+          stage(3, 'Relational proof · expired', JSON.stringify(outcome, null, 2));
+          send({answer: 'That record choice has expired. Ask the full question again.'});
+          return;
+        }
         if (selection.pending) {
-          askForRecord(selection.pending);
+          askForRecord(selection.pending, undefined, outcome);
           return;
         }
         if (selection.plan) {
           semantic = selection.plan.evidence.originalSemanticGoal;
           stage(2, 'Selected source record', semantic);
-          await execute([selection.plan]);
+          if (cursor) {
+            if (cursor.resume(selection.plan.evidence)) {
+              await executeRelational(cursor);
+            } else {
+              cursor.cancel();
+              turn.status = 'needs_input';
+              send({answer: 'That record choice is no longer available. Ask the full question again.'});
+            }
+          } else await execute([selection.plan]);
           return;
         }
+        cursor?.cancel();
       }
       if (choices.length) {
         const index = /^(?:choose\s+)?(\d+)[.]?$/iu.exec(text.trim());
@@ -483,26 +543,7 @@ export function createPipeline({
       if (!readingText && text === clean && goals.length === 1 && !unread.length) {
         const cursor = agent.groundRelational(goals[0].sop, text);
         if (cursor) {
-          try {
-            let request;
-            while ((request = cursor.next())) {
-              const response = await agent.session.submit({requestText: request.requestText, signal: cursor.signal});
-              recordResponse(request, response);
-              await cursor.observe(response);
-            }
-          } finally {
-            cursor.dispose();
-          }
-          agent.clearContinuation();
-          const outcome = cursor.outcome();
-          if (!outcome) throw Error('The relational proof did not reach a terminal disposition.');
-          turn.status = outcome.status === 'proved' ? 'solved' : 'needs_input';
-          stage(3, 'Relational proof · ' + outcome.status, JSON.stringify(outcome, null, 2));
-          const answer = outcome.status === 'proved'
-            ? 'The cited records give ' + outcome.values.join(', ') + '.'
-            : 'I could not establish the full chain for “' + outcome.input.attribute + '” of “' +
-                outcome.input.entity + '”.';
-          send({answer, sources: outcome.citations});
+          await executeRelational(cursor);
           return;
         }
       }
@@ -803,6 +844,8 @@ export function createPipeline({
   return {
     handleTurn,
     async close() {
+      pendingRecord?.cursor?.cancel();
+      pendingRecord = undefined;
       for (const choice of choices) await choice.close();
       await language?.close();
       await agent?.store.close();
