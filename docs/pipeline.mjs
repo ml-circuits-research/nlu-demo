@@ -136,7 +136,7 @@ export function createPipeline({
     }
     try {
       if (choices.length) {
-        const index = /^(?:choose\s+)?([1-9]\d*)[.]?$/iu.exec(text.trim());
+        const index = /^(?:choose\s+)?(\d+)[.]?$/iu.exec(text.trim());
         const pick =
           choices[
             index
@@ -149,6 +149,7 @@ export function createPipeline({
           for (const other of choices) if (other !== pick) await other.close();
           choices = [];
           await pick.select();
+          semantic = pick.goals.length === 1 ? pick.goals[0].sop : undefined;
           stage(1, 'Confirmed reading', pick.syntax.join('\n'));
           stage(
             2,
@@ -156,6 +157,28 @@ export function createPipeline({
             pick.goals.map((g) => g.sop).join('\n')
           );
           await execute(pick.plans);
+          return;
+        }
+        if (index || /^yes[.!]?$/iu.test(text.trim())) {
+          turn.status = 'needs_input';
+          const labels = choices.map(
+            (choice, i) =>
+              i +
+              1 +
+              '. ' +
+              choice.plans.map((plan) => agent.describePlan(plan)).join(', ')
+          );
+          stage(
+            3,
+            'Confirm a reading',
+            JSON.stringify({status: 'needs_input', choices: labels, calls: []})
+          );
+          send({
+            answer:
+              'Please choose one of the listed actions.\n' +
+              labels.join('\n') +
+              '\nReply with its number, or rephrase the request.'
+          });
           return;
         }
         for (const option of choices) await option.close();
