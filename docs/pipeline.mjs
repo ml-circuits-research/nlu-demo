@@ -9,6 +9,7 @@ export function createPipeline({
   workspace = sampleWorkspace,
   readingText,
   proof,
+  symbolicReference = false,
   history = []
 } = {}) {
   let reportStatus;
@@ -420,7 +421,8 @@ export function createPipeline({
           () => archive,
           readingText,
           proof,
-          (status) => reportStatus(status)
+          (status) => reportStatus(status),
+          symbolicReference
         );
         agent.beginTurn(turn.order);
       }
@@ -479,6 +481,36 @@ export function createPipeline({
           });
         }
         return;
+      }
+      if (symbolicReference && !readingText && text === clean && goals.length === 1 && !unread.length) {
+        const routed = await agent.runSymbolicReference(goals[0].sop, {
+          text, syntax:syntax.join('\n'), wholeQuestion:true
+        });
+        if (routed) {
+          const {response, observation, dialogueObservation, stopped, requestText} = routed;
+          const calls = response.result?.calls ?? [];
+          const trace = {
+            request: requestText, status: response.status, calls, observation, stopped,
+            proof: response.result?.assessments,
+            attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
+          };
+          if (stopped?.value?.question) {
+            agent.observe();
+            askForRecord(stopped.value, [trace]);
+            return;
+          }
+          stage(3, 'Symbolic intent · ' + response.status, JSON.stringify(trace, null, 2));
+          recordResponse(
+            {tool: dialogueObservation?.tool, requestText},
+            {...response, observation: dialogueObservation},
+            Boolean(dialogueObservation)
+          );
+          send({
+            answer: observation?.summary ?? stopped?.summary ?? response.cnlText,
+            sources: observation?.value?.citations ?? stopped?.value?.citations ?? []
+          });
+          return;
+        }
       }
       if (!readingText && text === clean && goals.length === 1 && !unread.length) {
         const cursor = agent.groundRelational(goals[0].sop, text);

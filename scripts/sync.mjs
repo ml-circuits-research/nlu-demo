@@ -53,6 +53,7 @@ const components = [
       'intuition-graph.mjs',
       'intuition-graph.zip',
       'proof-example.zip',
+      'routing.sop',
       'sql-wasm-browser.wasm'
     ]
   ]
