@@ -43,3 +43,9 @@ Tolerant Node sessions can also pass `allowSelectedSource: true` beside the tabl
 The option defaults to false and is disabled in strict mode. The original explicit-only integration is reproducible at host commit `9c4797b` with toolkit commit `b5da46a`.
 
 For an unresolved request, the host may return a focused `clarification` containing the selected title, schema identifiers and the missing binding. For example, asking for “the color” can prompt for one row identified by the name field. Asking about an unrecognized explicitly scoped column can show available labels. A clarification does not include row values or the `sourceEvidence` field. Foreign, negative, mutating, or unverified requests receive no table details.
+
+## Optional schema-value binding
+
+Set `allowTableBinding: true` to opt into the toolkit's separately declared schema-value binding policy in tolerant mode. This setting is independent of `allowSelectedSource`. It uses the original, complete selected-source reading and considers only columns explicitly declared with `bind: true`; a native answer still requires exact matching source, row and column witnesses. Private columns cannot be bound or used as clarification options. This option requires toolkit commit `0613afd` or later.
+
+When more than one role or row can satisfy the checked request, the native agenda can verify a clarification using columns explicitly declared with `clarify: true`. The host returns `status: 'needs_input'` and `epistemic: 'candidate'`. The `clarification.options` field carries bounded source, row, column and value witnesses for the choices. The requested answer cells and factual `sourceEvidence` are absent. A clarification does not select a row or schedule another tool call.

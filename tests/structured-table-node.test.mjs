@@ -209,3 +209,72 @@ test('unresolved original reads expose focused selected-schema guidance but fore
     }
   });
 });
+
+test('table binding returns tentative, authorized options while keeping requested and private cells out',options,async()=>{
+  await runSessions(async start=>{
+    const base=descriptor();
+    const columns=[...base.columns.map(column=>column.id==='name'?{...column,bind:true}:column),
+      {id:'shelf',label:'shelf',type:'text',clarify:true},
+      {id:'internal',label:'secret code',type:'text',access:'private'}];
+    const row=(id,color,shelf,internal)=>({id,cells:{name:'Orchid',color,mass:24,shelf,internal}});
+    const original={...base,columns,rows:[row('studio-north','purple','north','PRIVATE-1'),
+      row('studio-south','lavender','south','PRIVATE-2')]};
+    const prompt='What is the color of Orchid?';
+    const selected=start({structuredTable:original,allowSelectedSource:true,allowTableBinding:true});
+    const answer=await turn(selected,1,prompt);
+    assert.equal(answer.final.status,'needs_input');
+    assert.equal(answer.final.epistemic,'candidate');
+    assert.equal(answer.final.sourceEvidence,undefined);
+    assert.equal(answer.records[0].status,'needs_input');
+    assert.equal(answer.records[0].observation,undefined);
+    assert.equal(answer.calls.at(-1),'table.inspect-disambiguation');
+    const clarification=answer.final.clarification;
+    assert.equal(clarification.sourceId,'studio-table');
+    assert.equal(clarification.reason,'ambiguous-identity');
+    assert.deepEqual(clarification.options.map(option=>[option.rowId,option.fields[0].columnId,option.fields[0].value]),[
+      ['studio-north','shelf','north'],['studio-south','shelf','south']
+    ]);
+    assert.doesNotMatch(JSON.stringify(answer.final),/purple|lavender|PRIVATE-|secret code/u);
+    const privateRead=await turn(selected,2,'What is the secret code of Orchid in the Studio table?');
+    assert.deepEqual(privateRead.calls,[]);
+    assert.doesNotMatch(privateRead.final.answer,/PRIVATE-|secret code/u);
+    const foreign=await turn(selected,3,'What is the color of Orchid in the Gallery table?');
+    assert.deepEqual(foreign.calls,[]);
+    assert.equal(foreign.final.clarification,undefined);
+    const switched=start({structuredTable:{...original,rows:[row('studio-west','amber','west','PRIVATE-3')]},
+      allowTableBinding:true});
+    const unique=await turn(switched,1,prompt);
+    assert.equal(unique.final.epistemic,'entailed');
+    assert.equal(unique.final.sourceEvidence[0].rowId,'studio-west');
+    assert.notEqual(unique.final.sourceEvidence[0].version,clarification.version);
+    const strict=start({structuredTable:original,allowTableBinding:true,interpretationMode:'strict'});
+    assert.deepEqual((await turn(strict,1,prompt)).calls,[]);
+  });
+});
+
+test('ambiguous value roles expose exact authorized columns and preserve the original checked query',options,async()=>{
+  await runSessions(async start=>{
+    const base=descriptor();
+    const columns=[...base.columns.map(column=>column.id==='color'?{...column,bind:true,clarify:true}:column),
+      {id:'shelf',label:'shelf',type:'text',bind:true,clarify:true}];
+    const table={...base,columns,rows:[
+      {id:'paint',cells:{name:'Orchid',color:'red',mass:18,shelf:'north'}},
+      {id:'shelf',cells:{name:'Quartz',color:'lavender',mass:16,shelf:'red'}}
+    ]};
+    const session=start({structuredTable:table,allowTableBinding:true});
+    const ambiguous=await turn(session,1,'What is the mass of the red sample?');
+    assert.equal(ambiguous.final.status,'needs_input');
+    assert.equal(ambiguous.final.sourceEvidence,undefined);
+    assert.equal(ambiguous.final.clarification.reason,'ambiguous-filter-role');
+    assert.deepEqual(ambiguous.final.clarification.options.map(option=>
+      option.fields.map(field=>[field.rowId,field.columnId,field.value])),[[['paint','color','red']],[['shelf','shelf','red']]]);
+    assert.match(ambiguous.final.answer,/color or shelf/u);
+    assert.doesNotMatch(ambiguous.final.answer,/18|16/u);
+    const checked=ambiguous.records[0].evidence.originalSemanticGoal;
+    assert.match(checked,/concept="sample" property="red"/u);
+    assert.match(ambiguous.records[0].request,/property=\\"red\\"/u);
+    const unique=await turn(session,2,'What is the mass of the lavender sample?');
+    assert.equal(unique.final.epistemic,'entailed');
+    assert.deepEqual(unique.final.sourceEvidence.map(row=>[row.rowId,row.columnId,row.value]),[['shelf','mass',16]]);
+  });
+});
