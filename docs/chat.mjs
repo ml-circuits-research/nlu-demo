@@ -10,7 +10,7 @@ const stages = [
   ]
 ];
 const turns = [];
-let worker, current, selected, readingText, proofSession;
+let worker, current, selected, readingText, proofSession, contextualPassage;
 const welcome = {
   title: $('welcome-title').textContent,
   text: $('welcome-text').textContent.trim()
@@ -208,10 +208,12 @@ function startWorker() {
   };
   return instance;
 }
-function reset(source = null, proof = null) {
+function reset(source = null, proof = null, contextual = false) {
   worker?.terminate();
   worker = current = null;
   readingText = source;
+  contextualPassage = Boolean(source && contextual);
+  $('contextual-passage').checked = contextualPassage;
   proofSession = proof;
   $('proof-label').textContent = proof ? 'Proof workspace' : 'Explore a proof';
   $('clear-proof').hidden = !proof;
@@ -250,10 +252,10 @@ function reset(source = null, proof = null) {
   inspect(null);
 }
 $('reset').onclick = () => reset();
-$('reader').onchange = () => reset(readingText, proofSession);
+$('reader').onchange = () => reset(readingText, proofSession, contextualPassage);
 $('apply-reading').onclick = () => {
   const text = $('reading-text').value;
-  if (text.trim()) reset(text);
+  if (text.trim()) reset(text, null, $('contextual-passage').checked);
   else $('reading-text').focus();
 };
 $('clear-reading').onclick = () => reset();
@@ -324,7 +326,7 @@ $('composer').onsubmit = (event) => {
     text,
     spell: $('spell').checked,
     reader: $('reader').value,
-    ...(current.id === 1 && readingText && {readingText}),
+    ...(current.id === 1 && readingText && {readingText, contextualPassage}),
     ...(current.id === 1 &&
       proofSession && {
         proof: {text: proofSession.text, ranker: proofSession.ranker}

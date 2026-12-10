@@ -42,7 +42,8 @@ export async function startAgent(
   historySource,
   readingText,
   proof,
-  reportStatus = () => {}
+  reportStatus = () => {},
+  contextualPassage = false
 ) {
   const [runtime, tools, knowledge] = await Promise.all([
     import('./build/agent/runtime.mjs'),
@@ -185,6 +186,27 @@ export async function startAgent(
       evidence: {...plan.evidence, satisfiedGivens: proven.used, original: sop}
     };
   };
+  async function passageReader() {
+    if (!resources.passageQA) {
+      reportStatus('Opening the passage reader…');
+      const {openPassageQA} = await import('./build/agent/passage-qa.mjs');
+      resources.passageQA = await openPassageQA({
+        assets: await bytes('agent/passage-qa-assets.zip')
+      });
+    }
+    reportStatus('Reading passages…');
+    return resources.passageQA;
+  }
+  const contextual = reading && contextualPassage
+    ? tools.createContextualEvidence({
+        readingSource,
+        reader: {
+          async answer(request, options) {
+            return (await passageReader()).answer(request, options);
+          }
+        }
+      })
+    : undefined;
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
     definitions,
@@ -215,17 +237,7 @@ export async function startAgent(
         (resources.passageSearch ??= tools.createPassageSearch({
           loadShard: (path) => fetch(asset('agent/passage-search/' + path))
         })),
-      async passageQA() {
-        if (!resources.passageQA) {
-          reportStatus('Opening the passage reader…');
-          const {openPassageQA} = await import('./build/agent/passage-qa.mjs');
-          resources.passageQA = await openPassageQA({
-            assets: await bytes('agent/passage-qa-assets.zip')
-          });
-        }
-        reportStatus('Reading passages…');
-        return resources.passageQA;
-      },
+      passageQA: () => contextual ?? passageReader(),
       claimMemory,
       lexicon: async () =>
         (resources.lexicon ??= await bytes('agent/lexicon.zip').then(
@@ -265,6 +277,14 @@ export async function startAgent(
         ...evidence,
         ...(reading && {sourceId: reading.id})
       });
+    },
+    groundContextual({turn, text, syntax, unread, goals, error}) {
+      if (!contextual || error || goals.length || unread.length)
+        return {status: 'unmatched'};
+      return contextual.ground(undefined, {turn, text, syntax, unread, sourceId: reading.id});
+    },
+    validateContextual(event) {
+      return contextual?.validate(event) === true;
     },
     previousSource: passageDialogue.ground,
     recoverReading(input) {
@@ -309,6 +329,9 @@ export async function startAgent(
       );
     },
     observe(event) {
+      contextual?.observe(
+        event?.plan?.skill === 'contextual-passage-evidence' ? undefined : event
+      );
       passageDialogue.observe(event);
       dialogue.observe(event);
       continuation.observe(event);

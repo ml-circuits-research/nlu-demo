@@ -7,6 +7,7 @@ export function createPipeline({
   resources = {readers: new Map()},
   workspace = sampleWorkspace,
   readingText,
+  contextualPassage = false,
   proof,
   history = []
 } = {}) {
@@ -114,8 +115,23 @@ export function createPipeline({
         let response = await agent.session.submit({
           requestText: plan.requestText
         });
+        const contextual = plan.skill === 'contextual-passage-evidence';
+        if (
+          contextual &&
+          !agent.validateContextual({turn: turn.order, plan, response})
+        ) {
+          agent.observe();
+          turn.status = 'needs_input';
+          stage(
+            3,
+            'Could not verify the follow-up',
+            JSON.stringify({status: turn.status, calls: response.result?.calls ?? []})
+          );
+          send({answer: 'Which detail in your passage should I look for?'});
+          return;
+        }
         const carried =
-          plans.length === 1 && agent.takePending({plan, response});
+          !contextual && plans.length === 1 && agent.takePending({plan, response});
         if (carried?.ok && carried.questionId === response.question?.id) {
           recordResponse(plan, response);
           response = await agent.session.submitText(carried.sop);
@@ -388,7 +404,8 @@ export function createPipeline({
           () => archive,
           readingText,
           proof,
-          (status) => reportStatus(status)
+          (status) => reportStatus(status),
+          contextualPassage
         );
         agent.beginTurn(turn.order);
       }
@@ -491,13 +508,14 @@ export function createPipeline({
             unread: reading.unread
           });
         }
-        let plan;
+        let plan, sourceReading = {goals, syntax, unread, error};
         if (clean === text)
           plan = await selectPlan({goals, syntax, unread, error});
         else {
           const rawLanguage = await createLanguage(reader, resources);
           try {
             const original = await rawLanguage.read(text);
+            sourceReading = original;
             plan = await selectPlan(original);
             if (plan.status === 'grounded')
               plan.evidence = {
@@ -519,6 +537,18 @@ export function createPipeline({
             )
           )
             plan = agent.groundPassage(goals[0].sop, {text: clean, syntax});
+        }
+        if (contextualPassage && plan.status !== 'grounded') {
+          const followup = agent.groundContextual({
+            ...sourceReading,
+            turn: turn.order,
+            text
+          });
+          if (
+            followup.status === 'grounded' &&
+            followup.tool === 'knowledge.verify-passage-answer' &&
+            agent.isReadOnly(followup)
+          ) plan = followup;
         }
         if (plan.status === 'grounded') await execute([plan]);
         else {
@@ -756,6 +786,7 @@ if (
   self.onmessage = ({data}) => {
     pipeline ??= createPipeline({
       readingText: data.readingText,
+      contextualPassage: data.contextualPassage === true,
       proof: data.proof
     });
     return pipeline.handleTurn(data, (msg) => self.postMessage(msg));
