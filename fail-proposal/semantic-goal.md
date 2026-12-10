@@ -1,0 +1,33 @@
+# Semantic goal formalization
+
+The [confirmed inventory](../fails/confirmed-formalizations.md) identifies
+33 observations in archived mixed captures. Thirteen selected historical
+NQ requests had malformed circuits: four root back-references, seven wrong
+value kinds and two empty wires. Seven additional requests yielded no goal.
+Those frequencies come from a targeted error cohort. Separate examples retain
+valid syntax but lose an arithmetic operation, a singular term, a current
+scope or a requested role. The [expected SOP proposals](../fails/expected-semantic-proposals.json)
+link source positions to checked candidates and mark unresolved bindings.
+
+For illustration, an observed amount query and its source context can carry
+the numbers while losing the addition operation. The reviewed proposal
+is a single query with both specified operands. This is a possible target
+semantic reading before any tool is chosen. [Conversational arithmetic](../fails/conversational-arithmetic.json)
+
+```sop
+@g semantic-goal.query concept="add" theme=1 theme=2
+```
+
+Some failures need a representation change or agreed meaning. Shared
+participants and answer bindings in relative or coordinated predicates cannot be
+repaired by removing a reference that a schema rejects. A phrase with several
+plausible referents may support a typed clarification before any source is read.
+Preserve raw utterance, full original circuits, reader version and expected
+scope in review, and track those alternatives explicitly.
+
+Bulk remedy for upstream semantic maintainers: validate emitted circuits
+independently, then measure actual role conservation with held-out
+operator pairs, title boundaries, relative-clause bindings and genuine scope
+corrections. Record missing stages and incomplete readings separately from
+malformed or well-formed-but-wrong circuits. Keep this work separate from
+the downstream [obligation replay](../benchmarks/diagnostics/downstream-obligations.md).
