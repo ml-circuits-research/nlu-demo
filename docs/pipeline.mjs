@@ -285,6 +285,12 @@ function createScopedPipeline({
             observation, stopped, proof: response.result?.assessments,
             attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
           };
+          if (response.question?.kind === 'observed-choice') {
+            turn.status = 'needs_input';
+            stage(3, 'Clarify the source record', JSON.stringify(trace));
+            send({answer: agent.questionText(response.question)});
+            return;
+          }
           if (stopped?.value?.question) {
             agent.observe();
             askForRecord(stopped.value, [trace]);
@@ -543,7 +549,7 @@ function createScopedPipeline({
             return;
           }
         }
-        if (strict && pending && reply === text && !/^(?:cancel|stop)[.!]?$/iu.test(text.trim())) {
+        if (strict && pending && pending.kind !== 'observed-choice' && reply === text && !/^(?:cancel|stop)[.!]?$/iu.test(text.trim())) {
           turn.status = 'needs_input';
           interpretation = {...interpretation, reason: 'invalid-clarification-reply'};
           send({answer: agent.questionText(pending)});
@@ -551,6 +557,17 @@ function createScopedPipeline({
         }
         beginTurn();
         const response = await submit('submitText', reply);
+        if (pending?.kind === 'observed-choice') {
+          const {observation, dialogueObservation, stopped} = agent.referenceResult(response);
+          recordResponse({tool: dialogueObservation?.tool, requestText:response.effectiveRequestText},
+            {...response,observation:dialogueObservation});
+          stage(3, response.status, JSON.stringify({status:response.status, calls:response.result?.calls??[],
+            request:response.effectiveRequestText,originalRequest:response.originalRequestText,observation,stopped,
+            proof:response.result?.assessments,question:response.question}));
+          send({answer:observation?.summary??describeResponse(response,stopped),
+            sources:observation?.value?.citations??[]});
+          return;
+        }
         recordResponse(
           {
             tool: response.observation?.tool,

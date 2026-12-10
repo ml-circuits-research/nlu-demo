@@ -26,7 +26,7 @@ test('workbench installs the optional capability without opening the database on
 });
 
 const path=process.env.SOP_WIKIDATA5M_SQLITE;
-test('ordinary Node chat returns exact graph citations and leaves ambiguous aliases unresolved',{skip:!path||!liveToolkit},async()=>{
+test('ordinary Node chat cites exact graph rows and resumes source ambiguity via stable IDs',{skip:!path||!liveToolkit},async()=>{
     const pipeline=createWorkspacePipeline({graphDatabasePath:path,resources:{readers:new Map(),openCatalogFacts:async()=>
         ({lookup:()=>({status:'not-found'}),close(){}})}});
     try {
@@ -41,7 +41,18 @@ test('ordinary Node chat returns exact graph citations and leaves ambiguous alia
         const ambiguous=await exchange(pipeline,'Who is the author of The Little Prince?',3);
         assert.match(ambiguous.answer,/“written by” \(P50\).*“lyrics by” \(P676\)/u);
         assert.equal(ambiguous.sources?.length??0,0);
-        const factual=await exchange(pipeline,'What is the capital of Vanuatu?',4);
+        const cancelled=await exchange(pipeline,'Cancel',4);
+        assert.match(cancelled.answer,/declined|cancelled/i);
+        const subject=await exchange(pipeline,'Who is the author of Hamlet?',5);
+        assert.match(subject.answer,/Q41567.*Q3333989/u);
+        const invalid=await exchange(pipeline,'Q999',6);
+        assert.deepEqual(invalid.calls,[]);
+        const relation=await exchange(pipeline,'Q41567',7);
+        assert.match(relation.answer,/P50.*P676/u);
+        const resolved=await exchange(pipeline,'P50',8);
+        assert.match(resolved.answer,/Shakspere, William \(Q692\)/u);
+        assert.deepEqual(resolved.sources.map(row=>[row.subject,row.predicate,row.object]),[['Q41567','P50','Q692']]);
+        const factual=await exchange(pipeline,'What is the capital of Vanuatu?',9);
         assert.match(factual.answer,/Port Vila/u);
         assert.equal(factual.sources[0].source,'GeoNames');
         assert.match(factual.sources[0].packageDigest,/^[a-f0-9]{64}$/u);
