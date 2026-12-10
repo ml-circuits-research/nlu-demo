@@ -66,7 +66,8 @@ export async function startAgent(
     import(asset('agent/knowledge.mjs').href)
   ]));
   resources.knowledge ??= await Promise.all([
-    bytes('agent/conversation-tools.zip').then(tools.loadToolZip),
+    Promise.resolve(resources.loadToolCatalog?.()).then(source =>
+      source ?? bytes('agent/conversation-tools.zip').then(tools.loadToolZip)),
     bytes('agent/conversation-knowledge.zip').then(knowledge.loadKnowledgeZip),
     bytes('agent/intuition-relevance-v3.zip').then(runtime.loadIntuitionZip),
     bytes('agent/sql-wasm-browser.wasm')

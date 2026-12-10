@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {access} from 'node:fs/promises';
 import test from 'node:test';
 import {createWorkspacePipeline} from '../scripts/node-pipeline.mjs';
-import {loadToolZip} from '../docs/build/agent/tools.mjs';
 
-const archive=await loadToolZip(await readFile(new URL('../docs/build/agent/conversation-tools.zip',import.meta.url)));
+const liveSource=await access(new URL('../../goal-to-tool/tools/conversation-source.mjs',import.meta.url))
+    .then(()=>true,()=>false);
 async function chat(body,{interpretationMode='tolerant'}={}) {
     const pipeline=createWorkspacePipeline({resources:{nativeCatalogGoals:true},interpretationMode});
     let sequence=0;
@@ -22,7 +22,7 @@ async function chat(body,{interpretationMode='tolerant'}={}) {
 }
 const route=(reply,concept)=>reply.traces.find(row=>row.request?.includes('concept="'+concept+'"'));
 test('selected contract readers support a named question and successive source-bound fields', {
-    skip:!archive.catalogGoalText,
+    skip:!liveSource&&'Requires the source toolkit checkout adjacent to the demo.',
 },async()=>{
     await chat(async send=>{
         const named=await send('What is the occupation of Ada Lovelace?');

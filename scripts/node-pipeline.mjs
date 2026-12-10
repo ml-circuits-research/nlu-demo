@@ -33,7 +33,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -43,6 +43,16 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     import(new URL('tools/index.mjs', goalToToolRoot)),
     import(new URL('knowledge/browser.mjs', goalToToolRoot))
   ]);
+  if(sourceToolCatalog) {
+    const entry=new URL('tools/conversation-source.mjs',goalToToolRoot);
+    let compiled;
+    resources.loadToolCatalog ??= () => compiled ??= import(entry).then(
+      ({loadConversationToolSource})=>loadConversationToolSource(),
+      error=>{
+        if(error.code==='ERR_MODULE_NOT_FOUND'&&error.url===entry.href)return undefined;
+        throw error;
+      });
+  }
   resources.loadSchemaVocabulary ??= async () => {
     const {openNodeSchemaVocabulary}=await import(new URL('skills/schema-vocabulary/node.mjs',goalToToolRoot));
     return openNodeSchemaVocabulary(schemaVocabularyPath??asset('agent/schema-vocabulary.sqlite'));
