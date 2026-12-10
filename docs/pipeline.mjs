@@ -111,7 +111,8 @@ export function createPipeline({
     function askForRecord(pending, previous = []) {
       pendingRecord = pending.choices?.length ? pending : undefined;
       turn.status = 'needs_input';
-      stage(3, 'Clarify the source record', JSON.stringify({
+      const summary = pending.kind === 'read-intent' ? 'Clarify the requested read' : 'Clarify the source record';
+      stage(3, summary, JSON.stringify({
         status: turn.status, previous, choices: pending.choices?.map(c => c.label) ?? []
       }));
       send({answer: choiceQuestion(pending)});
@@ -237,10 +238,11 @@ export function createPipeline({
     }
     try {
       if (pendingRecord) {
-        const selection = selectChoice(pendingRecord, text);
+        const retained = pendingRecord;
+        const selection = selectChoice(retained, text);
         pendingRecord = undefined;
         if (selection.cancel) {
-          send({answer: 'Lookup cancelled.'});
+          send({answer: retained.kind === 'read-intent' ? 'Read cancelled.' : 'Lookup cancelled.'});
           return;
         }
         if (selection.pending) {
@@ -248,8 +250,14 @@ export function createPipeline({
           return;
         }
         if (selection.plan) {
-          semantic = selection.plan.evidence.originalSemanticGoal;
-          stage(2, 'Selected source record', semantic);
+          if (retained.kind === 'read-intent' && !agent.isReadOnly(selection.plan)) {
+            turn.status = 'needs_input';
+            send({answer: 'That read choice is no longer available. Ask the full question again.'});
+            return;
+          }
+          semantic = selection.plan.evidence?.originalSemanticGoal ?? retained.semantic;
+          stage(2, retained.kind === 'read-intent' ? 'Selected read' : 'Selected source record',
+            semantic ?? selection.plan.requestText);
           await execute([selection.plan]);
           return;
         }
@@ -653,6 +661,11 @@ export function createPipeline({
       const clarification = plans.find(
         (plan) => plan.status === 'needs_input' && !plan.requestText
       );
+      if (clarification?.kind === 'read-intent' && plans.length === 1) {
+        agent.observe();
+        askForRecord(clarification);
+        return;
+      }
       if (
         clarification &&
         plans.length === 1 &&
@@ -661,7 +674,8 @@ export function createPipeline({
             'missing-verified-source',
             'missing-history-selection',
             'unresolved-encyclopedia-reference',
-            'conflicting-goal-projections'
+            'conflicting-goal-projections',
+            'competing-grounding-issues'
           ].includes(clarification.reason))
       ) {
         turn.status = 'needs_input';
