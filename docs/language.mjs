@@ -1,6 +1,48 @@
 // Re-read a turn with another validated syntax candidate in the same context.
 // Replay uses the selected circuits cached for previous turns, without rerunning
 // their syntax readers. A tentative interpretation never changes earlier turns.
+const proposalCaches = new WeakMap();
+const proposalCacheSize = 32;
+const maxCachedTextLength = 512;
+const maxCachedProposalLength = 64 * 1024;
+
+function acquireProposals(engine) {
+  let cache = proposalCaches.get(engine);
+  if (!cache) {
+    cache = {entries: new Map(), active: 0};
+    proposalCaches.set(engine, cache);
+  }
+  cache.active++;
+  return cache;
+}
+
+async function propose(engine, cache, text) {
+  const {entries} = cache;
+  if (entries.has(text)) {
+    const saved = entries.get(text);
+    entries.delete(text);
+    entries.set(text, saved);
+    return structuredClone(saved);
+  }
+  const reading = await engine.propose(text);
+  if (
+    cache.active &&
+    text.length <= maxCachedTextLength &&
+    reading.candidates?.length
+  ) {
+    try {
+      if (JSON.stringify(reading).length <= maxCachedProposalLength) {
+        entries.set(text, structuredClone(reading));
+        if (entries.size > proposalCacheSize)
+          entries.delete(entries.keys().next().value);
+      }
+    } catch {
+      // A proposal can still be used when its diagnostics cannot be cached.
+    }
+  }
+  return reading;
+}
+
 export async function createLanguage(name, resources) {
   const nlu = await import('./build/nlu/soplang-nlu.mjs');
   if (!resources.readers.has(name)) {
@@ -10,8 +52,18 @@ export async function createLanguage(name, resources) {
     );
   }
   const engine = resources.readers.get(name);
+  // Syntax proposals depend only on the piece text and reader. Each goal
+  // session still resolves the circuit against its own conversational context.
+  const cache = acquireProposals(engine);
   const history = [];
+  let closed = false;
   let session, queue, records;
+  function release() {
+    if (--cache.active === 0) {
+      cache.entries.clear();
+      proposalCaches.delete(engine);
+    }
+  }
   function open() {
     return nlu.createGoalSession({
       strategy: nlu.goalRules,
@@ -25,14 +77,19 @@ export async function createLanguage(name, resources) {
               );
             return saved.reading;
           }
-          const reading = await engine.propose(text);
+          const reading = await propose(engine, cache, text);
           records.push({text, reading});
           return reading;
         }
       }
     });
   }
-  session = await open();
+  try {
+    session = await open();
+  } catch (error) {
+    release();
+    throw error;
+  }
   async function replay(turn, target) {
     queue = turn.records.slice();
     try {
@@ -122,6 +179,14 @@ export async function createLanguage(name, resources) {
       }
       return options;
     },
-    close: () => session.close()
+    async close() {
+      if (closed) return;
+      closed = true;
+      try {
+        await session.close();
+      } finally {
+        release();
+      }
+    }
   };
 }
