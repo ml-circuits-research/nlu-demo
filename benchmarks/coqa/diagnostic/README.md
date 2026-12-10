@@ -1,0 +1,12 @@
+# CoQA reader diagnostic
+
+## Frozen protocol
+
+Use both disjoint published CoQA panels and the pinned release `56b87f1864360bdb6e5adf5cac34cc4b322e556d`. Verify the same dataset and ordered sample digests as in the [conversation protocol](../PROTOCOL.md). Include all 500 turns. Keep questions, references, stories and predictions local. Publish counts, scores and provenance only. [Stanford CoQA source and licensing](https://stanfordnlp.github.io/coqa/).
+
+- **Live chat.** Replay the existing supplied-story conversation path in a new session for each story. Deliver each original question to the host with BrainVSS and spelling enabled and score its final displayed reply. Send no reference answers to the chat worker.
+- **Direct reader.** Call the shipped passage extractor once for each unmodified original question with the original story as its sole passage. Use its release default margin. Score a literal span as the answer and an abstention as an empty prediction.
+- **Teacher-forced reader-only diagnostic.** Use the same shipped extractor and sole original story. Put the current question first, unmodified. Append up to two immediately preceding turns in chronological order, each as `\nEarlier question: <question>\nEarlier answer: <primary reference>`. Collapse whitespace and trim only the history strings. Add only complete turns, using the longest recent consecutive suffix that fits a 256 UTF-16 code unit limit on the combined query. Keep the current question unchanged if no previous turn fits. The shipped model's token and eligibility limits still apply. Supply no current or future reference answers. A previous reference appears only in query context and is never eligible as a span source.
+- **Scoring.** Reuse the official normalized leave-one-reference-out exact match and token F1. Report turn-micro-averages by panel and first versus later turns. For a live-chat answer-type breakdown, classify a turn as yes/no when its normalized primary reference is exactly “yes” or “no”. For remaining turns, classify a turn as extractable when any nonempty normalized reference occurs as a contiguous token sequence in the normalized story. The rest are “other”. Apply these labels only while scoring, and treat extractability as a string-match proxy rather than a support judgment.
+
+The teacher-forced condition probes an extractor's response to reference history. It does not measure how the chat handles history in use. The benchmark reuses the shipped models and settings without tuning.
