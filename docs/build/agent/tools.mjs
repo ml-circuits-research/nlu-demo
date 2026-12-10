@@ -16,7 +16,7 @@ import {
   registerToolDefinitions,
   result,
   workspaceRevisionText
-} from "./chunks/chunk-O6VMFWBA.mjs";
+} from "./chunks/chunk-ZDDPJ5M3.mjs";
 import {
   sha256
 } from "./chunks/chunk-UW34FR44.mjs";
@@ -25,7 +25,7 @@ import {
   matchesDatatype,
   readInterchangeSop,
   readZipFiles
-} from "./chunks/chunk-57I2FU3W.mjs";
+} from "./chunks/chunk-SQDM42E7.mjs";
 import {
   solveCandidates
 } from "./chunks/chunk-NL5EFHE5.mjs";
@@ -2765,13 +2765,17 @@ var worldCatalogTools = Object.freeze([{
     field("world", "string", false),
     field("type", "string", false),
     field("record", "string", false),
-    field("slot", "string", false)
+    field("slot", "string", false),
+    field("maxBytes", "integer", false)
   ],
   sample: { input: { entity: "Bison", attribute: "habitat", type: "k.animals.animal" } },
   async run(input, { worldCatalog, signal } = {}) {
     if (typeof worldCatalog?.lookup !== "function")
       return result({}, "The host has no world catalog.", { status: "invalid" });
-    const read = await worldCatalog.lookup(input, { signal });
+    const { maxBytes, ...selector2 } = input;
+    if (maxBytes !== void 0 && (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > 4e5))
+      return result({}, "The catalog byte budget must be between 1 and 400,000.", { status: "invalid" });
+    const read = await worldCatalog.lookup(selector2, { signal, maxBytes });
     if (read?.status !== "ok") return result(
       { reason: read?.status ?? "unavailable", ...read },
       "The world catalog could not resolve a complete and unique fact for this question.",
@@ -2800,13 +2804,20 @@ var verifiedLimit = (value, min, max) => {
 };
 var ReadBudget = class extends Error {
 };
-async function consume(stream, max) {
+async function consume(stream, max, signal) {
   const reader = stream.getReader();
+  const stop3 = () => {
+    reader.cancel(signal.reason).catch(() => {
+    });
+  };
+  signal?.addEventListener("abort", stop3, { once: true });
   const chunks = [];
   let size = 0;
   try {
     while (true) {
+      signal?.throwIfAborted();
       const { value, done } = await reader.read();
+      signal?.throwIfAborted();
       if (done) break;
       size += value.length;
       if (size > max) {
@@ -2816,6 +2827,7 @@ async function consume(stream, max) {
       chunks.push(value);
     }
   } finally {
+    signal?.removeEventListener("abort", stop3);
     reader.releaseLock();
   }
   const joined = new Uint8Array(size);
@@ -2826,19 +2838,21 @@ async function consume(stream, max) {
   }
   return joined;
 }
-async function fetchAsset(loadShard, path, spec) {
-  const raw = await loadShard(path);
+async function fetchAsset(loadShard, path, spec, signal) {
+  signal?.throwIfAborted();
+  const raw = await loadShard(path, { signal });
+  signal?.throwIfAborted();
   let bytes = raw;
   if (raw instanceof Response) {
     if (!raw.ok || !raw.body) throw Error("Could not read world catalog asset " + path);
-    bytes = await consume(raw.body, spec?.bytes ?? maxCompressed);
+    bytes = await consume(raw.body, spec?.bytes ?? maxCompressed, signal);
   } else if (raw instanceof ArrayBuffer) bytes = new Uint8Array(raw);
   if (!(bytes instanceof Uint8Array) || !bound(bytes.length, 2, maxCompressed) || bytes[0] !== 31 || bytes[1] !== 139)
     throw Error("Invalid world catalog gzip " + path);
   if (spec && (bytes.length !== spec.bytes || await sha256(bytes) !== spec.sha256))
     throw Error("World catalog asset digest mismatch " + path);
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-  const expanded = await consume(stream, spec?.expanded ?? maxExpanded);
+  const expanded = await consume(stream, spec?.expanded ?? maxExpanded, signal);
   if (spec && expanded.length !== spec.expanded) throw Error("World catalog asset length mismatch " + path);
   return JSON.parse(decoder.decode(expanded));
 }
@@ -2868,7 +2882,7 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
   if (typeof loadShard !== "function") throw new TypeError("A world catalog shard loader is required");
   verifiedLimit(cacheShards, 0, 128);
   signal?.throwIfAborted();
-  const manifest = manifestOf(await fetchAsset(loadShard, manifestPath));
+  const manifest = manifestOf(await fetchAsset(loadShard, manifestPath, void 0, signal));
   signal?.throwIfAborted();
   const cache = /* @__PURE__ */ new Map();
   const attributes = /* @__PURE__ */ new Map();
@@ -2883,25 +2897,47 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
     }
     attributes.set(type, mapping);
   }
-  function load(path) {
-    if (cache.has(path)) {
-      const pending2 = cache.get(path);
-      cache.delete(path);
-      cache.set(path, pending2);
-      return pending2;
+  async function load(path, signal2) {
+    signal2?.throwIfAborted();
+    let entry = cache.get(path);
+    if (entry) cache.delete(path);
+    else {
+      const controller = new AbortController();
+      entry = { controller, readers: 0, settled: false };
+      const fetched = fetchAsset(loadShard, path, manifest.shards[path], controller.signal).then((rows2) => {
+        if (!Array.isArray(rows2)) throw Error("Invalid world catalog shard rows");
+        return new Map(rows2.map((row) => [row[0], row]));
+      });
+      entry.promise = fetched.then((rows2) => {
+        entry.settled = true;
+        return rows2;
+      }, (error) => {
+        entry.settled = true;
+        if (cache.get(path) === entry) cache.delete(path);
+        throw error;
+      });
     }
-    const pending = fetchAsset(loadShard, path, manifest.shards[path]).then((rows2) => {
-      if (!Array.isArray(rows2)) throw Error("Invalid world catalog shard rows");
-      return new Map(rows2.map((row) => [row[0], row]));
-    }).catch((error) => {
-      if (cache.get(path) === pending) cache.delete(path);
-      throw error;
-    });
     if (cacheShards) {
-      cache.set(path, pending);
+      cache.set(path, entry);
       if (cache.size > cacheShards) cache.delete(cache.keys().next().value);
     }
-    return pending;
+    entry.readers++;
+    let abort;
+    try {
+      if (!signal2) return await entry.promise;
+      const cancelled = new Promise((_, reject) => {
+        abort = () => reject(signal2.reason);
+        signal2.addEventListener("abort", abort, { once: true });
+        if (signal2.aborted) abort();
+      });
+      return await Promise.race([entry.promise, cancelled]);
+    } finally {
+      if (abort) signal2.removeEventListener("abort", abort);
+      if (--entry.readers === 0 && signal2?.aborted && !entry.settled) {
+        if (cache.get(path) === entry) cache.delete(path);
+        entry.controller.abort(signal2.reason);
+      }
+    }
   }
   function request({ limit = 16, maxBytes = 4e5, signal: signal2 } = {}) {
     verifiedLimit(limit, 1, 64);
@@ -2920,7 +2956,7 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
           bytes += item.bytes;
           used.add(path);
         }
-        const result2 = (await load(path)).get(key);
+        const result2 = (await load(path, signal2)).get(key);
         signal2?.throwIfAborted();
         return result2;
       },
@@ -3309,7 +3345,7 @@ function baseType(type, types2) {
   return type;
 }
 function labelOf(question) {
-  const path = typeof question.inputPath === "string" && question.inputPath.startsWith("/") ? question.inputPath.slice(1).split("/").map((part) => part.replaceAll("~1", "/").replaceAll("~0", "~")) : [];
+  const path = typeof question.inputPath === "string" && question.inputPath.startsWith("/") ? question.inputPath.slice(1).split("/").map((part2) => part2.replaceAll("~1", "/").replaceAll("~0", "~")) : [];
   if (path.length > 1 && /^[0-9]{1,6}$/u.test(path.at(-1))) {
     return "item " + (Number(path.at(-1)) + 1) + " in " + plainLabel(path.at(-2));
   }
@@ -3696,7 +3732,7 @@ function answerValue(source2) {
 }
 function explicitValues(text, expected) {
   const parts = text.split(/,?\s+and\s+|,\s+/iu);
-  return parts.every((part) => number.test(part) && Number.isFinite(Number(part))) && equal(parts.map(Number), expected);
+  return parts.every((part2) => number.test(part2) && Number.isFinite(Number(part2))) && equal(parts.map(Number), expected);
 }
 function nominalComputation(concept, values, { catalog, ground, tools: tools2 }) {
   if (typeof concept !== "string" || !/^[\p{L}][\p{L} -]{0,63}$/u.test(concept) || !values.length || !values.every(Number.isFinite)) return null;
@@ -4282,6 +4318,171 @@ function createPassageSearch({ loadShard, cacheShards = 48, describeRecord = sim
   }
   return { search };
 }
+
+// skills/relational-proof/index.mjs
+var catalogTool = "knowledge.lookup-world-catalog";
+var maxHops = 4;
+var part = /^[\p{L}\p{N}][\p{L}\p{N}\p{M} '_-]{0,90}$/u;
+var blocked = /\b(?:and|or|if|unless|except|without|instead|currently|latest|not|my|our|your)\b/iu;
+var validPart = (value) => typeof value === "string" && part.test(value) && !blocked.test(value);
+var canonical = (value) => normalizeName(value);
+var unique = (values) => [...new Set(values)];
+function textPath(text) {
+  if (typeof text !== "string" || text.length > 400) return null;
+  const match = /^what is (?:the )?(.+)\?$/iu.exec(text.trim().replace(/\s+/gu, " "));
+  if (!match) return null;
+  const parts = match[1].split(/ of (?:the )?/iu).reverse();
+  return parts.length >= 3 && parts.length <= maxHops + 1 && parts.every(validPart) ? parts : null;
+}
+function groundRelationalProof(sop, { text } = {}) {
+  const witness = textPath(text);
+  if (!witness || typeof sop !== "string" || sop.length > 8192) return { status: "unmatched" };
+  const check = checkSemanticGoal(sop);
+  if (!check.ok || check.wires.length !== witness.length - 1) return { status: "unmatched" };
+  const wires = new Map(check.wires.map((wire) => [wire.id, wire]));
+  let cursor = wires.get(check.root);
+  for (let position = witness.length - 1; position > 0; position--) {
+    if (cursor?.type !== "semantic-goal.query" || cursor.slots.length !== 2 || !validPart(cursor.attrs.concept) || canonical(cursor.attrs.concept) !== canonical(witness[position]))
+      return { status: "unmatched" };
+    const possessor = cursor.attrs.possessor;
+    if (position === 1 && (!validPart(possessor) || canonical(possessor) !== canonical(witness[0])))
+      return { status: "unmatched" };
+    cursor = wires.get(possessor?.$ref);
+  }
+  const [entity, ...attributes] = witness;
+  return {
+    status: "grounded",
+    tool: catalogTool,
+    skill: "relational-proof",
+    input: { entity, attributes },
+    evidence: { originalSemanticGoal: sop }
+  };
+}
+var sameInput = (given, expected) => given && Object.keys(given).length === Object.keys(expected).length && Object.entries(expected).every(([key, value]) => given[key] === value);
+function createRelationalCursor(plan, {
+  resolveTargets,
+  clock = () => performance.now(),
+  maxMs = 1500,
+  maxBytes = 96e3,
+  maxReads = 7,
+  setTimer = setTimeout,
+  clearTimer = clearTimeout
+} = {}) {
+  const { entity, attributes } = plan?.input ?? {};
+  const bounded = (value, max) => Number.isSafeInteger(value) && value > 0 && value <= max;
+  if (plan?.skill !== "relational-proof" || !validPart(entity) || !Array.isArray(attributes) || attributes.length < 2 || attributes.length > maxHops || !attributes.every(validPart) || !bounded(maxMs, 1e4) || !bounded(maxBytes, 4e5) || !bounded(maxReads, 7))
+    throw new TypeError("Invalid relational proof plan or budget");
+  const path = [...attributes];
+  const end = clock() + maxMs;
+  const controller = new AbortController();
+  const deadlineError = () => new DOMException("Relational proof deadline expired", "TimeoutError");
+  const timer = setTimer(() => controller.abort(deadlineError()), maxMs);
+  const seen = /* @__PURE__ */ new Set();
+  const steps = [], citations = [];
+  let next = { entity, attribute: path[0] };
+  let pending, terminal, reads = 0, bytes = 0;
+  const budget = () => ({ reads, bytes, maxReads, maxBytes, maxMs });
+  function expired() {
+    if (clock() >= end && !controller.signal.aborted) controller.abort(deadlineError());
+    return controller.signal.aborted;
+  }
+  function finish(fields3) {
+    clearTimer(timer);
+    next = void 0;
+    pending = void 0;
+    return terminal = { ...fields3, steps: [...steps], citations: [...citations], budget: budget() };
+  }
+  const stop3 = (reason, input) => finish({ status: "unresolved", reason, input });
+  function charge(used) {
+    if (!Number.isSafeInteger(used) || used < 0 || used > maxBytes - bytes) return false;
+    bytes += used;
+    return true;
+  }
+  return Object.freeze({
+    signal: controller.signal,
+    next() {
+      if (pending || terminal || !next) return void 0;
+      if (expired() || bytes >= maxBytes || reads >= maxReads) {
+        stop3("budget", next);
+        return void 0;
+      }
+      reads++;
+      const input = Object.freeze({ ...next, maxBytes: maxBytes - bytes });
+      const requestText = cognitiveRequest(catalogTool, input);
+      pending = Object.freeze({
+        skill: plan.skill,
+        tool: catalogTool,
+        input,
+        requestText,
+        evidence: { hop: steps.length + 1, ...!steps.length ? plan.evidence : { boundFrom: steps.at(-1).request, targetType: input.type } }
+      });
+      return pending;
+    },
+    async observe(response) {
+      if (!pending || terminal) throw Error("No relational request is awaiting an observation");
+      const request = pending;
+      pending = void 0;
+      next = void 0;
+      const calls = response?.result?.calls ?? [];
+      const step = { request: request.requestText, input: request.input, calls, status: response?.status };
+      steps.push(step);
+      if (expired()) return stop3("budget", request.input);
+      const observation = response?.observation;
+      if (calls.length !== 1 || calls[0].handler !== catalogTool || !sameInput(calls[0].args?.input, request.input)) return stop3("unverified-tool-call", request.input);
+      if (response.status !== "solved" || observation?.tool !== catalogTool || observation.status !== "ok" || !observation.complete || !sameInput(observation.input, request.input)) {
+        const rejected = response.result?.facts?.find((fact) => fact.concept === "cognition-result" && fact.tool === catalogTool && sameInput(fact.input?.$data, request.input));
+        const payload = rejected?.value?.$data;
+        if (payload?.bytes !== void 0 && !charge(payload.bytes)) return stop3("budget", request.input);
+        if (payload?.status) step.catalogStatus = payload.status;
+        return stop3(payload?.status === "budget" ? "budget" : "unresolved-observation", request.input);
+      }
+      const data = observation.value;
+      if (!data?.entity?.id || !data.schemaSlot || !Array.isArray(data.values) || !data.values.length || !data.values.every((row) => row.id && /^https:\/\//u.test(row.url)) || request.input.type && data.entity.type !== request.input.type)
+        return stop3("uncited-or-mismatched-observation", request.input);
+      if (!charge(data.bytes)) return stop3("budget", request.input);
+      const key = JSON.stringify([data.entity.id, data.attribute]);
+      if (seen.has(key)) return stop3("cyclic", request.input);
+      seen.add(key);
+      const values = unique(data.values.map((row) => row.value));
+      const support = [...data.entity.lexicalEvidence ?? [], ...data.values];
+      citations.push(...support);
+      Object.assign(step, { schemaSlot: data.schemaSlot, values, citations: support, bytes: data.bytes });
+      if (steps.length === path.length)
+        return finish({ status: "proved", values });
+      const targets = unique(data.targetTypes ?? []);
+      if (values.length !== 1) return stop3("multiple-intermediate-values", request.input);
+      if (!validPart(values[0]) || !targets.length || !targets.every((type2) => /^k\.[\w.-]+\.[\w.-]+$/u.test(type2)))
+        return stop3("untyped-intermediate-value", request.input);
+      let type = targets[0];
+      if (targets.length > 1) {
+        if (!resolveTargets) return stop3("unresolved-target-type", request.input);
+        if (bytes >= maxBytes || reads >= maxReads) return stop3("budget", request.input);
+        reads++;
+        let found;
+        try {
+          found = await resolveTargets(values[0], targets, { signal: controller.signal, maxBytes: maxBytes - bytes });
+        } catch (error) {
+          if (expired()) return stop3("budget", request.input);
+          throw error;
+        }
+        if (expired() || !charge(found?.bytes)) return stop3("budget", request.input);
+        if (!found.complete || found.candidates.length !== 1 || !targets.includes(found.candidates[0].type))
+          return stop3(found.status === "budget" ? "budget" : "unresolved-target-type", request.input);
+        type = found.candidates[0].type;
+        step.resolution = { type, bytes: found.bytes };
+      }
+      next = { entity: values[0], type, attribute: path[steps.length] };
+      return void 0;
+    },
+    outcome() {
+      return terminal;
+    },
+    dispose() {
+      clearTimer(timer);
+      if (!terminal) controller.abort();
+    }
+  });
+}
 export {
   answerFactualQuery,
   bindingSchemas,
@@ -4304,6 +4505,7 @@ export {
   createPassageSearch,
   createQuestionGrounder,
   createReadingSource,
+  createRelationalCursor,
   createSkillGrounder,
   createSkillSuggester,
   defaultToolByName,
@@ -4313,6 +4515,7 @@ export {
   groundDefinition,
   groundPassageQuestion,
   groundProofQuery,
+  groundRelationalProof,
   groundWorldCatalogFact,
   groundWorldFact,
   inspectToolBindings,

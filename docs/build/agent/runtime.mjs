@@ -10,11 +10,11 @@ import {
   registerToolDefinitions,
   validateOutcomeFacts,
   workspaceRevisionText
-} from "./chunks/chunk-O6VMFWBA.mjs";
+} from "./chunks/chunk-ZDDPJ5M3.mjs";
 import {
   lookupGoalPattern,
   relevantRetrievalPatterns
-} from "./chunks/chunk-PSI6NH3H.mjs";
+} from "./chunks/chunk-DWR3BKVP.mjs";
 import {
   actionFingerprint,
   applyToolAvailability,
@@ -48,7 +48,7 @@ import {
   validateCoverage,
   validateFact,
   withDeadline
-} from "./chunks/chunk-57I2FU3W.mjs";
+} from "./chunks/chunk-SQDM42E7.mjs";
 import {
   createEpisodeCollector
 } from "./chunks/chunk-PX2F7JAG.mjs";
@@ -4096,7 +4096,7 @@ function createDialogue({ catalogText, interpretationText = "", invoke, sessionI
     turns[turn - 1].exchanges.push({ kind: "question", question: id, revision, text: question.cnl, circuit: question.circuit });
     return response({ status: "needs_input", turn, originalRequestText: original, effectiveRequestText: effective, result, ...diagnosis, question, interpretationText: proposals.text, cnlText: (stale ? "The context changed; please review the current question. " : "") + (result.status === "needs_input" && !result.steps && question.kind === "value" ? "" : diagnosis.cnlText + " ") + question.cnl });
   }
-  async function execute({ original, effective, turn, attempt, context, domain, repair = "", resuming = false, executionId }) {
+  async function execute({ original, effective, turn, attempt, context, domain, repair = "", resuming = false, executionId, signal }) {
     Object.assign(turns[turn - 1], { status: "running", effective });
     const execution = executionId ?? sessionId + "_turn_" + turn + "_attempt_" + attempt;
     const controls = readControls(effective), otherUsage = [...usage].filter(([key, item]) => key !== execution && item.turn === turn).map(([, item]) => item);
@@ -4106,7 +4106,8 @@ function createDialogue({ catalogText, interpretationText = "", invoke, sessionI
     let executiveSnapshot = null, executiveInitialized = false;
     const clarify = canClarifyArguments(effective), inputQuestion = clarify ? findInputClarification(effective, { catalog, metadata }) : null, unknown = clarify ? unresolvedTaskArgument(effective) : null;
     const preliminary = inputQuestion || unknown;
-    const result = preliminary ? { status: "needs_input", detail: inputQuestion ? "Task @" + inputQuestion.wire + " requires a " + inputQuestion.datatype + " value for " + inputQuestion.role + (inputQuestion.inputPath ?? "") + "." : "Task @" + unknown.wire + " requires a value for " + unknown.role + ".", failure: unknown ?? { kind: "missing_role", wire: inputQuestion.wire, role: inputQuestion.role }, steps: 0, spentCost: 0, observations: [], assessments: [], history: [], facts: [] } : await runAgent({ ...runOptions, catalogText, preparedCatalog, requestText: effective, contextText: context, domainContextText: domain, invoke, clock, executionId: execution, resume: resuming ? "require" : runOptions.resume, limits: executionLimits, onState: async (snapshot, metadata2) => {
+    const executionSignal = signal && runOptions.signal ? AbortSignal.any([signal, runOptions.signal]) : signal ?? runOptions.signal;
+    const result = preliminary ? { status: "needs_input", detail: inputQuestion ? "Task @" + inputQuestion.wire + " requires a " + inputQuestion.datatype + " value for " + inputQuestion.role + (inputQuestion.inputPath ?? "") + "." : "Task @" + unknown.wire + " requires a value for " + unknown.role + ".", failure: unknown ?? { kind: "missing_role", wire: inputQuestion.wire, role: inputQuestion.role }, steps: 0, spentCost: 0, observations: [], assessments: [], history: [], facts: [] } : await runAgent({ ...runOptions, signal: executionSignal, catalogText, preparedCatalog, requestText: effective, contextText: context, domainContextText: domain, invoke, clock, executionId: execution, resume: resuming ? "require" : runOptions.resume, limits: executionLimits, onState: async (snapshot, metadata2) => {
       executiveSnapshot = clone(snapshot);
       executiveInitialized = metadata2.initialized;
       if (runOptions.onState) await runOptions.onState(snapshot, metadata2);
@@ -4138,7 +4139,7 @@ function createDialogue({ catalogText, interpretationText = "", invoke, sessionI
     revision++;
     return turn;
   }
-  async function submit({ requestText, contextText: contextText2 = "", domainContextText: domainContextText2 = "" } = {}) {
+  async function submit({ requestText, contextText: contextText2 = "", domainContextText: domainContextText2 = "", signal } = {}) {
     if (busy) throw Error("Only one dialogue turn may execute at a time");
     if (typeof requestText !== "string") throw Error("The request must be a semantic-goal text string");
     if (suspended) return response({ status: "needs_reconciliation", originalRequestText: suspended.original, effectiveRequestText: suspended.effective, cnlText: "Execution " + suspended.execution + " is suspended. Resume its original operation before accepting another task." });
@@ -4176,7 +4177,7 @@ function createDialogue({ catalogText, interpretationText = "", invoke, sessionI
     const turn = recordTurn(requestText);
     busy = true;
     try {
-      return await execute({ original: requestText, effective: requestText, turn, attempt: 1, context: preferenceText(), domain: memoryText() });
+      return await execute({ original: requestText, effective: requestText, turn, attempt: 1, context: preferenceText(), domain: memoryText(), signal });
     } finally {
       busy = false;
     }

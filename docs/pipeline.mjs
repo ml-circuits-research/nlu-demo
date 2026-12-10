@@ -480,6 +480,32 @@ export function createPipeline({
         }
         return;
       }
+      if (!readingText && text === clean && goals.length === 1 && !unread.length) {
+        const cursor = agent.groundRelational(goals[0].sop, text);
+        if (cursor) {
+          try {
+            let request;
+            while ((request = cursor.next())) {
+              const response = await agent.session.submit({requestText: request.requestText, signal: cursor.signal});
+              recordResponse(request, response);
+              await cursor.observe(response);
+            }
+          } finally {
+            cursor.dispose();
+          }
+          agent.clearContinuation();
+          const outcome = cursor.outcome();
+          if (!outcome) throw Error('The relational proof did not reach a terminal disposition.');
+          turn.status = outcome.status === 'proved' ? 'solved' : 'needs_input';
+          stage(3, 'Relational proof · ' + outcome.status, JSON.stringify(outcome, null, 2));
+          const answer = outcome.status === 'proved'
+            ? 'The cited records give ' + outcome.values.join(', ') + '.'
+            : 'I could not establish the full chain for “' + outcome.input.attribute + '” of “' +
+                outcome.input.entity + '”.';
+          send({answer, sources: outcome.citations});
+          return;
+        }
+      }
       if (readingText) {
         if (
           goals.length === 1 &&
