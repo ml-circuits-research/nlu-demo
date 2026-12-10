@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve,sep} from 'node:path';
 import {createWorkspacePipeline} from '../scripts/node-pipeline.mjs';
 
 const checkout=process.env.SOP_ARTICLE_TOOLKIT;
-const goalToToolRoot=checkout && pathToFileURL(resolve(checkout)+sep);
+const goalToToolRoot=checkout ? pathToFileURL(resolve(checkout)+sep) : new URL('../../goal-to-tool/',import.meta.url);
+const missingWorkspace=!checkout && !existsSync(new URL('package.json',goalToToolRoot));
 const resources={readers:new Map()};
 async function conversation(options,turns) {
     const session=createWorkspacePipeline({resources,goalToToolRoot,...options});
@@ -23,7 +25,7 @@ async function conversation(options,turns) {
 }
 
 test('Node opt-in verifies new questions after disambiguating two different articles',{
-    skip:!checkout && 'Set SOP_ARTICLE_TOOLKIT to the matching source checkout.'
+    skip:missingWorkspace && 'The standalone demo checkout has no sibling toolkit.'
 },async()=>{
     const samples=[
         ['Dune','2021 movie','Denis Villeneuve','Dune (2021 movie)'],
@@ -44,7 +46,7 @@ test('Node opt-in verifies new questions after disambiguating two different arti
 });
 
 test('an intervening workspace question and the default setting disable the remembered article path',{
-    skip:!checkout && 'Set SOP_ARTICLE_TOOLKIT to the matching source checkout.'
+    skip:missingWorkspace && 'The standalone demo checkout has no sibling toolkit.'
 },async()=>{
     const chapter=['What do you know about Dune?','2021 movie'];
     for (const [options,turns] of [[{rememberArticle:true},[...chapter,'List facts.','Who directed it?']],

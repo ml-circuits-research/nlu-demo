@@ -1,15 +1,17 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
+import {existsSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve,sep} from 'node:path';
 import {createWorkspacePipeline} from '../scripts/node-pipeline.mjs';
 
 const checkout=process.env.SOP_ARTICLE_TOOLKIT;
-const goalToToolRoot=checkout && pathToFileURL(resolve(checkout)+sep);
+const goalToToolRoot=checkout ? pathToFileURL(resolve(checkout)+sep) : new URL('../../goal-to-tool/',import.meta.url);
+const missingWorkspace=!checkout && !existsSync(new URL('package.json',goalToToolRoot));
 const readingText='Lina waited by the dock. Lina carried the sealed lantern to the village square. Rain fell in the afternoon. The baker closed the shop.';
 
 test('the existing session keeps verified passage receipts separate from corroborated candidates',{
-    skip:!checkout && 'Set SOP_ARTICLE_TOOLKIT to the matching toolkit source checkout.'
+    skip:missingWorkspace && 'The standalone demo checkout has no sibling toolkit.'
 },async()=>{
     const resources={readers:new Map(),passageQA:{
         async answer({question,passages}) {
