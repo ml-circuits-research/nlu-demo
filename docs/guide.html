@@ -49,8 +49,10 @@
             Choose Symbolic to apply the packaged checker after submission or
             Off to disable spelling assistance in the editor and the pipeline.
             The optional symbolic-spell hybrid checker scores alternative spellings
-            and spacing. The selected syntax reader, brainVSS or rVSS, builds a
-            circuit over the resulting English words. The semantic-goal rules
+            and spacing. The selected syntax reader builds a circuit over the
+            resulting English words. Automatic starts with rVSS and can try
+            brainVSS when the reading needs another attempt. You can also
+            select either reader explicitly. The semantic-goal rules
             interpret those relationships and keep a session for later references.
             Choose <strong>Execution trace</strong> below a reply to inspect the
             recorded input, syntax, semantic goals and tool events. The dialog also
@@ -144,6 +146,21 @@
             downloads the quantized reader and WebAssembly runtime on first use.
             Article links lead to Wikipedia, where later edits may differ from
             the stored passage. The execution trace retains the snapshot and source.
+          </p>
+        </section>
+        <section>
+          <h2>Quoted text and proofs</h2>
+          <p>
+            Choose an example to fill the message editor. Edit the text or send
+            it as provided. To ask about a passage, prefix each quoted line
+            with <code>&gt;</code>, leave a blank line, then write your
+            question. The answer can show the supporting words in the quote.
+          </p>
+          <p>
+            For a proof, write each starting sentence on a <code>Premise:</code>
+            line, each implication on a <code>Rule: If …, then …</code> line,
+            and the requested conclusion on a <code>Prove:</code> line. The
+            verifier reports the conclusion and supporting steps it established.
           </p>
         </section>
         <section>

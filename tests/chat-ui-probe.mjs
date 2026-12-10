@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import {setTimeout} from 'node:timers/promises';
 
-const [cdpUrl, appUrl] = process.argv.slice(2);
+const [cdpUrl, appUrl, mode] = process.argv.slice(2);
+const integrated = mode === 'integrated';
 if (!cdpUrl || !appUrl) throw Error('Usage: node tests/chat-ui-probe.mjs CDP_URL APP_URL');
 const pages = await fetch(cdpUrl + '/json/list').then((response) => response.json());
 const socket = new WebSocket(pages.find(({type}) => type === 'page').webSocketDebuggerUrl);
@@ -55,6 +56,10 @@ try {
   assert.ok(await inspect(fits));
   assert.equal(await inspect('document.querySelector("nav a[href*=guide]").textContent'), 'Documentation');
   assert.equal(await inspect('Boolean(document.querySelector("#reading-source, #proof-settings"))'), false);
+  if (integrated) {
+    assert.equal(await inspect('document.querySelector("#reader").value'), 'auto');
+    assert.equal(await inspect('document.querySelector("#message").maxLength'), 16000);
+  }
   assert.equal(await inspect('document.querySelector("#copy-chat").disabled'), true);
 
   const example = 'document.querySelector("[data-prompt*=\'12 plus\']")';
@@ -124,6 +129,31 @@ try {
   });
   assert.ok(await inspect(width) >= 0.8);
   console.log('Desktop and mobile chat, live trace, focus, copy fallback, reset and documentation passed.');
+
+  if (integrated) {
+    await send('Page.navigate', {url: appUrl});
+    await wait('document.querySelector("#composer")?.onsubmit instanceof Function');
+    await inspect('document.querySelector("[data-prompt*=Mira]").click()');
+    assert.equal(await inspect('document.querySelector("#message").value'),
+      '> Mira Bell was born in Geneva.\n\nWhere was Mira Bell born?');
+    await inspect('document.querySelector("#composer").requestSubmit(); document.querySelector(".trace-link").click()');
+    await wait('document.querySelector("#trace-status").textContent === "Reply received"');
+    assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /Geneva/u);
+    assert.match(await inspect('document.querySelector("#trace").textContent'), /Bound passage/u);
+    assert.equal(await inspect('document.querySelector(".msg.agent blockquote mark").textContent'), 'in Geneva');
+    await inspect('document.querySelector("#trace-dialog [method=dialog] button").click()');
+    await inspect('document.querySelector("#reset").click()');
+
+    const proof = 'Premise: The vault is sealed.\nRule: If the vault is sealed, then the alarm is armed.\n' +
+      'Rule: If the alarm is armed, then the alarm is active.\nProve: The alarm is active.';
+    await inspect('document.querySelector("[data-prompt*=Premise]").click()');
+    assert.equal(await inspect('document.querySelector("#message").value'), proof);
+    await inspect('document.querySelector("#composer").requestSubmit()');
+    await wait('!document.querySelector("#send").disabled');
+    assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /(?:proved|established)/iu);
+    assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /alarm is active/iu);
+    console.log('Automatic reader, plain-text passage citation, and explicit proof examples passed.');
+  }
 } finally {
   socket.close();
 }

@@ -67,18 +67,22 @@ function beginMessages(turn) {
 function appendSources(turn) {
   const el = turn.replyElement;
   for (const source of turn.sources ?? []) {
-    const local =
-      source.sourceType === 'user' && source.url === '#reading-source';
+    const local = source.sourceType === 'user';
     if (!local && !source.url?.startsWith('https://')) continue;
     const details = node('details', '');
     details.append(node('summary', 'Source · ' + source.title));
     if (typeof source.text === 'string') {
       const quote = node('blockquote', '');
-      quote.append(
-        source.text.slice(0, source.start),
-        node('mark', source.text.slice(source.start, source.end)),
-        source.text.slice(source.end)
-      );
+      if (Number.isSafeInteger(source.start) && Number.isSafeInteger(source.end) &&
+          source.start >= 0 && source.start < source.end && source.end <= source.text.length) {
+        quote.append(
+          source.text.slice(0, source.start),
+          node('mark', source.text.slice(source.start, source.end)),
+          source.text.slice(source.end)
+        );
+      } else {
+        quote.textContent = source.text;
+      }
       details.append(quote);
     } else if (source.value !== undefined) {
       details.append(node('p', 'Recorded value: ' + source.value));

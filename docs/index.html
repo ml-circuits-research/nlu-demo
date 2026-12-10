@@ -23,6 +23,7 @@
         <label class="reader"
           >Syntax reader
           <select id="reader">
+            <option value="auto" selected>Automatic (rVSS → brainVSS)</option>
             <option value="brainvss">brainVSS</option>
             <option value="rvss">rVSS</option>
           </select></label
@@ -56,6 +57,13 @@
                 <button type="button" data-prompt="What does covenant mean?">Define covenant</button>
                 <button type="button" data-prompt="Compute the mean of 3, 15 and 24.">Average three values</button>
                 <button type="button" data-prompt="What is the symbol of the base of time?">Follow a chain of facts</button>
+                <button type="button" data-prompt="&gt; Mira Bell was born in Geneva.
+
+Where was Mira Bell born?">Ask about quoted text</button>
+                <button type="button" data-prompt="Premise: The vault is sealed.
+Rule: If the vault is sealed, then the alarm is armed.
+Rule: If the alarm is armed, then the alarm is active.
+Prove: The alarm is active.">Prove from premises</button>
               </div>
             </section>
             <div role="log" aria-label="Messages" id="messages"></div>
@@ -68,7 +76,7 @@
               spellcheck="true"
               autocorrect="on"
               required
-              maxlength="4000"
+              maxlength="16000"
               rows="2"
               placeholder="Write a message in English…"
             ></textarea>
