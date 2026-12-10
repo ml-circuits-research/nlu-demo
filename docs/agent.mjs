@@ -1,4 +1,5 @@
 // Compose the installed tool and knowledge packs inside a single local session.
+import {createSemanticProjector} from './semantic-projector.mjs';
 export const asset = (path) => new URL('./build/' + path, import.meta.url);
 async function bytes(path) {
   const response = await fetch(asset(path));
@@ -43,13 +44,15 @@ export async function startAgent(
   readingText,
   proof,
   reportStatus = () => {},
-  symbolicReference = true
+  symbolicReference = true,
+  interpretationMode = 'tolerant'
 ) {
-  const [runtime, tools, knowledge] = await Promise.all([
+  if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
+  const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
     import('./build/agent/runtime.mjs'),
     import('./build/agent/tools.mjs'),
     import('./build/agent/knowledge.mjs')
-  ]);
+  ]));
   resources.knowledge ??= await Promise.all([
     bytes('agent/conversation-tools.zip').then(tools.loadToolZip),
     bytes('agent/conversation-knowledge.zip').then(knowledge.loadKnowledgeZip),
@@ -247,12 +250,18 @@ export async function startAgent(
     context: agentContext,
     runOptions: {knowledgeStore: store}
   });
+  if (interpretationMode==='strict')
+    session.dialogue.remember({contextText:'@mode semantic-goal.preference concept="interpretation" property="mode" theme="strict"\n'});
+  const projectSemantic=createSemanticProjector({
+    runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts
+  });
   const continuation = tools.createContinuationGrounder({
     catalog: session.registered.catalog,
     ground: exact
   });
   return {
     ground,
+    projectSemantic,
     referencePlan,
     referenceResult,
     recoverFragment: math.recover,
