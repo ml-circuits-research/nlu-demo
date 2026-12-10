@@ -30,8 +30,13 @@ The [SGD test scenarios](fixtures/sgd/ATTRIBUTION.md) use the first held-out
 user turn and, in three dialogues, its next held-out user turn. The workbench
 produces all system responses. The service annotations determine the domains
 that the workbench's read-only catalog cannot serve. This portion measures
-abstention and unexpected calls in an unsupported setting. It does not
-measure task completion on the original SGD service APIs.
+abstention and unexpected calls in an unsupported setting.
+
+The [independently authored acceptance cases](fixtures/dialogue-independent.json)
+were held back until the dialogue rule pack was committed. They include setup
+records for active and retracted facts, open and resolved questions, and
+previous turns. Run them with
+`node tests/benchmark.mjs --fixtures tests/fixtures/dialogue-independent.json`.
 
 The optional JSON output gives per-turn traces, timings, model and asset
 fingerprints, correctness by stage, and expected versus observed outcomes.

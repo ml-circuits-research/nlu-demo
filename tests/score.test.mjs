@@ -8,7 +8,7 @@ function trace(action, answer = '') {
   return {stages, answer}
 }
 
-test('missing goals and infrastructure failures are not credited as abstentions', () => {
+test('missing goals and infrastructure failures have distinct outcomes', () => {
   const turn = {expected: {outcome: 'abstain'}}
   assert.equal(scoreTurn(turn, trace({status: 'unmatched'}, 'No matching skill.')).pass, true)
   assert.equal(scoreTurn(turn, {stages: [null, null, {summary: 'No goal returned'}], failed: true}).observed, 'no-goal')
