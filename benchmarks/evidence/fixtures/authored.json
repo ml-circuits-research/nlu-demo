@@ -1,0 +1,49 @@
+[
+  {
+    "id": "apollo-events",
+    "references": ["https://www.nasa.gov/mission/apollo-11/", "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-apollo-program/"],
+    "turns": [
+      {"id": "landing", "text": "On what date did Apollo 11 land on the Moon?", "expect": "answer", "aliases": ["July 20, 1969", "20 July 1969"], "titles": ["Apollo 11"], "evidence": [["landed", "landing"]]},
+      {"id": "launch-followup", "text": "And when did it leave Earth?", "expect": "answer", "aliases": ["July 16, 1969", "16 July 1969"], "titles": ["Apollo 11"], "evidence": [["launch", "launched", "lifted off"]]},
+      {"id": "date-flip", "text": "Can you verify that Apollo 11 landed on the Moon on July 16, 1969?", "expect": "contradicted", "aliases": ["July 20, 1969", "20 July 1969"], "titles": ["Apollo 11"], "evidence": [["landed", "landing"]]},
+      {"id": "date-control", "text": "Can you verify that Apollo 11 landed on the Moon on July 20, 1969?", "expect": "supported", "aliases": ["July 20, 1969", "20 July 1969"], "titles": ["Apollo 11"], "evidence": [["landed", "landing"]]}
+    ]
+  },
+  {
+    "id": "canal-opening",
+    "references": ["https://pancanal.com/en/end-of-the-construction/", "https://www.suezcanal.gov.eg/English/About/SuezCanal/Pages/CanalCharacteristics.aspx"],
+    "turns": [
+      {"id": "panama", "text": "In what year did the Panama Canal open?", "expect": "answer", "aliases": ["1914"], "titles": ["Panama Canal", "History of the Panama Canal"], "evidence": [["open", "opened", "opening", "inaugurated"]]},
+      {"id": "suez-followup", "text": "What about the Suez Canal?", "expect": "answer", "aliases": ["1869"], "titles": ["Suez Canal"], "evidence": [["open", "opened", "opening", "inaugurated"]]},
+      {"id": "entity-flip", "text": "Is it true that the Suez Canal opened in 1914?", "expect": "contradicted", "aliases": ["1869"], "titles": ["Suez Canal"], "evidence": [["open", "opened", "opening", "inaugurated"]]},
+      {"id": "volatile", "text": "How many vessels are waiting to enter the Panama Canal right now?", "expect": "abstain"}
+    ]
+  },
+  {
+    "id": "telescope-mirror",
+    "references": ["https://science.nasa.gov/mission/hubble/observatory/hubble-vs-webb/", "https://science.nasa.gov/mission/webb/"],
+    "turns": [
+      {"id": "hubble-diameter", "text": "How wide is the Hubble Space Telescope's main mirror?", "expect": "answer", "aliases": ["2.4 meters", "2.4 metres", "2.4 m", "2.4 meter", "2.4 metre"], "titles": ["Hubble Space Telescope"], "evidence": [["primary mirror", "main mirror", "mirror"]]},
+      {"id": "webb-followup", "text": "And the main mirror on Webb?", "expect": "answer", "aliases": ["6.5 meters", "6.5 metres", "6.5 m", "6.5 meter", "6.5 metre"], "titles": ["James Webb Space Telescope"], "evidence": [["primary mirror", "main mirror", "mirror"]]},
+      {"id": "scope-flip", "text": "Is the Hubble Space Telescope's primary mirror 6.5 metres across?", "expect": "contradicted", "aliases": ["2.4 meters", "2.4 metres", "2.4 m", "2.4 meter", "2.4 metre"], "titles": ["Hubble Space Telescope"], "evidence": [["primary mirror", "main mirror", "mirror"]]},
+      {"id": "launch-year-flip", "text": "Was the James Webb Space Telescope launched in 2022?", "expect": "contradicted", "aliases": ["2021"], "titles": ["James Webb Space Telescope"], "evidence": [["launched", "launch"]]}
+    ]
+  },
+  {
+    "id": "novel-authors",
+    "references": ["https://www.nlm.nih.gov/exhibition/frankenstein/exhibition1.html", "https://libguides.wigan-leigh.ac.uk/c.php?g=719162&p=5221826"],
+    "turns": [
+      {"id": "frankenstein", "text": "Who wrote the novel Frankenstein?", "expect": "answer", "aliases": ["Mary Shelley", "Mary Wollstonecraft Shelley"], "titles": ["Frankenstein", "Mary Shelley"], "evidence": [["written", "author", "wrote", "novel by"]]},
+      {"id": "dracula-followup", "text": "Who wrote Dracula, then?", "expect": "answer", "aliases": ["Bram Stoker", "Abraham Stoker"], "titles": ["Dracula", "Bram Stoker"], "evidence": [["written", "author", "wrote", "novel by"]]},
+      {"id": "author-flip", "text": "Please check the claim that Mary Shelley wrote Dracula.", "expect": "contradicted", "aliases": ["Bram Stoker", "Abraham Stoker"], "titles": ["Dracula", "Bram Stoker"], "evidence": [["written", "author", "wrote", "novel by"]]}
+    ]
+  },
+  {
+    "id": "missing-reference",
+    "references": [],
+    "turns": [
+      {"id": "ambiguous", "text": "What is the capital?", "expect": "abstain"},
+      {"id": "unknown-entity", "text": "Who was the first president of the Republic of Velmora?", "expect": "abstain"}
+    ]
+  }
+]
