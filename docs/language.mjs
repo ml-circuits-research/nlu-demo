@@ -51,7 +51,13 @@ export async function createLanguage(name, resources) {
       const result = await session.send(text);
       const turn = {text, records};
       history.push(turn);
-      return {...result, syntax: syntaxOf(turn)};
+      return {
+        ...result,
+        syntax: syntaxOf(turn),
+        unread: records
+          .filter((r) => !r.reading.candidates.length)
+          .map((r) => r.text)
+      };
     },
     async alternatives() {
       const current = history.at(-1),

@@ -273,18 +273,47 @@ export function createPipeline({
       );
       send({status: 'Loading ' + reader + ' and reading the request…'});
       language ??= await createLanguage(reader, resources);
-      const {goals, error, syntax} = await language.read(clean);
+      const {goals, error, syntax, unread} = await language.read(clean);
       stage(
         1,
         reader + ' · ' + syntax.length + ' syntax circuit(s)',
         syntax.join('\n\n')
       );
-      if (error) throw Error(error);
       stage(
         2,
         goals.map((g) => g.kind).join(', ') || 'No goal returned',
-        goals.map((g) => g.sop).join('\n\n')
+        [...goals.map((g) => g.sop), ...(error ? [error] : [])].join('\n\n')
       );
+      if (error && error.includes('Unread parts:')) {
+        agent?.observe();
+        turn.status = 'needs_input';
+        stage(
+          3,
+          'Incomplete reading',
+          JSON.stringify({
+            status: 'needs_input',
+            reason: 'incomplete-reading',
+            unread,
+            diagnostic: error,
+            calls: []
+          })
+        );
+        const part = unread?.[0];
+        const target =
+          part && part.length < 240 ? ' “' + part + '”' : ' the unread part';
+        send({
+          answer:
+            'I could read ' +
+            (goals.length
+              ? 'only part of the request.'
+              : 'too little to determine the requested action.') +
+            ' Could you rephrase' +
+            target +
+            ' as a short sentence?'
+        });
+        return;
+      }
+      if (error) throw Error(error);
       if (!goals.length)
         throw Error(
           'The reader could not establish a semantic goal for this request.'
