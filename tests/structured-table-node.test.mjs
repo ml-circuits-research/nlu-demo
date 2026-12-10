@@ -1,0 +1,154 @@
+import assert from 'node:assert/strict';
+import {access} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import test,{before,after} from 'node:test';
+import {createWorkspacePipeline} from '../scripts/node-pipeline.mjs';
+import {prepareStructuredTable} from '../scripts/structured-table.mjs';
+
+const goalToToolRoot=process.env.GOAL_STRUCTURED_TABLE_ROOT
+  ? pathToFileURL(resolve(process.env.GOAL_STRUCTURED_TABLE_ROOT)+'/')
+  : new URL('../../goal-to-tool/',import.meta.url);
+const available=await access(new URL('skills/structured-table/index.mjs',goalToToolRoot))
+  .then(()=>true,error=>{if(process.env.GOAL_STRUCTURED_TABLE_ROOT)throw error;return false;});
+const options={skip:!available&&'Requires the adjacent structured-table toolkit checkout'};
+const cell='What is the color of Orchid in the Studio table?';
+const count='How many samples are in the Studio table?';
+const descriptor=(color='purple')=>({
+  id:'studio-table',title:'Studio table',record:'sample',identity:'name',
+  columns:[{id:'name',label:'name',type:'text'},{id:'color',label:'color',type:'text'},
+    {id:'mass',label:'mass',type:'integer'}],
+  rows:[{id:'studio-orchid',cells:{name:'Orchid',color,mass:24}},
+    {id:'studio-quartz',cells:{name:'Quartz',color:'white',mass:48}}]
+});
+async function turn(pipeline,id,text){
+  let final,trace;
+  await pipeline.handleTurn({id,text,reader:'auto',spell:true},event=>{
+    if (event.stage===3) trace=JSON.parse(event.detail);
+    if (event.answer) final=event;
+  });
+  assert.ok(final,text);
+  const records=Array.isArray(trace)?trace:[trace].filter(Boolean);
+  return {final,trace,records,calls:records.flatMap(row=>row.calls??[]).map(call=>call.handler)};
+}
+const fetchBefore=globalThis.fetch;
+before(()=>{globalThis.fetch=async()=>{throw Error('The Node table test does not use external network access');};});
+after(()=>{globalThis.fetch=fetchBefore;});
+async function runSessions(run){
+  const resources={readers:new Map()},sessions=[];
+  const start=options=>{
+    const pipeline=createWorkspacePipeline({resources,goalToToolRoot,...options});
+    sessions.push(pipeline);
+    return pipeline;
+  };
+  try{
+    await run(start);
+  }finally{
+    await Promise.all(sessions.map(session=>session.close()));
+    await Promise.all([...resources.readers.values()].map(reader=>reader.close?.()));
+    await resources.factualStore?.then(store=>store.close());
+  }
+}
+
+test('original strict explicit cell read yields a verified receipt and exact witnesses',options,async()=>{
+  await runSessions(async start=>{
+    const session=start({structuredTable:descriptor(),interpretationMode:'strict'});
+    const answer=await turn(session,1,cell);
+    assert.match(answer.final.answer,/purple/u);
+    assert.equal(answer.final.epistemic,'entailed');
+    assert.equal(answer.final.interpretation.mode,'strict');
+    assert.deepEqual(answer.calls,['table.inspect-schema','table.filter-rows','table.read-result']);
+    assert.equal(answer.records[0].intent,'answer.selected-table');
+    const [witness]=answer.final.sourceEvidence;
+    assert.equal(witness.sourceId,'studio-table');
+    assert.match(witness.version,/^[a-f0-9]{64}$/u);
+    assert.equal(witness.rowId,'studio-orchid');
+    assert.equal(witness.columnId,'color');
+    assert.equal(witness.value,'purple');
+  });
+});
+
+test('immutable selected descriptors isolate same-ID tables, foreign scope, and mutations',options,async()=>{
+  await runSessions(async start=>{
+    const original=descriptor();
+    const first=start({structuredTable:original});
+    const second=start({structuredTable:descriptor('amber')});
+    original.rows[0].cells.color='mutated outside the session';
+    const a=await turn(first,1,cell);
+    const b=await turn(second,1,cell);
+    assert.match(a.final.answer,/purple/u);
+    assert.match(b.final.answer,/amber/u);
+    assert.notEqual(a.final.sourceEvidence[0].version,b.final.sourceEvidence[0].version);
+    for (const [index,text] of [
+      'What is the color of Orchid in the Gallery table?',
+      'What is the color of Orchid in the Studio table from the Gallery table?',
+      'Delete Orchid from the Studio table.',
+      'What is the color of Orchid?'
+    ].entries()) {
+      const stopped=await turn(first,index+2,text);
+      assert.deepEqual(stopped.calls,[],text);
+      assert.equal(stopped.final.sourceEvidence,undefined,text);
+      assert.doesNotMatch(stopped.final.answer,/purple|amber/u,text);
+    }
+    assert.match((await turn(first,6,cell)).final.answer,/purple/u);
+  });
+});
+
+test('zero rows are an observed count; a missing cell is a scoped stop',options,async()=>{
+  await runSessions(async start=>{
+    const session=start({structuredTable:{...descriptor(),rows:[]}});
+    const answer=await turn(session,1,count);
+    assert.match(answer.final.answer,/^0 matching rows/u);
+    assert.equal(answer.final.epistemic,'entailed');
+    assert.deepEqual(answer.final.sourceEvidence[0].rowIds,[]);
+    assert.deepEqual(answer.final.sourceEvidence[0].columnIds,[]);
+    const missing=await turn(session,2,cell);
+    assert.match(missing.final.answer,/no matching row/u);
+    assert.equal(missing.final.sourceEvidence,undefined);
+  });
+});
+
+test('native offer supports an alternate provider and rejects candidate-only receipts',options,async()=>{
+  await runSessions(async start=>{
+    const alternate=start({selectedSourceSkill:prepareStructuredTable(descriptor(),goalToToolRoot,{
+      replaceProvider:tool=>({...tool,name:'table.alternate-read'})
+    })});
+    const good=await turn(alternate,1,cell);
+    assert.equal(good.calls.at(-1),'table.alternate-read');
+    assert.equal(good.final.sourceEvidence[0].value,'purple');
+    const candidate=start({selectedSourceSkill:prepareStructuredTable(descriptor(),goalToToolRoot,{
+      replaceProvider:tool=>({...tool,name:'table.candidate-read',async run(input,context){
+        const value=await tool.run(input,context);
+        return {...value,epistemic:'candidate'};
+      }})
+    })});
+    const withheld=await turn(candidate,1,cell);
+    assert.equal(withheld.calls.at(-1),'table.candidate-read');
+    assert.equal(withheld.final.sourceEvidence,undefined);
+    assert.doesNotMatch(withheld.final.answer,/purple/u);
+  });
+});
+
+test('explicit passage, proof and ordinary sessions take their existing paths',options,async()=>{
+  await runSessions(async start=>{
+    const passage=start({structuredTable:descriptor(),
+      readingText:'The founder of the Oak Lantern Society was Nadia Lin. Its first venue was a converted library.'});
+    const scoped=await turn(passage,1,'Who founded the Oak Lantern Society?');
+    assert.ok(scoped.calls.length);
+    assert.ok(scoped.calls.every(tool=>!tool.startsWith('table.')));
+    assert.equal(scoped.final.sourceEvidence,undefined);
+    const proof=start({structuredTable:descriptor(),proof:{text:[
+      '@b proof-board.workspace name="Kiln board"',
+      '@p proof-board.proposition label="kiln readiness"',
+      '@a proof-board.assertion name="Kiln check" proposition=$p'
+    ].join('\n')}});
+    const proven=await turn(proof,1,'Can you prove kiln readiness?');
+    assert.ok(proven.calls.includes('proof.verify-workspace'));
+    assert.ok(proven.calls.every(tool=>!tool.startsWith('table.')));
+    assert.equal(proven.final.sourceEvidence,undefined);
+    const ordinary=start({});
+    const response=await turn(ordinary,1,'What is 27 plus 15?');
+    assert.match(response.final.answer,/42/u);
+    assert.ok(response.calls.every(tool=>!tool.startsWith('table.')));
+  });
+});
