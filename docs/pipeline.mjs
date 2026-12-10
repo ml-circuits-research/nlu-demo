@@ -20,6 +20,7 @@ function createScopedPipeline({
   retryUnchanged = interpretationMode === 'tolerant',
   articleSkill,
   corroborationSkill,
+  supportingExcerptSkill,
 } = {}, archive = []) {
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
@@ -125,7 +126,7 @@ function createScopedPipeline({
         articleStarted=true;
       }
     }
-    let semantic, corroborationInput;
+    let semantic, corroborationInput, supportingExcerptInput;
     const send = (data) => {
       if (data.answer) {
         if (data.failed) turn.status = 'error';
@@ -196,7 +197,7 @@ function createScopedPipeline({
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill));
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
@@ -213,6 +214,29 @@ function createScopedPipeline({
         const status=['AbortError','TimeoutError'].includes(error?.name)?'budget':'error';
         return {trace:{request:requestText,status,calls:[]}};
       }
+    }
+    async function trySupportingExcerpt() {
+      if (!supportingExcerptInput || agent.session.dialogue.pendingQuestion) return null;
+      const requestText=agent.supportingExcerpt(supportingExcerptInput);
+      supportingExcerptInput=undefined;
+      if (!requestText) return null;
+      try {
+        const response=await submit('submit',{requestText,signal:AbortSignal.timeout(8000)});
+        const {observation,stopped}=agent.referenceResult(response);
+        const candidate=agent.supportingExcerptCitation(response);
+        return {candidate,trace:{request:requestText,status:response.status,
+          ...(candidate && {answerStatus:'supporting-excerpt',epistemic:'candidate'}),
+          calls:response.result?.calls??[],observation,stopped,
+          attempts:response.result?.facts?.filter(fact=>fact.concept==='cognition-result')}};
+      } catch (error) {
+        const status=['AbortError','TimeoutError'].includes(error?.name)?'budget':'error';
+        return {trace:{request:requestText,status,calls:[]}};
+      }
+    }
+    function sendSupportingExcerpt(candidate,traces) {
+      turn.status='needs_input';
+      stage(3,'Supporting excerpt from the selected passage',JSON.stringify(traces,null,2));
+      send({answer:candidate.summary,sources:[candidate.citation],evidenceDisposition:'supporting-excerpt',epistemic:'candidate'});
     }
     function sendCandidate(candidate, traces) {
       turn.status='needs_input';
@@ -257,7 +281,13 @@ function createScopedPipeline({
               return;
             }
           }
-          stage(3,'Symbolic intent · '+response.status,JSON.stringify(fallback?[trace,fallback.trace]:trace,null,2));
+          const excerpt=!response.question && response.status==='tool_stopped' ? await trySupportingExcerpt() : null;
+          const traces=[trace,...(fallback?[fallback.trace]:[]),...(excerpt?[excerpt.trace]:[])];
+          if (excerpt?.candidate) {
+            sendSupportingExcerpt(excerpt.candidate,traces);
+            return;
+          }
+          stage(3,'Symbolic intent · '+response.status,JSON.stringify(traces.length>1?traces:trace,null,2));
           const supportedPartial = stopped?.status === 'partial' && stopped.value?.citations?.length
             ? stopped.summary : '';
           send({
@@ -343,6 +373,14 @@ function createScopedPipeline({
             return;
           }
           if (fallback) results.push(fallback.trace);
+        }
+        if (queue.length===1 && !response.question && response.status==='tool_stopped') {
+          const excerpt=await trySupportingExcerpt();
+          if (excerpt) results.push(excerpt.trace);
+          if (excerpt?.candidate) {
+            sendSupportingExcerpt(excerpt.candidate,results);
+            return;
+          }
         }
         const citations = response.observation?.value?.citations;
         if (response.status === 'solved' && Array.isArray(citations))
@@ -559,6 +597,8 @@ function createScopedPipeline({
       const {goals, error, syntax, unread} = decision.reading;
       if (corroborationSkill && readingText && clean===text && !error && !unread.length && goals.length===1)
         corroborationInput={sop:goals[0].sop,text};
+      if (supportingExcerptSkill && readingText && clean===text && !error && goals.length===1)
+        supportingExcerptInput={sop:goals[0].sop,text};
       stage(0, clean !== text ? 'Correction applied' : spellingMode === 'browser'
         ? 'Submitted from the browser editor' : 'Original input', clean);
       stage(
@@ -710,11 +750,16 @@ function createScopedPipeline({
             return;
           }
           if (prior.reason === 'missing-verified-source') {
+            const excerpt=await trySupportingExcerpt();
+            if (excerpt?.candidate) {
+              sendSupportingExcerpt(excerpt.candidate,[excerpt.trace]);
+              return;
+            }
             turn.status = 'needs_input';
             stage(
               3,
               'No earlier verified passage answer',
-              JSON.stringify({status: turn.status, calls: []})
+              JSON.stringify({status: turn.status, calls: [],...(excerpt && {supportingExcerpt:excerpt.trace})})
             );
             send({answer: progress({context: 'missing-verified-source'})});
             return;
@@ -774,11 +819,17 @@ function createScopedPipeline({
             sendCandidate(fallback.candidate,[fallback.trace]);
             return;
           }
+          const excerpt=await trySupportingExcerpt();
+          if (excerpt?.candidate) {
+            sendSupportingExcerpt(excerpt.candidate,[...(fallback?[fallback.trace]:[]),excerpt.trace]);
+            return;
+          }
           turn.status = 'needs_input';
           stage(
             3,
             'Clarify the passage question',
-            JSON.stringify({status: 'needs_input', calls: [],...(fallback && {corroboration:fallback.trace})})
+            JSON.stringify({status: 'needs_input', calls: [],...(fallback && {corroboration:fallback.trace}),
+              ...(excerpt && {supportingExcerpt:excerpt.trace})})
           );
           send({answer: progress({unread})});
         }

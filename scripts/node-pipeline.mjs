@@ -28,7 +28,8 @@ export function createNodePipeline(options) {
 // Use sibling checkout sources for server development while retaining the
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources = {readers: new Map()}, goalToToolRoot =
-  new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages = false, corroborationReadings, ...options} = {}) {
+  new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages = false,
+  supportingExcerpts = false, corroborationReadings, supportingExcerptReadings, ...options} = {}) {
   resources.agentModules ??= Promise.all([
     import(new URL('lib/index.mjs', goalToToolRoot)),
     import(new URL('tools/index.mjs', goalToToolRoot)),
@@ -45,5 +46,9 @@ export function createWorkspacePipeline({resources = {readers: new Map()}, goalT
     import(new URL('skills/semantic-evidence-search/window-tool.mjs',goalToToolRoot)),
     readFile(new URL('skills/semantic-evidence-search/window-intent.sop',goalToToolRoot),'utf8')
   ]).then(([skill,routingText])=>({...skill,routingText,readings:corroborationReadings})) : undefined;
-  return createNodePipeline({resources, ...options, articleSkill, corroborationSkill});
+  const supportingExcerptSkill=supportingExcerpts ? Promise.all([
+    import(new URL('skills/semantic-evidence-search/supporting-excerpt-tool.mjs',goalToToolRoot)),
+    readFile(new URL('skills/semantic-evidence-search/supporting-excerpt-intent.sop',goalToToolRoot),'utf8')
+  ]).then(([skill,routingText])=>({...skill,routingText,readings:supportingExcerptReadings??corroborationReadings})) : undefined;
+  return createNodePipeline({resources, ...options, articleSkill, corroborationSkill, supportingExcerptSkill});
 }

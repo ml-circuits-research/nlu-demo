@@ -51,7 +51,8 @@ export async function startAgent(
   interpretationMode = 'tolerant',
   currentExecution = () => undefined,
   articleSkill,
-  corroborationSkill
+  corroborationSkill,
+  supportingExcerptSkill
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -147,11 +148,16 @@ export async function startAgent(
     ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
   const corroboration=interpretationMode==='tolerant' && symbolicReference && reading && corroborationSkill ? await corroborationSkill : undefined;
-  const extraTools=article?.rememberedArticleTools ?? corroboration?.corroborateEvidenceSearchTools;
-  const extraRouting=article?.routingText ?? corroboration?.routingText;
-  const intents = extraTools ? tools.prepareReferenceIntents(
+  const supporting=interpretationMode==='tolerant' && symbolicReference && reading && supportingExcerptSkill
+    ? await supportingExcerptSkill : undefined;
+  const evidenceReadings=corroboration?.readings ?? supporting?.readings;
+  const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
+    ...(supporting?.supportingExcerptTools??[])];
+  const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
+  const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText].filter(Boolean);
+  const intents = extraTools.length ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...extraTools],
-    compiled.routingText+'\n'+extraRouting,compiled
+    [compiled.routingText,...extraRouting].join('\n'),compiled
   ) : symbolicReference && resources.referenceIntents;
   const priorReceipts=[];
   let corroborationTurn, sentenceReadings;
@@ -162,7 +168,7 @@ export async function startAgent(
         return {start,end:start+text.length,text};
       });
     if (sentences.length>48) return undefined;
-    if (corroboration.readings) return corroboration.readings(source,{signal});
+    if (evidenceReadings) return evidenceReadings(source,{signal});
     const independent=await createLanguage('rvss',resources);
     try {
       for (const sentence of sentences) {
@@ -226,7 +232,7 @@ export async function startAgent(
     proofWorkspace,
     passageDialogue,
     rememberedArticle,
-    ...(corroboration && {
+    ...((corroboration||supporting) && {
       semanticEvidenceContext: async (source,{signal}={})=>{
         sentenceReadings ??= readSentenceGoals(source,signal).catch(error=>{
           sentenceReadings=undefined;
@@ -340,6 +346,20 @@ export async function startAgent(
       return corroboration && !session.dialogue.pendingQuestion
         ? corroboration.groundWhEvidenceIntent(reading, readingSource.current()?.id) : null;
     },
+    supportingExcerpt(reading) {
+      return supporting && !session.dialogue.pendingQuestion
+        ? supporting.groundSupportingExcerpt(reading,readingSource.current()?.id) : null;
+    },
+    supportingExcerptCitation(response) {
+      if (!supporting) return null;
+      const observed=tools.readReferenceIntentResult(response);
+      const value=observed?.value;
+      const citation=value?.citations?.[0];
+      if (observed?.tool!==supporting.supportingExcerptTool || observed.epistemic!=='candidate' ||
+          value?.disposition!=='supporting-excerpt' || !citation || citation.id!==reading.id ||
+          citation.text!==reading.text || reading.text.slice(citation.start,citation.end)!==citation.quote) return null;
+      return {citation,summary:observed.summary};
+    },
     candidateSpan(response) {
       const observed=corroboration && tools.readReferenceIntentResult(response);
       const span=observed?.value?.proposal;
@@ -433,7 +453,7 @@ export async function startAgent(
     observe(event) {
       rememberedArticle?.observe(event);
       const observed=event?.response?.observation;
-      if (corroboration && event.selectionEligible && event.response.status==='solved' &&
+      if ((corroboration||supporting) && event.selectionEligible && event.response.status==='solved' &&
           selectedVerifier===observed?.tool && observed.complete && observed.epistemic==='observed') {
         const citations=observed.value?.citations;
         const citation=citations?.length===1 && citations[0];
