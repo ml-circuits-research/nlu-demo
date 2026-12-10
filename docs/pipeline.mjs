@@ -21,12 +21,14 @@ function createScopedPipeline({
   articleSkill,
   corroborationSkill,
   supportingExcerptSkill,
+  selectedSourceSkill,
 } = {}, archive = []) {
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
   readerOrder(reader, retryUnchanged);
   const strict = interpretationMode === 'strict';
   const sourceContext = readingText ? 'passage' : undefined;
+  const selectedSourceOnly = selectedSourceSkill && !readingText && !proof;
   const owner = {};
   const localEngineRow = row => !engineOwner.has(row) || engineOwner.get(row) === owner;
   const historyForAgent = () => archive.map(row => {
@@ -197,7 +199,7 @@ function createScopedPipeline({
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill));
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
@@ -250,6 +252,7 @@ function createScopedPipeline({
         answers = [];
       const queue = [...plans],
         sources = [];
+      let selectedResult;
       for (const plan of queue) {
         send({status: 'Running ' + (plan.intent ?? plan.tool ?? plan.skill ?? 'the tool plan') + '…'});
         let response = await submit('submit', {
@@ -385,7 +388,8 @@ function createScopedPipeline({
         const citations = response.observation?.value?.citations;
         if (response.status === 'solved' && Array.isArray(citations))
           sources.push(...citations);
-        answers.push(describeWorkspaceRead(plan,response) ??
+        selectedResult=agent.presentSelectedSource?.(response);
+        answers.push(selectedResult?.answer ?? describeWorkspaceRead(plan,response) ??
           describeResponse(response, stopped, results.slice(0,-1).flatMap(result=>result.calls??[])));
       }
       if (plans.length > 1) agent.clearContinuation();
@@ -394,7 +398,8 @@ function createScopedPipeline({
         results.map((r) => (r.tool ?? r.intent) + ' · ' + r.status).join(', '),
         JSON.stringify(results, null, 2)
       );
-      send({answer: answers.join('\n\n'), sources});
+      send({answer: answers.join('\n\n'), sources,
+        ...(selectedResult?.sourceEvidence && {sourceEvidence:selectedResult.sourceEvidence,epistemic:selectedResult.epistemic})});
     }
     try {
       beginArticleTurn();
@@ -581,7 +586,7 @@ function createScopedPipeline({
         onAttempt: ({reader, phase}) => send({status:
           (phase === 'spelling' ? 'Reading corrected input with ' : 'Reading original input with ') + reader + '…'}),
         project: (reading, evidence) => agent.projectSemantic(reading, {...evidence, originalText:text}),
-        correct: spell && !strict ? correct : undefined
+        correct: spell && !strict && !selectedSourceOnly ? correct : undefined
       });
       interpretation = decision.interpretation;
       if (!decision.reading) {
@@ -671,6 +676,15 @@ function createScopedPipeline({
           return;
         }
         await execute(decision.plans);
+        return;
+      }
+      if (selectedSourceOnly) {
+        agent.observe();
+        turn.status = 'needs_input';
+        const reason='unsupported-selected-source-goal';
+        stage(3,'Clarify the selected source request',JSON.stringify({status:turn.status,reason,calls:[]}));
+        send({answer:'Ask a read-only question that names the selected source and the records or columns you want.',
+          error:{code:reason}});
         return;
       }
       if (proof) {

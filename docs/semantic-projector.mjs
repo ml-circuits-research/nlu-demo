@@ -11,7 +11,7 @@ const questionRoles = new Set(['agent','theme','recipient','possessor','whole','
 
 export function createSemanticProjector({
   runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
-  workspaceRead, interpretationMode = 'tolerant'
+  workspaceRead, interpretationMode = 'tolerant', selectedSource
 }) {
   const toolKinds = new Map(definitions.map(({name,kind}) => [name,kind]));
   const readPlan = plan => plan?.status === 'grounded' &&
@@ -66,6 +66,13 @@ export function createSemanticProjector({
           wire.slots.some(slot=>guardedRoles.has(slot.key) || slot.key==='polarity' && slot.value==='negative')))
         return unmatched('unmapped-scope');
       goals.push({sop,root:valid.wires[0],wires:valid.wires});
+    }
+
+    if (selectedSource) {
+      const plan=goals.length===1 && text===originalText &&
+        selectedSource.ground(goals[0].sop,{text,syntax:result.syntax});
+      return readPlan(plan) ? {status:'grounded',plans:[annotated(plan,goals[0].sop)]} :
+        unmatched('unsupported-selected-source-goal');
     }
 
     const plans=[];

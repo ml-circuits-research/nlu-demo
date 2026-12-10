@@ -52,7 +52,8 @@ export async function startAgent(
   currentExecution = () => undefined,
   articleSkill,
   corroborationSkill,
-  supportingExcerptSkill
+  supportingExcerptSkill,
+  selectedSourceSkill
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -122,8 +123,9 @@ export async function startAgent(
   const proofWorkspace = proof
     ? await tools.loadProofWorkspace(proof.text)
     : null;
+  const selectedSource = !reading && !proofWorkspace ? await selectedSourceSkill?.() : undefined;
   const worldFacts =
-    reading || proofWorkspace
+    reading || proofWorkspace || selectedSource
       ? undefined
       : (resources.worldFacts ??= await bytes('agent/world-facts.zip').then(
           tools.loadWorldFactsZip
@@ -144,7 +146,7 @@ export async function startAgent(
       compiled
     );
   }
-  const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace
+  const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && !selectedSource
     ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
   const corroboration=interpretationMode==='tolerant' && symbolicReference && reading && corroborationSkill ? await corroborationSkill : undefined;
@@ -152,9 +154,9 @@ export async function startAgent(
     ? await supportingExcerptSkill : undefined;
   const evidenceReadings=corroboration?.readings ?? supporting?.readings;
   const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
-    ...(supporting?.supportingExcerptTools??[])];
+    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[])];
   const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
-  const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText].filter(Boolean);
+  const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText].filter(Boolean);
   const intents = extraTools.length ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...extraTools],
     [compiled.routingText,...extraRouting].join('\n'),compiled
@@ -225,6 +227,7 @@ export async function startAgent(
     }
   });
   const agentContext = {
+    ...selectedSource?.context,
     knowledgeStore: store,
     factualStore,
     worldFacts,
@@ -316,14 +319,18 @@ export async function startAgent(
     : undefined;
   const project=createSemanticProjector({
     runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
-    workspaceRead, interpretationMode
+    workspaceRead, interpretationMode, selectedSource
   });
   const continuation = tools.createContinuationGrounder({
     catalog: session.registered.catalog,
     ground: exact
   });
+  const selectedProviders=selectedSource && new Set(session.registered.catalog.tools
+    .filter(tool=>tool.kind==='read'&&tool.provides.some(pattern=>pattern.concept==='intent-result'&&
+      pattern.intent===selectedSource.intent)).map(tool=>tool.name));
   return {
     ground,
+    ...(selectedSource && {presentSelectedSource:response=>selectedSource.present(response,{providers:selectedProviders})}),
     async projectSemantic(reading,evidence) {
       const base=await project(reading,evidence);
       if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
