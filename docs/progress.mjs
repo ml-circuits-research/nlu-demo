@@ -29,6 +29,16 @@ function readingAnchor(checked, input) {
   const carrier = root.slots.find(slot => ['topic','theme','possessor'].includes(slot.key) && slot.kind === 'ref');
   const target = carrier && checked.wires.find(wire => wire.id === carrier.value.$ref);
   if (target) {
+    const alternatives = target.slots.filter(slot => slot.key === 'either');
+    if (alternatives.length >= 2 && alternatives.length <= 6 && alternatives.length === target.slots.length &&
+        alternatives.every(slot => slot.kind === 'string' && appearsIn(oneLine(slot.value,64), input)))
+      return {alternatives: [...new Set(alternatives.map(slot => slot.value))]};
+    const attribute = target.slots.find(slot => slot.key === 'concept' && slot.kind === 'string');
+    const owner = target.slots.find(slot => slot.key === 'possessor' && slot.kind === 'ref');
+    const ownerGoal = owner && checked.wires.find(wire => wire.id === owner.value.$ref);
+    if (attribute && appearsIn(oneLine(attribute.value,64), input) && ownerGoal?.slots.length &&
+        ownerGoal.slots.every(slot => ['quantity','animacy','gender','person'].includes(slot.key)))
+      return {unresolvedOwnerOf: attribute.value};
     const mention = target.slots.filter(slot => ['concept','property','name'].includes(slot.key) &&
       slot.kind === 'string').map(slot => oneLine(slot.value, 64)).filter(value => appearsIn(value, input));
     // Use the speaker's word order and boundaries, including modifiers on a term.
@@ -123,6 +133,12 @@ export function renderProgress({
   if (part && appearsIn(part, text))
     return 'Could you put “' + part + '” in a separate sentence so I can read the whole request?';
 
+  if (anchor?.alternatives?.length >= 2) {
+    const topics = anchor.alternatives.map(value => '“' + value + '”').join(' or ');
+    return 'You mentioned ' + topics + '. Which one should I look up first? You can ask “Tell me about ' + anchor.alternatives[0] + '.”';
+  }
+  if (anchor?.unresolvedOwnerOf)
+    return 'You asked about “' + anchor.unresolvedOwnerOf + '”. Which subject does it belong to?';
   if (disposition?.status === 'ambiguous') {
     if (disposition.reason === 'missing-dialogue-antecedent')
       return 'Which earlier message, record, or item are you referring to?';

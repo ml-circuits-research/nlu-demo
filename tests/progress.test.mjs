@@ -83,3 +83,13 @@ test('a supplied short passage earns an exact supported answer and a concise uns
     await Promise.all([...resources.readers.values()].map((reader) => reader.close()));
   }
 });
+
+test('a clarification names witnessed alternatives or the attribute missing its owner', () => {
+  const root = '@r semantic-goal.query concept="know" tense=present agent=assistant theme=asked topic=$q';
+  const options = checkSemanticGoal(root+'\n@q semantic-goal.query either="Aster" either="Birch"');
+  match(renderProgress({text:'What do you know about Aster or Birch?',checked:options}), /“Aster” or “Birch”/);
+  doesNotMatch(renderProgress({text:'What do you know about Aster?',checked:options}), /Birch/);
+  const owner = checkSemanticGoal(root+'\n@q semantic-goal.query concept="diameter" possessor=$x'+
+    '\n@x semantic-goal.query quantity=1 animacy=nonhuman');
+  match(renderProgress({text:'What do you know about its diameter?',checked:owner}), /“diameter”.*Which subject/u);
+});
