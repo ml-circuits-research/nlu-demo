@@ -1,13 +1,16 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {pathToFileURL,fileURLToPath} from 'node:url';
 import {Worker,isMainThread,workerData,parentPort} from 'node:worker_threads';
+import {execFileSync} from 'node:child_process';
 
 const [path,channel,toolkit,output,host]=process.argv.slice(2);
 if(!path||!['table','workspace','structured'].includes(channel)||!toolkit||!output)
     throw Error('Pass panel, source representation, toolkit checkout, new output path and optional host checkout.');
 if(isMainThread){
     const {stories,...panel}=JSON.parse(await readFile(path));
+    const revision=root=>execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+    const runtime={node:process.version,toolkit:revision(resolve(toolkit)),host:revision(host??fileURLToPath(new URL('../..',import.meta.url)))};
     const groups=Array.from({length:3},(_,i)=>stories.filter((_,j)=>j%3===i));
     const results=await Promise.all(groups.map(rows=>new Promise((res,rej)=>{
         const worker=new Worker(new URL(import.meta.url),{workerData:rows,argv:process.argv.slice(2)});
@@ -16,7 +19,7 @@ if(isMainThread){
     const rows=results.flat();
     if(rows.length!==stories.reduce((n,s)=>n+s.turns.length,0)||rows.some(r=>typeof r.answer!=='string'||r.failed))
         throw Error('Incomplete Node run. Inspect worker output.');
-    await writeFile(output,JSON.stringify({...panel,channel,rows}),{flag:'wx'});
+    await writeFile(output,JSON.stringify({...panel,channel,runtime,rows}),{flag:'wx'});
     console.log(rows.length,'visible replies');
 }else{
     globalThis.fetch=async()=>{throw Error('Remote services are disabled in this study.');};
