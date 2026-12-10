@@ -28,6 +28,16 @@ A separate unchanged yes/no strategy was tested on round 4 (274 turns). It produ
 
 The [MVP audit](ARCHITECTURE-AUDIT.md) distinguishes restored native planning from workflows that still depend on the host.
 
+### Which unanswered dialogue turns offer the largest opportunity?
+
+Across three Node CoQA panels (791 turns), 280 baseline replies requested input before any tool call. The three panels contributed 96, 88 and 96 such turns. Among those misses, 270 had one schema-valid semantic circuit. Auxiliary-led polar or choice questions accounted for 68, 56 and 60 respectively (184 total). The remaining misses included 72 WH questions, 21 fragments and three other turns. Schema validation alone says little about whether the system captured the intended actor, event or relation.
+
+An offline control sent the original question and supplied passage directly to the packaged reader, without history. It produced 105 spans across those 280 misses, with 12 normalized exact matches. A semantic review of all 22 emitted nonpolar spans found 15 acceptable answers, one partial answer, five plausible errors and one clearly wrong answer type. The errors included selecting the right kind of place for the wrong event and substituting one participant’s motive for another’s. These are counts on a failure cohort selected by trace. The 22 reviewed answers cover a narrower subset.
+
+**First experiment.** Give the native agenda an explicit proposition to establish (participants, relation, time, polarity, and any unresolved roles), with references to the original semantic wires. Let a read-only skill propose antecedents from earlier turns and retrieve evidence for each plausible interpretation. Require a separate evidence check that distinguishes support, contradiction and insufficient evidence. A missing record leaves the proposition open. Preserve source identity, rejected readings and known partial results for the next planning step. Train the portable ranker on independent documents with deliberately swapped participants, events and assertions. Let it rank candidate readings and evidence, while the symbolic planner owns execution and its budget.
+
+Evaluate the current chat, a version with antecedent resolution, and one that adds the evidence check on the same complete conversations in Node. Each arm must carry its own earlier replies. Freeze the mechanism before drawing the next independent panel of several hundred turns. Batch-judge the visible answers against the original question, prior dialogue and source. Report acceptable and partial answers, plausible and obvious errors, unresolved turns, official F1 and latency. Check the sign of the change on the next panel before publishing a claim of improvement.
+
 ### What happened when the reader used earlier replies
 
 In a paired Node experiment, each arm followed its own replies through 791 CoQA turns. The candidate preserved the ordinary semantic-goal reading. After a failed read it could make one further attempt using a same-source reference from an earlier turn. All three panels used the same frozen implementation. Round 7 was unopened at freeze time.
