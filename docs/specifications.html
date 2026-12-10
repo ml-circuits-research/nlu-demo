@@ -38,9 +38,10 @@
           or an explicit request to act according to its intended reading. Examples
           fill editable text and use the same submission path as typed messages. Keep
           quoted facts distinct from what the user is asking the workbench to do.
-          A missing subject, uncertain antecedent, conflicting source records or
-          incomplete argument calls for a useful clarification. A request to continue
-          must refer to actual retained work.</p>
+          When only part of a request can be verified, give that grounded partial result
+          and identify what remains unresolved. A missing subject, uncertain antecedent,
+          conflicting source records or incomplete argument can call for a targeted
+          clarification. A request to continue must refer to actual retained work.</p>
         <p><strong>Verified and outstanding.</strong> The release evaluates accepted
           arithmetic, definitions, typed world facts, scoped source questions and proof
           requests. Free-text requests can supply a quoted passage or contain the
@@ -55,8 +56,10 @@
         <h3>Interpretation modes</h3>
         <ul>
           <li><strong>Tolerant is the default.</strong> Automatic starts with rVSS.
-            Where supported, retry unchanged input with brainVSS, or use an explicitly
-            enabled spelling or bounded syntax-based recovery. Only a selected
+            Use the browser's native English spelling assistance in the composer by
+            default. Keep the packaged symbolic spell checker available as a fallback
+            or explicit choice. Where supported, retry unchanged input with brainVSS
+            or use bounded syntax-based recovery. Only a selected
             compatible reading may enter the dialogue. Show the original wording,
             chosen reading and any recovery in the trace. If meanings disagree,
             offer a grounded read choice or ask the user to restate the request.
@@ -104,12 +107,21 @@
           typed source value or complete checked relation chain. Preserve the source
           snapshot, identifiers and offsets. A literal span or model confidence is
           insufficient when it answers the wrong relation, person, time or polarity.
-          Ask or abstain when evidence is insufficient, incompatible or ambiguous.
-          Distinguish user-reported statements from external observations.</p>
+          Report any verified portion and explain the remaining insufficiency,
+          disagreement or ambiguity. Distinguish user-reported statements from
+          external observations.</p>
         <p><strong>Verified and outstanding.</strong> The release ships typed facts
           from GeoNames, PubChem and SOP Knowledge Worlds, a WordNet subset and
           November 2023 Simple English Wikipedia leads. Sources have different
-          coverage. Supplied-text and encyclopedia verifiers check exact citations.
+          coverage. Bring in broader knowledge by source, collection and schema in
+          bulk, with aliases, terms, values and provenance preserved. Runtime
+          retrieval selects relevant evidence for each question. Do not import or
+          encode answer records chosen for individual test prompts. Support multiple
+          knowledge strategies and backends through declared capability contracts.
+          SQLite must be usable in Node and in the browser through the packaged
+          WebAssembly runtime. The release also uses typed world facts, sharded
+          structured indexes and passage retrieval with independent verifiers.
+          Supplied-text and encyclopedia verifiers check exact citations.
           Benchmarks still show missed references, incomplete spans and supported-looking
           wrong answers. Earlier assistant replies and yes/no confidence experiments
           have not demonstrated reliable transfer and remain outside the released path.</p>
@@ -134,36 +146,54 @@
 
         <h3>Repository and runtime boundaries</h3>
         <p>Keep symbolic-spell, soplang-nlu and goal-to-tool independently buildable.
-          The demo consumes their versioned portable JavaScript and separate model and
-          knowledge artifacts. Rule, grammar, schema, skill and factual declarations
-          belong in their source repositories. The host binds scope, renders
-          observations and manages the session. Do not use a host phrase router or
+          Port the research readers through soplang-nlu's <code>portableLib</code>.
+          Preserve the existing upstream research implementations and verify portable
+          parity against their syntax and semantic-goal outputs on the same inputs.
+          Report divergences, errors and timing on representative lengths, including
+          long inputs, before claiming parity. Keep the portable build reproducible
+          from the upstream checkpoints and rules.</p>
+        <p>Organize goal-to-tool into <code>lib</code>, <code>tools</code>,
+          <code>knowledge</code>, <code>tests</code> and discrete skills. Migrate
+          original MVP capabilities, model assets, declarations and their tests before
+          removing the old MVP wrapper. Keep the core planner and execution semantics.
+          Package JavaScript bundles and independent model, rules, tool and knowledge
+          ZIP artifacts under the demo's <code>docs/build</code>. Keep independently
+          usable components and their source fingerprints. Rule, grammar, schema,
+          skill and factual declarations belong in their source repositories.
+          The host binds scope, renders observations and manages the session. Do not use a host phrase router or
           a duplicate planner to fill a missing generalized capability. Ship compact
           indexed resources and record the source revisions and asset digests.
           The prebuilt browser demo is served from <code>main:/docs</code> on GitHub
           Pages. The same released pipeline is reproducible in Node.js. A static
           workbench must run without a server inference dependency or remote LLM.
-          Optional pworker or local training and evaluation are independent of release
-          execution. Larger models and new assets require measured benefit on disjoint
-          tests before adoption.</p>
+          Optional pworker and CUDA-assisted local training or evaluation are
+          independent of release execution. Evaluate larger useful intuition models
+          using legal, appropriately licensed training sources or independent
+          generated problems, fresh problem families, and symbolic proof checks.
+          Measure verified solves under the same search budget, along with model size
+          and latency. Larger models and new assets require measured benefit on
+          disjoint tests before adoption.</p>
 
         <h3>Responsiveness and interface</h3>
         <p>Keep the chat surface simple, with the conversation, editable examples,
           composer and clearly named controls. Show which activity is underway early,
           including opening resources, checking the reader, planning and running tools,
-          then show completion or a meaningful stop. Offer an expandable execution trace
-          for the original request, syntax, semantic goal, effective intent, actual tool
-          observations, sources and timings. Provide legible source excerpts, keyboard
-          navigation and a way to copy the conversation with links and timing.
-          Keep diagnostic export explicit and separate from submitting a request.</p>
+          then show completion or a meaningful stop. Keep unused horizontal space
+          below 20% of the desktop viewport and adapt the layout to smaller screens.
+          Offer an expandable execution trace with the original request, each reading,
+          syntax and semantic-goal circuits, desired facts or plans, selected methods,
+          actual tool calls and observations, intermediate results and their dependencies.
+          Show the evidence path through retries or multiple tools and the elapsed
+          milliseconds for the turn, each tool and other measured stages. Provide
+          legible source excerpts, keyboard navigation and a way to copy the conversation
+          with links and timing. Keep diagnostic export explicit and separate from
+          submitting a request.</p>
         <p>Measure first visible activity and final reply separately on cold and warm
           runs. Attribute cold time to model and asset loads, decoding or initialization.
           Attribute warm time to per-session setup, readers, and actual tools. Reuse
           immutable resources, defer optional model loads, and avoid retrying work
           without another useful interpretation. Publish observed timings with their
-          conditions. The measured 19fe81a cold Node Dune turn took 7.30 seconds, with
-          its first status at 1.56 seconds. Its warm repeat took 0.65 seconds.
-          These measurements apply to the stated release, local Node setup and example turns.</p>
+          release revision, runtime configuration and workload.</p>
 
         <h3>Safety, reproducibility and release verification</h3>
         <p>Keep local session state separate from shared immutable resources. Enforce
@@ -172,21 +202,33 @@
           Preserve bounded operation identity and the ability to inspect why processing
           stopped. A copied transcript is an inspection artifact and does not restore an
           execution journal. Keep the default release reproducible from packaged assets,
-          produce English diagnostics and document experimental limits.</p>
+          produce English specifications, documentation, UI text, examples, traces,
+          tests and diagnostic artifacts. Document experimental limits.</p>
         <p>Run original MVP and migrated behavior tests as well as end-to-end chat
           checks. The audit mapped all 650 original cases to executable counterparts
           and found 650 passes on the migrated cohort. A fresh immutable original run
           passed 649, with one historical clock-fixture failure. That is core test
           coverage. Trace separately which library capabilities English chat can reach,
           including native provider choice, continuation and persistence.</p>
-        <p>Evaluate public and independently authored cases with fixed splits, own
-          conversation history, and no evaluator answer keys in the runtime. Score the
-          final answer, actions and observation correctness, evidence quality, genuine
-          abstentions, false answers and unintended writes. Measure latency and coverage
-          separately. Keep benchmark prompts, labels, known failures and diagnostic
-          captures outside inference knowledge and training examples. Report known
-          cases separately from disjoint transfer, and compare GPT-2 or GPT-3 results
-          only with the published metrics and disclosed protocol differences.</p>
+        <p>Evaluate public and independently authored cases on rotating batches of
+          hundreds of turns with fixed splits, own conversation history, and no
+          evaluator answer keys in the runtime. Score the final visible answer with
+          a graded rubric covering exact matches, supported alternative wording or
+          answers, partial answers, plausible mistakes, obvious mistakes, unresolved
+          turns and correct abstentions. Check actual actions, observations, evidence,
+          latency and unintended writes separately. Keep benchmark prompts, labels,
+          known failures and diagnostic captures outside inference knowledge and
+          training examples. Report known cases separately from disjoint transfer,
+          and compare GPT-2 or GPT-3 results with disclosed metric and protocol
+          differences.</p>
+        <p>Use <code>fails/</code> for confirmed material semantic-goal errors that
+          survive an actual repair attempt. Save the original user input, scope,
+          syntax, semantic goals, expected meaning and repair result. Keep parser
+          diagnostics, coverage gaps with sound meanings and tool failures in their
+          appropriate diagnostic or test locations. In <code>QUALITY.md</code>, rank
+          root causes by the expected useful answers that a general repair could
+          recover. Work on the largest measured bottlenecks first, then reassess
+          against the same budget and new held-out dialogue.</p>
         <ul>
           <li><a href="https://github.com/ml-circuits-research/nlu-demo/blob/main/ARCHITECTURE-AUDIT.md">Architecture and original MVP transfer</a></li>
           <li><a href="https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/review/mvp-test-parity.md">Original test audit</a></li>
