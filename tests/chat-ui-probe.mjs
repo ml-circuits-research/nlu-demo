@@ -108,7 +108,7 @@ try {
     await inspect(`[...document.querySelectorAll('.trace-graph-node')].find(node => node.dataset.tool?.includes('rational')).click()`);
     const selected = await inspect('document.querySelector(".trace-graph-panel").textContent');
     assert.match(selected, /Tool ID/u);
-    assert.match(selected, /Measured duration[\d.]+ (ms|s)/u);
+    assert.match(selected, /Measured duration<?[\d.]+ ms/u);
     assert.match(selected, /Method/u);
     assert.ok(await inspect('Boolean(document.querySelector(".trace-graph-children button"))'));
     await inspect('document.querySelector(".trace-graph-list button").focus()');

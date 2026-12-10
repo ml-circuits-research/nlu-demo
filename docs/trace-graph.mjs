@@ -11,7 +11,13 @@ const labels = {
   sum: 'Sum', numerator: 'Numerator', denominator: 'Denominator', established: 'Established',
   recoveredQuestion: 'Recovered question', url: 'Source URL',
 };
-const duration = ms => ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(2) + ' s';
+const milliseconds = ms => {
+  if (ms > 0 && ms < 0.01) return '<0.01 ms';
+  return Number(ms.toFixed(2)) + ' ms';
+};
+const duration = ms => ms < 1000 ? milliseconds(ms) : (ms / 1000).toFixed(2) + ' s';
+const fieldLabel = key => Object.hasOwn(labels, key) ? labels[key]
+  : key.replace(/([a-z\d])([A-Z])/gu, '$1 $2').replace(/[_-]+/gu, ' ').replace(/^./u, c => c.toUpperCase());
 
 function node(tag, text, cls) {
   const el = document.createElement(tag);
@@ -22,33 +28,32 @@ function node(tag, text, cls) {
 function setText(element, value) {
   if (element.textContent !== value) element.textContent = value;
 }
-function publicFields(value) {
-  if (Array.isArray(value)) return value.map(publicFields);
-  if (!value || typeof value !== 'object') return value;
-  return Object.fromEntries(Object.keys(value).filter(key => Object.hasOwn(labels, key))
-    .map(key => [key, publicFields(value[key])]));
-}
-function describe(value) {
+function describe(value, depth = 0) {
+  const object = value && typeof value === 'object';
+  if (!object) {
+    const text = String(value ?? '');
+    return node('span', text.length > 320 ? text.slice(0, 320) + '…' : text);
+  }
+  if (depth >= 4) return node('span', 'See recorded data for details.');
   if (Array.isArray(value)) {
+    if (!value.length) return node('span', 'None recorded');
     const list = node('ul', undefined, 'trace-field-list');
-    for (const item of value) {
+    for (const item of value.slice(0, 5)) {
       const li = node('li');
-      li.append(describe(item));
+      li.append(describe(item, depth + 1));
       list.append(li);
     }
+    if (value.length > 5) list.append(node('li', 'See recorded data for more.'));
     return list;
   }
-  if (value && typeof value === 'object') {
-    const list = node('dl', undefined, 'trace-fields');
-    for (const [label, field] of Object.entries(value)) {
-      if (field === undefined || field === null) continue;
-      const entry = node('dd');
-      entry.append(describe(field));
-      list.append(node('dt', labels[label] ?? label), entry);
-    }
-    return list;
+  const list = node('dl', undefined, 'trace-fields');
+  for (const [label, field] of Object.entries(value)) {
+    if (field === undefined || field === null) continue;
+    const entry = node('dd');
+    entry.append(describe(field, depth + 1));
+    list.append(node('dt', fieldLabel(label)), entry);
   }
-  return node('span', String(value ?? ''));
+  return list.childElementCount ? list : node('span', 'None recorded');
 }
 function renderDetail(event, target, raw, done, dependencies) {
   const values = event.activity ?? {};
@@ -57,8 +62,8 @@ function renderDetail(event, target, raw, done, dependencies) {
   const fields = {
     method: values.method, tool: values.tool, operation: values.operation,
     outcome: values.outcome ?? (values.state === 'started' ? (done ? 'No completion reported' : 'In progress') : values.state),
-    'Worker offset': values.startedMs === undefined ? undefined : duration(values.startedMs),
-    'Measured duration': values.elapsedMs === undefined ? undefined : duration(values.elapsedMs),
+    'Worker offset': values.startedMs === undefined ? undefined : milliseconds(values.startedMs),
+    'Measured duration': values.elapsedMs === undefined ? undefined : milliseconds(values.elapsedMs),
   };
   if (Object.values(fields).some(value => value !== undefined)) target.append(describe(fields));
   if (dependencies.length) {
@@ -76,12 +81,11 @@ function renderDetail(event, target, raw, done, dependencies) {
   let text = publicDetail;
   if (publicDetail) {
     try {
-      const structured = publicFields(JSON.parse(publicDetail));
+      const structured = JSON.parse(publicDetail);
       target.append(describe(structured));
       text = JSON.stringify(structured, null, 2);
     } catch {
-      if (!event.activity || values.kind === 'step') target.append(node('pre', publicDetail));
-      else text = undefined;
+      target.append(node('pre', publicDetail));
     }
   }
   raw.hidden = !text;
