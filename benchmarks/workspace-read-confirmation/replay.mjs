@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {moduleHash} from './module-hash.mjs';
 
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const frozen='1e0d96ad3da725b27dd62e364ed90f64bb309bb5fd92075ac752edaac46405e0';
@@ -96,9 +97,10 @@ if(isMainThread){
     if(circuits.some(sop=>!checkSemanticGoal(sop).ok))throw Error('Invalid seeded circuit in '+row.id);
   }
   const artifacts={tools:digest(await readFile(join(build,'tools.mjs'))),
+    toolGraph:await moduleHash(join(build,'tools.mjs')),
     zip:digest(await readFile(join(build,'conversation-tools.zip'))),
     nlu:digest(await readFile(join(host,'docs/build/nlu/soplang-nlu.mjs')))};
-  if(artifacts.tools!=='d45ebf4ddf56fc0e85684ceba1cc7194cd2e00328828b0519ed85dea511e33e9' ||
+  if(artifacts.toolGraph!=='1e48ce6622fe31ddbfcd13731ef278087c9cc117f601ae0146548a5073595b2b' ||
     artifacts.zip!=='088f4bd11c93918cc476ae7ce8f6dbc01f830ef980060c2b6ab6c6371b506a28')
     throw Error('Use the exact same frozen toolkit in both arms');
   const hostRevision=execFileSync('git',['-C',host,'rev-parse','HEAD'],{encoding:'utf8'}).trim();

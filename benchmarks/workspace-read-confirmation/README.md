@@ -8,7 +8,7 @@ Exact usefulness requires a complete typed receipt, the requested visible identi
 
 ## Reproduction
 
-Install the identical build of goal-to-tool at 44ceaa9 in both host worktrees. The exact packaged conversation ZIP is `088f4bd11c93918cc476ae7ce8f6dbc01f830ef980060c2b6ab6c6371b506a28`, and the tools module is `d45ebf4ddf56fc0e85684ceba1cc7194cd2e00328828b0519ed85dea511e33e9`. The script verifies those hashes and reports the NLU module hash from each checkout. The reference runs used Node 22.23.2. Run the following scripts from this directory.
+Use the published goal-to-tool commit `15d1c69` (the tested runtime from local `44ceaa9`) in both host worktrees. The public demo baseline is `4a0a417` and the candidate with the same product files is `d1da65d`. The exact packaged conversation ZIP is `088f4bd11c93918cc476ae7ce8f6dbc01f830ef980060c2b6ab6c6371b506a28`, and the tools module is `d45ebf4ddf56fc0e85684ceba1cc7194cd2e00328828b0519ed85dea511e33e9`. The script records each raw bundle hash and checks the identical ZIP and transitive tool-module content. The latter substitutes content digests for generated chunk names and normalizes the location of node_modules in esbuild banner comments. A second build from the public commit in a different directory reproduced the ZIP hash and the transitive digest `1e48ce6622fe31ddbfcd13731ef278087c9cc117f601ae0146548a5073595b2b`. The reference runs used Node 22.23.2. Run the following scripts from this directory.
 
 ```sh
 node cases.mjs /tmp/held-workspace-cases.json
