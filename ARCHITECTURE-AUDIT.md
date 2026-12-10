@@ -17,6 +17,23 @@ The ranker observations used separate Node processes invoking the distributed Pa
 
 ## Where decisions are authored
 
+### Production chat audit at demo 6164583 and toolkit 4ed8ee5
+
+The ordinary conversation archive at this revision declares 114 function bindings. All 114 use `result="project"`. The registered JavaScript functions return structured values with status, completeness, epistemic status, evidence and summary. The binding layer then constructs a validated `kb.observation` circuit. The executive can also accept a tool that returns an observation circuit directly. The historical dialogue-history example exercises that interface. Count the binding declarations in the archived `bindings.sop` and inspect the actual registered return functions when evaluating a migration. A generated manifest alone cannot establish what the callable returns.
+
+The core plans backward from a desired fact through provider effects and required facts. It dispatches one ready operation, checks its returned observation and replans. At this revision the general planner orders complete eligible plans by cost and resolves ties using tool IDs. The learned proof ranker has a different input and operates within proof retrieval. The chat controller also retains domain-specific decisions.
+
+| Path in the ordinary chat | Decision still made outside the planner at this revision |
+| --- | --- |
+| Source lookup after a miss | The host can queue a second grounding function after the first plan stops. |
+| Multi-hop relational proof | The host can step a cursor, submit successive calls and test its terminal state. |
+| Catalog, article and supplied-passage references | Separate observers retain source identity, expiry and candidate-specific state across turns. |
+| Record choice and typed clarification | The host can store an executable plan in a choice and resume it after parsing a reply. |
+
+Trace these paths from the [ordinary turn controller](docs/pipeline.mjs), [host registrations](docs/agent.mjs), [general planner](https://github.com/ml-circuits-research/goal-to-tool/blob/4ed8ee5/lib/planner.mjs), [executive](https://github.com/ml-circuits-research/goal-to-tool/blob/4ed8ee5/lib/engine.mjs) and [tool bindings](https://github.com/ml-circuits-research/goal-to-tool/blob/4ed8ee5/tools/tool-bindings.mjs). The updated [functional specification](docs/specifications.html#functional) requires one symbolic decision path across tools and turns.
+
+Exercise the ordinary Node entry to verify that architecture. Keep the original goal fixed and substitute a provider with compatible effects. Change a first observation from success to a miss, ambiguity or partial result. Check how the same planner selects a subsequent operation or requests clarification. Change the prior subject and confirm the next turn uses the new identity and its source. Inspect the callable's original SOP, the facts accepted into state, the alternatives scored by intuition, the actual next call and the visible result. Replaying equivalent text or renaming an adapter cannot by itself establish these properties.
+
 At demo revision `c7df4ef`, the English host tried eight ordered grounding paths for ordinary requests. Several constructed concrete tool requests, including factual lookup and passage verification. The generic skill catalog specified 20 patterns covering 11 distinct tools. The runtime registered 113 tool definitions. This is a count of mechanisms and reachable routes. It does not estimate a percentage of hardcoded answers.
 
 Tool implementations, grammar and independently sourced facts belong in skills and knowledge. A named-tool dispatch in the host has a different effect: replacing the provider can require a host edit. A behavior test for genuine provider selection should hold the desired fact fixed, change the available providers or their observations, and demonstrate that the original planner chooses a different next action. For multi-step tasks the test must also check that intermediate observations satisfy the next action's declared requirements.

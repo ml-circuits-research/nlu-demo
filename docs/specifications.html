@@ -88,6 +88,26 @@
           agree. Clarifications, budget stops, tool misses and errors have distinct
           outcomes. Native provider selection must survive a provider substitution
           or reorder without changing the user intent.</p>
+        <p><strong>Tool interface.</strong> Every tool exposed to the production chat
+          returns a schema-checked SOP observation circuit directly. It identifies
+          the operation, tool, outcome and the facts established by that outcome.
+          A result can carry a scalar, source record, passage or other typed value.
+          A later operation can match the declared fact roles without interpreting
+          answer prose. Preserve source identity, uncertainty, incomplete results
+          and write receipts at this boundary.</p>
+        <p><strong>Conversation across turns.</strong> Each original semantic goal
+          enters the same planner with scoped dialogue facts. Represent an unresolved
+          reference, a candidate referent, a confirmed identity and a pending question
+          distinctly. The planner may seek evidence, ask the user to distinguish
+          candidates, or continue with an established identity. The answer to a
+          clarification goes back through the same loop. Tool providers and their
+          capabilities can be changed without editing the chat controller.</p>
+        <p><strong>Intuition and verification.</strong> Intuition ranks eligible
+          next steps for the current goal using the available evidence. The
+          executive checks prerequisites, scope, permitted effects and budgets
+          before dispatch and validates the returned circuit before updating
+          state. The trace identifies the alternatives considered, the ranking
+          used, the observed facts and the reason to continue or finish.</p>
         <p><strong>Verified and outstanding.</strong> Native selection serves qualified
           factual queries, declared reads and complete arithmetic. Supported property
           chains carry a checked source value into the next call. Some specialized
