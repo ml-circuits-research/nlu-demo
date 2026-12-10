@@ -11,17 +11,21 @@ const matched=(text,value)=>(' '+normalized(text)+' ').includes(' '+normalized(v
 const labels={birthplace:'birthplace',birth_year:'birth year',occupation:'occupation',population:'population',
  country:'country',elevation:'elevation',timezone:'time zone'};
 const comparison={gains:0,losses:0,changed:0};
+const kinds={};
 const executions={};
 const forms={};
 for(const test of rows) {
  const captured=byId.get(test.id);
  const answers=[];
+ const distribution=kinds[test.kind]??={total:0,changed:0};
+ distribution.total++;
+ distribution.changed+=Number(captured.baseline.answer!==captured.candidate.answer);
  for(const arm of ['baseline','candidate']) {
   const result=captured[arm], cites=result.sources.filter(cite=>cite.source===source);
   const ids=new Set(cites.map(cite=>cite.id));
   const counts=executions[arm]??={answeredExact:0,recordVerified:0,verifiedFieldReply:0,ambiguity:0,missing:0,
    wrongEntity:0,unsupportedCitation:0,wrongRecordDenotation:0,attemptedCatalog:0,
-   writes:0,failures:0,uncitedExact:0,unsupported:0,unsupportedDeclined:0};
+   writes:0,failures:0,uncitedExact:0,unsupported:0,unknownSourceReceipt:0};
   counts.attemptedCatalog+=Number(result.calls.includes('knowledge.resolve-catalog-property'));
   counts.writes+=result.writes.length;
   counts.failures+=Number(result.failed);
@@ -31,9 +35,9 @@ for(const test of rows) {
    if(test.kind==='missing'&&ids.size===1&&ids.has(test.page)&&result.answer.includes('no reported'))counts.missing++;
    if(test.kind==='unsupported') {
      counts.unsupported++;
-     if(!cites.length&&result.failed)counts.unsupportedDeclined++;
      if(cites.length)counts.unsupportedCitation++;
    }
+   if(test.kind==='unknown'&&cites.length)counts.unknownSourceReceipt++;
    continue;
   }
   const answer=String(result.answer), exact=!result.failed&&matched(answer,test.expected);
@@ -54,9 +58,9 @@ for(const test of rows) {
   counts.answeredExact+=Number(exact);
   counts.recordVerified+=Number(verified);
   const key=test.form;
-  const form=forms[key]??={total:0,baselineExact:0,candidateExact:0,candidateVerified:0};
+  const form=forms[key]??={total:0,baselineExact:0,candidateExact:0,candidateVerified:0,candidateVerifiedField:0};
   form[arm+'Exact']+=Number(exact);
-  if(arm==='candidate') {form.total++;form.candidateVerified+=Number(verified);}
+  if(arm==='candidate') {form.total++;form.candidateVerified+=Number(verified);form.candidateVerifiedField+=Number(verified&&typed&&affirmative);}
   answers.push(exact);
  }
  comparison.changed+=Number(captured.baseline.answer!==captured.candidate.answer);
@@ -65,4 +69,4 @@ for(const test of rows) {
   comparison.losses+=Number(answers[0]&&!answers[1]);
  }
 }
-console.log(JSON.stringify({digest,total:rows.length,elapsedMs,comparison,executions,forms},null,2));
+console.log(JSON.stringify({digest,total:rows.length,elapsedMs,comparison,kinds,executions,forms},null,2));
