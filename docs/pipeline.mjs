@@ -1,4 +1,5 @@
 import {choiceQuestion, selectChoice} from './record-choice.mjs';
+import {interpretTurn, readerOrder} from './interpretation.mjs';
 import {createLanguage} from './language.mjs';
 import {renderProgress} from './progress.mjs';
 
@@ -11,8 +12,15 @@ export function createPipeline({
   readingText,
   proof,
   symbolicReference = true,
+  reader = 'auto',
+  interpretationMode = 'tolerant',
+  retryUnchanged = interpretationMode === 'tolerant',
   history = []
 } = {}) {
+  if (!['tolerant', 'strict'].includes(interpretationMode))
+    throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
+  readerOrder(reader, retryUnchanged);
+  const strict = interpretationMode === 'strict';
   const sourceContext = readingText ? 'passage' : undefined;
   let reportStatus;
   let pendingRecord;
@@ -73,13 +81,20 @@ export function createPipeline({
     );
     return [response.cnlText, ...rows].join('\n');
   }
-  async function handleTurn({id, text, reader, spell, spellingMode}, emit) {
+  async function handleTurn({id, text, reader: turnReader = reader, spell, spellingMode}, emit) {
     const turn = {
       order: (archive.at(-1)?.order ?? 0) + 1,
       text,
       status: 'unmatched'
     };
-    agent?.beginTurn(turn.order);
+    let interpretation = {mode: interpretationMode, path: 'dialogue-control', attempts: []};
+    let started = false;
+    function beginTurn() {
+      if (!started && agent) {
+        agent.beginTurn(turn.order);
+        started = true;
+      }
+    }
     let semantic;
     const send = (data) => {
       if (data.answer) {
@@ -87,7 +102,7 @@ export function createPipeline({
         if (semantic && agent?.checkGoal(semantic).ok) turn.original = semantic;
         archive.push(turn);
       }
-      emit({id, ...data});
+      emit({id, ...(data.answer && {interpretation}), ...data});
     };
     reportStatus = (status) => send({status});
     function recordResponse(plan, response, selectionEligible = false) {
@@ -136,11 +151,13 @@ export function createPipeline({
       });
     }
     async function execute(plans, {replan} = {}) {
+      beginTurn();
       const results = [],
         answers = [];
       const queue = [...plans],
         sources = [];
       for (const plan of queue) {
+        send({status: 'Running ' + (plan.intent ?? plan.tool ?? plan.skill ?? 'the tool plan') + '…'});
         let response = await agent.session.submit({
           requestText: plan.requestText
         });
@@ -171,7 +188,7 @@ export function createPipeline({
           return;
         }
         const carried =
-          plans.length === 1 && agent.takePending({plan, response});
+          !strict && plans.length === 1 && agent.takePending({plan, response});
         if (carried?.ok && carried.questionId === response.question?.id) {
           recordResponse(plan, response);
           response = await agent.session.submitText(carried.sop);
@@ -375,6 +392,13 @@ export function createPipeline({
             return;
           }
         }
+        if (strict && pending && reply === text && !/^(?:cancel|stop)[.!]?$/iu.test(text.trim())) {
+          turn.status = 'needs_input';
+          interpretation = {...interpretation, reason: 'invalid-clarification-reply'};
+          send({answer: agent.questionText(pending)});
+          return;
+        }
+        beginTurn();
         const response = await agent.session.submitText(reply);
         recordResponse(
           {
@@ -403,33 +427,38 @@ export function createPipeline({
         });
         return;
       }
-      send({
-        status: spell
-          ? resources.spellChecker
-            ? 'Checking spelling…'
-            : 'Opening spell checker…'
-          : 'Reading input…'
-      });
-      const clean = spell ? await correct(text) : text;
-      stage(
-        0,
-        spell
-          ? clean === text
-            ? 'Spelling preserved'
-            : 'Correction applied'
-          : spellingMode === 'browser' ? 'Submitted from the browser editor' : 'Spell check off',
-        clean
-      );
-      if (!language) {
-        if (!resources.readers.has(reader))
-          send({status: 'Opening ' + reader + '…'});
-        language = await createLanguage(reader, resources);
+      const readers = readerOrder(turnReader, retryUnchanged);
+      if (!language) language = await createLanguage(readers[0], resources);
+      if (!agent) {
+        send({status: 'Opening the tool library…'});
+        agent = await startAgent(resources, workspace, () => archive, readingText,
+          proof, (status) => reportStatus(status), symbolicReference, interpretationMode);
       }
       send({status: 'Interpreting the request…'});
-      const {goals, error, syntax, unread} = await language.read(clean);
+      const decision = await interpretTurn({
+        text, language, readers, mode: interpretationMode,
+        onAttempt: ({reader, phase}) => send({status:
+          (phase === 'spelling' ? 'Reading corrected input with ' : 'Reading original input with ') + reader + '…'}),
+        project: (reading, evidence) => agent.projectSemantic(reading, evidence),
+        correct: spell && !strict ? correct : undefined
+      });
+      interpretation = decision.interpretation;
+      if (!decision.reading) {
+        turn.status = 'needs_input';
+        stage(3, 'Semantic interpretation unresolved', JSON.stringify({...interpretation, calls: []}));
+        send({answer: progress({unread: interpretation.attempts.flatMap(a => a.unread ?? [])}),
+          error: {code: interpretation.reason}, calls: []});
+        return;
+      }
+      beginTurn();
+      const clean = decision.text;
+      const selectedReader = interpretation.reader;
+      const {goals, error, syntax, unread} = decision.reading;
+      stage(0, clean !== text ? 'Correction applied' : spellingMode === 'browser'
+        ? 'Submitted from the browser editor' : 'Original input', clean);
       stage(
         1,
-        reader + ' · ' + syntax.length + ' syntax circuit(s)',
+        selectedReader + ' · ' + syntax.length + ' syntax circuit(s)',
         syntax.join('\n\n')
       );
       stage(
@@ -457,19 +486,6 @@ export function createPipeline({
       if (error) throw Error(error);
 
       semantic = goals.length === 1 ? goals[0].sop : undefined;
-      if (!agent) {
-        send({status: 'Opening the tool library…'});
-        agent = await startAgent(
-          resources,
-          workspace,
-          () => archive,
-          readingText,
-          proof,
-          (status) => reportStatus(status),
-          symbolicReference
-        );
-        agent.beginTurn(turn.order);
-      }
       send({status: 'Planning the response…'});
       async function groundReference() {
         // Preserve the spelling of names in independent source lookups. A correction
@@ -482,7 +498,7 @@ export function createPipeline({
         ) {
           return agent.groundReference(goals[0].sop, {text: clean, syntax});
         }
-        const original = await createLanguage(reader, resources);
+        const original = await createLanguage(selectedReader, resources);
         try {
           const reading = await original.read(text);
           if (reading.error || reading.goals.length !== 1)
@@ -502,6 +518,15 @@ export function createPipeline({
         } finally {
           await original.close();
         }
+      }
+      if (decision.plans?.length) {
+        if (interpretation.path === 'recovery' && !decision.plans.every(plan => agent.isReadOnly(plan))) {
+          turn.status = 'needs_input';
+          send({answer: 'Please confirm the intended operation by restating it with its exact arguments.'});
+          return;
+        }
+        await execute(decision.plans);
+        return;
       }
       if (proof) {
         const plan =
@@ -606,7 +631,7 @@ export function createPipeline({
         if (clean === text)
           plan = await selectPlan({goals, syntax, unread, error});
         else {
-          const rawLanguage = await createLanguage(reader, resources);
+          const rawLanguage = await createLanguage(selectedReader, resources);
           try {
             const original = await rawLanguage.read(text);
             plan = await selectPlan(original);

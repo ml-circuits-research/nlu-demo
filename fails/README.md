@@ -2,6 +2,7 @@
 
 Include a case here when a reviewed trace shows that semantic formalization materially changed or lost the request. Examples include losing an operator or an argument, reversing a role, changing a question to a claim, and emitting an invalid semantic-goal circuit. A later tool may still recover the intended answer. Preserve the original input, spelling and syntax stages, semantic goal, intended meaning, and run identifiers when available.
 
+- [Contextual relation loss](contextual-relation-loss.json) records a follow-up where the syntax retains the relation but the semantic circuit loses it.
 - [Arithmetic operator loss](operator-loss.json) preserves eight observations, including different operations with identical operands.
 - [Conversational arithmetic](conversational-arithmetic.json) preserves four observations across a two-turn exchange. The intended addition uses the current turn’s operands.
 - [Confirmed observations in mixed captures](confirmed-formalizations.md) identifies exact rows while preserving the original capture files.

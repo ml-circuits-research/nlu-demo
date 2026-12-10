@@ -1,0 +1,24 @@
+{
+  "source": "CoQA development set",
+  "conversationId": "3xiqgxaumc8jkn8xmv4zdj2g3fu7x9",
+  "turn": 2,
+  "reader": "brainvss",
+  "nluRevision": "ed585ec",
+  "spelling": false,
+  "history": [
+    {
+      "role": "request",
+      "text": "Zen is part of which religion?"
+    }
+  ],
+  "text": "What is it a school of?",
+  "syntax": [
+    "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2 complement=$x3\n@x2 syntax.nominal head=\"it\"\n@x3 syntax.nominal dependent=\"a\" head=\"school\"\n@x4 syntax.relation marker=\"of\" from=$x3 to=$x0"
+  ],
+  "semanticGoals": [
+    "@g1 semantic-goal.query quantity=1 animacy=nonhuman"
+  ],
+  "unread": [],
+  "expectedMeaning": "Ask what tradition the previously mentioned Zen is a school of.",
+  "finding": "The query loses the school relation and its target even though the syntax contains the nominal. Detecting that a tool has no result would not distinguish this failure."
+}
