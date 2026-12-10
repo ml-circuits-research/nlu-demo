@@ -4,6 +4,14 @@ The release goal is useful English conversation with a symbolic planning and exe
 
 ## Current server experiments
 
+On 240 independent PopQA questions balanced across 16 relations, the
+experimental native catalog chat gave 24 acceptable answers and GPT-2 XL
+gave 36. The chat left 198 unanswered. Among 202 replies without a citation,
+94 had a subject or alias matching a local passage title, including 29 where
+a reference alias also occurred in the passage. This points to an opportunity
+to improve discovery and checking before expanding the corpus.
+[Final replies and measurements](benchmarks/popqa/README.md)
+
 On a fresh 200-turn ConvQuestions test sample, the default chat gave 26 acceptable
 answers and GPT-2 XL gave 65. The experimental catalog planner gave 24.
 On two previously answered turns it stopped at a single catalog miss even
