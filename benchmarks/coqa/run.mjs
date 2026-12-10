@@ -10,17 +10,20 @@ import {score} from './score.mjs';
 const release = '56b87f1864360bdb6e5adf5cac34cc4b322e556d';
 const source = 'https://downloads.cs.stanford.edu/nlp/data/coqa/coqa-dev-v1.0.json';
 const datasetSha256 = 'dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a';
-const sampleSha256 = 'a01f7b6112f472aab1aadffd86eda9e90f7f94dcb9f9c7a52d442e983df949dc';
+const panels = new Map([
+  [0, {turns: 246, sampleSha256: 'a01f7b6112f472aab1aadffd86eda9e90f7f94dcb9f9c7a52d442e983df949dc'}],
+  [16, {turns: 254, sampleSha256: 'd43feeeac722e86c66ce58bd0a0947451efcd2a2b30780e76fdf77ab6ac1d93e'}]
+]);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const order = row => sha('nlu-demo/coqa/conversation/v1/' + row.id);
 const verifyTool = 'knowledge.verify-passage-answer';
 
-function frozenSample(data) {
+function frozenSample(data, offset, panel) {
   const eligible = data.filter(row => row.story.length > 0 && row.story.length <= 10_000 &&
     row.questions.length > 0 && row.questions.every(turn => turn.input_text.length > 0 && turn.input_text.length <= 4_000));
-  const selected = eligible.sort((a, b) => order(a).localeCompare(order(b))).slice(0, 16);
-  if (eligible.length !== 500 || sha(selected.map(row => row.id).join('\n')) !== sampleSha256 ||
-      selected.reduce((total, row) => total + row.questions.length, 0) !== 246) {
+  const selected = eligible.sort((a, b) => order(a).localeCompare(order(b))).slice(offset, offset + 16);
+  if (eligible.length !== 500 || sha(selected.map(row => row.id).join('\n')) !== panel.sampleSha256 ||
+      selected.reduce((total, row) => total + row.questions.length, 0) !== panel.turns) {
     throw Error('Frozen CoQA sample integrity check failed');
   }
   return selected;
@@ -80,10 +83,12 @@ function references(row, turn) {
 
 async function runParent() {
   const {values} = parseArgs({options: {
-    host: {type: 'string'}, source: {type: 'string'}, output: {type: 'string'}, jobs: {type: 'string'}
+    host: {type: 'string'}, source: {type: 'string'}, output: {type: 'string'}, jobs: {type: 'string'}, offset: {type: 'string'}
   }});
-  if (!values.host) throw Error('Usage: node run.mjs --host <detached release checkout> [--source file] [--output file] [--jobs 8]');
+  if (!values.host) throw Error('Usage: node run.mjs --host <detached release checkout> [--source file] [--output file] [--jobs 8] [--offset 0|16]');
   const host = resolve(values.host);
+  const offset = Number(values.offset ?? 0), panel = panels.get(offset);
+  if (!panel) throw Error('Only the frozen panel offsets 0 and 16 are accepted');
   const jobs = Number(values.jobs ?? 8);
   if (!Number.isSafeInteger(jobs) || jobs < 1 || jobs > 16) throw Error('Invalid benchmark worker count');
   const git = args => execFileSync('git', ['-C', host, ...args], {encoding: 'utf8'}).trim();
@@ -95,7 +100,7 @@ async function runParent() {
     return Buffer.from(await response.arrayBuffer());
   });
   if (sha(bytes) !== datasetSha256) throw Error('Unexpected CoQA development checksum');
-  const selected = frozenSample(JSON.parse(bytes).data);
+  const selected = frozenSample(JSON.parse(bytes).data, offset, panel);
   const payload = selected.map((row, sample) => ({
     sample, story: row.story, questions: row.questions.map((turn, index) => {
       if (turn.turn_id !== index + 1) throw Error('Invalid CoQA question order');
@@ -119,8 +124,8 @@ async function runParent() {
     worker.once('error', fail);
     worker.once('exit', code => code === 0 ? ok() : fail(Error('CoQA worker exit ' + code)));
   })));
-  if (outcomes.size !== 246) throw Error('Incomplete CoQA sample');
-  const turns = [...outcomes.values()];
+  if (outcomes.size !== panel.turns) throw Error('Incomplete CoQA sample');
+  const turns = [...outcomes.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, turn]) => turn);
   const aggregate = subset => {
     const count = subset.length;
     const mean = metric => subset.reduce((sum, row) => sum + row[metric], 0) * 100 / count;
@@ -130,7 +135,10 @@ async function runParent() {
     return {count, exactMatch: mean('em'), f1: mean('f1'), verified, failed: subset.filter(row => row.failed).length,
       empty: subset.filter(row => row.empty).length, state};
   };
-  const result = {release, node: process.version, jobs, conversations: selected.length, datasetSha256, sampleSha256,
+  const domains = {};
+  for (const row of selected) domains[row.source] = (domains[row.source] ?? 0) + 1;
+  const result = {release, node: process.version, jobs, offset, conversations: selected.length, domains,
+    datasetSha256, sampleSha256: panel.sampleSha256,
     releaseManifestSha256: sha(await readFile(resolve(host, 'docs/build/manifest.mjs'))),
     elapsedSeconds: Math.round((performance.now() - started) / 100) / 10,
     first: aggregate(turns.filter(row => row.turn === 1)),

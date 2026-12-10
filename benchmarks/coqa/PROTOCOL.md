@@ -9,3 +9,7 @@ Run the release's actual Node chat adapter with BrainVSS and spell checking enab
 Score the final displayed chat text verbatim with official CoQA normalization and leave-one-reference-out exact match and token F1. Empty or unreturned responses count as empty predictions. Keep abstentions and clarifications as displayed. Separately report solved replies whose verified evidence and displayed span match the supplied passage. Report turn-micro-averaged results overall, first turns and subsequent turns, with turn counts and runtime.
 
 GPT-3 uses previous reference answers in the published CoQA prompt format and is not a comparable numerical baseline for this run with model-generated chat history. [Brown et al., Figure G.18](https://arxiv.org/pdf/2005.14165#page=55).
+
+## Disjoint reserve panel
+
+For future context repairs, freeze the next 16 eligible conversations in the exact same ordering, starting at zero-based offset 16. The ordered ID checksum is `d43feeeac722e86c66ce58bd0a0947451efcd2a2b30780e76fdf77ab6ac1d93e`. The panel has 254 turns and a maximum story length of 1,812 UTF-16 code units. Measure the same pinned release, settings, scoring and complete histories before any context repairs. Report the panel separately, including the different source domain mix.
