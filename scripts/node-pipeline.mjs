@@ -33,7 +33,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -109,10 +109,22 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       import(new URL('skills/knowledge-graph/store.mjs',goalToToolRoot)),
       import(new URL('skills/catalog-read/structured-property.mjs',goalToToolRoot))
     ]);
-    return {tools:[...graphCatalogTools,...structuredPropertyTools],project:groundGraphCatalogProperty,store:{lookup(selector,settings) {
-      graphStore??=openGraphStore(graphDatabasePath);
-      return graphStore.lookup(selector,settings);
-    }}};
+    const relational=graphRelationalQueries ? await Promise.all([
+      import(new URL('skills/knowledge-graph/relational-strategy.mjs',goalToToolRoot)),
+      readFile(new URL('skills/knowledge-graph/relational-goals.sop',goalToToolRoot),'utf8')
+    ]).then(([skill,catalogText])=>skill.createGraphRelationalStrategy(catalogText)) : undefined;
+    const open=()=>graphStore??=openGraphStore(graphDatabasePath);
+    return {
+      tools:[...graphCatalogTools,...structuredPropertyTools,...(relational?.tools??[])],
+      project:(sop,evidence)=>relational?.project(sop)??groundGraphCatalogProperty(sop,evidence),
+      catalogExtensions:relational?[relational.catalogText]:[],
+      readResult:relational?.readResult,
+      store:{
+        lookup:(...args)=>open().lookup(...args),
+        resolveEntity:(...args)=>open().resolveEntity(...args),
+        get snapshot(){return open().snapshot;}
+      }
+    };
   })();
   const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
     rememberCatalogEvidence,loadGraphKnowledge,

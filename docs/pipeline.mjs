@@ -275,14 +275,15 @@ function createScopedPipeline({
           requestText: plan.requestText
         });
         if (plan.reference) {
-          const {observation, dialogueObservation, stopped} = agent.referenceResult(response);
+          const {observation, dialogueObservation, stopped, presentation, citations, supplied} = agent.referenceResult(response);
           const recovery=observation?.value?.recovery;
           if(typeof recovery?.proposed==='string')
             describeRecovery(recovery.proposed,'reference-proposal');
           const trace = {
             request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
+            ...(plan.evidence?.originalSemanticGoal&&{originalSemanticGoal:plan.evidence.originalSemanticGoal}),
             ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand) && {projection:plan.evidence}),
-            observation, stopped, proof: response.result?.assessments,
+            observation, stopped, ...(supplied?.length&&{supplied}), proof: response.result?.assessments,
             attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
           };
           if (response.question?.kind === 'observed-choice') {
@@ -321,8 +322,8 @@ function createScopedPipeline({
           send({
             answer: response.status === 'solved' && observation?.summary
               ? observation.summary
-              : supportedPartial || describeResponse(response, stopped, results.flatMap((result) => result.calls ?? [])),
-            sources: observation?.value?.citations ?? stopped?.value?.citations ?? []
+              : presentation || supportedPartial || describeResponse(response, stopped, results.flatMap((result) => result.calls ?? [])),
+            sources: observation?.value?.citations ?? citations ?? stopped?.value?.citations ?? []
           });
           return;
         }

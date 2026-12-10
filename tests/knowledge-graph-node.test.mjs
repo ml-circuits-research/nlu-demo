@@ -60,3 +60,46 @@ test('ordinary Node chat cites exact graph rows and resumes source ambiguity via
         assert.match(factual.sources[0].url,/countryInfo\.txt$/u);
     } finally {await pipeline.close();}
 });
+
+test('opt-in graph strategy executes nested goals from the ordinary Node reader',{skip:!path||!liveToolkit},async()=>{
+    const pipeline=createWorkspacePipeline({graphDatabasePath:path,graphRelationalQueries:true,interpretationMode:'strict'});
+    try{
+        const occupation=await exchange(pipeline,'What is the occupation of the spouse of Marie Curie?',1);
+        assert.ok(occupation.stages.some(row=>row.originalSemanticGoal?.includes('concept="spouse"')));
+        assert.match(occupation.answer,/Q169470/);
+        assert.ok(occupation.sources.some(row=>row.subject==='Q7186'&&row.predicate==='P26'&&row.object==='Q37463'));
+        assert.deepEqual(occupation.sources.filter(row=>row.predicate==='P106').map(row=>row.object),['Q169470','Q593644']);
+
+        const father=await exchange(pipeline,'What is the father of the spouse of Mary Shelley?',2);
+        assert.match(father.answer,/Q7807514/);
+        assert.ok(father.sources.some(row=>row.subject==='Q47152'&&row.predicate==='P26'));
+        assert.ok(father.sources.some(row=>row.predicate==='P22'&&row.object==='Q7807514'));
+
+        const capital=await exchange(pipeline,'What is the capital of Vanuatu?',3);
+        assert.match(capital.answer,/Port Vila/u);
+        assert.equal(capital.sources[0].source,'GeoNames');
+    }finally{await pipeline.close();}
+});
+
+test('nested graph questions show unresolved candidates and only actually verified progress',{skip:!path||!liveToolkit},async()=>{
+    const pipeline=createWorkspacePipeline({graphDatabasePath:path,graphRelationalQueries:true,interpretationMode:'strict'});
+    try{
+        const ambiguous=await exchange(pipeline,'What is the citizenship of the author of Hamlet?',1);
+        assert.match(ambiguous.answer,/Q41567.*Q3333989/u);
+        assert.match(ambiguous.answer,/Ask the full question again/u);
+        assert.ok(ambiguous.sources?.every(row=>!row.subject));
+        const bare=await exchange(pipeline,'Q41567',2);
+        assert.equal(bare.calls.length,0);
+        const relation=await exchange(pipeline,'What is the country of the capital of France?',3);
+        assert.match(relation.answer,/P17.*P3005/u);
+        assert.ok(relation.sources.some(row=>row.subject==='Q142'&&row.predicate==='P36'&&row.object==='Q90'));
+        assert.ok(relation.sources.every(row=>row.predicate!=='P17'&&row.predicate!=='P3005'));
+        const multiple=await exchange(pipeline,'What is the country of the occupation of Mary Shelley?',4);
+        assert.match(multiple.answer,/earlier step|remaining relation/u);
+        assert.ok(multiple.sources.some(row=>row.subject==='Q47152'&&row.predicate==='P106'));
+        assert.ok(multiple.sources.every(row=>row.predicate!=='P17'&&row.predicate!=='P3005'));
+        const conditional=await exchange(pipeline,'What is the father of the spouse of Mary Shelley if she remarried?',5);
+        assert.equal(conditional.calls.length,0);
+        assert.equal(conditional.sources?.length??0,0);
+    }finally{await pipeline.close();}
+});

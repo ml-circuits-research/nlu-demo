@@ -206,7 +206,7 @@ export async function startAgent(
   const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,(!nativeCatalog&&catalogEvidence?.routingText)].filter(Boolean);
   const intents = extraTools.length||extraRouting.length ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...extraTools],
-    [compiled.routingText,...extraRouting].join('\n'),compiled
+    [compiled.routingText,...extraRouting].join('\n'),compiled,{catalogExtensions:graphKnowledge?.catalogExtensions}
   ) : symbolicReference && resources.referenceIntents;
   const priorReceipts=[];
   let corroborationTurn, sentenceReadings;
@@ -365,6 +365,8 @@ export async function startAgent(
       ))
   };
   function referenceResult(response) {
+    const sourced=graphKnowledge?.readResult?.(response,{catalog:session.registered.catalog});
+    if(sourced)return sourced;
     const observation = tools.readReferenceIntentResult(response);
     return {
       observation,
