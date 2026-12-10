@@ -48,11 +48,18 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     return openNodeSchemaVocabulary(schemaVocabularyPath??asset('agent/schema-vocabulary.sqlite'));
   };
   let catalogPolicy;
-  resources.loadCatalogReadPolicy ??= () => catalogPolicy ??= readFile(
-    new URL('skills/catalog-read/pantheon.sop',goalToToolRoot),'utf8').catch(error => {
-      if (error.code==='ENOENT') return undefined;
+  resources.loadCatalogReadPolicy ??= () => catalogPolicy ??= (async () => {
+    const folder=new URL('skills/catalog-read/',goalToToolRoot);
+    let policies;
+    try {
+      const metadata=await import(new URL('sources.mjs',folder));
+      policies=metadata.catalogFactPolicies??['pantheon.sop'];
+    } catch(error) {
+      if (error.code==='ERR_MODULE_NOT_FOUND') return undefined;
       throw error;
-    });
+    }
+    return (await Promise.all(policies.map(name=>readFile(new URL(name,folder),'utf8')))).join('\n');
+  })();
   resources.openCatalogFacts ??= async source => {
     const {catalogFactSources}=await import(new URL('skills/catalog-read/sources.mjs',goalToToolRoot));
     const spec=catalogFactSources[source];

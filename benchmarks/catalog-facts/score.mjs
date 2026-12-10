@@ -45,7 +45,8 @@ for(const test of rows) {
        receipt.value.values[0].value===test.expected&&receipt.value.citations?.some(cite=>
          cite.id===test.page&&cite.source===source&&cite.url===cites[0]?.url)&&
        answer===receipt.summary);
-  const affirmative=answer.startsWith('Recorded '+labels[test.attribute]+' of '+test.name+': '+String(test.expected)+'.');
+  const affirmative=answer.startsWith('Recorded '+labels[test.attribute]+' of '+test.name+': '+String(test.expected)+(test.attribute==='elevation'?' m':'')+'.')&&
+       (!source.startsWith('geonames')||answer.includes('snapshot 2026-12-10'));
   counts.verifiedFieldReply+=Number(verified&&typed&&affirmative);
   if(cites.length&&(!ids.has(test.page)||ids.size!==1))counts.wrongEntity++;
   if(cites.length&&!exact)counts.wrongRecordDenotation++;
