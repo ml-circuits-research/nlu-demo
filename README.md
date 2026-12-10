@@ -2,6 +2,8 @@
 
 A static English chat workbench for the SOP Lang pipeline. Each turn exposes spelling, syntax, semantic goals, skill grounding and the tool observation. The browser loads local JavaScript modules, ZIP archives and SQLite WebAssembly. The published site needs only static file hosting.
 
+[Open Circuit Chat on GitHub Pages](https://ml-circuits-research.github.io/nlu-demo/) · [Field guide](https://ml-circuits-research.github.io/nlu-demo/guide.html)
+
 ## Run
 
 Serve the repository root with any static file server and open `/docs/`. For example, run `python3 -m http.server 8080` and open `http://localhost:8080/docs/`. The included build artifacts work without Python or Node.js on the host. Module workers and model fetching require HTTP on localhost or HTTPS.
