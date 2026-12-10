@@ -1,0 +1,75 @@
+{
+  "release": "8d0ebc399101c1bd6ec0990da73ecd13c5905ef8",
+  "node": "v22.23.2",
+  "jobs": 10,
+  "conversations": 16,
+  "domains": {
+    "wikipedia": 6,
+    "gutenberg": 2,
+    "race": 3,
+    "cnn": 3,
+    "mctest": 2
+  },
+  "datasetSha256": "dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a",
+  "sampleSha256": "f4aade5fbb223603ee4d717ad8c72cd836d20bc7e8f4d90b2e6d1c713e0ad026",
+  "releaseManifestSha256": "3be4d8d3a89c0c68d1ddf6425b76c6a065891fe9ad07acc82670669a2d30f754",
+  "elapsedSeconds": 48.8,
+  "first": {
+    "count": 16,
+    "exactMatch": 35.9375,
+    "f1": 38.093248663101605,
+    "verified": 7,
+    "failed": 0,
+    "empty": 0,
+    "state": {
+      "solved": 7,
+      "tool_stopped": 5,
+      "no-tool-trace": 4
+    },
+    "calls": {
+      "knowledge.search-passages": 12,
+      "knowledge.extract-selected-passage": 12,
+      "knowledge.focus-selected-passage": 7,
+      "knowledge.verify-selected-passage": 7
+    }
+  },
+  "subsequent": {
+    "count": 249,
+    "exactMatch": 14.759036144578314,
+    "f1": 18.11588597679353,
+    "verified": 57,
+    "failed": 0,
+    "empty": 0,
+    "state": {
+      "tool_stopped": 107,
+      "no-tool-trace": 85,
+      "solved": 57
+    },
+    "calls": {
+      "knowledge.search-passages": 164,
+      "knowledge.extract-selected-passage": 163,
+      "knowledge.focus-selected-passage": 116,
+      "knowledge.verify-selected-passage": 57
+    }
+  },
+  "all": {
+    "count": 265,
+    "exactMatch": 16.037735849056602,
+    "f1": 19.322066365400808,
+    "verified": 64,
+    "failed": 0,
+    "empty": 0,
+    "state": {
+      "solved": 64,
+      "tool_stopped": 112,
+      "no-tool-trace": 89
+    },
+    "calls": {
+      "knowledge.search-passages": 176,
+      "knowledge.extract-selected-passage": 175,
+      "knowledge.focus-selected-passage": 123,
+      "knowledge.verify-selected-passage": 64
+    }
+  },
+  "round": 3
+}
