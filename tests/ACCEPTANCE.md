@@ -11,7 +11,7 @@ The first run of the frozen v2 set used demo commit `2caf80e` and Node v22.23.2.
 | Entire dialogue passed | 3/10 | 3/10 |
 | Runtime errors | 0 | 0 |
 
-One country query produced the correct entity and a compound attribute that the store could not resolve. Some numeric continuations had no verified antecedent because the preceding mean request had failed to ground. The corpus also contains missed references to user statements and earlier dialogue. These cases separate failures of the reader, grounding and tool execution for review. [Captured failures](../fails/acceptance-v2.json).
+One country query produced the correct entity and a compound attribute that the store could not resolve. Some numeric continuations had no verified antecedent because the preceding mean request had failed to ground. The corpus also contains missed references to user statements and earlier dialogue. These cases separate failures of the reader, grounding and tool execution for review. [Diagnostic capture](../benchmarks/diagnostics/acceptance-v2.json).
 
 The earlier 25-turn regression suite passed 24/25 with each reader, including 10/11 supported executions, 13/13 abstentions and 1/1 typed clarification. The six-turn prior acceptance suite passed 3/6. One of its saved incoming semantic circuits contained an invalid multiword literal. Retrieving that historical turn produced a validation error. The original fixtures and results are retained.
 

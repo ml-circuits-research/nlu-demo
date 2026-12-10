@@ -29,7 +29,7 @@ record, and the unsupported garden scope stopped at grounding without a
 call. The expected local saved-fact lookup, archived-turn list, reference
 to those turns, and explicit correction to this chat each stopped at
 grounding. There were zero runtime failures and zero unintended calls.
-The [failure corpus](../fails/dialogue.json) preserves syntax, semantic
+The [diagnostic capture](../benchmarks/diagnostics/dialogue.json) preserves syntax, semantic
 circuits, context and expected intents for the missed cases.
 
 A Chromium 154.0.8037.92 smoke completed both positive browser-worker

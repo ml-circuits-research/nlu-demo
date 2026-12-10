@@ -1,12 +1,22 @@
 // Extract review candidates from a Node dialogue benchmark and its frozen fixtures.
 import {readFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {resolve, sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 const [reportPath, outputPath, ...fixtures] = process.argv.slice(2);
 if (!fixtures.length || !outputPath)
   throw Error(
-    'Usage: node fails/collect.mjs REPORT OUTPUT FIXTURE [FIXTURE...]'
+    'Usage: node benchmarks/diagnostics/collect.mjs REPORT OUTPUT FIXTURE [FIXTURE...]'
   );
+const confirmedDirectory = fileURLToPath(new URL('../../fails', import.meta.url));
+const destination = resolve(outputPath);
+if (
+  destination === confirmedDirectory ||
+  destination.startsWith(confirmedDirectory + sep)
+)
+  throw Error('Use a diagnostics location for unclassified benchmark misses.');
+
 const report = JSON.parse(await readFile(reportPath, 'utf8'));
 const source = (
   await Promise.all(
@@ -26,6 +36,7 @@ for (const outcome of report.results) {
   if (!row) throw Error('Missing turn ' + outcome.turn);
   const {text, expected} = scenario.turns[row.turn];
   candidates.push({
+    classification: 'unclassified',
     id: scenario.id + '/' + outcome.turn,
     reader: outcome.reader,
     domain: outcome.domain,
@@ -66,7 +77,7 @@ await writeFile(
         )
       ),
       review:
-        'Candidate failures. Compare intended meaning, syntax, semantic goal, and grounding before assigning a cause.',
+        'Unclassified benchmark misses. Compare intended meaning, syntax, semantic goal, and execution before assigning a cause.',
       candidates
     },
     null,

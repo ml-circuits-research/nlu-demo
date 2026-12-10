@@ -2,7 +2,11 @@
 // with a fresh session and includes the full sequence needed to reproduce it.
 import {writeFile, readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {createNodePipeline} from '../scripts/node-pipeline.mjs';
+import {createNodePipeline} from '../../scripts/node-pipeline.mjs';
+const output = process.argv[2];
+if (!output)
+  throw Error('Usage: node benchmarks/diagnostics/capture.mjs OUTPUT');
+
 const cases = [
   {
     id: 'arithmetic-coordination',
@@ -34,7 +38,7 @@ const cases = [
 ];
 const manifestSha256 = createHash('sha256')
   .update(
-    await readFile(new URL('../docs/build/manifest.mjs', import.meta.url))
+    await readFile(new URL('../../docs/build/manifest.mjs', import.meta.url))
   )
   .digest('hex');
 const evidence = [];
@@ -65,9 +69,6 @@ for (const reader of ['brainvss', 'rvss']) {
   }
   await resources.readers.get(reader).close();
 }
-const output = process.argv[2];
-if (!output)
-  throw Error('Pass an output JSON path to retain the original observations.');
 await writeFile(
   output,
   JSON.stringify({manifestSha256, evidence}, null, 2) + '\n'
