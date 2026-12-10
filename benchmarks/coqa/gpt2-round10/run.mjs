@@ -15,13 +15,13 @@ const datasetSha256 = hash(datasetBytes);
 if (datasetSha256 !== 'dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a')
   throw Error('Changed CoQA development dataset');
 const {rounds} = JSON.parse(await readFile(resolve(demo, 'benchmarks/coqa/rounds.json'), 'utf8'));
-const selected = rounds.find(({round}) => round === 10);
-if (hash(selected.ids.join('\n')) !== '41083cb88071756e878fe13a6688e728c9423a11278cc961f0217137a5de100f')
-  throw Error('Changed CoQA round 10 panel');
+const selected = rounds.find(({round}) => round === Number(process.env.SOP_COQA_ROUND??10));
+if (!selected || hash(selected.ids.join('\n')) !== selected.sampleSha256)
+  throw Error('Changed CoQA panel');
 const data = new Map(JSON.parse(datasetBytes).data.map((row) => [row.id, row]));
 const corpus = selected.ids.map((id) => data.get(id));
-if (corpus.length !== 15 || corpus.reduce((sum, row) => sum + row.questions.length, 0) !== 257)
-  throw Error('Unexpected round 10 size');
+if (corpus.length !== selected.ids.length || corpus.reduce((sum, row) => sum + row.questions.length, 0) !== selected.turns)
+  throw Error('Unexpected panel size');
 const {score} = await import(pathToFileURL(resolve(demo, 'benchmarks/coqa/score.mjs')));
 const cap = 48;
 const context = 1024;
@@ -84,7 +84,7 @@ await Promise.all(Array.from({length: jobs}, async (_, slot) => {
   for (let index = slot; index < corpus.length; index += jobs) await generate(corpus[index], index, slot);
 }));
 const ordered = predictions.flat();
-if (ordered.length !== 257 || new Set(ordered.map(({conversation, turn}) => conversation + '/' + turn)).size !== 257)
+if (ordered.length !== selected.turns || new Set(ordered.map(({conversation, turn}) => conversation + '/' + turn)).size !== selected.turns)
   throw Error('Incomplete generated panel');
 
 function compare(rows) {

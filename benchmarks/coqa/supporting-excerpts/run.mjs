@@ -6,13 +6,13 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const [corpus,arm,toolkit,output,readingPath]=process.argv.slice(2);
-if(!['ordinary','baseline','candidate','queued'].includes(arm)||!corpus||!toolkit||!output)
-  throw Error('Pass CoQA development JSON, ordinary/baseline/candidate/queued, toolkit path, output path and optional prepared readings.');
+if(!['ordinary','baseline','candidate','queued','default'].includes(arm)||!corpus||!toolkit||!output)
+  throw Error('Pass CoQA development JSON, ordinary/baseline/candidate/queued/default, toolkit path, output path and optional prepared readings.');
 if(isMainThread){
   const source=await readFile(corpus);
   if(sha(source)!=='dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a')throw Error('Unexpected CoQA release.');
   const panels=JSON.parse(await readFile(new URL('../rounds.json',import.meta.url)));
-  const panel=panels.rounds.find(r=>r.round===11);
+  const panel=panels.rounds.find(r=>r.round===Number(process.env.SOP_COQA_ROUND??11));
   const byId=new Map(JSON.parse(source).data.map(({id,story,questions})=>[id,{id,text:story,questions:questions.map(q=>q.input_text)}]));
   if(sha(panel.ids.join('\n'))!==panel.sampleSha256)throw Error('Changed cohort.');
   const docs=panel.ids.map(id=>byId.get(id));
@@ -37,7 +37,7 @@ if(isMainThread){
   const resources={readers:new Map()}, result=[];
   for(const story of workerData.docs){
     const sourceId='user-passage:sha256:'+sha(story.text);
-    const session=createWorkspacePipeline({readingText:story.text,resources,goalToToolRoot:toolkitRoot,sourcePreparationQueue:queue,corroboratePassages:arm!=='ordinary',supportingExcerpts:['candidate','queued'].includes(arm),corroborationReadings:supplied && (async active=>{const source=supplied.find(s=>s.source.text===active.text);if(!source)throw Error('Missing independent source readings');return source.assertions;})});
+    const session=createWorkspacePipeline({readingText:story.text,resources,goalToToolRoot:toolkitRoot,sourcePreparationQueue:queue,...(arm==='default'?{}:{corroboratePassages:arm!=='ordinary',supportingExcerpts:['candidate','queued'].includes(arm)}),corroborationReadings:supplied && (async active=>{const source=supplied.find(s=>s.source.text===active.text);if(!source)throw Error('Missing independent source readings');return source.assertions;})});
     try{
       for(const [i,text] of story.questions.entries()){
         let final,trace,semantic,syntax;
