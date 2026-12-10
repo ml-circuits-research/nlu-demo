@@ -20,6 +20,12 @@ Fourteen visible replies changed, each previously unanswered. Ten became accepta
 
 The paired run used demo host `acb709a` (merged as `3d99936`) and toolkit `f640f4c` (merged as `746c595`) for the candidate. The baseline used their immediate product parents. Both ran Node with four worker threads, rVSS first, no external services and identical independent source readings prepared before the run. Turn p50 and p95 were 676/1820 ms before and 661/1772 ms after under different server contention. These timings exclude preparing source readings. They do not establish a speed gain.
 
+## Preparing an unfamiliar passage
+
+On a separate panel of 15 original passages, the first request to a new source in a warm Node process took a median 3.15 s when it formalized the passage on demand and 0.88 s with prepared readings. On-demand annotation returned the expected excerpt on 58/60 requests; the two misses were first requests for 48-sentence sources. Source replacement returned offsets and a hash for the new passage in every case. The 49-sentence control stayed outside the optional path.
+
+A bounded Node worker now prepares one selected passage at a time while the ordinary chat can continue. With two sessions selecting each of the 15 passages, every pair shared one job and every completed source produced the same checked wires and ranges as the original preparation. The warm worker took 1.58 s median, 4.19 s p90 and 5.01 s for the 48-sentence passage. A nonblocking lookup of an unprepared source took 0.006 ms median. In a real host test, the ordinary reply returned after 2.16 s while the queue was occupied. A later request obtained the attributed quote. Closing the last owner cancels unfinished work. The worker heap limit bounds JavaScript heap allocation; process RSS also includes model weights and native memory. [Queue API, options and ownership](../../../scripts/source-preparation.md)
+
 ## Reproduce
 
 Run from this directory with the pinned public CoQA development JSON and a sibling toolkit checkout. The optional last argument is the locally prepared set of per-sentence semantic readings. Omit it to include source formalization in turn times. The runner passes only story text and original questions into each conversation. Keep raw texts and replies outside the repository.

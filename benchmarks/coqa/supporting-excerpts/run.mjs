@@ -1,12 +1,13 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {Worker,isMainThread,workerData,parentPort} from 'node:worker_threads';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const [corpus,arm,toolkit,output,readingPath]=process.argv.slice(2);
-if(!['ordinary','baseline','candidate'].includes(arm)||!corpus||!toolkit||!output)
-  throw Error('Pass CoQA development JSON, ordinary/baseline/candidate, toolkit path, output path and optional prepared readings.');
+if(!['ordinary','baseline','candidate','queued'].includes(arm)||!corpus||!toolkit||!output)
+  throw Error('Pass CoQA development JSON, ordinary/baseline/candidate/queued, toolkit path, output path and optional prepared readings.');
 if(isMainThread){
   const source=await readFile(corpus);
   if(sha(source)!=='dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a')throw Error('Unexpected CoQA release.');
@@ -26,10 +27,17 @@ if(isMainThread){
   globalThis.fetch=async()=>{throw Error('Only local assets supported')};
   const {createWorkspacePipeline}=await import('../../../scripts/node-pipeline.mjs');
   const supplied=readingPath?JSON.parse(await readFile(readingPath)).stories:undefined;
+  if(arm==='queued'&&readingPath) throw Error('Queued mode prepares its own source readings.');
+  const toolkitRoot=pathToFileURL(resolve(toolkit)+'/');
+  const {default:manifest}=await import('../../../docs/build/manifest.mjs');
+  const queue=arm==='queued'?(await import('../../../scripts/source-preparation.mjs')).createSourcePreparationQueue({
+    goalToToolRoot:toolkitRoot,readerRevision:manifest.nlu.revision,
+    packageRevision:execFileSync('git',['-C',toolkit,'rev-parse','HEAD'],{encoding:'utf8'}).trim()
+  }):undefined;
   const resources={readers:new Map()}, result=[];
   for(const story of workerData.docs){
     const sourceId='user-passage:sha256:'+sha(story.text);
-    const session=createWorkspacePipeline({readingText:story.text,resources,goalToToolRoot:pathToFileURL(resolve(toolkit)+'/'),corroboratePassages:arm!=='ordinary',supportingExcerpts:arm==='candidate',corroborationReadings:supplied && (async active=>{const source=supplied.find(s=>s.source.text===active.text);if(!source)throw Error('Missing independent source readings');return source.assertions;})});
+    const session=createWorkspacePipeline({readingText:story.text,resources,goalToToolRoot:toolkitRoot,sourcePreparationQueue:queue,corroboratePassages:arm!=='ordinary',supportingExcerpts:['candidate','queued'].includes(arm),corroborationReadings:supplied && (async active=>{const source=supplied.find(s=>s.source.text===active.text);if(!source)throw Error('Missing independent source readings');return source.assertions;})});
     try{
       for(const [i,text] of story.questions.entries()){
         let final,trace,semantic,syntax;
@@ -55,5 +63,6 @@ if(isMainThread){
 
   }
   await Promise.all([...resources.readers.values()].map(r=>r.close?.()));await resources.spellChecker?.close();await resources.passageQA?.close();
+  await queue?.close();
   parentPort.postMessage(result);
 }
