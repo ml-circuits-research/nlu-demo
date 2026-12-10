@@ -14,6 +14,8 @@ The gate was frozen after shadow trials on 526 turns. On round 9 it would have c
 | Official whole-answer exact match | 21.49 | 21.49 |
 | Official whole-answer token F1 | 25.67 | 26.23 |
 
+The ordinary workspace without either optional feature scored 72 acceptable, two partial, four plausible wrong, zero obviously wrong and 193 unanswered, with 21.49 EM and 25.67 F1. The intermediate corroboration arm changed only four of its replies. All three arms used the same 271 turns. The ordinary arm was rerun independently and graded with the same nine calibration-controlled batches.
+
 Fourteen visible replies changed, each previously unanswered. Ten became acceptable, one partially answered the question, two were plausibly wrong and one remained unanswered. All 14 quotations reproduced the correct ranges in their selected passages. One wrong answer confused the object of a reference, and one selected a teacher's initial assignment instead of her later feedback. One unresolved quote described a different participant. Reference, event and participant binding remain open problems. Every identical reply kept its grade, and each of the nine local Qwen batches per arm correctly labeled all three controls. No Judge output entered inference.
 
 The paired run used demo host `acb709a` (merged as `3d99936`) and toolkit `f640f4c` (merged as `746c595`) for the candidate. The baseline used their immediate product parents. Both ran Node with four worker threads, rVSS first, no external services and identical independent source readings prepared before the run. Turn p50 and p95 were 676/1820 ms before and 661/1772 ms after under different server contention. These timings exclude preparing source readings. They do not establish a speed gain.
