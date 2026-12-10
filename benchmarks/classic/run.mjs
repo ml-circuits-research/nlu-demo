@@ -10,7 +10,7 @@ import {exactMatch,factualReceiptAnswer,retrievedReceipt} from './scoring.mjs';
 import {auditTrainingOverlap,exactTrainingMatch,loadTrainingReference,verifyRetrievedReceipt} from './nq-reference.mjs';
 
 const {values:options}=parseArgs({options:{
-  reader:{type:'string'},limit:{type:'string'},jobs:{type:'string'},output:{type:'string'},
+  reader:{type:'string'},offset:{type:'string'},limit:{type:'string'},jobs:{type:'string'},output:{type:'string'},
   suite:{type:'string'},'nq-training':{type:'string'},'audit-only':{type:'boolean'}
 }});
 const suites={
