@@ -93,6 +93,21 @@ semantic session input and expose selection provenance before attributing
 all differences to reference ranking.
 [Both replay paths](../fails/inherited-scope-and-tentative-source.json)
 
+## Preserve complete names before resolving overlapping function words
+
+A confirmed public turn names Amenhotep I. The selected reader emits only
+Amenhotep, while the other reader turns the suffix into a user reference.
+The downstream source can then answer a different person's parent correctly.
+Name-span conservation should compare the syntax mention with the complete
+semantic name before accepting a resolved lookup selector.
+
+Use syntax attachment and entity-span boundaries to distinguish a name suffix
+from an independent first-person clause. Measure this on fresh personal,
+dynastic and titled-work names, including ordinary first-person controls.
+A blanket conversion of every standalone I into a name suffix would create
+the opposite failure.
+[Both observed reader outputs](../fails/proper-name-numeral-loss.json)
+
 ## Expose a recoverable semantic result
 
 A useful public result would carry the original goal, any selected or unresolved

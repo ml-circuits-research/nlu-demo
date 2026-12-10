@@ -8,7 +8,10 @@ import {createHash} from 'node:crypto';
 const [panelPath,host,toolkit,output,jobsText='4',modeText='tolerant',variant='baseline']=process.argv.slice(2);
 const jobs=Number(jobsText);
 if(!output||!Number.isInteger(jobs)||jobs<1||jobs>6||!['strict','tolerant'].includes(modeText)||
-    !['baseline','candidate','default','native','attested'].includes(variant))throw Error('Usage: node run.mjs PANEL HOST TOOLKIT OUTPUT [WORKERS] [MODE] [baseline|candidate|default|native|attested]');
+    !['baseline','candidate','default','native','attested','graph'].includes(variant))throw Error('Usage: node run.mjs PANEL HOST TOOLKIT OUTPUT [WORKERS] [MODE] [baseline|candidate|default|native|attested|graph]');
+
+const graphDatabasePath=variant==='graph'?process.env.SOP_WIKIDATA5M_SQLITE:undefined;
+if(variant==='graph'&&!graphDatabasePath)throw Error('Set SOP_WIKIDATA5M_SQLITE for graph mode.');
 
 if(isMainThread){
     const bytes=await readFile(panelPath),{partition,cases}=JSON.parse(bytes);
@@ -28,14 +31,14 @@ if(isMainThread){
 }else{
     globalThis.fetch=async()=>{throw Error('Network access is disabled for dialogue replay');};
     const {createWorkspacePipeline}=await import(pathToFileURL(resolve(host,'scripts/node-pipeline.mjs')));
-    const resources={readers:new Map(),...(['native','attested'].includes(variant)&&{nativeCatalogGoals:true}),
+    const resources={readers:new Map(),...(['native','attested','graph'].includes(variant)&&{nativeCatalogGoals:true}),
         ...(variant==='attested'&&{attestedSourceGoals:true})};
     const outcomes=[];
     for(const {id,domain,table,questions} of workerData) {
         const selected=table&&{id,title:table.title,record:table.columns[0].replaceAll('_',' '),identity:table.columns[0],
             columns:table.columns.map(key=>({id:key,label:key.replaceAll('_',' '),type:'text',bind:true,clarify:true})),
             rows:table.items.map((cells,i)=>({id:'row_'+i,cells}))};
-        const p=createWorkspacePipeline({resources,goalToToolRoot:pathToFileURL(resolve(toolkit)+'/'),
+        const p=createWorkspacePipeline({resources,...(graphDatabasePath&&{graphDatabasePath}),goalToToolRoot:pathToFileURL(resolve(toolkit)+'/'),
             ...(selected&&{structuredTable:selected,allowSelectedSource:true,allowTableBinding:true,allowTableEvidence:true}),
             interpretationMode:modeText,...(variant==='candidate'&&{rememberCatalogEvidence:true})});
         try {

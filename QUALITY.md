@@ -12,6 +12,21 @@ coverage remain open.
 
 ## Current server experiments
 
+On a second disjoint 240-question PopQA panel, adding the complete graph
+source raised acceptable final replies from 22 to 57 after manual review. The matched GPT-2 XL
+arm gave 37. Reference-alias containment was 24, 42 and 42 respectively.
+The graph gained 40 acceptable replies and lost five. It stays optional
+while provider compatibility and alias presentation are improved. This
+is a single-turn factual source-lookup result.
+[Paired graph experiment](benchmarks/popqa/graph-source/README.md)
+
+On 229 further questions with disjoint subjects, allowing existing factual and
+world providers to compete for the same verified-property effect raised
+acceptable replies from 66 to 67, with no acceptable losses. Six visible
+factual answers used the established source label and publication metadata.
+The rest of the 34 changes affected clarification or source-miss wording.
+[Structured-provider confirmation](benchmarks/popqa/structured-sources/README.md)
+
 On 240 independent PopQA questions balanced across 16 relations, the
 experimental native catalog chat gave 24 acceptable answers and GPT-2 XL
 gave 36. The chat left 198 unanswered. Among 202 replies without a citation,

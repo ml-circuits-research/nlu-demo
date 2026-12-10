@@ -60,3 +60,11 @@ Ambiguous public names still require source-level disambiguation.
 [Inherited scope and tentative sources](../fails/inherited-scope-and-tentative-source.json)
 
 [Reference and scope implementation guidance](semantic-reference-guidance.md) maps the reproduced failure families to existing reader decision stages and proposes a measurable repair workflow.
+
+A confirmation turn loses the roman numeral in a proper name. rVSS removes
+the suffix and brainVSS treats it as a user reference. The downstream graph
+then returns a source-backed parent for a different person. The English
+description exposes the narrowed selector and enabled correction of a false
+acceptable verdict. Preserve name boundaries and name-internal numerals
+before resolving personal pronouns. The capture remains evaluation material.
+[Proper-name numeral loss](../fails/proper-name-numeral-loss.json)

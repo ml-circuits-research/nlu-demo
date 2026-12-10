@@ -15,7 +15,7 @@ For conversational coverage, start with English grammar and verified session evi
 
 A new server-side acquisition contains the complete raw Wikidata5M graph,
 with 21,354,359 triples over 828 property IDs, plus 4,813,491 entity alias
-records. It is being indexed independently of the evaluated questions.
+records. It is indexed independently of the evaluated questions in a local SQLite database.
 The compressed inputs total about 357 MiB and are stored in
 local-data/wikidata5m. Its graph has stable Q/P identifiers and lacks statement
 qualifiers and claim ranks. The imported alias alternatives can be ambiguous.

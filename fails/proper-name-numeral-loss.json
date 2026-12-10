@@ -1,0 +1,100 @@
+{
+  "source": "PopQA public confirmation sample, original question ID 792070. Evaluation diagnostic kept outside runtime knowledge and model training.",
+  "bundleRevision": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
+  "researchGoalRulesRevision": "333e43e8251ab2071ff3f0fb335bdfe9b9aebce4",
+  "context": [],
+  "input": "Who is the mother of Amenhotep I?",
+  "actualNode": {
+    "reader": "rvss",
+    "semanticGoals": [
+      "@g1 semantic-goal.query concept=\"mother\" possessor=\"Amenhotep\""
+    ],
+    "description": {
+      "reader": "rvss",
+      "text": "Question about “mother” (owner “Amenhotep”).",
+      "circuits": [
+        "@g1 semantic-goal.query concept=\"mother\" possessor=\"Amenhotep\""
+      ],
+      "complete": true,
+      "issues": []
+    },
+    "finalAnswer": "Wikidata5M records mother for amenhotep (Q81794) as The Elder Lady (Q152230).",
+    "sourceRows": [
+      {
+        "subject": "Q81794",
+        "predicate": "P25",
+        "object": "Q152230",
+        "row": 6014061,
+        "sourceRevision": "a7ee770df8df494e92fc9b9ebdbf446663e3b2c30674fd3e4bf38616a1d8bacc"
+      }
+    ]
+  },
+  "independentReaderProbes": {
+    "rvss": {
+      "syntaxByTurn": [
+        [
+          {
+            "text": "Who is the mother of Amenhotep I?",
+            "syntax": "@x0 syntax.nominal head=\"Who\"\n@x1 syntax.clause form=interrogative verb=\"is\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"mother\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Amenhotep\"\n@x5 syntax.nominal head=\"I\"\n@x6 syntax.clause form=fragment complement=$x5"
+          }
+        ]
+      ],
+      "bundle": [
+        {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"mother\" possessor=\"Amenhotep\""
+          ],
+          "error": null
+        }
+      ],
+      "research": [
+        {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"mother\" possessor=\"Amenhotep\""
+          ],
+          "error": null
+        }
+      ]
+    },
+    "brainvss": {
+      "syntaxByTurn": [
+        [
+          {
+            "text": "Who is the mother of Amenhotep I?",
+            "syntax": "@x0 syntax.nominal head=\"Who\"\n@x1 syntax.clause form=interrogative verb=\"is\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"mother\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Amenhotep\"\n@x6 syntax.nominal head=\"I\"\n@x5 syntax.relation from=$x2 to=$x6"
+          }
+        ]
+      ],
+      "bundle": [
+        {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"mother\" property=user possessor=\"Amenhotep\""
+          ],
+          "error": null
+        }
+      ],
+      "research": [
+        {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"mother\" possessor=\"Amenhotep\" possessor=user"
+          ],
+          "error": null
+        }
+      ]
+    }
+  },
+  "issue": "The numeral I is part of the proper name. rVSS drops it. brainVSS reads it as a reference to the user. Both materially alter the requested person.",
+  "expectedMeaning": "Ask for the mother of the person named Amenhotep I. Preserve the full proper name as the entity selector.",
+  "proposedSemanticGoal": "@g semantic-goal.query concept=\"mother\" possessor=$p\n@p semantic-goal.query name=\"Amenhotep\" name=\"I\"",
+  "attribution": "The graph supports the parent edge for the selector it received. That selector resolves to Akhenaten, a different pharaoh. The final reply fails the original request.",
+  "evaluatorCorrection": {
+    "automated": "acceptable",
+    "reviewed": "plausible_wrong"
+  },
+  "references": [
+    "https://www.wikidata.org/wiki/Q157966",
+    "https://www.wikidata.org/wiki/Q81794",
+    "https://www.wikidata.org/wiki/Q239626",
+    "https://www.wikidata.org/wiki/Q152230"
+  ]
+}

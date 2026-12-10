@@ -83,3 +83,19 @@ The staged import addresses the evidence gaps measured over the 240-question
 public panel. A final chat outcome still depends on source identification,
 semantic role conservation, relation binding and the ordinary planner.
 [Extractor evidence audit](../benchmarks/popqa/extractor-audit.md)
+
+## Source labels and relation semantics
+
+The complete graph retains alternative labels whose first position has no
+canonical status. Some output values display foreign-language, misspelled
+or colloquial alternatives. Acquire a complete authoritative English
+label or English Wikipedia title-to-Wikidata mapping and join it mechanically
+by Q/P ID. Preserve the original alias table, its source and its ambiguities.
+Apply the mapping to the entire pack independently of benchmark questions.
+
+The property alias table also assigns a common word to several predicates.
+A complete property-definition import should retain English descriptions,
+datatypes, declared scope and constraint qualifiers for all source property
+IDs. Independent subject types and declared property constraints can then
+supply evidence for disambiguation. The presence of an answer edge by itself
+cannot establish which same-named record or property the user meant.
