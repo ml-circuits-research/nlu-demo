@@ -50,6 +50,8 @@ async function run(){
   const reader=options.reader??'brainvss',limit=Number(options.limit??32);
   const jobs=Number(options.jobs??Math.min(4,availableParallelism()));
   if(!['brainvss','rvss'].includes(reader)||![limit,jobs].every(v=>Number.isSafeInteger(v)&&v>0))throw Error('Invalid reader, limit or worker count');
+  const offset=Number(options.offset??0);
+  if(!Number.isSafeInteger(offset)||offset<0)throw Error('Offset must be a nonnegative integer');
   const started=performance.now(),items=[],groups={};
   const auditOnly=Boolean(options['audit-only']);
   const suiteFilter=options.suite??(auditOnly?'nq':null);
@@ -64,7 +66,8 @@ async function run(){
     if(!response.ok)throw Error('Dataset unavailable: '+url);
     const source=await response.text();
     const rows=source.trim().split('\n').map((line,i)=>({i,...JSON.parse(line)}));
-    const sample=rows.map(row=>({row,key:hash('circuit-chat-v1/'+id+'/'+row.i)})).sort((a,b)=>a.key.localeCompare(b.key)).slice(0,limit);
+    const sample=rows.map(row=>({row,key:hash('circuit-chat-v1/'+id+'/'+row.i)})).sort((a,b)=>a.key.localeCompare(b.key)).slice(offset,offset+limit);
+    if(!sample.length)throw Error('Offset outside suite: '+id);
     groups[id]={name:suite.name,url,sourceSha256:hash(source),population:rows.length,publishedZeroShotPercent:suite.baseline,correct:0,total:sample.length,statuses:{},...(id==='nq'&&{receiptEligible:0,receiptCorrect:0})};
     if(id==='nq'){
       const trainingSource=options['nq-training']??
@@ -132,7 +135,7 @@ async function run(){
     return {suite:id,row,correct,status:result.status,calls:result.calls,receiptEligible,receiptCorrect,
       exactTrainingOverlap,receiptKind:verified?result.retrieved.match:receiptEligible?'factual':null};
   });
-  const report={reader,limit,jobs,node:process.version,wallSeconds:Math.round((performance.now()-started)/1000),
+  const report={reader,offset,limit,jobs,node:process.version,wallSeconds:Math.round((performance.now()-started)/1000),
     manifestSha256:hash(manifest),pipelineSha256:hash(Buffer.concat(sources)),groups,cases};
   if(options.output)await writeFile(options.output,JSON.stringify(report,null,2)+'\n');
   console.table(Object.values(groups).map(s=>({suite:s.name,correct:s.correct,total:s.total,percent:100*s.correct/s.total,receiptPercent:s.receiptCorrect===undefined?undefined:100*s.receiptCorrect/s.total,gpt3:s.publishedZeroShotPercent})));
