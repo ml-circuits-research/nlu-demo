@@ -140,7 +140,7 @@ function createScopedPipeline({
       stage(3, summary, JSON.stringify({
         status: turn.status, previous, choices: pending.choices?.map(c => c.label) ?? []
       }));
-      send({answer: choiceQuestion(pending)});
+      send({answer: choiceQuestion(pending), sources:pending.citations ?? []});
     }
     function progress(options = {}) {
       return renderProgress({
@@ -203,10 +203,12 @@ function createScopedPipeline({
             {...response, observation: dialogueObservation},
             Boolean(dialogueObservation)
           );
+          const supportedPartial = stopped?.status === 'partial' && stopped.value?.citations?.length
+            ? stopped.summary : '';
           send({
             answer: response.status === 'solved' && observation?.summary
               ? observation.summary
-              : describeResponse(response, stopped, results.flatMap((result) => result.calls ?? [])),
+              : supportedPartial || describeResponse(response, stopped, results.flatMap((result) => result.calls ?? [])),
             sources: observation?.value?.citations ?? stopped?.value?.citations ?? []
           });
           return;

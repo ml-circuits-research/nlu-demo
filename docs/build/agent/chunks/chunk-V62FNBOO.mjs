@@ -1307,7 +1307,7 @@ function registerToolDefinitions(definitions, { compiled = buildToolCatalog(defi
     const call = { tool: def.name, input: structuredClone(params.input), operationId };
     calls.push(call);
     if (onCall) await onCall(structuredClone(call));
-    const result2 = await def.run(structuredClone(params.input), { ...context, evidence, operationId, signal });
+    const result2 = await def.run(structuredClone(params.input), { ...context, evidence, operationId, signal, ...def.nativeParameters === true && { parameters: structuredClone(params) } });
     if (!result2 || !["ok", "partial", "invalid", "not-found"].includes(result2.status) || result2.complete !== (result2.status === "ok") || !["entailed", "hypothesis", "candidate", "observed", "summary"].includes(result2.epistemic) || !result2.value || typeof result2.value !== "object" || Array.isArray(result2.value) || !Array.isArray(result2.evidence) || typeof result2.summary !== "string") throw Error("Tool " + def.name + " returned an invalid reasoning envelope");
     return { ...result2, usable: ["ok", "partial"].includes(result2.status) };
   };

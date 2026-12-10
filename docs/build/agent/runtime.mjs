@@ -10,7 +10,7 @@ import {
   registerToolDefinitions,
   validateOutcomeFacts,
   workspaceRevisionText
-} from "./chunks/chunk-O6VMFWBA.mjs";
+} from "./chunks/chunk-V62FNBOO.mjs";
 import {
   lookupGoalPattern,
   relevantRetrievalPatterns
