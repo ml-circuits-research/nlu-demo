@@ -1,5 +1,35 @@
 # Shipped workbench on classical probes
 
+## Reading recovery release
+
+Release `8a8e9b7` scored **77/3,610 (2.13%)** strict whole-answer exact match on the complete NQ-Open development split. The same 77 questions matched in both releases. The same pinned source and training archive were used. No development question exactly matched a normalized training question.
+
+| Metric | Reading recovery `8a8e9b7` | Encyclopedia `0f8def0` |
+| --- | ---: | ---: |
+| Strict whole-answer exact matches | 77 | 77 |
+| Answers with scorer-eligible source receipts | 516 | 516 |
+| Exact source-receipt values | 77 | 77 |
+| Answers with verified passage citations | 516 | 516 |
+| Exact answers with verified passage citations | 77 | 77 |
+| Turns invoking a registered write tool | 0 | 59 |
+
+The source-receipt exact rate among eligible answers was 77/516 (14.92%). A verified passage citation counts only when the search, extraction, verification and displayed citation agree. Whole-answer exact match uses the visible solved response. The [scorer](scoring.mjs) applies its existing source-receipt gates to both releases.
+
+| Final disposition | Reading recovery `8a8e9b7` | Encyclopedia `0f8def0` |
+| --- | ---: | ---: |
+| Solved | 516 | 575 |
+| Stopped by a tool | 2,056 | 2,054 |
+| Unmatched | 948 | 874 |
+| Needs input | 90 | 87 |
+| Invalid input | 0 | 13 |
+| Errors | 0 | 7 |
+
+All seven former errors and 12 of the 13 former invalid inputs ended as requests for clarification. The remaining former invalid input, source row 798, reached passage extraction and stopped without an answer. No registered write tool appears in the new report. The previous release recorded 62 `claims.record` calls across 59 turns. [Earlier failure and routing audit](../../fails/nq-runtime-audit.md)
+
+The run used the static release assets in a detached Node v22.23.2 checkout. Twenty-nine disjoint ranges covered all 3,610 questions with up to eight CPU workers per range and two ranges at once. The merger verified each source index appeared exactly once and every range had matching dataset, pipeline and build digests. [Complete per-question report](nq-reading-recovery-release.json.gz)
+
+Asset manifest SHA-256 `5d289ad45bd3eb9150732915092917915a5c1b62fb66a33ce60587fb1c82693a`. Pipeline SHA-256 `01f6659a7e5c8d6f4a3c8c4df415a500484790c69b029623ea779da1ef7ca994`. NQ-Open source SHA-256 `f15567f38099f3615f5b8a685c0aef449c11ad90d3da3735e8d1b98115b40616`.
+
 ## Encyclopedia release
 
 Release `0f8def0` scored **77/3,610 (2.13%)** whole-answer exact match on the complete Natural Questions Open development split, up from 0/3,610 on the archive-only release. All 77 had a retrieved passage, reader proposal, literal span verification and matching visible citation. Of 516 eligible cited answers, 77 exactly matched a reference alias (14.92%). The published GPT-3 175B zero-shot reference is 14.6% on the paper's NQ test evaluation. Receipt precision and whole-dataset accuracy have different denominators.
