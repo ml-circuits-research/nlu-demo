@@ -1,0 +1,44 @@
+{
+  "source": "Frozen cross-world addressability diagnostic, one row per source world",
+  "knowledgeRevision": "3b2deebd85aa6ca070b7dc2ce94ff775fc891658",
+  "catalogRelease": "1e5a348",
+  "expectedValue": "fur",
+  "sourceWire": "https://github.com/ml-circuits-research/sop-knowledge-worlds/blob/3b2deebd85aa6ca070b7dc2ce94ff775fc891658/docs/worlds/k.animals/shards/mammals.sop#L125",
+  "observation": "Both readers kept the whole noun phrase in syntax, then expressed the entity as a concept with a property and changed the surface attribute to a lemma. The typed lookup could not reconcile these readings with one full source identity.",
+  "turns": [
+    {
+      "reader": "rvss",
+      "text": "What is the covering of red panda?",
+      "events": [
+        {
+          "stage": 1,
+          "detail": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"covering\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"red\" head=\"panda\""
+        },
+        {
+          "stage": 2,
+          "detail": "@g1 semantic-goal.query concept=\"cover\" possessor=$q1\n@q1 semantic-goal.query concept=\"panda\" property=\"red\""
+        },
+        {
+          "answer": "The available passages did not support a sufficiently confident answer."
+        }
+      ]
+    },
+    {
+      "reader": "brainvss",
+      "text": "What is the covering of red panda?",
+      "events": [
+        {
+          "stage": 1,
+          "detail": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"covering\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"red\" head=\"panda\""
+        },
+        {
+          "stage": 2,
+          "detail": "@g1 semantic-goal.query concept=\"cover\" possessor=$q1\n@q1 semantic-goal.query concept=\"panda\" property=\"red\""
+        },
+        {
+          "answer": "The available passages did not support a sufficiently confident answer."
+        }
+      ]
+    }
+  ]
+}

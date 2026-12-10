@@ -45,7 +45,7 @@ try {
       let reply, stages = [];
       await session.handleTurn({id: 1, reader: values.reader, spell: false, text}, event => {
         if ('answer' in event) reply = event;
-        if (event.stage !== undefined) stages[event.stage] = event.title;
+        if (event.stage !== undefined) stages[event.stage] = event.summary;
       });
       const cited = (reply.sources ?? []).some(s => String(s.url).includes(row.source + '#L' + row.line));
       const tokens = s => String(s).normalize('NFKC').toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];

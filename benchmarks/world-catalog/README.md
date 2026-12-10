@@ -5,3 +5,7 @@ This diagnostic tests whether a fact imported by schema can be reached through a
 The primary metric counts a case when the answer contains the expected token sequence and cites the exact upstream path and wire line. A secondary string-match count helps detect incidental matches or answers with alternative provenance. The panel measures a single compositional English frame with spelling disabled. General dialogue accuracy, ambiguity, counterfactuals, and effects of spelling are separate questions.
 
 Run from the demo root with `node benchmarks/world-catalog/evaluate.mjs --reader rvss`. The runner accepts `--assets DIRECTORY` and `--pipeline FILE` to evaluate an earlier host with the same reference rows. Results are observations for reporting. They cannot be used to train the reader or select per-world exceptions.
+
+## First paired run
+
+The previous public host (8f07201) scored 0/33 for both readers on exact source line plus value. With the bulk catalog the rVSS host scored 12/33 and the brainVSS host 11/33. The secondary token-match counts were also 0/0 before and 12/11 after. Sampling by world includes opaque internal slot names and ambiguous unqualified entities. Results measure addressability of the store through the released host. A missing exact source citation can coexist with a correct answer from a different source. One shared success was “What is the symbol of milligram?”, which returned “mg” with the original wire citation.

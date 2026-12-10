@@ -393,7 +393,7 @@ export function createPipeline({
         agent.beginTurn(turn.order);
       }
       send({status: 'Planning the response…'});
-      async function groundPassage() {
+      async function groundReference() {
         // Preserve the spelling of names in independent source lookups. A correction
         // to an unfamiliar title or surname can otherwise change the requested subject.
         if (
@@ -402,14 +402,14 @@ export function createPipeline({
             text.trim()
           )
         ) {
-          return agent.groundPassage(goals[0].sop, {text: clean, syntax});
+          return agent.groundReference(goals[0].sop, {text: clean, syntax});
         }
         const original = await createLanguage(reader, resources);
         try {
           const reading = await original.read(text);
           if (reading.error || reading.goals.length !== 1)
             return {status: 'unmatched'};
-          const plan = agent.groundPassage(reading.goals[0].sop, {
+          const plan = await agent.groundReference(reading.goals[0].sop, {
             text,
             syntax: reading.syntax
           });
@@ -616,7 +616,7 @@ export function createPipeline({
                 };
                 let plan = agent.ground(sop, evidence);
                 if (plan.status === 'unmatched')
-                  plan = agent.groundPassage(sop, evidence);
+                  plan = await agent.groundReference(sop, evidence);
                 if (plan.status === 'grounded' && agent.isReadOnly(plan)) {
                   await raw.select();
                   selected = true;
@@ -709,7 +709,7 @@ export function createPipeline({
           return;
         }
         if (goals.length === 1 && missing.status === 'unmatched') {
-          const passage = await groundPassage();
+          const passage = await groundReference();
           if (passage.status === 'grounded') {
             await execute([passage]);
             return;
@@ -730,7 +730,7 @@ export function createPipeline({
       const replan =
         plans.length === 1 &&
         ['knowledge.lookup-fact', 'dictionary.define'].includes(plans[0].tool)
-          ? groundPassage
+          ? groundReference
           : undefined;
       await execute(plans, {replan});
     } catch (error) {

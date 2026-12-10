@@ -39,11 +39,21 @@ for (const [key, source] of nluAssets)
 components.push(grammar);
 const dictionary = JSON.parse(unzip(['-p', agent + 'lexicon.zip', 'manifest.json']));
 const encyclopedia = JSON.parse(gunzipSync(readFileSync(agent + 'passage-search/manifest.json.gz')));
+const worlds = JSON.parse(gunzipSync(readFileSync(agent + 'world-catalog/manifest.json.gz')));
 console.log(JSON.stringify({
   components,
   wires: components.reduce((n, row) => n + row.wires, 0),
   distinctFileWires: components.reduce((n, row) => n + row.distinctFileWires, 0),
   factualDeclarations,
+  bulkWorldProjection: {
+    revision: worlds.revision,
+    upstreamWorlds: worlds.statistics.worlds,
+    upstreamWires: worlds.statistics.wires,
+    representedWorlds: Object.values(worlds.worldReport).filter(row => row.retainedWires > 0).length,
+    representedSourceWires: worlds.statistics.retainedWires,
+    entities: worlds.statistics.entities,
+    values: worlds.statistics.values
+  },
   encyclopediaLeads: encyclopedia.articles,
   wordNetHeadwords: dictionary.words,
   wordNetSenses: dictionary.senses

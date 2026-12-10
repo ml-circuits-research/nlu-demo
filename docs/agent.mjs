@@ -90,6 +90,17 @@ export async function startAgent(
       return resources.factualStore.query(...args);
     }
   };
+  const worldCatalog = {
+    async lookup(...args) {
+      resources.worldCatalog ??= tools.openWorldCatalog({
+        loadShard: (path) => bytes('agent/world-catalog/' + path)
+      }).catch(error => {
+        delete resources.worldCatalog;
+        throw error;
+      });
+      return (await resources.worldCatalog).lookup(...args);
+    }
+  };
   const readingSource = tools.createReadingSource();
   const reading = readingText ? await readingSource.set(readingText) : null;
   const proofWorkspace = proof
@@ -195,6 +206,7 @@ export async function startAgent(
       knowledgeStore: store,
       factualStore,
       worldFacts,
+      worldCatalog,
       proofWorkspace,
       passageDialogue,
       historySelection,
@@ -239,6 +251,14 @@ export async function startAgent(
       return (
         ['read', 'pure'].includes(definitions.find((tool) => tool.name === plan.tool)?.kind)
       );
+    },
+    async groundReference(sop, evidence) {
+      const catalog = await tools.groundWorldCatalogFact(sop, {
+        text: evidence.text,
+        store: worldCatalog
+      });
+      if (catalog.status === 'grounded') return catalog;
+      return tools.groundPassageQuestion(sop, evidence);
     },
     groundPassage(sop, evidence) {
       return tools.groundPassageQuestion(sop, {
