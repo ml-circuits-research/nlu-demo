@@ -8,7 +8,8 @@ export function choiceQuestion(pending) {
   if (!options.length) return pending.question;
   if (options.length <= maximumShown) {
     return pending.question + '\n' + options.map((c,i) => (i + 1) + '. ' + c.label).join('\n') +
-      '\nReply with the record description or its option number.';
+      (pending.kind === 'read-intent' ? '\nReply with the read description or its option number.' :
+        '\nReply with the record description or its option number.');
   }
   return pending.question + ' There are ' + options.length + ' possibilities. Examples include ' +
     options.slice(0, 4).map(c => c.label).join('; ') + '. Which detail identifies yours?';
