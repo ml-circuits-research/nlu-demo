@@ -16,6 +16,8 @@ Keep the three source repositories beside this checkout. Build symbolic-spell wi
 
 The [quality report](QUALITY.md) ranks the main causes of missed answers and links to measured changes and independent evaluations.
 
+The [MVP parity audit](ARCHITECTURE-AUDIT.md) describes the original planner, model use and the limits of its integration into the chat.
+
 ## Evaluate a build
 
 The [field guide](docs/guide.html) explains the execution stages, model archives, session memory, and how to export a difficult reading. The [failure corpus](fails/README.md) keeps original observations for replay.

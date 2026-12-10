@@ -1,0 +1,28 @@
+# MVP parity and chat planning
+
+This audit uses `goal-to-tool@f031fe2:MVP` as the historical reference. The host observations below are pinned to demo commit `c7df4ef`. A library feature can be present, pass its original test and still be unreachable through the English chat.
+
+## What runs in each layer
+
+| Question | Observed behavior |
+| --- | --- |
+| Does the core still select tools from an abstract goal? | Yes. The original task compiler accepts a catalog intent. The planner matches desired facts to declared effects and requirements. The engine executes the selected action, consumes its observation and plans again. The original and reorganized global planning demos produced the same solved state in two calls. Their crash/restart demos preserved the operation ID and produced one external effect. |
+| Does the deployed English host always supply an abstract goal? | At the audited host revision several paths construct requests for an already named tool. The core executes and checks them. Its provider selection is constrained by that earlier decision. Two-hop source lookup at this revision uses a host cursor to submit successive operations. |
+| Is the original intuition model intact? | The V1 SOP parameter file in the original and reorganized repositories has Git blob ID `6a783770d3b18ec126a56a5abc3038490a2910fd`. The original model directory is preserved. Versions 2 and 3 and the separately bundled graph ranker were added later. |
+| Does a chat turn use a ranker? | With the same English proof request and the same three premises, the packaged rVSS pipeline invoked the graph ranker once in graph mode, or the V3 ranker once in relevance mode. The latter scored three candidates. Each trace then invoked the symbolic proof verifier. For “but one plus two?” the packaged pipeline invoked the rational evaluator, returned 3 and recorded zero ranker calls. |
+| What do the model results establish? | On 288 held-out synthetic proof groups with a budget of 12 candidates the graph model achieved 244 verified solves, compared with 226 for V3. These results concern premise ranking in proof workspaces. Open-domain question answering and global tool selection are separate measurements. |
+| Does session recovery work through Pages? | The original runtime and its separate workbench have checkpoint and resume paths. The Pages host creates its own in-memory conversation and does not configure a persistent run journal. A reload loses that live session. A copied transcript records results for inspection. |
+
+The ranker observations used separate Node processes invoking the distributed Pages pipeline, the garden proof in `tests/fixtures/scoped-sessions.json`, and V8 function coverage. The two proof traces contain the actual model IDs `intuition-graph-graph-18` and `intuition-relevance-v3`. The math trace contains `math.rational.evaluate`.
+
+## Where decisions are authored
+
+At demo revision `c7df4ef`, the English host tried eight ordered grounding paths for ordinary requests. Several constructed concrete tool requests, including factual lookup and passage verification. The generic skill catalog specified 20 patterns covering 11 distinct tools. The runtime registered 113 tool definitions. This is a count of mechanisms and reachable routes. It does not estimate a percentage of hardcoded answers.
+
+Tool implementations, grammar and independently sourced facts belong in skills and knowledge. A named-tool dispatch in the host has a different effect: replacing the provider can require a host edit. A behavior test for genuine provider selection should hold the desired fact fixed, change the available providers or their observations, and demonstrate that the original planner chooses a different next action. For multi-step tasks the test must also check that intermediate observations satisfy the next action's declared requirements.
+
+## Evaluation boundaries
+
+The original test cohort measures historical core behavior. Host tests must also exercise formalization, recoverable bad readings, alternative providers, multi-step execution, clarification, budgets, write authorization and the final observed result. An increase in total test count alone cannot establish any of these properties. Open-domain results belong in the [quality report](QUALITY.md). Its evaluation data and the recorded [failures](fails/) stay outside the inference knowledge.
+
+[Original task compiler](https://github.com/ml-circuits-research/goal-to-tool/blob/f031fe2/MVP/src/goals.mjs) · [Original engine](https://github.com/ml-circuits-research/goal-to-tool/blob/f031fe2/MVP/src/engine.mjs) · [Audited Pages adapter](https://github.com/ml-circuits-research/nlu-demo/blob/c7df4ef/docs/agent.mjs) · [Graph ranker evaluation](https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/intuition-graph)
