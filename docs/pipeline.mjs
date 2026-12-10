@@ -682,10 +682,11 @@ function createScopedPipeline({
       if (selectedSourceOnly) {
         agent.observe();
         turn.status = 'needs_input';
-        const reason='unsupported-selected-source-goal';
+        const clarification=agent.clarifySelectedSource?.(decision.reading,{text:clean,originalText:text});
+        const reason=clarification?.code??'unsupported-selected-source-goal';
         stage(3,'Clarify the selected source request',JSON.stringify({status:turn.status,reason,calls:[]}));
-        send({answer:'Ask a read-only question that names the selected source and the records or columns you want.',
-          error:{code:reason}});
+        send({answer:clarification?.answer??'Ask a read-only question that names the selected source and the records or columns you want.',
+          error:{code:reason},...(clarification&&{clarification:clarification.evidence})});
         return;
       }
       if (proof) {

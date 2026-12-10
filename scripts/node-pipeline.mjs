@@ -30,7 +30,7 @@ export function createNodePipeline(options) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources = {readers: new Map()}, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages = false,
-  supportingExcerpts = false, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, ...options} = {}) {
+  supportingExcerpts = false, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, allowSelectedSource = false, ...options} = {}) {
   resources.agentModules ??= Promise.all([
     import(new URL('lib/index.mjs', goalToToolRoot)),
     import(new URL('tools/index.mjs', goalToToolRoot)),
@@ -51,6 +51,8 @@ export function createWorkspacePipeline({resources = {readers: new Map()}, goalT
     import(new URL('skills/semantic-evidence-search/supporting-excerpt-tool.mjs',goalToToolRoot)),
     readFile(new URL('skills/semantic-evidence-search/supporting-excerpt-intent.sop',goalToToolRoot),'utf8')
   ]).then(([skill,routingText])=>({...skill,routingText,readings:supportingExcerptReadings??corroborationReadings})) : undefined;
-  const selectedSourceSkill=structuredTable===undefined ? options.selectedSourceSkill : prepareStructuredTable(structuredTable,goalToToolRoot);
+  const selectedSourceSkill=structuredTable===undefined ? options.selectedSourceSkill : prepareStructuredTable(structuredTable,goalToToolRoot,{
+    allowSelectedSource
+  });
   return createNodePipeline({resources, ...options, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue});
 }

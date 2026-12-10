@@ -124,7 +124,7 @@ export async function startAgent(
   const proofWorkspace = proof
     ? await tools.loadProofWorkspace(proof.text)
     : null;
-  const selectedSource = !reading && !proofWorkspace ? await selectedSourceSkill?.() : undefined;
+  const selectedSource = !reading && !proofWorkspace ? await selectedSourceSkill?.({mode:interpretationMode}) : undefined;
   const worldFacts =
     reading || proofWorkspace || selectedSource
       ? undefined
@@ -351,7 +351,13 @@ export async function startAgent(
   return {
     ground,
     releaseSourcePreparation,
-    ...(selectedSource && {presentSelectedSource:response=>selectedSource.present(response,{providers:selectedProviders})}),
+    ...(selectedSource && {
+      presentSelectedSource:response=>selectedSource.present(response,{providers:selectedProviders}),
+      clarifySelectedSource(reading,{text,originalText}){
+        if (text!==originalText||reading.error||reading.unread?.length||reading.goals.length!==1) return null;
+        return selectedSource.clarify?.(reading.goals[0].sop,{text,syntax:reading.syntax});
+      }
+    }),
     async projectSemantic(reading,evidence) {
       const base=await project(reading,evidence);
       if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
