@@ -176,6 +176,7 @@ function createScopedPipeline({
     function describeResponse(response, stopped, priorCalls) {
       if (response.question) return agent.questionText(response.question);
       if (response.status === 'solved') return describe(response);
+      if (response.presentedFailure === true) return response.cnlText;
       const observation = response.observation;
       return progress({
         response,
