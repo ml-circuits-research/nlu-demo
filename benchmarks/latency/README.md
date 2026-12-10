@@ -59,3 +59,9 @@ citations, and request URL, target type, timing, size, and cache status. The out
 path is outside the repository by default. Keep the two arithmetic, two
 encyclopedia, and ambiguous follow-up turns in the same session when comparing
 warm behavior.
+
+## Browser spelling
+
+On Pages revision `c7df4ef`, a fresh headless Chromium profile made zero requests under `build/spell/` over five turns in the default **Browser** mode. The page kept a single module worker and performed one navigation. The first arithmetic reply took 7.20 seconds on that public run and the next took 0.71 seconds. The cold start still includes the semantic reader and agent assets.
+
+In one paired localhost run with fresh profiles and the same five inputs, the first reply took 2.25 seconds with Browser selected and 3.59 seconds with Symbolic. The warm arithmetic reply took 0.66 and 0.67 seconds respectively. Symbolic loaded one 107,659-byte module and one 4,281,268-byte model ZIP during the first turn. No subsequent turn fetched either file. These single runs establish which assets load and show example timings. Browser dictionaries and local settings control the spelling suggestions visible in the editor.
