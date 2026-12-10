@@ -34,3 +34,5 @@ node benchmarks/receipt-continuation/score.mjs PANEL BASELINE_RESULTS CANDIDATE_
 ```
 
 Panel SHA-256 values are `7a38329377283456c023c23042bbac3430d6f31486bfdf5dc83273e40ea36b29` for development, `e4f0049233aef765d7b04d17062f9b4e80437615aba135598be82eb7222b7431` for confirmation, and `1c6f63656389f6befdd9ae5e18b8b6e959b4b1b91818c57fbe8eec24183eaec0` for public Stanford. Source licensing and the pinned Stanford distribution are listed in the [task-dialogue study](../task-dialogue/README.md).
+
+For the final activation check, the ordinary tolerant workspace Node configuration reproduced all 120 frozen candidate final replies and citations exactly. The separate packaged Node test exercised matching tool-module and ZIP assets, default versus explicit opt-in, explicit opt-out, strict mode, and the unmodified client entry. The client entry still keeps continuation disabled by default.
