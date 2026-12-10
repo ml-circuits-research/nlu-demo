@@ -2900,13 +2900,46 @@ function chooseStrategy(input, context = {}) {
   ranked.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
   return answer({ ranked, selected: ranked[0]?.name ?? null }, ranked.length ? "Try " + ranked[0].name + " under the declared cost model." : "No declared strategy fits the current budget.", { status: ranked.length ? "ok" : "not-found", complete: ranked.length > 0 });
 }
+function normalizeRankedPool(output, candidates, limit) {
+  if (!record2(output) || !Array.isArray(output.candidates) || output.candidates.length > limit || !Number.isSafeInteger(output.examined) || output.examined < output.candidates.length || output.examined > candidates.length || typeof output.modelId !== "string" || !output.modelId.trim() || output.modelId.length > 256) throw TypeError("Invalid premise ranker result");
+  const available = /* @__PURE__ */ new Map();
+  for (const candidate of candidates) {
+    const key = stableKey(candidate), entries = available.get(key) ?? [];
+    if (!available.has(key)) available.set(key, entries);
+    entries.push(candidate);
+  }
+  const ranked = output.candidates.map((entry, index) => {
+    if (!record2(entry) || !record2(entry.candidate) || !finite(entry.score)) throw TypeError("Each proposed premise requires a finite score");
+    const originals = available.get(stableKey(entry.candidate));
+    if (!originals?.length) throw TypeError("The ranker proposed a premise outside the supplied pool");
+    return { candidate: originals.pop(), score: entry.score, rank: index + 1 };
+  });
+  return { candidates: ranked, examined: output.examined, modelId: output.modelId };
+}
 async function intuition(input, context) {
-  if (!context.intuitionModel) return invalid("a validated intuition model must be supplied by the host");
+  const ranker = context.intuitionRanker;
+  if (!ranker && !context.intuitionModel) return invalid("a validated intuition model must be supplied by the host");
   if (!record2(input.goal) || !Array.isArray(input.candidates) || input.candidates.length > 1e4) return invalid("a goal and at most 10000 candidates are required");
   const limit = cap(input.limit, 16, 1e4);
   if (!limit) return invalid("limit must be positive");
-  const { rankCandidates } = await import("./intuition-2YNSXWZV.mjs");
-  const ranked = rankCandidates({ goal: input.goal, candidates: input.candidates, model: context.intuitionModel, limit });
+  let ranked;
+  if (ranker) {
+    if (typeof ranker !== "function") return invalid("the host must supply a callable premise ranker");
+    const { goal, candidates } = input;
+    if (!candidates.every(record2)) return invalid("each premise candidate must be a record");
+    try {
+      context.signal?.throwIfAborted();
+      const output = await ranker({ ...copy({ goal, candidates }), limit, signal: context.signal });
+      context.signal?.throwIfAborted();
+      ranked = normalizeRankedPool(output, candidates, limit);
+    } catch (error2) {
+      if (context.signal?.aborted) throw error2;
+      return invalid(error2 instanceof Error ? error2.message : "Premise ranking failed");
+    }
+  } else {
+    const { rankCandidates } = await import("./intuition-KXOYNTTH.mjs");
+    ranked = rankCandidates({ goal: input.goal, candidates: input.candidates, model: context.intuitionModel, limit });
+  }
   return answer({ ranked: ranked.candidates, examined: ranked.examined, modelId: ranked.modelId, retrievalComplete: false }, "Ranked " + ranked.examined + " retrieved candidates; " + ranked.candidates.length + " are proposed for symbolic checking.", { epistemic: "candidate" });
 }
 async function feedback(input, context) {

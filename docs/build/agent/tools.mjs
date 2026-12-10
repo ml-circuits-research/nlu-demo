@@ -16,7 +16,7 @@ import {
   registerToolDefinitions,
   result,
   workspaceRevisionText
-} from "./chunks/chunk-6T3GEF7J.mjs";
+} from "./chunks/chunk-O6VMFWBA.mjs";
 import {
   sha256
 } from "./chunks/chunk-UW34FR44.mjs";
@@ -26,6 +26,9 @@ import {
   readInterchangeSop,
   readZipFiles
 } from "./chunks/chunk-57I2FU3W.mjs";
+import {
+  solveCandidates
+} from "./chunks/chunk-NL5EFHE5.mjs";
 import {
   checkSemanticGoal,
   createValueWriter,
@@ -70,9 +73,9 @@ async function loadToolZip(input) {
 }
 
 // tools/skill-grounder.mjs
-var schema = (fields2) => ({
+var schema = (fields3) => ({
   open: false,
-  fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, {
+  fields: Object.fromEntries(Object.entries(fields3).map(([name, type]) => [name, {
     type: type.replace(/\?$/, ""),
     required: !type.endsWith("?")
   }]))
@@ -322,7 +325,7 @@ function createArithmeticGrounder({ grammarText }) {
 
 // skills/dialogue/history-reference.mjs
 var list = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
-var only = (node, fields2) => Object.keys(node ?? {}).every((key) => ["id", "type", ...fields2].includes(key));
+var only = (node, fields3) => Object.keys(node ?? {}).every((key) => ["id", "type", ...fields3].includes(key));
 var lower = (value) => typeof value === "string" ? value.toLowerCase() : "";
 var actions = /* @__PURE__ */ new Set(["summarize", "recap"]);
 var delivery = /* @__PURE__ */ new Set(["give", "provide", "show"]);
@@ -859,7 +862,7 @@ var QUERY_LIMIT = 16;
 var ROOT_FIELDS = /* @__PURE__ */ new Set(["id", "type", "concept", "possessor", "whole", "purpose", "property", "tense", "inferred"]);
 var ENTITY_FIELDS = /* @__PURE__ */ new Set(["id", "type", "concept", "name", "animacy", "gender"]);
 var LINK_FIELDS = /* @__PURE__ */ new Set(["id", "type", "concept", "agent", "tense"]);
-var allows = (wire, fields2) => Object.keys(wire).every((key) => fields2.has(key));
+var allows = (wire, fields3) => Object.keys(wire).every((key) => fields3.has(key));
 var unresolved = (status2, summary, value = {}) => result(value, summary, { status: status2, epistemic: "summary" });
 function namesOf(wire) {
   if (!wire || ![QUERY2, "semantic-goal.info"].includes(wire.type) || !allows(wire, ENTITY_FIELDS)) return [];
@@ -1078,7 +1081,7 @@ function syntaxAdmission(source2, explicit) {
   if (!wires.length || wires.length > 80) return null;
   const index = new Map(wires.map((wire) => [ref(wire.id), wire]));
   const clauses = wires.filter((wire) => wire.type === "syntax.clause");
-  if (clauses.some((clause2) => clause2.form === "interrogative")) return { interrogative: true, relatives: [] };
+  if (clauses.some((clause3) => clause3.form === "interrogative")) return { interrogative: true, relatives: [] };
   const links = /* @__PURE__ */ new Map();
   const embedded = /* @__PURE__ */ new Set();
   const relativeLinks = [];
@@ -1118,11 +1121,11 @@ function syntaxAdmission(source2, explicit) {
       for (const term of [first, ...rest]) linked(id, term);
     }
   }
-  const roots = clauses.filter((clause2) => !embedded.has(ref(clause2.id)));
+  const roots = clauses.filter((clause3) => !embedded.has(ref(clause3.id)));
   if (roots.length !== 1) return null;
   const [main] = roots;
   if (explicit ? main.form !== "imperative" || !remember.test(word(main.verb)) : main.form !== "declarative" || !main.subject || typeof main.verb !== "string") return null;
-  if (clauses.some((clause2) => clause2 !== main && !["declarative", "nonfinite"].includes(clause2.form))) return null;
+  if (clauses.some((clause3) => clause3 !== main && !["declarative", "nonfinite"].includes(clause3.form))) return null;
   const reachable = /* @__PURE__ */ new Set();
   function visit(id) {
     if (reachable.has(id)) return;
@@ -1130,20 +1133,20 @@ function syntaxAdmission(source2, explicit) {
     for (const target of links.get(id) ?? []) visit(target);
   }
   visit(ref(main.id));
-  if (clauses.some((clause2) => !reachable.has(ref(clause2.id)))) return null;
-  if (explicit && !clauses.some((clause2) => clause2 !== main && clause2.form === "declarative" && clause2.subject && clause2.verb))
+  if (clauses.some((clause3) => !reachable.has(ref(clause3.id)))) return null;
+  if (explicit && !clauses.some((clause3) => clause3 !== main && clause3.form === "declarative" && clause3.subject && clause3.verb))
     return null;
-  function missingComplement(clause2) {
-    const verb = word(clause2.verb);
-    if (clause2.complement || !naming.test(verb) && !supportVerb.test(verb) && !copula.test(verb)) return false;
-    return !copula.test(verb) || !list4(clause2.modifier).some((term) => typeof term === "string" || ref(term)) && !(links.get(ref(clause2.id)) ?? []).some((id) => id !== ref(clause2.subject));
+  function missingComplement(clause3) {
+    const verb = word(clause3.verb);
+    if (clause3.complement || !naming.test(verb) && !supportVerb.test(verb) && !copula.test(verb)) return false;
+    return !copula.test(verb) || !list4(clause3.modifier).some((term) => typeof term === "string" || ref(term)) && !(links.get(ref(clause3.id)) ?? []).some((id) => id !== ref(clause3.subject));
   }
   return {
     missing: clauses.some(missingComplement),
     relatives: relativeLinks.filter(({ from }) => reachable.has(from)).map(({ token }) => token),
     contracted: contractedCopula.test(word(main.verb)),
     subjectHead: word(index.get(ref(main.subject))?.head),
-    interrogative: clauses.some((clause2) => list4(clause2.modifier).some((term) => /^(?:how|why|what|where|when)$/iu.test(word(term))))
+    interrogative: clauses.some((clause3) => list4(clause3.modifier).some((term) => /^(?:how|why|what|where|when)$/iu.test(word(term))))
   };
 }
 function statementAdmission(read, text, syntax) {
@@ -1517,12 +1520,12 @@ function recoveredQuestion(checked, syntax, word2) {
   }
   return wires.some(
     (wire) => wire.type === "syntax.nominal" && String(wire.head).toLowerCase() === word2 && wires.some(
-      (clause2) => clause2.type === "syntax.clause" && ["subject", "complement"].some(
-        (role) => asList3(clause2[role]).some((v) => v?.$ref === wire.id.$ref)
+      (clause3) => clause3.type === "syntax.clause" && ["subject", "complement"].some(
+        (role) => asList3(clause3[role]).some((v) => v?.$ref === wire.id.$ref)
       )
     )
   ) || wires.some(
-    (clause2) => clause2.type === "syntax.clause" && asList3(clause2.modifier).some(
+    (clause3) => clause3.type === "syntax.clause" && asList3(clause3.modifier).some(
       (v) => typeof v === "string" && v.toLowerCase() === word2
     )
   );
@@ -1615,7 +1618,7 @@ var ref2 = (id) => ({ $ref: id });
 var asList4 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
 var words2 = (value) => String(value ?? "").normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 var normalize = (value) => words2(value).join(" ");
-var allowed = (wire, fields2) => Object.keys(wire).every((key) => ["id", "type", ...fields2].includes(key));
+var allowed = (wire, fields3) => Object.keys(wire).every((key) => ["id", "type", ...fields3].includes(key));
 var sourceForms = [
   /^(?:what|which) is (?:your|the) source(?: for (?:that|this|the) answer)?$/iu,
   /^which source did you use$/iu,
@@ -1740,8 +1743,8 @@ function followupReference(text, reading2, { roles, references: references2 }) {
   const form = normalize(noun?.head);
   if (noun?.type !== "syntax.nominal" || !references2.has(form) || !allowed(noun, ["head", "dependent"])) return null;
   if (roles.has(form) && normalize(noun.dependent) !== "the") return null;
-  const phrase = roles.has(form) ? "the " + form : form;
-  const pattern = new RegExp("\\b" + phrase + "\\b", "giu");
+  const phrase2 = roles.has(form) ? "the " + form : form;
+  const pattern = new RegExp("\\b" + phrase2 + "\\b", "giu");
   if ([...text.matchAll(pattern)].length !== 1) return null;
   return { form, pattern };
 }
@@ -2127,10 +2130,10 @@ var normalizeQuestion = (text) => text.normalize("NFC").trim().replace(/\s+/gu, 
 var terms = (text) => [...new Set((text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) ?? []).filter((word2) => !STOP.has(word2)))];
 var questionClass = (text) => text.startsWith("which person ") ? "who" : year.test(text) ? "when" : text.split(" ", 1)[0];
 var protectedScope = (text) => (text.match(/\b(?:[0-9]+|no|not|never|without|except|before|after|from|to|between|since|until)\b/gu) ?? []).join(" ");
-function sameSharedOrder(query4, candidate) {
+function sameSharedOrder(query5, candidate) {
   const other = terms(candidate);
-  const left = query4.filter((word2) => other.includes(word2));
-  const right = other.filter((word2) => query4.includes(word2));
+  const left = query5.filter((word2) => other.includes(word2));
+  const right = other.filter((word2) => query5.includes(word2));
   return left.every((word2, i) => word2 === right[i]);
 }
 function standAlone(sop) {
@@ -2158,10 +2161,10 @@ function createEquivalence(roles) {
 }
 function questionText(text) {
   if (typeof text !== "string" || text.length > 1024) return null;
-  const query4 = normalizeQuestion(text);
-  const unwrapped = query4.replace(WRAPPER, "");
-  const root = unwrapped === query4 ? query4 : unwrapped.replace(/^(?:"([^"]+)"|“([^”]+)”)$/u, (_, plain, curly) => normalizeQuestion(plain ?? curly));
-  return (WH.test(root) || year.test(root)) && !root.includes("?") && !VOLATILE.test(root) && !DEICTIC.test(root) ? { query: query4, root } : null;
+  const query5 = normalizeQuestion(text);
+  const unwrapped = query5.replace(WRAPPER, "");
+  const root = unwrapped === query5 ? query5 : unwrapped.replace(/^(?:"([^"]+)"|“([^”]+)”)$/u, (_, plain, curly) => normalizeQuestion(plain ?? curly));
+  return (WH.test(root) || year.test(root)) && !root.includes("?") && !VOLATILE.test(root) && !DEICTIC.test(root) ? { query: query5, root } : null;
 }
 function isQuestionCandidate(sop, text) {
   return questionText(text) !== null && standAlone(sop);
@@ -2208,10 +2211,10 @@ function createIndex(records3, roles) {
   function lookup(text, { exactOnly = false, threshold = LIMIT } = {}) {
     const compatible = questionText(text);
     if (!compatible) return { status: "unmatched" };
-    const { query: query4, root } = compatible;
-    if (exact.has(query4)) return resultFor(exact.get(query4), "exact");
+    const { query: query5, root } = compatible;
+    if (exact.has(query5)) return resultFor(exact.get(query5), "exact");
     if (exactOnly) return { status: "unmatched" };
-    if (query4 !== root && exact.has(root)) return resultFor(exact.get(root), "paraphrase");
+    if (query5 !== root && exact.has(root)) return resultFor(exact.get(root), "paraphrase");
     const pattern = equivalence(root);
     if (pattern && equivalents.has(pattern)) return resultFor(equivalents.get(pattern), "paraphrase");
     const overlap = /* @__PURE__ */ new Map();
@@ -2324,7 +2327,7 @@ var frames = [
   ]
 ];
 var normalize2 = (word2) => word2.trim().toLowerCase().replace(/\s+/gu, " ");
-var allowed2 = (wire, fields2) => Object.keys(wire).every((key) => ["id", "type", ...fields2].includes(key));
+var allowed2 = (wire, fields3) => Object.keys(wire).every((key) => ["id", "type", ...fields3].includes(key));
 function groundDefinition(sop, { text = "" } = {}) {
   let wires;
   try {
@@ -2418,8 +2421,267 @@ var lexicalTools = [
   }
 ];
 
-// skills/world-facts/index.mjs
+// skills/proof-query/workspace.mjs
+var moduleName = "proof-board";
+var fields2 = {
+  workspace: [["name", "string", true]],
+  proposition: [["label", "string", true], ["alias", "string", false, true]],
+  assertion: [["name", "string", true], ["proposition", "ref", true]],
+  rule: [["name", "string", true], ["premise", "ref", true, true], ["conclusion", "ref", true]]
+};
+var schemaHeader = "@proof-board core.module name=proof-board version=1 " + Object.keys(fields2).map((name) => "exports=" + name).join(" ");
+var fieldSpecs = Object.entries(fields2).map(([name, spec]) => [moduleName + "." + name, spec]);
+var schemas = Object.fromEntries(fieldSpecs.map(([name, spec]) => [name, { open: false, fields: Object.fromEntries(spec.map(([key, kind, required, many]) => [key, { type: many ? "term" : kind, required }])) }]));
+var proofWorkspaceSchema = [schemaHeader, ...fieldSpecs.flatMap(([name, spec]) => [
+  "@" + name + " core.type of=" + name + " closed=true",
+  ...spec.map(([key, kind, required, many]) => "@" + name + "." + key + " core.slot of=" + name + " key=" + key + " kind=" + kind + (kind === "ref" ? " type=proof-board.proposition" : "") + (many ? " many=true" : "") + (required ? " required=true present=true" : ""))
+])].join("\n") + "\n";
+var boards = /* @__PURE__ */ new WeakMap();
+var asList5 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
+var normalizeLabel = (value) => typeof value === "string" ? value.normalize("NFKC").trim().toLowerCase().replace(/\s+/gu, " ") : "";
+var phrase = (value) => typeof value === "string" && value.length <= 96 && /^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} _'-]*$/u.test(value);
+async function loadProofWorkspace(source2) {
+  if (typeof source2 !== "string" || source2.length > 32768 || /[\uD800-\uDFFF]/u.test(source2))
+    throw new TypeError("Supply a proof board as bounded UTF-8 SOP text.");
+  const { wires } = parseSop(source2);
+  const errors = validateWires(wires, schemas);
+  if (errors.length) throw new TypeError(errors[0]);
+  const roots = wires.filter((wire) => wire.type === "proof-board.workspace");
+  const symbols = wires.filter((wire) => wire.type === "proof-board.proposition");
+  const premises = wires.filter((wire) => ["proof-board.assertion", "proof-board.rule"].includes(wire.type));
+  if (roots.length !== 1 || !phrase(roots[0].name) || !symbols.length || symbols.length > 96 || !premises.length || premises.length > 128)
+    throw new TypeError("A proof board needs one workspace, 1\u201396 propositions and 1\u2013128 premises.");
+  const byAtom = /* @__PURE__ */ new Map(), labels = /* @__PURE__ */ new Map(), byPremise = /* @__PURE__ */ new Map();
+  const propositions = symbols.map((symbol) => {
+    const aliases = asList5(symbol.alias);
+    if (aliases.length > 8 || ![symbol.label, ...aliases].every(phrase))
+      throw new TypeError("Invalid proposition label or aliases on @" + symbol.id.$ref);
+    const record = Object.freeze({ atom: symbol.id.$ref, label: symbol.label, aliases: Object.freeze(aliases) });
+    for (const name of [record.label, ...record.aliases]) {
+      const key = normalizeLabel(name);
+      if (labels.has(key)) throw new TypeError("Duplicate proof proposition label " + name);
+      labels.set(key, record);
+    }
+    byAtom.set(record.atom, record);
+    return record;
+  });
+  function atom(ref4) {
+    if (typeof ref4?.$ref !== "string" || !byAtom.has(ref4.$ref))
+      throw new TypeError("Proof premises must reference a declared proposition.");
+    return ref4.$ref;
+  }
+  const candidates = premises.map((premise) => {
+    const id2 = premise.id.$ref;
+    if (!phrase(premise.name)) throw new TypeError("Invalid premise name on @" + id2);
+    const assertion = premise.type === "proof-board.assertion";
+    const head = atom(assertion ? premise.proposition : premise.conclusion);
+    const body = assertion ? [] : asList5(premise.premise).map(atom);
+    if (!assertion && (!body.length || body.length > 8 || new Set(body).size !== body.length))
+      throw new TypeError("Rules need 1\u20138 distinct premises on @" + id2);
+    byPremise.set(id2, Object.freeze({ id: id2, name: premise.name, kind: assertion ? "assertion" : "rule", head, body: Object.freeze(body) }));
+    const roles = assertion ? { atom: head } : { head, body: Object.freeze(body) };
+    return Object.freeze({ id: id2, concept: assertion ? "assertion" : "rule", roles: Object.freeze(roles) });
+  });
+  const id = "proof-board:sha256:" + await sha256(source2);
+  const workspace = Object.freeze({
+    id,
+    name: roots[0].name,
+    propositions: Object.freeze(propositions),
+    premiseCount: candidates.length
+  });
+  const known = candidates.filter((candidate) => candidate.concept === "assertion").map((candidate) => candidate.roles.atom);
+  boards.set(workspace, Object.freeze({
+    label: (name) => labels.get(name),
+    proposition: (id2) => byAtom.get(id2),
+    premise: (id2) => byPremise.get(id2),
+    candidates: Object.freeze(candidates),
+    known: Object.freeze([...new Set(known)])
+  }));
+  return workspace;
+}
+function loadedBoard(workspace) {
+  return boards.get(workspace);
+}
+async function loadProofExampleZip(bytes) {
+  const files = await readZipFiles(bytes, { maxBytes: 64 * 1024, maxFiles: 2 });
+  if (files.size !== 2 || files.get("schema.sop") !== proofWorkspaceSchema || !files.has("example.sop"))
+    throw new TypeError("Expected the canonical proof-board schema and example SOP.");
+  const source2 = files.get("example.sop");
+  await loadProofWorkspace(source2);
+  return source2;
+}
+
+// skills/proof-query/index.mjs
+var proofQueryTool = "proof.verify-workspace";
+var proofRankingTool = "intuition-relevance";
 var query3 = "semantic-goal.query";
+var task2 = "semantic-goal.task";
+var info2 = "semantic-goal.info";
+var nominal2 = "syntax.nominal";
+var clause2 = "syntax.clause";
+var only3 = (node, keys) => Object.keys(node ?? {}).every((key) => ["id", "type", ...keys].includes(key));
+var requestForm = /^(?:(please\s+)?prove\s+|((?:can|could)\s+you)\s+prove\s+)([\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N} _'-]*)[?.]?$/iu;
+var maxLimit = 32;
+var maxOperations = 2e4;
+var validLimit = (limit) => Number.isSafeInteger(limit) && limit >= 1 && limit <= maxLimit;
+function surfaceWitness(text, syntax) {
+  if (typeof text !== "string" || text.length > 160 || !Array.isArray(syntax) || syntax.length !== 1 || typeof syntax[0] !== "string" || syntax[0].length > 4096) return null;
+  const match = requestForm.exec(text.trim());
+  if (!match) return null;
+  const [, please, question, name] = match;
+  const target = normalizeLabel(name);
+  const { wires } = parseSop(syntax[0]);
+  const head = wires.find((wire) => wire.type === clause2);
+  const referred = (ref4) => wires.find((wire) => wire.id.$ref === ref4?.$ref);
+  const subject = referred(head?.subject), object = referred(head?.complement);
+  if (!head || object?.type !== nominal2 || !only3(object, ["head", "dependent"]) || typeof object.head !== "string" || !asList5(object.dependent).every((term) => typeof term === "string")) return null;
+  const terms2 = [...asList5(object.dependent), object.head];
+  const discourse = normalizeLabel(head.discourse);
+  if (discourse !== (please ? "please" : "")) return null;
+  if (head.form === "fragment" && !question && !please && wires.length === 2 && only3(head, ["form", "complement", "modifier"]) && normalizeLabel(terms2.shift()) === "prove") {
+    const echoed = normalizeLabel([...terms2, ...asList5(head.modifier)].join(" "));
+    return echoed === target ? { target, fragment: true } : null;
+  }
+  if (normalizeLabel(head.verb) !== "prove" || normalizeLabel([...terms2, ...asList5(head.modifier)].join(" ")) !== target || !only3(head, ["form", "verb", "subject", "auxiliary", "complement", "discourse", "modifier"])) return null;
+  const interrogative = question && wires.length === 3 && head.form === "interrogative" && ["can", "could"].includes(normalizeLabel(head.auxiliary)) && normalizeLabel(question).startsWith(normalizeLabel(head.auxiliary) + " ") && subject?.type === nominal2 && normalizeLabel(subject.head) === "you" && only3(subject, ["head"]);
+  const imperative = !question && wires.length === 2 && head.form === "imperative" && head.subject === void 0 && head.auxiliary === void 0;
+  return interrogative || imperative ? { target, fragment: false } : null;
+}
+function compatibleGoal(sop, witness) {
+  if (typeof sop !== "string" || sop.length > 4096 || !checkSemanticGoal(sop).ok) return false;
+  const { wires } = parseSop(sop);
+  const [root, term] = wires;
+  const target = new Set(witness.target.split(" "));
+  const supports = (value) => typeof value === "string" && normalizeLabel(value).split(" ").every((word2) => target.has(word2));
+  if (witness.fragment) {
+    const properties = asList5(root.property);
+    return wires.length === 1 && root.type === query3 && only3(root, ["concept", "name", "property", "quantity"]) && properties.includes("prove") && supports(root.concept) && properties.filter((value) => value !== "prove").every(supports) && asList5(root.name).every(supports);
+  }
+  if (![task2, query3].includes(root.type) || root.concept !== "prove" || root.agent !== "assistant" || !only3(root, ["concept", "agent", "theme", "modality", "polarity"]) || root.modality !== void 0 && !["ability", "possibility"].includes(root.modality) || root.polarity !== void 0 && root.polarity !== "asked") return false;
+  if (wires.length === 1) return supports(root.theme);
+  return wires.length === 2 && root.theme?.$ref === term.id.$ref && [query3, info2, task2].includes(term.type) && only3(term, ["concept", "name", "property", "theme", "quantity"]) && (term.concept !== void 0 || term.name !== void 0) && [term.concept, ...asList5(term.name), ...asList5(term.property), ...asList5(term.theme)].filter((value) => value !== void 0).every(supports);
+}
+function proofInput(workspace, board, proposition, limit) {
+  return {
+    sourceId: workspace.id,
+    goal: { concept: "prove", target: proposition.atom, known: board.known },
+    candidates: board.candidates,
+    limit
+  };
+}
+function groundProofQuery(sop, { text, syntax, unread, workspace, limit = 12 } = {}) {
+  if (unread !== void 0 && (!Array.isArray(unread) || unread.length)) return { status: "unmatched" };
+  try {
+    const witness = surfaceWitness(text, syntax);
+    if (!witness || !compatibleGoal(sop, witness)) return { status: "unmatched" };
+    const board = loadedBoard(workspace);
+    if (!board) return { status: "needs_input", reason: "missing-proof-workspace", message: "Select a proof workspace first." };
+    const proposition = board.label(witness.target) ?? board.label(witness.target.replace(/^the /u, ""));
+    if (!proposition) return {
+      status: "needs_input",
+      reason: "unknown-proof-target",
+      message: "Which proposition in the selected proof workspace should I verify?"
+    };
+    if (!validLimit(limit)) return { status: "unmatched" };
+    return {
+      status: "grounded",
+      tool: proofQueryTool,
+      skill: "workspace-proof",
+      requestText: cognitiveRequest(proofQueryTool, proofInput(workspace, board, proposition, limit)),
+      evidence: {
+        sourceId: workspace.id,
+        target: proposition.label,
+        atom: proposition.atom,
+        originalSemanticGoal: sop,
+        originalSyntax: syntax[0],
+        ...witness.fragment && { recoveredProofIntent: true }
+      }
+    };
+  } catch {
+    return { status: "unmatched" };
+  }
+}
+function orderedPremises(board, support) {
+  const pending = support.map((id) => board.premise(id));
+  const introduced = /* @__PURE__ */ new Set(), steps = [];
+  while (pending.length) {
+    const index = pending.findIndex((premise2) => premise2?.body.every((atom) => introduced.has(atom)));
+    if (index < 0) throw new Error("Verified support could not be presented in dependency order");
+    const [premise] = pending.splice(index, 1);
+    introduced.add(premise.head);
+    steps.push({
+      id: premise.id,
+      name: premise.name,
+      relation: premise.kind,
+      conclusion: { atom: premise.head, label: board.proposition(premise.head).label },
+      premises: premise.body.map((atom) => ({ atom, label: board.proposition(atom).label }))
+    });
+  }
+  return steps;
+}
+function stop2(message, status2 = "invalid") {
+  return result({}, message, { status: status2, epistemic: "summary" });
+}
+var proofQueryTools = [{
+  name: proofQueryTool,
+  family: "verification",
+  kind: "read",
+  description: "Verify a named proposition using ranked premises from the selected finite proof workspace.",
+  semantics: "Check a positive Horn proof relative to the selected supplied premises. Rank scores contribute no proof evidence.",
+  limits: "Up to 128 supplied premises, 1\u201332 ranked candidates, and 20,000 verifier operations. Failure to prove leaves the proposition unknown.",
+  inputFields: [field("sourceId", "string"), field("goal", "Record"), field("candidates", "Records"), field("limit", "integer")],
+  dependencies: [{ tool: proofRankingTool, as: "ranking" }],
+  sample: { input: { sourceId: "missing", goal: { concept: "prove", target: "missing" }, candidates: [], limit: 12 }, expectedStatus: "not-found" },
+  run(input, { proofWorkspace, evidence, signal } = {}) {
+    const workspace = typeof proofWorkspace === "function" ? proofWorkspace() : proofWorkspace;
+    const board = loadedBoard(workspace);
+    if (!board || input.sourceId !== workspace.id)
+      return stop2("The selected proof workspace is no longer available.", "not-found");
+    const proposition = board.proposition(input.goal?.target);
+    if (!proposition || !validLimit(input.limit) || !Array.isArray(input.candidates) || input.candidates.length !== board.candidates.length || stableKey(input) !== stableKey(proofInput(workspace, board, proposition, input.limit)))
+      return stop2("The proposed proof input does not match the selected workspace.");
+    const ranking = evidence?.ranking;
+    if (!Array.isArray(ranking?.ranked) || ranking.ranked.length !== Math.min(input.limit, board.candidates.length) || ranking.examined !== board.candidates.length || ranking.retrievalComplete !== false || typeof ranking.modelId !== "string" || ranking.modelId.length > 160)
+      return stop2("No checked ranking receipt was available.");
+    const byId = new Map(board.candidates.map((candidate) => [candidate.id, candidate])), seen = /* @__PURE__ */ new Set(), chosen = [];
+    for (const row of ranking.ranked) {
+      const entry = byId.get(row?.candidate?.id);
+      if (!entry || seen.has(entry.id) || stableKey(entry) !== stableKey(row.candidate))
+        return stop2("The ranker proposed a premise outside the selected workspace.");
+      seen.add(entry.id);
+      chosen.push(entry);
+    }
+    signal?.throwIfAborted();
+    const checked = solveCandidates(input.goal, chosen, { maxOperations });
+    const scope = {
+      sourceId: workspace.id,
+      workspace: workspace.name,
+      target: proposition.label,
+      atom: proposition.atom,
+      modelId: ranking.modelId,
+      candidateIds: chosen.map((candidate) => candidate.id),
+      operations: checked.operations,
+      verifier: checked.verifier,
+      verificationComplete: checked.complete
+    };
+    if (!checked.solved)
+      return result(
+        { ...scope, proofStatus: "unknown", established: false, proof: [] },
+        "I could not establish " + proposition.label + " from the " + chosen.length + " ranked premises in " + workspace.name + ".",
+        { epistemic: "summary", evidence: [{ sourceId: scope.sourceId, kind: "checked-selection" }] }
+      );
+    const proof = orderedPremises(board, checked.support);
+    const chain = proof.map((premise) => premise.relation === "assertion" ? premise.name + " establishes " + premise.conclusion.label + "." : premise.name + " uses " + premise.premises.map((term) => term.label).join(" and ") + " to establish " + premise.conclusion.label + ".");
+    return result(
+      { ...scope, proofStatus: "proved", established: true, proof },
+      "Verified " + proposition.label + " within " + workspace.name + ".\n" + chain.join("\n"),
+      { epistemic: "observed", evidence: proof.map((step) => ({ sourceId: scope.sourceId, premiseId: step.id, relation: step.relation })) }
+    );
+  }
+}];
+
+// skills/world-facts/index.mjs
+var query4 = "semantic-goal.query";
 var tool = "knowledge.lookup-world-fact";
 var list5 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
 var normalized = (value) => typeof value === "string" ? value.normalize("NFKC").toLowerCase().trim().replace(/\s+/gu, " ") : "";
@@ -2447,7 +2709,7 @@ function tree(wires) {
   const wiresById = new Map(wires.map((wire) => [wire.id.$ref, wire]));
   const seen = /* @__PURE__ */ new Set();
   function visit(wire) {
-    if (wire?.type !== query3 || seen.has(wire.id.$ref)) throw new Error("Expected one plain semantic query tree");
+    if (wire?.type !== query4 || seen.has(wire.id.$ref)) throw new Error("Expected one plain semantic query tree");
     seen.add(wire.id.$ref);
     const node = {};
     for (const [role, term] of Object.entries(wire)) {
@@ -2654,6 +2916,7 @@ var worldFactTools = Object.freeze([{
 var conversationToolDefinitions = Object.freeze([
   ...defaultTools,
   ...knowledgeTools,
+  ...proofQueryTools,
   ...worldFactTools,
   ...factualTools,
   ...claimTools,
@@ -2732,8 +2995,8 @@ function renderInputClarification(question, { catalog } = {}) {
   if (!shown) return question?.cnl ?? null;
   const { type, types: types2 } = shown, label = labelOf(question);
   if (type.kind === "record") {
-    const fields2 = [...type.fields].map(([key, field2]) => key + " (" + typeLabel(types2.get(field2.datatype), types2) + (field2.required ? ", required" : ", optional") + ")");
-    return "What should I use for " + label + "? Reply with a JSON object" + (fields2.length ? " containing the relevant fields. Available fields are " + fields2.join(", ") + "." : ".");
+    const fields3 = [...type.fields].map(([key, field2]) => key + " (" + typeLabel(types2.get(field2.datatype), types2) + (field2.required ? ", required" : ", optional") + ")");
+    return "What should I use for " + label + "? Reply with a JSON object" + (fields3.length ? " containing the relevant fields. Available fields are " + fields3.join(", ") + "." : ".");
   }
   if (type.kind === "list" && numeric(types2.get(type.item), types2)) {
     return "Which " + pluralType(types2.get(type.item), types2) + " should I use for " + label + "? Reply with a list like 3, 8 and 10." + constraints(type);
@@ -2994,15 +3257,15 @@ function selectedSyntax(source2) {
       connector = relation2.marker.toLowerCase();
       values = terms2(relation2.to);
     } else if (relation2.marker === void 0) {
-      const clause2 = pick(relation2.to, "syntax.clause", ["form", "verb", "complement"]);
-      if (clause2?.form !== "nonfinite" || clause2.verb?.toLowerCase?.() !== "using") return null;
+      const clause3 = pick(relation2.to, "syntax.clause", ["form", "verb", "complement"]);
+      if (clause3?.form !== "nonfinite" || clause3.verb?.toLowerCase?.() !== "using") return null;
       connector = "using";
-      values = terms2(clause2.complement);
+      values = terms2(clause3.complement);
     } else {
       return null;
     }
-    const nominal2 = antecedent === "same" && byId.get(root.complement.$ref).dependent ? "the same" : antecedent;
-    prefix2 = [initialNow ? "now" : "", verb, nominal2, cue, connector].filter(Boolean).join(" ");
+    const nominal3 = antecedent === "same" && byId.get(root.complement.$ref).dependent ? "the same" : antecedent;
+    prefix2 = [initialNow ? "now" : "", verb, nominal3, cue, connector].filter(Boolean).join(" ");
     return values && complete() ? { verb, cue, antecedent, connector, prefix: prefix2, values } : null;
   }
   return values && complete() ? { verb, cue, prefix: prefix2, suffix, values } : null;
@@ -3100,22 +3363,22 @@ function selectedFragment(source2, syntax, text) {
   const { pick, terms: terms2, complete } = syntaxGraph(wires, root);
   const complements = list6(root.complement);
   if (complements.length < 1 || complements.length > 2) return null;
-  const nominal2 = pick(complements[0], "syntax.nominal", ["head"]);
-  if (typeof nominal2?.head !== "string") return null;
+  const nominal3 = pick(complements[0], "syntax.nominal", ["head"]);
+  if (typeof nominal3?.head !== "string") return null;
   let operand = complements[1];
   if (!operand) {
-    const relation2 = wires.find((wire) => wire.type === "syntax.relation" && equal(wire.from, nominal2.id));
+    const relation2 = wires.find((wire) => wire.type === "syntax.relation" && equal(wire.from, nominal3.id));
     operand = pick(relation2?.id, "syntax.relation", ["from", "to"])?.to;
   }
   const values = terms2(operand);
   if (!values || !complete()) return null;
   const { wires: goal } = parseSop(source2);
   const [node] = goal;
-  if (goal.length !== 1 || node.type !== "semantic-goal.query" || !keysWithin(node, ["name", "property"]) || node.name?.toLowerCase?.() !== nominal2.head.toLowerCase()) return null;
+  if (goal.length !== 1 || node.type !== "semantic-goal.query" || !keysWithin(node, ["name", "property"]) || node.name?.toLowerCase?.() !== nominal3.head.toLowerCase()) return null;
   const properties = list6(node.property);
   if (properties.length && (!properties.every((term) => typeof term === "string" && number.test(term)) || !equal(properties.map(Number), values))) return null;
-  const replacement = replacementText(text, { prefix: nominal2.head.toLowerCase() });
-  return replacement && explicitValues(replacement, values) ? { concept: nominal2.head, values } : null;
+  const replacement = replacementText(text, { prefix: nominal3.head.toLowerCase() });
+  return replacement && explicitValues(replacement, values) ? { concept: nominal3.head, values } : null;
 }
 function createContinuationGrounder({ catalog, ground }) {
   if (!catalog?.types || !Array.isArray(catalog.tools) || typeof ground !== "function")
@@ -3313,10 +3576,10 @@ function phraseScore(terms2, title, text, idf) {
   const sequence = tokenize(text).join(" ");
   const nameSequence = name.join(" ");
   for (let index = 1; index < terms2.length; index++) {
-    const phrase = " " + terms2[index - 1] + " " + terms2[index] + " ";
+    const phrase2 = " " + terms2[index - 1] + " " + terms2[index] + " ";
     const weight = Math.min(idf.get(terms2[index - 1]) ?? 1, idf.get(terms2[index]) ?? 1);
-    if ((" " + sequence + " ").includes(phrase)) score += 0.65 * weight;
-    if ((" " + nameSequence + " ").includes(phrase)) score += 1.5 * weight;
+    if ((" " + sequence + " ").includes(phrase2)) score += 0.65 * weight;
+    if ((" " + nameSequence + " ").includes(phrase2)) score += 1.5 * weight;
   }
   return score;
 }
@@ -3355,11 +3618,11 @@ function createPassageSearch({ loadShard, cacheShards = 48, describeRecord = sim
     }
     return pending;
   }
-  async function search(query4, { limit = 5, maxShards = 32, maxPostings = 16e4, maxBytes = 8e6, signal } = {}) {
-    if (typeof query4 !== "string" || query4.length > 2048 || !bound(limit, 1, 20) || !bound(maxShards, 1, 128) || !bound(maxPostings, 1, 1e6) || !bound(maxBytes, 1, 64e6))
+  async function search(query5, { limit = 5, maxShards = 32, maxPostings = 16e4, maxBytes = 8e6, signal } = {}) {
+    if (typeof query5 !== "string" || query5.length > 2048 || !bound(limit, 1, 20) || !bound(maxShards, 1, 128) || !bound(maxPostings, 1, 1e6) || !bound(maxBytes, 1, 64e6))
       throw new TypeError("Invalid passage query or retrieval budget");
     signal?.throwIfAborted();
-    const queryTerms = tokenize(query4), terms2 = [...new Set(queryTerms)].slice(0, 12);
+    const queryTerms = tokenize(query5), terms2 = [...new Set(queryTerms)].slice(0, 12);
     let complete = new Set(queryTerms).size <= 12;
     let examined = 0, bytes = 0;
     const seen = /* @__PURE__ */ new Map();
@@ -3469,12 +3732,15 @@ export {
   factualTools,
   groundDefinition,
   groundPassageQuestion,
+  groundProofQuery,
   groundWorldFact,
   inspectToolBindings,
   interpretInputAnswer,
   isQuestionCandidate,
   knowledgeTools,
   loadLexiconZip,
+  loadProofExampleZip,
+  loadProofWorkspace,
   loadQuestionIndex,
   loadSkillSelectionZip,
   loadToolBindings,

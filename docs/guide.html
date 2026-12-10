@@ -84,6 +84,21 @@
         >
         contains reviewed examples for replay.
       </p>
+      <h2>Proving a conclusion</h2>
+      <p>
+        Open “Explore a proof” to inspect a small board of named premises and
+        rules. Start the session and ask “Can you prove launch readiness?”.
+        You can edit the board and start a new session to try another set of
+        premises. Each rule derives its conclusion when all its premises hold.
+      </p>
+      <p>
+        Choose the compact model or the 57,841-parameter graph model to rank
+        candidate premises. A separate symbolic check follows the selected
+        rules to the requested conclusion and records its supporting premises.
+        An incomplete selection can leave a conclusion unproved. The
+        <a href="https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/intuition-graph">graph ranking experiment</a>
+        reports verified proofs at several premise budgets.
+      </p>
       <h2>Looking up an attribute</h2>
       <p>
         Ask “How many sides does a hexagon have?” The world-fact skill matches
@@ -110,7 +125,7 @@
       <h2>Reading your own text</h2>
       <p>
         Open “Read a passage”, paste up to 10,000 characters and start a passage
-        session. Ask questions about the text. The tool planner uses only the
+        session. Ask questions about the text, then ask “Show me your source.” to recover the verified excerpt. The tool planner uses only the
         selected passage as its source and highlights the words behind each
         answer. Each passage has a content digest so an earlier citation cannot
         silently refer to replacement text. Starting a new session clears the

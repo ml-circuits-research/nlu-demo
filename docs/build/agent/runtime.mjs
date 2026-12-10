@@ -10,7 +10,7 @@ import {
   registerToolDefinitions,
   validateOutcomeFacts,
   workspaceRevisionText
-} from "./chunks/chunk-6T3GEF7J.mjs";
+} from "./chunks/chunk-O6VMFWBA.mjs";
 import {
   lookupGoalPattern,
   relevantRetrievalPatterns
@@ -51,7 +51,8 @@ import {
 } from "./chunks/chunk-57I2FU3W.mjs";
 import {
   createEpisodeCollector
-} from "./chunks/chunk-6XCNBAZV.mjs";
+} from "./chunks/chunk-PX2F7JAG.mjs";
+import "./chunks/chunk-NL5EFHE5.mjs";
 import {
   loadModel
 } from "./chunks/chunk-ICVBLTCD.mjs";
@@ -4558,14 +4559,15 @@ function replaceInput(text, input) {
   }
   return emitSemantic(all.filter((w) => !used.has(w.id.$ref) || reachable.has(w.id.$ref)), { sourceText: text });
 }
-function createThinkingSession({ sessionId = "thinking", intuitionModel, definitions: definitions2 = defaultTools, compiled = buildToolCatalog(definitions2), facts = [], tasks = [], questions = [], maxJobs = 100, maxSnapshotBytes = 32 * 1024 * 1024, runOptions = {}, historySource, clock = () => Date.now(), monotonicClock = now, context = {}, snapshotText } = {}) {
+function createThinkingSession({ sessionId = "thinking", intuitionModel, intuitionRanker, definitions: definitions2 = defaultTools, compiled = buildToolCatalog(definitions2), facts = [], tasks = [], questions = [], maxJobs = 100, maxSnapshotBytes = 32 * 1024 * 1024, runOptions = {}, historySource, clock = () => Date.now(), monotonicClock = now, context = {}, snapshotText } = {}) {
   if (!safe(sessionId) || !Number.isSafeInteger(maxJobs) || maxJobs < 1 || !Number.isSafeInteger(maxSnapshotBytes) || maxSnapshotBytes < 1) throw Error("Invalid thinking session configuration");
+  if (intuitionRanker !== void 0 && typeof intuitionRanker !== "function") throw new TypeError("intuitionRanker must be callable");
   if (historySource !== void 0 && typeof historySource !== "function") throw new TypeError("historySource must be a read-only callback");
   let hostHistory;
   let dialogue, sequence = 0, busy = false, lastJob = null, contextSeeded = false, workspaceContextRevision = null, confirmedSnapshot = null;
   const history = () => historySource ? hostHistory ?? visibleHistory(historySource, dialogue?.history ?? []) : (dialogue?.history ?? []).filter((turn) => turn.status !== "running"), workspace = createConversationWorkspace({ history, facts, tasks, questions });
   const feedbackRecorder = createVerifiedFeedbackRecorder({ sessionId: sessionId + "_feedback" });
-  const registered = registerToolDefinitions(definitions2, { compiled, context: { ...context, workspace, history, intuitionModel, feedbackRecorder, monotonicClock, knowledgeStore: runOptions.knowledgeStore ?? context.knowledgeStore } });
+  const registered = registerToolDefinitions(definitions2, { compiled, context: { ...context, workspace, history, intuitionModel, intuitionRanker, feedbackRecorder, monotonicClock, knowledgeStore: runOptions.knowledgeStore ?? context.knowledgeStore } });
   const jobs = /* @__PURE__ */ new Map();
   dialogue = createDialogue({ catalogText: compiled.catalogText, interpretationText: compiled.interpretationText, invoke: registered.invoke, sessionId, clock, runOptions: { ...runOptions, monotonicClock, onState: async (snapshot, metadata) => {
     confirmedSnapshot = metadata.initialized ? clone3(snapshot) : null;

@@ -42,3 +42,15 @@ The optional JSON output gives per-turn traces, timings, model and asset
 fingerprints, correctness by stage, and expected versus observed outcomes.
 The Node run reports scores and errors so it can measure improvements and
 regressions. The two positive browser checks exit nonzero on failure.
+
+Run the scoped proof and reading regressions with:
+
+```sh
+node tests/benchmark.mjs --fixtures tests/fixtures/scoped-sessions.json
+```
+
+The proof dialogue supplies its own board and selects the trained graph ranker.
+It checks the actual ranking and verification calls, the model ID and the named
+premises in the answer. The passage dialogue verifies a literal span and asks
+for the same supporting excerpt on the next turn. Both run against the static
+chat modules with each packaged language reader.

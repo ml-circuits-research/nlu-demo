@@ -6,6 +6,10 @@ async function bytes(path) {
     throw Error('Could not load ' + path + ' (' + response.status + ').');
   return new Uint8Array(await response.arrayBuffer());
 }
+export async function exampleProof() {
+  const tools = await import('./build/agent/tools.mjs');
+  return tools.loadProofExampleZip(await bytes('agent/proof-example.zip'));
+}
 export const sampleWorkspace = {
   facts: [
     {
@@ -36,7 +40,8 @@ export async function startAgent(
   resources,
   workspace,
   historySource,
-  readingText
+  readingText,
+  proof
 ) {
   const [runtime, tools, knowledge] = await Promise.all([
     import('./build/agent/runtime.mjs'),
@@ -85,11 +90,26 @@ export async function startAgent(
   };
   const readingSource = tools.createReadingSource();
   const reading = readingText ? await readingSource.set(readingText) : null;
-  const worldFacts = reading
-    ? undefined
-    : (resources.worldFacts ??= await bytes('agent/world-facts.zip').then(
-        tools.loadWorldFactsZip
-      ));
+  const proofWorkspace = proof
+    ? await tools.loadProofWorkspace(proof.text)
+    : null;
+  const worldFacts =
+    reading || proofWorkspace
+      ? undefined
+      : (resources.worldFacts ??= await bytes('agent/world-facts.zip').then(
+          tools.loadWorldFactsZip
+        ));
+  let intuitionRanker;
+  if (proof?.ranker === 'graph') {
+    const {loadGraphZip, rankGraphCandidates} = await import(
+      './build/agent/intuition-graph.mjs'
+    );
+    resources.graphModel ??= await loadGraphZip(
+      await bytes('agent/intuition-graph.zip')
+    );
+    intuitionRanker = (input) =>
+      rankGraphCandidates({...input, model: resources.graphModel});
+  }
   const definitions = tools.conversationToolDefinitions;
   const passageDialogue = tools.createPassageDialogue({
     readingSource,
@@ -157,6 +177,7 @@ export async function startAgent(
     definitions,
     compiled,
     intuitionModel,
+    intuitionRanker,
     historySource: () =>
       historySource()
         .slice(-1000)
@@ -172,6 +193,7 @@ export async function startAgent(
       knowledgeStore: store,
       factualStore,
       worldFacts,
+      proofWorkspace,
       passageDialogue,
       historySelection,
       readingSource,
@@ -211,6 +233,12 @@ export async function startAgent(
   });
   return {
     ground,
+    groundProof(sop, evidence) {
+      return tools.groundProofQuery(sop, {
+        ...evidence,
+        workspace: proofWorkspace
+      });
+    },
     isReadOnly(plan) {
       return (
         definitions.find((tool) => tool.name === plan.tool)?.kind === 'read'

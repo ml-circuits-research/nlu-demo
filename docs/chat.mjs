@@ -10,7 +10,7 @@ const stages = [
   ]
 ];
 const turns = [];
-let worker, current, selected, readingText;
+let worker, current, selected, readingText, proofSession;
 const welcome = {
   title: $('welcome-title').textContent,
   text: $('welcome-text').textContent.trim()
@@ -145,10 +145,15 @@ function startWorker() {
   };
   return instance;
 }
-function reset(source = null) {
+function reset(source = null, proof = null) {
   worker?.terminate();
   worker = current = null;
   readingText = source;
+  proofSession = proof;
+  $('proof-label').textContent = proof ? 'Proof workspace' : 'Explore a proof';
+  $('clear-proof').hidden = !proof;
+  $('proof-settings').open = false;
+  $('proof-status').textContent = '';
   $('reading-text').value = source ?? '';
   $('reading-label').textContent = source
     ? 'Reading your passage'
@@ -157,30 +162,73 @@ function reset(source = null) {
   $('reading-source').open = false;
   $('message').placeholder = source
     ? 'Ask a question about your passage…'
-    : 'Write a message in English…';
+    : proof
+      ? 'Ask for a proof…'
+      : 'Write a message in English…';
   turns.length = 0;
   $('messages').replaceChildren();
   $('welcome').hidden = false;
   $('welcome-title').textContent = source
     ? 'Ask about your passage'
-    : welcome.title;
+    : proof
+      ? 'Ask for a proof'
+      : welcome.title;
   $('welcome-text').textContent = source
     ? source.slice(0, 180) + (source.length > 180 ? '…' : '')
-    : welcome.text;
-  $('prompts').hidden = Boolean(source);
+    : proof
+      ? proof.prompt
+      : welcome.text;
+  $('prompts').hidden = Boolean(source || proof);
   $('message').value = '';
   $('send').disabled = false;
   $('status').textContent = 'Ready for a request';
   inspect(null);
 }
 $('reset').onclick = () => reset();
-$('reader').onchange = () => reset(readingText);
+$('reader').onchange = () => reset(readingText, proofSession);
 $('apply-reading').onclick = () => {
   const text = $('reading-text').value;
   if (text.trim()) reset(text);
   else $('reading-text').focus();
 };
 $('clear-reading').onclick = () => reset();
+$('clear-proof').onclick = () => reset();
+let proofExample;
+$('proof-settings').ontoggle = async () => {
+  if (!$('proof-settings').open || $('proof-text').value) return;
+  try {
+    const {exampleProof} = await import('./agent.mjs');
+    const text = await (proofExample ??= exampleProof());
+    if (!$('proof-text').value) $('proof-text').value = text;
+  } catch (error) {
+    proofExample = undefined;
+    $('proof-status').textContent = error.message;
+  }
+};
+$('apply-proof').onclick = async () => {
+  const text = $('proof-text').value;
+  if (!text.trim()) {
+    $('proof-text').focus();
+    return;
+  }
+  try {
+    const tools = await import('./build/agent/tools.mjs');
+    const board = await tools.loadProofWorkspace(text);
+    reset(null, {
+      text,
+      ranker: $('proof-ranker').value,
+      prompt: proofPrompt(board)
+    });
+  } catch (error) {
+    $('proof-status').textContent = error.message;
+  }
+};
+function proofPrompt(board) {
+  const label = board.propositions[0]?.label;
+  return label
+    ? 'Try “Can you prove ' + label + '?”'
+    : 'Ask for a conclusion by name.';
+}
 $('composer').onsubmit = (event) => {
   event.preventDefault();
   const text = $('message').value.trim();
@@ -190,6 +238,7 @@ $('composer').onsubmit = (event) => {
     text,
     reader: $('reader').value,
     spell: $('spell').checked,
+    ...(proofSession && {proofRanker: proofSession.ranker}),
     trace: []
   };
   turns.push(current);
@@ -205,7 +254,11 @@ $('composer').onsubmit = (event) => {
     text,
     spell: $('spell').checked,
     reader: $('reader').value,
-    ...(current.id === 1 && readingText && {readingText})
+    ...(current.id === 1 && readingText && {readingText}),
+    ...(current.id === 1 &&
+      proofSession && {
+        proof: {text: proofSession.text, ranker: proofSession.ranker}
+      })
   });
 };
 $('message').onkeydown = (event) => {
@@ -231,6 +284,7 @@ $('download').onclick = async () => {
   const {default: manifest} = await import('./build/manifest.mjs');
   const example = {
     reader: turn.reader,
+    ...(turn.proofRanker && {proofRanker: turn.proofRanker}),
     spell: turn.spell,
     input: turn.text,
     expected: turn.intention ?? '',

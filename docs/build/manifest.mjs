@@ -9,30 +9,33 @@ export default {
   },
   "nlu": {
     "repo": "soplang-nlu",
-    "revision": "666fb805faf182031a0deefe9fbc5a490f29a42a",
+    "revision": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
     "files": {
       "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
       "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
       "rvss.zip": "96372719faaa5947e0b7ceed1b586066ec0d742c577202f0ff4d08f66c46c978",
       "soplang-nlu-assets.zip": "03379d7e8750c56d9b1135093dd7cbc2c157ab3fc86ab26da2416b9869d2df80",
-      "soplang-nlu.mjs": "3219e77a84f0128d991296e5cf5b591c88f26ce2e032f9baa95ab74285e5154f"
+      "soplang-nlu.mjs": "1e834f3c9ede72d72d49f0624527b3388c2bbae16374b97250eb61691098f14c"
     }
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "e32f74e7bc6974d49c42bbfbd8d6786749734a17",
+    "revision": "1daa43172c9b886c08f6ab7d3ad19e83bd95cfa4",
     "files": {
       "chunks/chunk-57I2FU3W.mjs": "7c356e8e178602180b4b7d874074b928e9b566fd4d3ce2ecdfd37190bb7a263e",
-      "chunks/chunk-6T3GEF7J.mjs": "5862ecf63afa7c9e01558df62fe6952d91ee95faf4e012b952061dff8c8adfc6",
-      "chunks/chunk-6XCNBAZV.mjs": "8c92e41cb984fe8a3cc3d6c3f0805e5c3ebb7ef9d9d1aa0023e4efe69162d410",
       "chunks/chunk-ICVBLTCD.mjs": "9e10cba8b12ea3675fbd035ad7c8347da91bae8b33d12904da42e9d8d6731c25",
+      "chunks/chunk-NL5EFHE5.mjs": "8ec19b4c07ff6b11ee03e0a7876b31dd92955c7edd82f8b15e6c1f5d5bf16e3d",
+      "chunks/chunk-O6VMFWBA.mjs": "bc271d7f1f6a7de4d19057622b65eaeacde35d64efe190250b710d69883889b0",
       "chunks/chunk-PSI6NH3H.mjs": "69b3aa4eaa0707eaccc6225c70ee5dbc5630428f0de2624a8c1977ed25c8fc85",
+      "chunks/chunk-PX2F7JAG.mjs": "f3a74ae8ee56204f7b243a5d037287e06f0711d8aca6058d42a5ccf99279afad",
       "chunks/chunk-S4LXZF5I.mjs": "fea04a320da229222dee47eb6c29aa964ac571078f61ebbc572a222984015bb1",
       "chunks/chunk-UW34FR44.mjs": "3d3ec6b4fd2e1e4eb76147cc0eef19449b72bdd410b0e4b5cdb9ab906aa2aa9c",
-      "chunks/intuition-2YNSXWZV.mjs": "19159e8377990967b7b8bbbfe32c7f530ee6aba18b141db539fca7aa16439fd6",
-      "conversation-knowledge.zip": "090a7c7cae027108a93745f674dd87adba207aa56f2b9d7729a71f3b94a61fde",
-      "conversation-tools.zip": "760a834cdfccffab895f73cd687a2653162eabcb7c320a8b475bac4c99cff219",
+      "chunks/intuition-KXOYNTTH.mjs": "e1592db08638a0e08dbcab25c83d391718dcdb2b0f9b0cc0f4ac5cc70843ef22",
+      "conversation-knowledge.zip": "9dd15fa248d68c109d2953a2d6573ec6b9085a4c1619191aa612983ceede25d3",
+      "conversation-tools.zip": "fac8a223cf60fbd56962d1ecef2ceaff71f8b47f79f6e691ce1acfc5669e2a9d",
       "factual-knowledge.zip": "e20bc1dd084d5eac1a4a86bb32cfb74a8d2e7f79005ea3d48723dab6d3c267f7",
+      "intuition-graph.mjs": "63fcef7a9ac1a782f2a51ae3fc1c80c3e4f2d771f632b865c8f9c4eaf6dd72d6",
+      "intuition-graph.zip": "e4010cee200205765429636f1d706697ef79eb06c8c5ba552540c0916f565dbf",
       "intuition-relevance-v3.zip": "bc9948365637a4691bd21344090b5c12448676683ce43f688d691b43a832d336",
       "knowledge.mjs": "2c5d62c77bb783f2ced479719d1fabb60417425691e0b26d5dbe17cfcc16b433",
       "lexicon.zip": "3a95734c1c50f675a11112bcbbcd3a578862db482880e4bf9d4ab96f0ce362d0",
@@ -1497,10 +1500,11 @@ export default {
       "passage-search/r0942.json.gz": "026ae33be1c6ffdb71477602837951a3d2d573f81a931ae7a4d5a0be285d906f",
       "passage-search/r0943.json.gz": "782bc3b55d4b99a2c779ebbd4421d690e3099ffcb6f533f3657891bd1ab100f4",
       "passage-search/r0944.json.gz": "d96fb821319d2eff1a8cc9e1db3fbf603e9cd1548adc2fd44d20a6317cdfe0ef",
+      "proof-example.zip": "d28d6aefb09e57918d86f608e2de3d8e72460657b22ddddad457e5a445efd5e5",
       "qa-questions.zip": "c7f1f819f31b95af686d6047235a439330b52b333ce67e1591295835e7c921cb",
-      "runtime.mjs": "b3b21a27cba4515ed896e52e2078bfc794aef5ed73c04f14c845e12167c1530c",
+      "runtime.mjs": "cedcff9102de6e02e8491fd88a0c2c442b642ec6dda24dad47b93696a8e533b5",
       "sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-      "tools.mjs": "1ffca6a72f222c795c218c7aea6ac617277901a198625adb47ac11790edffb13",
+      "tools.mjs": "b26b150c5ccca4c8b0033062b8ba3dbdced3da1aae29babf1f266bbb12504baf",
       "world-facts.zip": "cd2b282c2d51214b240df22b6a193f1f420271918c9718908d761d379dbada81"
     }
   }

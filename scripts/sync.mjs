@@ -51,6 +51,9 @@ const components = [
       'lexicon.zip',
       'qa-questions.zip',
       'intuition-relevance-v3.zip',
+      'intuition-graph.mjs',
+      'intuition-graph.zip',
+      'proof-example.zip',
       'sql-wasm-browser.wasm'
     ]
   ]

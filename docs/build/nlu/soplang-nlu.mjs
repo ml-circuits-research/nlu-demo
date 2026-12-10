@@ -2509,6 +2509,13 @@ async function openPilot(metadata, buffer, makeRoles, weightOffset = 0) {
       segmentWeights[key] = shape3.length === 2 ? Array.from({ length: shape3[0] }, (_, i) => data.subarray(i * shape3[1], (i + 1) * shape3[1])) : data;
     } else weights[key] = data;
   }
+  if (typeof WebAssembly !== "undefined") {
+    try {
+      registerMatrices(segmentWeights);
+    } catch (error) {
+      if (!(error instanceof WebAssembly.CompileError)) throw error;
+    }
+  }
   const scorer = new Scorer(metadata, weights);
   const atlas = await openAtlas(weights.atlasPermutation, scorer.D === weights.atlasPermutation.length ? (word) => scorer.word(word) : null);
   const labels2 = metadata.labels;
@@ -2618,6 +2625,7 @@ var init_pilot = __esm({
     init_state2();
     init_scorer();
     init_readback();
+    init_math();
   }
 });
 

@@ -1,0 +1,88 @@
+[
+  {
+    "id": "garden-proof",
+    "source": "authored",
+    "proof": {
+      "text": "@board proof-board.workspace name=\"Garden board\"\n@ready proof-board.proposition label=\"garden readiness\"\n@soil proof-board.proposition label=\"soil clearance\"\n@seed proof-board.proposition label=\"seed delivery\"\n@soil_record proof-board.assertion name=\"Soil record\" proposition=$soil\n@shipment proof-board.assertion name=\"Shipment record\" proposition=$seed\n@plant proof-board.rule name=\"Planting check\" premise=$soil premise=$seed conclusion=$ready",
+      "ranker": "graph"
+    },
+    "turns": [
+      {
+        "domain": "proof of a named conclusion",
+        "text": "Can you prove garden readiness?",
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "proof.verify-workspace"
+          ],
+          "calls": [
+            "intuition-relevance",
+            "proof.verify-workspace"
+          ],
+          "values": {
+            "0.observation.value.established": true,
+            "0.observation.value.workspace": "Garden board",
+            "0.observation.value.target": "garden readiness",
+            "0.observation.value.modelId": "intuition-graph-graph-18"
+          },
+          "answerIncludes": [
+            "Verified garden readiness",
+            "Planting check",
+            "Soil record",
+            "Shipment record"
+          ]
+        }
+      },
+      {
+        "domain": "unrelated question in proof session",
+        "text": "What is the capital of France?",
+        "expected": {
+          "outcome": "clarify",
+          "calls": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "supplied-source-recall",
+    "source": "authored",
+    "readingText": "The founder of the Amber Clock Society was Mira Tomlin. Its first meeting took place in Porto in 1936.",
+    "turns": [
+      {
+        "domain": "supplied paragraph",
+        "text": "Who founded the Amber Clock Society?",
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "knowledge.verify-passage-answer"
+          ],
+          "calls": [
+            "knowledge.search-passages",
+            "knowledge.extract-passage-answer",
+            "knowledge.verify-passage-answer"
+          ],
+          "answerIncludes": [
+            "Mira Tomlin"
+          ]
+        }
+      },
+      {
+        "domain": "recall previous verified excerpt",
+        "text": "Show me your source.",
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "knowledge.recall-passage-source"
+          ],
+          "calls": [
+            "knowledge.recall-passage-source"
+          ],
+          "answerIncludes": [
+            "Mira Tomlin",
+            "Your passage"
+          ]
+        }
+      }
+    ]
+  }
+]

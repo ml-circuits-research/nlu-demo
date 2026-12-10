@@ -7,6 +7,7 @@ export function createPipeline({
   resources = {readers: new Map()},
   workspace = sampleWorkspace,
   readingText,
+  proof,
   history = []
 } = {}) {
   let language,
@@ -413,7 +414,8 @@ export function createPipeline({
           resources,
           workspace,
           () => archive,
-          readingText
+          readingText,
+          proof
         );
         agent.beginTurn(turn.order);
       }
@@ -468,8 +470,35 @@ export function createPipeline({
           await original.close();
         }
       }
+      if (proof) {
+        const plan =
+          goals.length === 1 &&
+          !unread.length &&
+          agent.checkGoal(goals[0].sop).ok
+            ? agent.groundProof(goals[0].sop, {text, syntax})
+            : {status: 'unmatched'};
+        if (plan.status === 'grounded') await execute([plan]);
+        else {
+          turn.status = 'needs_input';
+          stage(
+            3,
+            'Clarify the proof target',
+            JSON.stringify({status: turn.status, calls: []})
+          );
+          send({
+            answer:
+              plan.message ||
+              'Which conclusion in your workspace would you like me to prove?'
+          });
+        }
+        return;
+      }
       if (readingText) {
-        if (goals.length === 1 && !unread.length && agent.checkGoal(goals[0].sop).ok) {
+        if (
+          goals.length === 1 &&
+          !unread.length &&
+          agent.checkGoal(goals[0].sop).ok
+        ) {
           const prior = agent.previousSource(goals[0].sop, {text, syntax});
           if (prior.status === 'grounded') {
             await execute([prior]);
@@ -477,8 +506,15 @@ export function createPipeline({
           }
           if (prior.reason === 'missing-verified-source') {
             turn.status = 'needs_input';
-            stage(3, 'No earlier verified passage answer', JSON.stringify({status: turn.status, calls: []}));
-            send({answer: 'Which detail in the passage should I check? After a verified answer I can quote the words that support it.'});
+            stage(
+              3,
+              'No earlier verified passage answer',
+              JSON.stringify({status: turn.status, calls: []})
+            );
+            send({
+              answer:
+                'Which detail in the passage should I check? After a verified answer I can quote the words that support it.'
+            });
             return;
           }
         }
@@ -797,7 +833,10 @@ if (
 ) {
   let pipeline;
   self.onmessage = ({data}) => {
-    pipeline ??= createPipeline({readingText: data.readingText});
+    pipeline ??= createPipeline({
+      readingText: data.readingText,
+      proof: data.proof
+    });
     return pipeline.handleTurn(data, (msg) => self.postMessage(msg));
   };
 }
