@@ -28,11 +28,15 @@ export function createNodePipeline(options) {
 // Use sibling checkout sources for server development while retaining the
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources = {readers: new Map()}, goalToToolRoot =
-  new URL('../../goal-to-tool/', import.meta.url), ...options} = {}) {
+  new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, ...options} = {}) {
   resources.agentModules ??= Promise.all([
     import(new URL('lib/index.mjs', goalToToolRoot)),
     import(new URL('tools/index.mjs', goalToToolRoot)),
     import(new URL('knowledge/browser.mjs', goalToToolRoot))
   ]);
-  return createNodePipeline({resources, ...options});
+  const articleSkill=rememberArticle ? Promise.all([
+    import(new URL('skills/remembered-article/index.mjs',goalToToolRoot)),
+    readFile(new URL('skills/remembered-article/routing.sop',goalToToolRoot),'utf8')
+  ]).then(([skill,routingText])=>({...skill,routingText})) : undefined;
+  return createNodePipeline({resources, ...options, articleSkill});
 }

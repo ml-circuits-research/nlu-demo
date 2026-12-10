@@ -18,6 +18,7 @@ function createScopedPipeline({
   reader = 'auto',
   interpretationMode = 'tolerant',
   retryUnchanged = interpretationMode === 'tolerant',
+  articleSkill,
 } = {}, archive = []) {
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
@@ -101,6 +102,13 @@ function createScopedPipeline({
         started = true;
       }
     }
+    let articleStarted=false;
+    function beginArticleTurn() {
+      if (!articleStarted && agent) {
+        agent.beginArticleTurn(turn.order);
+        articleStarted=true;
+      }
+    }
     let semantic;
     const send = (data) => {
       if (data.answer) {
@@ -171,10 +179,11 @@ function createScopedPipeline({
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope));
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill));
     }
     async function execute(plans, {replan} = {}) {
       beginTurn();
+      beginArticleTurn();
       const results = [],
         answers = [];
       const queue = [...plans],
@@ -188,6 +197,7 @@ function createScopedPipeline({
           const {observation, dialogueObservation, stopped} = agent.referenceResult(response);
           const trace = {
             request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
+            ...(plan.evidence?.retainedArticle && {projection:plan.evidence}),
             observation, stopped, proof: response.result?.assessments,
             attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
           };
@@ -301,6 +311,7 @@ function createScopedPipeline({
       send({answer: answers.join('\n\n'), sources});
     }
     try {
+      beginArticleTurn();
       if (pendingRecord) {
         const retained = pendingRecord;
         const selection = selectChoice(retained, text);
@@ -477,12 +488,13 @@ function createScopedPipeline({
         const failure = results.find(result => result.status === 'rejected');
         if (failure) throw failure.reason;
       }
+      beginArticleTurn();
       send({status: 'Interpreting the request…'});
       const decision = await interpretTurn({
         text, language, readers, activity, mode: interpretationMode,
         onAttempt: ({reader, phase}) => send({status:
           (phase === 'spelling' ? 'Reading corrected input with ' : 'Reading original input with ') + reader + '…'}),
-        project: (reading, evidence) => agent.projectSemantic(reading, evidence),
+        project: (reading, evidence) => agent.projectSemantic(reading, {...evidence, originalText:text}),
         correct: spell && !strict ? correct : undefined
       });
       interpretation = decision.interpretation;

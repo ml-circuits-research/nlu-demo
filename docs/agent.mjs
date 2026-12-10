@@ -48,7 +48,8 @@ export async function startAgent(
   reportStatus = () => {},
   symbolicReference = true,
   interpretationMode = 'tolerant',
-  currentExecution = () => undefined
+  currentExecution = () => undefined,
+  articleSkill
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -140,7 +141,12 @@ export async function startAgent(
       compiled
     );
   }
-  const intents = symbolicReference && resources.referenceIntents;
+  const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && articleSkill && await articleSkill;
+  const rememberedArticle=article?.createRememberedArticle();
+  const intents = article ? tools.prepareReferenceIntents(
+    [...tools.conversationToolDefinitions,...article.rememberedArticleTools],
+    compiled.routingText+'\n'+article.routingText,compiled
+  ) : symbolicReference && resources.referenceIntents;
   const definitions = intents?.definitions ?? tools.conversationToolDefinitions;
   const selectedVerifier = definitions.find(definition => definition.name === tools.selectedVerifier)?.name;
   const selectedPlan = plan => selectedVerifier && reading ? tools.selectedPassagePlan(plan, reading.id) : plan;
@@ -190,6 +196,7 @@ export async function startAgent(
     worldCatalog,
     proofWorkspace,
     passageDialogue,
+    rememberedArticle,
     historySelection,
     readingSource,
     passageSearch: () =>
@@ -253,7 +260,7 @@ export async function startAgent(
   });
   if (interpretationMode==='strict')
     session.dialogue.remember({contextText:'@mode semantic-goal.preference concept="interpretation" property="mode" theme="strict"\n'});
-  const projectSemantic=createSemanticProjector({
+  const project=createSemanticProjector({
     runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts
   });
   const continuation = tools.createContinuationGrounder({
@@ -262,7 +269,14 @@ export async function startAgent(
   });
   return {
     ground,
-    projectSemantic,
+    async projectSemantic(reading,evidence) {
+      const base=await project(reading,evidence);
+      if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
+        return base;
+      const plan=evidence.text===evidence.originalText && rememberedArticle?.ground(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
+      return plan ? {status:'grounded',plans:[plan]} : base;
+    },
+    beginArticleTurn: order=>rememberedArticle?.beginTurn(order),
     referencePlan,
     assistedReferenceRequest(sop, evidence) {
       return intents && !reading && !proofWorkspace && intents.lowerReferenceRequest?.(sop,
@@ -352,6 +366,7 @@ export async function startAgent(
       );
     },
     observe(event) {
+      rememberedArticle?.observe(event);
       passageDialogue.observe(event);
       dialogue.observe(event);
       continuation.observe(event);
