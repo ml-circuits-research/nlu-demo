@@ -1,0 +1,61 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+
+const [panelPath,host,toolkit,output,jobsText='4',modeText='tolerant',variant='baseline']=process.argv.slice(2);
+const jobs=Number(jobsText);
+if(!output||!Number.isInteger(jobs)||jobs<1||jobs>6||!['strict','tolerant'].includes(modeText)||
+    !['baseline','candidate'].includes(variant))throw Error('Usage: node run.mjs PANEL HOST TOOLKIT OUTPUT [WORKERS] [MODE] [VARIANT]');
+
+if(isMainThread){
+    const bytes=await readFile(panelPath),{partition,cases}=JSON.parse(bytes);
+    const usable=cases.map(({id,domain,table,turns})=>({id,domain,table,questions:turns.map(turn=>turn.question)}));
+    const outcomes=(await Promise.all(Array.from({length:jobs},(_,slot)=>new Promise((yes,no)=>{
+        const worker=new Worker(new URL(import.meta.url),{argv:process.argv.slice(2),workerData:usable.filter((_,i)=>i%jobs===slot)});
+        worker.once('message',yes);worker.once('error',no);
+        worker.once('exit',code=>{if(code!==0)no(Error('Dialogue worker exited '+code));});
+    })))).flat();
+    if(outcomes.length!==usable.reduce((n,row)=>n+row.questions.length,0)||
+        new Set(outcomes.map(row=>row.id+'#'+row.turn)).size!==outcomes.length||
+        outcomes.some(row=>typeof row.answer!=='string'))throw Error('Incomplete dialogue outcomes');
+    const revision=path=>execFileSync('git',['-C',resolve(path),'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+    await writeFile(output,JSON.stringify({partition,variant,mode:modeText,host:revision(host),toolkit:revision(toolkit),
+        panelSha256:createHash('sha256').update(bytes).digest('hex'),outcomes}),{flag:'wx'});
+    console.log(partition,variant,modeText,outcomes.length);
+}else{
+    globalThis.fetch=async()=>{throw Error('Network access is disabled for dialogue replay');};
+    const {createWorkspacePipeline}=await import(pathToFileURL(resolve(host,'scripts/node-pipeline.mjs')));
+    const resources={readers:new Map()};
+    const outcomes=[];
+    for(const {id,domain,table,questions} of workerData) {
+        const selected=table&&{id,title:table.title,record:table.columns[0].replaceAll('_',' '),identity:table.columns[0],
+            columns:table.columns.map(key=>({id:key,label:key.replaceAll('_',' '),type:'text',bind:true,clarify:true})),
+            rows:table.items.map((cells,i)=>({id:'row_'+i,cells}))};
+        const p=createWorkspacePipeline({resources,goalToToolRoot:pathToFileURL(resolve(toolkit)+'/'),
+            ...(selected&&{structuredTable:selected,allowSelectedSource:true,allowTableBinding:true,allowTableEvidence:true}),
+            interpretationMode:modeText,...(variant==='candidate'&&{rememberCatalogEvidence:true})});
+        try {
+            for(const [index,text] of questions.entries()) {
+                const stages=[], readings=[];
+                let final;
+                const start=performance.now();
+                await p.handleTurn({id:index+1,text,reader:'auto',spellingMode:'off'},event=>{
+                    if(event.stage===2)readings.push(event.detail);
+                    if(event.stage===3)stages.push(...[JSON.parse(event.detail)].flat());
+                    if(typeof event.answer==='string')final=event;
+                });
+                outcomes.push({id,domain,turn:index+1,answer:final?.answer,sources:final?.sources??[],
+                    interpretation:final?.interpretation,failed:!!final?.failed,stages,readings,
+                    handlers:stages.flatMap(stage=>(stage.calls??stage.previous?.flatMap(row=>row.calls??[])??[])
+                        .map(call=>call.handler??call.tool)),ms:performance.now()-start});
+            }
+        } finally {await p.close();}
+    }
+    await Promise.all([...resources.readers.values()].map(reader=>reader.close?.()));
+    await Promise.all([...(resources.catalogFactHandles?.values()??[])].map(async handle=>(await handle)?.close()));
+    await resources.passageQA?.close();await (await resources.factualStore)?.close();
+    parentPort.postMessage(outcomes);
+}
