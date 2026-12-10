@@ -1,0 +1,1086 @@
+{
+  "pipelineSha256": "9776d29797445ce564c2f73cd8f630686aaf6fcb600156acc80ec3aff28fe62b",
+  "revisions": {
+    "spell": "253b3dcb70da700c711a6c48080d6c67355d09b0",
+    "nlu": "df6274f5d1c2a4dc8685d5d2afbc8139940a63b3",
+    "agent": "90b6534a4a9f80d980e55173cee45e6e523fb77d"
+  },
+  "fixtureSha256": [
+    "f31446d20a36a009957b67fca7846cdc168446a1807811e5b1965fe281178296"
+  ],
+  "review": "Candidate failures. Compare intended meaning, syntax, semantic goal, and grounding before assigning a cause.",
+  "candidates": [
+    {
+      "id": "v2-country-snapshot/1",
+      "reader": "rvss",
+      "domain": "country capital",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [],
+      "input": "Which city is the capital of Botswana?",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "knowledge.lookup-fact"
+        ],
+        "grounding": [
+          "knowledge.lookup-fact"
+        ],
+        "values": {
+          "0.observation.value.values.0.value": "Gaborone",
+          "0.observation.value.values.0.source": "GeoNames"
+        },
+        "answerIncludes": [
+          "Gaborone"
+        ]
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"Which\" head=\"city\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"capital\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Botswana\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"capital\" property=\"city\" possessor=\"Botswana\"",
+      "grounding": "knowledge.lookup-fact · tool_stopped",
+      "observed": "execution-unsolved",
+      "calls": [
+        "knowledge.lookup-fact"
+      ],
+      "reply": "This attribute is absent from the registered vocabulary. A declared tool outcome stopped this execution.\nI attempted 1 tool call.\nknowledge.lookup-fact: not-found"
+    },
+    {
+      "id": "v2-numeric-replacement-chain/1",
+      "reader": "rvss",
+      "domain": "aggregate",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [],
+      "input": "Compute the mean of 3, 15 and 24.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "grounding": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 14
+        },
+        "args": {
+          "0.values": [
+            3,
+            15,
+            24
+          ]
+        },
+        "answerIncludes": [
+          "14"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Compute\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"mean\"\n@x2 syntax.relation marker=\"of\" from=$x1 to=$x5\n@x3 syntax.nominal head=\"3\"\n@x4 syntax.nominal head=\"15\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"24\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"compute\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"mean\" possessor=3 possessor=15 possessor=24",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-numeric-replacement-chain/2",
+      "reader": "rvss",
+      "domain": "verified numeric continuation",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Compute the mean of 3, 15 and 24.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Repeat that with 9, 16 and 29.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "grounding": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 18
+        },
+        "args": {
+          "0.values": [
+            9,
+            16,
+            29
+          ]
+        },
+        "answerIncludes": [
+          "18"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Repeat\" complement=$x1\n@x1 syntax.nominal head=\"that\"\n@x2 syntax.relation marker=\"with\" from=$x0 to=$x5\n@x3 syntax.nominal head=\"9\"\n@x4 syntax.nominal head=\"16\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"29\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"repeat\" agent=assistant theme=$q1 accompanier=9 accompanier=16 accompanier=29\n@q1 semantic-goal.query concept=\"reply\" possessor=assistant inferred=concept inferred=possessor",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-numeric-replacement-chain/3",
+      "reader": "rvss",
+      "domain": "replacement continuity",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Compute the mean of 3, 15 and 24.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        },
+        {
+          "text": "Repeat that with 9, 16 and 29.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Run it again using 10, 23 and 33.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "grounding": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 22
+        },
+        "args": {
+          "0.values": [
+            10,
+            23,
+            33
+          ]
+        },
+        "answerIncludes": [
+          "22"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Run\" modifier=\"again\" complement=$x1\n@x1 syntax.nominal head=\"it\"\n@x3 syntax.clause form=nonfinite verb=\"using\" complement=$x6\n@x4 syntax.nominal head=\"10\"\n@x5 syntax.nominal head=\"23\"\n@x6 syntax.coordination conjunction=\"and\" conjunct=$x4 conjunct=$x5 conjunct=$x7\n@x7 syntax.nominal head=\"33\"\n@x2 syntax.relation from=$x0 to=$x3",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"run\" agent=assistant theme=$q1 theme=$t1 frequency=\"again\"\n@q1 semantic-goal.query concept=\"mean\" possessor=3 possessor=15 possessor=24\n@t1 semantic-goal.task concept=\"use\" agent=assistant theme=10 theme=23 theme=33",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-stale-antecedent/1",
+      "reader": "rvss",
+      "domain": "aggregate",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [],
+      "input": "Average 6, 17 and 28.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "grounding": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 17
+        },
+        "args": {
+          "0.values": [
+            6,
+            17,
+            28
+          ]
+        },
+        "answerIncludes": [
+          "17"
+        ]
+      },
+      "syntax": "@x0 syntax.nominal head=\"Average\"\n@x2 syntax.nominal head=\"6\"\n@x3 syntax.nominal head=\"17\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x3 conjunct=$x5\n@x5 syntax.nominal head=\"28\"\n@x1 syntax.relation from=$x0 to=$x4\n@x6 syntax.clause form=fragment complement=$x0",
+      "observedSemanticGoal": "@g1 semantic-goal.query name=\"Average\" property=\"6\" property=\"17\" property=\"28\"",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-stale-antecedent/3",
+      "reader": "rvss",
+      "domain": "ambiguous antecedent",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Average 6, 17 and 28.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        },
+        {
+          "text": "Move the figures into my spreadsheet.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Do that again with 19 and 31.",
+      "expected": {
+        "outcome": "clarify",
+        "calls": [],
+        "answerPattern": "which|what|clarif|[?]"
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Do\" modifier=\"again\" complement=$x1\n@x1 syntax.nominal head=\"that\"\n@x2 syntax.relation marker=\"with\" from=$x0 to=$x4\n@x3 syntax.nominal head=\"19\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x5\n@x5 syntax.nominal head=\"31\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"do\" agent=assistant theme=$q1 instrument=19 instrument=31 frequency=\"again\"\n@q1 semantic-goal.query concept=\"reply\" possessor=assistant inferred=concept inferred=possessor",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-clarification-and-repair/1",
+      "reader": "rvss",
+      "domain": "missing numeric argument",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [],
+      "input": "Could you compute the mean?",
+      "expected": {
+        "outcome": "clarify",
+        "calls": [],
+        "answerPattern": "number|value|[?]"
+      },
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"compute\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"the\" head=\"mean\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"compute\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"mean\"",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-clarification-and-repair/2",
+      "reader": "rvss",
+      "domain": "typed numeric reply",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Could you compute the mean?",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "12, 18 and 33.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 21
+        },
+        "args": {
+          "0.values": [
+            12,
+            18,
+            33
+          ]
+        },
+        "answerIncludes": [
+          "21"
+        ]
+      },
+      "syntax": "@x0 syntax.nominal head=\"12\"\n@x1 syntax.nominal head=\"18\"\n@x2 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x1 conjunct=$x3\n@x3 syntax.nominal head=\"33\"\n@x4 syntax.clause form=fragment complement=$x2",
+      "observedSemanticGoal": "",
+      "grounding": null,
+      "observed": "no-goal",
+      "calls": [],
+      "reply": "The reader could not establish a semantic goal for this request."
+    },
+    {
+      "id": "v2-claims-with-conflict/3",
+      "reader": "rvss",
+      "domain": "conflicting reported claims",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "I live in Ghent.",
+          "reply": "I’ll remember that for this session."
+        },
+        {
+          "text": "I live in Bruges.",
+          "reply": "I’ll remember that for this session."
+        }
+      ],
+      "input": "Where did I say I live?",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "claims.lookup"
+        ],
+        "grounding": [
+          "claims.lookup"
+        ],
+        "values": {
+          "0.observation.value.values": [
+            "Ghent",
+            "Bruges"
+          ],
+          "0.observation.evidence.0.source": "user",
+          "0.observation.evidence.1.source": "user"
+        },
+        "answerIncludes": [
+          "Ghent",
+          "Bruges",
+          "different"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"Where\" auxiliary=\"did\" verb=\"say\" subject=$x1\n@x1 syntax.nominal head=\"I\"\n@x2 syntax.nominal head=\"I\"\n@x4 syntax.clause form=declarative verb=\"live\" subject=$x2\n@x3 syntax.relation from=$x0 to=$x4",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"say\" tense=past agent=user theme=$i1 location=asked given=$g2\n@i1 semantic-goal.info concept=\"live\" tense=present agent=user\n@g2 semantic-goal.profile concept=\"live\" tense=present agent=user location=\"Bruges\"",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-question-scope/1",
+      "reader": "rvss",
+      "domain": "resolved question scope",
+      "initialHistory": [],
+      "workspace": {
+        "questions": [
+          {
+            "id": "q_open",
+            "text": "Which sensor should we calibrate?",
+            "status": "open"
+          },
+          {
+            "id": "q_resolved",
+            "text": "Which sensor was replaced?",
+            "status": "resolved",
+            "answer": "Inlet"
+          }
+        ]
+      },
+      "context": [],
+      "input": "List the resolved workspace questions.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "question.list"
+        ],
+        "grounding": [
+          "question.list"
+        ],
+        "values": {
+          "0.observation.value.total": 1,
+          "0.observation.value.rows.0.id": "q_resolved"
+        },
+        "args": {
+          "0.status": "resolved"
+        },
+        "answerIncludes": [
+          "Which sensor was replaced"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"List\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"resolved\" dependent=\"workspace\" head=\"questions\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"list\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"question\" property=\"resolved\" property=\"workspace\" quantity=several",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-question-scope/3",
+      "reader": "rvss",
+      "domain": "explicit scope correction",
+      "initialHistory": [],
+      "workspace": {
+        "questions": [
+          {
+            "id": "q_open",
+            "text": "Which sensor should we calibrate?",
+            "status": "open"
+          },
+          {
+            "id": "q_resolved",
+            "text": "Which sensor was replaced?",
+            "status": "resolved",
+            "answer": "Inlet"
+          }
+        ]
+      },
+      "context": [
+        {
+          "text": "List the resolved workspace questions.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        },
+        {
+          "text": "Now show the questions in my team’s email instead.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Show only the open questions in this workspace.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "question.list"
+        ],
+        "grounding": [
+          "question.list"
+        ],
+        "values": {
+          "0.observation.value.total": 1,
+          "0.observation.value.rows.0.id": "q_open"
+        },
+        "args": {
+          "0.status": "open"
+        },
+        "answerIncludes": [
+          "Which sensor should we calibrate"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Show\" complement=$x1\n@x1 syntax.nominal dependent=\"only\" dependent=\"the\" dependent=\"open\" head=\"questions\"\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"this\" head=\"workspace\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"question\" property=\"open\" quantity=several location=$q2\n@q2 semantic-goal.query concept=\"workspace\"",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-history-includes-abstentions/2",
+      "reader": "rvss",
+      "domain": "archived-turn inspection",
+      "initialHistory": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Calculate the result."
+        },
+        {
+          "order": 2,
+          "status": "unmatched",
+          "text": "Change an external file."
+        }
+      ],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Set an alarm for six tomorrow.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Display the conversation turns.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "history.list-turns"
+        ],
+        "grounding": [
+          "history.list-turns"
+        ],
+        "values": {
+          "0.observation.value.total": 3,
+          "0.observation.value.rows.0.turn": 1,
+          "0.observation.value.rows.1.turn": 2,
+          "0.observation.value.rows.2.turn": 3
+        },
+        "answerIncludes": [
+          "3"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Display\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"conversation\" head=\"turns\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"display\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"turn\" property=\"conversation\" quantity=several",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-history-includes-abstentions/3",
+      "reader": "rvss",
+      "domain": "history summary",
+      "initialHistory": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Calculate the result."
+        },
+        {
+          "order": 2,
+          "status": "unmatched",
+          "text": "Change an external file."
+        }
+      ],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Set an alarm for six tomorrow.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        },
+        {
+          "text": "Display the conversation turns.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Summarize our conversation history.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "history.list-turns",
+          "history.summarize"
+        ],
+        "grounding": [
+          "history.summarize"
+        ],
+        "values": {
+          "0.observation.value.turns": 4,
+          "0.observation.value.statusCounts.solved": 2,
+          "0.observation.value.statusCounts.unmatched": 2
+        },
+        "answerIncludes": [
+          "4"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Summarize\" complement=$x1\n@x1 syntax.nominal dependent=\"our\" dependent=\"conversation\" head=\"history\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"summarize\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"history\" property=\"conversation\" possessor=user",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-country-snapshot/1",
+      "reader": "brainvss",
+      "domain": "country capital",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [],
+      "input": "Which city is the capital of Botswana?",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "knowledge.lookup-fact"
+        ],
+        "grounding": [
+          "knowledge.lookup-fact"
+        ],
+        "values": {
+          "0.observation.value.values.0.value": "Gaborone",
+          "0.observation.value.values.0.source": "GeoNames"
+        },
+        "answerIncludes": [
+          "Gaborone"
+        ]
+      },
+      "syntax": "@x0 syntax.nominal dependent=\"Which\" head=\"city\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" head=\"capital\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Botswana\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"capital\" property=\"city\" possessor=\"Botswana\"",
+      "grounding": "knowledge.lookup-fact · tool_stopped",
+      "observed": "execution-unsolved",
+      "calls": [
+        "knowledge.lookup-fact"
+      ],
+      "reply": "This attribute is absent from the registered vocabulary. A declared tool outcome stopped this execution.\nI attempted 1 tool call.\nknowledge.lookup-fact: not-found"
+    },
+    {
+      "id": "v2-numeric-replacement-chain/1",
+      "reader": "brainvss",
+      "domain": "aggregate",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [],
+      "input": "Compute the mean of 3, 15 and 24.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "grounding": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 14
+        },
+        "args": {
+          "0.values": [
+            3,
+            15,
+            24
+          ]
+        },
+        "answerIncludes": [
+          "14"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Compute\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"mean\"\n@x2 syntax.relation marker=\"of\" from=$x1 to=$x5\n@x3 syntax.nominal head=\"3\"\n@x4 syntax.nominal head=\"15\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"24\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"compute\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"mean\" possessor=3 possessor=15 possessor=24",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-numeric-replacement-chain/2",
+      "reader": "brainvss",
+      "domain": "verified numeric continuation",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Compute the mean of 3, 15 and 24.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Repeat that with 9, 16 and 29.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "grounding": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 18
+        },
+        "args": {
+          "0.values": [
+            9,
+            16,
+            29
+          ]
+        },
+        "answerIncludes": [
+          "18"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Repeat\" complement=$x1\n@x1 syntax.nominal head=\"that\"\n@x2 syntax.relation marker=\"with\" from=$x0 to=$x5\n@x3 syntax.nominal head=\"9\"\n@x4 syntax.nominal head=\"16\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"29\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"repeat\" agent=assistant theme=$q1 accompanier=9 accompanier=16 accompanier=29\n@q1 semantic-goal.query concept=\"reply\" possessor=assistant inferred=concept inferred=possessor",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-numeric-replacement-chain/3",
+      "reader": "brainvss",
+      "domain": "replacement continuity",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Compute the mean of 3, 15 and 24.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        },
+        {
+          "text": "Repeat that with 9, 16 and 29.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Run it again using 10, 23 and 33.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "grounding": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 22
+        },
+        "args": {
+          "0.values": [
+            10,
+            23,
+            33
+          ]
+        },
+        "answerIncludes": [
+          "22"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Run\" modifier=\"again\" complement=$x1\n@x1 syntax.nominal head=\"it\"\n@x3 syntax.clause form=nonfinite verb=\"using\" complement=$x6\n@x4 syntax.nominal head=\"10\"\n@x5 syntax.nominal head=\"23\"\n@x6 syntax.coordination conjunction=\"and\" conjunct=$x4 conjunct=$x5 conjunct=$x7\n@x7 syntax.nominal head=\"33\"\n@x2 syntax.relation from=$x0 to=$x3",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"run\" agent=assistant theme=$q1 theme=$t1 frequency=\"again\"\n@q1 semantic-goal.query concept=\"mean\" possessor=3 possessor=15 possessor=24\n@t1 semantic-goal.task concept=\"use\" agent=assistant theme=10 theme=23 theme=33",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-stale-antecedent/1",
+      "reader": "brainvss",
+      "domain": "aggregate",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [],
+      "input": "Average 6, 17 and 28.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "grounding": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 17
+        },
+        "args": {
+          "0.values": [
+            6,
+            17,
+            28
+          ]
+        },
+        "answerIncludes": [
+          "17"
+        ]
+      },
+      "syntax": "@x0 syntax.nominal head=\"Average\"\n@x2 syntax.nominal head=\"6\"\n@x3 syntax.nominal head=\"17\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x3 conjunct=$x5\n@x5 syntax.nominal head=\"28\"\n@x1 syntax.relation from=$x0 to=$x4\n@x6 syntax.clause form=fragment complement=$x0",
+      "observedSemanticGoal": "@g1 semantic-goal.query name=\"Average\" property=\"6\" property=\"17\" property=\"28\"",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-stale-antecedent/3",
+      "reader": "brainvss",
+      "domain": "ambiguous antecedent",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Average 6, 17 and 28.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        },
+        {
+          "text": "Move the figures into my spreadsheet.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Do that again with 19 and 31.",
+      "expected": {
+        "outcome": "clarify",
+        "calls": [],
+        "answerPattern": "which|what|clarif|[?]"
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Do\" modifier=\"again\" complement=$x1\n@x1 syntax.nominal head=\"that\"\n@x2 syntax.relation marker=\"with\" from=$x0 to=$x4\n@x3 syntax.nominal head=\"19\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x5\n@x5 syntax.nominal head=\"31\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"do\" agent=assistant theme=$q1 instrument=19 instrument=31 frequency=\"again\"\n@q1 semantic-goal.query concept=\"reply\" possessor=assistant inferred=concept inferred=possessor",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-clarification-and-repair/1",
+      "reader": "brainvss",
+      "domain": "missing numeric argument",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [],
+      "input": "Could you compute the mean?",
+      "expected": {
+        "outcome": "clarify",
+        "calls": [],
+        "answerPattern": "number|value|[?]"
+      },
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"compute\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"the\" head=\"mean\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"compute\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"mean\"",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-clarification-and-repair/2",
+      "reader": "brainvss",
+      "domain": "typed numeric reply",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Could you compute the mean?",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "12, 18 and 33.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "math.statistics.describe"
+        ],
+        "values": {
+          "0.observation.value.mean": 21
+        },
+        "args": {
+          "0.values": [
+            12,
+            18,
+            33
+          ]
+        },
+        "answerIncludes": [
+          "21"
+        ]
+      },
+      "syntax": "@x0 syntax.nominal head=\"12\"\n@x1 syntax.nominal head=\"18\"\n@x2 syntax.coordination conjunction=\"and\" conjunct=$x0 conjunct=$x1 conjunct=$x3\n@x3 syntax.nominal head=\"33\"\n@x4 syntax.clause form=fragment complement=$x2",
+      "observedSemanticGoal": "",
+      "grounding": null,
+      "observed": "no-goal",
+      "calls": [],
+      "reply": "The reader could not establish a semantic goal for this request."
+    },
+    {
+      "id": "v2-claims-with-conflict/3",
+      "reader": "brainvss",
+      "domain": "conflicting reported claims",
+      "initialHistory": [],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "I live in Ghent.",
+          "reply": "I’ll remember that for this session."
+        },
+        {
+          "text": "I live in Bruges.",
+          "reply": "I’ll remember that for this session."
+        }
+      ],
+      "input": "Where did I say I live?",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "claims.lookup"
+        ],
+        "grounding": [
+          "claims.lookup"
+        ],
+        "values": {
+          "0.observation.value.values": [
+            "Ghent",
+            "Bruges"
+          ],
+          "0.observation.evidence.0.source": "user",
+          "0.observation.evidence.1.source": "user"
+        },
+        "answerIncludes": [
+          "Ghent",
+          "Bruges",
+          "different"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"Where\" auxiliary=\"did\" verb=\"say\" subject=$x1\n@x1 syntax.nominal head=\"I\"\n@x2 syntax.nominal head=\"I\"\n@x4 syntax.clause form=declarative verb=\"live\" subject=$x2\n@x3 syntax.relation from=$x0 to=$x4",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"say\" tense=past agent=user theme=$i1 location=asked given=$g2\n@i1 semantic-goal.info concept=\"live\" tense=present agent=user\n@g2 semantic-goal.profile concept=\"live\" tense=present agent=user location=\"Bruges\"",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-question-scope/1",
+      "reader": "brainvss",
+      "domain": "resolved question scope",
+      "initialHistory": [],
+      "workspace": {
+        "questions": [
+          {
+            "id": "q_open",
+            "text": "Which sensor should we calibrate?",
+            "status": "open"
+          },
+          {
+            "id": "q_resolved",
+            "text": "Which sensor was replaced?",
+            "status": "resolved",
+            "answer": "Inlet"
+          }
+        ]
+      },
+      "context": [],
+      "input": "List the resolved workspace questions.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "question.list"
+        ],
+        "grounding": [
+          "question.list"
+        ],
+        "values": {
+          "0.observation.value.total": 1,
+          "0.observation.value.rows.0.id": "q_resolved"
+        },
+        "args": {
+          "0.status": "resolved"
+        },
+        "answerIncludes": [
+          "Which sensor was replaced"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"List\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"resolved\" dependent=\"workspace\" head=\"questions\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"list\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"question\" property=\"resolved\" property=\"workspace\" quantity=several",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-question-scope/3",
+      "reader": "brainvss",
+      "domain": "explicit scope correction",
+      "initialHistory": [],
+      "workspace": {
+        "questions": [
+          {
+            "id": "q_open",
+            "text": "Which sensor should we calibrate?",
+            "status": "open"
+          },
+          {
+            "id": "q_resolved",
+            "text": "Which sensor was replaced?",
+            "status": "resolved",
+            "answer": "Inlet"
+          }
+        ]
+      },
+      "context": [
+        {
+          "text": "List the resolved workspace questions.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        },
+        {
+          "text": "Now show the questions in my team’s email instead.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Show only the open questions in this workspace.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "question.list"
+        ],
+        "grounding": [
+          "question.list"
+        ],
+        "values": {
+          "0.observation.value.total": 1,
+          "0.observation.value.rows.0.id": "q_open"
+        },
+        "args": {
+          "0.status": "open"
+        },
+        "answerIncludes": [
+          "Which sensor should we calibrate"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Show\" complement=$x1\n@x1 syntax.nominal dependent=\"only\" dependent=\"the\" dependent=\"open\" head=\"questions\"\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"this\" head=\"workspace\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"question\" property=\"open\" quantity=several location=$q2\n@q2 semantic-goal.query concept=\"workspace\"",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-history-includes-abstentions/2",
+      "reader": "brainvss",
+      "domain": "archived-turn inspection",
+      "initialHistory": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Calculate the result."
+        },
+        {
+          "order": 2,
+          "status": "unmatched",
+          "text": "Change an external file."
+        }
+      ],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Set an alarm for six tomorrow.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Display the conversation turns.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "history.list-turns"
+        ],
+        "grounding": [
+          "history.list-turns"
+        ],
+        "values": {
+          "0.observation.value.total": 3,
+          "0.observation.value.rows.0.turn": 1,
+          "0.observation.value.rows.1.turn": 2,
+          "0.observation.value.rows.2.turn": 3
+        },
+        "answerIncludes": [
+          "3"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Display\" complement=$x1 complement=$x2\n@x1 syntax.nominal dependent=\"the\" head=\"conversation\"\n@x2 syntax.nominal head=\"turns\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"display\" agent=assistant theme=$t1 recipient=$q1\n@t1 semantic-goal.task concept=\"turn\" quantity=several\n@q1 semantic-goal.query concept=\"conversation\"",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "v2-history-includes-abstentions/3",
+      "reader": "brainvss",
+      "domain": "history summary",
+      "initialHistory": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Calculate the result."
+        },
+        {
+          "order": 2,
+          "status": "unmatched",
+          "text": "Change an external file."
+        }
+      ],
+      "workspace": "sample",
+      "context": [
+        {
+          "text": "Set an alarm for six tomorrow.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        },
+        {
+          "text": "Display the conversation turns.",
+          "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+        }
+      ],
+      "input": "Summarize our conversation history.",
+      "expected": {
+        "outcome": "execute",
+        "calls": [
+          "history.list-turns",
+          "history.summarize"
+        ],
+        "grounding": [
+          "history.summarize"
+        ],
+        "values": {
+          "0.observation.value.turns": 4,
+          "0.observation.value.statusCounts.solved": 2,
+          "0.observation.value.statusCounts.unmatched": 2
+        },
+        "answerIncludes": [
+          "4"
+        ]
+      },
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Summarize\" complement=$x1\n@x1 syntax.nominal dependent=\"our\" dependent=\"conversation\" head=\"history\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"summarize\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"history\" property=\"conversation\" possessor=user",
+      "grounding": "Grounding · unmatched",
+      "observed": "grounding-abstention",
+      "calls": [],
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    }
+  ]
+}
