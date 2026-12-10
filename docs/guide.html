@@ -84,6 +84,21 @@
         >
         contains reviewed examples for replay.
       </p>
+      <h2>Definitions and follow-up questions</h2>
+      <p>
+        “What is a compass?” looks up the exact term in the lexical world from
+        sop-knowledge-worlds. Its archive contains 29,520 WordNet senses for
+        11,619 headwords. A result shows up to three senses and preserves their
+        source identifiers in the observation.
+      </p>
+      <p>
+        Try “Find the average for me.”, then “Use 4, 9, and 11.” and “Do the
+        same with 2, 4 and 6.”. The first reply asks for the number list
+        required by the tool. The next calculation can reuse the verified
+        operation with new operands. If there is no recent operation to repeat,
+        a recognized continuation asks which operation to apply and keeps the
+        numbers for one turn.
+      </p>
       <h2>Planning and stopping</h2>
       <p>
         A tool request has a goal, typed arguments and a budget. The symbolic
@@ -101,6 +116,22 @@
         through WebAssembly. New session clears the dialogue and restores the
         sample workspace. Switching readers also starts a new session. The
         browser can cache the downloaded files.
+      </p>
+      <h2>Evaluation</h2>
+      <p>
+        The dialogue benchmark checks the actual calls, arguments, observations
+        and answers for successive turns. The classic probes run the same
+        pipeline in Node.js on sampled arithmetic and open-domain questions.
+        Results and observed failures are available in the
+        <a
+          href="https://github.com/ml-circuits-research/nlu-demo/blob/main/tests/ACCEPTANCE.md"
+          >dialogue report</a
+        >
+        and
+        <a
+          href="https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/classic/results-256.md"
+          >classic benchmark report</a
+        >.
       </p>
       <p><a href="./">Open the workbench →</a></p>
     </main>

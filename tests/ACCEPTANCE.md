@@ -18,3 +18,20 @@ The earlier 25-turn regression suite passed 24/25 with each reader, including 10
 ```sh
 node tests/benchmark.mjs --fixtures tests/fixtures/acceptance-v2.json --out /tmp/acceptance.json
 ```
+
+## Replay after diagnosis
+
+Demo commit `02c2a4b` passed 21/30 v2 turns per reader, including 14/22 executions,
+1/2 clarifications and 6/6 abstentions, with five complete dialogues and zero
+runtime errors. The regression suite passed 24/25 and the previous six-turn
+acceptance suite passed 4/6, with zero runtime errors in either suite.
+The new run lets an invalid imported semantic annotation fall back to its
+visible user turn. It also resolves reordered compound attribute names through
+the knowledge vocabulary, recognizes declared synonyms for aggregate inputs,
+and can ask which operation to apply to already supplied numbers.
+
+The v2 failures were inspected between these runs. Treat 21/30 as regression
+performance. The independent first-run score remains 17/30. No v2 utterance
+was added to the model training set. The remaining misses include references
+to conflicting statements, dialogue scope corrections and continuations where
+the reader did not preserve all arguments.

@@ -11,3 +11,9 @@ For GitHub Pages select **Deploy from a branch**, **main**, **/docs**. All appli
 ## Refresh the packaged components
 
 Keep the three source repositories beside this checkout. Build symbolic-spell with `npm run build:browser`, soplang-nlu with its `portableLib` build and installed research checkpoints, and goal-to-tool with `npm ci && npm run build`. Run `node scripts/sync.mjs` here to copy and fingerprint their distributions. The manifest records each source revision and each shipped file's SHA-256. Commit the resulting `docs/build` directory with the loader changes.
+
+## Evaluate a build
+
+The [field guide](docs/guide.html) explains the execution stages, model archives, session memory, and how to export a difficult reading. The [failure corpus](fails/README.md) keeps original observations for replay.
+
+Run `node tests/benchmark.mjs` for the regression dialogues and `node tests/benchmark.mjs --fixtures tests/fixtures/acceptance-v2.json` for the cross-domain suite. The [acceptance report](tests/ACCEPTANCE.md) distinguishes first-run scores from replay after diagnosis. The [classic probes](benchmarks/classic/README.md) run the shipped pipeline against public benchmark questions in Node.js.
