@@ -5,7 +5,7 @@ export function turnActivity(id, emit, now = () => performance.now()) {
   function scope(parentKey) {
     return {
       key: parentKey,
-      async measure(label, method, action, describe, metadata = {}) {
+      async measure(label, method, action, describe, {hideDetail=false,...metadata} = {}) {
         const start = now();
         const key = ++sequence;
         const common = {key, kind: metadata.tool ? 'tool' : 'step', label,
@@ -16,7 +16,7 @@ export function turnActivity(id, emit, now = () => performance.now()) {
         try {
           value = await action(scope(key));
         } catch (error) {
-          publish('failed', {elapsedMs: now() - start, detail: error.message || String(error)});
+          publish('failed', {elapsedMs: now() - start,...(!hideDetail && {detail:error.message||String(error)})});
           throw error;
         }
         const elapsedMs = now() - start;
@@ -48,7 +48,7 @@ export function debugValue(value) {
   return JSON.stringify(compact(value, 0), null, 2);
 }
 
-export function instrumentTools(definitions, currentScope) {
+export function instrumentTools(definitions, currentScope, {hideDetail=false} = {}) {
   const observations = new WeakMap();
   return definitions.map(definition => ({...definition, run(input, context) {
     const activity = currentScope();
@@ -68,9 +68,9 @@ export function instrumentTools(definitions, currentScope) {
         if (result?.status === 'ok') prior.push({key:invocation.key, value:result.value});
         return result;
       },
-      result => ({outcome: result.status, detail: debugValue({
-        input, summary: result.summary, evidence: result.epistemic, value: result.value
-      })}),
-      {tool: definition.name, operation: context.operationId, ...(dependsOn.length && {dependsOn})});
+      result => ({outcome:result.status,...(!hideDetail&&{detail:debugValue({
+        input, summary:result.summary, evidence:result.epistemic, value:result.value
+      })})}),
+      {tool:definition.name,operation:context.operationId,hideDetail,...(dependsOn.length&&{dependsOn})});
   }}));
 }

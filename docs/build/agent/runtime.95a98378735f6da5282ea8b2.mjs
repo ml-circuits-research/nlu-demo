@@ -10,11 +10,11 @@ import {
   registerToolDefinitions,
   validateOutcomeFacts,
   workspaceRevisionText
-} from "./chunks/chunk-V62FNBOO.mjs";
+} from "./chunks/chunk-6QASSH6V.mjs";
 import {
   lookupGoalPattern,
   relevantRetrievalPatterns
-} from "./chunks/chunk-PSI6NH3H.mjs";
+} from "./chunks/chunk-B7CL7QSV.mjs";
 import {
   actionFingerprint,
   applyToolAvailability,
@@ -48,14 +48,15 @@ import {
   validateCoverage,
   validateFact,
   withDeadline
-} from "./chunks/chunk-57I2FU3W.mjs";
+} from "./chunks/chunk-3TWNDIAG.mjs";
+import "./chunks/chunk-HX24CL76.mjs";
 import {
   createEpisodeCollector
-} from "./chunks/chunk-PX2F7JAG.mjs";
-import "./chunks/chunk-NL5EFHE5.mjs";
+} from "./chunks/chunk-KTGSU7I5.mjs";
+import "./chunks/chunk-UXJTNZF7.mjs";
 import {
   loadModel
-} from "./chunks/chunk-ICVBLTCD.mjs";
+} from "./chunks/chunk-SYUERZ3C.mjs";
 import {
   PriorityQueue,
   checkSemanticGoal,
@@ -68,20 +69,22 @@ import {
   isRef,
   isVar,
   matchRecord,
-  parseSop,
   semanticGoalSchema,
-  serializeCircuit,
-  serializeWire,
   stableKey,
   subst,
   unboxData,
-  validateWires,
   variantKey,
   walk
-} from "./chunks/chunk-S4LXZF5I.mjs";
+} from "./chunks/chunk-75ODHX5A.mjs";
+import {
+  parseSop,
+  serializeCircuit,
+  serializeWire,
+  validateWires
+} from "./chunks/chunk-3RFJ5VP2.mjs";
 
 // lib/calls.mjs
-var shape = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([key, type]) => [key, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([key, type]) => [key, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var runtimeSchemas = {
   "agent.plan": shape({ execution: "string", revision: "number", beliefRevision: "number", complete: "boolean", cost: "number", reason: "string" }),
   "agent.call": shape({ plan: "ref", tool: "string", contract: "string", ready: "boolean", selected: "boolean", operation: "string?", executable: "string?" }),
@@ -329,7 +332,7 @@ function nextObjective(request, catalog, state, completedTasks = /* @__PURE__ */
               Object.assign(trace.get(item.$ref), { parent: wire.id.$ref, relation: role });
         }
     }
-  const mark = (source, fields) => Object.assign(trace.get(source), fields);
+  const mark = (source, fields2) => Object.assign(trace.get(source), fields2);
   function queryReferences(value, out = /* @__PURE__ */ new Set(), seen = /* @__PURE__ */ new Set()) {
     if (Array.isArray(value)) {
       for (const item of value)
@@ -1528,7 +1531,7 @@ var controlDefinitions = [
 ];
 var definitions = new Map(controlDefinitions.map((d) => [d.concept + "." + d.property, d]));
 var durationUnits = Object.freeze({ millisecond: 1, milliseconds: 1, ms: 1, second: 1e3, seconds: 1e3, s: 1e3, sec: 1e3, minute: 6e4, minutes: 6e4, min: 6e4, hour: 36e5, hours: 36e5, h: 36e5, hr: 36e5, day: 864e5, days: 864e5, d: 864e5 });
-var shape2 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([key, type]) => [key, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape2 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([key, type]) => [key, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var controlSchemas = {
   "control.option": shape2({ concept: "string", property: "string", kind: "string", scope: "string", default: "term?", minimum: "number?" }),
   "control.choice": shape2({ option: "ref", value: "string" }),
@@ -2171,7 +2174,7 @@ function planGlobal({ catalog, state, goals, disabled = /* @__PURE__ */ new Set(
 
 // lib/checkpoint.mjs
 var NAME = /^[A-Za-z_][A-Za-z0-9_.-]*$/;
-var shape3 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape3 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var checkpointSchemas = {
   "checkpoint.snapshot": shape3({ format: "number", execution: "string", generation: "number", identity: "string", checksum: "string", root: "ref" }),
   "checkpoint.value": shape3({ kind: "string", value: "term?", size: "number?" }),
@@ -2346,7 +2349,7 @@ async function decodeCheckpoint(source, { executionId, identity, maxDepth = 128,
 }
 
 // lib/diagnostics.mjs
-var shape4 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape4 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var diagnosticSchemas = {
   "diagnostic.summary": shape4({ status: "string", complete: "boolean", attempted: "number", achieved: "number", scope: "string", detail: "string" }),
   "diagnostic.issue": shape4({ kind: "string", stage: "string", message: "string", wire: "string?", concept: "string?", role: "string?", provider: "string?", parameter: "string?", pattern: "ref?" }),
@@ -2463,8 +2466,8 @@ function buildDiagnostics({ status, detail = "", assessments = [], calls = [], f
   };
   achievements.forEach((row, index) => rows.push({ id: ref3("achievement_" + (index + 1)), type: "diagnostic.achievement", ...row, ...row.pattern ? { pattern: pattern(row.pattern) } : {} }));
   issues.forEach((issue, index) => {
-    const id = "issue_" + (index + 1), fields = Object.fromEntries(["wire", "concept", "role", "provider", "parameter"].filter((key) => typeof issue[key] === "string").map((key) => [key, issue[key]]));
-    rows.push({ id: ref3(id), type: "diagnostic.issue", kind: issue.kind, stage: issue.stage, message: issue.message, ...fields, ...issue.pattern ? { pattern: pattern(issue.pattern) } : {} });
+    const id = "issue_" + (index + 1), fields2 = Object.fromEntries(["wire", "concept", "role", "provider", "parameter"].filter((key) => typeof issue[key] === "string").map((key) => [key, issue[key]]));
+    rows.push({ id: ref3(id), type: "diagnostic.issue", kind: issue.kind, stage: issue.stage, message: issue.message, ...fields2, ...issue.pattern ? { pattern: pattern(issue.pattern) } : {} });
     (issue.candidates ?? []).slice(0, 64).forEach((candidate, at) => rows.push({ id: ref3(id + "_option_" + (at + 1)), type: "diagnostic.option", issue: ref3(id), order: at + 1, value: lower(candidate.value) }));
     (issue.policies ?? []).forEach((name, at) => rows.push({ id: ref3(id + "_policy_" + (at + 1)), type: "diagnostic.policy", issue: ref3(id), name }));
   });
@@ -3188,8 +3191,140 @@ async function runAgent({ catalogText, preparedCatalog, requestText, contextText
   }
 }
 
+// lib/evidence-presentation.mjs
+var maxRows = 8;
+var maxCell = 240;
+var maxReply = 4096;
+var scalar2 = (value) => typeof value === "string" || typeof value === "boolean" || Number.isFinite(value);
+var own = (value, key) => value && Object.hasOwn(value, key) ? value[key] : void 0;
+function boundedText(value, limit) {
+  const text = String(value).replace(/[\u0000-\u0008\u000B-\u001F\u007F]/gu, " ");
+  if (text.length <= limit) return text;
+  const end = /[\uD800-\uDBFF]/u.test(text[limit - 1]) ? limit - 1 : limit;
+  return text.slice(0, end) + "\u2026";
+}
+function presentGoalEvidence({ catalog, requestText, result }) {
+  if (result?.status !== "solved" || !result.history?.length) return "";
+  const root = parseSop(requestText).wires[0];
+  const objective = result.assessments?.at(-1)?.objective;
+  if (!root || !objective?.ready || !Array.isArray(objective.trace)) return "";
+  const records = new Map(result.history.map((record2) => [record2.id, record2]));
+  const lines = /* @__PURE__ */ new Set();
+  for (const want of objective.trace) {
+    if (want.kind !== "want" || want.parent !== root.id.$ref || want.state !== "supported" || want.support?.length !== 1) continue;
+    const field = catalog.queryBindings.get(want.concept);
+    const item = records.get(want.support[0]);
+    if (!field || !want.pattern || Object.hasOwn(want.pattern, field) || !item?.active || !matchRecord(want.pattern, item.fact, /* @__PURE__ */ new Map())) continue;
+    const value = own(item.fact, field);
+    if (!scalar2(value)) continue;
+    lines.add(boundedText(value, maxReply));
+  }
+  return boundedText([...lines].join("\n"), maxReply);
+}
+function presentReceiptRows(observation, definition2) {
+  const spec = definition2?.presentation;
+  if (!spec || !["read", "pure"].includes(definition2.kind) || observation.status !== "ok" || observation.complete !== true || observation.usable !== true || !["observed", "entailed", "summary"].includes(observation.epistemic)) return "";
+  const rows = own(observation.value, spec.rows);
+  if (!Array.isArray(rows) || !rows.length || !Array.isArray(spec.fields) || spec.fields.length < 1 || spec.fields.length > 6) return "";
+  const shown = [];
+  for (const row of rows.slice(0, maxRows)) {
+    const cells = [];
+    for (const { name, label } of spec.fields) {
+      const value = own(row, name);
+      if (scalar2(value)) cells.push((label ? label + ": " : "") + boundedText(value, maxCell));
+    }
+    if (cells.length) shown.push("- " + cells.join(" \xB7 "));
+  }
+  if (!shown.length) return "";
+  if (shown.length < rows.length) shown.push("Shown: " + shown.length + " of " + rows.length + " returned records.");
+  return boundedText(observation.summary + "\n" + shown.join("\n"), maxReply);
+}
+
+// lib/failure-presentation.mjs
+var fields = Object.fromEntries(["tool", "outcome", "message", "absence", "question"].map((name) => [name, { type: "string", required: ["tool", "outcome", "message"].includes(name) }]));
+var schema = { "presentation.failure": { open: false, fields } };
+var publicLine = (text) => typeof text === "string" && Boolean(text.trim()) && text.length <= 360 && !/[\u0000-\u001F\u007F]/u.test(text);
+function compileFailurePresentation(catalog, source = "", extra = []) {
+  if (typeof source !== "string" || source.length > 32768 || !Array.isArray(extra) || extra.length > 128) {
+    throw TypeError("Invalid failure presentation profile");
+  }
+  const { wires } = parseSop(source);
+  if (wires.length + extra.length > 128 || validateWires(wires, schema).length) throw TypeError("Invalid failure presentation declaration");
+  const byTool = new Map(catalog.tools.map((tool) => [tool.name, tool]));
+  const notices = /* @__PURE__ */ new Map();
+  const keyFor = (tool, outcome) => tool + "\0" + outcome;
+  for (const { tool, outcome, message, absence, question } of [...wires, ...extra]) {
+    const contract = byTool.get(tool), accepted = contract?.outcomes.get(outcome);
+    const key = keyFor(tool, outcome);
+    if (!accepted || !["read", "pure"].includes(contract.kind) || accepted.applied !== "none" || !["continue", "stop"].includes(accepted.action) || !publicLine(message) || question !== void 0 && (!publicLine(question) || !question.endsWith("?")) || notices.has(key)) {
+      throw TypeError("Unsafe or duplicate failure presentation: " + tool + "/" + outcome);
+    }
+    const negative = absence === void 0 ? [] : accepted.observe.filter((entry) => entry.required && entry.pattern.concept === absence && entry.pattern.polarity === "negative");
+    if (accepted.action === "continue" && negative.length !== 1 || absence !== void 0 && negative.length !== 1) {
+      throw TypeError("A continuing outcome needs a unique required negative observation: " + tool + "/" + outcome);
+    }
+    notices.set(key, { message, question, negative: negative[0]?.pattern });
+  }
+  return (result) => present(result, catalog, byTool, notices, keyFor);
+}
+function present(result, catalog, byTool, notices, keyFor) {
+  if (!notices.size || !["blocked", "tool_stopped"].includes(result?.status) || !result.calls?.length) return null;
+  let events;
+  try {
+    events = parseSop(result.traceText ?? "").wires.filter((row) => row.type === "agent.event" && row.kind === "observed");
+  } catch {
+    return null;
+  }
+  const accepted = /* @__PURE__ */ new Map();
+  for (const event2 of events) {
+    if (accepted.has(event2.operation)) return null;
+    accepted.set(event2.operation, event2);
+  }
+  for (const call2 of result.calls) {
+    const event2 = accepted.get(call2.operation);
+    const contract = byTool.get(call2.tool);
+    if (call2.recoveryOf || event2?.tool !== call2.tool || contract?.outcomes.get(event2?.outcome)?.applied !== "none") {
+      return null;
+    }
+  }
+  const call = result.calls.at(-1), event = accepted.get(call.operation), tool = byTool.get(call.tool);
+  const notice = notices.get(keyFor(call.tool, event.outcome));
+  if (!notice) return null;
+  const evidence = result.observations?.filter((row) => row.operation === call.operation && row.tool === call.tool);
+  if (evidence?.length !== 1) return null;
+  let observed;
+  try {
+    const text = evidence[0].text;
+    observed = (isNativeObservation(text) ? parseNativeObservation : parseObservation)(text, {
+      operation: call.operation,
+      tool: call.tool,
+      catalog
+    });
+  } catch {
+    return null;
+  }
+  if (observed.outcome !== event.outcome) return null;
+  const outcome = tool.outcomes.get(event.outcome);
+  if (result.status === "tool_stopped") return outcome.action === "stop" ? { message: notice.message, question: notice.question } : null;
+  if (outcome.action !== "continue" || !notice.negative) return null;
+  let negative;
+  try {
+    negative = subst(notice.negative, inputBindings(tool, call.args));
+  } catch {
+    return null;
+  }
+  if (!isGround(negative) || !observed.facts.some((fact) => matchRecord(negative, fact, /* @__PURE__ */ new Map()))) return null;
+  const records = result.history?.filter((record2) => record2.active) ?? [];
+  if (!records.some((record2) => record2.source === call.tool && matchRecord(negative, record2.fact, /* @__PURE__ */ new Map()))) return null;
+  const positive = { ...negative, polarity: "positive" };
+  if (records.some((record2) => matchRecord(positive, record2.fact, /* @__PURE__ */ new Map()))) return null;
+  const terminal = result.assessments?.at(-1), failures = terminal?.search?.failure;
+  if (terminal?.objective?.ready !== false || terminal.search?.complete !== true || failures?.truncated || !failures?.events?.some((failure) => failure.kind === "exhausted_action" && failure.provider === tool.id && stableKey(failure.pattern) === stableKey(positive))) return null;
+  return { message: notice.message, question: notice.question };
+}
+
 // lib/input-clarification.mjs
-var own = (value, key) => value !== null && typeof value === "object" && Object.hasOwn(value, key);
+var own2 = (value, key) => value !== null && typeof value === "object" && Object.hasOwn(value, key);
 var record = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 var ref5 = (id) => ({ $ref: id });
 var escaped = (value) => String(value).replaceAll("~", "~0").replaceAll("/", "~1");
@@ -3221,8 +3356,8 @@ function firstIssue(value, datatype, types, path = [], budget = { nodes: 0 }, de
   if (type.kind === "record" && record(value)) {
     if (type.closed && Object.keys(value).some((key) => !type.fields.has(key))) return { path, datatype, reason: "type" };
     for (const [key, field] of type.fields) {
-      if (!own(value, key) && !field.required) continue;
-      const issue = firstIssue(own(value, key) ? value[key] : void 0, field.datatype, types, [...path, key], budget, depth + 1);
+      if (!own2(value, key) && !field.required) continue;
+      const issue = firstIssue(own2(value, key) ? value[key] : void 0, field.datatype, types, [...path, key], budget, depth + 1);
       if (issue) return issue;
       if (budget.exhausted) return null;
     }
@@ -3281,7 +3416,7 @@ function applyInputAnswer(requestText, question, value, { catalog, metadata } = 
   if (path.length) {
     let target = replacement;
     for (const key of path.slice(0, -1)) {
-      if (!own(target, key)) safeSet(target, key, {});
+      if (!own2(target, key)) safeSet(target, key, {});
       target = target[key];
       if (!record(target) && !Array.isArray(target)) throw Error("The argument path is no longer a container");
     }
@@ -3322,13 +3457,13 @@ function validateInputRepair(before, after, datatype, types) {
       const previous = left ?? {};
       for (const key of Object.keys(previous)) {
         const field = type.fields.get(key);
-        if (!own(right, key)) {
+        if (!own2(right, key)) {
           if (!field && type.closed && matchesDatatype(right, name, types)) continue;
           return false;
         }
         if (field ? !check(previous[key], right[key], field.datatype, depth + 1) : stableKey(previous[key]) !== stableKey(right[key])) return false;
       }
-      for (const key of Object.keys(right).filter((key2) => !own(previous, key2))) {
+      for (const key of Object.keys(right).filter((key2) => !own2(previous, key2))) {
         const field = type.fields.get(key);
         if (!field?.required || !check(void 0, right[key], field.datatype, depth + 1)) return false;
       }
@@ -3347,7 +3482,7 @@ function validateInputRepair(before, after, datatype, types) {
 }
 
 // lib/interpretation.mjs
-var shape5 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape5 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var interpretationSchemas = {
   "interpretation.alias": shape5({ kind: "string", from: "string", to: "string", equivalent: "boolean", reason: "string?" }),
   "interpretation.slot": shape5({ concept: "string", role: "string", fromConcept: "string?", fromRole: "string?", datatype: "string?", label: "string?" }),
@@ -3362,7 +3497,7 @@ var interpretationReportSchemas = {
   "interpretation.edit": shape5({ candidate: "ref", order: "number", kind: "string", wire: "string", role: "string", before: "string", after: "string", equivalent: "boolean", reason: "string" })
 };
 var ref6 = (id) => ({ $ref: id });
-var own2 = (v, k) => Object.hasOwn(v, k);
+var own3 = (v, k) => Object.hasOwn(v, k);
 var many2 = (v) => v === void 0 ? [] : Array.isArray(v) ? v : [v];
 var token = (value) => typeof value === "string" && value.length > 0 && !/\s/u.test(value);
 function display(value, depth = 0) {
@@ -3440,8 +3575,8 @@ function renderGoalCnl(requestText, { catalog, metadata = loadInterpretation("",
     if (seen.has(value.$ref)) return "the same " + (metadata.concepts.get(w.concept) ?? w.concept);
     seen.add(value.$ref);
     if (w.type === "semantic-goal.query") {
-      const fields = Object.entries(w).filter(([k]) => !["id", "type", "concept", "given", "depends"].includes(k));
-      const clauses = fields.map(([key2, v]) => roleLabel(metadata, w.concept, key2) + " " + renderValue(v, w, key2));
+      const fields2 = Object.entries(w).filter(([k]) => !["id", "type", "concept", "given", "depends"].includes(k));
+      const clauses = fields2.map(([key2, v]) => roleLabel(metadata, w.concept, key2) + " " + renderValue(v, w, key2));
       return "the " + (metadata.concepts.get(w.concept) ?? w.concept) + (clauses.length ? " with " + clauses.join(", ") : "");
     }
     if (w.type === "semantic-goal.info") return (metadata.concepts.get(w.concept) ?? w.concept) + " " + Object.entries(w).filter(([k]) => !["id", "type", "concept"].includes(k)).map(([k, v]) => roleLabel(metadata, w.concept, k) + " " + renderValue(v, w, k)).join(", ");
@@ -3612,7 +3747,7 @@ function proposeInterpretations({ catalogText, preparedCatalog: providedCatalog,
   }
   function renameRole(branch, wireId, from, to) {
     const wires = structuredClone(branch.wires), wire = wires.find((w) => w.id.$ref === wireId);
-    if (own2(wire, to)) return;
+    if (own3(wire, to)) return;
     wire[to] = wire[from];
     delete wire[from];
     enqueue(branch, wires, { kind: "role-spelling-candidate", wire: wireId, role: to, before: from, after: to, equivalent: false, reason: "An unknown role resembles a declared task argument; confirm the role while preserving its exact value" }, 4 + distance(from, to, 2), { wire: wireId, from, to });
@@ -3663,9 +3798,9 @@ function proposeInterpretations({ catalogText, preparedCatalog: providedCatalog,
       }
       if (kind === "task" && table.has(wire.concept)) {
         const intent = table.get(wire.concept);
-        for (const from of Object.keys(wire).filter((key) => !["id", "type"].includes(key) && !semanticGoalSchema.order.includes(key))) for (const to of variables2(intent.wants)) if (!own2(wire, to) && roleCanBeProposed(from, to, intent)) renameRole(branch, wire.id.$ref, from, to);
+        for (const from of Object.keys(wire).filter((key) => !["id", "type"].includes(key) && !semanticGoalSchema.order.includes(key))) for (const to of variables2(intent.wants)) if (!own3(wire, to) && roleCanBeProposed(from, to, intent)) renameRole(branch, wire.id.$ref, from, to);
         if (wire.agent === void 0) add(branch, wire.id.$ref, "agent", "assistant", "missing-agent", false, "Confirm that this task is addressed to the assistant", 2);
-        if (view) for (const slot of metadata.slots.filter((s) => s.fromConcept && s.concept === wire.concept && !own2(wire, s.role))) {
+        if (view) for (const slot of metadata.slots.filter((s) => s.fromConcept && s.concept === wire.concept && !own3(wire, s.role))) {
           const pattern = { concept: slot.fromConcept, polarity: "positive" }, values = /* @__PURE__ */ new Map();
           for (const record2 of view.candidates(pattern)) if (matchRecord(pattern, record2.fact, /* @__PURE__ */ new Map())) {
             const value = record2.fact[slot.fromRole];
@@ -3732,20 +3867,20 @@ function validateInterpretationRelation(originalText, candidateText, { catalog, 
     if (before.type === "semantic-goal.task") {
       const intent = catalog.intents.get(after.concept), used = variables2(intent?.wants), renamed = /* @__PURE__ */ new Map();
       for (const from of Object.keys(before).filter((k) => !["id", "type"].includes(k) && !semanticGoalSchema.order.includes(k))) {
-        const options = [...used].filter((to) => !own2(before, to) && own2(after, to) && !renamed.has(to) && roleCanBeProposed(from, to, intent) && stableKey(lex(originalCheck, before.id.$ref, from)) === stableKey(lex(candidateCheck, after.id.$ref, to)));
-        if (!own2(after, from) && options.length === 1) {
+        const options = [...used].filter((to) => !own3(before, to) && own3(after, to) && !renamed.has(to) && roleCanBeProposed(from, to, intent) && stableKey(lex(originalCheck, before.id.$ref, from)) === stableKey(lex(candidateCheck, after.id.$ref, to)));
+        if (!own3(after, from) && options.length === 1) {
           renamed.set(options[0], from);
           roleRenames.set(before.id.$ref + "|" + from, options[0]);
         }
       }
       for (const key of used) {
-        if (!own2(before, key) || !own2(after, key) || stableKey(lex(originalCheck, before.id.$ref, key)) === stableKey(lex(candidateCheck, after.id.$ref, key))) continue;
+        if (!own3(before, key) || !own3(after, key) || stableKey(lex(originalCheck, before.id.$ref, key)) === stableKey(lex(candidateCheck, after.id.$ref, key))) continue;
         const prior = lex(originalCheck, before.id.$ref, key), isHole = prior?.length === 1 && prior[0].kind === "atom" && prior[0].value === "asked";
         const slot = metadata.slots.find((s) => s.concept === after.concept && s.role === key), old = literal2(before[key], originals), next = literal2(after[key], candidates);
         if (slot && next.handled && (isHole && validateInputRepair(void 0, next.value, slot.datatype, catalog.types) || old.handled && validateInputRepair(old.value, next.value, slot.datatype, catalog.types))) allowValue(before, after, key);
       }
     }
-    for (const key of Object.keys(after).filter((k) => !own2(before, k))) {
+    for (const key of Object.keys(after).filter((k) => !own3(before, k))) {
       if (before.type === "semantic-goal.task" && variables2(catalog.intents.get(after.concept)?.wants).has(key) || before.type === "semantic-goal.query" && catalog.queryBindings.get(after.concept) === (catalog.queryRoles.get(after.concept + "|" + key) ?? key)) allowValue(void 0, after, key);
     }
     for (const key of Object.keys(before)) {
@@ -3789,7 +3924,7 @@ function validateInterpretationRelation(originalText, candidateText, { catalog, 
       }
       throw Error("A stored repair changed an existing constraint or value: @" + before.id.$ref + "." + key);
     }
-    for (const key of Object.keys(after).filter((k) => !own2(before, k))) {
+    for (const key of Object.keys(after).filter((k) => !own3(before, k))) {
       if (before.type === "semantic-goal.task" && key === "agent" && after[key] === "assistant" || valueChanges.has(before.id.$ref + "|" + key) || [...roleRenames].some(([from, to]) => from.startsWith(before.id.$ref + "|") && to === key)) {
         equivalent = false;
         continue;
@@ -3811,7 +3946,7 @@ function report(candidates, complete, examined, probes, reason) {
 }
 
 // lib/dialogue.mjs
-var shape6 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([key, type]) => [key, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape6 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([key, type]) => [key, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var dialogueSchemas = {
   "dialogue.session": shape6({ format: "number", name: "string", revision: "number", sequence: "number", catalog: "string", interpretation: "string" }),
   "dialogue.context": shape6({ facts: "string", preferences: "string" }),
@@ -3913,7 +4048,7 @@ function literalAnswer(answerText, { datatype, types } = {}) {
   if (typeof value === "number" && !Number.isFinite(value)) throw Error("Answer number must be finite");
   return { label, value };
 }
-function createDialogue({ catalogText, interpretationText = "", invoke, sessionId, contextText = "", domainContextText = "", clock = () => Date.now(), limits = {}, runOptions = {}, diagnose } = {}) {
+function createDialogue({ catalogText, interpretationText = "", invoke, sessionId, contextText = "", domainContextText = "", clock = () => Date.now(), limits = {}, runOptions = {}, diagnose, presentEvidence = false, failurePresentationText = "", failurePresentation = [] } = {}) {
   sessionId ??= "conversation_" + globalThis.crypto.randomUUID().replaceAll("-", "_");
   const preparedCatalog = prepareCatalog(catalogText), catalog = instantiatePreparedCatalog(preparedCatalog, catalogText), metadata = loadInterpretation(interpretationText, catalog);
   if (typeof invoke !== "function" || !/^[A-Za-z_][A-Za-z0-9_.-]*$/u.test(sessionId)) throw Error("A dialogue needs an invoker and stable session identifier");
@@ -3994,9 +4129,19 @@ function createDialogue({ catalogText, interpretationText = "", invoke, sessionI
     const accepted = new Set(parseSop(result.traceText ?? "").wires.filter((w) => w.type === "agent.event" && w.kind === "observed").map((w) => w.operation));
     return (result.observations ?? []).map((o) => ({ ...o, accepted: accepted.has(o.operation) }));
   }
-  function response(fields) {
-    const cnlText = fields.cnlText ?? "", row = { id: ref7("response"), type: "dialogue.response", status: fields.status, revision, turn: fields.turn ?? turns.length, original: fields.originalRequestText ?? "", effective: fields.effectiveRequestText ?? "", cnl: cnlText, ...fields.question ? { question: fields.question.id } : {} };
-    return { ...fields, revision, responseText: serializeCircuit([row]) };
+  function response(fields2) {
+    const cnlText = fields2.cnlText ?? "", row = { id: ref7("response"), type: "dialogue.response", status: fields2.status, revision, turn: fields2.turn ?? turns.length, original: fields2.originalRequestText ?? "", effective: fields2.effectiveRequestText ?? "", cnl: cnlText, ...fields2.question ? { question: fields2.question.id } : {} };
+    return { ...fields2, revision, responseText: serializeCircuit([row]) };
+  }
+  const projectFailure = presentEvidence && (failurePresentationText || failurePresentation.length) ? compileFailurePresentation(catalog, failurePresentationText, failurePresentation) : null;
+  function presentedFailure(result, diagnosis, mode) {
+    const notice = projectFailure?.(result);
+    if (!notice) return { ...diagnosis, cnlText: diagnosis.cnlText };
+    return {
+      ...diagnosis,
+      presentedFailure: true,
+      cnlText: notice.message + (mode !== "strict" && notice.question ? " " + notice.question : "")
+    };
   }
   function fallbackExplanation(result) {
     const complete = result.assessments?.at(-1)?.trace?.filter((r) => ["completed", "supported"].includes(r.state) && r.kind === "task").map((r) => r.concept) ?? [];
@@ -4076,7 +4221,7 @@ function createDialogue({ catalogText, interpretationText = "", invoke, sessionI
   }
   async function offer({ original, effective, turn, attempt, context, domain, result, stale = false }) {
     const diagnosis = await diagnoseResult({ catalogText, requestText: effective, contextText: context, domainContextText: domain }, result), controls = readControls(effective), mode = controls?.get("interpretation.mode") ?? "ask";
-    if (!allowedRepair.has(result.status) || mode === "strict") return response({ status: result.status, turn, originalRequestText: original, effectiveRequestText: effective, result, ...diagnosis, cnlText: diagnosis.cnlText });
+    if (!allowedRepair.has(result.status) || mode === "strict") return response({ status: result.status, turn, originalRequestText: original, effectiveRequestText: effective, result, ...presentedFailure(result, diagnosis, mode) });
     const proposals = proposeInterpretations({ catalogText, preparedCatalog, interpretationText, requestText: effective, contextText: context, domainContextText: domain, clock, availability: invoke.availability, limits: { maxCandidates: Math.min(controls?.get("interpretation.max-candidates") ?? 8, bounds.maxCandidates), maxEdits: Math.min(controls?.get("interpretation.max-edits") ?? 2, bounds.maxEdits), maxProbes: Math.min(controls?.get("interpretation.max-probes") ?? 16, bounds.maxProbes) } });
     const candidates = proposals.candidates.filter((c) => c.probe.status !== "needs_input" || c.edits.some((e) => e.kind !== "context-slot")).map((c) => ({ circuit: c.text, cnl: c.cnl, equivalent: c.equivalent, probe: c.probe.status, edits: c.edits }));
     if (stale && !candidates.length) {
@@ -4089,7 +4234,15 @@ function createDialogue({ catalogText, interpretationText = "", invoke, sessionI
       return await execute({ original, effective: auto[0].circuit, turn, attempt: attempt + 1, context, domain, repair: proposals.text });
     }
     const missing = !candidates.length ? missingQuestion(effective, result) : null;
-    if (!candidates.length && !missing) return response({ status: result.status, turn, originalRequestText: original, effectiveRequestText: effective, result, ...diagnosis, interpretationText: proposals.text, cnlText: diagnosis.cnlText });
+    if (!candidates.length && !missing) return response({
+      status: result.status,
+      turn,
+      originalRequestText: original,
+      effectiveRequestText: effective,
+      result,
+      ...presentedFailure(result, diagnosis, mode),
+      interpretationText: proposals.text
+    });
     const id = sessionId + "_question_" + ++sequence, question = { id, revision, kind: missing?.kind ?? "choice", cnl: missing?.cnl ?? questionCnl(candidates), circuit: missing?.circuit ?? choiceCircuit(candidates), choices: candidates.map((c, index) => ({ number: index + 1, ...c })), ...missing ? { wire: missing.wire, role: missing.role, datatype: missing.datatype, label: missing.label, ...missing.inputPath !== void 0 ? { inputPath: missing.inputPath } : {} } : {} };
     pending = { question, revision, original, effective, turn, attempt, context, domain, candidates };
     Object.assign(turns[turn - 1], { status: "needs_input", detail: question.cnl });
@@ -4125,8 +4278,9 @@ function createDialogue({ catalogText, interpretationText = "", invoke, sessionI
       pending = null;
     } else suspended = null;
     if (result.status === "solved") {
+      const evidence = presentEvidence ? presentGoalEvidence({ catalog, requestText: effective, result }) : "";
       pending = null;
-      return response({ status: "solved", turn, originalRequestText: original, effectiveRequestText: effective, result, interpretationText: repair, warning, cnlText: "Completed: " + renderGoalCnl(effective, { catalog, metadata }) });
+      return response({ status: "solved", turn, originalRequestText: original, effectiveRequestText: effective, result, interpretationText: repair, warning, ...evidence && { presentedEvidence: true }, cnlText: evidence || "Completed: " + renderGoalCnl(effective, { catalog, metadata }) });
     }
     const offered = await offer({ original, effective, turn, attempt, context, domain: currentDomain, result });
     if (repair) offered.automaticInterpretationText = repair;
@@ -4182,8 +4336,8 @@ function createDialogue({ catalogText, interpretationText = "", invoke, sessionI
       busy = false;
     }
   }
-  function pendingResponse(saved, fields) {
-    return response({ turn: saved.turn, originalRequestText: saved.original, effectiveRequestText: saved.effective, ...fields });
+  function pendingResponse(saved, fields2) {
+    return response({ turn: saved.turn, originalRequestText: saved.original, effectiveRequestText: saved.effective, ...fields2 });
   }
   function cancel({ questionId = pending?.question.id, reason = "The proposed interpretation was declined." } = {}) {
     if (busy) throw Error("Only one dialogue turn may execute at a time");
@@ -4464,7 +4618,7 @@ function visibleHistory(source, engineTurns) {
   const linked = /* @__PURE__ */ new Set();
   let previous = 0;
   let characters = 0;
-  function boundedText(value, label) {
+  function boundedText2(value, label) {
     if (value === void 0) return "";
     if (typeof value !== "string" || value.length > maxField || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(value))
       throw new TypeError("Invalid host history " + label);
@@ -4473,7 +4627,7 @@ function visibleHistory(source, engineTurns) {
     return value;
   }
   function circuit(value, label) {
-    const text = boundedText(value, label);
+    const text = boundedText2(value, label);
     if (text && !checkSemanticGoal(text).ok) throw new TypeError("Invalid semantic-goal circuit in host history " + label);
     return text;
   }
@@ -4495,7 +4649,7 @@ function visibleHistory(source, engineTurns) {
       return turn;
     });
     const engine = records.length === 1 ? records[0] : void 0;
-    const text = boundedText(row.text, "text");
+    const text = boundedText2(row.text, "text");
     const original = circuit(row.original, "original") || engine?.original || "";
     const effective = engine?.effective || circuit(row.effective, "effective");
     return [{
@@ -4560,17 +4714,19 @@ function replaceInput(text, input) {
   }
   return emitSemantic(all.filter((w) => !used.has(w.id.$ref) || reachable.has(w.id.$ref)), { sourceText: text });
 }
-function createThinkingSession({ sessionId = "thinking", intuitionModel, intuitionRanker, definitions: definitions2 = defaultTools, compiled = buildToolCatalog(definitions2), facts = [], tasks = [], questions = [], maxJobs = 100, maxSnapshotBytes = 32 * 1024 * 1024, runOptions = {}, historySource, clock = () => Date.now(), monotonicClock = now, context = {}, snapshotText } = {}) {
+function createThinkingSession({ sessionId = "thinking", intuitionModel, intuitionRanker, definitions: definitions2 = defaultTools, compiled = buildToolCatalog(definitions2), facts = [], tasks = [], questions = [], maxJobs = 100, maxSnapshotBytes = 32 * 1024 * 1024, runOptions = {}, historySource, clock = () => Date.now(), monotonicClock = now, context = {}, snapshotText, presentEvidence = false, failurePresentationText = "" } = {}) {
   if (!safe(sessionId) || !Number.isSafeInteger(maxJobs) || maxJobs < 1 || !Number.isSafeInteger(maxSnapshotBytes) || maxSnapshotBytes < 1) throw Error("Invalid thinking session configuration");
   if (intuitionRanker !== void 0 && typeof intuitionRanker !== "function") throw new TypeError("intuitionRanker must be callable");
   if (historySource !== void 0 && typeof historySource !== "function") throw new TypeError("historySource must be a read-only callback");
+  const failures = presentEvidence ? definitions2.flatMap((tool) => (tool.failurePresentation ?? []).map((notice) => ({ ...notice, tool: tool.name }))) : [];
+  const presenters = presentEvidence ? new Map(definitions2.filter((tool) => tool.presentation).map((tool) => [tool.name, tool])) : null;
   let hostHistory;
   let dialogue, sequence = 0, busy = false, lastJob = null, contextSeeded = false, workspaceContextRevision = null, confirmedSnapshot = null;
   const history = () => historySource ? hostHistory ?? visibleHistory(historySource, dialogue?.history ?? []) : (dialogue?.history ?? []).filter((turn) => turn.status !== "running"), workspace = createConversationWorkspace({ history, facts, tasks, questions });
   const feedbackRecorder = createVerifiedFeedbackRecorder({ sessionId: sessionId + "_feedback" });
   const registered = registerToolDefinitions(definitions2, { compiled, context: { ...context, workspace, history, intuitionModel, intuitionRanker, feedbackRecorder, monotonicClock, knowledgeStore: runOptions.knowledgeStore ?? context.knowledgeStore } });
   const jobs = /* @__PURE__ */ new Map();
-  dialogue = createDialogue({ catalogText: compiled.catalogText, interpretationText: compiled.interpretationText, invoke: registered.invoke, sessionId, clock, runOptions: { ...runOptions, monotonicClock, onState: async (snapshot, metadata) => {
+  dialogue = createDialogue({ catalogText: compiled.catalogText, interpretationText: compiled.interpretationText, invoke: registered.invoke, sessionId, clock, presentEvidence, failurePresentationText, failurePresentation: failures, runOptions: { ...runOptions, monotonicClock, onState: async (snapshot, metadata) => {
     confirmedSnapshot = metadata.initialized ? clone3(snapshot) : null;
     if (runOptions.onState) await runOptions.onState(snapshot, metadata);
   } }, domainContextText: "" });
@@ -4585,9 +4741,9 @@ function createThinkingSession({ sessionId = "thinking", intuitionModel, intuiti
       busy = false;
     }
   }
-  function responseEnvelope(fields) {
-    const row = { id: ref8("thinking_response"), type: "thinking.response", status: fields.status, task: fields.taskId ?? "", goalEstablished: fields.goalEstablished === true, continuationAvailable: fields.continuationAvailable === true, cnl: fields.cnlText ?? "", original: fields.originalRequestText ?? "", effective: fields.effectiveRequestText ?? "", elapsedMs: fields.elapsedMs ?? 0, innerStatus: fields.innerStatus ?? fields.status };
-    return { ...fields, responseText: serializeCircuit([row]) };
+  function responseEnvelope(fields2) {
+    const row = { id: ref8("thinking_response"), type: "thinking.response", status: fields2.status, task: fields2.taskId ?? "", goalEstablished: fields2.goalEstablished === true, continuationAvailable: fields2.continuationAvailable === true, cnl: fields2.cnlText ?? "", original: fields2.originalRequestText ?? "", effective: fields2.effectiveRequestText ?? "", elapsedMs: fields2.elapsedMs ?? 0, innerStatus: fields2.innerStatus ?? fields2.status };
+    return { ...fields2, responseText: serializeCircuit([row]) };
   }
   function receiptFor(result, tool) {
     return cognitiveResult(result ?? {}, tool) ?? cognitiveResult({ facts: confirmedSnapshot?.records?.filter((record2) => record2.active).map((record2) => record2.fact) ?? [] }, tool);
@@ -4608,13 +4764,17 @@ function createThinkingSession({ sessionId = "thinking", intuitionModel, intuiti
     const row = parseSop(dialogue.context.domainContextText).wires.find((w) => w.type === "kb.fact" && w.concept === "conversation-revision" && w.scope === "main");
     workspaceContextRevision = row?.revision ?? null;
   }
-  function present(response, started) {
+  function present2(response, started) {
     const task = decodeTask(response.effectiveRequestText ?? ""), receipt = task ? receiptFor(response.result, task.tool) ?? intentReceipt(response, task) : null;
     const observation = receipt && task.input !== null && stableKey(receipt.input) === stableKey(task.input) ? receipt : null;
-    let cnlText = response.cnlText ?? "";
+    const { presentedEvidence: nativeEvidence, ...fields2 } = response;
+    let cnlText = response.cnlText ?? "", presentedEvidence = nativeEvidence === true;
     if (!response.question && observation) {
-      if (response.status === "solved") cnlText = observation.summary;
-      else if (!unresolved.has(response.status)) cnlText = observation.summary + " " + cnlText;
+      if (response.status === "solved") {
+        const rendered = presenters && presentReceiptRows(observation, presenters.get(observation.tool));
+        cnlText = rendered || observation.summary;
+        presentedEvidence = Boolean(rendered);
+      } else if (!response.presentedFailure && !unresolved.has(response.status)) cnlText = observation.summary + " " + cnlText;
     }
     const elapsedMs = Math.max(0, monotonicClock() - started);
     let responseText = response.responseText;
@@ -4626,7 +4786,7 @@ function createThinkingSession({ sessionId = "thinking", intuitionModel, intuiti
         responseText = serializeCircuit(wires);
       }
     }
-    return { ...response, responseText, observation, cnlText, elapsedMs };
+    return { ...fields2, responseText, observation, cnlText, elapsedMs, ...presentedEvidence ? { presentedEvidence: true } : {} };
   }
   async function executeRequest(requestText, options = {}) {
     const started = monotonicClock();
@@ -4639,7 +4799,7 @@ function createThinkingSession({ sessionId = "thinking", intuitionModel, intuiti
     const revisionText = workspaceContextRevision === workspace.revision ? "" : workspaceRevisionText(workspace);
     const response = await dialogue.submit({ ...options, requestText, domainContextText: revisionText + (options.domainContextText ?? "") });
     if (revisionText || workspaceContextRevision !== workspace.revision) syncKnownWorkspaceRevision();
-    return present(response, started);
+    return present2(response, started);
   }
   function problemError(input) {
     const checked = frontierStep({ ...clone3(input), timeMs: 0 });
@@ -4783,7 +4943,7 @@ function createThinkingSession({ sessionId = "thinking", intuitionModel, intuiti
           return responseEnvelope({ status: "needs_input", question, goalEstablished: false, cnlText: "The supplied context is not usable: " + error.message + ". No new context was retained." });
         }
       }
-      const response = present(await dialogue.reply({ questionId: question.id, answerText }), started);
+      const response = present2(await dialogue.reply({ questionId: question.id, answerText }), started);
       if (workspaceContextRevision !== workspace.revision) syncKnownWorkspaceRevision();
       return adoptProgress(response);
     });
@@ -4792,7 +4952,7 @@ function createThinkingSession({ sessionId = "thinking", intuitionModel, intuiti
     return exclusive(async () => {
       const suspended = dialogue.suspendedExecution, started = monotonicClock();
       confirmedSnapshot = null;
-      const response = present(await dialogue.resume(), started);
+      const response = present2(await dialogue.resume(), started);
       if (workspaceContextRevision !== workspace.revision) syncKnownWorkspaceRevision();
       const task = decodeTask(response.effectiveRequestText ?? "");
       if (task?.tool === "answer.progress-cnl" && task.input?.frontier) {

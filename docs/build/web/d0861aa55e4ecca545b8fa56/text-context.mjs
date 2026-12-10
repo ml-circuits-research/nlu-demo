@@ -54,6 +54,7 @@ export function conversationWithTextSources(makeSession, options = {}) {
   let scoped, last;
   async function replace(next) {
     const previous = scoped;
+    last?.releaseSourcePreparation?.();
     scoped = last = next;
     await previous?.close();
   }
@@ -86,10 +87,12 @@ export function conversationWithTextSources(makeSession, options = {}) {
       await replace(next);
       return next.handleTurn(input,emit,{board});
     }
+    const previous=last;
     last = scoped && last === scoped && await input.activity.measure(
       'Check whether this message refers to the previous source', 'acceptsFollowup',
       () => scoped.acceptsFollowup(input), accepted => ({outcome:accepted ? 'same source' : 'general chat'})
     ) ? scoped : general;
+    if (previous!==last) previous?.releaseSourcePreparation?.();
     return last.handleTurn(input,emit);
   }
   let pending = Promise.resolve();

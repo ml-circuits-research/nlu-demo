@@ -11,7 +11,7 @@ import {
   throwIfAborted,
   typesCompatible,
   validateFact
-} from "./chunk-57I2FU3W.mjs";
+} from "./chunk-3TWNDIAG.mjs";
 import {
   PriorityQueue,
   checkSemanticGoal,
@@ -23,14 +23,16 @@ import {
   isRef,
   isVar,
   matchRecord,
-  parseSop,
-  serializeCircuit,
   stableKey,
   subst,
   unboxData,
-  validateWires,
   walk
-} from "./chunk-S4LXZF5I.mjs";
+} from "./chunk-75ODHX5A.mjs";
+import {
+  parseSop,
+  serializeCircuit,
+  validateWires
+} from "./chunk-3RFJ5VP2.mjs";
 
 // lib/progress.mjs
 var shape = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name2, type]) => [name2, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
@@ -613,7 +615,7 @@ var conversationTools = [
   define("history.get-request", "conversation-history", "Retrieve the immutable original and effective circuit of one archived turn.", [field("turn", "integer")], (input, context) => {
     const row = turn(input, context);
     return envelope({ turn: row.order, original: row.original ?? "", effective: row.effective ?? "", status: row.status ?? "unknown", ...row.text ? { text: row.text } : {} }, "Turn " + row.order + " requested " + rootConcept(row.original) + " and used " + rootConcept(row.effective) + ".", { evidence: [{ turn: row.order, kind: "archived-request" }] });
-  }, { sample: { input: { turn: 1 } } }),
+  }, { sample: { input: { turn: 1 } }, failurePresentation: [{ outcome: "not-found", message: "The requested turn is not in this conversation." }] }),
   define("history.get-observations", "conversation-history", "Retrieve tool observations, excluding rejected responses unless explicitly requested.", [field("turn", "integer"), field("includeRejected", "boolean", false), ...limitFields], (input, context) => {
     const row = turn(input, context);
     if (input.includeRejected !== void 0 && typeof input.includeRejected !== "boolean") error("invalid", "includeRejected must be Boolean");
@@ -711,11 +713,11 @@ var conversationTools = [
     }
     return envelope({ same, different, firstBranch: input.firstBranch, secondBranch: input.secondBranch }, "The branches share " + same.length + " equal values and differ on " + different.length + " identities.", { epistemic: "candidate" });
   }, { sample: { input: { firstBranch: "main", secondBranch: "alpha" } } }),
-  define("task.list", "conversation-task", "List workspace tasks with revision, parent and lifecycle state.", [field("status", "string", false), ...limitFields], (input, context) => page(workspace(context).view().tasks.filter((row) => input.status === void 0 || row.status === input.status).map((row) => ({ id: row.id, version: row.version, status: row.status, parent: row.parent, concept: rootConcept(row.circuit) })), input, "tasks"), { sample: { input: {} } }),
+  define("task.list", "conversation-task", "List workspace tasks with revision, parent and lifecycle state.", [field("status", "string", false), ...limitFields], (input, context) => page(workspace(context).view().tasks.filter((row) => input.status === void 0 || row.status === input.status).map((row) => ({ id: row.id, version: row.version, status: row.status, parent: row.parent, concept: rootConcept(row.circuit) })), input, "tasks"), { sample: { input: {} }, presentation: { rows: "rows", fields: [{ name: "id", label: "Task" }, { name: "status", label: "Status" }] } }),
   define("task.inspect", "conversation-task", "Inspect the current task circuit and its explicit obligation ledger.", [field("taskId", "string")], (input, context) => {
     const task = inspectedTask(input, context), changes = workspace(context).view().events.filter((row) => row.input.taskId === task.id || row.result.task?.id === task.id || row.result.change?.taskId === task.id);
     return envelope({ task, revision: workspace(context).revision, changes }, "Task " + task.id + " is " + task.status + " at version " + task.version + ".");
-  }, { sample: { input: { taskId: "t1" } } }),
+  }, { sample: { input: { taskId: "t1" } }, failurePresentation: [{ outcome: "not-found", message: "The requested task does not exist in this workspace." }] }),
   write("task.add", "conversation-task", "Create a task in the workspace without executing its circuit.", [field("taskId", "string"), field("circuit", "string"), field("expected", "Strings", false), field("parent", "string", false)], { expectedRevision: 0, taskId: "t2", circuit: '@g semantic-goal.task concept="inspect" agent=assistant theme="case-b"\n', expected: ["case-reviewed"], parent: "t1" }),
   write("task.propose-revision", "conversation-task", "Propose a new semantic-goal circuit while preserving protected restrictions.", [field("taskId", "string"), field("circuit", "string"), field("reason", "string")], { expectedRevision: 0, taskId: "t1", circuit: '@g semantic-goal.task concept="solve" agent=assistant theme="case-b" given=$limit\n@limit semantic-goal.preference concept="execution" property="max-steps" quantity=10\n', reason: "The user selected another target." }),
   write("task.apply-revision", "conversation-task", "Apply an unstale task revision, retaining history and resetting its support ledger.", [field("proposalId", "string")], { expectedRevision: 1, proposalId: "proposal_1" }),
@@ -727,7 +729,7 @@ var conversationTools = [
     const supported = task.expected.filter((item) => task.supported.includes(item)), missing = task.expected.filter((item) => !task.supported.includes(item));
     return envelope({ taskId: task.id, status: task.status, supported, missing, supportedCount: supported.length, total: task.expected.length, goalComplete: missing.length === 0 && task.expected.length > 0 }, "Task " + task.id + " has support for " + supported.length + " of " + task.expected.length + " declared obligations; " + missing.length + " remain.", { epistemic: "summary" });
   }, { dependencies: [{ tool: "task.inspect", as: "inspection" }], sample: { input: { taskId: "t1" } } }),
-  define("question.list", "conversation-question", "List open or resolved questions and their typed choices.", [field("status", "string", false), ...limitFields], (input, context) => page(workspace(context).view().questions.filter((row) => input.status === void 0 || row.status === input.status), input, "questions"), { sample: { input: { status: "open" } } }),
+  define("question.list", "conversation-question", "List open or resolved questions and their typed choices.", [field("status", "string", false), ...limitFields], (input, context) => page(workspace(context).view().questions.filter((row) => input.status === void 0 || row.status === input.status), input, "questions"), { sample: { input: { status: "open" } }, presentation: { rows: "rows", fields: [{ name: "id", label: "Question" }, { name: "text" }, { name: "status", label: "Status" }] } }),
   write("question.resolve", "conversation-question", "Record a typed answer to one current question without inferring new facts from it.", [field("questionId", "string"), field("answer", "Record")], { expectedRevision: 0, questionId: "q1", answer: { value: "north" } })
 ];
 var sampleCircuit = '@g semantic-goal.task concept="solve" agent=assistant theme="case-a" given=$limit\n@limit semantic-goal.preference concept="execution" property="max-steps" quantity=10\n';
@@ -2937,7 +2939,7 @@ async function intuition(input, context) {
       return invalid(error2 instanceof Error ? error2.message : "Premise ranking failed");
     }
   } else {
-    const { rankCandidates } = await import("./intuition-KXOYNTTH.mjs");
+    const { rankCandidates } = await import("./intuition-RSNA7W6G.mjs");
     ranked = rankCandidates({ goal: input.goal, candidates: input.candidates, model: context.intuitionModel, limit });
   }
   return answer({ ranked: ranked.candidates, examined: ranked.examined, modelId: ranked.modelId, retrievalComplete: false }, "Ranked " + ranked.examined + " retrieved candidates; " + ranked.candidates.length + " are proposed for symbolic checking.", { epistemic: "candidate" });

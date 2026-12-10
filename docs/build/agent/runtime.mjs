@@ -10,11 +10,11 @@ import {
   registerToolDefinitions,
   validateOutcomeFacts,
   workspaceRevisionText
-} from "./chunks/chunk-75LI2JO6.mjs";
+} from "./chunks/chunk-6QASSH6V.mjs";
 import {
   lookupGoalPattern,
   relevantRetrievalPatterns
-} from "./chunks/chunk-PSI6NH3H.mjs";
+} from "./chunks/chunk-B7CL7QSV.mjs";
 import {
   actionFingerprint,
   applyToolAvailability,
@@ -48,14 +48,15 @@ import {
   validateCoverage,
   validateFact,
   withDeadline
-} from "./chunks/chunk-57I2FU3W.mjs";
+} from "./chunks/chunk-3TWNDIAG.mjs";
+import "./chunks/chunk-HX24CL76.mjs";
 import {
   createEpisodeCollector
-} from "./chunks/chunk-PX2F7JAG.mjs";
-import "./chunks/chunk-NL5EFHE5.mjs";
+} from "./chunks/chunk-KTGSU7I5.mjs";
+import "./chunks/chunk-UXJTNZF7.mjs";
 import {
   loadModel
-} from "./chunks/chunk-ICVBLTCD.mjs";
+} from "./chunks/chunk-SYUERZ3C.mjs";
 import {
   PriorityQueue,
   checkSemanticGoal,
@@ -68,17 +69,19 @@ import {
   isRef,
   isVar,
   matchRecord,
-  parseSop,
   semanticGoalSchema,
-  serializeCircuit,
-  serializeWire,
   stableKey,
   subst,
   unboxData,
-  validateWires,
   variantKey,
   walk
-} from "./chunks/chunk-S4LXZF5I.mjs";
+} from "./chunks/chunk-75ODHX5A.mjs";
+import {
+  parseSop,
+  serializeCircuit,
+  serializeWire,
+  validateWires
+} from "./chunks/chunk-3RFJ5VP2.mjs";
 
 // lib/calls.mjs
 var shape = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([key, type]) => [key, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });

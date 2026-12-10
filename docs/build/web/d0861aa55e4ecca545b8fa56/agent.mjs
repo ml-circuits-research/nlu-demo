@@ -1,3 +1,4 @@
+import {createLanguage} from './language.mjs';
 import {instrumentTools} from './activity.mjs';
 // Compose the installed tool and knowledge packs inside a single local session.
 import {createSemanticProjector} from './semantic-projector.mjs';
@@ -48,7 +49,13 @@ export async function startAgent(
   reportStatus = () => {},
   symbolicReference = true,
   interpretationMode = 'tolerant',
-  currentExecution = () => undefined
+  currentExecution = () => undefined,
+  articleSkill,
+  corroborationSkill,
+  supportingExcerptSkill,
+  selectedSourceSkill,
+  sourcePreparationQueue,
+  loadSelectedPassageOptions
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -118,8 +125,9 @@ export async function startAgent(
   const proofWorkspace = proof
     ? await tools.loadProofWorkspace(proof.text)
     : null;
+  const selectedSource = !reading && !proofWorkspace ? await selectedSourceSkill?.({mode:interpretationMode}) : undefined;
   const worldFacts =
-    reading || proofWorkspace
+    reading || proofWorkspace || selectedSource
       ? undefined
       : (resources.worldFacts ??= await bytes('agent/world-facts.zip').then(
           tools.loadWorldFactsZip
@@ -140,7 +148,65 @@ export async function startAgent(
       compiled
     );
   }
-  const intents = symbolicReference && resources.referenceIntents;
+  const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && !selectedSource
+    ? await articleSkill : undefined;
+  const rememberedArticle=article?.createRememberedArticle();
+  const canReadPassage=interpretationMode==='tolerant' && symbolicReference && reading &&
+    compiled.routingText && typeof tools.prepareReferenceIntents==='function';
+  const passageOptions=canReadPassage ? await loadSelectedPassageOptions?.() : undefined;
+  const corroboration=canReadPassage
+    ? passageOptions?.corroboration ?? await corroborationSkill : undefined;
+  const supporting=canReadPassage
+    ? passageOptions?.supporting ?? await supportingExcerptSkill : undefined;
+  const evidenceReadings=corroboration?.readings ?? supporting?.readings;
+  const queuedSource=sourcePreparationQueue && (corroboration||supporting) && !evidenceReadings;
+  let sourcePreparation;
+  function prepareSelectedSource() {
+    if (!queuedSource) return;
+    try {
+      sourcePreparation ??= sourcePreparationQueue.openSession();
+      void sourcePreparation.prepare(reading);
+    } catch {
+      // Optional preparation capacity must not delay an ordinary answer.
+      sourcePreparation?.dispose();
+      sourcePreparation=undefined;
+    }
+  }
+  function releaseSourcePreparation() {
+    sourcePreparation?.dispose();
+    sourcePreparation=undefined;
+  }
+  const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
+    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[])];
+  const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
+  const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText].filter(Boolean);
+  const intents = extraTools.length ? tools.prepareReferenceIntents(
+    [...tools.conversationToolDefinitions,...extraTools],
+    [compiled.routingText,...extraRouting].join('\n'),compiled
+  ) : symbolicReference && resources.referenceIntents;
+  const priorReceipts=[];
+  let corroborationTurn, sentenceReadings;
+  async function readSentenceGoals(source,signal) {
+    const sentences=[...new Intl.Segmenter('en',{granularity:'sentence'}).segment(source.text)]
+      .filter(row=>row.segment.trim()).map(row=>{
+        const start=row.index+row.segment.search(/\S/u), text=row.segment.trim();
+        return {start,end:start+text.length,text};
+      });
+    if (sentences.length>48) return undefined;
+    if (evidenceReadings) return evidenceReadings(source,{signal});
+    const independent=await createLanguage('rvss',resources);
+    try {
+      for (const sentence of sentences) {
+        signal?.throwIfAborted();
+        const preview=await independent.preview(sentence.text);
+        try {
+          if (!preview.error && !preview.unread?.length)
+            sentence.goals=preview.goals.filter(goal=>runtime.checkSemanticGoal(goal.sop).ok).map(goal=>goal.sop);
+        } finally {await preview.close();}
+      }
+      return sentences;
+    } finally {await independent.close();}
+  }
   const definitions = intents?.definitions ?? tools.conversationToolDefinitions;
   const selectedVerifier = definitions.find(definition => definition.name === tools.selectedVerifier)?.name;
   const selectedPlan = plan => selectedVerifier && reading ? tools.selectedPassagePlan(plan, reading.id) : plan;
@@ -183,13 +249,48 @@ export async function startAgent(
       'legacy-factual': tools.groundLegacyFactualQuery
     }
   });
+  function openSchemaVocabulary() {
+    const open = resources.loadSchemaVocabulary ?? (async () => {
+      const module = await import(asset('agent/schema-vocabulary.mjs').href);
+      return module.openBrowserSchemaVocabulary({
+        database: await bytes('agent/schema-vocabulary.sqlite.gz'),
+        wasmUrl: asset('agent/sql-wasm-browser.wasm').href
+      });
+    });
+    return resources.schemaVocabulary ??= open().catch(error => {
+      resources.schemaVocabulary = undefined;
+      throw error;
+    });
+  }
   const agentContext = {
+    ...selectedSource?.context,
+    schemaVocabulary: {
+      async read(input) {
+        let vocabulary;
+        try { vocabulary = await openSchemaVocabulary(); }
+        catch { return {status:'invalid',complete:false,reason:'source-unavailable'}; }
+        return vocabulary.read(input);
+      }
+    },
     knowledgeStore: store,
     factualStore,
     worldFacts,
     worldCatalog,
     proofWorkspace,
     passageDialogue,
+    rememberedArticle,
+    ...((corroboration||supporting) && {
+      semanticEvidenceContext: async (source,{signal}={})=>{
+        if (queuedSource) return {assertions:sourcePreparation?.get(source),turn:corroborationTurn,priorReceipts:[...priorReceipts]};
+        sentenceReadings ??= readSentenceGoals(source,signal).catch(error=>{
+          sentenceReadings=undefined;
+          throw error;
+        });
+        const assertions=await sentenceReadings;
+        return {assertions,turn:corroborationTurn,priorReceipts:[...priorReceipts]};
+      },
+      semanticEvidenceReader: ()=>agentContext.passageQA()
+    }),
     historySelection,
     readingSource,
     passageSearch: () =>
@@ -233,7 +334,8 @@ export async function startAgent(
   }
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
-    definitions: instrumentTools(definitions, currentExecution),
+    presentEvidence: true,
+    definitions: instrumentTools(definitions,currentExecution,{hideDetail:Boolean(selectedSource)}),
     compiled: intents?.compiled ?? compiled,
     intuitionModel,
     intuitionRanker,
@@ -253,22 +355,85 @@ export async function startAgent(
   });
   if (interpretationMode==='strict')
     session.dialogue.remember({contextText:'@mode semantic-goal.preference concept="interpretation" property="mode" theme="strict"\n'});
-  const projectSemantic=createSemanticProjector({
-    runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts
+  const workspaceReadPolicy = intents && !reading && !proofWorkspace &&
+    typeof tools.createWorkspaceReadProjector === 'function'
+    ? await (resources.loadWorkspaceReadPolicy?.() ?? compiled.workspaceReadText) : undefined;
+  const workspaceRead = workspaceReadPolicy
+    ? tools.createWorkspaceReadProjector({source:workspaceReadPolicy,
+      routingText:compiled.routingText,definitions})
+    : undefined;
+  const project=createSemanticProjector({
+    runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
+    workspaceRead, interpretationMode, selectedSource
   });
   const continuation = tools.createContinuationGrounder({
     catalog: session.registered.catalog,
     ground: exact
   });
+  const selectedProviders=selectedSource && new Map(selectedSource.intents.map(intent=>[intent,
+    new Set(session.registered.catalog.tools.filter(tool=>tool.kind==='read'&&tool.provides.some(pattern=>
+      pattern.concept==='intent-result'&&pattern.intent===intent)).map(tool=>tool.name))]));
+  prepareSelectedSource();
   return {
     ground,
-    projectSemantic,
+    releaseSourcePreparation,
+    corroboratesPassages:Boolean(corroboration),
+    supportsPassageExcerpts:Boolean(supporting),
+    ...(selectedSource && {
+      presentSelectedSource:(plan,response)=>selectedProviders.has(plan.intent)
+        ? selectedSource.present(plan,response,{providers:selectedProviders.get(plan.intent)}) : null,
+      clarifySelectedSource(reading,{text,originalText}){
+        if (text!==originalText||reading.error||reading.unread?.length||reading.goals.length!==1) return null;
+        return selectedSource.clarify?.(reading.goals[0].sop,{text,syntax:reading.syntax});
+      }
+    }),
+    async projectSemantic(reading,evidence) {
+      const base=await project(reading,evidence);
+      if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
+        return base;
+      const plan=evidence.text===evidence.originalText && rememberedArticle?.ground(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
+      return plan ? {status:'grounded',plans:[plan]} : base;
+    },
+    beginArticleTurn: order=>rememberedArticle?.beginTurn(order),
     referencePlan,
     assistedReferenceRequest(sop, evidence) {
-      return intents && !reading && !proofWorkspace && intents.lowerReferenceRequest?.(sop,
-        {...evidence, wholeQuestion:true, allowSyntax:true});
+      if (!intents || reading || proofWorkspace || selectedSource) return null;
+      if (Array.isArray(sop)) {
+        const linked = tools.lowerRelationalIntent?.(sop, {...evidence, wholeQuestion:true});
+        return linked && {status:'grounded', reference:true, intent:'answer.composed-property', ...linked};
+      }
+      const hasVocabulary=typeof tools.schemaVocabularyIntent==='string'&&
+        typeof intents.compiled.routingText==='string'&&runtime.parseSop(intents.compiled.routingText).wires.some(wire=>
+          wire.type==='routing.intent'&&wire.name===tools.schemaVocabularyIntent);
+      return (hasVocabulary&&tools.groundSchemaVocabulary?.(sop,evidence))||
+        intents.lowerReferenceRequest?.(sop, {...evidence, wholeQuestion:true, allowSyntax:true});
     },
     referenceResult,
+    corroboratePassage(reading) {
+      return corroboration && !session.dialogue.pendingQuestion
+        ? corroboration.groundWhEvidenceIntent(reading, readingSource.current()?.id) : null;
+    },
+    supportingExcerpt(reading) {
+      return supporting && !session.dialogue.pendingQuestion
+        ? supporting.groundSupportingExcerpt(reading,readingSource.current()?.id) : null;
+    },
+    supportingExcerptCitation(response) {
+      if (!supporting) return null;
+      const observed=tools.readReferenceIntentResult(response);
+      const value=observed?.value;
+      const citation=value?.citations?.[0];
+      if (observed?.tool!==supporting.supportingExcerptTool || observed.epistemic!=='candidate' ||
+          value?.disposition!=='supporting-excerpt' || !citation || citation.id!==reading.id ||
+          citation.text!==reading.text || reading.text.slice(citation.start,citation.end)!==citation.quote) return null;
+      return {citation,summary:observed.summary};
+    },
+    candidateSpan(response) {
+      const observed=corroboration && tools.readReferenceIntentResult(response);
+      const span=observed?.value?.proposal;
+      if (observed?.tool!==corroboration?.validateEvidenceSpanTool || observed?.epistemic!=='candidate' ||
+          !span || span.id!==reading.id || reading.text.slice(span.start,span.end)!==span.text) return null;
+      return {...reading,start:span.start,end:span.end,quote:span.text,epistemic:'candidate'};
+    },
     recoverFragment: math.recover,
     groundRelational(sop, text) {
       const plan = tools.groundRelationalProof(sop, {text});
@@ -317,6 +482,8 @@ export async function startAgent(
       }));
     },
     beginTurn(turn) {
+      prepareSelectedSource();
+      corroborationTurn=turn;
       continuation.beginTurn();
       historySelection.beginTurn(turn);
     },
@@ -352,6 +519,21 @@ export async function startAgent(
       );
     },
     observe(event) {
+      rememberedArticle?.observe(event);
+      const observed=event?.response?.observation;
+      if ((corroboration||supporting) && event.selectionEligible && event.response.status==='solved' &&
+          selectedVerifier===observed?.tool && observed.complete && observed.epistemic==='observed') {
+        const citations=observed.value?.citations;
+        const citation=citations?.length===1 && citations[0];
+        if (citation && citation.id===reading.id && citation.text===reading.text &&
+            Number.isInteger(citation.start) && Number.isInteger(citation.end) && citation.start>=0 &&
+            citation.start<citation.end && citation.end<=reading.text.length &&
+            reading.text.slice(citation.start,citation.end)===observed.value.answer) {
+          priorReceipts.push({id:citation.id,start:citation.start,end:citation.end,turn:event.turn,
+            text:observed.value.answer,verified:true});
+          if (priorReceipts.length>4) priorReceipts.shift();
+        }
+      }
       passageDialogue.observe(event);
       dialogue.observe(event);
       continuation.observe(event);
