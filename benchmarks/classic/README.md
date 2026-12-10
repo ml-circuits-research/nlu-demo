@@ -1,5 +1,7 @@
 # Classic zero-shot probes
 
+The [shipped results](shipped-results.md) include the entire NQ development split and three 256-question arithmetic samples.
+
 Run `node benchmarks/classic/run.mjs --reader=brainvss --limit=256 --jobs=6 --output=/tmp/classic.json` from this repository. Increase the per-suite limit to cover the full source splits. The parent downloads the pinned original JSONL, orders rows by a fixed SHA-256 hash of their source indices and selects the first N from each suite. Each prompt starts a fresh chat session with spell checking enabled. Each worker reuses its read-only model resources across fresh sessions and receives only the question. They execute the same local inference, skill matching, SQLite knowledge and tool loop as the published site.
 
 Arithmetic scoring requires a solved turn, the arithmetic handler call, the exact signed value in its receipt and the matching visible answer. [Original GPT-3 arithmetic tasks](https://github.com/openai/gpt-3/tree/d7a9bb505df6f630f9bab3b30c889e52f22eb9ea/data).

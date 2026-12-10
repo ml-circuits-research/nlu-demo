@@ -1,0 +1,230 @@
+{
+  "source": "https://raw.githubusercontent.com/google-research-datasets/natural-questions/fb26a3073b1fe636c97302890a27b491d6530130/nq_open/NQ-open.dev.jsonl",
+  "sourceSha256": "f15567f38099f3615f5b8a685c0aef449c11ad90d3da3735e8d1b98115b40616",
+  "license": "CC BY-SA 3.0",
+  "manifestSha256": "ac2fd4bbf57ce4ada7f2a739e2b2e21faf0bf0b30bd15ef1b1786d6fec82d0bc",
+  "pipelineSha256": "ee2929c8805219c671504e4bc25273b957e23b33a193d2896f0df7f0e9b064f1",
+  "note": "All error and invalid-input dispositions in the full development run. Row numbers are zero-based. Each prompt was replayed independently after scoring.",
+  "evidence": [
+    {
+      "row": 1550,
+      "reader": "brainvss",
+      "context": [],
+      "input": "the first line of http request message is called ____",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal dependent=\"the\" dependent=\"first\" head=\"line\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"http\" dependent=\"request\" head=\"message\"\n@x3 syntax.clause form=declarative auxiliary=\"is\" verb=\"called\" subject=$x0 complement=$x4\n@x4 syntax.nominal head=\"____\"",
+      "observedSemanticGoal": "@g1 semantic-goal.info concept=\"call\" tense=present theme=$q1 theme=$i1\n@q1 semantic-goal.query concept=\"line\" property=\"first\" possessor=$i2\n@i2 semantic-goal.info concept=\"message\" property=\"http\" property=\"request\"\n@i1 semantic-goal.info",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"empty-wire\",\n      \"wire\": \"i1\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 2729,
+      "reader": "brainvss",
+      "context": [],
+      "input": "who was last person to be executed in us",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"last\" head=\"person\"\n@x3 syntax.relation marker=\"to\" from=$x2 to=$x4\n@x4 syntax.clause form=nonfinite auxiliary=\"be\" verb=\"executed\"\n@x5 syntax.relation marker=\"in\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"us\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"person\" property=\"last\" purpose=$q1\n@q1 semantic-goal.query concept=\"execute\" theme=$g1 location=user inferred=theme",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"goal-referred\",\n      \"wire\": \"g1\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 1408,
+      "reader": "brainvss",
+      "context": [],
+      "input": "what is mercy mercy me by marvin gaye about",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal head=\"what\"\n@x1 syntax.clause form=interrogative verb=\"is\" subject=$x2\n@x2 syntax.nominal dependent=\"mercy\" head=\"mercy\"\n@x4 syntax.nominal head=\"me\"\n@x5 syntax.relation marker=\"by\" from=$x2 to=$x6\n@x6 syntax.nominal dependent=\"marvin\" head=\"gate\"\n@x7 syntax.relation marker=\"about\" from=$x1 to=$x0\n@x3 syntax.relation from=$x2 to=$x4",
+      "observedSemanticGoal": "@g1 semantic-goal.query tense=present agent=$q1 topic=asked\n@q1 semantic-goal.query concept=\"mercy\" property=\"mercy\" property=user agent=$q2\n@q2 semantic-goal.query concept=\"gate\" property=\"marvin\"",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"wrong-value-kind\",\n      \"wire\": \"q1\",\n      \"key\": \"property\",\n      \"value\": \"user\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 936,
+      "reader": "brainvss",
+      "context": [],
+      "input": "in another world with my smartphone japanese title",
+      "reportedStatus": "error",
+      "syntax": "@x0 syntax.relation marker=\"in\" from=$x4 to=$x1\n@x1 syntax.nominal dependent=\"another\" head=\"world\"\n@x2 syntax.relation marker=\"with\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"my\" dependent=\"smartphone\" dependent=\"japanese\" head=\"title\"\n@x4 syntax.clause form=fragment",
+      "observedSemanticGoal": "",
+      "grounding": null,
+      "reply": "The reader could not establish a semantic goal for this request."
+    },
+    {
+      "row": 3489,
+      "reader": "brainvss",
+      "context": [],
+      "input": "when boy meets girl waiting for a star to fall",
+      "reportedStatus": "error",
+      "syntax": "@x0 syntax.relation marker=\"when\" from=$x10 to=$x2\n@x1 syntax.nominal head=\"boy\"\n@x2 syntax.clause form=declarative verb=\"meets\" subject=$x1 complement=$x3\n@x3 syntax.nominal head=\"girl\"\n@x5 syntax.clause form=nonfinite verb=\"waiting\"\n@x6 syntax.relation marker=\"for\" from=$x5 to=$x7\n@x7 syntax.nominal dependent=\"a\" head=\"star\"\n@x8 syntax.relation marker=\"to\" from=$x7 to=$x9\n@x9 syntax.clause form=nonfinite verb=\"fall\"\n@x4 syntax.relation from=$x3 to=$x5\n@x10 syntax.clause form=fragment",
+      "observedSemanticGoal": "",
+      "grounding": null,
+      "reply": "The reader could not establish a semantic goal for this request."
+    },
+    {
+      "row": 1821,
+      "reader": "brainvss",
+      "context": [],
+      "input": "what's in a beam me up scotty",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal head=\"what\"\n@x1 syntax.clause form=interrogative verb=\"'s\" modifier=\"up\" modifier=\"scotty\" subject=$x0\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"a\" head=\"beam\"\n@x5 syntax.nominal head=\"me\"\n@x4 syntax.relation from=$x3 to=$x5",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"scotty\" tense=present theme=asked location=$q1\n@q1 semantic-goal.query concept=\"beam\" property=user",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"wrong-value-kind\",\n      \"wire\": \"q1\",\n      \"key\": \"property\",\n      \"value\": \"user\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 2839,
+      "reader": "brainvss",
+      "context": [],
+      "input": "in the honour of which god is anant chaturdashi celebrated",
+      "reportedStatus": "error",
+      "syntax": "@x0 syntax.relation marker=\"in\" from=$x10 to=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"honour\"\n@x2 syntax.relation marker=\"of\" from=$x6 to=$x3\n@x3 syntax.nominal head=\"which\"\n@x4 syntax.nominal head=\"god\"\n@x6 syntax.clause form=declarative verb=\"is\" subject=$x4 complement=$x7\n@x7 syntax.nominal dependent=\"an\" dependent=\"ant\" head=\"chaturdashi\"\n@x9 syntax.clause form=nonfinite verb=\"celebrated\"\n@x5 syntax.relation from=$x1 to=$x6\n@x8 syntax.relation from=$x7 to=$x9\n@x10 syntax.clause form=fragment",
+      "observedSemanticGoal": "",
+      "grounding": null,
+      "reply": "The reader could not establish a semantic goal for this request."
+    },
+    {
+      "row": 3188,
+      "reader": "brainvss",
+      "context": [],
+      "input": "how many episodes in game if thrones season 7",
+      "reportedStatus": "error",
+      "syntax": "@x0 syntax.nominal dependent=\"how\" dependent=\"many\" head=\"episodes\"\n@x1 syntax.relation marker=\"in\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"game\"\n@x3 syntax.relation marker=\"if\" from=$x9 to=$x8\n@x4 syntax.nominal head=\"thrones\"\n@x5 syntax.nominal head=\"season\"\n@x7 syntax.nominal head=\"7\"\n@x6 syntax.relation from=$x5 to=$x7\n@x8 syntax.clause form=fragment complement=$x0 complement=$x4 complement=$x5\n@x9 syntax.clause form=fragment",
+      "observedSemanticGoal": "",
+      "grounding": null,
+      "reply": "The reader could not establish a semantic goal for this request."
+    },
+    {
+      "row": 3267,
+      "reader": "brainvss",
+      "context": [],
+      "input": "when did cybermen first appear in doctor who",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"when\" auxiliary=\"did\" modifier=\"first\" verb=\"appear\" subject=$x1\n@x1 syntax.nominal head=\"cybermen\"\n@x2 syntax.relation marker=\"in\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"doctor\"\n@x5 syntax.nominal head=\"who\"\n@x4 syntax.relation from=$x3 to=$x5",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"appear\" tense=past agent=\"cybermen\" location=$q1 time=asked manner=\"first\"\n@q1 semantic-goal.query concept=\"doctor\" property=asked",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"wrong-value-kind\",\n      \"wire\": \"q1\",\n      \"key\": \"property\",\n      \"value\": \"asked\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 424,
+      "reader": "brainvss",
+      "context": [],
+      "input": "during the first world war against which country germany did not fight",
+      "reportedStatus": "error",
+      "syntax": "@x0 syntax.relation marker=\"during\" from=$x7 to=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"first\" dependent=\"world\" head=\"war\"\n@x2 syntax.relation marker=\"against\" from=$x6 to=$x3\n@x3 syntax.nominal dependent=\"which\" head=\"country\"\n@x4 syntax.nominal head=\"germany\"\n@x6 syntax.clause form=declarative auxiliary=\"did\" negation=\"not\" verb=\"fight\" subject=$x4\n@x5 syntax.relation from=$x1 to=$x6\n@x7 syntax.clause form=fragment",
+      "observedSemanticGoal": "",
+      "grounding": null,
+      "reply": "The reader could not establish a semantic goal for this request."
+    },
+    {
+      "row": 1884,
+      "reader": "brainvss",
+      "context": [],
+      "input": "who was the first indian to be appointed as a judge in the international court of justice",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"first\" head=\"indian\"\n@x3 syntax.relation marker=\"to\" from=$x2 to=$x4\n@x4 syntax.clause form=nonfinite auxiliary=\"be\" verb=\"appointed\"\n@x5 syntax.relation marker=\"as\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"a\" head=\"judge\"\n@x7 syntax.relation marker=\"in\" from=$x6 to=$x8\n@x8 syntax.nominal dependent=\"the\" dependent=\"international\" head=\"court\"\n@x9 syntax.relation marker=\"of\" from=$x8 to=$x10\n@x10 syntax.nominal head=\"justice\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"indian\" property=\"first\" purpose=$q1\n@q1 semantic-goal.query concept=\"appoint\" theme=$g1 manner=$q2 inferred=theme\n@q2 semantic-goal.query concept=\"judge\" location=$q3\n@q3 semantic-goal.query concept=\"court\" property=\"international\" possessor=\"justice\"",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"goal-referred\",\n      \"wire\": \"g1\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 1001,
+      "reader": "brainvss",
+      "context": [],
+      "input": "who was the last nba player to get drafted out of high school",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"last\" dependent=\"nba\" head=\"player\"\n@x3 syntax.relation marker=\"to\" from=$x2 to=$x4\n@x4 syntax.clause form=nonfinite auxiliary=\"get\" verb=\"drafted\"\n@x5 syntax.relation marker=\"out of\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"high\" head=\"school\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"player\" property=\"last\" property=\"nba\" purpose=$q1\n@q1 semantic-goal.query concept=\"draft\" theme=$g1 source=$q2 inferred=theme\n@q2 semantic-goal.query concept=\"school\" property=\"high\"",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"goal-referred\",\n      \"wire\": \"g1\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 2213,
+      "reader": "brainvss",
+      "context": [],
+      "input": "where does the water from the california aqueduct come from",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal head=\"where\"\n@x2 syntax.nominal dependent=\"the\" head=\"water\"\n@x4 syntax.relation marker=\"from\" from=$x2 to=$x5\n@x1 syntax.clause form=interrogative auxiliary=\"does\" verb=\"come\" modifier=\"from\" subject=$x2\n@x5 syntax.nominal dependent=\"the\" dependent=\"california\" head=\"aqueduct\"\n@x3 syntax.relation from=$x2 to=$x0",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"come\" tense=present agent=$q1\n@q1 semantic-goal.query concept=\"water\" property=asked source=$q2\n@q2 semantic-goal.query concept=\"aqueduct\" property=\"california\"",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"wrong-value-kind\",\n      \"wire\": \"q1\",\n      \"key\": \"property\",\n      \"value\": \"asked\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 2694,
+      "reader": "brainvss",
+      "context": [],
+      "input": "the site of secretion of h+ and cl-",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal dependent=\"the\" head=\"site\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"secretion\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x5\n@x4 syntax.nominal head=\"+\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"col\"\n@x7 syntax.clause form=fragment complement=$x0",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"site\" possessor=$q1\n@q1 semantic-goal.query concept=\"secretion\" possessor=$q2 possessor=\"col\"\n@q2 semantic-goal.query",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"empty-wire\",\n      \"wire\": \"q2\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 364,
+      "reader": "brainvss",
+      "context": [],
+      "input": "who is the first indian woman to be canonized as a saint",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"first\" dependent=\"indian\" head=\"woman\"\n@x3 syntax.relation marker=\"to\" from=$x2 to=$x4\n@x4 syntax.clause form=nonfinite auxiliary=\"be\" verb=\"canonized\"\n@x5 syntax.relation marker=\"as\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"a\" head=\"saint\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"woman\" property=\"first\" property=\"indian\" purpose=$q1\n@q1 semantic-goal.query concept=\"canonize\" theme=$g1 manner=\"saint\" inferred=theme",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"goal-referred\",\n      \"wire\": \"g1\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 798,
+      "reader": "brainvss",
+      "context": [],
+      "input": "what type of joint connects the incus with the malleus",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.nominal dependent=\"what\" head=\"type\"\n@x1 syntax.relation marker=\"of\" from=$x0 to=$x2\n@x2 syntax.nominal head=\"joint\"\n@x3 syntax.clause form=interrogative verb=\"connects\" subject=$x0 complement=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"inc\"\n@x6 syntax.nominal head=\"us\"\n@x7 syntax.relation marker=\"with\" from=$x3 to=$x8\n@x8 syntax.nominal dependent=\"the\" head=\"males\"\n@x5 syntax.relation from=$x4 to=$x6",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"type\" property=$q1 possessor=\"joint\"\n@q1 semantic-goal.query concept=\"connect\" tense=present theme=$q2 accompanier=$q3\n@q2 semantic-goal.query concept=\"inc\" property=user\n@q3 semantic-goal.query concept=\"male\" quantity=several",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"wrong-value-kind\",\n      \"wire\": \"q2\",\n      \"key\": \"property\",\n      \"value\": \"user\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 1782,
+      "reader": "brainvss",
+      "context": [],
+      "input": "where is the lost dutchman's mine supposed to be located",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"where\" auxiliary=\"is\" verb=\"supposed\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"lost\" head=\"dutchman\" dependent=\"'s\"\n@x3 syntax.nominal head=\"mine\"\n@x4 syntax.relation marker=\"to\" from=$x0 to=$x5\n@x5 syntax.clause form=nonfinite auxiliary=\"be\" verb=\"located\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"locate\" tense=present modality=necessity theme=$q1 location=asked\n@q1 semantic-goal.query concept=\"dutchman\" property=\"lost\" property=user",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"wrong-value-kind\",\n      \"wire\": \"q1\",\n      \"key\": \"property\",\n      \"value\": \"user\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 358,
+      "reader": "brainvss",
+      "context": [],
+      "input": "how much for a passport in the philippines",
+      "reportedStatus": "error",
+      "syntax": "@x0 syntax.clause form=fragment modifier=\"how\" modifier=\"much\"\n@x1 syntax.relation marker=\"for\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"a\" head=\"passport\"\n@x3 syntax.relation marker=\"in\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"philippines\"",
+      "observedSemanticGoal": "",
+      "grounding": null,
+      "reply": "The reader could not establish a semantic goal for this request."
+    },
+    {
+      "row": 850,
+      "reader": "brainvss",
+      "context": [],
+      "input": "where are more than half your bones located",
+      "reportedStatus": "invalid_input",
+      "syntax": "@x0 syntax.clause form=interrogative modifier=\"where\" auxiliary=\"are\" verb=\"located\" subject=$x1\n@x1 syntax.nominal dependent=\"more\" dependent=\"than\" dependent=\"half\" dependent=\"your\" head=\"bones\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"locate\" tense=present theme=$q1 location=asked\n@q1 semantic-goal.query concept=\"bone\" minimum=0.5 possessor=assistant",
+      "grounding": "{\n  \"status\": \"invalid_input\",\n  \"findings\": [\n    {\n      \"code\": \"wrong-value-kind\",\n      \"wire\": \"q1\",\n      \"key\": \"minimum\",\n      \"value\": \"0.5\"\n    }\n  ]\n}",
+      "reply": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "row": 3490,
+      "reader": "brainvss",
+      "context": [],
+      "input": "christmas though a christian holiday began as a celebration of",
+      "reportedStatus": "error",
+      "syntax": "@x0 syntax.clause form=fragment modifier=\"christmas\"\n@x1 syntax.relation marker=\"though\" from=$x0 to=$x3\n@x2 syntax.nominal dependent=\"a\" dependent=\"christian\" head=\"holiday\"\n@x3 syntax.clause form=declarative verb=\"began\" modifier=\"of\" subject=$x2\n@x4 syntax.relation marker=\"as\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"a\" head=\"celebration\"",
+      "observedSemanticGoal": "",
+      "grounding": null,
+      "reply": "The reader could not establish a semantic goal for this request."
+    }
+  ]
+}
