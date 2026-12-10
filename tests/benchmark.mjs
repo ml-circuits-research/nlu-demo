@@ -11,6 +11,7 @@ const here = fileURLToPath(new URL('.', import.meta.url))
 const {values: options} = parseArgs({options: {
   reader: {type: 'string', multiple: true},
   out: {type: 'string'},
+  fixtures: {type: 'string'},
   'browser-smoke': {type: 'boolean', default: false},
   chrome: {type: 'string', default: process.env.CHROMIUM ?? 'chromium'},
   'no-sandbox': {type: 'boolean', default: false},
@@ -18,10 +19,13 @@ const {values: options} = parseArgs({options: {
 const docs = fileURLToPath(new URL('../docs', import.meta.url))
 const readers = options.reader ?? (options['browser-smoke'] ? ['rvss'] : ['rvss', 'brainvss'])
 if (readers.some(reader => !['rvss', 'brainvss'].includes(reader))) throw Error('Use --reader rvss or --reader brainvss')
-const fixtures = (await Promise.all([
-  readFile(join(here, 'fixtures/authored.json'), 'utf8'),
-  readFile(join(here, 'fixtures/sgd/scenarios.json'), 'utf8'),
-])).flatMap(source => JSON.parse(source))
+const fixturePaths = options.fixtures ? [options.fixtures] : [
+  join(here, 'fixtures/authored.json'),
+  join(here, 'fixtures/sgd/scenarios.json'),
+]
+const fixtures = (await Promise.all(fixturePaths.map(file => readFile(file, 'utf8'))))
+  .flatMap(source => JSON.parse(source))
+if (options.fixtures && options['browser-smoke']) throw Error('Custom fixtures apply only to the Node benchmark')
 const scenarios = options['browser-smoke'] ? [{
   id: 'browser-integration',
   source: 'authored',
