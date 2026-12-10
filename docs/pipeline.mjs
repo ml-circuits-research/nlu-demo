@@ -1,5 +1,6 @@
 import {choiceQuestion, selectChoice} from './record-choice.mjs';
 import {createLanguage} from './language.mjs';
+import {renderProgress} from './progress.mjs';
 
 import {asset, startAgent, sampleWorkspace} from './agent.mjs';
 // Share immutable build resources and one sequential inference engine across
@@ -12,6 +13,7 @@ export function createPipeline({
   symbolicReference = true,
   history = []
 } = {}) {
+  const sourceContext = readingText ? 'passage' : undefined;
   let reportStatus;
   let pendingRecord;
   let language,
@@ -41,8 +43,6 @@ export function createPipeline({
     );
   }
   function describe(response) {
-    const stop = stoppedRead(response);
-    if (stop?.status === 'not-found' && stop.summary) return stop.summary;
     const observation = response.observation?.value;
     if (
       observation?.records?.length &&
@@ -116,6 +116,24 @@ export function createPipeline({
       }));
       send({answer: choiceQuestion(pending)});
     }
+    function progress(options = {}) {
+      return renderProgress({
+        text,
+        checked: semantic && agent?.checkGoal(semantic),
+        context: sourceContext,
+        ...options
+      });
+    }
+    function describeResponse(response, stopped, priorCalls) {
+      if (response.question) return agent.questionText(response.question);
+      if (response.status === 'solved') return describe(response);
+      const observation = response.observation;
+      return progress({
+        response,
+        stopped: stopped ?? (observation?.status === 'invalid' ? observation : undefined),
+        priorCalls
+      });
+    }
     async function execute(plans, {replan} = {}) {
       const results = [],
         answers = [];
@@ -144,7 +162,9 @@ export function createPipeline({
             Boolean(dialogueObservation)
           );
           send({
-            answer: observation?.summary ?? stopped?.summary ?? response.cnlText,
+            answer: response.status === 'solved' && observation?.summary
+              ? observation.summary
+              : describeResponse(response, stopped, results.flatMap((result) => result.calls ?? [])),
             sources: observation?.value?.citations ?? stopped?.value?.citations ?? []
           });
           return;
@@ -221,9 +241,11 @@ export function createPipeline({
         if (response.status === 'solved' && Array.isArray(citations))
           sources.push(...citations);
         answers.push(
-          response.question
-            ? agent.questionText(response.question)
-            : describe(response)
+          describeResponse(
+            response,
+            stopped,
+            results.slice(0, -1).flatMap((result) => result.calls ?? [])
+          )
         );
         if (response.status !== 'solved') break;
       }
@@ -369,9 +391,7 @@ export function createPipeline({
           )
         );
         send({
-          answer: response.question
-            ? agent.questionText(response.question)
-            : describe(response)
+          answer: describeResponse(response, stoppedRead(response))
         });
         return;
       }
@@ -423,19 +443,7 @@ export function createPipeline({
             calls: []
           })
         );
-        const part = unread?.[0];
-        const target =
-          part && part.length < 240 ? ' “' + part + '”' : ' the unread part';
-        send({
-          answer:
-            'I could read ' +
-            (goals.length
-              ? 'only part of the request.'
-              : 'too little to determine the requested action.') +
-            ' Could you rephrase' +
-            target +
-            ' as a short sentence?'
-        });
+        send({answer: progress({unread})});
         return;
       }
       if (error) throw Error(error);
@@ -537,8 +545,11 @@ export function createPipeline({
           stage(3, 'Relational proof · ' + outcome.status, JSON.stringify(outcome, null, 2));
           const answer = outcome.status === 'proved'
             ? 'The cited records give ' + outcome.values.join(', ') + '.'
-            : 'I could not establish the full chain for “' + outcome.input.attribute + '” of “' +
-                outcome.input.entity + '”.';
+            : progress({
+                response: {status: outcome.reason === 'budget' ? 'budget' : 'tool_stopped'},
+                priorCalls: outcome.steps.flatMap((step) => step.calls),
+                verifiedStep: outcome.steps.findLast((step) => step.citations?.length)
+              });
           send({answer, sources: outcome.citations});
           return;
         }
@@ -561,10 +572,7 @@ export function createPipeline({
               'No earlier verified passage answer',
               JSON.stringify({status: turn.status, calls: []})
             );
-            send({
-              answer:
-                'Which detail in the passage should I check? After a verified answer I can quote the words that support it.'
-            });
+            send({answer: progress({context: 'missing-verified-source'})});
             return;
           }
         }
@@ -623,7 +631,7 @@ export function createPipeline({
             'Clarify the passage question',
             JSON.stringify({status: 'needs_input', calls: []})
           );
-          send({answer: 'Which detail in your passage should I look for?'});
+          send({answer: progress({unread})});
         }
         return;
       }
@@ -763,7 +771,7 @@ export function createPipeline({
           if (
             !alt.error &&
             plans.length &&
-            plans.every((p) => p.status === 'grounded') &&
+            plans.every((p) => p.status === 'grounded' && agent.isReadOnly(p)) &&
             !choices.some(
               (c) =>
                 JSON.stringify(c.plans.map((p) => p.requestText)) ===
@@ -799,9 +807,7 @@ export function createPipeline({
         if (rejected) {
           turn.status = 'needs_input';
           stage(3, 'Clarify the reading', JSON.stringify(missing, null, 2));
-          send({
-            answer: agent.clarifyReading(findings)
-          });
+          send({answer: progress({unread})});
           return;
         }
         if (goals.length === 1 && missing.status === 'unmatched') {
@@ -821,9 +827,8 @@ export function createPipeline({
           JSON.stringify(missing, null, 2)
         );
         send({
-          answer:
-            missing.message ||
-            'I could not match this request to an available skill. Its reading is in the execution trace.'
+          answer: missing.status !== 'ambiguous' && missing.message ||
+            progress({unread, disposition: missing})
         });
         return;
       }
@@ -834,7 +839,8 @@ export function createPipeline({
       await execute(plans, {replan});
     } catch (error) {
       agent?.observe();
-      send({answer: error.message || String(error), failed: true});
+      stage(3, 'Turn interrupted', JSON.stringify({reason: error.message || String(error)}));
+      send({answer: 'This turn stopped unexpectedly before I could report a result.', failed: true});
     }
   }
   return {
