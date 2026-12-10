@@ -69,6 +69,40 @@ registration order. Both providers compute the same exact result. This
 exercise covers symbolic request submission in the toolkit. The outstanding
 host decisions above still require separate migration and testing. [Plan intervention](https://github.com/ml-circuits-research/goal-to-tool/blob/1ee14b2/tests/plan-intuition.test.mjs)
 
+The agenda routing policy at this revision contains six `routing.effect`
+entries naming providers and a `routing.need` entry naming a consumer.
+Three effect entries use `after` to prescribe another provider first. The
+intervention above installs a routing entry for each candidate, so it does
+not establish automatic discovery from each provider's own contract. To
+close this gap, rerun the same goal with a new provider installed through
+its contracts and binding alone, then remove the original provider and
+check the final result and evidence. [Audited routing policy](https://github.com/ml-circuits-research/goal-to-tool/blob/1ee14b2/skills/agenda-routing/policy.sop)
+
+The default catalog compiler also converts a definition's named dependency
+to a prerequisite on a receipt from that specific tool. Of 114 conversation
+definitions, 29 contain such declarations, with 30 named dependencies in
+total. Replace these edges with prerequisites on the evidence actually
+consumed, preserving type, scope, completeness and provenance constraints.
+ [Catalog compiler](https://github.com/ml-circuits-research/goal-to-tool/blob/1ee14b2/tools/default/catalog.mjs)
+
+The underlying executive already supports contract-only substitution. In a
+Node review using the shipped rational evaluator, the same semantic request
+wanted a `rational-evaluation` fact for its input. In three runs the registry
+contained one provider, both that provider and a cheaper newcomer, and
+finally the newcomer alone. All three observations established the exact
+value 84/55. The same goal mapping was used in every run and no routing policy
+was installed. An original MVP regression also exercises substitution when
+a cheaper implementation is unavailable. [MVP regression](https://github.com/ml-circuits-research/goal-to-tool/blob/f031fe2/MVP/tests/v6-review.test.mjs)
+
+A separate two-step Node check used the MVP dialogue catalog and public
+semantic tool observations. With a file fact in context, the request for a
+word-count report selected the counter and then the report tool. Replacing
+the counter with an opaque provider preserved the sequence and the result.
+Supplying the corresponding count fact up front reduced execution to one
+report call. All three runs returned four for the same four-word input.
+The goal mapping and report contract were identical in all runs, and the
+catalog contained no sequence template for this task. [Fixture catalog](https://github.com/ml-circuits-research/goal-to-tool/blob/5143d2f/examples/dialogue/catalog.sop)
+
 ## Evaluation boundaries
 
 The original test cohort measures historical core behavior. Host tests must also exercise formalization, recoverable bad readings, alternative providers, multi-step execution, clarification, budgets, write authorization and the final observed result. An increase in total test count alone cannot establish any of these properties. Open-domain results belong in the [quality report](QUALITY.md). Its evaluation data and the confirmed [formalization errors](fails/) and [diagnostic captures](benchmarks/diagnostics/) stay outside the inference knowledge.

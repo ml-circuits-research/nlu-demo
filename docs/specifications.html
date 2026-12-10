@@ -87,7 +87,21 @@
           can become inputs to later tool calls only when source, type and identity
           agree. Clarifications, budget stops, tool misses and errors have distinct
           outcomes. Native provider selection must survive a provider substitution
-          or reorder without changing the user intent.</p>
+          or reorder without changing the user intent. Install a compatible tool
+          using only its own SOP capability contract and implementation binding.
+          Its parameter types, prerequisite facts and promised effects determine
+          eligibility for the semantic-goal keys and role bindings. This must work
+          with the goal mapping, chat host and ranking policy held fixed. A table
+          assigning providers to intents or prescribing a sequence of named
+          providers violates this requirement, including when encoded in SOP.</p>
+        <p><strong>Discovering compositions.</strong> Run the baseline using ordinary
+          search over declared capabilities, typed variables and shared fact roles.
+          When feasible compositions repeatedly exceed a budget, a reusable
+          composite capability may express typed subgoals and intermediate
+          bindings as an optional SOP circuit template. Keep provider choice in
+          the planner and validate each observed effect. Measure final-answer
+          quality, search expansions, calls and latency on fresh tasks with and
+          without the template before making it a default.</p>
         <p><strong>Tool interface.</strong> Every tool exposed to the production chat
           returns a schema-checked SOP observation circuit directly. It identifies
           the operation, tool, outcome and the facts established by that outcome.
