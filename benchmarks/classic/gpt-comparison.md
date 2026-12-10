@@ -1,6 +1,6 @@
 # Published GPT-2 and GPT-3 benchmark references
 
-The figures below come from the original papers. GPT-2 refers to the largest released checkpoint, roughly 1.5 billion parameters. The GPT-3 column uses the 175-billion-parameter model's zero-shot results. The GPT-2 Natural Questions prompt included examples. No stock GPT-2 or GPT-3 model was rerun with the workbench prompts. [GPT-2 technical report](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf), [GPT-3 paper](https://arxiv.org/pdf/2005.14165).
+The figures below come from the original papers. GPT-2 refers to the largest released checkpoint, roughly 1.5 billion parameters. The GPT-3 column uses the 175-billion-parameter model's zero-shot results. The GPT-2 Natural Questions prompt included examples. A separate matched experiment ran local GPT-2 XL Q8_0 on the same conversational turns as Circuit Chat. [Matched CoQA comparison](../coqa/gpt2-round10/REPORT.md). [GPT-2 technical report](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf), [GPT-3 paper](https://arxiv.org/pdf/2005.14165).
 
 | Task and metric | GPT-2 1.5B | GPT-3 175B zero-shot |
 | --- | ---: | ---: |

@@ -1,0 +1,251 @@
+{
+  "panel": "41083cb88071756e878fe13a6688e728c9423a11278cc961f0217137a5de100f",
+  "rubric": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+  "judgeModel": "qwen4-35b-a3b",
+  "inputs": {
+    "graded": [
+      "6eb580179293097dc74c72f846060e859768ac77a313b761e3740b12f8d2b589",
+      "f8d0dd5bc75c945b9ac399f49193c382ddac0cba21c2314e3b1f92b8b8f3daf1",
+      "b9ea6d8823271e11f35ec2464bba6b9264d294aa0257b46259ef919b30a8d6c1"
+    ],
+    "actualCircuitTraces": [
+      "a09b5cab5d89ce36b4c575b90a6b07330ff9726aaaa1150885dff789d48df55c",
+      "1a4fc4f64ff60ca20f875e749471c49fa62c88a95a933e2ab993c5f0ee42371b"
+    ],
+    "generation": "53c56fe77ffac9a457b7d613fdb742277a7543169d2ddfff14d60e42579ea358"
+  },
+  "generation": {
+    "mode": "own",
+    "model": "OpenAI GPT-2 XL q8_0 via ddh0/GPT-2-XL-GGUF@403fb721a0f2eb85062562331c3a862a8bddb498",
+    "modelSha256": "3787235e7a6918f321fb9f3892e2015124f4d6691d4a0c6c1113b9933e6fe4f4",
+    "runtime": "llama.cpp 1579b02545274244eb159d204218d8dfab37baf0 CUDA",
+    "corpusSha256": "dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a",
+    "sampleSha256": "41083cb88071756e878fe13a6688e728c9423a11278cc961f0217137a5de100f",
+    "conversations": 15,
+    "jobs": 4,
+    "cap": 48,
+    "context": 1024,
+    "trimmedTurns": 15,
+    "droppedPairs": 49,
+    "empty": 0,
+    "capped": 41,
+    "maximumPrompt": 974,
+    "evaluatedPromptTokens": 16464,
+    "generatedTokens": 3820,
+    "seconds": 27.249049721000002,
+    "first": {
+      "turns": 15,
+      "em": 20,
+      "f1": 38.72849072849072
+    },
+    "subsequent": {
+      "turns": 242,
+      "em": 27.169421487603305,
+      "f1": 38.54921601021619
+    },
+    "all": {
+      "turns": 257,
+      "em": 26.750972762645915,
+      "f1": 38.55967951517385
+    }
+  },
+  "arms": {
+    "gpt": {
+      "officials": {
+        "all": {
+          "turns": 257,
+          "em": 26.750972762645915,
+          "f1": 38.55967951517386,
+          "acceptable": 132
+        },
+        "first": {
+          "turns": 15,
+          "em": 20,
+          "f1": 38.72849072849073,
+          "acceptable": 11
+        },
+        "later": {
+          "turns": 242,
+          "em": 27.169421487603305,
+          "f1": 38.5492160102162,
+          "acceptable": 121
+        }
+      },
+      "semantic": {
+        "acceptable": 132,
+        "partial": 3,
+        "plausible_wrong": 95,
+        "obviously_wrong": 25,
+        "unanswered": 2,
+        "uncertain": 0
+      },
+      "categories": {
+        "referenceMatch": 69,
+        "acceptableAlternative": 63,
+        "partial": 3,
+        "plausible_wrong": 95,
+        "obviously_wrong": 25,
+        "unanswered": 2,
+        "uncertain": 0
+      },
+      "referenceDisagreements": 2,
+      "controlTriples": 8
+    },
+    "circuitBaseline": {
+      "officials": {
+        "all": {
+          "turns": 257,
+          "em": 18.28793774319066,
+          "f1": 22.115383620780822,
+          "acceptable": 57
+        },
+        "first": {
+          "turns": 15,
+          "em": 73.33333333333333,
+          "f1": 75.55555555555557,
+          "acceptable": 12
+        },
+        "later": {
+          "turns": 242,
+          "em": 14.87603305785124,
+          "f1": 18.802976269451808,
+          "acceptable": 45
+        }
+      },
+      "semantic": {
+        "acceptable": 57,
+        "partial": 2,
+        "plausible_wrong": 6,
+        "obviously_wrong": 1,
+        "unanswered": 191,
+        "uncertain": 0
+      },
+      "categories": {
+        "referenceMatch": 47,
+        "acceptableAlternative": 10,
+        "partial": 2,
+        "plausible_wrong": 6,
+        "obviously_wrong": 1,
+        "unanswered": 191,
+        "uncertain": 0
+      },
+      "referenceDisagreements": 1,
+      "controlTriples": 8,
+      "trace": {
+        "visibleCitations": 66,
+        "verified": 66,
+        "candidateCitations": 0,
+        "turnsWithReportedCalls": 168
+      }
+    },
+    "circuitCandidate": {
+      "officials": {
+        "all": {
+          "turns": 257,
+          "em": 18.28793774319066,
+          "f1": 22.26216670245224,
+          "acceptable": 63
+        },
+        "first": {
+          "turns": 15,
+          "em": 73.33333333333333,
+          "f1": 75.55555555555557,
+          "acceptable": 12
+        },
+        "later": {
+          "turns": 242,
+          "em": 14.87603305785124,
+          "f1": 18.958857476020224,
+          "acceptable": 51
+        }
+      },
+      "semantic": {
+        "acceptable": 63,
+        "partial": 2,
+        "plausible_wrong": 7,
+        "obviously_wrong": 1,
+        "unanswered": 184,
+        "uncertain": 0
+      },
+      "categories": {
+        "referenceMatch": 48,
+        "acceptableAlternative": 15,
+        "partial": 2,
+        "plausible_wrong": 7,
+        "obviously_wrong": 1,
+        "unanswered": 184,
+        "uncertain": 0
+      },
+      "referenceDisagreements": 0,
+      "controlTriples": 8,
+      "trace": {
+        "visibleCitations": 73,
+        "verified": 66,
+        "candidateCitations": 7,
+        "turnsWithReportedCalls": 170
+      }
+    }
+  },
+  "paired": {
+    "gptVsCircuitBaseline": {
+      "em": {
+        "aWins": 54,
+        "bWins": 31,
+        "tied": 172,
+        "differencePp": 8.463035019455253
+      },
+      "f1": {
+        "aWins": 127,
+        "bWins": 43,
+        "tied": 87,
+        "differencePp": 16.444295894393026
+      },
+      "semantic": {
+        "aWins": 91,
+        "bWins": 16,
+        "tied": 150,
+        "differencePp": 29.182879377431906
+      }
+    },
+    "gptVsCircuitCandidate": {
+      "em": {
+        "aWins": 54,
+        "bWins": 31,
+        "tied": 172,
+        "differencePp": 8.463035019455253
+      },
+      "f1": {
+        "aWins": 127,
+        "bWins": 43,
+        "tied": 87,
+        "differencePp": 16.297512812721596
+      },
+      "semantic": {
+        "aWins": 87,
+        "bWins": 18,
+        "tied": 152,
+        "differencePp": 26.848249027237355
+      }
+    },
+    "circuitCandidateVsBaseline": {
+      "em": {
+        "aWins": 0,
+        "bWins": 0,
+        "tied": 257,
+        "differencePp": 0
+      },
+      "f1": {
+        "aWins": 3,
+        "bWins": 1,
+        "tied": 253,
+        "differencePp": 0.14678308167142545
+      },
+      "semantic": {
+        "aWins": 6,
+        "bWins": 0,
+        "tied": 251,
+        "differencePp": 2.3346303501945527
+      }
+    }
+  }
+}
