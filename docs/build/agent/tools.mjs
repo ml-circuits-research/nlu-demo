@@ -244,15 +244,15 @@ var inputFields = [
 ];
 async function listCapabilities(input, { knowledgeStore, signal }) {
   const { family, name, limit = 128, cursor = null, snapshot = null } = input;
-  const invalid = (summary2) => result({}, summary2, { status: "invalid", epistemic: "summary" });
-  if (!knowledgeStore?.query) return invalid("A capability knowledge store must be registered by the host.");
+  const invalid2 = (summary2) => result({}, summary2, { status: "invalid", epistemic: "summary" });
+  if (!knowledgeStore?.query) return invalid2("A capability knowledge store must be registered by the host.");
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > 128 || [family, name, cursor, snapshot].some((value) => value != null && (typeof value !== "string" || !value.trim() || value.length > 512)))
-    return invalid("Provide exact names, a page size from 1 to 128, and the returned snapshot and cursor for continuation.");
-  if (cursor === null !== (snapshot === null)) return invalid("A continuation needs both its snapshot and cursor.");
+    return invalid2("Provide exact names, a page size from 1 to 128, and the returned snapshot and cursor for continuation.");
+  if (cursor === null !== (snapshot === null)) return invalid2("A continuation needs both its snapshot and cursor.");
   const pattern = { concept: "cognitive-capability", ...family === void 0 ? {} : { family }, ...name === void 0 ? {} : { name } };
   const page = await knowledgeStore.query(pattern, { limit, maxExamined: 512, cursor, snapshot, signal });
   if (!Array.isArray(page.records) || page.records.length > limit || typeof page.snapshot !== "string" || !page.snapshot || typeof page.complete !== "boolean" || (page.complete ? page.nextCursor !== null : typeof page.nextCursor !== "string" || !page.nextCursor || page.nextCursor === cursor) || snapshot !== null && page.snapshot !== snapshot || page.records.some((row) => typeof row.source !== "string" || !row.source || !matchRecord(pattern, row.fact, /* @__PURE__ */ new Map())))
-    return invalid("The capability store returned an invalid page.");
+    return invalid2("The capability store returned an invalid page.");
   const records3 = page.records.map(({ id, fact, source: source2, observedAt }) => ({ ...fact, id, source: source2, observedAt: observedAt ?? null }));
   const summary = "Retrieved " + records3.length + " registered capabilities." + (page.complete ? "" : " More matching records may be available.");
   return result({ records: records3, snapshot: page.snapshot, cursor: page.nextCursor }, summary, {
@@ -1002,18 +1002,18 @@ function createDialogueGrounder({ ground, historySelection }) {
       const validated2 = ground(cognitiveRequest(summarizeSelectionTool, { receipt: selection.receipt }));
       return validated2.status === "grounded" && validated2.tool === summarizeSelectionTool ? { ...validated2, skill: "dialogue-history-selection", evidence: { source: selection.source } } : { status: "unmatched", reason: "history-selection-tool-unavailable" };
     }
-    const initial = ground(source2);
-    if (initial.status === "grounded" && !tools.has(initial.tool))
-      return initial;
-    if (!["unmatched", "grounded"].includes(initial.status))
-      return initial;
+    const initial2 = ground(source2);
+    if (initial2.status === "grounded" && !tools.has(initial2.tool))
+      return initial2;
+    if (!["unmatched", "grounded"].includes(initial2.status))
+      return initial2;
     const checked = checkSemanticGoal(source2);
-    if (!checked.ok) return initial;
+    if (!checked.ok) return initial2;
     const scopeEvidence = localScopeWitnesses(syntax);
     const projected = assessGoal(checked.wires, prior, scopeEvidence);
-    const tool3 = initial.status === "grounded" ? initial.tool : projected?.tool;
+    const tool3 = initial2.status === "grounded" ? initial2.tool : projected?.tool;
     if (!tool3) {
-      return projected?.referenced ? { status: "ambiguous", reason: "missing-dialogue-antecedent", message: "Which records should I show?" } : initial;
+      return projected?.referenced ? { status: "ambiguous", reason: "missing-dialogue-antecedent", message: "Which records should I show?" } : initial2;
     }
     const evidence = syntaxEvidence(syntax, tool3, scopeEvidence, projected);
     if (!evidence.safe)
@@ -1021,13 +1021,13 @@ function createDialogueGrounder({ ground, historySelection }) {
     if (evidence.referential && prior?.tool !== tool3)
       return { status: "ambiguous", reason: "missing-dialogue-antecedent", message: "Which records should I show?" };
     const referenced = projected?.referenced || evidence.referential;
-    if (initial.status === "grounded" && !referenced)
-      return initial;
-    if (!projected?.tool) return initial;
+    if (initial2.status === "grounded" && !referenced)
+      return initial2;
+    if (!projected?.tool) return initial2;
     const input = evidence.referential ? { ...prior.input, ...projected.input } : projected.input;
     const requestText = cognitiveRequest(projected.tool, input);
     const validated = ground(requestText);
-    return validated.status === "grounded" && validated.tool === projected.tool ? { ...validated, skill: "dialogue-read", projection: referenced ? "continued-query" : "local-record-query" } : initial;
+    return validated.status === "grounded" && validated.tool === projected.tool ? { ...validated, skill: "dialogue-read", projection: referenced ? "continued-query" : "local-record-query" } : initial2;
   }
   function observe(event = {}) {
     historySelection?.observe(event);
@@ -1976,14 +1976,15 @@ function revisedGoal(reading2, form, name, source2, { roles }) {
   const rewritten = emitSemantic([...wires, ...additions], { sourceText: source2 });
   return checkSemanticGoal(rewritten).ok ? rewritten : null;
 }
-function createPassageDialogue({ knowledgeText = "", readingSource, groundQuestion = groundPassageQuestion } = {}) {
+function createPassageDialogue({ knowledgeText = "", readingSource, groundQuestion = groundPassageQuestion, additionalVerifiers = [] } = {}) {
   if (typeof groundQuestion !== "function") throw new TypeError("A passage grounder is required");
   const knowledge = dialogueKnowledge(knowledgeText);
+  const allowedVerifiers = /* @__PURE__ */ new Set([verifyTool, ...additionalVerifiers]);
   let prior, sequence = 0;
   function observe({ plan, response } = {}) {
     if (plan?.tool === recallTool && response?.status === "solved" && performed(response, recallTool)) return;
     prior = void 0;
-    if (response?.status !== "solved" || plan?.tool !== verifyTool || response.observation?.tool !== verifyTool || !performed(response, verifyTool)) return;
+    if (response?.status !== "solved" || !allowedVerifiers.has(plan?.tool) || response.observation?.tool !== plan.tool || !performed(response, plan.tool)) return;
     try {
       const citation = cite(response.observation, readingSource);
       const question = questionInput(response.observation);
@@ -4682,6 +4683,7 @@ function createRelationalCursor(plan, {
 // skills/agenda-routing/catalog.mjs
 var fields3 = (entries) => Object.fromEntries(entries.map(([name, type, required = true]) => [name, { type, required }]));
 var routingSchemas = {
+  "routing.need": { fields: fields3([["tool", "string"], ["role", "string"], ["intent", "ref"]]) },
   "routing.intent": { fields: fields3([["name", "string"], ["description", "string"]]) },
   "routing.effect": { fields: fields3([["intent", "ref"], ["tool", "string"], ["cost", "number"], ["after", "ref", false], ["fallback", "boolean", false]]) }
 };
@@ -4759,6 +4761,20 @@ function installIntentRoles(compiled, source2) {
       miss.action = "continue";
     }
   }
+  const assigned = /* @__PURE__ */ new Set();
+  for (const row of declarations.filter((row2) => row2.type === "routing.need")) {
+    const intent = intents.get(row.intent.$ref);
+    const tool3 = catalog.find((native2) => native2.type === "tool.spec" && native2.name === row.tool);
+    const key = row.tool + "/" + row.role;
+    const port = tool3 && catalog.find((native2) => native2.type === "tool.param" && native2.tool.$ref === tool3.id.$ref && native2.name === "evidence_" + row.role);
+    const need = port && catalog.filter((native2) => native2.type === "tool.need" && native2.tool.$ref === tool3.id.$ref).map((link) => catalog.find((pattern) => pattern.id.$ref === link.pattern.$ref)).find((pattern) => pattern?.concept === "cognition-result" && pattern.value?.$var === port.variable.$var);
+    if (!intent || !need || assigned.has(key) || !declarations.some((candidate) => candidate.type === "routing.effect" && candidate.intent.$ref === row.intent.$ref))
+      throw Error("An intent prerequisite must bind a unique existing evidence port with declared producers");
+    assigned.add(key);
+    providers.add(row.tool);
+    Object.assign(need, { concept: "intent-result", intent: intent.name });
+    for (const field3 of ["tool", "status", "complete", "usable"]) delete need[field3];
+  }
   const catalogText = serializeCircuit(catalog), bindingText = serializeCircuit(bindings);
   const loaded = loadCatalog(catalogText);
   const byName = new Map(loaded.tools.map((tool3) => [tool3.name, tool3]));
@@ -4771,6 +4787,12 @@ function installIntentRoles(compiled, source2) {
     const ancestors = /* @__PURE__ */ new Set([...path, tool3.name]);
     for (const need of tool3.needs) {
       if (loaded.facts.get(need.concept)?.mode === "state" && !offered.has(need.concept)) continue;
+      if (need.concept === "intent-result" && typeof need.intent === "string") {
+        const alternatives = loaded.tools.filter((candidate) => candidate.provides.some((pattern) => pattern.concept === "intent-result" && pattern.intent === need.intent));
+        if (!alternatives.length) throw Error("An intent prerequisite has no registered provider");
+        for (const alternative of alternatives) checkProvider(alternative, ancestors);
+        continue;
+      }
       if (need.concept !== "cognition-result" || typeof need.tool !== "string")
         throw Error("An intent provider must name its complete read-only evidence prerequisites");
       checkProvider(byName.get(need.tool), ancestors);
@@ -4779,6 +4801,52 @@ function installIntentRoles(compiled, source2) {
   }
   for (const name of providers) checkProvider(byName.get(name));
   return { ...compiled, catalogText, bindingText };
+}
+
+// skills/agenda-routing/supplied.mjs
+var initial = "knowledge.extract-selected-passage";
+var focused = "knowledge.focus-selected-passage";
+var selectedVerifier = "knowledge.verify-selected-passage";
+var extractor = evidenceTools.find((tool3) => tool3.name === extractTool);
+var verifier = evidenceTools.find((tool3) => tool3.name === verifyTool);
+var invalid = (summary) => result({}, summary, { status: "invalid", epistemic: "summary" });
+function selectedExtractor(name, method) {
+  return {
+    ...extractor,
+    name,
+    async run(input, context) {
+      const selected = selectedReadingSource(context.readingSource, input.sourceId);
+      if (!selected || typeof context.passageQA !== "function") return invalid("No immutable source passage is selected.");
+      let definitive = false;
+      const observed = await extractor.run(input, { ...context, passageQA: async () => {
+        const reader = await context.passageQA();
+        return { async answer(request, options) {
+          if (typeof reader?.[method] !== "function") return null;
+          const result2 = await reader[method](request, options);
+          definitive = result2?.status === "abstained";
+          return result2;
+        } };
+      } });
+      if (observed.status === "not-found" && (!definitive || selectedReadingSource(context.readingSource, input.sourceId) !== selected))
+        return invalid("The selected passage or its extraction observation was unavailable.");
+      return observed;
+    }
+  };
+}
+var selectedPassageTools = [
+  selectedExtractor(initial, "answer"),
+  selectedExtractor(focused, "focusAnswer"),
+  { ...verifier, name: selectedVerifier, dependencies: [
+    { tool: searchTool, as: "retrieval" },
+    { tool: initial, as: "proposal" }
+  ] }
+];
+function selectedPassagePlan(plan, sourceId) {
+  if (plan?.status !== "grounded" || plan.tool !== verifyTool || !sourceId) return plan;
+  const { wires } = parseSop(plan.requestText);
+  const decoded = decodeValueReference(wires[0].theme, wires);
+  const input = decoded.handled && unboxData(decoded.value);
+  return input?.sourceId === sourceId ? { ...plan, tool: selectedVerifier, requestText: cognitiveRequest(selectedVerifier, input) } : plan;
 }
 
 // skills/agenda-routing/reference.mjs
@@ -4890,7 +4958,15 @@ var passageAdapter = {
   name: "knowledge.intent.verify-passage-answer"
 };
 function prepareReferenceIntents(definitions, source2, base) {
-  const all = [...definitions, factualAdapter, worldIntentTool, passageAdapter, ...relationalIntentTools];
+  const hasSelectedSpan = parseSop(source2).wires.some((row) => row.type === "routing.need" && row.tool === selectedVerifier);
+  const all = [
+    ...definitions,
+    factualAdapter,
+    worldIntentTool,
+    passageAdapter,
+    ...relationalIntentTools,
+    ...hasSelectedSpan ? selectedPassageTools : []
+  ];
   const generated = buildToolCatalog(all);
   const combined = { ...generated, ...base };
   if (base) for (const key of ["catalogText", "bindingText", "interpretationText", "knowledgeText", "manifestText"]) {
@@ -4914,7 +4990,7 @@ function readReferenceIntentStop(response) {
   return receipt && receipt.status !== "ok" ? receipt : null;
 }
 function referenceObservationForDialogue(observation) {
-  return observation?.tool === passageAdapter.name ? { ...observation, tool: verifyTool } : observation;
+  return [passageAdapter.name, selectedVerifier].includes(observation?.tool) ? { ...observation, tool: verifyTool } : observation;
 }
 
 // skills/agenda-routing/consumer.mjs
@@ -5049,6 +5125,8 @@ export {
   referenceObservationForDialogue,
   registerToolDefinitions,
   renderInputClarification,
+  selectedPassagePlan,
+  selectedVerifier,
   skillSchemas,
   workspaceRevisionText
 };

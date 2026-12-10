@@ -5,6 +5,9 @@ import {isDeepStrictEqual} from 'node:util';
 const equivalents = new Map([
   ['knowledge.intent.lookup-fact','knowledge.lookup-fact'],
   ['knowledge.intent.verify-passage-answer','knowledge.verify-passage-answer'],
+  ['knowledge.verify-selected-passage','knowledge.verify-passage-answer'],
+  ['knowledge.extract-selected-passage','knowledge.extract-passage-answer'],
+  ['knowledge.focus-selected-passage','knowledge.extract-passage-answer'],
 ]);
 export const equivalentTraceTool = (actual, expected) =>
   actual === expected || equivalents.get(actual) === expected;

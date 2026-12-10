@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads';
+import {equivalentTraceTool,normalizeWorkbenchTrace} from '../trace.mjs';
 import {score} from './score.mjs';
 
 const historicalRelease = '56b87f1864360bdb6e5adf5cac34cc4b322e556d';
@@ -37,7 +38,7 @@ function answerEvidence(answer, event, trace, story) {
     Number.isInteger(citation.start) && Number.isInteger(citation.end) &&
     citation.start >= 0 && citation.end <= story.length && citation.end > citation.start &&
     story.slice(citation.start, citation.end) === answer;
-  const verified = final?.status === 'solved' && observation?.tool === verifyTool &&
+  const verified = final?.status === 'solved' && equivalentTraceTool(observation?.tool,verifyTool) && final.calls?.some(call=>call.handler===observation.tool) &&
     observation.complete === true && observation.epistemic === 'observed' &&
     observation.value?.answer === answer && observation.value?.citations?.some(span) && event?.sources?.some(span);
   return {verified: Boolean(verified), failed: Boolean(event?.failed), state: final?.status ?? 'no-tool-trace'};
@@ -59,7 +60,8 @@ async function runWorker() {
           });
           const answer = event?.answer ?? '';
           const evidence = answerEvidence(answer, event, trace, conversation.story);
-          parentPort.postMessage({sample: conversation.sample, turn: index + 1, answer, ...evidence});
+          parentPort.postMessage({sample: conversation.sample, turn: index + 1, answer, ...evidence,
+            calls: normalizeWorkbenchTrace(trace).handlerIds});
         }
       } finally {
         await session.close();
@@ -138,7 +140,7 @@ async function runParent() {
       const scored = score(output.answer, gold);
       if (values.predictions) predictions.push({conversation:row.id, turn:output.turn, answer:output.answer});
       outcomes.set(key, {turn: output.turn, ...scored, verified: output.verified, failed: output.failed, state: output.state,
-        empty: !output.answer});
+        empty: !output.answer, calls:output.calls});
     });
     worker.once('error', fail);
     worker.once('exit', code => code === 0 ? ok() : fail(Error('CoQA worker exit ' + code)));
@@ -149,10 +151,13 @@ async function runParent() {
     const count = subset.length;
     const mean = metric => subset.reduce((sum, row) => sum + row[metric], 0) * 100 / count;
     const verified = subset.filter(row => row.verified).length;
-    const state = Object.create(null);
-    for (const row of subset) state[row.state] = (state[row.state] ?? 0) + 1;
+    const state = Object.create(null), calls = Object.create(null);
+    for (const row of subset) {
+      state[row.state] = (state[row.state] ?? 0) + 1;
+      for (const tool of row.calls) calls[tool] = (calls[tool] ?? 0) + 1;
+    }
     return {count, exactMatch: mean('em'), f1: mean('f1'), verified, failed: subset.filter(row => row.failed).length,
-      empty: subset.filter(row => row.empty).length, state};
+      empty: subset.filter(row => row.empty).length, state, calls};
   };
   const domains = {};
   for (const row of selected) domains[row.source] = (domains[row.source] ?? 0) + 1;
