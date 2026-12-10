@@ -20,7 +20,7 @@ export default {
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "cdd3f27f0a1aaad9f1850657fc729f8ba77c39c0",
+    "revision": "b0230f7740292abaa0db6e11c0196743b1d663e7",
     "files": {
       "chunks/chunk-57I2FU3W.mjs": "7c356e8e178602180b4b7d874074b928e9b566fd4d3ce2ecdfd37190bb7a263e",
       "chunks/chunk-ICVBLTCD.mjs": "9e10cba8b12ea3675fbd035ad7c8347da91bae8b33d12904da42e9d8d6731c25",
@@ -31,8 +31,8 @@ export default {
       "chunks/chunk-S4LXZF5I.mjs": "fea04a320da229222dee47eb6c29aa964ac571078f61ebbc572a222984015bb1",
       "chunks/chunk-UW34FR44.mjs": "3d3ec6b4fd2e1e4eb76147cc0eef19449b72bdd410b0e4b5cdb9ab906aa2aa9c",
       "chunks/intuition-KXOYNTTH.mjs": "e1592db08638a0e08dbcab25c83d391718dcdb2b0f9b0cc0f4ac5cc70843ef22",
-      "conversation-knowledge.zip": "0fdb9ffcfcbadd3c6db9036227d67aa0e5d322b1e67ed0159434960051d0f650",
-      "conversation-tools.zip": "39f9dfe11b0ec2ea1c49c2f5cf37042e16d4dce96f1abf6cc04a5fc0b9362ab2",
+      "conversation-knowledge.zip": "c8680fac39f2574fea32efa1acff4caa6c9100ace1e8f1483512af017e2a56c9",
+      "conversation-tools.zip": "d185e9602efbb23dde793ec1f05b8fcc650146d9974fcffd3bb89ebbad542597",
       "factual-knowledge.zip": "e20bc1dd084d5eac1a4a86bb32cfb74a8d2e7f79005ea3d48723dab6d3c267f7",
       "intuition-graph.mjs": "63fcef7a9ac1a782f2a51ae3fc1c80c3e4f2d771f632b865c8f9c4eaf6dd72d6",
       "intuition-graph.zip": "e4010cee200205765429636f1d706697ef79eb06c8c5ba552540c0916f565dbf",
@@ -1503,7 +1503,7 @@ export default {
       "proof-example.zip": "d28d6aefb09e57918d86f608e2de3d8e72460657b22ddddad457e5a445efd5e5",
       "runtime.mjs": "cedcff9102de6e02e8491fd88a0c2c442b642ec6dda24dad47b93696a8e533b5",
       "sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-      "tools.mjs": "6b3b3e72c58f9f5316957abee109e3129e195bfa8d364dfac63c1879dcf88aa9",
+      "tools.mjs": "552fdbceea550b97d263bea70a7bba0700a9de44b4c3037af40ff2515f03282d",
       "world-catalog/facts-000.json.gz": "8defe7e0bbef5bcd8cd0006aa973452ef544dc9f1d56d9f485fd577a8abf30dc",
       "world-catalog/facts-001.json.gz": "322fe7f979fb15158ebd564817eb9e7fdbd46fe15abd452a0874de02f6b303f8",
       "world-catalog/facts-002.json.gz": "76aa6ed51752f4aafb49e9f840e6f4e3b607c07f4f710091f91e26bd1495dfa7",

@@ -367,8 +367,8 @@ function matchFrame(frame, input, operators) {
   }
   const [verb, left, separator, right] = parts;
   if (parts.length !== 4 || input[0] !== verb || !["AB", "BA"].includes(left + right)) return null;
-  const literal = (words3) => {
-    const reader = expressionReader(words3, operators), value = reader.literal();
+  const literal = (words4) => {
+    const reader = expressionReader(words4, operators), value = reader.literal();
     return reader.done() ? value : null;
   };
   let expression;
@@ -2054,8 +2054,8 @@ function retainedPassages(passages, frame, readingSource) {
   return passages.every(sourceRecord) ? passages : null;
 }
 function normalizedWords(text) {
-  const words3 = text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
-  return " " + words3.join(" ") + " ";
+  const words4 = text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
+  return " " + words4.join(" ") + " ";
 }
 function preservesNamedEntities(passage, frame) {
   const surface = normalizedWords(passage.title + " " + passage.text);
@@ -2622,14 +2622,54 @@ function bucketPath(kind, key) {
   return kind + "-" + String((hash >>> 0) % bucketCount).padStart(3, "0") + ".json.gz";
 }
 
+// skills/world-catalog/clarification.mjs
+var words3 = (value) => String(value).replaceAll("_", " ");
+var distinct = (values) => new Set(values).size > 1;
+function catalogClarification(candidates, input, evidence) {
+  if (candidates.length < 2) return null;
+  const fields3 = [...new Set(candidates.flatMap((c) => Object.keys(c.identity)))].filter((key) => distinct(candidates.map((c) => c.identity[key])));
+  const differentTypes = distinct(candidates.map((c) => c.type));
+  const differentSlots = distinct(candidates.map((c) => c.attribute));
+  const choices = candidates.map((c) => {
+    const parts = [], terms2 = [];
+    if (differentTypes) {
+      const kind = words3(c.type.split(".").at(-1));
+      parts.push(kind);
+      terms2.push(kind, words3(c.world.slice(2)));
+    }
+    for (const key of fields3) {
+      if (!Object.hasOwn(c.identity, key)) continue;
+      const value = words3(c.identity[key]);
+      const name = key === "n" ? "number" : words3(key);
+      parts.push(name + " " + value);
+      terms2.push(value);
+    }
+    if (differentSlots) {
+      parts.push(words3(c.attribute));
+      terms2.push(words3(c.attribute));
+    }
+    const label = parts.join(", ");
+    const args = { ...input, world: c.world, type: c.type, record: c.id, slot: c.attribute };
+    return { label, terms: terms2, plan: {
+      status: "grounded",
+      tool: "knowledge.lookup-world-catalog",
+      skill: "world-catalog-attribute",
+      requestText: cognitiveRequest("knowledge.lookup-world-catalog", args),
+      evidence: { ...evidence, selectedRecord: c.id, attribute: c.attribute }
+    } };
+  });
+  if (choices.some((c) => !c.label) || new Set(choices.map((c) => c.label)).size !== choices.length) return null;
+  return { status: "needs_input", question: "Which record for \u201C" + input.entity + "\u201D should I use for its " + input.attribute + "?", choices, evidence };
+}
+
 // skills/world-catalog/nominal-grounding.mjs
 var list5 = (term) => term === void 0 ? [] : Array.isArray(term) ? term : [term];
 var only4 = (wire, slots) => wire && Object.keys(wire).every((k) => k === "id" || k === "type" || slots.includes(k));
 function phrase2(wire) {
   if (wire?.type !== "syntax.nominal" || !only4(wire, ["head", "dependent"]) || typeof wire.head !== "string") return null;
-  const words3 = [...list5(wire.dependent), wire.head];
-  if (!words3.every((w) => typeof w === "string")) return null;
-  return normalizeKey(words3.join(" "))?.replace(/^the /u, "");
+  const words4 = [...list5(wire.dependent), wire.head];
+  if (!words4.every((w) => typeof w === "string")) return null;
+  return normalizeKey(words4.join(" "))?.replace(/^the /u, "");
 }
 function sameInflection(surface, lemma) {
   if (typeof lemma !== "string") return false;
@@ -2695,7 +2735,14 @@ async function groundWorldCatalogFact(sop, { text, syntax, store, signal } = {})
   const direct = goal && normalizeKey(witness.entity) === goal.entity && [goal.attribute, goal.alternativeAttribute].includes(normalizeKey(witness.attribute));
   if (!direct && !alignPropertyReading(sop, syntax, witness)) return noMatch2;
   const input = { entity: witness.entity, attribute: witness.attribute };
+  const evidence = { originalSemanticGoal: sop, ...!direct && { alignedSyntax: syntax } };
   const fact = await store.lookup(input, { signal });
+  if (fact?.status === "ambiguous") {
+    const complete = fact.found > fact.candidates.length && fact.found <= 64 ? await store.lookup(input, { limit: fact.found, signal }) : fact;
+    if (complete.status === "ambiguous" && complete.found === complete.candidates.length)
+      return catalogClarification(complete.candidates, input, evidence) ?? noMatch2;
+    return { status: "needs_input", question: "Several records have the name \u201C" + input.entity + "\u201D. Could you include a more specific name in the question?", evidence };
+  }
   if (fact?.status !== "ok" || !fact.values?.length || !fact.schemaSlot || !fact.entity?.type) return noMatch2;
   const requestText = cognitiveRequest(tool, { ...input, world: fact.entity.world, type: fact.entity.type });
   return {
@@ -2703,7 +2750,7 @@ async function groundWorldCatalogFact(sop, { text, syntax, store, signal } = {})
     tool,
     skill: "world-catalog-attribute",
     requestText,
-    evidence: { originalSemanticGoal: sop, ...!direct && { alignedSyntax: syntax }, entity: fact.entity.name, attribute: fact.attribute, schemaSlot: fact.schemaSlot }
+    evidence: { ...evidence, entity: fact.entity.name, attribute: fact.attribute, schemaSlot: fact.schemaSlot }
   };
 }
 var worldCatalogTools = Object.freeze([{
@@ -2716,7 +2763,9 @@ var worldCatalogTools = Object.freeze([{
     field("entity", "string"),
     field("attribute", "string"),
     field("world", "string", false),
-    field("type", "string", false)
+    field("type", "string", false),
+    field("record", "string", false),
+    field("slot", "string", false)
   ],
   sample: { input: { entity: "Bison", attribute: "habitat", type: "k.animals.animal" } },
   async run(input, { worldCatalog, signal } = {}) {
@@ -2940,12 +2989,18 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
         throw error;
       }
     },
-    async lookup({ entity, attribute, world, type } = {}, options = {}) {
+    async lookup({ entity, attribute, world, type, record: recordId, slot: selectedSlot } = {}, options = {}) {
       const scope = scopeOf({ world, type });
       const attributeName = selector(attribute);
       const read = request(options);
       try {
-        const candidates = (await named(entity, scope, read)).flatMap((candidate) => [...attributes.get(candidate.type)?.get(attributeName) ?? []].map((slot2) => ({ ...candidate, attribute: slot2 })));
+        const candidates = (await named(entity, scope, read)).flatMap((candidate) => {
+          if (recordId !== void 0 && candidate.id !== recordId) return [];
+          let slots = [...attributes.get(candidate.type)?.get(attributeName) ?? []];
+          if (selectedSlot !== void 0) slots = slots.filter((key) => key === selectedSlot);
+          else if (slots.includes(attributeName)) slots = [attributeName];
+          return slots.map((slot2) => ({ ...candidate, attribute: slot2 }));
+        });
         if (candidates.length > 1)
           return status2(read, "ambiguous", { candidates: candidates.slice(0, read.limit), found: candidates.length });
         if (!candidates.length) return status2(read, "not-found", { reason: "unresolved-name-or-attribute" });
@@ -2961,8 +3016,8 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
           ...provenance(source2, line, id, origin),
           ...named2 && { named: named2 }
         })));
-        const distinct = [...new Set(values.map((item) => item.value))];
-        const resolution = !slot.many && distinct.length > 1 ? "conflict" : values.length > read.limit ? "partial" : "ok";
+        const distinct2 = [...new Set(values.map((item) => item.value))];
+        const resolution = !slot.many && distinct2.length > 1 ? "conflict" : values.length > read.limit ? "partial" : "ok";
         const shown = values.slice(0, read.limit);
         return status2(read, resolution, {
           entity: selected,
@@ -3182,8 +3237,8 @@ function answerWorldFact(sop, { store, signal } = {}) {
   const [{ entity, policy }] = bindings.values();
   const values = store.lookup(entity.domain, entity.name, policy.key);
   if (!values.length) return unresolved2("not-found", "The source has no recorded " + policy.label.toLowerCase() + " for " + entity.name + ".");
-  const distinct = [...new Set(values.map((row) => row.value))];
-  if (distinct.length > 1 && !policy.many) return unresolved2("not-found", "The source contains conflicting values for this attribute.");
+  const distinct2 = [...new Set(values.map((row) => row.value))];
+  if (distinct2.length > 1 && !policy.many) return unresolved2("not-found", "The source contains conflicting values for this attribute.");
   const qualification = policy.scope === "typical" ? " (typical)" : "";
   return result(
     {
@@ -3195,7 +3250,7 @@ function answerWorldFact(sop, { store, signal } = {}) {
       citations: values,
       schemaSlot: policy.declaredBy
     },
-    policy.label + " for " + entity.name + qualification + " \u2014 " + distinct.map(display).join(", ") + ". Source: SOP Knowledge Worlds.",
+    policy.label + " for " + entity.name + qualification + " \u2014 " + distinct2.map(display).join(", ") + ". Source: SOP Knowledge Worlds.",
     {
       epistemic: policy.scope === "typical" || values.some((value) => value.derived) ? "summary" : "observed",
       evidence: values

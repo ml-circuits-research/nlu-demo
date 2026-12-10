@@ -1,3 +1,4 @@
+import {choiceQuestion, selectChoice} from './record-choice.mjs';
 import {createLanguage} from './language.mjs';
 
 import {asset, startAgent, sampleWorkspace} from './agent.mjs';
@@ -11,6 +12,7 @@ export function createPipeline({
   history = []
 } = {}) {
   let reportStatus;
+  let pendingRecord;
   let language,
     agent,
     choices = [];
@@ -105,6 +107,14 @@ export function createPipeline({
       agent.observe({plan, response, turn: turn.order, selectionEligible});
     }
     const stage = (stage, summary, detail) => send({stage, summary, detail});
+    function askForRecord(pending, previous = []) {
+      pendingRecord = pending.choices?.length ? pending : undefined;
+      turn.status = 'needs_input';
+      stage(3, 'Clarify the source record', JSON.stringify({
+        status: turn.status, previous, choices: pending.choices?.map(c => c.label) ?? []
+      }));
+      send({answer: choiceQuestion(pending)});
+    }
     async function execute(plans, {replan} = {}) {
       const results = [],
         answers = [];
@@ -166,6 +176,10 @@ export function createPipeline({
         });
         if (replan && queue.length === 1 && stopped?.status === 'not-found') {
           const next = await replan();
+          if (next?.status === 'needs_input' && next.question) {
+            askForRecord(next, results);
+            return;
+          }
           if (next?.status === 'grounded') {
             queue.push({
               ...next,
@@ -193,6 +207,24 @@ export function createPipeline({
       send({answer: answers.join('\n\n'), sources});
     }
     try {
+      if (pendingRecord) {
+        const selection = selectChoice(pendingRecord, text);
+        pendingRecord = undefined;
+        if (selection.cancel) {
+          send({answer: 'Lookup cancelled.'});
+          return;
+        }
+        if (selection.pending) {
+          askForRecord(selection.pending);
+          return;
+        }
+        if (selection.plan) {
+          semantic = selection.plan.evidence.originalSemanticGoal;
+          stage(2, 'Selected source record', semantic);
+          await execute([selection.plan]);
+          return;
+        }
+      }
       if (choices.length) {
         const index = /^(?:choose\s+)?(\d+)[.]?$/iu.exec(text.trim());
         const pick =
@@ -710,6 +742,10 @@ export function createPipeline({
         }
         if (goals.length === 1 && missing.status === 'unmatched') {
           const passage = await groundReference();
+          if (passage.status === 'needs_input' && passage.question) {
+            askForRecord(passage);
+            return;
+          }
           if (passage.status === 'grounded') {
             await execute([passage]);
             return;

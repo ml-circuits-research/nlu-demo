@@ -258,7 +258,7 @@ export async function startAgent(
         syntax: evidence.syntax,
         store: worldCatalog
       });
-      if (catalog.status === 'grounded') return catalog;
+      if (catalog.status !== 'unmatched') return catalog;
       return tools.groundPassageQuestion(sop, evidence);
     },
     groundPassage(sop, evidence) {
