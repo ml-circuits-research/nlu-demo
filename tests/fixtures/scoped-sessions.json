@@ -84,5 +84,36 @@
         }
       }
     ]
+  },
+  {
+    "id": "incomplete-garden-proof",
+    "source": "authored",
+    "proof": {
+      "text": "@board proof-board.workspace name=\"Garden board\"\n@ready proof-board.proposition label=\"garden readiness\"\n@soil proof-board.proposition label=\"soil clearance\"\n@seed proof-board.proposition label=\"seed delivery\"\n@soil_record proof-board.assertion name=\"Soil record\" proposition=$soil\n@plant proof-board.rule name=\"Planting check\" premise=$soil premise=$seed conclusion=$ready",
+      "ranker": "compact"
+    },
+    "turns": [
+      {
+        "domain": "missing proof premise",
+        "text": "Can you prove garden readiness?",
+        "expected": {
+          "outcome": "execute",
+          "grounding": [
+            "proof.verify-workspace"
+          ],
+          "calls": [
+            "intuition-relevance",
+            "proof.verify-workspace"
+          ],
+          "values": {
+            "0.observation.value.established": false,
+            "0.observation.value.modelId": "intuition-relevance-v3"
+          },
+          "answerIncludes": [
+            "could not establish garden readiness"
+          ]
+        }
+      }
+    ]
   }
 ]

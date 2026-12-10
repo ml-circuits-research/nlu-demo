@@ -51,6 +51,8 @@ node tests/benchmark.mjs --fixtures tests/fixtures/scoped-sessions.json
 
 The proof dialogue supplies its own board and selects the trained graph ranker.
 It checks the actual ranking and verification calls, the model ID and the named
-premises in the answer. The passage dialogue verifies a literal span and asks
-for the same supporting excerpt on the next turn. Both run against the static
+premises in the answer. A second board omits a required premise and selects the
+compact V3 ranker. Its verifier must return `established: false` and the user
+must see that the proof could not be established. The passage dialogue verifies a literal span and asks
+for the same supporting excerpt on the next turn. All three run against the static
 chat modules with each packaged language reader.
