@@ -1,5 +1,7 @@
 # Evidence coverage and verified answers
 
+See the [measured results](RESULTS.md) for the frozen cohorts and build fingerprints.
+
 The benchmark separates three stages.
 
 - **Availability** asks whether any stored answer or indexed article lead contains a gold alias. For the authored cases, passage availability additionally requires an expected article title, an answer alias, and the requested relation's lexical cues in the same sentence.

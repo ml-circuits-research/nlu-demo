@@ -15,10 +15,10 @@ const {values: opts} = parseArgs({options: {
   'archive-assets':{type:'string'}, 'passage-assets':{type:'string'}, 'extractor-assets':{type:'string'},
   'extractor-module':{type:'string'}, 'search-module':{type:'string'},
 }});
-const {frozen, authored, training, calibration, diagnostic, known} = await loadExperiment(opts);
 if (!['archive','passages','both'].includes(opts.mode)) throw Error('Unknown evaluation mode: ' + opts.mode);
 if (!['all','calibration','diagnostic','authored'].includes(opts.suite)) throw Error('Unknown evaluation suite: ' + opts.suite);
 if (!['rvss','brainvss'].includes(opts.reader)) throw Error('Unknown syntax reader: ' + opts.reader);
+const {frozen, authored, training, calibration, diagnostic, known} = await loadExperiment(opts);
 const suites = {calibration,diagnostic};
 const cohorts = Object.entries(suites).filter(([name]) => opts.suite === 'all' || opts.suite === name);
 const authoredGroups = opts.suite === 'all' || opts.suite === 'authored' ? authored : [];
