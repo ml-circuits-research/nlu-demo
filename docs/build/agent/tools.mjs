@@ -16,7 +16,7 @@ import {
   registerToolDefinitions,
   result,
   workspaceRevisionText
-} from "./chunks/chunk-O6VMFWBA.mjs";
+} from "./chunks/chunk-VETNDA66.mjs";
 import {
   sha256
 } from "./chunks/chunk-UW34FR44.mjs";
@@ -25,7 +25,7 @@ import {
   matchesDatatype,
   readInterchangeSop,
   readZipFiles
-} from "./chunks/chunk-57I2FU3W.mjs";
+} from "./chunks/chunk-R74NXXG7.mjs";
 import {
   solveCandidates
 } from "./chunks/chunk-NL5EFHE5.mjs";
@@ -3254,7 +3254,7 @@ function baseType(type, types2) {
   return type;
 }
 function labelOf(question) {
-  const path = typeof question.inputPath === "string" && question.inputPath.startsWith("/") ? question.inputPath.slice(1).split("/").map((part) => part.replaceAll("~1", "/").replaceAll("~0", "~")) : [];
+  const path = typeof question.inputPath === "string" && question.inputPath.startsWith("/") ? question.inputPath.slice(1).split("/").map((part2) => part2.replaceAll("~1", "/").replaceAll("~0", "~")) : [];
   if (path.length > 1 && /^[0-9]{1,6}$/u.test(path.at(-1))) {
     return "item " + (Number(path.at(-1)) + 1) + " in " + plainLabel(path.at(-2));
   }
@@ -3641,7 +3641,7 @@ function answerValue(source2) {
 }
 function explicitValues(text, expected) {
   const parts = text.split(/,?\s+and\s+|,\s+/iu);
-  return parts.every((part) => number.test(part) && Number.isFinite(Number(part))) && equal(parts.map(Number), expected);
+  return parts.every((part2) => number.test(part2) && Number.isFinite(Number(part2))) && equal(parts.map(Number), expected);
 }
 function nominalComputation(concept, values, { catalog, ground, tools: tools2 }) {
   if (typeof concept !== "string" || !/^[\p{L}][\p{L} -]{0,63}$/u.test(concept) || !values.length || !values.every(Number.isFinite)) return null;
@@ -4227,6 +4227,124 @@ function createPassageSearch({ loadShard, cacheShards = 48, describeRecord = sim
   }
   return { search };
 }
+
+// skills/relational-proof/index.mjs
+var catalogTool = "knowledge.lookup-world-catalog";
+var maxHops = 4;
+var part = /^[\p{L}\p{N}][\p{L}\p{N}\p{M} '_-]{0,90}$/u;
+var blocked = /\b(?:and|or|if|unless|except|without|instead|currently|latest|not|my|our|your)\b/iu;
+var validPart = (value) => typeof value === "string" && part.test(value) && !blocked.test(value);
+var canonical = (value) => normalizeName(value);
+var unique = (values) => [...new Set(values)];
+function textPath(text) {
+  if (typeof text !== "string" || text.length > 400) return null;
+  const match = /^what is (?:the )?(.+)\?$/iu.exec(text.trim().replace(/\s+/gu, " "));
+  if (!match) return null;
+  const parts = match[1].split(/ of (?:the )?/iu).reverse();
+  return parts.length >= 3 && parts.length <= maxHops + 1 && parts.every(validPart) ? parts : null;
+}
+function groundRelationalProof(sop, { text } = {}) {
+  const witness = textPath(text);
+  if (!witness || typeof sop !== "string" || sop.length > 8192) return { status: "unmatched" };
+  const check = checkSemanticGoal(sop);
+  if (!check.ok || check.wires.length !== witness.length - 1) return { status: "unmatched" };
+  const wires = new Map(check.wires.map((wire) => [wire.id, wire]));
+  let cursor = wires.get(check.root);
+  for (let position = witness.length - 1; position > 0; position--) {
+    if (cursor?.type !== "semantic-goal.query" || cursor.slots.length !== 2 || !validPart(cursor.attrs.concept) || canonical(cursor.attrs.concept) !== canonical(witness[position]))
+      return { status: "unmatched" };
+    const possessor = cursor.attrs.possessor;
+    if (position === 1 && (!validPart(possessor) || canonical(possessor) !== canonical(witness[0])))
+      return { status: "unmatched" };
+    cursor = wires.get(possessor?.$ref);
+  }
+  const [entity, ...attributes] = witness;
+  return {
+    status: "grounded",
+    tool: catalogTool,
+    skill: "relational-proof",
+    input: { entity, attributes },
+    evidence: { originalSemanticGoal: sop }
+  };
+}
+var sameInput = (given, expected) => given && Object.keys(given).length === Object.keys(expected).length && Object.entries(expected).every(([key, value]) => given[key] === value);
+function createRelationalCursor(plan, { resolveTargets, clock = () => performance.now(), maxMs = 1500 } = {}) {
+  const { entity, attributes } = plan?.input ?? {};
+  if (plan?.skill !== "relational-proof" || !validPart(entity) || !Array.isArray(attributes) || attributes.length < 2 || attributes.length > maxHops || !attributes.every(validPart) || !Number.isFinite(maxMs) || maxMs < 1 || maxMs > 1e4)
+    throw new TypeError("Invalid relational proof plan or budget");
+  const path = [...attributes];
+  const end = clock() + maxMs;
+  const seen = /* @__PURE__ */ new Set();
+  const steps = [], citations = [];
+  let next = { entity, attribute: path[0] };
+  let pending, terminal;
+  function stop3(reason, input) {
+    next = void 0;
+    pending = void 0;
+    return terminal = { status: "unresolved", reason, input, steps: [...steps], citations: [...citations] };
+  }
+  return Object.freeze({
+    next() {
+      if (pending || terminal || !next) return void 0;
+      if (clock() >= end) {
+        stop3("budget", next);
+        return void 0;
+      }
+      const input = Object.freeze(next);
+      const requestText = cognitiveRequest(catalogTool, input);
+      pending = {
+        skill: plan.skill,
+        tool: catalogTool,
+        input,
+        requestText,
+        evidence: { hop: steps.length + 1, ...!steps.length ? plan.evidence : { boundFrom: steps.at(-1).request, targetType: input.type } }
+      };
+      return pending;
+    },
+    async observe(response) {
+      if (!pending || terminal) throw Error("No relational request is awaiting an observation");
+      const request = pending;
+      pending = void 0;
+      next = void 0;
+      const calls = response?.result?.calls ?? [];
+      steps.push({ request: request.requestText, input: request.input, calls, status: response?.status });
+      if (clock() >= end) return stop3("budget", request.input);
+      const observation = response?.observation;
+      if (calls.length !== 1 || calls[0].handler !== catalogTool || !sameInput(calls[0].args?.input, request.input)) return stop3("unverified-tool-call", request.input);
+      if (response.status !== "solved" || observation?.tool !== catalogTool || observation.status !== "ok" || !observation.complete || !sameInput(observation.input, request.input))
+        return stop3("unresolved-observation", request.input);
+      const data = observation.value;
+      if (!data?.entity?.id || !data.schemaSlot || !Array.isArray(data.values) || !data.values.length || !data.values.every((row) => row.id && /^https:\/\//u.test(row.url)) || request.input.type && data.entity.type !== request.input.type)
+        return stop3("uncited-or-mismatched-observation", request.input);
+      const key = JSON.stringify([data.entity.id, data.attribute]);
+      if (seen.has(key)) return stop3("cyclic", request.input);
+      seen.add(key);
+      const values = unique(data.values.map((row) => row.value));
+      const support = [...data.entity.lexicalEvidence ?? [], ...data.values];
+      citations.push(...support);
+      Object.assign(steps.at(-1), { schemaSlot: data.schemaSlot, values, citations: support });
+      if (steps.length === path.length)
+        return terminal = { status: "proved", values, steps: [...steps], citations: [...citations] };
+      const targets = unique(data.targetTypes ?? []);
+      if (values.length !== 1) return stop3("multiple-intermediate-values", request.input);
+      if (!validPart(values[0]) || !targets.length || !targets.every((type2) => /^k\.[\w.-]+\.[\w.-]+$/u.test(type2)))
+        return stop3("untyped-intermediate-value", request.input);
+      let type = targets[0];
+      if (targets.length > 1) {
+        const found = await resolveTargets?.(values[0], targets);
+        if (clock() >= end) return stop3("budget", request.input);
+        if (!found?.complete || found.candidates.length !== 1 || !targets.includes(found.candidates[0].type))
+          return stop3("unresolved-target-type", request.input);
+        type = found.candidates[0].type;
+      }
+      next = { entity: values[0], type, attribute: path[steps.length] };
+      return void 0;
+    },
+    outcome() {
+      return terminal;
+    }
+  });
+}
 export {
   answerFactualQuery,
   bindingSchemas,
@@ -4249,6 +4367,7 @@ export {
   createPassageSearch,
   createQuestionGrounder,
   createReadingSource,
+  createRelationalCursor,
   createSkillGrounder,
   createSkillSuggester,
   defaultToolByName,
@@ -4258,6 +4377,7 @@ export {
   groundDefinition,
   groundPassageQuestion,
   groundProofQuery,
+  groundRelationalProof,
   groundWorldCatalogFact,
   groundWorldFact,
   inspectToolBindings,

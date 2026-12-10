@@ -90,16 +90,17 @@ export async function startAgent(
       return resources.factualStore.query(...args);
     }
   };
+  function openWorldCatalog() {
+    resources.worldCatalog ??= tools.openWorldCatalog({
+      loadShard: (path) => bytes('agent/world-catalog/' + path)
+    }).catch(error => {
+      delete resources.worldCatalog;
+      throw error;
+    });
+    return resources.worldCatalog;
+  }
   const worldCatalog = {
-    async lookup(...args) {
-      resources.worldCatalog ??= tools.openWorldCatalog({
-        loadShard: (path) => bytes('agent/world-catalog/' + path)
-      }).catch(error => {
-        delete resources.worldCatalog;
-        throw error;
-      });
-      return (await resources.worldCatalog).lookup(...args);
-    }
+    async lookup(...args) { return (await openWorldCatalog()).lookup(...args); }
   };
   const readingSource = tools.createReadingSource();
   const reading = readingText ? await readingSource.set(readingText) : null;
@@ -241,6 +242,16 @@ export async function startAgent(
   return {
     ground,
     recoverFragment: math.recover,
+    groundRelational(sop, text) {
+      const plan = tools.groundRelationalProof(sop, {text});
+      if (plan.status !== 'grounded') return null;
+      return tools.createRelationalCursor(plan, {
+        async resolveTargets(entity, targets) {
+          const found = await (await openWorldCatalog()).find(entity, {limit: 64, maxBytes: 48000});
+          return {...found, candidates: (found.candidates ?? []).filter(row => targets.includes(row.type))};
+        }
+      });
+    },
     groundProof(sop, evidence) {
       return tools.groundProofQuery(sop, {
         ...evidence,
