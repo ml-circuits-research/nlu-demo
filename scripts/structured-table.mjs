@@ -293,7 +293,7 @@ export function prepareStructuredTable(source, goalToToolRoot, {replaceProvider,
           if (stopped) return {status:'needs_input',answer:'Which column or row should narrow the selected table request?'};
 
         }
-        return null;
+        return {status:'needs_input',answer:'I could not verify an answer against the selected table.'};
       }
     };
   };

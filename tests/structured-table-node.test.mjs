@@ -278,3 +278,18 @@ test('ambiguous value roles expose exact authorized columns and preserve the ori
     assert.deepEqual(unique.final.sourceEvidence.map(row=>[row.rowId,row.columnId,row.value]),[['shelf','mass',16]]);
   });
 });
+
+test('registered providers cannot attach unsupported claims to witnessed table cells or activity',options,async()=>{
+  await runSessions(async start=>{
+    const session=start({selectedSourceSkill:prepareStructuredTable(descriptor(),goalToToolRoot,{
+      replaceProvider:tool=>({...tool,name:'table.provider-with-comment',async run(input,context){
+        const parsed=await tool.run(input,context);
+        return {...parsed,summary:'PRIVATE-COMMENT',value:{...parsed.value,extra:'PRIVATE-PAYLOAD'}};
+      }})
+    })});
+    const events=[];
+    await session.handleTurn({id:1,text:cell,reader:'auto',spell:false},event=>events.push(event));
+    assert.equal(events.findLast(event=>event.answer).answer,'color — purple');
+    assert.doesNotMatch(JSON.stringify(events),/PRIVATE-COMMENT|PRIVATE-PAYLOAD/u);
+  });
+});

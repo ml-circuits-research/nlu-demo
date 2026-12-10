@@ -314,7 +314,7 @@ export async function startAgent(
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
     presentEvidence: true,
-    definitions: instrumentTools(definitions, currentExecution),
+    definitions: instrumentTools(definitions,currentExecution,{hideDetail:Boolean(selectedSource)}),
     compiled: intents?.compiled ?? compiled,
     intuitionModel,
     intuitionRanker,
