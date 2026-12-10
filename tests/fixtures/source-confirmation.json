@@ -1,0 +1,22 @@
+[
+  {
+    "id": "confirm-archived-question",
+    "source": "integration-regression",
+    "turns": [
+      {
+        "domain": "archived question clarification",
+        "text": "Who wrote the national anthem for South Africa?",
+        "expected": {"outcome":"clarify","answerPattern":"Did you mean.*national anthem of south africa"}
+      },
+      {
+        "domain": "confirmed archived question",
+        "text": "Yes.",
+        "expected": {
+          "outcome":"execute","grounding":["knowledge.answer-question"],"calls":["knowledge.answer-question"],
+          "values":{"0.observation.value.answer":"Enoch Sontonga","0.observation.value.sourceQuestion":"who wrote the national anthem of south africa"},
+          "answerIncludes":["Enoch Sontonga","Natural Questions Open (train)"]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "nluRevision": "f4ce9c1dfbee7e7ace38aa0c3fa64d73ff53c3f9",
+  "evidence": [
+    {
+      "reader": "rvss",
+      "context": [
+        "Who wrote the national anthem for South Africa?"
+      ],
+      "selectedArchiveQuestion": "who wrote the national anthem of south africa",
+      "expected": "The confirmed standalone source identifies a question about authorship.",
+      "contextualSyntax": [
+        "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=interrogative verb=\"wrote\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"national\" head=\"anthem\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"south\" head=\"africa\""
+      ],
+      "contextualGoal": [
+        "@g1 semantic-goal.query concept=\"write\" tense=past agent=asked theme=$q1\n@q1 semantic-goal.query concept=\"anthem\" property=\"national\" possessor=$q2\n@q2 semantic-goal.query concept=\"africa\" property=\"south\""
+      ],
+      "restoredSyntax": [
+        "@x0 syntax.nominal head=\"Who\"\n@x1 syntax.clause form=interrogative verb=\"wrote\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"national\" head=\"anthem\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"south\" head=\"africa\""
+      ],
+      "restoredGoal": [
+        "@g1 semantic-goal.query concept=\"write\" tense=past agent=asked theme=$q1\n@q1 semantic-goal.query concept=\"anthem\" property=\"national\" possessor=$q2\n@q2 semantic-goal.query concept=\"africa\" property=\"south\""
+      ]
+    },
+    {
+      "reader": "brainvss",
+      "context": [
+        "Who wrote the national anthem for South Africa?"
+      ],
+      "selectedArchiveQuestion": "who wrote the national anthem of south africa",
+      "expected": "The confirmed standalone source identifies a question about authorship.",
+      "contextualSyntax": [
+        "@x0 syntax.nominal head=\"who\"\n@x1 syntax.clause form=declarative verb=\"wrote\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"national\" head=\"anthem\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"south\" head=\"africa\""
+      ],
+      "contextualGoal": [
+        "@g1 semantic-goal.info concept=\"write\" tense=past agent=asked theme=$q1\n@q1 semantic-goal.query concept=\"anthem\" property=\"national\" possessor=$i1\n@i1 semantic-goal.info concept=\"africa\" property=\"south\""
+      ],
+      "restoredSyntax": [
+        "@x0 syntax.nominal head=\"Who\"\n@x1 syntax.clause form=interrogative verb=\"wrote\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"the\" dependent=\"national\" head=\"anthem\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"south\" head=\"africa\""
+      ],
+      "restoredGoal": [
+        "@g1 semantic-goal.query concept=\"write\" tense=past agent=asked theme=$q1\n@q1 semantic-goal.query concept=\"anthem\" property=\"national\" possessor=$q2\n@q2 semantic-goal.query concept=\"africa\" property=\"south\""
+      ]
+    }
+  ]
+}

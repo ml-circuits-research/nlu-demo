@@ -46,6 +46,7 @@ const components = [
       'conversation-knowledge.zip',
       'factual-knowledge.zip',
       'lexicon.zip',
+      'qa-questions.zip',
       'intuition-relevance-v3.zip',
       'sql-wasm-browser.wasm'
     ]

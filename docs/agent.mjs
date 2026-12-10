@@ -145,6 +145,15 @@ export async function startAgent(resources, workspace, historySource) {
     context: {
       knowledgeStore: store,
       factualStore,
+      questionIndex: {
+        lookup(text, options) {
+          return (
+            resources.questionIndex?.lookup(text, options) ?? {
+              status: 'unmatched'
+            }
+          );
+        }
+      },
       claimMemory,
       lexicon: async () =>
         (resources.lexicon ??= await bytes('agent/lexicon.zip').then(
@@ -163,6 +172,17 @@ export async function startAgent(resources, workspace, historySource) {
     retainPending: continuation.retainPending,
     takePending: continuation.takePending,
     clearContinuation: () => continuation.observe(),
+    async groundQuestion(sop, text) {
+      if (!tools.isQuestionCandidate(sop, text)) return {status: 'unmatched'};
+      if (!resources.questionIndex)
+        resources.questionIndex = await tools.loadQuestionIndex(
+          await bytes('agent/qa-questions.zip')
+        );
+      resources.groundQuestion ??= tools.createQuestionGrounder(
+        resources.questionIndex
+      );
+      return resources.groundQuestion(sop, {text});
+    },
     describePlan(plan) {
       const definition = definitions.find((tool) => tool.name === plan.tool);
       const {wires} = runtime.parseSop(plan.requestText);

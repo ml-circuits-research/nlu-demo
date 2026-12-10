@@ -4,6 +4,9 @@ import {
   relevantRetrievalPatterns
 } from "./chunks/chunk-KGJHQHFV.mjs";
 import {
+  sha256
+} from "./chunks/chunk-UW34FR44.mjs";
+import {
   convertKnowledgeDataset,
   defaultKnowledgeLimits,
   knowledgeLimits,
@@ -2679,13 +2682,6 @@ var require_sql_wasm_browser = __commonJS({
 
 // knowledge/browser.mjs
 var import_sql_wasm_browser = __toESM(require_sql_wasm_browser(), 1);
-
-// knowledge/sha256.mjs
-async function sha256(value) {
-  const bytes2 = typeof value === "string" ? new TextEncoder().encode(value) : value;
-  const digest2 = await globalThis.crypto.subtle.digest("SHA-256", bytes2);
-  return [...new Uint8Array(digest2)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-}
 
 // knowledge/sqlite-core.mjs
 var IMPORT_POLICIES = /* @__PURE__ */ new Set(["reject-conflict", "same-source-newer"]);
