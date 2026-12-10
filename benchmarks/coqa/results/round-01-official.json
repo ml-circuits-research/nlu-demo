@@ -1,0 +1,57 @@
+{
+  "release": "9d05fc4aa8f22f2599b760b74fcee144cad6c705",
+  "node": "v22.23.2",
+  "jobs": 12,
+  "conversations": 16,
+  "domains": {
+    "mctest": 1,
+    "wikipedia": 3,
+    "race": 6,
+    "cnn": 3,
+    "gutenberg": 3
+  },
+  "datasetSha256": "dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a",
+  "sampleSha256": "300dab0ef2c8dc22df02e5b28af2fc0a9d68ee1381951d68766176df1b87061f",
+  "releaseManifestSha256": "66b5e44f99bce5dc68642100ed791aaffa36839d1b08a6d013bf1dd41d9e2208",
+  "elapsedSeconds": 33.5,
+  "first": {
+    "count": 16,
+    "exactMatch": 17.1875,
+    "f1": 18.526785714285715,
+    "verified": 4,
+    "failed": 0,
+    "empty": 0,
+    "state": {
+      "tool_stopped": 10,
+      "solved": 4,
+      "no-tool-trace": 2
+    }
+  },
+  "subsequent": {
+    "count": 249,
+    "exactMatch": 15.963855421686747,
+    "f1": 18.257712150924117,
+    "verified": 55,
+    "failed": 0,
+    "empty": 0,
+    "state": {
+      "solved": 55,
+      "tool_stopped": 103,
+      "no-tool-trace": 91
+    }
+  },
+  "all": {
+    "count": 265,
+    "exactMatch": 16.037735849056602,
+    "f1": 18.273958101919533,
+    "verified": 59,
+    "failed": 0,
+    "empty": 0,
+    "state": {
+      "tool_stopped": 113,
+      "solved": 59,
+      "no-tool-trace": 93
+    }
+  },
+  "round": 1
+}
