@@ -532,7 +532,7 @@ export function createPipeline({
         return;
       }
       const plans = goals.map((goal) =>
-        agent.ground(goal.sop, {text: clean, syntax, turn: turn.order})
+        agent.ground(goal.sop, {text: clean, syntax, turn: turn.order, wholeQuestion: goals.length === 1 && clean === text})
       );
       const clarification = plans.find(
         (plan) => plan.status === 'needs_input' && !plan.requestText
@@ -570,6 +570,7 @@ export function createPipeline({
             agent.ground(goal.sop, {
               text: clean,
               syntax: alt.syntax,
+              wholeQuestion: alt.goals.length === 1 && clean === text,
               turn: turn.order
             })
           );

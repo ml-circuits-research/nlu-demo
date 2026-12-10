@@ -11,7 +11,7 @@ import {
   throwIfAborted,
   typesCompatible,
   validateFact
-} from "./chunk-D46NYPYR.mjs";
+} from "./chunk-57I2FU3W.mjs";
 import {
   PriorityQueue,
   checkSemanticGoal,
@@ -30,7 +30,7 @@ import {
   unboxData,
   validateWires,
   walk
-} from "./chunk-FN6ASBWX.mjs";
+} from "./chunk-S4LXZF5I.mjs";
 
 // lib/progress.mjs
 var shape = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name2, type]) => [name2, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
@@ -2905,7 +2905,7 @@ async function intuition(input, context) {
   if (!record2(input.goal) || !Array.isArray(input.candidates) || input.candidates.length > 1e4) return invalid("a goal and at most 10000 candidates are required");
   const limit = cap(input.limit, 16, 1e4);
   if (!limit) return invalid("limit must be positive");
-  const { rankCandidates } = await import("./intuition-VSMHTTJL.mjs");
+  const { rankCandidates } = await import("./intuition-2YNSXWZV.mjs");
   const ranked = rankCandidates({ goal: input.goal, candidates: input.candidates, model: context.intuitionModel, limit });
   return answer({ ranked: ranked.candidates, examined: ranked.examined, modelId: ranked.modelId, retrievalComplete: false }, "Ranked " + ranked.examined + " retrieved candidates; " + ranked.candidates.length + " are proposed for symbolic checking.", { epistemic: "candidate" });
 }

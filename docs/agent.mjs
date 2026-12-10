@@ -85,6 +85,9 @@ export async function startAgent(
   };
   const readingSource = tools.createReadingSource();
   const reading = readingText ? await readingSource.set(readingText) : null;
+  const worldFacts = reading ? undefined : (resources.worldFacts ??= await bytes(
+    'agent/world-facts.zip'
+  ).then(tools.loadWorldFactsZip));
   const definitions = tools.conversationToolDefinitions;
   const passageDialogue = tools.createPassageDialogue({
     knowledgeText: compiled.passageDialogueText
@@ -114,6 +117,10 @@ export async function startAgent(
     if (arithmetic.status !== 'unmatched') return arithmetic;
     const repeated = continuation.ground(sop, evidence);
     if (repeated.status !== 'unmatched') return repeated;
+    if (worldFacts && evidence?.wholeQuestion) {
+      const world = tools.groundWorldFact(sop, {store: worldFacts});
+      if (world.status === 'grounded') return world;
+    }
     const definition = tools.groundDefinition(sop, evidence);
     if (definition.status === 'grounded') return definition;
     if (tools.readFactualQuery(sop)) {
@@ -161,6 +168,7 @@ export async function startAgent(
     context: {
       knowledgeStore: store,
       factualStore,
+      worldFacts,
       passageDialogue,
       historySelection,
       readingSource,

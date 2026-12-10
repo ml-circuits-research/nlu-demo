@@ -62,18 +62,28 @@ function message(text, author, turn) {
       const local =
         source.sourceType === 'user' && source.url === '#reading-source';
       if (!local && !source.url?.startsWith('https://')) continue;
-      const details = node('details', ''),
-        quote = node('blockquote', '');
+      const details = node('details', '');
       details.append(node('summary', 'Source · ' + source.title));
-      quote.append(
-        source.text.slice(0, source.start),
-        node('mark', source.text.slice(source.start, source.end)),
-        source.text.slice(source.end)
-      );
+      if (typeof source.text === 'string') {
+        const quote = node('blockquote', '');
+        quote.append(
+          source.text.slice(0, source.start),
+          node('mark', source.text.slice(source.start, source.end)),
+          source.text.slice(source.end)
+        );
+        details.append(quote);
+      } else if (source.value !== undefined) {
+        details.append(node('p', 'Recorded value: ' + source.value));
+        if (source.named) details.append(node('p', 'Attributed to ' + source.named));
+      }
       const reference = node('a', source.title + ' · ' + source.source);
       reference.href = source.url;
-      details.append(quote);
       if (!local) details.append(reference);
+      if (source.ruleUrl?.startsWith('https://')) {
+        const rule = node('a', 'Derivation rule');
+        rule.href = source.ruleUrl;
+        details.append(' · ', rule);
+      }
       if (source.contributorsUrl?.startsWith('https://')) {
         const credit = node('a', 'Article contributors');
         credit.href = source.contributorsUrl;

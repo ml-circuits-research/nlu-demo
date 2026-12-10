@@ -31,3 +31,5 @@ reader and spelling settings. The capture includes the artifact revisions
 and runtime file digests. The training questions are credited under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 [Official SQuAD dataset](https://rajpurkar.github.io/SQuAD-explorer/).
+
+The [world-attribute diagnostic](https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/world-facts) keeps the original natural-language questions, including a plural noun read as “vertice” and a modifier attached to the wrong entity. Its report identifies which failures involve the reading, the grounding frame, or the contents of the source.

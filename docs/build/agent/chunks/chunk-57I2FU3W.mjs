@@ -18,7 +18,7 @@ import {
   subst,
   unboxData,
   validateWires
-} from "./chunk-FN6ASBWX.mjs";
+} from "./chunk-S4LXZF5I.mjs";
 
 // lib/types.mjs
 var shape = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });

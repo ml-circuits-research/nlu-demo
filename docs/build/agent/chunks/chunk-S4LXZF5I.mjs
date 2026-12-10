@@ -919,6 +919,7 @@ export {
   isRef,
   walk,
   subst,
+  unify,
   matchRecord,
   freshen,
   isGround,

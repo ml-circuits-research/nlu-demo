@@ -47,6 +47,7 @@ const components = [
       'conversation-tools.zip',
       'conversation-knowledge.zip',
       'factual-knowledge.zip',
+      'world-facts.zip',
       'lexicon.zip',
       'qa-questions.zip',
       'intuition-relevance-v3.zip',

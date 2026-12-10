@@ -17,3 +17,5 @@ Keep the three source repositories beside this checkout. Build symbolic-spell wi
 The [field guide](docs/guide.html) explains the execution stages, model archives, session memory, and how to export a difficult reading. The [failure corpus](fails/README.md) keeps original observations for replay.
 
 Run `node tests/benchmark.mjs` for the regression dialogues and `node tests/benchmark.mjs --fixtures tests/fixtures/acceptance-v2.json` for the cross-domain suite. The [acceptance report](tests/ACCEPTANCE.md) distinguishes first-run scores from replay after diagnosis. The [classic probes](benchmarks/classic/README.md) run the shipped pipeline against public benchmark questions in Node.js.
+
+The [supplied-passage evaluation](benchmarks/reading/README.md) reports exact match, token F1, verified spans, explicit abstentions and unresolved questions on two reserved SQuAD 2.0 samples. The [CoQA live conversation benchmark](benchmarks/coqa/README.md) measures how the chat handles follow-up questions using its own conversation history. The [full Natural Questions results](benchmarks/classic/shipped-results.md) cover 3,610 questions without user-supplied evidence.
