@@ -8,6 +8,7 @@ export function createPipeline({
   resources = {readers: new Map()},
   workspace = sampleWorkspace,
   readingText,
+  sourceGrammar = false,
   proof,
   history = []
 } = {}) {
@@ -124,8 +125,21 @@ export function createPipeline({
         let response = await agent.session.submit({
           requestText: plan.requestText
         });
+        const sourceDialogue = plan.skill === 'source-dialogue-grammar';
+        if (sourceDialogue && !agent.validateSourceDialogue({plan, response, turn: turn.order})) {
+          recordResponse(plan, response, false);
+          turn.status = 'needs_input';
+          send({sourceGrammarDecision: 'verification-abstention'});
+          stage(
+            3,
+            'Could not verify the follow-up',
+            JSON.stringify({status: turn.status, calls: response.result?.calls ?? []})
+          );
+          send({answer: 'Which detail in your passage should I look for?'});
+          return;
+        }
         const carried =
-          plans.length === 1 && agent.takePending({plan, response});
+          !sourceDialogue && plans.length === 1 && agent.takePending({plan, response});
         if (carried?.ok && carried.questionId === response.question?.id) {
           recordResponse(plan, response);
           response = await agent.session.submitText(carried.sop);
@@ -420,7 +434,8 @@ export function createPipeline({
           () => archive,
           readingText,
           proof,
-          (status) => reportStatus(status)
+          (status) => reportStatus(status),
+          sourceGrammar
         );
         agent.beginTurn(turn.order);
       }
@@ -481,6 +496,21 @@ export function createPipeline({
         return;
       }
       if (readingText) {
+        if (sourceGrammar) {
+          const proposed = agent.groundSourceDialogue({
+            turn: turn.order, text, syntax, goals, unread, error
+          });
+          if (
+            proposed?.status === 'grounded' &&
+            proposed.tool === 'knowledge.verify-passage-answer' &&
+            agent.isReadOnly(proposed)
+          ) {
+            send({sourceGrammarDecision: 'proposed'});
+            await execute([proposed]);
+            return;
+          }
+          send({sourceGrammarDecision: proposed?.reason ?? 'no-proposal'});
+        }
         if (
           goals.length === 1 &&
           !unread.length &&
@@ -792,6 +822,7 @@ if (
   self.onmessage = ({data}) => {
     pipeline ??= createPipeline({
       readingText: data.readingText,
+      sourceGrammar: data.sourceGrammar === true,
       proof: data.proof
     });
     return pipeline.handleTurn(data, (msg) => self.postMessage(msg));

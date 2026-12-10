@@ -42,7 +42,8 @@ export async function startAgent(
   historySource,
   readingText,
   proof,
-  reportStatus = () => {}
+  reportStatus = () => {},
+  sourceGrammar = false
 ) {
   const [runtime, tools, knowledge] = await Promise.all([
     import('./build/agent/runtime.mjs'),
@@ -185,6 +186,33 @@ export async function startAgent(
       evidence: {...plan.evidence, satisfiedGivens: proven.used, original: sop}
     };
   };
+  async function passageReader() {
+    if (!resources.passageQA) {
+      reportStatus('Opening the passage reader…');
+      const {openPassageQA} = await import('./build/agent/passage-qa.mjs');
+      resources.passageQA = await openPassageQA({
+        assets: await bytes('agent/passage-qa-assets.zip')
+      });
+    }
+    reportStatus('Reading passages…');
+    return resources.passageQA;
+  }
+  if (reading && sourceGrammar) {
+    resources.sourceGrammar ??= tools.loadDialogueGrammar(async (name) =>
+      new TextDecoder().decode(await bytes('agent/source-dialogue-grammar/' + name))
+    );
+  }
+  const sourceDialogue = reading && sourceGrammar
+    ? tools.createSourceDialogue({
+        grammar: await resources.sourceGrammar,
+        readingSource,
+        reader: {
+          async answer(request, options) {
+            return (await passageReader()).answer(request, options);
+          }
+        }
+      })
+    : undefined;
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
     definitions,
@@ -215,17 +243,7 @@ export async function startAgent(
         (resources.passageSearch ??= tools.createPassageSearch({
           loadShard: (path) => fetch(asset('agent/passage-search/' + path))
         })),
-      async passageQA() {
-        if (!resources.passageQA) {
-          reportStatus('Opening the passage reader…');
-          const {openPassageQA} = await import('./build/agent/passage-qa.mjs');
-          resources.passageQA = await openPassageQA({
-            assets: await bytes('agent/passage-qa-assets.zip')
-          });
-        }
-        reportStatus('Reading passages…');
-        return resources.passageQA;
-      },
+      passageQA: () => sourceDialogue ?? passageReader(),
       claimMemory,
       lexicon: async () =>
         (resources.lexicon ??= await bytes('agent/lexicon.zip').then(
@@ -266,6 +284,12 @@ export async function startAgent(
         ...evidence,
         ...(reading && {sourceId: reading.id})
       });
+    },
+    groundSourceDialogue(readingInput) {
+      return sourceDialogue?.ground({...readingInput, sourceId: reading.id});
+    },
+    validateSourceDialogue(event) {
+      return sourceDialogue?.validate(event) === true;
     },
     previousSource: passageDialogue.ground,
     recoverReading(input) {
@@ -310,6 +334,7 @@ export async function startAgent(
       );
     },
     observe(event) {
+      sourceDialogue?.observe(event);
       passageDialogue.observe(event);
       dialogue.observe(event);
       continuation.observe(event);

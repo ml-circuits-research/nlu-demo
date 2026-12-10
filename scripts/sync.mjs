@@ -90,6 +90,11 @@ try {
     if (name === 'agent') {
       for (const folder of ['chunks', 'passage-search', 'world-catalog'])
         await cp(join(dir, folder), join(staged, folder), {recursive: true});
+      const grammar = join(checkout, 'skills', 'source-dialogue-grammar', 'grammar');
+      const grammarTarget = join(staged, 'source-dialogue-grammar');
+      await mkdir(grammarTarget);
+      for (const filename of await readdir(grammar))
+        if (filename.endsWith('.sop')) await cp(join(grammar, filename), join(grammarTarget, filename));
     }
     manifest[name] = {
       repo,
