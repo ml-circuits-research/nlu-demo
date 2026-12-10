@@ -1,0 +1,8 @@
+# Baseline b36c655 stops at the ambiguous second catalog read. The shipped
+# catalog revision 3b2deeb gives three typed Santiago city identities.
+@selection resume.case question="What is the population of the capital of Chile?" reply="country Chile" status="proved" answer="5720000" operations=5
+@ordinal resume.case question="What is the population of the capital of Chile?" reply="option 3" status="proved" answer="5720000" operations=5
+@foreign resume.case question="What is the population of the capital of Chile?" reply="country Panama" status="unresolved" reason="incompatible-record-scope" operations=4
+@cancel resume.case question="What is the population of the capital of Chile?" reply="cancel" status="cancelled" operations=2
+@unselected resume.case question="What is the population of the capital of Chile?" reply="option 8" status="paused" operations=2
+@new_topic resume.case question="What is the population of the capital of Chile?" reply="What is the symbol of the base of time?" status="topic-switch" answer="s" operations=4
