@@ -1,4 +1,4 @@
-// Project the selected reading without consulting its syntax or reopening the reader.
+// Project the selected reading. Only the tolerant workspace adapter can consult its recorded syntax here.
 const query = 'semantic-goal.query';
 const task = 'semantic-goal.task';
 const reportKinds = new Set(['semantic-goal.info','semantic-goal.profile']);
@@ -10,7 +10,8 @@ const questionRoles = new Set(['agent','theme','recipient','possessor','whole','
   'source','destination','instrument','manner','cause','purpose','beneficiary','topic','property']);
 
 export function createSemanticProjector({
-  runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts
+  runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
+  workspaceRead, interpretationMode = 'tolerant'
 }) {
   const toolKinds = new Map(definitions.map(({name,kind}) => [name,kind]));
   const readPlan = plan => plan?.status === 'grounded' &&
@@ -46,7 +47,7 @@ export function createSemanticProjector({
     return readPlan(scoped) ? annotated(scoped,sop) : null;
   }
 
-  return async function projectSemantic(result,{text}={}) {
+  return async function projectSemantic(result,{text,originalText=text}={}) {
     if (result?.error || !Array.isArray(result?.unread) || result.unread.length ||
         !Array.isArray(result.goals) || !result.goals.length || result.goals.length>8)
       return unmatched('incomplete-reading');
@@ -87,6 +88,13 @@ export function createSemanticProjector({
         continue;
       }
       if (reportKinds.has(root.type)) return unmatched('unconfirmed-claim');
+      if (workspaceRead && goals.length===1 && text===originalText) {
+        const plan=workspaceRead(result,{text,mode:interpretationMode});
+        if (readPlan(plan) && toolKinds.get(plan.tool)==='read') {
+          plans.push(plan);
+          continue;
+        }
+      }
       const topicRequest = goals.length === 1 && intents && intents.lowerReferenceRequest?.(sop,
         {text, wholeQuestion:true, allowSyntax:false});
       if (topicRequest) {

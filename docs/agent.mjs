@@ -300,8 +300,14 @@ export async function startAgent(
   });
   if (interpretationMode==='strict')
     session.dialogue.remember({contextText:'@mode semantic-goal.preference concept="interpretation" property="mode" theme="strict"\n'});
+  const workspaceRead = intents && !reading && !proofWorkspace &&
+    typeof tools.createWorkspaceReadProjector === 'function' && compiled.workspaceReadText
+    ? tools.createWorkspaceReadProjector({source:compiled.workspaceReadText,
+      routingText:compiled.routingText,definitions})
+    : undefined;
   const project=createSemanticProjector({
-    runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts
+    runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
+    workspaceRead, interpretationMode
   });
   const continuation = tools.createContinuationGrounder({
     catalog: session.registered.catalog,

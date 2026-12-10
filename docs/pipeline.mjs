@@ -89,6 +89,20 @@ function createScopedPipeline({
     );
     return [response.cnlText, ...rows].join('\n');
   }
+  function describeWorkspaceRead(plan, response) {
+    if (plan.skill!=='workspace-read' || response.status!=='solved') return undefined;
+    const observation=response.observation;
+    const {total,rows}=observation?.value ?? {};
+    if (observation?.status!=='ok' || !observation.complete || !Number.isSafeInteger(total) || total<0)
+      return undefined;
+    const count=total+(total===1 ? ' matching record.' : ' matching records.');
+    if (plan.evidence?.requestedView==='count') return count;
+    if (!Array.isArray(rows)) return undefined;
+    const shown=rows.map(row=>typeof row?.text==='string' && row.text || (
+      typeof row?.id==='string' && typeof row.status==='string' ? row.id+' · '+row.status : null));
+    if (shown.some(row=>!row)) return undefined;
+    return [count, ...(total>rows.length ? ['Showing the first '+rows.length+'.'] : []), ...shown].join('\n');
+  }
   async function handleTurn({id, text, reader: turnReader = reader, spell, spellingMode, activity}, emit, supplied) {
     const turn = {
       order: (archive.at(-1)?.order ?? 0) + 1,
@@ -331,14 +345,8 @@ function createScopedPipeline({
         const citations = response.observation?.value?.citations;
         if (response.status === 'solved' && Array.isArray(citations))
           sources.push(...citations);
-        answers.push(
-          describeResponse(
-            response,
-            stopped,
-            results.slice(0, -1).flatMap((result) => result.calls ?? [])
-          )
-        );
-        if (response.status !== 'solved') break;
+        answers.push(describeWorkspaceRead(plan,response) ??
+          describeResponse(response, stopped, results.slice(0,-1).flatMap(result=>result.calls??[])));
       }
       if (plans.length > 1) agent.clearContinuation();
       stage(
