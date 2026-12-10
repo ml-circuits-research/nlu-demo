@@ -141,7 +141,8 @@ export function createPipeline({
         const stopped = stoppedRead(response);
         results.push({
           skill: plan.skill,
-          tool: plan.tool,
+          tool: plan.intent ? response.observation?.tool ?? response.result?.calls?.at(-1)?.handler : plan.tool,
+          ...(plan.intent && {intent: plan.intent}),
           request: plan.requestText,
           status: response.status,
           evidence: carried?.ok
@@ -202,7 +203,7 @@ export function createPipeline({
       if (plans.length > 1) agent.clearContinuation();
       stage(
         3,
-        results.map((r) => r.tool + ' · ' + r.status).join(', '),
+        results.map((r) => (r.tool ?? r.intent) + ' · ' + r.status).join(', '),
         JSON.stringify(results, null, 2)
       );
       send({answer: answers.join('\n\n'), sources});
