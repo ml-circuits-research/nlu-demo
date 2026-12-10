@@ -19,6 +19,7 @@ function createScopedPipeline({
   interpretationMode = 'tolerant',
   retryUnchanged = interpretationMode === 'tolerant',
   articleSkill,
+  corroborationSkill,
 } = {}, archive = []) {
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
@@ -109,7 +110,7 @@ function createScopedPipeline({
         articleStarted=true;
       }
     }
-    let semantic;
+    let semantic, corroborationInput;
     const send = (data) => {
       if (data.answer) {
         if (data.failed) turn.status = 'error';
@@ -179,7 +180,28 @@ function createScopedPipeline({
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill));
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill));
+    }
+    async function tryCorroboration() {
+      if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
+      const requestText=agent.corroboratePassage(corroborationInput);
+      corroborationInput=undefined;
+      if (!requestText) return null;
+      try {
+        const response=await submit('submit',{requestText,signal:AbortSignal.timeout(8000)});
+        const {observation,stopped}=agent.referenceResult(response);
+        return {trace:{request:requestText,status:response.status,calls:response.result?.calls??[],
+          observation,stopped,attempts:response.result?.facts?.filter(fact=>fact.concept==='cognition-result')},
+          candidate:agent.candidateSpan(response)};
+      } catch (error) {
+        const status=['AbortError','TimeoutError'].includes(error?.name)?'budget':'error';
+        return {trace:{request:requestText,status,calls:[]}};
+      }
+    }
+    function sendCandidate(candidate, traces) {
+      turn.status='needs_input';
+      stage(3,'Candidate evidence from the selected passage',JSON.stringify(traces,null,2));
+      send({answer:'The passage suggests “'+candidate.quote+'”.',sources:[candidate]});
     }
     async function execute(plans, {replan} = {}) {
       beginTurn();
@@ -206,12 +228,20 @@ function createScopedPipeline({
             askForRecord(stopped.value, [trace]);
             return;
           }
-          stage(3, 'Symbolic intent · ' + response.status, JSON.stringify(trace, null, 2));
           recordResponse(
             {tool: dialogueObservation?.tool, requestText: plan.requestText},
             {...response, observation: dialogueObservation},
             Boolean(dialogueObservation)
           );
+          let fallback;
+          if (!response.question && response.status==='tool_stopped' && stopped?.status==='not-found') {
+            fallback=await tryCorroboration();
+            if (fallback?.candidate) {
+              sendCandidate(fallback.candidate,[trace,fallback.trace]);
+              return;
+            }
+          }
+          stage(3,'Symbolic intent · '+response.status,JSON.stringify(fallback?[trace,fallback.trace]:trace,null,2));
           const supportedPartial = stopped?.status === 'partial' && stopped.value?.citations?.length
             ? stopped.summary : '';
           send({
@@ -289,6 +319,14 @@ function createScopedPipeline({
             });
             continue;
           }
+        }
+        if (queue.length===1 && !response.question && response.status==='tool_stopped' && stopped?.status==='not-found') {
+          const fallback=await tryCorroboration();
+          if (fallback?.candidate) {
+            sendCandidate(fallback.candidate,[...results,fallback.trace]);
+            return;
+          }
+          if (fallback) results.push(fallback.trace);
         }
         const citations = response.observation?.value?.citations;
         if (response.status === 'solved' && Array.isArray(citations))
@@ -509,6 +547,8 @@ function createScopedPipeline({
       const clean = decision.text;
       const selectedReader = interpretation.reader;
       const {goals, error, syntax, unread} = decision.reading;
+      if (corroborationSkill && readingText && clean===text && !error && !unread.length && goals.length===1)
+        corroborationInput={sop:goals[0].sop,text};
       stage(0, clean !== text ? 'Correction applied' : spellingMode === 'browser'
         ? 'Submitted from the browser editor' : 'Original input', clean);
       stage(
@@ -719,11 +759,16 @@ function createScopedPipeline({
         }
         if (plan.status === 'grounded') await execute([plan]);
         else {
+          const fallback=await tryCorroboration();
+          if (fallback?.candidate) {
+            sendCandidate(fallback.candidate,[fallback.trace]);
+            return;
+          }
           turn.status = 'needs_input';
           stage(
             3,
             'Clarify the passage question',
-            JSON.stringify({status: 'needs_input', calls: []})
+            JSON.stringify({status: 'needs_input', calls: [],...(fallback && {corroboration:fallback.trace})})
           );
           send({answer: progress({unread})});
         }

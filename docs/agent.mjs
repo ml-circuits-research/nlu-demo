@@ -1,3 +1,4 @@
+import {createLanguage} from './language.mjs';
 import {instrumentTools} from './activity.mjs';
 // Compose the installed tool and knowledge packs inside a single local session.
 import {createSemanticProjector} from './semantic-projector.mjs';
@@ -49,7 +50,8 @@ export async function startAgent(
   symbolicReference = true,
   interpretationMode = 'tolerant',
   currentExecution = () => undefined,
-  articleSkill
+  articleSkill,
+  corroborationSkill
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -144,10 +146,36 @@ export async function startAgent(
   const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace
     ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
-  const intents = article ? tools.prepareReferenceIntents(
-    [...tools.conversationToolDefinitions,...article.rememberedArticleTools],
-    compiled.routingText+'\n'+article.routingText,compiled
+  const corroboration=interpretationMode==='tolerant' && symbolicReference && reading && corroborationSkill ? await corroborationSkill : undefined;
+  const extraTools=article?.rememberedArticleTools ?? corroboration?.corroborateEvidenceSearchTools;
+  const extraRouting=article?.routingText ?? corroboration?.routingText;
+  const intents = extraTools ? tools.prepareReferenceIntents(
+    [...tools.conversationToolDefinitions,...extraTools],
+    compiled.routingText+'\n'+extraRouting,compiled
   ) : symbolicReference && resources.referenceIntents;
+  const priorReceipts=[];
+  let corroborationTurn, sentenceReadings;
+  async function readSentenceGoals(source,signal) {
+    const sentences=[...new Intl.Segmenter('en',{granularity:'sentence'}).segment(source.text)]
+      .filter(row=>row.segment.trim()).map(row=>{
+        const start=row.index+row.segment.search(/\S/u), text=row.segment.trim();
+        return {start,end:start+text.length,text};
+      });
+    if (sentences.length>48) return undefined;
+    if (corroboration.readings) return corroboration.readings(source,{signal});
+    const independent=await createLanguage('rvss',resources);
+    try {
+      for (const sentence of sentences) {
+        signal?.throwIfAborted();
+        const preview=await independent.preview(sentence.text);
+        try {
+          if (!preview.error && !preview.unread?.length)
+            sentence.goals=preview.goals.filter(goal=>runtime.checkSemanticGoal(goal.sop).ok).map(goal=>goal.sop);
+        } finally {await preview.close();}
+      }
+      return sentences;
+    } finally {await independent.close();}
+  }
   const definitions = intents?.definitions ?? tools.conversationToolDefinitions;
   const selectedVerifier = definitions.find(definition => definition.name === tools.selectedVerifier)?.name;
   const selectedPlan = plan => selectedVerifier && reading ? tools.selectedPassagePlan(plan, reading.id) : plan;
@@ -198,6 +226,17 @@ export async function startAgent(
     proofWorkspace,
     passageDialogue,
     rememberedArticle,
+    ...(corroboration && {
+      semanticEvidenceContext: async (source,{signal}={})=>{
+        sentenceReadings ??= readSentenceGoals(source,signal).catch(error=>{
+          sentenceReadings=undefined;
+          throw error;
+        });
+        const assertions=await sentenceReadings;
+        return {assertions,turn:corroborationTurn,priorReceipts:[...priorReceipts]};
+      },
+      semanticEvidenceReader: ()=>agentContext.passageQA()
+    }),
     historySelection,
     readingSource,
     passageSearch: () =>
@@ -288,6 +327,17 @@ export async function startAgent(
       return intents.lowerReferenceRequest?.(sop, {...evidence, wholeQuestion:true, allowSyntax:true});
     },
     referenceResult,
+    corroboratePassage(reading) {
+      return corroboration && !session.dialogue.pendingQuestion
+        ? corroboration.groundWhEvidenceIntent(reading, readingSource.current()?.id) : null;
+    },
+    candidateSpan(response) {
+      const observed=corroboration && tools.readReferenceIntentResult(response);
+      const span=observed?.value?.proposal;
+      if (observed?.tool!==corroboration?.validateEvidenceSpanTool || observed?.epistemic!=='candidate' ||
+          !span || span.id!==reading.id || reading.text.slice(span.start,span.end)!==span.text) return null;
+      return {...reading,start:span.start,end:span.end,quote:span.text,epistemic:'candidate'};
+    },
     recoverFragment: math.recover,
     groundRelational(sop, text) {
       const plan = tools.groundRelationalProof(sop, {text});
@@ -336,6 +386,7 @@ export async function startAgent(
       }));
     },
     beginTurn(turn) {
+      corroborationTurn=turn;
       continuation.beginTurn();
       historySelection.beginTurn(turn);
     },
@@ -372,6 +423,20 @@ export async function startAgent(
     },
     observe(event) {
       rememberedArticle?.observe(event);
+      const observed=event?.response?.observation;
+      if (corroboration && event.selectionEligible && event.response.status==='solved' &&
+          selectedVerifier===observed?.tool && observed.complete && observed.epistemic==='observed') {
+        const citations=observed.value?.citations;
+        const citation=citations?.length===1 && citations[0];
+        if (citation && citation.id===reading.id && citation.text===reading.text &&
+            Number.isInteger(citation.start) && Number.isInteger(citation.end) && citation.start>=0 &&
+            citation.start<citation.end && citation.end<=reading.text.length &&
+            reading.text.slice(citation.start,citation.end)===observed.value.answer) {
+          priorReceipts.push({id:citation.id,start:citation.start,end:citation.end,turn:event.turn,
+            text:observed.value.answer,verified:true});
+          if (priorReceipts.length>4) priorReceipts.shift();
+        }
+      }
       passageDialogue.observe(event);
       dialogue.observe(event);
       continuation.observe(event);
