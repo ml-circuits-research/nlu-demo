@@ -249,8 +249,54 @@ export async function startAgent(
       'legacy-factual': tools.groundLegacyFactualQuery
     }
   });
+  function openSchemaVocabulary() {
+    const open = resources.loadSchemaVocabulary ?? (async () => {
+      const module = await import(asset('agent/schema-vocabulary.mjs').href);
+      return module.openBrowserSchemaVocabulary({
+        database: await bytes('agent/schema-vocabulary.sqlite.gz'),
+        wasmUrl: asset('agent/sql-wasm-browser.wasm').href
+      });
+    });
+    return resources.schemaVocabulary ??= open().catch(error => {
+      resources.schemaVocabulary = undefined;
+      throw error;
+    });
+  }
+  const catalogPolicy=tools.createCatalogFactReader && !reading && !proofWorkspace && !selectedSource &&
+    await (resources.loadCatalogReadPolicy?.() ?? compiled.catalogReadText);
+  const catalogFacts=catalogPolicy ? tools.createCatalogFactReader({
+    source:catalogPolicy,
+    open(name) {
+      const handles=resources.catalogFactHandles ??= new Map();
+      if (!handles.has(name)) {
+        const open=resources.openCatalogFacts ?? (async source => {
+          const module=await import(asset('agent/catalog-facts.mjs').href);
+          const spec=module.catalogFactSources[source];
+          if (!spec) return undefined;
+          return module.openBrowserCatalogFacts({
+            database:await bytes('agent/catalog-facts/'+source+'.sqlite.gz'),
+            wasmUrl:asset('agent/sql-wasm-browser.wasm').href
+          },{source,revision:spec.revision});
+        });
+        handles.set(name,open(name).catch(() => {
+          handles.delete(name);
+          return undefined;
+        }));
+      }
+      return handles.get(name);
+    }
+  }) : undefined;
   const agentContext = {
+    catalogFacts,
     ...selectedSource?.context,
+    schemaVocabulary: {
+      async read(input) {
+        let vocabulary;
+        try { vocabulary = await openSchemaVocabulary(); }
+        catch { return {status:'invalid',complete:false,reason:'source-unavailable'}; }
+        return vocabulary.read(input);
+      }
+    },
     knowledgeStore: store,
     factualStore,
     worldFacts,
@@ -303,7 +349,7 @@ export async function startAgent(
   }
   function referencePlan(sop,{text,syntax,allowPassage=false}) {
     if (!intents) return null;
-    const requestText = tools.lowerReferenceIntent(sop,{
+    const requestText = catalogFacts?.lower(sop,{text,syntax}) ?? tools.lowerReferenceIntent(sop,{
       text, syntax: Array.isArray(syntax) ? syntax.join('\n') : syntax,
       wholeQuestion:true, allowPassage
     });
@@ -355,6 +401,7 @@ export async function startAgent(
   prepareSelectedSource();
   return {
     ground,
+    describeWorkspaceView:tools.describeWorkspaceView,
     releaseSourcePreparation,
     corroboratesPassages:Boolean(corroboration),
     supportsPassageExcerpts:Boolean(supporting),
@@ -367,6 +414,10 @@ export async function startAgent(
       }
     }),
     async projectSemantic(reading,evidence) {
+      const catalog=reading.goals.length===1 && !reading.error && !reading.unread?.length &&
+        evidence.text===evidence.originalText && catalogFacts?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
+      if (catalog && intents) return {status:'grounded',plans:[{status:'grounded',reference:true,
+        requestText:catalog,intent:'answer.source-question',evidence:{originalSemanticGoal:reading.goals[0].sop}}]};
       const base=await project(reading,evidence);
       if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
         return base;
@@ -376,12 +427,16 @@ export async function startAgent(
     beginArticleTurn: order=>rememberedArticle?.beginTurn(order),
     referencePlan,
     assistedReferenceRequest(sop, evidence) {
-      if (!intents || reading || proofWorkspace) return null;
+      if (!intents || reading || proofWorkspace || selectedSource) return null;
       if (Array.isArray(sop)) {
         const linked = tools.lowerRelationalIntent?.(sop, {...evidence, wholeQuestion:true});
         return linked && {status:'grounded', reference:true, intent:'answer.composed-property', ...linked};
       }
-      return intents.lowerReferenceRequest?.(sop, {...evidence, wholeQuestion:true, allowSyntax:true});
+      const hasVocabulary=typeof tools.schemaVocabularyIntent==='string'&&
+        typeof intents.compiled.routingText==='string'&&runtime.parseSop(intents.compiled.routingText).wires.some(wire=>
+          wire.type==='routing.intent'&&wire.name===tools.schemaVocabularyIntent);
+      return (hasVocabulary&&tools.groundSchemaVocabulary?.(sop,evidence))||
+        intents.lowerReferenceRequest?.(sop, {...evidence, wholeQuestion:true, allowSyntax:true});
     },
     referenceResult,
     corroboratePassage(reading) {

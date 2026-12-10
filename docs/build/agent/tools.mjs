@@ -76,7 +76,8 @@ async function loadToolZip(input) {
     ["passageRelationSchemaText", "passage-relation-schema.sop"],
     ["routingText", "routing.sop"],
     ["consumerText", "consumer.sop"],
-    ["workspaceReadText", "workspace-read.sop"]
+    ["workspaceReadText", "workspace-read.sop"],
+    ["catalogReadText", "catalog-read.sop"]
   ]) {
     if (!files.has(name)) continue;
     compiled[field3] = files.get(name);
@@ -411,8 +412,8 @@ function matchFrame(frame, input, operators) {
   }
   const [verb, left, separator, right] = parts;
   if (parts.length !== 4 || input[0] !== verb || !["AB", "BA"].includes(left + right)) return null;
-  const literal = (words6) => {
-    const reader = expressionReader(words6, operators), value = reader.literal();
+  const literal = (words7) => {
+    const reader = expressionReader(words7, operators), value = reader.literal();
     return reader.done() ? value : null;
   };
   let expression;
@@ -711,12 +712,12 @@ function isLocalRecordProperty(value, noun) {
 function isLocalScope(relation3, target) {
   return ["in", "within"].includes(lower2(relation3.marker)) && only2(relation3, ["marker", "from", "to"]) && target?.type === "syntax.nominal" && only2(target, ["head", "dependent"]) && local.has(lower2(target.head)) && list2(target.dependent).every((d) => ["the", "this", "current", "present", "our"].includes(lower2(d)));
 }
-function localScopeWitnesses(sources2) {
+function localScopeWitnesses(sources3) {
   const flags = /* @__PURE__ */ new Set();
-  if (list2(sources2).length !== 1) return flags;
+  if (list2(sources3).length !== 1) return flags;
   let wires;
   try {
-    ({ wires } = parseSop(list2(sources2)[0]));
+    ({ wires } = parseSop(list2(sources3)[0]));
   } catch {
     return flags;
   }
@@ -833,10 +834,10 @@ function syntaxEvidence(source3, tool3, scopeEvidence, projected) {
         if (tool3 === "memory.list-facts" && scopeEvidence.has(wire.id.$ref)) continue;
         const target = byId.get(wire.to?.$ref);
         const parent = byId.get(wire.from?.$ref);
-        const marker = lower3(wire.marker);
+        const marker2 = lower3(wire.marker);
         const inCurrentScope = isLocalScope(wire, target);
-        const nominalList = marker === "of" && lower3(parent?.head) === "list" && syntaxTypes2.get(lower3(target?.head)) === tool3;
-        if (!inCurrentScope && !nominalList && !(marker === "for" && lower3(target?.head) === "me"))
+        const nominalList = marker2 === "of" && lower3(parent?.head) === "list" && syntaxTypes2.get(lower3(target?.head)) === tool3;
+        if (!inCurrentScope && !nominalList && !(marker2 === "for" && lower3(target?.head) === "me"))
           return { safe: false, referential: false };
         continue;
       }
@@ -1050,15 +1051,20 @@ function createDialogueGrounder({ ground, historySelection }) {
 var fields = (keys) => Object.fromEntries(Object.entries(keys).map(([key, type]) => [key, { type, required: true }]));
 var schema2 = {
   "workspace-read.category": { fields: fields({ noun: "term", scope: "term", intent: "string", mode: "string" }) },
-  "workspace-read.filter": { fields: fields({ category: "ref", term: "term", status: "string" }) }
+  "workspace-read.filter": { fields: { ...fields({ category: "ref", term: "term", status: "string" }), predicate: { type: "term" } } },
+  "workspace-read.scope": { fields: fields({ noun: "term", relation: "term", owner: "term", recipient: "term" }) },
+  "workspace-read.view": { fields: { ...fields({ category: "ref", kind: "string" }), field: { type: "term" } } },
+  "workspace-read.descriptor": { fields: fields({ category: "ref", concept: "term" }) }
 };
 var list3 = (value) => value === void 0 ? [] : [value].flat();
 var lower4 = (value) => typeof value === "string" ? value.toLowerCase() : "";
 var only3 = (wire, keys) => Boolean(wire) && Object.keys(wire).every((key) => ["id", "type", ...keys].includes(key));
 var allowed = (set, word2) => set.has(lower4(word2));
 var words = (text) => lower4(text).match(/[\p{L}\p{N}]+/gu) ?? [];
-var neutral = /* @__PURE__ */ new Set(["the", "a", "an", "all", "this", "our", "current", "present"]);
+var neutral = /* @__PURE__ */ new Set(["the", "a", "an", "all", "this", "our", "my", "current", "present"]);
+var sources = /* @__PURE__ */ new Set(["workspace", "chat", "conversation", "session"]);
 var general = /* @__PURE__ */ new Set(["in", "within"]);
+var safeField = /* @__PURE__ */ new Set(["id", "identity", "text", "status", "turn", "requested", "value"]);
 var listVerbs = /* @__PURE__ */ new Set(["list", "show", "display", "enumerate", "retrieve", "find"]);
 var summaryVerbs = /* @__PURE__ */ new Set(["summarize", "recap"]);
 var summaryNouns = /* @__PURE__ */ new Set(["summary", "recap"]);
@@ -1078,6 +1084,7 @@ function configurations(source3, routingText, definitions) {
   const providers = new Map(definitions.map((tool3) => [tool3.name, tool3]));
   const byId = /* @__PURE__ */ new Map();
   const categories = /* @__PURE__ */ new Map();
+  const scopes2 = /* @__PURE__ */ new Map();
   for (const spec of wires.filter((wire) => wire.type === "workspace-read.category")) {
     const choices = routing.filter((effect) => effect.type === "routing.effect" && effect.intent?.$ref === declarations.get(spec.intent)).map((effect) => providers.get(effect.tool));
     if (!choices.length || choices.some((tool3) => tool3?.kind !== "read") || !["records", "summary"].includes(spec.mode)) {
@@ -1087,6 +1094,11 @@ function configurations(source3, routingText, definitions) {
       ...spec,
       scopes: new Set(list3(spec.scope)),
       statuses: /* @__PURE__ */ new Map(),
+      predicates: /* @__PURE__ */ new Map(),
+      descriptors: /* @__PURE__ */ new Set(),
+      scopeSpecs: scopes2,
+      views: /* @__PURE__ */ new Map(),
+      providers: choices.map((tool3) => tool3.name),
       tool: choices[0].name,
       acceptsStatus: choices.every((tool3) => tool3.inputFields.some((field3) => field3.name === "status" && field3.datatype === "string"))
     };
@@ -1103,6 +1115,26 @@ function configurations(source3, routingText, definitions) {
       if (category.statuses.has(term2)) throw TypeError("Duplicate workspace status alias: " + term2);
       category.statuses.set(term2, row.status);
     }
+    for (const predicate of list3(row.predicate)) {
+      if (category.predicates.has(predicate)) throw TypeError("Duplicate workspace state predicate");
+      category.predicates.set(predicate, row.status);
+    }
+  }
+  for (const row of wires.filter((wire) => wire.type === "workspace-read.scope")) {
+    for (const noun of list3(row.noun)) {
+      if (scopes2.has(noun) || !sources.has(noun) || list3(row.owner).some((role) => role !== "user") || list3(row.recipient).some((role) => role !== "user")) throw TypeError("Unsupported workspace authority");
+      scopes2.set(noun, { relations: new Set(list3(row.relation)), owners: new Set(list3(row.owner)), recipients: new Set(list3(row.recipient)) });
+    }
+  }
+  for (const row of wires.filter((wire) => wire.type === "workspace-read.descriptor")) {
+    const category = byId.get(row.category.$ref);
+    if (!category || category.mode !== "records") throw TypeError("Invalid descriptor category");
+    for (const concept of list3(row.concept)) category.descriptors.add(concept);
+  }
+  for (const row of wires.filter((wire) => wire.type === "workspace-read.view")) {
+    const category = byId.get(row.category.$ref), keys = list3(row.field);
+    if (!category || category.views.has(row.kind) || !["rows", "count", "status-summary"].includes(row.kind) || keys.some((key) => !safeField.has(key)) || row.kind === "rows" !== Boolean(keys.length) || row.kind === "status-summary" !== (category.mode === "summary")) throw TypeError("Invalid workspace result view");
+    category.views.set(row.kind, keys);
   }
   return categories;
 }
@@ -1113,35 +1145,57 @@ function semanticMeaning(checked, categories) {
   const used = /* @__PURE__ */ new Set([root.id]);
   const byRef = (slot) => byId.get(slot.value?.$ref);
   const verb = root.attrs.concept;
-  const summary = summaryVerbs.has(verb);
-  const fetched = listVerbs.has(verb);
+  const fetched = listVerbs.has(verb), summarizing = summaryVerbs.has(verb);
   const existential = verb === "be" && root.type === queryType;
-  const role = summary || fetched ? "theme" : existential ? "agent" : null;
-  const item = role ? byRef(root.slots.find((slot) => slot.key === role) ?? {}) : root;
-  let scope = false, count = false, status2 = null;
-  if (!item) return null;
-  const category = categories.get(item.attrs.concept);
-  if (!category || summary !== (category.mode === "summary") || item === root && root.type !== queryType) return null;
+  const theme = byRef(root.slots.find((slot) => slot.key === "theme") ?? {});
+  const desired = theme && categories.get(theme.attrs.concept);
+  const state = desired?.predicates.get(verb);
+  const nominal4 = verb === "summary" ? root : verb === "give" && theme?.attrs.concept === "summary" ? theme : null;
+  const summaryScope = nominal4 && byRef(nominal4.slots.find((slot) => slot.key === "possessor") ?? {});
+  const role = fetched || summarizing || state ? "theme" : existential ? "agent" : null;
+  const item = summaryScope ?? (role ? byRef(root.slots.find((slot) => slot.key === role) ?? {}) : root);
+  const category = categories.get(item?.attrs.concept);
+  const summary = summarizing || Boolean(nominal4);
+  if (!category || summary !== (category.mode === "summary") || !summary && item === root && root.type !== queryType || state && root.type !== queryType) return null;
+  let scope = void 0, count = false, status2 = state ?? null;
   used.add(item.id);
-  function isScope(slot) {
-    const node = byRef(slot);
-    if (!node) return category.scopes.has(slot.value);
-    if (!category.scopes.has(node.attrs.concept) || !node.slots.every((field3) => field3.key === "concept" || field3.key === "inferred" || field3.key === "property" && allowed(neutral, field3.value) || field3.key === "possessor" && field3.kind === "atom" && field3.value === "user")) return false;
-    used.add(node.id);
+  function markScope(noun, owner) {
+    if (!category.scopes.has(noun) || scope && scope.noun !== noun) return false;
+    scope = { noun, owner: owner ?? scope?.owner };
     return true;
+  }
+  function scopeNode(node) {
+    const noun = node?.attrs.concept;
+    const policy = category.scopeSpecs.get(noun);
+    if (!category.scopes.has(noun) || node.type !== queryType || !node.slots.every((field3) => field3.key === "concept" || field3.key === "inferred" || field3.key === "relation" && policy?.relations.has(field3.value) || field3.key === "property" && allowed(neutral, field3.value) || field3.key === "possessor" && field3.kind === "atom" && (policy?.owners.has(field3.value) ?? field3.value === "user"))) return false;
+    used.add(node.id);
+    return markScope(noun, node.attrs.possessor);
+  }
+  const isScope = (slot) => slot.kind === "ref" ? scopeNode(byRef(slot)) : slot.kind === "string" && markScope(slot.value);
+  const stateValue = (value) => {
+    if (!value || status2 && status2 !== value) return false;
+    status2 = value;
+    return true;
+  };
+  function descriptor(node) {
+    if (node?.type !== queryType || used.has(node.id)) return false;
+    const concept = node.attrs.concept, predicate = category.predicates.get(concept);
+    if (!predicate && !category.descriptors.has(concept)) return false;
+    if (!node.slots.every((slot) => slot.key === "concept" || slot.key === "tense" && slot.value === "present" || ["location", "source", "whole"].includes(slot.key) && isScope(slot))) return false;
+    used.add(node.id);
+    return !predicate || stateValue(predicate);
   }
   function accepts(slot, wire) {
     const { key, value, kind } = slot;
     if (["concept", "inferred"].includes(key)) return true;
     if (wire === root && key === role) return byRef(slot) === item;
     if (wire === root && key === "agent") return kind === "atom" && value === "assistant";
+    if (wire === root && ["beneficiary", "recipient"].includes(key))
+      return kind === "atom" && category.scopeSpecs.size > 0 && value === "user";
     if (key === "tense") return value === "present";
-    if (key === "location" || key === "whole" || category.mode === "summary" && key === "possessor" && kind === "ref") {
-      if (!isScope(slot)) return false;
-      scope = true;
-      return true;
-    }
-    if (wire === item && key === "possessor" && category.mode === "summary" && kind === "atom" && value === "user") return true;
+    if (key === "time") return category.views.size > 0 && kind === "string" && ["now", "currently"].includes(value);
+    if (["location", "whole"].includes(key) || key === "source" && category.scopeSpecs.size)
+      return isScope(slot);
     if (wire === item && key === "quantity" && kind === "atom") {
       if (value === "asked") {
         count = true;
@@ -1149,24 +1203,29 @@ function semanticMeaning(checked, categories) {
       }
       return ["several", "all"].includes(value);
     }
-    if (wire === item && key === "property" && kind === "string") {
-      if (category.scopes.has(value)) {
-        scope = true;
-        return true;
-      }
-      const mapped = category.statuses.get(value);
-      if (mapped && (!status2 || mapped === status2)) {
-        status2 = mapped;
-        return true;
-      }
-      return recordNeutral.has(value);
+    if (wire === item && key === "property") {
+      if (kind === "ref") return descriptor(byRef(slot));
+      if (kind !== "string") return false;
+      if (category.scopes.has(value)) return markScope(value);
+      return category.statuses.has(value) ? stateValue(category.statuses.get(value)) : recordNeutral.has(value);
     }
     return false;
   }
-  if (![.../* @__PURE__ */ new Set([root, item])].every((wire) => wire.slots.every((slot) => accepts(slot, wire))) || used.size !== checked.wires.length) return null;
-  if (category.mode === "summary" && item.attrs.concept !== "history") scope = true;
-  return scope ? { category, status: status2, count } : null;
+  if (nominal4) {
+    if (!category.views.has("status-summary") || !nominal4.slots.every((slot) => slot.key === "concept" || slot.key === "property" && slot.value === "status" || slot.key === "possessor" && byRef(slot) === item) || nominal4.attrs.property !== "status" || !scopeNode(item)) return null;
+    used.add(nominal4.id);
+    if (nominal4 !== root && !root.slots.every((slot) => slot.key === "theme" && byRef(slot) === nominal4 || accepts(slot, root))) return null;
+  } else if (summary && category.scopeSpecs.has(item.attrs.concept) && item !== root) {
+    if (!scopeNode(item) || !root.slots.every((slot) => accepts(slot, root))) return null;
+  } else if (![.../* @__PURE__ */ new Set([root, item])].every((wire) => wire.slots.every((slot) => accepts(slot, wire)))) return null;
+  if (used.size !== checked.wires.length) return null;
+  if (summary && item.attrs.concept !== "history" && !scope) markScope(item.attrs.concept);
+  if (!scope) return null;
+  const recipients = partsOf(root, ["recipient", "beneficiary"]);
+  if (recipients.some((slot) => !category.scopeSpecs.get(scope.noun)?.recipients?.has(slot.value))) return null;
+  return { category, status: status2, count, scope, recipient: recipients[0]?.value };
 }
+var partsOf = (wire, roles) => wire.slots.filter((slot) => roles.includes(slot.key));
 function readSyntax(syntax) {
   if (!Array.isArray(syntax) || syntax.length !== 1 || typeof syntax[0] !== "string" || syntax[0].length > 8192) return null;
   try {
@@ -1183,9 +1242,11 @@ function syntaxVeto(wires, meaning) {
   return wires.some((wire) => {
     if (wire.type !== "syntax.relation") return false;
     const target = byId.get(wire.to?.$ref);
-    const marker = lower4(wire.marker);
-    if (general.has(marker)) return !meaning.category.scopes.has(lower4(target?.head));
-    return !(marker === "of" && meaning.category.mode === "summary" && (meaning.category.scopes.has(lower4(target?.head)) || lower4(target?.head) === "history"));
+    const marker2 = lower4(wire.marker);
+    const noun = lower4(target?.head);
+    if (general.has(marker2) || meaning.category.scopeSpecs.get(noun)?.relations.has(marker2))
+      return !meaning.category.scopes.has(noun) || list3(target?.dependent).some((word2) => !allowed(neutral, word2) && lower4(word2) !== "my");
+    return !(marker2 === "of" && meaning.category.mode === "summary" && (meaning.category.scopes.has(lower4(target?.head)) || lower4(target?.head) === "history"));
   });
 }
 function syntaxMeaning(wires, categories, text) {
@@ -1221,9 +1282,9 @@ function syntaxMeaning(wires, categories, text) {
   const category = categories.get(lower4(item.head));
   if (!category || (give || summaryVerbs.has(verb)) !== (category.mode === "summary")) return null;
   const determinants = list3(item.dependent).flatMap(words);
-  const marker = determinants.slice(0, 2).join(" ") === "how many" ? "how many" : determinants[0];
-  if (interrogative && (!wh.has(marker) || complements.length > 0 || !be.has(aux || verb))) return null;
-  const qualifiers = interrogative ? determinants.slice(marker === "how many" ? 2 : 1) : determinants;
+  const marker2 = determinants.slice(0, 2).join(" ") === "how many" ? "how many" : determinants[0];
+  if (interrogative && (!wh.has(marker2) || complements.length > 0 || !be.has(aux || verb))) return null;
+  const qualifiers = interrogative ? determinants.slice(marker2 === "how many" ? 2 : 1) : determinants;
   let status2 = null, scope = category.mode === "summary" && category.scopes.has(lower4(item.head));
   const containsStatus = (term2) => category.statuses.get(term2);
   if (modifiers2.length > 1 || modifiers2.some((term2) => !containsStatus(term2))) return null;
@@ -1245,7 +1306,12 @@ function syntaxMeaning(wires, categories, text) {
   }
   if (!scope || used.size !== wires.length) return null;
   const remaining = words(text);
-  const witnessed = wires.flatMap((wire) => [
+  const witnessed = syntaxTokens(wires);
+  if (remaining.sort().join(" ") !== witnessed.sort().join(" ")) return null;
+  return { category, status: status2, count: marker2 === "how many" };
+}
+function syntaxTokens(wires) {
+  return wires.flatMap((wire) => [
     ...list3(wire.head),
     ...list3(wire.dependent),
     ...list3(wire.verb),
@@ -1253,8 +1319,6 @@ function syntaxMeaning(wires, categories, text) {
     ...list3(wire.modifier),
     ...list3(wire.marker)
   ].flatMap(words));
-  if (remaining.sort().join(" ") !== witnessed.sort().join(" ")) return null;
-  return { category, status: status2, count: marker === "how many" };
 }
 function createWorkspaceReadProjector({ source: source3, routingText, definitions }) {
   const categories = configurations(source3, routingText, definitions);
@@ -1280,6 +1344,21 @@ function createWorkspaceReadProjector({ source: source3, routingText, definition
     }
     const { category } = selected;
     const surface = words(text);
+    if (category.views.size && (surface.some((word2) => [
+      "other",
+      "another",
+      "external",
+      "shared",
+      "foreign",
+      "yesterday",
+      "tomorrow",
+      "last",
+      "previous",
+      "and",
+      "or",
+      "without",
+      "except"
+    ].includes(word2)) || syntax && surface.slice().sort().join(" ") !== syntaxTokens(syntax).sort().join(" "))) return null;
     if (!surface.some((word2) => category.scopes.has(word2))) return null;
     const status2 = selected.status || corroborated?.status;
     const statedStatuses = new Set(surface.map((word2) => category.statuses.get(word2)).filter(Boolean));
@@ -1287,7 +1366,9 @@ function createWorkspaceReadProjector({ source: source3, routingText, definition
     const count = selected.count || corroborated?.count;
     if (!count && surface.some((word2, index) => word2 === "how" && surface[index + 1] === "many")) return null;
     const recovered = !primary || !primary.status && status2 || !primary.count && count;
-    const input = { ...status2 && { status: status2 }, ...category.mode === "summary" && { limit: 1e3 } };
+    const kind = category.mode === "summary" ? "status-summary" : count ? "count" : "rows";
+    const view = category.views.has(kind) && { kind, fields: category.views.get(kind), providers: category.providers, status: status2 };
+    const input = { ...status2 && { status: status2 }, ...(category.mode === "summary" || view && count) && { limit: 1e3 } };
     return {
       status: "grounded",
       intent: category.intent,
@@ -1298,10 +1379,41 @@ function createWorkspaceReadProjector({ source: source3, routingText, definition
         originalSemanticGoal: sop,
         projection: recovered ? "syntax-corroborated" : "semantic",
         ...count && { requestedView: "count" },
+        ...view && { view, scope: selected.scope, recipient: selected.recipient ?? null },
         ...recovered && { syntax: reading2.syntax[0] }
       }
     };
   };
+}
+function describeWorkspaceView(plan3, response) {
+  const view = plan3.evidence?.view;
+  if (plan3.skill !== "workspace-read" || !view) return void 0;
+  const receipt2 = response.observation;
+  if (response.status !== "solved" || receipt2?.status === "partial") return void 0;
+  const fail = "I could not verify the requested workspace view.";
+  if (!view.providers.includes(receipt2?.tool) || receipt2.status !== "ok" || receipt2.complete !== true || receipt2.usable !== true) return fail;
+  const result2 = receipt2.value;
+  if (!result2 || typeof result2 !== "object" || Array.isArray(result2)) return void 0;
+  const accepted = ["observed", "entailed"].includes(receipt2.epistemic) || view.kind === "status-summary" && receipt2.epistemic === "summary";
+  if (!accepted) return fail;
+  if (view.kind === "status-summary") {
+    const { turns, statusCounts } = result2;
+    const counts = Object.entries(statusCounts ?? {});
+    if (!Number.isSafeInteger(turns) || turns < 0 || counts.some(([status2, count]) => !/^[-a-z_]+$/u.test(status2) || !Number.isSafeInteger(count) || count < 0) || counts.reduce((n, [, count]) => n + count, 0) !== turns) return fail;
+    return "Execution status summary: " + turns + (turns === 1 ? " turn" : " turns") + (counts.length ? " \xB7 " + counts.map(([status2, count]) => count + " " + status2.replaceAll("_", " ")).join(" \xB7 ") : "") + ".";
+  }
+  const { rows: rows2, total, offset, nextOffset } = result2;
+  if (!Number.isSafeInteger(total) || total < 0 || !Array.isArray(rows2) || rows2.length !== total || offset !== 0 || nextOffset !== -1 || (receipt2.input?.status ?? null) !== (view.status ?? null) || view.status && rows2.some((row) => row.status !== view.status)) return fail;
+  const header = total + (total === 1 ? " matching record." : " matching records.");
+  if (view.kind === "count") return header;
+  const rendered = rows2.map((row) => view.fields.map((key) => {
+    const value = row[key];
+    if (key === "value") return value !== void 0 ? JSON.stringify(value) : null;
+    if (key === "turn") return Number.isSafeInteger(value) ? "Turn " + value : null;
+    return typeof value === "string" ? value : null;
+  }));
+  if (rendered.some((row) => row.includes(null))) return fail;
+  return [header, ...rendered.map((row) => row.join(" \xB7 "))].join("\n");
 }
 
 // skills/factual/keys.mjs
@@ -1419,10 +1531,10 @@ async function answerFactualQuery(sop, { store, signal } = {}) {
     observedAt: observedAt ?? null
   }));
   const shown = values.map(({ value, unit }) => unit ? value + " " + unit : value).join(", ");
-  const sources2 = [...new Set(values.map(({ source: source3 }) => source3))];
+  const sources3 = [...new Set(values.map(({ source: source3 }) => source3))];
   return result(
     { entity: entity.label, attribute: attribute.attribute, values },
-    attribute.label + " of " + entity.label + " is " + shown + ". Source " + sources2.join(", ") + ".",
+    attribute.label + " of " + entity.label + " is " + shown + ". Source " + sources3.join(", ") + ".",
     {
       epistemic: "observed",
       evidence: values.map(({ id, source: source3, observedAt }) => ({ id, source: source3, observedAt }))
@@ -1567,9 +1679,9 @@ function syntaxAdmission(source3, explicit) {
       if (!index.has(from) || !index.has(to)) return null;
       subordinate(from, to);
       if (index.get(from).type === "syntax.nominal" && index.get(to).type === "syntax.clause") {
-        const marker = word(wire.marker);
+        const marker2 = word(wire.marker);
         const who = index.get(ref(index.get(to).subject));
-        const token2 = marker || word(who?.head);
+        const token2 = marker2 || word(who?.head);
         if (relatives.has(token2)) relativeLinks.push({ from, token: token2 });
       }
     }
@@ -1724,9 +1836,9 @@ function createClaimMemory() {
         throw Error("This statement exceeds the local claim profile");
       const id = "statement_" + (operations.size + 1);
       for (const { key, value } of rows2) {
-        const list10 = records3.get(key) ?? [];
-        list10.push({ id, value, source: "user", text });
-        records3.set(key, list10);
+        const list11 = records3.get(key) ?? [];
+        list11.push({ id, value, source: "user", text });
+        records3.set(key, list11);
       }
       given.record(circuit, id);
       operations.set(operationId, { id, circuit, text });
@@ -1880,7 +1992,7 @@ var schemaVocabularyTools = Object.freeze([{
 // skills/evidence-qa/reading-source.mjs
 var prefix = "user-passage:sha256:";
 var hashPattern = /^[a-f0-9]{64}$/u;
-var sources = /* @__PURE__ */ new WeakMap();
+var sources2 = /* @__PURE__ */ new WeakMap();
 var maxReadingSourceLength = 1e4;
 var isReadingSourceId = (id) => typeof id === "string" && id.startsWith(prefix) && id.length === prefix.length + 64 && hashPattern.test(id.slice(prefix.length));
 function createReadingSource() {
@@ -1914,11 +2026,11 @@ function createReadingSource() {
       active = null;
     }
   });
-  sources.set(api, (id) => api.get(id));
+  sources2.set(api, (id) => api.get(id));
   return api;
 }
 function selectedReadingSource(store, id) {
-  return isReadingSourceId(id) ? sources.get(store)?.(id) ?? null : null;
+  return isReadingSourceId(id) ? sources2.get(store)?.(id) ?? null : null;
 }
 
 // skills/evidence-qa/reading-repair.mjs
@@ -2015,8 +2127,8 @@ function syntaxQuestion(text, syntax) {
     if (!one(wire.verb) || !["declarative", "nonfinite"].includes(wire.form)) return false;
     const linked = wires.filter((edge) => edge.type === relation && edge.to?.$ref === wire.id.$ref);
     if (linked.some((edge) => {
-      const marker = asList2(edge.marker).map((term2) => term2.toLowerCase()).join(" ");
-      return wire.form === "nonfinite" ? marker === "to" || !marker : subordination.has(marker);
+      const marker2 = asList2(edge.marker).map((term2) => term2.toLowerCase()).join(" ");
+      return wire.form === "nonfinite" ? marker2 === "to" || !marker2 : subordination.has(marker2);
     })) return true;
     return wire.form === "declarative" && !wire.subject && !wire.auxiliary && wires.some((edge) => edge.type === coordination && edge.conjunction?.toLowerCase() === "and" && asList2(edge.conjunct).some((ref6) => ref6?.$ref === primary[0].id.$ref) && asList2(edge.conjunct).some((ref6) => ref6?.$ref === wire.id.$ref));
   });
@@ -2589,8 +2701,8 @@ function retainedPassages(passages, frame, readingSource) {
   return passages.every(sourceRecord) ? passages : null;
 }
 function normalizedWords(text) {
-  const words6 = text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
-  return " " + words6.join(" ") + " ";
+  const words7 = text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
+  return " " + words7.join(" ") + " ";
 }
 function preservesNamedEntities(passage, frame) {
   const surface = normalizedWords(passage.title + " " + passage.text);
@@ -3213,9 +3325,9 @@ var list6 = (term2) => term2 === void 0 ? [] : Array.isArray(term2) ? term2 : [t
 var only6 = (wire, slots) => wire && Object.keys(wire).every((k) => k === "id" || k === "type" || slots.includes(k));
 function phrase2(wire) {
   if (wire?.type !== "syntax.nominal" || !only6(wire, ["head", "dependent"]) || typeof wire.head !== "string") return null;
-  const words6 = [...list6(wire.dependent), wire.head];
-  if (!words6.every((w) => typeof w === "string")) return null;
-  return normalizeKey(words6.join(" "))?.replace(/^the /u, "");
+  const words7 = [...list6(wire.dependent), wire.head];
+  if (!words7.every((w) => typeof w === "string")) return null;
+  return normalizeKey(words7.join(" "))?.replace(/^the /u, "");
 }
 function sameInflection(surface, lemma) {
   if (typeof lemma !== "string") return false;
@@ -3965,9 +4077,9 @@ function jsonValue(text) {
 function parseAnswer(text, type, types2) {
   if (type.kind === "record" || type.kind === "list" && text.startsWith("[")) return jsonValue(text);
   if (type.kind === "list" && numeric(types2.get(type.item), types2)) {
-    const list10 = text.replace(/^use\s+/iu, "").replace(/\.$/u, "");
-    if (!numberList.test(list10)) throw Error("Expected a numeric list");
-    return list10.split(listDelimiter).map(Number);
+    const list11 = text.replace(/^use\s+/iu, "").replace(/\.$/u, "");
+    if (!numberList.test(list11)) throw Error("Expected a numeric list");
+    return list11.split(listDelimiter).map(Number);
   }
   if (numeric(type, types2)) {
     const number2 = text.replace(/\.$/u, "");
@@ -4947,11 +5059,11 @@ function readRelationalSyntax(text, syntax, validatePart, maxHops2) {
     if (relations.length !== 1) return null;
     const edge = relations[0];
     if (!only7(edge, ["marker", "from", "to"]) || typeof edge.marker !== "string") return null;
-    const marker = normalize3(edge.marker), connector = assigned.get(edge.id.$ref).get("marker")?.[0];
+    const marker2 = normalize3(edge.marker), connector = assigned.get(edge.id.$ref).get("marker")?.[0];
     used.add(edge.id.$ref);
     const owner = read(edge.to?.$ref);
     if (!owner) return null;
-    const [left, right] = marker === "of" ? [span, owner] : marker === "'s" ? [owner, span] : [];
+    const [left, right] = marker2 === "of" ? [span, owner] : marker2 === "'s" ? [owner, span] : [];
     return left && touches(left, connector) && touches(connector, right) ? { start: left.start, end: right.end } : null;
   }
   const property = read(root);
@@ -5299,7 +5411,7 @@ function installIntentRoles(compiled, source3) {
   const catalog2 = parseSop(compiled.catalogText).wires, bindings = parseSop(compiled.bindingText).wires;
   const intents = /* @__PURE__ */ new Map(), named = /* @__PURE__ */ new Set(), providers = /* @__PURE__ */ new Set();
   const native2 = (id, type, values) => catalog2.push(record("role_" + id, type, values));
-  const binding = (id, type, values) => bindings.push(record("role_" + id, type, values));
+  const binding2 = (id, type, values) => bindings.push(record("role_" + id, type, values));
   native2("receipt", "fact.spec", { concept: "intent-result", mode: "receipt" });
   for (const [role, datatype] of [["intent", "string"], ["tool", "string"], ["input", "Record"], ["value", "Record"]])
     native2("slot_" + role, "fact.slot", { fact: ref4("role_receipt"), role, datatype, required: true });
@@ -5319,7 +5431,7 @@ function installIntentRoles(compiled, source3) {
     if (!intent || !tool3 || !["pure", "read"].includes(tool3.kind) || providers.has(row.tool) || !Number.isSafeInteger(row.cost) || row.cost < 1 || row.cost > 100)
       throw Error("Invalid or unsafe intent provider " + row.tool);
     const outcome = catalog2.find((native3) => native3.type === "tool.outcome" && native3.tool.$ref === tool3.id.$ref && native3.name === "ok");
-    const mapper = bindings.find((binding2) => binding2.type === "binding.spec" && binding2.tool === row.tool);
+    const mapper = bindings.find((binding3) => binding3.type === "binding.spec" && binding3.tool === row.tool);
     const ok = bindings.find((native3) => native3.type === "binding.outcome" && native3.binding.$ref === mapper?.id.$ref && native3.name === "ok");
     if (outcome?.action !== "continue" || !ok) throw Error("Provider has no complete native success: " + row.tool);
     providers.add(row.tool);
@@ -5329,11 +5441,11 @@ function installIntentRoles(compiled, source3) {
     native2(id + "_provides", "tool.provide", { tool: tool3.id, pattern: ref4("role_" + id + "_claim") });
     native2(id + "_observe", "tool.observe", { outcome: outcome.id, pattern: ref4("role_" + id + "_claim"), required: true });
     const fact = ref4("role_" + id + "_fact");
-    binding(id + "_fact", "binding.fact", { outcome: ok.id, concept: "intent-result" });
+    binding2(id + "_fact", "binding.fact", { outcome: ok.id, concept: "intent-result" });
     for (const [role, value] of [["intent", intent.name], ["tool", row.tool]])
-      binding(id + "_" + role, "binding.field", { fact, role, source: "literal", value });
-    binding(id + "_input", "binding.field", { fact, role: "input", source: "argument", name: "input" });
-    binding(id + "_value", "binding.field", { fact, role: "value", source: "result", path: "/value" });
+      binding2(id + "_" + role, "binding.field", { fact, role, source: "literal", value });
+    binding2(id + "_input", "binding.field", { fact, role: "input", source: "argument", name: "input" });
+    binding2(id + "_value", "binding.field", { fact, role: "value", source: "result", path: "/value" });
     if (row.after) {
       const prior = declarations.find((candidate) => candidate.type === "routing.effect" && candidate.id.$ref === row.after.$ref);
       if (!prior || prior.id.$ref === id || prior.intent.$ref !== row.intent.$ref || !prior.fallback)
@@ -5514,9 +5626,9 @@ function term(slot, byId, consumed) {
   consumed.add(wire.id.$ref);
   return names.length ? names.join(" ") : [...modifiers2, wire.concept].join(" ");
 }
-function followsMarker(surface, marker, term2) {
+function followsMarker(surface, marker2, term2) {
   const phrase3 = words5(term2);
-  return surface.some((word2, index) => word2 === marker && (phrase3.every((item, offset) => surface[index + offset + 1] === item) || ["the", "a", "an"].includes(surface[index + 1]) && phrase3.every((item, offset) => surface[index + offset + 2] === item)));
+  return surface.some((word2, index) => word2 === marker2 && (phrase3.every((item, offset) => surface[index + offset + 1] === item) || ["the", "a", "an"].includes(surface[index + 1]) && phrase3.every((item, offset) => surface[index + offset + 2] === item)));
 }
 function overview(root, byId, frame, consumed) {
   if (frame.clauses.length !== 1 || root.agent !== "assistant") return null;
@@ -5607,10 +5719,10 @@ function embeddedDefinition(root, byId, frame, consumed) {
       consumed.add(innerGoal.id.$ref);
       semanticTerm = term(innerGoal.agent, byId, consumed);
     } else if (only8(innerGoal, ["concept", "property"])) {
-      const marker = byId.get(innerGoal.property?.$ref);
-      if (marker?.type === query5 && marker.concept === "mean" && only8(marker, ["concept", "tense"]) && [void 0, "present"].includes(marker.tense)) {
+      const marker2 = byId.get(innerGoal.property?.$ref);
+      if (marker2?.type === query5 && marker2.concept === "mean" && only8(marker2, ["concept", "tense"]) && [void 0, "present"].includes(marker2.tense)) {
         consumed.add(innerGoal.id.$ref);
-        consumed.add(marker.id.$ref);
+        consumed.add(marker2.id.$ref);
         semanticTerm = innerGoal.concept;
       }
     }
@@ -5955,9 +6067,12 @@ var worldIntentTool = {
   kind: "read",
   family: "knowledge",
   description: "Resolve one standalone property in the typed world catalog.",
-  inputFields: standaloneFields,
+  inputFields: [...standaloneFields, field("catalogChoice", "string", false)],
   async run(input, context) {
-    const { worldCatalog, signal } = context;
+    const { worldCatalog, signal, catalogFacts } = context;
+    const fromIndexedSource = await catalogFacts?.read(input, { signal });
+    if (fromIndexedSource) return fromIndexedSource;
+    if (input.catalogChoice !== void 0) return stop3("unresolved-catalog-choice", "invalid");
     if (!worldCatalog?.lookup) return stop3("catalog-unavailable", "invalid");
     let observed2;
     const plan3 = await groundWorldCatalogFact(input.sop, {
@@ -6125,7 +6240,7 @@ function declareRelationalObservation(compiled) {
   const catalog2 = parseSop(compiled.catalogText).wires, bindings = parseSop(compiled.bindingText).wires;
   const row = (destination, id, type, fields6) => destination.push({ id: ref5("relational_" + id), type, ...fields6 });
   const native2 = (id, type, fields6) => row(catalog2, id, type, fields6);
-  const binding = (id, type, fields6) => row(bindings, id, type, fields6);
+  const binding2 = (id, type, fields6) => row(bindings, id, type, fields6);
   const variable2 = ($var) => ({ $var });
   const provider = catalog2.find((wire) => wire.type === "tool.spec" && wire.name === relationalRead);
   const terminal = catalog2.find((wire) => wire.type === "tool.spec" && wire.name === relationalFinish);
@@ -6145,10 +6260,10 @@ function declareRelationalObservation(compiled) {
   native2("terminal_pattern", "kb.pattern", { concept: stepFact, theme: variable2("input") });
   native2("terminal_need", "tool.need", { tool: terminal.id, order: 1, pattern: ref5("relational_terminal_pattern") });
   const mapped = ref5("relational_mapped");
-  binding("mapped", "binding.fact", { outcome: ok.id, concept: stepFact });
+  binding2("mapped", "binding.fact", { outcome: ok.id, concept: stepFact });
   for (const [role, name] of [["possessor", "input"], ["property", "attribute"]])
-    binding("bind_" + role, "binding.field", { fact: mapped, role, source: "argument", name });
-  binding("bind_theme", "binding.field", { fact: mapped, role: "theme", source: "result", path: "/value" });
+    binding2("bind_" + role, "binding.field", { fact: mapped, role, source: "argument", name });
+  binding2("bind_theme", "binding.field", { fact: mapped, role: "theme", source: "result", path: "/value" });
   return { ...compiled, catalogText: serializeCircuit(catalog2), bindingText: serializeCircuit(bindings) };
 }
 function prepareReferenceIntents(definitions, source3, base) {
@@ -6347,6 +6462,157 @@ function createGoalConsumer({ source: source3, lowerers, definitions, nativeInte
     } : direct;
   };
 }
+
+// skills/catalog-read/index.mjs
+var list10 = (value) => value === void 0 ? [] : [value].flat();
+var binding = (required, optional = {}) => ({ fields: Object.fromEntries([
+  ...Object.entries(required).map(([key, type]) => [key, { type, required: true }]),
+  ...Object.entries(optional).map(([key, type]) => [key, { type }])
+]) });
+var schemas3 = {
+  "catalog-read.profile": binding({ name: "string", world: "string", record: "string", title: "string" }, { note: "string" }),
+  "catalog-read.attribute": binding({ profile: "ref", label: "string", field: "string", alias: "term" }, { unit: "string" }),
+  "catalog-read.frame": binding(
+    { attribute: "ref", predicate: "string", entity: "string" },
+    {
+      tense: "string",
+      asked: "string",
+      container: "string",
+      qualifier: "string",
+      value: "string",
+      scope: "string",
+      demand: "string",
+      demand_concept: "string",
+      demand_role: "string"
+    }
+  )
+};
+var rejectedSurface = /\b(?:not|never|and|or|unless|except|without|my|mine|our|used to|after|before|during|citizenship|nationality|current|latest|today|now|exact date)\b|n['’]t\b/iu;
+var words6 = (value) => normalizeKey(value).match(/[\p{L}\p{M}\p{N}]+/gu)?.join(" ") ?? "";
+var only9 = (wire, fields6) => wire && wire.slots.every((slot) => fields6.includes(slot.key));
+var marker = (token2) => /^[\p{L}\p{M}\p{N}][\p{L}\p{M}\p{N}'’. \-]{0,219}$/u.test(token2);
+function compileCatalogRead(source3) {
+  if (typeof source3 !== "string" || source3.length > 16384) throw TypeError("Invalid catalog-read rules");
+  const { wires } = parseSop(source3);
+  if (validateWires(wires, schemas3).length) throw TypeError("Malformed catalog-read policy");
+  const of = (kind) => wires.filter((wire) => wire.type === "catalog-read." + kind);
+  const profiles2 = new Map(of("profile").map((row) => [row.id.$ref, row]));
+  const attributes = new Map(of("attribute").map((row) => [row.id.$ref, row]));
+  const aliases = /* @__PURE__ */ new Map();
+  for (const attribute of attributes.values()) {
+    if (!profiles2.has(attribute.profile.$ref) || !/^[a-z_]{1,48}$/u.test(attribute.field))
+      throw TypeError("Malformed declared catalog field");
+    for (const alias of list10(attribute.alias)) {
+      const key = normalizeKey(alias), values = aliases.get(key) ?? [];
+      values.push(attribute);
+      aliases.set(key, values);
+    }
+  }
+  const frames2 = of("frame");
+  for (const frame of frames2) if (!attributes.has(frame.attribute.$ref) || !frame.asked && !frame.container && !frame.scope && !frame.demand || !["agent", "theme", "topic", "possessor", "location"].includes(frame.entity) || frame.asked && !["theme", "time", "location", "quantity", "topic"].includes(frame.asked) || frame.qualifier && (!["purpose", "manner"].includes(frame.qualifier) || typeof frame.value !== "string") || frame.scope && (!["location"].includes(frame.scope) || frame.scope === frame.entity || frame.scope === frame.asked) || frame.demand && (!["agent", "location"].includes(frame.demand) || frame.demand === frame.entity || !frame.demand_concept || !["quantity", "property"].includes(frame.demand_role) || !frame.value))
+    throw TypeError("Invalid declared catalog semantic frame");
+  return (sop, text) => {
+    if (typeof sop !== "string" || sop.length > 8192 || typeof text !== "string" || text.length > 600 || !text.trim().endsWith("?") || rejectedSurface.test(text) || /[;!?]\s*\S/u.test(text.trim()) || !/\b(?:what|which|where|when|whose|how many)\b/iu.test(text)) return null;
+    const checked = checkSemanticGoal(sop), [root] = checked.wires;
+    if (!checked.ok || root?.type !== "semantic-goal.query" || checked.wires.length > 4) return null;
+    const byId = new Map(checked.wires.map((wire) => [wire.id, wire]));
+    const candidate = [];
+    const stated = words6(text);
+    const contains = (value) => (" " + stated + " ").includes(" " + words6(value) + " ");
+    const literal = readFactualQuery(sop);
+    if (literal && contains(literal.entity)) {
+      const seen = /* @__PURE__ */ new Set();
+      for (const key of [literal.attribute, literal.alternativeAttribute]) for (const field4 of aliases.get(key) ?? []) {
+        if (seen.has(field4.id.$ref) || !contains(key)) continue;
+        seen.add(field4.id.$ref);
+        candidate.push({ entity: literal.entity, field: field4 });
+      }
+    }
+    for (const frame of frames2) {
+      const used = /* @__PURE__ */ new Set([root.id]);
+      const event = frame.container && root.attrs.concept === frame.container && only9(root, ["concept", "property"]) ? byId.get(root.attrs.property?.$ref) : frame.container ? null : root;
+      if (event?.type !== "semantic-goal.query" || event.attrs.concept !== frame.predicate || event.attrs.tense !== frame.tense || !only9(event, ["concept", "tense", frame.entity, frame.asked, frame.qualifier, frame.scope, frame.demand])) continue;
+      const expected = frame.qualifier ? "asked" : frame.value ?? "asked";
+      if (frame.asked && event.attrs[frame.asked] !== expected || frame.qualifier && event.attrs[frame.qualifier] !== frame.value || frame.value && !frame.qualifier && !frame.demand && (!contains(frame.value) || !/\b(?:what|which)\b/iu.test(text))) continue;
+      used.add(event.id);
+      let scope2;
+      if (frame.scope) {
+        scope2 = event.attrs[frame.scope];
+        if (typeof scope2 !== "string" || !marker(scope2) || !contains(scope2)) continue;
+      }
+      if (frame.demand) {
+        const demand = byId.get(event.attrs[frame.demand]?.$ref);
+        if (demand?.type !== "semantic-goal.query" || !only9(demand, ["concept", frame.demand_role]) || demand.attrs.concept !== frame.demand_concept || demand.attrs[frame.demand_role] !== frame.value) continue;
+        used.add(demand.id);
+      }
+      const bound3 = event.attrs[frame.entity];
+      const node = byId.get(bound3?.$ref);
+      let entity2;
+      if (node?.type === "semantic-goal.query" && only9(node, ["concept", "name"])) {
+        const names = list10(node.attrs.name);
+        entity2 = names.length ? names.join(" ") : node.attrs.concept;
+        used.add(node.id);
+      } else if (typeof bound3 === "string" && bound3 !== "user" && bound3 !== "assistant") entity2 = bound3;
+      if (!entity2 || !marker(entity2) || !contains(entity2) || used.size !== checked.wires.length) continue;
+      candidate.push({ entity: entity2, scope: scope2, field: attributes.get(frame.attribute.$ref) });
+    }
+    const options = new Map(candidate.map((row) => [JSON.stringify([normalizeKey(row.entity), row.scope, row.field.id.$ref]), row]));
+    if (options.size !== 1) return null;
+    const [{ entity, field: field3, scope }] = options.values();
+    return { entity, scope, attribute: field3.field, label: field3.label, unit: field3.unit, profile: profiles2.get(field3.profile.$ref) };
+  };
+}
+function createCatalogFactReader({ source: source3, open }) {
+  const project = compileCatalogRead(source3);
+  return {
+    project,
+    lower(sop, { text, syntax } = {}) {
+      if (!project(sop, text)) return null;
+      const original = Array.isArray(syntax) ? syntax.join("\n") : syntax;
+      return cognitiveRequest("answer.source-question", { sop, text, syntax: original ?? "" });
+    },
+    async read(input, { signal } = {}) {
+      const requested2 = project(input?.sop, input?.text);
+      if (!requested2) return null;
+      const { attribute, entity, scope, label, unit, profile } = requested2;
+      const database = await open(profile.name);
+      if (!database) return null;
+      const read = await database.lookup({ entity, attribute, scope, record: input.catalogChoice }, { signal });
+      if (!read || read.status === "unmatched") return null;
+      if (read.status === "not-found") {
+        if (!scope) return null;
+        const citations = [database.catalogCitation].filter(Boolean);
+        return result(
+          { reason: "no-qualified-record", citations },
+          profile.title + " has no source record for \u201C" + entity + "\u201D in \u201C" + scope + "\u201D.",
+          { status: "partial", epistemic: "observed", evidence: citations }
+        );
+      }
+      if (read.status === "ambiguous") {
+        const choices = read.candidates.map((candidate) => ({
+          label: candidate.name + " \u2014 " + (candidate.disambiguator || "record") + " [" + candidate.id + "]",
+          terms: [candidate.id, candidate.scope, candidate.disambiguator].filter(Boolean),
+          plan: {
+            status: "grounded",
+            reference: true,
+            intent: "answer.source-question",
+            requestText: cognitiveRequest("answer.source-question", { ...input, catalogChoice: candidate.id }),
+            evidence: { originalSemanticGoal: input.sop, record: candidate.id }
+          }
+        }));
+        const output = {
+          question: choices.length ? "Which record for \u201C" + entity + "\u201D should I use?" : "More than sixteen records share \u201C" + entity + "\u201D. Which country or more specific name should I look up?",
+          choices,
+          citations: choices.length ? read.candidates.map((candidate) => candidate.citation) : [database.catalogCitation].filter(Boolean)
+        };
+        return result(output, output.question, { status: "invalid", epistemic: "summary" });
+      }
+      if (read.status === "unreported") return result(read, profile.title + " lists " + read.entity.name + ", but its record has no reported " + label + ".", { status: "partial", epistemic: "observed", evidence: read.citations });
+      if (read.status !== "ok" || read.values.length !== 1) return null;
+      return result(read, "Recorded " + label + " of " + read.entity.name + ": " + String(read.values[0].value) + (unit ? " " + unit : "") + ". Source: " + profile.title + "." + (profile.note ? " " + profile.note : ""), { epistemic: "observed", evidence: read.citations });
+    }
+  };
+}
 export {
   answerFactualQuery,
   bindingSchemas,
@@ -6358,6 +6624,7 @@ export {
   conversationToolDefinitions,
   createArithmeticGrounder,
   createBoundInvoker,
+  createCatalogFactReader,
   createClaimGrounder,
   createClaimMemory,
   createContinuationGrounder,
@@ -6377,6 +6644,7 @@ export {
   defaultToolByName,
   defaultToolSchemas,
   defaultTools,
+  describeWorkspaceView,
   factualTools,
   groundDefinition,
   groundLegacyFactualQuery,
