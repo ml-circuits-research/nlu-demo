@@ -5,7 +5,7 @@ import {Worker,isMainThread,workerData,parentPort} from 'node:worker_threads';
 import {execFileSync} from 'node:child_process';
 
 const [path,channel,toolkit,output,host]=process.argv.slice(2);
-if(!path||!['table','workspace','structured','selected','binding'].includes(channel)||!toolkit||!output)
+if(!path||!['table','workspace','structured','selected','binding','evidence'].includes(channel)||!toolkit||!output)
     throw Error('Pass panel, source representation, toolkit checkout, new output path and optional host checkout.');
 if(isMainThread){
     const {stories,...panel}=JSON.parse(await readFile(path));
@@ -30,10 +30,11 @@ if(isMainThread){
         const facts=items.map((value,i)=>({id:'row_'+i,identity:'record '+(i+1),concept:String(title),value,source:'selected '+title+' table',status:'accepted'}));
         const structuredTable={id,title,record:columns[0].replaceAll('_',' '),identity:columns[0],
             columns:columns.map(key=>({id:key,label:key.replaceAll('_',' '),type:'text',
-                ...(channel==='binding' && {bind:true,clarify:true})})),
+                ...(['binding','evidence'].includes(channel) && {bind:true,clarify:true})})),
             rows:items.map((cells,i)=>({id:'row_'+i,cells}))};
-        const options=['structured','selected','binding'].includes(channel)?
-            {structuredTable,allowSelectedSource:channel!=='structured',allowTableBinding:channel==='binding'}:
+        const options=['structured','selected','binding','evidence'].includes(channel)?
+            {structuredTable,allowSelectedSource:channel!=='structured',allowTableBinding:['binding','evidence'].includes(channel),
+                ...(channel==='evidence' && {allowTableEvidence:true})}:
             channel==='table'?{readingText:table}:{workspace:{facts,questions:[],tasks:[]}};
         const session=createWorkspacePipeline({resources,...options,goalToToolRoot:pathToFileURL(resolve(toolkit)+'/')});
         try {
@@ -47,7 +48,7 @@ if(isMainThread){
                 });
                 const stages=[trace].flat().filter(Boolean);
                 rows.push({id,ordinal,domain,answer:final?.answer,failed:Boolean(final?.failed),sources:final?.sources??[],
-                    sourceEvidence:final?.sourceEvidence,semantic,
+                    sourceEvidence:final?.sourceEvidence,epistemic:final?.epistemic,semantic,
                     status:stages.at(-1)?.status,handlers:stages.flatMap(s=>s.calls??[]).map(call=>call.handler??call.tool),elapsedMs:performance.now()-start});
             }
         } finally {await session.close();}
