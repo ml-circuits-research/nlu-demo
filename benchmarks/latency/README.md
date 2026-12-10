@@ -1,0 +1,61 @@
+# Live Workbench turn latency
+
+Three cold-profile runs used the public GitHub Pages release `4e63751` with
+headless Chromium 154.0.8037.92 on the DGX Spark. Checksums of the deployed
+`chat.mjs`, `pipeline.mjs`, and asset manifest matched that revision. Each run
+used one continuous chat with the default brainVSS reader, spell check enabled,
+the normal browser cache, and no network or CPU throttling. [Live Workbench](https://ml-circuits-research.github.io/nlu-demo/)
+
+| Turn | Submit to answer, three live runs | Same-origin requests per run | Encoded transfer per run |
+| --- | ---: | ---: | ---: |
+| First arithmetic | 7.95–10.01 s | 25 | 93.77 MB |
+| Second arithmetic | 0.66–0.69 s | 0 | 0 |
+| First encyclopedia question | 3.24–4.38 s | 21 | 35.05 MB |
+| Second encyclopedia question | 0.89–0.92 s | 13 | 0.86 MB |
+| Ambiguous follow-up | 79–83 ms | 0 | 0 |
+
+Each run observed one navigation and one dedicated module-worker
+construction. No recorded application URL was requested twice. The timing
+starts at the submit event and ends at the worker's final reply. CDP observes
+the page and dedicated worker and supplies encoded transfer sizes. The table uses decimal MB, rounded to two places.
+
+The first arithmetic turn loaded the brainVSS checkpoint (60.73 MB), goal heads
+(24.03 MB), spelling assets (4.28 MB), and NLU support assets (3.62 MB), plus
+tool definitions and runtime files. The next arithmetic turn used the same
+loaded worker. In the first run, the reader still took about 0.67 s between
+the reading phase and the syntax result on that warm turn.
+
+The first encyclopedia turn loaded the passage-reader archive (31.26 MB),
+the fallback question index (2.65 MB), and index shards. The questions asked
+who painted *The Night Watch* and *Starry Night*. Both produced cited answers.
+The second turn's transfer was confined to newly visited index shards. The
+last turn asked when it was made, and the app requested a named subject.
+
+The release displays “Starting local runtime…” on every submission, ahead
+of checking whether it already has a worker. The “Loading brainvss and
+reading the request…” phase label likewise appears on warm turns. The
+network and target records show that those labels describe per-turn progress
+even when the reader and worker are already initialized. [Release submit handler](https://github.com/ml-circuits-research/nlu-demo/blob/4e63751/docs/chat.mjs#L233-L261)
+
+A loopback run of the same committed assets took 3.84 s for first arithmetic
+and 0.66 s for warm arithmetic, then 2.11 s and 0.63 s for the two encyclopedia
+turns. That separates some transfer overhead from local initialization and
+inference. The observed browser navigation itself took about 25 s on both
+Pages and loopback in this environment and is outside the turn timings.
+These are single-machine measurements. Other users' first-turn transfer
+depends on their browser cache and connection.
+
+## Reproduce
+
+```sh
+node benchmarks/latency/measure.mjs \
+  https://ml-circuits-research.github.io/nlu-demo/ /tmp/workbench-latency.json
+```
+
+The recorder needs Node 22 and a local Chromium executable. Set `CHROMIUM`
+if the executable is elsewhere. It opens a fresh temporary profile, disables
+QUIC for the probe, and records app status transitions, worker creation,
+citations, and request URL, target type, timing, size, and cache status. The output
+path is outside the repository by default. Keep the two arithmetic, two
+encyclopedia, and ambiguous follow-up turns in the same session when comparing
+warm behavior.
