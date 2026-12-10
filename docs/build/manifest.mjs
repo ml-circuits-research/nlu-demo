@@ -9,7 +9,7 @@ export default {
   },
   "nlu": {
     "repo": "soplang-nlu",
-    "revision": "5a8c1cee15f2a91c60b8f324e69f29ccef990003",
+    "revision": "f4ce9c1dfbee7e7ace38aa0c3fa64d73ff53c3f9",
     "files": {
       "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
       "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
@@ -20,7 +20,7 @@ export default {
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "ddcad1a9691c2b1813694542f169285f4308d8a0",
+    "revision": "52844dbe639c46beab217de1605f2a2d4202a02e",
     "files": {
       "chunks/chunk-4LD5WAQ3.mjs": "cf2f52bc7be9683504746058833af4629d4899927986c08a44e39592b20cbb3d",
       "chunks/chunk-5CODFOHR.mjs": "bb2796158cfd7e2d451bf9a3f393ee2e12e0f7234a3466617cf6fd046863035c",
@@ -37,7 +37,7 @@ export default {
       "lexicon.zip": "3a95734c1c50f675a11112bcbbcd3a578862db482880e4bf9d4ab96f0ce362d0",
       "runtime.mjs": "3234001ad7fd105c7a1af26f39bbb4415e50b90daa663ae1b6698617ed832a8c",
       "sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-      "tools.mjs": "a3c1726907a8b9d51fbbd485f4264ce87b5fede5d39a5e20d332c17af18cbbdf"
+      "tools.mjs": "3794409500a4617d49218b39330d1c3c4a27d738b2594d9a0c3f91e6f73dab8c"
     }
   }
 };
