@@ -1,5 +1,15 @@
 # Shipped workbench on classical probes
 
+## Encyclopedia release
+
+Release `0f8def0` scored **77/3,610 (2.13%)** whole-answer exact match on the complete Natural Questions Open development split, up from 0/3,610 on the archive-only release. All 77 had a retrieved passage, reader proposal, literal span verification and matching visible citation. Of 516 eligible cited answers, 77 exactly matched a reference alias (14.92%). The published GPT-3 175B zero-shot reference is 14.6% on the paper's NQ test evaluation. Receipt precision and whole-dataset accuracy have different denominators.
+
+2,565 questions invoked passage search. The final dispositions were 575 solved, 2,054 stopped by a tool, 874 unmatched, 87 requiring input, 13 invalid inputs and seven errors. A solved turn with an unrelated tool receives no exact-match credit. The verifier establishes source and offsets; topical or coincidental spans can still answer the wrong question. There were zero exact question overlaps with the 87,925-row training archive.
+
+The run used a detached checkout in Node v22.23.2, 29 disjoint ranges, at most 128 questions per range, eight workers per range and two concurrent ranges. The merger checked exact once-only coverage of all 3,610 source indices and matching pipeline, dataset and build digests. [Per-question outcomes and fingerprints](nq-passage-release.json.gz). The [evidence benchmark](../evidence/RESULTS.md) measures retrieval coverage separately. The [supplied-passage benchmark](../reading/README.md) measures a different task with the evidence provided up front.
+
+## Archive-only release
+
 Node v22.23.2 evaluated the static browser pipeline from demo release `f42706a`. Each question started a fresh session. The archive contains only training annotations. Workers received the question while the parent process kept the answer keys. No benchmark label was supplied to a reader, planner, or tool.
 
 | Suite | Workbench correct | Correct source receipts | Published GPT-3 175B zero-shot |
