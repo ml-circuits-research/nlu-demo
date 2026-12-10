@@ -14,3 +14,20 @@ node fails/collect.mjs /tmp/acceptance.json /tmp/reading-failures.json tests/fix
 ```
 
 [Encyclopedia readings](encyclopedia-readings.json) records the lowercase question about The Night Watch, the conjunction inside the title Pride and Prejudice, and a spelling change to two names. Each entry includes the original input, spell output, syntax circuit, semantic goal and actual tool outcome. These are diagnostic examples for future reader work.
+
+[Supplied-passage readings](supplied-passage-readings.json) records six
+SQuAD 2.0 training questions replayed through the workbench using brainVSS
+with spelling enabled. Each row preserves the raw question and reading,
+the spell-stage output, the selected tool input and observed outcome, and
+the paragraph's dataset location and source digest. The capture distinguishes
+a stand-alone raw reread from the actual selected host trace. It keeps the
+original formalization failure visible when the source-grounded repair
+recovers an answer.
+
+Each row starts a fresh workbench session. Load its indexed paragraph
+from the pinned training file and supply its exact `context` as
+`readingText` to `createNodePipeline`. Submit `input` with the recorded
+reader and spelling settings. The capture includes the artifact revisions
+and runtime file digests. The training questions are credited under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+[Official SQuAD dataset](https://rajpurkar.github.io/SQuAD-explorer/).

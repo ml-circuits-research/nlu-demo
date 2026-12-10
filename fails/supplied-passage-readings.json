@@ -1,0 +1,610 @@
+{
+  "source": {
+    "dataset": "Stanford Question Answering Dataset (SQuAD) 2.0",
+    "partition": "train",
+    "datasetUrl": "https://rajpurkar.github.io/SQuAD-explorer/dataset/train-v2.0.json",
+    "attribution": "Pranav Rajpurkar, Robin Jia, Percy Liang, and SQuAD contributors. Source paragraphs derived from Wikipedia articles credited on each row.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002"
+  },
+  "capture": {
+    "reader": "brainvss",
+    "spell": true,
+    "mode": "Fresh Node workbench session per question using the browser-built JavaScript and paragraph supplied through the reading source.",
+    "originalReadingMethod": "A fresh read of the exact input with the same brainVSS module records the raw syntax and original semantic goals. These are diagnostic originals. The selected host tool inputs are recorded separately in the actual execution trace.",
+    "revisions": {
+      "spell": "253b3dcb70da700c711a6c48080d6c67355d09b0",
+      "nlu": "e1f8dbc6502ec979cf359510644d7ca64500e323",
+      "agent": "09ce1e283ca5801cceb8966fc34ea38d7b7f1863"
+    },
+    "sha256": {
+      "pipeline.mjs": "9ef9ad13dafb0ada610c2d1d45b8fba4624647667d913ccc328aee1b5c7c9fb7",
+      "language.mjs": "e236ca0a08421884aedff85673df9204c8fc2cbf5f719b99715101e17b57531e",
+      "agent.mjs": "5a21bf2b99da0a8a8d3f2ba1684fe5f6a979b82121497f933b317adc00c05363",
+      "build/manifest.mjs": "f42fe1f9c14ea3ebd2816d2931b3ec47d9fca390b6ba86ba56debb401f48ff4d",
+      "build/agent/tools.mjs": "6b8b18b30f31a662a3de9c385e23ce8dfbb63271494ee7e1678f481a2dbdc26a"
+    },
+    "workbenchRevision": "56b87f1864360bdb6e5adf5cac34cc4b322e556d"
+  },
+  "rows": [
+    {
+      "input": "In what year did Parker Brothers acknowledge and apologize for a spelling error in the game?",
+      "reader": "brainvss",
+      "spell": true,
+      "context": [],
+      "scope": {
+        "kind": "user-supplied passage",
+        "sourceId": "user-passage:sha256:637777f32062306c6f7478b771ee0b4742b1665fd0a79b18fcdcb895ddcf1f16",
+        "dataPath": [
+          "data",
+          98,
+          "paragraphs",
+          46,
+          "qas",
+          3
+        ],
+        "articleTitle": "Atlantic_City,_New_Jersey",
+        "articleUrl": "https://en.wikipedia.org/wiki/Atlantic_City%2C_New_Jersey",
+        "questionId": "5706e5579e06ca38007e91fe",
+        "passageUtf16Length": 503
+      },
+      "intended": "Ask for one year for two subject-sharing predicates: Parker Brothers acknowledged and apologized for a spelling error.",
+      "originalFailure": "A single syntax question is split into a query and an informational statement by the semantic reader.",
+      "originalReading": {
+        "goals": [
+          {
+            "kind": "query",
+            "sop": "@g1 semantic-goal.query concept=\"acknowledge\" tense=past agent=$q1 time=\"year\"\n@q1 semantic-goal.query name=\"Parker\" name=\"Brothers\""
+          },
+          {
+            "kind": "info",
+            "sop": "@g1 semantic-goal.info concept=\"apologize\" tense=present agent=$q1 purpose=$i1\n@q1 semantic-goal.query name=\"Parker\" name=\"Brothers\"\n@i1 semantic-goal.info concept=\"error\" property=\"spelling\" location=$q2\n@q2 semantic-goal.query concept=\"game\""
+          }
+        ],
+        "syntax": [
+          "@x0 syntax.relation marker=\"In\" from=$x2 to=$x1\n@x1 syntax.nominal dependent=\"what\" head=\"year\"\n@x2 syntax.clause form=interrogative auxiliary=\"did\" verb=\"acknowledge\" subject=$x3\n@x3 syntax.nominal dependent=\"Parker\" head=\"Brothers\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x5\n@x5 syntax.clause form=declarative verb=\"apologize\"\n@x6 syntax.relation marker=\"for\" from=$x5 to=$x7\n@x7 syntax.nominal dependent=\"a\" dependent=\"spelling\" head=\"error\"\n@x8 syntax.relation marker=\"in\" from=$x7 to=$x9\n@x9 syntax.nominal dependent=\"the\" head=\"game\""
+        ],
+        "unread": [],
+        "error": null
+      },
+      "workbenchReading": {
+        "spellOutput": "In what year did Parker Brethren acknowledge and apologize for a spelling error in the game?",
+        "spellStatus": "Correction applied",
+        "syntaxStage": {
+          "summary": "brainvss · 1 syntax circuit(s)",
+          "detail": "@x0 syntax.relation marker=\"In\" from=$x2 to=$x1\n@x1 syntax.nominal dependent=\"what\" head=\"year\"\n@x2 syntax.clause form=interrogative auxiliary=\"did\" verb=\"acknowledge\" subject=$x3\n@x3 syntax.nominal dependent=\"Parker\" head=\"Brethren\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x5\n@x5 syntax.clause form=declarative verb=\"apologize\"\n@x6 syntax.relation marker=\"for\" from=$x5 to=$x7\n@x7 syntax.nominal dependent=\"a\" dependent=\"spelling\" head=\"error\"\n@x8 syntax.relation marker=\"in\" from=$x7 to=$x9\n@x9 syntax.nominal dependent=\"the\" head=\"game\""
+        },
+        "semanticStage": {
+          "summary": "query, info",
+          "detail": "@g1 semantic-goal.query concept=\"acknowledge\" tense=past agent=$q1 time=\"year\"\n@q1 semantic-goal.query name=\"Parker\" name=\"Brethren\"\n\n@g1 semantic-goal.info concept=\"apologize\" tense=present agent=$q1 purpose=$i1\n@q1 semantic-goal.query name=\"Parker\" name=\"Brethren\"\n@i1 semantic-goal.info concept=\"error\" property=\"spelling\" location=$q2\n@q2 semantic-goal.query concept=\"game\""
+        }
+      },
+      "outcome": {
+        "traceStage": "knowledge.verify-passage-answer · solved",
+        "trace": [
+          {
+            "skill": "supplied-passage-question",
+            "tool": "knowledge.verify-passage-answer",
+            "status": "solved",
+            "calls": [
+              {
+                "handler": "knowledge.search-passages",
+                "operation": "workbench_turn_1_attempt_1_operation_1"
+              },
+              {
+                "handler": "knowledge.extract-passage-answer",
+                "operation": "workbench_turn_1_attempt_1_operation_2"
+              },
+              {
+                "handler": "knowledge.verify-passage-answer",
+                "operation": "workbench_turn_1_attempt_1_operation_3"
+              }
+            ],
+            "selectedInput": {
+              "text": "In what year did Parker Brothers acknowledge and apologize for a spelling error in the game?",
+              "semanticGoal": "@question semantic-goal.query concept=\"passage-question\" theme=asked",
+              "syntax": "@x0 syntax.relation marker=\"In\" from=$x2 to=$x1\n@x1 syntax.nominal dependent=\"what\" head=\"year\"\n@x2 syntax.clause form=interrogative auxiliary=\"did\" verb=\"acknowledge\" subject=$x3\n@x3 syntax.nominal dependent=\"Parker\" head=\"Brothers\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x5\n@x5 syntax.clause form=declarative verb=\"apologize\"\n@x6 syntax.relation marker=\"for\" from=$x5 to=$x7\n@x7 syntax.nominal dependent=\"a\" dependent=\"spelling\" head=\"error\"\n@x8 syntax.relation marker=\"in\" from=$x7 to=$x9\n@x9 syntax.nominal dependent=\"the\" head=\"game\"",
+              "sourceId": "user-passage:sha256:637777f32062306c6f7478b771ee0b4742b1665fd0a79b18fcdcb895ddcf1f16",
+              "originalGoals": [
+                "@g1 semantic-goal.query concept=\"acknowledge\" tense=past agent=$q1 time=\"year\"\n@q1 semantic-goal.query name=\"Parker\" name=\"Brothers\"",
+                "@g1 semantic-goal.info concept=\"apologize\" tense=present agent=$q1 purpose=$i1\n@q1 semantic-goal.query name=\"Parker\" name=\"Brothers\"\n@i1 semantic-goal.info concept=\"error\" property=\"spelling\" location=$q2\n@q2 semantic-goal.query concept=\"game\""
+              ]
+            },
+            "evidence": {
+              "recoveredQuestion": true,
+              "originalQuestion": "In what year did Parker Brothers acknowledge and apologize for a spelling error in the game?",
+              "originalSemanticGoals": [
+                "@g1 semantic-goal.query concept=\"acknowledge\" tense=past agent=$q1 time=\"year\"\n@q1 semantic-goal.query name=\"Parker\" name=\"Brothers\"",
+                "@g1 semantic-goal.info concept=\"apologize\" tense=present agent=$q1 purpose=$i1\n@q1 semantic-goal.query name=\"Parker\" name=\"Brothers\"\n@i1 semantic-goal.info concept=\"error\" property=\"spelling\" location=$q2\n@q2 semantic-goal.query concept=\"game\""
+              ],
+              "originalSyntax": [
+                "@x0 syntax.relation marker=\"In\" from=$x2 to=$x1\n@x1 syntax.nominal dependent=\"what\" head=\"year\"\n@x2 syntax.clause form=interrogative auxiliary=\"did\" verb=\"acknowledge\" subject=$x3\n@x3 syntax.nominal dependent=\"Parker\" head=\"Brothers\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x5\n@x5 syntax.clause form=declarative verb=\"apologize\"\n@x6 syntax.relation marker=\"for\" from=$x5 to=$x7\n@x7 syntax.nominal dependent=\"a\" dependent=\"spelling\" head=\"error\"\n@x8 syntax.relation marker=\"in\" from=$x7 to=$x9\n@x9 syntax.nominal dependent=\"the\" head=\"game\""
+              ],
+              "sourceId": "user-passage:sha256:637777f32062306c6f7478b771ee0b4742b1665fd0a79b18fcdcb895ddcf1f16",
+              "originalInput": "In what year did Parker Brothers acknowledge and apologize for a spelling error in the game?",
+              "correctedInput": "In what year did Parker Brethren acknowledge and apologize for a spelling error in the game?"
+            },
+            "observation": {
+              "tool": "knowledge.verify-passage-answer",
+              "status": "ok",
+              "complete": true,
+              "epistemic": "observed"
+            },
+            "citation": {
+              "id": "user-passage:sha256:637777f32062306c6f7478b771ee0b4742b1665fd0a79b18fcdcb895ddcf1f16",
+              "sourceType": "user",
+              "start": 326,
+              "end": 330,
+              "answer": "1995"
+            }
+          }
+        ],
+        "answer": "1995",
+        "trainLabel": {
+          "answerable": true,
+          "exactAnswerAliasMatched": true
+        }
+      }
+    },
+    {
+      "input": "What was a major reason and justification for the Europian wars of religion?",
+      "reader": "brainvss",
+      "spell": true,
+      "context": [],
+      "scope": {
+        "kind": "user-supplied passage",
+        "sourceId": "user-passage:sha256:5636fb8abf7356354ff345545d2ff13afd97d8cd899173cf01ff33bb45053aee",
+        "dataPath": [
+          "data",
+          34,
+          "paragraphs",
+          11,
+          "qas",
+          2
+        ],
+        "articleTitle": "Heresy",
+        "articleUrl": "https://en.wikipedia.org/wiki/Heresy",
+        "questionId": "56de71114396321400ee28fd",
+        "passageUtf16Length": 418
+      },
+      "intended": "Ask for one explanation described as both a reason and a justification, scoped to the wars of religion named in the question.",
+      "originalFailure": "A coordinated nominal answering one WH slot becomes two semantic queries.",
+      "originalReading": {
+        "goals": [
+          {
+            "kind": "query",
+            "sop": "@g1 semantic-goal.query concept=\"reason\" property=\"major\" topic=$q1\n@q1 semantic-goal.query concept=\"war\" name=\"Europian\" quantity=several possessor=\"religion\""
+          },
+          {
+            "kind": "query",
+            "sop": "@g1 semantic-goal.query concept=\"justification\" topic=$q1\n@q1 semantic-goal.query concept=\"war\" name=\"Europian\" quantity=several possessor=\"religion\""
+          }
+        ],
+        "syntax": [
+          "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x3\n@x2 syntax.nominal dependent=\"a\" dependent=\"major\" head=\"reason\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"justification\"\n@x5 syntax.relation marker=\"for\" from=$x3 to=$x6\n@x6 syntax.nominal dependent=\"the\" dependent=\"Europian\" head=\"wars\"\n@x7 syntax.relation marker=\"of\" from=$x6 to=$x8\n@x8 syntax.nominal head=\"religion\""
+        ],
+        "unread": [],
+        "error": null
+      },
+      "workbenchReading": {
+        "spellOutput": "What was a major reason and justification for the Europian wars of religion?",
+        "spellStatus": "Spelling preserved",
+        "syntaxStage": {
+          "summary": "brainvss · 1 syntax circuit(s)",
+          "detail": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x3\n@x2 syntax.nominal dependent=\"a\" dependent=\"major\" head=\"reason\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"justification\"\n@x5 syntax.relation marker=\"for\" from=$x3 to=$x6\n@x6 syntax.nominal dependent=\"the\" dependent=\"Europian\" head=\"wars\"\n@x7 syntax.relation marker=\"of\" from=$x6 to=$x8\n@x8 syntax.nominal head=\"religion\""
+        },
+        "semanticStage": {
+          "summary": "query, query",
+          "detail": "@g1 semantic-goal.query concept=\"reason\" property=\"major\" topic=$q1\n@q1 semantic-goal.query concept=\"war\" name=\"Europian\" quantity=several possessor=\"religion\"\n\n@g1 semantic-goal.query concept=\"justification\" topic=$q1\n@q1 semantic-goal.query concept=\"war\" name=\"Europian\" quantity=several possessor=\"religion\""
+        }
+      },
+      "outcome": {
+        "traceStage": "knowledge.verify-passage-answer · tool_stopped",
+        "trace": [
+          {
+            "skill": "supplied-passage-question",
+            "tool": "knowledge.verify-passage-answer",
+            "status": "tool_stopped",
+            "calls": [
+              {
+                "handler": "knowledge.search-passages",
+                "operation": "workbench_turn_1_attempt_1_operation_1"
+              }
+            ],
+            "selectedInput": {
+              "text": "What was a major reason and justification for the Europian wars of religion?",
+              "semanticGoal": "@question semantic-goal.query concept=\"passage-question\" theme=asked",
+              "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x3\n@x2 syntax.nominal dependent=\"a\" dependent=\"major\" head=\"reason\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"justification\"\n@x5 syntax.relation marker=\"for\" from=$x3 to=$x6\n@x6 syntax.nominal dependent=\"the\" dependent=\"Europian\" head=\"wars\"\n@x7 syntax.relation marker=\"of\" from=$x6 to=$x8\n@x8 syntax.nominal head=\"religion\"",
+              "sourceId": "user-passage:sha256:5636fb8abf7356354ff345545d2ff13afd97d8cd899173cf01ff33bb45053aee",
+              "originalGoals": [
+                "@g1 semantic-goal.query concept=\"reason\" property=\"major\" topic=$q1\n@q1 semantic-goal.query concept=\"war\" name=\"Europian\" quantity=several possessor=\"religion\"",
+                "@g1 semantic-goal.query concept=\"justification\" topic=$q1\n@q1 semantic-goal.query concept=\"war\" name=\"Europian\" quantity=several possessor=\"religion\""
+              ]
+            },
+            "evidence": {
+              "recoveredQuestion": true,
+              "originalQuestion": "What was a major reason and justification for the Europian wars of religion?",
+              "originalSemanticGoals": [
+                "@g1 semantic-goal.query concept=\"reason\" property=\"major\" topic=$q1\n@q1 semantic-goal.query concept=\"war\" name=\"Europian\" quantity=several possessor=\"religion\"",
+                "@g1 semantic-goal.query concept=\"justification\" topic=$q1\n@q1 semantic-goal.query concept=\"war\" name=\"Europian\" quantity=several possessor=\"religion\""
+              ],
+              "originalSyntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"was\" complement=$x0 subject=$x3\n@x2 syntax.nominal dependent=\"a\" dependent=\"major\" head=\"reason\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"justification\"\n@x5 syntax.relation marker=\"for\" from=$x3 to=$x6\n@x6 syntax.nominal dependent=\"the\" dependent=\"Europian\" head=\"wars\"\n@x7 syntax.relation marker=\"of\" from=$x6 to=$x8\n@x8 syntax.nominal head=\"religion\"",
+              "sourceId": "user-passage:sha256:5636fb8abf7356354ff345545d2ff13afd97d8cd899173cf01ff33bb45053aee"
+            },
+            "stopped": {
+              "tool": "knowledge.search-passages",
+              "status": "not-found",
+              "summary": "The selected passage did not identify the named subject of your question."
+            }
+          }
+        ],
+        "answer": "The selected passage did not identify the named subject of your question.",
+        "trainLabel": {
+          "answerable": true
+        }
+      }
+    },
+    {
+      "input": "What are three characteristics that can be employed to characterize natural features?",
+      "reader": "brainvss",
+      "spell": true,
+      "context": [],
+      "scope": {
+        "kind": "user-supplied passage",
+        "sourceId": "user-passage:sha256:84ec5c1377fa121f86d2cf9e1522f440f8f03ec44fa8c007c8f69699ac1972ac",
+        "dataPath": [
+          "data",
+          30,
+          "paragraphs",
+          1,
+          "qas",
+          2
+        ],
+        "articleTitle": "Southern_Europe",
+        "articleUrl": "https://en.wikipedia.org/wiki/Southern_Europe",
+        "questionId": "5a6318cd68151a001a9221ce",
+        "passageUtf16Length": 213
+      },
+      "intended": "Ask which three characteristics can be used to characterize natural features. The modality describes the proposed characteristics.",
+      "originalFailure": "Embedded descriptive modality causes the ordinary fact-question filter to reject the query.",
+      "originalReading": {
+        "goals": [
+          {
+            "kind": "query",
+            "sop": "@g1 semantic-goal.query concept=\"characteristic\" property=$q1 quantity=3\n@q1 semantic-goal.query concept=\"employ\" tense=present modality=possibility theme=$q2\n@q2 semantic-goal.query concept=\"characterize\" theme=$q3\n@q3 semantic-goal.query concept=\"feature\" property=\"natural\" quantity=several"
+          }
+        ],
+        "syntax": [
+          "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"are\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"three\" head=\"characteristics\"\n@x3 syntax.relation marker=\"that\" from=$x2 to=$x4\n@x4 syntax.clause form=declarative auxiliary=\"can\" auxiliary=\"be\" verb=\"employed\"\n@x5 syntax.relation marker=\"to\" from=$x4 to=$x6\n@x6 syntax.clause form=nonfinite verb=\"characterize\" complement=$x7\n@x7 syntax.nominal dependent=\"natural\" head=\"features\""
+        ],
+        "unread": [],
+        "error": null
+      },
+      "workbenchReading": {
+        "spellOutput": "What are three characteristics that can be employed to characterize natural features?",
+        "spellStatus": "Spelling preserved",
+        "syntaxStage": {
+          "summary": "brainvss · 1 syntax circuit(s)",
+          "detail": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"are\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"three\" head=\"characteristics\"\n@x3 syntax.relation marker=\"that\" from=$x2 to=$x4\n@x4 syntax.clause form=declarative auxiliary=\"can\" auxiliary=\"be\" verb=\"employed\"\n@x5 syntax.relation marker=\"to\" from=$x4 to=$x6\n@x6 syntax.clause form=nonfinite verb=\"characterize\" complement=$x7\n@x7 syntax.nominal dependent=\"natural\" head=\"features\""
+        },
+        "semanticStage": {
+          "summary": "query",
+          "detail": "@g1 semantic-goal.query concept=\"characteristic\" property=$q1 quantity=3\n@q1 semantic-goal.query concept=\"employ\" tense=present modality=possibility theme=$q2\n@q2 semantic-goal.query concept=\"characterize\" theme=$q3\n@q3 semantic-goal.query concept=\"feature\" property=\"natural\" quantity=several"
+        }
+      },
+      "outcome": {
+        "traceStage": "knowledge.verify-passage-answer · tool_stopped",
+        "trace": [
+          {
+            "skill": "supplied-passage-question",
+            "tool": "knowledge.verify-passage-answer",
+            "status": "tool_stopped",
+            "calls": [
+              {
+                "handler": "knowledge.search-passages",
+                "operation": "workbench_turn_1_attempt_1_operation_1"
+              },
+              {
+                "handler": "knowledge.extract-passage-answer",
+                "operation": "workbench_turn_1_attempt_1_operation_2"
+              }
+            ],
+            "selectedInput": {
+              "text": "What are three characteristics that can be employed to characterize natural features?",
+              "semanticGoal": "@question semantic-goal.query concept=\"passage-question\" theme=asked",
+              "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"are\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"three\" head=\"characteristics\"\n@x3 syntax.relation marker=\"that\" from=$x2 to=$x4\n@x4 syntax.clause form=declarative auxiliary=\"can\" auxiliary=\"be\" verb=\"employed\"\n@x5 syntax.relation marker=\"to\" from=$x4 to=$x6\n@x6 syntax.clause form=nonfinite verb=\"characterize\" complement=$x7\n@x7 syntax.nominal dependent=\"natural\" head=\"features\"",
+              "sourceId": "user-passage:sha256:84ec5c1377fa121f86d2cf9e1522f440f8f03ec44fa8c007c8f69699ac1972ac",
+              "originalGoals": [
+                "@g1 semantic-goal.query concept=\"characteristic\" property=$q1 quantity=3\n@q1 semantic-goal.query concept=\"employ\" tense=present modality=possibility theme=$q2\n@q2 semantic-goal.query concept=\"characterize\" theme=$q3\n@q3 semantic-goal.query concept=\"feature\" property=\"natural\" quantity=several"
+              ]
+            },
+            "evidence": {
+              "recoveredQuestion": true,
+              "originalQuestion": "What are three characteristics that can be employed to characterize natural features?",
+              "originalSemanticGoals": [
+                "@g1 semantic-goal.query concept=\"characteristic\" property=$q1 quantity=3\n@q1 semantic-goal.query concept=\"employ\" tense=present modality=possibility theme=$q2\n@q2 semantic-goal.query concept=\"characterize\" theme=$q3\n@q3 semantic-goal.query concept=\"feature\" property=\"natural\" quantity=several"
+              ],
+              "originalSyntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"are\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"three\" head=\"characteristics\"\n@x3 syntax.relation marker=\"that\" from=$x2 to=$x4\n@x4 syntax.clause form=declarative auxiliary=\"can\" auxiliary=\"be\" verb=\"employed\"\n@x5 syntax.relation marker=\"to\" from=$x4 to=$x6\n@x6 syntax.clause form=nonfinite verb=\"characterize\" complement=$x7\n@x7 syntax.nominal dependent=\"natural\" head=\"features\"",
+              "sourceId": "user-passage:sha256:84ec5c1377fa121f86d2cf9e1522f440f8f03ec44fa8c007c8f69699ac1972ac"
+            },
+            "stopped": {
+              "tool": "knowledge.extract-passage-answer",
+              "status": "not-found",
+              "summary": "The available passages did not support a sufficiently confident answer."
+            }
+          }
+        ],
+        "answer": "The available passages did not support a sufficiently confident answer.",
+        "trainLabel": {
+          "answerable": false
+        }
+      }
+    },
+    {
+      "input": "What, according to Ruskin, should looking at architecture contribute to its viewer?",
+      "reader": "brainvss",
+      "spell": true,
+      "context": [],
+      "scope": {
+        "kind": "user-supplied passage",
+        "sourceId": "user-passage:sha256:3658abef9834a99edc64695244d1925911c248a76d8f6e4a89972a40fbcacccf",
+        "dataPath": [
+          "data",
+          28,
+          "paragraphs",
+          4,
+          "qas",
+          4
+        ],
+        "articleTitle": "Architecture",
+        "articleUrl": "https://en.wikipedia.org/wiki/Architecture",
+        "questionId": "56e472028c00841900fbaf8e",
+        "passageUtf16Length": 332
+      },
+      "intended": "Ask what looking at architecture should contribute to its viewer, according to Ruskin. Preserve both the attribution and the modal claim.",
+      "originalFailure": "The formalizer puts looking at the root and attaches contribute as a property. The resulting modality also fails the ordinary fact-question filter.",
+      "originalReading": {
+        "goals": [
+          {
+            "kind": "query",
+            "sop": "@g1 semantic-goal.query concept=\"look\" tense=present modality=necessity theme=asked theme=$q1 source=\"Ruskin\"\n@q1 semantic-goal.query concept=\"architecture\" property=$q2\n@q2 semantic-goal.query concept=\"contribute\" destination=$q3\n@q3 semantic-goal.query concept=\"viewer\" possessor=\"Ruskin\""
+          }
+        ],
+        "syntax": [
+          "@x0 syntax.nominal head=\"What\"\n@x1 syntax.relation marker=\"according to\" from=$x3 to=$x2\n@x2 syntax.nominal head=\"Ruskin\"\n@x3 syntax.clause form=interrogative auxiliary=\"should\" verb=\"looking\" complement=$x0\n@x4 syntax.relation marker=\"at\" from=$x3 to=$x5\n@x5 syntax.nominal head=\"architecture\"\n@x7 syntax.clause form=nonfinite verb=\"contribute\"\n@x8 syntax.relation marker=\"to\" from=$x7 to=$x9\n@x9 syntax.nominal dependent=\"its\" head=\"viewer\"\n@x6 syntax.relation from=$x5 to=$x7"
+        ],
+        "unread": [],
+        "error": null
+      },
+      "workbenchReading": {
+        "spellOutput": "What, according to Ruskin, should looking at architecture contribute to its viewer?",
+        "spellStatus": "Spelling preserved",
+        "syntaxStage": {
+          "summary": "brainvss · 1 syntax circuit(s)",
+          "detail": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.relation marker=\"according to\" from=$x3 to=$x2\n@x2 syntax.nominal head=\"Ruskin\"\n@x3 syntax.clause form=interrogative auxiliary=\"should\" verb=\"looking\" complement=$x0\n@x4 syntax.relation marker=\"at\" from=$x3 to=$x5\n@x5 syntax.nominal head=\"architecture\"\n@x7 syntax.clause form=nonfinite verb=\"contribute\"\n@x8 syntax.relation marker=\"to\" from=$x7 to=$x9\n@x9 syntax.nominal dependent=\"its\" head=\"viewer\"\n@x6 syntax.relation from=$x5 to=$x7"
+        },
+        "semanticStage": {
+          "summary": "query",
+          "detail": "@g1 semantic-goal.query concept=\"look\" tense=present modality=necessity theme=asked theme=$q1 source=\"Ruskin\"\n@q1 semantic-goal.query concept=\"architecture\" property=$q2\n@q2 semantic-goal.query concept=\"contribute\" destination=$q3\n@q3 semantic-goal.query concept=\"viewer\" possessor=\"Ruskin\""
+        }
+      },
+      "outcome": {
+        "traceStage": "knowledge.verify-passage-answer · solved",
+        "trace": [
+          {
+            "skill": "supplied-passage-question",
+            "tool": "knowledge.verify-passage-answer",
+            "status": "solved",
+            "calls": [
+              {
+                "handler": "knowledge.search-passages",
+                "operation": "workbench_turn_1_attempt_1_operation_1"
+              },
+              {
+                "handler": "knowledge.extract-passage-answer",
+                "operation": "workbench_turn_1_attempt_1_operation_2"
+              },
+              {
+                "handler": "knowledge.verify-passage-answer",
+                "operation": "workbench_turn_1_attempt_1_operation_3"
+              }
+            ],
+            "selectedInput": {
+              "text": "What, according to Ruskin, should looking at architecture contribute to its viewer?",
+              "semanticGoal": "@question semantic-goal.query concept=\"passage-question\" theme=asked",
+              "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.relation marker=\"according to\" from=$x3 to=$x2\n@x2 syntax.nominal head=\"Ruskin\"\n@x3 syntax.clause form=interrogative auxiliary=\"should\" verb=\"looking\" complement=$x0\n@x4 syntax.relation marker=\"at\" from=$x3 to=$x5\n@x5 syntax.nominal head=\"architecture\"\n@x7 syntax.clause form=nonfinite verb=\"contribute\"\n@x8 syntax.relation marker=\"to\" from=$x7 to=$x9\n@x9 syntax.nominal dependent=\"its\" head=\"viewer\"\n@x6 syntax.relation from=$x5 to=$x7",
+              "sourceId": "user-passage:sha256:3658abef9834a99edc64695244d1925911c248a76d8f6e4a89972a40fbcacccf",
+              "originalGoals": [
+                "@g1 semantic-goal.query concept=\"look\" tense=present modality=necessity theme=asked theme=$q1 source=\"Ruskin\"\n@q1 semantic-goal.query concept=\"architecture\" property=$q2\n@q2 semantic-goal.query concept=\"contribute\" destination=$q3\n@q3 semantic-goal.query concept=\"viewer\" possessor=\"Ruskin\""
+              ]
+            },
+            "evidence": {
+              "recoveredQuestion": true,
+              "originalQuestion": "What, according to Ruskin, should looking at architecture contribute to its viewer?",
+              "originalSemanticGoals": [
+                "@g1 semantic-goal.query concept=\"look\" tense=present modality=necessity theme=asked theme=$q1 source=\"Ruskin\"\n@q1 semantic-goal.query concept=\"architecture\" property=$q2\n@q2 semantic-goal.query concept=\"contribute\" destination=$q3\n@q3 semantic-goal.query concept=\"viewer\" possessor=\"Ruskin\""
+              ],
+              "originalSyntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.relation marker=\"according to\" from=$x3 to=$x2\n@x2 syntax.nominal head=\"Ruskin\"\n@x3 syntax.clause form=interrogative auxiliary=\"should\" verb=\"looking\" complement=$x0\n@x4 syntax.relation marker=\"at\" from=$x3 to=$x5\n@x5 syntax.nominal head=\"architecture\"\n@x7 syntax.clause form=nonfinite verb=\"contribute\"\n@x8 syntax.relation marker=\"to\" from=$x7 to=$x9\n@x9 syntax.nominal dependent=\"its\" head=\"viewer\"\n@x6 syntax.relation from=$x5 to=$x7",
+              "sourceId": "user-passage:sha256:3658abef9834a99edc64695244d1925911c248a76d8f6e4a89972a40fbcacccf"
+            },
+            "observation": {
+              "tool": "knowledge.verify-passage-answer",
+              "status": "ok",
+              "complete": true,
+              "epistemic": "observed"
+            },
+            "citation": {
+              "id": "user-passage:sha256:3658abef9834a99edc64695244d1925911c248a76d8f6e4a89972a40fbcacccf",
+              "sourceType": "user",
+              "start": 296,
+              "end": 330,
+              "answer": "mental health, power, and pleasure"
+            }
+          }
+        ],
+        "answer": "mental health, power, and pleasure",
+        "trainLabel": {
+          "answerable": true,
+          "exactAnswerAliasMatched": false
+        }
+      }
+    },
+    {
+      "input": "What are three aspects of the environment of southern Europe that can be used to distinguish the region?",
+      "reader": "brainvss",
+      "spell": true,
+      "context": [],
+      "scope": {
+        "kind": "user-supplied passage",
+        "sourceId": "user-passage:sha256:84ec5c1377fa121f86d2cf9e1522f440f8f03ec44fa8c007c8f69699ac1972ac",
+        "dataPath": [
+          "data",
+          30,
+          "paragraphs",
+          1,
+          "qas",
+          1
+        ],
+        "articleTitle": "Southern_Europe",
+        "articleUrl": "https://en.wikipedia.org/wiki/Southern_Europe",
+        "questionId": "56de3455cffd8e1900b4b675",
+        "passageUtf16Length": 213
+      },
+      "intended": "Ask which three aspects of southern Europe’s environment can distinguish the region. Preserve the number, entity and descriptive subordinate clause.",
+      "originalFailure": "The descriptive modal relative clause fails the ordinary fact-question filter.",
+      "originalReading": {
+        "goals": [
+          {
+            "kind": "query",
+            "sop": "@g1 semantic-goal.query concept=\"aspect\" quantity=3 possessor=$q1\n@q1 semantic-goal.query concept=\"environment\" property=$q3 possessor=$q2\n@q3 semantic-goal.query concept=\"use\" tense=present modality=possibility theme=$q4\n@q4 semantic-goal.query concept=\"distinguish\" theme=$q5\n@q5 semantic-goal.query concept=\"region\"\n@q2 semantic-goal.query name=\"Europe\" property=\"southern\""
+          }
+        ],
+        "syntax": [
+          "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"are\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"three\" head=\"aspects\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"environment\"\n@x5 syntax.relation marker=\"of\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"southern\" head=\"Europe\"\n@x7 syntax.relation marker=\"that\" from=$x4 to=$x8\n@x8 syntax.clause form=declarative auxiliary=\"can\" auxiliary=\"be\" verb=\"used\"\n@x9 syntax.relation marker=\"to\" from=$x8 to=$x10\n@x10 syntax.clause form=nonfinite verb=\"distinguish\" complement=$x11\n@x11 syntax.nominal dependent=\"the\" head=\"region\""
+        ],
+        "unread": [],
+        "error": null
+      },
+      "workbenchReading": {
+        "spellOutput": "What are three aspects of the environment of southern Europe that can be used to distinguish the region?",
+        "spellStatus": "Spelling preserved",
+        "syntaxStage": {
+          "summary": "brainvss · 1 syntax circuit(s)",
+          "detail": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"are\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"three\" head=\"aspects\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"environment\"\n@x5 syntax.relation marker=\"of\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"southern\" head=\"Europe\"\n@x7 syntax.relation marker=\"that\" from=$x4 to=$x8\n@x8 syntax.clause form=declarative auxiliary=\"can\" auxiliary=\"be\" verb=\"used\"\n@x9 syntax.relation marker=\"to\" from=$x8 to=$x10\n@x10 syntax.clause form=nonfinite verb=\"distinguish\" complement=$x11\n@x11 syntax.nominal dependent=\"the\" head=\"region\""
+        },
+        "semanticStage": {
+          "summary": "query",
+          "detail": "@g1 semantic-goal.query concept=\"aspect\" quantity=3 possessor=$q1\n@q1 semantic-goal.query concept=\"environment\" property=$q3 possessor=$q2\n@q3 semantic-goal.query concept=\"use\" tense=present modality=possibility theme=$q4\n@q4 semantic-goal.query concept=\"distinguish\" theme=$q5\n@q5 semantic-goal.query concept=\"region\"\n@q2 semantic-goal.query name=\"Europe\" property=\"southern\""
+        }
+      },
+      "outcome": {
+        "traceStage": "knowledge.verify-passage-answer · tool_stopped",
+        "trace": [
+          {
+            "skill": "supplied-passage-question",
+            "tool": "knowledge.verify-passage-answer",
+            "status": "tool_stopped",
+            "calls": [
+              {
+                "handler": "knowledge.search-passages",
+                "operation": "workbench_turn_1_attempt_1_operation_1"
+              },
+              {
+                "handler": "knowledge.extract-passage-answer",
+                "operation": "workbench_turn_1_attempt_1_operation_2"
+              }
+            ],
+            "selectedInput": {
+              "text": "What are three aspects of the environment of southern Europe that can be used to distinguish the region?",
+              "semanticGoal": "@question semantic-goal.query concept=\"passage-question\" theme=asked",
+              "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"are\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"three\" head=\"aspects\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"environment\"\n@x5 syntax.relation marker=\"of\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"southern\" head=\"Europe\"\n@x7 syntax.relation marker=\"that\" from=$x4 to=$x8\n@x8 syntax.clause form=declarative auxiliary=\"can\" auxiliary=\"be\" verb=\"used\"\n@x9 syntax.relation marker=\"to\" from=$x8 to=$x10\n@x10 syntax.clause form=nonfinite verb=\"distinguish\" complement=$x11\n@x11 syntax.nominal dependent=\"the\" head=\"region\"",
+              "sourceId": "user-passage:sha256:84ec5c1377fa121f86d2cf9e1522f440f8f03ec44fa8c007c8f69699ac1972ac",
+              "originalGoals": [
+                "@g1 semantic-goal.query concept=\"aspect\" quantity=3 possessor=$q1\n@q1 semantic-goal.query concept=\"environment\" property=$q3 possessor=$q2\n@q3 semantic-goal.query concept=\"use\" tense=present modality=possibility theme=$q4\n@q4 semantic-goal.query concept=\"distinguish\" theme=$q5\n@q5 semantic-goal.query concept=\"region\"\n@q2 semantic-goal.query name=\"Europe\" property=\"southern\""
+              ]
+            },
+            "evidence": {
+              "recoveredQuestion": true,
+              "originalQuestion": "What are three aspects of the environment of southern Europe that can be used to distinguish the region?",
+              "originalSemanticGoals": [
+                "@g1 semantic-goal.query concept=\"aspect\" quantity=3 possessor=$q1\n@q1 semantic-goal.query concept=\"environment\" property=$q3 possessor=$q2\n@q3 semantic-goal.query concept=\"use\" tense=present modality=possibility theme=$q4\n@q4 semantic-goal.query concept=\"distinguish\" theme=$q5\n@q5 semantic-goal.query concept=\"region\"\n@q2 semantic-goal.query name=\"Europe\" property=\"southern\""
+              ],
+              "originalSyntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"are\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"three\" head=\"aspects\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"environment\"\n@x5 syntax.relation marker=\"of\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"southern\" head=\"Europe\"\n@x7 syntax.relation marker=\"that\" from=$x4 to=$x8\n@x8 syntax.clause form=declarative auxiliary=\"can\" auxiliary=\"be\" verb=\"used\"\n@x9 syntax.relation marker=\"to\" from=$x8 to=$x10\n@x10 syntax.clause form=nonfinite verb=\"distinguish\" complement=$x11\n@x11 syntax.nominal dependent=\"the\" head=\"region\"",
+              "sourceId": "user-passage:sha256:84ec5c1377fa121f86d2cf9e1522f440f8f03ec44fa8c007c8f69699ac1972ac"
+            },
+            "stopped": {
+              "tool": "knowledge.extract-passage-answer",
+              "status": "not-found",
+              "summary": "The available passages did not support a sufficiently confident answer."
+            }
+          }
+        ],
+        "answer": "The available passages did not support a sufficiently confident answer.",
+        "trainLabel": {
+          "answerable": true
+        }
+      }
+    },
+    {
+      "input": "In 1963, a notable double agent providing valuable and high-quality reporting for The Times during a war in the late 1930s eventually defected to which country?",
+      "reader": "brainvss",
+      "spell": true,
+      "context": [],
+      "scope": {
+        "kind": "user-supplied passage",
+        "sourceId": "user-passage:sha256:e8ba27b0757eb688873e6eee44221631ae3daa9510b845403a7f21b62ea7c7b3",
+        "dataPath": [
+          "data",
+          95,
+          "paragraphs",
+          15,
+          "qas",
+          3
+        ],
+        "articleTitle": "The_Times",
+        "articleUrl": "https://en.wikipedia.org/wiki/The_Times",
+        "questionId": "5705f88475f01819005e77f3",
+        "passageUtf16Length": 396
+      },
+      "intended": "Ask which country the double agent defected to. Attach the timing and reporting descriptions to the same agent while retaining the country slot.",
+      "originalFailure": "Syntax represents the question as a fragment with nonfinite clauses. The semantic reading assigns country as a literal destination rather than an open WH slot.",
+      "originalReading": {
+        "goals": [
+          {
+            "kind": "query",
+            "sop": "@g1 semantic-goal.query concept=\"agent\" property=\"notable\" property=\"double\" property=$q1\n@q1 semantic-goal.query concept=\"provide\" theme=$q2 time=$q3\n@q2 semantic-goal.query concept=\"reporting\" property=\"valuable\" property=\"high\" property=\"quality\" beneficiary=$q4\n@q4 semantic-goal.query name=\"The\" name=\"Times\"\n@q3 semantic-goal.query concept=\"war\" relation=during time=$q5\n@q5 semantic-goal.query concept=\"1930\" property=\"late\" property=$q6 quantity=several\n@q6 semantic-goal.query concept=\"defect\" destination=\"country\" manner=\"eventually\""
+          }
+        ],
+        "syntax": [
+          "@x0 syntax.clause form=fragment modifier=\"In\" modifier=\"1963\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"notable\" dependent=\"double\" head=\"agent\"\n@x3 syntax.clause form=nonfinite verb=\"providing\" complement=$x4\n@x4 syntax.nominal dependent=\"valuable\" dependent=\"and\" dependent=\"high\" dependent=\"quality\" head=\"reporting\"\n@x5 syntax.relation marker=\"for\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"The\" head=\"Times\"\n@x7 syntax.relation marker=\"during\" from=$x3 to=$x8\n@x8 syntax.nominal dependent=\"a\" head=\"war\"\n@x9 syntax.relation marker=\"in\" from=$x8 to=$x10\n@x10 syntax.nominal dependent=\"the\" dependent=\"late\" head=\"1930s\"\n@x12 syntax.clause form=nonfinite modifier=\"eventually\" verb=\"defected\"\n@x13 syntax.relation marker=\"to\" from=$x12 to=$x14\n@x14 syntax.nominal dependent=\"which\" head=\"country\"\n@x2 syntax.relation from=$x1 to=$x3\n@x11 syntax.relation from=$x10 to=$x12"
+        ],
+        "unread": [],
+        "error": null
+      },
+      "workbenchReading": {
+        "spellOutput": "In 1963, a notable double agent providing valuable and high-quality reporting for The Times during a war in the late 1930s eventually defected to which country?",
+        "spellStatus": "Spelling preserved",
+        "syntaxStage": {
+          "summary": "brainvss · 1 syntax circuit(s)",
+          "detail": "@x0 syntax.clause form=fragment modifier=\"In\" modifier=\"1963\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"notable\" dependent=\"double\" head=\"agent\"\n@x3 syntax.clause form=nonfinite verb=\"providing\" complement=$x4\n@x4 syntax.nominal dependent=\"valuable\" dependent=\"and\" dependent=\"high\" dependent=\"quality\" head=\"reporting\"\n@x5 syntax.relation marker=\"for\" from=$x4 to=$x6\n@x6 syntax.nominal dependent=\"The\" head=\"Times\"\n@x7 syntax.relation marker=\"during\" from=$x3 to=$x8\n@x8 syntax.nominal dependent=\"a\" head=\"war\"\n@x9 syntax.relation marker=\"in\" from=$x8 to=$x10\n@x10 syntax.nominal dependent=\"the\" dependent=\"late\" head=\"1930s\"\n@x12 syntax.clause form=nonfinite modifier=\"eventually\" verb=\"defected\"\n@x13 syntax.relation marker=\"to\" from=$x12 to=$x14\n@x14 syntax.nominal dependent=\"which\" head=\"country\"\n@x2 syntax.relation from=$x1 to=$x3\n@x11 syntax.relation from=$x10 to=$x12"
+        },
+        "semanticStage": {
+          "summary": "query",
+          "detail": "@g1 semantic-goal.query concept=\"agent\" property=\"notable\" property=\"double\" property=$q1\n@q1 semantic-goal.query concept=\"provide\" theme=$q2 time=$q3\n@q2 semantic-goal.query concept=\"reporting\" property=\"valuable\" property=\"high\" property=\"quality\" beneficiary=$q4\n@q4 semantic-goal.query name=\"The\" name=\"Times\"\n@q3 semantic-goal.query concept=\"war\" relation=during time=$q5\n@q5 semantic-goal.query concept=\"1930\" property=\"late\" property=$q6 quantity=several\n@q6 semantic-goal.query concept=\"defect\" destination=\"country\" manner=\"eventually\""
+        }
+      },
+      "outcome": {
+        "traceStage": "Clarify the passage question",
+        "trace": {
+          "status": "needs_input",
+          "calls": []
+        },
+        "answer": "Which detail in your passage should I look for?",
+        "trainLabel": {
+          "answerable": true
+        }
+      }
+    }
+  ]
+}
