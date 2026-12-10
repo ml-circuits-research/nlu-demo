@@ -7,7 +7,7 @@ import {parseArgs} from 'node:util';
 import {Worker, isMainThread, parentPort, workerData} from 'node:worker_threads';
 import {score} from './score.mjs';
 
-const release = '56b87f1864360bdb6e5adf5cac34cc4b322e556d';
+const historicalRelease = '56b87f1864360bdb6e5adf5cac34cc4b322e556d';
 const source = 'https://downloads.cs.stanford.edu/nlp/data/coqa/coqa-dev-v1.0.json';
 const datasetSha256 = 'dfa367a9733ce53222918d0231d9b3bedc2b8ee831a2845f62dfc70701f2540a';
 const panels = new Map([
@@ -83,12 +83,22 @@ function references(row, turn) {
 
 async function runParent() {
   const {values} = parseArgs({options: {
-    host: {type: 'string'}, source: {type: 'string'}, output: {type: 'string'}, jobs: {type: 'string'}, offset: {type: 'string'}
+    host: {type: 'string'}, source: {type: 'string'}, output: {type: 'string'}, jobs: {type: 'string'}, offset: {type: 'string'},
+    round: {type: 'string'}, revision: {type: 'string'}, predictions: {type: 'string'}
   }});
   if (!values.host) throw Error('Usage: node run.mjs --host <detached release checkout> [--source file] [--output file] [--jobs 8] [--offset 0|16]');
   const host = resolve(values.host);
-  const offset = Number(values.offset ?? 0), panel = panels.get(offset);
-  if (!panel) throw Error('Only the frozen panel offsets 0 and 16 are accepted');
+  const offset = Number(values.offset ?? 0);
+  let panel = panels.get(offset);
+  const round = Number(values.round);
+  if (values.round !== undefined) {
+    if (values.offset !== undefined || !/^[0-9a-f]{40}$/u.test(values.revision ?? ''))
+      throw Error('A rolling round requires its own pinned full host revision');
+    const rounds = JSON.parse(await readFile(new URL('rounds.json', import.meta.url)));
+    panel = rounds.rounds.find(entry => entry.round === round);
+  }
+  if (!panel) throw Error('Unknown evaluation panel');
+  const release = values.round === undefined ? historicalRelease : values.revision;
   const jobs = Number(values.jobs ?? 8);
   if (!Number.isSafeInteger(jobs) || jobs < 1 || jobs > 16) throw Error('Invalid benchmark worker count');
   const git = args => execFileSync('git', ['-C', host, ...args], {encoding: 'utf8'}).trim();
@@ -100,7 +110,14 @@ async function runParent() {
     return Buffer.from(await response.arrayBuffer());
   });
   if (sha(bytes) !== datasetSha256) throw Error('Unexpected CoQA development checksum');
-  const selected = frozenSample(JSON.parse(bytes).data, offset, panel);
+  const corpus = JSON.parse(bytes).data;
+  const byId = new Map(corpus.map(row => [row.id, row]));
+  const selected = panel.ids ? panel.ids.map(id => byId.get(id)) : frozenSample(corpus, offset, panel);
+  if (panel.ids && (new Set(panel.ids).size !== selected.length || selected.some(row => !row) ||
+      sha(selected.map(row => row.id).join('\n')) !== panel.sampleSha256 ||
+      selected.reduce((sum,row) => sum + row.questions.length, 0) !== panel.turns))
+    throw Error('Rolling panel integrity check failed');
+  const predictions = [];
   const payload = selected.map((row, sample) => ({
     sample, story: row.story, questions: row.questions.map((turn, index) => {
       if (turn.turn_id !== index + 1) throw Error('Invalid CoQA question order');
@@ -117,7 +134,9 @@ async function runParent() {
         fail(Error('Unexpected or repeated CoQA turn'));
         return;
       }
-      const scored = score(output.answer, references(row, output.turn));
+      const gold = references(row, output.turn);
+      const scored = score(output.answer, gold);
+      if (values.predictions) predictions.push({conversation:row.id, turn:output.turn, answer:output.answer});
       outcomes.set(key, {turn: output.turn, ...scored, verified: output.verified, failed: output.failed, state: output.state,
         empty: !output.answer});
     });
@@ -143,6 +162,11 @@ async function runParent() {
     elapsedSeconds: Math.round((performance.now() - started) / 100) / 10,
     first: aggregate(turns.filter(row => row.turn === 1)),
     subsequent: aggregate(turns.filter(row => row.turn > 1)), all: aggregate(turns)};
+  if (panel.ids) { delete result.offset; result.round = round; }
+  if (values.predictions) {
+    predictions.sort((a,b) => a.conversation.localeCompare(b.conversation) || a.turn-b.turn);
+    await writeFile(values.predictions, JSON.stringify({release, datasetSha256, sampleSha256:panel.sampleSha256, predictions}) + '\n');
+  }
   const data = JSON.stringify(result, null, 2) + '\n';
   if (values.output) await writeFile(values.output, data);
   process.stdout.write(data);
