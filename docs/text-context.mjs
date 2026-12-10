@@ -1,3 +1,4 @@
+import {turnActivity} from './activity.mjs';
 import {createLanguage} from './language.mjs';
 import {readerOrder} from './interpretation.mjs';
 import {isTextPassageInput, parseTextPassage} from './text-passage.mjs';
@@ -75,14 +76,19 @@ export function conversationWithTextSources(makeSession, options = {}) {
     }
     if (isTextProof(text)) {
       const reader = input.reader ?? options.reader ?? 'auto';
-      const board = await readBoard(text, shared, reader, status => emit({id,status}));
+      const board = await input.activity.measure('Read the premises, rules and conclusion', 'compileTextProof',
+        () => readBoard(text, shared, reader, status => emit({id,status})),
+        result => ({outcome:result.status ?? result.reason, detail:result.proof?.text}));
       if (!board.plan) return reject(board.reason,
         'I could not bind all the premises and the conclusion. Use one Premise, Rule or Prove line per statement.',board.attempts);
       const next = makeSession({...shared, proof:board.proof, readingText:undefined}, archive);
       await replace(next);
       return next.handleTurn(input,emit,{board});
     }
-    last = scoped && last === scoped && await scoped.acceptsFollowup(input) ? scoped : general;
+    last = scoped && last === scoped && await input.activity.measure(
+      'Check whether this message refers to the previous source', 'acceptsFollowup',
+      () => scoped.acceptsFollowup(input), accepted => ({outcome:accepted ? 'same source' : 'general chat'})
+    ) ? scoped : general;
     return last.handleTurn(input,emit);
   }
   let pending = Promise.resolve();
@@ -90,9 +96,18 @@ export function conversationWithTextSources(makeSession, options = {}) {
   return {
     handleTurn(input, emit) {
       if (closed) return Promise.reject(Error('The conversation is closed.'));
+      const activity = turnActivity(input.id, emit);
       const turn = pending.then(async () => {
         try {
-          await handleTurn(input, emit);
+          let final;
+          const forward = event => {
+            if (typeof event.answer === 'string') final = event;
+            else emit(event);
+          };
+          await activity.measure('Process the chat request', 'handleTurn', async root => {
+            await handleTurn({...input, activity:root}, forward);
+          }, () => ({outcome:final?.failed ? 'interrupted' : final?.interpretation?.path ?? 'returned'}));
+          if (final) emit(final);
         } catch (error) {
           const reason = 'context-processing-error';
           emit({id:input.id, stage:3, summary:'Context processing interrupted',

@@ -6,13 +6,21 @@ export function readerOrder(reader, retryUnchanged) {
   throw new RangeError('Unknown syntax reader: ' + reader);
 }
 
-export async function interpretTurn({text, language, readers, project, mode, correct, onAttempt = () => {}}) {
+export async function interpretTurn({text, language, readers, project, mode, correct, onAttempt = () => {}, activity}) {
   const attempts = [];
   const candidates = [];
   let selected;
   async function inspect(reader, input, phase) {
     onAttempt({reader, phase});
-    const reading = await language.preview(input, reader);
+    const preview = () => language.preview(input, reader);
+    const reading = activity ? await activity.measure(
+      'Read ' + (phase === 'original' ? 'the original request' : 'the spelling correction') + ' with ' + reader,
+      reader + ' → semantic-goal', preview, value => ({
+        outcome: value.error ? 'reader error' : value.goals?.length ? 'formalized' : 'no goal',
+        detail: [...(value.syntax ?? []), ...(value.goals ?? []).map(goal => goal.sop),
+          ...(value.unread ?? []).map(part => 'Unread: ' + part)].join('\n\n').slice(0, 6000)
+      })
+    ) : await preview();
     const entry = {reader, text: input, reading};
     candidates.push(entry);
     let reason;
@@ -20,7 +28,11 @@ export async function interpretTurn({text, language, readers, project, mode, cor
     else if (reading.error) reason = 'reader-error';
     else if (!reading.goals?.length) reason = 'missing-semantic-goal';
     else {
-      entry.projection = await project(reading, {text: input});
+      const projectReading = () => project(reading, {text: input});
+      entry.projection = activity ? await activity.measure('Match the reading to a tool plan',
+        'projectSemantic', projectReading, result => ({outcome:result.status,
+          detail:result.reason ?? result.plans?.map(plan => plan.requestText).join('\n').slice(0, 5000)}))
+        : await projectReading();
       if (entry.projection.status !== 'grounded') reason = entry.projection.reason ?? 'unsupported-semantic-goal';
     }
     entry.reason = reason;
@@ -50,7 +62,9 @@ export async function interpretTurn({text, language, readers, project, mode, cor
       : reading.error || reading.unread?.length ? 0 : reading.goals.length ? 3 : 2;
     let best = candidates.reduce((a,b) => quality(b) > quality(a) ? b : a);
     if (correct) {
-      const revised = await correct(text);
+      const revised = activity ? await activity.measure('Check the original spelling', 'spellChecker.check',
+        () => correct(text), value => ({outcome:value === text ? 'unchanged' : 'revised', detail:value}))
+        : await correct(text);
       if (revised && revised !== text) {
         const entry = await inspect(best.reader, revised, 'spelling');
         if (!entry.reason) return await accept(entry, 'recovery');

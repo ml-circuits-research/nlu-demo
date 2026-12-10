@@ -8,7 +8,7 @@ test('no reading and unscoped requests ask for a concrete next input', () => {
   const checked = checkSemanticGoal('@g semantic-goal.query concept="capital" possessor="Aldeber"');
   const answer = renderProgress({checked, text: 'What is the capital of Alder?'});
   doesNotMatch(answer, /Aldeber|checked|searched|skill|quota/u);
-  match(answer, /No action was taken/);
+  match(answer, /capital.*Which person, place, or thing/u);
   match(renderProgress({checked, text: 'What is the capital of Aldeber?'}), /read the question.*capital.*Aldeber.*source/u);
   match(renderProgress({unread: ['and how long'], text: 'Where, and how long?' }), /put “and how long” in a separate sentence/u);
 });

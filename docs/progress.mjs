@@ -19,11 +19,24 @@ function readingAnchor(checked, input) {
     const value = oneLine(entries[0].value, 64);
     return appearsIn(value, input) ? value : '';
   };
-  const subject = literal('possessor') || literal('theme') || literal('agent');
   const concept = literal('concept');
-  return root?.type === 'semantic-goal.query' && subject
-    ? {subject, concept: concept === subject ? '' : concept}
-    : '';
+  if (root?.type !== 'semantic-goal.query') return '';
+  const topic = literal('topic');
+  if (topic) return {subject:topic, topic:true};
+  const subject = literal('possessor') || literal('theme') || literal('agent');
+  if (subject) return {subject, concept: concept === subject ? '' : concept};
+
+  const carrier = root.slots.find(slot => ['topic','theme','possessor'].includes(slot.key) && slot.kind === 'ref');
+  const target = carrier && checked.wires.find(wire => wire.id === carrier.value.$ref);
+  if (target) {
+    const mention = target.slots.filter(slot => ['concept','property','name'].includes(slot.key) &&
+      slot.kind === 'string').map(slot => oneLine(slot.value, 64)).filter(value => appearsIn(value, input));
+    // Use the speaker's word order and boundaries, including modifiers on a term.
+    const terms = [...new Set(mention)].sort((a,b) =>
+      input.toLowerCase().indexOf(a.toLowerCase()) - input.toLowerCase().indexOf(b.toLowerCase()));
+    if (terms.length && appearsIn(terms.join(' '), input)) return {subject:terms.join(' '), topic:true};
+  }
+  return concept ? {relation:concept} : '';
 }
 
 export function renderProgress({
@@ -116,6 +129,12 @@ export function renderProgress({
     if (!focus) return 'Which person, item, or action did you mean? Name it explicitly so I can choose the intended reading.';
   }
 
+  if (anchor?.topic)
+    return 'I understood the topic as “' + anchor.subject +
+      '”. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.';
+  if (anchor?.relation)
+    return 'I picked up “' + anchor.relation +
+      '” in your question. Which person, place, or thing should I connect it to?';
   if (anchor) {
     const subject = '“' + anchor.subject + '”';
     if (focus) {
@@ -129,6 +148,8 @@ export function renderProgress({
   if (context === 'passage')
     return 'What would you like to find out from your passage? Name the person, place, or event your question refers to.';
   if (checked?.ok)
-    return 'No action was taken on this request. What information or outcome would help you move forward?';
+    return checked.wires.find(wire => wire.id === checked.root)?.type === 'semantic-goal.task'
+      ? 'I read this as a request to do something. Which item should I act on, and what change do you want?'
+      : 'I could not reliably identify the subject of your request. What should I look up or work on?';
   return 'What would you like to find out or do? A single question or instruction will help me focus.';
 }

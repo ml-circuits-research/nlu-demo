@@ -1,3 +1,4 @@
+import {instrumentTools} from './activity.mjs';
 // Compose the installed tool and knowledge packs inside a single local session.
 import {createSemanticProjector} from './semantic-projector.mjs';
 export const asset = (path) => new URL('./build/' + path, import.meta.url);
@@ -45,7 +46,8 @@ export async function startAgent(
   proof,
   reportStatus = () => {},
   symbolicReference = true,
-  interpretationMode = 'tolerant'
+  interpretationMode = 'tolerant',
+  currentExecution = () => undefined
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -232,7 +234,7 @@ export async function startAgent(
   }
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
-    definitions,
+    definitions: instrumentTools(definitions, currentExecution),
     compiled: intents?.compiled ?? compiled,
     intuitionModel,
     intuitionRanker,
@@ -263,6 +265,10 @@ export async function startAgent(
     ground,
     projectSemantic,
     referencePlan,
+    assistedReferenceRequest(sop, evidence) {
+      return intents && !reading && !proofWorkspace && tools.lowerReferenceRequest?.(sop,
+        {...evidence, wholeQuestion:true, allowSyntax:true});
+    },
     referenceResult,
     recoverFragment: math.recover,
     groundRelational(sop, text) {

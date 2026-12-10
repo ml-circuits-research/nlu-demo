@@ -87,6 +87,12 @@ export function createSemanticProjector({
         continue;
       }
       if (reportKinds.has(root.type)) return unmatched('unconfirmed-claim');
+      const topicRequest = goals.length === 1 && intents && tools.lowerReferenceRequest?.(sop,
+        {text, wholeQuestion:true, allowSyntax:false});
+      if (topicRequest) {
+        plans.push(topicRequest);
+        continue;
+      }
       const declared=exact(sop);
       if (readPlan(declared)) {
         plans.push(annotated(declared,sop));

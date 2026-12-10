@@ -30,7 +30,7 @@ function createScopedPipeline({
     const {engineTurn, engineTurns, ...transcript} = row;
     return transcript;
   });
-  let reportStatus;
+  let reportStatus, executionScope;
   let pendingRecord;
   let language,
     agent,
@@ -88,7 +88,7 @@ function createScopedPipeline({
     );
     return [response.cnlText, ...rows].join('\n');
   }
-  async function handleTurn({id, text, reader: turnReader = reader, spell, spellingMode}, emit, supplied) {
+  async function handleTurn({id, text, reader: turnReader = reader, spell, spellingMode, activity}, emit, supplied) {
     const turn = {
       order: (archive.at(-1)?.order ?? 0) + 1,
       text: supplied?.originalInput ?? text,
@@ -158,6 +158,19 @@ function createScopedPipeline({
         priorCalls
       });
     }
+    function submit(method, request) {
+      return activity.measure('Plan, execute and check the result', 'ThinkingSession.' + method,
+        async scope => {
+          executionScope = scope;
+          try { return await agent.session[method](request); }
+          finally { executionScope = undefined; }
+        }, response => ({outcome: response.status, detail: response.cnlText}));
+    }
+    function openAgent() {
+      return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
+        () => startAgent(resources, workspace, historyForAgent, readingText, proof,
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope));
+    }
     async function execute(plans, {replan} = {}) {
       beginTurn();
       const results = [],
@@ -166,7 +179,7 @@ function createScopedPipeline({
         sources = [];
       for (const plan of queue) {
         send({status: 'Running ' + (plan.intent ?? plan.tool ?? plan.skill ?? 'the tool plan') + '…'});
-        let response = await agent.session.submit({
+        let response = await submit('submit', {
           requestText: plan.requestText
         });
         if (plan.reference) {
@@ -199,7 +212,7 @@ function createScopedPipeline({
           !strict && plans.length === 1 && agent.takePending({plan, response});
         if (carried?.ok && carried.questionId === response.question?.id) {
           recordResponse(plan, response);
-          response = await agent.session.submitText(carried.sop);
+          response = await submit('submitText', carried.sop);
         }
         recordResponse(
           carried?.ok
@@ -407,7 +420,7 @@ function createScopedPipeline({
           return;
         }
         beginTurn();
-        const response = await agent.session.submitText(reply);
+        const response = await submit('submitText', reply);
         recordResponse(
           {
             tool: response.observation?.tool,
@@ -437,8 +450,7 @@ function createScopedPipeline({
       }
       if (supplied?.board) {
         const board = supplied.board;
-        agent = await startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode);
+        agent = await openAgent();
         interpretation = {mode:interpretationMode, path:'semantic-goal', reader:board.reader, attempts:board.attempts};
         stage(0, 'Bound premises, rules and conclusion', text);
         const readings = board.readings ?? [];
@@ -449,15 +461,21 @@ function createScopedPipeline({
         return;
       }
       const readers = readerOrder(turnReader, retryUnchanged);
-      if (!language) language = await createLanguage(readers[0], resources);
-      if (!agent) {
-        send({status: 'Opening the tool library…'});
-        agent = await startAgent(resources, workspace, historyForAgent, readingText,
-          proof, (status) => reportStatus(status), symbolicReference, interpretationMode);
+      // The syntax reader and tool catalog share no mutable session state.
+      // Retain either successful initialization if its sibling fails.
+      if (!language || !agent) {
+        send({status: 'Preparing the chat session…'});
+        const setup = [];
+        if (!language) setup.push(activity.measure('Open the language reader', 'createLanguage',
+          () => createLanguage(readers[0], resources)).then(value => { language = value; }));
+        if (!agent) setup.push(openAgent().then(value => { agent = value; }));
+        const results = await Promise.allSettled(setup);
+        const failure = results.find(result => result.status === 'rejected');
+        if (failure) throw failure.reason;
       }
       send({status: 'Interpreting the request…'});
       const decision = await interpretTurn({
-        text, language, readers, mode: interpretationMode,
+        text, language, readers, activity, mode: interpretationMode,
         onAttempt: ({reader, phase}) => send({status:
           (phase === 'spelling' ? 'Reading corrected input with ' : 'Reading original input with ') + reader + '…'}),
         project: (reading, evidence) => agent.projectSemantic(reading, evidence),
@@ -573,6 +591,11 @@ function createScopedPipeline({
         return;
       }
       if (symbolicReference && !readingText && text === clean && goals.length === 1 && !unread.length) {
+        const assisted = !strict && agent.assistedReferenceRequest(goals[0].sop, {text, syntax});
+        if (assisted) {
+          await execute([assisted]);
+          return;
+        }
         const reference = agent.referencePlan(goals[0].sop, {text, syntax});
         if (reference) {
           await execute([reference]);
@@ -585,7 +608,7 @@ function createScopedPipeline({
           try {
             let request;
             while ((request = cursor.next())) {
-              const response = await agent.session.submit({requestText: request.requestText, signal: cursor.signal});
+              const response = await submit('submit', {requestText: request.requestText, signal: cursor.signal});
               recordResponse(request, response);
               await cursor.observe(response);
             }
