@@ -57,7 +57,8 @@ export async function startAgent(
   sourcePreparationQueue,
   loadSelectedPassageOptions,
   catalogEvidenceSkill,
-  rememberCatalogEvidence=false
+  rememberCatalogEvidence=false,
+  loadGraphKnowledge
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -154,7 +155,9 @@ export async function startAgent(
   const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && !selectedSource
     ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
-  const nativeCatalog=Boolean(compiled.catalogGoalText)&&resources.nativeCatalogGoals===true&&symbolicReference;
+  const graphKnowledge=compiled.catalogGoalText&&compiled.routingText&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
+    ? await loadGraphKnowledge?.() : undefined;
+  const nativeCatalog=Boolean(compiled.catalogGoalText)&&(resources.nativeCatalogGoals===true||Boolean(graphKnowledge))&&symbolicReference;
   const attestedCatalog=nativeCatalog&&Boolean(compiled.catalogAttestationText)&&resources.attestedSourceGoals===true&&
     typeof tools.collectSourceMentions==='function'&&interpretationMode==='tolerant';
   const catalogEvidence=rememberCatalogEvidence&&interpretationMode==='tolerant'&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
@@ -188,10 +191,10 @@ export async function startAgent(
     sourcePreparation=undefined;
   }
   const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
-    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(!nativeCatalog?catalogEvidence?.tools??[]:[])];
+    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(graphKnowledge?.tools??[]),...(!nativeCatalog?catalogEvidence?.tools??[]:[])];
   const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
   const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,(!nativeCatalog&&catalogEvidence?.routingText)].filter(Boolean);
-  const intents = extraRouting.length ? tools.prepareReferenceIntents(
+  const intents = extraTools.length||extraRouting.length ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...extraTools],
     [compiled.routingText,...extraRouting].join('\n'),compiled
   ) : symbolicReference && resources.referenceIntents;
@@ -299,6 +302,7 @@ export async function startAgent(
   }) : undefined;
   const agentContext = {
     catalogFacts,
+    graphStore:graphKnowledge?.store,
     ...selectedSource?.context,
     schemaVocabulary: {
       async read(input) {
@@ -442,6 +446,10 @@ export async function startAgent(
       const bound=!nativeCatalog&&reading.goals.length===1&&!reading.error&&!reading.unread?.length&&evidence.text===evidence.originalText
         && catalogFacts?.context?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
       if(bound&&intents)return {status:'grounded',plans:[bound]};
+      const graph=graphKnowledge&&intents&&reading.goals.length===1&&!reading.error&&!reading.unread?.length&&
+        evidence.text===evidence.originalText&&graphKnowledge.project(reading.goals[0].sop,
+          {text:evidence.text,syntax:reading.syntax});
+      if(graph)return {status:'grounded',plans:[graph]};
       const base=await project(reading,evidence);
       if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
         return base;

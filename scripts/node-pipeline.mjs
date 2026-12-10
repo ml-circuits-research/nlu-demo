@@ -33,7 +33,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -102,14 +102,27 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       if (error.code==='ERR_MODULE_NOT_FOUND'||error.code==='ENOENT') return undefined;
       throw error;
     }) : undefined;
-  const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,rememberCatalogEvidence,
+  let graphStore, graphSkill;
+  const loadGraphKnowledge=graphDatabasePath===undefined?undefined:()=>graphSkill??=(async()=>{
+    const [{graphCatalogTools,groundGraphCatalogProperty},{openGraphStore}]=await Promise.all([
+      import(new URL('skills/knowledge-graph/tools.mjs',goalToToolRoot)),
+      import(new URL('skills/knowledge-graph/store.mjs',goalToToolRoot))
+    ]);
+    return {tools:graphCatalogTools,project:groundGraphCatalogProperty,store:{lookup(selector,settings) {
+      graphStore??=openGraphStore(graphDatabasePath);
+      return graphStore.lookup(selector,settings);
+    }}};
+  })();
+  const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
+    rememberCatalogEvidence,loadGraphKnowledge,
     sourcePreparationQueue:lease??sourcePreparationQueue});
-  if (!lease&&!ownsResources) return pipeline;
+  if (!lease&&!ownsResources&&!loadGraphKnowledge) return pipeline;
   let closing;
   return {...pipeline,close() {
     return closing??=(async()=>{
       try {await pipeline.close();}
       finally {
+        graphStore?.close();
         await lease?.close();
         if(ownsResources) {
           const vocabulary=await resources.schemaVocabulary?.catch(()=>undefined);
