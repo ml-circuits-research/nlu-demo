@@ -286,7 +286,12 @@ export function prepareStructuredTable(source, goalToToolRoot, {replaceProvider,
         if (response.status==='tool_stopped') {
           const stopped=response.result?.facts?.findLast(fact=>fact.concept==='cognition-result'&&
             providers.has(fact.tool)&&['not-found','partial'].includes(fact.status));
-          if (stopped?.summary) return {answer:stopped.summary};
+          const input=stopped?.input?.$data??stopped?.input;
+          const requested=input?.sourceId===table.id&&input.version===table.version&&readQuery(input.sop);
+          if (stopped?.status==='not-found'&&requested&&!requested.alternatives&&requested.op!=='count'&&
+              query.matchingRows(table,requested).length===0) return {answer:'The selected table has no matching row.'};
+          if (stopped) return {status:'needs_input',answer:'Which column or row should narrow the selected table request?'};
+
         }
         return null;
       }

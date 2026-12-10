@@ -196,7 +196,7 @@ function createScopedPipeline({
           lastExecutionKey = scope.key;
           try { return await agent.session[method](request); }
           finally { executionScope = undefined; }
-        }, response => ({outcome: response.status, detail: response.cnlText}));
+        }, response => ({outcome: response.status,...(!selectedSourceOnly && {detail:response.cnlText})}));
     }
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
@@ -319,7 +319,7 @@ function createScopedPipeline({
           surfaced,
           queue.length === 1 && !carried?.ok && !selectedResult?.status
         );
-        const stopped = stoppedRead(response);
+        const stopped = selectedResult ? null : stoppedRead(response);
         results.push({
           skill: plan.skill,
           tool: plan.intent ? response.observation?.tool ??
