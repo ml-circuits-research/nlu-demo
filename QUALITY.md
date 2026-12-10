@@ -12,6 +12,37 @@ coverage remain open.
 
 ## Current server experiments
 
+Typed source clarification was isolated from language understanding on 240
+complete property circuits generated from raw graph rows. Correct supported
+results rose from 69 to 163, with zero solved results contradicting the
+specified source edge in either arm. The simulated user selected an intended
+ID only when it was actually offered. This measures the clarification
+protocol, including resumed planning, rather than English conversation.
+[Protocol and reproduction](benchmarks/graph-clarification/README.md)
+
+A separate direct-semantic test exercised 240 source-generated chains,
+80 each with two, three and four relation reads. All 240 established the
+correct terminal value set and the actual intermediate source assertions.
+This is a positive component test with unique intermediate entities. It
+does not measure discovering an unknown decomposition, resolving ambiguous
+relations or interpreting English. Typed argument ports let the planner
+bind an observed source identity into a later obligation. An optional Node
+strategy also consumes complete ownership circuits from the existing
+reader; it has ordinary-entry tests, but no fresh public dialogue score yet.
+[Recursive source benchmark](benchmarks/graph-relational/README.md)
+
+The next planning gap is choosing useful investigations when no fully
+supported route is known. Backward search already regresses wanted effects
+through declared prerequisites, and execution replans from verified
+observations. This does not by itself provide broad source discovery,
+set-valued intermediate reasoning, informative clarification at every
+recursive port or a learned ranking that adapts from execution outcomes.
+Treat candidate decompositions as hypotheses; distinguish an exhausted
+invocation from evidence that the requested fact is false. Rank candidate
+investigations by schema compatibility, remaining obligations, cost and
+expected information. Keep source-specific facts out of the planner and
+measure these extensions on fresh populations.
+
 On a second disjoint 240-question PopQA panel, adding the complete graph
 source raised acceptable final replies from 22 to 57 after manual review. The matched GPT-2 XL
 arm gave 37. Reference-alias containment was 24, 42 and 42 respectively.

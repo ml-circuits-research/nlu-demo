@@ -99,3 +99,21 @@ datatypes, declared scope and constraint qualifiers for all source property
 IDs. Independent subject types and declared property constraints can then
 supply evidence for disambiguation. The presence of an answer edge by itself
 cannot establish which same-named record or property the user meant.
+
+## English entity metadata intake
+
+The complete en_wikidata_5M_entities gzip release has been acquired at
+revision e9fa22e37d9efb16f28115a6981fb7d8107860e9. It contains 5,000,000
+unique Q IDs, each with a label, description and English Wikipedia title.
+The compressed input is 220,713,544 bytes and its SHA-256 is
+f0cad6777333be60e662bb20a59e614a5a2ca82148dc84e013058b80172a1450.
+The source card declares CC0 for the Wikidata-derived metadata.
+[Publisher and field definitions](https://huggingface.co/datasets/dhruv-anand-aintech/en_wikidata_5M_entities)
+
+An independent join by Q ID covers 2,448,368 of the graph's 4,813,491
+distinct alias owners. This is a separate source with its own release and
+provenance. Its labels and descriptions can support clearer display and
+clarification. The historical graph assertions retain their original
+source identity. The intake currently lives in local-data/wikidata-labels
+and has passed gzip integrity, JSON row and duplicate-ID checks.
+Runtime indexing and integration remain pending.

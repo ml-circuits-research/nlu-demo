@@ -1,0 +1,36 @@
+{
+  "seed": 2510274,
+  "sourceHashes": {
+    "graph": "a7ee770df8df494e92fc9b9ebdbf446663e3b2c30674fd3e4bf38616a1d8bacc",
+    "aliases": "0330f580c9f7a57cbad949ac380835fdd2a2e14d96cc0f13fc435401d6b463a8"
+  },
+  "revisions": {
+    "before": "f834442d11f528d34593c8b245a9c4d88e2b1c66",
+    "after": "f834442d11f528d34593c8b245a9c4d88e2b1c66"
+  },
+  "scope": "Direct semantic protocol test, simulated offered-ID selection; language reader bypassed.",
+  "arms": {
+    "previous": {
+      "cases": 240,
+      "correctSupported": 69,
+      "selectedAnOfferedId": 0,
+      "states": {
+        "blocked": 171,
+        "solved": 69
+      }
+    },
+    "current": {
+      "cases": 240,
+      "correctSupported": 163,
+      "selectedAnOfferedId": 95,
+      "states": {
+        "blocked": 77,
+        "solved": 163
+      }
+    }
+  },
+  "ambiguities": {
+    "entity": 0,
+    "relation": 147
+  }
+}
