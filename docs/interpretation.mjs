@@ -12,7 +12,11 @@ export async function interpretTurn({text, language, readers, project, mode, cor
   let selected;
   async function inspect(reader, input, phase) {
     onAttempt({reader, phase});
-    const preview = () => language.preview(input, reader);
+    let readingKey;
+    const preview = scope => {
+      readingKey = scope?.key;
+      return language.preview(input, reader);
+    };
     const reading = activity ? await activity.measure(
       'Read ' + (phase === 'original' ? 'the original request' : 'the spelling correction') + ' with ' + reader,
       reader + ' → semantic-goal', preview, value => ({
@@ -21,7 +25,7 @@ export async function interpretTurn({text, language, readers, project, mode, cor
           ...(value.unread ?? []).map(part => 'Unread: ' + part)].join('\n\n').slice(0, 6000)
       })
     ) : await preview();
-    const entry = {reader, text: input, reading};
+    const entry = {reader, text: input, reading, readingKey};
     candidates.push(entry);
     let reason;
     if (reading.unread?.length) reason = 'incomplete-reading';
@@ -45,7 +49,7 @@ export async function interpretTurn({text, language, readers, project, mode, cor
   async function accept(entry, path) {
     await entry.reading.select();
     selected = entry;
-    return {reading: entry.reading, plans: entry.projection?.plans, text: entry.text,
+    return {reading: entry.reading, plans: entry.projection?.plans, text: entry.text, readingKey: entry.readingKey,
       interpretation: {mode, path, reader: entry.reader, attempts}};
   }
   try {

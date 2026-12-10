@@ -218,7 +218,9 @@ export async function createLanguage(name, resources) {
 
   await engineOf(name);
   try {
-    active = await open();
+    // The first read or tentative interpretation can consume this empty
+    // session. A second, unused blank semantic session need not be created.
+    spare = await open();
   } catch (error) {
     for (const [engine, cache] of caches) releaseProposals(engine, cache);
     throw error;

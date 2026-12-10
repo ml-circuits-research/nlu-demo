@@ -130,7 +130,9 @@ function createScopedPipeline({
       turn.status = response.status;
       agent.observe({plan, response, turn: turn.order, selectionEligible});
     }
-    const stage = (stage, summary, detail) => send({stage, summary, detail});
+    let lastExecutionKey;
+    const stage = (stage, summary, detail, activityKey = stage === 3 ? lastExecutionKey : activity.key) =>
+      send({stage, summary, detail, activityKey:activityKey ?? activity.key});
     function askForRecord(pending, previous = []) {
       pendingRecord = pending.choices?.length ? pending : undefined;
       turn.status = 'needs_input';
@@ -162,6 +164,7 @@ function createScopedPipeline({
       return activity.measure('Plan, execute and check the result', 'ThinkingSession.' + method,
         async scope => {
           executionScope = scope;
+          lastExecutionKey = scope.key;
           try { return await agent.session[method](request); }
           finally { executionScope = undefined; }
         }, response => ({outcome: response.status, detail: response.cnlText}));
@@ -498,12 +501,12 @@ function createScopedPipeline({
       stage(
         1,
         selectedReader + ' · ' + syntax.length + ' syntax circuit(s)',
-        syntax.join('\n\n')
+        syntax.join('\n\n'), decision.readingKey
       );
       stage(
         2,
         goals.map((g) => g.kind).join(', ') || 'No goal returned',
-        [...goals.map((g) => g.sop), ...(error ? [error] : [])].join('\n\n')
+        [...goals.map((g) => g.sop), ...(error ? [error] : [])].join('\n\n'), decision.readingKey
       );
       if (error && error.includes('Unread parts:')) {
         agent?.observe();
