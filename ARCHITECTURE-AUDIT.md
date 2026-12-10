@@ -103,6 +103,28 @@ report call. All three runs returned four for the same four-word input.
 The goal mapping and report contract were identical in all runs, and the
 catalog contained no sequence template for this task. [Fixture catalog](https://github.com/ml-circuits-research/goal-to-tool/blob/5143d2f/examples/dialogue/catalog.sop)
 
+### Composition without templates
+
+Run `node benchmarks/diagnostics/contract-composition.mjs` with the toolkit
+in an adjacent checkout. The probe creates 60 linear catalogs of two to
+five steps with opaque fact and provider names. Each trial starts from a
+semantic goal with a bound record identity. Four conditions keep that goal
+fixed. The probe checks the final numeric value, its record identity and
+the number of calls. [Executable Node probe](benchmarks/diagnostics/contract-composition.mjs)
+
+| Catalog or context intervention | Solved | Blocked | Tool calls |
+| --- | ---: | ---: | ---: |
+| Original providers | 60 | 0 | 210 |
+| Replace all provider names | 60 | 0 | 210 |
+| Supply the intermediate fact halfway through the chain | 60 | 0 | 120 |
+| Remove the only provider of the first intermediate fact | 0 | 60 | 0 |
+
+An abstract goal and each provider's local prerequisites and effects suffice
+for these linear graphs. This probe starts after NLU. It contains neither
+branching distractors nor ambiguous language. English dialogue quality and
+search under tight budgets require separate measurements before introducing
+a circuit template.
+
 ## Evaluation boundaries
 
 The original test cohort measures historical core behavior. Host tests must also exercise formalization, recoverable bad readings, alternative providers, multi-step execution, clarification, budgets, write authorization and the final observed result. An increase in total test count alone cannot establish any of these properties. Open-domain results belong in the [quality report](QUALITY.md). Its evaluation data and the confirmed [formalization errors](fails/) and [diagnostic captures](benchmarks/diagnostics/) stay outside the inference knowledge.
