@@ -35,7 +35,7 @@ possible for an unrelated occurrence of a common name, place or year.
 The authored subset separately checks source titles and relation
 cues. [Pinned Wikipedia source](https://huggingface.co/datasets/wikimedia/wikipedia/resolve/3e1f92c331f318af862b87e2319ed5dc26d80f5d/20231101.simple/train-00000-of-00001.parquet).
 
-## Provisional answers
+## Answer and abstention outcomes
 
 | Evaluation | Correct of all turns | Emitted | Wrong emissions | Precision of emissions |
 | --- | ---: | ---: | ---: | ---: |
@@ -43,6 +43,7 @@ cues. [Pinned Wikipedia source](https://huggingface.co/datasets/wikimedia/wikipe
 | NQ diagnostic, provisional standalone passage model | 9/128 | 64 | 55 | 14.1% |
 | NQ diagnostic, provisional full workbench | 5/128 | 45 | 40 | 11.1% |
 | NQ diagnostic, later guarded workbench | 3/128 | 26 | 23 | 11.5% |
+| NQ diagnostic, final workbench | 3/128 | 27 | 24 | 11.1% |
 | Train calibration, final workbench | 79/96 | 81 | 2 | 97.5% |
 | Authored, provisional standalone passage model | 3/17 | 9 | 8 | 11.1% |
 | Authored, provisional full workbench | 3/17 | 4 | 3 | 25.0% |
@@ -60,7 +61,11 @@ an attributed span. Five of those matched a gold alias exactly. Three
 other turns executed `claims.record` and are counted among the wrong
 emissions. The guarded diagnostic still reached search and extraction
 on 82 rows. It verified 23 spans, of which three matched gold. Three
-other rows produced a claim tool response. Literal span verification
+other rows produced a claim tool response. The final workbench reached
+search and extraction on 82 rows and verified 24 spans. Three matched
+gold, and three claim tool responses brought total wrong emissions to
+24. The additional verified span increased emissions without improving
+exact accuracy. Literal span verification
 confirms where a string came from. In the final build's in-corpus
 calibration, all 79 credited responses had verifiable archive receipts.
 The final calibration also counted two claim tool emissions as wrong.
