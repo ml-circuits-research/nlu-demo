@@ -48,7 +48,8 @@ async function build(folder,state) {
             linkSync(file,join(target,name));
         }
     }
-    // The upstream world-schema checker is a read-only test dependency.
+    // Upstream schema tests use the installed English lexicon and world-schema checker.
+    process.env.SOP_NLU_LOCAL_DATA ??= join(workspace,'local-data','soplang-nlu');
     symlinkSync(join(workspace,'sop-knowledge-worlds'),join(folder,'sop-knowledge-worlds'),'dir');
     run(toolkit,'npm','ci','--prefer-offline','--no-audit','--no-fund');
     run(toolkit,'npm','run','verify:nlu');
