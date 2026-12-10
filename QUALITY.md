@@ -2,6 +2,12 @@
 
 The release goal is useful English conversation with a symbolic planning and execution trace. A new skill or a larger knowledge pack earns priority according to how many real failures it can plausibly recover. Compare the complete chat before and after a change. Keep the same budget, measure wrong answers and unwanted writes, and report the result on disjoint conversations as well as known regressions.
 
+## Topic and definition diagnostic
+
+A 24-turn Node check at `c3e28d9` exercised the packaged chat with the automatic reader. Every prompt began a fresh dialogue. Ten topic requests produced three direct article descriptions, six sets of disambiguation choices, and one set of explicitly related articles. Seven indirect definitions produced five WordNet answers, one exact article, and one partial explanation that left an unknown modifier unresolved. Three controls returned the capital of Botswana, an arithmetic result, and dictionary senses. A made-up title produced a scoped search miss. Two requests with an unnamed owner or multiple subjects received targeted clarifications. The remaining personal-acquaintance question still produced a weak follow-up. The dictionary and index can supply useful background once the planner identifies the subject. Open-ended conversation still needs better understanding of the relation being asked about.
+
+This diagnostic deliberately varied wording and topics around a reported failure. It is a development check. The separate public benchmark results below measure broader transfer. The [matched Node timings](benchmarks/latency/README.md#source-backed-topic-and-definition-turns-in-node) include the cost of the second reader and new evidence lookups.
+
 ## Where the largest losses are
 
 | Priority | Observation | What the evidence supports | Next experiment |
