@@ -35,3 +35,16 @@ performance. The independent first-run score remains 17/30. No v2 utterance
 was added to the model training set. The remaining misses include references
 to conflicting statements, dialogue scope corrections and continuations where
 the reader did not preserve all arguments.
+
+## Shipped browser pipeline in Node
+
+The following runs use the final bundled tools and the original checked-in fixtures. The confirmation regression starts from a related question and then verifies that an explicit confirmation returns the archived source and answer.
+
+| Fixture | rVSS turns | brainVSS turns | Fully correct executions (brainVSS) | Runtime errors (brainVSS) |
+| --- | ---: | ---: | ---: | ---: |
+| Regression | 25/25 | 25/25 | 11/11 | 0 |
+| Independent | 4/6 | 4/6 | 3/5 | 0 |
+| Acceptance | 23/30 | 23/30 | 15/22 | 0 |
+| Confirmation | 2/2 | 2/2 | 1/1 | 0 |
+
+Both readers were also exercised in Chromium through the real module worker. The wider native/portable syntax and goal comparison is recorded in the [reader evaluation](https://github.com/ml-circuits-research/soplang-nlu/blob/main/portableLib/evaluation/RESULTS.md).
