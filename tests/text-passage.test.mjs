@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {parseTextPassage} from '../docs/text-passage.mjs';
+
+test('binds marked passage lines and one ordinary question', () => {
+  assert.deepEqual(parseTextPassage(
+    '> Mira Bell was born in Geneva.\n> She later moved to Paris.\n\nWhere was Mira Bell born?'
+  ), {
+    readingText: 'Mira Bell was born in Geneva.\nShe later moved to Paris.',
+    question: 'Where was Mira Bell born?'
+  });
+  assert.deepEqual(parseTextPassage('\n> Which package arrived?\r\n>\r\n>  The blue one.\r\n\r\n  What color was the package?  '),
+    {readingText: 'Which package arrived?\n\n The blue one.', question: 'What color was the package?'});
+});
+
+test('preserves indents and internal delimiters in an explicitly fenced passage', () => {
+  assert.deepEqual(parseTextPassage([
+    '````text', '  First line.', '```', 'A quote asks "Who came?"', '````',
+    'What did the quote ask?'
+  ].join('\n')), {
+    readingText: '  First line.\n```\nA quote asks "Who came?"',
+    question: 'What did the quote ask?'
+  });
+  assert.deepEqual(parseTextPassage('~~~\nPlain passage.\n~~~\n\nWhat is plain?\n'),
+    {readingText: 'Plain passage.', question: 'What is plain?'});
+});
+
+test('leaves unmarked or ambiguous requests to ordinary chat', () => {
+  for (const input of [
+    'What happened in Geneva?', 'Mira was born in Geneva.\n\nWhere was Mira born?',
+    '> only evidence', '> No separator.\nWhat happened?',
+    '>\n\nWhat happened?', '> The first passage.\n\n> The second passage.\n\nWhat happened?',
+    'Read this:\n> An example.\n\nWhat happened?', '>> Nested quotation.\n\nWhat happened?',
+    '```javascript\nconst example = 4\n```\n\nWhat is the example?',
+    '```\nNo closing fence.\n\nWhat happened?', '> An example.\n\nWrite a record.',
+    '> An example.\n\nWhat happened? Where is it?', '> An example.\n\nWhat happened?\nExtra instruction.'
+  ]) assert.equal(parseTextPassage(input), null, input);
+});
+
+test('rejects oversized or ill-formed source while preserving valid Unicode', () => {
+  assert.equal(parseTextPassage('> ' + 'x'.repeat(10_001) + '\n\nWhat happened?'), null);
+  assert.equal(parseTextPassage('> Source.\n\n' + 'x'.repeat(4_000) + '?'), null);
+  assert.equal(parseTextPassage('> \uD800\n\nWhat happened?'), null);
+  assert.deepEqual(parseTextPassage('> A display showed a 🐦.\n\nWhat did the display show?'),
+    {readingText: 'A display showed a 🐦.', question: 'What did the display show?'});
+});
