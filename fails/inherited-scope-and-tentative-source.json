@@ -1,0 +1,332 @@
+{
+  "source": "Authored source-transfer development diagnostic. The visible Node replies and emitted semantic goals are recorded verbatim.",
+  "bundleRevision": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
+  "researchGoalRulesRevision": "333e43e8251ab2071ff3f0fb335bdfe9b9aebce4",
+  "probeMethod": "Independent fresh sessions per reader and goal-rule version, readings=3, send all context in the recorded role order. NormalNodeObservations uses the actual automatic-reader chat. The independent probe reads the complete visible response and can differ from the chat controller’s selected replay history. Compare these paths independently.",
+  "cases": [
+    {
+      "id": "164390",
+      "context": [
+        {
+          "role": "request",
+          "text": "What influenced John Hurt at school?"
+        },
+        {
+          "role": "response",
+          "text": "I found a possible source, “Mississippi John Hurt”. The available evidence did not let me verify an answer. Do you have a source that addresses the specific question?"
+        }
+      ],
+      "input": "When were they born?",
+      "normalNodeObservations": [
+        {
+          "turn": 1,
+          "answer": "I found a possible source, “Mississippi John Hurt”. The available evidence did not let me verify an answer. Do you have a source that addresses the specific question?",
+          "readings": [
+            "@g1 semantic-goal.query concept=\"influence\" tense=past agent=$q1 theme=asked\n@q1 semantic-goal.query name=\"John\" name=\"Hurt\" location=\"school\""
+          ],
+          "sources": []
+        },
+        {
+          "turn": 2,
+          "answer": "I could not reliably identify the subject of your request. What should I look up or work on?",
+          "readings": [
+            "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$q1 time=asked\n@q1 semantic-goal.query name=\"John\" name=\"Hurt\" location=\"school\""
+          ],
+          "sources": []
+        }
+      ],
+      "independentReaderProbes": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "What influenced John Hurt at school?",
+                "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"influenced\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"John\" head=\"Hurt\"\n@x3 syntax.relation marker=\"at\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"school\""
+              }
+            ],
+            [
+              {
+                "text": "I found a possible source, “Mississippi John Hurt”. The available evidence did not let me verify an answer.",
+                "syntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"found\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"a\" dependent=\"possible\" head=\"source\"\n@x3 syntax.nominal head=\"Mississippi John Hurt\"\n@x5 syntax.nominal dependent=\"The\" dependent=\"available\" head=\"evidence\"\n@x6 syntax.clause form=declarative auxiliary=\"did\" negation=\"not\" verb=\"let\" subject=$x5 complement=$x7\n@x7 syntax.nominal head=\"me\"\n@x9 syntax.clause form=nonfinite verb=\"verify\" complement=$x10\n@x10 syntax.nominal dependent=\"an\" head=\"answer\"\n@x4 syntax.clause form=fragment complement=$x3\n@x8 syntax.relation from=$x6 to=$x9"
+              },
+              {
+                "text": "Do you have a source that addresses the specific question?",
+                "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Do\" verb=\"have\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" head=\"source\"\n@x3 syntax.relation marker=\"that\" from=$x2 to=$x4\n@x4 syntax.clause form=declarative verb=\"addresses\" complement=$x5\n@x5 syntax.nominal dependent=\"the\" dependent=\"specific\" head=\"question\""
+              }
+            ],
+            [
+              {
+                "text": "When were they born?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"were\" verb=\"born\" subject=$x1\n@x1 syntax.nominal head=\"they\""
+              }
+            ]
+          ],
+          "bundle": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"influence\" tense=past agent=$q1 theme=asked\n@q1 semantic-goal.query name=\"John\" name=\"Hurt\" location=\"school\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$q1 time=asked\n@q1 semantic-goal.query name=\"John\" name=\"Hurt\" location=\"school\""
+              ],
+              "error": null
+            }
+          ],
+          "research": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"influence\" tense=past agent=$q1 theme=asked\n@q1 semantic-goal.query name=\"John\" name=\"Hurt\" location=\"school\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$q1 time=asked\n@q1 semantic-goal.query name=\"John\" name=\"Hurt\" location=\"school\""
+              ],
+              "error": null
+            }
+          ]
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "What influenced John Hurt at school?",
+                "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"influenced\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"John\" head=\"Hurt\"\n@x3 syntax.relation marker=\"at\" from=$x1 to=$x4\n@x4 syntax.nominal head=\"school\""
+              }
+            ],
+            [
+              {
+                "text": "I found a possible source, “Mississippi John Hurt”. The available evidence did not let me verify an answer.",
+                "syntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"found\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"a\" dependent=\"possible\" head=\"source\"\n@x4 syntax.nominal head=\"Mississippi John Hurt\"\n@x5 syntax.nominal dependent=\"The\" dependent=\"available\" head=\"evidence\"\n@x6 syntax.clause form=declarative auxiliary=\"did\" negation=\"not\" verb=\"let\" subject=$x5 complement=$x7\n@x7 syntax.nominal head=\"me\"\n@x9 syntax.clause form=nonfinite verb=\"verify\" complement=$x10\n@x10 syntax.nominal dependent=\"an\" head=\"answer\"\n@x3 syntax.relation from=$x2 to=$x4\n@x8 syntax.relation from=$x6 to=$x9"
+              },
+              {
+                "text": "Do you have a source that addresses the specific question?",
+                "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Do\" verb=\"have\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" head=\"source\"\n@x3 syntax.relation marker=\"that\" from=$x2 to=$x4\n@x4 syntax.clause form=declarative verb=\"addresses\" complement=$x5\n@x5 syntax.nominal dependent=\"the\" dependent=\"specific\" head=\"question\""
+              }
+            ],
+            [
+              {
+                "text": "When were they born?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"were\" verb=\"born\" subject=$x1\n@x1 syntax.nominal head=\"they\""
+              }
+            ]
+          ],
+          "bundle": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"influence\" tense=past agent=asked theme=$q1 location=\"school\"\n@q1 semantic-goal.query name=\"John\" name=\"Hurt\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"source\" name=\"Mississippi\" name=\"John\" name=\"Hurt\" property=\"possible\""
+              ],
+              "error": null
+            }
+          ],
+          "research": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"influence\" tense=past agent=asked theme=$q1 location=\"school\"\n@q1 semantic-goal.query name=\"John\" name=\"Hurt\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"source\" name=\"Mississippi\" name=\"John\" name=\"Hurt\" property=\"possible\""
+              ],
+              "error": null
+            }
+          ]
+        }
+      },
+      "issue": "The normal Node follow-up adds location=\"school\" to the person being asked about. School belongs to the preceding influence question. Preserve the person and ask the birth time without importing that location as an entity restriction.",
+      "secondaryIssue": "When the complete visible assistant response is sent as response-role text, some independent reader runs instead bind the pronoun to a possible source title. A reported unverified source is a tentative mention. Its title should not silently replace the user-selected person.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"bear\" tense=past theme=$p time=asked\n@p semantic-goal.query name=\"John\" name=\"Hurt\"",
+      "remainingUncertainty": "No birth time is supplied here. It remains a lookup obligation. John Hurt can denote several public people; preserve the original name and let source matching expose that ambiguity."
+    },
+    {
+      "id": "239672",
+      "context": [
+        {
+          "role": "request",
+          "text": "What influenced Lucius Cornelius Sulla at school?"
+        },
+        {
+          "role": "response",
+          "text": "I found a possible source, “Sulla”. The available evidence did not let me verify an answer. Do you have a source that addresses the specific question?"
+        }
+      ],
+      "input": "When were they born?",
+      "normalNodeObservations": [
+        {
+          "turn": 1,
+          "answer": "I found a possible source, “Sulla”. The available evidence did not let me verify an answer. Do you have a source that addresses the specific question?",
+          "readings": [
+            "@g1 semantic-goal.query concept=\"influence\" tense=past agent=asked theme=$q1\n@q1 semantic-goal.query name=\"Lucius\" name=\"Cornelius\" name=\"Sulla\" location=\"school\""
+          ],
+          "sources": []
+        },
+        {
+          "turn": 2,
+          "answer": "I could not reliably identify the subject of your request. What should I look up or work on?",
+          "readings": [
+            "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$q1 time=asked\n@q1 semantic-goal.query name=\"Lucius\" name=\"Cornelius\" name=\"Sulla\" location=\"school\""
+          ],
+          "sources": []
+        }
+      ],
+      "independentReaderProbes": {
+        "rvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "What influenced Lucius Cornelius Sulla at school?",
+                "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"influenced\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"Lucius\" dependent=\"Cornelius\" head=\"Sulla\"\n@x3 syntax.relation marker=\"at\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"school\""
+              }
+            ],
+            [
+              {
+                "text": "I found a possible source, “Sulla”. The available evidence did not let me verify an answer.",
+                "syntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"found\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"a\" dependent=\"possible\" head=\"source\"\n@x4 syntax.nominal head=\"Sulla\"\n@x5 syntax.nominal dependent=\"The\" dependent=\"available\" head=\"evidence\"\n@x6 syntax.clause form=declarative auxiliary=\"did\" negation=\"not\" verb=\"let\" subject=$x5 complement=$x7\n@x7 syntax.nominal head=\"me\"\n@x9 syntax.clause form=nonfinite verb=\"verify\" complement=$x10\n@x10 syntax.nominal dependent=\"an\" head=\"answer\"\n@x3 syntax.relation from=$x2 to=$x4\n@x8 syntax.relation from=$x6 to=$x9"
+              },
+              {
+                "text": "Do you have a source that addresses the specific question?",
+                "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Do\" verb=\"have\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" head=\"source\"\n@x3 syntax.relation marker=\"that\" from=$x2 to=$x4\n@x4 syntax.clause form=declarative verb=\"addresses\" complement=$x5\n@x5 syntax.nominal dependent=\"the\" dependent=\"specific\" head=\"question\""
+              }
+            ],
+            [
+              {
+                "text": "When were they born?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"were\" verb=\"born\" subject=$x1\n@x1 syntax.nominal head=\"they\""
+              }
+            ]
+          ],
+          "bundle": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"influence\" tense=past agent=asked theme=$q1\n@q1 semantic-goal.query name=\"Lucius\" name=\"Cornelius\" name=\"Sulla\" location=\"school\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"source\" name=\"Sulla\" property=\"possible\""
+              ],
+              "error": null
+            }
+          ],
+          "research": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"influence\" tense=past agent=asked theme=$q1\n@q1 semantic-goal.query name=\"Lucius\" name=\"Cornelius\" name=\"Sulla\" location=\"school\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"source\" name=\"Sulla\" property=\"possible\""
+              ],
+              "error": null
+            }
+          ]
+        },
+        "brainvss": {
+          "syntaxByTurn": [
+            [
+              {
+                "text": "What influenced Lucius Cornelius Sulla at school?",
+                "syntax": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"influenced\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"Lucius\" dependent=\"Cornelius\" head=\"Sulla\"\n@x3 syntax.relation marker=\"at\" from=$x1 to=$x4\n@x4 syntax.nominal head=\"school\""
+              }
+            ],
+            [
+              {
+                "text": "I found a possible source, “Sulla”. The available evidence did not let me verify an answer.",
+                "syntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"found\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"a\" dependent=\"possible\" head=\"source\"\n@x4 syntax.nominal head=\"Sulla\"\n@x5 syntax.nominal dependent=\"The\" dependent=\"available\" head=\"evidence\"\n@x6 syntax.clause form=declarative auxiliary=\"did\" negation=\"not\" verb=\"let\" subject=$x5 complement=$x7\n@x7 syntax.nominal head=\"me\"\n@x9 syntax.clause form=nonfinite verb=\"verify\" complement=$x10\n@x10 syntax.nominal dependent=\"an\" head=\"answer\"\n@x3 syntax.relation from=$x2 to=$x4\n@x8 syntax.relation from=$x6 to=$x9"
+              },
+              {
+                "text": "Do you have a source that addresses the specific question?",
+                "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Do\" verb=\"have\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" head=\"source\"\n@x3 syntax.relation marker=\"that\" from=$x2 to=$x4\n@x4 syntax.clause form=declarative verb=\"addresses\" complement=$x5\n@x5 syntax.nominal dependent=\"the\" dependent=\"specific\" head=\"question\""
+              }
+            ],
+            [
+              {
+                "text": "When were they born?",
+                "syntax": "@x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"were\" verb=\"born\" subject=$x1\n@x1 syntax.nominal head=\"they\""
+              }
+            ]
+          ],
+          "bundle": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"influence\" tense=past agent=asked theme=$q1 location=\"school\"\n@q1 semantic-goal.query name=\"Lucius\" name=\"Cornelius\" name=\"Sulla\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"source\" name=\"Sulla\" property=\"possible\""
+              ],
+              "error": null
+            }
+          ],
+          "research": [
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"influence\" tense=past agent=asked theme=$q1 location=\"school\"\n@q1 semantic-goal.query name=\"Lucius\" name=\"Cornelius\" name=\"Sulla\""
+              ],
+              "error": null
+            },
+            {
+              "goals": [],
+              "error": null
+            },
+            {
+              "goals": [
+                "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"source\" name=\"Sulla\" property=\"possible\""
+              ],
+              "error": null
+            }
+          ]
+        }
+      },
+      "issue": "The normal Node follow-up adds location=\"school\" to the person being asked about. School belongs to the preceding influence question. Preserve the person and ask the birth time without importing that location as an entity restriction.",
+      "secondaryIssue": "When the complete visible assistant response is sent as response-role text, some independent reader runs instead bind the pronoun to a possible source title. A reported unverified source is a tentative mention. Its title should not silently replace the user-selected person.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"bear\" tense=past theme=$p time=asked\n@p semantic-goal.query name=\"Lucius\" name=\"Cornelius\" name=\"Sulla\"",
+      "remainingUncertainty": "No birth time is supplied here. It remains a lookup obligation. John Hurt can denote several public people; preserve the original name and let source matching expose that ambiguity."
+    }
+  ]
+}

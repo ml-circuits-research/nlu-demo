@@ -50,3 +50,13 @@ selects the lender. Seven controls preserve successful group, possession,
 causation, concession and conditional readings. Each case includes the full
 context, both syntax captures, the emitted goals and a checked proposal.
 [Dialogue references and connective scope](../fails/discourse-reference-and-scope.json)
+
+Two source-transfer dialogues retain a school location on the named person in
+a later birth-time query. The normal Node trace and fresh independent reader
+probes are preserved independently, because sending the full visible response
+can instead select a tentative source title as the pronoun referent. The
+expected circuit keeps the original person name and an open birth time.
+Ambiguous public names still require source-level disambiguation.
+[Inherited scope and tentative sources](../fails/inherited-scope-and-tentative-source.json)
+
+[Reference and scope implementation guidance](semantic-reference-guidance.md) maps the reproduced failure families to existing reader decision stages and proposes a measurable repair workflow.
