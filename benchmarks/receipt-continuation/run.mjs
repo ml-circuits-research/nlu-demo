@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 const [panelPath,host,toolkit,output,jobsText='4',modeText='tolerant',variant='baseline']=process.argv.slice(2);
 const jobs=Number(jobsText);
 if(!output||!Number.isInteger(jobs)||jobs<1||jobs>6||!['strict','tolerant'].includes(modeText)||
-    !['baseline','candidate'].includes(variant))throw Error('Usage: node run.mjs PANEL HOST TOOLKIT OUTPUT [WORKERS] [MODE] [VARIANT]');
+    !['baseline','candidate','default'].includes(variant))throw Error('Usage: node run.mjs PANEL HOST TOOLKIT OUTPUT [WORKERS] [MODE] [baseline|candidate|default]');
 
 if(isMainThread){
     const bytes=await readFile(panelPath),{partition,cases}=JSON.parse(bytes);
