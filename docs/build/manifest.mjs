@@ -20,7 +20,7 @@ export default {
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "e1be6e8dcfa79939cd18afeefa71d34d273e08c9",
+    "revision": "9ca1794c446b33279734025cbc2548cbb9b1b8ff",
     "files": {
       "chunks/chunk-DWR3BKVP.mjs": "0af297160e0d658de8d4c815f90711a838dacc5838ada5749334de581c875af2",
       "chunks/chunk-ICVBLTCD.mjs": "9e10cba8b12ea3675fbd035ad7c8347da91bae8b33d12904da42e9d8d6731c25",
