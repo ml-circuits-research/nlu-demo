@@ -143,6 +143,7 @@ export async function startAgent(
   const claims = tools.createClaimGrounder({memory: claimMemory});
   const exact = tools.createSkillGrounder({
     catalogText: compiled.skillsText,
+    nativeIntents: Boolean(intents),
     definitions
   });
   const historySelection = tools.createHistorySelection();
@@ -151,7 +152,8 @@ export async function startAgent(
     historySelection
   });
   const math = tools.createArithmeticGrounder({
-    grammarText: compiled.arithmeticText
+    grammarText: compiled.arithmeticText,
+    nativeIntents: Boolean(intents)
   });
   const match = (sop, evidence) => {
     const priorPassage = passageDialogue.ground(sop, evidence);
