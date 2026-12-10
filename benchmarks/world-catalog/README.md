@@ -1,0 +1,7 @@
+# Bulk world knowledge diagnostic
+
+This diagnostic tests whether a fact imported by schema can be reached through an ordinary chat turn. One deterministic hash draw per eligible world gives smaller domains the same representation as larger ones. The question frame is fixed before running either host. Names must have one to three alphabetic words, slot names must be alphabetic, and the underlying observation must have one string or numeric value. Every selected item is retained regardless of the language model’s reading or the uniqueness of its name. The diagnostic receives its reference answers and source lines independently from the pinned package. Only the question enters the runtime.
+
+The primary metric counts a case when the answer contains the expected token sequence and cites the exact upstream path and wire line. A secondary string-match count helps detect incidental matches or answers with alternative provenance. The panel measures a single compositional English frame with spelling disabled. General dialogue accuracy, ambiguity, counterfactuals, and effects of spelling are separate questions.
+
+Run from the demo root with `node benchmarks/world-catalog/evaluate.mjs --reader rvss`. The runner accepts `--assets DIRECTORY` and `--pipeline FILE` to evaluate an earlier host with the same reference rows. Results are observations for reporting. They cannot be used to train the reader or select per-world exceptions.
