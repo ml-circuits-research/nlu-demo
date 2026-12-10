@@ -1,4 +1,6 @@
 const FACT_TOOL = 'knowledge.lookup-fact';
+const QA_TOOL = 'knowledge.answer-question';
+const QA_SOURCE = 'Natural Questions Open (train)';
 const present = value => typeof value === 'string' && value.trim().length > 0;
 const normal = text => text.toLowerCase().replace(/[\p{P}]/gu, ' ').replace(/\b(a|an|the)\b/gu, ' ').replace(/\s+/gu, ' ').trim();
 
@@ -25,4 +27,25 @@ export function factualReceiptAnswer(trace, answer) {
   const sources = [...new Set(values.map(row => row.source))].join(', ');
   const ending = ' of ' + entity + ' is ' + shown + '. Source ' + sources + '.';
   return observation.summary.endsWith(ending) && present(observation.summary.slice(0, -ending.length)) ? shown : null;
+}
+
+export function retrievedReceipt(trace, answer) {
+  if (!Array.isArray(trace) || trace.length !== 1 || !present(answer)) return null;
+  const [turn] = trace;
+  const observation = turn.observation;
+  if (turn.status !== 'solved' || turn.tool !== QA_TOOL ||
+      !turn.calls?.some(call => (call.handler ?? call.tool) === QA_TOOL) ||
+      observation?.tool !== QA_TOOL || observation.status !== 'ok' ||
+      observation.complete !== true || observation.epistemic !== 'observed' ||
+      observation.summary !== answer.trim()) return null;
+
+  const {match, answer: value, sourceQuestion, source, citation, recordId} = observation.value ?? {};
+  if ((match !== 'exact' && match !== 'paraphrase') || source !== QA_SOURCE ||
+      ![value, sourceQuestion, citation, recordId, observation.input?.text].every(present) ||
+      !Array.isArray(observation.evidence) ||
+      !observation.evidence.some(e => e?.recordId === recordId && e.source === source && e.citation === citation)) {
+    return null;
+  }
+  const rendered = 'The training annotation lists “' + value + '”. Source ' + QA_SOURCE + '.';
+  return answer.trim() === rendered ? {answer: value, match, sourceQuestion, citation, recordId, inputText: observation.input.text} : null;
 }

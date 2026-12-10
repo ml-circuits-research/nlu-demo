@@ -6,7 +6,17 @@ Arithmetic scoring requires a solved turn, the arithmetic handler call, the exac
 
 The Natural Questions probe uses the pinned development split and compares the whole visible answer with the published aliases. The normalizer lowercases text, replaces punctuation and articles with whitespace, and collapses whitespace. Abstentions, errors and unresolved clarifications count as misses. [NQ-Open development data](https://raw.githubusercontent.com/google-research-datasets/natural-questions/fb26a3073b1fe636c97302890a27b491d6530130/nq_open/NQ-open.dev.jsonl).
 
-NQ receipt exact match is a secondary diagnostic. It requires a single solved factual lookup with a complete, observed receipt and matching evidence for each value. The visible answer must match the receipt summary and render all values with their units and source tags. The same exact-match normalizer then compares only the rendered value payload with the published aliases. Both NQ metrics use the entire sample as denominator. The eligibility count shows how many replies met the receipt requirements before checking correctness. Run `node --test benchmarks/classic/scoring.test.mjs` to check the scorer.
+NQ receipt exact match is a secondary diagnostic. A single solved factual lookup can qualify when it returns a complete observed receipt with evidence for every value. The visible answer must reproduce the receipt's values, units and source tags. A single solved retrieval can qualify when the visible answer shows the attributed annotation, the tool call and receipt agree, and the cited training row confirms the question and answer. The same exact-match normalizer compares the receipt's answer payload with the published aliases. The two overall NQ metrics each use the full sample denominator. Receipt eligibility is reported separately from correctness.
+
+Before launching workers, the benchmark audits question overlap against the original NQ-Open training JSONL. Unicode NFC, case, repeated whitespace and the final question mark are normalized for this audit. The report gives strict and receipt scores for the full sample and for each overlap subset. Zero exact overlap establishes question-text novelty under this normalization. Paraphrases and answers can still come from training annotations. The pinned reference contains 87,925 training rows. The audit found zero exact overlaps in all 3,610 development rows and in the fixed 256-row sample.
+
+```sh
+node benchmarks/classic/run.mjs --audit-only --limit=256
+node benchmarks/classic/run.mjs --suite=nq --reader=brainvss --limit=256 --jobs=6 --output=/tmp/classic-nq.json
+node --test benchmarks/classic/*.test.mjs
+```
+
+Use `--nq-training` to point at the original training JSONL or its gzip archive. The default reads `../goal-to-tool/skills/qa-retrieval/source/NQ-open.train.jsonl.gz`. With no default reference, a regular run still reports strict and factual receipt scores. Overlap breakdowns, the audit-only mode and retrieved receipt credit require the training reference. The benchmark uses the shipped pipeline configuration.
 
 The comparison column gives published zero-shot GPT-3 175B scores from the original evaluations. The paper reports test for NQ, while this benchmark uses the public development split. Our sample size, chat input formatting, local tool access, static knowledge and answer rendering differ from the language model evaluation. Record per-suite results independently. Neither an arithmetic result nor a pooled average measures general dialogue quality. Multi-turn evaluation lives in the tests directory. [Brown et al., Tables 3.3 and 3.9 and Appendix H](https://arxiv.org/pdf/2005.14165).
 
