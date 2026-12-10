@@ -103,7 +103,12 @@
           clarification goes back through the same loop. Tool providers and their
           capabilities can be changed without editing the chat controller.</p>
         <p><strong>Intuition and verification.</strong> Intuition ranks eligible
-          next steps for the current goal using the available evidence. The
+          next steps for the current goal using the available evidence. It can use
+          declarative rules about schemas, role types, required facts and tool
+          effects, as well as learned scores. Concrete entities and values come
+          from the request and observed facts. For example, a rule can favor a
+          provider whose declared effect fills the open role of a goal. The
+          same rule applies when different records fill the roles. The
           executive checks prerequisites, scope, permitted effects and budgets
           before dispatch and validates the returned circuit before updating
           state. The trace identifies the alternatives considered, the ranking
