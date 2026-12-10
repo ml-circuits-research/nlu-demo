@@ -48,3 +48,9 @@ Require positive evidence of a complete assertion before writing claims. Treat a
 ## Reproduce
 
 Check out `0f8def0c734179f48680d02a92e810c65d794fc0` in nlu-demo with its archived build assets. Verify the NQ-Open file SHA-256 and workbench artifact digests listed in the trace artifact. Use `scripts/node-pipeline.mjs` on that checkout to open a fresh pipeline for each selected row and call `handleTurn({id: 1, text: row.question, reader: 'brainvss', spell: true}, callback)`. Capture event stage 0 for spelling, stage 1 for selected syntax, stage 2 for semantic goals, and stage 3 for validation findings and tool calls. Capture the final event's `failed` flag separately. The four spelling controls repeat the same operation with `spell: false`. The contrast cases use the same release and reader. See the [benchmark runner](../benchmarks/classic/run.mjs) for the input and event handling used by the full report.
+
+## Replay after changing admission and clarification
+
+On release `8a8e9b7`, a fresh, spell-enabled brainVSS chat session replayed each of the 59 original question inputs that had caused 62 session-memory writes. All 59 ended unmatched with zero tool calls. This fixes the unwanted side effect; these 59 questions still earned no answers.
+
+The same host replayed all 20 original schema and missing-goal failures. Nineteen requested clarification with zero tool calls. For source row 798, rereading the original spelling recovered a valid question, ran passage search and extraction, and stopped when the reader found insufficient evidence. No invalid circuits entered a tool. These are diagnostic replays of previously observed cases.
