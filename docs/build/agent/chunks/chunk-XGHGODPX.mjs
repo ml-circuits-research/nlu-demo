@@ -2944,6 +2944,7 @@ export {
   matchObserved,
   validateOutcomeFacts,
   makeProgressText,
+  isRecord,
   result,
   field2 as field,
   createConversationWorkspace,

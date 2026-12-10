@@ -95,7 +95,11 @@ export async function startAgent(
     catalogText: compiled.skillsText,
     definitions
   });
-  const dialogue = tools.createDialogueGrounder({ground: exact});
+  const historySelection = tools.createHistorySelection();
+  const dialogue = tools.createDialogueGrounder({
+    ground: exact,
+    historySelection
+  });
   const math = tools.createArithmeticGrounder({
     grammarText: compiled.arithmeticText
   });
@@ -158,6 +162,7 @@ export async function startAgent(
       knowledgeStore: store,
       factualStore,
       passageDialogue,
+      historySelection,
       readingSource,
       passageSearch: () =>
         (resources.passageSearch ??= tools.createPassageSearch({
@@ -201,7 +206,10 @@ export async function startAgent(
         ...(reading && {sourceId: reading.id})
       });
     },
-    beginTurn: continuation.beginTurn,
+    beginTurn(turn) {
+      continuation.beginTurn();
+      historySelection.beginTurn(turn);
+    },
     retainPending: continuation.retainPending,
     takePending: continuation.takePending,
     clearContinuation: () => continuation.observe(),

@@ -9,29 +9,29 @@ export default {
   },
   "nlu": {
     "repo": "soplang-nlu",
-    "revision": "f4ce9c1dfbee7e7ace38aa0c3fa64d73ff53c3f9",
+    "revision": "e1f8dbc6502ec979cf359510644d7ca64500e323",
     "files": {
       "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
       "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
       "rvss.zip": "96372719faaa5947e0b7ceed1b586066ec0d742c577202f0ff4d08f66c46c978",
       "soplang-nlu-assets.zip": "03379d7e8750c56d9b1135093dd7cbc2c157ab3fc86ab26da2416b9869d2df80",
-      "soplang-nlu.mjs": "4564e5c5d4213d4ea6a6e5f97ac12f07c0c2024c58f7a0dba11ef914b2b15a89"
+      "soplang-nlu.mjs": "3219e77a84f0128d991296e5cf5b591c88f26ce2e032f9baa95ab74285e5154f"
     }
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "4ad6420acb01d1fe2e2a9f139515f3722bc81745",
+    "revision": "09636038378beae968181d26d8438d40a5819273",
     "files": {
       "chunks/chunk-4LD5WAQ3.mjs": "cf2f52bc7be9683504746058833af4629d4899927986c08a44e39592b20cbb3d",
       "chunks/chunk-5CODFOHR.mjs": "bb2796158cfd7e2d451bf9a3f393ee2e12e0f7234a3466617cf6fd046863035c",
       "chunks/chunk-D46NYPYR.mjs": "ef09024c20122fa26e7a61b9c757a92e282d71ba337711c4807bc5d8f3261c3c",
-      "chunks/chunk-E6AWHXNY.mjs": "480df41781184e7464ee6f12b8b9a6b768e1fe7d16281e035795c95f4faa66a3",
       "chunks/chunk-FN6ASBWX.mjs": "4575559ed39d83dc538f25718eef8d4301ecbc46cd5b47452a8da47580eca31b",
       "chunks/chunk-KGJHQHFV.mjs": "8a7f49e1fec6cbb22a2bda6f51961849313c8f74483eeb510c70ed7cc41da309",
       "chunks/chunk-UW34FR44.mjs": "3d3ec6b4fd2e1e4eb76147cc0eef19449b72bdd410b0e4b5cdb9ab906aa2aa9c",
+      "chunks/chunk-XGHGODPX.mjs": "9173e3ccd7c85d9b1f06af934a294054021b70b4e509072c786a76636532c8a5",
       "chunks/intuition-VSMHTTJL.mjs": "e5a649d5dbe3eb594b101206736451352e9fd61baa52e5184ccfa5f21d07780c",
-      "conversation-knowledge.zip": "957938b74fdc040351d8e6e5e66d6a5d3047e03f0ed64ddef433d944acea7453",
-      "conversation-tools.zip": "10eb6764afe7c04428cb1f32108162d4d2ec38424981d59a3232a8894fcf7a79",
+      "conversation-knowledge.zip": "87ead18b936ef029017018aa094a03789040207eb3c53cf06d9f58bc228f2119",
+      "conversation-tools.zip": "d30f6f0b7b0982d1c1eea535d34b701d5cdee5d9a83225c0881f1a1562e80352",
       "factual-knowledge.zip": "e20bc1dd084d5eac1a4a86bb32cfb74a8d2e7f79005ea3d48723dab6d3c267f7",
       "intuition-relevance-v3.zip": "bc9948365637a4691bd21344090b5c12448676683ce43f688d691b43a832d336",
       "knowledge.mjs": "272b27873be1c7800199c9b62e9b8ab653b1e23cd5bc2b27aad822dd0cafa4ef",
@@ -1497,10 +1497,10 @@ export default {
       "passage-search/r0942.json.gz": "026ae33be1c6ffdb71477602837951a3d2d573f81a931ae7a4d5a0be285d906f",
       "passage-search/r0943.json.gz": "782bc3b55d4b99a2c779ebbd4421d690e3099ffcb6f533f3657891bd1ab100f4",
       "passage-search/r0944.json.gz": "d96fb821319d2eff1a8cc9e1db3fbf603e9cd1548adc2fd44d20a6317cdfe0ef",
-      "qa-questions.zip": "cd4a4de1bde866eb13e661d739be7d4be6b9ac43925944056adc13a2b845b8a6",
-      "runtime.mjs": "3234001ad7fd105c7a1af26f39bbb4415e50b90daa663ae1b6698617ed832a8c",
+      "qa-questions.zip": "c7f1f819f31b95af686d6047235a439330b52b333ce67e1591295835e7c921cb",
+      "runtime.mjs": "059febadcfbf9746b2c6e87032bd466a250a5c3263c36ca94ab16757ccea4050",
       "sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-      "tools.mjs": "2ffa6c3c15881773b87c1f1ff5ce438d9f9d64d3db2392fea46a873115352cc2"
+      "tools.mjs": "78fbbca590c8ec2cbd7525383a4eb3dc41f43c6aeeee992fb570cf6a9cd38c45"
     }
   }
 };

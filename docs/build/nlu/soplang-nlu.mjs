@@ -992,6 +992,10 @@ function encodeSegment(words, gaps, t, meta) {
   });
   return transformer(hidden, t, "seg.", meta.cfg);
 }
+function segmentRoles(words, gaps, t, meta) {
+  const hidden = encodeSegment(words, gaps, t, meta);
+  return channel(hidden.map((x) => linear(x, t, "seg.tag")), hidden.map((x) => linear(x, t, "seg.start")), meta.tags.length + 1);
+}
 function segmentChannel(words, gaps, t, meta) {
   const hidden = encodeSegment(words, gaps, t, meta);
   const heads = {};
@@ -1006,11 +1010,10 @@ function segmentChannel(words, gaps, t, meta) {
       });
     }
   }
-  const crole = heads.tag.map((row, i) => concat(softmax(row), [softmax(heads.start[i])[1]]).map(halfRound));
-  crole.push(zeros(meta.tags.length + 1));
+  const crole = channel(heads.tag, heads.start, meta.tags.length + 1);
   return { heads, crole, hidden };
 }
-var crc, indices;
+var crc, indices, channel;
 var init_segment = __esm({
   "brainvss/model/segment.mjs"() {
     init_define_process_env();
@@ -1020,6 +1023,11 @@ var init_segment = __esm({
       return value >>> 0;
     });
     indices = /* @__PURE__ */ new WeakMap();
+    channel = (tags, starts, width) => {
+      const crole = tags.map((row, i) => concat(softmax(row), [softmax(starts[i])[1]]).map(halfRound));
+      crole.push(zeros(width));
+      return crole;
+    };
   }
 });
 
@@ -2060,7 +2068,7 @@ function compilePrototypes(tables2, width) {
     return rows2(vector2);
   };
 }
-var KINDS2, CANDIDATE, crcTable, encoder, Scorer;
+var KINDS2, CANDIDATE, CACHE_VECTOR_BYTES, crcTable, encoder, Scorer;
 var init_scorer = __esm({
   "rvss/scorer.mjs"() {
     init_define_process_env();
@@ -2070,6 +2078,7 @@ var init_scorer = __esm({
     init_state2();
     KINDS2 = ["claim", "reopen", "point", "gather"];
     CANDIDATE = 7;
+    CACHE_VECTOR_BYTES = 4 * 1024 * 1024;
     crcTable = Uint32Array.from({ length: 256 }, (_, i) => {
       for (let j = 0; j < 8; j++) i = i >>> 1 ^ (i & 1 ? 3988292384 : 0);
       return i;
@@ -2081,6 +2090,7 @@ var init_scorer = __esm({
         this.D = this.config.D;
         this.width = 2 * this.D;
         this.sqrtD = Math.sqrt(this.D);
+        this.cacheVectors = Math.floor(CACHE_VECTOR_BYTES / (this.width * Float32Array.BYTES_PER_ELEMENT));
         this.labels = metadata.labels.length;
         this.parts = this.config.view >= 3 ? [0, 1, 2, 3, 4, 5, 6, 8, 9] : [0, 1, 2, 3, 4, 5, 6];
         this.actPrototypes = metadata.tensors.Pr.shape[2];
@@ -2091,6 +2101,7 @@ var init_scorer = __esm({
         this.atomIds = /* @__PURE__ */ new Map();
         this.words = wordCache ?? /* @__PURE__ */ new Map();
         this.named = /* @__PURE__ */ new Map();
+        this.readCaches = /* @__PURE__ */ new WeakMap();
       }
       namedStar(name) {
         if (!this.named.has(name)) this.named.set(name, seeded(name, this.D));
@@ -2153,38 +2164,90 @@ var init_scorer = __esm({
         for (let i = 0; i < width; i += 2) none[i] = 1;
         return [...kinds2, none];
       }
-      async bundle(kinds2, terms) {
-        const vectors = Array.from({ length: 10 }, () => new Float32Array(this.width));
-        const counts = new Uint32Array(vectors.length);
-        const atoms = await Promise.all(terms.map(([, atom2]) => this.atom(atom2)));
-        for (const [i, [part, , offset2, token]] of terms.entries()) {
-          let vector2 = atoms[i];
-          if (offset2 !== NOFF) {
-            const start2 = (offset2 + OFFCLIP) * this.width;
-            vector2 = bind(vector2, this.w.Zs.subarray(start2, start2 + this.width));
+      readCache(kinds2) {
+        let cache = this.readCaches.get(kinds2);
+        if (!cache) {
+          cache = { bundles: /* @__PURE__ */ new Map(), bound: /* @__PURE__ */ new Map(), actions: /* @__PURE__ */ new WeakMap(), contextual: /* @__PURE__ */ new WeakMap(), contextualCount: 0 };
+          this.readCaches.set(kinds2, cache);
+        }
+        return cache;
+      }
+      async bundlePart(kinds2, terms, { bundles, bound }) {
+        const key = JSON.stringify(terms);
+        const memo = bundles.get(key);
+        if (memo) return memo;
+        const out = new Float32Array(this.width);
+        for (const [atom2, offset2, token] of terms) {
+          const needsBinding = offset2 !== NOFF || token >= 0;
+          const term = needsBinding && offset2 + ":" + token + ":" + atom2;
+          let vector2 = needsBinding ? bound.get(term) : void 0;
+          if (!vector2) {
+            vector2 = await this.atom(atom2);
+            if (offset2 !== NOFF) {
+              const start2 = (offset2 + OFFCLIP) * this.width;
+              vector2 = bind(vector2, this.w.Zs.subarray(start2, start2 + this.width));
+            }
+            if (token >= 0) vector2 = bind(vector2, kinds2[token]);
+            if (needsBinding && bound.size < this.cacheVectors) bound.set(term, vector2);
           }
-          if (token >= 0) vector2 = bind(vector2, kinds2[token]);
-          addScaled(vectors[part], vector2);
-          counts[part]++;
+          addScaled(out, vector2);
         }
-        for (let part = 0; part < vectors.length; part++) {
-          if (counts[part] < 2) continue;
-          const divisor = Math.sqrt(counts[part]);
-          for (let i = 0; i < this.width; i++) vectors[part][i] /= divisor;
+        if (terms.length > 1) {
+          const divisor = Math.sqrt(terms.length);
+          for (let i = 0; i < this.width; i++) out[i] /= divisor;
         }
-        return vectors;
+        if (bundles.size < this.cacheVectors) bundles.set(key, out);
+        return out;
       }
       async act(kinds2, terms, word, legal, roles) {
-        const v = await this.bundle(kinds2, terms);
-        const parts2 = [...this.parts.map((part) => v[part]), ...[1, 2, 3].map((part) => bind(v[part], kinds2[word]))];
+        const cache = this.readCache(kinds2);
+        const features = Array.from({ length: 10 }, () => []);
+        for (const [part, ...term] of terms) features[part].push(term);
+        const parts2 = await Promise.all(this.parts.map((part) => this.bundlePart(kinds2, features[part], cache)));
+        for (const part of [1, 2, 3]) {
+          const input = parts2[part];
+          let byWord3 = cache.contextual.get(input);
+          if (!byWord3) {
+            byWord3 = /* @__PURE__ */ new Map();
+            cache.contextual.set(input, byWord3);
+          }
+          let contextual = byWord3.get(word);
+          if (!contextual) {
+            contextual = bind(input, kinds2[word]);
+            if (cache.contextualCount < this.cacheVectors) {
+              byWord3.set(word, contextual);
+              cache.contextualCount++;
+            }
+          }
+          parts2.push(contextual);
+        }
         const { w, width, actPrototypes: count2 } = this;
+        const scored = parts2.map((vector2, part) => {
+          let byPart = cache.actions.get(vector2);
+          if (!byPart) {
+            byPart = /* @__PURE__ */ new Map();
+            cache.actions.set(vector2, byPart);
+          }
+          let values = byPart.get(part);
+          if (!values) {
+            values = new Float64Array(this.labels).fill(NaN);
+            byPart.set(part, values);
+          }
+          return values;
+        });
         return legal.map((label2) => {
           let score = w.bias[label2];
-          for (const [part, vector2] of parts2.entries()) {
-            const base = (label2 * parts2.length + part) * count2 * width;
-            const beta = w.beta[part];
-            const scores2 = this.prototypeDots("Pr", base, count2, vector2).map((score2) => beta * score2 / this.sqrtD);
-            score += w.u[part] * logSumExp(scores2) / beta;
+          for (let part = 0; part < parts2.length; part++) {
+            const values = scored[part];
+            let weighted = values[label2];
+            if (Number.isNaN(weighted)) {
+              const base = (label2 * parts2.length + part) * count2 * width;
+              const beta = w.beta[part];
+              const scores2 = this.prototypeDots("Pr", base, count2, parts2[part]).map((value) => beta * value / this.sqrtD);
+              weighted = w.u[part] * logSumExp(scores2) / beta;
+              values[label2] = weighted;
+            }
+            score += weighted;
           }
           const n = kinds2.length - 1;
           if (this.config.seg && word < n) {
@@ -2201,8 +2264,8 @@ var init_scorer = __esm({
         const move = KINDS2.indexOf(kind);
         const { w, width, candPrototypes: count2 } = this;
         return Promise.all(terms.map(async (termsForCandidate) => {
-          const vectors = await this.bundle(kinds2, termsForCandidate);
-          const v = vectors[CANDIDATE];
+          const terms2 = termsForCandidate.filter(([part]) => part === CANDIDATE).map(([, ...term]) => term);
+          const v = await this.bundlePart(kinds2, terms2, this.readCache(kinds2));
           const parts2 = [v, bind(v, kinds2[top]), bind(v, kinds2[word])];
           let score = w.biasg[move];
           for (const [part, vector2] of parts2.entries()) {
@@ -2596,7 +2659,7 @@ async function openWorker2({ modelUrl, model: model3 } = {}) {
   if (metadata.format !== "rvss-browser-v1") throw Error("Unsupported portable rVSS model format");
   const pilot = await openPilot(metadata, buffer, (words, gaps, tables2, meta) => {
     const gapAtoms = gaps.map((gap2) => Array.from(gap2).slice(0, 3).join(""));
-    return segmentChannel(words, gapAtoms, tables2, meta).crole;
+    return segmentRoles(words, gapAtoms, tables2, meta);
   }, weightOffset);
   let closed = false, id = 0;
   return {

@@ -74,7 +74,7 @@ export function createPipeline({
       text,
       status: 'unmatched'
     };
-    agent?.beginTurn();
+    agent?.beginTurn(turn.order);
     let semantic;
     const send = (data) => {
       if (data.answer) {
@@ -84,7 +84,7 @@ export function createPipeline({
       }
       emit({id, ...data});
     };
-    function recordResponse(plan, response) {
+    function recordResponse(plan, response, selectionEligible = false) {
       const row = agent.session.dialogue.history.at(-1);
       if (
         row &&
@@ -99,7 +99,7 @@ export function createPipeline({
           turn.engineTurns.push(row.order);
       }
       turn.status = response.status;
-      agent.observe({plan, response});
+      agent.observe({plan, response, turn: turn.order, selectionEligible});
     }
     const stage = (stage, summary, detail) => send({stage, summary, detail});
     async function execute(plans, {replan, related} = {}) {
@@ -121,7 +121,8 @@ export function createPipeline({
           carried?.ok
             ? {...plan, requestText: response.effectiveRequestText}
             : plan,
-          response
+          response,
+          queue.length === 1 && !carried?.ok
         );
         const stopped = stoppedRead(response);
         results.push({
@@ -410,12 +411,15 @@ export function createPipeline({
         );
       send({status: 'Loading tool knowledge and planning…'});
       semantic = goals.length === 1 ? goals[0].sop : undefined;
-      agent ??= await startAgent(
-        resources,
-        workspace,
-        () => archive,
-        readingText
-      );
+      if (!agent) {
+        agent = await startAgent(
+          resources,
+          workspace,
+          () => archive,
+          readingText
+        );
+        agent.beginTurn(turn.order);
+      }
       if (confirmedSource) {
         const plan =
           goals.length === 1
@@ -483,7 +487,7 @@ export function createPipeline({
         return;
       }
       const plans = goals.map((goal) =>
-        agent.ground(goal.sop, {text: clean, syntax})
+        agent.ground(goal.sop, {text: clean, syntax, turn: turn.order})
       );
       const clarification = plans.find(
         (plan) => plan.status === 'needs_input' && !plan.requestText
@@ -494,6 +498,7 @@ export function createPipeline({
         (agent.retainPending(clarification) ||
           [
             'missing-verified-source',
+            'missing-history-selection',
             'unresolved-encyclopedia-reference'
           ].includes(clarification.reason))
       ) {
@@ -517,7 +522,11 @@ export function createPipeline({
       if (missing) {
         for (const alt of await language.alternatives()) {
           const plans = alt.goals.map((goal) =>
-            agent.ground(goal.sop, {text: clean, syntax: alt.syntax})
+            agent.ground(goal.sop, {
+              text: clean,
+              syntax: alt.syntax,
+              turn: turn.order
+            })
           );
           if (
             !alt.error &&
