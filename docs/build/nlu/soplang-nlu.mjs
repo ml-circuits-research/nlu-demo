@@ -2041,11 +2041,31 @@ function mix2(logits, basis, width) {
   for (let r = 0; r < weights.length; r++) addScaled(out, basis.subarray(r * width, (r + 1) * width), weights[r] / total);
   return out;
 }
+function compilePrototypes(tables2, width) {
+  let compile;
+  try {
+    compile = matrixKernel();
+  } catch {
+    return (table2, start2, count2, vector2) => Array.from({ length: count2 }, (_, i) => dot2(vector2, tables2[table2], start2 + i * width));
+  }
+  const compiled = /* @__PURE__ */ new Map();
+  return (table2, start2, count2, vector2) => {
+    const key = table2 + ":" + start2;
+    let rows2 = compiled.get(key);
+    if (!rows2) {
+      const matrix = tables2[table2];
+      rows2 = compile(Array.from({ length: count2 }, (_, i) => matrix.subarray(start2 + i * width, start2 + (i + 1) * width)));
+      compiled.set(key, rows2);
+    }
+    return rows2(vector2);
+  };
+}
 var KINDS2, CANDIDATE, crcTable, encoder, Scorer;
 var init_scorer = __esm({
   "rvss/scorer.mjs"() {
     init_define_process_env();
     init_stars();
+    init_matrix();
     init_complex();
     init_state2();
     KINDS2 = ["claim", "reopen", "point", "gather"];
@@ -2066,6 +2086,7 @@ var init_scorer = __esm({
         this.actPrototypes = metadata.tensors.Pr.shape[2];
         this.candPrototypes = metadata.tensors.G.shape[2];
         this.w = weights;
+        this.prototypeDots = compilePrototypes(weights, this.width);
         this.atoms = /* @__PURE__ */ new Map();
         this.atomIds = /* @__PURE__ */ new Map();
         this.words = wordCache ?? /* @__PURE__ */ new Map();
@@ -2162,7 +2183,7 @@ var init_scorer = __esm({
           for (const [part, vector2] of parts2.entries()) {
             const base = (label2 * parts2.length + part) * count2 * width;
             const beta = w.beta[part];
-            const scores2 = Array.from({ length: count2 }, (_, p) => beta * dot2(vector2, w.Pr, base + p * width) / this.sqrtD);
+            const scores2 = this.prototypeDots("Pr", base, count2, vector2).map((score2) => beta * score2 / this.sqrtD);
             score += w.u[part] * logSumExp(scores2) / beta;
           }
           const n = kinds2.length - 1;
@@ -2187,7 +2208,7 @@ var init_scorer = __esm({
           for (const [part, vector2] of parts2.entries()) {
             const k = move * 3 + part;
             const beta = w.betag[k];
-            const scores2 = Array.from({ length: count2 }, (_, p) => beta * dot2(vector2, w.G, (k * count2 + p) * width) / this.sqrtD);
+            const scores2 = this.prototypeDots("G", k * count2 * width, count2, vector2).map((score2) => beta * score2 / this.sqrtD);
             score += w.ug[k] * logSumExp(scores2) / beta;
           }
           return score;

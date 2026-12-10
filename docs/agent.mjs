@@ -96,6 +96,10 @@ export async function startAgent(resources, workspace, historySource) {
     if (claim.status !== 'unmatched') return claim;
     const arithmetic = math(sop, evidence);
     if (arithmetic.status !== 'unmatched') return arithmetic;
+    const repeated = continuation.ground(sop, evidence);
+    if (repeated.status === 'grounded') return repeated;
+    const definition = tools.groundDefinition(sop, evidence);
+    if (definition.status === 'grounded') return definition;
     if (tools.readFactualQuery(sop)) {
       const tool = 'knowledge.lookup-fact';
       return {
@@ -129,12 +133,28 @@ export async function startAgent(resources, workspace, historySource) {
     intuitionModel,
     historySource,
     ...workspace,
-    context: {knowledgeStore: store, factualStore, claimMemory},
+    context: {
+      knowledgeStore: store,
+      factualStore,
+      claimMemory,
+      lexicon: async () =>
+        (resources.lexicon ??= await bytes('agent/lexicon.zip').then(
+          tools.loadLexiconZip
+        ))
+    },
     runOptions: {knowledgeStore: store}
+  });
+  const continuation = tools.createContinuationGrounder({
+    catalog: session.registered.catalog,
+    ground: exact
   });
   return {
     ground,
-    observe: dialogue.observe,
+    clearContinuation: () => continuation.observe(),
+    observe(event) {
+      dialogue.observe(event);
+      continuation.observe(event);
+    },
     session,
     store,
     checkGoal: runtime.checkSemanticGoal,

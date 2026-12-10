@@ -112,6 +112,7 @@ export function createPipeline({
         );
         if (response.status !== 'solved') break;
       }
+      if (plans.length > 1) agent.clearContinuation();
       stage(
         3,
         results.map((r) => r.tool + ' · ' + r.status).join(', '),
@@ -189,7 +190,13 @@ export function createPipeline({
           }
         }
         const response = await agent.session.submitText(reply);
-        recordResponse({tool: response.observation?.tool}, response);
+        recordResponse(
+          {
+            tool: response.observation?.tool,
+            requestText: response.effectiveRequestText
+          },
+          response
+        );
         stage(
           3,
           response.status,
