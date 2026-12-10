@@ -104,11 +104,12 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     }) : undefined;
   let graphStore, graphSkill;
   const loadGraphKnowledge=graphDatabasePath===undefined?undefined:()=>graphSkill??=(async()=>{
-    const [{graphCatalogTools,groundGraphCatalogProperty},{openGraphStore}]=await Promise.all([
+    const [{graphCatalogTools,groundGraphCatalogProperty},{openGraphStore},{structuredPropertyTools}]=await Promise.all([
       import(new URL('skills/knowledge-graph/tools.mjs',goalToToolRoot)),
-      import(new URL('skills/knowledge-graph/store.mjs',goalToToolRoot))
+      import(new URL('skills/knowledge-graph/store.mjs',goalToToolRoot)),
+      import(new URL('skills/catalog-read/structured-property.mjs',goalToToolRoot))
     ]);
-    return {tools:graphCatalogTools,project:groundGraphCatalogProperty,store:{lookup(selector,settings) {
+    return {tools:[...graphCatalogTools,...structuredPropertyTools],project:groundGraphCatalogProperty,store:{lookup(selector,settings) {
       graphStore??=openGraphStore(graphDatabasePath);
       return graphStore.lookup(selector,settings);
     }}};

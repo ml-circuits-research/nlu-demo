@@ -41,5 +41,11 @@ test('ordinary Node chat returns exact graph citations and leaves ambiguous alia
         const ambiguous=await exchange(pipeline,'Who is the author of The Little Prince?',3);
         assert.match(ambiguous.answer,/“written by” \(P50\).*“lyrics by” \(P676\)/u);
         assert.equal(ambiguous.sources?.length??0,0);
+        const factual=await exchange(pipeline,'What is the capital of Vanuatu?',4);
+        assert.match(factual.answer,/Port Vila/u);
+        assert.equal(factual.sources[0].source,'GeoNames');
+        assert.match(factual.sources[0].packageDigest,/^[a-f0-9]{64}$/u);
+        assert.deepEqual(factual.sources[0].datasets,['countries.sop']);
+        assert.match(factual.sources[0].url,/countryInfo\.txt$/u);
     } finally {await pipeline.close();}
 });

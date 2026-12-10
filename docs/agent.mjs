@@ -4,6 +4,7 @@ import {instrumentTools} from './activity.mjs';
 import {createSemanticProjector} from './semantic-projector.mjs';
 import {asset} from './build-paths.mjs';
 export {asset};
+const factualProvenance = new WeakMap();
 async function bytes(path) {
   const response = await fetch(asset(path));
   if (!response.ok)
@@ -94,6 +95,11 @@ export async function startAgent(
     });
     try {
       await knowledge.importKnowledgeZip(facts, {store: sqlite});
+      const sources = new Map([...facts.manifest.sources.values()].map(source => [source.name, {
+        url: source.uri, license: source.license, packageDigest: facts.digest, packageVersion: facts.manifest.version,
+        datasets: facts.manifest.datasets.filter(dataset => dataset.source.name === source.name).map(dataset => dataset.path)
+      }]));
+      factualProvenance.set(sqlite, sources);
       return sqlite;
     } catch (error) {
       sqlite.close();
@@ -106,6 +112,10 @@ export async function startAgent(
     async query(...args) {
       resources.factualStore ??= await openFacts();
       return resources.factualStore.query(...args);
+    },
+    async describeSource(name) {
+      const store = await resources.factualStore;
+      return factualProvenance.get(store)?.get(name) ?? await store?.describeSource?.(name);
     }
   };
   async function openWorldCatalog(signal) {
