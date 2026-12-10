@@ -267,7 +267,7 @@ function createScopedPipeline({
           const {observation, dialogueObservation, stopped} = agent.referenceResult(response);
           const trace = {
             request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
-            ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog) && {projection:plan.evidence}),
+            ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus) && {projection:plan.evidence}),
             observation, stopped, proof: response.result?.assessments,
             attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
           };
@@ -595,7 +595,7 @@ function createScopedPipeline({
         text, language, readers, activity, mode: interpretationMode,
         onAttempt: ({reader, phase}) => send({status:
           (phase === 'spelling' ? 'Reading corrected input with ' : 'Reading original input with ') + reader + '…'}),
-        project: (reading, evidence) => agent.projectSemantic(reading, {...evidence, originalText:text}),
+        project: (reading, evidence) => agent.projectSemantic(reading, {...evidence, originalText:text,turn:turn.order}),
         correct: spell && !strict && !selectedSourceOnly ? correct : undefined
       });
       interpretation = decision.interpretation;

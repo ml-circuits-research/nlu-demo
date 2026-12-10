@@ -153,6 +153,7 @@ export async function startAgent(
   const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && !selectedSource
     ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
+  const nativeCatalog=Boolean(compiled.catalogGoalText)&&resources.nativeCatalogGoals===true&&symbolicReference;
   const catalogEvidence=rememberCatalogEvidence&&interpretationMode==='tolerant'&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
     ? await catalogEvidenceSkill?.() ?? (tools.retainedCatalogTools?.length && compiled.catalogContinuationRoutingText &&
       compiled.catalogReferenceGrammarText ? {tools:tools.retainedCatalogTools,routingText:compiled.catalogContinuationRoutingText,
@@ -184,9 +185,9 @@ export async function startAgent(
     sourcePreparation=undefined;
   }
   const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
-    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(catalogEvidence?.tools??[])];
+    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(!nativeCatalog?catalogEvidence?.tools??[]:[])];
   const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
-  const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,catalogEvidence?.routingText].filter(Boolean);
+  const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,(!nativeCatalog&&catalogEvidence?.routingText)].filter(Boolean);
   const intents = extraRouting.length ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...extraTools],
     [compiled.routingText,...extraRouting].join('\n'),compiled
@@ -356,7 +357,7 @@ export async function startAgent(
   }
   function referencePlan(sop,{text,syntax,allowPassage=false}) {
     if (!intents) return null;
-    const requestText = catalogFacts?.lower(sop,{text,syntax}) ?? tools.lowerReferenceIntent(sop,{
+    const requestText = catalogFacts?.lower(sop,{text,syntax,native:nativeCatalog}) ?? tools.lowerReferenceIntent(sop,{
       text, syntax: Array.isArray(syntax) ? syntax.join('\n') : syntax,
       wholeQuestion:true, allowPassage
     });
@@ -403,8 +404,8 @@ export async function startAgent(
     ground: exact
   });
   const selectedProviders=selectedSource && new Map(selectedSource.intents.map(intent=>[intent,
-    new Set(session.registered.catalog.tools.filter(tool=>tool.kind==='read'&&tool.provides.some(pattern=>
-      pattern.concept==='intent-result'&&pattern.intent===intent)).map(tool=>tool.name))]));
+    new Set(session.registered.catalog.tools.filter(tool=>tool.kind==='read'&&(runtime.providesIntent?.(session.registered.catalog,tool.name,intent) ??
+      tool.provides.some(pattern=>pattern.concept==='intent-result'&&pattern.intent===intent))).map(tool=>tool.name))]));
   prepareSelectedSource();
   return {
     ground,
@@ -422,10 +423,15 @@ export async function startAgent(
     }),
     async projectSemantic(reading,evidence) {
       const catalog=reading.goals.length===1 && !reading.error && !reading.unread?.length &&
-        evidence.text===evidence.originalText && catalogFacts?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
+        evidence.text===evidence.originalText && catalogFacts?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax,native:nativeCatalog});
       if (catalog && intents) return {status:'grounded',plans:[{status:'grounded',reference:true,
-        requestText:catalog,intent:'answer.source-question',evidence:{originalSemanticGoal:reading.goals[0].sop}}]};
-      const bound=reading.goals.length===1&&!reading.error&&!reading.unread?.length&&evidence.text===evidence.originalText
+        requestText:catalog,intent:runtime.parseSop(catalog).wires[0].concept,evidence:{originalSemanticGoal:reading.goals[0].sop}}]};
+      const focused=nativeCatalog&&interpretationMode==='tolerant'&&rememberCatalogEvidence&&
+        reading.goals.length===1&&!reading.error&&!reading.unread?.length&&evidence.text===evidence.originalText&&
+        catalogFacts?.lowerFocused?.(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax,turn:evidence.turn});
+      if(focused)return {status:'grounded',plans:[{status:'grounded',reference:true,
+        intent:runtime.parseSop(focused.requestText).wires[0].concept,...focused}]};
+      const bound=!nativeCatalog&&reading.goals.length===1&&!reading.error&&!reading.unread?.length&&evidence.text===evidence.originalText
         && catalogFacts?.context?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
       if(bound&&intents)return {status:'grounded',plans:[bound]};
       const base=await project(reading,evidence);
@@ -436,7 +442,7 @@ export async function startAgent(
     },
     beginArticleTurn(order) {
       rememberedArticle?.beginTurn(order);
-      catalogFacts?.context?.beginTurn(order);
+      if(!nativeCatalog)catalogFacts?.context?.beginTurn(order);
     },
     referencePlan,
     assistedReferenceRequest(sop, evidence) {
@@ -529,6 +535,7 @@ export async function startAgent(
       corroborationTurn=turn;
       continuation.beginTurn();
       historySelection.beginTurn(turn);
+      catalogFacts?.beginTurn?.(turn);
     },
     retainPending: continuation.retainPending,
     takePending: continuation.takePending,
@@ -563,7 +570,7 @@ export async function startAgent(
     },
     observe(event) {
       rememberedArticle?.observe(event);
-      catalogFacts?.context?.observe(event);
+      if(!nativeCatalog)catalogFacts?.context?.observe(event);
       const observed=event?.response?.observation;
       if ((corroboration||supporting) && event.selectionEligible && event.response.status==='solved' &&
           selectedVerifier===observed?.tool && observed.complete && observed.epistemic==='observed') {
