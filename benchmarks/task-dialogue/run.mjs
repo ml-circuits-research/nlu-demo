@@ -5,7 +5,7 @@ import {Worker,isMainThread,workerData,parentPort} from 'node:worker_threads';
 import {execFileSync} from 'node:child_process';
 
 const [path,channel,toolkit,output,host]=process.argv.slice(2);
-if(!path||!['table','workspace','structured'].includes(channel)||!toolkit||!output)
+if(!path||!['table','workspace','structured','selected','binding'].includes(channel)||!toolkit||!output)
     throw Error('Pass panel, source representation, toolkit checkout, new output path and optional host checkout.');
 if(isMainThread){
     const {stories,...panel}=JSON.parse(await readFile(path));
@@ -29,20 +29,25 @@ if(isMainThread){
         const table=items.length?items.map((row,i)=>'Record '+(i+1)+'. '+(columns??Object.keys(row)).filter(k=>Object.hasOwn(row,k)).map(k=>k.replaceAll('_',' ')+': '+row[k]).join('; ')+'.').join('\n'):'The '+title+' table has no supplied rows.';
         const facts=items.map((value,i)=>({id:'row_'+i,identity:'record '+(i+1),concept:String(title),value,source:'selected '+title+' table',status:'accepted'}));
         const structuredTable={id,title,record:columns[0].replaceAll('_',' '),identity:columns[0],
-            columns:columns.map(key=>({id:key,label:key.replaceAll('_',' '),type:'text'})),
+            columns:columns.map(key=>({id:key,label:key.replaceAll('_',' '),type:'text',
+                ...(channel==='binding' && {bind:true,clarify:true})})),
             rows:items.map((cells,i)=>({id:'row_'+i,cells}))};
-        const options=channel==='structured'?{structuredTable}:channel==='table'?{readingText:table}:{workspace:{facts,questions:[],tasks:[]}};
+        const options=['structured','selected','binding'].includes(channel)?
+            {structuredTable,allowSelectedSource:channel!=='structured',allowTableBinding:channel==='binding'}:
+            channel==='table'?{readingText:table}:{workspace:{facts,questions:[],tasks:[]}};
         const session=createWorkspacePipeline({resources,...options,goalToToolRoot:pathToFileURL(resolve(toolkit)+'/')});
         try {
             for(const [i,{ordinal,request}] of turns.entries()){
-                let final,trace;
+                let final,trace,semantic;
                 const start=performance.now();
                 await session.handleTurn({id:i+1,text:request,reader:'auto',spellingMode:'off'},event=>{
+                    if(event.stage===2) semantic=event.detail;
                     if(event.stage===3)trace=JSON.parse(event.detail);
                     if(typeof event.answer==='string')final=event;
                 });
                 const stages=[trace].flat().filter(Boolean);
                 rows.push({id,ordinal,domain,answer:final?.answer,failed:Boolean(final?.failed),sources:final?.sources??[],
+                    sourceEvidence:final?.sourceEvidence,semantic,
                     status:stages.at(-1)?.status,handlers:stages.flatMap(s=>s.calls??[]).map(call=>call.handler??call.tool),elapsedMs:performance.now()-start});
             }
         } finally {await session.close();}
