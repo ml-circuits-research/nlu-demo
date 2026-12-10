@@ -3,7 +3,37 @@ const maxQuestionLength = 4_000;
 const maxEnvelopeLength = 30_000;
 const quote = /^ {0,3}>(?:(?: |\t)(.*))?$/u;
 const fence = /^ {0,3}(`{3,}|~{3,})(?:[ \t]*(?:text|plaintext))?[ \t]*$/iu;
+const quotedStart = /^(?:(?:the|this|a) (?:note|passage|text|excerpt|document|source) (?:says|reads)(?:[ \t]*:[ \t]*|[ \t]+))?(["“])/iu;
+const explicitQuestion = /^(?:who|whom|whose|what|which|where|when|why|how|am|is|are|was|were|do|does|did|has|have|had|can|could|will|would|should|shall|may|might|must)\b/iu;
+const sentences = new Intl.Segmenter('en', {granularity: 'sentence'});
 const blank = line => line.trim() === '';
+
+/** Reserve explicit source starts even when the envelope is incomplete. */
+export function isTextPassageInput(text) {
+  if (typeof text !== 'string') return false;
+  const start = text.trimStart();
+  return /^(?:>|`{3,}|~{3,})/u.test(start) || quotedStart.test(start);
+}
+
+function splitRequest(readingText, trailing, questionStart) {
+  const lines = trailing.filter(line => !blank(line));
+  if (!readingText.trim() || readingText.length > maxSourceLength || lines.length !== 1) return null;
+  const question = lines[0].trim();
+  if (question.length > maxQuestionLength ||
+      !/^[\p{L}\p{N}][^?!;]*\?$/u.test(question) ||
+      (questionStart && (!questionStart.test(question) || [...sentences.segment(question)].length !== 1))) return null;
+  return {readingText, question};
+}
+
+function splitQuoted(start, opening) {
+  const rest = start.slice(opening[0].length);
+  const end = rest.search(/["“”]/u);
+  const closing = opening[1] === '“' ? '”' : '"';
+  if (end < 0 || rest[end] !== closing || !/^\s/u.test(rest.slice(end + 1))) return null;
+  const trailing = rest.slice(end + 1);
+  if (/["“”]/u.test(trailing)) return null;
+  return splitRequest(rest.slice(0, end), trailing.split('\n'), explicitQuestion);
+}
 
 /**
  * Split an explicitly delimited passage from its question. The caller submits
@@ -13,7 +43,11 @@ const blank = line => line.trim() === '';
 export function parseTextPassage(text) {
   if (typeof text !== 'string' || text.length > maxEnvelopeLength ||
       /[\u0000\uD800-\uDFFF]/u.test(text)) return null;
-  const lines = text.split(/\r\n?|\n/u);
+  const normalized = text.replace(/\r\n?/gu, '\n');
+  const start = normalized.trimStart();
+  const quoted = quotedStart.exec(start);
+  if (quoted) return splitQuoted(start, quoted);
+  const lines = normalized.split('\n');
   const first = lines.findIndex(line => !blank(line));
   if (first < 0) return null;
 
@@ -39,10 +73,5 @@ export function parseTextPassage(text) {
     questionAt = index + 1;
   }
 
-  const readingText = source.join('\n');
-  const trailing = lines.slice(questionAt).filter(line => !blank(line));
-  if (!readingText.trim() || readingText.length > maxSourceLength || trailing.length !== 1) return null;
-  const question = trailing[0].trim();
-  if (question.length > maxQuestionLength || !/^[\p{L}\p{N}][^?!;]*\?$/u.test(question)) return null;
-  return {readingText, question};
+  return splitRequest(source.join('\n'), lines.slice(questionAt));
 }
