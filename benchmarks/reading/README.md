@@ -31,3 +31,16 @@ The chat returned an exact span on 46 of 133 answerable questions and explicitly
 Asset manifest SHA-256 `5c950a5f3149b90834c6fd42e4a05552d98fdfa27de76db4e052b4a85cfb88a7`. Host pipeline SHA-256 `6ad9bf9192c782c42d3cde984e8366ed2f3d849f867130989a851275bb68f2ee`.
 
 Before evaluating reading repairs, reserve the next 256 question IDs in the identical frozen hash order as a second sample. Run with `--offset=256 --limit=256`. The two groups use disjoint IDs and the same calibration paragraph exclusions. They can include different questions from the same article or paragraph.
+
+## Source-bound question recovery
+
+The next run preserved the original question and recovered a passage lookup when a complete interrogative syntax circuit supported it. Both reserved samples ran with the same settings, including spelling and a fresh session per question. A source-bound repair still had to retrieve the paragraph, extract an answer and verify its literal span. Each group used seven Node workers.
+
+| Sample | Exact matches | Chat token F1 | Direct reader F1 | Spans | Evidence-based abstentions | Unresolved |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First 256, replay (94 seconds) | 148/256 | 59.50 | 75.51 | 68 | 131 | 57 |
+| Next 256, reserved (84 seconds) | 164/256 | 64.64 | 80.33 | 73 | 126 | 57 |
+
+On the first sample the chat recovered 24 additional exact outcomes and reduced unresolved turns by 31. It returned four spans on impossible questions in both runs. On the second sample it returned 62 exact spans on 120 answerable questions, abstained with evidence on 102 of 136 impossible questions, and returned seven spans on impossible questions. Always returning an empty answer scores 53.13 F1 on this second group. The 59.5 historical GPT-3 reference covers a different evaluation and training setup. The reading result measures a supplied-context task; open-domain retrieval and dialogue have their own evaluations.
+
+Both runs recorded staging manifest SHA-256 `2bce27441c1c5d6bd67675023bc400c8dc5ede832926d5117ee4bd0d61fe5df8` and host pipeline hash `efddb768cabd25a3c63578629e6e507d52bf32b7063ad64a448de1178cd4f6b5`. All component file hashes match the release manifest `f42fe1f9c14ea3ebd2816d2931b3ec47d9fca390b6ba86ba56debb401f48ff4d` with the committed agent source revision `09ce1e2`. Inspect the checked outcomes for the [first sample](repair-0.json.gz) and the [second sample](repair-256.json.gz).

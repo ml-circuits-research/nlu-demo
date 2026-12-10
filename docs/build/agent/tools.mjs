@@ -345,11 +345,11 @@ function syntaxReference(source2) {
   const complements = list(root.complement).map(get);
   if (actions.has(verb) && wires.length === 2 && complements.length === 1 && reference(complements[0]))
     return { verb, pronoun: lower(complements[0].head) };
-  const relation = wires.find((wire) => wire.type === "syntax.relation");
+  const relation2 = wires.find((wire) => wire.type === "syntax.relation");
   const summary = complements.find((node) => node?.type === "syntax.nominal" && nouns.has(lower(node.head)));
-  if (!delivery.has(verb) || !summary || !only(summary, ["head", "dependent"]) || wires.length !== complements.length + 3 || complements.length > 2 || !complements.every((node) => node === summary || node?.type === "syntax.nominal" && lower(node.head) === "me" && only(node, ["head"])) || !list(summary.dependent).every((term) => syntaxModifiers.has(lower(term))) || lower(relation?.marker) !== "of" || relation.from?.$ref !== summary.id.$ref || !only(relation, ["marker", "from", "to"]) || !reference(get(relation.to)))
+  if (!delivery.has(verb) || !summary || !only(summary, ["head", "dependent"]) || wires.length !== complements.length + 3 || complements.length > 2 || !complements.every((node) => node === summary || node?.type === "syntax.nominal" && lower(node.head) === "me" && only(node, ["head"])) || !list(summary.dependent).every((term) => syntaxModifiers.has(lower(term))) || lower(relation2?.marker) !== "of" || relation2.from?.$ref !== summary.id.$ref || !only(relation2, ["marker", "from", "to"]) || !reference(get(relation2.to)))
     return null;
-  return { verb, pronoun: lower(get(relation.to).head), noun: lower(summary.head) };
+  return { verb, pronoun: lower(get(relation2.to).head), noun: lower(summary.head) };
 }
 function isHistorySelectionRequest(goal, syntax) {
   if (typeof goal !== "string" || goal.length > 4096) return false;
@@ -504,8 +504,8 @@ var isBareNominal = (node) => node?.type === "syntax.nominal" && only2(node, ["h
 function isLocalRecordProperty(value, noun) {
   return value === "workspace" && records.has(noun) && !history.has(noun) || historyScopes.has(value) && (history.has(noun) || noun === "history");
 }
-function isLocalScope(relation, target) {
-  return ["in", "within"].includes(lower2(relation.marker)) && only2(relation, ["marker", "from", "to"]) && target?.type === "syntax.nominal" && only2(target, ["head", "dependent"]) && local.has(lower2(target.head)) && list2(target.dependent).every((d) => ["the", "this", "current", "present", "our"].includes(lower2(d)));
+function isLocalScope(relation2, target) {
+  return ["in", "within"].includes(lower2(relation2.marker)) && only2(relation2, ["marker", "from", "to"]) && target?.type === "syntax.nominal" && only2(target, ["head", "dependent"]) && local.has(lower2(target.head)) && list2(target.dependent).every((d) => ["the", "this", "current", "present", "our"].includes(lower2(d)));
 }
 function localScopeWitnesses(sources2) {
   const flags = /* @__PURE__ */ new Set();
@@ -523,7 +523,7 @@ function localScopeWitnesses(sources2) {
   const complements = list2(root?.complement).map(get);
   if (root?.type === "syntax.clause" && !root.negation) {
     const record = complements.length === 1 ? complements[0] : void 0;
-    const relation = relations.length === 1 ? relations[0] : void 0;
+    const relation2 = relations.length === 1 ? relations[0] : void 0;
     if (isBareNominal(record)) {
       const noun = lower2(record.head);
       const modifiers2 = list2(record.dependent).map(lower2);
@@ -533,7 +533,7 @@ function localScopeWitnesses(sources2) {
         flags.add("shared-history-compound");
     }
     if (root.form === "imperative" && only2(root, ["form", "verb", "complement"]) && complements.length === 2 && wires.length === 3 && complements.every(isBareNominal) && historyScopes.has(lower2(complements[0].head)) && list2(complements[0].dependent).every((d) => ["the", "this", "our", "current"].includes(lower2(d))) && history.has(lower2(complements[1].head))) flags.add(`split-history-compound:${lower2(complements[0].head)}`);
-    if (root.form === "imperative" && list2(root.modifier).map(lower2).join(" ") === "instead" && only2(root, ["form", "verb", "modifier", "complement"]) && record?.type === "syntax.nominal" && only2(record, ["head", "dependent"]) && records.has(lower2(record.head)) && relation?.from?.$ref === record.id.$ref && isLocalScope(relation, get(relation.to)) && list2(get(relation.to).dependent).some((d) => ["this", "current", "present", "our"].includes(lower2(d)))) flags.add("local-scope-correction");
+    if (root.form === "imperative" && list2(root.modifier).map(lower2).join(" ") === "instead" && only2(root, ["form", "verb", "modifier", "complement"]) && record?.type === "syntax.nominal" && only2(record, ["head", "dependent"]) && records.has(lower2(record.head)) && relation2?.from?.$ref === record.id.$ref && isLocalScope(relation2, get(relation2.to)) && list2(get(relation2.to).dependent).some((d) => ["this", "current", "present", "our"].includes(lower2(d)))) flags.add("local-scope-correction");
   }
   for (const w of wires) {
     if (w.type === "syntax.clause" && list2(w.modifier).map(lower2).join(" ") === "so far" && history.has(lower2(get(w.complement)?.head)))
@@ -897,9 +897,9 @@ function readFactualQuery(sop) {
       modifiers2.push(property);
       continue;
     }
-    const relation = byId.get(property?.$ref);
-    if (relation?.type !== QUERY2 || !ASSOCIATION.has(relation.concept) || !allows(relation, LINK_FIELDS) || relation.tense !== void 0 && relation.tense !== "present" || !list3(relation.agent).every(addEntity)) return null;
-    consumed.add(relation.id.$ref);
+    const relation2 = byId.get(property?.$ref);
+    if (relation2?.type !== QUERY2 || !ASSOCIATION.has(relation2.concept) || !allows(relation2, LINK_FIELDS) || relation2.tense !== void 0 && relation2.tense !== "present" || !list3(relation2.agent).every(addEntity)) return null;
+    consumed.add(relation2.id.$ref);
   }
   const entity = [...new Set(entities.map(normalizeKey).filter(Boolean))];
   const attribute = normalizeKey([...modifiers2, root.concept].join(" "));
@@ -1244,15 +1244,146 @@ function selectedReadingSource(store, id) {
   return isReadingSourceId(id) ? sources.get(store)?.(id) ?? null : null;
 }
 
+// skills/evidence-qa/reading-repair.mjs
+var passageRepairGoal = '@question semantic-goal.query concept="passage-question" theme=asked';
+var whWord = /^(who|whom|whose|what|which|when|where|how|why)\b/iu;
+var subordination = /* @__PURE__ */ new Set([
+  "after",
+  "although",
+  "as",
+  "because",
+  "before",
+  "since",
+  "that",
+  "until",
+  "when",
+  "where",
+  "which",
+  "while",
+  "who",
+  "whom",
+  "whose"
+]);
+var clause = "syntax.clause";
+var nominal = "syntax.nominal";
+var relation = "syntax.relation";
+var coordination = "syntax.coordination";
+var refs = {
+  [clause]: ["subject", "complement"],
+  [nominal]: [],
+  [relation]: ["from", "to"],
+  [coordination]: ["conjunct"]
+};
+var surfaces = {
+  [clause]: ["verb", "auxiliary", "negation", "modifier", "discourse"],
+  [nominal]: ["head", "dependent"],
+  [relation]: ["marker", "negation"],
+  [coordination]: ["conjunction"]
+};
+var asList2 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
+var words = (value) => value.normalize("NFKC").toLowerCase().replace(/n['’]t/gu, " n t").match(/[\p{L}\p{M}\p{N}]+|[%=+~<>$€£¥]/gu) ?? [];
+var one = (field2) => typeof field2 === "string" && field2.length > 0;
+function ownsWhWord(wires, question, word, allowModifier = false) {
+  const candidates = [
+    ...asList2(question.subject),
+    ...asList2(question.complement),
+    ...wires.filter((w) => w.type === relation && w.from?.$ref === question.id.$ref && w.marker).map((w) => w.to)
+  ];
+  if (allowModifier && asList2(question.modifier).some((term) => String(term).toLowerCase() === word)) return true;
+  return candidates.some((ref3) => {
+    const noun = wires.find((w) => w.id.$ref === ref3?.$ref && w.type === nominal);
+    return noun && [noun.head, ...asList2(noun.dependent)].some((value) => String(value).toLowerCase() === word);
+  });
+}
+function syntaxQuestion(text, syntax) {
+  const input = words(text);
+  const interrogativeWords = input.filter((word) => whWord.test(word));
+  if (input.length > 96 || interrogativeWords.length !== 1) return false;
+  const { wires } = parseSop(syntax);
+  if (!wires.length || wires.length > 48) return false;
+  const primary = wires.filter((wire) => wire.type === clause && wire.form === "interrogative");
+  if (primary.length !== 1 || !one(primary[0].verb) || !ownsWhWord(wires, primary[0], interrogativeWords[0], true)) return false;
+  const byId = new Map(wires.map((wire) => [wire.id.$ref, wire]));
+  const spanWords = [];
+  const links = new Map(wires.map((wire) => [wire.id.$ref, /* @__PURE__ */ new Set()]));
+  function connect(from, to) {
+    links.get(from).add(to);
+    links.get(to).add(from);
+  }
+  for (const wire of wires) {
+    const type = wire.type;
+    if (!Object.hasOwn(refs, type) || !Object.keys(wire).every((key) => ["id", "type", ...refs[type], ...surfaces[type]].includes(key) || type === clause && key === "form"))
+      return false;
+    if (type === nominal && !one(wire.head) || type === relation && (!wire.from?.$ref || !wire.to?.$ref || wire.from.$ref === wire.to.$ref) || type === coordination && asList2(wire.conjunct).length < 2) return false;
+    for (const key of surfaces[type]) {
+      for (const value of asList2(wire[key])) {
+        if (!one(value)) return false;
+        spanWords.push(...words(value));
+      }
+    }
+    for (const key of refs[type]) {
+      for (const ref3 of asList2(wire[key])) {
+        const child = byId.get(ref3?.$ref);
+        if (!child || child === wire || type === clause && ![nominal, coordination].includes(child.type) || type === relation && child.type === relation) return false;
+        connect(wire.id.$ref, child.id.$ref);
+      }
+    }
+  }
+  if (input.sort().join(" ") !== spanWords.sort().join(" ")) return false;
+  const visited = /* @__PURE__ */ new Set([primary[0].id.$ref]);
+  for (const id of visited) for (const next of links.get(id)) visited.add(next);
+  if (visited.size !== wires.length) return false;
+  return wires.every((wire) => {
+    if (wire.type !== clause || wire === primary[0]) return true;
+    if (!one(wire.verb) || !["declarative", "nonfinite"].includes(wire.form)) return false;
+    const linked = wires.filter((edge) => edge.type === relation && edge.to?.$ref === wire.id.$ref);
+    if (linked.some((edge) => {
+      const marker = asList2(edge.marker).map((term) => term.toLowerCase()).join(" ");
+      return wire.form === "nonfinite" ? marker === "to" || !marker : subordination.has(marker);
+    })) return true;
+    return wire.form === "declarative" && !wire.subject && !wire.auxiliary && wires.some((edge) => edge.type === coordination && edge.conjunction?.toLowerCase() === "and" && asList2(edge.conjunct).some((ref3) => ref3?.$ref === primary[0].id.$ref) && asList2(edge.conjunct).some((ref3) => ref3?.$ref === wire.id.$ref));
+  });
+}
+function sourceNames(originalGoals, text) {
+  const entities = /* @__PURE__ */ new Set();
+  const surface = " " + words(text).join(" ") + " ";
+  for (const goal of originalGoals) {
+    const { wires } = parseSop(goal);
+    if (!wires.length || wires.length > 32 || wires.some((wire) => !["semantic-goal.query", "semantic-goal.info"].includes(wire.type) || ["given", "depends", "condition", "concession", "exception"].some((key) => Object.hasOwn(wire, key)))) return null;
+    if (!checkSemanticGoal(goal).ok) continue;
+    for (const wire of wires) {
+      const name = asList2(wire.name).join(" ");
+      if (name && words(name).length && surface.includes(" " + words(name).join(" ") + " "))
+        entities.add(name);
+    }
+  }
+  return [...entities];
+}
+function readingRepairFrame({ sop, text, syntax, sourceId, originalGoals } = {}) {
+  if (sop !== passageRepairGoal || !isReadingSourceId(sourceId) || typeof text !== "string" || text.length > 900 || !/^[^?!;\r\n]+\?\s*$/u.test(text) || typeof syntax !== "string" || syntax.length > 16384 || !Array.isArray(originalGoals) || originalGoals.length > 4 || originalGoals.some((goal) => typeof goal !== "string" || goal.length > 8192) || originalGoals.reduce((size, goal) => size + goal.length, 0) > 16e3) return null;
+  try {
+    if (!syntaxQuestion(text, syntax)) return null;
+    const namedEntities = sourceNames(originalGoals, text);
+    return namedEntities === null ? null : {
+      question: text,
+      namedEntities,
+      sourceId,
+      recovered: true
+    };
+  } catch {
+    return null;
+  }
+}
+
 // skills/evidence-qa/ground.mjs
 var verifyTool = "knowledge.verify-passage-answer";
 var query = "semantic-goal.query";
 var info = "semantic-goal.info";
-var wh = /^(who|whom|whose|what|which|when|where|how|why)\b/iu;
+var wh = whWord;
 var personal = /\b(?:i|my|mine|me|we|ours?|us|you|yours?)\b/iu;
 var live = /\b(?:current(?:ly)?|latest|now|today|tomorrow|yesterday|(?:this|next|last) (?:week|month|year))\b/iu;
 var unfinished = /\b(?:he|she|they|his|her|their)\b/iu;
-var asList2 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
+var asList3 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
 function recoveredQuestion(checked, syntax, word) {
   const root = checked.wires[0];
   if (root.type !== info || !root.slots.some((s) => s.kind === "atom" && s.value === "asked") || typeof syntax !== "string")
@@ -1265,12 +1396,12 @@ function recoveredQuestion(checked, syntax, word) {
   }
   return wires.some(
     (wire) => wire.type === "syntax.nominal" && String(wire.head).toLowerCase() === word && wires.some(
-      (clause) => clause.type === "syntax.clause" && ["subject", "complement"].some(
-        (role) => asList2(clause[role]).some((v) => v?.$ref === wire.id.$ref)
+      (clause2) => clause2.type === "syntax.clause" && ["subject", "complement"].some(
+        (role) => asList3(clause2[role]).some((v) => v?.$ref === wire.id.$ref)
       )
     )
   ) || wires.some(
-    (clause) => clause.type === "syntax.clause" && asList2(clause.modifier).some(
+    (clause2) => clause2.type === "syntax.clause" && asList3(clause2.modifier).some(
       (v) => typeof v === "string" && v.toLowerCase() === word
     )
   );
@@ -1288,20 +1419,15 @@ function scopedInterrogative(text, syntax) {
   }
   const clauses = wires.filter((wire) => wire.type === "syntax.clause" && wire.form === "interrogative");
   if (clauses.length !== 1) return null;
-  const clause = clauses[0], word = questionWords[0];
-  const refs = [
-    ...asList2(clause.subject),
-    ...asList2(clause.complement),
-    ...wires.filter((w) => w.type === "syntax.relation" && w.from?.$ref === clause.id.$ref && w.marker).map((w) => w.to)
-  ];
-  return refs.some((ref3) => {
-    const noun = wires.find((w) => w.id.$ref === ref3?.$ref && w.type === "syntax.nominal");
-    return noun && [noun.head, ...asList2(noun.dependent)].some((value) => String(value).toLowerCase() === word);
-  }) ? word : null;
+  const word = questionWords[0];
+  return ownsWhWord(wires, clauses[0], word) ? word : null;
 }
-function publicQuestion({ sop, text, syntax, sourceId } = {}) {
+function publicQuestion({ sop, text, syntax, sourceId, originalGoals } = {}) {
   if (sourceId !== void 0 && !isReadingSourceId(sourceId) || typeof text !== "string" || text.length > 900 || typeof sop !== "string" || sop.length > 8192 || syntax !== void 0 && (typeof syntax !== "string" || syntax.length > 16384))
     return null;
+  if (originalGoals !== void 0)
+    return !personal.test(text) && !live.test(text) ? readingRepairFrame({ sop, text, syntax, sourceId, originalGoals }) : null;
+  if (sop === passageRepairGoal) return null;
   const question = text.trim(), first = wh.exec(question)?.[1].toLowerCase() ?? (sourceId && scopedInterrogative(question, syntax));
   if (!first || !question.slice(first.length).trim() || /[?!]\s*\S/u.test(question) || personal.test(question) || live.test(question) || sourceId === void 0 && unfinished.test(question))
     return null;
@@ -1339,15 +1465,35 @@ function groundPassageQuestion(sop, { text, syntax = [], sourceId } = {}) {
     requestText: cognitiveRequest(verifyTool, input)
   };
 }
+function recoverSuppliedPassageQuestion({ text, syntax, sourceId, goals, unread } = {}) {
+  if (!Array.isArray(syntax) || syntax.length !== 1 || !Array.isArray(unread) || unread.length !== 0 || !Array.isArray(goals) || goals.length > 4 || goals.some((goal) => typeof goal?.sop !== "string" || goal.sop.length > 8192))
+    return { status: "unmatched" };
+  const originals = goals.map((goal) => goal.sop);
+  const input = { sop: passageRepairGoal, text, syntax: syntax[0], sourceId, originalGoals: originals };
+  if (!publicQuestion(input)) return { status: "unmatched" };
+  return {
+    status: "grounded",
+    skill: "supplied-passage-question",
+    tool: verifyTool,
+    evidence: {
+      recoveredQuestion: true,
+      originalQuestion: text,
+      originalSemanticGoals: originals,
+      originalSyntax: syntax[0],
+      sourceId
+    },
+    requestText: cognitiveRequest(verifyTool, input)
+  };
+}
 
 // skills/passage-dialogue/index.mjs
 var recallTool = "knowledge.recall-passage-source";
 var query2 = "semantic-goal.query";
 var task = "semantic-goal.task";
 var ref = (id) => ({ $ref: id });
-var asList3 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
-var words = (value) => String(value ?? "").normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-var normalize = (value) => words(value).join(" ");
+var asList4 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
+var words2 = (value) => String(value ?? "").normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+var normalize = (value) => words2(value).join(" ");
 var allowed = (wire, fields2) => Object.keys(wire).every((key) => ["id", "type", ...fields2].includes(key));
 var sourceForms = [
   /^(?:what|which) is (?:your|the) source(?: for (?:that|this|the) answer)?$/iu,
@@ -1359,10 +1505,10 @@ function dialogueKnowledge(source2) {
   const roles = /* @__PURE__ */ new Map(), nonhuman = /* @__PURE__ */ new Set();
   const oneWord = (word) => typeof word === "string" && /^[a-z]+$/u.test(word);
   for (const wire of parseSop(source2).wires) {
-    if (wire.type === "passage-dialogue.role" && allowed(wire, ["name", "verb"]) && oneWord(wire.name) && !roles.has(wire.name) && wire.verb !== void 0 && asList3(wire.verb).every(oneWord)) {
-      roles.set(wire.name, asList3(wire.verb));
-    } else if (wire.type === "passage-dialogue.nonhuman" && allowed(wire, ["noun"]) && wire.noun !== void 0 && asList3(wire.noun).every(oneWord)) {
-      for (const noun of asList3(wire.noun)) nonhuman.add(noun);
+    if (wire.type === "passage-dialogue.role" && allowed(wire, ["name", "verb"]) && oneWord(wire.name) && !roles.has(wire.name) && wire.verb !== void 0 && asList4(wire.verb).every(oneWord)) {
+      roles.set(wire.name, asList4(wire.verb));
+    } else if (wire.type === "passage-dialogue.nonhuman" && allowed(wire, ["noun"]) && wire.noun !== void 0 && asList4(wire.noun).every(oneWord)) {
+      for (const noun of asList4(wire.noun)) nonhuman.add(noun);
     } else {
       throw new TypeError("Invalid passage dialogue knowledge");
     }
@@ -1445,7 +1591,7 @@ function anchor(prior, form, { roles, nonhuman }) {
   if (roles.has(form)) {
     const verbs = roles.get(form);
     const reading2 = analyze(question.sop, [question.syntax]);
-    const priorText = words(question.text);
+    const priorText = words2(question.text);
     const title2 = citation.title.replace(/\s+\([^()]+\)$/u, "");
     if (priorText[0] !== "who" || !verbs.includes(reading2?.root.concept) || !exactSpan(question.text, title2) || !/^\p{Lu}[\p{L}'’-]*(?:\s+(?:\p{Lu}[\p{L}'’-]*|de|del|van|von)){1,5}$/u.test(citation.answer))
       return null;
@@ -1461,7 +1607,7 @@ function anchor(prior, form, { roles, nonhuman }) {
 }
 function followupReference(text, reading2, { roles, references: references2 }) {
   if (!/^(?:who|what|which|when|where|how|why)\b/iu.test(text) || /\b(?:current(?:ly)?|latest|now|today|tomorrow|yesterday|this (?:week|month|year))\b/iu.test(text)) return null;
-  const subjects = reading2.selected.filter((wire) => wire.type === "syntax.clause" && wire.form === "interrogative").flatMap((wire) => asList3(wire.subject));
+  const subjects = reading2.selected.filter((wire) => wire.type === "syntax.clause" && wire.form === "interrogative").flatMap((wire) => asList4(wire.subject));
   if (subjects.length !== 1) return null;
   const noun = reading2.selected.find((wire) => wire.id.$ref === subjects[0]?.$ref);
   const form = normalize(noun?.head);
@@ -1476,7 +1622,7 @@ function revisedGoal(reading2, form, name, source2, { roles }) {
   if (reading2.root.type !== query2) return null;
   const additions = [];
   const slots = [];
-  for (const field3 of participant2) for (const term2 of asList3(reading2.root[field3])) {
+  for (const field3 of participant2) for (const term2 of asList4(reading2.root[field3])) {
     const target2 = reading2.wires.find((wire) => wire.id.$ref === term2?.$ref);
     if (target2?.type === query2 && (roles.has(form) && target2.concept === form && allowed(target2, ["concept", "inferred"]) || !roles.has(form) && target2.quantity === 1 && target2.animacy === (form === "it" ? "nonhuman" : "human") && allowed(target2, ["quantity", "animacy", "gender", "inferred"]))) slots.push({ field: field3, term: term2, target: target2 });
     else if (typeof term2 === "string" && normalize(term2) === form) slots.push({ field: field3, term: term2 });
@@ -1492,7 +1638,7 @@ function revisedGoal(reading2, form, name, source2, { roles }) {
   const resolved = { id: identity, type: "semantic-goal.info", name: labels };
   const wires = reading2.wires.map((wire) => wire === target ? resolved : wire);
   if (!target) {
-    const values = asList3(wires[0][field2]).map((value) => value === term ? identity : value);
+    const values = asList4(wires[0][field2]).map((value) => value === term ? identity : value);
     wires[0] = { ...wires[0], [field2]: values.length === 1 ? values[0] : values };
     additions.push(resolved);
   }
@@ -1599,7 +1745,8 @@ var fields = [
   field("text", "string"),
   field("sop", "string"),
   field("syntax", "string"),
-  field("sourceId", "string", false, "The exact ID of the currently selected user passage, when supplied.")
+  field("sourceId", "string", false, "The exact ID of the currently selected user passage, when supplied."),
+  field("originalGoals", "Strings", false, "Original semantic circuits for a syntax-verified repair against a supplied passage.")
 ];
 var sample = {
   input: {
@@ -1625,8 +1772,8 @@ function retainedPassages(passages, frame, readingSource) {
   return passages.every(sourceRecord) ? passages : null;
 }
 function normalizedWords(text) {
-  const words2 = text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
-  return " " + words2.join(" ") + " ";
+  const words3 = text.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) ?? [];
+  return " " + words3.join(" ") + " ";
 }
 function preservesNamedEntities(passage, frame) {
   const surface = normalizedWords(passage.title + " " + passage.text);
@@ -2463,22 +2610,22 @@ function selectedSyntax(source2) {
     if (!(verb === "repeat" || verb === "do" && (antecedent === "same" || antecedent && cue === "again") || ["try", "run"].includes(verb) && cue === "again") || cue === "instead") return null;
     const relations = wires.filter((wire) => wire.type === "syntax.relation" && wire.from?.$ref === root.id.$ref);
     if (relations.length !== 1) return null;
-    const relation = pick(relations[0].id, "syntax.relation", ["from", "to", "marker"]);
-    if (!relation) return null;
+    const relation2 = pick(relations[0].id, "syntax.relation", ["from", "to", "marker"]);
+    if (!relation2) return null;
     let connector;
-    if (relation.marker?.toLowerCase?.() === "with" || antecedent === "same" && relation.marker?.toLowerCase?.() === "for") {
-      connector = relation.marker.toLowerCase();
-      values = terms2(relation.to);
-    } else if (relation.marker === void 0) {
-      const clause = pick(relation.to, "syntax.clause", ["form", "verb", "complement"]);
-      if (clause?.form !== "nonfinite" || clause.verb?.toLowerCase?.() !== "using") return null;
+    if (relation2.marker?.toLowerCase?.() === "with" || antecedent === "same" && relation2.marker?.toLowerCase?.() === "for") {
+      connector = relation2.marker.toLowerCase();
+      values = terms2(relation2.to);
+    } else if (relation2.marker === void 0) {
+      const clause2 = pick(relation2.to, "syntax.clause", ["form", "verb", "complement"]);
+      if (clause2?.form !== "nonfinite" || clause2.verb?.toLowerCase?.() !== "using") return null;
       connector = "using";
-      values = terms2(clause.complement);
+      values = terms2(clause2.complement);
     } else {
       return null;
     }
-    const nominal = antecedent === "same" && byId.get(root.complement.$ref).dependent ? "the same" : antecedent;
-    prefix2 = [initialNow ? "now" : "", verb, nominal, cue, connector].filter(Boolean).join(" ");
+    const nominal2 = antecedent === "same" && byId.get(root.complement.$ref).dependent ? "the same" : antecedent;
+    prefix2 = [initialNow ? "now" : "", verb, nominal2, cue, connector].filter(Boolean).join(" ");
     return values && complete() ? { verb, cue, antecedent, connector, prefix: prefix2, values } : null;
   }
   return values && complete() ? { verb, cue, prefix: prefix2, suffix, values } : null;
@@ -2576,22 +2723,22 @@ function selectedFragment(source2, syntax, text) {
   const { pick, terms: terms2, complete } = syntaxGraph(wires, root);
   const complements = list4(root.complement);
   if (complements.length < 1 || complements.length > 2) return null;
-  const nominal = pick(complements[0], "syntax.nominal", ["head"]);
-  if (typeof nominal?.head !== "string") return null;
+  const nominal2 = pick(complements[0], "syntax.nominal", ["head"]);
+  if (typeof nominal2?.head !== "string") return null;
   let operand = complements[1];
   if (!operand) {
-    const relation = wires.find((wire) => wire.type === "syntax.relation" && equal(wire.from, nominal.id));
-    operand = pick(relation?.id, "syntax.relation", ["from", "to"])?.to;
+    const relation2 = wires.find((wire) => wire.type === "syntax.relation" && equal(wire.from, nominal2.id));
+    operand = pick(relation2?.id, "syntax.relation", ["from", "to"])?.to;
   }
   const values = terms2(operand);
   if (!values || !complete()) return null;
   const { wires: goal } = parseSop(source2);
   const [node] = goal;
-  if (goal.length !== 1 || node.type !== "semantic-goal.query" || !keysWithin(node, ["name", "property"]) || node.name?.toLowerCase?.() !== nominal.head.toLowerCase()) return null;
+  if (goal.length !== 1 || node.type !== "semantic-goal.query" || !keysWithin(node, ["name", "property"]) || node.name?.toLowerCase?.() !== nominal2.head.toLowerCase()) return null;
   const properties = list4(node.property);
   if (properties.length && (!properties.every((term) => typeof term === "string" && number.test(term)) || !equal(properties.map(Number), values))) return null;
-  const replacement = replacementText(text, { prefix: nominal.head.toLowerCase() });
-  return replacement && explicitValues(replacement, values) ? { concept: nominal.head, values } : null;
+  const replacement = replacementText(text, { prefix: nominal2.head.toLowerCase() });
+  return replacement && explicitValues(replacement, values) ? { concept: nominal2.head, values } : null;
 }
 function createContinuationGrounder({ catalog, ground }) {
   if (!catalog?.types || !Array.isArray(catalog.tools) || typeof ground !== "function")
@@ -2954,6 +3101,7 @@ export {
   loadToolBindings,
   loadToolZip,
   readFactualQuery,
+  recoverSuppliedPassageQuestion,
   registerToolDefinitions,
   renderInputClarification,
   skillSchemas,

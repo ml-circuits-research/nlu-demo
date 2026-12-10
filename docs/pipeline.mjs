@@ -405,7 +405,7 @@ export function createPipeline({
         return;
       }
       if (error) throw Error(error);
-      if (!goals.length)
+      if (!goals.length && !readingText)
         throw Error(
           'The reader could not establish a semantic goal for this request.'
         );
@@ -472,8 +472,53 @@ export function createPipeline({
         }
       }
       if (readingText) {
-        const plan =
-          goals.length === 1 ? await groundPassage() : {status: 'unmatched'};
+        async function selectPlan(reading) {
+          if (reading.error || reading.unread?.length)
+            return {status: 'unmatched'};
+          const direct =
+            reading.goals.length === 1
+              ? agent.groundPassage(reading.goals[0].sop, {
+                  text,
+                  syntax: reading.syntax
+                })
+              : {status: 'unmatched'};
+          if (direct.status === 'grounded') return direct;
+          return agent.recoverReading({
+            text,
+            syntax: reading.syntax,
+            goals: reading.goals,
+            unread: reading.unread
+          });
+        }
+        let plan;
+        if (clean === text)
+          plan = await selectPlan({goals, syntax, unread, error});
+        else {
+          const rawLanguage = await createLanguage(reader, resources);
+          try {
+            const original = await rawLanguage.read(text);
+            plan = await selectPlan(original);
+            if (plan.status === 'grounded')
+              plan.evidence = {
+                ...plan.evidence,
+                originalInput: text,
+                correctedInput: clean,
+                originalSyntax: original.syntax
+              };
+          } finally {
+            await rawLanguage.close();
+          }
+          // When the raw text has a misspelled question word the corrected reading can
+          // still establish an ordinary goal. Source-bound repairs use the raw text only.
+          if (
+            plan.status !== 'grounded' &&
+            goals.length === 1 &&
+            !/^(?:who|whom|whose|what|which|when|where|how|why)\b/iu.test(
+              text.trim()
+            )
+          )
+            plan = agent.groundPassage(goals[0].sop, {text: clean, syntax});
+        }
         if (plan.status === 'grounded') await execute([plan]);
         else {
           turn.status = 'needs_input';

@@ -206,6 +206,12 @@ export async function startAgent(
         ...(reading && {sourceId: reading.id})
       });
     },
+    recoverReading(input) {
+      return tools.recoverSuppliedPassageQuestion({
+        ...input,
+        sourceId: reading?.id
+      });
+    },
     beginTurn(turn) {
       continuation.beginTurn();
       historySelection.beginTurn(turn);
