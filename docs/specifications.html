@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Specifications · SOP Lang</title>
+    <link rel="icon" href="data:," />
+    <script type="module" src="./style.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><i aria-hidden="true">⌁</i>SOP Lang</a>
+      <nav aria-label="Main">
+        <a href="./">Workbench</a>
+        <a href="./guide.html">Documentation</a>
+        <a aria-current="page" href="./specifications.html">Specifications</a>
+      </nav>
+    </header>
+    <main class="guide">
+      <h1>Specifications<span>.</span></h1>
+      <p class="lede">
+        Circuit Chat translates English requests into typed, inspectable work.
+        Target behavior and verified support are listed separately where they differ.
+      </p>
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#functional">Functional specifications</a></li>
+          <li><a href="#nonfunctional">Nonfunctional specifications</a></li>
+        </ul>
+      </nav>
+
+      <section id="functional" aria-labelledby="functional-heading">
+        <h2 id="functional-heading">Functional specifications</h2>
+
+        <h3>Conversation and meaning</h3>
+        <p><strong>Required.</strong> Users submit ordinary English in one composer.
+          Treat a natural question about a topic, attributed source, proof, previous reply
+          or an explicit request to act according to its intended reading. Examples
+          fill editable text and use the same submission path as typed messages. Keep
+          quoted facts distinct from what the user is asking the workbench to do.
+          A missing subject, uncertain antecedent, conflicting source records or
+          incomplete argument calls for a useful clarification. A request to continue
+          must refer to actual retained work.</p>
+        <p><strong>Verified and outstanding.</strong> The release evaluates accepted
+          arithmetic, definitions, typed world facts, scoped source questions and proof
+          requests. Free-text requests can supply a quoted passage or contain the
+          premises and rules for a proof. General conversation still has coverage gaps.
+          On the measured 19fe81a release, “What do you know about Dune?” and
+          “Do you know what is a SF novel?” both generated valid readings with an outer
+          <code>know</code> query and stopped without a grounded tool call. The packaged
+          encyclopedia contains both relevant topics, as well as competing meanings of
+          Dune. General topic requests and indirect questions need intent-preserving
+          grounding and ambiguity handling.</p>
+
+        <h3>Interpretation modes</h3>
+        <ul>
+          <li><strong>Tolerant is the default.</strong> Automatic starts with rVSS.
+            Where supported, retry unchanged input with brainVSS, or use an explicitly
+            enabled spelling or bounded syntax-based recovery. Only a selected
+            compatible reading may enter the dialogue. Show the original wording,
+            chosen reading and any recovery in the trace. If meanings disagree,
+            offer a grounded read choice or ask the user to restate the request.
+            A guessed reading must never authorize a write.</li>
+          <li><strong>Strict is explicit.</strong> Validate the complete primary semantic
+            reading and its supported scope before execution. An unresolved reading
+            returns a machine-readable reason and no tool calls. Malformed, unread
+            or absent meanings cannot be rescued by spell changes, inferred syntax
+            substitutions, cached tolerant alternatives or a raw pending reply.
+            Contextual work may proceed through an already established typed request,
+            a matching pending reply or a valid continuation control. A configured
+            reader can be selected explicitly. Any separately enabled diagnostic
+            reread must use unchanged input and independently satisfy the same
+            semantic validation.</li>
+        </ul>
+        <p><strong>Verified and outstanding.</strong> The Node entry has explicit
+          interpretation modes and reports reader attempts. In a paired 43-turn
+          replay, the default cascade preserved every visible reply. Many ordinary
+          requests still depended on tolerant recovery. Strict must preserve qualified
+          direct capabilities while clearly identifying ungrounded readings.</p>
+
+        <h3>Planning, tools and observations</h3>
+        <p><strong>Required.</strong> Translate accepted meanings into desired facts
+          or typed goals. The existing goal-to-tool planner selects registered providers
+          from declared effects and prerequisites, checks the actual observations,
+          and replans within the original request and budget. Intermediate observations
+          can become inputs to later tool calls only when source, type and identity
+          agree. Clarifications, budget stops, tool misses and errors have distinct
+          outcomes. Native provider selection must survive a provider substitution
+          or reorder without changing the user intent.</p>
+        <p><strong>Verified and outstanding.</strong> Native selection serves qualified
+          factual queries, declared reads and complete arithmetic. Supported property
+          chains carry a checked source value into the next call. Some specialized
+          dialogue and recovery paths still use named operations. The original core
+          also supports retained search and journaled recovery. General English chat
+          does not expose arbitrary graph authoring or durable reload recovery.
+          A neural intuition model can rank premises for a supported proof. A finite
+          symbolic verifier remains responsible for the proof result.</p>
+
+        <h3>Evidence and workspace scope</h3>
+        <p><strong>Required.</strong> Use attributed local evidence. For supplied text,
+          bind the natural question to the exact selected passage and keep it within
+          that source. A malformed source wrapper must prompt for correction.
+          Label which source a result uses and show the supporting span, original
+          typed source value or complete checked relation chain. Preserve the source
+          snapshot, identifiers and offsets. A literal span or model confidence is
+          insufficient when it answers the wrong relation, person, time or polarity.
+          Ask or abstain when evidence is insufficient, incompatible or ambiguous.
+          Distinguish user-reported statements from external observations.</p>
+        <p><strong>Verified and outstanding.</strong> The release ships typed facts
+          from GeoNames, PubChem and SOP Knowledge Worlds, a WordNet subset and
+          November 2023 Simple English Wikipedia leads. Sources have different
+          coverage. Supplied-text and encyclopedia verifiers check exact citations.
+          Benchmarks still show missed references, incomplete spans and supported-looking
+          wrong answers. Earlier assistant replies and yes/no confidence experiments
+          have not demonstrated reliable transfer and remain outside the released path.</p>
+
+        <h3>Acceptance checks</h3>
+        <ul>
+          <li>Check exact arithmetic, straightforward definitions, scoped factual
+            reads, a multi-step property chain, and a finite proof using previously
+            unseen names or values and known independent evidence.</li>
+          <li>Check a supported and an unresolved follow-up, clarification and
+            cancellation, ambiguous records, source changes, absent proof premises,
+            invalid circuits, and mixed requests. Verify the expected call arguments,
+            observed receipts, final answer and absence of unintended writes.</li>
+          <li>Keep ordinary topic and definition questions in the regression panel.
+            An appropriate answer or targeted clarification must be visible in the
+            final reply. A trace with a successful parse alone does not pass.</li>
+        </ul>
+      </section>
+
+      <section id="nonfunctional" aria-labelledby="nonfunctional-heading">
+        <h2 id="nonfunctional-heading">Nonfunctional specifications</h2>
+
+        <h3>Repository and runtime boundaries</h3>
+        <p>Keep symbolic-spell, soplang-nlu and goal-to-tool independently buildable.
+          The demo consumes their versioned portable JavaScript and separate model and
+          knowledge artifacts. Rule, grammar, schema, skill and factual declarations
+          belong in their source repositories. The host binds scope, renders
+          observations and manages the session. Do not use a host phrase router or
+          a duplicate planner to fill a missing generalized capability. Ship compact
+          indexed resources and record the source revisions and asset digests.
+          The prebuilt browser demo is served from <code>main:/docs</code> on GitHub
+          Pages. The same released pipeline is reproducible in Node.js. A static
+          workbench must run without a server inference dependency or remote LLM.
+          Optional pworker or local training and evaluation are independent of release
+          execution. Larger models and new assets require measured benefit on disjoint
+          tests before adoption.</p>
+
+        <h3>Responsiveness and interface</h3>
+        <p>Keep the chat surface simple, with the conversation, editable examples,
+          composer and clearly named controls. Show which activity is underway early,
+          including opening resources, checking the reader, planning and running tools,
+          then show completion or a meaningful stop. Offer an expandable execution trace
+          for the original request, syntax, semantic goal, effective intent, actual tool
+          observations, sources and timings. Provide legible source excerpts, keyboard
+          navigation and a way to copy the conversation with links and timing.
+          Keep diagnostic export explicit and separate from submitting a request.</p>
+        <p>Measure first visible activity and final reply separately on cold and warm
+          runs. Attribute cold time to model and asset loads, decoding or initialization.
+          Attribute warm time to per-session setup, readers, and actual tools. Reuse
+          immutable resources, defer optional model loads, and avoid retrying work
+          without another useful interpretation. Publish observed timings with their
+          conditions. The measured 19fe81a cold Node Dune turn took 7.30 seconds, with
+          its first status at 1.56 seconds. Its warm repeat took 0.65 seconds.
+          These measurements apply to the stated release, local Node setup and example turns.</p>
+
+        <h3>Safety, reproducibility and release verification</h3>
+        <p>Keep local session state separate from shared immutable resources. Enforce
+          declared control, read, cost, data and execution budgets. Reject stale
+          clarification, mismatched lineage or source and invalid tool observations.
+          Preserve bounded operation identity and the ability to inspect why processing
+          stopped. A copied transcript is an inspection artifact and does not restore an
+          execution journal. Keep the default release reproducible from packaged assets,
+          produce English diagnostics and document experimental limits.</p>
+        <p>Run original MVP and migrated behavior tests as well as end-to-end chat
+          checks. The audit mapped all 650 original cases to executable counterparts
+          and found 650 passes on the migrated cohort. A fresh immutable original run
+          passed 649, with one historical clock-fixture failure. That is core test
+          coverage. Trace separately which library capabilities English chat can reach,
+          including native provider choice, continuation and persistence.</p>
+        <p>Evaluate public and independently authored cases with fixed splits, own
+          conversation history, and no evaluator answer keys in the runtime. Score the
+          final answer, actions and observation correctness, evidence quality, genuine
+          abstentions, false answers and unintended writes. Measure latency and coverage
+          separately. Keep benchmark prompts, labels, known failures and diagnostic
+          captures outside inference knowledge and training examples. Report known
+          cases separately from disjoint transfer, and compare GPT-2 or GPT-3 results
+          only with the published metrics and disclosed protocol differences.</p>
+        <ul>
+          <li><a href="https://github.com/ml-circuits-research/nlu-demo/blob/main/ARCHITECTURE-AUDIT.md">Architecture and original MVP transfer</a></li>
+          <li><a href="https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/review/mvp-test-parity.md">Original test audit</a></li>
+          <li><a href="https://github.com/ml-circuits-research/nlu-demo/blob/main/QUALITY.md">Measured coverage limits and open gaps</a></li>
+          <li><a href="https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/classic/gpt-comparison.md">Historical language-model comparison</a></li>
+          <li><a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/fails">Reviewed formalization failures</a></li>
+        </ul>
+      </section>
+      <p><a href="./guide.html">Back to the guide</a> · <a href="./">Open the workbench</a></p>
+    </main>
+  </body>
+</html>
