@@ -42,7 +42,7 @@
           ],
           "description": {
             "reader": "rvss",
-            "text": "Question about “win” (past tense, actor “Rain Man” (“movie”), object or topic “Choice Awards” (owner Question about “person” (quantity requested))).",
+            "text": "Question about \u201cwin\u201d (past tense, actor \u201cRain Man\u201d (\u201cmovie\u201d), object or topic \u201cChoice Awards\u201d (owner Question about \u201cperson\u201d (quantity requested))).",
             "circuits": [
               "@g1 semantic-goal.query concept=\"win\" tense=past agent=$q1 theme=$q2\n@q1 semantic-goal.query concept=\"movie\" name=\"Rain\" name=\"Man\"\n@q2 semantic-goal.query name=\"Choice\" name=\"Awards\" possessor=$q3\n@q3 semantic-goal.query concept=\"person\" quantity=asked"
             ],
@@ -95,7 +95,7 @@
           ],
           "description": {
             "reader": "rvss",
-            "text": "Question about “come-out” (asks whether this holds, past tense, actor “All Star”, object or topic Question about “year” (property “same”), compared with Statement about “want” (negated, present tense, actor user, object or topic Question about “miss” (actor user, object or topic “Thing”))).",
+            "text": "Question about \u201ccome-out\u201d (asks whether this holds, past tense, actor \u201cAll Star\u201d, object or topic Question about \u201cyear\u201d (property \u201csame\u201d), compared with Statement about \u201cwant\u201d (negated, present tense, actor user, object or topic Question about \u201cmiss\u201d (actor user, object or topic \u201cThing\u201d))).",
             "circuits": [
               "@g1 semantic-goal.query concept=\"come-out\" tense=past polarity=asked agent=$q1 theme=$q2 standard=$i1\n@q1 semantic-goal.query name=\"All\" name=\"Star\"\n@q2 semantic-goal.query concept=\"year\" property=\"same\"\n@i1 semantic-goal.info concept=\"want\" tense=present polarity=negative agent=user theme=$q3\n@q3 semantic-goal.query concept=\"miss\" agent=user theme=\"Thing\""
             ],
@@ -103,7 +103,7 @@
             "issues": []
           }
         },
-        "answer": "I understood the topic as “same year”. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.",
+        "answer": "I understood the topic as \u201csame year\u201d. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.",
         "sources": []
       },
       "independentReplay": {
@@ -147,7 +147,7 @@
           ],
           "description": {
             "reader": "rvss",
-            "text": "Question about “old” (past tense, manner requested, object or topic Question about “king” (property “last”, owner “France”), time Statement about “execute” (past tense, object or topic “France”, time 1793)).",
+            "text": "Question about \u201cold\u201d (past tense, manner requested, object or topic Question about \u201cking\u201d (property \u201clast\u201d, owner \u201cFrance\u201d), time Statement about \u201cexecute\u201d (past tense, object or topic \u201cFrance\u201d, time 1793)).",
             "circuits": [
               "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"king\" property=\"last\" possessor=\"France\"\n@i1 semantic-goal.info concept=\"execute\" tense=past theme=\"France\" time=1793"
             ],
@@ -155,7 +155,7 @@
             "issues": []
           }
         },
-        "answer": "I understood the topic as “last king”. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.",
+        "answer": "I understood the topic as \u201clast king\u201d. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.",
         "sources": []
       },
       "independentReplay": {
@@ -201,7 +201,7 @@
           ],
           "description": {
             "reader": "rvss",
-            "text": "Question about “old” (past tense, manner requested, object or topic Question about “president” (property “16th”, owner “United States”), time Statement about “die” (past tense, actor the same “United States”)).",
+            "text": "Question about \u201cold\u201d (past tense, manner requested, object or topic Question about \u201cpresident\u201d (property \u201c16th\u201d, owner \u201cUnited States\u201d), time Statement about \u201cdie\u201d (past tense, actor the same \u201cUnited States\u201d)).",
             "circuits": [
               "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"president\" property=\"16th\" possessor=$q2\n@q2 semantic-goal.query name=\"United\" name=\"States\"\n@i1 semantic-goal.info concept=\"die\" tense=past agent=$q2"
             ],
@@ -209,7 +209,7 @@
             "issues": []
           }
         },
-        "answer": "I understood the topic as “16th president”. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.",
+        "answer": "I understood the topic as \u201c16th president\u201d. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.",
         "sources": []
       },
       "independentReplay": {
@@ -256,7 +256,7 @@
           ],
           "description": {
             "reader": "rvss",
-            "text": "Question about “be” (past tense, time requested, actor Question about “author” (property Statement about “write” (past tense, object or topic Statement about “born” (property “Harry Potter”)))).",
+            "text": "Question about \u201cbe\u201d (past tense, time requested, actor Question about \u201cauthor\u201d (property Statement about \u201cwrite\u201d (past tense, object or topic Statement about \u201cborn\u201d (property \u201cHarry Potter\u201d)))).",
             "circuits": [
               "@g1 semantic-goal.query concept=\"be\" tense=past agent=$q1 time=asked\n@q1 semantic-goal.query concept=\"author\" property=$i1\n@i1 semantic-goal.info concept=\"write\" tense=past theme=$i2\n@i2 semantic-goal.info concept=\"born\" property=$q2\n@q2 semantic-goal.query name=\"Harry\" name=\"Potter\""
             ],
@@ -309,7 +309,7 @@
           ],
           "description": {
             "reader": "rvss",
-            "text": "Question about “use” (asks whether this holds, past tense, actor “Kobe Bryant”, object or topic Question about “team” (property Question about “play” (actor the same “Kobe Bryant”, time 2016)) and Statement about “found” (past tense, actor the same “Kobe Bryant”, object or topic Statement about “be” (past tense, actor the same “Kobe Bryant”, time 1947))).",
+            "text": "Question about \u201cuse\u201d (asks whether this holds, past tense, actor \u201cKobe Bryant\u201d, object or topic Question about \u201cteam\u201d (property Question about \u201cplay\u201d (actor the same \u201cKobe Bryant\u201d, time 2016)) and Statement about \u201cfound\u201d (past tense, actor the same \u201cKobe Bryant\u201d, object or topic Statement about \u201cbe\u201d (past tense, actor the same \u201cKobe Bryant\u201d, time 1947))).",
             "circuits": [
               "@g1 semantic-goal.query concept=\"use\" tense=past polarity=asked agent=$q1 theme=$q2 theme=$i1\n@q1 semantic-goal.query name=\"Kobe\" name=\"Bryant\"\n@q2 semantic-goal.query concept=\"team\" property=$q3\n@q3 semantic-goal.query concept=\"play\" agent=$q1 time=2016\n@i1 semantic-goal.info concept=\"found\" tense=past agent=$q1 theme=$i2\n@i2 semantic-goal.info concept=\"be\" tense=past agent=$q1 time=1947"
             ],
@@ -317,7 +317,7 @@
             "issues": []
           }
         },
-        "answer": "I found a possible source, “Kobe Bryant”. The available evidence did not let me verify an answer. Do you have a source that addresses the specific question?",
+        "answer": "I found a possible source, \u201cKobe Bryant\u201d. The available evidence did not let me verify an answer. Do you have a source that addresses the specific question?",
         "sources": []
       },
       "independentReplay": {
@@ -332,5 +332,12 @@
         "reproducedOriginal": true
       }
     }
-  ]
+  ],
+  "currentReaderReplay": {
+    "revision": "1c6deae549d92e95d5a12d423a84c8d518d5d0fe",
+    "runHost": "a73a95dd2468a02177aafdfc1c326cc1020c1ee7",
+    "toolkit": "f834442d11f528d34593c8b245a9c4d88e2b1c66",
+    "scope": "Independent full225 Node replay; all six original semantic readings unchanged.",
+    "allSixReadingsUnchanged": true
+  }
 }

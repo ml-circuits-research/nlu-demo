@@ -93,11 +93,40 @@ Six unambiguous severe title/role errors were replayed separately and
 preserved in the [failure inventory](../../fails/mintaka-role-and-title-loss.json).
 The audit does not turn a well-formed circuit into proof of correct meaning.
 
+A separate reader-only arm rebuilt the current upstream NLU and its optional
+reference-scorer asset loader at `1c6deae`. Native/portable parity passed.
+On the same 225 questions, it changed 20 original semantic readings and no
+final reply or source list, with zero runtime exceptions. All six manually
+captured severe readings were unchanged. The engine, knowledge, options and
+questions were fixed. This comparison does not grade the changed readings
+as improvements. [Reader-only comparison](reader-update.json)
+
 Prioritize a general source-evidence capability for full semantic query
 circuits, concrete sourced partial replies when proof remains open, and
 compatible tools for actual comparison and set obligations. Candidate
 relevance must not establish truth. Evaluate proposed changes here, then
 on a second disjoint question sample before enabling them by default.
+
+## First proposition-evidence experiment
+
+The opt-in source bridge at toolkit `9fc5ab4` and demo `214e144` replayed
+the same 225 questions with the old reader. It added source investigations
+on 24 previously inactive turns; 14 reached sentence preparation and
+checking. It returned one new attributed excerpt and zero new verified
+propositions. All 225 turns completed without an exception. Mean turn time
+was 1.81 seconds. The 24 changed final replies are retained in the reply
+archive. These routing counts are not a claimed answer-quality gain.
+[Initial evidence-stage measurements](evidence-initial.json)
+
+The thirteen quote-gate misses include nominal/class/attribute subtrees
+that the initial root-anchor gate did not consider, useful relationship
+evidence with an unresolved condition, genuinely missing evidence and a
+disambiguation page. Ten title-identity misses were examined against all
+shipped title records: six have an exact or initial-punctuation-equivalent
+title in the corpus that the full-text shortlist did not return. None
+failed because two source records had passed the title gate. A mechanical
+title-pointer index is the next isolated retrieval experiment. Keep quote
+eligibility changes and contextual source reading separate from that test.
 
 ## Frozen implementation and reproduction
 

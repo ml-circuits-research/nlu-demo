@@ -1,0 +1,236 @@
+{
+  "scope": "Reader-only package upgrade, fixed engine/data/options/questions. Isolated Node source snapshot, no Pages deployment.",
+  "nluBefore": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
+  "nluAfter": "1c6deae549d92e95d5a12d423a84c8d518d5d0fe",
+  "hostBefore": "75b8353b0ddba1ff57e001c28b31bf867ba2c345",
+  "hostAfter": "a73a95dd2468a02177aafdfc1c326cc1020c1ee7",
+  "toolkit": "f834442d11f528d34593c8b245a9c4d88e2b1c66",
+  "panelSha256": "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+  "cases": 225,
+  "changedOriginalReadings": 20,
+  "changedFinalAnswers": 0,
+  "changedSourceLists": 0,
+  "runtimeExceptions": 0,
+  "changes": [
+    {
+      "id": "5c6d6e7f",
+      "question": "Which Mario Kart game did Peach not appear in?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"appear\" tense=past polarity=negative agent=\"Peach\" location=$q1\n@q1 semantic-goal.query concept=\"game\" property=$q2\n@q2 semantic-goal.query name=\"Mario\" name=\"Kart\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"appear\" tense=past polarity=negative agent=\"Peach\" location=asked"
+      ]
+    },
+    {
+      "id": "99f72375",
+      "question": "Which Iron Man movie did Don Cheadle not appear in?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"appear\" tense=past polarity=negative agent=$q1 location=$q2\n@q1 semantic-goal.query name=\"Don\" name=\"Cheadle\"\n@q2 semantic-goal.query concept=\"movie\" property=$q3\n@q3 semantic-goal.query name=\"Iron\" name=\"Man\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"appear\" tense=past polarity=negative agent=$q1 location=asked\n@q1 semantic-goal.query name=\"Don\" name=\"Cheadle\""
+      ]
+    },
+    {
+      "id": "dd6a65d3",
+      "question": "The University of Central Florida U.C.F. is situated in which US city?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"university\" possessor=$q1\n@q1 semantic-goal.query name=\"Central\" name=\"Florida\" name=\"U\" name=\"C\" name=\"F\"",
+        "@g1 semantic-goal.query concept=\"situate\" tense=present location=$q1\n@q1 semantic-goal.query concept=\"city\" possessor=user"
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"university\" possessor=$q1\n@q1 semantic-goal.query name=\"Central\" name=\"Florida\" name=\"U\" name=\"C\" name=\"F\"",
+        "@g1 semantic-goal.query concept=\"situate\" tense=present location=asked"
+      ]
+    },
+    {
+      "id": "0f4c424b",
+      "question": "Streets of Rage was released for what console?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"release\" tense=past theme=$q1 purpose=\"console\"\n@q1 semantic-goal.query name=\"Streets\" name=\"of\" name=\"Rage\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"release\" tense=past theme=$q1 purpose=asked\n@q1 semantic-goal.query name=\"Streets\" name=\"of\" name=\"Rage\""
+      ]
+    },
+    {
+      "id": "f51e5d03",
+      "question": "Which GTA game is set in Miami and released in 2002?",
+      "before": [
+        "@g1 semantic-goal.info concept=\"game\" property=\"GTA\" property=$i1\n@i1 semantic-goal.info concept=\"set\" tense=present location=\"Miami\"",
+        "@g1 semantic-goal.query concept=\"release\" tense=past polarity=asked agent=$g2 time=2002 given=$g2\n@g2 semantic-goal.info concept=\"game\" property=\"GTA\" property=$i1\n@i1 semantic-goal.info concept=\"set\" tense=present location=\"Miami\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"game\" property=\"GTA\" property=$q1\n@q1 semantic-goal.query concept=\"set\" tense=present location=\"Miami\"",
+        "@g1 semantic-goal.query concept=\"release\" tense=past polarity=asked agent=$g2 time=2002 depends=$g2\n@g2 semantic-goal.query concept=\"game\" property=\"GTA\" property=$q1\n@q1 semantic-goal.query concept=\"set\" tense=present location=\"Miami\""
+      ]
+    },
+    {
+      "id": "6d9544a9",
+      "question": "Which team did the Super Bowl XLII MVP play for?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"team\" property=$q1\n@q1 semantic-goal.query concept=\"play\" tense=past agent=$q2\n@q2 semantic-goal.query name=\"Super\" name=\"Bowl\" name=\"XLII\" name=\"MVP\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"team\" property=$q1\n@q1 semantic-goal.query concept=\"play\" tense=past agent=$q2 topic=asked\n@q2 semantic-goal.query name=\"Super\" name=\"Bowl\" name=\"XLII\" name=\"MVP\""
+      ]
+    },
+    {
+      "id": "f648643d",
+      "question": "What party did the only president to serve two non-consecutive terms belong to?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"belong\" tense=past agent=$q1 destination=\"party\"\n@q1 semantic-goal.query concept=\"president\" purpose=$q2\n@q2 semantic-goal.query concept=\"serve\" agent=$q1 theme=$q3 inferred=agent\n@q3 semantic-goal.query concept=\"term\" property=\"non\" property=\"consecutive\" quantity=2"
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"belong\" tense=past agent=$q1 destination=asked\n@q1 semantic-goal.query concept=\"president\" purpose=$q2\n@q2 semantic-goal.query concept=\"serve\" agent=$q1 theme=$q3 inferred=agent\n@q3 semantic-goal.query concept=\"term\" property=\"non\" property=\"consecutive\" quantity=2"
+      ]
+    },
+    {
+      "id": "490a23b5",
+      "question": "What Hunger Games books does Rue not appear in?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"appear\" tense=present polarity=negative agent=\"Rue\" location=$q1\n@q1 semantic-goal.query concept=\"book\" property=$q2 quantity=several\n@q2 semantic-goal.query name=\"Hunger\" name=\"Games\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"appear\" tense=present polarity=negative agent=\"Rue\" location=asked"
+      ]
+    },
+    {
+      "id": "0c62617a",
+      "question": "Which movie had the most Oscar nominations in 2015, but did not win Best Picture?",
+      "before": [
+        "@g1 semantic-goal.info concept=\"movie\" property=$i1\n@i1 semantic-goal.info concept=\"have\" tense=past theme=$q1 time=2015\n@q1 semantic-goal.query concept=\"nomination\" most=\"oscar\" quantity=several",
+        "@g1 semantic-goal.info concept=\"win\" tense=past polarity=negative agent=$g2 theme=$q1\n@g2 semantic-goal.info concept=\"movie\" property=$i1\n@i1 semantic-goal.info concept=\"have\" tense=past theme=$q2 time=2015\n@q2 semantic-goal.query concept=\"nomination\" most=\"oscar\" quantity=several\n@q1 semantic-goal.query name=\"Best\" name=\"Picture\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"movie\" property=$q1\n@q1 semantic-goal.query concept=\"have\" tense=past theme=$q2 time=2015\n@q2 semantic-goal.query concept=\"nomination\" most=\"oscar\" quantity=several",
+        "@g1 semantic-goal.info concept=\"win\" tense=past polarity=negative agent=$g2 theme=$q1\n@g2 semantic-goal.query concept=\"movie\" property=$q2\n@q2 semantic-goal.query concept=\"have\" tense=past theme=$q3 time=2015\n@q3 semantic-goal.query concept=\"nomination\" most=\"oscar\" quantity=several\n@q1 semantic-goal.query name=\"Best\" name=\"Picture\""
+      ]
+    },
+    {
+      "id": "98aed9e3",
+      "question": "In which Call of Duty game mode do loadout drops not appear?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"drop\" tense=present agent=\"loadout\" theme=$q2 location=$q1\n@q2 semantic-goal.query concept=\"appear\" polarity=negative agent=\"loadout\"\n@q1 semantic-goal.query name=\"Call\" possessor=$q3\n@q3 semantic-goal.query concept=\"mode\" name=\"Duty\" property=\"game\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"drop\" tense=present agent=\"loadout\" theme=$q1 location=asked\n@q1 semantic-goal.query concept=\"appear\" polarity=negative agent=\"loadout\""
+      ]
+    },
+    {
+      "id": "8cb4c775",
+      "question": "What basketball team did Kobe Bryant retire from?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"retire\" tense=past agent=$q1 source=$q2\n@q1 semantic-goal.query name=\"Kobe\" name=\"Bryant\"\n@q2 semantic-goal.query concept=\"team\" property=\"basketball\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"retire\" tense=past agent=$q1 source=asked\n@q1 semantic-goal.query name=\"Kobe\" name=\"Bryant\""
+      ]
+    },
+    {
+      "id": "923e62bb",
+      "question": "In which Super Mario game did the Tanooki suit make its debut and was released in 1988?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"make\" tense=past agent=$q1 theme=$q2 location=$q3\n@q1 semantic-goal.query concept=\"suit\" name=\"Tanooki\"\n@q2 semantic-goal.query concept=\"debut\" possessor=$q1\n@q3 semantic-goal.query concept=\"game\" property=$q4\n@q4 semantic-goal.query name=\"Super\" name=\"Mario\"",
+        "@g1 semantic-goal.query concept=\"release\" tense=past polarity=asked theme=$q1 time=1988 depends=$g2\n@q1 semantic-goal.query concept=\"suit\" name=\"Tanooki\"\n@g2 semantic-goal.query concept=\"make\" tense=past agent=$q1 theme=$q2 location=$q3\n@q2 semantic-goal.query concept=\"debut\" possessor=$q1\n@q3 semantic-goal.query concept=\"game\" property=$q4\n@q4 semantic-goal.query name=\"Super\" name=\"Mario\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"make\" tense=past agent=$q1 theme=$q2 location=asked\n@q1 semantic-goal.query concept=\"suit\" name=\"Tanooki\"\n@q2 semantic-goal.query concept=\"debut\" possessor=$q1",
+        "@g1 semantic-goal.query concept=\"release\" tense=past polarity=asked theme=$q1 time=1988 depends=$g2\n@q1 semantic-goal.query concept=\"suit\" name=\"Tanooki\"\n@g2 semantic-goal.query concept=\"make\" tense=past agent=$q1 theme=$q2 location=asked\n@q2 semantic-goal.query concept=\"debut\" possessor=$q1"
+      ]
+    },
+    {
+      "id": "ffb0a7ec",
+      "question": "Which NFL team plays at Soldier Field and won the Super Bowl in 1985?",
+      "before": [
+        "@g1 semantic-goal.info concept=\"team\" property=\"NFL\" property=$i1\n@i1 semantic-goal.info concept=\"play\" tense=present location=$q1\n@q1 semantic-goal.query name=\"Soldier\" name=\"Field\"",
+        "@g1 semantic-goal.info concept=\"win\" tense=past agent=$g2 theme=$q1 time=1985\n@g2 semantic-goal.info concept=\"team\" property=\"NFL\" property=$i1\n@i1 semantic-goal.info concept=\"play\" tense=present location=$q2\n@q2 semantic-goal.query name=\"Soldier\" name=\"Field\"\n@q1 semantic-goal.query name=\"Super\" name=\"Bowl\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"team\" property=\"NFL\" property=$q1\n@q1 semantic-goal.query concept=\"play\" tense=present location=$q2\n@q2 semantic-goal.query name=\"Soldier\" name=\"Field\"",
+        "@g1 semantic-goal.info concept=\"win\" tense=past agent=$g2 theme=$q1 time=1985\n@g2 semantic-goal.query concept=\"team\" property=\"NFL\" property=$q2\n@q2 semantic-goal.query concept=\"play\" tense=present location=$q3\n@q3 semantic-goal.query name=\"Soldier\" name=\"Field\"\n@q1 semantic-goal.query name=\"Super\" name=\"Bowl\""
+      ]
+    },
+    {
+      "id": "9c6eed48",
+      "question": "Which Oliver Stone movie was nominated for a Golden Globe Award for Best Director but did not win?",
+      "before": [
+        "@g1 semantic-goal.info concept=\"movie\" property=$q1 property=$i1\n@q1 semantic-goal.query name=\"Oliver\" name=\"Stone\"\n@i1 semantic-goal.info concept=\"nominate\" tense=past beneficiary=$i2\n@i2 semantic-goal.info name=\"Golden\" name=\"Globe\" name=\"Award\" name=\"for\" name=\"Best\" name=\"Director\"",
+        "@g1 semantic-goal.constraint concept=\"win\" polarity=negative agent=assistant"
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"movie\" property=$q1 property=$q2 given=$g2\n@q1 semantic-goal.query name=\"Oliver\" name=\"Stone\"\n@q2 semantic-goal.query concept=\"nominate\" tense=past beneficiary=$q3\n@q3 semantic-goal.query name=\"Golden\" name=\"Globe\" name=\"Award\" name=\"for\" name=\"Best\" name=\"Director\"\n@g2 semantic-goal.constraint concept=\"win\" polarity=negative agent=assistant",
+        "@g1 semantic-goal.constraint concept=\"win\" polarity=negative agent=assistant"
+      ]
+    },
+    {
+      "id": "4367c74a",
+      "question": "Which X-Men movies did James McAvoy not appear in?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"appear\" tense=past polarity=negative agent=$q1 location=$q2\n@q1 semantic-goal.query name=\"James\" name=\"McAvoy\"\n@q2 semantic-goal.query concept=\"movie\" property=$q3 quantity=several\n@q3 semantic-goal.query name=\"X\" name=\"Men\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"appear\" tense=past polarity=negative agent=$q1 location=asked\n@q1 semantic-goal.query name=\"James\" name=\"McAvoy\""
+      ]
+    },
+    {
+      "id": "d5df43fe",
+      "question": "Which presidential election did Sarah Palin run in as vice president but did not win?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"run\" tense=past agent=$q1 location=$q2 standard=$q3\n@q1 semantic-goal.query name=\"Sarah\" name=\"Palin\"\n@q2 semantic-goal.query concept=\"election\" property=\"presidential\"\n@q3 semantic-goal.query concept=\"president\" property=\"vice\"",
+        "@g1 semantic-goal.query concept=\"win\" tense=past polarity=negative agent=$q1 depends=$g2\n@q1 semantic-goal.query name=\"Sarah\" name=\"Palin\"\n@g2 semantic-goal.query concept=\"run\" tense=past agent=$q1 location=$q2 standard=$q3\n@q2 semantic-goal.query concept=\"election\" property=\"presidential\"\n@q3 semantic-goal.query concept=\"president\" property=\"vice\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"run\" tense=past agent=$q1 location=asked standard=$q2\n@q1 semantic-goal.query name=\"Sarah\" name=\"Palin\"\n@q2 semantic-goal.query concept=\"president\" property=\"vice\"",
+        "@g1 semantic-goal.query concept=\"win\" tense=past polarity=negative agent=$q1 depends=$g2\n@q1 semantic-goal.query name=\"Sarah\" name=\"Palin\"\n@g2 semantic-goal.query concept=\"run\" tense=past agent=$q1 location=asked standard=$q2\n@q2 semantic-goal.query concept=\"president\" property=\"vice\""
+      ]
+    },
+    {
+      "id": "8238878b",
+      "question": "What mountain was first climbed by an American lead team and is located in the Mahalangur Himalayas range?",
+      "before": [
+        "@g1 semantic-goal.info concept=\"mountain\" property=$i1\n@i1 semantic-goal.info concept=\"climb\" tense=past agent=$i2 manner=\"first\"\n@i2 semantic-goal.info concept=\"team\" property=\"American\" property=\"lead\"",
+        "@g1 semantic-goal.info concept=\"locate\" tense=present theme=$g2 location=$q1\n@g2 semantic-goal.info concept=\"mountain\" property=$i1\n@i1 semantic-goal.info concept=\"climb\" tense=past agent=$i2 manner=\"first\"\n@i2 semantic-goal.info concept=\"team\" property=\"American\" property=\"lead\"\n@q1 semantic-goal.query concept=\"range\" property=$q2\n@q2 semantic-goal.query name=\"Mahalangur\" name=\"Himalayas\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"mountain\" property=$q1\n@q1 semantic-goal.query concept=\"climb\" tense=past agent=$q2 manner=\"first\"\n@q2 semantic-goal.query concept=\"team\" property=\"American\" property=\"lead\"",
+        "@g1 semantic-goal.info concept=\"locate\" tense=present theme=$g2 location=$q1\n@g2 semantic-goal.query concept=\"mountain\" property=$q2\n@q2 semantic-goal.query concept=\"climb\" tense=past agent=$q3 manner=\"first\"\n@q3 semantic-goal.query concept=\"team\" property=\"American\" property=\"lead\"\n@q1 semantic-goal.query concept=\"range\" property=$q4\n@q4 semantic-goal.query name=\"Mahalangur\" name=\"Himalayas\""
+      ]
+    },
+    {
+      "id": "dd3cb22a",
+      "question": "Which quarterback has won seven Super Bowls and currently plays for the Tampa Bay Buccaneers?",
+      "before": [
+        "@g1 semantic-goal.info concept=\"quarterback\" property=$i1\n@i1 semantic-goal.info concept=\"win\" tense=present aspect=perfect theme=$q1\n@q1 semantic-goal.query name=\"Super\" name=\"Bowls\" quantity=7",
+        "@g1 semantic-goal.info concept=\"play\" tense=present agent=$g2 time=\"currently\" beneficiary=$q1\n@g2 semantic-goal.info concept=\"quarterback\" property=$i1\n@i1 semantic-goal.info concept=\"win\" tense=present aspect=perfect theme=$q2\n@q2 semantic-goal.query name=\"Super\" name=\"Bowls\" quantity=7\n@q1 semantic-goal.query name=\"Tampa\" name=\"Bay\" name=\"Buccaneers\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"quarterback\" property=$q1\n@q1 semantic-goal.query concept=\"win\" tense=present aspect=perfect theme=$q2\n@q2 semantic-goal.query name=\"Super\" name=\"Bowls\" quantity=7",
+        "@g1 semantic-goal.info concept=\"play\" tense=present agent=$g2 time=\"currently\" beneficiary=$q1\n@g2 semantic-goal.query concept=\"quarterback\" property=$q2\n@q2 semantic-goal.query concept=\"win\" tense=present aspect=perfect theme=$q3\n@q3 semantic-goal.query name=\"Super\" name=\"Bowls\" quantity=7\n@q1 semantic-goal.query name=\"Tampa\" name=\"Bay\" name=\"Buccaneers\""
+      ]
+    },
+    {
+      "id": "e33ed941",
+      "question": "Which movie was directed by Iain Softley and starred Jeff Bridges?",
+      "before": [
+        "@g1 semantic-goal.info concept=\"movie\" property=$i1\n@i1 semantic-goal.info concept=\"direct\" tense=past agent=$q1\n@q1 semantic-goal.query name=\"Iain\" name=\"Softley\"",
+        "@g1 semantic-goal.info concept=\"star\" tense=past agent=$g2 theme=$q1\n@g2 semantic-goal.info concept=\"movie\" property=$i1\n@i1 semantic-goal.info concept=\"direct\" tense=past agent=$q2\n@q2 semantic-goal.query name=\"Iain\" name=\"Softley\"\n@q1 semantic-goal.query name=\"Jeff\" name=\"Bridges\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"movie\" property=$q1\n@q1 semantic-goal.query concept=\"direct\" tense=past agent=$q2\n@q2 semantic-goal.query name=\"Iain\" name=\"Softley\"",
+        "@g1 semantic-goal.info concept=\"star\" tense=past agent=$g2 theme=$q1\n@g2 semantic-goal.query concept=\"movie\" property=$q2\n@q2 semantic-goal.query concept=\"direct\" tense=past agent=$q3\n@q3 semantic-goal.query name=\"Iain\" name=\"Softley\"\n@q1 semantic-goal.query name=\"Jeff\" name=\"Bridges\""
+      ]
+    },
+    {
+      "id": "4177606c",
+      "question": "In which year was the first Jurassic Park?",
+      "before": [
+        "@g1 semantic-goal.query concept=\"be\" tense=past agent=$q1 time=\"year\"\n@q1 semantic-goal.query name=\"Jurassic\" name=\"Park\" property=\"first\""
+      ],
+      "after": [
+        "@g1 semantic-goal.query concept=\"be\" tense=past agent=$q1 time=asked\n@q1 semantic-goal.query name=\"Jurassic\" name=\"Park\" property=\"first\""
+      ]
+    }
+  ]
+}
