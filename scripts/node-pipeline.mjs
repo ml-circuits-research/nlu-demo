@@ -1,6 +1,7 @@
 // Adapt local distribution URLs for the same browser ESM entry used by Pages.
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
+import {asset} from '../docs/build-paths.mjs';
 import {createPipeline} from '../docs/pipeline.mjs';
 import {prepareStructuredTable} from './structured-table.mjs';
 import {leaseSourcePreparation,selectedPassageOptions,workspaceResources} from './node-passage-defaults.mjs';
@@ -29,9 +30,11 @@ export function createNodePipeline(options) {
 
 // Use sibling checkout sources for server development while retaining the
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
-export function createWorkspacePipeline({resources = {readers: new Map()}, goalToToolRoot =
+export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  const ownsResources=resources===undefined;
+  resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
   resources=workspaceResources(resources,goalToToolRoot);
   resources.agentModules ??= Promise.all([
@@ -39,6 +42,10 @@ export function createWorkspacePipeline({resources = {readers: new Map()}, goalT
     import(new URL('tools/index.mjs', goalToToolRoot)),
     import(new URL('knowledge/browser.mjs', goalToToolRoot))
   ]);
+  resources.loadSchemaVocabulary ??= async () => {
+    const {openNodeSchemaVocabulary}=await import(new URL('skills/schema-vocabulary/node.mjs',goalToToolRoot));
+    return openNodeSchemaVocabulary(schemaVocabularyPath??asset('agent/schema-vocabulary.sqlite'));
+  };
   let workspacePolicy;
   resources.loadWorkspaceReadPolicy ??= ()=>
     workspacePolicy ??= readFile(new URL('skills/dialogue/workspace-read.sop',goalToToolRoot),'utf8');
@@ -54,12 +61,19 @@ export function createWorkspacePipeline({resources = {readers: new Map()}, goalT
   const selectedSourceSkill=structuredTable===undefined ? options.selectedSourceSkill : prepareStructuredTable(structuredTable,goalToToolRoot,{allowSelectedSource,allowTableBinding});
   const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,
     sourcePreparationQueue:lease??sourcePreparationQueue});
-  if (!lease) return pipeline;
+  if (!lease&&!ownsResources) return pipeline;
   let closing;
   return {...pipeline,close() {
     return closing??=(async()=>{
       try {await pipeline.close();}
-      finally {await lease.close();}
+      finally {
+        await lease?.close();
+        if(ownsResources) {
+          const vocabulary=await resources.schemaVocabulary?.catch(()=>undefined);
+          vocabulary?.close();
+          resources.schemaVocabulary=undefined;
+        }
+      }
     })();
   }};
 }

@@ -249,8 +249,29 @@ export async function startAgent(
       'legacy-factual': tools.groundLegacyFactualQuery
     }
   });
+  function openSchemaVocabulary() {
+    const open = resources.loadSchemaVocabulary ?? (async () => {
+      const module = await import(asset('agent/schema-vocabulary.mjs').href);
+      return module.openBrowserSchemaVocabulary({
+        database: await bytes('agent/schema-vocabulary.sqlite.gz'),
+        wasmUrl: asset('agent/sql-wasm-browser.wasm').href
+      });
+    });
+    return resources.schemaVocabulary ??= open().catch(error => {
+      resources.schemaVocabulary = undefined;
+      throw error;
+    });
+  }
   const agentContext = {
     ...selectedSource?.context,
+    schemaVocabulary: {
+      async read(input) {
+        let vocabulary;
+        try { vocabulary = await openSchemaVocabulary(); }
+        catch { return {status:'invalid',complete:false,reason:'source-unavailable'}; }
+        return vocabulary.read(input);
+      }
+    },
     knowledgeStore: store,
     factualStore,
     worldFacts,

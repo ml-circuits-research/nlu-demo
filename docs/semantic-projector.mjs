@@ -14,6 +14,10 @@ export function createSemanticProjector({
   workspaceRead, interpretationMode = 'tolerant', selectedSource
 }) {
   const toolKinds = new Map(definitions.map(({name,kind}) => [name,kind]));
+  const vocabularyIntent=typeof tools.schemaVocabularyIntent==='string' &&
+    typeof intents?.compiled?.routingText==='string' &&
+    runtime.parseSop(intents.compiled.routingText).wires.some(wire=>
+      wire.type==='routing.intent'&&wire.name===tools.schemaVocabularyIntent);
   const readPlan = plan => plan?.status === 'grounded' &&
     ['pure','read'].includes(toolKinds.get(plan.tool)) && typeof plan.requestText === 'string';
   const annotated = (plan,sop) => ({...plan,evidence:{...plan.evidence,originalSemanticGoal:sop,
@@ -99,6 +103,13 @@ export function createSemanticProjector({
         const plan=workspaceRead(result,{text,mode:interpretationMode});
         if (readPlan(plan) && toolKinds.get(plan.tool)==='read') {
           plans.push(plan);
+          continue;
+        }
+      }
+      if (vocabularyIntent && goals.length===1 && text===originalText) {
+        const vocabulary=tools.groundSchemaVocabulary?.(sop,{text,syntax:result.syntax});
+        if (vocabulary?.status==='grounded' && vocabulary.reference===true) {
+          plans.push(annotated(vocabulary,sop));
           continue;
         }
       }
