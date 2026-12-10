@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {setTimeout} from 'node:timers/promises';
 
 const [cdpUrl, appUrl, mode] = process.argv.slice(2);
-const measured = mode === 'activity';
+const reference = mode === 'reference';
+const measured = mode === 'activity' || reference;
 const integrated = measured || mode === 'integrated';
 if (!cdpUrl || !appUrl) throw Error('Usage: node tests/chat-ui-probe.mjs CDP_URL APP_URL');
 const pages = await fetch(cdpUrl + '/json/list').then((response) => response.json());
@@ -211,7 +212,13 @@ try {
     await inspect(`document.querySelector('[data-prompt*="vault is sealed"]').click()`);
     assert.equal(await inspect('document.querySelector("#message").value'), proof);
     await inspect('document.querySelector("#composer").requestSubmit()');
+    if (reference) await inspect('document.querySelector(".trace-link").click()');
     await wait('!document.querySelector("#send").disabled');
+    if (reference) {
+      await wait('document.querySelector("#trace [data-tool] .trace-graph-time")?.textContent.endsWith("ms")');
+      assert.match(await inspect('document.querySelector("#trace").textContent'), /proof/iu);
+      await inspect('document.querySelector("#trace-dialog [method=dialog] button").click()');
+    }
     assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /^Verified the alarm is active/iu);
     assert.match(await inspect('document.querySelector(".msg.agent p").textContent'), /Rule 3 uses the alarm is armed/iu);
     await inspect(`
@@ -221,6 +228,61 @@ try {
     await wait('!document.querySelector("#send").disabled');
     assert.match(await inspect('document.querySelector(".msg.agent:last-child p").textContent'), /23/u);
     console.log('Automatic reader, prose passage citation, full proof chain, and ordinary chat after both examples passed.');
+  }
+  if (reference) {
+    await inspect('document.querySelector("#reset").click()');
+    async function ask(text) {
+      await inspect('document.querySelector("#message").value = ' + JSON.stringify(text) +
+        '; document.querySelector("#composer").requestSubmit()');
+      await wait('!document.querySelector("#send").disabled');
+      return inspect('[...document.querySelectorAll(".msg.agent p")].at(-1).textContent');
+    }
+    const choices = await ask('What do you know about Dune?');
+    assert.match(choices, /Dune \(novel\)/u);
+    const alternate = /^([1-6])\. Dune \(2021 movie\)/mu.exec(choices);
+    assert.ok(alternate, choices);
+    const film = await ask('option ' + alternate[1]);
+    assert.match(film, /Dune \(2021 movie\)/u);
+    assert.match(film, /(?:film|movie)/iu);
+    const creditLinks = await inspect(`(() => {
+      const source = [...document.querySelectorAll('.msg.agent:last-child details')].at(-1);
+      source.querySelector('summary').click();
+      return [...source.querySelectorAll('a')].map(link => {
+        const result = {name: link.textContent, url: link.href};
+        link.addEventListener('click', event => {event.preventDefault(); result.clickable = true;}, {once:true});
+        link.focus();
+        link.click();
+        if (!result.clickable || document.activeElement !== link) throw Error('Source credit is not actionable');
+        return result;
+      });
+    })()`);
+    assert.ok(creditLinks.some(({name, url}) => name === 'Article contributors' && /wiki.*(?:history|action=history)/u.test(url)));
+    assert.ok(creditLinks.some(({name, url}) => /license|CC BY/iu.test(name) && /^https:\/\/creativecommons\.org\//u.test(url)));
+    const partial = await ask('Do you know what is a QXZ novel?');
+    assert.match(partial, /novel/iu);
+    assert.match(partial, /QXZ/u);
+    assert.match(partial, /(?:could not|unresolved|not verify)/iu);
+    assert.match(await inspect('document.querySelector(".msg.agent:last-child details summary").textContent'), /Novel/u);
+
+    await send('Page.navigate', {url: new URL('./specifications.html', appUrl).href});
+    await wait('document.querySelector("main h1")?.textContent.startsWith("Specifications")');
+    await wait('getComputedStyle(document.body).marginTop === "0px"');
+    for (const viewport of [{width:1920,height:1080,mobile:false}, {width:390,height:844,mobile:true}, {width:320,height:720,mobile:true}]) {
+      await send('Emulation.setDeviceMetricsOverride', {...viewport,deviceScaleFactor:1});
+      await wait('window.innerWidth === ' + viewport.width);
+      assert.ok(await inspect(width) >= 0.8);
+      assert.ok(await inspect(fits));
+      assert.ok(await inspect('document.querySelector("#functional p").getBoundingClientRect().width <= window.innerWidth'));
+      assert.equal(await inspect(`(() => {
+        const functional = document.querySelector('#functional').getBoundingClientRect();
+        const nonfunctional = document.querySelector('#nonfunctional').getBoundingClientRect();
+        return nonfunctional.left >= functional.right;
+      })()`), !viewport.mobile);
+    }
+    await inspect(`document.querySelector('a[href="#nonfunctional"]').click()`);
+    await wait('location.hash === "#nonfunctional"');
+    console.log(JSON.stringify({choices, film, creditLinks, partial}));
+    console.log('Dune alternate, source credits, partial compound definition and responsive specifications passed.');
   }
 } finally {
   socket.close();
