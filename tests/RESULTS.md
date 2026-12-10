@@ -17,9 +17,8 @@ same scores.
 | Entire dialogues passed | 8/12 | 9/12 |
 
 The integrated build handles more workspace queries and retains prior
-workbench turns for history summaries. The result reflects all changes
-between the matching build fingerprints, including the dialogue projection
-and host history, so the table does not isolate an individual change.
+workbench turns for history summaries. The comparison covers the full build changes between the fingerprints,
+including dialogue projection and host history.
 Average operands and the later reference to the same calculation are
 still lost before a matching tool can run.
 
