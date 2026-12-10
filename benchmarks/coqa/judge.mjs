@@ -5,7 +5,8 @@ import {normalize, score} from './score.mjs';
 
 const {values: opts} = parseArgs({options:{
   partial:{type:'boolean',default:false}, source:{type:'string'}, predictions:{type:'string'}, output:{type:'string'},
-  port:{type:'string',default:'8090'}, model:{type:'string',default:'qwen4-35b-a3b'}
+  port:{type:'string',default:'8090'}, model:{type:'string',default:'qwen4-35b-a3b'},
+  'batch-turns':{type:'string'}
 }});
 if (!opts.source || !opts.predictions || !opts.output) throw Error('Supply --source, --predictions and --output');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -35,8 +36,16 @@ const schema={type:'object',properties:{results:{type:'array',items:{type:'objec
   required:['results'],additionalProperties:false};
 const all = [...groups.values()];
 const batches=[];
-for (let i=0;i<all.length;i+=2) {
-  const batch=all.slice(i,i+2);
+const target=Number(opts['batch-turns']??0);
+if (opts['batch-turns']!==undefined && (!Number.isSafeInteger(target)||target<1||target>40))
+  throw Error('Batch size must be between 1 and 40 turns.');
+for (let i=0;i<all.length;) {
+  let end=i+1, turnsInBatch=all[i].turns.length;
+  if (target) {
+    while (end<all.length && turnsInBatch+all[end].turns.length<=target) turnsInBatch+=all[end++].turns.length;
+  } else end=Math.min(all.length,i+2);
+  const batch=all.slice(i,end);
+  i=end;
   const turns=batch.flatMap(story=>story.turns);
   // Short local identifiers prevent long public dialogue IDs from using the grading budget.
   let index=0;

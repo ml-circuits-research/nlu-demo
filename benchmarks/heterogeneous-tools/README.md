@@ -47,3 +47,23 @@ The English attempts include nine positive suspensions and three absent-task con
 3. **Receipt-to-reply losses.** Typed list tools returned correct records while standalone CNL said only “Returned 1 …”. File reads confirmed exact bytes but emitted “Completed: Please read …”. Availability generated correctly rendered times in its receipt while the top-level dialogue echoed the goal. Missing dependency failures could expose a tool name and status or a low-level planning diagnostic. The chat renderer already exposes returned records when it grounds the request.
 
 The typed control receives an explicit meaning. It supplies no data outside the generated context or request. None of the cases grades a prescribed provider sequence.
+
+## Blinded final-answer grading
+
+The semantic judge sees the user request, initial fixture, expected outcome and the visible reply. A positive state-changing English request also includes the subsequent state read where available. The harness withholds handler sequences, traces and arm labels. Identical scenario/reply pairs share one verdict within a comparison, even when several arms produce them. We shuffle by content digest and batch up to 28 independent cases per call to the local Qwen4‑35B‑A3B judge. The existing CoQA rubric credits equivalent answers and supported partials. One unit conversion, one wrong entity and one wrong answer type accompany every batch. Independent receipt and state checks remain separate. The native requests use English descriptions of their typed goals for grading only.
+
+| Matched comparison | Cases per arm | Acceptable | Useful partial | Plausible wrong | Obviously wrong | Unanswered |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| English host before → after scoped read projection | 87 | 40 → 60 | 0 → 0 | 0 → 0 | 0 → 0 | 47 → 27 |
+| Native default → verified result presentation | 180 | 112 → 163 | 25 → 0 | 31 → 16 | 3 → 0 | 9 → 1 |
+| Disjoint native default → verified result presentation | 72 | 23 → 64 | 24 → 0 | 1 → 1 | 0 → 0 | 24 → 7 |
+
+All three controls passed in every batch (10, 9 and 5 batches respectively). The broader native comparison graded 232 distinct replies across 360 outputs. Fifty-two changed. The judge upgraded 51 to acceptable and already accepted the old answer on the remaining one. The frozen, independently computed strict outcome measure also improved, from 106 to 158. The 72-case fixture varies identities, file contents, intervals and distractors within six related families. Its strict score improved from 24 to 66. None of the prohibited synthetic fields appeared in the replies. The same native baseline received 121 acceptable grades when included as a control in the English comparison and 112 in the dedicated native run. Batch composition affects this judge. Compare arms paired within each run and consult the state tests alongside the semantic labels.
+
+Run this after producing each arm on the same fixture. The final argument format accepts additional arms. `judge-replies.mjs` expects a new output directory and the local evaluator on port 8090.
+
+```sh
+node benchmarks/heterogeneous-tools/judge-replies.mjs /tmp/workspace-verdicts benchmarks/heterogeneous-tools/cases.json before=/tmp/workspace-before.json after=/tmp/workspace-after.json
+```
+
+The native evidence runner accepts either [the broad fixture](cases.json) or [the held-out presentation fixture](presentation-heldout.json). Run the tool repository's `scripts/evidence-presentation/run.mjs` with `PRESENT_EVIDENCE=0` and `PRESENT_EVIDENCE=1`, then use the same judge on the generated files. [Native evidence evaluation and command syntax](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/review/native-evidence-presentation.md)
