@@ -59,7 +59,7 @@
       {
         "domain": "fact conflicts",
         "text": "Find conflicts in the workspace.",
-        "expected": {"outcome": "execute", "grounding": ["memory.find-conflicts"], "calls": ["memory.find-conflicts"], "values": {"0.observation.value.total": 0}, "answerIncludes": ["0"]}
+        "expected": {"outcome": "execute", "grounding": ["memory.find-conflicts"], "calls": ["memory.find-conflicts"], "values": {"0.observation.value.conflicts": []}, "answerIncludes": ["0"]}
       },
       {
         "domain": "workspace mutation",
