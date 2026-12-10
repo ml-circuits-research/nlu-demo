@@ -142,6 +142,7 @@ function tableReceipt(response, table, providers, readQuery, matchingRows) {
   const expectedRows=[...rows.keys()];
   const columns=new Set(query.columns);
   const witnesses=receipt.evidence;
+  let answer, value;
   if (result.operation==='count') {
     const [proof]=witnesses;
     if (witnesses.length!==1||!Array.isArray(result.rowIds)||result.rowIds.length!==expectedRows.length||
@@ -150,6 +151,8 @@ function tableReceipt(response, table, providers, readQuery, matchingRows) {
         !proof.rowIds.every((id,index)=>id===result.rowIds[index])||
         !Array.isArray(proof.columnIds)||proof.columnIds.length!==query.filters.length||
         !proof.columnIds.every((id,index)=>id===query.filters[index].column)) return null;
+    answer=result.count+(result.count===1?' matching row.':' matching rows.');
+    value={operation:'count',count:result.count,rowIds:[...expectedRows]};
   } else {
     if (!['cell','list'].includes(result.operation)||!Array.isArray(result.rows)||!result.rows.length||
         result.rows.length!==expectedRows.length||(result.operation==='cell'&&result.rows.length!==1)||
@@ -170,8 +173,18 @@ function tableReceipt(response, table, providers, readQuery, matchingRows) {
       }
     }
     if (matches.size) return null;
+    const labels=query.columns.map(id=>({id,label:table.schema.find(column=>column.id===id).label}));
+    const projection=eligible.map(row=>({id:row.id,cells:query.columns.map(column=>({column,value:row.cells[column]}))}));
+    answer=projection.map(row=>row.cells.map((cell,index)=>labels[index].label+' — '+String(cell.value)).join(' · ')).join('\n');
+    value={operation:query.op,columns:labels,rows:projection};
   }
-  return {answer:receipt.summary,epistemic:'entailed',sourceEvidence:witnesses};
+  const source={sourceId:table.id,version:table.version,title:table.title};
+  const authority=query.selectedOnly?{sourceAuthorization:'host-selection'}:{};
+  const sourceEvidence=query.op==='count'?[{...source,...authority,rowIds:expectedRows,
+    columnIds:query.filters.map(filter=>filter.column)}]:witnesses.map(({rowId,columnId,value})=>({...source,...authority,rowId,columnId,value}));
+  const observation={tool:receipt.tool,status:'ok',complete:true,usable:true,epistemic:'entailed',
+    input:{...source,sop:queried.sop},value:{...source,...authority,...value},summary:answer,evidence:sourceEvidence};
+  return {answer,epistemic:'entailed',sourceEvidence,observation};
 }
 
 function tableClarification(response,table,providers,readQuery,matchingRows) {
@@ -269,7 +282,7 @@ export function prepareStructuredTable(source, goalToToolRoot, {replaceProvider,
             {status:'needs_input',answer:'Which column or value should narrow the selected table rows?'};
         }
         if (response.status==='solved') return tableReceipt(response,table,providers,readQuery,query.matchingRows) ??
-          {answer:'I could not verify an answer against the selected table.'};
+          {status:'needs_input',answer:'I could not verify an answer against the selected table.'};
         if (response.status==='tool_stopped') {
           const stopped=response.result?.facts?.findLast(fact=>fact.concept==='cognition-result'&&
             providers.has(fact.tool)&&['not-found','partial'].includes(fact.status));

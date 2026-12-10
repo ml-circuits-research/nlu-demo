@@ -310,8 +310,8 @@ function createScopedPipeline({
           response = await submit('submitText', carried.sop);
         }
         selectedResult=agent.presentSelectedSource?.(plan,response);
-        const surfaced=selectedResult?.status
-          ? {...response,status:selectedResult.status,observation:undefined}:response;
+        const surfaced=selectedResult
+          ? {...response,status:selectedResult.status??response.status,observation:selectedResult.observation}:response;
         recordResponse(
           carried?.ok
             ? {...plan, requestText: response.effectiveRequestText}
@@ -359,7 +359,7 @@ function createScopedPipeline({
               summary: stopped.summary
             }
           }),
-          reply: response.responseText
+          ...(!selectedResult && {reply:response.responseText})
         });
         if (replan && queue.length === 1 && stopped?.status === 'not-found') {
           const next = await replan();
