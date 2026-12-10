@@ -110,6 +110,12 @@ async function publish() {
             writeFileSync(queue+'.next',original);
             renameSync(queue+'.next',queue);
         }
+        // Pin the tested build now. The scheduled publish can proceed even if
+        // local main has since advanced to another ordinary development commit.
+        if (process.argv.includes('--prepare')) {
+            console.log('Prepared static release '+state.built);
+            return;
+        }
         run(root,'git','push',remote,state.built+':refs/heads/main');
         run(root,'git','fetch','origin','main');
         await verifyPages(demo,state.built);
