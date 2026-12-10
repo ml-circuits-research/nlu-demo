@@ -82,7 +82,7 @@ var schema = (fields4) => ({
   }]))
 });
 var skillSchemas = {
-  "skill.spec": schema({ name: "string", action: "term", tool: "string", kind: "term?", description: "string?" }),
+  "skill.spec": schema({ name: "string", action: "term", tool: "string", intent: "string?", required: "term?", kind: "term?", description: "string?" }),
   "skill.match": schema({ skill: "ref", path: "string", value: "term" }),
   "skill.allow": schema({ skill: "ref", path: "string", value: "term" }),
   "skill.argument": schema({ skill: "ref", parameter: "string", path: "string?", value: "term?", collect: "boolean?" })
@@ -94,7 +94,7 @@ function pathOf(source2) {
   return path;
 }
 var scalar = (value) => ["string", "number", "boolean"].includes(typeof value);
-function compileSkillCatalog(catalogText, definitions) {
+function compileSkillCatalog(catalogText, definitions, nativeIntents) {
   const byName = new Map(definitions.map((definition) => [definition.name, definition]));
   const { wires } = parseSop(catalogText);
   const errors = validateWires(wires, skillSchemas);
@@ -105,10 +105,26 @@ function compileSkillCatalog(catalogText, definitions) {
     const definition = byName.get(row.tool);
     const actions2 = Array.isArray(row.action) ? row.action : [row.action];
     const kinds2 = Array.isArray(row.kind) ? row.kind : [row.kind ?? "task"];
-    if (!definition || !["pure", "read"].includes(definition.kind) || kinds2.some((kind) => !["task", "query"].includes(kind)) || actions2.some((value) => typeof value !== "string" || !value.trim() || /\s/u.test(value)) || names.has(row.name))
+    if (!definition && !(nativeIntents && row.intent) || definition && !["pure", "read"].includes(definition.kind) || kinds2.some((kind) => !["task", "query"].includes(kind)) || actions2.some((value) => typeof value !== "string" || !value.trim() || /\s/u.test(value)) || names.has(row.name))
       throw new TypeError("Invalid read-only skill: " + row.name);
+    if (row.intent !== void 0 && (!/^answer\.[a-z][a-z0-9.-]{0,72}$/u.test(row.intent) || row.intent === row.tool || byName.has(row.intent)))
+      throw new TypeError("Invalid desired fact contract: " + row.name);
+    const required = row.required === void 0 ? [] : [row.required].flat();
+    if (required.some((field2) => typeof field2 !== "string" || !/^[A-Za-z_][A-Za-z0-9_]*$/u.test(field2)) || new Set(required).size !== required.length || required.length && !row.intent || row.intent && definition && stableKey(required.slice().sort()) !== stableKey(definition.inputFields.filter((field2) => field2.required !== false).map((field2) => field2.name).sort()))
+      throw new TypeError("Invalid required fields for " + row.name);
     names.add(row.name);
-    skills.set(row.id.$ref, { name: row.name, kinds: kinds2, actions: actions2, definition, matches: [], allowed: [], arguments: /* @__PURE__ */ new Map() });
+    skills.set(row.id.$ref, {
+      name: row.name,
+      kinds: kinds2,
+      actions: actions2,
+      definition,
+      tool: row.tool,
+      intent: row.intent,
+      required,
+      matches: [],
+      allowed: [],
+      arguments: /* @__PURE__ */ new Map()
+    });
   }
   for (const row of wires.filter((wire) => wire.type !== "skill.spec")) {
     const skill = skills.get(row.skill.$ref);
@@ -118,12 +134,15 @@ function compileSkillCatalog(catalogText, definitions) {
         throw new TypeError("Skill selectors require scalar values");
       (row.type === "skill.match" ? skill.matches : skill.allowed).push({ path: pathOf(row.path), value: row.value });
     } else {
-      const parameter = skill.definition.inputFields.find((field2) => field2.name === row.parameter);
-      if (!parameter || skill.arguments.has(row.parameter) || Boolean(row.path) === Object.hasOwn(row, "value") || !row.path && !scalar(row.value) || row.collect && !row.path)
+      const parameter = skill.definition?.inputFields.find((field2) => field2.name === row.parameter);
+      if (!(parameter || !skill.definition && /^[A-Za-z_][A-Za-z0-9_]*$/u.test(row.parameter)) || skill.arguments.has(row.parameter) || Boolean(row.path) === Object.hasOwn(row, "value") || !row.path && !scalar(row.value) || row.collect && !row.path)
         throw new TypeError("Invalid projection for " + skill.name + "." + row.parameter);
-      skill.arguments.set(row.parameter, { parameter, path: row.path ? pathOf(row.path) : null, value: row.value, collect: row.collect });
+      skill.arguments.set(row.parameter, { parameter: row.parameter, path: row.path ? pathOf(row.path) : null, value: row.value, collect: row.collect });
     }
   }
+  for (const skill of skills.values())
+    if (skill.required.some((field2) => !skill.arguments.has(field2)))
+      throw new TypeError("A required input has no projection in " + skill.name);
   return { skills: [...skills.values()], byName };
 }
 function applySkill(skill, root, wires, byId, lexical) {
@@ -164,18 +183,19 @@ function applySkill(skill, root, wires, byId, lexical) {
   for (const { parameter, path, value, collect } of skill.arguments.values()) {
     const actual = path ? read(path, true) : value;
     if (actual === void 0) continue;
-    input[parameter.name] = collect && !Array.isArray(actual) ? [actual] : actual;
+    input[parameter] = collect && !Array.isArray(actual) ? [actual] : actual;
   }
   const unprojected = wires.some((wire) => {
     const marks = used.get(wire.id.$ref);
     return !carriers.has(wire.id.$ref) && (!marks || Object.keys(wire).some((key) => !["id", "type", "inferred"].includes(key) && !marks.has(key)));
   });
   if (unprojected) return null;
-  const missing = skill.definition.inputFields.filter((field2) => field2.required && !Object.hasOwn(input, field2.name)).map((field2) => field2.name);
-  return { skill: skill.name, tool: skill.definition.name, input, missing, specificity: skill.matches.length };
+  const required = skill.intent ? skill.required : skill.definition.inputFields.filter((field2) => field2.required).map((field2) => field2.name);
+  const missing = required.filter((field2) => !Object.hasOwn(input, field2));
+  return { skill: skill.name, tool: skill.tool, intent: skill.intent, input, missing, specificity: skill.matches.length };
 }
-function createSkillGrounder({ catalogText, definitions = defaultTools } = {}) {
-  const { skills, byName } = compileSkillCatalog(catalogText, definitions);
+function createSkillGrounder({ catalogText, definitions = defaultTools, nativeIntents = false } = {}) {
+  const { skills, byName } = compileSkillCatalog(catalogText, definitions, nativeIntents);
   return function groundSkill(source2) {
     const checked = checkSemanticGoal(source2);
     if (!checked.ok) return { status: "invalid_input", findings: checked.findings };
@@ -191,10 +211,18 @@ function createSkillGrounder({ catalogText, definitions = defaultTools } = {}) {
     const matches = skills.filter((skill2) => skill2.kinds.includes(kind) && skill2.actions.includes(root.concept)).map((skill2) => applySkill(skill2, root, wires, byId, lexical)).filter(Boolean).sort((left, right) => right.specificity - left.specificity);
     if (!matches.length) return { status: "unmatched" };
     const best = matches.filter((match) => match.specificity === matches[0].specificity);
-    if (new Set(best.map(({ tool: tool4, input: input2 }) => stableKey([tool4, input2]))).size > 1)
+    if (new Set(best.map(({ tool: tool4, intent: intent2, input: input2, missing: missing2 }) => stableKey([nativeIntents && !missing2.length ? intent2 ?? tool4 : tool4, input2]))).size > 1)
       return { status: "ambiguous", candidates: best.map(({ skill: skill2, tool: tool4 }) => ({ skill: skill2, tool: tool4 })) };
-    const { skill, tool: tool3, input, missing } = best[0];
-    return { status: missing.length ? "needs_input" : "grounded", skill, tool: tool3, missing, requestText: cognitiveRequest(tool3, input) };
+    const { skill, tool: tool3, intent, input, missing } = best[0];
+    const desired = nativeIntents && !missing.length ? intent : void 0;
+    return {
+      status: missing.length ? "needs_input" : "grounded",
+      skill,
+      tool: tool3,
+      missing,
+      ...desired && { intent: desired },
+      requestText: cognitiveRequest(desired ?? tool3, input)
+    };
   };
 }
 
@@ -418,8 +446,12 @@ function syntaxSupports(source2, input, kind) {
   }
   return !available.size;
 }
-function createArithmeticGrounder({ grammarText }) {
+function createArithmeticGrounder({ grammarText, nativeIntents = false }) {
   const { wires } = parseSop(grammarText);
+  const intents = wires.filter((wire) => wire.type === "arithmetic.intent");
+  const intent = nativeIntents ? intents[0]?.name : void 0;
+  if (nativeIntents && (intents.length !== 1 || typeof intent !== "string" || !/^answer\.[a-z][a-z0-9.-]{0,72}$/u.test(intent)))
+    throw new TypeError("Expected the arithmetic desired fact contract");
   const operators = wires.filter((w) => w.type === "arithmetic.operator").flatMap(
     (w) => asList(w.surface).map((surface) => ({ op: w.op, precedence: w.precedence, words: tokens(surface) }))
   ).sort((a, b) => b.words.length - a.words.length);
@@ -453,7 +485,8 @@ function createArithmeticGrounder({ grammarText }) {
         status: "grounded",
         skill: "arithmetic",
         tool: tool3,
-        requestText: cognitiveRequest(tool3, { expression }),
+        ...intent && { intent },
+        requestText: cognitiveRequest(intent ?? tool3, { expression }),
         evidence: { frame: frame.id.$ref, syntax: syntax[0], semanticGoal: goal }
       };
     }
@@ -2021,6 +2054,150 @@ var passageDialogueTools = [{
   }
 }];
 
+// skills/evidence-qa/relation-knowledge.mjs
+var passageRelationText = `
+@official evidence.relation family="designation" label="official name" request="official name" request="formal name" request="legal name" request="official designation" concept="official-name" concept="formal-name" concept="legal-name" prefix="officially called" prefix="officially known as" prefix="officially named" prefix="legally named" prefix="official name is" prefix="formal name is" prefix="legal name is" prefix="official designation is" suffix="is its official name" suffix="is the official name of" suffix="is the formal name of" suffix="is the legal name of"
+@nickname evidence.relation family="designation" label="nickname" request="nickname" request="nicknames" concept="nickname" prefix="nicknamed" prefix="nickname is" prefix="nickname was" prefix="known by the nickname" prefix="given the nickname" suffix="is its nickname" suffix="is the nickname of" suffix="was the nickname of"
+@birth evidence.relation family="designation" label="birth name" request="birth name" concept="birth-name" prefix="born as" prefix="birth name is" prefix="birth name was" suffix="is the birth name of" suffix="was the birth name of"
+@former evidence.relation family="designation" label="former name" request="former name" request="previous name" concept="former-name" prefix="formerly called" prefix="formerly known as" prefix="previously named" prefix="former name is" prefix="previous name was" suffix="was the former name of" suffix="is the former name of"
+@pen evidence.relation family="designation" label="pseudonym" request="pseudonym" request="pen name" request="stage name" concept="pseudonym" concept="pen-name" concept="stage-name" prefix="pseudonym is" prefix="pen name is" prefix="stage name is" prefix="wrote under the pseudonym" prefix="performed under the stage name" suffix="is the pseudonym of" suffix="was the pen name of" suffix="is the stage name of"
+@author evidence.relation family="publication" label="author" request="author" request="writer" concept="author" concept="writer" prefix="written by" prefix="authored by" prefix="author is" suffix="is the author of" suffix="was the author of"
+@editor evidence.relation family="publication" label="editor" request="editor" concept="editor" prefix="edited by" prefix="editor is" suffix="is the editor of" suffix="was the editor of"
+@translator evidence.relation family="publication" label="translator" request="translator" concept="translator" prefix="translated by" prefix="translator is" suffix="is the translator of" suffix="was the translator of"
+@producer evidence.relation family="production" label="producer" request="producer" concept="producer" prefix="produced by" prefix="producer is" suffix="is the producer of" suffix="was the producer of"
+@director evidence.relation family="production" label="director" request="director" concept="director" prefix="directed by" prefix="director is" suffix="is the director of" suffix="was the director of"
+@capital evidence.relation family="municipal-role" label="capital" request="capital" request="capital city" concept="capital" prefix="capital is" prefix="capital city is" suffix="is the capital of" suffix="is the capital city of"
+@largest evidence.relation family="municipal-role" label="largest city" request="largest city" request="biggest city" concept="largest-city" prefix="largest city is" prefix="biggest city is" suffix="is the largest city in" suffix="is the biggest city in"
+@publisher evidence.relation family="publication" label="publisher" request="publisher" concept="publisher" prefix="published by" prefix="publisher is" suffix="is the publisher of" suffix="was the publisher of"
+`;
+
+// skills/evidence-qa/relation-verification.mjs
+var array = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
+var normalized = (value) => String(value ?? "").normalize("NFKC").replace(/[’‘]/gu, "'").toLowerCase().trim().replace(/\s+/gu, " ");
+var quote = (value) => value.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+var properSubject = /^\p{Lu}[\p{L}\p{M}\p{N}'’.-]*(?: \p{Lu}[\p{L}\p{M}\p{N}'’.-]*){0,5}$/u;
+var article = "(?:(?:the|a|an)\\s+)?";
+var gap = `[\\s:"\u201C\u201D'\u2018\u2019(]*`;
+var endBound = "(?=$|[^\\p{L}\\p{N}])";
+var startBound = "(?:^|[^\\p{L}\\p{N}])";
+var relationRows = parseSop(passageRelationText).wires.map((row) => {
+  const request = array(row.request);
+  const surface = request.map(quote).sort((a, b) => b.length - a.length).join("|");
+  const prefix2 = array(row.prefix).map(quote).sort((a, b) => b.length - a.length).join("|");
+  const suffix = array(row.suffix).map(quote).sort((a, b) => b.length - a.length).join("|");
+  return {
+    id: row.id.$ref,
+    label: row.label,
+    family: row.family,
+    request,
+    concept: array(row.concept),
+    before: new RegExp(startBound + "(?<predicate>" + prefix2 + ")" + gap + article + gap + "$", "iu"),
+    beforeNot: new RegExp(startBound + "(?<predicate>" + prefix2 + ")\\s+(?:not|never)" + gap + article + gap + "$", "iu"),
+    after: new RegExp("^" + gap + "(?<predicate>" + suffix + ")" + endBound, "iu"),
+    afterNot: new RegExp("^" + gap + "(?:is|was)\\s+not\\s+(?:its|the)\\s+(?:" + surface + ")" + endBound, "iu"),
+    labelBefore: new RegExp(startBound + "(?<predicate>" + surface + ")\\s*:" + gap + article + gap + "$", "iu"),
+    objectOf: new RegExp("\\s+(?:" + surface + ")\\s+of\\s+(.{1,70}?)\\s+(?:is|was)" + gap + article + gap + "$", "iu"),
+    question: new RegExp("^what (?:is|was|are|were) (?:the )?(?:" + surface + ") (?:of|for) .+\\?$|^what (?:is|was|are|were) .+?'s (?:" + surface + ")\\?$", "iu")
+  };
+});
+var concepts = new Set(relationRows.flatMap((row) => row.concept));
+function headName(rows2, term) {
+  if (typeof term === "string") return term;
+  const node = rows2.find((row) => row.id.$ref === term?.$ref);
+  const names = array(node?.name);
+  return names.every((value) => typeof value === "string") ? names.join(" ") : "";
+}
+function requested(input) {
+  const rows2 = parseSop(input.sop).wires;
+  const root = rows2[0], concept = normalized(root?.concept);
+  const typed = relationRows.filter((row) => row.concept.includes(concept) || array(root?.property).some((property) => row.request.includes(normalized(property)) || row.request.includes(normalized(property) + " " + concept)));
+  const phrase3 = normalized(input.text).replace(/\s+\?$/u, "?");
+  const surfaced = relationRows.filter((row) => row.question.test(phrase3));
+  if (typed.length && surfaced.length && !typed.some((row) => surfaced.includes(row))) return { ambiguous: true };
+  const choices = [.../* @__PURE__ */ new Set([...typed, ...surfaced])];
+  if (choices.length > 1) return { ambiguous: true };
+  if (!choices.length) return null;
+  const subject = [root?.possessor, root?.theme, root?.topic].flatMap(array).map((term) => headName(rows2, term)).find((value) => value && !concepts.has(normalized(value)) && properSubject.test(value.trim()));
+  return { relation: choices[0], subject };
+}
+function ownerBefore(text) {
+  const possessive = /(?:^|[.!?,;(]\s*|^\s*)([\p{Lu}][\p{L}\p{M}\p{N}'’ .-]{0,66})['’]s\s*$/u.exec(text)?.[1];
+  if (possessive && properSubject.test(possessive.trim())) return possessive.trim();
+  const copula2 = /(?:^|[.!?,;(]\s*|^\s*)([\p{Lu}][\p{L}\p{M}\p{N}'’ .-]{0,66})\s*(?:\(|\b(?:is|was)\s+)$/u.exec(text)?.[1];
+  return copula2 && properSubject.test(copula2.trim()) ? copula2.trim() : null;
+}
+function ownerAfter(text) {
+  const name = text.trim().split(/[.,;!?)]/u, 1)[0]?.trim();
+  return name && properSubject.test(name) ? name : null;
+}
+function valuePrefixes(left) {
+  const values2 = [left];
+  const tail = /(?:^|\s)((?:\p{Lu}[\p{L}\p{M}\p{N}'’-]*|of|de|del|da|van|von)\s+)$/u;
+  let text = left;
+  for (let index = 0; index < 8; index++) {
+    const match = tail.exec(text);
+    if (!match) break;
+    text = text.slice(0, text.length - match[1].length);
+    values2.push(text);
+  }
+  return values2;
+}
+var tentative = /\b(?:not|never|allegedly|supposedly|reportedly|perhaps|possibly|purportedly|mistakenly)\s*$/iu;
+function witnesses(passage, { start, end }) {
+  const left = passage.slice(Math.max(0, start - 176), start), right = passage.slice(end, end + 130);
+  const matches = [], prefixes = valuePrefixes(left);
+  for (const row of relationRows) {
+    const object = prefixes.map((prefix2) => row.objectOf.exec(prefix2)).find(Boolean);
+    const prefixWitness = prefixes.map((prefix2) => {
+      const denied = row.beforeNot.exec(prefix2);
+      const before = denied ?? row.before.exec(prefix2) ?? row.labelBefore.exec(prefix2);
+      return before ? { prefix: prefix2, before, denied: Boolean(denied) } : null;
+    }).find(Boolean);
+    const after = row.after.exec(right);
+    const negative = row.afterNot.exec(right);
+    if (object) {
+      const owner = object[1].trim();
+      if (properSubject.test(owner)) matches.push({ row, owner, negative: false });
+    }
+    if (prefixWitness) {
+      const { prefix: prefix2, before, denied } = prefixWitness;
+      const index = prefix2.toLowerCase().lastIndexOf(before.groups.predicate.toLowerCase());
+      const subject = prefix2.slice(0, index);
+      matches.push({ row, owner: ownerBefore(subject), negative: denied || tentative.test(subject) });
+    }
+    if (after) {
+      const rest = right.slice(after[0].length);
+      matches.push({ row, owner: ownerAfter(rest), negative: false });
+    }
+    if (negative) matches.push({ row, owner: null, negative: true });
+  }
+  return matches;
+}
+function checkPassageRelation(input, passage, proposal) {
+  const ask = requested(input);
+  if (!ask) return { status: "unscoped" };
+  if (ask.ambiguous) return { status: "ambiguous-question" };
+  const { relation: relation2, subject } = ask;
+  const evidence = witnesses(passage.text, proposal);
+  const agreesOwner = (witness) => !subject || !witness.owner || normalized(subject) === normalized(witness.owner);
+  const matching = evidence.filter((witness) => witness.row === relation2 && agreesOwner(witness));
+  const contrary = evidence.filter((witness) => !witness.negative && witness.row !== relation2 && agreesOwner(witness));
+  if (matching.some((witness) => witness.negative))
+    return { status: "ambiguous-source", requested: relation2.label };
+  const sameFamily = contrary.filter((witness) => witness.row.family === relation2.family);
+  if (matching.length && sameFamily.length)
+    return { status: "ambiguous-source", requested: relation2.label };
+  if (matching.length) return { status: "supported", requested: relation2.label };
+  if (contrary.length) return {
+    status: "different-relation",
+    requested: relation2.label,
+    observed: [...new Set((sameFamily.length ? sameFamily : contrary).map((witness) => witness.row.label))]
+  };
+  if (evidence.some((witness) => !witness.negative && witness.owner && !agreesOwner(witness)))
+    return { status: "different-subject", requested: relation2.label };
+  return { status: "unwitnessed", requested: relation2.label };
+}
+
 // skills/evidence-qa/index.mjs
 var searchTool = "knowledge.search-passages";
 var extractTool = "knowledge.extract-passage-answer";
@@ -2174,7 +2351,7 @@ var evidenceTools = [
       { tool: extractTool, as: "proposal" }
     ],
     description: "Verify a proposed answer against its retrieved encyclopedia or user source.",
-    semantics: "Verifies source identity and literal span support. Model confidence estimates relevance to the question.",
+    semantics: "Verifies source identity and literal offsets, and rejects explicitly conflicting relation evidence.",
     run(input, { evidence, readingSource } = {}) {
       const frame = publicQuestion(input);
       if (!frame)
@@ -2189,6 +2366,16 @@ var evidenceTools = [
         return stop(
           "The proposed answer could not be verified against its source."
         );
+      const relation2 = checkPassageRelation(input, passage, proposal);
+      if (relation2.status === "different-relation") {
+        return stop("The cited words establish the property \u201C" + relation2.observed.join("\u201D or \u201C") + "\u201D. The requested property \u201C" + relation2.requested + "\u201D needs separate evidence.");
+      }
+      if (relation2.status === "different-subject")
+        return stop("The cited wording assigns that property to a different subject.");
+      if (relation2.status === "ambiguous-source")
+        return stop("The cited wording is ambiguous about the requested property.");
+      if (relation2.status === "ambiguous-question")
+        return stop("Please ask for one property at a time.");
       const {
         id,
         title,
@@ -3079,7 +3266,7 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
 var query4 = "semantic-goal.query";
 var tool2 = "knowledge.lookup-world-fact";
 var list6 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
-var normalized = (value) => typeof value === "string" ? value.normalize("NFKC").toLowerCase().trim().replace(/\s+/gu, " ") : "";
+var normalized2 = (value) => typeof value === "string" ? value.normalize("NFKC").toLowerCase().trim().replace(/\s+/gu, " ") : "";
 var identity = (domain, entity) => stableKey([domain, entity]);
 var propertyKey = (domain, key) => domain + "." + key;
 var valuesBy = (map, key) => map.get(key) ?? [];
@@ -3120,10 +3307,10 @@ function tree(wires) {
   return seen.size === wires.length ? root : null;
 }
 function entityName(value) {
-  if (typeof value === "string") return normalized(value);
+  if (typeof value === "string") return normalized2(value);
   if (!value || Array.isArray(value) || typeof value !== "object" || !Object.keys(value).every((key) => ["name", "concept", "quantity"].includes(key)) || value.quantity !== void 0 && ![1, "several"].includes(value.quantity) || value.name !== void 0 && value.concept !== void 0) return "";
   if (value.name !== void 0 && !list6(value.name).every((term) => typeof term === "string")) return "";
-  return normalized(value.name === void 0 ? value.concept : list6(value.name).join(" "));
+  return normalized2(value.name === void 0 ? value.concept : list6(value.name).join(" "));
 }
 function readGoal(sop) {
   if (typeof sop !== "string" || sop.length > 8192) return null;
@@ -3162,31 +3349,31 @@ async function loadWorldFactsZip(bytes) {
     });
     policies.set(key, policy);
     slots.set(row.id.$ref, policy);
-    add(attributeNames, normalized(row.key), policy);
+    add(attributeNames, normalized2(row.key), policy);
   }
   const statements = read("facts.sop");
   for (const row of statements) {
     if (row.type !== "world.entity") continue;
     const id = identity(row.domain, row.entity);
-    if (!normalized(row.entity) || entities.has(id)) throw Error("Invalid duplicate or empty entity name");
+    if (!normalized2(row.entity) || entities.has(id)) throw Error("Invalid duplicate or empty entity name");
     const entity = Object.freeze({ domain: row.domain, name: row.entity });
     entities.set(id, entity);
   }
   const aliases = /* @__PURE__ */ new Map();
-  for (const entity of entities.values()) add(aliases, normalized(entity.name), entity);
+  for (const entity of entities.values()) add(aliases, normalized2(entity.name), entity);
   for (const row of read("aliases.sop")) {
     if (row.type !== "world.lexeme" || typeof row.url !== "string" || !row.url.startsWith(pin) || typeof row.meaning !== "string") throw Error("Invalid world lexeme");
     const targets = row.via ? [entities.get(identity(row.via.replace(/\.name$/u, ""), row.meaning))] : [policies.get(row.meaning)];
     for (const target of targets.filter(Boolean)) for (const name of list6(row.label)) {
-      if (!normalized(name)) throw Error("Invalid world alias");
-      add(row.via ? aliases : attributeNames, normalized(name), target);
+      if (!normalized2(name)) throw Error("Invalid world alias");
+      add(row.via ? aliases : attributeNames, normalized2(name), target);
     }
   }
   for (const row of projection) {
     if (row.type === "world.slot") continue;
     const slot = slots.get(row.slot?.$ref);
     if (row.type === "world.term" && slot) {
-      for (const alias of list6(row.alias)) add(attributeNames, normalized(alias), slot);
+      for (const alias of list6(row.alias)) add(attributeNames, normalized2(alias), slot);
     } else if (row.type === "world.frame" && Boolean(slot) !== Boolean(row.attribute)) {
       const goal = tree(parseSop(row.pattern).wires);
       if (!goal) throw Error("Invalid world semantic frame");
@@ -3229,7 +3416,7 @@ async function loadWorldFactsZip(bytes) {
       if (!unify(frame.goal, goal, bindings)) continue;
       const name = entityName(bindings.get("entity"));
       if (!name || ["user", "assistant", "asked"].includes(name)) continue;
-      const relevant = frame.slot ? [frame.slot] : valuesBy(attributeNames, normalized(bindings.get(frame.attribute)));
+      const relevant = frame.slot ? [frame.slot] : valuesBy(attributeNames, normalized2(bindings.get(frame.attribute)));
       for (const policy of relevant) {
         if (frame.kind === "noncount" ? policy.datatype.includes("integer") : frame.kind && !policy.datatype.includes(frame.kind)) continue;
         for (const entity of valuesBy(aliases, name)) {
@@ -3699,11 +3886,11 @@ function selectedGoal(source2, syntax, boundReferent) {
 }
 function replacementText(text, syntax) {
   if (typeof text !== "string" || text.length > 5e3) return null;
-  const normalized2 = text.trim().replace(/\s+/gu, " ").replace(/[.!?]$/u, "");
+  const normalized3 = text.trim().replace(/\s+/gu, " ").replace(/[.!?]$/u, "");
   const prefix2 = syntax.prefix + " ";
   const suffix = syntax.suffix ? " " + syntax.suffix : "";
-  if (!normalized2.toLowerCase().startsWith(prefix2) || !normalized2.toLowerCase().endsWith(suffix)) return null;
-  return normalized2.slice(prefix2.length, suffix ? -suffix.length : void 0).trim();
+  if (!normalized3.toLowerCase().startsWith(prefix2) || !normalized3.toLowerCase().endsWith(suffix)) return null;
+  return normalized3.slice(prefix2.length, suffix ? -suffix.length : void 0).trim();
 }
 function cognitiveInput(source2, tool3) {
   const checked = checkSemanticGoal(source2);
@@ -3745,7 +3932,7 @@ function nominalComputation(concept, values2, { catalog, ground, tools: tools2 }
   const tool3 = tools2.get(plan.tool);
   if (plan.status !== "grounded" || !readonly(tool3)) return null;
   const editable = requiredOperand(tool3, catalog);
-  const input = cognitiveInput(plan.requestText, plan.tool);
+  const input = cognitiveInput(plan.requestText, plan.intent ?? plan.tool);
   if (!editable || !isRecord2(input) || Object.keys(input).length !== 1 || !equal(list7(input[editable.name]), values2) || !matchesDatatype(input, editable.record, catalog.types)) return null;
   return { plan, input, projection };
 }
@@ -3824,11 +4011,13 @@ function createContinuationGrounder({ catalog, ground }) {
   function observe({ plan, response } = {}) {
     const previous = prior;
     prior = void 0;
-    const name = plan?.tool, tool3 = tools2.get(name), receipt = response?.observation;
+    const receipt = response?.observation;
+    const name = plan?.intent ? receipt?.tool : plan?.tool;
+    const tool3 = tools2.get(name), intent = plan?.intent;
     if (!readonly(tool3) || response?.status !== "solved" || receipt?.tool !== name || receipt.status !== "ok" || receipt.complete !== true || receipt.usable !== true) return;
     try {
-      const input = cognitiveInput(plan.requestText, name);
-      if (!input || !equal(input, receipt.input) || !equal(input, cognitiveInput(response.effectiveRequestText, name))) return;
+      const input = cognitiveInput(plan.requestText, intent ?? name);
+      if (!input || !equal(input, receipt.input) || !equal(input, cognitiveInput(response.effectiveRequestText, intent ?? name))) return;
       const calls = response.result?.calls ?? [];
       const [call] = calls;
       if (calls.length !== 1 || call.tool !== name || !equal(call.args?.input, input) || typeof call.operation !== "string" || typeof response.result.executionId !== "string" || !response.result?.observations?.some((observed) => observed.tool === name && observed.operation === call.operation)) return;
@@ -3836,7 +4025,7 @@ function createContinuationGrounder({ catalog, ground }) {
       if (editable && isRecord2(input) && Object.keys(input).length === 1 && Object.hasOwn(input, editable.name)) {
         const inherited = previous && continuations.get(plan) === previous ? previous.lineage : [];
         const verified = { input, operation: call.operation, execution: response.result.executionId };
-        prior = { name, editable, ...verified, lineage: [verified, ...inherited].slice(0, 8) };
+        prior = { name, intent, editable, ...verified, lineage: [verified, ...inherited].slice(0, 8) };
       }
     } catch {
     }
@@ -3857,7 +4046,8 @@ function createContinuationGrounder({ catalog, ground }) {
       const values2 = selectedGoal(source2, reading2, (wire) => {
         if (!prior || !keysWithin(wire, ["concept", "possessor"])) return false;
         const computation = nominalComputation(wire.concept, list7(wire.possessor), contract);
-        if (computation?.plan.tool !== prior.name) return false;
+        if (!computation || (prior.intent ? computation.plan.intent !== prior.intent : computation.plan.tool !== prior.name))
+          return false;
         referent = prior.lineage.find((rec) => equal(rec.input, computation.input));
         return Boolean(referent);
       });
@@ -3874,7 +4064,7 @@ function createContinuationGrounder({ catalog, ground }) {
         proposal.set(result3, { replacement, values: values2, syntax: syntax[0], semanticGoal: source2 });
         return result3;
       }
-      const { name: tool3, editable, operation, execution } = prior;
+      const { name: tool3, intent, editable, operation, execution } = prior;
       const circuit = emitSemantic([{
         id: ref3("operand"),
         type: "semantic-goal.query",
@@ -3894,8 +4084,8 @@ function createContinuationGrounder({ catalog, ground }) {
       const input = { [editable.name]: operandValue };
       if (!equal(values2, list7(operandValue)) || !matchesDatatype(input, editable.record, catalog.types))
         return { status: "unmatched", reason: "replacement-evidence-disagrees" };
-      const requestText = cognitiveRequest(tool3, input);
-      const validated = ground(requestText);
+      const requestText = cognitiveRequest(intent ?? tool3, input);
+      const validated = intent ? catalog.intents.has(intent) && checkSemanticGoal(requestText).ok ? { status: "grounded", tool: tool3, intent, requestText } : { status: "unmatched" } : ground(requestText);
       if (validated.status !== "grounded" || validated.tool !== tool3)
         return { status: "unmatched", reason: "replacement-rejected-by-symbolic-grounder" };
       const result2 = { ...validated, skill: "replace-input", evidence: {
@@ -4489,7 +4679,7 @@ function createRelationalCursor(plan, {
 var fields3 = (entries) => Object.fromEntries(entries.map(([name, type, required = true]) => [name, { type, required }]));
 var routingSchemas = {
   "routing.intent": { fields: fields3([["name", "string"], ["description", "string"]]) },
-  "routing.effect": { fields: fields3([["intent", "ref"], ["tool", "string"], ["cost", "number"], ["after", "ref", false], ["continue-miss", "boolean", false]]) }
+  "routing.effect": { fields: fields3([["intent", "ref"], ["tool", "string"], ["cost", "number"], ["after", "ref", false], ["fallback", "boolean", false]]) }
 };
 var ref4 = (id) => ({ $ref: id });
 var variable = (name) => ({ $var: name });
@@ -4498,6 +4688,12 @@ var token = (name) => /^[a-z][a-z0-9.-]{0,79}$/u.test(name);
 function installIntentRoles(compiled, source2) {
   if (typeof source2 !== "string" || source2.length > 65536) throw new TypeError("Expected bounded role policy");
   const declarations = parseSop(source2).wires;
+  for (const row of declarations) {
+    if (row.type === "routing.effect" && Object.hasOwn(row, "continue-miss") && !Object.hasOwn(row, "fallback")) {
+      row.fallback = row["continue-miss"];
+      delete row["continue-miss"];
+    }
+  }
   const errors = validateWires(declarations, routingSchemas);
   if (errors.length || declarations.length > 64) throw Error("Invalid role declarations " + errors.join(" \xB7 "));
   const catalog = parseSop(compiled.catalogText).wires, bindings = parseSop(compiled.bindingText).wires;
@@ -4540,7 +4736,7 @@ function installIntentRoles(compiled, source2) {
     binding(id + "_value", "binding.field", { fact, role: "value", source: "result", path: "/value" });
     if (row.after) {
       const prior = declarations.find((candidate) => candidate.type === "routing.effect" && candidate.id.$ref === row.after.$ref);
-      if (!prior || prior.id.$ref === id || prior.intent.$ref !== row.intent.$ref || !prior["continue-miss"])
+      if (!prior || prior.id.$ref === id || prior.intent.$ref !== row.intent.$ref || !prior.fallback)
         throw Error("An alternate must name its own declared definitive-miss premise");
       native(id + "_miss", "kb.pattern", {
         concept: "cognition-result",
@@ -4553,7 +4749,7 @@ function installIntentRoles(compiled, source2) {
       const lastNeed = catalog.filter((native2) => native2.type === "tool.need" && native2.tool.$ref === tool3.id.$ref).reduce((last2, native2) => Math.max(last2, native2.order), 0);
       native(id + "_precondition", "tool.need", { tool: tool3.id, order: lastNeed + 1, pattern: ref4("role_" + id + "_miss") });
     }
-    if (row["continue-miss"]) {
+    if (row.fallback) {
       const miss = catalog.find((native2) => native2.type === "tool.outcome" && native2.tool.$ref === tool3.id.$ref && native2.name === "not-found");
       if (miss?.action !== "stop" || miss.applied !== "none") throw Error("Only definite read misses can enable fallback");
       miss.action = "continue";
@@ -4563,12 +4759,14 @@ function installIntentRoles(compiled, source2) {
   const loaded = loadCatalog(catalogText);
   const byName = new Map(loaded.tools.map((tool3) => [tool3.name, tool3]));
   const checked = /* @__PURE__ */ new Set();
+  const offered = new Set(loaded.tools.flatMap((tool3) => tool3.provides.map((pattern) => pattern.concept)));
   function checkProvider(tool3, path = /* @__PURE__ */ new Set()) {
     if (!tool3 || !["pure", "read"].includes(tool3.kind) || path.has(tool3.name))
       throw Error("An intent may reach only read-only registered providers");
     if (checked.has(tool3.name)) return;
     const ancestors = /* @__PURE__ */ new Set([...path, tool3.name]);
     for (const need of tool3.needs) {
+      if (loaded.facts.get(need.concept)?.mode === "state" && !offered.has(need.concept)) continue;
       if (need.concept !== "cognition-result" || typeof need.tool !== "string")
         throw Error("An intent provider must name its complete read-only evidence prerequisites");
       checkProvider(byName.get(need.tool), ancestors);

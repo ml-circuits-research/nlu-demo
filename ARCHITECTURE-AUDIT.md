@@ -21,6 +21,14 @@ At demo revision `c7df4ef`, the English host tried eight ordered grounding paths
 
 Tool implementations, grammar and independently sourced facts belong in skills and knowledge. A named-tool dispatch in the host has a different effect: replacing the provider can require a host edit. A behavior test for genuine provider selection should hold the desired fact fixed, change the available providers or their observations, and demonstrate that the original planner chooses a different next action. For multi-step tasks the test must also check that intermediate observations satisfy the next action's declared requirements.
 
+## Subsequent integration
+
+The workbench now uses its existing thinking session for qualified standalone source questions and two-hop property queries. Different read providers advertise the same desired result. A definite miss becomes a prerequisite for another provider. An ambiguous result stops for clarification. In a separate intervention, changing provider names, registration order, costs and the presence of a reading changed the selected tool as specified, with a constant request and no host edits. [Provider intervention](https://github.com/ml-circuits-research/goal-to-tool/blob/main/tests/intent-provider-transfer.test.mjs)
+
+Complete arithmetic expressions and declarative read skills now lower to desired facts as well. The packaged catalog contains 12 result contracts for these skills. Operand continuation, exact fractions, stopped arithmetic and replacement read providers were exercised. Specialized dialogue state, incomplete arguments, scoped reading, and mutations still have dedicated handling. The retained-search engine supports graph snapshots and resumption; the general English chat currently lacks a way to supply an arbitrary graph board to it.
+
+All 650 original MVP cases mapped to current executable cases. The fresh original-file cohort passed 650/650 in the reorganized toolkit and 649/650 in the unmodified archive; the latter used incompatible clocks for a facility import. All 74 original modules and 100 original default tool names were accounted for. [Per-case test audit](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/review/mvp-test-parity.md) · [Capability audit](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/review/mvp-capability-parity.md)
+
 ## Evaluation boundaries
 
 The original test cohort measures historical core behavior. Host tests must also exercise formalization, recoverable bad readings, alternative providers, multi-step execution, clarification, budgets, write authorization and the final observed result. An increase in total test count alone cannot establish any of these properties. Open-domain results belong in the [quality report](QUALITY.md). Its evaluation data and the recorded [failures](fails/) stay outside the inference knowledge.

@@ -54,12 +54,16 @@
       </p>
       <h2>From a goal to an answer</h2>
       <p>
-        A skill describes how a supported semantic goal maps onto a tool
-        contract. The planner uses these contracts to find prerequisites and
-        choose a call. A handler returns an observation. The agent checks that
-        evidence against the goal before reporting an outcome. For example, a
-        history summary depends on retrieving the earlier turns. An unmatched
-        goal stops at grounding and remains visible in the trace.
+        A skill can translate a semantic goal into a desired fact. The
+        original goal-to-tool planner finds a provider for that fact, checks
+        its prerequisites, invokes it and records what happened. For a
+        supported factual query, an observed miss can enable a different
+        source. For a supported two-step property query, the value observed
+        in the first step supplies the subject of the second. Complete
+        arithmetic expressions and catalogued read skills also request a
+        result through a declared intent. Some specialized dialogue and
+        recovery paths still submit a named operation. The turn inspector
+        shows the actual requests and observations.
       </p>
       <h2>Evidence and session memory</h2>
       <p>

@@ -12,6 +12,10 @@ The release goal is useful English conversation with a symbolic planning and exe
 
 These measurements use different cohorts and metrics. Their gaps cannot be added. The historical GPT-3 175B zero-shot references are 81.5 F1 on CoQA, 59.5 F1 on SQuAD 2.0 and 14.6% exact match on Natural Questions. GPT-3’s CoQA prompt included previous reference answers. The live workbench follows its own replies. The SQuAD reader was previously fine-tuned on SQuAD training data, and the local NQ evaluation uses development questions. [GPT-3 paper](https://arxiv.org/pdf/2005.14165) · [CoQA diagnostic](benchmarks/coqa/diagnostic/README.md) · [retrieval diagnostic](benchmarks/evidence/RESULTS.md) · [reading results](benchmarks/reading/README.md)
 
+The [rolling conversational evaluation](benchmarks/coqa/ROLLING.md) also scores the final reply by meaning, independently of tool identity. The first new panel contained 265 turns, with 44 normalized reference matches and five acceptable alternatives. Ten answers were plausible but wrong and 206 turns failed to give an answer. The inference traces split those 206 into 112 extractor stops, 93 general requests for clarification and one request for a named subject. A proposed fix must transfer to another complete batch.
+
+The [MVP audit](ARCHITECTURE-AUDIT.md) distinguishes restored native planning from workflows that still depend on the host.
+
 ## Keeping evaluation independent
 
 - Keep evaluation prompts, answer keys and recorded failures in test and diagnostic data. Exclude them from runtime routing rules, inference knowledge, model fitting and synthetic training prompts. A regression fixture can reproduce a reported failure and its expected outcome.
