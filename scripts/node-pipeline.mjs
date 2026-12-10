@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {createPipeline} from '../docs/pipeline.mjs';
 import {prepareStructuredTable} from './structured-table.mjs';
+import {leaseSourcePreparation,selectedPassageOptions,workspaceResources} from './node-passage-defaults.mjs';
 const base = new URL('../docs/build/', import.meta.url);
 let installed = false;
 export function createNodePipeline(options) {
@@ -29,8 +30,10 @@ export function createNodePipeline(options) {
 // Use sibling checkout sources for server development while retaining the
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources = {readers: new Map()}, goalToToolRoot =
-  new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages = false,
-  supportingExcerpts = false, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  goalToToolRoot=new URL(goalToToolRoot);
+  resources=workspaceResources(resources,goalToToolRoot);
   resources.agentModules ??= Promise.all([
     import(new URL('lib/index.mjs', goalToToolRoot)),
     import(new URL('tools/index.mjs', goalToToolRoot)),
@@ -43,16 +46,20 @@ export function createWorkspacePipeline({resources = {readers: new Map()}, goalT
     import(new URL('skills/remembered-article/index.mjs',goalToToolRoot)),
     readFile(new URL('skills/remembered-article/routing.sop',goalToToolRoot),'utf8')
   ]).then(([skill,routingText])=>({...skill,routingText})) : undefined;
-  const corroborationSkill=corroboratePassages ? Promise.all([
-    import(new URL('skills/semantic-evidence-search/window-tool.mjs',goalToToolRoot)),
-    readFile(new URL('skills/semantic-evidence-search/window-intent.sop',goalToToolRoot),'utf8')
-  ]).then(([skill,routingText])=>({...skill,routingText,readings:corroborationReadings})) : undefined;
-  const supportingExcerptSkill=supportingExcerpts ? Promise.all([
-    import(new URL('skills/semantic-evidence-search/supporting-excerpt-tool.mjs',goalToToolRoot)),
-    readFile(new URL('skills/semantic-evidence-search/supporting-excerpt-intent.sop',goalToToolRoot),'utf8')
-  ]).then(([skill,routingText])=>({...skill,routingText,readings:supportingExcerptReadings??corroborationReadings})) : undefined;
-  const selectedSourceSkill=structuredTable===undefined ? options.selectedSourceSkill : prepareStructuredTable(structuredTable,goalToToolRoot,{
-    allowSelectedSource,allowTableBinding
-  });
-  return createNodePipeline({resources, ...options, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue});
+  const loadSelectedPassageOptions=selectedPassageOptions(goalToToolRoot,{corroboratePassages,supportingExcerpts,
+    corroborationReadings,supportingExcerptReadings,sourcePreparationQueue});
+  const defaultPassageReads=corroboratePassages===undefined&&supportingExcerpts===undefined;
+  const lease=sourcePreparationQueue===undefined&&defaultPassageReads
+    ? leaseSourcePreparation(resources,goalToToolRoot):undefined;
+  const selectedSourceSkill=structuredTable===undefined ? options.selectedSourceSkill : prepareStructuredTable(structuredTable,goalToToolRoot,{allowSelectedSource,allowTableBinding});
+  const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,
+    sourcePreparationQueue:lease??sourcePreparationQueue});
+  if (!lease) return pipeline;
+  let closing;
+  return {...pipeline,close() {
+    return closing??=(async()=>{
+      try {await pipeline.close();}
+      finally {await lease.close();}
+    })();
+  }};
 }

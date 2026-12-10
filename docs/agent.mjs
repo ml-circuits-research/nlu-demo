@@ -54,7 +54,8 @@ export async function startAgent(
   corroborationSkill,
   supportingExcerptSkill,
   selectedSourceSkill,
-  sourcePreparationQueue
+  sourcePreparationQueue,
+  loadSelectedPassageOptions
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -150,9 +151,13 @@ export async function startAgent(
   const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && !selectedSource
     ? await articleSkill : undefined;
   const rememberedArticle=article?.createRememberedArticle();
-  const corroboration=interpretationMode==='tolerant' && symbolicReference && reading && corroborationSkill ? await corroborationSkill : undefined;
-  const supporting=interpretationMode==='tolerant' && symbolicReference && reading && supportingExcerptSkill
-    ? await supportingExcerptSkill : undefined;
+  const canReadPassage=interpretationMode==='tolerant' && symbolicReference && reading &&
+    compiled.routingText && typeof tools.prepareReferenceIntents==='function';
+  const passageOptions=canReadPassage ? await loadSelectedPassageOptions?.() : undefined;
+  const corroboration=canReadPassage
+    ? passageOptions?.corroboration ?? await corroborationSkill : undefined;
+  const supporting=canReadPassage
+    ? passageOptions?.supporting ?? await supportingExcerptSkill : undefined;
   const evidenceReadings=corroboration?.readings ?? supporting?.readings;
   const queuedSource=sourcePreparationQueue && (corroboration||supporting) && !evidenceReadings;
   let sourcePreparation;
@@ -351,6 +356,8 @@ export async function startAgent(
   return {
     ground,
     releaseSourcePreparation,
+    corroboratesPassages:Boolean(corroboration),
+    supportsPassageExcerpts:Boolean(supporting),
     ...(selectedSource && {
       presentSelectedSource:(plan,response)=>selectedProviders.has(plan.intent)
         ? selectedSource.present(plan,response,{providers:selectedProviders.get(plan.intent)}) : null,

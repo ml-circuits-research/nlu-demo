@@ -23,6 +23,7 @@ function createScopedPipeline({
   supportingExcerptSkill,
   selectedSourceSkill,
   sourcePreparationQueue,
+  loadSelectedPassageOptions,
 } = {}, archive = []) {
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
@@ -200,7 +201,7 @@ function createScopedPipeline({
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue));
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
@@ -606,9 +607,9 @@ function createScopedPipeline({
       const clean = decision.text;
       const selectedReader = interpretation.reader;
       const {goals, error, syntax, unread} = decision.reading;
-      if (corroborationSkill && readingText && clean===text && !error && !unread.length && goals.length===1)
+      if (agent.corroboratesPassages && readingText && clean===text && !error && !unread.length && goals.length===1)
         corroborationInput={sop:goals[0].sop,text};
-      if (supportingExcerptSkill && readingText && clean===text && !error && goals.length===1)
+      if (agent.supportsPassageExcerpts && readingText && clean===text && !error && goals.length===1)
         supportingExcerptInput={sop:goals[0].sop,text};
       stage(0, clean !== text ? 'Correction applied' : spellingMode === 'browser'
         ? 'Submitted from the browser editor' : 'Original input', clean);
