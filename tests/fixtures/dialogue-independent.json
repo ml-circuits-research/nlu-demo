@@ -1,0 +1,65 @@
+[
+  {
+    "id": "saved-facts-open-questions",
+    "source": "independently-authored",
+    "workspace": {
+      "facts": [
+        {"id":"f1","concept":"project","identity":"project-name","value":{"name":"Atlas"}},
+        {"id":"f2","concept":"language","identity":"report-language","value":{"name":"English"}},
+        {"id":"f3","concept":"project","identity":"old-project-name","value":{"name":"Orchid"},"status":"retracted"}
+      ],
+      "questions": [
+        {"id":"q1","text":"Which file contains the measurements?","status":"open"},
+        {"id":"q2","text":"What is the dataset version?","status":"resolved"}
+      ]
+    },
+    "turns": [
+      {
+        "domain": "workspace fact scope",
+        "text": "Show the facts saved in this conversation.",
+        "expected": {"outcome":"execute","grounding":["memory.list-facts"],"calls":["memory.list-facts"],"values":{"0.observation.value.total":2,"0.observation.value.rows.0.id":"f1","0.observation.value.rows.1.id":"f2"},"answerIncludes":["Atlas","English"]}
+      },
+      {
+        "domain": "workspace question scope",
+        "text": "And the unresolved questions?",
+        "expected": {"outcome":"execute","grounding":["question.list"],"calls":["question.list"],"args":{"0.status":"open"},"values":{"0.observation.value.total":1,"0.observation.value.rows.0.id":"q1"},"answerIncludes":["Which file contains the measurements?"]}
+      }
+    ]
+  },
+  {
+    "id":"archived-turn-references",
+    "source":"independently-authored",
+    "history":[
+      {"order":1,"status":"solved","text":"Read the stored report.","original":"@g semantic-goal.task concept=\"read\" agent=assistant theme=\"report\""},
+      {"order":2,"status":"unmatched","text":"Find the release date.","original":"@g semantic-goal.task concept=\"find\" agent=assistant theme=\"release date\""}
+    ],
+    "turns":[
+      {
+        "domain":"conversation history",
+        "text":"Show the previous turns in our chat.",
+        "expected":{"outcome":"execute","grounding":["history.list-turns"],"calls":["history.list-turns"],"values":{"0.observation.value.total":2,"0.observation.value.rows.0.turn":1,"0.observation.value.rows.1.turn":2},"answerIncludes":["turn"]}
+      },
+      {
+        "domain":"conversation history continuation",
+        "text":"Give me a brief summary of those.",
+        "expected":{"outcome":"execute","grounding":["history.summarize"],"calls":["history.list-turns","history.summarize"],"values":{"0.observation.value.turns":2,"0.observation.value.statusCounts.solved":1,"0.observation.value.statusCounts.unmatched":1},"answerIncludes":["2"]}
+      }
+    ]
+  },
+  {
+    "id":"correct-workspace-scope",
+    "source":"independently-authored",
+    "turns":[
+      {
+        "domain":"unsupported topical scope",
+        "text":"List the facts from the garden.",
+        "expected":{"outcome":"abstain"}
+      },
+      {
+        "domain":"workspace scope correction",
+        "text":"List the facts in this chat instead.",
+        "expected":{"outcome":"execute","grounding":["memory.list-facts"],"calls":["memory.list-facts"],"values":{"0.observation.value.total":2},"answerIncludes":["Circuit Chat","English"]}
+      }
+    ]
+  }
+]

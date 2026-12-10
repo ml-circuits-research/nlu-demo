@@ -50,7 +50,7 @@ async function runNode() {
   try {
     for (const reader of readers) {
       for (const scenario of scenarios) {
-        const session = createNodePipeline({resources})
+        const session = createNodePipeline({resources, workspace: scenario.workspace, history: scenario.history})
         try {
           for (const [i, turn] of scenario.turns.entries()) {
             const started = performance.now(), stages = [], statuses = []
