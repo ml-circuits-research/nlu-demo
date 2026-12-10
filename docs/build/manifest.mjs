@@ -20,7 +20,7 @@ export default {
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "0bf60fcc579a9addadd6ad532e0cd79a874db9c0",
+    "revision": "fefbaa1daa7e726653a3eefa4688bb625c46c180",
     "files": {
       "chunks/chunk-57I2FU3W.mjs": "7c356e8e178602180b4b7d874074b928e9b566fd4d3ce2ecdfd37190bb7a263e",
       "chunks/chunk-ICVBLTCD.mjs": "9e10cba8b12ea3675fbd035ad7c8347da91bae8b33d12904da42e9d8d6731c25",
@@ -32,7 +32,7 @@ export default {
       "chunks/chunk-UW34FR44.mjs": "3d3ec6b4fd2e1e4eb76147cc0eef19449b72bdd410b0e4b5cdb9ab906aa2aa9c",
       "chunks/intuition-KXOYNTTH.mjs": "e1592db08638a0e08dbcab25c83d391718dcdb2b0f9b0cc0f4ac5cc70843ef22",
       "conversation-knowledge.zip": "89e3e1cf2e600a69882dc94f9ea9bdaf8db99f9419efb936ab66003322ff1937",
-      "conversation-tools.zip": "2fe0a3dfcb12ade07633ae6f050a75c49df9b9a3e0cab6586d47c92d3ab28a63",
+      "conversation-tools.zip": "bdcf3ead05953296ba24ff6e333a7c25d7cdb5485dce4feac48f89b019f0e278",
       "factual-knowledge.zip": "e20bc1dd084d5eac1a4a86bb32cfb74a8d2e7f79005ea3d48723dab6d3c267f7",
       "intuition-graph.mjs": "63fcef7a9ac1a782f2a51ae3fc1c80c3e4f2d771f632b865c8f9c4eaf6dd72d6",
       "intuition-graph.zip": "e4010cee200205765429636f1d706697ef79eb06c8c5ba552540c0916f565dbf",
@@ -1503,7 +1503,7 @@ export default {
       "proof-example.zip": "d28d6aefb09e57918d86f608e2de3d8e72460657b22ddddad457e5a445efd5e5",
       "runtime.mjs": "a9715b8c6a9be294261b1587f2b912cac1d853b7cf63efc0e37531f5d79d387a",
       "sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-      "tools.mjs": "9c9ace03d3a338ef9f47dc9af6dbdaf14ec8012fc585fb3095daf2fcc29c057e",
+      "tools.mjs": "3b057a57da2c93e29ee839d36756a85ce7a67e6329d9012ca88cf0a3b9358cae",
       "world-catalog/facts-000.json.gz": "8defe7e0bbef5bcd8cd0006aa973452ef544dc9f1d56d9f485fd577a8abf30dc",
       "world-catalog/facts-001.json.gz": "322fe7f979fb15158ebd564817eb9e7fdbd46fe15abd452a0874de02f6b303f8",
       "world-catalog/facts-002.json.gz": "76aa6ed51752f4aafb49e9f840e6f4e3b607c07f4f710091f91e26bd1495dfa7",
