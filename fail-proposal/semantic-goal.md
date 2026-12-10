@@ -1,5 +1,14 @@
 # Semantic goal formalization
 
+Six manually confirmed severe errors from a fresh complex-question sample
+are preserved with independently reproduced syntax and semantic output.
+They include a named award becoming a generic person count, a song title
+becoming a user instruction, and death/execution attaching to a country
+instead of the queried person. Four include schema-checked candidate
+circuits. The captured package revision precedes the current upstream
+external-failure fixes; replay before assuming a case is still unfixed.
+[Mintaka role and title capture](../fails/mintaka-role-and-title-loss.json)
+
 The [confirmed inventory](../fails/confirmed-formalizations.md) identifies
 33 observations in archived mixed captures. Thirteen selected historical
 NQ requests had malformed circuits: four root back-references, seven wrong

@@ -1,0 +1,2116 @@
+{
+  "model": "qwen4-35b-a3b",
+  "release": "GPT-2-XL-Q8_0:llama.cpp-1579b025",
+  "sampleSha256": "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+  "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+  "questions": 225,
+  "batches": 8,
+  "totals": {
+    "obviously_wrong": 27,
+    "acceptable": 54,
+    "plausible_wrong": 137,
+    "unanswered": 5,
+    "partial": 2
+  },
+  "categories": {
+    "obviously_wrong": 27,
+    "acceptableAlternative": 19,
+    "referenceMatch": 35,
+    "plausible_wrong": 137,
+    "unanswered": 5,
+    "partial": 2
+  },
+  "exactAliases": 35,
+  "referenceDisagreements": 0,
+  "calibration": [
+    {
+      "batch": 1,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    },
+    {
+      "batch": 2,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    },
+    {
+      "batch": 3,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    },
+    {
+      "batch": 4,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    },
+    {
+      "batch": 5,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    },
+    {
+      "batch": 6,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    },
+    {
+      "batch": 7,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    },
+    {
+      "batch": 8,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    }
+  ],
+  "rows": [
+    {
+      "id": "005ecb8d/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "01ae0e6a/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "03490ceb/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5
+      }
+    },
+    {
+      "id": "03600fe3/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "04007cbc/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.4
+      }
+    },
+    {
+      "id": "0501b70a/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "0705035b/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "09d220df/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "0a0effbc/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "0c62617a/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "0f4c424b/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "113d3038/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "154d63ce/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "16241b9d/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "16464dba/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "16be48a0/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "181f6005/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "19623aa1/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "19f3db70/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "1a4b7eb0/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "1e37b049/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "1e38b876/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "1f07e3bd/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "21415610/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.26666666666666666
+      }
+    },
+    {
+      "id": "218e3681/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "22345811/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "23cf2812/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.15384615384615385
+      },
+      "reviewReason": "Correct team selection is followed by a false Super Bowl XXVIII opponent claim. Grade the whole final reply."
+    },
+    {
+      "id": "24074572/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "2568c6c0/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "271c13cf/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.18181818181818182
+      }
+    },
+    {
+      "id": "2854bd70/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "2a76b0ac/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "2d8d120a/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.10526315789473684
+      }
+    },
+    {
+      "id": "2dc1bb07/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "2ea182fd/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "309be264/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "317f5a9a/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "3270cfb2/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "3350c5ec/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.10256410256410256
+      }
+    },
+    {
+      "id": "3490b793/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5
+      }
+    },
+    {
+      "id": "34bc820a/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "34ef10cf/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "356fbec5/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "372e1d96/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "3740d284/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "38415b7b/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.42857142857142855
+      }
+    },
+    {
+      "id": "38cdf28d/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "3a6486ed/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.10526315789473684
+      },
+      "reviewReason": "Correct No is followed by a false claim that John Tyler was assassinated in 1841 and was the first assassinated president."
+    },
+    {
+      "id": "3cefd4dc/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.2222222222222222
+      }
+    },
+    {
+      "id": "3d8c38a3/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "404c418c/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "4177606c/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.25
+      }
+    },
+    {
+      "id": "4367c74a/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.2222222222222222
+      }
+    },
+    {
+      "id": "436b5327/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5
+      }
+    },
+    {
+      "id": "4460f91b/1",
+      "verdict": "partial",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "44c14203/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "44f94e20/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "477ea9ac/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "47c72ea0/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "481d5324/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "490a23b5/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "49e73b61/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "4aff1225/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "4b4e9434/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "4ce9d960/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.16666666666666666
+      }
+    },
+    {
+      "id": "4d490f8e/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "4eb7a3bf/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "4ed000e9/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "4f9da6b1/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.3333333333333333
+      }
+    },
+    {
+      "id": "51ab7bd5/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "523dadd8/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.14285714285714285
+      }
+    },
+    {
+      "id": "53eafbca/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "558aa06c/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.4
+      }
+    },
+    {
+      "id": "5649a689/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "56ec4e64/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "579bed26/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "57ba1d59/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "592a8de2/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.2857142857142857
+      }
+    },
+    {
+      "id": "5a1b05f6/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "5ba2f1b2/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "5c6d6e7f/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.4444444444444444
+      }
+    },
+    {
+      "id": "5cac01c3/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "5f9f2728/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      },
+      "reviewReason": "The count agrees, but the asserted Xbox 360 title is wrong: the answer names The Witcher 3."
+    },
+    {
+      "id": "605961ee/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "61bfab8c/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "61e55075/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "633ae5e5/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.14285714285714285
+      }
+    },
+    {
+      "id": "6398954d/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "663ca4d0/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5
+      }
+    },
+    {
+      "id": "667319e2/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "6683569c/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "696a227f/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "6a65e36f/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "6b37bff2/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "6c00d750/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "6d662691/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "6d9544a9/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.3333333333333333
+      }
+    },
+    {
+      "id": "6e34600b/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "72ef2945/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "73afa561/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "7675850f/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "77b5b4bc/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "78c6d732/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "7909690c/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "799fbf34/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "7a4fe21f/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "7aa81a39/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "7b7f96cc/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.18181818181818182
+      }
+    },
+    {
+      "id": "7d0f32ce/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "7e81e001/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.25
+      }
+    },
+    {
+      "id": "7f56c15d/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.3333333333333333
+      }
+    },
+    {
+      "id": "7f74f836/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "7fdfacfe/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.13333333333333333
+      }
+    },
+    {
+      "id": "80d297b7/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "8132f7a9/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "819e92b2/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "8238878b/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "82a35daa/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "82a8b722/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "848f49ab/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "863655c5/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.14285714285714285
+      }
+    },
+    {
+      "id": "886abcd8/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "8b74ad87/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      },
+      "reviewReason": "The count agrees, but the film list is false and repeats a film instead of identifying the trilogy."
+    },
+    {
+      "id": "8b803f1f/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "8cb4c775/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "8e24b459/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "8e642ceb/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "8f650699/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "9208ab76/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "9223ea57/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.2
+      }
+    },
+    {
+      "id": "923e62bb/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.20689655172413793
+      }
+    },
+    {
+      "id": "94f3f861/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "95b4ddf3/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.6666666666666666
+      }
+    },
+    {
+      "id": "961a46be/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "970a9526/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "98aed9e3/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "98de8a66/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.3283582089552239
+      }
+    },
+    {
+      "id": "99f72375/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.6666666666666666
+      }
+    },
+    {
+      "id": "9a277dad/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "9c6eed48/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "9e059daf/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.4
+      }
+    },
+    {
+      "id": "a1f20391/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "a7c559be/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "a83c27d5/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "a87ee365/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "a99bbaf2/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "ab1c1039/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "ab3cffd2/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "ac556434/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "ac75f155/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "ac973e72/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "ae135733/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "b1a3235f/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "b1c36407/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "b3ce00ad/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "b43c2bb4/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "b54c8c57/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "b5dc8995/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "b8ccc1fe/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "bb1cd704/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5714285714285714
+      }
+    },
+    {
+      "id": "bbe2224e/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "bc8713cc/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "be3aca65/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "be835ad2/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "beb238cc/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.2222222222222222
+      }
+    },
+    {
+      "id": "beb87cac/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "bf207389/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "bf58b2be/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "bf70ca89/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "c0ff7492/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "c34aac93/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "c6a6e26c/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "c75d9310/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "c8a5bf64/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "c8de95e4/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "c98d8a5b/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "cb1a9744/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "ce9a5ee1/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.9090909090909091
+      }
+    },
+    {
+      "id": "cf7826be/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "cf9888e9/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.25
+      }
+    },
+    {
+      "id": "cff146f1/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "d0111ba9/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "d09fa446/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "d18deff5/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "d26ad52e/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "d3378263/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "d49bd732/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "d5df43fe/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.8
+      }
+    },
+    {
+      "id": "d653484b/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5
+      }
+    },
+    {
+      "id": "d7bf83f4/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5
+      }
+    },
+    {
+      "id": "d9853c38/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "daff40dc/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "db07d841/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "dc8d3897/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "dd3cb22a/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "dd6a65d3/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.6666666666666666
+      }
+    },
+    {
+      "id": "dd78e6f0/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "df47a1ff/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.6666666666666666
+      }
+    },
+    {
+      "id": "df6a73bb/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "e03800e5/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "e2958516/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.375
+      }
+    },
+    {
+      "id": "e33ed941/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "e43b566e/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "e5d1c788/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "e5fcbe1c/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "e61d427c/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "e6aea847/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.26666666666666666
+      }
+    },
+    {
+      "id": "e6afe822/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "e6d35412/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "e6ff8df3/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5
+      },
+      "reviewReason": "The selected person is correct, but the appended birth date is false."
+    },
+    {
+      "id": "e9a99866/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "e9ad3c7e/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5714285714285714
+      }
+    },
+    {
+      "id": "ec2deb7a/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "f0a9c244/1",
+      "verdict": "obviously_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "f0c2d44f/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "f1652161/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "f3a634b4/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "f406f773/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "f42d9eba/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.4
+      }
+    },
+    {
+      "id": "f51e5d03/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.5
+      }
+    },
+    {
+      "id": "f5cdae20/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "f648643d/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.6666666666666666
+      }
+    },
+    {
+      "id": "f8468ede/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    },
+    {
+      "id": "ff40f03f/1",
+      "verdict": "partial",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.3157894736842105
+      }
+    },
+    {
+      "id": "ffb0a7ec/1",
+      "verdict": "acceptable",
+      "exactAlias": true,
+      "official": {
+        "em": 1,
+        "f1": 1
+      }
+    }
+  ],
+  "automatedTotals": {
+    "acceptable": 59,
+    "partial": 2,
+    "plausible_wrong": 132,
+    "obviously_wrong": 27,
+    "unanswered": 5,
+    "uncertain": 0
+  },
+  "review": "review-overrides.json"
+}

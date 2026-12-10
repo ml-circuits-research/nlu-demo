@@ -1,0 +1,64 @@
+{
+  "scope": "Offline final-reply review, never runtime knowledge or model training.",
+  "overrides": [
+    {
+      "arm": "graph",
+      "id": "5ba2f1b2/1",
+      "before": "plausible_wrong",
+      "after": "acceptable",
+      "reason": "The returned Q18013 is the exact annotated answer entity Sacramento. The noisy display alias does not change identity.",
+      "evidence": "Mintaka answer.name Q18013 and actual cited Q99/P36/Q18013 source row."
+    },
+    {
+      "arm": "graph",
+      "id": "dc8d3897/1",
+      "before": "plausible_wrong",
+      "after": "acceptable",
+      "reason": "The final answer Blink-182 matches the annotated English label for Q292986; the human mention uses Untitled.",
+      "evidence": "Mintaka answer.name Q292986, label.en Blink-182, mention Untitled."
+    },
+    {
+      "arm": "gpt2",
+      "id": "23cf2812/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "Correct team selection is followed by a false Super Bowl XXVIII opponent claim. Grade the whole final reply.",
+      "evidence": "https://www.profootballhof.com/football-history/football-history/1980-1999/1994"
+    },
+    {
+      "arm": "gpt2",
+      "id": "3a6486ed/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "Correct No is followed by a false claim that John Tyler was assassinated in 1841 and was the first assassinated president.",
+      "evidence": "https://www.nps.gov/liho/learn/historyculture/life.htm"
+    },
+    {
+      "arm": "gpt2",
+      "id": "5f9f2728/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The count agrees, but the asserted Xbox 360 title is wrong: the answer names The Witcher 3.",
+      "evidence": [
+        "https://news.xbox.com/en-us/2015/05/18/the-witcher-3-wild-hunt-is-now-available-for-xbox-one/?ver=3.7.1",
+        "https://www.gamespot.com/articles/witcher-2-now-free-on-xbox-360/1100-6424675/"
+      ]
+    },
+    {
+      "arm": "gpt2",
+      "id": "8b74ad87/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The count agrees, but the film list is false and repeats a film instead of identifying the trilogy.",
+      "evidence": "https://www.youtube.com/watch?v=eWPLQvgPM6E"
+    },
+    {
+      "arm": "gpt2",
+      "id": "e6ff8df3/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The selected person is correct, but the appended birth date is false.",
+      "evidence": "https://www.nps.gov/wori/learn/historyculture/elizabeth-cady-stanton.htm"
+    }
+  ]
+}

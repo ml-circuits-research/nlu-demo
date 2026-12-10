@@ -1,0 +1,336 @@
+{
+  "source": {
+    "name": "Mintaka",
+    "repository": "https://github.com/amazon-science/mintaka",
+    "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+    "license": "CC-BY-4.0",
+    "split": "test",
+    "sampleSeed": "mintaka-independent-composition-v1"
+  },
+  "scope": "Six manually confirmed severe original-reading errors. Evaluation diagnostics only; never inference or training knowledge.",
+  "host": "75b8353b0ddba1ff57e001c28b31bf867ba2c345",
+  "toolkit": "f834442d11f528d34593c8b245a9c4d88e2b1c66",
+  "nlu": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
+  "cases": [
+    {
+      "id": "005ecb8d",
+      "input": "How many People's Choice Awards did the movie Rain Man win?",
+      "context": [],
+      "family": "proper-name-boundary-and-quantity",
+      "meaning": "Ask the number of People's Choice Awards won by the movie Rain Man. Keep the award title intact and attach quantity=asked to the award, not a generic person.",
+      "proposed": "@g1 semantic-goal.query concept=\"win\" tense=past agent=$movie theme=$awards\n@movie semantic-goal.query concept=\"movie\" name=\"Rain\" name=\"Man\"\n@awards semantic-goal.query name=\"People's\" name=\"Choice\" name=\"Awards\" quantity=asked",
+      "actualNode": {
+        "reader": "rvss",
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"win\" tense=past agent=$q1 theme=$q2\n@q1 semantic-goal.query concept=\"movie\" name=\"Rain\" name=\"Man\"\n@q2 semantic-goal.query name=\"Choice\" name=\"Awards\" possessor=$q3\n@q3 semantic-goal.query concept=\"person\" quantity=asked"
+        ],
+        "interpretation": {
+          "mode": "tolerant",
+          "path": "recovery",
+          "reader": "rvss",
+          "attempts": [
+            {
+              "reader": "rvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            },
+            {
+              "reader": "brainvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            }
+          ],
+          "description": {
+            "reader": "rvss",
+            "text": "Question about “win” (past tense, actor “Rain Man” (“movie”), object or topic “Choice Awards” (owner Question about “person” (quantity requested))).",
+            "circuits": [
+              "@g1 semantic-goal.query concept=\"win\" tense=past agent=$q1 theme=$q2\n@q1 semantic-goal.query concept=\"movie\" name=\"Rain\" name=\"Man\"\n@q2 semantic-goal.query name=\"Choice\" name=\"Awards\" possessor=$q3\n@q3 semantic-goal.query concept=\"person\" quantity=asked"
+            ],
+            "complete": true,
+            "issues": []
+          }
+        },
+        "answer": "The search did not turn up a usable passage. Do you have a source I can check?",
+        "sources": []
+      },
+      "independentReplay": {
+        "syntax": [
+          {
+            "detail": "@x0 syntax.nominal dependent=\"How\" dependent=\"many\" head=\"People\"\n@x1 syntax.relation marker=\"'s\" from=$x2 to=$x0\n@x2 syntax.nominal dependent=\"Choice\" head=\"Awards\"\n@x3 syntax.clause form=interrogative auxiliary=\"did\" verb=\"win\" complement=$x2 subject=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"movie\"\n@x6 syntax.nominal dependent=\"Rain\" head=\"Man\"\n@x5 syntax.relation from=$x4 to=$x6"
+          }
+        ],
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"win\" tense=past agent=$q1 theme=$q2\n@q1 semantic-goal.query concept=\"movie\" name=\"Rain\" name=\"Man\"\n@q2 semantic-goal.query name=\"Choice\" name=\"Awards\" possessor=$q3\n@q3 semantic-goal.query concept=\"person\" quantity=asked"
+        ],
+        "reproducedOriginal": true
+      },
+      "proposedChecked": true
+    },
+    {
+      "id": "0501b70a",
+      "input": "Did All Star come out the same year as I Don't Want to Miss a Thing?",
+      "context": [],
+      "family": "title-boundary",
+      "meaning": "Compare the release years of the two named songs All Star and I Don't Want to Miss a Thing. The latter title is not a user desire or a negated instruction.",
+      "actualNode": {
+        "reader": "rvss",
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"come-out\" tense=past polarity=asked agent=$q1 theme=$q2 standard=$i1\n@q1 semantic-goal.query name=\"All\" name=\"Star\"\n@q2 semantic-goal.query concept=\"year\" property=\"same\"\n@i1 semantic-goal.info concept=\"want\" tense=present polarity=negative agent=user theme=$q3\n@q3 semantic-goal.query concept=\"miss\" agent=user theme=\"Thing\""
+        ],
+        "interpretation": {
+          "mode": "tolerant",
+          "path": "recovery",
+          "reader": "rvss",
+          "attempts": [
+            {
+              "reader": "rvss",
+              "phase": "original",
+              "status": "surface-scope"
+            },
+            {
+              "reader": "brainvss",
+              "phase": "original",
+              "status": "surface-scope"
+            }
+          ],
+          "description": {
+            "reader": "rvss",
+            "text": "Question about “come-out” (asks whether this holds, past tense, actor “All Star”, object or topic Question about “year” (property “same”), compared with Statement about “want” (negated, present tense, actor user, object or topic Question about “miss” (actor user, object or topic “Thing”))).",
+            "circuits": [
+              "@g1 semantic-goal.query concept=\"come-out\" tense=past polarity=asked agent=$q1 theme=$q2 standard=$i1\n@q1 semantic-goal.query name=\"All\" name=\"Star\"\n@q2 semantic-goal.query concept=\"year\" property=\"same\"\n@i1 semantic-goal.info concept=\"want\" tense=present polarity=negative agent=user theme=$q3\n@q3 semantic-goal.query concept=\"miss\" agent=user theme=\"Thing\""
+            ],
+            "complete": true,
+            "issues": []
+          }
+        },
+        "answer": "I understood the topic as “same year”. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.",
+        "sources": []
+      },
+      "independentReplay": {
+        "syntax": [
+          {
+            "detail": "@x0 syntax.clause form=interrogative auxiliary=\"Did\" verb=\"come\" modifier=\"out\" subject=$x1 complement=$x2\n@x1 syntax.nominal dependent=\"All\" head=\"Star\"\n@x2 syntax.nominal dependent=\"the\" dependent=\"same\" head=\"year\"\n@x3 syntax.relation marker=\"as\" from=$x0 to=$x5\n@x4 syntax.nominal head=\"I\"\n@x5 syntax.clause form=declarative auxiliary=\"Do\" negation=\"n't\" verb=\"Want\" subject=$x4\n@x6 syntax.relation marker=\"to\" from=$x5 to=$x7\n@x7 syntax.clause form=nonfinite verb=\"Miss\" complement=$x8\n@x8 syntax.nominal dependent=\"a\" head=\"Thing\""
+          }
+        ],
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"come-out\" tense=past polarity=asked agent=$q1 theme=$q2 standard=$i1\n@q1 semantic-goal.query name=\"All\" name=\"Star\"\n@q2 semantic-goal.query concept=\"year\" property=\"same\"\n@i1 semantic-goal.info concept=\"want\" tense=present polarity=negative agent=user theme=$q3\n@q3 semantic-goal.query concept=\"miss\" agent=user theme=\"Thing\""
+        ],
+        "reproducedOriginal": true
+      }
+    },
+    {
+      "id": "113d3038",
+      "input": "How old was the last king of France when he was executed in 1793?",
+      "context": [],
+      "family": "relative-event-reference",
+      "meaning": "The executed person is the last king of France; France is the kingdom, not the execution patient.",
+      "actualNode": {
+        "reader": "rvss",
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"king\" property=\"last\" possessor=\"France\"\n@i1 semantic-goal.info concept=\"execute\" tense=past theme=\"France\" time=1793"
+        ],
+        "interpretation": {
+          "mode": "tolerant",
+          "path": "recovery",
+          "reader": "rvss",
+          "attempts": [
+            {
+              "reader": "rvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            },
+            {
+              "reader": "brainvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            }
+          ],
+          "description": {
+            "reader": "rvss",
+            "text": "Question about “old” (past tense, manner requested, object or topic Question about “king” (property “last”, owner “France”), time Statement about “execute” (past tense, object or topic “France”, time 1793)).",
+            "circuits": [
+              "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"king\" property=\"last\" possessor=\"France\"\n@i1 semantic-goal.info concept=\"execute\" tense=past theme=\"France\" time=1793"
+            ],
+            "complete": true,
+            "issues": []
+          }
+        },
+        "answer": "I understood the topic as “last king”. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.",
+        "sources": []
+      },
+      "independentReplay": {
+        "syntax": [
+          {
+            "detail": "@x0 syntax.clause form=interrogative modifier=\"How\" modifier=\"old\" verb=\"was\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"last\" head=\"king\"\n@x2 syntax.relation marker=\"of\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"France\"\n@x4 syntax.relation marker=\"when\" from=$x0 to=$x6\n@x5 syntax.nominal head=\"he\"\n@x6 syntax.clause form=declarative auxiliary=\"was\" verb=\"executed\" subject=$x5\n@x7 syntax.relation marker=\"in\" from=$x6 to=$x8\n@x8 syntax.nominal head=\"1793\""
+          }
+        ],
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"king\" property=\"last\" possessor=\"France\"\n@i1 semantic-goal.info concept=\"execute\" tense=past theme=\"France\" time=1793"
+        ],
+        "reproducedOriginal": true
+      },
+      "proposed": "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"king\" property=\"last\" possessor=\"France\"\n@i1 semantic-goal.info concept=\"execute\" tense=past theme=$q1 time=1793",
+      "proposedChecked": true
+    },
+    {
+      "id": "61bfab8c",
+      "input": "How old was the 16th president of the United States when he died?",
+      "context": [],
+      "family": "relative-event-reference",
+      "meaning": "The death agent is the sixteenth president, not the United States.",
+      "actualNode": {
+        "reader": "rvss",
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"president\" property=\"16th\" possessor=$q2\n@q2 semantic-goal.query name=\"United\" name=\"States\"\n@i1 semantic-goal.info concept=\"die\" tense=past agent=$q2"
+        ],
+        "interpretation": {
+          "mode": "tolerant",
+          "path": "recovery",
+          "reader": "rvss",
+          "attempts": [
+            {
+              "reader": "rvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            },
+            {
+              "reader": "brainvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            }
+          ],
+          "description": {
+            "reader": "rvss",
+            "text": "Question about “old” (past tense, manner requested, object or topic Question about “president” (property “16th”, owner “United States”), time Statement about “die” (past tense, actor the same “United States”)).",
+            "circuits": [
+              "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"president\" property=\"16th\" possessor=$q2\n@q2 semantic-goal.query name=\"United\" name=\"States\"\n@i1 semantic-goal.info concept=\"die\" tense=past agent=$q2"
+            ],
+            "complete": true,
+            "issues": []
+          }
+        },
+        "answer": "I understood the topic as “16th president”. Which aspect would you like to explore? A passage or a specific question about it would give me something to check.",
+        "sources": []
+      },
+      "independentReplay": {
+        "syntax": [
+          {
+            "detail": "@x0 syntax.clause form=interrogative modifier=\"How\" modifier=\"old\" verb=\"was\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"16th\" head=\"president\"\n@x2 syntax.relation marker=\"of\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"the\" dependent=\"United\" head=\"States\"\n@x4 syntax.relation marker=\"when\" from=$x0 to=$x6\n@x5 syntax.nominal head=\"he\"\n@x6 syntax.clause form=declarative verb=\"died\" subject=$x5"
+          }
+        ],
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"president\" property=\"16th\" possessor=$q2\n@q2 semantic-goal.query name=\"United\" name=\"States\"\n@i1 semantic-goal.info concept=\"die\" tense=past agent=$q2"
+        ],
+        "reproducedOriginal": true
+      },
+      "proposed": "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"president\" property=\"16th\" possessor=$q2\n@q2 semantic-goal.query name=\"United\" name=\"States\"\n@i1 semantic-goal.info concept=\"die\" tense=past agent=$q1",
+      "proposedChecked": true
+    },
+    {
+      "id": "c34aac93",
+      "input": "When was the author that wrote Harry Potter born?",
+      "context": [],
+      "family": "relative-clause-and-birth-target",
+      "meaning": "Ask the birth time of the author constrained by writing Harry Potter. Harry Potter is the written work, not the subject of birth.",
+      "proposed": "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$author time=asked\n@author semantic-goal.query concept=\"author\" property=$writing\n@writing semantic-goal.info concept=\"write\" tense=past theme=$book\n@book semantic-goal.query name=\"Harry\" name=\"Potter\"",
+      "actualNode": {
+        "reader": "rvss",
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"be\" tense=past agent=$q1 time=asked\n@q1 semantic-goal.query concept=\"author\" property=$i1\n@i1 semantic-goal.info concept=\"write\" tense=past theme=$i2\n@i2 semantic-goal.info concept=\"born\" property=$q2\n@q2 semantic-goal.query name=\"Harry\" name=\"Potter\""
+        ],
+        "interpretation": {
+          "mode": "tolerant",
+          "path": "recovery",
+          "reader": "rvss",
+          "attempts": [
+            {
+              "reader": "rvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            },
+            {
+              "reader": "brainvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            }
+          ],
+          "description": {
+            "reader": "rvss",
+            "text": "Question about “be” (past tense, time requested, actor Question about “author” (property Statement about “write” (past tense, object or topic Statement about “born” (property “Harry Potter”)))).",
+            "circuits": [
+              "@g1 semantic-goal.query concept=\"be\" tense=past agent=$q1 time=asked\n@q1 semantic-goal.query concept=\"author\" property=$i1\n@i1 semantic-goal.info concept=\"write\" tense=past theme=$i2\n@i2 semantic-goal.info concept=\"born\" property=$q2\n@q2 semantic-goal.query name=\"Harry\" name=\"Potter\""
+            ],
+            "complete": true,
+            "issues": []
+          }
+        },
+        "answer": "Which person or subject do you mean? Please restate the question using their name.",
+        "sources": []
+      },
+      "independentReplay": {
+        "syntax": [
+          {
+            "detail": "@x0 syntax.clause form=interrogative modifier=\"When\" verb=\"was\" subject=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"author\"\n@x2 syntax.relation marker=\"that\" from=$x1 to=$x3\n@x3 syntax.clause form=declarative verb=\"wrote\" complement=$x4\n@x4 syntax.nominal dependent=\"Harry\" dependent=\"Potter\" head=\"born\""
+          }
+        ],
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"be\" tense=past agent=$q1 time=asked\n@q1 semantic-goal.query concept=\"author\" property=$i1\n@i1 semantic-goal.info concept=\"write\" tense=past theme=$i2\n@i2 semantic-goal.info concept=\"born\" property=$q2\n@q2 semantic-goal.query name=\"Harry\" name=\"Potter\""
+        ],
+        "reproducedOriginal": true
+      },
+      "proposedChecked": true
+    },
+    {
+      "id": "d653484b",
+      "input": "Which team did Kobe Bryant used to play in 2016 that founded was in 1947?",
+      "context": [],
+      "family": "relative-clause-participant",
+      "meaning": "Ask for the team Kobe Bryant played for in 2016, constrained by the team being founded in 1947. Kobe Bryant is not the founding or existence agent.",
+      "actualNode": {
+        "reader": "rvss",
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"use\" tense=past polarity=asked agent=$q1 theme=$q2 theme=$i1\n@q1 semantic-goal.query name=\"Kobe\" name=\"Bryant\"\n@q2 semantic-goal.query concept=\"team\" property=$q3\n@q3 semantic-goal.query concept=\"play\" agent=$q1 time=2016\n@i1 semantic-goal.info concept=\"found\" tense=past agent=$q1 theme=$i2\n@i2 semantic-goal.info concept=\"be\" tense=past agent=$q1 time=1947"
+        ],
+        "interpretation": {
+          "mode": "tolerant",
+          "path": "recovery",
+          "reader": "rvss",
+          "attempts": [
+            {
+              "reader": "rvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            },
+            {
+              "reader": "brainvss",
+              "phase": "original",
+              "status": "unsupported-goal"
+            }
+          ],
+          "description": {
+            "reader": "rvss",
+            "text": "Question about “use” (asks whether this holds, past tense, actor “Kobe Bryant”, object or topic Question about “team” (property Question about “play” (actor the same “Kobe Bryant”, time 2016)) and Statement about “found” (past tense, actor the same “Kobe Bryant”, object or topic Statement about “be” (past tense, actor the same “Kobe Bryant”, time 1947))).",
+            "circuits": [
+              "@g1 semantic-goal.query concept=\"use\" tense=past polarity=asked agent=$q1 theme=$q2 theme=$i1\n@q1 semantic-goal.query name=\"Kobe\" name=\"Bryant\"\n@q2 semantic-goal.query concept=\"team\" property=$q3\n@q3 semantic-goal.query concept=\"play\" agent=$q1 time=2016\n@i1 semantic-goal.info concept=\"found\" tense=past agent=$q1 theme=$i2\n@i2 semantic-goal.info concept=\"be\" tense=past agent=$q1 time=1947"
+            ],
+            "complete": true,
+            "issues": []
+          }
+        },
+        "answer": "I found a possible source, “Kobe Bryant”. The available evidence did not let me verify an answer. Do you have a source that addresses the specific question?",
+        "sources": []
+      },
+      "independentReplay": {
+        "syntax": [
+          {
+            "detail": "@x0 syntax.nominal dependent=\"Which\" head=\"team\"\n@x1 syntax.clause form=interrogative auxiliary=\"did\" verb=\"used\" subject=$x2\n@x2 syntax.nominal dependent=\"Kobe\" head=\"Bryant\"\n@x3 syntax.relation marker=\"to\" from=$x1 to=$x4\n@x4 syntax.clause form=nonfinite verb=\"play\" complement=$x0\n@x5 syntax.relation marker=\"in\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"2016\"\n@x7 syntax.relation marker=\"that\" from=$x1 to=$x8\n@x8 syntax.clause form=declarative verb=\"founded\"\n@x10 syntax.clause form=declarative verb=\"was\"\n@x11 syntax.relation marker=\"in\" from=$x10 to=$x12\n@x12 syntax.nominal head=\"1947\"\n@x9 syntax.relation from=$x8 to=$x10"
+          }
+        ],
+        "semanticGoals": [
+          "@g1 semantic-goal.query concept=\"use\" tense=past polarity=asked agent=$q1 theme=$q2 theme=$i1\n@q1 semantic-goal.query name=\"Kobe\" name=\"Bryant\"\n@q2 semantic-goal.query concept=\"team\" property=$q3\n@q3 semantic-goal.query concept=\"play\" agent=$q1 time=2016\n@i1 semantic-goal.info concept=\"found\" tense=past agent=$q1 theme=$i2\n@i2 semantic-goal.info concept=\"be\" tense=past agent=$q1 time=1947"
+        ],
+        "reproducedOriginal": true
+      }
+    }
+  ]
+}

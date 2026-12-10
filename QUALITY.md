@@ -12,6 +12,17 @@ coverage remain open.
 
 ## Current server experiments
 
+On 225 fresh Mintaka questions balanced over nine complexity types, the
+graph-enabled Node chat gave 12 reviewed acceptable replies, five wrong
+replies and 208 unanswered requests. The matched GPT-2 XL run gave 54
+acceptable replies, two useful partials, 164 wrong replies and five
+unanswered requests. Enabling the nested source strategy changed only one
+reply, exposing a resolved country without answering the requested
+ordinal-president/spouse query. All 25 yes/no questions made zero tool
+calls. General proposition, comparison and constrained-set obligations
+remain a large gap even when the reader retains the relevant roles.
+[Fresh complex-question transfer](benchmarks/mintaka/README.md)
+
 Typed source clarification was isolated from language understanding on 240
 complete property circuits generated from raw graph rows. Correct supported
 results rose from 69 to 163, with zero solved results contradicting the
