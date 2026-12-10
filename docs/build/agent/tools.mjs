@@ -105,7 +105,8 @@ function compileSkillCatalog(catalogText, definitions) {
     const skill = skills.get(row.skill.$ref);
     if (!skill) throw new TypeError("Unknown skill: " + row.skill.$ref);
     if (["skill.match", "skill.allow"].includes(row.type)) {
-      if (!scalar(row.value)) throw new TypeError("Skill selectors require scalar values");
+      if (!(row.type === "skill.match" ? [row.value].flat().every(scalar) : scalar(row.value)))
+        throw new TypeError("Skill selectors require scalar values");
       (row.type === "skill.match" ? skill.matches : skill.allowed).push({ path: pathOf(row.path), value: row.value });
     } else {
       const parameter = skill.definition.inputFields.find((field2) => field2.name === row.parameter);
@@ -145,7 +146,7 @@ function applySkill(skill, root, wires, byId, lexical) {
       if (!wire || !["semantic-goal.info", "semantic-goal.query"].includes(wire.type)) return void 0;
     }
   }
-  if (!skill.matches.every(({ path, value }) => read(path) === value)) return null;
+  if (!skill.matches.every(({ path, value }) => [value].flat().includes(read(path)))) return null;
   if (!skill.allowed.every(({ path, value }) => {
     const observed = read(path);
     return observed === void 0 || observed === value;
@@ -667,7 +668,8 @@ function readFactualQuery(sop) {
   }
   const entity = [...new Set(entities.map(normalizeKey).filter(Boolean))];
   const attribute = normalizeKey([...modifiers2, root.concept].join(" "));
-  return entity.length === 1 && attribute && consumed.size === wires.length ? { entity: entity[0], attribute } : null;
+  const postpositive = modifiers2.length === 1 ? normalizeKey(root.concept + " " + modifiers2[0]) : attribute;
+  return entity.length === 1 && attribute && consumed.size === wires.length ? { entity: entity[0], attribute, ...postpositive !== attribute && { alternativeAttribute: postpositive } } : null;
 }
 async function records(store, pattern, signal, snapshot = null) {
   signal?.throwIfAborted();
@@ -692,11 +694,15 @@ async function answerFactualQuery(sop, { store, signal } = {}) {
   if (entities.length === 0) return unresolved("unknown", "There is no known entity for this name in the registered facts.", request);
   if (entities.length > 1) return unresolved("ambiguous", "This name matches more than one entity.", { ...request, options: entities.map((entity2) => entity2.label) });
   const [entity] = entities;
-  const attributePage = await records(store, { concept: "world-attribute-alias", alias: request.attribute }, signal, entityPage.snapshot);
-  if (!attributePage.complete) return unresolved("partial", "Attribute lookup did not complete within the fact-store budget.", request);
-  if (!attributePage.records.length) return unresolved("unknown", "This attribute is absent from the registered vocabulary.", request);
-  if (attributePage.records.length > 1) return unresolved("ambiguous", "This name matches more than one attribute.", request);
-  const attribute = attributePage.records[0].fact;
+  const attributes = /* @__PURE__ */ new Map();
+  for (const alias of [request.attribute, request.alternativeAttribute].filter(Boolean)) {
+    const page2 = await records(store, { concept: "world-attribute-alias", alias }, signal, entityPage.snapshot);
+    if (!page2.complete) return unresolved("partial", "Attribute lookup did not complete within the fact-store budget.", request);
+    for (const { fact } of page2.records) attributes.set(fact.attribute, fact);
+  }
+  if (!attributes.size) return unresolved("unknown", "This attribute is absent from the registered vocabulary.", request);
+  if (attributes.size > 1) return unresolved("ambiguous", "This name matches more than one attribute.", request);
+  const [attribute] = attributes.values();
   const page = await records(store, { concept: "world-attribute", entity: entity.entity, attribute: attribute.attribute }, signal, entityPage.snapshot);
   if (!page.complete) return unresolved("partial", "Fact lookup did not complete within the fact-store budget.", request);
   if (!page.records.length) return unresolved("unknown", "The registered source has no value for this entity and attribute.", request);
@@ -1421,19 +1427,70 @@ function cognitiveInput(source, tool) {
   const decoded = decodeValueReference(root.theme, wires, { used });
   return decoded.handled && used.size === wires.length - 1 ? unboxData(decoded.value) : void 0;
 }
-function operand(tool, input, catalog) {
+function requiredOperand(tool, catalog) {
   const port = tool.params.find((param) => param.name === "input");
   const shape = catalog.types.get(port?.datatype);
-  if (shape?.kind !== "record" || !input || typeof input !== "object" || Array.isArray(input)) return null;
-  const keys = Object.keys(input), required = [...shape.fields].filter(([, field2]) => field2.required);
-  if (required.length !== 1 || keys.length !== 1 || keys[0] !== required[0][0]) return null;
-  return { name: keys[0], datatype: required[0][1].datatype, record: port.datatype };
+  if (shape?.kind !== "record") return null;
+  const required = [...shape.fields].filter(([, field3]) => field3.required);
+  if (required.length !== 1) return null;
+  const [name, field2] = required[0];
+  return { name, datatype: field2.datatype, record: port.datatype };
+}
+var isRecord = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+function answerValue(source) {
+  const { wires } = parseSop(source);
+  const field2 = wires[0].theme;
+  const decoded = isRef(field2) ? decodeValueReference(field2, wires) : null;
+  return decoded?.handled ? unboxData(decoded.value) : field2;
+}
+function explicitValues(text, expected) {
+  const parts = text.split(/,?\s+and\s+|,\s+/iu);
+  return parts.every((part) => number.test(part) && Number.isFinite(Number(part))) && equal(parts.map(Number), expected);
 }
 function createContinuationGrounder({ catalog, ground }) {
   if (!catalog?.types || !Array.isArray(catalog.tools) || typeof ground !== "function")
     throw new TypeError("A compiled catalog and symbolic grounder are required");
   const tools2 = new Map(catalog.tools.map((tool) => [tool.name, tool]));
-  let prior;
+  let prior, queued, pending;
+  let proposal = /* @__PURE__ */ new WeakMap();
+  function beginTurn() {
+    pending = queued;
+    queued = void 0;
+    proposal = /* @__PURE__ */ new WeakMap();
+  }
+  function retainPending(result2) {
+    const candidate = proposal.get(result2);
+    if (!candidate || queued) return false;
+    proposal.delete(result2);
+    queued = candidate;
+    return true;
+  }
+  function takePending({ plan, response } = {}) {
+    const saved = pending;
+    pending = void 0;
+    const name = plan?.tool, tool = tools2.get(name), question = response?.question;
+    if (!saved || !readonly(tool) || response?.status !== "needs_input" || question?.kind !== "value" || response.result?.calls?.length) return null;
+    try {
+      const editable = requiredOperand(tool, catalog);
+      const input = cognitiveInput(plan.requestText, name);
+      if (!editable || !isRecord(input) || Object.keys(input).length || !equal(input, cognitiveInput(response.effectiveRequestText, name)) || question.datatype !== editable.datatype || question.role !== "theme" || question.inputPath !== "/" + editable.name || parseSop(question.circuit).wires[0]?.topic !== name)
+        return null;
+      const answer = interpretInputAnswer(saved.replacement, question, { catalog });
+      if (!answer.ok) return null;
+      const value = answerValue(answer.sop);
+      if (!equal(list3(value), saved.values) || !matchesDatatype({ [editable.name]: value }, editable.record, catalog.types))
+        return null;
+      return { ...answer, evidence: {
+        tool: name,
+        operand: editable.name,
+        value,
+        syntax: saved.syntax,
+        semanticGoal: saved.semanticGoal
+      } };
+    } catch {
+      return null;
+    }
+  }
   function observe({ plan, response } = {}) {
     prior = void 0;
     const name = plan?.tool, tool = tools2.get(name), receipt = response?.observation;
@@ -1445,8 +1502,9 @@ function createContinuationGrounder({ catalog, ground }) {
       if (!calls.every((call) => readonly(tools2.get(call.tool)))) return;
       const matching = calls.filter((call) => call.tool === name && equal(call.args?.input, input));
       if (matching.length !== 1 || typeof matching[0].operation !== "string" || !response.result?.observations?.some((observed) => observed.tool === name && observed.operation === matching[0].operation)) return;
-      const editable = operand(tool, input, catalog);
-      if (editable) prior = { name, editable, operation: matching[0].operation, execution: response.result.executionId };
+      const editable = requiredOperand(tool, catalog);
+      if (editable && isRecord(input) && Object.keys(input).length === 1 && Object.hasOwn(input, editable.name))
+        prior = { name, editable, operation: matching[0].operation, execution: response.result.executionId };
     } catch {
     }
   }
@@ -1456,9 +1514,18 @@ function createContinuationGrounder({ catalog, ground }) {
       if (!reading2) return { status: "unmatched", reason: "unsupported-continuation-syntax" };
       const values = selectedGoal(source, reading2);
       if (!values) return { status: "unmatched", reason: "replacement-not-preserved-in-semantic-goal" };
-      if (!prior) return { status: "unmatched", reason: "missing-fresh-continuation-antecedent" };
       const replacement = replacementText(text, reading2);
       if (!replacement) return { status: "unmatched", reason: "replacement-not-explicit-in-text" };
+      if (!prior) {
+        if (!explicitValues(replacement, values)) return { status: "unmatched", reason: "replacement-evidence-disagrees" };
+        const result2 = {
+          status: "needs_input",
+          reason: "missing-fresh-continuation-antecedent",
+          message: "Which operation should I apply to these numbers? Name the operation to use."
+        };
+        proposal.set(result2, { replacement, values, syntax: syntax[0], semanticGoal: source });
+        return result2;
+      }
       const { name: tool, editable, operation, execution } = prior;
       const circuit = emitSemantic([{
         id: ref("operand"),
@@ -1475,10 +1542,7 @@ function createContinuationGrounder({ catalog, ground }) {
         inputPath: "/" + editable.name
       }, { catalog });
       if (!parsed.ok) return { status: "unmatched", reason: "replacement-does-not-satisfy-operand-schema" };
-      const { wires } = parseSop(parsed.sop);
-      const field2 = wires[0].theme;
-      const decoded = isRef(field2) ? decodeValueReference(field2, wires) : null;
-      const operandValue = decoded?.handled ? unboxData(decoded.value) : field2;
+      const operandValue = answerValue(parsed.sop);
       const input = { [editable.name]: operandValue };
       if (!equal(values, list3(operandValue)) || !matchesDatatype(input, editable.record, catalog.types))
         return { status: "unmatched", reason: "replacement-evidence-disagrees" };
@@ -1499,7 +1563,7 @@ function createContinuationGrounder({ catalog, ground }) {
       return { status: "unmatched", reason: "invalid-continuation-evidence" };
     }
   }
-  return { ground: groundContinuation, observe };
+  return { ground: groundContinuation, observe, beginTurn, retainPending, takePending };
 }
 export {
   answerFactualQuery,

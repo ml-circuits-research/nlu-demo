@@ -9,18 +9,18 @@ export default {
   },
   "nlu": {
     "repo": "soplang-nlu",
-    "revision": "df6274f5d1c2a4dc8685d5d2afbc8139940a63b3",
+    "revision": "5a8c1cee15f2a91c60b8f324e69f29ccef990003",
     "files": {
       "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
       "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
       "rvss.zip": "96372719faaa5947e0b7ceed1b586066ec0d742c577202f0ff4d08f66c46c978",
       "soplang-nlu-assets.zip": "03379d7e8750c56d9b1135093dd7cbc2c157ab3fc86ab26da2416b9869d2df80",
-      "soplang-nlu.mjs": "1cfda67a6b15c6e3eb860c88eb3821084034d7f80a4385abbb78783dd5c67994"
+      "soplang-nlu.mjs": "4564e5c5d4213d4ea6a6e5f97ac12f07c0c2024c58f7a0dba11ef914b2b15a89"
     }
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "90b6534a4a9f80d980e55173cee45e6e523fb77d",
+    "revision": "ddcad1a9691c2b1813694542f169285f4308d8a0",
     "files": {
       "chunks/chunk-4LD5WAQ3.mjs": "cf2f52bc7be9683504746058833af4629d4899927986c08a44e39592b20cbb3d",
       "chunks/chunk-5CODFOHR.mjs": "bb2796158cfd7e2d451bf9a3f393ee2e12e0f7234a3466617cf6fd046863035c",
@@ -30,14 +30,14 @@ export default {
       "chunks/chunk-KGJHQHFV.mjs": "8a7f49e1fec6cbb22a2bda6f51961849313c8f74483eeb510c70ed7cc41da309",
       "chunks/intuition-VSMHTTJL.mjs": "e5a649d5dbe3eb594b101206736451352e9fd61baa52e5184ccfa5f21d07780c",
       "conversation-knowledge.zip": "7fd87edd24eda032f48baa5b16dca79888a0c42aae1aa223456dd87dd82d4b15",
-      "conversation-tools.zip": "03aea2e00b4219845e44269596e3a1a8b152826118b8a545580c38beb3ea862e",
+      "conversation-tools.zip": "9721dec80c3d1390497ebb221ebce195ac54792ca12b1f1ef58cd6a75f912bf7",
       "factual-knowledge.zip": "e20bc1dd084d5eac1a4a86bb32cfb74a8d2e7f79005ea3d48723dab6d3c267f7",
       "intuition-relevance-v3.zip": "bc9948365637a4691bd21344090b5c12448676683ce43f688d691b43a832d336",
       "knowledge.mjs": "1d8d6450f7ffda8c3a85f83cc656e9b0335f93c7e10ffdb6c0ae67eeb9faffd5",
       "lexicon.zip": "3a95734c1c50f675a11112bcbbcd3a578862db482880e4bf9d4ab96f0ce362d0",
       "runtime.mjs": "3234001ad7fd105c7a1af26f39bbb4415e50b90daa663ae1b6698617ed832a8c",
       "sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-      "tools.mjs": "f1b9dc7eece77bb5929e50d7e2c5137a68f56aa430b7213aef7cd47b141883a8"
+      "tools.mjs": "a3c1726907a8b9d51fbbd485f4264ce87b5fede5d39a5e20d332c17af18cbbdf"
     }
   }
 };

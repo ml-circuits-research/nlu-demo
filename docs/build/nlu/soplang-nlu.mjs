@@ -9621,6 +9621,10 @@ async function starScores(items) {
 var wordKey = (words, gaps) => JSON.stringify([words, gaps.map((gap2) => Array.from(gap2 ?? "").slice(0, 3).join(""))]);
 var elapsed = (start2) => Math.round((performance.now() - start2) * 10) / 10;
 var errorText = (error) => error instanceof Error ? error.message : String(error);
+function workerError(error) {
+  const message = errorText(error);
+  return message === "no finished reading" ? "RuntimeError: " + message : message;
+}
 async function openWorker(options = {}) {
   const model3 = await openModel(options);
   let prepared = null;
@@ -9677,7 +9681,7 @@ async function openWorker(options = {}) {
           if (endGather) result.nbestEndGather = true;
         } catch (error) {
           result.nbest = null;
-          result.nbestError = errorText(error);
+          result.nbestError = workerError(error);
         }
         result.ms_beam = elapsed(started);
       }
@@ -9687,14 +9691,14 @@ async function openWorker(options = {}) {
           const { paths, endGather } = await decode(1, greedyBranch);
           result.greedy = { ...paths[0], ...endGather && { endGather } };
         } catch (error) {
-          result.greedy = { error: errorText(error) };
+          result.greedy = { error: workerError(error) };
         }
         result.ms_greedy = elapsed(started);
       }
       if (request.hints && message.hints) result.hints = { words, ...message.hints };
       return result;
     } catch (error) {
-      return { error: errorText(error) };
+      return { error: workerError(error) };
     }
   }
   return {

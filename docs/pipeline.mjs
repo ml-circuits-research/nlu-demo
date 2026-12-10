@@ -60,6 +60,7 @@ export function createPipeline({
       text,
       status: 'unmatched'
     };
+    agent?.beginTurn();
     let semantic;
     const send = (data) => {
       if (data.answer) {
@@ -91,16 +92,29 @@ export function createPipeline({
       const results = [],
         answers = [];
       for (const plan of plans) {
-        const response = await agent.session.submit({
+        let response = await agent.session.submit({
           requestText: plan.requestText
         });
-        recordResponse(plan, response);
+        const carried =
+          plans.length === 1 && agent.takePending({plan, response});
+        if (carried?.ok && carried.questionId === response.question?.id) {
+          recordResponse(plan, response);
+          response = await agent.session.submitText(carried.sop);
+        }
+        recordResponse(
+          carried?.ok
+            ? {...plan, requestText: response.effectiveRequestText}
+            : plan,
+          response
+        );
         results.push({
           skill: plan.skill,
           tool: plan.tool,
           request: plan.requestText,
           status: response.status,
-          evidence: plan.evidence,
+          evidence: carried?.ok
+            ? {...plan.evidence, carried: carried.evidence, answer: carried.sop}
+            : plan.evidence,
           calls: response.result?.calls,
           observation: response.observation,
           reply: response.responseText
@@ -258,8 +272,30 @@ export function createPipeline({
       const plans = goals.map((goal) =>
         agent.ground(goal.sop, {text: clean, syntax})
       );
+      const clarification = plans.find(
+        (plan) => plan.status === 'needs_input' && !plan.requestText
+      );
+      if (
+        clarification &&
+        plans.length === 1 &&
+        agent.retainPending(clarification)
+      ) {
+        turn.status = 'needs_input';
+        agent.observe();
+        stage(
+          3,
+          'Clarify the operation',
+          JSON.stringify({
+            status: 'needs_input',
+            reason: clarification.reason,
+            calls: []
+          })
+        );
+        send({answer: clarification.message});
+        return;
+      }
       const missing = plans.find(
-        (p) => !['grounded', 'needs_input'].includes(p.status)
+        (p) => !p.requestText || !['grounded', 'needs_input'].includes(p.status)
       );
       if (missing) {
         for (const alt of await language.alternatives()) {
@@ -284,7 +320,10 @@ export function createPipeline({
           turn.status = 'needs_input';
           const labels = choices.map(
             (c, i) =>
-              i + 1 + '. ' + c.plans.map((p) => p.skill ?? p.tool).join(', ')
+              i +
+              1 +
+              '. ' +
+              c.plans.map((p) => agent.describePlan(p)).join(', ')
           );
           stage(
             3,

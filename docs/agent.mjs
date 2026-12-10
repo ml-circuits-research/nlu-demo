@@ -97,7 +97,7 @@ export async function startAgent(resources, workspace, historySource) {
     const arithmetic = math(sop, evidence);
     if (arithmetic.status !== 'unmatched') return arithmetic;
     const repeated = continuation.ground(sop, evidence);
-    if (repeated.status === 'grounded') return repeated;
+    if (repeated.status !== 'unmatched') return repeated;
     const definition = tools.groundDefinition(sop, evidence);
     if (definition.status === 'grounded') return definition;
     if (tools.readFactualQuery(sop)) {
@@ -131,7 +131,16 @@ export async function startAgent(resources, workspace, historySource) {
     definitions,
     compiled,
     intuitionModel,
-    historySource,
+    historySource: () =>
+      historySource()
+        .slice(-1000)
+        .map((row) => {
+          if (!row.original || runtime.checkSemanticGoal(row.original).ok)
+            return row;
+          // Keep the human turn visible when an imported research annotation is invalid.
+          const {original, ...visible} = row;
+          return visible;
+        }),
     ...workspace,
     context: {
       knowledgeStore: store,
@@ -150,7 +159,38 @@ export async function startAgent(resources, workspace, historySource) {
   });
   return {
     ground,
+    beginTurn: continuation.beginTurn,
+    retainPending: continuation.retainPending,
+    takePending: continuation.takePending,
     clearContinuation: () => continuation.observe(),
+    describePlan(plan) {
+      const definition = definitions.find((tool) => tool.name === plan.tool);
+      const {wires} = runtime.parseSop(plan.requestText);
+      const values = wires.flatMap((wire) => {
+        if (!['value-field', 'value-item'].includes(wire.concept)) return [];
+        const term = wire.theme;
+        if (!['string', 'number', 'boolean'].includes(typeof term)) return [];
+        if (typeof term === 'string' && term.startsWith('@')) {
+          const checked = runtime.checkSemanticGoal(term);
+          if (checked.ok)
+            return checked.wires.flatMap((w) =>
+              w.slots
+                .filter(
+                  (s) =>
+                    ['concept', 'property', 'possessor', 'theme'].includes(
+                      s.key
+                    ) && typeof s.value === 'string'
+                )
+                .map((s) => s.value)
+            );
+        }
+        return [String(term)];
+      });
+      return (
+        (definition?.description ?? plan.tool).replace(/[.]$/u, '') +
+        (values.length ? ' (' + values.join(', ') + ')' : '')
+      );
+    },
     observe(event) {
       dialogue.observe(event);
       continuation.observe(event);
