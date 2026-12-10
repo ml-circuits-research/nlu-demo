@@ -26,6 +26,16 @@ Each system took the same frozen questions and original story through a fresh co
 
 The same Qwen4‑35B‑A3B judge used the R10 partial-answer rubric, ordered batches, and controls. Every arm passed all controls. The grader disagreed with an exact normalized reference match twice for GPT‑2 and once for the Circuit Chat baseline. Semantic grading allows context-supported alternative phrasings and retains judge uncertainty and errors. Turns within a conversation share context, so the turn totals describe this sample without treating 257 observations as independent. No Round 11 answer, remote model, browser or external service was used.
 
+## Which turns account for the gap?
+
+| Observed stopping point for Circuit Chat | Turns | Circuit acceptable | GPT-2 acceptable | Only Circuit acceptable | Only GPT-2 acceptable |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before the first tool call | 87 | 0 | 44 | 0 | 44 |
+| Tool called, no supporting citation surfaced | 97 | 0 | 38 | 0 | 38 |
+| Tool called, source citation surfaced | 73 | 63 | 50 | 18 | 5 |
+
+All 184 unanswered turns were in the first two rows. Of the 97 stops after execution began, 66 ended in the semantic evidence ranking and corroboration path, 30 in the original passage search, extraction and focus path, and one after the first passage search. All 57 questions beginning with a common English interrogative auxiliary stopped before a call. These are retrospective failure classes, conditional on this host’s routing. The 63 acceptable replies among the 73 cited cases do not predict the impact of adding citations on other cases. Reproduce the table with `node stages.mjs CIRCUIT_TRACES CIRCUIT_VERDICTS GPT2_VERDICTS`.
+
 ## Reproduce locally
 
 See [PROTOCOL.md](PROTOCOL.md) for the panel, corpus, model, and runtime digests. Reuse the pinned existing local model and llama.cpp executable. From this directory, the following commands use the local GPU lock and loopback-only endpoints.
