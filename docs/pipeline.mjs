@@ -175,14 +175,16 @@ export function createPipeline({
             : plan.evidence,
           calls: response.result?.calls,
           observation: response.observation,
-          ...(plan.tool === 'knowledge.verify-passage-answer' && {
+          ...(agent.isPassageVerification(plan.tool) && {
             sourceObservations: response.result?.facts
               ?.filter(
                 (fact) =>
                   fact.concept === 'cognition-result' &&
                   [
                     'knowledge.search-passages',
-                    'knowledge.extract-passage-answer'
+                    'knowledge.extract-passage-answer',
+                    'knowledge.extract-selected-passage',
+                    'knowledge.focus-selected-passage'
                   ].includes(fact.tool)
               )
               .map(({tool, status, value, summary}) => ({

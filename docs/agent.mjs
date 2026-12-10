@@ -135,9 +135,12 @@ export async function startAgent(
   }
   const intents = symbolicReference && resources.referenceIntents;
   const definitions = intents?.definitions ?? tools.conversationToolDefinitions;
+  const selectedVerifier = definitions.find(definition => definition.name === tools.selectedVerifier)?.name;
+  const selectedPlan = plan => selectedVerifier && reading ? tools.selectedPassagePlan(plan, reading.id) : plan;
   const passageDialogue = tools.createPassageDialogue({
     readingSource,
-    knowledgeText: compiled.passageDialogueText
+    knowledgeText: compiled.passageDialogueText,
+    additionalVerifiers: selectedVerifier ? [selectedVerifier] : []
   });
   const claimMemory = tools.createClaimMemory();
   const claims = tools.createClaimGrounder({memory: claimMemory});
@@ -283,17 +286,18 @@ export async function startAgent(
       return tools.groundPassageQuestion(sop, evidence);
     },
     groundPassage(sop, evidence) {
-      return tools.groundPassageQuestion(sop, {
+      return selectedPlan(tools.groundPassageQuestion(sop, {
         ...evidence,
         ...(reading && {sourceId: reading.id})
-      });
+      }));
     },
-    previousSource: passageDialogue.ground,
+    previousSource: (sop,evidence) => selectedPlan(passageDialogue.ground(sop,evidence)),
+    isPassageVerification: tool => tool === 'knowledge.verify-passage-answer' || Boolean(selectedVerifier && tool === selectedVerifier),
     recoverReading(input) {
-      return tools.recoverSuppliedPassageQuestion({
+      return selectedPlan(tools.recoverSuppliedPassageQuestion({
         ...input,
         sourceId: reading?.id
-      });
+      }));
     },
     beginTurn(turn) {
       continuation.beginTurn();

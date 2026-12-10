@@ -59,10 +59,10 @@ export function verifiedPassageReceipt(trace, visibleAnswer, visibleSources) {
   const {final,format,handlerIds:calls} = normalizeWorkbenchTrace(trace);
   if (!final) return null;
   const observation = final.observation;
-  if (!(final.tool === VERIFY || format === 'native' && equivalentTraceTool(final.tool,VERIFY)) || final.status !== 'solved' || observation?.tool !== final.tool ||
+  if (!equivalentTraceTool(final.tool,VERIFY) || final.status !== 'solved' || observation?.tool !== final.tool ||
       observation.status !== 'ok' || observation.complete !== true || observation.epistemic !== 'observed') return null;
   const search = calls.indexOf(SEARCH);
-  const extract = calls.indexOf(EXTRACT, search + 1);
+  const extract = calls.findIndex((tool,index) => index > search && equivalentTraceTool(tool,EXTRACT));
   if (search < 0 || extract < 0 || calls.indexOf(final.tool, extract + 1) < 0) return null;
   const {answer, citations, verdict} = observation.value ?? {};
   if (answer !== visibleAnswer || !Array.isArray(citations) || citations.length !== 1 ||
@@ -74,7 +74,7 @@ export function verifiedPassageReceipt(trace, visibleAnswer, visibleSources) {
   if (visibleSources !== undefined && (!Array.isArray(visibleSources) ||
       !visibleSources.some(row => row?.id === citation.id && row.url === citation.url))) return null;
   const retrieval = final.sourceObservations?.find(row => row.tool === SEARCH && row.status === 'ok')?.value;
-  const proposal = final.sourceObservations?.find(row => row.tool === EXTRACT && row.status === 'ok')?.value;
+  const proposal = final.sourceObservations?.find(row => equivalentTraceTool(row.tool,EXTRACT) && row.status === 'ok')?.value;
   if (format === 'native' &&
       (!isDeepStrictEqual(final.invocation.args.evidence_retrieval,retrieval) ||
        !isDeepStrictEqual(final.invocation.args.evidence_proposal,proposal))) return null;

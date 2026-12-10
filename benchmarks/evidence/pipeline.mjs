@@ -31,7 +31,7 @@ export function openWorkbench(reader, trainingReference) {
           archiveAnswer: retrieval?.answer, factAnswer,
           tool: final?.tool ?? trace.tool, calls,
           chain:{search:calls.includes('knowledge.search-passages'),
-            extract:calls.includes('knowledge.extract-passage-answer'),
+            extract:calls.some(tool=>equivalentTraceTool(tool,'knowledge.extract-passage-answer')),
             verify:calls.some(tool=>equivalentTraceTool(tool,'knowledge.verify-passage-answer'))},
         });
       }

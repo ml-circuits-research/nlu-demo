@@ -5,7 +5,7 @@ var __require = /* @__PURE__ */ ((x2) => typeof require !== "undefined" ? requir
   throw Error('Dynamic require of "' + x2 + '" is not supported');
 });
 
-// node_modules/fflate/esm/browser.js
+// ../../home/salboaie/work/sopworlds/goal-to-tool/node_modules/fflate/esm/browser.js
 var u8 = Uint8Array;
 var u16 = Uint16Array;
 var i32 = Int32Array;
@@ -3093,8 +3093,128 @@ function wordPiece(vocabulary) {
   return { pieces, special };
 }
 
-// skills/passage-qa/index.mjs
+// skills/passage-reader-v2/index.mjs
 var MAX_PASSAGES = 6;
+var MAX_TEXT = 16e3;
+var MAX_QUERY = 512;
+var MAX_FOCUSES = 2;
+var MAX_FOCUS_TEXT = 600;
+var MAX_VIEW_TEXT = 1200;
+var MIN_COVERAGE = 0.43;
+var GUARD_GAP = 0.28;
+var CONFLICT_GAP = 0.12;
+var stop = new Set("a an the what who whom whose when where why which how is was are were be been being do did does has had have of on in into at over under to for from by with and or as that this these those it its they them their he she her his my our we you your".split(" "));
+var segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("en", { granularity: "sentence" }) : null;
+var tokens = (text) => text.toLowerCase().normalize("NFKC").match(/[\p{L}\p{N}]+/gu) ?? [];
+var label = (text) => tokens(text).join(" ");
+var termRoot = (word) => {
+  if (word.length > 5 && /ies$/u.test(word)) return word.slice(0, -3) + "y";
+  if (word.length > 5 && /(?:ing|ed)$/u.test(word)) return word.replace(/(?:e?ing|ed)$/u, "");
+  if (word.length > 4 && /s$/u.test(word) && !/ss$/u.test(word)) return word.slice(0, -1);
+  return word;
+};
+var terms = (value) => new Set(tokens(value).filter((word) => !stop.has(word) && word.length > 1).map(termRoot));
+var say = (reason) => ({ status: "abstained", reason });
+function validateInput(input) {
+  return typeof input?.question === "string" && input.question.trim() && input.question.length <= MAX_QUERY && Array.isArray(input.passages) && input.passages.length > 0 && input.passages.length <= MAX_PASSAGES && input.passages.every((row) => typeof row?.id === "string" && row.id && row.id.length <= 200 && typeof row.text === "string" && row.text.trim() && typeof row.source === "string" && row.source.trim()) && new Set(input.passages.map((row) => row.id)).size === input.passages.length && input.passages.reduce((sum, row) => sum + row.text.length, 0) <= MAX_TEXT;
+}
+function lines(text) {
+  const rows = segmenter ? Array.from(segmenter.segment(text), (row) => ({ value: row.segment, index: row.index })) : Array.from(text.matchAll(/[^.!?]+[.!?]?/gu), (match) => ({ value: match[0], index: match.index }));
+  return rows.flatMap(({ value, index }) => {
+    const sentence = value.trim();
+    if (!sentence) return [];
+    const start = index + value.indexOf(sentence);
+    return [{ start, end: start + sentence.length, terms: terms(sentence) }];
+  });
+}
+function rank(question, passages) {
+  const query = terms(question);
+  if (query.size < 2) return [];
+  const rows = passages.flatMap((passage) => {
+    const sentences = lines(passage.text);
+    return sentences.map((sentence, index) => ({ passage, sentence, previous: sentences[index - 1], next: sentences[index + 1] }));
+  });
+  const count = rows.length;
+  const weights = new Map([...query].map((term) => {
+    const documentFrequency = rows.filter((row) => row.sentence.terms.has(term)).length;
+    return [term, Math.log(1 + (count - documentFrequency + 0.5) / (documentFrequency + 0.5))];
+  }));
+  const total = [...weights.values()].reduce((sum, weight) => sum + weight, 0);
+  const support = (set) => [...weights].reduce((score, [term, weight]) => score + (set?.has(term) ? weight : 0), 0) / total;
+  return rows.map((row) => {
+    const direct = support(row.sentence.terms), adjacent = Math.max(support(row.previous?.terms), support(row.next?.terms));
+    return { ...row, direct, score: direct + 0.25 * adjacent };
+  }).sort((a, b) => b.score - a.score || b.direct - a.direct || a.sentence.start - b.sentence.start);
+}
+function validated(result, passage, span = null, offset = 0) {
+  const proof = result?.evidence;
+  if (result?.status !== "answered" || proof?.passageId !== passage.id || !Number.isSafeInteger(proof.start) || !Number.isSafeInteger(proof.end) || proof.start < 0 || proof.end <= proof.start || proof.end > passage.text.length || passage.text.slice(proof.start, proof.end) !== result.answer || proof.text !== result.answer) return null;
+  const start = proof.start + offset, end = proof.end + offset;
+  if (span && (start < span.start || end > span.end)) return null;
+  return { start, end };
+}
+function views(row) {
+  const { sentence, previous, next } = row;
+  const windows = [previous && { start: previous.start, end: sentence.end }, next && { start: sentence.start, end: next.end }].filter((item) => item && item.end - item.start <= MAX_VIEW_TEXT);
+  if (windows.length === 1) windows.push({ start: sentence.start, end: sentence.end });
+  return windows;
+}
+function originalProof(result, passage, coordinates) {
+  return { ...result, evidence: {
+    passageId: passage.id,
+    source: passage.source,
+    ...passage.title && { title: passage.title },
+    ...passage.url && { url: passage.url },
+    ...coordinates,
+    text: result.answer
+  } };
+}
+function createPassageReaderV2({ reader, focusedReader = reader, policy = "rescue" } = {}) {
+  if (typeof reader?.answer !== "function" || typeof focusedReader?.answer !== "function" || !["rescue", "guarded"].includes(policy)) throw TypeError("Invalid windowed reader configuration");
+  async function answer(input, { signal } = {}) {
+    signal?.throwIfAborted();
+    if (!validateInput(input)) return say("input-budget");
+    const { question, passages } = input;
+    const baseline = await reader.answer(input, { signal });
+    const baselinePassage = passages.find((passage) => passage.id === baseline?.evidence?.passageId);
+    const best = baselinePassage && validated(baseline, baselinePassage) ? baseline : null;
+    if (best && policy === "rescue") return best;
+    const ordered = rank(question, passages);
+    const eligible2 = ordered.filter(({ sentence, direct }) => direct >= MIN_COVERAGE && sentence.end - sentence.start <= MAX_FOCUS_TEXT).slice(0, MAX_FOCUSES);
+    const held = best && ordered.find(({ passage, sentence }) => passage.id === best.evidence.passageId && best.evidence.start >= sentence.start && best.evidence.end <= sentence.end);
+    if (best && (!held || !eligible2.length || eligible2[0].score - held.score < GUARD_GAP)) return best;
+    const queryTerms = terms(question), proposals = [];
+    for (const focus of eligible2) {
+      const { passage, sentence } = focus;
+      const windows = views(focus);
+      if (windows.length !== 2) continue;
+      const readings = [];
+      for (const { start, end } of windows) {
+        signal?.throwIfAborted();
+        const view = { ...passage, text: passage.text.slice(start, end) };
+        const result = await focusedReader.answer({ question, passages: [view] }, { signal });
+        const coordinates = validated(result, view, sentence, start);
+        if (!coordinates || passage.text.slice(coordinates.start, coordinates.end) !== result.answer || ![...terms(result.answer)].some((term) => !queryTerms.has(term))) break;
+        readings.push({ ...originalProof(result, passage, coordinates), focusScore: focus.score });
+      }
+      if (readings.length === 2 && label(readings[0].answer) === label(readings[1].answer) && readings[0].evidence.start === readings[1].evidence.start && readings[0].evidence.end === readings[1].evidence.end) {
+        proposals.push(readings[0].margin <= readings[1].margin ? readings[0] : readings[1]);
+      }
+    }
+    const [winner, alternative] = proposals;
+    if (winner && alternative && label(winner.answer) !== label(alternative.answer) && winner.focusScore - alternative.focusScore < CONFLICT_GAP) return say("conflicting-focused-spans");
+    if (winner) {
+      const { focusScore, ...result } = winner;
+      return { ...result, strategy: "corroborated-window" };
+    }
+    if (best) return say("weak-baseline-support");
+    return baseline?.status === "abstained" ? baseline : say("invalid-span");
+  }
+  return { answer };
+}
+
+// skills/passage-qa/index.mjs
+var MAX_PASSAGES2 = 6;
 var MAX_CONTEXT = 16e3;
 var MAX_SEQUENCE = 384;
 var MAX_QUESTION = 64;
@@ -3104,6 +3224,7 @@ var OVERLAP = 96;
 var MAX_ANSWER = 28;
 var MAX_SPAN = 240;
 var DEFAULT_MARGIN = 10;
+var FOCUSED_MARGIN = 8;
 var CONFLICT_MARGIN = 2;
 var names = Object.keys(hashes);
 var decoder = new TextDecoder("utf-8", { fatal: true });
@@ -3124,7 +3245,7 @@ async function unpack(input) {
   return files;
 }
 function eligible({ question, passages }) {
-  return textField(question, 512) && Array.isArray(passages) && passages.length > 0 && passages.length <= MAX_PASSAGES && passages.every((p) => textField(p?.id, 200) && textField(p.text, MAX_CONTEXT) && textField(p.source, 1e3) && (p.title === void 0 || textField(p.title, 1e3)) && (p.url === void 0 || textField(p.url, 2e3))) && new Set(passages.map((p) => p.id)).size === passages.length && passages.reduce((size, p) => size + p.text.length, 0) <= MAX_CONTEXT;
+  return textField(question, 512) && Array.isArray(passages) && passages.length > 0 && passages.length <= MAX_PASSAGES2 && passages.every((p) => textField(p?.id, 200) && textField(p.text, MAX_CONTEXT) && textField(p.source, 1e3) && (p.title === void 0 || textField(p.title, 1e3)) && (p.url === void 0 || textField(p.url, 2e3))) && new Set(passages.map((p) => p.id)).size === passages.length && passages.reduce((size, p) => size + p.text.length, 0) <= MAX_CONTEXT;
 }
 var numericTokens = (text) => new Set(text.toLowerCase().match(/\b[0-9]+\b/gu) ?? []);
 function carriesNumbers(question, passage) {
@@ -3205,7 +3326,7 @@ async function openPassageQA({ assets, minimumMargin = DEFAULT_MARGIN } = {}) {
   }
   const session = await Ln.create(files["model.int8.onnx"], { executionProviders: ["wasm"] });
   let closed = false, pending = Promise.resolve();
-  async function run(input, signal) {
+  async function run(input, signal, margin = minimumMargin) {
     signal?.throwIfAborted();
     if (!eligible(input ?? {})) return abstain("input-budget");
     const { question, passages } = input, query = tokenize.pieces(question);
@@ -3227,15 +3348,15 @@ async function openPassageQA({ assets, minimumMargin = DEFAULT_MARGIN } = {}) {
     }
     results.sort((a, b) => b.margin - a.margin);
     const best = results[0];
-    if (!best || best.margin < minimumMargin) return abstain("low-margin", best?.margin);
-    const conflicting = results.find((item) => item.passage.id !== best.passage.id && item.text.normalize("NFC").toLowerCase() !== best.text.normalize("NFC").toLowerCase() && item.margin >= minimumMargin && best.margin - item.margin < CONFLICT_MARGIN);
+    if (!best || best.margin < margin) return abstain("low-margin", best?.margin);
+    const conflicting = results.find((item) => item.passage.id !== best.passage.id && item.text.normalize("NFC").toLowerCase() !== best.text.normalize("NFC").toLowerCase() && item.margin >= margin && best.margin - item.margin < CONFLICT_MARGIN);
     if (conflicting) return abstain("conflicting-passages", best.margin);
     const { id: passageId, source, title, url } = best.passage;
     return {
       status: "answered",
       answer: best.text,
       margin: best.margin,
-      confidence: 1 / (1 + Math.exp(-(best.margin - minimumMargin))),
+      confidence: 1 / (1 + Math.exp(-(best.margin - margin))),
       evidence: {
         passageId,
         source,
@@ -3247,13 +3368,31 @@ async function openPassageQA({ assets, minimumMargin = DEFAULT_MARGIN } = {}) {
       }
     };
   }
+  const focus = createPassageReaderV2({
+    reader: { answer: async () => abstain("observed-first-pass-miss") },
+    focusedReader: { answer: (input, { signal } = {}) => run(input, signal, FOCUSED_MARGIN) },
+    policy: "rescue"
+  });
+  async function focused(input, signal) {
+    signal?.throwIfAborted();
+    const passage = input?.passages?.length === 1 && input.passages[0];
+    if (passage?.sourceType !== "user" || !eligible(input) || passage.id !== "user-passage:sha256:" + await sha256(passage.text))
+      return abstain("ineligible-selected-source");
+    return focus.answer(input, { signal });
+  }
+  function enqueue(work) {
+    if (closed) throw Error("Passage QA is closed");
+    const operation = pending.then(work);
+    pending = operation.catch(() => {
+    });
+    return operation;
+  }
   return {
     answer(input, { signal } = {}) {
-      if (closed) throw Error("Passage QA is closed");
-      const operation = pending.then(() => run(input, signal));
-      pending = operation.catch(() => {
-      });
-      return operation;
+      return enqueue(() => run(input, signal));
+    },
+    focusAnswer(input, { signal } = {}) {
+      return enqueue(() => focused(input, signal));
     },
     async close() {
       if (closed) return;
