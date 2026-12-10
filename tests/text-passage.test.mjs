@@ -79,3 +79,14 @@ test('reserves explicit malformed wrappers without intercepting incidental menti
     assert.equal(parseTextPassage(text), null, text);
   }
 });
+
+test('binds direct quotations from sources named by the user', () => {
+  const readingText = 'Three blue crates arrived.';
+  const question = 'How many crates arrived?';
+  for (const lead of ['That logbook reads:', 'An inscription says', 'The co-op says']) {
+    const text = lead + ' “' + readingText + '” ' + question;
+    assert.equal(isTextPassageInput(text), true);
+    assert.deepEqual(parseTextPassage(text), {readingText, question});
+  }
+  assert.equal(isTextPassageInput('What does the logbook say about “blue crates”?'), false);
+});

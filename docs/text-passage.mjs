@@ -3,7 +3,9 @@ const maxQuestionLength = 4_000;
 const maxEnvelopeLength = 30_000;
 const quote = /^ {0,3}>(?:(?: |\t)(.*))?$/u;
 const fence = /^ {0,3}(`{3,}|~{3,})(?:[ \t]*(?:text|plaintext))?[ \t]*$/iu;
-const quotedStart = /^(?:(?:the|this|a) (?:note|passage|text|excerpt|document|source) (?:says|reads)(?:[ \t]*:[ \t]*|[ \t]+))?(["“])/iu;
+// A determiner and a source noun can introduce a quotation. Its name does
+// not affect how the enclosed evidence is read or how offsets are calculated.
+const quotedStart = /^(?:(?:the|this|that|a|an)[ \t]+\p{L}[\p{L}\p{M}'’-]*[ \t]+(?:says|reads)(?:[ \t]*:[ \t]*|[ \t]+))?(["“])/iu;
 const explicitQuestion = /^(?:who|whom|whose|what|which|where|when|why|how|am|is|are|was|were|do|does|did|has|have|had|can|could|will|would|should|shall|may|might|must)\b/iu;
 const sentences = new Intl.Segmenter('en', {granularity: 'sentence'});
 const blank = line => line.trim() === '';
