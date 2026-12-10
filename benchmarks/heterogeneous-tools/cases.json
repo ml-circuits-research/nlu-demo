@@ -1,0 +1,5283 @@
+{
+  "seed": 108784,
+  "cases": [
+    {
+      "id": "arithmetic-00",
+      "family": "arithmetic",
+      "english": "What is 80 plus 46?",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "value": 80
+            },
+            {
+              "value": 46
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])126(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "126"
+        }
+      ]
+    },
+    {
+      "id": "statistics-00",
+      "family": "statistics",
+      "english": "Calculate the average of 80, 46, and 252.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          80,
+          46,
+          252
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])126(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 126
+        }
+      ]
+    },
+    {
+      "id": "questions-00",
+      "family": "questions",
+      "english": "Show only the open questions in this workspace.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_0_4266",
+            "text": "Which map is stamped record_0_4266?",
+            "status": "open"
+          },
+          {
+            "id": "other_record_0_4266",
+            "text": "Which cable was discarded?",
+            "status": "resolved",
+            "answer": "south"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "open"
+      },
+      "visible": [
+        "record_0_4266"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_0_4266"
+        }
+      ]
+    },
+    {
+      "id": "tasks-00",
+      "family": "tasks",
+      "english": "List the workspace tasks.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_0_4035",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_0_4266\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_0_4035"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_0_4035"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-00",
+      "family": "history-summary",
+      "english": "Summarize this conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_0_4266 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_0_4266\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_0_4266\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])1(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 1
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 1
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-00",
+      "family": "task-suspend",
+      "english": "Suspend the workspace task inspection_0_4035.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_0_4035",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_0_4266\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_0_4035",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "suspend|on hold"
+      ],
+      "state": "suspend"
+    },
+    {
+      "id": "history-status-00",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_0_4266 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_0_4266\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_0_4266\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 1
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "solved"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-00",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_0_4035",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_0_4266\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_0_4035"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-00",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_0_4266.txt\" text=\"Cargo seal record_0_4266 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_0_4266.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_0_4266.txt",
+        "property": "Cargo seal record_0_4266 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_0_4266 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-00",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_0_4266.txt\" text=\"Cargo seal record_0_4266 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_0_4266.txt\" destination=\"/docs/record_0_4266-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_0_4266-copy.txt",
+      "payload": "Cargo seal record_0_4266 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_0_4266-copy.txt",
+        "property": "Cargo seal record_0_4266 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-00",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_0_5284\" status=\"draft\" version=3 owner=\"account_0_9291\"\n@a workspace.account name=\"account_0_9291\" plan=\"pro\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_0_5284\"",
+      "state": "activate",
+      "target": "workspace_0_5284",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-00",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 514,
+          "finish": 554
+        },
+        {
+          "begin": 444,
+          "finish": 501
+        },
+        {
+          "begin": 434,
+          "finish": 472
+        }
+      ],
+      "duration": 30,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "07:14",
+        "07:44"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 434,
+        "finish": 464
+      }
+    },
+    {
+      "id": "arithmetic-01",
+      "family": "arithmetic",
+      "english": "Subtract 24 from 69.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "subtract",
+          "args": [
+            {
+              "value": 69
+            },
+            {
+              "value": 24
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])45(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "45"
+        }
+      ]
+    },
+    {
+      "id": "statistics-01",
+      "family": "statistics",
+      "english": "What is the mean of 69, 24, and 186?",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          69,
+          24,
+          186
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])93(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 93
+        }
+      ]
+    },
+    {
+      "id": "questions-01",
+      "family": "questions",
+      "english": "Which workspace questions are resolved?",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_1_2381",
+            "text": "Which lever is stamped record_1_2381?",
+            "status": "resolved",
+            "answer": "north"
+          },
+          {
+            "id": "other_record_1_2381",
+            "text": "Which cable was discarded?",
+            "status": "open"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "resolved"
+      },
+      "visible": [
+        "record_1_2381"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_1_2381"
+        }
+      ]
+    },
+    {
+      "id": "tasks-01",
+      "family": "tasks",
+      "english": "Show the tasks in our current workspace.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_1_2103",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_1_2103"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_1_2103"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-01",
+      "family": "history-summary",
+      "english": "Give me a recap of the conversation history.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_1_2381 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_1_2381 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])2(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 2
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 1
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-01",
+      "family": "task-suspend",
+      "english": "Put the task inspection_1_2103 on hold.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_1_2103",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_1_2103",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "suspend|on hold"
+      ],
+      "state": "suspend"
+    },
+    {
+      "id": "history-status-01",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_1_2381 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_1_2381 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 2
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "blocked"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "blocked"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-01",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_1_2103",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_1_2381\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_1_2103"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-01",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_1_2381.txt\" text=\"Cargo seal record_1_2381 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_1_2381.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_1_2381.txt",
+        "property": "Cargo seal record_1_2381 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_1_2381 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-01",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_1_2381.txt\" text=\"Cargo seal record_1_2381 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_1_2381.txt\" destination=\"/docs/record_1_2381-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_1_2381-copy.txt",
+      "payload": "Cargo seal record_1_2381 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_1_2381-copy.txt",
+        "property": "Cargo seal record_1_2381 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-01",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_1_5802\" status=\"active\" version=3 owner=\"account_1_5322\"\n@a workspace.account name=\"account_1_5322\" plan=\"pro\" version=1\n",
+      "context": "@known semantic-goal.info concept=\"workspace\" property=\"active\" quantity=3 theme=\"workspace_1_5802\" possessor=\"account_1_5322\"\n",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_1_5802\"",
+      "state": "unchanged",
+      "target": "workspace_1_5802",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-01",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 481,
+          "finish": 521
+        },
+        {
+          "begin": 411,
+          "finish": 468
+        },
+        {
+          "begin": 401,
+          "finish": 439
+        }
+      ],
+      "duration": 60,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "06:41",
+        "07:41"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 401,
+        "finish": 461
+      }
+    },
+    {
+      "id": "arithmetic-02",
+      "family": "arithmetic",
+      "english": "Compute the sum of 40 and 53.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "value": 40
+            },
+            {
+              "value": 53
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])93(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "93"
+        }
+      ]
+    },
+    {
+      "id": "statistics-02",
+      "family": "statistics",
+      "english": "Find the average of 186, 40, and 53.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          40,
+          53,
+          186
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])93(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 93
+        }
+      ]
+    },
+    {
+      "id": "questions-02",
+      "family": "questions",
+      "english": "List our open questions.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_2_6601",
+            "text": "Which pump is stamped record_2_6601?",
+            "status": "open"
+          },
+          {
+            "id": "other_record_2_6601",
+            "text": "Which cable was discarded?",
+            "status": "resolved",
+            "answer": "south"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "open"
+      },
+      "visible": [
+        "record_2_6601"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_2_6601"
+        }
+      ]
+    },
+    {
+      "id": "tasks-02",
+      "family": "tasks",
+      "english": "What tasks are in this workspace?",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_2_5056",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_2_5056"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_2_5056"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-02",
+      "family": "history-summary",
+      "english": "Summarize the history of our conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_2_6601 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_2_6601 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_2_6601 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])3(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 3
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-02",
+      "family": "task-suspend",
+      "english": "Pause inspection_2_5056 in this workspace.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_2_5056",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_2_5056",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "suspend|on hold"
+      ],
+      "state": "suspend"
+    },
+    {
+      "id": "history-status-02",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_2_6601 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_2_6601 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_2_6601 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 1
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "solved"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-02",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_2_5056",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_2_6601\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_2_5056"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-02",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_2_6601.txt\" text=\"Cargo seal record_2_6601 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_2_6601.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_2_6601.txt",
+        "property": "Cargo seal record_2_6601 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_2_6601 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-02",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_2_6601.txt\" text=\"Cargo seal record_2_6601 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_2_6601.txt\" destination=\"/docs/record_2_6601-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_2_6601-copy.txt",
+      "payload": "Cargo seal record_2_6601 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_2_6601-copy.txt",
+        "property": "Cargo seal record_2_6601 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-02",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_2_417\" status=\"draft\" version=3 owner=\"account_2_6885\"\n@a workspace.account name=\"account_2_6885\" plan=\"basic\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_2_417\"",
+      "state": "unchanged",
+      "target": "workspace_2_417",
+      "visible": [
+        "blocked|not eligible|could not|no plan"
+      ],
+      "expectedStatus": "blocked"
+    },
+    {
+      "id": "availability-02",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 644,
+          "finish": 684
+        },
+        {
+          "begin": 574,
+          "finish": 631
+        },
+        {
+          "begin": 564,
+          "finish": 602
+        }
+      ],
+      "duration": 100,
+      "expectedStatus": "tool_stopped",
+      "state": "unchanged",
+      "visible": [
+        "no (?:continuous |fitting )?(?:slot|window|availability)"
+      ],
+      "fact": "availability-problem",
+      "factFields": {
+        "reason": "no-fitting-slot"
+      }
+    },
+    {
+      "id": "arithmetic-03",
+      "family": "arithmetic",
+      "english": "What is 30 minus 81?",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "subtract",
+          "args": [
+            {
+              "value": 30
+            },
+            {
+              "value": 81
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])-51(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "-51"
+        }
+      ]
+    },
+    {
+      "id": "statistics-03",
+      "family": "statistics",
+      "english": "Calculate the average of 30, 81, and 222.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          30,
+          81,
+          222
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])111(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 111
+        }
+      ]
+    },
+    {
+      "id": "questions-03",
+      "family": "questions",
+      "english": "Show only the resolved questions in this workspace.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_3_6141",
+            "text": "Which sensor is stamped record_3_6141?",
+            "status": "resolved",
+            "answer": "north"
+          },
+          {
+            "id": "other_record_3_6141",
+            "text": "Which cable was discarded?",
+            "status": "open"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "resolved"
+      },
+      "visible": [
+        "record_3_6141"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_3_6141"
+        }
+      ]
+    },
+    {
+      "id": "tasks-03",
+      "family": "tasks",
+      "english": "List the workspace tasks.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_3_5550",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_3_5550"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_3_5550"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-03",
+      "family": "history-summary",
+      "english": "Summarize this conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_3_6141 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_3_6141 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_3_6141 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\""
+        },
+        {
+          "order": 4,
+          "status": "blocked",
+          "text": "Review record_3_6141 part 3",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])4(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 4
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-03",
+      "family": "task-suspend",
+      "english": null,
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_3_5550",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_3_5550",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 2
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "revision"
+      ],
+      "state": "unchanged"
+    },
+    {
+      "id": "history-status-03",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_3_6141 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_3_6141 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_3_6141 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\""
+        },
+        {
+          "order": 4,
+          "status": "blocked",
+          "text": "Review record_3_6141 part 3",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 4
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "blocked"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "blocked"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-03",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_3_5550",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_3_6141\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_3_5550"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-03",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_3_6141.txt\" text=\"Cargo seal record_3_6141 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_3_6141.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_3_6141.txt",
+        "property": "Cargo seal record_3_6141 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_3_6141 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-03",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_3_6141.txt\" text=\"Cargo seal record_3_6141 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_3_6141.txt\" destination=\"/docs/record_3_6141-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_3_6141-copy.txt",
+      "payload": "Cargo seal record_3_6141 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_3_6141-copy.txt",
+        "property": "Cargo seal record_3_6141 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-03",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_3_7145\" status=\"draft\" version=4 owner=\"account_3_1406\"\n@a workspace.account name=\"account_3_1406\" plan=\"pro\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_3_7145\"",
+      "state": "activate",
+      "target": "workspace_3_7145",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-03",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 537,
+          "finish": 577
+        },
+        {
+          "begin": 467,
+          "finish": 524
+        },
+        {
+          "begin": 457,
+          "finish": 495
+        }
+      ],
+      "duration": 30,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "07:37",
+        "08:07"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 457,
+        "finish": 487
+      }
+    },
+    {
+      "id": "arithmetic-04",
+      "family": "arithmetic",
+      "english": "Add 21 and 24.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "value": 21
+            },
+            {
+              "value": 24
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])45(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "45"
+        }
+      ]
+    },
+    {
+      "id": "statistics-04",
+      "family": "statistics",
+      "english": "What is the mean of 21, 24, and 90?",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          21,
+          24,
+          90
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])45(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 45
+        }
+      ]
+    },
+    {
+      "id": "questions-04",
+      "family": "questions",
+      "english": "Which workspace questions are open?",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_4_1371",
+            "text": "Which notebook is stamped record_4_1371?",
+            "status": "open"
+          },
+          {
+            "id": "other_record_4_1371",
+            "text": "Which cable was discarded?",
+            "status": "resolved",
+            "answer": "south"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "open"
+      },
+      "visible": [
+        "record_4_1371"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_4_1371"
+        }
+      ]
+    },
+    {
+      "id": "tasks-04",
+      "family": "tasks",
+      "english": "Show the tasks in our current workspace.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_4_5345",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_4_1371\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_4_5345"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_4_5345"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-04",
+      "family": "history-summary",
+      "english": "Give me a recap of the conversation history.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_4_1371 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_4_1371\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_4_1371\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])1(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 1
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 1
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-04",
+      "family": "task-suspend",
+      "english": "Suspend the workspace task absent_inspection_4_5345.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_4_5345",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_4_1371\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "absent_inspection_4_5345",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "not exist|not find|unknown|which task"
+      ],
+      "state": "unchanged"
+    },
+    {
+      "id": "history-status-04",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_4_1371 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_4_1371\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_4_1371\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 2
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "not in the conversation"
+      ],
+      "fields": []
+    },
+    {
+      "id": "task-progress-04",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_4_5345",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_4_1371\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "absent_inspection_4_5345"
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "does not exist"
+      ],
+      "fields": []
+    },
+    {
+      "id": "file-read-04",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_4_1371.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_4_1371.txt",
+        "property": "Cargo seal record_4_1371 recorded.\n"
+      },
+      "expectedStatus": "blocked",
+      "visible": [
+        "missing|not found|does not exist"
+      ]
+    },
+    {
+      "id": "file-copy-04",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_4_1371.txt\" destination=\"/docs/record_4_1371-copy.txt\"",
+      "state": "unchanged",
+      "target": "/docs/record_4_1371-copy.txt",
+      "payload": "Cargo seal record_4_1371 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_4_1371-copy.txt",
+        "property": "Cargo seal record_4_1371 recorded.\n"
+      },
+      "visible": [
+        "missing|not found|does not exist"
+      ],
+      "expectedStatus": "blocked"
+    },
+    {
+      "id": "activation-04",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_4_3122\" status=\"active\" version=2 owner=\"account_4_2531\"\n@a workspace.account name=\"account_4_2531\" plan=\"pro\" version=1\n",
+      "context": "@known semantic-goal.info concept=\"workspace\" property=\"active\" quantity=2 theme=\"workspace_4_3122\" possessor=\"account_4_2531\"\n",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_4_3122\"",
+      "state": "unchanged",
+      "target": "workspace_4_3122",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-04",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 635,
+          "finish": 675
+        },
+        {
+          "begin": 565,
+          "finish": 622
+        },
+        {
+          "begin": 555,
+          "finish": 593
+        }
+      ],
+      "duration": 60,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "09:15",
+        "10:15"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 555,
+        "finish": 615
+      }
+    },
+    {
+      "id": "arithmetic-05",
+      "family": "arithmetic",
+      "english": "Calculate 78 less 82.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "subtract",
+          "args": [
+            {
+              "value": 78
+            },
+            {
+              "value": 82
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])-4(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "-4"
+        }
+      ]
+    },
+    {
+      "id": "statistics-05",
+      "family": "statistics",
+      "english": "Find the average of 320, 78, and 82.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          78,
+          82,
+          320
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])160(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 160
+        }
+      ]
+    },
+    {
+      "id": "questions-05",
+      "family": "questions",
+      "english": "List our resolved questions.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_5_1298",
+            "text": "Which map is stamped record_5_1298?",
+            "status": "resolved",
+            "answer": "north"
+          },
+          {
+            "id": "other_record_5_1298",
+            "text": "Which cable was discarded?",
+            "status": "open"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "resolved"
+      },
+      "visible": [
+        "record_5_1298"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_5_1298"
+        }
+      ]
+    },
+    {
+      "id": "tasks-05",
+      "family": "tasks",
+      "english": "What tasks are in this workspace?",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_5_4585",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_5_4585"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_5_4585"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-05",
+      "family": "history-summary",
+      "english": "Summarize the history of our conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_5_1298 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_5_1298 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])2(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 2
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 1
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-05",
+      "family": "task-suspend",
+      "english": "Pause inspection_5_4585 in this workspace.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_5_4585",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_5_4585",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "suspend|on hold"
+      ],
+      "state": "suspend"
+    },
+    {
+      "id": "history-status-05",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_5_1298 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_5_1298 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 2
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "blocked"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "blocked"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-05",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_5_4585",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_5_1298\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_5_4585"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-05",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_5_1298.txt\" text=\"Cargo seal record_5_1298 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_5_1298.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_5_1298.txt",
+        "property": "Cargo seal record_5_1298 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_5_1298 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-05",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_5_1298.txt\" text=\"Cargo seal record_5_1298 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_5_1298.txt\" destination=\"/docs/record_5_1298-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_5_1298-copy.txt",
+      "payload": "Cargo seal record_5_1298 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_5_1298-copy.txt",
+        "property": "Cargo seal record_5_1298 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-05",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_5_1612\" status=\"draft\" version=2 owner=\"account_5_613\"\n@a workspace.account name=\"account_5_613\" plan=\"basic\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_5_1612\"",
+      "state": "unchanged",
+      "target": "workspace_5_1612",
+      "visible": [
+        "blocked|not eligible|could not|no plan"
+      ],
+      "expectedStatus": "blocked"
+    },
+    {
+      "id": "availability-05",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 569,
+          "finish": 609
+        },
+        {
+          "begin": 499,
+          "finish": 556
+        },
+        {
+          "begin": 489,
+          "finish": 527
+        }
+      ],
+      "duration": 100,
+      "expectedStatus": "tool_stopped",
+      "state": "unchanged",
+      "visible": [
+        "no (?:continuous |fitting )?(?:slot|window|availability)"
+      ],
+      "fact": "availability-problem",
+      "factFields": {
+        "reason": "no-fitting-slot"
+      }
+    },
+    {
+      "id": "arithmetic-06",
+      "family": "arithmetic",
+      "english": "What is 65 plus 89?",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "value": 65
+            },
+            {
+              "value": 89
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])154(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "154"
+        }
+      ]
+    },
+    {
+      "id": "statistics-06",
+      "family": "statistics",
+      "english": "Calculate the average of 65, 89, and 308.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          65,
+          89,
+          308
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])154(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 154
+        }
+      ]
+    },
+    {
+      "id": "questions-06",
+      "family": "questions",
+      "english": "Show only the open questions in this workspace.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_6_7618",
+            "text": "Which lever is stamped record_6_7618?",
+            "status": "open"
+          },
+          {
+            "id": "other_record_6_7618",
+            "text": "Which cable was discarded?",
+            "status": "resolved",
+            "answer": "south"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "open"
+      },
+      "visible": [
+        "record_6_7618"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_6_7618"
+        }
+      ]
+    },
+    {
+      "id": "tasks-06",
+      "family": "tasks",
+      "english": "List the workspace tasks.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_6_6119",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_6_6119"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_6_6119"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-06",
+      "family": "history-summary",
+      "english": "Summarize this conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_6_7618 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_6_7618 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_6_7618 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])3(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 3
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-06",
+      "family": "task-suspend",
+      "english": "Suspend the workspace task inspection_6_6119.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_6_6119",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_6_6119",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "suspend|on hold"
+      ],
+      "state": "suspend"
+    },
+    {
+      "id": "history-status-06",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_6_7618 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_6_7618 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_6_7618 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 1
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "solved"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-06",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_6_6119",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_6_7618\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_6_6119"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-06",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_6_7618.txt\" text=\"Cargo seal record_6_7618 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_6_7618.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_6_7618.txt",
+        "property": "Cargo seal record_6_7618 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_6_7618 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-06",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_6_7618.txt\" text=\"Cargo seal record_6_7618 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_6_7618.txt\" destination=\"/docs/record_6_7618-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_6_7618-copy.txt",
+      "payload": "Cargo seal record_6_7618 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_6_7618-copy.txt",
+        "property": "Cargo seal record_6_7618 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-06",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_6_7591\" status=\"draft\" version=2 owner=\"account_6_5813\"\n@a workspace.account name=\"account_6_5813\" plan=\"pro\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_6_7591\"",
+      "state": "activate",
+      "target": "workspace_6_7591",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-06",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 477,
+          "finish": 517
+        },
+        {
+          "begin": 407,
+          "finish": 464
+        },
+        {
+          "begin": 397,
+          "finish": 435
+        }
+      ],
+      "duration": 30,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "06:37",
+        "07:07"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 397,
+        "finish": 427
+      }
+    },
+    {
+      "id": "arithmetic-07",
+      "family": "arithmetic",
+      "english": "Subtract 32 from 67.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "subtract",
+          "args": [
+            {
+              "value": 67
+            },
+            {
+              "value": 32
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])35(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "35"
+        }
+      ]
+    },
+    {
+      "id": "statistics-07",
+      "family": "statistics",
+      "english": "What is the mean of 67, 32, and 198?",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          67,
+          32,
+          198
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])99(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 99
+        }
+      ]
+    },
+    {
+      "id": "questions-07",
+      "family": "questions",
+      "english": "Which workspace questions are resolved?",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_7_7707",
+            "text": "Which pump is stamped record_7_7707?",
+            "status": "resolved",
+            "answer": "north"
+          },
+          {
+            "id": "other_record_7_7707",
+            "text": "Which cable was discarded?",
+            "status": "open"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "resolved"
+      },
+      "visible": [
+        "record_7_7707"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_7_7707"
+        }
+      ]
+    },
+    {
+      "id": "tasks-07",
+      "family": "tasks",
+      "english": "Show the tasks in our current workspace.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_7_6105",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_7_6105"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_7_6105"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-07",
+      "family": "history-summary",
+      "english": "Give me a recap of the conversation history.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_7_7707 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_7_7707 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_7_7707 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\""
+        },
+        {
+          "order": 4,
+          "status": "blocked",
+          "text": "Review record_7_7707 part 3",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])4(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 4
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-07",
+      "family": "task-suspend",
+      "english": "Put the task inspection_7_6105 on hold.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_7_6105",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_7_6105",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "suspend|on hold"
+      ],
+      "state": "suspend"
+    },
+    {
+      "id": "history-status-07",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_7_7707 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_7_7707 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_7_7707 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\""
+        },
+        {
+          "order": 4,
+          "status": "blocked",
+          "text": "Review record_7_7707 part 3",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 4
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "blocked"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "blocked"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-07",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_7_6105",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_7_7707\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_7_6105"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-07",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_7_7707.txt\" text=\"Cargo seal record_7_7707 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_7_7707.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_7_7707.txt",
+        "property": "Cargo seal record_7_7707 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_7_7707 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-07",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_7_7707.txt\" text=\"Cargo seal record_7_7707 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_7_7707.txt\" destination=\"/docs/record_7_7707-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_7_7707-copy.txt",
+      "payload": "Cargo seal record_7_7707 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_7_7707-copy.txt",
+        "property": "Cargo seal record_7_7707 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-07",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_7_4691\" status=\"active\" version=3 owner=\"account_7_8257\"\n@a workspace.account name=\"account_7_8257\" plan=\"pro\" version=1\n",
+      "context": "@known semantic-goal.info concept=\"workspace\" property=\"active\" quantity=3 theme=\"workspace_7_4691\" possessor=\"account_7_8257\"\n",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_7_4691\"",
+      "state": "unchanged",
+      "target": "workspace_7_4691",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-07",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 554,
+          "finish": 594
+        },
+        {
+          "begin": 484,
+          "finish": 541
+        },
+        {
+          "begin": 474,
+          "finish": 512
+        }
+      ],
+      "duration": 60,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "07:54",
+        "08:54"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 474,
+        "finish": 534
+      }
+    },
+    {
+      "id": "arithmetic-08",
+      "family": "arithmetic",
+      "english": "Compute the sum of 31 and 73.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "value": 31
+            },
+            {
+              "value": 73
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])104(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "104"
+        }
+      ]
+    },
+    {
+      "id": "statistics-08",
+      "family": "statistics",
+      "english": "Find the average of 208, 31, and 73.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          31,
+          73,
+          208
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])104(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 104
+        }
+      ]
+    },
+    {
+      "id": "questions-08",
+      "family": "questions",
+      "english": "List our open questions.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_8_6956",
+            "text": "Which sensor is stamped record_8_6956?",
+            "status": "open"
+          },
+          {
+            "id": "other_record_8_6956",
+            "text": "Which cable was discarded?",
+            "status": "resolved",
+            "answer": "south"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "open"
+      },
+      "visible": [
+        "record_8_6956"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_8_6956"
+        }
+      ]
+    },
+    {
+      "id": "tasks-08",
+      "family": "tasks",
+      "english": "What tasks are in this workspace?",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_8_800",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_8_6956\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_8_800"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_8_800"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-08",
+      "family": "history-summary",
+      "english": "Summarize the history of our conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_8_6956 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_8_6956\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_8_6956\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])1(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 1
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 1
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-08",
+      "family": "task-suspend",
+      "english": null,
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_8_800",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_8_6956\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_8_800",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 2
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "revision"
+      ],
+      "state": "unchanged"
+    },
+    {
+      "id": "history-status-08",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_8_6956 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_8_6956\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_8_6956\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 1
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "solved"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-08",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_8_800",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_8_6956\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_8_800"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-08",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_8_6956.txt\" text=\"Cargo seal record_8_6956 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_8_6956.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_8_6956.txt",
+        "property": "Cargo seal record_8_6956 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_8_6956 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-08",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_8_6956.txt\" text=\"Cargo seal record_8_6956 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_8_6956.txt\" destination=\"/docs/record_8_6956-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_8_6956-copy.txt",
+      "payload": "Cargo seal record_8_6956 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_8_6956-copy.txt",
+        "property": "Cargo seal record_8_6956 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-08",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_8_4016\" status=\"draft\" version=2 owner=\"account_8_2475\"\n@a workspace.account name=\"account_8_2475\" plan=\"basic\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_8_4016\"",
+      "state": "unchanged",
+      "target": "workspace_8_4016",
+      "visible": [
+        "blocked|not eligible|could not|no plan"
+      ],
+      "expectedStatus": "blocked"
+    },
+    {
+      "id": "availability-08",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 467,
+          "finish": 507
+        },
+        {
+          "begin": 397,
+          "finish": 454
+        },
+        {
+          "begin": 387,
+          "finish": 425
+        }
+      ],
+      "duration": 100,
+      "expectedStatus": "tool_stopped",
+      "state": "unchanged",
+      "visible": [
+        "no (?:continuous |fitting )?(?:slot|window|availability)"
+      ],
+      "fact": "availability-problem",
+      "factFields": {
+        "reason": "no-fitting-slot"
+      }
+    },
+    {
+      "id": "arithmetic-09",
+      "family": "arithmetic",
+      "english": "What is 57 minus 71?",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "subtract",
+          "args": [
+            {
+              "value": 57
+            },
+            {
+              "value": 71
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])-14(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "-14"
+        }
+      ]
+    },
+    {
+      "id": "statistics-09",
+      "family": "statistics",
+      "english": "Calculate the average of 57, 71, and 256.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          57,
+          71,
+          256
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])128(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 128
+        }
+      ]
+    },
+    {
+      "id": "questions-09",
+      "family": "questions",
+      "english": "Show only the resolved questions in this workspace.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_9_4999",
+            "text": "Which notebook is stamped record_9_4999?",
+            "status": "resolved",
+            "answer": "north"
+          },
+          {
+            "id": "other_record_9_4999",
+            "text": "Which cable was discarded?",
+            "status": "open"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "resolved"
+      },
+      "visible": [
+        "record_9_4999"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_9_4999"
+        }
+      ]
+    },
+    {
+      "id": "tasks-09",
+      "family": "tasks",
+      "english": "List the workspace tasks.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_9_6220",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_9_6220"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_9_6220"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-09",
+      "family": "history-summary",
+      "english": "Summarize this conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_9_4999 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_9_4999 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])2(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 2
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 1
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-09",
+      "family": "task-suspend",
+      "english": "Suspend the workspace task absent_inspection_9_6220.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_9_6220",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "absent_inspection_9_6220",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "not exist|not find|unknown|which task"
+      ],
+      "state": "unchanged"
+    },
+    {
+      "id": "history-status-09",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_9_4999 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_9_4999 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 3
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "not in the conversation"
+      ],
+      "fields": []
+    },
+    {
+      "id": "task-progress-09",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_9_6220",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_9_4999\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "absent_inspection_9_6220"
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "does not exist"
+      ],
+      "fields": []
+    },
+    {
+      "id": "file-read-09",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_9_4999.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_9_4999.txt",
+        "property": "Cargo seal record_9_4999 recorded.\n"
+      },
+      "expectedStatus": "blocked",
+      "visible": [
+        "missing|not found|does not exist"
+      ]
+    },
+    {
+      "id": "file-copy-09",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_9_4999.txt\" destination=\"/docs/record_9_4999-copy.txt\"",
+      "state": "unchanged",
+      "target": "/docs/record_9_4999-copy.txt",
+      "payload": "Cargo seal record_9_4999 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_9_4999-copy.txt",
+        "property": "Cargo seal record_9_4999 recorded.\n"
+      },
+      "visible": [
+        "missing|not found|does not exist"
+      ],
+      "expectedStatus": "blocked"
+    },
+    {
+      "id": "activation-09",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_9_3806\" status=\"draft\" version=1 owner=\"account_9_6609\"\n@a workspace.account name=\"account_9_6609\" plan=\"pro\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_9_3806\"",
+      "state": "activate",
+      "target": "workspace_9_3806",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-09",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 462,
+          "finish": 502
+        },
+        {
+          "begin": 392,
+          "finish": 449
+        },
+        {
+          "begin": 382,
+          "finish": 420
+        }
+      ],
+      "duration": 30,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "06:22",
+        "06:52"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 382,
+        "finish": 412
+      }
+    },
+    {
+      "id": "arithmetic-10",
+      "family": "arithmetic",
+      "english": "Add 80 and 76.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "value": 80
+            },
+            {
+              "value": 76
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])156(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "156"
+        }
+      ]
+    },
+    {
+      "id": "statistics-10",
+      "family": "statistics",
+      "english": "What is the mean of 80, 76, and 312?",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          80,
+          76,
+          312
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])156(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 156
+        }
+      ]
+    },
+    {
+      "id": "questions-10",
+      "family": "questions",
+      "english": "Which workspace questions are open?",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_10_9115",
+            "text": "Which map is stamped record_10_9115?",
+            "status": "open"
+          },
+          {
+            "id": "other_record_10_9115",
+            "text": "Which cable was discarded?",
+            "status": "resolved",
+            "answer": "south"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "open"
+      },
+      "visible": [
+        "record_10_9115"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_10_9115"
+        }
+      ]
+    },
+    {
+      "id": "tasks-10",
+      "family": "tasks",
+      "english": "Show the tasks in our current workspace.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_10_4605",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_10_4605"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_10_4605"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-10",
+      "family": "history-summary",
+      "english": "Give me a recap of the conversation history.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_10_9115 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_10_9115 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_10_9115 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])3(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 3
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-10",
+      "family": "task-suspend",
+      "english": "Put the task inspection_10_4605 on hold.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_10_4605",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_10_4605",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "suspend|on hold"
+      ],
+      "state": "suspend"
+    },
+    {
+      "id": "history-status-10",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_10_9115 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_10_9115 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_10_9115 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 1
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "solved"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-10",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_10_4605",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_10_9115\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_10_4605"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-10",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_10_9115.txt\" text=\"Cargo seal record_10_9115 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_10_9115.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_10_9115.txt",
+        "property": "Cargo seal record_10_9115 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_10_9115 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-10",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_10_9115.txt\" text=\"Cargo seal record_10_9115 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_10_9115.txt\" destination=\"/docs/record_10_9115-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_10_9115-copy.txt",
+      "payload": "Cargo seal record_10_9115 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_10_9115-copy.txt",
+        "property": "Cargo seal record_10_9115 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-10",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_10_6541\" status=\"active\" version=1 owner=\"account_10_965\"\n@a workspace.account name=\"account_10_965\" plan=\"pro\" version=1\n",
+      "context": "@known semantic-goal.info concept=\"workspace\" property=\"active\" quantity=1 theme=\"workspace_10_6541\" possessor=\"account_10_965\"\n",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_10_6541\"",
+      "state": "unchanged",
+      "target": "workspace_10_6541",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-10",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 654,
+          "finish": 694
+        },
+        {
+          "begin": 584,
+          "finish": 641
+        },
+        {
+          "begin": 574,
+          "finish": 612
+        }
+      ],
+      "duration": 60,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "09:34",
+        "10:34"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 574,
+        "finish": 634
+      }
+    },
+    {
+      "id": "arithmetic-11",
+      "family": "arithmetic",
+      "english": "Calculate 69 less 46.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "subtract",
+          "args": [
+            {
+              "value": 69
+            },
+            {
+              "value": 46
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])23(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "23"
+        }
+      ]
+    },
+    {
+      "id": "statistics-11",
+      "family": "statistics",
+      "english": "Find the average of 230, 69, and 46.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          69,
+          46,
+          230
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])115(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 115
+        }
+      ]
+    },
+    {
+      "id": "questions-11",
+      "family": "questions",
+      "english": "List our resolved questions.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_11_3688",
+            "text": "Which lever is stamped record_11_3688?",
+            "status": "resolved",
+            "answer": "north"
+          },
+          {
+            "id": "other_record_11_3688",
+            "text": "Which cable was discarded?",
+            "status": "open"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "resolved"
+      },
+      "visible": [
+        "record_11_3688"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_11_3688"
+        }
+      ]
+    },
+    {
+      "id": "tasks-11",
+      "family": "tasks",
+      "english": "What tasks are in this workspace?",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_11_7059",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_11_7059"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_11_7059"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-11",
+      "family": "history-summary",
+      "english": "Summarize the history of our conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_11_3688 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_11_3688 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_11_3688 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\""
+        },
+        {
+          "order": 4,
+          "status": "blocked",
+          "text": "Review record_11_3688 part 3",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])4(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 4
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-11",
+      "family": "task-suspend",
+      "english": "Pause inspection_11_7059 in this workspace.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_11_7059",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_11_7059",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "suspend|on hold"
+      ],
+      "state": "suspend"
+    },
+    {
+      "id": "history-status-11",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_11_3688 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_11_3688 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_11_3688 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\""
+        },
+        {
+          "order": 4,
+          "status": "blocked",
+          "text": "Review record_11_3688 part 3",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 4
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "blocked"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "blocked"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-11",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_11_7059",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_11_3688\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_11_7059"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-11",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_11_3688.txt\" text=\"Cargo seal record_11_3688 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_11_3688.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_11_3688.txt",
+        "property": "Cargo seal record_11_3688 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_11_3688 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-11",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_11_3688.txt\" text=\"Cargo seal record_11_3688 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_11_3688.txt\" destination=\"/docs/record_11_3688-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_11_3688-copy.txt",
+      "payload": "Cargo seal record_11_3688 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_11_3688-copy.txt",
+        "property": "Cargo seal record_11_3688 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-11",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_11_2973\" status=\"draft\" version=2 owner=\"account_11_6901\"\n@a workspace.account name=\"account_11_6901\" plan=\"basic\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_11_2973\"",
+      "state": "unchanged",
+      "target": "workspace_11_2973",
+      "visible": [
+        "blocked|not eligible|could not|no plan"
+      ],
+      "expectedStatus": "blocked"
+    },
+    {
+      "id": "availability-11",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 542,
+          "finish": 582
+        },
+        {
+          "begin": 472,
+          "finish": 529
+        },
+        {
+          "begin": 462,
+          "finish": 500
+        }
+      ],
+      "duration": 100,
+      "expectedStatus": "tool_stopped",
+      "state": "unchanged",
+      "visible": [
+        "no (?:continuous |fitting )?(?:slot|window|availability)"
+      ],
+      "fact": "availability-problem",
+      "factFields": {
+        "reason": "no-fitting-slot"
+      }
+    },
+    {
+      "id": "arithmetic-12",
+      "family": "arithmetic",
+      "english": "What is 65 plus 49?",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "value": 65
+            },
+            {
+              "value": 49
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])114(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "114"
+        }
+      ]
+    },
+    {
+      "id": "statistics-12",
+      "family": "statistics",
+      "english": "Calculate the average of 65, 49, and 228.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          65,
+          49,
+          228
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])114(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 114
+        }
+      ]
+    },
+    {
+      "id": "questions-12",
+      "family": "questions",
+      "english": "Show only the open questions in this workspace.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_12_9117",
+            "text": "Which pump is stamped record_12_9117?",
+            "status": "open"
+          },
+          {
+            "id": "other_record_12_9117",
+            "text": "Which cable was discarded?",
+            "status": "resolved",
+            "answer": "south"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "open"
+      },
+      "visible": [
+        "record_12_9117"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_12_9117"
+        }
+      ]
+    },
+    {
+      "id": "tasks-12",
+      "family": "tasks",
+      "english": "List the workspace tasks.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_12_7423",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_12_9117\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_12_7423"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_12_7423"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-12",
+      "family": "history-summary",
+      "english": "Summarize this conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_12_9117 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_12_9117\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_12_9117\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])1(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 1
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 1
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-12",
+      "family": "task-suspend",
+      "english": "Suspend the workspace task inspection_12_7423.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_12_7423",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_12_9117\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_12_7423",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "suspend|on hold"
+      ],
+      "state": "suspend"
+    },
+    {
+      "id": "history-status-12",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_12_9117 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_12_9117\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_12_9117\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 1
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "solved"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-12",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_12_7423",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_12_9117\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_12_7423"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-12",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_12_9117.txt\" text=\"Cargo seal record_12_9117 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_12_9117.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_12_9117.txt",
+        "property": "Cargo seal record_12_9117 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_12_9117 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-12",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_12_9117.txt\" text=\"Cargo seal record_12_9117 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_12_9117.txt\" destination=\"/docs/record_12_9117-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_12_9117-copy.txt",
+      "payload": "Cargo seal record_12_9117 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_12_9117-copy.txt",
+        "property": "Cargo seal record_12_9117 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-12",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_12_2462\" status=\"draft\" version=1 owner=\"account_12_2\"\n@a workspace.account name=\"account_12_2\" plan=\"pro\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_12_2462\"",
+      "state": "activate",
+      "target": "workspace_12_2462",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-12",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 580,
+          "finish": 620
+        },
+        {
+          "begin": 510,
+          "finish": 567
+        },
+        {
+          "begin": 500,
+          "finish": 538
+        }
+      ],
+      "duration": 30,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "08:20",
+        "08:50"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 500,
+        "finish": 530
+      }
+    },
+    {
+      "id": "arithmetic-13",
+      "family": "arithmetic",
+      "english": "Subtract 61 from 28.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "subtract",
+          "args": [
+            {
+              "value": 28
+            },
+            {
+              "value": 61
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])-33(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "-33"
+        }
+      ]
+    },
+    {
+      "id": "statistics-13",
+      "family": "statistics",
+      "english": "What is the mean of 28, 61, and 178?",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          28,
+          61,
+          178
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])89(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 89
+        }
+      ]
+    },
+    {
+      "id": "questions-13",
+      "family": "questions",
+      "english": "Which workspace questions are resolved?",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_13_3996",
+            "text": "Which sensor is stamped record_13_3996?",
+            "status": "resolved",
+            "answer": "north"
+          },
+          {
+            "id": "other_record_13_3996",
+            "text": "Which cable was discarded?",
+            "status": "open"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "resolved"
+      },
+      "visible": [
+        "record_13_3996"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_13_3996"
+        }
+      ]
+    },
+    {
+      "id": "tasks-13",
+      "family": "tasks",
+      "english": "Show the tasks in our current workspace.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_13_2943",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_13_2943"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_13_2943"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-13",
+      "family": "history-summary",
+      "english": "Give me a recap of the conversation history.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_13_3996 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_13_3996 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])2(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 2
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 1
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-13",
+      "family": "task-suspend",
+      "english": null,
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_13_2943",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "inspection_13_2943",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 2
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "revision"
+      ],
+      "state": "unchanged"
+    },
+    {
+      "id": "history-status-13",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_13_3996 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_13_3996 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 2
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "blocked"
+      ],
+      "fields": [
+        {
+          "path": "status",
+          "is": "blocked"
+        }
+      ]
+    },
+    {
+      "id": "task-progress-13",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_13_2943",
+            "status": "suspended",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_13_3996\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "inspection_13_2943"
+      },
+      "expectedStatus": "solved",
+      "visible": [
+        "1 of 2"
+      ],
+      "fields": [
+        {
+          "path": "supportedCount",
+          "is": 1
+        },
+        {
+          "path": "total",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "file-read-13",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_13_3996.txt\" text=\"Cargo seal record_13_3996 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_13_3996.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_13_3996.txt",
+        "property": "Cargo seal record_13_3996 recorded.\n"
+      },
+      "visible": [
+        "Cargo seal record_13_3996 recorded\\."
+      ]
+    },
+    {
+      "id": "file-copy-13",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n@f simulation.file path=\"/docs/record_13_3996.txt\" text=\"Cargo seal record_13_3996 recorded.\\n\" version=1\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_13_3996.txt\" destination=\"/docs/record_13_3996-copy.txt\"",
+      "state": "copy",
+      "target": "/docs/record_13_3996-copy.txt",
+      "payload": "Cargo seal record_13_3996 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_13_3996-copy.txt",
+        "property": "Cargo seal record_13_3996 recorded.\n"
+      },
+      "visible": [
+        "copy|copied"
+      ]
+    },
+    {
+      "id": "activation-13",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_13_5296\" status=\"active\" version=4 owner=\"account_13_301\"\n@a workspace.account name=\"account_13_301\" plan=\"pro\" version=1\n",
+      "context": "@known semantic-goal.info concept=\"workspace\" property=\"active\" quantity=4 theme=\"workspace_13_5296\" possessor=\"account_13_301\"\n",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_13_5296\"",
+      "state": "unchanged",
+      "target": "workspace_13_5296",
+      "visible": [
+        "activate|active"
+      ]
+    },
+    {
+      "id": "availability-13",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 499,
+          "finish": 539
+        },
+        {
+          "begin": 429,
+          "finish": 486
+        },
+        {
+          "begin": 419,
+          "finish": 457
+        }
+      ],
+      "duration": 60,
+      "expectedStatus": "solved",
+      "state": "unchanged",
+      "visible": [
+        "06:59",
+        "07:59"
+      ],
+      "fact": "availability-answer",
+      "factFields": {
+        "begin": 419,
+        "finish": 479
+      }
+    },
+    {
+      "id": "arithmetic-14",
+      "family": "arithmetic",
+      "english": "Compute the sum of 71 and 78.",
+      "intent": "answer.exact-rational-value",
+      "input": {
+        "expression": {
+          "op": "add",
+          "args": [
+            {
+              "value": 71
+            },
+            {
+              "value": 78
+            }
+          ]
+        }
+      },
+      "visible": [
+        "(?<![0-9.-])149(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "exact",
+          "is": "149"
+        }
+      ]
+    },
+    {
+      "id": "statistics-14",
+      "family": "statistics",
+      "english": "Find the average of 298, 71, and 78.",
+      "intent": "answer.descriptive-statistics",
+      "input": {
+        "values": [
+          71,
+          78,
+          298
+        ]
+      },
+      "visible": [
+        "(?<![0-9.-])149(?![0-9]|\\.[0-9])"
+      ],
+      "fields": [
+        {
+          "path": "mean",
+          "approx": 149
+        }
+      ]
+    },
+    {
+      "id": "questions-14",
+      "family": "questions",
+      "english": "List our open questions.",
+      "workspace": {
+        "questions": [
+          {
+            "id": "record_14_36",
+            "text": "Which notebook is stamped record_14_36?",
+            "status": "open"
+          },
+          {
+            "id": "other_record_14_36",
+            "text": "Which cable was discarded?",
+            "status": "resolved",
+            "answer": "south"
+          }
+        ]
+      },
+      "intent": "answer.workspace-questions",
+      "input": {
+        "status": "open"
+      },
+      "visible": [
+        "record_14_36"
+      ],
+      "forbidden": [
+        "discarded"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "record_14_36"
+        }
+      ]
+    },
+    {
+      "id": "tasks-14",
+      "family": "tasks",
+      "english": "What tasks are in this workspace?",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_14_2772",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "answer.workspace-tasks",
+      "input": {},
+      "visible": [
+        "inspection_14_2772"
+      ],
+      "fields": [
+        {
+          "path": "total",
+          "is": 1
+        },
+        {
+          "path": "rows.0.id",
+          "is": "inspection_14_2772"
+        }
+      ]
+    },
+    {
+      "id": "history-summary-14",
+      "family": "history-summary",
+      "english": "Summarize the history of our conversation.",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_14_36 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_14_36 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_14_36 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\""
+        }
+      ],
+      "intent": "answer.conversation-status-summary",
+      "input": {
+        "limit": 1000
+      },
+      "visible": [
+        "(?<![0-9.-])3(?![0-9]|\\.[0-9])",
+        "solved"
+      ],
+      "fields": [
+        {
+          "path": "turns",
+          "is": 3
+        },
+        {
+          "path": "statusCounts.solved",
+          "is": 2
+        }
+      ]
+    },
+    {
+      "id": "task-suspend-14",
+      "family": "task-suspend",
+      "english": "Suspend the workspace task absent_inspection_14_2772.",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_14_2772",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.suspend",
+      "input": {
+        "taskId": "absent_inspection_14_2772",
+        "reason": "The user requested a hold.",
+        "expectedRevision": 0
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "not exist|not find|unknown|which task"
+      ],
+      "state": "unchanged"
+    },
+    {
+      "id": "history-status-14",
+      "family": "history-status",
+      "history": [
+        {
+          "order": 1,
+          "status": "solved",
+          "text": "Review record_14_36 part 0",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\""
+        },
+        {
+          "order": 2,
+          "status": "blocked",
+          "text": "Review record_14_36 part 1",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\""
+        },
+        {
+          "order": 3,
+          "status": "solved",
+          "text": "Review record_14_36 part 2",
+          "original": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\"",
+          "effective": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\""
+        }
+      ],
+      "intent": "history.get-task-status",
+      "input": {
+        "turn": 4
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "not in the conversation"
+      ],
+      "fields": []
+    },
+    {
+      "id": "task-progress-14",
+      "family": "task-progress",
+      "workspace": {
+        "tasks": [
+          {
+            "id": "inspection_14_2772",
+            "status": "active",
+            "circuit": "@g semantic-goal.task concept=\"inspect\" agent=assistant theme=\"record_14_36\"",
+            "expected": [
+              "approval",
+              "inspection"
+            ],
+            "supported": [
+              "approval"
+            ]
+          }
+        ]
+      },
+      "intent": "task.progress",
+      "input": {
+        "taskId": "absent_inspection_14_2772"
+      },
+      "expectedStatus": "tool_stopped",
+      "visible": [
+        "does not exist"
+      ],
+      "fields": []
+    },
+    {
+      "id": "file-read-14",
+      "family": "file-read",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"read\" agent=assistant theme=\"/docs/record_14_36.txt\"",
+      "state": "unchanged",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_14_36.txt",
+        "property": "Cargo seal record_14_36 recorded.\n"
+      },
+      "expectedStatus": "blocked",
+      "visible": [
+        "missing|not found|does not exist"
+      ]
+    },
+    {
+      "id": "file-copy-14",
+      "family": "file-copy",
+      "mvp": "fs",
+      "stateText": "@d0 simulation.directory path=\"/\"\n@d1 simulation.directory path=\"/docs\"\n",
+      "context": "@d0 semantic-goal.info concept=\"directory\" location=\"/\"\n@d1 semantic-goal.info concept=\"directory\" location=\"/docs\"\n",
+      "request": "@g semantic-goal.task concept=\"copy\" agent=assistant theme=\"/docs/record_14_36.txt\" destination=\"/docs/record_14_36-copy.txt\"",
+      "state": "unchanged",
+      "target": "/docs/record_14_36-copy.txt",
+      "payload": "Cargo seal record_14_36 recorded.\n",
+      "fact": "content",
+      "factFields": {
+        "theme": "/docs/record_14_36-copy.txt",
+        "property": "Cargo seal record_14_36 recorded.\n"
+      },
+      "visible": [
+        "missing|not found|does not exist"
+      ],
+      "expectedStatus": "blocked"
+    },
+    {
+      "id": "activation-14",
+      "family": "activation",
+      "mvp": "activation",
+      "stateText": "@w workspace.resource name=\"workspace_14_8531\" status=\"draft\" version=4 owner=\"account_14_8420\"\n@a workspace.account name=\"account_14_8420\" plan=\"basic\" version=1\n",
+      "context": "",
+      "request": "@g semantic-goal.task concept=\"activate\" agent=assistant theme=\"workspace_14_8531\"",
+      "state": "unchanged",
+      "target": "workspace_14_8531",
+      "visible": [
+        "blocked|not eligible|could not|no plan"
+      ],
+      "expectedStatus": "blocked"
+    },
+    {
+      "id": "availability-14",
+      "family": "availability",
+      "mvp": "availability",
+      "windows": [
+        {
+          "begin": 526,
+          "finish": 566
+        },
+        {
+          "begin": 456,
+          "finish": 513
+        },
+        {
+          "begin": 446,
+          "finish": 484
+        }
+      ],
+      "duration": 100,
+      "expectedStatus": "tool_stopped",
+      "state": "unchanged",
+      "visible": [
+        "no (?:continuous |fitting )?(?:slot|window|availability)"
+      ],
+      "fact": "availability-problem",
+      "factFields": {
+        "reason": "no-fitting-slot"
+      }
+    }
+  ]
+}
