@@ -155,49 +155,24 @@ export async function startAgent(
     grammarText: compiled.arithmeticText,
     nativeIntents: Boolean(intents)
   });
-  const match = (sop, evidence) => {
-    const priorPassage = passageDialogue.ground(sop, evidence);
-    if (priorPassage.status === 'grounded') return priorPassage;
-    const common = dialogue.ground(sop, evidence);
-    if (common.status !== 'unmatched') return common;
-    const claim = claims(sop, evidence);
-    if (claim.status !== 'unmatched') return claim;
-    const arithmetic = math(sop, evidence);
-    if (arithmetic.status !== 'unmatched') return arithmetic;
-    const repeated = continuation.ground(sop, evidence);
-    if (repeated.status !== 'unmatched') return repeated;
-    if (worldFacts && evidence?.wholeQuestion) {
-      const world = tools.groundWorldFact(sop, {store: worldFacts});
-      if (world.status === 'grounded') return world;
+  const ground = tools.createGoalConsumer({
+    source: compiled.consumerText,
+    nativeIntents: Boolean(intents),
+    intentSource: compiled.routingText,
+    definitions,
+    resolveGivens: claimMemory.resolveGivens,
+    lowerers: {
+      'prior-source': passageDialogue.ground,
+      workspace: dialogue.ground,
+      'session-claims': claims,
+      arithmetic: math,
+      continuation: (sop, evidence) => continuation.ground(sop, evidence),
+      'typed-world': (sop, evidence, {intent}) => worldFacts && evidence?.wholeQuestion
+        ? tools.groundWorldFact(sop, {store: worldFacts, intent}) : null,
+      definition: (sop, evidence, {intent}) => tools.groundDefinition(sop, {...evidence, intent}),
+      'legacy-factual': tools.groundLegacyFactualQuery
     }
-    const definition = tools.groundDefinition(sop, evidence);
-    if (definition.status === 'grounded') return definition;
-    if (tools.readFactualQuery(sop)) {
-      const tool = 'knowledge.lookup-fact';
-      return {
-        status: 'grounded',
-        tool,
-        skill: 'entity-attribute',
-        requestText: tools.cognitiveRequest(tool, {sop})
-      };
-    }
-    return priorPassage.status === 'needs_input' ? priorPassage : common;
-  };
-  const ground = (sop, evidence) => {
-    const direct = match(sop, evidence);
-    if (direct.status !== 'unmatched') return direct;
-    const proven = claimMemory.resolveGivens(sop);
-    if (!proven) return direct;
-    const plan = match(proven.request, evidence);
-    if (!['grounded', 'needs_input'].includes(plan.status)) return direct;
-    const definition = definitions.find((d) => d.name === plan.tool);
-    if (definition?.kind === 'write' && definition.family !== 'session-claims')
-      return direct;
-    return {
-      ...plan,
-      evidence: {...plan.evidence, satisfiedGivens: proven.used, original: sop}
-    };
-  };
+  });
   const agentContext = {
     knowledgeStore: store,
     factualStore,
@@ -228,17 +203,23 @@ export async function startAgent(
         tools.loadLexiconZip
       ))
   };
-  async function runSymbolicReference(sop, evidence) {
-    if (!intents) return null;
-    const requestText = tools.lowerReferenceIntent(sop,evidence);
-    if (!requestText) return null;
-    const response = await session.submit({requestText});
+  function referenceResult(response) {
     const observation = tools.readReferenceIntentResult(response);
     return {
-      requestText, response, observation,
+      observation,
       dialogueObservation: tools.referenceObservationForDialogue(observation),
       stopped: tools.readReferenceIntentStop(response)
     };
+  }
+  function referencePlan(sop,{text,syntax,allowPassage=false}) {
+    if (!intents) return null;
+    const requestText = tools.lowerReferenceIntent(sop,{
+      text, syntax: Array.isArray(syntax) ? syntax.join('\n') : syntax,
+      wholeQuestion:true, allowPassage
+    });
+    if (!requestText) return null;
+    return {status:'grounded', reference:true, requestText,
+      intent:runtime.parseSop(requestText).wires[0].concept, evidence:{originalSemanticGoal:sop}};
   }
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
@@ -266,7 +247,8 @@ export async function startAgent(
   });
   return {
     ground,
-    runSymbolicReference,
+    referencePlan,
+    referenceResult,
     recoverFragment: math.recover,
     groundRelational(sop, text) {
       const plan = tools.groundRelationalProof(sop, {text});
@@ -286,10 +268,12 @@ export async function startAgent(
     },
     isReadOnly(plan) {
       return (
+        Boolean(plan.reference && intents) ||
         ['read', 'pure'].includes(definitions.find((tool) => tool.name === plan.tool)?.kind)
       );
     },
     async groundReference(sop, evidence) {
+      if (intents) return referencePlan(sop,{...evidence,allowPassage:true}) ?? {status:'unmatched'};
       const catalog = await tools.groundWorldCatalogFact(sop, {
         text: evidence.text,
         syntax: evidence.syntax,
@@ -342,7 +326,7 @@ export async function startAgent(
         return [String(term)];
       });
       return (
-        (definition?.description ?? plan.tool).replace(/[.]$/u, '') +
+        (definition?.description ?? plan.intent ?? plan.tool).replace(/[.]$/u, '') +
         (values.length ? ' (' + values.join(', ') + ')' : '')
       );
     },

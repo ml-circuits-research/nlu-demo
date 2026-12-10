@@ -125,6 +125,30 @@ export function createPipeline({
         let response = await agent.session.submit({
           requestText: plan.requestText
         });
+        if (plan.reference) {
+          const {observation, dialogueObservation, stopped} = agent.referenceResult(response);
+          const trace = {
+            request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
+            observation, stopped, proof: response.result?.assessments,
+            attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
+          };
+          if (stopped?.value?.question) {
+            agent.observe();
+            askForRecord(stopped.value, [trace]);
+            return;
+          }
+          stage(3, 'Symbolic intent · ' + response.status, JSON.stringify(trace, null, 2));
+          recordResponse(
+            {tool: dialogueObservation?.tool, requestText: plan.requestText},
+            {...response, observation: dialogueObservation},
+            Boolean(dialogueObservation)
+          );
+          send({
+            answer: observation?.summary ?? stopped?.summary ?? response.cnlText,
+            sources: observation?.value?.citations ?? stopped?.value?.citations ?? []
+          });
+          return;
+        }
         const carried =
           plans.length === 1 && agent.takePending({plan, response});
         if (carried?.ok && carried.questionId === response.question?.id) {
@@ -141,7 +165,8 @@ export function createPipeline({
         const stopped = stoppedRead(response);
         results.push({
           skill: plan.skill,
-          tool: plan.intent ? response.observation?.tool ?? response.result?.calls?.at(-1)?.handler : plan.tool,
+          tool: plan.intent ? response.observation?.tool ??
+            response.result?.calls?.at(-1)?.handler : plan.tool,
           ...(plan.intent && {intent: plan.intent}),
           request: plan.requestText,
           status: response.status,
@@ -484,32 +509,9 @@ export function createPipeline({
         return;
       }
       if (symbolicReference && !readingText && text === clean && goals.length === 1 && !unread.length) {
-        const routed = await agent.runSymbolicReference(goals[0].sop, {
-          text, syntax:syntax.join('\n'), wholeQuestion:true
-        });
-        if (routed) {
-          const {response, observation, dialogueObservation, stopped, requestText} = routed;
-          const calls = response.result?.calls ?? [];
-          const trace = {
-            request: requestText, status: response.status, calls, observation, stopped,
-            proof: response.result?.assessments,
-            attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
-          };
-          if (stopped?.value?.question) {
-            agent.observe();
-            askForRecord(stopped.value, [trace]);
-            return;
-          }
-          stage(3, 'Symbolic intent · ' + response.status, JSON.stringify(trace, null, 2));
-          recordResponse(
-            {tool: dialogueObservation?.tool, requestText},
-            {...response, observation: dialogueObservation},
-            Boolean(dialogueObservation)
-          );
-          send({
-            answer: observation?.summary ?? stopped?.summary ?? response.cnlText,
-            sources: observation?.value?.citations ?? stopped?.value?.citations ?? []
-          });
+        const reference = agent.referencePlan(goals[0].sop, {text, syntax});
+        if (reference) {
+          await execute([reference]);
           return;
         }
       }
@@ -656,7 +658,8 @@ export function createPipeline({
           [
             'missing-verified-source',
             'missing-history-selection',
-            'unresolved-encyclopedia-reference'
+            'unresolved-encyclopedia-reference',
+            'conflicting-goal-projections'
           ].includes(clarification.reason))
       ) {
         turn.status = 'needs_input';
@@ -823,8 +826,7 @@ export function createPipeline({
         return;
       }
       const replan =
-        plans.length === 1 &&
-        ['knowledge.lookup-fact', 'dictionary.define'].includes(plans[0].tool)
+        plans.length === 1 && plans[0].referenceOnMiss
           ? groundReference
           : undefined;
       await execute(plans, {replan});
