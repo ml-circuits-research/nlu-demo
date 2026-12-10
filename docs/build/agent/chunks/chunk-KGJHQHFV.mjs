@@ -2,7 +2,7 @@ import {
   guardsHold,
   normalizeFact,
   validateFact
-} from "./chunk-VPQSU64L.mjs";
+} from "./chunk-D46NYPYR.mjs";
 import {
   freshen,
   isGround,
@@ -10,7 +10,7 @@ import {
   stableKey,
   subst,
   variantKey
-} from "./chunk-ZXH2HQVJ.mjs";
+} from "./chunk-FN6ASBWX.mjs";
 
 // knowledge/retrieval-frontiers.mjs
 function enumerateRetrievalFrontiers({ catalog, state, goal, maxDepth = 18, maxPatterns = 128, maxExpansions = 5e3 }) {

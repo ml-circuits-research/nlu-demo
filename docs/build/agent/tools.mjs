@@ -15,14 +15,12 @@ import {
   registerToolDefinitions,
   result,
   workspaceRevisionText
-} from "./chunks/chunk-CZSCBJOZ.mjs";
-import {
-  readZipFiles
-} from "./chunks/chunk-DPM3QQ4Z.mjs";
+} from "./chunks/chunk-B26OJZIX.mjs";
 import {
   loadCatalog,
-  readInterchangeSop
-} from "./chunks/chunk-O7DXQFUO.mjs";
+  readInterchangeSop,
+  readZipFiles
+} from "./chunks/chunk-D46NYPYR.mjs";
 import {
   checkSemanticGoal,
   decodeValueReference,
@@ -135,8 +133,8 @@ function applySkill(skill, root, wires, byId, lexical) {
         if (!decode) return value;
         const terms = lexical.get(wire.id.$ref).filter((slot) => slot.key === key);
         if (!Array.isArray(value)) return literal(value, 0);
-        const items = value.map(literal);
-        return items.includes(void 0) ? void 0 : items;
+        const items2 = value.map(literal);
+        return items2.includes(void 0) ? void 0 : items2;
       }
       if (!isRef(value))
         return path.length === index + 2 && path.at(-1) === "concept" ? value : void 0;
@@ -206,12 +204,12 @@ async function listCapabilities(input, { knowledgeStore, signal }) {
   const page = await knowledgeStore.query(pattern, { limit, maxExamined: 512, cursor, snapshot, signal });
   if (!Array.isArray(page.records) || page.records.length > limit || typeof page.snapshot !== "string" || !page.snapshot || typeof page.complete !== "boolean" || (page.complete ? page.nextCursor !== null : typeof page.nextCursor !== "string" || !page.nextCursor || page.nextCursor === cursor) || snapshot !== null && page.snapshot !== snapshot || page.records.some((row) => typeof row.source !== "string" || !row.source || !matchRecord(pattern, row.fact, /* @__PURE__ */ new Map())))
     return invalid("The capability store returned an invalid page.");
-  const records = page.records.map(({ id, fact, source, observedAt }) => ({ ...fact, id, source, observedAt: observedAt ?? null }));
-  const summary = "Retrieved " + records.length + " registered capabilities." + (page.complete ? "" : " More matching records may be available.");
-  return result({ records, snapshot: page.snapshot, cursor: page.nextCursor }, summary, {
+  const records2 = page.records.map(({ id, fact, source, observedAt }) => ({ ...fact, id, source, observedAt: observedAt ?? null }));
+  const summary = "Retrieved " + records2.length + " registered capabilities." + (page.complete ? "" : " More matching records may be available.");
+  return result({ records: records2, snapshot: page.snapshot, cursor: page.nextCursor }, summary, {
     status: page.complete ? "ok" : "partial",
     epistemic: "observed",
-    evidence: records.map(({ id, source, observedAt }) => ({ id, source, observedAt }))
+    evidence: records2.map(({ id, source, observedAt }) => ({ id, source, observedAt }))
   });
 }
 var knowledgeTools = Object.freeze([{
@@ -312,23 +310,589 @@ function createArithmeticGrounder({ grammarText }) {
     return unsupported;
   };
 }
+
+// skills/dialogue/index.mjs
+var QUERY = "semantic-goal.query";
+var TASK = "semantic-goal.task";
+var types = /* @__PURE__ */ new Map([
+  ["fact", "memory.list-facts"],
+  ["question", "question.list"],
+  ["task", "task.list"],
+  ["conflict", "memory.find-conflicts"],
+  ["contradiction", "memory.find-conflicts"],
+  ["turn", "history.list-turns"]
+]);
+var summaries = /* @__PURE__ */ new Set(["history", "conversation", "chat", "session"]);
+var tools = /* @__PURE__ */ new Set([...types.values(), "history.summarize"]);
+var readActions = /* @__PURE__ */ new Set(["list", "show", "display", "enumerate", "retrieve", "find"]);
+var summarizeActions = /* @__PURE__ */ new Set(["summarize", "recap"]);
+var references = /* @__PURE__ */ new Set(["it", "they", "them", "those", "these", "one", "ones", "same"]);
+var localScopes = /* @__PURE__ */ new Set(["workspace", "conversation", "session", "chat"]);
+var localDeterminers = /* @__PURE__ */ new Set(["the", "this", "current", "present", "our"]);
+var neutralTime = /* @__PURE__ */ new Set(["now", "currently", "still", "so far", "to date"]);
+var neutralFrequency = /* @__PURE__ */ new Set(["again", "once more"]);
+var recordProperties = /* @__PURE__ */ new Set(["current", "recorded", "stored"]);
+var questionStatus = /* @__PURE__ */ new Map([
+  ["open", "open"],
+  ["unresolved", "open"],
+  ["unanswered", "open"],
+  ["pending", "open"],
+  ["outstanding", "open"],
+  ["resolved", "resolved"],
+  ["answered", "resolved"],
+  ["closed", "resolved"]
+]);
+var taskStatus = new Map(["active", "suspended", "completed", "cancelled"].map((status) => [status, status]));
+var statusByTool = /* @__PURE__ */ new Map([["question.list", questionStatus], ["task.list", taskStatus]]);
+var participant = (slot, name) => slot.kind === "atom" && slot.value === name;
+var items = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
+var lower = (value) => typeof value === "string" ? value.toLowerCase() : "";
+var detWords = /* @__PURE__ */ new Set(["the", "this", "these", "those", "all", "any", "which", "what"]);
+var syntaxTypes = new Map([
+  ...types,
+  ["facts", types.get("fact")],
+  ["questions", types.get("question")],
+  ["tasks", types.get("task")],
+  ["conflicts", types.get("conflict")],
+  ["contradictions", types.get("contradiction")],
+  ["turns", types.get("turn")]
+]);
+function syntaxEvidence(source, tool) {
+  const documents = items(source).filter(Boolean);
+  if (!documents.length)
+    return { safe: true, referential: false };
+  for (const doc of documents) {
+    let wires;
+    try {
+      wires = parseSop(doc).wires;
+    } catch {
+      return { safe: false, referential: false };
+    }
+    const byId = new Map(wires.map((wire) => [wire.id.$ref, wire]));
+    let referential = false, hasCategory = false;
+    for (const wire of wires) {
+      if (wire.type === "syntax.clause" && wire.negation)
+        return { safe: false, referential: false };
+      if (wire.type === "syntax.relation") {
+        const target = byId.get(wire.to?.$ref);
+        const parent = byId.get(wire.from?.$ref);
+        const marker = lower(wire.marker);
+        const inCurrentScope = ["in", "within"].includes(marker) && target?.type === "syntax.nominal" && localScopes.has(lower(target.head)) && items(target.dependent).every((value) => localDeterminers.has(lower(value)));
+        const nominalList = marker === "of" && lower(parent?.head) === "list" && syntaxTypes.get(lower(target?.head)) === tool;
+        if (!inCurrentScope && !nominalList && !(marker === "for" && lower(target?.head) === "me"))
+          return { safe: false, referential: false };
+        continue;
+      }
+      if (wire.type !== "syntax.nominal")
+        continue;
+      const noun = lower(wire.head);
+      const nominalTool = syntaxTypes.get(noun);
+      if (nominalTool) {
+        if (nominalTool !== tool)
+          return { safe: false, referential: false };
+        hasCategory = true;
+        const acceptedStatus = statusByTool.get(nominalTool);
+        if (!items(wire.dependent).every((value) => {
+          const word = lower(value);
+          return detWords.has(word) || recordProperties.has(word) || acceptedStatus?.has(word);
+        })) return { safe: false, referential: false };
+      }
+      referential ||= references.has(noun);
+    }
+    if (referential && !hasCategory)
+      return { safe: true, referential: true };
+  }
+  return { safe: true, referential: false };
+}
+function assessGoal(wires, prior) {
+  const root = wires[0];
+  if (!root)
+    return null;
+  const byId = new Map(wires.map((wire) => [wire.id, wire]));
+  const marked = /* @__PURE__ */ new Set([root.id]);
+  const attrs = root.attrs;
+  const fetch = readActions.has(attrs.concept);
+  const summarize = summarizeActions.has(attrs.concept);
+  const followup = root.type === "semantic-goal.answer" && attrs.focus === "only";
+  if (![QUERY, TASK].includes(root.type) && !followup)
+    return null;
+  const dereference = (slot) => slot.kind === "ref" ? byId.get(slot.value.$ref) : void 0;
+  const theme = root.slots.find((slot) => slot.key === "theme");
+  const subject = fetch || summarize ? dereference(theme ?? {}) : root;
+  const kind = subject?.attrs.concept ?? theme?.value;
+  const semanticReference = typeof kind === "string" && references.has(kind) || subject && subject.id !== root.id && subject.attrs.concept === void 0;
+  if (subject) marked.add(subject.id);
+  const referenced = Boolean(semanticReference || followup);
+  if (referenced && !prior)
+    return { referenced };
+  const tool = summarize && summaries.has(kind) ? "history.summarize" : referenced ? prior.tool : types.get(kind);
+  if (!tool || !fetch && !summarize && root.type !== QUERY && !followup)
+    return null;
+  const input = referenced ? { ...prior.input } : {};
+  const statuses = /* @__PURE__ */ new Set();
+  const supportedStatuses = statusByTool.get(tool);
+  function recordStatus(value) {
+    const status = supportedStatuses?.get(lower(value));
+    if (!status) return false;
+    statuses.add(status);
+    return true;
+  }
+  function scope(slot) {
+    const node = dereference(slot);
+    if (!node)
+      return localScopes.has(lower(slot.value));
+    if (!localScopes.has(node.attrs.concept) || !node.slots.every((value) => ["concept", "inferred"].includes(value.key) || value.key === "property" && localDeterminers.has(lower(value.value))))
+      return false;
+    marked.add(node.id);
+    return true;
+  }
+  function property(slot) {
+    if (recordProperties.has(lower(slot.value)) || recordStatus(slot.value))
+      return true;
+    const node = dereference(slot);
+    if (!node)
+      return false;
+    if (node.slots.every((value) => ["concept", "inferred"].includes(value.key)) && recordStatus(node.attrs.concept)) {
+      marked.add(node.id);
+      return true;
+    }
+    const predicate = node.attrs.concept;
+    const statusPredicate = ["be", "remain", "stay"].includes(predicate) && node.slots.every((value) => ["concept", "inferred"].includes(value.key) || value.key === "tense" && value.value === "present" || ["property", "manner"].includes(value.key) && supportedStatuses?.has(lower(value.value)));
+    if (!statusPredicate)
+      return false;
+    const values = node.slots.filter((value) => ["property", "manner"].includes(value.key));
+    if (!values.length)
+      return false;
+    for (const value of values) recordStatus(value.value);
+    marked.add(node.id);
+    return true;
+  }
+  function followupTopic(slot) {
+    const node = dereference(slot);
+    if (!node || node.attrs.concept !== "reply" || !node.slots.every((value) => ["concept", "inferred"].includes(value.key) || value.key === "possessor" && participant(value, "assistant")))
+      return false;
+    marked.add(node.id);
+    return true;
+  }
+  function allowed(slot, wire) {
+    const { key, value, kind: lexicalKind } = slot;
+    if (["concept", "inferred"].includes(key)) return true;
+    if (key === "agent" && wire === root) return participant(slot, "assistant");
+    if (key === "recipient" && wire === root) return participant(slot, "user");
+    if (key === "theme" && wire === root && (fetch || summarize)) return slot === theme;
+    if (key === "quantity") return lexicalKind === "atom" && ["all", "several"].includes(value);
+    if (key === "polarity") return wire === root && root.type === QUERY && value === "asked";
+    if (key === "tense") return value === "present";
+    if (key === "property") return property(slot);
+    if (key === "location" || key === "whole") return scope(slot);
+    if (key === "time") return neutralTime.has(lower(value));
+    if (key === "frequency") return neutralFrequency.has(lower(value));
+    if (key === "manner") return lower(value) === "please" || neutralTime.has(lower(value)) || recordStatus(value);
+    if (key === "focus" && followup) return value === "only";
+    if (key === "topic" && followup) return followupTopic(slot);
+    return false;
+  }
+  if (!(subject && subject !== root ? [root, subject] : [root]).every((wire) => wire.slots.every((slot) => allowed(slot, wire))) || marked.size !== wires.length || statuses.size > 1 || followup && statuses.size !== 1)
+    return null;
+  if (followup && attrs.concept !== void 0 && !references.has(attrs.concept) && types.get(attrs.concept) !== tool)
+    return null;
+  if (statuses.size === 1) input.status = statuses.values().next().value;
+  return { tool, input, referenced };
+}
+function safeRepeatInput(tool, value) {
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    return false;
+  return Object.entries(value).every(([key, term]) => key === "status" && [...statusByTool.get(tool)?.values() ?? []].includes(term));
+}
+function createDialogueGrounder({ ground }) {
+  let prior;
+  function groundDialogue(source, { syntax } = {}) {
+    const initial = ground(source);
+    if (initial.status === "grounded" && !tools.has(initial.tool))
+      return initial;
+    if (!["unmatched", "grounded"].includes(initial.status))
+      return initial;
+    const checked = checkSemanticGoal(source);
+    if (!checked.ok) return initial;
+    const projected = assessGoal(checked.wires, prior);
+    const tool = initial.status === "grounded" ? initial.tool : projected?.tool;
+    if (!tool) {
+      return projected?.referenced ? { status: "ambiguous", reason: "missing-dialogue-antecedent", message: "Which records should I show?" } : initial;
+    }
+    const evidence = syntaxEvidence(syntax, tool);
+    if (!evidence.safe)
+      return { status: "unmatched", reason: "unsupported-dialogue-scope" };
+    if (evidence.referential && prior?.tool !== tool)
+      return { status: "ambiguous", reason: "missing-dialogue-antecedent", message: "Which records should I show?" };
+    const referenced = projected?.referenced || evidence.referential;
+    if (initial.status === "grounded" && !referenced)
+      return initial;
+    if (!projected?.tool) return initial;
+    const input = evidence.referential ? { ...prior.input, ...projected.input } : projected.input;
+    const requestText = cognitiveRequest(projected.tool, input);
+    const validated = ground(requestText);
+    return validated.status === "grounded" && validated.tool === projected.tool ? { ...validated, skill: "dialogue-read", projection: referenced ? "continued-query" : "local-record-query" } : initial;
+  }
+  function observe({ plan, response } = {}) {
+    const tool = plan?.tool;
+    const input = response?.observation?.input;
+    prior = response?.status === "solved" && tools.has(tool) && safeRepeatInput(tool, input) ? { tool, input: { ...input } } : void 0;
+  }
+  return { ground: groundDialogue, observe };
+}
+
+// skills/factual/keys.mjs
+function normalizeKey(value) {
+  if (typeof value !== "string" || !value.trim() || value.length > 256) return null;
+  const key = value.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  return key || null;
+}
+
+// skills/factual/index.mjs
+var ASSOCIATION = /* @__PURE__ */ new Set(["have", "use"]);
+var list = (value) => value == null ? [] : Array.isArray(value) ? value : [value];
+var QUERY2 = "semantic-goal.query";
+var MAX_WIRES = 24;
+var QUERY_LIMIT = 16;
+var ROOT_FIELDS = /* @__PURE__ */ new Set(["id", "type", "concept", "possessor", "whole", "purpose", "property", "tense", "inferred"]);
+var ENTITY_FIELDS = /* @__PURE__ */ new Set(["id", "type", "concept", "name", "animacy", "gender"]);
+var LINK_FIELDS = /* @__PURE__ */ new Set(["id", "type", "concept", "agent", "tense"]);
+var allows = (wire, fields) => Object.keys(wire).every((key) => fields.has(key));
+var unresolved = (status, summary, value = {}) => result(value, summary, { status, epistemic: "summary" });
+function namesOf(wire) {
+  if (!wire || ![QUERY2, "semantic-goal.info"].includes(wire.type) || !allows(wire, ENTITY_FIELDS)) return [];
+  const names = list(wire.name);
+  if (names.length && names.every((name) => typeof name === "string" && name.length > 0)) return [names.join(" ")];
+  return typeof wire.concept === "string" && !wire.possessor && !wire.theme ? [wire.concept] : [];
+}
+function readFactualQuery(sop) {
+  if (typeof sop !== "string" || sop.length > 8192) return null;
+  let wires;
+  try {
+    ({ wires } = parseSop(sop));
+  } catch {
+    return null;
+  }
+  const [root] = wires;
+  if (root?.type !== QUERY2 || wires.length > MAX_WIRES || typeof root.concept !== "string") return null;
+  if (!allows(root, ROOT_FIELDS) || root.tense !== void 0 && root.tense !== "present") return null;
+  const byId = new Map(wires.map((wire) => [wire.id.$ref, wire]));
+  const entities = [], modifiers = [], consumed = /* @__PURE__ */ new Set([root.id.$ref]);
+  function addEntity(value) {
+    if (typeof value === "string" && !["user", "assistant", "asked"].includes(value)) {
+      entities.push(value);
+      return true;
+    }
+    if (!value?.$ref) return false;
+    const names = namesOf(byId.get(value.$ref));
+    if (!names.length) return false;
+    entities.push(...names);
+    consumed.add(value.$ref);
+    return true;
+  }
+  if (["possessor", "whole", "purpose"].some((slot) => !list(root[slot]).every(addEntity))) return null;
+  for (const property of list(root.property)) {
+    if (typeof property === "string") {
+      modifiers.push(property);
+      continue;
+    }
+    const relation = byId.get(property?.$ref);
+    if (relation?.type !== QUERY2 || !ASSOCIATION.has(relation.concept) || !allows(relation, LINK_FIELDS) || relation.tense !== void 0 && relation.tense !== "present" || !list(relation.agent).every(addEntity)) return null;
+    consumed.add(relation.id.$ref);
+  }
+  const entity = [...new Set(entities.map(normalizeKey).filter(Boolean))];
+  const attribute = normalizeKey([...modifiers, root.concept].join(" "));
+  return entity.length === 1 && attribute && consumed.size === wires.length ? { entity: entity[0], attribute } : null;
+}
+async function records(store, pattern, signal, snapshot = null) {
+  signal?.throwIfAborted();
+  let page;
+  try {
+    page = await store.query(pattern, { limit: QUERY_LIMIT, maxExamined: 128, signal, snapshot });
+  } catch (error) {
+    if (error.code === "stale_cursor") return { records: [], complete: false };
+    throw error;
+  }
+  signal?.throwIfAborted();
+  if (!Array.isArray(page.records) || typeof page.complete !== "boolean" || typeof page.snapshot !== "string" || snapshot !== null && page.snapshot !== snapshot) throw Error("Invalid fact-store result");
+  return page;
+}
+async function answerFactualQuery(sop, { store, signal } = {}) {
+  const request = readFactualQuery(sop);
+  if (!request) return unresolved("unsupported", "This lookup needs a semantic query for one entity and one attribute.");
+  if (typeof store?.query !== "function") return unresolved("unavailable", "The host has no factual knowledge store.");
+  const entityPage = await records(store, { concept: "world-entity-alias", alias: request.entity }, signal);
+  if (!entityPage.complete) return unresolved("partial", "Entity lookup did not complete within the fact-store budget.", request);
+  const entities = entityPage.records.map((row) => row.fact);
+  if (entities.length === 0) return unresolved("unknown", "There is no known entity for this name in the registered facts.", request);
+  if (entities.length > 1) return unresolved("ambiguous", "This name matches more than one entity.", { ...request, options: entities.map((entity2) => entity2.label) });
+  const [entity] = entities;
+  const attributePage = await records(store, { concept: "world-attribute-alias", alias: request.attribute }, signal, entityPage.snapshot);
+  if (!attributePage.complete) return unresolved("partial", "Attribute lookup did not complete within the fact-store budget.", request);
+  if (!attributePage.records.length) return unresolved("unknown", "This attribute is absent from the registered vocabulary.", request);
+  if (attributePage.records.length > 1) return unresolved("ambiguous", "This name matches more than one attribute.", request);
+  const attribute = attributePage.records[0].fact;
+  const page = await records(store, { concept: "world-attribute", entity: entity.entity, attribute: attribute.attribute }, signal, entityPage.snapshot);
+  if (!page.complete) return unresolved("partial", "Fact lookup did not complete within the fact-store budget.", request);
+  if (!page.records.length) return unresolved("unknown", "The registered source has no value for this entity and attribute.", request);
+  const values = page.records.map(({ fact, id, source, observedAt }) => ({
+    value: fact.value,
+    ...fact.unit && { unit: fact.unit },
+    id,
+    source,
+    observedAt: observedAt ?? null
+  }));
+  const shown = values.map(({ value, unit }) => unit ? value + " " + unit : value).join(", ");
+  const sources = [...new Set(values.map(({ source }) => source))];
+  return result(
+    { entity: entity.label, attribute: attribute.attribute, values },
+    attribute.label + " of " + entity.label + " is " + shown + ". Source " + sources.join(", ") + ".",
+    {
+      epistemic: "observed",
+      evidence: values.map(({ id, source, observedAt }) => ({ id, source, observedAt }))
+    }
+  );
+}
+var factualTools = Object.freeze([{
+  name: "knowledge.lookup-fact",
+  family: "knowledge",
+  kind: "read",
+  inputFields: [field("sop", "string", true, "A semantic-goal query about a named entity and attribute.")],
+  description: "Read an exact attribute of a named entity from an imported factual knowledge package.",
+  semantics: "A successful result reports source-asserted values. Unmatched and ambiguous names remain unresolved.",
+  limits: "A bounded scalar semantic query and at most 16 returned facts per store lookup.",
+  sample: { input: { sop: '@g semantic-goal.query concept="capital" possessor="Andorra"' } },
+  async run(input, { factualStore, signal } = {}) {
+    const answer = await answerFactualQuery(input?.sop, { store: factualStore, signal });
+    if (["ok", "partial"].includes(answer.status)) return answer;
+    const status = ["unsupported", "unavailable"].includes(answer.status) ? "invalid" : "not-found";
+    return { ...answer, status, value: { ...answer.value, reason: answer.status } };
+  }
+}]);
+
+// skills/claims/context.mjs
+function createGivenIndex() {
+  const known = /* @__PURE__ */ new Map();
+  const background = /* @__PURE__ */ new Set(["semantic-goal.profile", "semantic-goal.info"]);
+  function circuit(text) {
+    const parsed = checkSemanticGoal(text);
+    if (!parsed.ok || parsed.wires.length > 32) return null;
+    const byId = new Map(parsed.wires.map((w) => [w.id, w]));
+    function signature(root) {
+      const active = /* @__PURE__ */ new Set(), cache = /* @__PURE__ */ new Map();
+      function visit(wire) {
+        if (!wire || active.has(wire.id)) throw Error("Cyclic semantic premise");
+        if (cache.has(wire.id)) return cache.get(wire.id);
+        active.add(wire.id);
+        const slots = wire.slots.map((slot) => [slot.key, slot.kind, slot.kind === "ref" ? visit(byId.get(slot.raw.slice(1))) : slot.raw]);
+        active.delete(wire.id);
+        const key = JSON.stringify([wire.type, slots]);
+        if (key.length > 16384) throw Error("Semantic premise is too large");
+        cache.set(wire.id, key);
+        return key;
+      }
+      try {
+        return visit(root);
+      } catch {
+        return null;
+      }
+    }
+    return { wires: parsed.wires, byId, signature };
+  }
+  function record(sop, id) {
+    const c = circuit(sop);
+    if (!c || !background.has(c.wires[0].type)) return;
+    const key = c.signature(c.wires[0]);
+    if (key) known.set(key, id);
+  }
+  function resolve(sop) {
+    const c = circuit(sop), used = [], remove = /* @__PURE__ */ new Set();
+    if (!c) return null;
+    const root = c.wires[0];
+    for (const slot of root.slots) {
+      if (slot.key !== "given" || slot.kind !== "ref") continue;
+      const premise = c.byId.get(slot.raw.slice(1));
+      if (!premise || !background.has(premise.type)) continue;
+      const source = known.get(c.signature(premise));
+      if (source) {
+        remove.add(slot);
+        used.push({ wire: premise.id, statement: source });
+      }
+    }
+    if (!used.length) return null;
+    const reachable = /* @__PURE__ */ new Set();
+    function mark(w) {
+      if (reachable.has(w.id)) return;
+      reachable.add(w.id);
+      for (const slot of w.slots) if (!remove.has(slot) && slot.kind === "ref") mark(c.byId.get(slot.raw.slice(1)));
+    }
+    mark(root);
+    const request = c.wires.filter((w) => reachable.has(w.id)).map((w) => ["@" + w.id, w.type, ...w.slots.filter((s) => !remove.has(s)).map((s) => s.key + "=" + s.raw)].join(" ")).join("\n");
+    return checkSemanticGoal(request).ok ? { request, used } : null;
+  }
+  return { record, resolve };
+}
+
+// skills/claims/index.mjs
+var noMatch = Object.freeze({ status: "unmatched" });
+var simple = (value) => typeof value === "string" || Number.isSafeInteger(value);
+var inert = /* @__PURE__ */ new Set(["info", "profile", "query", "task"]);
+function reading(circuit) {
+  if (typeof circuit !== "string" || circuit.length > 8192 || !checkSemanticGoal(circuit).ok) return null;
+  const { wires } = parseSop(circuit);
+  if (wires.length > 16) return null;
+  const byId = new Map(wires.map((w) => [w.id.$ref, w])), seen = /* @__PURE__ */ new Set();
+  function visit(w, path) {
+    if (!w || path.has(w.id.$ref) || !inert.has(w.type.split(".")[1])) throw Error("Unsupported claim shape");
+    seen.add(w.id.$ref);
+    const terms = {};
+    for (const key of Object.keys(w).sort()) {
+      if (["id", "type"].includes(key)) continue;
+      if (["given", "inferred", "depends", "modality", "polarity", "condition"].includes(key)) throw Error("Qualified claim");
+      const resolve = (v) => v?.$ref ? visit(byId.get(v.$ref), /* @__PURE__ */ new Set([...path, w.id.$ref])) : v;
+      terms[key] = Array.isArray(w[key]) ? w[key].map(resolve) : resolve(w[key]);
+    }
+    return terms;
+  }
+  try {
+    const tree = visit(wires[0], /* @__PURE__ */ new Set());
+    return seen.size === wires.length ? { kind: wires[0].type.split(".")[1], tree } : null;
+  } catch {
+    return null;
+  }
+}
+var stable = (x) => JSON.stringify(x);
+function projections(circuit) {
+  const read = reading(circuit);
+  if (!read) return null;
+  let { tree, kind } = read;
+  if (kind === "task" && tree.concept === "remember" && tree.agent === "assistant" && Object.keys(tree).length === 3 && tree.theme && typeof tree.theme === "object" && !Array.isArray(tree.theme)) {
+    tree = tree.theme;
+    kind = "info";
+  }
+  if (!["profile", "info"].includes(kind) || !tree.concept || /"asked"/u.test(stable(tree))) return null;
+  const rows = [];
+  for (const [role, value] of Object.entries(tree)) {
+    if (["concept", "tense", "agent", "possessor"].includes(role) || !simple(value)) continue;
+    rows.push({ key: stable({ ...tree, [role]: "asked" }), value });
+  }
+  const keys = Object.keys(tree);
+  if (keys.every((k) => ["concept", "theme", "tense"].includes(k)) && (!tree.tense || tree.tense === "present")) {
+    const parts = Array.isArray(tree.theme) ? tree.theme : [tree.theme];
+    const entities = parts.filter((x) => x && typeof x === "object");
+    const values = parts.filter(simple);
+    if (entities.length === 1) {
+      const value = tree.concept === "be" ? values.length === 1 ? values[0] : void 0 : parts.length === 1 ? tree.concept : void 0;
+      if (value !== void 0) rows.push({ key: stable(entities[0]), value });
+    }
+  }
+  return rows.length ? rows : null;
+}
+function createClaimMemory() {
+  const records2 = /* @__PURE__ */ new Map(), operations = /* @__PURE__ */ new Map(), given = createGivenIndex();
+  return {
+    has: (key) => records2.has(key),
+    resolveGivens: given.resolve,
+    lookup: (key) => structuredClone(records2.get(key) ?? []),
+    record(circuit, text, operationId) {
+      const prior = operations.get(operationId);
+      if (prior) {
+        if (prior.circuit !== circuit || prior.text !== text) throw Error("Operation identity reused with different data");
+        return prior.id;
+      }
+      const rows = projections(circuit);
+      if (!rows || !operationId || !text || text.length > 4e3 || operations.size >= 256) throw Error("This statement exceeds the local claim profile");
+      const id = "statement_" + (operations.size + 1);
+      for (const { key, value } of rows) {
+        const list2 = records2.get(key) ?? [];
+        list2.push({ id, value, source: "user", text });
+        records2.set(key, list2);
+      }
+      given.record(circuit, id);
+      operations.set(operationId, { id, circuit, text });
+      return id;
+    }
+  };
+}
+function createClaimGrounder({ memory }) {
+  return (sop, { text } = {}) => {
+    const claim = projections(sop);
+    const read = reading(sop);
+    if (claim && text) return {
+      status: "grounded",
+      skill: "record-user-statement",
+      tool: "claims.record",
+      requestText: cognitiveRequest("claims.record", { circuit: sop, text })
+    };
+    if (read?.kind === "query" && (memory.has(stable(read.tree)) || read.tree.possessor === "user")) {
+      return { status: "grounded", skill: "recall-user-statement", tool: "claims.lookup", requestText: cognitiveRequest("claims.lookup", { circuit: sop }) };
+    }
+    return noMatch;
+  };
+}
+var claimTools = [
+  {
+    name: "claims.record",
+    family: "session-claims",
+    kind: "write",
+    idempotent: true,
+    description: "Retain a user-reported statement with its source in this chat.",
+    inputFields: [field("circuit", "string"), field("text", "string")],
+    async run({ circuit, text }, { claimMemory, operationId }) {
+      if (!claimMemory) return result({}, "The session has no claim store.", { status: "invalid" });
+      const id = claimMemory.record(circuit, text, operationId);
+      return result({ id, source: "user" }, "I\u2019ll remember that for this session.", { epistemic: "observed", evidence: [{ id, source: "user" }] });
+    }
+  },
+  {
+    name: "claims.lookup",
+    family: "session-claims",
+    kind: "read",
+    description: "Find previous user statements that match a semantic role query.",
+    inputFields: [field("circuit", "string")],
+    async run({ circuit }, { claimMemory }) {
+      const q = reading(circuit);
+      if (q?.kind !== "query" || !claimMemory) return result({}, "A semantic query and a session store are required.", { status: "invalid" });
+      const rows = claimMemory.lookup(stable(q.tree)), values = [...new Set(rows.map((r) => r.value))];
+      if (!values.length) return result({}, "You haven\u2019t told me that yet.", { status: "not-found", epistemic: "summary" });
+      const summary = values.length === 1 ? "You told me: " + values[0] + "." : "You have given different answers: " + values.join(", ") + ".";
+      return result({ values }, summary, { epistemic: "observed", evidence: rows });
+    }
+  }
+];
+
+// tools/conversation-tools.mjs
+var conversationToolDefinitions = Object.freeze([
+  ...defaultTools,
+  ...knowledgeTools,
+  ...factualTools,
+  ...claimTools
+]);
 export {
+  answerFactualQuery,
   bindingSchemas,
   buildToolCatalog,
+  claimTools,
   cognitiveRequest,
   cognitiveResult,
+  conversationToolDefinitions,
   createArithmeticGrounder,
   createBoundInvoker,
+  createClaimGrounder,
+  createClaimMemory,
   createConversationToolFixture,
   createConversationWorkspace,
+  createDialogueGrounder,
   createSkillGrounder,
   defaultToolByName,
   defaultToolSchemas,
   defaultTools,
+  factualTools,
   inspectToolBindings,
   knowledgeTools,
   loadToolBindings,
   loadToolZip,
+  readFactualQuery,
   registerToolDefinitions,
   skillSchemas,
   workspaceRevisionText

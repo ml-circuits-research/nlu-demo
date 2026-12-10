@@ -10,11 +10,11 @@ import {
   registerToolDefinitions,
   validateOutcomeFacts,
   workspaceRevisionText
-} from "./chunks/chunk-CZSCBJOZ.mjs";
+} from "./chunks/chunk-B26OJZIX.mjs";
 import {
   lookupGoalPattern,
   relevantRetrievalPatterns
-} from "./chunks/chunk-FN2Y6RP2.mjs";
+} from "./chunks/chunk-KGJHQHFV.mjs";
 import {
   actionFingerprint,
   applyToolAvailability,
@@ -40,6 +40,7 @@ import {
   prepareCatalog,
   projectSemanticContext,
   projectSemanticInfo,
+  readZipFiles,
   requiresNative,
   serializeNativeFacts,
   throwIfAborted,
@@ -47,13 +48,13 @@ import {
   validateCoverage,
   validateFact,
   withDeadline
-} from "./chunks/chunk-O7DXQFUO.mjs";
+} from "./chunks/chunk-D46NYPYR.mjs";
 import {
   createEpisodeCollector
-} from "./chunks/chunk-G4L6NHQZ.mjs";
+} from "./chunks/chunk-4LD5WAQ3.mjs";
 import {
   loadModel
-} from "./chunks/chunk-TPASOBB4.mjs";
+} from "./chunks/chunk-5CODFOHR.mjs";
 import {
   PriorityQueue,
   checkSemanticGoal,
@@ -4449,6 +4450,64 @@ function createVerifiedFeedbackRecorder({ sessionId = "feedback", maxOperations 
   return record2;
 }
 
+// lib/visible-history.mjs
+var maxTurns = 1e3;
+var maxCharacters = 4 * 1024 * 1024;
+var maxField = 1024 * 1024;
+function visibleHistory(source, engineTurns) {
+  const rows = source();
+  if (!Array.isArray(rows) || rows.length > maxTurns)
+    throw new TypeError("Host history must return at most " + maxTurns + " turn records");
+  const actualTurns = new Map(engineTurns.filter((turn) => turn.status !== "running").map((turn) => [turn.order, turn]));
+  const linked = /* @__PURE__ */ new Set();
+  let previous = 0;
+  let characters = 0;
+  function boundedText(value, label) {
+    if (value === void 0) return "";
+    if (typeof value !== "string" || value.length > maxField || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(value))
+      throw new TypeError("Invalid host history " + label);
+    characters += value.length;
+    if (characters > maxCharacters) throw new TypeError("Host history exceeds its text budget");
+    return value;
+  }
+  function circuit(value, label) {
+    const text = boundedText(value, label);
+    if (text && !checkSemanticGoal(text).ok) throw new TypeError("Invalid semantic-goal circuit in host history " + label);
+    return text;
+  }
+  return rows.flatMap((row) => {
+    if (!row || !Number.isSafeInteger(row.order) || row.order <= previous || typeof row.status !== "string" || !/^[a-z][a-z0-9_-]{0,63}$/u.test(row.status))
+      throw new TypeError("Host history order must increase and every turn needs a status");
+    previous = row.order;
+    if (row.status === "running") return [];
+    if (row.engineTurn !== void 0 && row.engineTurns !== void 0)
+      throw new TypeError("Use engineTurn or engineTurns for a host history row");
+    const linkedTurns = row.engineTurns ?? (row.engineTurn === void 0 ? [] : [row.engineTurn]);
+    if (!Array.isArray(linkedTurns) || linkedTurns.length > maxTurns)
+      throw new TypeError("Invalid host history engineTurns");
+    const records = linkedTurns.map((order, index) => {
+      const turn = actualTurns.get(order);
+      if (!turn || linked.has(order) || index && order <= linkedTurns[index - 1])
+        throw new TypeError("Host history engineTurns must identify distinct completed engine turns in order");
+      linked.add(order);
+      return turn;
+    });
+    const engine = records.length === 1 ? records[0] : void 0;
+    const text = boundedText(row.text, "text");
+    const original = circuit(row.original, "original") || engine?.original || "";
+    const effective = engine?.effective || circuit(row.effective, "effective");
+    return [{
+      order: row.order,
+      status: row.status,
+      text,
+      original,
+      effective,
+      observations: structuredClone(records.flatMap((turn) => turn.observations ?? [])),
+      exchanges: structuredClone(records.flatMap((turn) => turn.exchanges ?? []))
+    }];
+  });
+}
+
 // lib/thinking-session.mjs
 var clone3 = (x) => structuredClone(x);
 var ref8 = (id) => ({ $ref: id });
@@ -4499,10 +4558,12 @@ function replaceInput(text, input) {
   }
   return emitSemantic(all.filter((w) => !used.has(w.id.$ref) || reachable.has(w.id.$ref)), { sourceText: text });
 }
-function createThinkingSession({ sessionId = "thinking", intuitionModel, definitions: definitions2 = defaultTools, compiled = buildToolCatalog(definitions2), facts = [], tasks = [], questions = [], maxJobs = 100, maxSnapshotBytes = 32 * 1024 * 1024, runOptions = {}, clock = () => Date.now(), monotonicClock = now, context = {}, snapshotText } = {}) {
+function createThinkingSession({ sessionId = "thinking", intuitionModel, definitions: definitions2 = defaultTools, compiled = buildToolCatalog(definitions2), facts = [], tasks = [], questions = [], maxJobs = 100, maxSnapshotBytes = 32 * 1024 * 1024, runOptions = {}, historySource, clock = () => Date.now(), monotonicClock = now, context = {}, snapshotText } = {}) {
   if (!safe(sessionId) || !Number.isSafeInteger(maxJobs) || maxJobs < 1 || !Number.isSafeInteger(maxSnapshotBytes) || maxSnapshotBytes < 1) throw Error("Invalid thinking session configuration");
+  if (historySource !== void 0 && typeof historySource !== "function") throw new TypeError("historySource must be a read-only callback");
+  let hostHistory;
   let dialogue, sequence = 0, busy = false, lastJob = null, contextSeeded = false, workspaceContextRevision = null, confirmedSnapshot = null;
-  const history = () => (dialogue?.history ?? []).filter((turn) => turn.status !== "running"), workspace = createConversationWorkspace({ history, facts, tasks, questions });
+  const history = () => historySource ? hostHistory ?? visibleHistory(historySource, dialogue?.history ?? []) : (dialogue?.history ?? []).filter((turn) => turn.status !== "running"), workspace = createConversationWorkspace({ history, facts, tasks, questions });
   const feedbackRecorder = createVerifiedFeedbackRecorder({ sessionId: sessionId + "_feedback" });
   const registered = registerToolDefinitions(definitions2, { compiled, context: { ...context, workspace, history, intuitionModel, feedbackRecorder, monotonicClock, knowledgeStore: runOptions.knowledgeStore ?? context.knowledgeStore } });
   const jobs = /* @__PURE__ */ new Map();
@@ -4514,8 +4575,10 @@ function createThinkingSession({ sessionId = "thinking", intuitionModel, definit
     if (busy) throw Error("Only one thinking turn may run at a time");
     busy = true;
     try {
+      if (historySource) hostHistory = visibleHistory(historySource, dialogue.history);
       return await fn();
     } finally {
+      hostHistory = void 0;
       busy = false;
     }
   }
@@ -4796,8 +4859,16 @@ function createThinkingSession({ sessionId = "thinking", intuitionModel, definit
   }, get activeJob() {
     return lastJob ? clone3(jobs.get(lastJob)) : null;
   }, get history() {
-    return history();
+    return clone3(history());
   } };
+}
+
+// lib/intuition/model-zip.mjs
+async function loadIntuitionZip(input) {
+  const files = await readZipFiles(input, { maxBytes: 1024 * 1024, maxFiles: 8 });
+  const modelText = files.get("model.sop");
+  if (!modelText) throw new TypeError("The model archive must contain model.sop");
+  return loadModel(modelText);
 }
 export {
   checkSemanticGoal,
@@ -4809,6 +4880,7 @@ export {
   encodeInterchangeSop,
   interchangeSchemaText,
   loadCatalog,
+  loadIntuitionZip,
   loadModel,
   newExecutionId,
   parseSop,

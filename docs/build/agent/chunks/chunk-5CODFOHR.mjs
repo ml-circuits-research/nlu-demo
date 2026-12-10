@@ -293,9 +293,11 @@ function rankCandidates({ goal, candidates, model, limit = 16 }) {
   const ranked = candidates.map((candidate, i) => ({ candidate, score: scoreFeatures(model, features[i]), index: i })).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, limit).map(({ candidate, score }, index) => ({ candidate, score, rank: index + 1 }));
   return { candidates: ranked, complete: false, examined: candidates.length, modelId: model.id, scope: "supplied-candidate-pool" };
 }
-function serializeModel({ name, weights, output, bias, outputBias, seed, epoch, trainingGroups, validationGroups, trainingDigest, validationLoss }) {
+function serializeModel({ name, weights, output, bias, outputBias, seed, epoch, trainingGroups, validationGroups, trainingDigest, validationLoss, featureVersion = FEATURE_VERSION }) {
+  const inputs = featureCount(featureVersion);
+  if (!inputs) throw TypeError("Unknown intuition feature version");
   const ref = { $ref: "model" }, hidden = weights?.length ?? 0;
-  return serializeCircuit([{ id: ref, type: "intuition.model", name, format: 1, featureVersion: FEATURE_VERSION, inputs: FEATURE_NAMES.length, hidden, activation: hidden ? "tanh" : "linear", seed, epoch, trainingGroups, validationGroups, trainingDigest, validationLoss }, ...(weights ?? []).map((w, i) => ({ id: { $ref: "hidden_" + i }, type: "intuition.weight", model: ref, layer: "hidden", row: i, values: Array.from(w), bias: bias[i] })), { id: { $ref: "output" }, type: "intuition.weight", model: ref, layer: "output", row: 0, values: Array.from(output), bias: outputBias }]);
+  return serializeCircuit([{ id: ref, type: "intuition.model", name, format: 1, featureVersion, inputs, hidden, activation: hidden ? "tanh" : "linear", seed, epoch, trainingGroups, validationGroups, trainingDigest, validationLoss }, ...(weights ?? []).map((w, i) => ({ id: { $ref: "hidden_" + i }, type: "intuition.weight", model: ref, layer: "hidden", row: i, values: Array.from(w), bias: bias[i] })), { id: { $ref: "output" }, type: "intuition.weight", model: ref, layer: "output", row: 0, values: Array.from(output), bias: outputBias }]);
 }
 
 export {

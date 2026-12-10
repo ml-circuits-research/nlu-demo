@@ -13,26 +13,27 @@ import {
   random,
   solveCandidates,
   verifySupport
-} from "./chunk-KK3MWFEM.mjs";
+} from "./chunk-4LD5WAQ3.mjs";
 import {
-  loadModel,
-  modelSchemas,
-  rankCandidates,
-  scoreFeatures,
-  serializeModel
-} from "./chunk-3XW5A2M6.mjs";
-import {
+  CORRIDOR_FEATURE_VERSION,
   FEATURE_NAMES,
   FEATURE_VERSION,
   assertRankingInput,
   encodeFeatures,
   encodePool,
+  featureCount,
   lexicalScore,
+  loadModel,
+  modelSchemas,
   prepareFeatureContext,
+  rankCandidates,
+  scoreFeatures,
+  serializeModel,
   symbolicCorridorScore,
-  symbolicScore
-} from "./chunk-BNKIEFZC.mjs";
-import "./chunk-AOSK6DJO.mjs";
+  symbolicScore,
+  symbolicWeightedCorridor
+} from "./chunk-5CODFOHR.mjs";
+import "./chunk-FN6ASBWX.mjs";
 
 // lib/intuition/retrieval.mjs
 var terms = (roles) => Object.entries(roles ?? {}).filter(([k]) => !["polarity", "label", "relevance"].includes(k)).flatMap(([, v]) => Array.isArray(v) ? v : [v]).filter((v) => typeof v === "string");
@@ -88,8 +89,8 @@ var evaluationSchemas = {
   "intuition.negative-check": shape({ split: "string", method: "string", problems: "number", falseAccepted: "number", construction: "string" })
 };
 function rankBaseline({ method, episode, model }) {
-  const vectors = encodePool(episode.goal, episode.candidates), rng = random(episode.seed + 991);
-  return episode.candidates.map((candidate, i) => ({ candidate, score: method === "lexical" ? vectors[i][0] : method === "symbolic-local" ? symbolicScore(vectors[i]) : method === "symbolic-corridor" ? symbolicCorridorScore(vectors[i]) : method === "random" ? rng() : scoreFeatures(model, vectors[i]), index: i })).sort((a, b) => b.score - a.score || a.index - b.index);
+  const vectors = encodePool(episode.goal, episode.candidates, method === "symbolic-weighted" ? CORRIDOR_FEATURE_VERSION : model?.featureVersion), rng = random(episode.seed + 991);
+  return episode.candidates.map((candidate, i) => ({ candidate, score: method === "lexical" ? vectors[i][0] : method === "symbolic-local" ? symbolicScore(vectors[i]) : method === "symbolic-corridor" ? symbolicCorridorScore(vectors[i]) : method === "symbolic-weighted" ? symbolicWeightedCorridor(vectors[i]) : method === "random" ? rng() : scoreFeatures(model, vectors[i]), index: i })).sort((a, b) => b.score - a.score || a.index - b.index);
 }
 function evaluateDataset(episodes, { neural, linear, ks = [4, 8, 12, 24] } = {}) {
   const rows = [];
@@ -119,6 +120,7 @@ function evaluateDataset(episodes, { neural, linear, ks = [4, 8, 12, 24] } = {})
   return rows;
 }
 export {
+  CORRIDOR_FEATURE_VERSION,
   FEATURE_NAMES,
   FEATURE_VERSION,
   collectionSchemas,
@@ -133,6 +135,7 @@ export {
   evaluateDataset,
   evaluatePromotion,
   evaluationSchemas,
+  featureCount,
   generateDataset,
   generateProblem,
   lexicalScore,

@@ -11,8 +11,9 @@ import {
   throwIfAborted,
   typesCompatible,
   validateFact
-} from "./chunk-VPQSU64L.mjs";
+} from "./chunk-D46NYPYR.mjs";
 import {
+  PriorityQueue,
   checkSemanticGoal,
   createValueWriter,
   data,
@@ -29,7 +30,7 @@ import {
   unboxData,
   validateWires,
   walk
-} from "./chunk-ZXH2HQVJ.mjs";
+} from "./chunk-FN6ASBWX.mjs";
 
 // lib/progress.mjs
 var shape = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name2, type]) => [name2, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
@@ -607,11 +608,11 @@ var conversationTools = [
     if (input.text === void 0 && input.concept === void 0) error("invalid", "Supply literal text or a task concept");
     if (input.text !== void 0) text(input.text, "search text");
     if (input.concept !== void 0) text(input.concept, "concept");
-    return page(history(context).filter((row) => (input.text === void 0 || (row.original ?? "").includes(input.text) || (row.effective ?? "").includes(input.text)) && (input.concept === void 0 || rootConcept(row.original) === input.concept || rootConcept(row.effective) === input.concept)).map((row) => ({ turn: row.order, original: row.original ?? "", effective: row.effective ?? "", status: row.status ?? "unknown" })), input, "matching turns");
+    return page(history(context).filter((row) => (input.text === void 0 || (row.text ?? "").includes(input.text) || (row.original ?? "").includes(input.text) || (row.effective ?? "").includes(input.text)) && (input.concept === void 0 || rootConcept(row.original) === input.concept || rootConcept(row.effective) === input.concept)).map((row) => ({ turn: row.order, original: row.original ?? "", effective: row.effective ?? "", status: row.status ?? "unknown" })), input, "matching turns");
   }, { sample: { input: { text: "count" } } }),
   define("history.get-request", "conversation-history", "Retrieve the immutable original and effective circuit of one archived turn.", [field("turn", "integer")], (input, context) => {
     const row = turn(input, context);
-    return envelope({ turn: row.order, original: row.original ?? "", effective: row.effective ?? "", status: row.status ?? "unknown" }, "Turn " + row.order + " requested " + rootConcept(row.original) + " and used " + rootConcept(row.effective) + ".", { evidence: [{ turn: row.order, kind: "archived-request" }] });
+    return envelope({ turn: row.order, original: row.original ?? "", effective: row.effective ?? "", status: row.status ?? "unknown", ...row.text ? { text: row.text } : {} }, "Turn " + row.order + " requested " + rootConcept(row.original) + " and used " + rootConcept(row.effective) + ".", { evidence: [{ turn: row.order, kind: "archived-request" }] });
   }, { sample: { input: { turn: 1 } } }),
   define("history.get-observations", "conversation-history", "Retrieve tool observations, excluding rejected responses unless explicitly requested.", [field("turn", "integer"), field("includeRejected", "boolean", false), ...limitFields], (input, context) => {
     const row = turn(input, context);
@@ -2682,53 +2683,6 @@ var reasoningTools = [...logicTools, ...inductionTools, ...graphTools, ...cspToo
 if (reasoningTools.length !== 60 || new Set(reasoningTools.map((t) => t.name)).size !== 60) throw Error("The default reasoning library must contain exactly60 distinct operators");
 var reasoningToolByName = new Map(reasoningTools.map((tool) => [tool.name, tool]));
 
-// lib/priority-queue.mjs
-var PriorityQueue = class {
-  #items = [];
-  constructor(compare) {
-    this.compare = compare;
-  }
-  get size() {
-    return this.#items.length;
-  }
-  peek() {
-    return this.#items[0];
-  }
-  push(value) {
-    const items = this.#items;
-    let i = items.length;
-    items.push(value);
-    while (i > 0) {
-      const p = i - 1 >>> 1;
-      if (this.compare(items[p], value) <= 0)
-        break;
-      items[i] = items[p];
-      i = p;
-    }
-    items[i] = value;
-  }
-  pop() {
-    const items = this.#items;
-    if (!items.length)
-      return void 0;
-    const first = items[0], last = items.pop();
-    if (!items.length)
-      return first;
-    let i = 0;
-    while (i * 2 + 1 < items.length) {
-      let c = i * 2 + 1;
-      if (c + 1 < items.length && this.compare(items[c + 1], items[c]) < 0)
-        c++;
-      if (this.compare(last, items[c]) <= 0)
-        break;
-      items[i] = items[c];
-      i = c;
-    }
-    items[i] = last;
-    return first;
-  }
-};
-
 // tools/default/guidance.mjs
 var copy = (value) => structuredClone(value);
 var field3 = (name2, datatype, required = true) => ({ name: name2, datatype, required });
@@ -2951,7 +2905,7 @@ async function intuition(input, context) {
   if (!record2(input.goal) || !Array.isArray(input.candidates) || input.candidates.length > 1e4) return invalid("a goal and at most 10000 candidates are required");
   const limit = cap(input.limit, 16, 1e4);
   if (!limit) return invalid("limit must be positive");
-  const { rankCandidates } = await import("./intuition-T4KGSIH5.mjs");
+  const { rankCandidates } = await import("./intuition-VSMHTTJL.mjs");
   const ranked = rankCandidates({ goal: input.goal, candidates: input.candidates, model: context.intuitionModel, limit });
   return answer({ ranked: ranked.candidates, examined: ranked.examined, modelId: ranked.modelId, retrievalComplete: false }, "Ranked " + ranked.examined + " retrieved candidates; " + ranked.candidates.length + " are proposed for symbolic checking.", { epistemic: "candidate" });
 }
@@ -2987,10 +2941,11 @@ if (defaultTools.length !== 100 || new Set(defaultTools.map((tool) => tool.name)
 var defaultToolByName = new Map(defaultTools.map((tool) => [tool.name, tool]));
 
 export {
-  PriorityQueue,
   matchObserved,
   validateOutcomeFacts,
   makeProgressText,
+  result,
+  field2 as field,
   createConversationWorkspace,
   createConversationToolFixture,
   frontierStep,
