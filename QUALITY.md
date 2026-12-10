@@ -14,6 +14,8 @@ These measurements use different cohorts and metrics. Their gaps cannot be added
 
 The [rolling conversational evaluation](benchmarks/coqa/ROLLING.md) also scores the final reply by meaning, independently of tool identity. The first new panel contained 265 turns, with 44 normalized reference matches and five acceptable alternatives. Ten answers were plausible but wrong and 206 turns failed to give an answer. The inference traces split those 206 into 112 extractor stops, 93 general requests for clarification and one request for a named subject. A proposed fix must transfer to another complete batch.
 
+On the next 257-turn panel, the frozen focused-reading strategy recovered five semantically acceptable answers, returned one incomplete answer and one answer to the wrong relation. The other 250 replies stayed the same. The deployed native planner reproduced all 257 final replies. The first extractor's observed miss enabled a focused read, followed by the exact source verifier. Token F1 rose from 18.13 to 20.27. The native run used 553 registered calls versus 429 on the baseline. The third, separately drawn diagnostic panel yielded 19.32 F1 over 265 turns. [Evaluation protocol and paired results](benchmarks/coqa/ROLLING.md)
+
 The [MVP audit](ARCHITECTURE-AUDIT.md) distinguishes restored native planning from workflows that still depend on the host.
 
 ## Keeping evaluation independent
@@ -29,7 +31,7 @@ The latest complete NQ replay retained 77/3,610 exact matches and removed all 62
 
 ## Knowledge available to the chat
 
-The packaged build contains **72,868 SOP Lang wires** after counting identical SOP files once. A wire is one named SOP declaration. The language reader contributes 35,791 wires of schemas, lexical knowledge and grammar. Another 37,077 describe the agent, tools, skills, factual data, proof example and model metadata. Expanded packaging repeats some whole files for independently loadable components. Run `node scripts/count-knowledge.mjs` to reproduce the inventory from the shipped archives.
+The packaged build contains **72,936 SOP Lang wires** after counting identical SOP files once. A wire is one named SOP declaration. The language reader contributes 35,791 wires of schemas, lexical knowledge and grammar. Another 37,077 describe the agent, tools, skills, factual data, proof example and model metadata. Expanded packaging repeats some whole files for independently loadable components. Run `node scripts/count-knowledge.mjs` to reproduce the inventory from the shipped archives.
 
 | Source | Available in the chat | Representation |
 | --- | ---: | --- |
