@@ -1,3 +1,6 @@
+import {isDeepStrictEqual} from 'node:util';
+import {equivalentTraceTool,normalizeWorkbenchTrace} from '../trace.mjs';
+
 const SEARCH = 'knowledge.search-passages';
 const EXTRACT = 'knowledge.extract-passage-answer';
 const VERIFY = 'knowledge.verify-passage-answer';
@@ -53,14 +56,14 @@ export function exactSpan(answer, citation) {
 
 /** Recognize the single final span verification emitted by the shipped pipeline. */
 export function verifiedPassageReceipt(trace, visibleAnswer, visibleSources) {
-  if (!Array.isArray(trace) || !trace.length) return null;
-  const final = trace.at(-1), observation = final.observation;
-  if (final.tool !== VERIFY || final.status !== 'solved' || observation?.tool !== VERIFY ||
+  const {final,format,handlerIds:calls} = normalizeWorkbenchTrace(trace);
+  if (!final) return null;
+  const observation = final.observation;
+  if (!(final.tool === VERIFY || format === 'native' && equivalentTraceTool(final.tool,VERIFY)) || final.status !== 'solved' || observation?.tool !== final.tool ||
       observation.status !== 'ok' || observation.complete !== true || observation.epistemic !== 'observed') return null;
-  const calls = trace.flatMap(turn => (turn.calls ?? []).map(call => call.handler ?? call.tool));
   const search = calls.indexOf(SEARCH);
   const extract = calls.indexOf(EXTRACT, search + 1);
-  if (search < 0 || extract < 0 || calls.indexOf(VERIFY, extract + 1) < 0) return null;
+  if (search < 0 || extract < 0 || calls.indexOf(final.tool, extract + 1) < 0) return null;
   const {answer, citations, verdict} = observation.value ?? {};
   if (answer !== visibleAnswer || !Array.isArray(citations) || citations.length !== 1 ||
       !Array.isArray(observation.evidence) || !exactSpan(answer, citations[0])) return null;
@@ -72,6 +75,9 @@ export function verifiedPassageReceipt(trace, visibleAnswer, visibleSources) {
       !visibleSources.some(row => row?.id === citation.id && row.url === citation.url))) return null;
   const retrieval = final.sourceObservations?.find(row => row.tool === SEARCH && row.status === 'ok')?.value;
   const proposal = final.sourceObservations?.find(row => row.tool === EXTRACT && row.status === 'ok')?.value;
+  if (format === 'native' &&
+      (!isDeepStrictEqual(final.invocation.args.evidence_retrieval,retrieval) ||
+       !isDeepStrictEqual(final.invocation.args.evidence_proposal,proposal))) return null;
   const retrieved = Array.isArray(retrieval?.passages) && retrieval.passages.some(row =>
     row.id === citation.id && row.title === citation.title && row.url === citation.url && row.text === citation.text);
   if (!retrieved || proposal?.answer !== answer || proposal.passageId !== citation.id ||

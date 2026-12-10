@@ -6,6 +6,7 @@ import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {readFile,writeFile} from 'node:fs/promises';
 import {parseArgs} from 'node:util';
 import {createNodePipeline} from '../../scripts/node-pipeline.mjs';
+import {normalizeWorkbenchTrace} from '../trace.mjs';
 import {verifiedPassageReceipt} from '../evidence/metrics.mjs';
 import {exactMatch,factualReceiptAnswer,retrievedReceipt} from './scoring.mjs';
 import {auditTrainingOverlap,exactTrainingMatch,loadTrainingReference,verifyRetrievedReceipt} from './nq-reference.mjs';
@@ -31,13 +32,14 @@ async function evaluate({index,text,reader},resources){
       if('answer' in event){answer=event.answer;sources=event.sources??[];failed=Boolean(event.failed)}
     });
   }finally{await session.close()}
-  const calls=Array.isArray(trace)?trace.flatMap(p=>(p.calls??[]).map(c=>c.handler??c.tool)): [];
-  const receipt=Array.isArray(trace) && trace.at(-1)?.observation?.value;
+  const normalized=normalizeWorkbenchTrace(trace);
+  const {handlerIds:calls,final,status}=normalized;
+  const receipt=final?.observation?.value;
   const exact=receipt?.exact;
-  return {index,answer,exact,calls,cleanText,receiptAnswer:failed?null:factualReceiptAnswer(trace,answer),
-    passage:failed?null:verifiedPassageReceipt(trace,answer,sources)?.answer??null,
-    retrieved:failed?null:retrievedReceipt(trace,answer),
-    status:failed?'error':Array.isArray(trace)?trace.at(-1)?.status??'empty':trace.status??'unmatched'};
+  return {index,answer,exact,calls,cleanText,receiptAnswer:failed?null:factualReceiptAnswer(normalized,answer),
+    passage:failed?null:verifiedPassageReceipt(normalized,answer,sources)?.answer??null,
+    retrieved:failed?null:retrievedReceipt(normalized,answer),
+    status:failed?'error':status};
 }
 if(!isMainThread){
   const resources={readers:new Map()};

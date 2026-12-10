@@ -1,3 +1,5 @@
+import {equivalentTraceTool,normalizeWorkbenchTrace,traceHandler} from '../trace.mjs';
+
 const FACT_TOOL = 'knowledge.lookup-fact';
 const QA_TOOL = 'knowledge.answer-question';
 const QA_SOURCE = 'Natural Questions Open (train)';
@@ -11,11 +13,12 @@ export function exactMatch(answer, aliases) {
 }
 
 export function factualReceiptAnswer(trace, answer) {
-  if (!Array.isArray(trace) || trace.length !== 1 || !present(answer)) return null;
-  const [turn] = trace, observation = turn.observation;
-  if (turn.status !== 'solved' || turn.tool !== FACT_TOOL ||
-      !turn.calls?.some(call => call.handler === FACT_TOOL || call.tool === FACT_TOOL) ||
-      observation?.tool !== FACT_TOOL || observation.status !== 'ok' || !observation.complete ||
+  const {final:turn, turns,format} = normalizeWorkbenchTrace(trace);
+  if (turns.length !== 1 || !present(answer)) return null;
+  const observation = turn.observation;
+  if (turn.status !== 'solved' || !(turn.tool === FACT_TOOL || format === 'native' && equivalentTraceTool(turn.tool,FACT_TOOL)) ||
+      !turn.calls?.some(call => traceHandler(call) === turn.tool) ||
+      observation?.tool !== turn.tool || observation.status !== 'ok' || !observation.complete ||
       observation.epistemic !== 'observed' || observation.summary !== answer.trim()) return null;
 
   const {entity, values} = observation.value ?? {};
@@ -30,11 +33,11 @@ export function factualReceiptAnswer(trace, answer) {
 }
 
 export function retrievedReceipt(trace, answer) {
-  if (!Array.isArray(trace) || trace.length !== 1 || !present(answer)) return null;
-  const [turn] = trace;
+  const {final:turn, turns} = normalizeWorkbenchTrace(trace);
+  if (turns.length !== 1 || !present(answer)) return null;
   const observation = turn.observation;
   if (turn.status !== 'solved' || turn.tool !== QA_TOOL ||
-      !turn.calls?.some(call => (call.handler ?? call.tool) === QA_TOOL) ||
+      !turn.calls?.some(call => traceHandler(call) === QA_TOOL) ||
       observation?.tool !== QA_TOOL || observation.status !== 'ok' ||
       observation.complete !== true || observation.epistemic !== 'observed' ||
       observation.summary !== answer.trim()) return null;
