@@ -1,3 +1,4 @@
+import {conversationWithTextSources, refersToPassage} from './text-context.mjs';
 import {choiceQuestion, selectChoice} from './record-choice.mjs';
 import {interpretTurn, readerOrder} from './interpretation.mjs';
 import {createLanguage} from './language.mjs';
@@ -6,7 +7,8 @@ import {renderProgress} from './progress.mjs';
 import {asset, startAgent, sampleWorkspace} from './agent.mjs';
 // Share immutable build resources and one sequential inference engine across
 // isolated evaluations. Semantic and dialogue memory belong to each session.
-export function createPipeline({
+const engineOwner = new WeakMap();
+function createScopedPipeline({
   resources = {readers: new Map()},
   workspace = sampleWorkspace,
   readingText,
@@ -15,19 +17,24 @@ export function createPipeline({
   reader = 'auto',
   interpretationMode = 'tolerant',
   retryUnchanged = interpretationMode === 'tolerant',
-  history = []
-} = {}) {
+} = {}, archive = []) {
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
   readerOrder(reader, retryUnchanged);
   const strict = interpretationMode === 'strict';
   const sourceContext = readingText ? 'passage' : undefined;
+  const owner = {};
+  const localEngineRow = row => !engineOwner.has(row) || engineOwner.get(row) === owner;
+  const historyForAgent = () => archive.map(row => {
+    if (localEngineRow(row)) return row;
+    const {engineTurn, engineTurns, ...transcript} = row;
+    return transcript;
+  });
   let reportStatus;
   let pendingRecord;
   let language,
     agent,
     choices = [];
-  const archive = structuredClone(history);
   async function correct(text) {
     if (!resources.spellChecker) {
       const {createSpellChecker} = await import(
@@ -81,10 +88,10 @@ export function createPipeline({
     );
     return [response.cnlText, ...rows].join('\n');
   }
-  async function handleTurn({id, text, reader: turnReader = reader, spell, spellingMode}, emit) {
+  async function handleTurn({id, text, reader: turnReader = reader, spell, spellingMode}, emit, supplied) {
     const turn = {
       order: (archive.at(-1)?.order ?? 0) + 1,
-      text,
+      text: supplied?.originalInput ?? text,
       status: 'unmatched'
     };
     let interpretation = {mode: interpretationMode, path: 'dialogue-control', attempts: []};
@@ -100,6 +107,7 @@ export function createPipeline({
       if (data.answer) {
         if (data.failed) turn.status = 'error';
         if (semantic && agent?.checkGoal(semantic).ok) turn.original = semantic;
+        engineOwner.set(turn, owner);
         archive.push(turn);
       }
       emit({id, ...(data.answer && {interpretation}), ...data});
@@ -112,7 +120,7 @@ export function createPipeline({
         row.status !== 'running' &&
         !archive.some(
           (r) =>
-            r.engineTurn === row.order || r.engineTurns?.includes(row.order)
+            localEngineRow(r) && (r.engineTurn === row.order || r.engineTurns?.includes(row.order))
         )
       ) {
         turn.engineTurns ??= [];
@@ -427,11 +435,24 @@ export function createPipeline({
         });
         return;
       }
+      if (supplied?.board) {
+        const board = supplied.board;
+        agent = await startAgent(resources, workspace, historyForAgent, readingText, proof,
+          status => reportStatus(status), symbolicReference, interpretationMode);
+        interpretation = {mode:interpretationMode, path:'semantic-goal', reader:board.reader, attempts:board.attempts};
+        stage(0, 'Bound premises, rules and conclusion', text);
+        const readings = board.readings ?? [];
+        stage(1, 'Proposition readings', readings.flatMap(row => row.syntax ?? []).join('\n\n'));
+        stage(2, 'Formalized propositions and proof board',
+          [...readings.flatMap(row => row.goals ?? []), board.proof.text].join('\n\n'));
+        await execute([board.plan]);
+        return;
+      }
       const readers = readerOrder(turnReader, retryUnchanged);
       if (!language) language = await createLanguage(readers[0], resources);
       if (!agent) {
         send({status: 'Opening the tool library…'});
-        agent = await startAgent(resources, workspace, () => archive, readingText,
+        agent = await startAgent(resources, workspace, historyForAgent, readingText,
           proof, (status) => reportStatus(status), symbolicReference, interpretationMode);
       }
       send({status: 'Interpreting the request…'});
@@ -884,12 +905,34 @@ export function createPipeline({
   }
   return {
     handleTurn,
+    async acceptsFollowup({text, reader: turnReader = reader}) {
+      if (pendingRecord || choices.length || agent?.session.dialogue.pendingQuestion) return true;
+      if (!agent || (!proof && !readingText)) return false;
+      const [name] = readerOrder(turnReader, retryUnchanged);
+      language ??= await createLanguage(name, resources);
+      const probe = await language.preview(text, name);
+      try {
+        if (probe.error || probe.unread.length || probe.goals.length !== 1 ||
+            !agent.checkGoal(probe.goals[0].sop).ok) return false;
+        const sop = probe.goals[0].sop;
+        const evidence = {text, syntax:probe.syntax};
+        if (proof) return !strict && agent.groundProof(sop,evidence).status === 'grounded';
+        if (!strict && agent.previousSource(sop,evidence).status === 'grounded') return true;
+        const {wires} = agent.checkGoal(sop);
+        return refersToPassage(wires, readingText) &&
+          (await agent.projectSemantic(probe,{text})).status === 'grounded';
+      } finally { await probe.close(); }
+    },
     async close() {
       for (const choice of choices) await choice.close();
       await language?.close();
       await agent?.store.close();
     }
   };
+}
+
+export function createPipeline(options) {
+  return conversationWithTextSources(createScopedPipeline, options);
 }
 
 if (
