@@ -1,0 +1,115 @@
+{
+  "source": "ConvQuestions, Christmann et al. (CIKM 2019), public development set, CC BY 4.0",
+  "sourceUrl": "https://convex.mpi-inf.mpg.de/",
+  "archiveSha256": "8cb9ef96a1278f16bac4f1b44980eaee60e6a878649647e9249e57e9a764bcc4",
+  "demoRevision": "6164583a4194d0ec992b24cdfa98195af62fa4f6",
+  "toolkitRevision": "4ed8ee52a7ef7378ac3475662ec38b9b2032d32f",
+  "notes": "Ordinary English workspace Node turns with their own visible preceding replies. Proposed circuits express reviewed intent. The preserved constraint states a remaining obligation. No benchmark answer is supplied to the reader or planner.",
+  "cases": [
+    {
+      "dialogueId": "7072",
+      "turn": 3,
+      "precedingDialogue": [
+        {
+          "question": "What was the subtitle of The Hobbit?",
+          "answer": "There and Back Again"
+        },
+        {
+          "question": "Written by who?",
+          "answer": "I could not reliably identify the subject of your request. What should I look up or work on?"
+        }
+      ],
+      "question": "Published in what year?",
+      "spellingMode": "off",
+      "spelling": "Published in what year?",
+      "syntax": "@x0 syntax.clause form=interrogative verb=\"Published\"\n@x1 syntax.relation marker=\"in\" from=$x0 to=$x2\n@x2 syntax.nominal dependent=\"what\" head=\"year\"",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"publish\" tense=past time=\"year\"",
+      "reader": "rvss",
+      "attempts": [
+        {
+          "reader": "rvss",
+          "phase": "original",
+          "status": "unsupported-goal"
+        },
+        {
+          "reader": "brainvss",
+          "phase": "original",
+          "status": "unsupported-task"
+        }
+      ],
+      "failure": "The desired year became a literal time “year”. The date is unknown in the user request.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"publish\" tense=past time=asked",
+      "preservedConstraint": "The answer should be expressed as a year. The publication needs a discourse referent."
+    },
+    {
+      "dialogueId": "7707",
+      "turn": 3,
+      "precedingDialogue": [
+        {
+          "question": "FIFA was formed when?",
+          "answer": "I picked up the reference to “FIFA”. What would you like to find out about it?"
+        },
+        {
+          "question": "FIFA is short for what?",
+          "answer": "I picked up “short” in your question. Which person, place, or thing should I connect it to?"
+        }
+      ],
+      "question": "It operates from what country?",
+      "spellingMode": "off",
+      "spelling": "It operates from what country?",
+      "syntax": "@x0 syntax.nominal head=\"It\"\n@x1 syntax.clause form=interrogative verb=\"operates\" subject=$x0\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"what\" head=\"country\"",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"operate\" tense=present agent=\"FIFA\" source=\"country\"",
+      "reader": "rvss",
+      "attempts": [
+        {
+          "reader": "rvss",
+          "phase": "original",
+          "status": "unsupported-goal"
+        },
+        {
+          "reader": "brainvss",
+          "phase": "original",
+          "status": "unsupported-goal"
+        }
+      ],
+      "failure": "The country being asked for became the asserted source literal “country”.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"operate\" tense=present agent=\"FIFA\" source=asked",
+      "preservedConstraint": "The original question requests the country as the result type."
+    },
+    {
+      "dialogueId": "7930",
+      "turn": 3,
+      "precedingDialogue": [
+        {
+          "question": "When was the first episode of The Simpsons?",
+          "answer": "December 17, 1989"
+        },
+        {
+          "question": "Who made the show?",
+          "answer": "Justin Timberlake"
+        }
+      ],
+      "question": "Where is he from?",
+      "spellingMode": "off",
+      "spelling": "Where is he from?",
+      "syntax": "@x0 syntax.nominal head=\"Where\"\n@x1 syntax.clause form=interrogative verb=\"is\" subject=$x2\n@x2 syntax.nominal head=\"he\"\n@x3 syntax.relation marker=\"from\" from=$x1 to=$x0",
+      "semanticGoal": "@g1 semantic-goal.query concept=\"be\" tense=present agent=$q1 source=asked\n@q1 semantic-goal.query name=\"The\" name=\"Simpsons\"",
+      "reader": "rvss",
+      "attempts": [
+        {
+          "reader": "rvss",
+          "phase": "original",
+          "status": "unsupported-goal"
+        },
+        {
+          "reader": "brainvss",
+          "phase": "original",
+          "status": "unsupported-goal"
+        }
+      ],
+      "failure": "The semantic agent of the human pronoun became a television series title.",
+      "proposedSemanticGoal": "@g semantic-goal.query concept=\"be\" tense=present agent=$p source=asked\n@p semantic-goal.query concept=\"person\" animacy=human",
+      "preservedConstraint": "The asked source is a place of origin. The identity of the person must be established separately."
+    }
+  ]
+}

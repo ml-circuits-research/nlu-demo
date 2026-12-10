@@ -31,3 +31,11 @@ operator pairs, title boundaries, relative-clause bindings and genuine scope
 corrections. Record missing stages and incomplete readings separately from
 malformed or well-formed-but-wrong circuits. Keep this work separate from
 the downstream [obligation replay](../benchmarks/diagnostics/downstream-obligations.md).
+
+Three independently replayed public dialogue turns illustrate a distinction
+that wire validation alone misses. Two readings put a literal in a role whose
+value the user asked for. A third assigns a human pronoun to a television
+series. Each record includes the preceding system replies, selected syntax,
+semantic circuit, a schema-checked proposed circuit and the constraint left
+for the planner. These development examples are diagnostic records outside the
+runtime and the held-out evaluation. [ConvQuestions role loss](../fails/convquestions-role-loss.json)
