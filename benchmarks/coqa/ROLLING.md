@@ -27,3 +27,25 @@ The local Qwen4-35B-A3B Q4_K_M judge received two conversations per request, the
 Of the 206 unanswered turns, 112 stopped at the answer extractor, 93 produced a general request to clarify the passage, and one requested a named subject. In 109 of the 112 extractor stops a normalized nonpolar answer alias appears somewhere in the passage. This is an upper bound for extractive recovery. An alias can appear in an unrelated sentence. The counts prioritize improving source reading and contextual resolution.
 
 [Official scores](results/round-01-official.json) · [Per-turn automatic grades and second-review changes](results/round-01-semantic.json.gz)
+
+## First transfer to a disjoint batch
+
+The frozen candidate rereads an eligible supplied passage when the initial extraction finds no supported answer. Agreement between focused windows can produce a span for the same independent verifier. This experiment tested a bounded reader strategy. Its internal model calls are distinct from symbolic tool invocations.
+
+Round 1 gained four exact answers. The frozen candidate then encountered the next 17 conversations, covering 257 turns. Each arm kept its own conversation history. The baseline and candidate used the same questions, stories, initial reader and verification criteria. The judge received two conversations per call, except for the final single conversation.
+
+| Round 2 result | Baseline | Candidate |
+| --- | ---: | ---: |
+| Official CoQA exact match | 15.27 | 17.22 |
+| Official CoQA token F1 | 18.13 | 20.27 |
+| Acceptable and matched a normalized reference | 40 | 45 |
+| Acceptable alternative outside normalized references | 12 | 12 |
+| Plausible but wrong | 12 | 14 |
+| Obviously wrong | 1 | 1 |
+| No substantive answer | 192 | 185 |
+| Indeterminate | 0 | 0 |
+| Total turns | 257 | 257 |
+
+The candidate changed seven previously unanswered turns. Five became correct, one omitted a required part of the answer, and one answered who was asked rather than what was asked. Both the second review of these seven and the local judge classified the latter two as plausible but wrong. The other 250 visible replies and their automatic semantic grades stayed unchanged. Net acceptable answers increased from 52/257 to 57/257. The two new wrong replies remain included in the error count. The local judge passed its 27 repeated calibration checks in each arm. This is a single transfer panel and a tested candidate result.
+
+[Baseline official scores](results/round-02-official-baseline.json) · [Candidate official scores](results/round-02-official-candidate.json) · [Baseline semantic grades](results/round-02-baseline-semantic.json.gz) · [Candidate semantic grades](results/round-02-candidate-semantic.json.gz)
