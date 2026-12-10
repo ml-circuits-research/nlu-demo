@@ -42,7 +42,8 @@ export async function startAgent(
   historySource,
   readingText,
   proof,
-  reportStatus = () => {}
+  reportStatus = () => {},
+  symbolicReference = true
 ) {
   const [runtime, tools, knowledge] = await Promise.all([
     import('./build/agent/runtime.mjs'),
@@ -125,7 +126,15 @@ export async function startAgent(
     intuitionRanker = (input) =>
       rankGraphCandidates({...input, model: resources.graphModel});
   }
-  const definitions = tools.conversationToolDefinitions;
+  if (symbolicReference && compiled.routingText && !resources.referenceIntents) {
+    resources.referenceIntents = tools.prepareReferenceIntents(
+      tools.conversationToolDefinitions,
+      compiled.routingText,
+      compiled
+    );
+  }
+  const intents = symbolicReference && resources.referenceIntents;
+  const definitions = intents?.definitions ?? tools.conversationToolDefinitions;
   const passageDialogue = tools.createPassageDialogue({
     readingSource,
     knowledgeText: compiled.passageDialogueText
@@ -187,10 +196,52 @@ export async function startAgent(
       evidence: {...plan.evidence, satisfiedGivens: proven.used, original: sop}
     };
   };
+  const agentContext = {
+    knowledgeStore: store,
+    factualStore,
+    worldFacts,
+    worldCatalog,
+    proofWorkspace,
+    passageDialogue,
+    historySelection,
+    readingSource,
+    passageSearch: () =>
+      (resources.passageSearch ??= tools.createPassageSearch({
+        loadShard: (path) => fetch(asset('agent/passage-search/' + path))
+      })),
+    async passageQA() {
+      if (!resources.passageQA) {
+        reportStatus('Opening the passage reader…');
+        const {openPassageQA} = await import('./build/agent/passage-qa.mjs');
+        resources.passageQA = await openPassageQA({
+          assets: await bytes('agent/passage-qa-assets.zip')
+        });
+      }
+      reportStatus('Reading passages…');
+      return resources.passageQA;
+    },
+    claimMemory,
+    lexicon: async () =>
+      (resources.lexicon ??= await bytes('agent/lexicon.zip').then(
+        tools.loadLexiconZip
+      ))
+  };
+  async function runSymbolicReference(sop, evidence) {
+    if (!intents) return null;
+    const requestText = tools.lowerReferenceIntent(sop,evidence);
+    if (!requestText) return null;
+    const response = await session.submit({requestText});
+    const observation = tools.readReferenceIntentResult(response);
+    return {
+      requestText, response, observation,
+      dialogueObservation: tools.referenceObservationForDialogue(observation),
+      stopped: tools.readReferenceIntentStop(response)
+    };
+  }
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
     definitions,
-    compiled,
+    compiled: intents?.compiled ?? compiled,
     intuitionModel,
     intuitionRanker,
     historySource: () =>
@@ -204,36 +255,7 @@ export async function startAgent(
           return visible;
         }),
     ...workspace,
-    context: {
-      knowledgeStore: store,
-      factualStore,
-      worldFacts,
-      worldCatalog,
-      proofWorkspace,
-      passageDialogue,
-      historySelection,
-      readingSource,
-      passageSearch: () =>
-        (resources.passageSearch ??= tools.createPassageSearch({
-          loadShard: (path) => fetch(asset('agent/passage-search/' + path))
-        })),
-      async passageQA() {
-        if (!resources.passageQA) {
-          reportStatus('Opening the passage reader…');
-          const {openPassageQA} = await import('./build/agent/passage-qa.mjs');
-          resources.passageQA = await openPassageQA({
-            assets: await bytes('agent/passage-qa-assets.zip')
-          });
-        }
-        reportStatus('Reading passages…');
-        return resources.passageQA;
-      },
-      claimMemory,
-      lexicon: async () =>
-        (resources.lexicon ??= await bytes('agent/lexicon.zip').then(
-          tools.loadLexiconZip
-        ))
-    },
+    context: agentContext,
     runOptions: {knowledgeStore: store}
   });
   const continuation = tools.createContinuationGrounder({
@@ -242,6 +264,7 @@ export async function startAgent(
   });
   return {
     ground,
+    runSymbolicReference,
     recoverFragment: math.recover,
     groundRelational(sop, text) {
       const plan = tools.groundRelationalProof(sop, {text});

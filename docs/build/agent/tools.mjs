@@ -16,7 +16,7 @@ import {
   registerToolDefinitions,
   result,
   workspaceRevisionText
-} from "./chunks/chunk-ZDDPJ5M3.mjs";
+} from "./chunks/chunk-VETNDA66.mjs";
 import {
   sha256
 } from "./chunks/chunk-UW34FR44.mjs";
@@ -25,7 +25,7 @@ import {
   matchesDatatype,
   readInterchangeSop,
   readZipFiles
-} from "./chunks/chunk-SQDM42E7.mjs";
+} from "./chunks/chunk-R74NXXG7.mjs";
 import {
   solveCandidates
 } from "./chunks/chunk-NL5EFHE5.mjs";
@@ -38,6 +38,7 @@ import {
   matchRecord,
   parseSop,
   semanticGoalSchema,
+  serializeCircuit,
   stableKey,
   unboxData,
   unify,
@@ -61,7 +62,7 @@ async function loadToolZip(input) {
     compiled[field2] = files.get(name);
     parseSop(compiled[field2]);
   }
-  for (const [field2, name] of [["skillsText", "skills.sop"], ["arithmeticText", "arithmetic.sop"], ["passageDialogueText", "passage-dialogue.sop"]]) {
+  for (const [field2, name] of [["skillsText", "skills.sop"], ["arithmeticText", "arithmetic.sop"], ["passageDialogueText", "passage-dialogue.sop"], ["routingText", "routing.sop"]]) {
     if (!files.has(name)) continue;
     compiled[field2] = files.get(name);
     parseSop(compiled[field2]);
@@ -73,9 +74,9 @@ async function loadToolZip(input) {
 }
 
 // tools/skill-grounder.mjs
-var schema = (fields3) => ({
+var schema = (fields4) => ({
   open: false,
-  fields: Object.fromEntries(Object.entries(fields3).map(([name, type]) => [name, {
+  fields: Object.fromEntries(Object.entries(fields4).map(([name, type]) => [name, {
     type: type.replace(/\?$/, ""),
     required: !type.endsWith("?")
   }]))
@@ -134,8 +135,8 @@ function applySkill(skill, root, wires, byId, lexical) {
       if (!used.has(wire.id.$ref)) used.set(wire.id.$ref, /* @__PURE__ */ new Set());
       used.get(wire.id.$ref).add(key);
       const value = wire[key];
-      const last = index === path.length - 1;
-      if (last) {
+      const last2 = index === path.length - 1;
+      if (last2) {
         let literal = function(item, occurrence) {
           if (terms2[occurrence]?.kind === "atom" && item === "asked") return void 0;
           if (!isRef(item)) return item;
@@ -273,12 +274,12 @@ function evidenceTokens(text) {
   return tokens(text).flatMap((word2) => hyphenated(word2) ?? [word2]);
 }
 function underHundred(input, start) {
-  const token = input[start], compact = hyphenated(token);
+  const token2 = input[start], compact = hyphenated(token2);
   if (compact) return { value: tens.get(compact[0]) + small.get(compact[1]), end: start + 1 };
-  if (small.has(token)) return { value: small.get(token), end: start + 1 };
-  if (!tens.has(token)) return null;
+  if (small.has(token2)) return { value: small.get(token2), end: start + 1 };
+  if (!tens.has(token2)) return null;
   const one2 = small.get(input[start + 1]);
-  return one2 > 0 && one2 < 10 ? { value: tens.get(token) + one2, end: start + 2 } : { value: tens.get(token), end: start + 1 };
+  return one2 > 0 && one2 < 10 ? { value: tens.get(token2) + one2, end: start + 2 } : { value: tens.get(token2), end: start + 1 };
 }
 function group(input, start) {
   const head = underHundred(input, start);
@@ -374,10 +375,10 @@ function matchFrame(frame, input, operators) {
   let expression;
   for (let at = 2; at < input.length - 1; at++) {
     if (input[at] !== separator) continue;
-    const first = literal(input.slice(1, at)), second = literal(input.slice(at + 1));
-    if (!first || !second) continue;
+    const first2 = literal(input.slice(1, at)), second = literal(input.slice(at + 1));
+    if (!first2 || !second) continue;
     if (expression) return null;
-    expression = { op: frame.op, args: left === "A" ? [first, second] : [second, first] };
+    expression = { op: frame.op, args: left === "A" ? [first2, second] : [second, first2] };
   }
   return expression ?? null;
 }
@@ -476,7 +477,7 @@ function createArithmeticGrounder({ grammarText }) {
 
 // skills/dialogue/history-reference.mjs
 var list = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
-var only = (node, fields3) => Object.keys(node ?? {}).every((key) => ["id", "type", ...fields3].includes(key));
+var only = (node, fields4) => Object.keys(node ?? {}).every((key) => ["id", "type", ...fields4].includes(key));
 var lower = (value) => typeof value === "string" ? value.toLowerCase() : "";
 var actions = /* @__PURE__ */ new Set(["summarize", "recap"]);
 var delivery = /* @__PURE__ */ new Set(["give", "provide", "show"]);
@@ -494,7 +495,7 @@ function syntaxReference(source2) {
   if (root?.type !== "syntax.clause" || root.form !== "imperative" || !only(root, ["form", "verb", "complement", "modifier"]) || !list(root.modifier).every((modifier) => lower(modifier) === "please"))
     return null;
   const byId = new Map(wires.map((wire) => [wire.id.$ref, wire]));
-  const get = (ref4) => byId.get(ref4?.$ref);
+  const get = (ref5) => byId.get(ref5?.$ref);
   const reference = (node) => node?.type === "syntax.nominal" && only(node, ["head"]) && pronouns.has(lower(node.head));
   const verb = lower(root.verb);
   const complements = list(root.complement).map(get);
@@ -515,7 +516,7 @@ function isHistorySelectionRequest(goal, syntax) {
     const root = wires[0];
     if (!goalTypes.has(root?.type) || root.concept !== witness.verb || root.agent !== "assistant" || !only(root, ["concept", "agent", "theme", "recipient", "manner"]) || root.recipient !== void 0 && root.recipient !== "user" || root.manner !== void 0 && root.manner !== "please")
       return false;
-    const find = (ref4) => wires.find((wire) => wire.id.$ref === ref4?.$ref);
+    const find = (ref5) => wires.find((wire) => wire.id.$ref === ref5?.$ref);
     const reference = (value) => {
       const node = find(value);
       if (node?.type !== "semantic-goal.query" || !only(node, ["concept", "possessor", "inferred"]))
@@ -672,23 +673,23 @@ function localScopeWitnesses(sources2) {
     return flags;
   }
   const nodes = new Map(wires.map((w) => [w.id.$ref, w]));
-  const get = (ref4) => nodes.get(ref4?.$ref);
+  const get = (ref5) => nodes.get(ref5?.$ref);
   const relations = wires.filter((w) => w.type === "syntax.relation");
   const root = wires[0];
   const complements = list2(root?.complement).map(get);
   if (root?.type === "syntax.clause" && !root.negation) {
-    const record = complements.length === 1 ? complements[0] : void 0;
+    const record2 = complements.length === 1 ? complements[0] : void 0;
     const relation2 = relations.length === 1 ? relations[0] : void 0;
-    if (isBareNominal(record)) {
-      const noun = lower2(record.head);
-      const modifiers2 = list2(record.dependent).map(lower2);
+    if (isBareNominal(record2)) {
+      const noun = lower2(record2.head);
+      const modifiers2 = list2(record2.dependent).map(lower2);
       for (const term of modifiers2)
         if (isLocalRecordProperty(term, noun)) flags.add(`compound:${noun}:${term}`);
       if (modifiers2.includes("our") && noun === "history" && modifiers2.some((term) => historyScopes.has(term)))
         flags.add("shared-history-compound");
     }
     if (root.form === "imperative" && only2(root, ["form", "verb", "complement"]) && complements.length === 2 && wires.length === 3 && complements.every(isBareNominal) && historyScopes.has(lower2(complements[0].head)) && list2(complements[0].dependent).every((d) => ["the", "this", "our", "current"].includes(lower2(d))) && history.has(lower2(complements[1].head))) flags.add(`split-history-compound:${lower2(complements[0].head)}`);
-    if (root.form === "imperative" && list2(root.modifier).map(lower2).join(" ") === "instead" && only2(root, ["form", "verb", "modifier", "complement"]) && record?.type === "syntax.nominal" && only2(record, ["head", "dependent"]) && records.has(lower2(record.head)) && relation2?.from?.$ref === record.id.$ref && isLocalScope(relation2, get(relation2.to)) && list2(get(relation2.to).dependent).some((d) => ["this", "current", "present", "our"].includes(lower2(d)))) flags.add("local-scope-correction");
+    if (root.form === "imperative" && list2(root.modifier).map(lower2).join(" ") === "instead" && only2(root, ["form", "verb", "modifier", "complement"]) && record2?.type === "syntax.nominal" && only2(record2, ["head", "dependent"]) && records.has(lower2(record2.head)) && relation2?.from?.$ref === record2.id.$ref && isLocalScope(relation2, get(relation2.to)) && list2(get(relation2.to).dependent).some((d) => ["this", "current", "present", "our"].includes(lower2(d)))) flags.add("local-scope-correction");
   }
   for (const w of wires) {
     if (w.type === "syntax.clause" && list2(w.modifier).map(lower2).join(" ") === "so far" && history.has(lower2(get(w.complement)?.head)))
@@ -883,10 +884,10 @@ function assessGoal(wires, prior, scopeEvidence) {
     const statusPredicate = ["be", "remain", "stay"].includes(predicate) && node.slots.every((value) => ["concept", "inferred"].includes(value.key) || value.key === "tense" && value.value === "present" || ["property", "manner"].includes(value.key) && supportedStatuses?.has(lower3(value.value)));
     if (!statusPredicate)
       return false;
-    const values = node.slots.filter((value) => ["property", "manner"].includes(value.key));
-    if (!values.length)
+    const values2 = node.slots.filter((value) => ["property", "manner"].includes(value.key));
+    if (!values2.length)
       return false;
-    for (const value of values) recordStatus(value.value);
+    for (const value of values2) recordStatus(value.value);
     marked.add(node.id);
     return true;
   }
@@ -1013,7 +1014,7 @@ var QUERY_LIMIT = 16;
 var ROOT_FIELDS = /* @__PURE__ */ new Set(["id", "type", "concept", "possessor", "whole", "purpose", "property", "tense", "inferred"]);
 var ENTITY_FIELDS = /* @__PURE__ */ new Set(["id", "type", "concept", "name", "animacy", "gender"]);
 var LINK_FIELDS = /* @__PURE__ */ new Set(["id", "type", "concept", "agent", "tense"]);
-var allows = (wire, fields3) => Object.keys(wire).every((key) => fields3.has(key));
+var allows = (wire, fields4) => Object.keys(wire).every((key) => fields4.has(key));
 var unresolved = (status2, summary, value = {}) => result(value, summary, { status: status2, epistemic: "summary" });
 function namesOf(wire) {
   if (!wire || ![QUERY2, "semantic-goal.info"].includes(wire.type) || !allows(wire, ENTITY_FIELDS)) return [];
@@ -1096,21 +1097,21 @@ async function answerFactualQuery(sop, { store, signal } = {}) {
   const page = await records2(store, { concept: "world-attribute", entity: entity.entity, attribute: attribute.attribute }, signal, entityPage.snapshot);
   if (!page.complete) return unresolved("partial", "Fact lookup did not complete within the fact-store budget.", request);
   if (!page.records.length) return unresolved("unknown", "The registered source has no value for this entity and attribute.", request);
-  const values = page.records.map(({ fact, id, source: source2, observedAt }) => ({
+  const values2 = page.records.map(({ fact, id, source: source2, observedAt }) => ({
     value: fact.value,
     ...fact.unit && { unit: fact.unit },
     id,
     source: source2,
     observedAt: observedAt ?? null
   }));
-  const shown = values.map(({ value, unit }) => unit ? value + " " + unit : value).join(", ");
-  const sources2 = [...new Set(values.map(({ source: source2 }) => source2))];
+  const shown = values2.map(({ value, unit }) => unit ? value + " " + unit : value).join(", ");
+  const sources2 = [...new Set(values2.map(({ source: source2 }) => source2))];
   return result(
-    { entity: entity.label, attribute: attribute.attribute, values },
+    { entity: entity.label, attribute: attribute.attribute, values: values2 },
     attribute.label + " of " + entity.label + " is " + shown + ". Source " + sources2.join(", ") + ".",
     {
       epistemic: "observed",
-      evidence: values.map(({ id, source: source2, observedAt }) => ({ id, source: source2, observedAt }))
+      evidence: values2.map(({ id, source: source2, observedAt }) => ({ id, source: source2, observedAt }))
     }
   );
 }
@@ -1173,7 +1174,7 @@ function createGivenIndex() {
     }
     return { wires: parsed.wires, byId, signature };
   }
-  function record(sop, id) {
+  function record2(sop, id) {
     const c = circuit(sop);
     if (!c || !background.has(c.wires[0].type)) return;
     const key = c.signature(c.wires[0]);
@@ -1204,7 +1205,7 @@ function createGivenIndex() {
     const request = c.wires.filter((w) => reachable.has(w.id)).map((w) => ["@" + w.id, w.type, ...w.slots.filter((s) => !remove.has(s)).map((s) => s.key + "=" + s.raw)].join(" ")).join("\n");
     return checkSemanticGoal(request).ok ? { request, used } : null;
   }
-  return { record, resolve };
+  return { record: record2, resolve };
 }
 
 // skills/claims/admission.mjs
@@ -1254,8 +1255,8 @@ function syntaxAdmission(source2, explicit) {
       if (index.get(from).type === "syntax.nominal" && index.get(to).type === "syntax.clause") {
         const marker = word(wire.marker);
         const who = index.get(ref(index.get(to).subject));
-        const token = marker || word(who?.head);
-        if (relatives.has(token)) relativeLinks.push({ from, token });
+        const token2 = marker || word(who?.head);
+        if (relatives.has(token2)) relativeLinks.push({ from, token: token2 });
       }
     }
     if (wire.type === "syntax.clause") {
@@ -1267,9 +1268,9 @@ function syntaxAdmission(source2, explicit) {
       }
     }
     if (wire.type === "syntax.coordination") {
-      const [first, ...rest] = list4(wire.conjunct).map(ref);
-      if (wire.conjunction === "and") for (const later of rest) subordinate(first, later);
-      for (const term of [first, ...rest]) linked(id, term);
+      const [first2, ...rest] = list4(wire.conjunct).map(ref);
+      if (wire.conjunction === "and") for (const later of rest) subordinate(first2, later);
+      for (const term of [first2, ...rest]) linked(id, term);
     }
   }
   const roots = clauses.filter((clause3) => !embedded.has(ref(clause3.id)));
@@ -1294,7 +1295,7 @@ function syntaxAdmission(source2, explicit) {
   }
   return {
     missing: clauses.some(missingComplement),
-    relatives: relativeLinks.filter(({ from }) => reachable.has(from)).map(({ token }) => token),
+    relatives: relativeLinks.filter(({ from }) => reachable.has(from)).map(({ token: token2 }) => token2),
     contracted: contractedCopula.test(word(main.verb)),
     subjectHead: word(index.get(ref(main.subject))?.head),
     interrogative: clauses.some((clause3) => list4(clause3.modifier).some((term) => /^(?:how|why|what|where|when)$/iu.test(word(term))))
@@ -1303,7 +1304,7 @@ function syntaxAdmission(source2, explicit) {
 function statementAdmission(read, text, syntax) {
   if (!read || typeof text !== "string" || !text.trim() || text.length > 4e3) return "unsupported-assertion";
   const surface = text.trim().replace(/"(?:[^"\\]|\\.)*"|“[^”]*”/gu, " quoted ").trim();
-  const tokens2 = [...surface.matchAll(interrogatives)].map(([token]) => word(token));
+  const tokens2 = [...surface.matchAll(interrogatives)].map(([token2]) => word(token2));
   if (/\?/u.test(surface) || inversion.test(surface) || /^(?:who|whom|whose|what|where|when|which|why|how)\b/iu.test(surface))
     return "interrogative-assertion";
   const explicit = read.kind === "task" && read.tree.concept === "remember" && remember.test(surface);
@@ -1321,8 +1322,8 @@ function statementAdmission(read, text, syntax) {
     return "claim-confirmation-required";
   }
   const relativeTokens = form?.relatives.slice() ?? [];
-  for (const token of tokens2) {
-    const match = relativeTokens.indexOf(token);
+  for (const token2 of tokens2) {
+    const match = relativeTokens.indexOf(token2);
     if (match === -1) return "interrogative-assertion";
     relativeTokens.splice(match, 1);
   }
@@ -1332,7 +1333,7 @@ function statementAdmission(read, text, syntax) {
   if (!explicit && !sentenceMark.test(surface)) {
     if (demonstrativeOnset.test(surface) || !subjectOnset.test(surface) && !/^\p{Lu}/u.test(surface))
       return "claim-confirmation-required";
-    if (form.contracted && !surface.toLowerCase().replace(/[’]/gu, "'").split(/\s+/u).some((token) => [form.subjectHead + "'s", form.subjectHead + "'m", form.subjectHead + "'re"].includes(token)))
+    if (form.contracted && !surface.toLowerCase().replace(/[’]/gu, "'").split(/\s+/u).some((token2) => [form.subjectHead + "'s", form.subjectHead + "'m", form.subjectHead + "'re"].includes(token2)))
       return "claim-confirmation-required";
   }
   return "accepted";
@@ -1384,9 +1385,9 @@ function projections(read) {
   if (keys.every((k) => ["concept", "theme", "tense"].includes(k)) && (!tree2.tense || tree2.tense === "present")) {
     const parts = Array.isArray(tree2.theme) ? tree2.theme : [tree2.theme];
     const entities = parts.filter((x) => x && typeof x === "object");
-    const values = parts.filter(simple);
+    const values2 = parts.filter(simple);
     if (entities.length === 1) {
-      const value = tree2.concept === "be" ? values.length === 1 ? values[0] : void 0 : parts.length === 1 ? tree2.concept : void 0;
+      const value = tree2.concept === "be" ? values2.length === 1 ? values2[0] : void 0 : parts.length === 1 ? tree2.concept : void 0;
       if (value !== void 0) rows2.push({ key: stable(entities[0]), value });
     }
   }
@@ -1467,10 +1468,10 @@ var claimTools = [
       if (q?.kind !== "query" || !claimMemory) return result({}, "A semantic query and a session store are required.", { status: "invalid" });
       const direct = stable(q.tree);
       const key = claimMemory.has(direct) ? direct : reportedContentKey(q.tree, claimMemory.has) ?? direct;
-      const rows2 = claimMemory.lookup(key), values = [...new Set(rows2.map((r) => r.value))];
-      if (!values.length) return result({}, "You haven\u2019t told me that yet.", { status: "not-found", epistemic: "summary" });
-      const summary = values.length === 1 ? "You told me: " + values[0] + "." : "You have given different answers: " + values.join(", ") + ".";
-      return result({ values }, summary, { epistemic: "observed", evidence: rows2 });
+      const rows2 = claimMemory.lookup(key), values2 = [...new Set(rows2.map((r) => r.value))];
+      if (!values2.length) return result({}, "You haven\u2019t told me that yet.", { status: "not-found", epistemic: "summary" });
+      const summary = values2.length === 1 ? "You told me: " + values2[0] + "." : "You have given different answers: " + values2.join(", ") + ".";
+      return result({ values: values2 }, summary, { epistemic: "observed", evidence: rows2 });
     }
   }
 ];
@@ -1565,8 +1566,8 @@ function ownsWhWord(wires, question, word2, allowModifier = false) {
     ...wires.filter((w) => w.type === relation && w.from?.$ref === question.id.$ref && w.marker).map((w) => w.to)
   ];
   if (allowModifier && asList2(question.modifier).some((term) => String(term).toLowerCase() === word2)) return true;
-  return candidates.some((ref4) => {
-    const noun = wires.find((w) => w.id.$ref === ref4?.$ref && w.type === nominal);
+  return candidates.some((ref5) => {
+    const noun = wires.find((w) => w.id.$ref === ref5?.$ref && w.type === nominal);
     return noun && [noun.head, ...asList2(noun.dependent)].some((value) => String(value).toLowerCase() === word2);
   });
 }
@@ -1597,8 +1598,8 @@ function syntaxQuestion(text, syntax) {
       }
     }
     for (const key of refs[type]) {
-      for (const ref4 of asList2(wire[key])) {
-        const child = byId.get(ref4?.$ref);
+      for (const ref5 of asList2(wire[key])) {
+        const child = byId.get(ref5?.$ref);
         if (!child || child === wire || type === clause && ![nominal, coordination].includes(child.type) || type === relation && child.type === relation) return false;
         connect(wire.id.$ref, child.id.$ref);
       }
@@ -1616,7 +1617,7 @@ function syntaxQuestion(text, syntax) {
       const marker = asList2(edge.marker).map((term) => term.toLowerCase()).join(" ");
       return wire.form === "nonfinite" ? marker === "to" || !marker : subordination.has(marker);
     })) return true;
-    return wire.form === "declarative" && !wire.subject && !wire.auxiliary && wires.some((edge) => edge.type === coordination && edge.conjunction?.toLowerCase() === "and" && asList2(edge.conjunct).some((ref4) => ref4?.$ref === primary[0].id.$ref) && asList2(edge.conjunct).some((ref4) => ref4?.$ref === wire.id.$ref));
+    return wire.form === "declarative" && !wire.subject && !wire.auxiliary && wires.some((edge) => edge.type === coordination && edge.conjunction?.toLowerCase() === "and" && asList2(edge.conjunct).some((ref5) => ref5?.$ref === primary[0].id.$ref) && asList2(edge.conjunct).some((ref5) => ref5?.$ref === wire.id.$ref));
   });
 }
 function sourceNames(originalGoals, text) {
@@ -1684,7 +1685,7 @@ function recoveredQuestion(checked, syntax, word2) {
 function scopedInterrogative(text, syntax) {
   if (!text.endsWith("?") || typeof syntax !== "string") return null;
   const tokens2 = text.toLowerCase().match(/[\p{L}]+/gu) ?? [];
-  const questionWords = tokens2.filter((token) => wh.test(token));
+  const questionWords = tokens2.filter((token2) => wh.test(token2));
   if (questionWords.length !== 1) return null;
   let wires;
   try {
@@ -1703,8 +1704,8 @@ function publicQuestion({ sop, text, syntax, sourceId, originalGoals } = {}) {
   if (originalGoals !== void 0)
     return !personal.test(text) && !live.test(text) ? readingRepairFrame({ sop, text, syntax, sourceId, originalGoals }) : null;
   if (sop === passageRepairGoal) return null;
-  const question = text.trim(), first = wh.exec(question)?.[1].toLowerCase() ?? (sourceId && scopedInterrogative(question, syntax));
-  if (!first || !question.slice(first.length).trim() || /[?!]\s*\S/u.test(question) || personal.test(question) || live.test(question) || sourceId === void 0 && unfinished2.test(question))
+  const question = text.trim(), first2 = wh.exec(question)?.[1].toLowerCase() ?? (sourceId && scopedInterrogative(question, syntax));
+  if (!first2 || !question.slice(first2.length).trim() || /[?!]\s*\S/u.test(question) || personal.test(question) || live.test(question) || sourceId === void 0 && unfinished2.test(question))
     return null;
   const checked = checkSemanticGoal(sop);
   if (!checked.ok || checked.wires.some(
@@ -1720,7 +1721,7 @@ function publicQuestion({ sop, text, syntax, sourceId, originalGoals } = {}) {
     )
   ))
     return null;
-  if (checked.wires[0].type !== query && !recoveredQuestion(checked, syntax, first))
+  if (checked.wires[0].type !== query && !recoveredQuestion(checked, syntax, first2))
     return null;
   const namedEntities = checked.wires.map(
     (wire) => wire.slots.filter((slot) => slot.key === "name").map((slot) => String(slot.value)).join(" ")
@@ -1769,7 +1770,7 @@ var ref2 = (id) => ({ $ref: id });
 var asList4 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
 var words2 = (value) => String(value ?? "").normalize("NFKC").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
 var normalize = (value) => words2(value).join(" ");
-var allowed = (wire, fields3) => Object.keys(wire).every((key) => ["id", "type", ...fields3].includes(key));
+var allowed = (wire, fields4) => Object.keys(wire).every((key) => ["id", "type", ...fields4].includes(key));
 var sourceForms = [
   /^(?:what|which) is (?:your|the) source(?: for (?:that|this|the) answer)?$/iu,
   /^which source did you use$/iu,
@@ -1805,7 +1806,7 @@ function sourceRequest(text, reading2) {
   const { root, wires, selected } = reading2 ?? {};
   if (!root || !selected.some((wire) => wire.type === "syntax.nominal" && ["source", "that"].includes(normalize(wire.head))))
     return false;
-  const find = (ref4) => wires.find((wire) => wire.id.$ref === ref4?.$ref);
+  const find = (ref5) => wires.find((wire) => wire.id.$ref === ref5?.$ref);
   function source2(wire) {
     if (wire?.type !== query2 || wire.concept !== "source" || !allowed(wire, sourceFields) || wire.possessor !== void 0 && wire.possessor !== "assistant") return false;
     const answer = find(wire.purpose);
@@ -1919,8 +1920,8 @@ function revisedGoal(reading2, form, name, source2, { roles }) {
   const resolved = { id: identity2, type: "semantic-goal.info", name: labels };
   const wires = reading2.wires.map((wire) => wire === target ? resolved : wire);
   if (!target) {
-    const values = asList4(wires[0][field2]).map((value) => value === term ? identity2 : value);
-    wires[0] = { ...wires[0], [field2]: values.length === 1 ? values[0] : values };
+    const values2 = asList4(wires[0][field2]).map((value) => value === term ? identity2 : value);
+    wires[0] = { ...wires[0], [field2]: values2.length === 1 ? values2[0] : values2 };
     additions.push(resolved);
   }
   const rewritten = emitSemantic([...wires, ...additions], { sourceText: source2 });
@@ -2047,8 +2048,8 @@ function retainedPassages(passages, frame, readingSource) {
   if (!Array.isArray(passages) || !passages.length || passages.length > 5) return null;
   if (frame.sourceId) {
     const active = selectedReadingSource(readingSource, frame.sourceId);
-    const [record] = passages;
-    if (!active || passages.length !== 1 || !Object.keys(active).every((key) => active[key] === record?.[key])) return null;
+    const [record2] = passages;
+    if (!active || passages.length !== 1 || !Object.keys(active).every((key) => active[key] === record2?.[key])) return null;
     return [active];
   }
   return passages.every(sourceRecord) ? passages : null;
@@ -2256,7 +2257,7 @@ var frames = [
   ]
 ];
 var normalize2 = (word2) => word2.trim().toLowerCase().replace(/\s+/gu, " ");
-var allowed2 = (wire, fields3) => Object.keys(wire).every((key) => ["id", "type", ...fields3].includes(key));
+var allowed2 = (wire, fields4) => Object.keys(wire).every((key) => ["id", "type", ...fields4].includes(key));
 function groundDefinition(sop, { text = "" } = {}) {
   let wires;
   try {
@@ -2385,19 +2386,19 @@ async function loadProofWorkspace(source2) {
     const aliases = asList5(symbol.alias);
     if (aliases.length > 8 || ![symbol.label, ...aliases].every(phrase))
       throw new TypeError("Invalid proposition label or aliases on @" + symbol.id.$ref);
-    const record = Object.freeze({ atom: symbol.id.$ref, label: symbol.label, aliases: Object.freeze(aliases) });
-    for (const name of [record.label, ...record.aliases]) {
+    const record2 = Object.freeze({ atom: symbol.id.$ref, label: symbol.label, aliases: Object.freeze(aliases) });
+    for (const name of [record2.label, ...record2.aliases]) {
       const key = normalizeLabel(name);
       if (labels.has(key)) throw new TypeError("Duplicate proof proposition label " + name);
-      labels.set(key, record);
+      labels.set(key, record2);
     }
-    byAtom.set(record.atom, record);
-    return record;
+    byAtom.set(record2.atom, record2);
+    return record2;
   });
-  function atom(ref4) {
-    if (typeof ref4?.$ref !== "string" || !byAtom.has(ref4.$ref))
+  function atom(ref5) {
+    if (typeof ref5?.$ref !== "string" || !byAtom.has(ref5.$ref))
       throw new TypeError("Proof premises must reference a declared proposition.");
-    return ref4.$ref;
+    return ref5.$ref;
   }
   const candidates = premises.map((premise) => {
     const id2 = premise.id.$ref;
@@ -2461,7 +2462,7 @@ function surfaceWitness(text, syntax) {
   const target = normalizeLabel(name);
   const { wires } = parseSop(syntax[0]);
   const head = wires.find((wire) => wire.type === clause2);
-  const referred = (ref4) => wires.find((wire) => wire.id.$ref === ref4?.$ref);
+  const referred = (ref5) => wires.find((wire) => wire.id.$ref === ref5?.$ref);
   const subject = referred(head?.subject), object = referred(head?.complement);
   if (!head || object?.type !== nominal2 || !only3(object, ["head", "dependent"]) || typeof object.head !== "string" || !asList5(object.dependent).every((term) => typeof term === "string")) return null;
   const terms2 = [...asList5(object.dependent), object.head];
@@ -2624,10 +2625,10 @@ function bucketPath(kind, key) {
 
 // skills/world-catalog/clarification.mjs
 var words3 = (value) => String(value).replaceAll("_", " ");
-var distinct = (values) => new Set(values).size > 1;
+var distinct = (values2) => new Set(values2).size > 1;
 function catalogClarification(candidates, input, evidence) {
   if (candidates.length < 2) return null;
-  const fields3 = [...new Set(candidates.flatMap((c) => Object.keys(c.identity)))].filter((key) => distinct(candidates.map((c) => c.identity[key])));
+  const fields4 = [...new Set(candidates.flatMap((c) => Object.keys(c.identity)))].filter((key) => distinct(candidates.map((c) => c.identity[key])));
   const differentTypes = distinct(candidates.map((c) => c.type));
   const differentSlots = distinct(candidates.map((c) => c.attribute));
   const choices = candidates.map((c) => {
@@ -2637,7 +2638,7 @@ function catalogClarification(candidates, input, evidence) {
       parts.push(kind);
       terms2.push(kind, words3(c.world.slice(2)));
     }
-    for (const key of fields3) {
+    for (const key of fields4) {
       if (!Object.hasOwn(c.identity, key)) continue;
       const value = words3(c.identity[key]);
       const name = key === "n" ? "number" : words3(key);
@@ -2806,11 +2807,11 @@ var ReadBudget = class extends Error {
 };
 async function consume(stream, max, signal) {
   const reader = stream.getReader();
-  const stop3 = () => {
+  const stop4 = () => {
     reader.cancel(signal.reason).catch(() => {
     });
   };
-  signal?.addEventListener("abort", stop3, { once: true });
+  signal?.addEventListener("abort", stop4, { once: true });
   const chunks = [];
   let size = 0;
   try {
@@ -2827,7 +2828,7 @@ async function consume(stream, max, signal) {
       chunks.push(value);
     }
   } finally {
-    signal?.removeEventListener("abort", stop3);
+    signal?.removeEventListener("abort", stop4);
     reader.releaseLock();
   }
   const joined = new Uint8Array(size);
@@ -2983,9 +2984,9 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
     };
   }
   async function named(entity, scope, read) {
-    const record = await read.pick("names", selector(entity));
+    const record2 = await read.pick("names", selector(entity));
     const matches = /* @__PURE__ */ new Map();
-    for (const [id, type, name, identity2, alias] of record?.[1] ?? []) {
+    for (const [id, type, name, identity2, alias] of record2?.[1] ?? []) {
       const world = manifest.types[type]?.world;
       if (!world || scope.world !== void 0 && scope.world !== world || scope.type !== void 0 && scope.type !== type) continue;
       const value = matches.get(id) ?? { id, type, world, name, identity: Object.fromEntries(identity2), lexicalEvidence: [] };
@@ -3041,20 +3042,20 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
           return status2(read, "ambiguous", { candidates: candidates.slice(0, read.limit), found: candidates.length });
         if (!candidates.length) return status2(read, "not-found", { reason: "unresolved-name-or-attribute" });
         const [selected] = candidates;
-        const record = await read.pick("facts", selected.id);
+        const record2 = await read.pick("facts", selected.id);
         const slot = manifest.types[selected.type]?.slots[selected.attribute];
-        if (!record || record[1] !== selected.type || !slot)
+        if (!record2 || record2[1] !== selected.type || !slot)
           throw Error("World catalog entity record did not match its identity index");
-        const assertions = record[4]?.[selected.attribute] ?? [];
+        const assertions = record2[4]?.[selected.attribute] ?? [];
         if (!assertions.length) return status2(read, "not-found", { entity: selected, reason: "unasserted-attribute" });
-        const values = assertions.flatMap(([items2, source2, line, id, origin, named2]) => items2.map((value) => ({
+        const values2 = assertions.flatMap(([items2, source2, line, id, origin, named2]) => items2.map((value) => ({
           value,
           ...provenance(source2, line, id, origin),
           ...named2 && { named: named2 }
         })));
-        const distinct2 = [...new Set(values.map((item) => item.value))];
-        const resolution = !slot.many && distinct2.length > 1 ? "conflict" : values.length > read.limit ? "partial" : "ok";
-        const shown = values.slice(0, read.limit);
+        const distinct2 = [...new Set(values2.map((item) => item.value))];
+        const resolution = !slot.many && distinct2.length > 1 ? "conflict" : values2.length > read.limit ? "partial" : "ok";
+        const shown = values2.slice(0, read.limit);
         return status2(read, resolution, {
           entity: selected,
           attribute: selected.attribute,
@@ -3063,7 +3064,7 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
           targetTypes: [...slot.target],
           values: shown,
           citations: shown,
-          found: values.length
+          found: values2.length
         });
       } catch (error) {
         if (error instanceof ReadBudget) return status2(read, "budget");
@@ -3199,12 +3200,12 @@ async function loadWorldFactsZip(bytes) {
     if (row.type === "world.entity") continue;
     const entity = entities.get(identity(row.domain, row.entity));
     const policy = policies.get(propertyKey(row.domain, row.slot));
-    const values = list6(row.value);
+    const values2 = list6(row.value);
     const upstreamId = sourceField(row, "upstream_id", "upstreamId");
     const ruleUrl = sourceField(row, "rule_url", "ruleUrl");
-    if (row.type !== "world.fact" || !entity || !policy || typeof upstreamId !== "string" || typeof row.url !== "string" || !row.url.startsWith(pin) || typeof row.derived !== "boolean" || !values.length || !policy.many && values.length > 1 || !values.every((value) => matchingSlotDatatype(policy, value)) || (row.derived ? !/^rule [\w.]+$/u.test(row.source) || (typeof ruleUrl !== "string" || !ruleUrl.startsWith(pin)) : row.source !== "hand-core 1"))
+    if (row.type !== "world.fact" || !entity || !policy || typeof upstreamId !== "string" || typeof row.url !== "string" || !row.url.startsWith(pin) || typeof row.derived !== "boolean" || !values2.length || !policy.many && values2.length > 1 || !values2.every((value) => matchingSlotDatatype(policy, value)) || (row.derived ? !/^rule [\w.]+$/u.test(row.source) || (typeof ruleUrl !== "string" || !ruleUrl.startsWith(pin)) : row.source !== "hand-core 1"))
       throw Error("Invalid source fact " + upstreamId);
-    for (const value of values) {
+    for (const value of values2) {
       add(facts, stableKey([entity.domain, entity.name, policy.key]), Object.freeze({
         value,
         id: upstreamId,
@@ -3250,8 +3251,8 @@ async function loadWorldFactsZip(bytes) {
   return store;
 }
 function groundWorldFact(sop, { store } = {}) {
-  const goal = readGoal(sop), lookup = backend.get(store);
-  const bindings = goal && lookup?.(goal);
+  const goal = readGoal(sop), lookup2 = backend.get(store);
+  const bindings = goal && lookup2?.(goal);
   if (bindings?.size !== 1) return { status: "unmatched" };
   const [{ entity, policy, frame }] = bindings.values();
   return {
@@ -3266,14 +3267,14 @@ var unresolved2 = (status2, summary) => result({}, summary, { status: status2, e
 var display = (value) => typeof value === "boolean" ? value ? "yes" : "no" : String(value);
 function answerWorldFact(sop, { store, signal } = {}) {
   signal?.throwIfAborted();
-  const goal = readGoal(sop), lookup = backend.get(store);
-  if (!goal || !lookup) return unresolved2("invalid", "This lookup needs a validated world-fact question and a loaded source.");
-  const bindings = lookup(goal);
+  const goal = readGoal(sop), lookup2 = backend.get(store);
+  if (!goal || !lookup2) return unresolved2("invalid", "This lookup needs a validated world-fact question and a loaded source.");
+  const bindings = lookup2(goal);
   if (bindings.size !== 1) return unresolved2("not-found", bindings.size ? "The world vocabulary has more than one interpretation for this question." : "The world vocabulary did not resolve this question.");
   const [{ entity, policy }] = bindings.values();
-  const values = store.lookup(entity.domain, entity.name, policy.key);
-  if (!values.length) return unresolved2("not-found", "The source has no recorded " + policy.label.toLowerCase() + " for " + entity.name + ".");
-  const distinct2 = [...new Set(values.map((row) => row.value))];
+  const values2 = store.lookup(entity.domain, entity.name, policy.key);
+  if (!values2.length) return unresolved2("not-found", "The source has no recorded " + policy.label.toLowerCase() + " for " + entity.name + ".");
+  const distinct2 = [...new Set(values2.map((row) => row.value))];
   if (distinct2.length > 1 && !policy.many) return unresolved2("not-found", "The source contains conflicting values for this attribute.");
   const qualification = policy.scope === "typical" ? " (typical)" : "";
   return result(
@@ -3282,14 +3283,14 @@ function answerWorldFact(sop, { store, signal } = {}) {
       domain: entity.domain,
       attribute: policy.key,
       scope: policy.scope,
-      values,
-      citations: values,
+      values: values2,
+      citations: values2,
       schemaSlot: policy.declaredBy
     },
     policy.label + " for " + entity.name + qualification + " \u2014 " + distinct2.map(display).join(", ") + ". Source: SOP Knowledge Worlds.",
     {
-      epistemic: policy.scope === "typical" || values.some((value) => value.derived) ? "summary" : "observed",
-      evidence: values
+      epistemic: policy.scope === "typical" || values2.some((value) => value.derived) ? "summary" : "observed",
+      evidence: values2
     }
   );
 }
@@ -3389,8 +3390,8 @@ function renderInputClarification(question, { catalog } = {}) {
   if (!shown) return question?.cnl ?? null;
   const { type, types: types2 } = shown, label = labelOf(question);
   if (type.kind === "record") {
-    const fields3 = [...type.fields].map(([key, field2]) => key + " (" + typeLabel(types2.get(field2.datatype), types2) + (field2.required ? ", required" : ", optional") + ")");
-    return "What should I use for " + label + "? Reply with a JSON object" + (fields3.length ? " containing the relevant fields. Available fields are " + fields3.join(", ") + "." : ".");
+    const fields4 = [...type.fields].map(([key, field2]) => key + " (" + typeLabel(types2.get(field2.datatype), types2) + (field2.required ? ", required" : ", optional") + ")");
+    return "What should I use for " + label + "? Reply with a JSON object" + (fields4.length ? " containing the relevant fields. Available fields are " + fields4.join(", ") + "." : ".");
   }
   if (type.kind === "list" && numeric(types2.get(type.item), types2)) {
     return "Which " + pluralType(types2.get(type.item), types2) + " should I use for " + label + "? Reply with a list like 3, 8 and 10." + constraints(type);
@@ -3402,12 +3403,12 @@ function jsonValue(text) {
   const value = JSON.parse(text);
   const tokens2 = text.match(/"(?:[^"\\]|\\.)*"|[{}\[\]:,]|[^\s{}\[\]:,"]+/gu) ?? [];
   const containers = [];
-  for (const [i, token] of tokens2.entries()) {
-    if (token === "{") containers.push(/* @__PURE__ */ new Set());
-    else if (token === "[") containers.push(null);
-    else if (token === "}" || token === "]") containers.pop();
-    else if (token.startsWith('"') && tokens2[i + 1] === ":") {
-      const key = JSON.parse(token), keys = containers.at(-1);
+  for (const [i, token2] of tokens2.entries()) {
+    if (token2 === "{") containers.push(/* @__PURE__ */ new Set());
+    else if (token2 === "[") containers.push(null);
+    else if (token2 === "}" || token2 === "]") containers.pop();
+    else if (token2.startsWith('"') && tokens2[i + 1] === ":") {
+      const key = JSON.parse(token2), keys = containers.at(-1);
       if (keys.has(key) || ["__proto__", "constructor", "prototype"].includes(key)) throw Error("Ambiguous object field");
       keys.add(key);
     }
@@ -3482,11 +3483,11 @@ function readSkillFeatures(source2) {
     signals.add("role=" + role);
     for (const item of Array.isArray(raw) ? raw : [raw]) {
       const linked = byId.get(item?.$ref);
-      for (const token of tokens2(linked?.concept ?? item)) signals.add(role + "=" + token);
+      for (const token2 of tokens2(linked?.concept ?? item)) signals.add(role + "=" + token2);
       for (const key of ["property", "name", "quantity", "location", "possessor"]) {
         const value = linked?.[key];
         for (const field2 of Array.isArray(value) ? value : [value])
-          for (const token of tokens2(field2)) signals.add(role + "." + key + "=" + token);
+          for (const token2 of tokens2(field2)) signals.add(role + "." + key + "=" + token2);
       }
     }
   }
@@ -3541,13 +3542,13 @@ function createSkillSuggester({ model, ground }) {
     const input = readSkillFeatures(source2);
     if (!input || input.root.given || input.root.depends || input.root.polarity || input.root.agent !== void 0 && input.root.agent !== "assistant") return null;
     const ranked = rankSkillLabels(source2, model);
-    const [first, second] = ranked;
-    if (!first || first.label === outOfDomain || first.confidence < gates.cutoff || first.confidence - (second?.confidence ?? 0) < gates.margin) return null;
-    const label = model.labels.find((item) => item.tool === first.label);
+    const [first2, second] = ranked;
+    if (!first2 || first2.label === outOfDomain || first2.confidence < gates.cutoff || first2.confidence - (second?.confidence ?? 0) < gates.margin) return null;
+    const label = model.labels.find((item) => item.tool === first2.label);
     const [root, ...children] = input.wires;
     const revised = emitSemantic([{ ...root, concept: label.action }, ...children], { sourceText: source2 });
     const plan = ground(revised);
-    return plan.tool === label.tool && ["grounded", "needs_input"].includes(plan.status) ? { plan, revised, label, confidence: first.confidence } : null;
+    return plan.tool === label.tool && ["grounded", "needs_input"].includes(plan.status) ? { plan, revised, label, confidence: first2.confidence } : null;
   }
   return {
     suggest(source2) {
@@ -3607,8 +3608,8 @@ function syntaxGraph(wires, root) {
       const group2 = pick(reference, "syntax.coordination", ["conjunct", "conjunction"]);
       const conjuncts = list7(group2?.conjunct);
       if (!group2 || group2.conjunction !== "and" || conjuncts.length < 2) return null;
-      const values = conjuncts.map(numericTerm);
-      return values.includes(null) ? null : values;
+      const values2 = conjuncts.map(numericTerm);
+      return values2.includes(null) ? null : values2;
     }
     const value = numericTerm(reference);
     return value === null ? null : [value];
@@ -3629,9 +3630,9 @@ function selectedSyntax(source2) {
   const cue = initialNow ? void 0 : modifier;
   if (root.modifier !== void 0 && !initialNow && !modifiers.has(cue)) return null;
   const { byId, pick, terms: terms2, complete } = syntaxGraph(wires, root);
-  let antecedent, values, prefix2, suffix;
+  let antecedent, values2, prefix2, suffix;
   if (verb === "use" && cue === "instead") {
-    values = terms2(root.complement);
+    values2 = terms2(root.complement);
     prefix2 = "use";
     suffix = "instead";
   } else {
@@ -3649,20 +3650,20 @@ function selectedSyntax(source2) {
     let connector;
     if (relation2.marker?.toLowerCase?.() === "with" || antecedent === "same" && relation2.marker?.toLowerCase?.() === "for") {
       connector = relation2.marker.toLowerCase();
-      values = terms2(relation2.to);
+      values2 = terms2(relation2.to);
     } else if (relation2.marker === void 0) {
       const clause3 = pick(relation2.to, "syntax.clause", ["form", "verb", "complement"]);
       if (clause3?.form !== "nonfinite" || clause3.verb?.toLowerCase?.() !== "using") return null;
       connector = "using";
-      values = terms2(clause3.complement);
+      values2 = terms2(clause3.complement);
     } else {
       return null;
     }
     const nominal3 = antecedent === "same" && byId.get(root.complement.$ref).dependent ? "the same" : antecedent;
     prefix2 = [initialNow ? "now" : "", verb, nominal3, cue, connector].filter(Boolean).join(" ");
-    return values && complete() ? { verb, cue, antecedent, connector, prefix: prefix2, values } : null;
+    return values2 && complete() ? { verb, cue, antecedent, connector, prefix: prefix2, values: values2 } : null;
   }
-  return values && complete() ? { verb, cue, prefix: prefix2, suffix, values } : null;
+  return values2 && complete() ? { verb, cue, prefix: prefix2, suffix, values: values2 } : null;
 }
 function selectedGoal(source2, syntax, boundReferent) {
   if (typeof source2 !== "string" || source2.length > 16384 || !checkSemanticGoal(source2).ok) return null;
@@ -3734,10 +3735,10 @@ function explicitValues(text, expected) {
   const parts = text.split(/,?\s+and\s+|,\s+/iu);
   return parts.every((part2) => number.test(part2) && Number.isFinite(Number(part2))) && equal(parts.map(Number), expected);
 }
-function nominalComputation(concept, values, { catalog, ground, tools: tools2 }) {
-  if (typeof concept !== "string" || !/^[\p{L}][\p{L} -]{0,63}$/u.test(concept) || !values.length || !values.every(Number.isFinite)) return null;
+function nominalComputation(concept, values2, { catalog, ground, tools: tools2 }) {
+  if (typeof concept !== "string" || !/^[\p{L}][\p{L} -]{0,63}$/u.test(concept) || !values2.length || !values2.every(Number.isFinite)) return null;
   const projection = emitSemantic([
-    { id: ref3("compute"), type: "semantic-goal.query", concept: "compute", theme: ref3("operation"), topic: values },
+    { id: ref3("compute"), type: "semantic-goal.query", concept: "compute", theme: ref3("operation"), topic: values2 },
     { id: ref3("operation"), type: "semantic-goal.query", concept: concept.toLowerCase() }
   ]);
   const plan = ground(projection);
@@ -3745,7 +3746,7 @@ function nominalComputation(concept, values, { catalog, ground, tools: tools2 })
   if (plan.status !== "grounded" || !readonly(tool3)) return null;
   const editable = requiredOperand(tool3, catalog);
   const input = cognitiveInput(plan.requestText, plan.tool);
-  if (!editable || !isRecord2(input) || Object.keys(input).length !== 1 || !equal(list7(input[editable.name]), values) || !matchesDatatype(input, editable.record, catalog.types)) return null;
+  if (!editable || !isRecord2(input) || Object.keys(input).length !== 1 || !equal(list7(input[editable.name]), values2) || !matchesDatatype(input, editable.record, catalog.types)) return null;
   return { plan, input, projection };
 }
 function selectedFragment(source2, syntax, text) {
@@ -3764,15 +3765,15 @@ function selectedFragment(source2, syntax, text) {
     const relation2 = wires.find((wire) => wire.type === "syntax.relation" && equal(wire.from, nominal3.id));
     operand = pick(relation2?.id, "syntax.relation", ["from", "to"])?.to;
   }
-  const values = terms2(operand);
-  if (!values || !complete()) return null;
+  const values2 = terms2(operand);
+  if (!values2 || !complete()) return null;
   const { wires: goal } = parseSop(source2);
   const [node] = goal;
   if (goal.length !== 1 || node.type !== "semantic-goal.query" || !keysWithin(node, ["name", "property"]) || node.name?.toLowerCase?.() !== nominal3.head.toLowerCase()) return null;
   const properties = list7(node.property);
-  if (properties.length && (!properties.every((term) => typeof term === "string" && number.test(term)) || !equal(properties.map(Number), values))) return null;
+  if (properties.length && (!properties.every((term) => typeof term === "string" && number.test(term)) || !equal(properties.map(Number), values2))) return null;
   const replacement = replacementText(text, { prefix: nominal3.head.toLowerCase() });
-  return replacement && explicitValues(replacement, values) ? { concept: nominal3.head, values } : null;
+  return replacement && explicitValues(replacement, values2) ? { concept: nominal3.head, values: values2 } : null;
 }
 function createContinuationGrounder({ catalog, ground }) {
   if (!catalog?.types || !Array.isArray(catalog.tools) || typeof ground !== "function")
@@ -3853,24 +3854,24 @@ function createContinuationGrounder({ catalog, ground }) {
         } } : { status: "unmatched", reason: "unsupported-continuation-syntax" };
       }
       let referent;
-      const values = selectedGoal(source2, reading2, (wire) => {
+      const values2 = selectedGoal(source2, reading2, (wire) => {
         if (!prior || !keysWithin(wire, ["concept", "possessor"])) return false;
         const computation = nominalComputation(wire.concept, list7(wire.possessor), contract);
         if (computation?.plan.tool !== prior.name) return false;
         referent = prior.lineage.find((rec) => equal(rec.input, computation.input));
         return Boolean(referent);
       });
-      if (!values) return { status: "unmatched", reason: "replacement-not-preserved-in-semantic-goal" };
+      if (!values2) return { status: "unmatched", reason: "replacement-not-preserved-in-semantic-goal" };
       const replacement = replacementText(text, reading2);
       if (!replacement) return { status: "unmatched", reason: "replacement-not-explicit-in-text" };
       if (!prior) {
-        if (!explicitValues(replacement, values)) return { status: "unmatched", reason: "replacement-evidence-disagrees" };
+        if (!explicitValues(replacement, values2)) return { status: "unmatched", reason: "replacement-evidence-disagrees" };
         const result3 = {
           status: "needs_input",
           reason: "missing-fresh-continuation-antecedent",
           message: "Which operation should I apply to these numbers? Name the operation to use."
         };
-        proposal.set(result3, { replacement, values, syntax: syntax[0], semanticGoal: source2 });
+        proposal.set(result3, { replacement, values: values2, syntax: syntax[0], semanticGoal: source2 });
         return result3;
       }
       const { name: tool3, editable, operation, execution } = prior;
@@ -3891,7 +3892,7 @@ function createContinuationGrounder({ catalog, ground }) {
       if (!parsed.ok) return { status: "unmatched", reason: "replacement-does-not-satisfy-operand-schema" };
       const operandValue = answerValue(parsed.sop);
       const input = { [editable.name]: operandValue };
-      if (!equal(values, list7(operandValue)) || !matchesDatatype(input, editable.record, catalog.types))
+      if (!equal(values2, list7(operandValue)) || !matchesDatatype(input, editable.record, catalog.types))
         return { status: "unmatched", reason: "replacement-evidence-disagrees" };
       const requestText = cognitiveRequest(tool3, input);
       const validated = ground(requestText);
@@ -4010,8 +4011,8 @@ function isQuestionCandidate(sop, text) {
 function createIndex(records3, roles) {
   const equivalence = createEquivalence(roles);
   const exact = /* @__PURE__ */ new Map(), equivalents = /* @__PURE__ */ new Map(), posting = /* @__PURE__ */ new Map(), docNorm = [];
-  for (const [id, record] of records3.entries()) {
-    const key = normalizeQuestion(record.question);
+  for (const [id, record2] of records3.entries()) {
+    const key = normalizeQuestion(record2.question);
     if (!exact.has(key)) exact.set(key, []);
     exact.get(key).push(id);
     const pattern = equivalence(key);
@@ -4032,21 +4033,21 @@ function createIndex(records3, roles) {
     for (const id of ids) docNorm[id] += weight;
   }
   function resultFor(ids, match) {
-    const first = records3[ids[0]];
-    const compatible = first.answer.find((answer) => ids.every((id) => records3[id].answer.some((candidate) => candidate.normalize("NFC").toLowerCase() === answer.normalize("NFC").toLowerCase())));
-    if (compatible === void 0) return { status: "ambiguous", sourceQuestion: first.question };
+    const first2 = records3[ids[0]];
+    const compatible = first2.answer.find((answer) => ids.every((id) => records3[id].answer.some((candidate) => candidate.normalize("NFC").toLowerCase() === answer.normalize("NFC").toLowerCase())));
+    if (compatible === void 0) return { status: "ambiguous", sourceQuestion: first2.question };
     const line = ids[0] + 1;
     return {
       status: "answered",
       match,
       answer: compatible,
-      sourceQuestion: first.question,
+      sourceQuestion: first2.question,
       source,
       citation: citationOf(line),
       recordId: "nq-open-train:" + line
     };
   }
-  function lookup(text, { exactOnly = false, threshold = LIMIT } = {}) {
+  function lookup2(text, { exactOnly = false, threshold = LIMIT } = {}) {
     const compatible = questionText(text);
     if (!compatible) return { status: "unmatched" };
     const { query: query5, root } = compatible;
@@ -4078,7 +4079,7 @@ function createIndex(records3, roles) {
     if (next && best.score - next.score < MARGIN) return { status: "unmatched" };
     return { status: "related", sourceQuestion: question, score: best.score };
   }
-  return Object.freeze({ size: records3.length, lookup });
+  return Object.freeze({ size: records3.length, lookup: lookup2 });
 }
 async function loadQuestionIndex(bytes) {
   const files = await readZipFiles(bytes, { maxBytes: 10 * 1024 * 1024, maxFiles: 4 });
@@ -4287,13 +4288,13 @@ function createPassageSearch({ loadShard, cacheShards = 48, describeRecord = sim
     const shortlist = [...candidates.values()].sort(rankOrder).slice(0, Math.min(48, limit * 3));
     const rows2 = await Promise.all(shortlist.map(async (candidate) => {
       const shard = Math.floor(candidate.row / manifest.recordsPerShard);
-      const values = await get("r" + String(shard).padStart(4, "0") + ".json.gz");
-      if (!values) return null;
-      const record = values[candidate.row % manifest.recordsPerShard];
-      const [, title, url, text] = record;
+      const values2 = await get("r" + String(shard).padStart(4, "0") + ".json.gz");
+      if (!values2) return null;
+      const record2 = values2[candidate.row % manifest.recordsPerShard];
+      const [, title, url, text] = record2;
       return {
         ...candidate,
-        record,
+        record: record2,
         title,
         url,
         text,
@@ -4301,8 +4302,8 @@ function createPassageSearch({ loadShard, cacheShards = 48, describeRecord = sim
       };
     }));
     signal?.throwIfAborted();
-    const passages = rows2.filter(Boolean).sort(rankOrder).slice(0, limit).map(({ record, title, url, text, score }) => ({
-      ...describeRecord({ record, manifest }),
+    const passages = rows2.filter(Boolean).sort(rankOrder).slice(0, limit).map(({ record: record2, title, url, text, score }) => ({
+      ...describeRecord({ record: record2, manifest }),
       title,
       url,
       text,
@@ -4326,7 +4327,7 @@ var part = /^[\p{L}\p{N}][\p{L}\p{N}\p{M} '_-]{0,90}$/u;
 var blocked = /\b(?:and|or|if|unless|except|without|instead|currently|latest|not|my|our|your)\b/iu;
 var validPart = (value) => typeof value === "string" && part.test(value) && !blocked.test(value);
 var canonical = (value) => normalizeName(value);
-var unique = (values) => [...new Set(values)];
+var unique = (values2) => [...new Set(values2)];
 function textPath(text) {
   if (typeof text !== "string" || text.length > 400) return null;
   const match = /^what is (?:the )?(.+)\?$/iu.exec(text.trim().replace(/\s+/gu, " "));
@@ -4386,13 +4387,13 @@ function createRelationalCursor(plan, {
     if (clock() >= end && !controller.signal.aborted) controller.abort(deadlineError());
     return controller.signal.aborted;
   }
-  function finish(fields3) {
+  function finish(fields4) {
     clearTimer(timer);
     next = void 0;
     pending = void 0;
-    return terminal = { ...fields3, steps: [...steps], citations: [...citations], budget: budget() };
+    return terminal = { ...fields4, steps: [...steps], citations: [...citations], budget: budget() };
   }
-  const stop3 = (reason, input) => finish({ status: "unresolved", reason, input });
+  const stop4 = (reason, input) => finish({ status: "unresolved", reason, input });
   function charge(used) {
     if (!Number.isSafeInteger(used) || used < 0 || used > maxBytes - bytes) return false;
     bytes += used;
@@ -4403,7 +4404,7 @@ function createRelationalCursor(plan, {
     next() {
       if (pending || terminal || !next) return void 0;
       if (expired() || bytes >= maxBytes || reads >= maxReads) {
-        stop3("budget", next);
+        stop4("budget", next);
         return void 0;
       }
       reads++;
@@ -4426,52 +4427,52 @@ function createRelationalCursor(plan, {
       const calls = response?.result?.calls ?? [];
       const step = { request: request.requestText, input: request.input, calls, status: response?.status };
       steps.push(step);
-      if (expired()) return stop3("budget", request.input);
+      if (expired()) return stop4("budget", request.input);
       const observation = response?.observation;
-      if (calls.length !== 1 || calls[0].handler !== catalogTool || !sameInput(calls[0].args?.input, request.input)) return stop3("unverified-tool-call", request.input);
+      if (calls.length !== 1 || calls[0].handler !== catalogTool || !sameInput(calls[0].args?.input, request.input)) return stop4("unverified-tool-call", request.input);
       if (response.status !== "solved" || observation?.tool !== catalogTool || observation.status !== "ok" || !observation.complete || !sameInput(observation.input, request.input)) {
         const rejected = response.result?.facts?.find((fact) => fact.concept === "cognition-result" && fact.tool === catalogTool && sameInput(fact.input?.$data, request.input));
         const payload = rejected?.value?.$data;
-        if (payload?.bytes !== void 0 && !charge(payload.bytes)) return stop3("budget", request.input);
+        if (payload?.bytes !== void 0 && !charge(payload.bytes)) return stop4("budget", request.input);
         if (payload?.status) step.catalogStatus = payload.status;
-        return stop3(payload?.status === "budget" ? "budget" : "unresolved-observation", request.input);
+        return stop4(payload?.status === "budget" ? "budget" : "unresolved-observation", request.input);
       }
       const data = observation.value;
       if (!data?.entity?.id || !data.schemaSlot || !Array.isArray(data.values) || !data.values.length || !data.values.every((row) => row.id && /^https:\/\//u.test(row.url)) || request.input.type && data.entity.type !== request.input.type)
-        return stop3("uncited-or-mismatched-observation", request.input);
-      if (!charge(data.bytes)) return stop3("budget", request.input);
+        return stop4("uncited-or-mismatched-observation", request.input);
+      if (!charge(data.bytes)) return stop4("budget", request.input);
       const key = JSON.stringify([data.entity.id, data.attribute]);
-      if (seen.has(key)) return stop3("cyclic", request.input);
+      if (seen.has(key)) return stop4("cyclic", request.input);
       seen.add(key);
-      const values = unique(data.values.map((row) => row.value));
+      const values2 = unique(data.values.map((row) => row.value));
       const support = [...data.entity.lexicalEvidence ?? [], ...data.values];
       citations.push(...support);
-      Object.assign(step, { schemaSlot: data.schemaSlot, values, citations: support, bytes: data.bytes });
+      Object.assign(step, { schemaSlot: data.schemaSlot, values: values2, citations: support, bytes: data.bytes });
       if (steps.length === path.length)
-        return finish({ status: "proved", values });
+        return finish({ status: "proved", values: values2 });
       const targets = unique(data.targetTypes ?? []);
-      if (values.length !== 1) return stop3("multiple-intermediate-values", request.input);
-      if (!validPart(values[0]) || !targets.length || !targets.every((type2) => /^k\.[\w.-]+\.[\w.-]+$/u.test(type2)))
-        return stop3("untyped-intermediate-value", request.input);
+      if (values2.length !== 1) return stop4("multiple-intermediate-values", request.input);
+      if (!validPart(values2[0]) || !targets.length || !targets.every((type2) => /^k\.[\w.-]+\.[\w.-]+$/u.test(type2)))
+        return stop4("untyped-intermediate-value", request.input);
       let type = targets[0];
       if (targets.length > 1) {
-        if (!resolveTargets) return stop3("unresolved-target-type", request.input);
-        if (bytes >= maxBytes || reads >= maxReads) return stop3("budget", request.input);
+        if (!resolveTargets) return stop4("unresolved-target-type", request.input);
+        if (bytes >= maxBytes || reads >= maxReads) return stop4("budget", request.input);
         reads++;
         let found;
         try {
-          found = await resolveTargets(values[0], targets, { signal: controller.signal, maxBytes: maxBytes - bytes });
+          found = await resolveTargets(values2[0], targets, { signal: controller.signal, maxBytes: maxBytes - bytes });
         } catch (error) {
-          if (expired()) return stop3("budget", request.input);
+          if (expired()) return stop4("budget", request.input);
           throw error;
         }
-        if (expired() || !charge(found?.bytes)) return stop3("budget", request.input);
+        if (expired() || !charge(found?.bytes)) return stop4("budget", request.input);
         if (!found.complete || found.candidates.length !== 1 || !targets.includes(found.candidates[0].type))
-          return stop3(found.status === "budget" ? "budget" : "unresolved-target-type", request.input);
+          return stop4(found.status === "budget" ? "budget" : "unresolved-target-type", request.input);
         type = found.candidates[0].type;
         step.resolution = { type, bytes: found.bytes };
       }
-      next = { entity: values[0], type, attribute: path[steps.length] };
+      next = { entity: values2[0], type, attribute: path[steps.length] };
       return void 0;
     },
     outcome() {
@@ -4482,6 +4483,235 @@ function createRelationalCursor(plan, {
       if (!terminal) controller.abort();
     }
   });
+}
+
+// skills/agenda-routing/catalog.mjs
+var fields3 = (entries) => Object.fromEntries(entries.map(([name, type, required = true]) => [name, { type, required }]));
+var routingSchemas = {
+  "routing.intent": { fields: fields3([["name", "string"], ["description", "string"]]) },
+  "routing.effect": { fields: fields3([["intent", "ref"], ["tool", "string"], ["cost", "number"], ["after", "ref", false], ["continue-miss", "boolean", false]]) }
+};
+var ref4 = (id) => ({ $ref: id });
+var variable = (name) => ({ $var: name });
+var record = (id, type, values2) => ({ id: ref4(id), type, ...values2 });
+var token = (name) => /^[a-z][a-z0-9.-]{0,79}$/u.test(name);
+function installIntentRoles(compiled, source2) {
+  if (typeof source2 !== "string" || source2.length > 65536) throw new TypeError("Expected bounded role policy");
+  const declarations = parseSop(source2).wires;
+  const errors = validateWires(declarations, routingSchemas);
+  if (errors.length || declarations.length > 64) throw Error("Invalid role declarations " + errors.join(" \xB7 "));
+  const catalog = parseSop(compiled.catalogText).wires, bindings = parseSop(compiled.bindingText).wires;
+  const intents = /* @__PURE__ */ new Map(), named = /* @__PURE__ */ new Set(), providers = /* @__PURE__ */ new Set();
+  const native = (id, type, values2) => catalog.push(record("role_" + id, type, values2));
+  const binding = (id, type, values2) => bindings.push(record("role_" + id, type, values2));
+  native("receipt", "fact.spec", { concept: "intent-result", mode: "receipt" });
+  for (const [role, datatype] of [["intent", "string"], ["tool", "string"], ["input", "Record"], ["value", "Record"]])
+    native("slot_" + role, "fact.slot", { fact: ref4("role_receipt"), role, datatype, required: true });
+  for (const row of declarations.filter((row2) => row2.type === "routing.intent")) {
+    if (!token(row.name) || named.has(row.name) || catalog.some((candidate) => candidate.type === "goal.intent" && candidate.concept === row.name))
+      throw Error("Invalid or conflicting intent name " + row.name);
+    named.add(row.name);
+    const id = row.id.$ref;
+    intents.set(id, row);
+    native(id + "_intent", "goal.intent", { concept: row.name, description: row.description });
+    native(id + "_target", "kb.pattern", { concept: "intent-result", intent: row.name, input: variable("theme") });
+    native(id + "_want", "goal.want", { intent: ref4("role_" + id + "_intent"), order: 1, pattern: ref4("role_" + id + "_target") });
+  }
+  for (const row of declarations.filter((row2) => row2.type === "routing.effect")) {
+    const intent = intents.get(row.intent.$ref), id = row.id.$ref;
+    const tool3 = catalog.find((native2) => native2.type === "tool.spec" && native2.name === row.tool);
+    if (!intent || !tool3 || !["pure", "read"].includes(tool3.kind) || providers.has(row.tool) || !Number.isSafeInteger(row.cost) || row.cost < 1 || row.cost > 100)
+      throw Error("Invalid or unsafe intent provider " + row.tool);
+    const outcome = catalog.find((native2) => native2.type === "tool.outcome" && native2.tool.$ref === tool3.id.$ref && native2.name === "ok");
+    const mapper = bindings.find((binding2) => binding2.type === "binding.spec" && binding2.tool === row.tool);
+    const ok = bindings.find((native2) => native2.type === "binding.outcome" && native2.binding.$ref === mapper?.id.$ref && native2.name === "ok");
+    if (outcome?.action !== "continue" || !ok) throw Error("Provider has no complete native success: " + row.tool);
+    providers.add(row.tool);
+    tool3.cost = row.cost;
+    const common = { concept: "intent-result", intent: intent.name, tool: row.tool, input: variable("input"), value: variable("value") };
+    native(id + "_claim", "kb.pattern", common);
+    native(id + "_provides", "tool.provide", { tool: tool3.id, pattern: ref4("role_" + id + "_claim") });
+    native(id + "_observe", "tool.observe", { outcome: outcome.id, pattern: ref4("role_" + id + "_claim"), required: true });
+    const fact = ref4("role_" + id + "_fact");
+    binding(id + "_fact", "binding.fact", { outcome: ok.id, concept: "intent-result" });
+    for (const [role, value] of [["intent", intent.name], ["tool", row.tool]])
+      binding(id + "_" + role, "binding.field", { fact, role, source: "literal", value });
+    binding(id + "_input", "binding.field", { fact, role: "input", source: "argument", name: "input" });
+    binding(id + "_value", "binding.field", { fact, role: "value", source: "result", path: "/value" });
+    if (row.after) {
+      const prior = declarations.find((candidate) => candidate.type === "routing.effect" && candidate.id.$ref === row.after.$ref);
+      if (!prior || prior.id.$ref === id || prior.intent.$ref !== row.intent.$ref || !prior["continue-miss"])
+        throw Error("An alternate must name its own declared definitive-miss premise");
+      native(id + "_miss", "kb.pattern", {
+        concept: "cognition-result",
+        tool: prior.tool,
+        input: variable("input"),
+        status: "not-found",
+        complete: false,
+        usable: false
+      });
+      const lastNeed = catalog.filter((native2) => native2.type === "tool.need" && native2.tool.$ref === tool3.id.$ref).reduce((last2, native2) => Math.max(last2, native2.order), 0);
+      native(id + "_precondition", "tool.need", { tool: tool3.id, order: lastNeed + 1, pattern: ref4("role_" + id + "_miss") });
+    }
+    if (row["continue-miss"]) {
+      const miss = catalog.find((native2) => native2.type === "tool.outcome" && native2.tool.$ref === tool3.id.$ref && native2.name === "not-found");
+      if (miss?.action !== "stop" || miss.applied !== "none") throw Error("Only definite read misses can enable fallback");
+      miss.action = "continue";
+    }
+  }
+  const catalogText = serializeCircuit(catalog), bindingText = serializeCircuit(bindings);
+  const loaded = loadCatalog(catalogText);
+  const byName = new Map(loaded.tools.map((tool3) => [tool3.name, tool3]));
+  const checked = /* @__PURE__ */ new Set();
+  function checkProvider(tool3, path = /* @__PURE__ */ new Set()) {
+    if (!tool3 || !["pure", "read"].includes(tool3.kind) || path.has(tool3.name))
+      throw Error("An intent may reach only read-only registered providers");
+    if (checked.has(tool3.name)) return;
+    const ancestors = /* @__PURE__ */ new Set([...path, tool3.name]);
+    for (const need of tool3.needs) {
+      if (need.concept !== "cognition-result" || typeof need.tool !== "string")
+        throw Error("An intent provider must name its complete read-only evidence prerequisites");
+      checkProvider(byName.get(need.tool), ancestors);
+    }
+    checked.add(tool3.name);
+  }
+  for (const name of providers) checkProvider(byName.get(name));
+  return { ...compiled, catalogText, bindingText };
+}
+
+// skills/agenda-routing/reference.mjs
+var first = "knowledge.relational.first";
+var last = "knowledge.relational.finish";
+var standaloneFields = [field("sop", "string"), field("text", "string"), field("syntax", "string")];
+var requestFields = [field("entity", "string"), field("attributes", "Strings")];
+var stop3 = (reason, status2 = "not-found") => result({ reason }, "The source chain is unresolved.", { status: status2, epistemic: "summary" });
+var lookup = worldCatalogTools[0].run;
+var sourced = (row) => row?.id && typeof row.url === "string" && row.url.startsWith("https://");
+var values = (found) => [...new Set(found.value.values.map((row) => row.value))];
+var worldIntentTool = {
+  name: "knowledge.resolve-catalog-property",
+  kind: "read",
+  family: "knowledge",
+  description: "Resolve one standalone property in the typed world catalog.",
+  inputFields: standaloneFields,
+  async run(input, context) {
+    const { worldCatalog, signal } = context;
+    if (!worldCatalog?.lookup) return stop3("catalog-unavailable", "invalid");
+    let observed;
+    const plan = await groundWorldCatalogFact(input.sop, {
+      text: input.text,
+      syntax: [input.syntax],
+      signal,
+      store: { async lookup(selector2, options) {
+        return observed = await worldCatalog.lookup(selector2, { maxBytes: 4e4, ...options });
+      } }
+    });
+    if (plan.status === "needs_input")
+      return result(
+        { reason: "ambiguous", question: plan.question, ...plan.choices && { choices: plan.choices } },
+        plan.question,
+        { status: "invalid", epistemic: "summary" }
+      );
+    if (plan.status !== "grounded")
+      return observed && !["not-found", "ok"].includes(observed.status) ? stop3(observed.status, "invalid") : stop3("catalog-property-not-found");
+    const shown = [...new Set(observed.values.map((row) => row.value))].join(", ");
+    return result(observed, "The catalog records " + shown + " for " + observed.entity.name + " (" + observed.attribute.replaceAll("_", " ") + ").", { epistemic: "observed", evidence: observed.citations });
+  }
+};
+var relationalIntentTools = [
+  {
+    name: first,
+    kind: "read",
+    family: "knowledge",
+    description: "Observe the unique typed intermediate of the requested property path.",
+    inputFields: requestFields,
+    async run(input, context) {
+      if (input.attributes.length !== 2) return stop3("invalid-length", "invalid");
+      const found = await lookup({ entity: input.entity, attribute: input.attributes[0], maxBytes: 4e4 }, context);
+      if (found.status !== "ok") return found;
+      const distinct2 = values(found);
+      const types2 = [...new Set(found.value.targetTypes ?? [])];
+      if (distinct2.length !== 1 || typeof distinct2[0] !== "string" || !distinct2[0].trim() || types2.length !== 1 || !found.value.values.every(sourced)) return stop3("ambiguous-intermediate");
+      return result(
+        { entity: distinct2[0], type: types2[0], citations: found.value.citations },
+        "Observed one catalog-linked entity with its declared type.",
+        { epistemic: "observed", evidence: found.value.citations }
+      );
+    }
+  },
+  {
+    name: last,
+    kind: "read",
+    family: "knowledge",
+    description: "Observe the requested property for the verified linked entity.",
+    inputFields: requestFields,
+    dependencies: [{ tool: first, as: "link" }],
+    async run(input, context) {
+      const link = context.evidence?.link;
+      if (!link?.entity || !link.type || !link.citations?.every(sourced)) return stop3("missing-observed-binding", "invalid");
+      const next = await lookup({ entity: link.entity, type: link.type, attribute: input.attributes[1], maxBytes: 4e4 }, context);
+      if (next.status !== "ok") return result(
+        { ...next.value, citations: link.citations },
+        next.summary,
+        { status: next.status, epistemic: next.epistemic, evidence: link.citations }
+      );
+      if (!next.value.values.every(sourced)) return stop3("uncited-observation");
+      const citations = [...link.citations, ...next.value.citations];
+      const terminal = values(next);
+      return result(
+        { values: terminal, citations },
+        "The cited records give " + terminal.join(", ") + ".",
+        { epistemic: "observed", evidence: citations }
+      );
+    }
+  }
+];
+function lowerReferenceIntent(sop, { text, syntax, wholeQuestion } = {}) {
+  if (!wholeQuestion || typeof sop !== "string" || sop.length > 8192 || !checkSemanticGoal(sop).ok || typeof text !== "string" || typeof syntax !== "string") return null;
+  const composition = groundRelationalProof(sop, { text });
+  if (composition.status === "grounded" && composition.input.attributes.length === 2)
+    return cognitiveRequest("answer.composed-property", composition.input);
+  if (!readFactualQuery(sop) || !publicQuestion({ sop, text, syntax })) return null;
+  return cognitiveRequest("answer.source-question", { sop, text, syntax });
+}
+var factualAdapter = {
+  ...factualTools[0],
+  name: "knowledge.intent.lookup-fact",
+  async run(input, context) {
+    const observed = await factualTools[0].run(input, context);
+    return observed.status === "not-found" && observed.value?.reason === "ambiguous" ? { ...observed, status: "invalid" } : observed;
+  }
+};
+var passageAdapter = {
+  ...evidenceTools.find((tool3) => tool3.name === verifyTool),
+  name: "knowledge.intent.verify-passage-answer"
+};
+function prepareReferenceIntents(definitions, source2, base) {
+  const all = [...definitions, factualAdapter, worldIntentTool, passageAdapter, ...relationalIntentTools];
+  const generated = buildToolCatalog(all);
+  const combined = { ...generated, ...base };
+  if (base) for (const key of ["catalogText", "bindingText", "interpretationText", "knowledgeText", "manifestText"]) {
+    const original = parseSop(base[key]).wires;
+    const ids = new Set(original.map((wire) => wire.id.$ref));
+    const added = parseSop(generated[key]).wires.filter((wire) => !ids.has(wire.id.$ref));
+    combined[key] = serializeCircuit([...original, ...added]);
+  }
+  return { definitions: all, compiled: installIntentRoles(combined, source2) };
+}
+function readReferenceIntentResult(response) {
+  if (response?.status !== "solved") return null;
+  const answer = response.result?.facts?.findLast((fact) => fact.concept === "intent-result");
+  if (!answer || !response.result.calls.some((call) => call.tool === answer.tool && stableKey(call.args.input) === stableKey(unboxData(answer.input)))) return null;
+  const observation = cognitiveResult(response.result, answer.tool);
+  return observation?.status === "ok" && observation.complete && stableKey(observation.value) === stableKey(unboxData(answer.value)) ? observation : null;
+}
+function readReferenceIntentStop(response) {
+  const tool3 = response?.result?.calls?.at(-1)?.tool;
+  const receipt = tool3 && cognitiveResult(response.result, tool3);
+  return receipt && receipt.status !== "ok" ? receipt : null;
+}
+function referenceObservationForDialogue(observation) {
+  return observation?.tool === passageAdapter.name ? { ...observation, tool: verifyTool } : observation;
 }
 export {
   answerFactualQuery,
@@ -4530,9 +4760,14 @@ export {
   loadToolBindings,
   loadToolZip,
   loadWorldFactsZip,
+  lowerReferenceIntent,
   openWorldCatalog,
+  prepareReferenceIntents,
   readFactualQuery,
+  readReferenceIntentResult,
+  readReferenceIntentStop,
   recoverSuppliedPassageQuestion,
+  referenceObservationForDialogue,
   registerToolDefinitions,
   renderInputClarification,
   skillSchemas,
