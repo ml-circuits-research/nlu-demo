@@ -5008,8 +5008,42 @@ var unmatched2 = Object.freeze({ status: "unmatched" });
 var referenceConflict = Object.freeze({
   status: "needs_input",
   reason: "conflicting-goal-projections",
-  message: "More than one action fits that reading. Which one did you mean?"
+  message: "Please name the action and its target more explicitly."
 });
+var readKinds = /* @__PURE__ */ new Set(["pure", "read"]);
+var safeText = (value, limit) => typeof value === "string" && value.trim().length > 0 && value.length <= limit && !/[\p{Cc}\p{Cf}]/u.test(value);
+var folded = (value) => value.normalize("NFKC").toLowerCase().trim().replace(/[.!?]+$/u, "").replace(/^(?:the|a|an)\s+/u, "").replace(/\s+/gu, " ");
+var choiceOrder = (left, right) => left < right ? -1 : left > right ? 1 : 0;
+function describeValue(value) {
+  if (value === void 0) return "not supplied";
+  const scalar2 = (item) => item === null || typeof item === "boolean" || Number.isFinite(item) || safeText(item, 64);
+  if (!scalar2(value) && !(Array.isArray(value) && value.length <= 6 && value.every(scalar2))) return null;
+  const label = JSON.stringify(value);
+  return label.length <= 100 ? label : null;
+}
+function describeInputs(requestText) {
+  try {
+    const { wires } = parseSop(requestText);
+    const [root] = wires;
+    if (Object.keys(root).some((key) => !["id", "type", "concept", "agent", "theme"].includes(key))) return null;
+    if (root.theme === void 0 && wires.length === 1) return {};
+    if (!isRef(root.theme)) return null;
+    const seen = /* @__PURE__ */ new Set();
+    const decoded = decodeValueReference(root.theme, wires, { used: seen });
+    const input = decoded.handled && unboxData(decoded.value);
+    return input && typeof input === "object" && !Array.isArray(input) && seen.size === wires.length - 1 ? input : null;
+  } catch {
+    return null;
+  }
+}
+function describeIssues(options) {
+  const messages = [...new Set(options.map((row) => row.message).filter((message) => safeText(message, 180)))].sort(choiceOrder);
+  return {
+    status: "needs_input",
+    reason: "competing-grounding-issues",
+    message: messages.length ? messages.slice(0, 3).join("\n") : "I need a clearer request before I can act. Please specify the action and what it applies to."
+  };
+}
 function createGoalConsumer({ source: source2, lowerers, definitions, nativeIntents = false, intentSource = "", resolveGivens }) {
   const { wires } = parseSop(source2);
   const errors = validateWires(wires, schemas2);
@@ -5019,7 +5053,44 @@ function createGoalConsumer({ source: source2, lowerers, definitions, nativeInte
   if (bindings.some((row) => typeof lowerers[row.binding] !== "function" || !["read", "claim"].includes(row.access) || row.intent && !/^answer\.[a-z][a-z0-9.-]+$/u.test(row.intent)))
     throw new Error("Invalid semantic consumer binding");
   const tools2 = new Map(definitions.map((tool3) => [tool3.name, tool3]));
-  const intents = new Set(nativeIntents ? parseSop(intentSource).wires.filter((wire) => wire.type === "routing.intent").map((wire) => wire.name) : []);
+  const intents = new Map(nativeIntents ? parseSop(intentSource).wires.filter((wire) => wire.type === "routing.intent").map((wire) => [wire.name, wire.description]) : []);
+  function readChoices(actions2, sop) {
+    if (actions2.length > 6) return referenceConflict;
+    const options = actions2.map((plan) => ({
+      plan,
+      input: describeInputs(plan.requestText),
+      description: plan.intent ? intents.get(plan.intent) : tools2.get(plan.tool)?.description
+    }));
+    if (options.some(({ plan, input, description }) => plan.status !== "grounded" || !input || !readKinds.has(tools2.get(plan.tool)?.kind) || !safeText(description, 160)))
+      return referenceConflict;
+    const keys = [...new Set(options.flatMap((row) => Object.keys(row.input)))].sort(choiceOrder);
+    const differing = keys.filter((key) => new Set(options.map((row) => stableKey(row.input[key]))).size > 1);
+    const choices = [];
+    for (const { plan, input, description } of options) {
+      const parts = [];
+      for (const key of differing) {
+        const value = describeValue(Object.hasOwn(input, key) ? input[key] : void 0);
+        if (value === null || !/^[a-z][a-z0-9_-]{0,31}$/iu.test(key)) return referenceConflict;
+        parts.push(key + " " + value);
+      }
+      const label = description.trim().replace(/[.]$/u, "") + (parts.length ? " (" + parts.join(", ") + ")" : "");
+      if (label.length > 260) return referenceConflict;
+      choices.push({ label, terms: [], plan });
+    }
+    if (new Set(choices.map((choice) => folded(choice.label))).size !== choices.length)
+      return referenceConflict;
+    choices.sort((a, b) => choiceOrder(folded(a.label), folded(b.label)));
+    const question = "Which read should I run?";
+    return {
+      status: "needs_input",
+      reason: "read-intent-choice",
+      kind: "read-intent",
+      question,
+      message: question,
+      choices,
+      semantic: sop
+    };
+  }
   function permits(row, next) {
     const tool3 = tools2.get(next.tool);
     if (!tool3 || !["pure", "read"].includes(tool3.kind) && !(row.access === "claim" && tool3.kind === "write" && tool3.family === "session-claims")) return false;
@@ -5046,12 +5117,12 @@ function createGoalConsumer({ source: source2, lowerers, definitions, nativeInte
       }
     }
     const [action] = actions2.values();
-    if (actions2.size > 1) return referenceConflict;
-    if (action && decisive.some((row) => row.status === "ambiguous")) return referenceConflict;
+    if (actions2.size > 1) return readChoices([...actions2.values()], sop);
+    if (action && decisive.some((row) => row.status === "ambiguous")) return describeIssues(decisive);
     if (action) return action;
     const options = decisive.length ? decisive : deferred;
     if (new Set(options.map((row) => JSON.stringify([row.status, row.reason, row.message]))).size > 1)
-      return referenceConflict;
+      return describeIssues(options);
     return options[0] ?? unmatched2;
   }
   return (sop, evidence) => {

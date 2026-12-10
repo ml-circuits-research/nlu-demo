@@ -20,7 +20,7 @@ export default {
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "0e448575a235c27ad6746d77599a2d8d5f9626a5",
+    "revision": "870ab5b861764be748e5002ed317602cc3683f4e",
     "files": {
       "chunks/chunk-57I2FU3W.mjs": "7c356e8e178602180b4b7d874074b928e9b566fd4d3ce2ecdfd37190bb7a263e",
       "chunks/chunk-ICVBLTCD.mjs": "9e10cba8b12ea3675fbd035ad7c8347da91bae8b33d12904da42e9d8d6731c25",
@@ -1503,7 +1503,7 @@ export default {
       "proof-example.zip": "d28d6aefb09e57918d86f608e2de3d8e72460657b22ddddad457e5a445efd5e5",
       "runtime.mjs": "a9715b8c6a9be294261b1587f2b912cac1d853b7cf63efc0e37531f5d79d387a",
       "sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-      "tools.mjs": "440682a1fd2de70191b2dadc8e70440528070983a8435e094dfd542ba1af11fd",
+      "tools.mjs": "07ebb158eba9ad5526b54ff110f2c021a30470bde6438797c4c4c86ecfa465d9",
       "world-catalog/facts-000.json.gz": "8defe7e0bbef5bcd8cd0006aa973452ef544dc9f1d56d9f485fd577a8abf30dc",
       "world-catalog/facts-001.json.gz": "322fe7f979fb15158ebd564817eb9e7fdbd46fe15abd452a0874de02f6b303f8",
       "world-catalog/facts-002.json.gz": "76aa6ed51752f4aafb49e9f840e6f4e3b607c07f4f710091f91e26bd1495dfa7",
