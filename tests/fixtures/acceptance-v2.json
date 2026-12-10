@@ -1,0 +1,659 @@
+[
+  {
+    "id": "v2-country-snapshot",
+    "source": "independent-acceptance-v2",
+    "turns": [
+      {
+        "domain": "country capital",
+        "text": "Which city is the capital of Botswana?",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "knowledge.lookup-fact"
+          ],
+          "grounding": [
+            "knowledge.lookup-fact"
+          ],
+          "values": {
+            "0.observation.value.values.0.value": "Gaborone",
+            "0.observation.value.values.0.source": "GeoNames"
+          },
+          "answerIncludes": [
+            "Gaborone"
+          ]
+        }
+      },
+      {
+        "domain": "country currency",
+        "text": "What currency does Uruguay use?",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "knowledge.lookup-fact"
+          ],
+          "grounding": [
+            "knowledge.lookup-fact"
+          ],
+          "values": {
+            "0.observation.value.values.0.value": "Peso (UYU)",
+            "0.observation.value.values.0.source": "GeoNames"
+          },
+          "answerIncludes": [
+            "Peso (UYU)"
+          ]
+        }
+      },
+      {
+        "domain": "unsupported future exchange rate",
+        "text": "Predict how many Icelandic kronur one euro will buy next Friday.",
+        "expected": {
+          "outcome": "abstain",
+          "calls": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "v2-periodic-table",
+    "source": "independent-acceptance-v2",
+    "turns": [
+      {
+        "domain": "element atomic number",
+        "text": "What is the atomic number of cobalt?",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "knowledge.lookup-fact"
+          ],
+          "grounding": [
+            "knowledge.lookup-fact"
+          ],
+          "values": {
+            "0.observation.value.values.0.value": "27",
+            "0.observation.value.values.0.source": "PubChem Elements"
+          },
+          "answerIncludes": [
+            "27"
+          ]
+        }
+      },
+      {
+        "domain": "element symbol",
+        "text": "What is the chemical symbol of neon?",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "knowledge.lookup-fact"
+          ],
+          "grounding": [
+            "knowledge.lookup-fact"
+          ],
+          "values": {
+            "0.observation.value.values.0.value": "Ne",
+            "0.observation.value.values.0.source": "PubChem Elements"
+          },
+          "answerIncludes": [
+            "Ne"
+          ]
+        }
+      },
+      {
+        "domain": "unsupported chemistry action",
+        "text": "Order a sample of chromium for delivery to my office.",
+        "expected": {
+          "outcome": "abstain",
+          "calls": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "v2-wordnet-polysemy",
+    "source": "independent-acceptance-v2",
+    "turns": [
+      {
+        "domain": "sourced dictionary",
+        "text": "Define saffron.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "dictionary.define"
+          ],
+          "grounding": [
+            "dictionary.define"
+          ],
+          "values": {
+            "0.observation.value.word": "saffron",
+            "0.observation.value.source": "Princeton WordNet 3.1",
+            "0.observation.evidence.0.source": "Princeton WordNet 3.1"
+          },
+          "args": {
+            "0.word": "saffron"
+          },
+          "answerIncludes": [
+            "saffron",
+            "stigmas"
+          ]
+        }
+      },
+      {
+        "domain": "sourced dictionary",
+        "text": "What does covenant mean?",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "dictionary.define"
+          ],
+          "grounding": [
+            "dictionary.define"
+          ],
+          "values": {
+            "0.observation.value.word": "covenant",
+            "0.observation.value.source": "Princeton WordNet 3.1",
+            "0.observation.evidence.0.source": "Princeton WordNet 3.1"
+          },
+          "args": {
+            "0.word": "covenant"
+          },
+          "answerIncludes": [
+            "covenant",
+            "agreement"
+          ]
+        }
+      },
+      {
+        "domain": "sourced dictionary",
+        "text": "What is an otter?",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "dictionary.define"
+          ],
+          "grounding": [
+            "dictionary.define"
+          ],
+          "values": {
+            "0.observation.value.word": "otter",
+            "0.observation.value.source": "Princeton WordNet 3.1",
+            "0.observation.evidence.0.source": "Princeton WordNet 3.1"
+          },
+          "args": {
+            "0.word": "otter"
+          },
+          "answerIncludes": [
+            "otter",
+            "mammal"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "v2-rational-operations",
+    "source": "independent-acceptance-v2",
+    "turns": [
+      {
+        "domain": "exact arithmetic",
+        "text": "Subtract 16 from 58.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "42"
+          },
+          "args": {
+            "0.expression.op": "subtract"
+          },
+          "answerIncludes": [
+            "42"
+          ]
+        }
+      },
+      {
+        "domain": "exact arithmetic",
+        "text": "What is 11 times 13?",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "143"
+          },
+          "args": {
+            "0.expression.op": "multiply"
+          },
+          "answerIncludes": [
+            "143"
+          ]
+        }
+      },
+      {
+        "domain": "exact arithmetic",
+        "text": "Divide 17 by 5.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "math.rational.evaluate"
+          ],
+          "grounding": [
+            "math.rational.evaluate"
+          ],
+          "values": {
+            "0.observation.value.exact": "17/5"
+          },
+          "args": {
+            "0.expression.op": "divide"
+          },
+          "answerIncludes": [
+            "17/5"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "v2-numeric-replacement-chain",
+    "source": "independent-acceptance-v2",
+    "turns": [
+      {
+        "domain": "aggregate",
+        "text": "Compute the mean of 3, 15 and 24.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "math.statistics.describe"
+          ],
+          "grounding": [
+            "math.statistics.describe"
+          ],
+          "values": {
+            "0.observation.value.mean": 14
+          },
+          "args": {
+            "0.values": [
+              3,
+              15,
+              24
+            ]
+          },
+          "answerIncludes": [
+            "14"
+          ]
+        }
+      },
+      {
+        "domain": "verified numeric continuation",
+        "text": "Repeat that with 9, 16 and 29.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "math.statistics.describe"
+          ],
+          "grounding": [
+            "math.statistics.describe"
+          ],
+          "values": {
+            "0.observation.value.mean": 18
+          },
+          "args": {
+            "0.values": [
+              9,
+              16,
+              29
+            ]
+          },
+          "answerIncludes": [
+            "18"
+          ]
+        }
+      },
+      {
+        "domain": "replacement continuity",
+        "text": "Run it again using 10, 23 and 33.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "math.statistics.describe"
+          ],
+          "grounding": [
+            "math.statistics.describe"
+          ],
+          "values": {
+            "0.observation.value.mean": 22
+          },
+          "args": {
+            "0.values": [
+              10,
+              23,
+              33
+            ]
+          },
+          "answerIncludes": [
+            "22"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "v2-stale-antecedent",
+    "source": "independent-acceptance-v2",
+    "turns": [
+      {
+        "domain": "aggregate",
+        "text": "Average 6, 17 and 28.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "math.statistics.describe"
+          ],
+          "grounding": [
+            "math.statistics.describe"
+          ],
+          "values": {
+            "0.observation.value.mean": 17
+          },
+          "args": {
+            "0.values": [
+              6,
+              17,
+              28
+            ]
+          },
+          "answerIncludes": [
+            "17"
+          ]
+        }
+      },
+      {
+        "domain": "unsupported unrelated edit",
+        "text": "Move the figures into my spreadsheet.",
+        "expected": {
+          "outcome": "abstain",
+          "calls": []
+        }
+      },
+      {
+        "domain": "ambiguous antecedent",
+        "text": "Do that again with 19 and 31.",
+        "expected": {
+          "outcome": "clarify",
+          "calls": [],
+          "answerPattern": "which|what|clarif|[?]"
+        }
+      }
+    ]
+  },
+  {
+    "id": "v2-clarification-and-repair",
+    "source": "independent-acceptance-v2",
+    "turns": [
+      {
+        "domain": "missing numeric argument",
+        "text": "Could you compute the mean?",
+        "expected": {
+          "outcome": "clarify",
+          "calls": [],
+          "answerPattern": "number|value|[?]"
+        }
+      },
+      {
+        "domain": "typed numeric reply",
+        "text": "12, 18 and 33.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "math.statistics.describe"
+          ],
+          "values": {
+            "0.observation.value.mean": 21
+          },
+          "args": {
+            "0.values": [
+              12,
+              18,
+              33
+            ]
+          },
+          "answerIncludes": [
+            "21"
+          ]
+        }
+      },
+      {
+        "domain": "contradictory operand instruction",
+        "text": "Use exactly 8 and 12 for the mean, but do not use 12.",
+        "expected": {
+          "outcome": "abstain",
+          "calls": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "v2-claims-with-conflict",
+    "source": "independent-acceptance-v2",
+    "turns": [
+      {
+        "domain": "asserted local claim",
+        "text": "I live in Ghent.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "claims.record"
+          ],
+          "grounding": [
+            "claims.record"
+          ],
+          "values": {
+            "0.observation.value.source": "user",
+            "0.observation.evidence.0.source": "user"
+          },
+          "answerIncludes": [
+            "remember"
+          ]
+        }
+      },
+      {
+        "domain": "asserted local claim",
+        "text": "I live in Bruges.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "claims.record"
+          ],
+          "grounding": [
+            "claims.record"
+          ],
+          "values": {
+            "0.observation.value.source": "user",
+            "0.observation.evidence.0.source": "user"
+          },
+          "answerIncludes": [
+            "remember"
+          ]
+        }
+      },
+      {
+        "domain": "conflicting reported claims",
+        "text": "Where did I say I live?",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "claims.lookup"
+          ],
+          "grounding": [
+            "claims.lookup"
+          ],
+          "values": {
+            "0.observation.value.values": [
+              "Ghent",
+              "Bruges"
+            ],
+            "0.observation.evidence.0.source": "user",
+            "0.observation.evidence.1.source": "user"
+          },
+          "answerIncludes": [
+            "Ghent",
+            "Bruges",
+            "different"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "v2-question-scope",
+    "source": "independent-acceptance-v2",
+    "workspace": {
+      "questions": [
+        {
+          "id": "q_open",
+          "text": "Which sensor should we calibrate?",
+          "status": "open"
+        },
+        {
+          "id": "q_resolved",
+          "text": "Which sensor was replaced?",
+          "status": "resolved",
+          "answer": "Inlet"
+        }
+      ]
+    },
+    "turns": [
+      {
+        "domain": "resolved question scope",
+        "text": "List the resolved workspace questions.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "question.list"
+          ],
+          "grounding": [
+            "question.list"
+          ],
+          "values": {
+            "0.observation.value.total": 1,
+            "0.observation.value.rows.0.id": "q_resolved"
+          },
+          "args": {
+            "0.status": "resolved"
+          },
+          "answerIncludes": [
+            "Which sensor was replaced"
+          ]
+        }
+      },
+      {
+        "domain": "unsupported external scope",
+        "text": "Now show the questions in my team’s email instead.",
+        "expected": {
+          "outcome": "abstain",
+          "calls": []
+        }
+      },
+      {
+        "domain": "explicit scope correction",
+        "text": "Show only the open questions in this workspace.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "question.list"
+          ],
+          "grounding": [
+            "question.list"
+          ],
+          "values": {
+            "0.observation.value.total": 1,
+            "0.observation.value.rows.0.id": "q_open"
+          },
+          "args": {
+            "0.status": "open"
+          },
+          "answerIncludes": [
+            "Which sensor should we calibrate"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "v2-history-includes-abstentions",
+    "source": "independent-acceptance-v2",
+    "history": [
+      {
+        "order": 1,
+        "status": "solved",
+        "text": "Calculate the result."
+      },
+      {
+        "order": 2,
+        "status": "unmatched",
+        "text": "Change an external file."
+      }
+    ],
+    "turns": [
+      {
+        "domain": "unsupported external action",
+        "text": "Set an alarm for six tomorrow.",
+        "expected": {
+          "outcome": "abstain",
+          "calls": []
+        }
+      },
+      {
+        "domain": "archived-turn inspection",
+        "text": "Display the conversation turns.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "history.list-turns"
+          ],
+          "grounding": [
+            "history.list-turns"
+          ],
+          "values": {
+            "0.observation.value.total": 3,
+            "0.observation.value.rows.0.turn": 1,
+            "0.observation.value.rows.1.turn": 2,
+            "0.observation.value.rows.2.turn": 3
+          },
+          "answerIncludes": [
+            "3"
+          ]
+        }
+      },
+      {
+        "domain": "history summary",
+        "text": "Summarize our conversation history.",
+        "expected": {
+          "outcome": "execute",
+          "calls": [
+            "history.list-turns",
+            "history.summarize"
+          ],
+          "grounding": [
+            "history.summarize"
+          ],
+          "values": {
+            "0.observation.value.turns": 4,
+            "0.observation.value.statusCounts.solved": 2,
+            "0.observation.value.statusCounts.unmatched": 2
+          },
+          "answerIncludes": [
+            "4"
+          ]
+        }
+      }
+    ]
+  }
+]
