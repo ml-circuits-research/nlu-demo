@@ -6,6 +6,7 @@ import {asset, startAgent, sampleWorkspace} from './agent.mjs';
 export function createPipeline({
   resources = {readers: new Map()},
   workspace = sampleWorkspace,
+  readingText,
   history = []
 } = {}) {
   let language,
@@ -409,7 +410,12 @@ export function createPipeline({
         );
       send({status: 'Loading tool knowledge and planning…'});
       semantic = goals.length === 1 ? goals[0].sop : undefined;
-      agent ??= await startAgent(resources, workspace, () => archive);
+      agent ??= await startAgent(
+        resources,
+        workspace,
+        () => archive,
+        readingText
+      );
       if (confirmedSource) {
         const plan =
           goals.length === 1
@@ -460,6 +466,21 @@ export function createPipeline({
         } finally {
           await original.close();
         }
+      }
+      if (readingText) {
+        const plan =
+          goals.length === 1 ? await groundPassage() : {status: 'unmatched'};
+        if (plan.status === 'grounded') await execute([plan]);
+        else {
+          turn.status = 'needs_input';
+          stage(
+            3,
+            'Clarify the passage question',
+            JSON.stringify({status: 'needs_input', calls: []})
+          );
+          send({answer: 'Which detail in your passage should I look for?'});
+        }
+        return;
       }
       const plans = goals.map((goal) =>
         agent.ground(goal.sop, {text: clean, syntax})
@@ -617,7 +638,9 @@ if (
   typeof WorkerGlobalScope !== 'undefined' &&
   self instanceof WorkerGlobalScope
 ) {
-  const pipeline = createPipeline();
-  self.onmessage = ({data}) =>
-    pipeline.handleTurn(data, (msg) => self.postMessage(msg));
+  let pipeline;
+  self.onmessage = ({data}) => {
+    pipeline ??= createPipeline({readingText: data.readingText});
+    return pipeline.handleTurn(data, (msg) => self.postMessage(msg));
+  };
 }

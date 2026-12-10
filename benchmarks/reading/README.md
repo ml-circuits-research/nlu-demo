@@ -9,3 +9,9 @@ Freeze this protocol before running the workbench on the sample. Use the officia
 A visible span earns token F1 and exact match against the best gold alias only when it matches the exact supplied source and all three symbolic calls executed. An impossible question earns credit only for an explicit evidence-based abstention; a parser error, unrelated reply or generic request to rephrase receives zero. Report answerable and impossible groups, the empty-answer baseline, and end-to-end time. Also report direct reader results on the identical sample to locate losses in the language and planning layers.
 
 Brown et al., Table 3.7 reports 59.5 F1 for GPT-3 175B zero-shot on SQuAD 2.0. This workbench uses a reader trained on the SQuAD 2.0 training set and evaluates a subset of the development set. The comparison is a task-level reference. [GPT-3 paper](https://proceedings.neurips.cc/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf), [official SQuAD 2.0 dataset](https://rajpurkar.github.io/SQuAD-explorer/).
+
+```sh
+node benchmarks/reading/run.mjs --limit=256 --jobs=4 --output=/tmp/passage-reading.json
+```
+
+Use `--source=/path/to/dev-v2.0.json` to reuse a local copy. The runner checks the entire dataset digest before sampling.

@@ -10,7 +10,11 @@ const stages = [
   ]
 ];
 const turns = [];
-let worker, current, selected;
+let worker, current, selected, readingText;
+const welcome = {
+  title: $('welcome-title').textContent,
+  text: $('welcome-text').textContent.trim()
+};
 const node = (tag, text, cls) => {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -55,7 +59,9 @@ function message(text, author, turn) {
   el.append(node('div', author, 'author'), node('p', text));
   if (author !== 'You') {
     for (const source of turn.sources ?? []) {
-      if (!source.url?.startsWith('https://')) continue;
+      const local =
+        source.sourceType === 'user' && source.url === '#reading-source';
+      if (!local && !source.url?.startsWith('https://')) continue;
       const details = node('details', ''),
         quote = node('blockquote', '');
       details.append(node('summary', 'Source · ' + source.title));
@@ -66,7 +72,8 @@ function message(text, author, turn) {
       );
       const reference = node('a', source.title + ' · ' + source.source);
       reference.href = source.url;
-      details.append(quote, reference);
+      details.append(quote);
+      if (!local) details.append(reference);
       if (source.contributorsUrl?.startsWith('https://')) {
         const credit = node('a', 'Article contributors');
         credit.href = source.contributorsUrl;
@@ -127,19 +134,42 @@ function startWorker() {
   };
   return instance;
 }
-function reset() {
+function reset(source = null) {
   worker?.terminate();
   worker = current = null;
+  readingText = source;
+  $('reading-text').value = source ?? '';
+  $('reading-label').textContent = source
+    ? 'Reading your passage'
+    : 'Read a passage';
+  $('clear-reading').hidden = !source;
+  $('reading-source').open = false;
+  $('message').placeholder = source
+    ? 'Ask a question about your passage…'
+    : 'Write a message in English…';
   turns.length = 0;
   $('messages').replaceChildren();
   $('welcome').hidden = false;
+  $('welcome-title').textContent = source
+    ? 'Ask about your passage'
+    : welcome.title;
+  $('welcome-text').textContent = source
+    ? source.slice(0, 180) + (source.length > 180 ? '…' : '')
+    : welcome.text;
+  $('prompts').hidden = Boolean(source);
   $('message').value = '';
   $('send').disabled = false;
   $('status').textContent = 'Ready for a request';
   inspect(null);
 }
-$('reset').onclick = reset;
-$('reader').onchange = reset;
+$('reset').onclick = () => reset();
+$('reader').onchange = () => reset(readingText);
+$('apply-reading').onclick = () => {
+  const text = $('reading-text').value;
+  if (text.trim()) reset(text);
+  else $('reading-text').focus();
+};
+$('clear-reading').onclick = () => reset();
 $('composer').onsubmit = (event) => {
   event.preventDefault();
   const text = $('message').value.trim();
@@ -163,7 +193,8 @@ $('composer').onsubmit = (event) => {
     id: current.id,
     text,
     spell: $('spell').checked,
-    reader: $('reader').value
+    reader: $('reader').value,
+    ...(current.id === 1 && readingText && {readingText})
   });
 };
 $('message').onkeydown = (event) => {

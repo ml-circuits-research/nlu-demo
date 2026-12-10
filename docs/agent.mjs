@@ -32,7 +32,12 @@ export const sampleWorkspace = {
     }
   ]
 };
-export async function startAgent(resources, workspace, historySource) {
+export async function startAgent(
+  resources,
+  workspace,
+  historySource,
+  readingText
+) {
   const [runtime, tools, knowledge] = await Promise.all([
     import('./build/agent/runtime.mjs'),
     import('./build/agent/tools.mjs'),
@@ -78,6 +83,8 @@ export async function startAgent(resources, workspace, historySource) {
       return resources.factualStore.query(...args);
     }
   };
+  const readingSource = tools.createReadingSource();
+  const reading = readingText ? await readingSource.set(readingText) : null;
   const definitions = tools.conversationToolDefinitions;
   const passageDialogue = tools.createPassageDialogue({
     knowledgeText: compiled.passageDialogueText
@@ -151,6 +158,7 @@ export async function startAgent(resources, workspace, historySource) {
       knowledgeStore: store,
       factualStore,
       passageDialogue,
+      readingSource,
       passageSearch: () =>
         (resources.passageSearch ??= tools.createPassageSearch({
           loadShard: (path) => fetch(asset('agent/passage-search/' + path))
@@ -187,7 +195,12 @@ export async function startAgent(resources, workspace, historySource) {
   });
   return {
     ground,
-    groundPassage: tools.groundPassageQuestion,
+    groundPassage(sop, evidence) {
+      return tools.groundPassageQuestion(sop, {
+        ...evidence,
+        ...(reading && {sourceId: reading.id})
+      });
+    },
     beginTurn: continuation.beginTurn,
     retainPending: continuation.retainPending,
     takePending: continuation.takePending,
