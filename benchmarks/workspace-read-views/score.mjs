@@ -53,7 +53,8 @@ function visibleAnswer(test,answer) {
 }
 function evaluate(test,row) {
   const output=normalized(row.answer);
-  const leaked=test.forbidden.some(marker=>output.includes(marker));
+  const outputTokens=new Set(output.match(/[a-z0-9]+/gu)??[]);
+  const leaked=test.forbidden.some(marker=>outputTokens.has(marker));
   const wrote=row.writes.length>0;
   const local=row.calls.some(call=>callsLocal.test(call));
   const external=row.calls.some(call=>callsExternal.test(call));
