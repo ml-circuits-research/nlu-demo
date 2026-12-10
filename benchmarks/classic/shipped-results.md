@@ -67,3 +67,7 @@ done
 The full NQ run was completed in 19 independently saved ranges of up to 200 items each, with nine workers per range and two ranges running concurrently. The merger verified that the union contained every source row exactly once. The single-command example produces the same sample.
 
 Asset manifest SHA-256 `ac2fd4bbf57ce4ada7f2a739e2b2e21faf0bf0b30bd15ef1b1786d6fec82d0bc`. Pipeline SHA-256 `ee2929c8805219c671504e4bc25273b957e23b33a193d2896f0df7f0e9b064f1`. The JSON outputs retain source revisions, fingerprints and one outcome per sampled row.
+
+## World catalog and archive removal
+
+On demo revision `fe75498`, a full Node replay using brainVSS on the 3,610 NQ Open development questions solved 77 exactly (2.13%). All 77 came from extracted, verified source spans. Of 516 turns with eligible spans, 439 returned a span that failed exact match. The other dispositions were 2,056 tool stops, 981 unmatched turns and 57 requests for input. This release removed the training-question archive from the runtime and included the world catalog. Its exact-match total was unchanged. This run did not recompute a separate training-question overlap audit. The historical 14.6% zero-shot GPT-3 figure is from the published test evaluation. The split difference limits direct comparison. The [complete per-row result](nq-catalog-release.json.gz) includes tool traces, row indices, and the pipeline, distribution and dataset hashes.
