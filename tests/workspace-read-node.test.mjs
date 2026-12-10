@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {test} from 'node:test';
-import {createNodePipeline} from '../scripts/node-pipeline.mjs';
+import {createNodePipeline,createWorkspacePipeline} from '../scripts/node-pipeline.mjs';
 import {createSemanticProjector} from '../docs/semantic-projector.mjs';
 import * as runtime from '../docs/build/agent/runtime.mjs';
 import * as tools from '../docs/build/agent/tools.mjs';
@@ -36,6 +37,26 @@ test('workspace projection uses confirmed, single original input and only a read
 
 const optionalPack=typeof tools.createWorkspaceReadProjector==='function' && Boolean((await tools.loadToolZip(
   new Uint8Array(await readFile(new URL('../docs/build/agent/conversation-tools.zip',import.meta.url))))).workspaceReadText);
+
+test('workspace Node reads the local policy before the next distribution build',
+  {skip:!existsSync(new URL('../../goal-to-tool/skills/dialogue/workspace-read.sop',import.meta.url))},async t=>{
+    const resources={readers:new Map()};
+    const pipeline=createWorkspacePipeline({resources,workspace:{questions:[
+      {id:'closed',text:'Who reviewed the map?',status:'resolved',answer:'The surveyor.'},
+      {id:'pending',text:'Where is the new lock?',status:'open'}
+    ]}});
+    t.after(async()=>{
+      await pipeline.close();
+      await Promise.all([...resources.readers.values()].map(reader=>reader.close()));
+      await resources.passageQA?.close();
+    });
+    let answer;
+    await pipeline.handleTurn({id:1,text:'Which workspace questions are open?',reader:'auto',spellingMode:'off'},event=>{
+      if(typeof event.answer==='string') answer=event.answer;
+    });
+    assert.match(answer,/Where is the new lock/u);
+    assert.doesNotMatch(answer,/map/u);
+  });
 
 test('ordinary packaged Node chat retains workspace filters, scope and mode',
   {skip:!optionalPack && 'Packaged workspace read projector arrives on the next toolkit build'},async t=>{

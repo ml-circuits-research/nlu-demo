@@ -34,6 +34,9 @@ export function createWorkspacePipeline({resources = {readers: new Map()}, goalT
     import(new URL('tools/index.mjs', goalToToolRoot)),
     import(new URL('knowledge/browser.mjs', goalToToolRoot))
   ]);
+  let workspacePolicy;
+  resources.loadWorkspaceReadPolicy ??= ()=>
+    workspacePolicy ??= readFile(new URL('skills/dialogue/workspace-read.sop',goalToToolRoot),'utf8');
   const articleSkill=rememberArticle ? Promise.all([
     import(new URL('skills/remembered-article/index.mjs',goalToToolRoot)),
     readFile(new URL('skills/remembered-article/routing.sop',goalToToolRoot),'utf8')

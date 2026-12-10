@@ -59,6 +59,7 @@ function createScopedPipeline({
     );
   }
   function describe(response) {
+    if (response.presentedEvidence === true) return response.cnlText;
     const observation = response.observation?.value;
     if (
       observation?.records?.length &&

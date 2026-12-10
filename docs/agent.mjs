@@ -280,6 +280,7 @@ export async function startAgent(
   }
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
+    presentEvidence: true,
     definitions: instrumentTools(definitions, currentExecution),
     compiled: intents?.compiled ?? compiled,
     intuitionModel,
@@ -300,9 +301,11 @@ export async function startAgent(
   });
   if (interpretationMode==='strict')
     session.dialogue.remember({contextText:'@mode semantic-goal.preference concept="interpretation" property="mode" theme="strict"\n'});
-  const workspaceRead = intents && !reading && !proofWorkspace &&
-    typeof tools.createWorkspaceReadProjector === 'function' && compiled.workspaceReadText
-    ? tools.createWorkspaceReadProjector({source:compiled.workspaceReadText,
+  const workspaceReadPolicy = intents && !reading && !proofWorkspace &&
+    typeof tools.createWorkspaceReadProjector === 'function'
+    ? await (resources.loadWorkspaceReadPolicy?.() ?? compiled.workspaceReadText) : undefined;
+  const workspaceRead = workspaceReadPolicy
+    ? tools.createWorkspaceReadProjector({source:workspaceReadPolicy,
       routingText:compiled.routingText,definitions})
     : undefined;
   const project=createSemanticProjector({
