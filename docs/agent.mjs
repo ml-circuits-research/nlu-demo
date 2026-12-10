@@ -1,7 +1,8 @@
 import {instrumentTools} from './activity.mjs';
 // Compose the installed tool and knowledge packs inside a single local session.
 import {createSemanticProjector} from './semantic-projector.mjs';
-export const asset = (path) => new URL('./build/' + path, import.meta.url);
+import {asset} from './build-paths.mjs';
+export {asset};
 async function bytes(path) {
   const response = await fetch(asset(path));
   if (!response.ok)
@@ -9,7 +10,7 @@ async function bytes(path) {
   return new Uint8Array(await response.arrayBuffer());
 }
 export async function exampleProof() {
-  const tools = await import('./build/agent/tools.mjs');
+  const tools = await import(asset('agent/tools.mjs').href);
   return tools.loadProofExampleZip(await bytes('agent/proof-example.zip'));
 }
 export const sampleWorkspace = {
@@ -51,9 +52,9 @@ export async function startAgent(
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
-    import('./build/agent/runtime.mjs'),
-    import('./build/agent/tools.mjs'),
-    import('./build/agent/knowledge.mjs')
+    import(asset('agent/runtime.mjs').href),
+    import(asset('agent/tools.mjs').href),
+    import(asset('agent/knowledge.mjs').href)
   ]));
   resources.knowledge ??= await Promise.all([
     bytes('agent/conversation-tools.zip').then(tools.loadToolZip),
@@ -125,9 +126,7 @@ export async function startAgent(
         ));
   let intuitionRanker;
   if (proof?.ranker === 'graph') {
-    const {loadGraphZip, rankGraphCandidates} = await import(
-      './build/agent/intuition-graph.mjs'
-    );
+    const {loadGraphZip, rankGraphCandidates} = await import(asset('agent/intuition-graph.mjs').href);
     resources.graphModel ??= await loadGraphZip(
       await bytes('agent/intuition-graph.zip')
     );
@@ -200,7 +199,7 @@ export async function startAgent(
     async passageQA() {
       if (!resources.passageQA) {
         reportStatus('Opening the passage reader…');
-        const {openPassageQA} = await import('./build/agent/passage-qa.mjs');
+        const {openPassageQA} = await import(asset('agent/passage-qa.mjs').href);
         resources.passageQA = await openPassageQA({
           assets: await bytes('agent/passage-qa-assets.zip')
         });

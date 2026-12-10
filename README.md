@@ -14,7 +14,11 @@ For GitHub Pages select **Deploy from a branch**, **main**, **/docs**. All appli
 
 ## Refresh the packaged components
 
-Keep the three source repositories beside this checkout. Build symbolic-spell with `npm run build:browser`, soplang-nlu with its `portableLib` build and installed research checkpoints, and goal-to-tool with `npm ci && npm run build`. Run `node scripts/sync.mjs` here to copy and fingerprint their distributions. The manifest records each source revision and each shipped file's SHA-256. Commit the resulting `docs/build` directory with the loader changes.
+Keep the three source repositories beside this checkout. Build symbolic-spell with `npm run build:browser`, soplang-nlu with its `portableLib` build and installed research checkpoints, and goal-to-tool with `npm ci && npm run build`. Run `node scripts/sync.mjs` here to copy and fingerprint their distributions. The manifest records each source revision and each shipped file's SHA-256. Commit the resulting `docs/build` directory and HTML boot URLs with the loader changes.
+
+After changing only the host UI or worker modules, run `node scripts/release.mjs` with the installed bundles already in `docs/build`. Commit the generated content-addressed modules and the three HTML boot URLs. The static release keeps its current host graph and one predecessor with their matching tool modules and small archives. Syntax reader and passage-reader model archives keep their lazy URLs, so a host-only release can reuse the browser cache. Source modules remain the entry points for the Node runner.
+
+To test an upgrade, run Chromium with a local debugging port and use `node tests/release-browser-probe.mjs http://localhost:9222 /path/to/016fce5-worktree/docs`. The probe serves both releases under the same project subpath, changes the files behind that origin, and reloads normally without clearing the cache.
 
 The [quality report](QUALITY.md) ranks the main causes of missed answers and links to measured changes and independent evaluations.
 

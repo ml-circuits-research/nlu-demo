@@ -1,3 +1,4 @@
+import {asset} from './build-paths.mjs';
 import {activityEvent, traceEvent} from './trace-view.mjs';
 import {createTraceGraph} from './trace-graph.mjs';
 
@@ -359,7 +360,7 @@ $('intention').oninput = () => {
 $('download').onclick = async () => {
   const turn = selected;
   if (!turn?.done) return;
-  const {default: manifest} = await import('./build/manifest.mjs');
+  const {default: manifest} = await import(asset('manifest.mjs').href);
   const example = {
     reader: turn.reader,
     spell: turn.spell,

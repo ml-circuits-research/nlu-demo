@@ -4,7 +4,8 @@ import {interpretTurn, readerOrder} from './interpretation.mjs';
 import {createLanguage} from './language.mjs';
 import {renderProgress} from './progress.mjs';
 
-import {asset, startAgent, sampleWorkspace} from './agent.mjs';
+import {startAgent, sampleWorkspace} from './agent.mjs';
+import {asset} from './build-paths.mjs';
 // Share immutable build resources and one sequential inference engine across
 // isolated evaluations. Semantic and dialogue memory belong to each session.
 const engineOwner = new WeakMap();
@@ -37,9 +38,7 @@ function createScopedPipeline({
     choices = [];
   async function correct(text) {
     if (!resources.spellChecker) {
-      const {createSpellChecker} = await import(
-        './build/spell/symbolic-spell.mjs'
-      );
+      const {createSpellChecker} = await import(asset('spell/symbolic-spell.mjs').href);
       resources.spellChecker = await createSpellChecker({
         assets: asset('spell/spell-assets.zip'),
         strategy: 'hybrid'

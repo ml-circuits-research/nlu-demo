@@ -1,3 +1,4 @@
+import {asset} from './build-paths.mjs';
 import {turnActivity} from './activity.mjs';
 import {createLanguage} from './language.mjs';
 import {readerOrder} from './interpretation.mjs';
@@ -22,7 +23,7 @@ export function refersToPassage(wires, text) {
 async function readBoard(text, options, reader, notify) {
   const {resources, interpretationMode = 'tolerant', retryUnchanged = interpretationMode === 'tolerant'} = options;
   const [runtime, tools] = await (resources.agentModules ?? Promise.all([
-    import('./build/agent/runtime.mjs'), import('./build/agent/tools.mjs')
+    import(asset('agent/runtime.mjs').href), import(asset('agent/tools.mjs').href)
   ]));
   const attempts = [];
   for (const name of readerOrder(reader, retryUnchanged)) {

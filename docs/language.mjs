@@ -1,3 +1,4 @@
+import {asset} from './build-paths.mjs';
 // Re-read a turn with another validated syntax candidate in the same context.
 // Replay uses the selected circuits cached for previous turns, without rerunning
 // their syntax readers. A tentative interpretation never changes earlier turns.
@@ -71,7 +72,7 @@ async function getReader(nlu, readers, name) {
 }
 
 export async function createLanguage(name, resources) {
-  const nlu = resources.nlu ?? await import('./build/nlu/soplang-nlu.mjs');
+  const nlu = resources.nlu ?? await import(asset('nlu/soplang-nlu.mjs').href);
   const caches = new Map();
   const history = [];
   const tentative = new Set();

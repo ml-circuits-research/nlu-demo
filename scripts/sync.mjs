@@ -14,6 +14,7 @@ import {
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {buildStaticRelease, publishStaticBoots, retainPreviousRelease} from './release.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const components = [
   [
@@ -104,6 +105,9 @@ try {
     join(temp, 'build', 'manifest.mjs'),
     'export default ' + JSON.stringify(manifest, null, 2) + ';\n'
   );
+  const staged = join(temp, 'build');
+  const revision = await buildStaticRelease(join(root, 'docs'), staged);
+  await retainPreviousRelease(target, staged, revision);
   await mkdir(dirname(target), {recursive: true});
   let previous = false;
   try {
@@ -118,7 +122,8 @@ try {
     if (previous) await rename(join(temp, 'previous'), target);
     throw e;
   }
-  console.log('Updated ' + target);
+  await publishStaticBoots(join(root, 'docs'), revision);
+  console.log('Updated ' + target + ' (' + revision + ')');
 } finally {
   await rm(temp, {recursive: true, force: true});
 }
