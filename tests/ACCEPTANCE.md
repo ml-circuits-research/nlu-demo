@@ -48,3 +48,9 @@ The following runs use the final bundled tools and the original checked-in fixtu
 | Confirmation | 2/2 | 2/2 | 1/1 | 0 |
 
 Both readers were also exercised in Chromium through the real module worker. The wider native/portable syntax and goal comparison is recorded in the [reader evaluation](https://github.com/ml-circuits-research/soplang-nlu/blob/main/portableLib/evaluation/RESULTS.md).
+
+## Workspace and contextual evidence release
+
+Release `d1d4335` passed all 30 v2 turns with each reader in Node, including all 22 requested executions, six abstentions and two clarifications. All ten dialogues completed successfully. The suite was available during development. The original independent score was 17/30 per reader. The separate [supplied-passage benchmark](../benchmarks/reading/README.md) measures reading comprehension on external questions.
+
+In Chromium, both readers completed the three-turn Pride and Prejudice exchange. The first turn searched and verified “Jane Austen”. The second recalled the exact source excerpt. A follow-up about “the author” issued a new search and verified “16 December 1775”. An invented book name in the next turn produced a search with no matching named subject and stopped before extraction.

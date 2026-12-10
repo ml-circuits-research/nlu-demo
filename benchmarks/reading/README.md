@@ -15,3 +15,17 @@ node benchmarks/reading/run.mjs --limit=256 --jobs=4 --output=/tmp/passage-readi
 ```
 
 Use `--source=/path/to/dev-v2.0.json` to reuse a local copy. The runner checks the entire dataset digest before sampling.
+
+## First end-to-end run
+
+Release `d1d4335` processed all 256 frozen questions in Node v22.23.2. Five workers took 237 seconds on the shared DGX Spark. Every question started a new session. There were 133 answerable and 123 impossible questions.
+
+| Path | Exact matches | Token F1 (0–100) | Returned a span | Explicit abstentions | Unresolved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Static chat with a supplied passage | 124/256 | 49.86 | 56 | 112 | 88 |
+| Same reader with the supplied passage passed directly | 189/256 | 75.51 | 85 | 171 | 0 |
+| Always predict an empty answer | 123/256 | 48.05 | 0 | 256 | 0 |
+
+The chat returned an exact span on 46 of 133 answerable questions and explicitly abstained on 78 of 123 impossible questions. It emitted four spans on impossible questions. The direct reader returned 72 exact spans on answerable questions and abstained on 117 impossible questions. The 88 unresolved chat turns received zero credit, including 41 impossible questions where the workbench never established an evidence-based abstention. The published zero-shot GPT-3 task reference is 59.5 F1.
+
+Asset manifest SHA-256 `5c950a5f3149b90834c6fd42e4a05552d98fdfa27de76db4e052b4a85cfb88a7`. Host pipeline SHA-256 `6ad9bf9192c782c42d3cde984e8366ed2f3d849f867130989a851275bb68f2ee`.
