@@ -119,6 +119,11 @@ try {
     await until('document.readyState === "complete" && Boolean(document.querySelector("#send"))');
     await navigation;
     const pageMs=await evaluate('performance.now()');
+    const spellingMode=process.argv[4];
+    if (spellingMode) {
+        assert.ok(['symbolic','browser','off'].includes(spellingMode));
+        await evaluate('document.querySelector("#spell").value='+JSON.stringify(spellingMode)+'; document.querySelector("#spell").dispatchEvent(new Event("change"))');
+    }
     const turns=[
       ['arithmetic-first','What is 12 plus 37?'],
       ['arithmetic-warm','What is 28 plus 16?'],
@@ -150,7 +155,7 @@ try {
         console.error(name,distinct.at(-1).ms,result.answer.slice(0,120));
     }
     await delay(250);
-    const pageState=await evaluate('({location:location.href, reader:document.querySelector("#reader").value, spell:document.querySelector("#spell").checked, workers:window.__latencyAudit.workers, navigation:performance.getEntriesByType("navigation").length})');
+    const pageState=await evaluate('({location:location.href, reader:document.querySelector("#reader").value, spell:document.querySelector("#spell").value, nativeSpelling:document.querySelector("#message").spellcheck, workers:window.__latencyAudit.workers, navigation:performance.getEntriesByType("navigation").length})');
     const relevant=[...requests.values()].filter(r=>r.url.startsWith(new URL(endpoint).origin));
     await writeFile(output,JSON.stringify({version:version.Browser,endpoint,pageMs:Math.round(pageMs),pageState,targets,captureErrors,
         turns:measured,requests:relevant},null,2)+'\n');
@@ -158,5 +163,5 @@ try {
     ws?.close();
     browser.kill();
     await new Promise(resolve=>browser.exitCode!==null||browser.signalCode!==null ? resolve() : browser.once('exit',resolve));
-    await rm(directory,{recursive:true,force:true});
+    await rm(directory,{recursive:true,force:true,maxRetries:5,retryDelay:150});
 }

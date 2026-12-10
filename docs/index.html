@@ -81,15 +81,23 @@
             <label for="message" class="sr">Request in English</label>
             <textarea
               id="message"
+              lang="en"
+              spellcheck="true"
+              autocorrect="on"
               required
               maxlength="4000"
               rows="2"
               placeholder="Write a message in English…"
             ></textarea>
             <div class="sendrow">
-              <label
-                ><input type="checkbox" id="spell" checked /> Spell check</label
-              ><button class="send" id="send">
+              <label for="spell">Spelling
+                <select id="spell">
+                  <option value="browser" selected>Browser</option>
+                  <option value="symbolic">Symbolic</option>
+                  <option value="off">Off</option>
+                </select>
+              </label>
+              <button class="send" id="send">
                 Send <b aria-hidden="true">↗</b>
               </button>
             </div>

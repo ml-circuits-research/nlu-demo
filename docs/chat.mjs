@@ -136,7 +136,7 @@ function transcript() {
     [
       'Turn ' + turn.id,
       turn.reader,
-      turn.spell ? 'spelling on' : 'spelling off',
+      'spelling ' + (turn.spellingMode ?? (turn.spell ? 'symbolic' : 'off')),
       turn.elapsedMs === undefined ? 'pending' : duration(turn.elapsedMs),
       turn.trace[3]?.summary
     ]
@@ -294,6 +294,17 @@ function proofPrompt(board) {
     ? 'Try “Can you prove ' + label + '?”'
     : 'Ask for a conclusion by name.';
 }
+function updateSpelling() {
+  const native = $('spell').value === 'browser';
+  $('message').spellcheck = native;
+  $('message').setAttribute('autocorrect', native ? 'on' : 'off');
+}
+if (!('spellcheck' in $('message'))) {
+  $('spell').querySelector('option[value="browser"]').disabled = true;
+  $('spell').value = 'symbolic';
+}
+$('spell').onchange = updateSpelling;
+updateSpelling();
 $('composer').onsubmit = (event) => {
   event.preventDefault();
   const text = $('message').value.trim();
@@ -303,7 +314,8 @@ $('composer').onsubmit = (event) => {
     text,
     started: performance.now(),
     reader: $('reader').value,
-    spell: $('spell').checked,
+    spellingMode: $('spell').value,
+    spell: $('spell').value === 'symbolic',
     ...(proofSession && {proofRanker: proofSession.ranker}),
     trace: []
   };
@@ -322,7 +334,8 @@ $('composer').onsubmit = (event) => {
   worker.postMessage({
     id: current.id,
     text,
-    spell: $('spell').checked,
+    spellingMode: $('spell').value,
+    spell: $('spell').value === 'symbolic',
     reader: $('reader').value,
     ...(current.id === 1 && readingText && {readingText}),
     ...(current.id === 1 &&
@@ -356,6 +369,7 @@ $('download').onclick = async () => {
     reader: turn.reader,
     ...(turn.proofRanker && {proofRanker: turn.proofRanker}),
     spell: turn.spell,
+    spellingMode: turn.spellingMode,
     input: turn.text,
     expected: turn.intention ?? '',
     context: turns

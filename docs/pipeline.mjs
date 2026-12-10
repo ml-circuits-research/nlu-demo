@@ -72,7 +72,7 @@ export function createPipeline({
     );
     return [response.cnlText, ...rows].join('\n');
   }
-  async function handleTurn({id, text, reader, spell}, emit) {
+  async function handleTurn({id, text, reader, spell, spellingMode}, emit) {
     const turn = {
       order: (archive.at(-1)?.order ?? 0) + 1,
       text,
@@ -360,7 +360,7 @@ export function createPipeline({
           ? clean === text
             ? 'Spelling preserved'
             : 'Correction applied'
-          : 'Spell check off',
+          : spellingMode === 'browser' ? 'Submitted from the browser editor' : 'Spell check off',
         clean
       );
       if (!language) {
