@@ -20,8 +20,11 @@ function classify(result,turn) {
             shown=>shown.id===c.id&&shown.source===c.source&&shown.url===c.url)));
     if(exact&&fact)return {kind:'verified',catalog:catalog.length};
     if(/^Recorded /u.test(reply)&&catalog.length)return {kind:'wrong-record-or-role',catalog:catalog.length};
+    if(reply==='Does this refer to '+target.name+'? Please include the name in your question.'&&
+        catalog.some(row=>row.id===target.id&&row.source===target.source))
+        return {kind:'grounded-subject-clarification',catalog:catalog.length};
     if(/\bwhich\b.+(?:record|city|person)|more specific (?:name|reference)/iu.test(reply))
-        return {kind:'focused-clarification',catalog:catalog.length};
+        return {kind:'generic-clarification',catalog:catalog.length};
     if(!final?.observation&&!result.handlers.length)return {kind:'pre-tool',catalog:catalog.length};
     if(/could not|unable|couldn.t|no verified|did not|is there|what should|what would|verify a result|source I can check|would you like|to narrow/iu.test(reply))
         return {kind:'tool-stop',catalog:catalog.length};
@@ -33,11 +36,17 @@ for(const run of runs) {
     if(r.panelSha256!==panelHash||r.partition!==partition)throw Error('Release replay is for a different panel');
     const observed=new Map(r.outcomes.map(record=>[record.id+'#'+record.turn,record]));
     if(observed.size!==cases.reduce((n,c)=>n+c.turns.length,0))throw Error('Missing or repeated outcomes');
-    const summary={},domains={},labels=[];
+    const summary={},domains={},labels=[],antecedents={};
     for(const story of cases) {
         for(const [i,turn] of story.turns.entries()) {
             const detail=observed.get(story.id+'#'+(i+1));
             const judged=classify(detail,turn);
+            if(['same-identity','fresh-identity'].includes(turn.role)){
+                const previous=labels.at(-1), key=previous?.id===story.id&&previous.kind==='verified'?
+                    'prior-turn-verified':'prior-turn-unverified';
+                const counts=antecedents[key]??={turns:0,verified:0};
+                counts.turns++;counts.verified+=Number(judged.kind==='verified');
+            }
             const family=summary[turn.role]??={};
             const domain=domains[story.domain]??={};
             family[judged.kind]=(family[judged.kind]??0)+1;
@@ -46,7 +55,7 @@ for(const run of runs) {
                 sources:detail.sources.map(cite=>[cite.id,cite.source,cite.url])});
         }
     }
-    reports.push({variant:r.variant,mode:r.mode,toolkit:r.toolkit,host:r.host,summary,domains,labels});
+    reports.push({variant:r.variant,mode:r.mode,toolkit:r.toolkit,host:r.host,summary,domains,antecedents,labels});
 }
 const [base,next]=reports;
 let paired;
