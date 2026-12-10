@@ -925,10 +925,10 @@ function assessGoal(wires, prior, scopeEvidence) {
     const statusPredicate = ["be", "remain", "stay"].includes(predicate) && node.slots.every((value) => ["concept", "inferred"].includes(value.key) || value.key === "tense" && value.value === "present" || ["property", "manner"].includes(value.key) && supportedStatuses?.has(lower3(value.value)));
     if (!statusPredicate)
       return false;
-    const values2 = node.slots.filter((value) => ["property", "manner"].includes(value.key));
-    if (!values2.length)
+    const values = node.slots.filter((value) => ["property", "manner"].includes(value.key));
+    if (!values.length)
       return false;
-    for (const value of values2) recordStatus(value.value);
+    for (const value of values) recordStatus(value.value);
     marked.add(node.id);
     return true;
   }
@@ -1146,21 +1146,21 @@ async function answerFactualQuery(sop, { store, signal } = {}) {
   const page = await records2(store, { concept: "world-attribute", entity: entity.entity, attribute: attribute.attribute }, signal, entityPage.snapshot);
   if (!page.complete) return unresolved("partial", "Fact lookup did not complete within the fact-store budget.", request);
   if (!page.records.length) return unresolved("unknown", "The registered source has no value for this entity and attribute.", request);
-  const values2 = page.records.map(({ fact, id, source: source2, observedAt }) => ({
+  const values = page.records.map(({ fact, id, source: source2, observedAt }) => ({
     value: fact.value,
     ...fact.unit && { unit: fact.unit },
     id,
     source: source2,
     observedAt: observedAt ?? null
   }));
-  const shown = values2.map(({ value, unit }) => unit ? value + " " + unit : value).join(", ");
-  const sources2 = [...new Set(values2.map(({ source: source2 }) => source2))];
+  const shown = values.map(({ value, unit }) => unit ? value + " " + unit : value).join(", ");
+  const sources2 = [...new Set(values.map(({ source: source2 }) => source2))];
   return result(
-    { entity: entity.label, attribute: attribute.attribute, values: values2 },
+    { entity: entity.label, attribute: attribute.attribute, values },
     attribute.label + " of " + entity.label + " is " + shown + ". Source " + sources2.join(", ") + ".",
     {
       epistemic: "observed",
-      evidence: values2.map(({ id, source: source2, observedAt }) => ({ id, source: source2, observedAt }))
+      evidence: values.map(({ id, source: source2, observedAt }) => ({ id, source: source2, observedAt }))
     }
   );
 }
@@ -1434,9 +1434,9 @@ function projections(read) {
   if (keys.every((k) => ["concept", "theme", "tense"].includes(k)) && (!tree2.tense || tree2.tense === "present")) {
     const parts = Array.isArray(tree2.theme) ? tree2.theme : [tree2.theme];
     const entities = parts.filter((x) => x && typeof x === "object");
-    const values2 = parts.filter(simple);
+    const values = parts.filter(simple);
     if (entities.length === 1) {
-      const value = tree2.concept === "be" ? values2.length === 1 ? values2[0] : void 0 : parts.length === 1 ? tree2.concept : void 0;
+      const value = tree2.concept === "be" ? values.length === 1 ? values[0] : void 0 : parts.length === 1 ? tree2.concept : void 0;
       if (value !== void 0) rows2.push({ key: stable(entities[0]), value });
     }
   }
@@ -1517,10 +1517,10 @@ var claimTools = [
       if (q?.kind !== "query" || !claimMemory) return result({}, "A semantic query and a session store are required.", { status: "invalid" });
       const direct = stable(q.tree);
       const key = claimMemory.has(direct) ? direct : reportedContentKey(q.tree, claimMemory.has) ?? direct;
-      const rows2 = claimMemory.lookup(key), values2 = [...new Set(rows2.map((r) => r.value))];
-      if (!values2.length) return result({}, "You haven\u2019t told me that yet.", { status: "not-found", epistemic: "summary" });
-      const summary = values2.length === 1 ? "You told me: " + values2[0] + "." : "You have given different answers: " + values2.join(", ") + ".";
-      return result({ values: values2 }, summary, { epistemic: "observed", evidence: rows2 });
+      const rows2 = claimMemory.lookup(key), values = [...new Set(rows2.map((r) => r.value))];
+      if (!values.length) return result({}, "You haven\u2019t told me that yet.", { status: "not-found", epistemic: "summary" });
+      const summary = values.length === 1 ? "You told me: " + values[0] + "." : "You have given different answers: " + values.join(", ") + ".";
+      return result({ values }, summary, { epistemic: "observed", evidence: rows2 });
     }
   }
 ];
@@ -1969,8 +1969,8 @@ function revisedGoal(reading2, form, name, source2, { roles }) {
   const resolved = { id: identity2, type: "semantic-goal.info", name: labels };
   const wires = reading2.wires.map((wire) => wire === target ? resolved : wire);
   if (!target) {
-    const values2 = asList4(wires[0][field3]).map((value) => value === term ? identity2 : value);
-    wires[0] = { ...wires[0], [field3]: values2.length === 1 ? values2[0] : values2 };
+    const values = asList4(wires[0][field3]).map((value) => value === term ? identity2 : value);
+    wires[0] = { ...wires[0], [field3]: values.length === 1 ? values[0] : values };
     additions.push(resolved);
   }
   const rewritten = emitSemantic([...wires, ...additions], { sourceText: source2 });
@@ -2134,16 +2134,16 @@ function ownerAfter(text) {
   return name && properSubject.test(name) ? name : null;
 }
 function valuePrefixes(left) {
-  const values2 = [left];
+  const values = [left];
   const tail = /(?:^|\s)((?:\p{Lu}[\p{L}\p{M}\p{N}'’-]*|of|de|del|da|van|von)\s+)$/u;
   let text = left;
   for (let index = 0; index < 8; index++) {
     const match = tail.exec(text);
     if (!match) break;
     text = text.slice(0, text.length - match[1].length);
-    values2.push(text);
+    values.push(text);
   }
-  return values2;
+  return values;
 }
 var tentative = /\b(?:not|never|allegedly|supposedly|reportedly|perhaps|possibly|purportedly|mistakenly)\s*$/iu;
 function witnesses(passage, { start, end }) {
@@ -2816,7 +2816,7 @@ function bucketPath(kind, key) {
 
 // skills/world-catalog/clarification.mjs
 var words3 = (value) => String(value).replaceAll("_", " ");
-var distinct = (values2) => new Set(values2).size > 1;
+var distinct = (values) => new Set(values).size > 1;
 function catalogClarification(candidates, input, evidence) {
   if (candidates.length < 2) return null;
   const fields5 = [...new Set(candidates.flatMap((c) => Object.keys(c.identity)))].filter((key) => distinct(candidates.map((c) => c.identity[key])));
@@ -3239,14 +3239,14 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
           throw Error("World catalog entity record did not match its identity index");
         const assertions = record2[4]?.[selected.attribute] ?? [];
         if (!assertions.length) return status2(read, "not-found", { entity: selected, reason: "unasserted-attribute" });
-        const values2 = assertions.flatMap(([items2, source2, line, id, origin, named2]) => items2.map((value) => ({
+        const values = assertions.flatMap(([items2, source2, line, id, origin, named2]) => items2.map((value) => ({
           value,
           ...provenance(source2, line, id, origin),
           ...named2 && { named: named2 }
         })));
-        const distinct2 = [...new Set(values2.map((item) => item.value))];
-        const resolution = !slot.many && distinct2.length > 1 ? "conflict" : values2.length > read.limit ? "partial" : "ok";
-        const shown = values2.slice(0, read.limit);
+        const distinct2 = [...new Set(values.map((item) => item.value))];
+        const resolution = !slot.many && distinct2.length > 1 ? "conflict" : values.length > read.limit ? "partial" : "ok";
+        const shown = values.slice(0, read.limit);
         return status2(read, resolution, {
           entity: selected,
           attribute: selected.attribute,
@@ -3255,7 +3255,7 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
           targetTypes: [...slot.target],
           values: shown,
           citations: shown,
-          found: values2.length
+          found: values.length
         });
       } catch (error) {
         if (error instanceof ReadBudget) return status2(read, "budget");
@@ -3391,12 +3391,12 @@ async function loadWorldFactsZip(bytes) {
     if (row.type === "world.entity") continue;
     const entity = entities.get(identity(row.domain, row.entity));
     const policy = policies.get(propertyKey(row.domain, row.slot));
-    const values2 = list6(row.value);
+    const values = list6(row.value);
     const upstreamId = sourceField(row, "upstream_id", "upstreamId");
     const ruleUrl = sourceField(row, "rule_url", "ruleUrl");
-    if (row.type !== "world.fact" || !entity || !policy || typeof upstreamId !== "string" || typeof row.url !== "string" || !row.url.startsWith(pin) || typeof row.derived !== "boolean" || !values2.length || !policy.many && values2.length > 1 || !values2.every((value) => matchingSlotDatatype(policy, value)) || (row.derived ? !/^rule [\w.]+$/u.test(row.source) || (typeof ruleUrl !== "string" || !ruleUrl.startsWith(pin)) : row.source !== "hand-core 1"))
+    if (row.type !== "world.fact" || !entity || !policy || typeof upstreamId !== "string" || typeof row.url !== "string" || !row.url.startsWith(pin) || typeof row.derived !== "boolean" || !values.length || !policy.many && values.length > 1 || !values.every((value) => matchingSlotDatatype(policy, value)) || (row.derived ? !/^rule [\w.]+$/u.test(row.source) || (typeof ruleUrl !== "string" || !ruleUrl.startsWith(pin)) : row.source !== "hand-core 1"))
       throw Error("Invalid source fact " + upstreamId);
-    for (const value of values2) {
+    for (const value of values) {
       add(facts, stableKey([entity.domain, entity.name, policy.key]), Object.freeze({
         value,
         id: upstreamId,
@@ -3464,9 +3464,9 @@ function answerWorldFact(sop, { store, signal } = {}) {
   const bindings = lookup2(goal);
   if (bindings.size !== 1) return unresolved2("not-found", bindings.size ? "The world vocabulary has more than one interpretation for this question." : "The world vocabulary did not resolve this question.");
   const [{ entity, policy }] = bindings.values();
-  const values2 = store.lookup(entity.domain, entity.name, policy.key);
-  if (!values2.length) return unresolved2("not-found", "The source has no recorded " + policy.label.toLowerCase() + " for " + entity.name + ".");
-  const distinct2 = [...new Set(values2.map((row) => row.value))];
+  const values = store.lookup(entity.domain, entity.name, policy.key);
+  if (!values.length) return unresolved2("not-found", "The source has no recorded " + policy.label.toLowerCase() + " for " + entity.name + ".");
+  const distinct2 = [...new Set(values.map((row) => row.value))];
   if (distinct2.length > 1 && !policy.many) return unresolved2("not-found", "The source contains conflicting values for this attribute.");
   const qualification = policy.scope === "typical" ? " (typical)" : "";
   return result(
@@ -3475,14 +3475,14 @@ function answerWorldFact(sop, { store, signal } = {}) {
       domain: entity.domain,
       attribute: policy.key,
       scope: policy.scope,
-      values: values2,
-      citations: values2,
+      values,
+      citations: values,
       schemaSlot: policy.declaredBy
     },
     policy.label + " for " + entity.name + qualification + " \u2014 " + distinct2.map(display).join(", ") + ". Source: SOP Knowledge Worlds.",
     {
-      epistemic: policy.scope === "typical" || values2.some((value) => value.derived) ? "summary" : "observed",
-      evidence: values2
+      epistemic: policy.scope === "typical" || values.some((value) => value.derived) ? "summary" : "observed",
+      evidence: values
     }
   );
 }
@@ -3800,8 +3800,8 @@ function syntaxGraph(wires, root) {
       const group2 = pick(reference, "syntax.coordination", ["conjunct", "conjunction"]);
       const conjuncts = list7(group2?.conjunct);
       if (!group2 || group2.conjunction !== "and" || conjuncts.length < 2) return null;
-      const values2 = conjuncts.map(numericTerm);
-      return values2.includes(null) ? null : values2;
+      const values = conjuncts.map(numericTerm);
+      return values.includes(null) ? null : values;
     }
     const value = numericTerm(reference);
     return value === null ? null : [value];
@@ -3822,9 +3822,9 @@ function selectedSyntax(source2) {
   const cue = initialNow ? void 0 : modifier;
   if (root.modifier !== void 0 && !initialNow && !modifiers.has(cue)) return null;
   const { byId, pick, terms: terms2, complete } = syntaxGraph(wires, root);
-  let antecedent, values2, prefix2, suffix;
+  let antecedent, values, prefix2, suffix;
   if (verb === "use" && cue === "instead") {
-    values2 = terms2(root.complement);
+    values = terms2(root.complement);
     prefix2 = "use";
     suffix = "instead";
   } else {
@@ -3842,20 +3842,20 @@ function selectedSyntax(source2) {
     let connector;
     if (relation2.marker?.toLowerCase?.() === "with" || antecedent === "same" && relation2.marker?.toLowerCase?.() === "for") {
       connector = relation2.marker.toLowerCase();
-      values2 = terms2(relation2.to);
+      values = terms2(relation2.to);
     } else if (relation2.marker === void 0) {
       const clause3 = pick(relation2.to, "syntax.clause", ["form", "verb", "complement"]);
       if (clause3?.form !== "nonfinite" || clause3.verb?.toLowerCase?.() !== "using") return null;
       connector = "using";
-      values2 = terms2(clause3.complement);
+      values = terms2(clause3.complement);
     } else {
       return null;
     }
     const nominal3 = antecedent === "same" && byId.get(root.complement.$ref).dependent ? "the same" : antecedent;
     prefix2 = [initialNow ? "now" : "", verb, nominal3, cue, connector].filter(Boolean).join(" ");
-    return values2 && complete() ? { verb, cue, antecedent, connector, prefix: prefix2, values: values2 } : null;
+    return values && complete() ? { verb, cue, antecedent, connector, prefix: prefix2, values } : null;
   }
-  return values2 && complete() ? { verb, cue, prefix: prefix2, suffix, values: values2 } : null;
+  return values && complete() ? { verb, cue, prefix: prefix2, suffix, values } : null;
 }
 function selectedGoal(source2, syntax, boundReferent) {
   if (typeof source2 !== "string" || source2.length > 16384 || !checkSemanticGoal(source2).ok) return null;
@@ -3927,10 +3927,10 @@ function explicitValues(text, expected) {
   const parts = text.split(/,?\s+and\s+|,\s+/iu);
   return parts.every((part2) => number.test(part2) && Number.isFinite(Number(part2))) && equal(parts.map(Number), expected);
 }
-function nominalComputation(concept, values2, { catalog, ground, tools: tools2 }) {
-  if (typeof concept !== "string" || !/^[\p{L}][\p{L} -]{0,63}$/u.test(concept) || !values2.length || !values2.every(Number.isFinite)) return null;
+function nominalComputation(concept, values, { catalog, ground, tools: tools2 }) {
+  if (typeof concept !== "string" || !/^[\p{L}][\p{L} -]{0,63}$/u.test(concept) || !values.length || !values.every(Number.isFinite)) return null;
   const projection = emitSemantic([
-    { id: ref3("compute"), type: "semantic-goal.query", concept: "compute", theme: ref3("operation"), topic: values2 },
+    { id: ref3("compute"), type: "semantic-goal.query", concept: "compute", theme: ref3("operation"), topic: values },
     { id: ref3("operation"), type: "semantic-goal.query", concept: concept.toLowerCase() }
   ]);
   const plan = ground(projection);
@@ -3938,7 +3938,7 @@ function nominalComputation(concept, values2, { catalog, ground, tools: tools2 }
   if (plan.status !== "grounded" || !readonly(tool3)) return null;
   const editable = requiredOperand(tool3, catalog);
   const input = cognitiveInput(plan.requestText, plan.intent ?? plan.tool);
-  if (!editable || !isRecord2(input) || Object.keys(input).length !== 1 || !equal(list7(input[editable.name]), values2) || !matchesDatatype(input, editable.record, catalog.types)) return null;
+  if (!editable || !isRecord2(input) || Object.keys(input).length !== 1 || !equal(list7(input[editable.name]), values) || !matchesDatatype(input, editable.record, catalog.types)) return null;
   return { plan, input, projection };
 }
 function selectedFragment(source2, syntax, text) {
@@ -3957,15 +3957,15 @@ function selectedFragment(source2, syntax, text) {
     const relation2 = wires.find((wire) => wire.type === "syntax.relation" && equal(wire.from, nominal3.id));
     operand = pick(relation2?.id, "syntax.relation", ["from", "to"])?.to;
   }
-  const values2 = terms2(operand);
-  if (!values2 || !complete()) return null;
+  const values = terms2(operand);
+  if (!values || !complete()) return null;
   const { wires: goal } = parseSop(source2);
   const [node] = goal;
   if (goal.length !== 1 || node.type !== "semantic-goal.query" || !keysWithin(node, ["name", "property"]) || node.name?.toLowerCase?.() !== nominal3.head.toLowerCase()) return null;
   const properties = list7(node.property);
-  if (properties.length && (!properties.every((term) => typeof term === "string" && number.test(term)) || !equal(properties.map(Number), values2))) return null;
+  if (properties.length && (!properties.every((term) => typeof term === "string" && number.test(term)) || !equal(properties.map(Number), values))) return null;
   const replacement = replacementText(text, { prefix: nominal3.head.toLowerCase() });
-  return replacement && explicitValues(replacement, values2) ? { concept: nominal3.head, values: values2 } : null;
+  return replacement && explicitValues(replacement, values) ? { concept: nominal3.head, values } : null;
 }
 function createContinuationGrounder({ catalog, ground }) {
   if (!catalog?.types || !Array.isArray(catalog.tools) || typeof ground !== "function")
@@ -4048,7 +4048,7 @@ function createContinuationGrounder({ catalog, ground }) {
         } } : { status: "unmatched", reason: "unsupported-continuation-syntax" };
       }
       let referent;
-      const values2 = selectedGoal(source2, reading2, (wire) => {
+      const values = selectedGoal(source2, reading2, (wire) => {
         if (!prior || !keysWithin(wire, ["concept", "possessor"])) return false;
         const computation = nominalComputation(wire.concept, list7(wire.possessor), contract);
         if (!computation || (prior.intent ? computation.plan.intent !== prior.intent : computation.plan.tool !== prior.name))
@@ -4056,17 +4056,17 @@ function createContinuationGrounder({ catalog, ground }) {
         referent = prior.lineage.find((rec) => equal(rec.input, computation.input));
         return Boolean(referent);
       });
-      if (!values2) return { status: "unmatched", reason: "replacement-not-preserved-in-semantic-goal" };
+      if (!values) return { status: "unmatched", reason: "replacement-not-preserved-in-semantic-goal" };
       const replacement = replacementText(text, reading2);
       if (!replacement) return { status: "unmatched", reason: "replacement-not-explicit-in-text" };
       if (!prior) {
-        if (!explicitValues(replacement, values2)) return { status: "unmatched", reason: "replacement-evidence-disagrees" };
+        if (!explicitValues(replacement, values)) return { status: "unmatched", reason: "replacement-evidence-disagrees" };
         const result3 = {
           status: "needs_input",
           reason: "missing-fresh-continuation-antecedent",
           message: "Which operation should I apply to these numbers? Name the operation to use."
         };
-        proposal.set(result3, { replacement, values: values2, syntax: syntax[0], semanticGoal: source2 });
+        proposal.set(result3, { replacement, values, syntax: syntax[0], semanticGoal: source2 });
         return result3;
       }
       const { name: tool3, intent, editable, operation, execution } = prior;
@@ -4087,7 +4087,7 @@ function createContinuationGrounder({ catalog, ground }) {
       if (!parsed.ok) return { status: "unmatched", reason: "replacement-does-not-satisfy-operand-schema" };
       const operandValue = answerValue(parsed.sop);
       const input = { [editable.name]: operandValue };
-      if (!equal(values2, list7(operandValue)) || !matchesDatatype(input, editable.record, catalog.types))
+      if (!equal(values, list7(operandValue)) || !matchesDatatype(input, editable.record, catalog.types))
         return { status: "unmatched", reason: "replacement-evidence-disagrees" };
       const requestText = cognitiveRequest(intent ?? tool3, input);
       const validated = intent ? catalog.intents.has(intent) && checkSemanticGoal(requestText).ok ? { status: "grounded", tool: tool3, intent, requestText } : { status: "unmatched" } : ground(requestText);
@@ -4483,9 +4483,9 @@ function createPassageSearch({ loadShard, cacheShards = 48, describeRecord = sim
     const shortlist = [...candidates.values()].sort(rankOrder).slice(0, Math.min(48, limit * 3));
     const rows2 = await Promise.all(shortlist.map(async (candidate) => {
       const shard = Math.floor(candidate.row / manifest.recordsPerShard);
-      const values2 = await get("r" + String(shard).padStart(4, "0") + ".json.gz");
-      if (!values2) return null;
-      const record2 = values2[candidate.row % manifest.recordsPerShard];
+      const values = await get("r" + String(shard).padStart(4, "0") + ".json.gz");
+      if (!values) return null;
+      const record2 = values[candidate.row % manifest.recordsPerShard];
       const [, title, url, text] = record2;
       return {
         ...candidate,
@@ -4522,7 +4522,25 @@ var part = /^[\p{L}\p{N}][\p{L}\p{N}\p{M} '_-]{0,90}$/u;
 var blocked = /\b(?:and|or|if|unless|except|without|instead|currently|latest|not|my|our|your)\b/iu;
 var validPart = (value) => typeof value === "string" && part.test(value) && !blocked.test(value);
 var canonical = (value) => normalizeName(value);
-var unique = (values2) => [...new Set(values2)];
+var unique = (values) => [...new Set(values)];
+function inspectRelationalFact(data, expectedType) {
+  if (!data?.entity?.id || !data.schemaSlot || typeof data.attribute !== "string" || !Array.isArray(data.values) || !data.values.length || !data.values.every((row) => row?.id && typeof row.url === "string" && /^https:\/\//u.test(row.url)) || expectedType && data.entity.type !== expectedType) return null;
+  return {
+    key: JSON.stringify([data.entity.id, data.attribute]),
+    values: unique(data.values.map((row) => row.value)),
+    citations: [...data.entity.lexicalEvidence ?? [], ...data.values]
+  };
+}
+function relationalTarget(data, values) {
+  const targets = unique(data.targetTypes ?? []);
+  if (values.length !== 1) return { reason: "multiple-intermediate-values" };
+  if (!validPart(values[0]) || !targets.length || !targets.every((type) => /^k\.[\w.-]+\.[\w.-]+$/u.test(type)))
+    return { reason: "untyped-intermediate-value" };
+  return { entity: values[0], targets };
+}
+function resolvedRelationalType(found, targets) {
+  return found?.complete && found.candidates?.length === 1 && targets.includes(found.candidates[0].type) ? found.candidates[0].type : void 0;
+}
 function textPath(text) {
   if (typeof text !== "string" || text.length > 400) return null;
   const match = /^what is (?:the )?(.+)\?$/iu.exec(text.trim().replace(/\s+/gu, " "));
@@ -4626,29 +4644,25 @@ function createRelationalCursor(plan, {
       const observation = response?.observation;
       if (calls.length !== 1 || calls[0].handler !== catalogTool || !sameInput(calls[0].args?.input, request.input)) return stop4("unverified-tool-call", request.input);
       if (response.status !== "solved" || observation?.tool !== catalogTool || observation.status !== "ok" || !observation.complete || !sameInput(observation.input, request.input)) {
-        const rejected = response.result?.facts?.find((fact) => fact.concept === "cognition-result" && fact.tool === catalogTool && sameInput(fact.input?.$data, request.input));
+        const rejected = response.result?.facts?.find((fact2) => fact2.concept === "cognition-result" && fact2.tool === catalogTool && sameInput(fact2.input?.$data, request.input));
         const payload = rejected?.value?.$data;
         if (payload?.bytes !== void 0 && !charge(payload.bytes)) return stop4("budget", request.input);
         if (payload?.status) step.catalogStatus = payload.status;
         return stop4(payload?.status === "budget" ? "budget" : "unresolved-observation", request.input);
       }
       const data = observation.value;
-      if (!data?.entity?.id || !data.schemaSlot || !Array.isArray(data.values) || !data.values.length || !data.values.every((row) => row.id && /^https:\/\//u.test(row.url)) || request.input.type && data.entity.type !== request.input.type)
-        return stop4("uncited-or-mismatched-observation", request.input);
+      const fact = inspectRelationalFact(data, request.input.type);
+      if (!fact) return stop4("uncited-or-mismatched-observation", request.input);
       if (!charge(data.bytes)) return stop4("budget", request.input);
-      const key = JSON.stringify([data.entity.id, data.attribute]);
+      const { key, values, citations: support } = fact;
       if (seen.has(key)) return stop4("cyclic", request.input);
       seen.add(key);
-      const values2 = unique(data.values.map((row) => row.value));
-      const support = [...data.entity.lexicalEvidence ?? [], ...data.values];
       citations.push(...support);
-      Object.assign(step, { schemaSlot: data.schemaSlot, values: values2, citations: support, bytes: data.bytes });
+      Object.assign(step, { schemaSlot: data.schemaSlot, values, citations: support, bytes: data.bytes });
       if (steps.length === path.length)
-        return finish({ status: "proved", values: values2 });
-      const targets = unique(data.targetTypes ?? []);
-      if (values2.length !== 1) return stop4("multiple-intermediate-values", request.input);
-      if (!validPart(values2[0]) || !targets.length || !targets.every((type2) => /^k\.[\w.-]+\.[\w.-]+$/u.test(type2)))
-        return stop4("untyped-intermediate-value", request.input);
+        return finish({ status: "proved", values });
+      const { targets, reason } = relationalTarget(data, values);
+      if (reason) return stop4(reason, request.input);
       let type = targets[0];
       if (targets.length > 1) {
         if (!resolveTargets) return stop4("unresolved-target-type", request.input);
@@ -4656,18 +4670,17 @@ function createRelationalCursor(plan, {
         reads++;
         let found;
         try {
-          found = await resolveTargets(values2[0], targets, { signal: controller.signal, maxBytes: maxBytes - bytes });
+          found = await resolveTargets(values[0], targets, { signal: controller.signal, maxBytes: maxBytes - bytes });
         } catch (error) {
           if (expired()) return stop4("budget", request.input);
           throw error;
         }
         if (expired() || !charge(found?.bytes)) return stop4("budget", request.input);
-        if (!found.complete || found.candidates.length !== 1 || !targets.includes(found.candidates[0].type))
-          return stop4(found.status === "budget" ? "budget" : "unresolved-target-type", request.input);
-        type = found.candidates[0].type;
+        type = resolvedRelationalType(found, targets);
+        if (!type) return stop4(found.status === "budget" ? "budget" : "unresolved-target-type", request.input);
         step.resolution = { type, bytes: found.bytes };
       }
-      next = { entity: values2[0], type, attribute: path[steps.length] };
+      next = { entity: values[0], type, attribute: path[steps.length] };
       return void 0;
     },
     outcome() {
@@ -4689,7 +4702,7 @@ var routingSchemas = {
 };
 var ref4 = (id) => ({ $ref: id });
 var variable = (name) => ({ $var: name });
-var record = (id, type, values2) => ({ id: ref4(id), type, ...values2 });
+var record = (id, type, values) => ({ id: ref4(id), type, ...values });
 var token = (name) => /^[a-z][a-z0-9.-]{0,79}$/u.test(name);
 function installIntentRoles(compiled, source2) {
   if (typeof source2 !== "string" || source2.length > 65536) throw new TypeError("Expected bounded role policy");
@@ -4704,8 +4717,8 @@ function installIntentRoles(compiled, source2) {
   if (errors.length || declarations.length > 64) throw Error("Invalid role declarations " + errors.join(" \xB7 "));
   const catalog = parseSop(compiled.catalogText).wires, bindings = parseSop(compiled.bindingText).wires;
   const intents = /* @__PURE__ */ new Map(), named = /* @__PURE__ */ new Set(), providers = /* @__PURE__ */ new Set();
-  const native = (id, type, values2) => catalog.push(record("role_" + id, type, values2));
-  const binding = (id, type, values2) => bindings.push(record("role_" + id, type, values2));
+  const native = (id, type, values) => catalog.push(record("role_" + id, type, values));
+  const binding = (id, type, values) => bindings.push(record("role_" + id, type, values));
   native("receipt", "fact.spec", { concept: "intent-result", mode: "receipt" });
   for (const [role, datatype] of [["intent", "string"], ["tool", "string"], ["input", "Record"], ["value", "Record"]])
     native("slot_" + role, "fact.slot", { fact: ref4("role_receipt"), role, datatype, required: true });
@@ -4856,8 +4869,22 @@ var standaloneFields = [field("sop", "string"), field("text", "string"), field("
 var requestFields = [field("entity", "string"), field("attributes", "Strings")];
 var stop3 = (reason, status2 = "not-found") => result({ reason }, "The source chain is unresolved.", { status: status2, epistemic: "summary" });
 var lookup = worldCatalogTools[0].run;
-var sourced = (row) => row?.id && typeof row.url === "string" && row.url.startsWith("https://");
-var values = (found) => [...new Set(found.value.values.map((row) => row.value))];
+var chainBytes = 96e3;
+var chainMs = 1500;
+async function chainRead(context, deadline, read) {
+  const remaining = Math.ceil(deadline - performance.now());
+  if (remaining <= 0) return void 0;
+  const timeout = AbortSignal.timeout(remaining);
+  const signal = context.signal ? AbortSignal.any([context.signal, timeout]) : timeout;
+  try {
+    const observed = await read({ ...context, signal });
+    return timeout.aborted || performance.now() >= deadline ? void 0 : observed;
+  } catch (error) {
+    if (timeout.aborted && !context.signal?.aborted) return void 0;
+    throw error;
+  }
+}
+var validBytes = (value, limit) => Number.isSafeInteger(value) && value >= 0 && value <= limit;
 var worldIntentTool = {
   name: "knowledge.resolve-catalog-property",
   kind: "read",
@@ -4897,15 +4924,38 @@ var relationalIntentTools = [
     inputFields: requestFields,
     async run(input, context) {
       if (input.attributes.length !== 2) return stop3("invalid-length", "invalid");
-      const found = await lookup({ entity: input.entity, attribute: input.attributes[0], maxBytes: 4e4 }, context);
+      const deadline = performance.now() + chainMs;
+      const found = await chainRead(context, deadline, (within) => lookup({ entity: input.entity, attribute: input.attributes[0], maxBytes: chainBytes }, within));
+      if (!found) return stop3("budget");
       if (found.status !== "ok") return found;
-      const distinct2 = values(found);
-      const types2 = [...new Set(found.value.targetTypes ?? [])];
-      if (distinct2.length !== 1 || typeof distinct2[0] !== "string" || !distinct2[0].trim() || types2.length !== 1 || !found.value.values.every(sourced)) return stop3("ambiguous-intermediate");
+      const fact = inspectRelationalFact(found.value);
+      if (!fact) return stop3("uncited-or-mismatched-observation");
+      let bytes = found.value.bytes;
+      if (!validBytes(bytes, chainBytes)) return stop3("budget");
+      const { entity, targets, reason } = relationalTarget(found.value, fact.values);
+      const fail = (why) => result(
+        { reason: why, citations: fact.citations },
+        "The source chain is unresolved.",
+        { status: "not-found", epistemic: "summary", evidence: fact.citations }
+      );
+      if (reason) return fail(reason);
+      let type = targets[0];
+      if (targets.length > 1) {
+        if (bytes === chainBytes) return fail("budget");
+        if (!context.worldCatalog?.find) return fail("unresolved-target-type");
+        const discovered = await chainRead(context, deadline, (within) => within.worldCatalog.find(
+          entity,
+          { limit: 64, signal: within.signal, maxBytes: chainBytes - bytes }
+        ));
+        if (!validBytes(discovered?.bytes, chainBytes - bytes)) return fail("budget");
+        bytes += discovered.bytes;
+        type = resolvedRelationalType({ ...discovered, candidates: discovered.candidates?.filter((row) => targets.includes(row.type)) }, targets);
+        if (!type) return fail(discovered?.status === "budget" ? "budget" : "unresolved-target-type");
+      }
       return result(
-        { entity: distinct2[0], type: types2[0], citations: found.value.citations },
+        { entity, type, key: fact.key, bytes, deadline, citations: fact.citations },
         "Observed one catalog-linked entity with its declared type.",
-        { epistemic: "observed", evidence: found.value.citations }
+        { epistemic: "observed", evidence: fact.citations }
       );
     }
   },
@@ -4918,19 +4968,20 @@ var relationalIntentTools = [
     dependencies: [{ tool: first, as: "link" }],
     async run(input, context) {
       const link = context.evidence?.link;
-      if (!link?.entity || !link.type || !link.citations?.every(sourced)) return stop3("missing-observed-binding", "invalid");
-      const next = await lookup({ entity: link.entity, type: link.type, attribute: input.attributes[1], maxBytes: 4e4 }, context);
-      if (next.status !== "ok") return result(
-        { ...next.value, citations: link.citations },
-        next.summary,
-        { status: next.status, epistemic: next.epistemic, evidence: link.citations }
-      );
-      if (!next.value.values.every(sourced)) return stop3("uncited-observation");
-      const citations = [...link.citations, ...next.value.citations];
-      const terminal = values(next);
+      if (!link?.entity || !link.type || !link.key || !link.citations?.length || !validBytes(link.bytes, chainBytes) || !Number.isFinite(link.deadline)) return stop3("missing-observed-binding", "invalid");
+      const fail = (reason, status2 = "not-found", summary = "The source chain is unresolved.", data = {}) => result({ ...data, reason, citations: link.citations }, summary, { status: status2, epistemic: "summary", evidence: link.citations });
+      if (link.bytes === chainBytes) return fail("budget");
+      const next = await chainRead(context, link.deadline, (within) => lookup({ entity: link.entity, type: link.type, attribute: input.attributes[1], maxBytes: chainBytes - link.bytes }, within));
+      if (!next) return fail("budget");
+      if (next.status !== "ok") return fail(next.value?.reason, next.status, next.summary, next.value);
+      const fact = inspectRelationalFact(next.value, link.type);
+      if (!fact) return fail("uncited-or-mismatched-observation");
+      if (!validBytes(next.value.bytes, chainBytes - link.bytes)) return fail("budget");
+      if (fact.key === link.key) return fail("cyclic");
+      const citations = [...link.citations, ...fact.citations];
       return result(
-        { values: terminal, citations },
-        "The cited records give " + terminal.join(", ") + ".",
+        { values: fact.values, citations, hopCitations: [link.citations, fact.citations] },
+        "The cited records give " + fact.values.join(", ") + ".",
         { epistemic: "observed", evidence: citations }
       );
     }

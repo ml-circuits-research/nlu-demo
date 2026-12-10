@@ -102,6 +102,9 @@ export async function startAgent(
   const worldCatalog = {
     async lookup(input, options) {
       return (await openWorldCatalog(options?.signal)).lookup(input, options);
+    },
+    async find(entity, options) {
+      return (await openWorldCatalog(options?.signal)).find(entity, options);
     }
   };
   const readingSource = tools.createReadingSource();
@@ -258,7 +261,7 @@ export async function startAgent(
       if (plan.status !== 'grounded') return null;
       return tools.createRelationalCursor(plan, {
         async resolveTargets(entity, targets, options) {
-          const found = await (await openWorldCatalog(options.signal)).find(entity, {limit: 64, ...options});
+          const found = await worldCatalog.find(entity, {limit: 64, ...options});
           return {...found, candidates: (found.candidates ?? []).filter(row => targets.includes(row.type))};
         }
       });
