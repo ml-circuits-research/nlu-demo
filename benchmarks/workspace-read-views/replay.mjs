@@ -56,7 +56,7 @@ if(isMainThread) {
   } finally {
     for(const shared of resources){
       await Promise.all([...shared.readers.values()].map(reader=>reader.close?.()));
-      await shared.factualStore?.then(store=>store.close());
+      await (await shared.factualStore)?.close();
       await shared.passageQA?.close();
     }
   }
