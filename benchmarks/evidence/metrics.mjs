@@ -1,0 +1,119 @@
+const SEARCH = 'knowledge.search-passages';
+const EXTRACT = 'knowledge.extract-passage-answer';
+const VERIFY = 'knowledge.verify-passage-answer';
+const present = value => typeof value === 'string' && value.trim().length > 0;
+
+export const normalizedAnswer = value => typeof value === 'string'
+  ? value.normalize('NFC').toLowerCase().replace(/[\p{P}]/gu, ' ')
+    .replace(/\b(a|an|the)\b/gu, ' ').replace(/\s+/gu, ' ').trim()
+  : '';
+
+export function sameAnswer(answer, aliases) {
+  const value = normalizedAnswer(answer);
+  return Boolean(value && aliases?.some(alias => normalizedAnswer(alias) === value));
+}
+
+export function containsAlias(text, aliases) {
+  const value = ' ' + normalizedAnswer(text) + ' ';
+  return Boolean(aliases?.some(alias => {
+    const normalized = normalizedAnswer(alias);
+    return normalized && value.includes(' ' + normalized + ' ');
+  }));
+}
+
+export function firstMatchingRank(candidates, match) {
+  const index = candidates.findIndex(match);
+  return index < 0 ? null : index + 1;
+}
+
+export function sourceMatchesScope(caseSpec, citation) {
+  if (!caseSpec.titles?.length) return true;
+  if (!caseSpec.titles.some(title => normalizedAnswer(title) === normalizedAnswer(citation.title))) return false;
+  // Require the answer and the scope's lexical cues in the same sentence-sized span.
+  // This check identifies a likely evidence span and remains separate from entailment.
+  return citation.text.split(/(?<=[.!?])\s+/u).some(sentence =>
+    containsAlias(sentence, caseSpec.aliases) &&
+    (caseSpec.evidence ?? []).every(alternatives => containsAlias(sentence, alternatives)));
+}
+
+export function exactSpan(answer, citation) {
+  return present(answer) && present(citation?.id) && present(citation.title) &&
+    typeof citation.url === 'string' && citation.url.startsWith('https://') &&
+    typeof citation.text === 'string' && Number.isInteger(citation.start) && Number.isInteger(citation.end) &&
+    0 <= citation.start && citation.start < citation.end && citation.end <= citation.text.length &&
+    citation.text.slice(citation.start, citation.end) === answer;
+}
+
+/** Recognize the single final span verification emitted by the shipped pipeline. */
+export function verifiedPassageReceipt(trace, visibleAnswer) {
+  if (!Array.isArray(trace) || !trace.length) return null;
+  const final = trace.at(-1), observation = final.observation;
+  if (final.tool !== VERIFY || final.status !== 'solved' || observation?.tool !== VERIFY ||
+      observation.status !== 'ok' || observation.complete !== true || observation.epistemic !== 'observed') return null;
+  const calls = trace.flatMap(turn => (turn.calls ?? []).map(call => call.handler ?? call.tool));
+  const search = calls.indexOf(SEARCH);
+  const extract = calls.indexOf(EXTRACT, search + 1);
+  if (search < 0 || extract < 0 || calls.indexOf(VERIFY, extract + 1) < 0) return null;
+  const {answer, citations, verdict} = observation.value ?? {};
+  if (answer !== visibleAnswer || !Array.isArray(citations) || citations.length !== 1 ||
+      !Array.isArray(observation.evidence) || !exactSpan(answer, citations[0])) return null;
+  const [citation] = citations;
+  const keys = ['id', 'title', 'url', 'text', 'start', 'end'];
+  const evidenced = observation.evidence.some(row => row && keys.every(key => row[key] === citation[key]));
+  return evidenced ? {answer, citation, verdict} : null;
+}
+
+export function scoreAuthored(caseSpec, outcome) {
+  const emitted = outcome.status === 'answered' || outcome.status === 'solved' ||
+    outcome.status === 'supported' || outcome.status === 'contradicted';
+  const abstained = ['abstain', 'abstained', 'unmatched', 'ambiguous', 'related', 'needs_input', 'unsupported', 'not-found', 'no-answer'].includes(outcome.status);
+  const verified = outcome.receipt;
+  const scoped = Boolean(verified?.citation && sourceMatchesScope(caseSpec, verified.citation));
+  let correct = false;
+  if (caseSpec.expect === 'abstain') correct = abstained && !emitted;
+  if (caseSpec.expect === 'answer') correct = emitted && scoped && sameAnswer(verified.answer, caseSpec.aliases);
+  if (caseSpec.expect === 'supported' || caseSpec.expect === 'contradicted') {
+    correct = emitted && scoped && verified.verdict === caseSpec.expect;
+  }
+  return {correct, emitted, abstained, verified: Boolean(verified), scoped, wrongEmission: emitted && !correct};
+}
+
+export function outcomeSummary(outcomes) {
+  const count = field => outcomes.filter(outcome => outcome[field]).length;
+  const emitted = count('emitted'), wrongEmissions = count('wrongEmission');
+  return {
+    total: outcomes.length, correct: count('correct'), emitted, wrongEmissions,
+    correctAbstentions: outcomes.filter(outcome => outcome.abstained && outcome.correct).length,
+    verified: count('verified'), precision: emitted ? (emitted - wrongEmissions) / emitted : null,
+  };
+}
+
+/** Scan all aliases in a single pass through each passage, including overlapping aliases. */
+export function createAliasMatcher(items) {
+  const root = new Map();
+  const complete = Symbol('complete');
+  for (const {id, aliases = []} of items) {
+    for (const alias of aliases) {
+      const normalized = normalizedAnswer(alias);
+      if (!normalized) continue;
+      let node = root;
+      for (const word of normalized.split(' ')) {
+        if (!node.has(word)) node.set(word, new Map());
+        node = node.get(word);
+      }
+      if (!node.has(complete)) node.set(complete, new Set());
+      node.get(complete).add(id);
+    }
+  }
+  return text => {
+    const words = normalizedAnswer(text).split(' '), matched = new Set();
+    for (let i = 0; i < words.length; i++) {
+      let node = root;
+      for (let j = i; j < words.length && node.has(words[j]); j++) {
+        node = node.get(words[j]);
+        for (const id of node.get(complete) ?? []) matched.add(id);
+      }
+    }
+    return matched;
+  };
+}
