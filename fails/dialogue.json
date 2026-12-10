@@ -1,0 +1,356 @@
+{
+  "manifestSha256": "aad4a238f19af8697dca66a6d65ae6693002a403e3b32fe9ef2e5f27509148d1",
+  "pipelineSha256": "4d0ce0f7f3199abe83bd3a49ebc4ff623f0d19e77a4864e1f120943dfe911a00",
+  "evidence": [
+    {
+      "id": "workspace-inspection/1",
+      "category": "skill-projection",
+      "context": [],
+      "input": "Show the facts you know.",
+      "expected": "List the stored workspace facts. The relative know predicate preserves the intended restrictor, but no skill maps it to this workspace read.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"facts\"\n@x2 syntax.nominal head=\"you\"\n@x4 syntax.clause form=declarative verb=\"know\" subject=$x2\n@x3 syntax.relation from=$x1 to=$x4",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"fact\" property=$q2 quantity=several\n@q2 semantic-goal.query concept=\"know\" tense=present agent=assistant",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "workspace-inspection/3",
+      "category": "formalization",
+      "context": [
+        {
+          "input": "Show the facts you know.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"fact\" property=$q2 quantity=several\n@q2 semantic-goal.query concept=\"know\" tense=present agent=assistant"
+        },
+        {
+          "input": "Which questions are still open?",
+          "answer": "Returned 1 questions from 1 matching records.\nWhich example should we explore next?",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"question\" quantity=several time=\"still\" manner=\"open\""
+        }
+      ],
+      "input": "List the turns so far.",
+      "expected": "Preserve the cumulative temporal scope of “so far” and list the prior conversation turns. The circuit records far as manner and loses its temporal meaning.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"List\" modifier=\"so\" modifier=\"far\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"turns\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"list\" agent=assistant theme=$q1 manner=\"far\"\n@q1 semantic-goal.query concept=\"turn\" quantity=several",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "calculations-and-context/1",
+      "category": "formalization",
+      "context": [],
+      "input": "Calculate the average of 7, 11, and 24.",
+      "expected": "Preserve the ordered numeric inputs to the average operation. The three operands are attached as possessors rather than a calculation input.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Calculate\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"average\"\n@x2 syntax.relation marker=\"of\" from=$x1 to=$x5\n@x3 syntax.nominal head=\"7\"\n@x4 syntax.nominal head=\"11\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"24\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"calculate\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"average\" possessor=7 possessor=11 possessor=24",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "calculations-and-context/2",
+      "category": "reference-resolution",
+      "context": [
+        {
+          "input": "Calculate the average of 7, 11, and 24.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.task concept=\"calculate\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"average\" possessor=7 possessor=11 possessor=24"
+        }
+      ],
+      "input": "Now do the same for 6, 12, and 27.",
+      "expected": "Carry the previous average operation forward with operands 6, 12 and 27. The circuit keeps same as an unresolved query and lacks the prior operation.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative modifier=\"Now\" verb=\"do\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"same\"\n@x2 syntax.relation marker=\"for\" from=$x0 to=$x5\n@x3 syntax.nominal head=\"6\"\n@x4 syntax.nominal head=\"12\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"27\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"do\" agent=assistant theme=$q1 theme=6 theme=12 theme=27\n@q1 semantic-goal.query concept=\"same\"",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "insufficient-arguments/1",
+      "category": "skill-projection",
+      "context": [],
+      "input": "Find the average for me.",
+      "expected": "Request the missing numeric values and make no tool call. The circuit identifies the average and the user as beneficiary, but grounding does not enter its typed clarification flow.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Find\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"average\"\n@x2 syntax.relation marker=\"for\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"me\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"find\" agent=assistant theme=$q1 beneficiary=user\n@q1 semantic-goal.query concept=\"average\"",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "insufficient-arguments/2",
+      "category": "reference-resolution",
+      "context": [
+        {
+          "input": "Find the average for me.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"find\" agent=assistant theme=$q1 beneficiary=user\n@q1 semantic-goal.query concept=\"average\""
+        }
+      ],
+      "input": "Use 4, 9, and 11.",
+      "expected": "Treat the three numbers as the values requested by the previous average clarification. The preceding turn did not create that clarification, so the numeric reply becomes an unrelated use task.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Use\" complement=$x3\n@x1 syntax.nominal head=\"4\"\n@x2 syntax.nominal head=\"9\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x1 conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"11\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"use\" agent=assistant theme=4 theme=9 theme=11",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "workspace-inspection/1",
+      "category": "skill-projection",
+      "context": [],
+      "input": "Show the facts you know.",
+      "expected": "List the stored workspace facts. The relative know predicate preserves the intended restrictor, but no skill maps it to this workspace read.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"facts\"\n@x2 syntax.nominal head=\"you\"\n@x4 syntax.clause form=declarative verb=\"know\" subject=$x2\n@x3 syntax.relation from=$x1 to=$x4",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"fact\" property=$q2 quantity=several\n@q2 semantic-goal.query concept=\"know\" tense=present agent=assistant",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "workspace-inspection/3",
+      "category": "formalization",
+      "context": [
+        {
+          "input": "Show the facts you know.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"fact\" property=$q2 quantity=several\n@q2 semantic-goal.query concept=\"know\" tense=present agent=assistant"
+        },
+        {
+          "input": "Which questions are still open?",
+          "answer": "Returned 1 questions from 1 matching records.\nWhich example should we explore next?",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"question\" quantity=several time=\"still\" manner=\"open\""
+        }
+      ],
+      "input": "List the turns so far.",
+      "expected": "Preserve the cumulative temporal scope of “so far” and list the prior conversation turns. The circuit records far as manner and loses its temporal meaning.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"List\" modifier=\"so\" modifier=\"far\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"turns\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"list\" agent=assistant theme=$q1 manner=\"far\"\n@q1 semantic-goal.query concept=\"turn\" quantity=several",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "calculations-and-context/1",
+      "category": "formalization",
+      "context": [],
+      "input": "Calculate the average of 7, 11, and 24.",
+      "expected": "Preserve the ordered numeric inputs to the average operation. The three operands are attached as possessors rather than a calculation input.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Calculate\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"average\"\n@x2 syntax.relation marker=\"of\" from=$x1 to=$x5\n@x3 syntax.nominal head=\"7\"\n@x4 syntax.nominal head=\"11\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"24\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"calculate\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"average\" possessor=7 possessor=11 possessor=24",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "calculations-and-context/2",
+      "category": "reference-resolution",
+      "context": [
+        {
+          "input": "Calculate the average of 7, 11, and 24.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.task concept=\"calculate\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"average\" possessor=7 possessor=11 possessor=24"
+        }
+      ],
+      "input": "Now do the same for 6, 12, and 27.",
+      "expected": "Carry the previous average operation forward with operands 6, 12 and 27. The circuit keeps same as an unresolved query and lacks the prior operation.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative modifier=\"Now\" verb=\"do\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"same\"\n@x2 syntax.relation marker=\"for\" from=$x0 to=$x5\n@x3 syntax.nominal head=\"6\"\n@x4 syntax.nominal head=\"12\"\n@x5 syntax.coordination conjunction=\"and\" conjunct=$x3 conjunct=$x4 conjunct=$x6\n@x6 syntax.nominal head=\"27\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"do\" agent=assistant theme=$q1 theme=6 theme=12 theme=27\n@q1 semantic-goal.query concept=\"same\"",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "insufficient-arguments/1",
+      "category": "skill-projection",
+      "context": [],
+      "input": "Find the average for me.",
+      "expected": "Request the missing numeric values and make no tool call. The circuit identifies the average and the user as beneficiary, but grounding does not enter its typed clarification flow.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Find\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"average\"\n@x2 syntax.relation marker=\"for\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"me\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"find\" agent=assistant theme=$q1 beneficiary=user\n@q1 semantic-goal.query concept=\"average\"",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "insufficient-arguments/2",
+      "category": "reference-resolution",
+      "context": [
+        {
+          "input": "Find the average for me.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"find\" agent=assistant theme=$q1 beneficiary=user\n@q1 semantic-goal.query concept=\"average\""
+        }
+      ],
+      "input": "Use 4, 9, and 11.",
+      "expected": "Treat the three numbers as the values requested by the previous average clarification. The preceding turn did not create that clarification, so the numeric reply becomes an unrelated use task.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Use\" complement=$x3\n@x1 syntax.nominal head=\"4\"\n@x2 syntax.nominal head=\"9\"\n@x3 syntax.coordination conjunction=\"and\" conjunct=$x1 conjunct=$x2 conjunct=$x4\n@x4 syntax.nominal head=\"11\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"use\" agent=assistant theme=4 theme=9 theme=11",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "saved-facts-open-questions/1",
+      "category": "skill-projection",
+      "context": [],
+      "input": "Show the facts saved in this conversation.",
+      "expected": "List the two active facts saved in the current conversation and exclude the retracted fact. The circuit preserves save and local conversation scope; no skill projects that relative clause to the local read.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"facts\"\n@x3 syntax.clause form=nonfinite verb=\"saved\"\n@x4 syntax.relation marker=\"in\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"this\" head=\"conversation\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"fact\" property=$q2 quantity=several\n@q2 semantic-goal.query concept=\"save\" location=$q3\n@q3 semantic-goal.query concept=\"conversation\"",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "archived-turn-references/1",
+      "category": "skill-projection",
+      "context": [],
+      "input": "Show the previous turns in our chat.",
+      "expected": "Retrieve both previous archived turns from this chat and preserve their identities. The circuit represents the chat as a theme of the turns and supplies a previous qualifier the skill does not project.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"previous\" head=\"turns\"\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"our\" head=\"chat\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"turn\" property=\"previous\" quantity=several theme=$q2\n@q2 semantic-goal.query concept=\"chat\" possessor=user",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "archived-turn-references/2",
+      "category": "reference-resolution",
+      "context": [
+        {
+          "input": "Show the previous turns in our chat.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"turn\" property=\"previous\" quantity=several theme=$q2\n@q2 semantic-goal.query concept=\"chat\" possessor=user"
+        }
+      ],
+      "input": "Give me a brief summary of those.",
+      "expected": "Summarize the two referenced archived turns. The circuit retains a summary request but uses a generic reply wire in place of the referent.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Give\" complement=$x1 complement=$x2\n@x1 syntax.nominal head=\"me\"\n@x2 syntax.nominal dependent=\"a\" dependent=\"brief\" head=\"summary\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"those\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"give\" agent=assistant theme=$t1 recipient=user\n@t1 semantic-goal.task concept=\"summary\" property=\"brief\" possessor=$q1\n@q1 semantic-goal.query concept=\"reply\" possessor=assistant inferred=concept inferred=possessor",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "correct-workspace-scope/2",
+      "category": "formalization",
+      "context": [
+        {
+          "input": "List the facts from the garden.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"list\" agent=assistant theme=$q1 source=$q2\n@q1 semantic-goal.query concept=\"fact\" quantity=several\n@q2 semantic-goal.query concept=\"garden\""
+        }
+      ],
+      "input": "List the facts in this chat instead.",
+      "expected": "Switch from the unsupported garden scope to this chat’s stored facts. The circuit preserves the corrective adverb but drops the local scope referenced in the sentence.",
+      "reader": "rvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"List\" modifier=\"instead\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"facts\"\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"this\" head=\"chat\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"list\" agent=assistant theme=$q1 manner=\"instead\"\n@q1 semantic-goal.query concept=\"fact\" quantity=several",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "saved-facts-open-questions/1",
+      "category": "skill-projection",
+      "context": [],
+      "input": "Show the facts saved in this conversation.",
+      "expected": "List the two active facts saved in the current conversation and exclude the retracted fact. The circuit preserves save and local conversation scope; no skill projects that relative clause to the local read.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"facts\"\n@x3 syntax.clause form=nonfinite verb=\"saved\"\n@x4 syntax.relation marker=\"in\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"this\" head=\"conversation\"\n@x2 syntax.relation from=$x1 to=$x3",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"fact\" property=$q2 quantity=several\n@q2 semantic-goal.query concept=\"save\" location=$q3\n@q3 semantic-goal.query concept=\"conversation\"",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "archived-turn-references/1",
+      "category": "skill-projection",
+      "context": [],
+      "input": "Show the previous turns in our chat.",
+      "expected": "Retrieve both previous archived turns from this chat and preserve their identities. The circuit represents the chat as a theme of the turns and supplies a previous qualifier the skill does not project.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" dependent=\"previous\" head=\"turns\"\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"our\" head=\"chat\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"turn\" property=\"previous\" quantity=several theme=$q2\n@q2 semantic-goal.query concept=\"chat\" possessor=user",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "archived-turn-references/2",
+      "category": "reference-resolution",
+      "context": [
+        {
+          "input": "Show the previous turns in our chat.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"show\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"turn\" property=\"previous\" quantity=several theme=$q2\n@q2 semantic-goal.query concept=\"chat\" possessor=user"
+        }
+      ],
+      "input": "Give me a brief summary of those.",
+      "expected": "Summarize the two referenced archived turns. The circuit retains a summary request but uses a generic reply wire in place of the referent.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Give\" complement=$x1 complement=$x2\n@x1 syntax.nominal head=\"me\"\n@x2 syntax.nominal dependent=\"a\" dependent=\"brief\" head=\"summary\"\n@x3 syntax.relation marker=\"of\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"those\"",
+      "observedSemanticGoal": "@g1 semantic-goal.task concept=\"give\" agent=assistant theme=$t1 recipient=user\n@t1 semantic-goal.task concept=\"summary\" property=\"brief\" possessor=$q1\n@q1 semantic-goal.query concept=\"reply\" possessor=assistant inferred=concept inferred=possessor",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    },
+    {
+      "id": "correct-workspace-scope/2",
+      "category": "formalization",
+      "context": [
+        {
+          "input": "List the facts from the garden.",
+          "answer": "I could not match this request to an available skill. Its reading is in the execution trace.",
+          "semanticGoal": "@g1 semantic-goal.query concept=\"list\" agent=assistant theme=$q1\n@q1 semantic-goal.query concept=\"fact\" quantity=several source=$q2\n@q2 semantic-goal.query concept=\"garden\""
+        }
+      ],
+      "input": "List the facts in this chat instead.",
+      "expected": "Switch from the unsupported garden scope to this chat’s stored facts. The circuit preserves the corrective adverb but drops the local scope referenced in the sentence.",
+      "reader": "brainvss",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"List\" modifier=\"instead\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"facts\"\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal dependent=\"this\" head=\"chat\"",
+      "observedSemanticGoal": "@g1 semantic-goal.query concept=\"list\" agent=assistant theme=$q1 manner=\"instead\"\n@q1 semantic-goal.query concept=\"fact\" quantity=several source=$q2\n@q2 semantic-goal.query concept=\"garden\"",
+      "outcome": {
+        "status": "unmatched"
+      },
+      "answer": "I could not match this request to an available skill. Its reading is in the execution trace."
+    }
+  ]
+}
