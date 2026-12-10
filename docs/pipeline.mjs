@@ -284,6 +284,8 @@ function createScopedPipeline({
             ...(plan.evidence?.originalSemanticGoal&&{originalSemanticGoal:plan.evidence.originalSemanticGoal}),
             ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand) && {projection:plan.evidence}),
             observation, stopped, ...(supplied?.length&&{supplied}), proof: response.result?.assessments,
+            ...(response.result?.diagnosis?.issues?.some(issue=>issue.category)&&{blockers:
+              response.result.diagnosis.issues.filter(issue=>issue.category)}),
             attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
           };
           if (response.question?.kind === 'observed-choice') {

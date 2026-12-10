@@ -111,8 +111,9 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     ]);
     const relational=graphRelationalQueries ? await Promise.all([
       import(new URL('skills/knowledge-graph/relational-strategy.mjs',goalToToolRoot)),
-      readFile(new URL('skills/knowledge-graph/relational-goals.sop',goalToToolRoot),'utf8')
-    ]).then(([skill,catalogText])=>skill.createGraphRelationalStrategy(catalogText)) : undefined;
+      readFile(new URL('skills/knowledge-graph/relational-goals.sop',goalToToolRoot),'utf8'),
+      readFile(new URL('skills/knowledge-graph/alias-investigation.sop',goalToToolRoot),'utf8')
+    ]).then(([skill,catalogText,investigationText])=>skill.createGraphRelationalStrategy(catalogText,{investigationText})) : undefined;
     const open=()=>graphStore??=openGraphStore(graphDatabasePath);
     return {
       tools:[...graphCatalogTools,...structuredPropertyTools,...(relational?.tools??[])],
@@ -122,6 +123,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       store:{
         lookup:(...args)=>open().lookup(...args),
         resolveEntity:(...args)=>open().resolveEntity(...args),
+        inspectEntityAliases:(...args)=>open().inspectEntityAliases(...args),
         get snapshot(){return open().snapshot;}
       }
     };
