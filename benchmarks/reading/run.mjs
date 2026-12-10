@@ -8,6 +8,7 @@ import {
   workerData,
   parentPort
 } from 'node:worker_threads';
+import {equivalentTraceTool, normalizeWorkbenchTrace} from '../trace.mjs';
 import {createNodePipeline} from '../../scripts/node-pipeline.mjs';
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -111,15 +112,22 @@ async function runItem(item, resources, reader, openDirect) {
   } finally {
     await session.close();
   }
-  const final = Array.isArray(trace) ? trace.at(-1) : undefined;
-  const calls = final?.calls?.map((c) => c.handler) ?? [];
+  const {final, handlerIds:calls} = normalizeWorkbenchTrace(trace);
+  const sourceObservations = final?.sourceObservations ?? [];
+  const selected = 'knowledge.extract-selected-passage';
+  const focus = 'knowledge.focus-selected-passage';
+  const verifySelected = 'knowledge.verify-selected-passage';
+  const matches = expected => calls.length === expected.length && expected.every((tool,i) => calls[i] === tool);
+  const attemptedFocus = sourceObservations.some(row => row.tool === selected && row.status === 'not-found');
+  const validChain = matches(tools) || matches([tools[0],selected,verifySelected]) ||
+    attemptedFocus && matches([tools[0],selected,focus,verifySelected]);
   const obs = final?.observation,
     citation = obs?.value?.citations?.[0];
-  const retrieved = final?.sourceObservations?.find(
+  const retrieved = sourceObservations.find(
     (r) => r.tool === tools[0] && r.status === 'ok'
   )?.value?.passages?.[0];
-  const proposal = final?.sourceObservations?.find(
-    (r) => r.tool === tools[1] && r.status === 'ok'
+  const proposal = sourceObservations.find(
+    (r) => equivalentTraceTool(r.tool,tools[1]) && r.status === 'ok'
   )?.value;
   const same = (c) =>
     c?.id === sourceId && c.text === context && c.sourceType === 'user';
@@ -134,11 +142,11 @@ async function runItem(item, resources, reader, openDirect) {
   const verified =
     !failed &&
     final?.status === 'solved' &&
-    obs?.tool === tools[2] &&
+    equivalentTraceTool(obs?.tool,tools[2]) && obs.tool === calls.at(-1) &&
     obs.complete === true &&
     obs.epistemic === 'observed' &&
     obs.value.answer === answer &&
-    calls.join() === tools.join() &&
+    validChain &&
     same(retrieved) &&
     span(citation) &&
     sources?.some(span) &&
@@ -152,9 +160,9 @@ async function runItem(item, resources, reader, openDirect) {
     final?.status === 'tool_stopped' &&
     final.stopped?.status === 'not-found' &&
     final.stopped.summary === answer &&
-    final.stopped.tool === tools[1] &&
-    same(retrieved) &&
-    calls.join() === tools.slice(0, 2).join();
+    equivalentTraceTool(final.stopped.tool,tools[1]) &&
+    final.stopped.tool === calls.at(-1) && same(retrieved) &&
+    (matches(tools.slice(0,2)) || attemptedFocus && matches([tools[0],selected,focus]));
   const pipeline = {
     kind: verified ? 'answered' : noAnswer ? 'abstained' : 'unresolved',
     ...(verified && {answer}),
