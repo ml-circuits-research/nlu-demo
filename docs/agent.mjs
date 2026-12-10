@@ -255,6 +255,7 @@ export async function startAgent(
     async groundReference(sop, evidence) {
       const catalog = await tools.groundWorldCatalogFact(sop, {
         text: evidence.text,
+        syntax: evidence.syntax,
         store: worldCatalog
       });
       if (catalog.status === 'grounded') return catalog;

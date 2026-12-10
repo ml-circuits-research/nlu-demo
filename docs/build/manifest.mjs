@@ -20,7 +20,7 @@ export default {
   },
   "agent": {
     "repo": "goal-to-tool",
-    "revision": "1a5af5b595780a625eeb5ee74cb1df8260090122",
+    "revision": "cdd3f27f0a1aaad9f1850657fc729f8ba77c39c0",
     "files": {
       "chunks/chunk-57I2FU3W.mjs": "7c356e8e178602180b4b7d874074b928e9b566fd4d3ce2ecdfd37190bb7a263e",
       "chunks/chunk-ICVBLTCD.mjs": "9e10cba8b12ea3675fbd035ad7c8347da91bae8b33d12904da42e9d8d6731c25",
@@ -37,7 +37,7 @@ export default {
       "intuition-graph.mjs": "63fcef7a9ac1a782f2a51ae3fc1c80c3e4f2d771f632b865c8f9c4eaf6dd72d6",
       "intuition-graph.zip": "e4010cee200205765429636f1d706697ef79eb06c8c5ba552540c0916f565dbf",
       "intuition-relevance-v3.zip": "bc9948365637a4691bd21344090b5c12448676683ce43f688d691b43a832d336",
-      "knowledge.mjs": "2c5d62c77bb783f2ced479719d1fabb60417425691e0b26d5dbe17cfcc16b433",
+      "knowledge.mjs": "c60881abce5d905c147d4fb3592fcffb97b46143a4d36818451d8ecfd16cfa63",
       "lexicon.zip": "3a95734c1c50f675a11112bcbbcd3a578862db482880e4bf9d4ab96f0ce362d0",
       "passage-qa-assets.zip": "b90c69ef2a9253dfa546636232077f05acc0e3d82989e60fa4a1336b0abd0413",
       "passage-qa.mjs": "429f24898b2f95be87e46ec7fd146afdde56179f6b4814dc260c7667b87874b4",
@@ -1503,7 +1503,7 @@ export default {
       "proof-example.zip": "d28d6aefb09e57918d86f608e2de3d8e72460657b22ddddad457e5a445efd5e5",
       "runtime.mjs": "cedcff9102de6e02e8491fd88a0c2c442b642ec6dda24dad47b93696a8e533b5",
       "sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-      "tools.mjs": "5019f40cdfb1b81fb8e71a0f87256f017abed2c171b94be4a7330100f8ae08d0",
+      "tools.mjs": "6b3b3e72c58f9f5316957abee109e3129e195bfa8d364dfac63c1879dcf88aa9",
       "world-catalog/facts-000.json.gz": "8defe7e0bbef5bcd8cd0006aa973452ef544dc9f1d56d9f485fd577a8abf30dc",
       "world-catalog/facts-001.json.gz": "322fe7f979fb15158ebd564817eb9e7fdbd46fe15abd452a0874de02f6b303f8",
       "world-catalog/facts-002.json.gz": "76aa6ed51752f4aafb49e9f840e6f4e3b607c07f4f710091f91e26bd1495dfa7",

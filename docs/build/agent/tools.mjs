@@ -1409,9 +1409,9 @@ function createClaimMemory() {
         throw Error("This statement exceeds the local claim profile");
       const id = "statement_" + (operations.size + 1);
       for (const { key, value } of rows2) {
-        const list7 = records3.get(key) ?? [];
-        list7.push({ id, value, source: "user", text });
-        records3.set(key, list7);
+        const list8 = records3.get(key) ?? [];
+        list8.push({ id, value, source: "user", text });
+        records3.set(key, list8);
       }
       given.record(circuit, id);
       operations.set(operationId, { id, circuit, text });
@@ -1894,8 +1894,8 @@ function followupReference(text, reading2, { roles, references: references2 }) {
   const form = normalize(noun?.head);
   if (noun?.type !== "syntax.nominal" || !references2.has(form) || !allowed(noun, ["head", "dependent"])) return null;
   if (roles.has(form) && normalize(noun.dependent) !== "the") return null;
-  const phrase2 = roles.has(form) ? "the " + form : form;
-  const pattern = new RegExp("\\b" + phrase2 + "\\b", "giu");
+  const phrase3 = roles.has(form) ? "the " + form : form;
+  const pattern = new RegExp("\\b" + phrase3 + "\\b", "giu");
   if ([...text.matchAll(pattern)].length !== 1) return null;
   return { form, pattern };
 }
@@ -2622,6 +2622,54 @@ function bucketPath(kind, key) {
   return kind + "-" + String((hash >>> 0) % bucketCount).padStart(3, "0") + ".json.gz";
 }
 
+// skills/world-catalog/nominal-grounding.mjs
+var list5 = (term) => term === void 0 ? [] : Array.isArray(term) ? term : [term];
+var only4 = (wire, slots) => wire && Object.keys(wire).every((k) => k === "id" || k === "type" || slots.includes(k));
+function phrase2(wire) {
+  if (wire?.type !== "syntax.nominal" || !only4(wire, ["head", "dependent"]) || typeof wire.head !== "string") return null;
+  const words3 = [...list5(wire.dependent), wire.head];
+  if (!words3.every((w) => typeof w === "string")) return null;
+  return normalizeKey(words3.join(" "))?.replace(/^the /u, "");
+}
+function sameInflection(surface, lemma) {
+  if (typeof lemma !== "string") return false;
+  const base = normalizeKey(lemma);
+  if (!base) return false;
+  const word2 = normalizeKey(surface);
+  if (word2 === base) return true;
+  const forms = [base + "s", base + "es", base + "ed", base + "ing"];
+  if (base.endsWith("e")) forms.push(base + "d", base.slice(0, -1) + "ing");
+  if (/[^aeiou]y$/u.test(base)) forms.push(base.slice(0, -1) + "ies");
+  return forms.includes(word2);
+}
+function alignPropertyReading(sop, syntax, witness) {
+  if (!Array.isArray(syntax) || syntax.length !== 1 || typeof syntax[0] !== "string" || syntax[0].length > 8192) return false;
+  let syntactic, semantic;
+  try {
+    syntactic = parseSop(syntax[0]).wires;
+    semantic = parseSop(sop).wires;
+  } catch {
+    return false;
+  }
+  if (syntactic.length !== 5 || semantic.length < 1 || semantic.length > 2) return false;
+  const byId = new Map(syntactic.map((w) => [w.id.$ref, w]));
+  const clause3 = syntactic.find((w) => w.type === "syntax.clause");
+  const of = syntactic.find((w) => w.type === "syntax.relation");
+  if (!only4(clause3, ["form", "verb", "subject", "complement"]) || clause3.form !== "interrogative" || !["is", "are"].includes(clause3.verb?.toLowerCase?.()) || !only4(of, ["marker", "from", "to"]) || of.marker?.toLowerCase?.() !== "of") return false;
+  const subject = clause3.subject?.$ref, complement = clause3.complement?.$ref, entityId = of.to?.$ref;
+  if (byId.size !== 5 || (/* @__PURE__ */ new Set([subject, complement, entityId])).size !== 3 || of.from?.$ref !== subject || phrase2(byId.get(complement)) !== "what") return false;
+  const attribute = normalizeKey(witness.attribute), entity = normalizeKey(witness.entity);
+  if (!attribute || !entity || phrase2(byId.get(subject)) !== attribute || phrase2(byId.get(entityId)) !== entity) return false;
+  const [root, named] = semantic;
+  if (root.type !== "semantic-goal.query" || !only4(root, ["concept", "possessor", "whole", "tense"]) || root.tense !== void 0 && root.tense !== "present" || !sameInflection(attribute, root.concept)) return false;
+  const owners = [...list5(root.possessor), ...list5(root.whole)];
+  if (owners.length !== 1) return false;
+  if (typeof owners[0] === "string") return !named && normalizeKey(owners[0]) === entity;
+  if (!named || owners[0]?.$ref !== named.id.$ref || named.type !== "semantic-goal.query" || !only4(named, ["concept", "property"]) || typeof named.concept !== "string") return false;
+  const parts = [...list5(named.property), named.concept];
+  return parts.every((w) => typeof w === "string") && normalizeKey(parts.join(" ")) === entity;
+}
+
 // skills/world-catalog/tools.mjs
 var tool = "knowledge.lookup-world-catalog";
 var noMatch2 = Object.freeze({ status: "unmatched" });
@@ -2640,11 +2688,12 @@ function literalSlots(text) {
     return { entity: possessive[1], attribute: possessive[2] };
   return null;
 }
-async function groundWorldCatalogFact(sop, { text, store, signal } = {}) {
+async function groundWorldCatalogFact(sop, { text, syntax, store, signal } = {}) {
   const witness = literalSlots(text);
   if (!witness || typeof sop !== "string" || sop.length > 8192 || !checkSemanticGoal(sop).ok || typeof store?.lookup !== "function") return noMatch2;
   const goal = readFactualQuery(sop);
-  if (!goal || normalizeKey(witness.entity) !== goal.entity || ![goal.attribute, goal.alternativeAttribute].includes(normalizeKey(witness.attribute))) return noMatch2;
+  const direct = goal && normalizeKey(witness.entity) === goal.entity && [goal.attribute, goal.alternativeAttribute].includes(normalizeKey(witness.attribute));
+  if (!direct && !alignPropertyReading(sop, syntax, witness)) return noMatch2;
   const input = { entity: witness.entity, attribute: witness.attribute };
   const fact = await store.lookup(input, { signal });
   if (fact?.status !== "ok" || !fact.values?.length || !fact.schemaSlot || !fact.entity?.type) return noMatch2;
@@ -2654,7 +2703,7 @@ async function groundWorldCatalogFact(sop, { text, store, signal } = {}) {
     tool,
     skill: "world-catalog-attribute",
     requestText,
-    evidence: { originalSemanticGoal: sop, entity: fact.entity.name, attribute: fact.attribute, schemaSlot: fact.schemaSlot }
+    evidence: { originalSemanticGoal: sop, ...!direct && { alignedSyntax: syntax }, entity: fact.entity.name, attribute: fact.attribute, schemaSlot: fact.schemaSlot }
   };
 }
 var worldCatalogTools = Object.freeze([{
@@ -2937,7 +2986,7 @@ async function openWorldCatalog({ loadShard, cacheShards = 24, signal } = {}) {
 // skills/world-facts/index.mjs
 var query4 = "semantic-goal.query";
 var tool2 = "knowledge.lookup-world-fact";
-var list5 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
+var list6 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
 var normalized = (value) => typeof value === "string" ? value.normalize("NFKC").toLowerCase().trim().replace(/\s+/gu, " ") : "";
 var identity = (domain, entity) => stableKey([domain, entity]);
 var propertyKey = (domain, key) => domain + "." + key;
@@ -2981,8 +3030,8 @@ function tree(wires) {
 function entityName(value) {
   if (typeof value === "string") return normalized(value);
   if (!value || Array.isArray(value) || typeof value !== "object" || !Object.keys(value).every((key) => ["name", "concept", "quantity"].includes(key)) || value.quantity !== void 0 && ![1, "several"].includes(value.quantity) || value.name !== void 0 && value.concept !== void 0) return "";
-  if (value.name !== void 0 && !list5(value.name).every((term) => typeof term === "string")) return "";
-  return normalized(value.name === void 0 ? value.concept : list5(value.name).join(" "));
+  if (value.name !== void 0 && !list6(value.name).every((term) => typeof term === "string")) return "";
+  return normalized(value.name === void 0 ? value.concept : list6(value.name).join(" "));
 }
 function readGoal(sop) {
   if (typeof sop !== "string" || sop.length > 8192) return null;
@@ -3006,7 +3055,7 @@ async function loadWorldFactsZip(bytes) {
   const policies = /* @__PURE__ */ new Map(), slots = /* @__PURE__ */ new Map(), frames2 = [], entities = /* @__PURE__ */ new Map(), attributeNames = /* @__PURE__ */ new Map(), facts = /* @__PURE__ */ new Map();
   for (const row of projection.filter((row2) => row2.type === "world.slot")) {
     const schema2 = registry.get(row.id.$ref);
-    const datatype = list5(schema2?.datatype);
+    const datatype = list6(schema2?.datatype);
     const key = propertyKey(row.domain, row.key);
     if (schema2?.type !== "world.schema-slot" || row.domain !== schema2.domain || row.key !== schema2.key || !datatype.length || !datatype.every((kind) => ["atom", "string", "integer", "boolean"].includes(kind)) || typeof row.label !== "string" || !scopes.has(row.scope) || policies.has(key)) throw Error("Invalid world slot declaration");
     const declaredBy = sourceField(schema2, "declared_by", "declaredBy");
@@ -3016,7 +3065,7 @@ async function loadWorldFactsZip(bytes) {
       datatype,
       declaredBy,
       many: schema2.many === true,
-      allowed: list5(schema2.allowed),
+      allowed: list6(schema2.allowed),
       minimum: schema2.minimum
     });
     policies.set(key, policy);
@@ -3036,7 +3085,7 @@ async function loadWorldFactsZip(bytes) {
   for (const row of read("aliases.sop")) {
     if (row.type !== "world.lexeme" || typeof row.url !== "string" || !row.url.startsWith(pin) || typeof row.meaning !== "string") throw Error("Invalid world lexeme");
     const targets = row.via ? [entities.get(identity(row.via.replace(/\.name$/u, ""), row.meaning))] : [policies.get(row.meaning)];
-    for (const target of targets.filter(Boolean)) for (const name of list5(row.label)) {
+    for (const target of targets.filter(Boolean)) for (const name of list6(row.label)) {
       if (!normalized(name)) throw Error("Invalid world alias");
       add(row.via ? aliases : attributeNames, normalized(name), target);
     }
@@ -3045,7 +3094,7 @@ async function loadWorldFactsZip(bytes) {
     if (row.type === "world.slot") continue;
     const slot = slots.get(row.slot?.$ref);
     if (row.type === "world.term" && slot) {
-      for (const alias of list5(row.alias)) add(attributeNames, normalized(alias), slot);
+      for (const alias of list6(row.alias)) add(attributeNames, normalized(alias), slot);
     } else if (row.type === "world.frame" && Boolean(slot) !== Boolean(row.attribute)) {
       const goal = tree(parseSop(row.pattern).wires);
       if (!goal) throw Error("Invalid world semantic frame");
@@ -3059,7 +3108,7 @@ async function loadWorldFactsZip(bytes) {
     if (row.type === "world.entity") continue;
     const entity = entities.get(identity(row.domain, row.entity));
     const policy = policies.get(propertyKey(row.domain, row.slot));
-    const values = list5(row.value);
+    const values = list6(row.value);
     const upstreamId = sourceField(row, "upstream_id", "upstreamId");
     const ruleUrl = sourceField(row, "rule_url", "ruleUrl");
     if (row.type !== "world.fact" || !entity || !policy || typeof upstreamId !== "string" || typeof row.url !== "string" || !row.url.startsWith(pin) || typeof row.derived !== "boolean" || !values.length || !policy.many && values.length > 1 || !values.every((value) => matchingSlotDatatype(policy, value)) || (row.derived ? !/^rule [\w.]+$/u.test(row.source) || (typeof ruleUrl !== "string" || !ruleUrl.startsWith(pin)) : row.source !== "hand-core 1"))
@@ -3277,9 +3326,9 @@ function jsonValue(text) {
 function parseAnswer(text, type, types2) {
   if (type.kind === "record" || type.kind === "list" && text.startsWith("[")) return jsonValue(text);
   if (type.kind === "list" && numeric(types2.get(type.item), types2)) {
-    const list7 = text.replace(/^use\s+/iu, "").replace(/\.$/u, "");
-    if (!numberList.test(list7)) throw Error("Expected a numeric list");
-    return list7.split(listDelimiter).map(Number);
+    const list8 = text.replace(/^use\s+/iu, "").replace(/\.$/u, "");
+    if (!numberList.test(list8)) throw Error("Expected a numeric list");
+    return list8.split(listDelimiter).map(Number);
   }
   if (numeric(type, types2)) {
     const number2 = text.replace(/\.$/u, "");
@@ -3441,7 +3490,7 @@ function createSkillSuggester({ model, ground }) {
 
 // skills/continuation/index.mjs
 var ref3 = (id) => ({ $ref: id });
-var list6 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
+var list7 = (value) => value === void 0 ? [] : Array.isArray(value) ? value : [value];
 var readonly = (tool3) => ["read", "pure"].includes(tool3?.kind);
 var nounReferences = /* @__PURE__ */ new Set(["that", "it", "same"]);
 var modifiers = /* @__PURE__ */ new Set(["again", "instead"]);
@@ -3465,7 +3514,7 @@ function syntaxGraph(wires, root) {
     const node = byId.get(reference?.$ref);
     if (node?.type === "syntax.coordination") {
       const group2 = pick(reference, "syntax.coordination", ["conjunct", "conjunction"]);
-      const conjuncts = list6(group2?.conjunct);
+      const conjuncts = list7(group2?.conjunct);
       if (!group2 || group2.conjunction !== "and" || conjuncts.length < 2) return null;
       const values = conjuncts.map(numericTerm);
       return values.includes(null) ? null : values;
@@ -3534,26 +3583,26 @@ function selectedGoal(source2, syntax, boundReferent) {
   const used = /* @__PURE__ */ new Set([root.id.$ref]);
   const semantic = [];
   let linkedUse = false, linkedAntecedent = false;
-  for (const term of list6(root.theme)) {
+  for (const term of list7(root.theme)) {
     if (typeof term === "number" && (syntax.verb === "use" || syntax.connector === "for")) {
       semantic.push(term);
       continue;
     }
     const wire = byId.get(term?.$ref);
     if (!wire || used.has(wire.id.$ref)) return null;
-    const inferredReply = ["that", "it"].includes(syntax.antecedent) && wire.concept === "reply" && wire.possessor === "assistant" && equal(list6(wire.inferred).slice().sort(), ["concept", "possessor"]) && keysWithin(wire, ["concept", "possessor", "inferred"]);
+    const inferredReply = ["that", "it"].includes(syntax.antecedent) && wire.concept === "reply" && wire.possessor === "assistant" && equal(list7(wire.inferred).slice().sort(), ["concept", "possessor"]) && keysWithin(wire, ["concept", "possessor", "inferred"]);
     if (syntax.antecedent && !linkedAntecedent && wire.type === "semantic-goal.query" && (inferredReply || ["that", "it"].includes(syntax.antecedent) && boundReferent(wire) || (syntax.antecedent === "same" ? wire.concept === "same" && keysWithin(wire, ["concept"]) : wire.quantity === 1 && wire.animacy === "nonhuman" && keysWithin(wire, ["quantity", "animacy"])))) {
       linkedAntecedent = true;
     } else if (syntax.connector === "using" && !linkedUse && wire.type === "semantic-goal.task" && wire.concept === "use" && wire.agent === "assistant" && keysWithin(wire, ["concept", "agent", "theme"])) {
       linkedUse = true;
-      semantic.push(...list6(wire.theme));
+      semantic.push(...list7(wire.theme));
     } else {
       return null;
     }
     used.add(wire.id.$ref);
   }
   if (Boolean(syntax.antecedent) !== linkedAntecedent || syntax.connector === "using" !== linkedUse || root.instrument !== void 0 && root.accompanier !== void 0 || syntax.connector !== "with" && (root.instrument !== void 0 || root.accompanier !== void 0)) return null;
-  semantic.push(...list6(root.instrument ?? root.accompanier));
+  semantic.push(...list7(root.instrument ?? root.accompanier));
   return used.size === wires.length && semantic.every((value) => typeof value === "number") && equal(semantic, syntax.values) ? semantic : null;
 }
 function replacementText(text, syntax) {
@@ -3605,7 +3654,7 @@ function nominalComputation(concept, values, { catalog, ground, tools: tools2 })
   if (plan.status !== "grounded" || !readonly(tool3)) return null;
   const editable = requiredOperand(tool3, catalog);
   const input = cognitiveInput(plan.requestText, plan.tool);
-  if (!editable || !isRecord2(input) || Object.keys(input).length !== 1 || !equal(list6(input[editable.name]), values) || !matchesDatatype(input, editable.record, catalog.types)) return null;
+  if (!editable || !isRecord2(input) || Object.keys(input).length !== 1 || !equal(list7(input[editable.name]), values) || !matchesDatatype(input, editable.record, catalog.types)) return null;
   return { plan, input, projection };
 }
 function selectedFragment(source2, syntax, text) {
@@ -3615,7 +3664,7 @@ function selectedFragment(source2, syntax, text) {
   const [root] = roots;
   if (roots.length !== 1 || !keysWithin(root, ["form", "complement"])) return null;
   const { pick, terms: terms2, complete } = syntaxGraph(wires, root);
-  const complements = list6(root.complement);
+  const complements = list7(root.complement);
   if (complements.length < 1 || complements.length > 2) return null;
   const nominal3 = pick(complements[0], "syntax.nominal", ["head"]);
   if (typeof nominal3?.head !== "string") return null;
@@ -3629,7 +3678,7 @@ function selectedFragment(source2, syntax, text) {
   const { wires: goal } = parseSop(source2);
   const [node] = goal;
   if (goal.length !== 1 || node.type !== "semantic-goal.query" || !keysWithin(node, ["name", "property"]) || node.name?.toLowerCase?.() !== nominal3.head.toLowerCase()) return null;
-  const properties = list6(node.property);
+  const properties = list7(node.property);
   if (properties.length && (!properties.every((term) => typeof term === "string" && number.test(term)) || !equal(properties.map(Number), values))) return null;
   const replacement = replacementText(text, { prefix: nominal3.head.toLowerCase() });
   return replacement && explicitValues(replacement, values) ? { concept: nominal3.head, values } : null;
@@ -3667,7 +3716,7 @@ function createContinuationGrounder({ catalog, ground }) {
       const answer = interpretInputAnswer(saved.replacement, question, { catalog });
       if (!answer.ok) return null;
       const value = answerValue(answer.sop);
-      if (!equal(list6(value), saved.values) || !matchesDatatype({ [editable.name]: value }, editable.record, catalog.types))
+      if (!equal(list7(value), saved.values) || !matchesDatatype({ [editable.name]: value }, editable.record, catalog.types))
         return null;
       return { ...answer, evidence: {
         tool: name,
@@ -3715,7 +3764,7 @@ function createContinuationGrounder({ catalog, ground }) {
       let referent;
       const values = selectedGoal(source2, reading2, (wire) => {
         if (!prior || !keysWithin(wire, ["concept", "possessor"])) return false;
-        const computation = nominalComputation(wire.concept, list6(wire.possessor), contract);
+        const computation = nominalComputation(wire.concept, list7(wire.possessor), contract);
         if (computation?.plan.tool !== prior.name) return false;
         referent = prior.lineage.find((rec) => equal(rec.input, computation.input));
         return Boolean(referent);
@@ -3751,7 +3800,7 @@ function createContinuationGrounder({ catalog, ground }) {
       if (!parsed.ok) return { status: "unmatched", reason: "replacement-does-not-satisfy-operand-schema" };
       const operandValue = answerValue(parsed.sop);
       const input = { [editable.name]: operandValue };
-      if (!equal(values, list6(operandValue)) || !matchesDatatype(input, editable.record, catalog.types))
+      if (!equal(values, list7(operandValue)) || !matchesDatatype(input, editable.record, catalog.types))
         return { status: "unmatched", reason: "replacement-evidence-disagrees" };
       const requestText = cognitiveRequest(tool3, input);
       const validated = ground(requestText);
@@ -4052,10 +4101,10 @@ function phraseScore(terms2, title, text, idf) {
   const sequence = tokenize(text).join(" ");
   const nameSequence = name.join(" ");
   for (let index = 1; index < terms2.length; index++) {
-    const phrase2 = " " + terms2[index - 1] + " " + terms2[index] + " ";
+    const phrase3 = " " + terms2[index - 1] + " " + terms2[index] + " ";
     const weight = Math.min(idf.get(terms2[index - 1]) ?? 1, idf.get(terms2[index]) ?? 1);
-    if ((" " + sequence + " ").includes(phrase2)) score += 0.65 * weight;
-    if ((" " + nameSequence + " ").includes(phrase2)) score += 1.5 * weight;
+    if ((" " + sequence + " ").includes(phrase3)) score += 0.65 * weight;
+    if ((" " + nameSequence + " ").includes(phrase3)) score += 1.5 * weight;
   }
   return score;
 }
