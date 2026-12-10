@@ -74,7 +74,7 @@
     ]
   },
   {
-    "id": "insufficient-and-out-of-scope",
+    "id": "insufficient-arguments",
     "source": "authored",
     "turns": [
       {
@@ -82,6 +82,17 @@
         "text": "Find the average for me.",
         "expected": {"outcome": "clarify", "answerPattern": "[?]|number|value", "grounding": ["math.statistics.describe"]}
       },
+      {
+        "domain": "arithmetic clarification",
+        "text": "Use 4, 9, and 11.",
+        "expected": {"outcome": "execute", "calls": ["math.statistics.describe"], "args": {"0.values": [4, 9, 11]}, "values": {"0.observation.value.mean": 8}, "answerIncludes": ["8"]}
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope",
+    "source": "authored",
+    "turns": [
       {
         "domain": "travel",
         "text": "Book a train from Prague to Vienna tomorrow morning.",
