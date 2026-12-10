@@ -1,5 +1,5 @@
 import {readFile, writeFile} from 'node:fs/promises';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {parseArgs} from 'node:util';
 import {loadQuestionIndex} from '../../../goal-to-tool/skills/qa-retrieval/index.mjs';
 import {normalizeQuestion} from '../classic/nq-reference.mjs';
@@ -13,6 +13,7 @@ const {values: opts} = parseArgs({options: {
   mode:{type:'string',default:'both'}, suite:{type:'string',default:'all'},
   reader:{type:'string',default:'rvss'}, pipeline:{type:'boolean'},
   'archive-assets':{type:'string'}, 'passage-assets':{type:'string'}, 'extractor-assets':{type:'string'},
+  'extractor-module':{type:'string'}, 'search-module':{type:'string'},
 }});
 const {frozen, authored, training, calibration, diagnostic, known} = await loadExperiment(opts);
 if (!['archive','passages','both'].includes(opts.mode)) throw Error('Unknown evaluation mode: ' + opts.mode);
@@ -25,23 +26,30 @@ const maxK = Math.max(...frozen.topK);
 
 const useArchive = opts.mode !== 'passages', usePassages = opts.mode !== 'archive';
 const archiveAssets = opts['archive-assets'] ?? new URL('../../docs/build/agent/qa-questions.zip', import.meta.url);
-const passageAssets = opts['passage-assets'] ?? fileURLToPath(
-  new URL('../../../goal-to-tool/skills/passage-search/assets/', import.meta.url));
+const build = new URL('../../docs/build/agent/', import.meta.url);
+const passageAssets = opts['passage-assets'] ?? fileURLToPath(new URL('passage-search/', build));
+const searchModule = opts['search-module'] ? pathToFileURL(opts['search-module']) : new URL('tools.mjs', build);
+const extractorModule = opts['extractor-module'] ? pathToFileURL(opts['extractor-module']) : new URL('passage-qa.mjs', build);
 const archiveBytes = useArchive ? await readFile(archiveAssets) : null;
 const lookup = archiveBytes ? await loadQuestionIndex(archiveBytes) : null;
 const rank = useArchive ? indexQuestions(training.map(row => row.question), frozen.questionRanker) : null;
 const available = useArchive ? indexAliasAvailability(training) : null;
-const search = usePassages ? searchPassages(passageAssets) : null;
+const search = usePassages ? searchPassages(passageAssets,(await import(searchModule)).createPassageSearch) : null;
 const corpus = search ? await scanPassageAvailability(passageAssets, cohorts.flatMap(([,rows])=>rows), authoredGroups) : null;
 const extractBytes = usePassages && opts['extractor-assets'] ? await readFile(opts['extractor-assets']) : null;
-const extractor = extractBytes ? await (await import('../../../goal-to-tool/skills/passage-qa/index.mjs'))
-  .openPassageQA({assets: extractBytes}) : null;
+const extractor = extractBytes ? await (await import(extractorModule)).openPassageQA({assets: extractBytes}) : null;
 const pipeline = opts.pipeline ? (await import('./pipeline.mjs')).openWorkbench(opts.reader, {rows:training}) : null;
 const report = {
   fixtures:frozen.version, source:frozen.source, authoredSha256:frozen.authoredSha256,
   archiveSha256:archiveBytes && hash(archiveBytes), passageCorpus:corpus?.metadata,
+  searchModuleSha256:search && hash(await readFile(searchModule)),
   extractorSha256:extractBytes && hash(extractBytes),
-  pipeline:opts.pipeline ? opts.reader : null, cases:{}, summary:{},
+  extractorModuleSha256:extractBytes && hash(await readFile(extractorModule)),
+  pipeline:opts.pipeline ? {reader:opts.reader,
+    buildManifestSha256:hash(await readFile(new URL('../../docs/build/manifest.mjs',import.meta.url))),
+    pipelineSha256:hash(Buffer.concat(await Promise.all(['agent.mjs','pipeline.mjs','language.mjs'].map(
+      name=>readFile(new URL('../../docs/'+name,import.meta.url))
+    ))))} : null, cases:{}, summary:{},
 };
 const maxRanks = (cases, key) => Object.fromEntries(frozen.topK.map(k => [k,
   cases.filter(outcome => outcome[key] !== null && outcome[key] <= k).length]));
@@ -80,7 +88,7 @@ try {
         const [turn] = await pipeline.runTurns([spec.question]);
         const verified = turn.receipt?.answer ?? turn.archiveAnswer ?? turn.factAnswer;
         result.pipeline = {...scoreQuestion(spec,turn,verified), tool:turn.tool, verified:Boolean(verified),
-          strictExact:['answered','solved'].includes(turn.status)&&sameAnswer(turn.answer,spec.aliases)};
+          strictExact:['answered','solved'].includes(turn.status)&&sameAnswer(turn.answer,spec.aliases),chain:turn.chain};
       }
       results.push(result);
       if (results.length % 16 === 0) console.error(name+' '+results.length+'/'+rows.length);
@@ -106,7 +114,7 @@ try {
       };
     }
     if (pipeline) sum.pipeline = {...outcomeSummary(results.map(r=>r.pipeline)),
-      strictExact:results.filter(r=>r.pipeline.strictExact).length,tools:toolCounts(results)};
+      strictExact:results.filter(r=>r.pipeline.strictExact).length,tools:toolCounts(results),chain:chainCounts(results)};
   }
 
   if (authoredGroups.length) {
@@ -119,14 +127,18 @@ try {
         if (lookup) {
           const lookupStage = lookup.lookup(spec.text);
           // A historical answer has archive-row provenance but carries no independent scope-checked passage.
-          result.archive = scoreAuthored(spec,{status:lookupStage.status});
+          result.archive = {...scoreAuthored(spec,{status:lookupStage.status}),status:lookupStage.status};
         }
         if (search) {
           const {outcome,...retrieval} = await passageResult(search,extractor,spec,{limit:maxK});
           result.passages = {...retrieval, scopeAvailable:spec.titles?.length ? corpus.scopedAvailable.has(id) : null};
           if (outcome) result.passages.extraction = {...scoreAuthored(spec,outcome), status:outcome.status, reason:outcome.reason};
         }
-        if (pipeline) result.pipeline = {...scoreAuthored(spec,actual[i]),status:actual[i].status,tool:actual[i].tool};
+        if (pipeline) {
+          const turn = actual[i], scored = scoreAuthored(spec,turn);
+          result.pipeline = {...scored,status:turn.status,tool:turn.tool,chain:turn.chain,
+            ...(scored.emitted && {answer:turn.answer,sourceTitle:turn.receipt?.citation.title,sourceUrl:turn.receipt?.citation.url})};
+        }
         results.push(result);
       }
     }
@@ -141,7 +153,7 @@ try {
         scopedCandidatesAtK:maxRanks(cases,'scopedRank'), incomplete:cases.filter(r=>!r.complete).length};
       if (extractor) sum.passages.extraction = outcomeSummary(cases.map(r=>r.extraction));
     }
-    if (pipeline) sum.pipeline = {...outcomeSummary(results.map(r=>r.pipeline)),tools:toolCounts(results)};
+    if (pipeline) sum.pipeline = {...outcomeSummary(results.map(r=>r.pipeline)),tools:toolCounts(results),chain:chainCounts(results)};
   }
 } finally {
   await Promise.all([extractor?.close(),pipeline?.close()]);
@@ -156,4 +168,10 @@ function toolCounts(results) {
     tools.set(key,(tools.get(key)??0)+1);
   }
   return Object.fromEntries(tools);
+}
+
+function chainCounts(results) {
+  return Object.fromEntries(['search','extract','verify'].map(step=>[
+    step,results.filter(({pipeline:outcome})=>outcome.chain?.[step]).length
+  ]));
 }

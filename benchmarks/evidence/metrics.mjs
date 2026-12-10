@@ -31,9 +31,16 @@ export function sourceMatchesScope(caseSpec, citation) {
   if (!caseSpec.titles.some(title => normalizedAnswer(title) === normalizedAnswer(citation.title))) return false;
   // Require the answer and the scope's lexical cues in the same sentence-sized span.
   // This check identifies a likely evidence span and remains separate from entailment.
-  return citation.text.split(/(?<=[.!?])\s+/u).some(sentence =>
-    containsAlias(sentence, caseSpec.aliases) &&
-    (caseSpec.evidence ?? []).every(alternatives => containsAlias(sentence, alternatives)));
+  let begin = 0;
+  for (const boundary of citation.text.matchAll(/(?<=[.!?])\s+|$/gu)) {
+    const end = boundary.index;
+    const sentence = citation.text.slice(begin, end);
+    const cited = citation.start === undefined || citation.start >= begin && citation.end <= end;
+    if (cited && containsAlias(sentence, caseSpec.aliases) &&
+        (caseSpec.evidence ?? []).every(alternatives => containsAlias(sentence, alternatives))) return true;
+    begin = end + boundary[0].length;
+  }
+  return false;
 }
 
 export function exactSpan(answer, citation) {
@@ -45,7 +52,7 @@ export function exactSpan(answer, citation) {
 }
 
 /** Recognize the single final span verification emitted by the shipped pipeline. */
-export function verifiedPassageReceipt(trace, visibleAnswer) {
+export function verifiedPassageReceipt(trace, visibleAnswer, visibleSources) {
   if (!Array.isArray(trace) || !trace.length) return null;
   const final = trace.at(-1), observation = final.observation;
   if (final.tool !== VERIFY || final.status !== 'solved' || observation?.tool !== VERIFY ||
@@ -60,7 +67,17 @@ export function verifiedPassageReceipt(trace, visibleAnswer) {
   const [citation] = citations;
   const keys = ['id', 'title', 'url', 'text', 'start', 'end'];
   const evidenced = observation.evidence.some(row => row && keys.every(key => row[key] === citation[key]));
-  return evidenced ? {answer, citation, verdict} : null;
+  if (!evidenced) return null;
+  if (visibleSources !== undefined && (!Array.isArray(visibleSources) ||
+      !visibleSources.some(row => row?.id === citation.id && row.url === citation.url))) return null;
+  const retrieval = final.sourceObservations?.find(row => row.tool === SEARCH && row.status === 'ok')?.value;
+  const proposal = final.sourceObservations?.find(row => row.tool === EXTRACT && row.status === 'ok')?.value;
+  const retrieved = Array.isArray(retrieval?.passages) && retrieval.passages.some(row =>
+    row.id === citation.id && row.title === citation.title && row.url === citation.url && row.text === citation.text);
+  if (!retrieved || proposal?.answer !== answer || proposal.passageId !== citation.id ||
+      proposal.start !== citation.start || proposal.end !== citation.end) return null;
+  return {answer, citation, verdict};
+
 }
 
 export function scoreAuthored(caseSpec, outcome) {
@@ -68,7 +85,7 @@ export function scoreAuthored(caseSpec, outcome) {
     outcome.status === 'supported' || outcome.status === 'contradicted';
   const abstained = ['abstain', 'abstained', 'unmatched', 'ambiguous', 'related', 'needs_input', 'unsupported', 'not-found', 'no-answer'].includes(outcome.status);
   const verified = outcome.receipt;
-  const scoped = Boolean(verified?.citation && sourceMatchesScope(caseSpec, verified.citation));
+  const scoped = Boolean(caseSpec.titles?.length && verified?.citation && sourceMatchesScope(caseSpec, verified.citation));
   let correct = false;
   if (caseSpec.expect === 'abstain') correct = abstained && !emitted;
   if (caseSpec.expect === 'answer') correct = emitted && scoped && sameAnswer(verified.answer, caseSpec.aliases);
@@ -83,6 +100,7 @@ export function outcomeSummary(outcomes) {
   const emitted = count('emitted'), wrongEmissions = count('wrongEmission');
   return {
     total: outcomes.length, correct: count('correct'), emitted, wrongEmissions,
+    accuracy: outcomes.length ? count('correct') / outcomes.length : null,
     correctAbstentions: outcomes.filter(outcome => outcome.abstained && outcome.correct).length,
     verified: count('verified'), precision: emitted ? (emitted - wrongEmissions) / emitted : null,
   };

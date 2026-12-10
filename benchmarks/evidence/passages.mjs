@@ -1,10 +1,9 @@
 import {readFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {join} from 'node:path';
-import {createPassageSearch} from '../../../goal-to-tool/skills/passage-search/index.mjs';
 import {containsAlias, createAliasMatcher, exactSpan, firstMatchingRank, sourceMatchesScope} from './metrics.mjs';
 
-export function searchPassages(directory) {
+export function searchPassages(directory, createPassageSearch) {
   return createPassageSearch({loadShard: name => readFile(join(directory, name))});
 }
 
@@ -19,7 +18,7 @@ export async function scanPassageAvailability(directory, cases, authored) {
     for (const title of turn.titles ?? []) {
       const key = title.toLowerCase();
       if (!byTitle.has(key)) byTitle.set(key, []);
-      byTitle.get(key).push({id: group + '/' + turn.id, ...turn});
+      byTitle.get(key).push({...turn, id: group + '/' + turn.id});
     }
   }
   let count = 0;
@@ -49,7 +48,9 @@ export async function passageResult(engine, reader, spec, {limit = 10} = {}) {
     scopedRank: spec.titles?.length ? firstMatchingRank(candidates, passage => sourceMatchesScope(spec, passage)) : null,
   };
   if (!reader) return result;
-  const input = candidates.slice(0, 5);
+  const extractorSearch = await engine.search(spec.question ?? spec.text, {limit:5});
+  const input = extractorSearch.passages;
+  result.extractorSearchComplete = extractorSearch.complete;
   if (!input.length) return {...result, outcome: {status:'no-answer'}};
   const parsed = await reader.answer({question: spec.question ?? spec.text, passages: input});
   const evidence = parsed.evidence;
