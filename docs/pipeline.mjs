@@ -22,6 +22,7 @@ function createScopedPipeline({
   corroborationSkill,
   supportingExcerptSkill,
   selectedSourceSkill,
+  sourcePreparationQueue,
 } = {}, archive = []) {
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
@@ -199,7 +200,7 @@ function createScopedPipeline({
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill));
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
@@ -1083,7 +1084,11 @@ function createScopedPipeline({
           (await agent.projectSemantic(probe,{text})).status === 'grounded';
       } finally { await probe.close(); }
     },
+    releaseSourcePreparation() {
+      agent?.releaseSourcePreparation();
+    },
     async close() {
+      agent?.releaseSourcePreparation();
       for (const choice of choices) await choice.close();
       await language?.close();
       await agent?.store.close();

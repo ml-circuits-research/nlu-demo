@@ -53,7 +53,8 @@ export async function startAgent(
   articleSkill,
   corroborationSkill,
   supportingExcerptSkill,
-  selectedSourceSkill
+  selectedSourceSkill,
+  sourcePreparationQueue
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -153,6 +154,23 @@ export async function startAgent(
   const supporting=interpretationMode==='tolerant' && symbolicReference && reading && supportingExcerptSkill
     ? await supportingExcerptSkill : undefined;
   const evidenceReadings=corroboration?.readings ?? supporting?.readings;
+  const queuedSource=sourcePreparationQueue && (corroboration||supporting) && !evidenceReadings;
+  let sourcePreparation;
+  function prepareSelectedSource() {
+    if (!queuedSource) return;
+    try {
+      sourcePreparation ??= sourcePreparationQueue.openSession();
+      void sourcePreparation.prepare(reading);
+    } catch {
+      // Optional preparation capacity must not delay an ordinary answer.
+      sourcePreparation?.dispose();
+      sourcePreparation=undefined;
+    }
+  }
+  function releaseSourcePreparation() {
+    sourcePreparation?.dispose();
+    sourcePreparation=undefined;
+  }
   const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
     ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[])];
   const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
@@ -237,6 +255,7 @@ export async function startAgent(
     rememberedArticle,
     ...((corroboration||supporting) && {
       semanticEvidenceContext: async (source,{signal}={})=>{
+        if (queuedSource) return {assertions:sourcePreparation?.get(source),turn:corroborationTurn,priorReceipts:[...priorReceipts]};
         sentenceReadings ??= readSentenceGoals(source,signal).catch(error=>{
           sentenceReadings=undefined;
           throw error;
@@ -328,8 +347,10 @@ export async function startAgent(
   const selectedProviders=selectedSource && new Set(session.registered.catalog.tools
     .filter(tool=>tool.kind==='read'&&tool.provides.some(pattern=>pattern.concept==='intent-result'&&
       pattern.intent===selectedSource.intent)).map(tool=>tool.name));
+  prepareSelectedSource();
   return {
     ground,
+    releaseSourcePreparation,
     ...(selectedSource && {presentSelectedSource:response=>selectedSource.present(response,{providers:selectedProviders})}),
     async projectSemantic(reading,evidence) {
       const base=await project(reading,evidence);
@@ -422,6 +443,7 @@ export async function startAgent(
       }));
     },
     beginTurn(turn) {
+      prepareSelectedSource();
       corroborationTurn=turn;
       continuation.beginTurn();
       historySelection.beginTurn(turn);
