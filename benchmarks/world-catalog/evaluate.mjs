@@ -8,6 +8,7 @@ import {parseArgs} from 'node:util';
 
 const {values} = parseArgs({options: {
   assets: {type: 'string'},
+  compounds: {type: 'boolean', default: false},
   pipeline: {type: 'string'},
   reader: {type: 'string', default: 'rvss'}
 }});
@@ -21,13 +22,14 @@ const manifest = read('manifest.json.gz');
 const selected = new Map();
 for (const file of readdirSync(root).filter(f => /^facts-\d+\.json\.gz$/u.test(f))) {
   for (const [id, type, entity, , properties] of read(file)) {
+    if (values.compounds && !entity.includes(' ')) continue;
     if (!/^[a-z]+(?: [a-z]+){0,2}$/u.test(entity)) continue;
     const world = manifest.types[type].world;
     for (const [slot, observations] of Object.entries(properties)) {
       if (!/^[a-z]+$/u.test(slot) || observations.length !== 1) continue;
       const [[answers, source, line]] = observations;
       if (answers.length !== 1 || !['string', 'number'].includes(typeof answers[0])) continue;
-      const rank = hash(id + '\n' + slot);
+      const rank = hash((values.compounds ? 'compound-panel-2\n' : '') + id + '\n' + slot);
       if (selected.has(world) && selected.get(world).rank <= rank) continue;
       selected.set(world, {rank, world, entity, slot, expected: String(answers[0]),
         source: manifest.sources[source].path, line});

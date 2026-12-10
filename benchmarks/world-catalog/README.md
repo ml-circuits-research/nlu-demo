@@ -9,3 +9,7 @@ Run from the demo root with `node benchmarks/world-catalog/evaluate.mjs --reader
 ## First paired run
 
 The previous public host (8f07201) scored 0/33 for both readers on exact source line plus value. With the bulk catalog the rVSS host scored 12/33 and the brainVSS host 11/33. The secondary token-match counts were also 0/0 before and 12/11 after. Sampling by world includes opaque internal slot names and ambiguous unqualified entities. Results measure addressability of the store through the released host. A missing exact source citation can coexist with a correct answer from a different source. One shared success was “What is the symbol of milligram?”, which returned “mg” with the original wire citation.
+
+## Compound-name transfer panel
+
+The second deterministic draw uses a separate seed and requires multiword source names. Run with `--compounds`. Its score uses the same exact value and source-line test and one item per eligible world. Compare identical prompts on the frozen host and the candidate. Report how many identities or prompts overlap the initial panel. Retain all collisions and ambiguities. Development uses the recorded compound-name failure and constructed syntax controls. The new panel is opened only after freezing the candidate.
