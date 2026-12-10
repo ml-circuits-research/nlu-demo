@@ -344,15 +344,16 @@ export async function startAgent(
     catalog: session.registered.catalog,
     ground: exact
   });
-  const selectedProviders=selectedSource && new Set(session.registered.catalog.tools
-    .filter(tool=>tool.kind==='read'&&tool.provides.some(pattern=>pattern.concept==='intent-result'&&
-      pattern.intent===selectedSource.intent)).map(tool=>tool.name));
+  const selectedProviders=selectedSource && new Map(selectedSource.intents.map(intent=>[intent,
+    new Set(session.registered.catalog.tools.filter(tool=>tool.kind==='read'&&tool.provides.some(pattern=>
+      pattern.concept==='intent-result'&&pattern.intent===intent)).map(tool=>tool.name))]));
   prepareSelectedSource();
   return {
     ground,
     releaseSourcePreparation,
     ...(selectedSource && {
-      presentSelectedSource:response=>selectedSource.present(response,{providers:selectedProviders}),
+      presentSelectedSource:(plan,response)=>selectedProviders.has(plan.intent)
+        ? selectedSource.present(plan,response,{providers:selectedProviders.get(plan.intent)}) : null,
       clarifySelectedSource(reading,{text,originalText}){
         if (text!==originalText||reading.error||reading.unread?.length||reading.goals.length!==1) return null;
         return selectedSource.clarify?.(reading.goals[0].sop,{text,syntax:reading.syntax});

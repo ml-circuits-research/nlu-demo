@@ -308,12 +308,15 @@ function createScopedPipeline({
           recordResponse(plan, response);
           response = await submit('submitText', carried.sop);
         }
+        selectedResult=agent.presentSelectedSource?.(plan,response);
+        const surfaced=selectedResult?.status
+          ? {...response,status:selectedResult.status,observation:undefined}:response;
         recordResponse(
           carried?.ok
             ? {...plan, requestText: response.effectiveRequestText}
             : plan,
-          response,
-          queue.length === 1 && !carried?.ok
+          surfaced,
+          queue.length === 1 && !carried?.ok && !selectedResult?.status
         );
         const stopped = stoppedRead(response);
         results.push({
@@ -322,12 +325,13 @@ function createScopedPipeline({
             response.result?.calls?.at(-1)?.handler : plan.tool,
           ...(plan.intent && {intent: plan.intent}),
           request: plan.requestText,
-          status: response.status,
+          status: surfaced.status,
           evidence: carried?.ok
             ? {...plan.evidence, carried: carried.evidence, answer: carried.sop}
             : plan.evidence,
           calls: response.result?.calls,
-          observation: response.observation,
+          observation: surfaced.observation,
+          ...(selectedResult?.clarification && {clarification:selectedResult.clarification}),
           ...(agent.isPassageVerification(plan.tool) && {
             sourceObservations: response.result?.facts
               ?.filter(
@@ -389,7 +393,6 @@ function createScopedPipeline({
         const citations = response.observation?.value?.citations;
         if (response.status === 'solved' && Array.isArray(citations))
           sources.push(...citations);
-        selectedResult=agent.presentSelectedSource?.(response);
         answers.push(selectedResult?.answer ?? describeWorkspaceRead(plan,response) ??
           describeResponse(response, stopped, results.slice(0,-1).flatMap(result=>result.calls??[])));
       }
@@ -400,7 +403,9 @@ function createScopedPipeline({
         JSON.stringify(results, null, 2)
       );
       send({answer: answers.join('\n\n'), sources,
-        ...(selectedResult?.sourceEvidence && {sourceEvidence:selectedResult.sourceEvidence,epistemic:selectedResult.epistemic})});
+        ...(selectedResult?.sourceEvidence && {sourceEvidence:selectedResult.sourceEvidence,epistemic:selectedResult.epistemic}),
+        ...(selectedResult?.status==='needs_input' && {status:'needs_input',epistemic:'candidate',
+          ...(selectedResult.clarification && {clarification:selectedResult.clarification})})});
     }
     try {
       beginArticleTurn();

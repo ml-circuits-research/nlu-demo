@@ -7,6 +7,7 @@ const scopeMarkers=new Set(['in','from','within','on','according to']);
 const scopeDeterminers=new Set(['the','this','selected']);
 const scopePattern=/\b(?:in|from|within|on|according to)\b/gu;
 const unsafeText=/\b(?:not|never|if|unless|assuming|except|without|or)\b|n['’]t\b/iu;
+const bindingVerbs=new Set(['show','list','tell']);
 const excludedRoles=new Set(['given','depends','condition','concession','exception','modality','destination','speaker']);
 
 function sourceSyntax(syntax,parseSop) {
@@ -43,7 +44,7 @@ function semanticSourceLabel(source,wires) {
 }
 const lexical=value=>value.normalize('NFC').toLowerCase().match(/[\p{L}\p{N}]+/gu)??[];
 
-function originalScope(sop,{text,syntax},table,{parseSop,checkSemanticGoal},allowSelectedSource,clarifying=false) {
+function originalScope(sop,{text,syntax},table,{parseSop,checkSemanticGoal},allowSelectedSource,clarifying=false,allowTableBinding=false) {
   if (typeof text!=='string'||!text.trim()||text.length>900||unsafeText.test(text)||
       typeof sop!=='string'||sop.length>4096) return null;
   const parsed=checkSemanticGoal(sop);
@@ -58,7 +59,8 @@ function originalScope(sop,{text,syntax},table,{parseSop,checkSemanticGoal},allo
   if (clauses.length!==1||clause.negation) return null;
   const scoped=parsed.wires.flatMap(wire=>wire.slots.filter(slot=>['source','location'].includes(slot.key)));
   const query=root.type==='semantic-goal.query';
-  const listed=root.attrs.concept==='list'&&clause.form==='imperative'&&phrase(clause.verb)==='list';
+  const listed=clause.form==='imperative'&&(allowTableBinding?bindingVerbs.has(phrase(clause.verb)):
+    root.attrs.concept==='list'&&phrase(clause.verb)==='list');
   if (!(query&&clause.form==='interrogative')&&!listed) return null;
   if (scopeWitness(text,wires,table)) {
     if (!scoped.length&&clarifying) return {kind:'unmapped-explicit',root,wires:parsed.wires};
@@ -67,12 +69,12 @@ function originalScope(sop,{text,syntax},table,{parseSop,checkSemanticGoal},allo
     if (![phrase(table.id),phrase(table.title)].includes(phrase(exact))) return null;
     return {kind:'explicit',root,wires:parsed.wires};
   }
-  if (!allowSelectedSource||!query||clause.form!=='interrogative'||scoped.length||
+  if (!(allowSelectedSource||allowTableBinding)||(!allowTableBinding&&(!query||clause.form!=='interrogative'))||scoped.length||
       scopeRelations(wires).length||phrase(text).match(scopePattern)?.length) return null;
   const connected=new Set([clause.id.$ref]);
   for (const role of ['subject','complement']) for (const ref of list(clause[role])) connected.add(ref?.$ref);
   const links=wires.filter(wire=>wire.type==='syntax.relation');
-  if (links.some(wire=>!['of',"'s",'’s'].includes(wire.marker))) return null;
+  if (links.some(wire=>!['of',"'s",'’s',...(allowTableBinding?['with',undefined]:[])].includes(wire.marker))) return null;
   for (const _ of links) for (const link of links) {
     if (connected.has(link.from?.$ref)) {
       connected.add(link.id.$ref);
@@ -89,8 +91,12 @@ function originalScope(sop,{text,syntax},table,{parseSop,checkSemanticGoal},allo
 function clarify({kind,root,wires},table) {
   const subjectRef=root.attrs.theme?.$ref ?? root.attrs.agent?.$ref;
   const subject=wires.find(wire=>wire.id===subjectRef)??root;
-  const related=table.schema.filter(column=>[subject.attrs.concept,...list(subject.attrs.property)]
-    .some(term=>typeof term==='string'&&column.aliases.includes(term.normalize('NFC').trim().toLowerCase())));
+  const terms=[subject.attrs.concept,...list(subject.attrs.property)].filter(term=>typeof term==='string')
+    .map(term=>term.normalize('NFC').trim().toLowerCase());
+  const matches=column=>column.aliases.some(alias=>terms.includes(alias));
+  if (table.schema.some(column=>column.access==='private'&&matches(column))) return null;
+  const publicColumns=table.schema.filter(column=>column.access!=='private');
+  const related=publicColumns.filter(matches);
   const record=subject.attrs.concept===table.record;
   if ((!record&&!related.length&&(kind==='implicit'||!subject.attrs.possessor))||root.attrs.polarity==='asked') return null;
   const identity=table.schema.find(column=>column.id===table.identity);
@@ -111,7 +117,7 @@ function clarify({kind,root,wires},table) {
       ' records. Name '+table.title+' explicitly and include any condition the rows should match.',
       evidence:source};
   }
-  const columns=table.schema.slice(0,8);
+  const columns=publicColumns.slice(0,8);
   const requested=typeof subject.attrs.concept==='string'&&/^[\p{L}\p{N}-]{1,48}$/u.test(subject.attrs.concept)
     ?subject.attrs.concept:table.record;
   return {code:'table-column-or-filter-needed',answer:'I read the request as asking about '+requested+' in '+table.title+
@@ -119,7 +125,7 @@ function clarify({kind,root,wires},table) {
     evidence:{...source,columnIds:columns.map(column=>column.id),identityColumnId:identity.id}};
 }
 
-function tableReceipt(response, table, providers, {tableQuery,matchingRows},allowSelectedSource) {
+function tableReceipt(response, table, providers, readQuery, matchingRows) {
   const receipt=response.observation;
   if (response.status!=='solved'||!providers.has(receipt?.tool)||receipt.epistemic!=='entailed'||
       receipt.status!=='ok'||receipt.complete!==true||receipt.usable!==true||
@@ -129,8 +135,8 @@ function tableReceipt(response, table, providers, {tableQuery,matchingRows},allo
   const result=receipt.value;
   if (!sameSource(result)||!receipt.evidence.every(sameSource)) return null;
   const queried=receipt.input;
-  const query=queried?.sourceId===table.id&&queried.version===table.version&&tableQuery(queried.sop,table,{allowSelectedSource});
-  if (!query||query.op!==result.operation) return null;
+  const query=queried?.sourceId===table.id&&queried.version===table.version&&readQuery(queried.sop);
+  if (!query||query.alternatives||query.op!==result.operation) return null;
   const eligible=matchingRows(table,query);
   const rows=new Map(eligible.map(row=>[row.id,row]));
   const expectedRows=[...rows.keys()];
@@ -168,37 +174,101 @@ function tableReceipt(response, table, providers, {tableQuery,matchingRows},allo
   return {answer:receipt.summary,epistemic:'entailed',sourceEvidence:witnesses};
 }
 
-export function prepareStructuredTable(source, goalToToolRoot, {replaceProvider,allowSelectedSource:permitSelectedSource=false} = {}) {
+function tableClarification(response,table,providers,readQuery,matchingRows) {
+  const receipt=response.observation;
+  const source={sourceId:table.id,version:table.version,title:table.title};
+  const inSource=value=>value&&Object.keys(source).every(key=>value[key]===source[key]);
+  if (response.status!=='solved'||!providers.has(receipt?.tool)||receipt.status!=='ok'||
+      receipt.epistemic!=='observed'||receipt.complete!==true||receipt.usable!==true||
+      !inSource(receipt.value)||!Array.isArray(receipt.evidence)||!receipt.evidence.every(inSource)) return null;
+  const input=receipt.input;
+  const query=input?.sourceId===table.id&&input.version===table.version&&readQuery(input.sop);
+  const result=receipt.value;
+  if (!query?.schemaBinding||result.operation!=='clarify'||!Array.isArray(result.options)||
+      result.options.length<2||result.options.length>4) return null;
+  const asked=new Set(query.columns);
+  const column=id=>table.schema.find(field=>field.id===id&&field.clarify===true&&field.access!=='private'&&!asked.has(id));
+  const witness=(row,field)=>{
+    const col=column(field?.columnId);
+    if (!row||!col||field.label!==col.label||!Object.is(field.value,row.cells[col.id])) return null;
+    return {...source,rowId:row.id,columnId:col.id,value:field.value};
+  };
+  let options, answer;
+  if (query.alternatives) {
+    if (result.reason!=='ambiguous-filter-role'||result.options.length!==query.alternatives.length) return null;
+    options=query.alternatives.map((filter,index)=>{
+      const field=result.options[index];
+      const [row]=matchingRows(table,{filters:[...query.filters,filter]});
+      const evidence=field?.columnId===filter.column&&field.rowId===row?.id&&witness(row,field);
+      return evidence?{label:field.label,fields:[evidence]}:null;
+    });
+    if (options.some(option=>!option)) return null;
+    answer='Which column does the filter refer to: '+options.map(option=>option.label).join(' or ')+'?';
+  } else {
+    const eligible=matchingRows(table,query);
+    if (query.op!=='cell'||result.reason!=='ambiguous-identity'||eligible.length!==result.options.length) return null;
+    const filtered=new Set(query.filters.map(filter=>filter.column));
+    const firstFields=result.options[0]?.fields;
+    if (!Array.isArray(firstFields)||firstFields.length<1||firstFields.length>2) return null;
+    const ids=firstFields.map(field=>field.columnId);
+    if (new Set(ids).size!==ids.length||ids.some(id=>filtered.has(id))) return null;
+    options=eligible.map((row,index)=>{
+      const option=result.options[index];
+      if (option?.rowId!==row.id||!Array.isArray(option.fields)||option.fields.length!==ids.length) return null;
+      const fields=option.fields.map((field,i)=>field?.columnId===ids[i]?witness(row,field):null);
+      return fields.every(Boolean)?{rowId:row.id,fields}:null;
+    });
+    if (options.some(option=>!option)||new Set(options.map(option=>JSON.stringify(option.fields.map(field=>field.value)))).size!==options.length)
+      return null;
+    answer='More than one row matches. Which do you mean: '+options.map(option=>
+      option.fields.map(field=>column(field.columnId).label+' — '+String(field.value)).join(', ')).join(' or ')+'?';
+  }
+  const witnesses=options.flatMap(option=>option.fields);
+  const match=(left,right)=>['rowId','columnId','value'].every(key=>Object.is(left[key],right[key]));
+  if (receipt.evidence.length!==witnesses.length||!receipt.evidence.every((value,index)=>match(value,witnesses[index]))) return null;
+  return {status:'needs_input',answer,clarification:{...source,reason:result.reason,options}};
+}
+
+export function prepareStructuredTable(source, goalToToolRoot, {replaceProvider,allowSelectedSource:permitSelectedSource=false,allowTableBinding:permitBinding=false} = {}) {
   const descriptor=structuredClone(source);
   return async ({mode='tolerant'}={}) => {
     const allowSelectedSource=permitSelectedSource===true&&mode!=='strict';
-    const [skill,runtime,query,semantic]=await Promise.all([
+    const allowTableBinding=permitBinding===true&&mode!=='strict';
+    const [skill,runtime,query,semantic,binding]=await Promise.all([
       import(new URL('skills/structured-table/index.mjs',goalToToolRoot)),
       import(new URL('lib/sop.mjs',goalToToolRoot)),
       import(new URL('skills/structured-table/query.mjs',goalToToolRoot)),
-      import(new URL('lib/semantic-goal.mjs',goalToToolRoot))
+      import(new URL('lib/semantic-goal.mjs',goalToToolRoot)),
+      allowTableBinding ? import(new URL('skills/structured-table/binding.mjs',goalToToolRoot)) : null
     ]);
     const table=await skill.createTableSource(descriptor);
     const original=skill.structuredTableTools.find(tool=>tool.name===skill.tableReadTool);
     const provider=replaceProvider?.(original)??original;
-    const scope=(sop,evidence,clarifying)=>originalScope(sop,evidence,table,{...runtime,...semantic},allowSelectedSource,clarifying);
+    const scope=(sop,evidence,clarifying)=>originalScope(sop,evidence,table,{...runtime,...semantic},
+      allowSelectedSource,clarifying,allowTableBinding);
+    const readQuery=sop=>query.tableQuery(sop,table,{allowSelectedSource})??binding?.bindTableQuery(sop,table);
     return {
-      intent:skill.tableAnswerIntent,tools:skill.structuredTableTools.map(tool=>tool===original?provider:tool),
-      routingText:skill.tableIntentRouting({provider:provider.name}),context:{table,allowSelectedSource},
+      intents:[skill.tableAnswerIntent,...(allowTableBinding?[skill.tableClarifyIntent]:[])],tools:skill.structuredTableTools.map(tool=>tool===original?provider:tool),
+      routingText:skill.tableIntentRouting({provider:provider.name}),context:{table,allowSelectedSource,allowTableBinding},
       ground(sop,evidence) {
         const wires=sourceSyntax(evidence.syntax,runtime.parseSop);
         const explicit=wires&&scopeWitness(evidence.text,wires,table);
         const implicit=!explicit&&scope(sop,evidence)?.kind==='implicit';
         if (!explicit&&!implicit) return null;
-        const plan=skill.groundTableQuery(sop,{table,allowSelectedSource:implicit});
-        return plan && {...plan,tool:provider.name};
+        const plan=skill.groundTableQuery(sop,{table,allowSelectedSource:implicit&&allowSelectedSource,
+          allowTableBinding:implicit&&allowTableBinding});
+        return plan && {...plan,tool:plan.intent===skill.tableClarifyIntent?skill.tableClarifyTool:provider.name};
       },
       clarify(sop,evidence) {
         const authority=scope(sop,evidence,true);
         return authority?clarify(authority,table):null;
       },
-      present(response,{providers}) {
-        if (response.status==='solved') return tableReceipt(response,table,providers,query,allowSelectedSource) ??
+      present(plan,response,{providers}) {
+        if (allowTableBinding&&plan.intent===skill.tableClarifyIntent) {
+          return tableClarification(response,table,providers,readQuery,query.matchingRows) ??
+            {status:'needs_input',answer:'Which column or value should narrow the selected table rows?'};
+        }
+        if (response.status==='solved') return tableReceipt(response,table,providers,readQuery,query.matchingRows) ??
           {answer:'I could not verify an answer against the selected table.'};
         if (response.status==='tool_stopped') {
           const stopped=response.result?.facts?.findLast(fact=>fact.concept==='cognition-result'&&
