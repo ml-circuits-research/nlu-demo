@@ -1,6 +1,7 @@
 // Adapt local distribution URLs for the same browser ESM entry used by Pages.
 import {readFile} from 'node:fs/promises';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
 import {asset} from '../docs/build-paths.mjs';
 import {createPipeline} from '../docs/pipeline.mjs';
 import {prepareStructuredTable} from './structured-table.mjs';
@@ -32,7 +33,7 @@ export function createNodePipeline(options) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -45,6 +46,21 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
   resources.loadSchemaVocabulary ??= async () => {
     const {openNodeSchemaVocabulary}=await import(new URL('skills/schema-vocabulary/node.mjs',goalToToolRoot));
     return openNodeSchemaVocabulary(schemaVocabularyPath??asset('agent/schema-vocabulary.sqlite'));
+  };
+  let catalogPolicy;
+  resources.loadCatalogReadPolicy ??= () => catalogPolicy ??= readFile(
+    new URL('skills/catalog-read/pantheon.sop',goalToToolRoot),'utf8').catch(error => {
+      if (error.code==='ENOENT') return undefined;
+      throw error;
+    });
+  resources.openCatalogFacts ??= async source => {
+    const {catalogFactSources}=await import(new URL('skills/catalog-read/sources.mjs',goalToToolRoot));
+    const spec=catalogFactSources[source];
+    if (!spec) return undefined;
+    const {openNodeCatalogFacts}=await import(new URL('skills/catalog-read/node.mjs',goalToToolRoot));
+    const database=catalogFactsDirectory ? pathToFileURL(resolve(catalogFactsDirectory,source+'.sqlite')) :
+      asset('agent/catalog-facts/'+source+'.sqlite');
+    return openNodeCatalogFacts(database,{source,revision:spec.revision});
   };
   let workspacePolicy;
   resources.loadWorkspaceReadPolicy ??= ()=>
@@ -72,6 +88,9 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
           const vocabulary=await resources.schemaVocabulary?.catch(()=>undefined);
           vocabulary?.close();
           resources.schemaVocabulary=undefined;
+          const catalogs=await Promise.allSettled(resources.catalogFactHandles?.values()??[]);
+          for (const catalog of catalogs) if (catalog.status==='fulfilled') catalog.value?.close();
+          resources.catalogFactHandles?.clear();
         }
       }
     })();

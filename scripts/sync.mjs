@@ -50,6 +50,7 @@ const components = [
       'factual-knowledge.zip',
       'world-facts.zip',
       'schema-vocabulary.mjs',
+      'catalog-facts.mjs',
       'schema-vocabulary.zip',
       'schema-vocabulary.sqlite',
       'schema-vocabulary.sqlite.gz',
@@ -93,7 +94,7 @@ try {
     await mkdir(staged, {recursive: true});
     for (const file of required) await cp(join(dir, file), join(staged, file));
     if (name === 'agent') {
-      for (const folder of ['chunks', 'passage-search', 'world-catalog'])
+      for (const folder of ['chunks', 'passage-search', 'world-catalog', 'catalog-facts'])
         await cp(join(dir, folder), join(staged, folder), {recursive: true});
     }
     manifest[name] = {

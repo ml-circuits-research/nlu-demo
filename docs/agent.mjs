@@ -262,7 +262,32 @@ export async function startAgent(
       throw error;
     });
   }
+  const catalogPolicy=tools.createCatalogFactReader && !reading && !proofWorkspace && !selectedSource &&
+    await (resources.loadCatalogReadPolicy?.() ?? compiled.catalogReadText);
+  const catalogFacts=catalogPolicy ? tools.createCatalogFactReader({
+    source:catalogPolicy,
+    open(name) {
+      const handles=resources.catalogFactHandles ??= new Map();
+      if (!handles.has(name)) {
+        const open=resources.openCatalogFacts ?? (async source => {
+          const module=await import(asset('agent/catalog-facts.mjs').href);
+          const spec=module.catalogFactSources[source];
+          if (!spec) return undefined;
+          return module.openBrowserCatalogFacts({
+            database:await bytes('agent/catalog-facts/'+source+'.sqlite.gz'),
+            wasmUrl:asset('agent/sql-wasm-browser.wasm').href
+          },{source,revision:spec.revision});
+        });
+        handles.set(name,open(name).catch(() => {
+          handles.delete(name);
+          return undefined;
+        }));
+      }
+      return handles.get(name);
+    }
+  }) : undefined;
   const agentContext = {
+    catalogFacts,
     ...selectedSource?.context,
     schemaVocabulary: {
       async read(input) {
@@ -324,7 +349,7 @@ export async function startAgent(
   }
   function referencePlan(sop,{text,syntax,allowPassage=false}) {
     if (!intents) return null;
-    const requestText = tools.lowerReferenceIntent(sop,{
+    const requestText = catalogFacts?.lower(sop,{text,syntax}) ?? tools.lowerReferenceIntent(sop,{
       text, syntax: Array.isArray(syntax) ? syntax.join('\n') : syntax,
       wholeQuestion:true, allowPassage
     });
@@ -389,6 +414,10 @@ export async function startAgent(
       }
     }),
     async projectSemantic(reading,evidence) {
+      const catalog=reading.goals.length===1 && !reading.error && !reading.unread?.length &&
+        evidence.text===evidence.originalText && catalogFacts?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
+      if (catalog && intents) return {status:'grounded',plans:[{status:'grounded',reference:true,
+        requestText:catalog,intent:'answer.source-question',evidence:{originalSemanticGoal:reading.goals[0].sop}}]};
       const base=await project(reading,evidence);
       if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
         return base;
