@@ -42,6 +42,11 @@ test('the staged browser pipeline loads only gzip SQLite when a validated reques
     assert.ok(open instanceof Promise);
     const next=await turn(pipeline,3,'What does Schema.org say about Movie?');
     assert.match(next.answer,/movie/iu);
+    const strict=createNodePipeline({resources,interpretationMode:'strict'});
+    try {
+      const strictRead=await turn(strict,4,'What is SoftwareApplication in Schema.org?');
+      assert.ok(!strictRead.calls.includes('schema-vocabulary.read'));
+    } finally {await strict.close();}
     assert.equal(resources.schemaVocabulary,open);
     const ontologyRequests=requested.filter(url=>url.includes('schema-vocabulary'));
     assert.deepEqual(ontologyRequests,[asset('agent/schema-vocabulary.sqlite.gz').href]);

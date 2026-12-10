@@ -397,12 +397,16 @@ export async function startAgent(
     beginArticleTurn: order=>rememberedArticle?.beginTurn(order),
     referencePlan,
     assistedReferenceRequest(sop, evidence) {
-      if (!intents || reading || proofWorkspace) return null;
+      if (!intents || reading || proofWorkspace || selectedSource) return null;
       if (Array.isArray(sop)) {
         const linked = tools.lowerRelationalIntent?.(sop, {...evidence, wholeQuestion:true});
         return linked && {status:'grounded', reference:true, intent:'answer.composed-property', ...linked};
       }
-      return intents.lowerReferenceRequest?.(sop, {...evidence, wholeQuestion:true, allowSyntax:true});
+      const hasVocabulary=typeof tools.schemaVocabularyIntent==='string'&&
+        typeof intents.compiled.routingText==='string'&&runtime.parseSop(intents.compiled.routingText).wires.some(wire=>
+          wire.type==='routing.intent'&&wire.name===tools.schemaVocabularyIntent);
+      return (hasVocabulary&&tools.groundSchemaVocabulary?.(sop,evidence))||
+        intents.lowerReferenceRequest?.(sop, {...evidence, wholeQuestion:true, allowSyntax:true});
     },
     referenceResult,
     corroboratePassage(reading) {
