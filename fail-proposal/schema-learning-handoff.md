@@ -15,6 +15,14 @@ transfer check. No new public panel is scheduled until there is a substantive
 change to evaluate. The [diagnosis guide](planning-diagnosis.md) records the
 current hypotheses and controlled inspection procedure.
 
+The supplied [schema-learning proposal](goal-to-tool-schema-learning-proposals.md)
+has been pulled and reviewed. Its adoption sequence, actual baseline and
+experiment acceptance criteria now live in the toolkit's
+[learning ledger](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/learning/baseline.md).
+The next implementation starts with preserving selected effect identity before
+grounding. Bounded typed collections and connected fragments from differently
+shaped solutions follow; another whole-graph recognizer is insufficient.
+
 ## Implemented and measured
 
 | Stage | Implementation | Evidence and boundary |
@@ -50,6 +58,17 @@ cumulative work changes from 129 to 69 expansions. Repeated wall times are near
 parity. Nonzero-cost controls preserve optimum cost two, show no expansion gain
 and add slight overhead. No general latency or public QA gain is established.
 Lists/records, including the YAGO collection family, remain outside this hint.
+
+The subsequent native scalar arena (`086e1eb`) now has measured results:
+270 unique episodes across 45 worlds, plus 162 paired hint replays. Baseline
+outcomes are 193 independently verified, 63 source misses and 14 schema-valid
+but wrong results; none throw. Only 78 verified fit episodes are eligible for
+learning. Development expansions change from 2,784 to 2,785, structural-world
+expansions from 2,898 to 2,930, with no verified outcome gains. The 18 genuinely
+held-out reconvergent targets have zero positive hint scores. These results
+justify moving from whole-graph matching to reusable fragments; they do not
+establish search acceleration or chat progress. Full partition accounting and
+oracle limits are recorded in the learning ledger.
 
 The [eleventh public evaluation](../benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md)
 is complete: eight current acceptable replies out of 225, 207 unanswered,
@@ -114,7 +133,11 @@ Count distinct families and operator signatures before deciding whether the
 intuition model has enough diversity to train. Never expose the oracle result,
 reference program or hidden game state to the inference agent.
 
-Potential external inputs, researched but not installed in this stage:
+Potential external inputs, researched but not installed in inference. The
+supplied proposal changes the acquisition order to native curriculum,
+ProofWriter/RuleTaker and KQA Pro/KoPL, then FinQA and reactive environments.
+No additional corpus is being imported while the native fragment mechanism
+is unproven. The earlier external-source shortlist remains background:
 
 | Source | Useful supervision | Intended role |
 | --- | --- | --- |
@@ -142,10 +165,11 @@ replace the symbolic solver with an LLM teacher at inference time.
 
 All P11 native arms, GPT-2 replay, batched answer judging and advisory semantic
 audit have finished. Contract-backed scheme mining and optional hint controls
-have finished; no new neural model has been trained. A generated scalar
-planning arena is in design/implementation, with complete worlds sealed before
-goals are chosen and an independent outcome/cost oracle. Its results are not
-yet available. One Sol implementation worker is used; the parent reviews,
+have finished; no new neural model has been trained. The generated scalar
+planning arena has finished and shows no gain from the current hint, as
+reported above. The supplied proposal is now the staged implementation plan;
+effect provenance is the first active change. One Sol implementation worker
+is used; the parent reviews,
 evaluates and publishes. Browser bundles remain at their previous pins.
 
 FinQA's training-only intake is now available outside inference: 6,251 programs
