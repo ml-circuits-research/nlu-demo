@@ -19,6 +19,7 @@ function createScopedPipeline({
   reader = 'auto',
   interpretationMode = 'tolerant',
   retryUnchanged = interpretationMode === 'tolerant',
+  nativeRecoveryLimits = {maxSteps:40,maxCost:40,timeBudgetMs:12000},
   articleSkill,
   corroborationSkill,
   supportingExcerptSkill,
@@ -35,6 +36,10 @@ function createScopedPipeline({
   loadTypedComparison,
   loadRdfProperty,
 } = {}, archive = []) {
+  if(!Number.isSafeInteger(nativeRecoveryLimits?.maxSteps)||nativeRecoveryLimits.maxSteps<0||
+    !Number.isFinite(nativeRecoveryLimits.maxCost)||nativeRecoveryLimits.maxCost<0||
+    !Number.isSafeInteger(nativeRecoveryLimits.timeBudgetMs)||nativeRecoveryLimits.timeBudgetMs<1||nativeRecoveryLimits.timeBudgetMs>2147483647)
+    throw new RangeError('Invalid native recovery budget');
   if (!['tolerant', 'strict'].includes(interpretationMode))
     throw new RangeError('Unknown interpretation mode: ' + interpretationMode);
   readerOrder(reader, retryUnchanged);
@@ -120,7 +125,7 @@ function createScopedPipeline({
     if (shown.some(row=>!row)) return undefined;
     return [count, ...(total>rows.length ? ['Showing the first '+rows.length+'.'] : []), ...shown].join('\n');
   }
-  async function handleTurn({id, text, reader: turnReader = reader, spell, spellingMode, activity}, emit, supplied) {
+  async function handleTurn({id, text, reader: turnReader = reader, spell, spellingMode, activity, signal}, emit, supplied) {
     const turn = {
       order: (archive.at(-1)?.order ?? 0) + 1,
       text: supplied?.originalInput ?? text,
@@ -142,6 +147,22 @@ function createScopedPipeline({
       }
     }
     let semantic, attestedOriginal, corroborationInput, supportingExcerptInput;
+    const nativeAttempts=new Map();
+    const nativeMisses=[];
+    let recoveryStarted, recoveryDeadline, recoverySteps=0, recoveryCost=0;
+    let supportedNativePartial, partialNativeTrace;
+    function remainingRecoveryLimits(){
+      return {readOnly:true,maxSteps:Math.max(0,nativeRecoveryLimits.maxSteps-recoverySteps),
+        maxCost:Math.max(0,nativeRecoveryLimits.maxCost-recoveryCost),
+        timeBudgetMs:Math.max(1,nativeRecoveryLimits.timeBudgetMs-
+          Math.ceil(performance.now()-recoveryStarted))};
+    }
+    const eligibleMiss=response=>!response.question&&!agent.session.dialogue.pendingQuestion&&
+      !agent.session.dialogue.suspendedExecution&&agent.acceptedReadOnly(response)&&
+      response.result?.failure?.kind!=='forbidden_tool'&&
+      !response.result?.diagnosis?.issues?.some(row=>row.kind==='forbidden_tool')&&
+      (response.status==='blocked'||response.status==='tool_stopped'&&
+        response.result?.diagnosis?.issues?.some(row=>row.category==='scoped-source-miss'));
     function describeReading(goals,incomplete=false) {
       return describeSemanticGoals(goals,{checkGoal:sop=>agent.checkGoal(sop),incomplete});
     }
@@ -152,8 +173,14 @@ function createScopedPipeline({
     }
     const send = (data) => {
       if (data.answer) {
+        if(supportedNativePartial&&!data.failed&&!data.sources?.length&&
+          ['blocked','tool_stopped','unmatched'].includes(turn.status)&&!agent.session.dialogue.pendingQuestion&&
+          !agent.session.dialogue.suspendedExecution)
+          data={...data,...supportedNativePartial};
         if (data.failed) turn.status = 'error';
-        if (semantic && agent?.checkGoal(semantic).ok) turn.original = semantic;
+        const original=nativeMisses.length&&interpretation.description?.circuits?.length===1
+          ?interpretation.description.circuits[0]:semantic;
+        if (original && agent?.checkGoal(original).ok) turn.original = original;
         if(attestedOriginal&&!data.failed)agent.recordOriginalSourceMentions?.(attestedOriginal);
         engineOwner.set(turn, owner);
         archive.push(turn);
@@ -161,7 +188,7 @@ function createScopedPipeline({
       emit({id, ...(data.answer && {interpretation}), ...data});
     };
     reportStatus = (status) => send({status});
-    function recordResponse(plan, response, selectionEligible = false) {
+    function rememberExecutionTurn() {
       const row = agent.session.dialogue.history.at(-1);
       if (
         row &&
@@ -175,12 +202,28 @@ function createScopedPipeline({
         if (!turn.engineTurns.includes(row.order))
           turn.engineTurns.push(row.order);
       }
+    }
+    function recordResponse(plan, response, selectionEligible = false) {
+      rememberExecutionTurn();
       turn.status = response.status;
       agent.observe({plan, response, turn: turn.order, selectionEligible});
     }
     let lastExecutionKey;
-    const stage = (stage, summary, detail, activityKey = stage === 3 ? lastExecutionKey : activity.key) =>
+    const stage = (stage, summary, detail, activityKey = stage === 3 ? lastExecutionKey : activity.key) => {
+      if(stage===3&&nativeMisses.length){
+        try{
+          const parsed=JSON.parse(detail);
+          const rows=[parsed].flat();
+          const unresolved=['blocked','tool_stopped','unmatched'].includes(turn.status);
+          const primary=partialNativeTrace??nativeMisses[0];
+          const chosen=unresolved&&!rows.some(row=>row.status==='solved'||row.status==='needs_input')?primary:undefined;
+          const priorNativeAttempts=nativeMisses.filter(miss=>miss!==chosen&&!rows.some(row=>row.request===miss.request));
+          detail=JSON.stringify(chosen?{...chosen,priorNativeAttempts,...(!rows.some(row=>row.request===chosen.request)&&{recoveryTrace:parsed})}:
+            Array.isArray(parsed)?{attempts:parsed,priorNativeAttempts}:{...parsed,priorNativeAttempts},null,2);
+        }catch{/* Human-only stage details are left intact. */}
+      }
       send({stage, summary, detail, activityKey:activityKey ?? activity.key});
+    };
     function askForRecord(pending, previous = []) {
       pendingRecord = pending.choices?.length ? pending : undefined;
       turn.status = 'needs_input';
@@ -268,6 +311,56 @@ function createScopedPipeline({
       stage(3,'Candidate evidence from the selected passage',JSON.stringify(traces,null,2));
       send({answer:'The passage suggests “'+candidate.quote+'”.',sources:[candidate]});
     }
+    function nativeTrace(plan,response,source) {
+      const {observation,stopped,supplied,openGoal}=source;
+      return {request:plan.requestText,status:response.status,calls:response.result?.calls??[],
+        ...(openGoal&&{openGoal:true}),
+        ...(plan.evidence?.originalSemanticGoal&&{originalSemanticGoal:plan.evidence.originalSemanticGoal}),
+        ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand||plan.evidence?.semanticPattern||plan.evidence?.queryGraph)&&{projection:plan.evidence}),
+        observation,stopped,...(supplied?.length&&{supplied}),proof:response.result?.assessments,
+        ...(response.result?.diagnosis?.issues?.some(issue=>issue.category)&&{blockers:response.result.diagnosis.issues.filter(issue=>issue.category)}),
+        attempts:response.result?.facts?.filter(fact=>fact.concept==='cognition-result')};
+    }
+    async function runRecoveryPlan(plan){
+      if(signal?.aborted)return {response:{status:'cancelled',cnlText:'The execution was cancelled.'}};
+      const prior=nativeAttempts.get(plan.requestText);
+      if(prior)return prior;
+      if(recoveryStarted===undefined){
+        recoveryStarted=performance.now();
+        recoveryDeadline=AbortSignal.timeout(nativeRecoveryLimits.timeBudgetMs);
+      }
+      if(recoveryDeadline.aborted||performance.now()-recoveryStarted>=nativeRecoveryLimits.timeBudgetMs)
+        return {response:{status:'budget',cnlText:'The recovery search reached its time budget.'}};
+      const executionSignal=signal?AbortSignal.any([signal,recoveryDeadline]):recoveryDeadline;
+      let response=await submit('submit',{requestText:plan.requestText,signal:executionSignal,executionConstraints:remainingRecoveryLimits()});
+      const turnUsage=agent.session.dialogue.history.at(-1);
+      const usage=turnUsage?.order===response.turn?turnUsage:response.result;
+      recoverySteps+=usage?.steps??0;
+      recoveryCost+=usage?.spentCost??0;
+      if(response.status==='cancelled'&&recoveryDeadline.aborted&&!signal?.aborted)
+        response={...response,status:'budget',cnlText:'The recovery search reached its time budget.'};
+      const source=plan.reference?agent.referenceResult(response):null;
+      const attempt={response,source};
+      nativeAttempts.set(plan.requestText,attempt);
+      return attempt;
+    }
+    async function attemptNative(plans){
+      const [plan]=plans??[];
+      if(!plan?.reference||plans.length!==1)return 'untried';
+      beginTurn();
+      const {response,source}=await runRecoveryPlan(plan);
+      rememberExecutionTurn();
+      if(response.status==='cancelled')return 'cancelled';
+      if(!eligibleMiss(response)||source?.stopped?.value?.question)return 'conclusive';
+      if(!nativeMisses.some(row=>row.request===plan.requestText))
+        nativeMisses.push({...nativeTrace(plan,response,source),disposition:'unsolved-native-attempt',
+          checkedObservations:agent.checkedReadObservations(response)});
+      if(source?.openGoal&&source.presentation&&source.citations?.length&&!supportedNativePartial){
+        supportedNativePartial={answer:source.presentation,sources:source.citations,status:'partial',epistemic:'candidate'};
+        partialNativeTrace=nativeMisses.find(row=>row.request===plan.requestText);
+      }
+      return 'miss';
+    }
     async function execute(plans, {replan} = {}) {
       beginTurn();
       beginArticleTurn();
@@ -278,24 +371,24 @@ function createScopedPipeline({
       let selectedResult;
       for (const plan of queue) {
         send({status: 'Running ' + (plan.intent ?? plan.tool ?? plan.skill ?? 'the tool plan') + '…'});
-        let response = await submit('submit', {
-          requestText: plan.requestText
-        });
+        const previous=!signal?.aborted&&nativeAttempts.get(plan.requestText);
+        if(nativeMisses.length&&!previous&&!agent.canAttemptNativeRead(plan)){
+          turn.status='blocked';
+          stage(3,'Recovered operation unavailable',JSON.stringify({status:turn.status,calls:[]}));
+          send({answer:supportedNativePartial?.answer??'Please restate the intended operation and its arguments.'});
+          return;
+        }
+        const {response:initial,source:cached}=previous??(nativeMisses.length||recoveryStarted!==undefined?await runRecoveryPlan(plan):
+          {response:await submit('submit',{requestText:plan.requestText,signal,
+            ...(plan.reference&&{executionConstraints:{readOnly:true}})})});
+        let response=initial;
         if (plan.reference) {
-          const {observation, dialogueObservation, stopped, presentation, citations, supplied, openGoal} = agent.referenceResult(response);
+          const source=cached??agent.referenceResult(response);
+          const {observation, dialogueObservation, stopped, presentation, citations, openGoal}=source;
           const recovery=observation?.value?.recovery;
           if(typeof recovery?.proposed==='string')
             describeRecovery(recovery.proposed,'reference-proposal');
-          const trace = {
-            request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
-            ...(openGoal&&{openGoal:true}),
-            ...(plan.evidence?.originalSemanticGoal&&{originalSemanticGoal:plan.evidence.originalSemanticGoal}),
-            ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand||plan.evidence?.semanticPattern) && {projection:plan.evidence}),
-            observation, stopped, ...(supplied?.length&&{supplied}), proof: response.result?.assessments,
-            ...(response.result?.diagnosis?.issues?.some(issue=>issue.category)&&{blockers:
-              response.result.diagnosis.issues.filter(issue=>issue.category)}),
-            attempts: response.result?.facts?.filter(fact => fact.concept === 'cognition-result')
-          };
+          const trace=nativeTrace(plan,response,source);
           if (response.question?.kind === 'observed-choice') {
             turn.status = 'needs_input';
             stage(3, 'Clarify the source record', JSON.stringify(trace));
@@ -339,7 +432,7 @@ function createScopedPipeline({
           return;
         }
         const carried =
-          !strict && plans.length === 1 && agent.takePending({plan, response});
+          !strict && !nativeMisses.length && plans.length === 1 && agent.takePending({plan, response});
         if (carried?.ok && carried.questionId === response.question?.id) {
           recordResponse(plan, response);
           response = await submit('submitText', carried.sop);
@@ -640,15 +733,24 @@ function createScopedPipeline({
         onAttempt: ({reader, phase}) => send({status:
           (phase === 'spelling' ? 'Reading corrected input with ' : 'Reading original input with ') + reader + '…'}),
         project: (reading, evidence) => agent.projectSemantic(reading, {...evidence, originalText:text,turn:turn.order}),
+        attemptNative: !strict&&!selectedSourceOnly&&!readingText&&!proof ? attemptNative : undefined,
         correct: spell && !strict && !selectedSourceOnly ? correct : undefined
       });
       interpretation = decision.interpretation;
       if(decision.originalReading)interpretation={...interpretation,
         description:{reader:decision.originalReading.reader,
           ...describeReading(decision.originalReading.goals,decision.originalReading.incomplete)}};
+      if(decision.reading&&nativeMisses.length&&decision.interpretation.reader!==decision.originalReading?.reader)
+        describeRecovery(decision.reading.goals.map(goal=>goal.sop),'execution-recovery');
       if(decision.reading&&decision.text!==text)
         describeRecovery(decision.reading.goals.map(goal=>goal.sop),'spelling',
           Boolean(decision.reading.error||decision.reading.unread?.length));
+      if(interpretation.path==='cancelled'){
+        turn.status='cancelled';
+        stage(3,'Execution cancelled',JSON.stringify({status:'cancelled',calls:[]}));
+        send({answer:'The execution was cancelled.',status:'cancelled'});
+        return;
+      }
       if (!decision.reading) {
         turn.status = 'needs_input';
         stage(3, 'Semantic interpretation unresolved', JSON.stringify({...interpretation, calls: []}));
@@ -660,8 +762,10 @@ function createScopedPipeline({
       const clean = decision.text;
       const selectedReader = interpretation.reader;
       const {goals, error, syntax, unread} = decision.reading;
-      if(clean===text&&!error&&!unread.length&&goals.length===1)
-        attestedOriginal={sop:goals[0].sop,text,turn:turn.order};
+      if(clean===text&&!error&&!unread.length&&goals.length===1){
+        const original=nativeMisses.length?decision.originalReading?.goals:goals.map(goal=>goal.sop);
+        if(original?.length===1)attestedOriginal={sop:original[0],text,turn:turn.order};
+      }
       if (agent.corroboratesPassages && readingText && clean===text && !error && !unread.length && goals.length===1)
         corroborationInput={sop:goals[0].sop,text};
       if (agent.supportsPassageExcerpts && readingText && clean===text && !error && goals.length===1)
@@ -733,7 +837,8 @@ function createScopedPipeline({
       }
       if (decision.plans?.length) {
         if (interpretation.path === 'recovery' && !decision.plans.every(plan => agent.isReadOnly(plan))) {
-          turn.status = 'needs_input';
+          turn.status = supportedNativePartial ? 'blocked' : 'needs_input';
+          stage(3,'Clarify the recovered operation',JSON.stringify({status:turn.status,calls:[]}));
           send({answer: 'Please confirm the intended operation by restating it with its exact arguments.'});
           return;
         }
@@ -776,17 +881,17 @@ function createScopedPipeline({
       if (symbolicReference && !readingText && !proof && text === clean && !error && !unread.length && goals.length) {
         const original = goals.length === 1 ? goals[0].sop : goals.map(goal => goal.sop);
         const assisted = !strict && agent.assistedReferenceRequest(original, {text, syntax});
-        if (assisted) {
+        if (assisted&&!nativeAttempts.has(assisted.requestText)) {
           await execute([assisted]);
           return;
         }
         const reference = goals.length === 1 && agent.referencePlan(goals[0].sop, {text, syntax});
-        if (reference) {
+        if (reference&&!nativeAttempts.has(reference.requestText)) {
           await execute([reference]);
           return;
         }
       }
-      if (!readingText && text === clean && goals.length === 1 && !unread.length) {
+      if (!nativeMisses.length && !readingText && text === clean && goals.length === 1 && !unread.length) {
         const cursor = agent.groundRelational(goals[0].sop, text);
         if (cursor) {
           try {
@@ -1099,7 +1204,7 @@ function createScopedPipeline({
             askForRecord(passage);
             return;
           }
-          if (passage.status === 'grounded') {
+          if (passage.status === 'grounded'&&!nativeAttempts.has(passage.requestText)) {
             await execute([passage]);
             return;
           }
@@ -1107,7 +1212,7 @@ function createScopedPipeline({
         if(!strict&&missing.status==='unmatched'&&clean===text&&goals.length===1&&!unread.length&&
             goals[0].sop===decision.originalReading?.goals[0]){
           const evidence=agent.groundPropositionEvidence({text,sop:goals[0].sop,syntax});
-          if(evidence&&agent.isReadOnly(evidence)){
+          if(evidence&&agent.isReadOnly(evidence)&&!nativeAttempts.has(evidence.requestText)){
             await execute([evidence]);
             return;
           }

@@ -585,6 +585,44 @@ export async function startAgent(
         workspace: proofWorkspace
       });
     },
+    canAttemptNativeRead(plan) {
+      if (!intents || !runtime.checkSemanticGoal(plan.requestText).ok) return false;
+      const catalog=session.registered.catalog;
+      const {wires}=runtime.parseSop(plan.requestText);
+      const wanted=new Set();
+      for(const wire of wires){
+        if(wire.type==='semantic-goal.task'){
+          const intent=catalog.intents.get(wire.concept);
+          if(!intent)return false;
+          for(const condition of intent.wants)wanted.add(condition.concept);
+        }else if(wire.type==='semantic-goal.query'){
+          if(!catalog.facts.has(wire.concept))return false;
+          wanted.add(wire.concept);
+        }
+      }
+      // A conservative transitive check includes every declared producer by fact
+      // kind, even those the planner will later reject for their bindings.
+      for(const concept of wanted){
+        for(const tool of catalog.tools.filter(row=>row.provides.some(effect=>effect.concept===concept))){
+          if(!['read','pure'].includes(tool.kind))return false;
+          for(const need of tool.needs)wanted.add(need.concept);
+        }
+        for(const rule of catalog.rules.filter(row=>row.head.concept===concept))
+          for(const need of rule.needs)wanted.add(need.concept);
+      }
+      return wanted.size>0;
+    },
+    checkedReadObservations(response) {
+      const run=response.result;
+      const events=runtime.parseSop(run?.traceText??'').wires.filter(row=>row.kind==='observed');
+      return (run?.observations??[]).filter(receipt=>events.some(row=>
+        row.operation===receipt.operation&&row.tool===receipt.tool));
+    },
+    acceptedReadOnly(response) {
+      const catalog=session.registered.catalog;
+      return response?.result?.calls?.every(call=>catalog.tools.some(tool=>
+        tool.name===call.tool&&['read','pure'].includes(tool.kind)))===true;
+    },
     isReadOnly(plan) {
       return (
         Boolean(plan.reference && intents) ||

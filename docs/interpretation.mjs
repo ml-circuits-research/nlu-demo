@@ -1,12 +1,12 @@
 // Reader probes are transactions. Grounding only inspects a candidate. Tool
-// execution belongs to the caller after a single candidate has been committed.
+// The caller may test a bounded read-only candidate before committing its reading.
 export function readerOrder(reader, retryUnchanged) {
   if (reader === 'auto') return retryUnchanged ? ['rvss', 'brainvss'] : ['rvss'];
   if (reader === 'rvss' || reader === 'brainvss') return [reader];
   throw new RangeError('Unknown syntax reader: ' + reader);
 }
 
-export async function interpretTurn({text, language, readers, project, mode, correct, onAttempt = () => {}, activity}) {
+export async function interpretTurn({text, language, readers, project, attemptNative, mode, correct, onAttempt = () => {}, activity}) {
   const attempts = [];
   const candidates = [];
   let selected;
@@ -38,6 +38,13 @@ export async function interpretTurn({text, language, readers, project, mode, cor
           detail:result.reason ?? result.plans?.map(plan => plan.requestText).join('\n').slice(0, 5000)}))
         : await projectReading();
       if (entry.projection.status !== 'grounded') reason = entry.projection.reason ?? 'unsupported-semantic-goal';
+      else {
+        const outcome=await attemptNative?.(entry.projection.plans);
+        if(outcome==='miss'){
+          entry.nativeMiss=true;
+          reason='native-attempt-unsolved';
+        }else if(outcome==='cancelled')reason='cancelled';
+      }
     }
     entry.reason = reason;
     attempts.push({reader, phase, status: reason ?? 'grounded',
@@ -55,14 +62,18 @@ export async function interpretTurn({text, language, readers, project, mode, cor
   async function accept(entry, path) {
     await entry.reading.select();
     selected = entry;
-    const original=entry.text===text?entry:candidates.find(item=>item.text===text&&item.reader===entry.reader);
-    return {reading: entry.reading, originalReading:originalReading(original), plans: entry.projection?.plans, text: entry.text, readingKey: entry.readingKey,
+    const missedOriginal=candidates.find(item=>item.text===text&&item.nativeMiss);
+    const original=missedOriginal??(entry.text===text?entry:candidates.find(item=>item.text===text&&item.reader===entry.reader));
+    return {reading: entry.reading, originalReading:originalReading(original), plans: entry.nativeMiss?undefined:entry.projection?.plans, text: entry.text, readingKey: entry.readingKey,
       interpretation: {mode, path, reader: entry.reader, attempts}};
   }
+  const cancelled=entry=>({originalReading:originalReading(candidates.find(item=>item.nativeMiss)??entry),
+    interpretation:{mode,path:'cancelled',reader:entry.reader,attempts}});
   try {
     for (const reader of readers) {
       const entry = await inspect(reader, text, 'original');
-      if (!entry.reason) return await accept(entry, 'semantic-goal');
+      if (entry.reason==='cancelled')return cancelled(entry);
+      if (!entry.reason) return await accept(entry, candidates.some(item=>item.nativeMiss)?'recovery':'semantic-goal');
     }
     const bestOriginal=candidates.reduce((a,b) => quality(b) > quality(a) ? b : a);
     if (mode === 'strict') {
@@ -77,6 +88,7 @@ export async function interpretTurn({text, language, readers, project, mode, cor
         : await correct(text);
       if (revised && revised !== text) {
         const entry = await inspect(best.reader, revised, 'spelling');
+        if (entry.reason==='cancelled')return cancelled(entry);
         if (!entry.reason) return await accept(entry, 'recovery');
         if (quality(entry) >= quality(best)) best = entry;
       }
