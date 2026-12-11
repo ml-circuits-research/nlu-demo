@@ -26,12 +26,17 @@ test('the optional Node portable reader preserves the requested noun and verifie
             const text='In which year did Nola Mercer die?';
             const passage='Nola Mercer died on 18 October 1894. Her letters remained at the archive.';
             const literal='18 October 1894';
-            async function run(nlu,question){
-                const resources={readers:new Map(),nlu,passageQA:{async answer({passages}){
+            async function run(nlu,question,{publicText}={}){
+                const citation={id:'authored-year',title:'Nola Mercer',text:publicText,url:'https://example.test/mercer',
+                    source:'Independent authored reference'};
+                const resources={readers:new Map(),nlu,...(publicText&&{passageSearch:{async search(){
+                    return {passages:[citation],complete:true};
+                }}}),passageQA:{async answer({passages}){
                     const selected=passages[0], start=selected.text.indexOf(literal);
                     return {status:'answered',answer:literal,confidence:1,evidence:{passageId:selected.id,start,end:start+literal.length}};
                 }}};
-                const pipe=createWorkspacePipeline({resources,readingText:passage,interpretationMode:'strict',
+                const pipe=createWorkspacePipeline({resources,
+                    ...(publicText?{interpretationMode:'tolerant'}:{readingText:passage,interpretationMode:'strict'}),
                     corroboratePassages:false,supportingExcerpts:false});
                 try{
                     let final;
@@ -51,6 +56,16 @@ test('the optional Node portable reader preserves the requested noun and verifie
             assert.match(marked.interpretation.description.circuits[0],/concept="year" identity=asked/u);
             assert.equal(marked.answer,'1894');
             assert.equal(marked.sources[0].text.slice(marked.sources[0].start,marked.sources[0].end),literal);
+            const publicResult=await run(updated,text,{publicText:passage});
+            assert.deepEqual(publicResult.interpretation.description.circuits,marked.interpretation.description.circuits);
+            assert.equal(publicResult.answer,'1894',JSON.stringify(publicResult));
+            assert.equal(publicResult.sources[0].id,'authored-year');
+            for(const wrong of ['Tavia Mercer died on '+literal+'.','Nola Mercer married on '+literal+'.',
+                'Nola Mercer died after '+literal+'.']){
+                const checked=await run(updated,text,{publicText:wrong});
+                assert.doesNotMatch(checked.answer,/1894/u,checked.answer);
+                assert.deepEqual(checked.sources??[],[]);
+            }
             const bare=await run(old,'When did Nola Mercer die?');
             assert.match(bare.interpretation.description.circuits[0],/time=asked/u);
             assert.match(bare.answer,/1894/u);
