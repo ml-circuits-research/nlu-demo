@@ -1,5 +1,6 @@
 import {createLanguage} from './language.mjs';
 import {instrumentTools} from './activity.mjs';
+import {checkedPublicPartial} from './progress.mjs';
 // Compose the installed tool and knowledge packs inside a single local session.
 import {createSemanticProjector} from './semantic-projector.mjs';
 import {asset} from './build-paths.mjs';
@@ -65,7 +66,8 @@ export async function startAgent(
   loadTypedComparison,
   loadRdfProperty,
   loadRelationHypotheses,
-  loadTypedObligations
+  loadTypedObligations,
+  traceProtected = false
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -434,7 +436,7 @@ export async function startAgent(
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
     presentEvidence: true,
-    definitions: instrumentTools(definitions,currentExecution,{hideDetail:Boolean(selectedSource)}),
+    definitions: instrumentTools(definitions,currentExecution,{hideDetail:Boolean(selectedSource)||traceProtected}),
     compiled: intents?.compiled ?? compiled,
     intuitionModel,
     intuitionRanker,
@@ -450,7 +452,11 @@ export async function startAgent(
         }),
     ...workspace,
     context: agentContext,
-    runOptions: {knowledgeStore: store}
+    runOptions: {knowledgeStore: store,...(selectedSource||traceProtected?{
+      onEvent:event=>currentExecution()?.recordNative?.(event,undefined,{hideDetail:true})
+    }:{
+      onDebug:(event,debug)=>currentExecution()?.recordNative?.(event,debug)
+    })}
   });
   if (interpretationMode==='strict')
     session.dialogue.remember({contextText:'@mode semantic-goal.preference concept="interpretation" property="mode" theme="strict"\n'});
@@ -555,6 +561,11 @@ export async function startAgent(
         ...evidence,
         workspace: proofWorkspace
       });
+    },
+    publicPartial(response) {
+      if(selectedSource||traceProtected||reading)return null;
+      return checkedPublicPartial(response,{catalog:session.registered.catalog,
+        parseSop:runtime.parseSop,parseObservation:runtime.parseToolObservation});
     },
     checkedReadObservations(response) {
       const run=response.result;

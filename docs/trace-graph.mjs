@@ -50,7 +50,13 @@ function describe(value, depth = 0) {
   for (const [label, field] of Object.entries(value)) {
     if (field === undefined || field === null) continue;
     const entry = node('dd');
-    entry.append(describe(field, depth + 1));
+    if ((label === 'planSop' || label === 'observationSop') && typeof field === 'string') {
+      const circuit = node('details');
+      circuit.append(node('summary', 'Show SOP circuit'), node('pre', field));
+      entry.append(circuit);
+    } else {
+      entry.append(describe(field, depth + 1));
+    }
     list.append(node('dt', fieldLabel(label)), entry);
   }
   return list.childElementCount ? list : node('span', 'None recorded');

@@ -45,3 +45,45 @@ test('named source fields use their original scope and unresolved owners do not 
         },{interpretationMode});
     }
 });
+
+test('ordinary chat streams checked native circuits before the final reply', {
+    skip:!liveSource&&'Requires the source toolkit checkout adjacent to the demo.',
+},async()=>{
+    const pipeline=createWorkspacePipeline({resources:{nativeCatalogGoals:true},interpretationMode:'strict'});
+    const events=[];
+    try {
+        await pipeline.handleTurn({id:1,text:'What is the occupation of Ada Lovelace?',reader:'auto',spellingMode:'off'},
+            event=>events.push(event));
+    } finally {await pipeline.close();}
+    const reply=events.findIndex(event=>/MATHEMATICIAN/u.test(event.answer??''));
+    assert.ok(reply>0);
+    const steps=events.slice(0,reply).map(event=>event.activity).filter(event=>event?.live);
+    const planned=steps.findIndex(step=>step.method==='native.planned');
+    const observed=steps.findIndex(step=>step.method==='native.observed');
+    assert.ok(planned>0&&observed>planned);
+    assert.ok(steps.some(step=>step.method==='native.assessed'&&step.elapsedMs>=0));
+    assert.ok(steps.some(step=>step.method==='native.execution_result'&&step.outcome==='solved'));
+    assert.ok(steps[planned].elapsedMs>=0&&steps[observed].elapsedMs>=0);
+    assert.equal(steps[observed].operation,steps[planned].operation);
+    assert.match(JSON.parse(steps[planned].detail).planSop,/agent\.plan/u);
+    assert.match(JSON.parse(steps[observed].detail).observationSop,/observe/u);
+});
+
+test('default Node chat streams native steps for an arithmetic reply', {
+    skip:!liveSource&&'Requires the source toolkit checkout adjacent to the demo.',
+},async()=>{
+    const pipeline=createWorkspacePipeline();
+    const events=[];
+    try {
+        await pipeline.handleTurn({id:1,text:'What is 37 plus 26?',reader:'auto',spellingMode:'off'},
+            event=>events.push(event));
+    } finally {await pipeline.close();}
+    const reply=events.findIndex(event=>/\b63\b/u.test(event.answer??''));
+    assert.ok(reply>0,events.findLast(event=>event.answer)?.answer);
+    const steps=events.slice(0,reply).map(event=>event.activity).filter(event=>event?.live);
+    const indexes=['native.assessed','native.planned','native.observed','native.execution_result'].map(method=>
+        steps.findIndex(step=>step.method===method));
+    assert.ok(indexes.every((index,offset)=>index>(indexes[offset-1]??-1)));
+    assert.match(JSON.parse(steps[indexes[1]].detail).planSop,/agent\.plan/u);
+    assert.match(JSON.parse(steps[indexes[2]].detail).observationSop,/tool-result|observe/u);
+});

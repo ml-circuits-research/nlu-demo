@@ -55,7 +55,7 @@ export function renderProgress({
   const status = response?.status;
   const calls = [...priorCalls, ...(response?.result?.calls ?? [])];
   const facts = response?.result?.facts ?? [];
-  const called = (tool) => calls.some(({handler}) => handler === tool);
+  const called = (tool) => calls.some((call) => call.tool === tool || call.handler === tool);
   const retrieval = facts.findLast((fact) =>
     fact.concept === 'cognition-result' &&
     fact.tool === 'knowledge.search-passages' && called(fact.tool));
@@ -118,6 +118,12 @@ export function renderProgress({
   if (status === 'needs_reconciliation')
     return 'An earlier operation has an uncertain outcome. Reply “Resume” to check its status before starting new work.';
 
+  const missing = response?.result?.diagnosis?.issues?.find(issue=>issue.category==='missing-grounded-input');
+  const field=oneLine(missing?.role??missing?.parameter,55)?.replaceAll(/[-_]/gu,' ');
+  if(field&&['blocked','needs_input','tool_stopped'].includes(status))
+    return [partial,'Which '+field+' should I use? Naming it would let me continue checking the request.']
+      .filter(Boolean).join(' ');
+
   if (calls.length) {
     const stoppedMessage = ['not-found', 'invalid'].includes(stopped?.status) &&
       called(stopped.tool) && oneLine(stopped.summary, 250);
@@ -155,7 +161,7 @@ export function renderProgress({
     const subject = '“' + anchor.subject + '”';
     if (focus) {
       return context === 'passage'
-        ? 'I read the question as asking about ' + focus + '. Could you ask that as a single question that names the person, place, or event?'
+        ? 'I read the question as asking about ' + focus + '. I have not established that from the supplied passage. A passage that addresses that detail would give me evidence to check.'
         : 'I read the question as asking about ' + focus + '. I have not verified an answer. Is there a source you would like me to check?';
     }
     return 'I picked up the reference to ' + subject + '. What would you like to find out about it?';
@@ -168,4 +174,41 @@ export function renderProgress({
       ? 'I read this as a request to do something. Which item should I act on, and what change do you want?'
       : 'I could not reliably identify the subject of your request. What should I look up or work on?';
   return 'What would you like to find out or do? A single question or instruction will help me focus.';
+}
+
+/** Label an accepted, active source excerpt as partial evidence. */
+export function checkedPublicPartial(response,{catalog,parseSop,parseObservation}={}) {
+  const run=response?.result;
+  if(response?.question||typeof parseObservation!=='function'||typeof parseSop!=='function'||!catalog||!run||
+    !['blocked','tool_stopped','budget'].includes(response.status))return null;
+  let events;
+  try{events=parseSop(run.traceText??'').wires;}catch{return null;}
+  for(const record of [...(run.observations??[])].reverse()){
+    const event=events.find(row=>row.kind==='observed'&&row.operation===record.operation&&row.tool===record.tool);
+    if(!event||!['ok','partial'].includes(event.outcome)||
+      !run.calls?.some(call=>call.operation===record.operation&&call.tool===record.tool)||
+      !catalog.tools.some(tool=>tool.name===record.tool&&tool.kind==='read'))continue;
+    let receipt;
+    try{
+      const parsed=parseObservation(record.text,{...record,catalog});
+      if(parsed.outcome!==event.outcome)continue;
+      receipt=parsed.facts.find(fact=>fact.concept==='cognition-result'&&fact.tool===record.tool);
+    }catch{continue;}
+    if(!receipt?.usable||!['observed','entailed','candidate'].includes(receipt.epistemic))continue;
+    if (!run.history?.some(row=>row.active&&row.source===record.tool&&
+      JSON.stringify(row.fact)===JSON.stringify(receipt)))continue;
+    const evidence=receipt.evidence?.$data, citations=receipt.value?.$data?.citations;
+    if(!Array.isArray(evidence)||!Array.isArray(citations))continue;
+    for(const item of citations){
+      const {id,title,url,start,end,quote,text,source,license}=item??{};
+      if(typeof url!=='string'||!url.startsWith('https://')||typeof quote!=='string'||!quote.trim()||
+        quote.length>400||typeof text!=='string'||!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||
+        start<0||end>text.length||text.slice(start,end)!==quote||
+        !evidence.some(value=>value?.id===id&&value.url===url&&value.start===start&&value.end===end&&
+          value.quote===quote&&value.text===text&&value.title===title&&value.source===source&&value.license===license))continue;
+      return {answer:'A source passage says “'+quote+'”. It may be relevant, but I could not verify the full answer.',
+        citation:{id,title,url,text,source,license,quote,start,end},epistemic:'candidate'};
+    }
+  }
+  return null;
 }

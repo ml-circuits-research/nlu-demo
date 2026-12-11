@@ -44,7 +44,8 @@ function updateTraceStatus() {
   updateElapsed(selected);
 }
 function activeLabel(turn) {
-  return [...turn.active.values()].at(-1)?.label ?? turn.status;
+  return [...turn.active.values()].findLast(item=>item.kind==='tool')?.label ?? turn.liveLabel ??
+    [...turn.active.values()].at(-1)?.label ?? turn.status;
 }
 function updateElapsed(turn) {
   const elapsed = duration(turn.elapsedMs ?? performance.now() - turn.started);
@@ -86,11 +87,10 @@ function appendMessage(element) {
 function beginMessages(turn) {
   const user = node('article', '', 'msg user');
   user.append(node('div', 'You', 'author'), node('p', turn.text));
-  appendMessage(user);
   const reply = node('article', '', 'msg agent');
   const answer = node('p', '');
   answer.hidden = true;
-  const activity = node('div', '', 'reply-activity');
+  const activity = node('div', '', 'question-activity');
   const activityLabel = node('span', turn.status);
   activityLabel.setAttribute('role', 'status');
   const activityTimer = node('span', '0.0 s', 'activity-time');
@@ -101,7 +101,9 @@ function beginMessages(turn) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-label', 'Execution trace for turn ' + turn.id);
   button.onclick = () => inspect(turn, button);
-  reply.append(node('div', 'Circuit Chat', 'author'), answer, activity, button);
+  user.append(activity);
+  appendMessage(user);
+  reply.append(node('div', 'Circuit Chat', 'author'), answer, button);
   turn.activityElement = activityLabel;
   turn.timerElement = activityTimer;
   turn.replyElement = reply;
@@ -256,6 +258,8 @@ function startWorker() {
         const earlier = current.activities.get(activity.key);
         activity.sequence = earlier?.sequence ?? ++current.sequence;
         current.activities.set(activity.key, activity);
+        if (activity.live) current.liveLabel = activity.label;
+        else if (activity.state === 'started' && activity.kind !== 'tool') current.liveLabel = undefined;
         if (activity.state === 'started') current.active.set(activity.key, activity);
         else current.active.delete(activity.key);
         scheduleGraph(current);

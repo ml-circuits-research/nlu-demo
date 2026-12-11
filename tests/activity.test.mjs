@@ -30,3 +30,22 @@ test('measures nested invocations, a rejected call and a real evidence handoff',
   assert.equal(events[2].operation, 'op-1');
   assert.equal(JSON.parse(events[2].detail).value.amount,42);
 });
+
+test('correlates native phases and excludes protected circuit details', async () => {
+  const events=[];
+  let now=0;
+  const activity=turnActivity(1, event=>events.push(event.activity), ()=>now);
+  await activity.measure('Execute','submit', scope=>{
+    now=8;
+    scope.recordNative({kind:'planned',tool:'lookup',operation:'op'}, {elapsedMs:5,planSop:'plan body'});
+    now=23;
+    scope.recordNative({kind:'observed',tool:'lookup',operation:'op'}, {observationSop:'private source'}, {hideDetail:true});
+    scope.recordNative({kind:'execution_result',outcome:'blocked'}, {
+      issues:[{category:'missing-grounded-input',role:'country_code'}]});
+  });
+  assert.equal(events[1].elapsedMs,5);
+  assert.equal(JSON.parse(events[1].detail).planSop,'plan body');
+  assert.equal(events[2].elapsedMs,15);
+  assert.equal(events[2].detail,undefined);
+  assert.equal(events[3].label,'Still need the country code.');
+});

@@ -235,9 +235,10 @@ function createScopedPipeline({
         ...options
       });
     }
-    function describeResponse(response, stopped, priorCalls) {
+    function describeResponse(response, stopped, priorCalls, partial) {
       if (response.question) return agent.questionText(response.question);
       if (response.status === 'solved') return describe(response);
+      if (partial) return partial.answer;
       if (response.presentedFailure === true) return response.cnlText;
       const observation = response.observation;
       return progress({
@@ -259,7 +260,7 @@ function createScopedPipeline({
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
           status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions, loadGraphKnowledge,
-          loadCompositionalQueries, loadCompositionalProvider, loadPropositionEvidence, loadPassageTitleShard, loadTypedComparison, loadRdfProperty,loadRelationHypotheses,loadTypedObligations));
+          loadCompositionalQueries, loadCompositionalProvider, loadPropositionEvidence, loadPassageTitleShard, loadTypedComparison, loadRdfProperty,loadRelationHypotheses,loadTypedObligations,selectedSourceOnly));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
@@ -362,7 +363,7 @@ function createScopedPipeline({
         answers = [];
       const queue = [...plans],
         sources = [];
-      let selectedResult;
+      let selectedResult, openPartial=false;
       for (const plan of queue) {
         send({status: 'Running ' + (plan.intent ?? plan.tool ?? plan.skill ?? 'the tool plan') + '…'});
         const previous=!signal?.aborted&&nativeAttempts.get(plan.requestText);
@@ -407,15 +408,17 @@ function createScopedPipeline({
             sendSupportingExcerpt(excerpt.candidate,traces);
             return;
           }
-          stage(3,'Symbolic intent · '+response.status,JSON.stringify(traces.length>1?traces:trace,null,2));
           const supportedPartial = stopped?.status === 'partial' && stopped.value?.citations?.length
             ? stopped.summary : '';
+          const partial=!presentation&&!supportedPartial&&agent.publicPartial?.(response);
+          if(partial) Object.assign(trace,{openGoal:true,epistemic:'candidate'});
+          stage(3,'Symbolic intent · '+response.status,JSON.stringify(traces.length>1?traces:trace,null,2));
           send({
             answer: response.status === 'solved' && observation?.summary
               ? observation.summary
-              : presentation || supportedPartial || describeResponse(response, stopped, results.flatMap((result) => result.calls ?? [])),
-            sources: observation?.value?.citations ?? citations ?? stopped?.value?.citations ?? [],
-            ...(openGoal&&{status:'partial',epistemic:'candidate'})
+              : presentation || supportedPartial || describeResponse(response, stopped, results.flatMap((result) => result.calls ?? []),partial),
+            sources: partial ? [partial.citation] : observation?.value?.citations ?? citations ?? stopped?.value?.citations ?? [],
+            ...((openGoal||partial)&&{status:'partial',epistemic:'candidate'})
           });
           return;
         }
@@ -510,8 +513,16 @@ function createScopedPipeline({
         const citations = response.observation?.value?.citations;
         if (response.status === 'solved' && Array.isArray(citations))
           sources.push(...citations);
-        answers.push(selectedResult?.answer ?? describeWorkspaceRead(plan,response) ??
-          describeResponse(response, stopped, results.slice(0,-1).flatMap(result=>result.calls??[])));
+        const directAnswer=selectedResult?.answer ?? describeWorkspaceRead(plan,response);
+        const partial=directAnswer==null&&agent.publicPartial?.(response);
+        if(partial){
+          openPartial=true;
+          sources.push(partial.citation);
+          Object.assign(results.at(-1),{openGoal:true,epistemic:partial.epistemic,
+            observation:{status:'partial',summary:partial.answer,epistemic:partial.epistemic,evidence:[partial.citation]}});
+        }
+        answers.push(directAnswer ??
+          describeResponse(response, stopped, results.slice(0,-1).flatMap(result=>result.calls??[]),partial));
       }
       if (plans.length > 1) agent.clearContinuation();
       stage(
@@ -521,6 +532,7 @@ function createScopedPipeline({
       );
       send({answer: answers.join('\n\n'), sources,
         ...(selectedResult?.sourceEvidence && {sourceEvidence:selectedResult.sourceEvidence,epistemic:selectedResult.epistemic}),
+        ...(openPartial&&{status:'partial',epistemic:'candidate'}),
         ...(selectedResult?.status==='needs_input' && {status:'needs_input',epistemic:'candidate',
           ...(selectedResult.clarification && {clarification:selectedResult.clarification})})});
     }
