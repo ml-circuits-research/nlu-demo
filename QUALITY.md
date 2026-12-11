@@ -212,6 +212,8 @@ On the sixth fresh 225-question panel, metadata discovery within the original na
 
 On the seventh fresh 225-question panel, enabling the scoped RDF source changed no final reply or citation array. Both source arms had 16 acceptable replies, compared with 48 for GPT-2 XL after limited review. Thirteen archived identity links succeeded across 12 turns, but all 13 subsequent property-handler calls rejected the lowered request before reading source data. This identifies a projector/handler contract mismatch, not missing knowledge. Aligning that checked demand and supplying source-owned composition effects are the next corrections; the negative result remains recorded. [Frozen source control and receipt-level diagnosis](benchmarks/mintaka/RDF-SCOPE-RESULTS.md)
 
+On the eighth fresh 225-question panel, enabling native RDF composition again changed no final reply or citation array: 14 acceptable and three partial replies in each source arm, compared with 52 acceptable and one partial for GPT-2 XL after limited review. Two checked graph intermediates entered RDF, but their next fields were unknown or ambiguous; 25 accepted named-property attempts lacked a confirmed relation mapping. The new contracts are exercised without yet improving public outcomes. Mechanically sourced predicate hypotheses and actual typed probes are the next experiment. [Matched source control and review](benchmarks/mintaka/RDF-COMPOSITION-RESULTS.md)
+
 ## Keeping evaluation independent
 
 - Keep evaluation prompts, answer keys and recorded failures in test and diagnostic data. Exclude them from runtime routing rules, inference knowledge, model fitting and synthetic training prompts. A regression fixture can reproduce a reported failure and its expected outcome.

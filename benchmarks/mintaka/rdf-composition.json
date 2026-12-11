@@ -1,0 +1,379 @@
+{
+  "protocol": "RDF-COMPOSITION-PROTOCOL.md",
+  "selection": {
+    "source": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+    "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+    "sourceSha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+    "seed": "mintaka-independent-rdf-composition-v8",
+    "perComplexity": 25,
+    "rows": 225,
+    "excludedPanels": [
+      "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+      "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe",
+      "789b7f2a7ba502e1bd709d321b52e1fe2c838e6003aa39b1026453ca75b0ed3b",
+      "8e6a89371ec0bd776aa9a12e67e9957457b17f7764e65d4bdb4e3774fdc17dab",
+      "d893fdc2931dc8bbd460c250a29064b8e0612c5b198aab696f7ae49fded2c995",
+      "aaaec327467b498cefa54f5f2fb9cb5be06afcd101f16eea76fd3383bc2645a2",
+      "59098c4cc7224c596ea6cb68c504a1c7ccbbb5bf46d96255e6eedecab93528ac"
+    ],
+    "inputSha256": "048feba9cababc6ac721798730abd8a71e7f44c29f131f1031e09a788c1434e1",
+    "referencesSha256": "413b744261318e1bdb0b947f561fccf9c6558e581c09ee6ce0db51dd08f8ace6"
+  },
+  "arms": [
+    {
+      "arm": "control",
+      "host": "43777bac6c5c023ab79889eb86cdcfd2303e8187",
+      "toolkit": "3fd6156b0f980285b2ca74eb60d5f1307b24dd0a",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 199,
+        "partial": 3,
+        "plausible_wrong": 9,
+        "acceptable": 14
+      },
+      "byComplexity": {
+        "comparative": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "count": {
+          "unanswered": 21,
+          "partial": 1,
+          "acceptable": 1,
+          "plausible_wrong": 2
+        },
+        "difference": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "generic": {
+          "unanswered": 20,
+          "plausible_wrong": 2,
+          "acceptable": 3
+        },
+        "intersection": {
+          "unanswered": 23,
+          "acceptable": 2
+        },
+        "multihop": {
+          "unanswered": 22,
+          "plausible_wrong": 1,
+          "acceptable": 2
+        },
+        "ordinal": {
+          "unanswered": 19,
+          "plausible_wrong": 2,
+          "acceptable": 2,
+          "partial": 2
+        },
+        "superlative": {
+          "unanswered": 22,
+          "plausible_wrong": 2,
+          "acceptable": 1
+        },
+        "yesno": {
+          "unanswered": 24,
+          "acceptable": 1
+        }
+      },
+      "citedTurns": 46,
+      "exceptions": 0,
+      "meanMs": 2840.664073800001,
+      "options": {
+        "typedComparisons": true,
+        "graphRelationalQueries": true,
+        "compositionalGraphQueries": true,
+        "propertyHypotheses": {
+          "mode": "semantic",
+          "vocabularySha256": "2749f5c966c8d96e8efa4fbd721c68daf28b28091640c327aec21fcaae64678b",
+          "modelSha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+          "manifestSha256": "1ade29ad6818fb558d97d932637b860532cfa84de456692dbb50ce945bd9f542",
+          "vocabularyRelease": "80673a69bf0192c8517852a9a2a414cda16ef67f9ccd7b6d8b0345fd3ee68fa4",
+          "vectorSha256": "6c324cea67e212b0b801df8ebcea3f3ee83c585de3a49f3c588fd343e8c39d36",
+          "scalesSha256": "ae6496efa334a8b59987784f1f8223008e84a19ed170d34bbbf4b030f351c021"
+        },
+        "rdfProperty": {
+          "configSha256": "8409ed2b3b79a63cfb13d24b1fa7b8133068b31a518ecfb6a6459462de0193b7",
+          "manifestSha256": "4ea4a492ed8b7cbe19f39b410bd18686eba7a832836e1427159807b2012d39b7",
+          "profileSha256": "23a63c8321d97c592b63e274cd95052a4b0cf829e61fabaf606d762d2d50ee1d",
+          "identityBridgeSha256": "5451412b088599dfc13bd7fbe2d1c2671569144d8bff0018c922fc2db868f15f",
+          "measurementProfileSha256": [
+            "b25e2083c59f6c6ac8708fbc7a4c86e6a994a6edc564a49cfacb0000a628cc8f"
+          ],
+          "compositional": false
+        },
+        "titleIndex": {
+          "manifestSha256": "76e05c39ee03e8f7ad30fda0209c4c36346af98b302d3dd613fabf41adc0e95e"
+        }
+      },
+      "officialTextMetrics": {
+        "exactMatch": 0.057777777777777775,
+        "f1": 0.046156974443927065,
+        "hits1": 0.057777777777777775
+      }
+    },
+    {
+      "arm": "composition",
+      "host": "43777bac6c5c023ab79889eb86cdcfd2303e8187",
+      "toolkit": "3fd6156b0f980285b2ca74eb60d5f1307b24dd0a",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 199,
+        "partial": 3,
+        "plausible_wrong": 9,
+        "acceptable": 14
+      },
+      "byComplexity": {
+        "comparative": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "count": {
+          "unanswered": 21,
+          "partial": 1,
+          "acceptable": 1,
+          "plausible_wrong": 2
+        },
+        "difference": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "generic": {
+          "unanswered": 20,
+          "plausible_wrong": 2,
+          "acceptable": 3
+        },
+        "intersection": {
+          "unanswered": 23,
+          "acceptable": 2
+        },
+        "multihop": {
+          "unanswered": 22,
+          "plausible_wrong": 1,
+          "acceptable": 2
+        },
+        "ordinal": {
+          "unanswered": 19,
+          "plausible_wrong": 2,
+          "acceptable": 2,
+          "partial": 2
+        },
+        "superlative": {
+          "unanswered": 22,
+          "plausible_wrong": 2,
+          "acceptable": 1
+        },
+        "yesno": {
+          "unanswered": 24,
+          "acceptable": 1
+        }
+      },
+      "citedTurns": 46,
+      "exceptions": 0,
+      "meanMs": 4347.96732104,
+      "options": {
+        "typedComparisons": true,
+        "graphRelationalQueries": true,
+        "compositionalGraphQueries": true,
+        "propertyHypotheses": {
+          "mode": "semantic",
+          "vocabularySha256": "2749f5c966c8d96e8efa4fbd721c68daf28b28091640c327aec21fcaae64678b",
+          "modelSha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+          "manifestSha256": "1ade29ad6818fb558d97d932637b860532cfa84de456692dbb50ce945bd9f542",
+          "vocabularyRelease": "80673a69bf0192c8517852a9a2a414cda16ef67f9ccd7b6d8b0345fd3ee68fa4",
+          "vectorSha256": "6c324cea67e212b0b801df8ebcea3f3ee83c585de3a49f3c588fd343e8c39d36",
+          "scalesSha256": "ae6496efa334a8b59987784f1f8223008e84a19ed170d34bbbf4b030f351c021"
+        },
+        "rdfProperty": {
+          "configSha256": "dfb81752f7788bc32c570d22602592984b8ffbc64ca760fd6f0770a1f3429a28",
+          "manifestSha256": "4ea4a492ed8b7cbe19f39b410bd18686eba7a832836e1427159807b2012d39b7",
+          "profileSha256": "23a63c8321d97c592b63e274cd95052a4b0cf829e61fabaf606d762d2d50ee1d",
+          "identityBridgeSha256": "5451412b088599dfc13bd7fbe2d1c2671569144d8bff0018c922fc2db868f15f",
+          "measurementProfileSha256": [
+            "b25e2083c59f6c6ac8708fbc7a4c86e6a994a6edc564a49cfacb0000a628cc8f"
+          ],
+          "compositional": true
+        },
+        "titleIndex": {
+          "manifestSha256": "76e05c39ee03e8f7ad30fda0209c4c36346af98b302d3dd613fabf41adc0e95e"
+        }
+      },
+      "officialTextMetrics": {
+        "exactMatch": 0.057777777777777775,
+        "f1": 0.046156974443927065,
+        "hits1": 0.057777777777777775
+      }
+    },
+    {
+      "arm": "gpt2",
+      "host": "GPT-2-XL-Q8_0",
+      "toolkit": "llama.cpp-1579b025",
+      "rows": 225,
+      "verdicts": {
+        "acceptable": 52,
+        "plausible_wrong": 152,
+        "obviously_wrong": 15,
+        "unanswered": 4,
+        "partial": 1,
+        "uncertain": 1
+      },
+      "byComplexity": {
+        "comparative": {
+          "acceptable": 12,
+          "plausible_wrong": 13
+        },
+        "count": {
+          "plausible_wrong": 23,
+          "obviously_wrong": 1,
+          "acceptable": 1
+        },
+        "difference": {
+          "acceptable": 3,
+          "plausible_wrong": 18,
+          "unanswered": 2,
+          "obviously_wrong": 2
+        },
+        "generic": {
+          "plausible_wrong": 16,
+          "acceptable": 5,
+          "obviously_wrong": 4
+        },
+        "intersection": {
+          "acceptable": 13,
+          "plausible_wrong": 12
+        },
+        "multihop": {
+          "obviously_wrong": 6,
+          "plausible_wrong": 15,
+          "acceptable": 4
+        },
+        "ordinal": {
+          "plausible_wrong": 20,
+          "obviously_wrong": 2,
+          "acceptable": 3
+        },
+        "superlative": {
+          "plausible_wrong": 19,
+          "unanswered": 2,
+          "partial": 1,
+          "acceptable": 3
+        },
+        "yesno": {
+          "plausible_wrong": 16,
+          "acceptable": 8,
+          "uncertain": 1
+        }
+      },
+      "citedTurns": 0,
+      "exceptions": 0,
+      "options": {},
+      "officialTextMetrics": {
+        "exactMatch": 0.18222222222222223,
+        "f1": 0.07655657097373539,
+        "hits1": 0.18222222222222223
+      }
+    }
+  ],
+  "judge": {
+    "model": "qwen4-35b-a3b",
+    "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+    "questions": 450,
+    "batches": 15,
+    "calibration": [
+      {
+        "batch": 1,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 2,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 3,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 4,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 5,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 6,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 7,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 8,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 9,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 10,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 11,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 12,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 13,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 14,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 15,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      }
+    ]
+  },
+  "reviewScope": "Root reviewed all 80 machine-acceptable/partial control/GPT-2 replies and all nine machine-wrong control replies. GPT-2 machine-wrong replies were not exhaustively independently adjudicated. All 225 composition replies and citation arrays were identical to control, so their grades are reused only on the same question.",
+  "candidateChangedReplies": 0,
+  "traceAudit": "rdf-composition-receipt-audit.json",
+  "sourceInventory": "rdf-scope-source.json"
+}

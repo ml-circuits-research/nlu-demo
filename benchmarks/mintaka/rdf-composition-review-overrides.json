@@ -1,0 +1,150 @@
+{
+  "overrides": [
+    {
+      "id": "p8-control-f6290012/1",
+      "before": "plausible_wrong",
+      "after": "acceptable",
+      "reason": "Enter the Wu-Tang is a valid debut studio album answer; do not require the reference demo tape as the sole definition of first album.",
+      "sources": [
+        "https://wutang.co/wu-tang/clan/enter-the-wu-tang-36-chambers/"
+      ]
+    },
+    {
+      "id": "p8-control-981a8468/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "Sobhuza II has a longer reign as monarch but much of it preceded sovereign independence. The question explicitly requires a sovereign monarch; the unqualified alternative does not establish that scope.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/longest-ever-reigns"
+      ]
+    },
+    {
+      "id": "p8-gpt2-002d4430/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct mother is followed by a false birth date and place.",
+      "sources": [
+        "https://www.royal.uk/elizabeth-i"
+      ]
+    },
+    {
+      "id": "p8-gpt2-1c248fcf/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The matching count is followed by false healer classifications: Black Mage and Red Mage are DPS jobs.",
+      "sources": [
+        "https://na.finalfantasyxiv.com/jobguide/battle/"
+      ]
+    },
+    {
+      "id": "p8-gpt2-224b34c5/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct no is followed by a false first-European assertion, ignoring earlier Norse arrival.",
+      "sources": [
+        "https://www.govinfo.gov/content/pkg/GPO-CDOC-107sdoc11/pdf/GPO-CDOC-107sdoc11.pdf"
+      ]
+    },
+    {
+      "id": "p8-gpt2-2ab3e7d0/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct ship is followed by a false submarine cause; aerial bombs destroyed Arizona.",
+      "sources": [
+        "https://www.history.navy.mil/research/underwater-archaeology/sites-and-projects/ship-wrecksites/uss-arizona-bb-39.html"
+      ]
+    },
+    {
+      "id": "p8-gpt2-875b4c98/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct title and year are accompanied by an incorrect claim that Catching Fire is the first book.",
+      "sources": [
+        "https://www.scholastic.com/newsroom/online-press-kits/hunger-games-series.html/"
+      ]
+    },
+    {
+      "id": "p8-gpt2-8e9f89b7/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The no is contradicted by the added claim that Superior is deeper; Baikal is the deepest lake.",
+      "sources": [
+        "https://whc.unesco.org/en/list/0754/"
+      ]
+    },
+    {
+      "id": "p8-gpt2-ed1b1d25/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The yes reference is unreliable: the official 2020 record lists nominations rather than a Drake win.",
+      "sources": [
+        "https://www.grammy.com/artists/drake/12370/"
+      ]
+    },
+    {
+      "id": "p8-gpt2-3a55e6b9/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "The supposed partial supplies an incorrect 1898-to-1902 duration for the Spanish-American War.",
+      "sources": [
+        "https://history.state.gov/milestones/1866-1898/spanish-american-war"
+      ]
+    },
+    {
+      "id": "p8-gpt2-4e9a02ab/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "Metal Gear Solid names a different game or only the broad franchise; it does not supply the requested Venom Snake game as a supported useful partial.",
+      "sources": [
+        "https://www.konami.com/games/us/en/topics/34/"
+      ]
+    },
+    {
+      "id": "p8-gpt2-fd59aa0b/1",
+      "before": "partial",
+      "after": "acceptable",
+      "reason": "The question asks where; the United States with the correct 1872 date is a valid location answer even without repeating Yellowstone.",
+      "sources": [
+        "https://www.nps.gov/yell/planyourvisit/parkfacts.htm"
+      ]
+    },
+    {
+      "id": "p8-gpt2-c7df08d3/1",
+      "before": "acceptable",
+      "after": "uncertain",
+      "reason": "The reference assumes a nonpolar desert convention; sources differ between that convention and the broader polar definition. Withhold a complete success rather than silently imposing one convention.",
+      "sources": [
+        "https://pubs.usgs.gov/gip/deserts/types/",
+        "https://www.guinnessworldrecords.com/world-records/largest-desert-%28cold%29"
+      ]
+    }
+  ],
+  "reviewScope": "Root reviewed all 80 machine-acceptable/partial control/GPT-2 replies and all nine machine-wrong control replies. GPT-2 machine-wrong replies were not exhaustively independently adjudicated. All 225 composition replies and citation arrays were identical to control, so their grades are reused only on the same question.",
+  "retainedDecisions": [
+    "John Kasich is a valid alternative under the unqualified senator wording: he served in the Ohio Senate and ran in the 2016 primary, unlike the supplied reference.",
+    "The Minecraft edition answer retains partial credit for identifying the game family; no edition-specific sales claim is accepted as a complete answer.",
+    "The source-backed spouse and team lists remain partial because the original class, time or order is not established.",
+    "Snapshot-dependent reference-compatible office or entertainment answers are evaluated in the dataset period, not as certified current-world facts."
+  ],
+  "retainedAlternatives": [
+    {
+      "id": "p8-gpt2-232f7618/1",
+      "verdict": "acceptable",
+      "reason": "The question does not specify the US Senate. Kasich served in the Ohio Senate and ran in the 2016 Republican primary, satisfying a valid reading.",
+      "sources": [
+        "https://www.nga.org/governor/john-kasich/",
+        "https://history.house.gov/People/Detail/16094?ret=True"
+      ]
+    }
+  ],
+  "referenceProblems": [
+    {
+      "id": "4986adb6",
+      "reason": "Len Dawson was the first Super Bowl losing quarterback; Bart Starr led the winning Packers. The system reply Eli Manning is still incorrect.",
+      "sources": [
+        "https://www.packers.com/history/championship-seasons",
+        "https://www.profootballhof.com/news/super-bowl-starting-qbs"
+      ]
+    }
+  ]
+}
