@@ -61,6 +61,8 @@ export async function startAgent(
   catalogEvidenceSkill,
   rememberCatalogEvidence=false,
   loadGraphKnowledge,
+  loadCompositionalQueries,
+  loadCompositionalProvider,
   loadPropositionEvidence,
   loadPassageTitleShard,
   loadTypedComparison,
@@ -172,6 +174,8 @@ export async function startAgent(
   const rememberedArticle=article?.createRememberedArticle();
   const graphKnowledge=compiled.catalogGoalText&&compiled.routingText&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
     ? await loadGraphKnowledge?.() : undefined;
+  const compositionalProvider=symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
+    ? await loadCompositionalProvider?.() : undefined;
   const rdfProperty=compiled.catalogGoalText&&compiled.routingText&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
     ? await loadRdfProperty?.() : undefined;
   const propositionEvidence=interpretationMode==='tolerant'&&symbolicReference&&compiled.routingText&&
@@ -212,15 +216,19 @@ export async function startAgent(
     sourcePreparation=undefined;
   }
   const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
-    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(graphKnowledge?.tools??[]),...(rdfProperty?.tools??[]),...(propositionEvidence?.tools??[]),...(typedComparison?.tools??[]),...(!nativeCatalog?catalogEvidence?.tools??[]:[])];
+    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(graphKnowledge?.tools??[]),...(compositionalProvider?.tools??[]),...(rdfProperty?.tools??[]),...(propositionEvidence?.tools??[]),...(typedComparison?.tools??[]),...(!nativeCatalog?catalogEvidence?.tools??[]:[])];
   const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
   const hasPublicPropertyProvider=extraTools.some(tool=>tool.observedFacts?.some(effect=>
     effect.concept==='verified-source-property'&&effect.provide!==false));
+  const hasEffect=concept=>extraTools.some(tool=>tool.observedFacts?.some(effect=>effect.concept===concept&&effect.provide!==false));
+  const compositional=hasEffect('composed-query-identity')&&await loadCompositionalQueries?.();
+  const compositionCatalog=compositional?[compositional.identityText,hasEffect('verified-composed-property')&&compositional.nativeText,
+    hasEffect('verified-described-entity')&&compositional.describedText].filter(Boolean):[];
   const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,(!nativeCatalog&&catalogEvidence?.routingText)].filter(Boolean);
   const intents = extraTools.length||extraRouting.length ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...extraTools],
     [compiled.routingText,...extraRouting].join('\n'),compiled,{
-      catalogExtensions:[...(graphKnowledge?.catalogExtensions??[]),...(propositionEvidence?[propositionEvidence.catalogText]:[]),
+      catalogExtensions:[...compositionCatalog,...(compositionalProvider?.catalogExtensions??[]),...(graphKnowledge?.catalogExtensions??[]),...(propositionEvidence?[propositionEvidence.catalogText]:[]),
         ...(typedComparison?[typedComparison.catalogText]:[])]
     }
   ) : symbolicReference && resources.referenceIntents;
@@ -345,6 +353,7 @@ export async function startAgent(
   const agentContext = {
     catalogFacts,
     graphStore:graphKnowledge?.store,
+    ...compositionalProvider?.context,
     ...(rdfProperty&&{openRdfSource:rdfProperty.open}),
     ...(typedComparison&&{openMeasurementCatalog:openCatalogFactSource}),
     ...selectedSource?.context,
@@ -400,7 +409,7 @@ export async function startAgent(
   };
   function referenceResult(response) {
     const context={catalog:session.registered.catalog};
-    const sourced=typedComparison?.present(response,context)??propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context)??rdfProperty?.present(response,context)??tools.readRelatedSemanticProperty?.(response,context);
+    const sourced=(compositional?compositional.present(response,context):null)??typedComparison?.present(response,context)??propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context)??rdfProperty?.present(response,context)??tools.readRelatedSemanticProperty?.(response,context);
     if(sourced)return sourced;
     const observation = tools.readReferenceIntentResult(response);
     return {
@@ -498,10 +507,10 @@ export async function startAgent(
       if(bound&&intents)return {status:'grounded',plans:[bound]};
       const publicProperty=intents&&reading.goals.length===1&&!reading.error&&!reading.unread?.length&&
         evidence.text===evidence.originalText&&(
-          graphKnowledge?.projectCompositional?.(reading.goals[0].sop)??
+          (compositional?compositional.project(reading.goals[0].sop,{catalog:session.registered.catalog}):null)??
           graphKnowledge?.projectRelational?.(reading.goals[0].sop)??
-          (hasPublicPropertyProvider&&tools.projectNamedProperty?.(reading.goals[0].sop,
-            {text:evidence.text,syntax:reading.syntax})));
+          ((hasPublicPropertyProvider||interpretationMode==='tolerant')&&tools.projectNamedProperty?.(reading.goals[0].sop,
+            {text:evidence.text,syntax:reading.syntax,relatedOnly:!hasPublicPropertyProvider})));
       if(publicProperty&&session.registered.catalog.intents.has(publicProperty.intent))
         return {status:'grounded',plans:[publicProperty]};
       const base=await project(reading,evidence);

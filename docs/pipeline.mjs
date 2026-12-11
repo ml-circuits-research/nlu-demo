@@ -28,6 +28,8 @@ function createScopedPipeline({
   catalogEvidenceSkill,
   rememberCatalogEvidence=false,
   loadGraphKnowledge,
+  loadCompositionalQueries,
+  loadCompositionalProvider,
   loadPropositionEvidence,
   loadPassageTitleShard,
   loadTypedComparison,
@@ -219,7 +221,8 @@ function createScopedPipeline({
     function openAgent() {
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
-          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions, catalogEvidenceSkill, rememberCatalogEvidence, loadGraphKnowledge, loadPropositionEvidence, loadPassageTitleShard, loadTypedComparison, loadRdfProperty));
+          status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions, catalogEvidenceSkill, rememberCatalogEvidence, loadGraphKnowledge,
+          loadCompositionalQueries, loadCompositionalProvider, loadPropositionEvidence, loadPassageTitleShard, loadTypedComparison, loadRdfProperty));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;

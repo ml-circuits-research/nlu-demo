@@ -102,6 +102,13 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       if (error.code==='ERR_MODULE_NOT_FOUND'||error.code==='ENOENT') return undefined;
       throw error;
     }) : undefined;
+  let compositionalSkill;
+  const loadCompositionalQueries=compositionalGraphQueries||options.loadCompositionalProvider?()=>compositionalSkill??=Promise.all([
+    import(new URL('skills/compositional-query/strategy.mjs',goalToToolRoot)),
+    ...['roles.sop','identity-goals.sop','native-goals.sop','described-goals.sop']
+      .map(path=>readFile(new URL('skills/compositional-query/'+path,goalToToolRoot),'utf8'))
+  ]).then(([skill,rolesText,identityText,nativeText,describedText])=>
+    skill.createCompositionalStrategy({rolesText,identityText,nativeText,describedText})) : options.loadCompositionalQueries;
   let graphStore, graphSkill;
   const loadGraphKnowledge=graphDatabasePath===undefined?undefined:()=>graphSkill??=(async()=>{
     const [{graphCatalogTools},{openGraphStore},{structuredPropertyTools}]=await Promise.all([
@@ -116,17 +123,16 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     ]).then(([skill,catalogText,investigationText])=>skill.createGraphRelationalStrategy(catalogText,{investigationText})) : undefined;
     const compositional=compositionalGraphQueries ? await Promise.all([
       import(new URL('skills/knowledge-graph/compositional.mjs',goalToToolRoot)),
-      ...['compositional-query/roles.sop','compositional-query/native-goals.sop','knowledge-graph/compositional-source.sop',
+      ...['compositional-query/roles.sop','knowledge-graph/compositional-source.sop',
         'knowledge-graph/compositional-contract.sop']
         .map(path=>readFile(new URL('skills/'+path,goalToToolRoot),'utf8'))
-    ]).then(([skill,rolesText,nativeText,sourceText,contractText])=>skill.createGraphCompositionalStrategy({rolesText,nativeText,sourceText,contractText})) : undefined;
+    ]).then(([skill,rolesText,sourceText,contractText])=>skill.createGraphCompositionalStrategy({rolesText,sourceText,contractText})) : undefined;
     const open=()=>graphStore??=openGraphStore(graphDatabasePath);
     return {
       tools:[...graphCatalogTools,...structuredPropertyTools,...(relational?.tools??[]),...(compositional?.tools??[])],
       projectRelational:relational?.project,
-      projectCompositional:compositional?.project,
       catalogExtensions:[relational?.catalogText,compositional?.catalogText].filter(Boolean),
-      readResult:(response,context)=>compositional?.readResult(response,context)??relational?.readResult(response,context),
+      readResult:relational?.readResult,
       store:{
         lookup:(...args)=>open().lookup(...args),
         resolveEntity:(...args)=>open().resolveEntity(...args),
@@ -169,7 +175,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     readFile(comparisonDimensionsPath??new URL('skills/typed-comparison/dimensions.sop',goalToToolRoot),'utf8')
   ]).then(([skill,catalogText,dimensionText])=>skill.createTypedComparisonStrategy({catalogText,dimensionText})):undefined;
   const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
-    rememberCatalogEvidence,loadGraphKnowledge,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,
+    rememberCatalogEvidence,loadGraphKnowledge,loadCompositionalQueries,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,
     sourcePreparationQueue:lease??sourcePreparationQueue});
   if (!lease&&!ownsResources&&!loadGraphKnowledge&&!loadRdfProperty) return pipeline;
   let closing;
