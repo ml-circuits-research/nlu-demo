@@ -122,3 +122,22 @@ test('an independently installed non-graph provider answers the same ordinary de
         }finally{await pipe.close();}
     }
 });
+
+test('ordinary asked event participants share a declared relation in opposite directions',{
+    skip:!graphDatabasePath
+},async()=>{
+    const pipe=createWorkspacePipeline({graphDatabasePath,compositionalGraphQueries:true,interpretationMode:'strict'});
+    try{
+        const author=await turn(pipe,'Who wrote The Silmarillion?',1);
+        assert.equal(author.status,'partial');
+        assert.match(author.answer,/Q892.*tense/u);
+        assert.ok(author.attempts.some(row=>row.originalSemanticGoal?.includes('agent=asked')));
+        assert.ok(author.sources.some(row=>row.subject==='Q79762'&&row.predicate==='P50'&&row.object==='Q892'));
+        const works=await turn(pipe,'What did J. R. R. Tolkien write?',2);
+        assert.equal(works.status,'partial');
+        assert.match(works.answer,/Q15228.*tense/u);
+        assert.ok(works.attempts.some(row=>row.originalSemanticGoal?.includes('theme=asked')));
+        const records=works.sources.filter(row=>row.predicate==='P50');
+        assert.ok(records.length>1&&records.every(row=>row.object==='Q892'&&row.candidateEvidence));
+    }finally{await pipe.close();}
+});
