@@ -14,7 +14,7 @@ const installed=await Promise.all([access(new URL('tools/knowledge-import/import
     .then(()=>true,()=>false);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-async function fixture(t,{linked=false}={}){
+async function fixture(t,{linked=false,extra=""}={}){
     const dir=await mkdtemp(join(tmpdir(),'rdf-property-node-'));
     t.after(()=>rm(dir,{recursive:true,force:true}));
     const [{importRdf},{zipSync}]=await Promise.all([
@@ -56,7 +56,7 @@ ex:annex <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/
 ex:mill <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q85>; ex:color "green" .
 ex:gate <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q85>; ex:color "gold" .
 << ex:prism ex:mass "10.20"^^xsd:decimal >> ex:restriction "estimate" .
-`:'');
+`:'')+extra;
     const bytes=zipSync({'one.ttl':Buffer.from(data)});
     await writeFile(join(dir,'one.zip'),bytes);
     const directory=join(dir,'pack');
@@ -463,4 +463,64 @@ test('ordinary Node uses the fixed property model to seek exact related RDF evid
         assert.doesNotMatch(result.final.answer,/Selwick/u);
         assert.ok(!result.trace?.calls?.some(call=>call.tool.endsWith('.probe-hypothesis')));
     }finally{await strict.close();}
+});
+
+test('ordinary Node binds a pinned RDF collection to the typed operators across turns',{skip:!installed},async t=>{
+    const extra=`
+ex:reservoir rdfs:label "Opal Basin"@en .
+ex:emptyBasin rdfs:label "Quiet Basin"@en .
+ex:southPool rdfs:label "Twin Basin"@en .
+ex:northPool rdfs:label "Twin Basin"@en .
+ex:fishA a ex:Trout; ex:recordedIn ex:reservoir; ex:sampledOn "2017-05-21"^^xsd:date .
+ex:fishB a ex:Trout; ex:recordedIn ex:reservoir; ex:sampledOn "2018-07-13"^^xsd:date .
+`;
+    const {descriptor,dir,manifest}=await fixture(t,{extra});
+    const profilePath=join(dir,'collection.sop');
+    await writeFile(profilePath,`@profile rdf-obligation.profile name="field-survey" component="one" language="en" limit=12
+@rel rdf-obligation.relation predicate="urn:node:fixture:recordedIn" orientation="inverse"
+@class rdf-obligation.class iri="urn:node:fixture:Trout"
+@date rdf-obligation.date predicate="urn:node:fixture:sampledOn" datatype="http://www.w3.org/2001/XMLSchema#date" basis="gregorian-civil-day"
+`);
+    const vocabularyText=`@frame qo.frame predicate="sample" anchor_role="location" answer_role="theme" relation="urn:node:fixture:recordedIn" orientation="inverse" date_field="urn:node:fixture:sampledOn"
+@class qo.class term="trout" class_key="urn:node:fixture:Trout"
+@order qo.order key="most" term="late" direction="max"
+@after qo.temporal relation="after" comparison="after"
+@before qo.temporal relation="before" comparison="before"
+`;
+    let label='Opal Basin',date='2010-01-01',comparison='after';
+    function original(){return `@root semantic-goal.query concept="trout" property=$sample most="late"
+@sample semantic-goal.query concept="sample" location=$basin time=$window
+@basin semantic-goal.query ${label.split(' ').map(part=>'name='+JSON.stringify(part)).join(' ')}
+@window semantic-goal.query concept="date" relation=${comparison} theme="${date}"`;}
+    const resources={readers:new Map([['rvss',{async propose(){return {candidates:[{sop:'fixture-syntax'}]};}}]]),
+        nlu:{async createGoalSession(){return {
+            async send(input){return {goals:typeof input==='string'?[{kind:'query',sop:original()}]:[]};},
+            async close(){},
+        };}}};
+    const pipeline=createWorkspacePipeline({resources,interpretationMode:'strict',
+        typedObligations:{rdfRelease:{...descriptor,profilePath},vocabularyText}});
+    try{
+        const first=await exchange(pipeline,'Latest trout sampled in Opal Basin after 2010.',1);
+        assert.match(first.final.answer,/fishB.*2018-07-13/u);
+        assert.ok(first.final.sources.some(row=>row.sourceField==='urn:node:fixture:sampledOn'));
+        assert.ok(first.trace.calls.some(row=>row.tool==='field-survey.identify'));
+        assert.ok(first.trace.calls.some(row=>row.tool==='field-survey.enumerate'));
+        assert.equal(first.final.interpretation.description.circuits[0],original());
+        // The same live pipeline can no longer reopen its manifest.
+        await rename(manifest,manifest+'.hidden');
+        comparison='before';
+        date='2018-01-01';
+        const second=await exchange(pipeline,'Latest trout sampled in Opal Basin before 2018.',2);
+        assert.match(second.final.answer,/fishA.*2017-05-21/u);
+        assert.ok(second.trace.calls.every(row=>row.tool!=='field-survey.identify'&&row.tool!=='field-survey.enumerate'));
+        label='Quiet Basin';
+        const empty=await exchange(pipeline,'Latest trout sampled in Quiet Basin before 2018.',3);
+        assert.match(empty.final.answer,/source collection has no qualifying records/u);
+        assert.ok(empty.final.sources.some(row=>row.sourceField==='http://www.w3.org/2000/01/rdf-schema#label'));
+        label='Twin Basin';
+        const ambiguous=await exchange(pipeline,'Latest trout sampled in Twin Basin before 2018.',4);
+        assert.match(ambiguous.final.answer,/competing identities.*northPool.*southPool|competing identities.*southPool.*northPool/u);
+        assert.equal(ambiguous.final.sources.length,2);
+        assert.ok(!ambiguous.trace.calls.some(row=>row.tool.endsWith('.enumerate')));
+    }finally{await pipeline.close();}
 });

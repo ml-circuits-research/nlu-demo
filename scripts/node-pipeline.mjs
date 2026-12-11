@@ -220,25 +220,33 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     readFile(new URL('skills/typed-comparison/goal.sop',goalToToolRoot),'utf8'),
     readFile(comparisonDimensionsPath??new URL('skills/typed-comparison/dimensions.sop',goalToToolRoot),'utf8')
   ]).then(([skill,catalogText,dimensionText])=>skill.createTypedComparisonStrategy({catalogText,dimensionText})):undefined;
-  let obligationSkill;
+  let obligationSkill,rdfObligationSource;
   const loadTypedObligations=typedObligations===undefined?undefined:()=>obligationSkill??=(async()=>{
-    const {providers,vocabularyText:configuredVocabulary,source,revision,getScope}=typedObligations;
-    if(!Array.isArray(providers)||!providers.length||getScope!==undefined&&typeof getScope!=='function')
-      throw new TypeError('Typed obligations require registered source providers and a selected snapshot.');
+    const {providers=[],vocabularyText:configuredVocabulary,source,revision,getScope,rdfRelease}=typedObligations;
+    if(!Array.isArray(providers)||!providers.length&&!rdfRelease||getScope!==undefined&&typeof getScope!=='function'||
+        rdfRelease&&(source!==undefined||revision!==undefined||getScope!==undefined||configuredVocabulary===undefined))
+      throw new TypeError('Typed obligations require registered providers and a selected snapshot, or a pinned RDF release and explicit vocabulary.');
     const folder=new URL('skills/typed-obligations/',goalToToolRoot);
-    const [skill,typesText,goalsText,vocabularyText,calendarMonthsText,calendarQueryText]=await Promise.all([
+    const [skill,typesText,goalsText,vocabularyText,calendarMonthsText,calendarQueryText,rdf]=await Promise.all([
       import(new URL('index.mjs',folder)),
       ...['types.sop','goals.sop'].map(file=>readFile(new URL(file,folder),'utf8')),
       configuredVocabulary??readFile(new URL('vocabulary.sop',folder),'utf8'),
-      ...['months.sop','query.sop'].map(file=>readFile(new URL('../calendar-day/'+file,folder),'utf8'))
+      ...['months.sop','query.sop'].map(file=>readFile(new URL('../calendar-day/'+file,folder),'utf8')),
+      rdfRelease&&Promise.all([import(new URL('skills/rdf-source/typed-obligations.mjs',goalToToolRoot)),
+        readFile(rdfRelease.profilePath,'utf8')])
     ]);
-    const strategy=skill.createTypedObligationStrategy({typesText,goalsText,vocabularyText,source,revision,getScope,calendarMonthsText,calendarQueryText});
-    return {...strategy,tools:[...providers,...strategy.tools]};
+    if(rdf)rdfObligationSource=rdf[0].openRdfObligationSource({
+      directory:rdfRelease.directory,manifestSha256:rdfRelease.manifestSha256,profileText:rdf[1]
+    });
+    const strategy=skill.createTypedObligationStrategy({typesText,goalsText,vocabularyText,
+      source:rdfObligationSource?.source??source,revision:rdfObligationSource?.revision??revision,getScope,
+      calendarMonthsText,calendarQueryText});
+    return {...strategy,tools:[...providers,...(rdfObligationSource?.tools??[]),...strategy.tools]};
   })();
   const pipeline=createNodePipeline({resources,...options,selectedSourceSkill,loadSelectedPassageOptions,
     loadGraphKnowledge,loadCompositionalQueries,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,loadRelationHypotheses,loadTypedObligations,
     sourcePreparationQueue:lease??sourcePreparationQueue});
-  if (!lease&&!ownsResources&&!loadGraphKnowledge&&!loadRdfProperty) return pipeline;
+  if (!lease&&!ownsResources&&!loadGraphKnowledge&&!loadRdfProperty&&!typedObligations?.rdfRelease) return pipeline;
   let closing;
   return {...pipeline,close() {
     return closing??=(async()=>{
@@ -246,6 +254,8 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       finally {
         graphStore?.close();
         (await rdfSkill?.catch(()=>undefined))?.close();
+        await obligationSkill?.catch(()=>undefined);
+        rdfObligationSource?.close();
         await lease?.close();
         await hypothesisLease?.close();
         if(ownsResources) {
