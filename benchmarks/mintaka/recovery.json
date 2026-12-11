@@ -1,0 +1,248 @@
+{
+  "panels": [
+    {
+      "panel": 3,
+      "selection": {
+        "source": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+        "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+        "sourceSha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+        "seed": "mintaka-independent-composition-v3",
+        "perComplexity": 25,
+        "rows": 225,
+        "excludedPanels": [
+          "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+          "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe"
+        ],
+        "inputSha256": "789b7f2a7ba502e1bd709d321b52e1fe2c838e6003aa39b1026453ca75b0ed3b",
+        "referencesSha256": "a90eb5b1f49bb3393e94c1bdb20b70c67599cdd99688b9c1e060ce3519e132ff"
+      },
+      "arms": [
+        {
+          "arm": "baseline",
+          "host": "cb2f43a6c392f712007c6198da9140cabc0abbee",
+          "toolkit": "9376e7e5293c92fa12f0ade708d9b2c9415e0473",
+          "rows": 225,
+          "verdicts": {
+            "acceptable": 16,
+            "unanswered": 200,
+            "plausible_wrong": 7,
+            "partial": 1,
+            "uncertain": 1
+          },
+          "citedTurns": 25,
+          "exceptions": 0,
+          "meanMs": 4854.320284017777,
+          "officialTextMetrics": {
+            "exactMatch": 0.06222222222222222,
+            "f1": 0.041368948292497515,
+            "hits1": 0.06222222222222222
+          }
+        },
+        {
+          "arm": "recovery",
+          "host": "034c6fd854680a8ed96915548336ca2aaefa0636",
+          "toolkit": "075d6368cf6ff051b9723c37b0865b76002d8a29",
+          "rows": 225,
+          "verdicts": {
+            "acceptable": 16,
+            "unanswered": 200,
+            "plausible_wrong": 7,
+            "partial": 1,
+            "uncertain": 1
+          },
+          "citedTurns": 27,
+          "exceptions": 0,
+          "meanMs": 2465.4016021866664,
+          "officialTextMetrics": {
+            "exactMatch": 0.06222222222222222,
+            "f1": 0.04208005940360863,
+            "hits1": 0.06222222222222222
+          }
+        },
+        {
+          "arm": "gpt2",
+          "host": "GPT-2-XL-Q8_0",
+          "toolkit": "llama.cpp-1579b025",
+          "rows": 225,
+          "verdicts": {
+            "acceptable": 48,
+            "plausible_wrong": 150,
+            "obviously_wrong": 16,
+            "partial": 3,
+            "unanswered": 7,
+            "uncertain": 1
+          },
+          "citedTurns": 0,
+          "exceptions": 0,
+          "officialTextMetrics": {
+            "exactMatch": 0.16,
+            "f1": 0.08599538849887228,
+            "hits1": 0.16
+          }
+        }
+      ],
+      "changes": [
+        {
+          "id": "13456bf6",
+          "before": "acceptable",
+          "after": "acceptable"
+        },
+        {
+          "id": "080bf817",
+          "before": "unanswered",
+          "after": "unanswered"
+        },
+        {
+          "id": "85b123d9",
+          "before": "unanswered",
+          "after": "unanswered"
+        },
+        {
+          "id": "1bd26e2a",
+          "before": "unanswered",
+          "after": "unanswered"
+        },
+        {
+          "id": "994bbb56",
+          "before": "unanswered",
+          "after": "unanswered"
+        }
+      ],
+      "newlyAcceptable": 0,
+      "lostAcceptable": 0
+    },
+    {
+      "panel": 4,
+      "selection": {
+        "source": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+        "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+        "sourceSha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+        "seed": "mintaka-independent-recovery-v4",
+        "perComplexity": 25,
+        "rows": 225,
+        "excludedPanels": [
+          "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+          "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe",
+          "789b7f2a7ba502e1bd709d321b52e1fe2c838e6003aa39b1026453ca75b0ed3b"
+        ],
+        "inputSha256": "8e6a89371ec0bd776aa9a12e67e9957457b17f7764e65d4bdb4e3774fdc17dab",
+        "referencesSha256": "eab5742579c2508b166a4247565cf7ad51b6c9f0dcbd01bb3a90b79107f94b94"
+      },
+      "arms": [
+        {
+          "arm": "baseline",
+          "host": "cb2f43a6c392f712007c6198da9140cabc0abbee",
+          "toolkit": "9376e7e5293c92fa12f0ade708d9b2c9415e0473",
+          "rows": 225,
+          "verdicts": {
+            "unanswered": 202,
+            "acceptable": 18,
+            "plausible_wrong": 3,
+            "obviously_wrong": 1,
+            "uncertain": 1
+          },
+          "citedTurns": 24,
+          "exceptions": 0,
+          "meanMs": 5202.0166281111115,
+          "officialTextMetrics": {
+            "exactMatch": 0.08444444444444445,
+            "f1": 0.050142004084138145,
+            "hits1": 0.08444444444444445
+          }
+        },
+        {
+          "arm": "recovery",
+          "host": "034c6fd854680a8ed96915548336ca2aaefa0636",
+          "toolkit": "075d6368cf6ff051b9723c37b0865b76002d8a29",
+          "rows": 225,
+          "verdicts": {
+            "unanswered": 202,
+            "acceptable": 18,
+            "plausible_wrong": 3,
+            "obviously_wrong": 1,
+            "uncertain": 1
+          },
+          "citedTurns": 27,
+          "exceptions": 0,
+          "meanMs": 4820.260728973331,
+          "officialTextMetrics": {
+            "exactMatch": 0.08444444444444445,
+            "f1": 0.05026212420425827,
+            "hits1": 0.08444444444444445
+          }
+        },
+        {
+          "arm": "gpt2",
+          "host": "GPT-2-XL-Q8_0",
+          "toolkit": "llama.cpp-1579b025",
+          "rows": 225,
+          "verdicts": {
+            "plausible_wrong": 165,
+            "acceptable": 39,
+            "obviously_wrong": 13,
+            "partial": 3,
+            "uncertain": 1,
+            "unanswered": 4
+          },
+          "citedTurns": 0,
+          "exceptions": 0,
+          "officialTextMetrics": {
+            "exactMatch": 0.11555555555555555,
+            "f1": 0.06641523942982425,
+            "hits1": 0.11555555555555555
+          }
+        }
+      ],
+      "changes": [
+        {
+          "id": "6f289bda",
+          "before": "unanswered",
+          "after": "unanswered"
+        },
+        {
+          "id": "7bc9a435",
+          "before": "acceptable",
+          "after": "acceptable"
+        },
+        {
+          "id": "607466c6",
+          "before": "unanswered",
+          "after": "unanswered"
+        },
+        {
+          "id": "75145fe0",
+          "before": "unanswered",
+          "after": "unanswered"
+        },
+        {
+          "id": "434633ed",
+          "before": "unanswered",
+          "after": "unanswered"
+        }
+      ],
+      "newlyAcceptable": 0,
+      "lostAcceptable": 0
+    }
+  ],
+  "changedReplyJudge": {
+    "model": "qwen4-35b-a3b",
+    "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+    "batches": 1,
+    "calibration": [
+      {
+        "batch": 1,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      }
+    ]
+  },
+  "data": "Existing graph, passages and title index only. Full RDF release, property vocabulary, generated semantic corpus and experimental rankers were not installed.",
+  "reviewScope": "Panel 3 reuses the previously published limited baseline review. Panel 4 root review covered all 69 machine-acceptable/partial replies, all six baseline plausibly-wrong replies, and all five changed candidate replies. All ten changed replies across both panels received an independent common-rubric batch with three controls. Other machine-wrong replies were not exhaustively audited.",
+  "partialProgress": {
+    "panel": 4,
+    "id": "434633ed",
+    "finding": "The native loop exposed several actual related works, explicitly left class/latest criteria open, and did not assert a final title. Preserve the judge unanswered label: useful investigation progress is not a completed answer or proved partial requested result."
+  },
+  "timingLimit": "Background RDF conversion and GPU comparator/generation workloads were present. Times are descriptive, not a controlled speed comparison."
+}

@@ -204,6 +204,8 @@ The existing graph already contains every annotated question entity in 205/225 q
 
 On a third question-disjoint 225-question Mintaka panel, the previous implementation had 16 acceptable replies and one useful partial; optional composition had 15 and one, while matched GPT-2 XL had 48 and three. The new path made 14 visible changes, added no useful answer and lost one because projection admission stopped the existing tolerant recovery after an unproductive native read. Alias-only citations are not treated as answer progress. The generic recovery correction is the next priority; there is no new accuracy or parity claim. [Frozen measurement, official metrics and review limitations](benchmarks/mintaka/COMPOSITION-RESULTS.md)
 
+The subsequent bounded read-only recovery correction restored that lost answer. On replay it retained 16 acceptable replies and one useful partial. A fourth, fresh 225-question panel retained 18 acceptable replies against 39 acceptable and three partial GPT-2 XL replies. It added no acceptable answers and lost none against the earlier baseline. A related-works list exposed actual intermediate evidence but did not prove the requested final criteria, so it remains unanswered. The next priority is executable typed intermediate constraints and source-relation grounding; these results do not support a quality-gain or parity claim. [Recovery replay and fresh confirmation](benchmarks/mintaka/RECOVERY-RESULTS.md)
+
 ## Keeping evaluation independent
 
 - Keep evaluation prompts, answer keys and recorded failures in test and diagnostic data. Exclude them from runtime routing rules, inference knowledge, model fitting and synthetic training prompts. A regression fixture can reproduce a reported failure and its expected outcome.

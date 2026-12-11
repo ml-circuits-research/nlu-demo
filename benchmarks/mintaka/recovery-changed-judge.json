@@ -1,0 +1,127 @@
+{
+  "model": "qwen4-35b-a3b",
+  "release": "075d636-034c6fd",
+  "sampleSha256": "two-frozen-panels-p3-p4",
+  "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+  "questions": 10,
+  "batches": 1,
+  "totals": {
+    "acceptable": 2,
+    "partial": 0,
+    "plausible_wrong": 0,
+    "obviously_wrong": 0,
+    "unanswered": 8,
+    "uncertain": 0
+  },
+  "categories": {
+    "referenceMatch": 0,
+    "acceptableAlternative": 2,
+    "partial": 0,
+    "plausible_wrong": 0,
+    "obviously_wrong": 0,
+    "unanswered": 8,
+    "uncertain": 0
+  },
+  "exactAliases": 0,
+  "referenceDisagreements": 0,
+  "calibration": [
+    {
+      "batch": 1,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    }
+  ],
+  "rows": [
+    {
+      "id": "p3-final-080bf817/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p3-final-13456bf6/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.08333333333333333
+      }
+    },
+    {
+      "id": "p3-final-1bd26e2a/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.19047619047619047
+      }
+    },
+    {
+      "id": "p3-final-85b123d9/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p3-final-994bbb56/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p4-final-434633ed/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.0625
+      }
+    },
+    {
+      "id": "p4-final-607466c6/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p4-final-6f289bda/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p4-final-75145fe0/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p4-final-7bc9a435/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0.07692307692307693
+      }
+    }
+  ]
+}

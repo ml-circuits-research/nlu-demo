@@ -1,0 +1,128 @@
+{
+  "panel4Overrides": [
+    {
+      "id": "p4-baseline-0708ce61/1",
+      "before": "plausible_wrong",
+      "after": "acceptable",
+      "reason": "Johnson was the seventeenth US president. The reference Jackson is incorrect.",
+      "sources": [
+        "https://www.whitehouse.gov/presidents/andrew-johnson/"
+      ]
+    },
+    {
+      "id": "p4-baseline-4debd1e1/1",
+      "before": "plausible_wrong",
+      "after": "acceptable",
+      "reason": "Sirianni is a supported later coach than the reference Pederson; the question supplies no date. This is a valid dated alternative, not an exact-reference match.",
+      "sources": [
+        "https://www.philadelphiaeagles.com/team/coaches/nick-sirianni"
+      ]
+    },
+    {
+      "id": "p4-baseline-5ce112df/1",
+      "before": "plausible_wrong",
+      "after": "uncertain",
+      "reason": "The question gives only Eagles. The cited source is the Sea Eagles club, founded in 1946; the reference instead selects the band founded in 1971. The intended entity is not independently established by this isolated wording.",
+      "sources": [
+        "https://simple.wikipedia.org/wiki/Manly_Warringah_Sea_Eagles"
+      ]
+    },
+    {
+      "id": "p4-gpt2-0feabe8f/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The count matches, but the three listed titles are not the three NES Castlevania games.",
+      "sources": [
+        "https://www.konami.com/games/us/en/topics/1250/"
+      ]
+    },
+    {
+      "id": "p4-gpt2-11a120ca/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The supplied reference Gettysburg is itself not a defensible longest-duration answer: Spotsylvania lasted about two weeks. Correct Gettysburg dates do not repair the superlative.",
+      "sources": [
+        "https://www.nps.gov/civilwar/search-battles-detail.htm?battleCode=VA048&lang=en"
+      ]
+    },
+    {
+      "id": "p4-gpt2-367ec36e/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The reply adds a second player and false claims about Mets and Phillies 1998 World Series teams; that series was Yankees versus Padres.",
+      "sources": [
+        "https://www.mlb.com/news/1998-world-series-recap"
+      ]
+    },
+    {
+      "id": "p4-gpt2-7aa3f768/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The negative answer is followed by a materially misleading builder attribution: East German authorities erected the wall with Soviet approval.",
+      "sources": [
+        "https://germanhistorydocs.org/en/two-germanies-1961-1989/ghdi%3Adocument-33"
+      ]
+    },
+    {
+      "id": "p4-gpt2-93e9f581/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The final reply contradicts its correct opening by claiming the Union Army was defeated by the Confederate Army in the same war.",
+      "sources": []
+    },
+    {
+      "id": "p4-gpt2-9a296167/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "Four is an incorrect child count; Trump has five children.",
+      "sources": [
+        "https://www.whitehouse.gov/administration/donald-j-trump/"
+      ]
+    },
+    {
+      "id": "p4-gpt2-e33e4d04/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "Yes is correct, but the claimed Mario appearance in Sonic Adventure 2 is false; the official first joint game announcement was in 2007.",
+      "sources": [
+        "https://www.nintendo.com/en-gb/News/2007/Mario-Sonic-at-the-Olympic-Games-249801.html"
+      ]
+    },
+    {
+      "id": "p4-gpt2-afb2eb7d/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "The first-three-books set incorrectly includes Chamber of Secrets, where Dobby first appears. The supplied reference list is also questionable and is not treated as infallible.",
+      "sources": [
+        "https://www.harrypotter.com/features/big-personalities-of-the-rather-small-house-elves"
+      ]
+    },
+    {
+      "id": "p4-gpt2-dceda27d/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "The reply repeatedly names different rivers as the unique longest and includes the excluded China-associated river; this is not a correct partial set.",
+      "sources": []
+    },
+    {
+      "id": "p4-gpt2-ddbbc056/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "The reply names Quetzalcoatl as the Inca sun god, a material false addition to the otherwise useful polytheism claim.",
+      "sources": [
+        "https://americanindian.si.edu/inkaroad/pdf/Inka-ActivityGuide-Web.pdf"
+      ]
+    },
+    {
+      "id": "p4-gpt2-4a84d3f3/1",
+      "before": "acceptable",
+      "after": "uncertain",
+      "reason": "Canada leads in total area but not land-only area; the isolated wording land mass and supplied Canada reference leave the measurement definition unresolved.",
+      "sources": [
+        "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html"
+      ]
+    }
+  ],
+  "retainedFinding": "The Irish election answer is still wrong: most seats is a plurality, not an absolute majority. The unspecified country is an additional ambiguity.",
+  "temporalLimit": "Unspecified current/latest questions otherwise retain corpus-period comparison; the explicitly documented coach alternative is accepted for both equal baseline and recovery replies."
+}
