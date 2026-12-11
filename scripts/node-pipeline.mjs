@@ -34,7 +34,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, compositionalGraphQueries=false, nestedRelationInvestigation=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, propertyHypothesisAssets, sourceToolCatalog=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, compositionalGraphQueries=false, nestedRelationInvestigation=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, typedObligations, passageTitleIndexDirectory, propertyHypothesisAssets, sourceToolCatalog=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -220,8 +220,22 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     readFile(new URL('skills/typed-comparison/goal.sop',goalToToolRoot),'utf8'),
     readFile(comparisonDimensionsPath??new URL('skills/typed-comparison/dimensions.sop',goalToToolRoot),'utf8')
   ]).then(([skill,catalogText,dimensionText])=>skill.createTypedComparisonStrategy({catalogText,dimensionText})):undefined;
+  let obligationSkill;
+  const loadTypedObligations=typedObligations===undefined?undefined:()=>obligationSkill??=(async()=>{
+    const {providers,vocabularyText:configuredVocabulary,source,revision,getScope}=typedObligations;
+    if(!Array.isArray(providers)||!providers.length||getScope!==undefined&&typeof getScope!=='function')
+      throw new TypeError('Typed obligations require registered source providers and a selected snapshot.');
+    const folder=new URL('skills/typed-obligations/',goalToToolRoot);
+    const [skill,typesText,goalsText,vocabularyText]=await Promise.all([
+      import(new URL('index.mjs',folder)),
+      ...['types.sop','goals.sop'].map(file=>readFile(new URL(file,folder),'utf8')),
+      configuredVocabulary??readFile(new URL('vocabulary.sop',folder),'utf8')
+    ]);
+    const strategy=skill.createTypedObligationStrategy({typesText,goalsText,vocabularyText,source,revision,getScope});
+    return {...strategy,tools:[...providers,...strategy.tools]};
+  })();
   const pipeline=createNodePipeline({resources,...options,selectedSourceSkill,loadSelectedPassageOptions,
-    loadGraphKnowledge,loadCompositionalQueries,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,loadRelationHypotheses,
+    loadGraphKnowledge,loadCompositionalQueries,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,loadRelationHypotheses,loadTypedObligations,
     sourcePreparationQueue:lease??sourcePreparationQueue});
   if (!lease&&!ownsResources&&!loadGraphKnowledge&&!loadRdfProperty) return pipeline;
   let closing;

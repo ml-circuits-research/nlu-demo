@@ -33,6 +33,7 @@ function createScopedPipeline({
   loadTypedComparison,
   loadRdfProperty,
   loadRelationHypotheses,
+  loadTypedObligations,
 } = {}, archive = []) {
   if(!Number.isSafeInteger(nativeRecoveryLimits?.maxSteps)||nativeRecoveryLimits.maxSteps<0||
     !Number.isFinite(nativeRecoveryLimits.maxCost)||nativeRecoveryLimits.maxCost<0||
@@ -258,7 +259,7 @@ function createScopedPipeline({
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
           status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions, loadGraphKnowledge,
-          loadCompositionalQueries, loadCompositionalProvider, loadPropositionEvidence, loadPassageTitleShard, loadTypedComparison, loadRdfProperty,loadRelationHypotheses));
+          loadCompositionalQueries, loadCompositionalProvider, loadPropositionEvidence, loadPassageTitleShard, loadTypedComparison, loadRdfProperty,loadRelationHypotheses,loadTypedObligations));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
@@ -309,7 +310,8 @@ function createScopedPipeline({
       return {request:plan.requestText,status:response.status,calls:response.result?.calls??[],
         ...(openGoal&&{openGoal:true}),
         ...(plan.evidence?.originalSemanticGoal&&{originalSemanticGoal:plan.evidence.originalSemanticGoal}),
-        ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand||plan.evidence?.semanticPattern||plan.evidence?.queryGraph)&&{projection:plan.evidence}),
+        ...((plan.evidence?.semanticPattern||plan.evidence?.queryGraph||plan.evidence?.nestedInvestigation||plan.evidence?.obligation)&&
+          {projection:plan.evidence}),
         observation,stopped,...(supplied?.length&&{supplied}),proof:response.result?.assessments,
         ...(response.result?.diagnosis?.issues?.some(issue=>issue.category)&&{blockers:response.result.diagnosis.issues.filter(issue=>issue.category)}),
         attempts:response.result?.facts?.filter(fact=>fact.concept==='cognition-result')};
