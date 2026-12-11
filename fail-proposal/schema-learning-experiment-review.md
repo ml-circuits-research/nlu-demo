@@ -18,7 +18,9 @@ the earlier finite-source result; it is not a public chat or language score.
 The original checked SG asks for a count of the intersection of two constrained
 sets. Both sets use a common class and different metric thresholds. Training
 contains reusable set and count methods, rather than this entire composition.
-The new panel uses seeds 3001–3040. Each session receives the same original
+The new panel uses seeds 3001–3040 and the same composition family as V5; it
+tests session integration, rather than another structurally new transfer.
+Each session receives the same original
 across five authorized source revisions. Every request has at least three
 different correct counts across its contrasts, including empty results.
 
@@ -108,6 +110,44 @@ roles, missing observations, missing operators and exhausted search separately.
 Do not relax a verified goal merely to reduce refusal counts. Constructive
 partial replies can state supported observations and the remaining obligation
 without claiming that obligation was proved.
+
+## Live chat inspection and partial presentation
+
+Separate implementation commits `9ee5435` and `25deac2` add an optional detached
+debug observer and a shared observation-format decoder. Demo `c437d39` streams
+actual goal assessments, compiled plans, accepted observations and terminal
+diagnostics. A muted line below the question shows the latest step; the trace
+retains the history, multiline SOP circuits and measured durations. Preparation
+and planning duration includes source hydration. Tool duration is measured
+separately. Debug callbacks are awaited, so display overhead consumes the
+cooperative budget. Source-protected runs retain lifecycle/timing only.
+
+An accepted, active read receipt can supply a cited candidate excerpt when
+the complete goal remains open. The presenter checks operation/tool identity,
+acceptance, active evidence, exact quoted offsets and matching citation
+metadata. It explicitly leaves relevance and full-answer verification open.
+No observation is invented, and no new corpus, neural model or question-specific
+planning rule is added. This mechanism has not yet had a broad answer-quality
+evaluation; the frozen V6 numbers above precede these display changes.
+
+Focused Node checks record 11 toolkit passes and 18 demo passes with one
+optional title-data skip. The default chat returns 63 for a fresh addition and
+emits real plans/accepted observations before the reply. A named-source control
+uses the same public entry with its explicit native-catalog option. A real
+native read supplies a partial candidate; inactive, forged, missing and uncited
+receipt controls do not. These authored controls are not a public QA score.
+
+One pre-existing gap was reproduced at demo `6041ce7` with packaged reader
+`ed585ec655994b6de4697c6f9b5e0e39ad1a9145`. With the passage “Mina stored the
+spare key in the blue drawer. Leon carried the red bag to the station.”, asking
+“What is Mina's favorite food?” produced no executable route or citation. The
+reply correctly identified food/Mina but redundantly requested a single
+sentence naming the subject. The generic anchored-passage presentation now
+keeps the understood relation, says it is unverified and suggests relevant
+evidence. The absent executable projection remains unresolved; this is a
+presentation improvement, not a newly answered question or a source read.
+The revised check judges that distinction rather than requiring a particular
+tool call. Neither request is inference knowledge or a learner example.
 
 ## Previous studies remain intact
 
