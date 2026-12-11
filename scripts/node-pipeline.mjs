@@ -33,7 +33,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -129,14 +129,22 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     };
   })();
   let rdfSkill;
-  const loadRdfProperty=rdfPropertyRelease===undefined?undefined:()=>rdfSkill??=Promise.all([
-    import(new URL('skills/rdf-source/property.mjs',goalToToolRoot)),
-    import(new URL('skills/catalog-read/structured-property.mjs',goalToToolRoot)),
-    readFile(rdfPropertyRelease.profilePath??new URL('skills/rdf-source/yago-property.sop',goalToToolRoot),'utf8')
-  ]).then(([skill,structured,profile])=>{
-    const release=skill.createRdfPropertySource(profile,rdfPropertyRelease);
-    return {...release,tools:[...release.tools,...structured.structuredPropertyTools]};
-  });
+  const loadRdfProperty=rdfPropertyRelease===undefined?undefined:()=>rdfSkill??=(async()=>{
+    const paths=typedComparisons?(rdfPropertyRelease.measurementProfilePaths??(rdfPropertyRelease.profilePath?[]:[
+      new URL('skills/rdf-source/yago-birth.sop',goalToToolRoot)])):[];
+    if(!Array.isArray(paths)||paths.length>16)throw new TypeError('Expected a bounded list of RDF measurement profiles.');
+    const [{createRdfPropertySource},{structuredPropertyTools},profile,measurements]=await Promise.all([
+      import(new URL('skills/rdf-source/property.mjs',goalToToolRoot)),
+      import(new URL('skills/catalog-read/structured-property.mjs',goalToToolRoot)),
+      readFile(rdfPropertyRelease.profilePath??new URL('skills/rdf-source/yago-property.sop',goalToToolRoot),'utf8'),
+      paths.length?Promise.all([
+        import(new URL('skills/rdf-source/measurement.mjs',goalToToolRoot)),
+        Promise.all(paths.map(path=>readFile(path,'utf8')))
+      ]).then(([skill,profiles])=>profiles.flatMap(text=>skill.createRdfMeasurementTools(text))):[]
+    ]);
+    const release=createRdfPropertySource(profile,rdfPropertyRelease);
+    return {...release,tools:[...release.tools,...structuredPropertyTools,...measurements]};
+  })();
   const loadPropositionEvidence=publicPropositionEvidence?()=>Promise.all([
     import(new URL('skills/public-proposition-evidence/index.mjs',goalToToolRoot)),
     readFile(new URL('skills/public-proposition-evidence/goal.sop',goalToToolRoot),'utf8')
@@ -147,7 +155,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
   const loadTypedComparison=typedComparisons?()=>comparison??=Promise.all([
     import(new URL('skills/typed-comparison/index.mjs',goalToToolRoot)),
     readFile(new URL('skills/typed-comparison/goal.sop',goalToToolRoot),'utf8'),
-    readFile(new URL('skills/typed-comparison/dimensions.sop',goalToToolRoot),'utf8')
+    readFile(comparisonDimensionsPath??new URL('skills/typed-comparison/dimensions.sop',goalToToolRoot),'utf8')
   ]).then(([skill,catalogText,dimensionText])=>skill.createTypedComparisonStrategy({catalogText,dimensionText})):undefined;
   const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
     rememberCatalogEvidence,loadGraphKnowledge,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,

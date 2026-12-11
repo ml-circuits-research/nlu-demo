@@ -345,6 +345,7 @@ export async function startAgent(
   const agentContext = {
     catalogFacts,
     graphStore:graphKnowledge?.store,
+    ...(rdfProperty&&{openRdfSource:rdfProperty.open}),
     ...(typedComparison&&{openMeasurementCatalog:openCatalogFactSource}),
     ...selectedSource?.context,
     schemaVocabulary: {

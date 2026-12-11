@@ -20,6 +20,7 @@ async function fixture(t){
     const data=`@prefix ex: <urn:node:fixture:> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 ex:shade rdfs:label "Color"@en; sh:path ex:color .
 ex:texture rdfs:label "Texture"@en; sh:path ex:finish .
 ex:size rdfs:label "Width"@en; sh:path ex:width .
@@ -28,7 +29,9 @@ ex:smoothShape rdfs:label "Finish"@en; sh:path ex:smoothness .
 ex:glossShape rdfs:label "Finish"@en; sh:path ex:gloss .
 ex:sample1 rdfs:label "Lumen"@en; ex:smoothness "silky" .
 ex:sample2 rdfs:label "Lumen"@en; ex:gloss "mirror-like" .
-ex:prism rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19 .
+ex:prism a ex:Building; rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19;
+    ex:openedOn "1883-03-01"^^xsd:date .
+ex:spire a ex:Building; rdfs:label "Lumen Tower"@en; ex:openedOn "1921"^^xsd:gYear .
 `;
     const bytes=zipSync({'one.ttl':Buffer.from(data)});
     await writeFile(join(dir,'one.zip'),bytes);
@@ -45,7 +48,7 @@ ex:prism rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granula
     await writeFile(profilePath,'@property rdf-source.property name="test.read-indexed-property" version="Node Fixture" '+
         'component="one" ontology="one" language="en" path="http://www.w3.org/ns/shacl#path" '+
         'property_type="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"\n');
-    return {manifest,descriptor:{directory,manifestSha256:sha(rollup),profilePath}};
+    return {dir,manifest,descriptor:{directory,manifestSha256:sha(rollup),profilePath}};
 }
 async function exchange(pipeline,text,id){
     let final,trace;
@@ -115,5 +118,31 @@ test('ordinary Node resumes the unchanged native goal after property and subject
         const bare=await exchange(pipeline,subjectId,7);
         assert.doesNotMatch(bare.final.answer,/silky|mirror-like/u);
         assert.deepEqual(bare.final.sources??[],[]);
+    }finally{await pipeline.close();}
+});
+
+
+test('an independent temporal measurement uses the property reader’s open RDF release', {skip:!installed},async t=>{
+    const {dir,manifest,descriptor}=await fixture(t);
+    const measurementPath=join(dir,'measurement.sop');
+    await writeFile(measurementPath,'@opened rdf-source.measurement name="test.read-establishment-year" '+
+        'dimension="establishment-order" basis="establishment-year" unit="year" predicate="urn:node:fixture:openedOn" '+
+        'subject_type="urn:node:fixture:Building" projection="civil-year" language="en" '+
+        'datatype="http://www.w3.org/2001/XMLSchema#date" datatype="http://www.w3.org/2001/XMLSchema#gYear"\n');
+    const comparisonDimensionsPath=join(dir,'dimensions.sop');
+    const original=await readFile(new URL('skills/typed-comparison/dimensions.sop',toolkit),'utf8');
+    await writeFile(comparisonDimensionsPath,original.replace('name="birth-order" label="birth year" unit="year" basis="birth-year"',
+        'name="establishment-order" label="establishment year" unit="year" basis="establishment-year"'));
+    const pipeline=createWorkspacePipeline({typedComparisons:true,comparisonDimensionsPath,
+        rdfPropertyRelease:{...descriptor,measurementProfilePaths:[measurementPath]}});
+    try{
+        const opened=await exchange(pipeline,'What is the color of Orion Glass?',1);
+        assert.match(opened.final.answer,/ultramarine/u);
+        await rename(manifest,manifest+'.hidden');
+        const answer=await exchange(pipeline,'Is Orion Glass older than Lumen Tower?',2);
+        assert.match(answer.final.answer,/Yes\. Recorded establishment year\..*1883 CE.*1921 CE/u,JSON.stringify(answer));
+        assert.doesNotMatch(answer.final.answer,/birth/u);
+        assert.deepEqual(answer.final.sources.map(row=>row.literal.lexical),['1883-03-01','1921']);
+        assert.equal(answer.trace.calls.filter(call=>call.tool==='test.read-establishment-year').length,2);
     }finally{await pipeline.close();}
 });
