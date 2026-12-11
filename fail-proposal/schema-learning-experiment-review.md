@@ -191,6 +191,24 @@ date/measurement descriptions. These fixes address two integration failures
 found by the first unpublished full release check; neither failure was hidden
 by deleting its test. Final release validation is recorded separately below.
 
+The complete check with the new reader then exposed six compatibility failures.
+The grouped fix (`9ea294d`, demo `be1872b`) admits explicit relative-clause
+participant links only when they point to the same described root, in property
+and comparison SOP patterns and the workspace-state reader. Wrong-root
+participants remain rejected. A generic bounded argument-path alternative
+handles numeric operands in either declared carrier: it requires exactly one
+grounded path, rejects ambiguity and preserves all other slot coverage. No
+additional skill/provider dispatch entry or entity-specific rule was added.
+
+The six existing release regressions pass in a freshly rebuilt diagnostic
+distribution. Final-answer assertions remain; only the temporal representation
+assertion accepts the new canonical date form, and the native trace assertion
+accepts its existing single/array container forms. Focused toolkit controls
+record 44 passes and one optional skip, including altered participants and
+extra/ambiguous operand roles. These are compatibility results, not newly
+measured public answer-quality gains. The first unsuccessful full check is
+retained in the local release log and was never published as a tested build.
+
 ## Previous studies remain intact
 
 - V3: [frozen inputs](schema-learning-v3/frozen.sop), [full archive](schema-learning-v3/library.sop), [negative outcomes](schema-learning-v3/outcomes.sop). Both arms remain 0/40.
