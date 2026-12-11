@@ -107,9 +107,10 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
   const loadCompositionalQueries=compositionalGraphQueries||rdfPropertyRelease?.compositional===true||options.loadCompositionalProvider?()=>compositionalSkill??=Promise.all([
     import(new URL('skills/compositional-query/strategy.mjs',goalToToolRoot)),
     ...['roles.sop','identity-goals.sop','native-goals.sop','described-goals.sop','cardinality-goals.sop']
-      .map(path=>readFile(new URL('skills/compositional-query/'+path,goalToToolRoot),'utf8'))
-  ]).then(([skill,rolesText,identityText,nativeText,describedText,cardinalityText])=>
-    skill.createCompositionalStrategy({rolesText,identityText,nativeText,describedText,cardinalityText})) : options.loadCompositionalQueries;
+      .map(path=>readFile(new URL('skills/compositional-query/'+path,goalToToolRoot),'utf8')),
+    loadRdfProperty?.().then(source=>source.presentComposed),
+  ]).then(([skill,rolesText,identityText,nativeText,describedText,cardinalityText,presentPartial])=>
+    skill.createCompositionalStrategy({rolesText,identityText,nativeText,describedText,cardinalityText,presentPartial})) : options.loadCompositionalQueries;
   const hypothesisLease=propertyHypothesisAssets&&(graphDatabasePath||rdfPropertyRelease?.hypothesisPredicatesPath)&&
     options.interpretationMode!=='strict'?
     leasePropertyHypotheses(resources,goalToToolRoot,propertyHypothesisAssets,{retain:!ownsResources}):undefined;
@@ -184,15 +185,18 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       rdfPropertyRelease.identityBridgePath===undefined?undefined:readFile(rdfPropertyRelease.identityBridgePath,'utf8')
     ]);
     const release=createRdfPropertySource(profile,{...rdfPropertyRelease,identityBridgeText},capabilities);
-    let composition=[];
+    let composition=[], presentComposed;
     if(rdfPropertyRelease.compositional===true){
       if(!release.bridge)throw new TypeError('RDF composition requires a scoped identity bridge.');
-      const [{createRdfCompositionalTools},rolesText,framesText]=await Promise.all([
+      const [{createRdfCompositionalTools},{createRdfCompositionalPresenter},rolesText,framesText]=await Promise.all([
         import(new URL('skills/rdf-source/compositional.mjs',goalToToolRoot)),
+        import(new URL('skills/rdf-source/compositional-presentation.mjs',goalToToolRoot)),
         readFile(new URL('skills/compositional-query/roles.sop',goalToToolRoot),'utf8'),
         rdfPropertyRelease.compositionFramesPath===undefined?undefined:readFile(rdfPropertyRelease.compositionFramesPath,'utf8')
       ]);
-      composition=createRdfCompositionalTools({...release,rolesText,framesText,manifest:rdfPropertyRelease.manifestSha256});
+      const source={...release,rolesText,framesText,manifest:rdfPropertyRelease.manifestSha256};
+      composition=createRdfCompositionalTools(source);
+      presentComposed=createRdfCompositionalPresenter(source);
     }
     let hypothesisBackend;
     if(hypothesisLease&&rdfPropertyRelease.hypothesisPredicatesPath!==undefined){
@@ -206,7 +210,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       hypothesisBackend=createRdfHypothesisBackend({source:release,manifest:rdfPropertyRelease.manifestSha256,
         pack:{text:pack,sha256:rdfPropertyRelease.hypothesisPredicatesSha256}});
     }
-    return {...release,hypothesisBackend,tools:[...release.tools,...structuredPropertyTools,...measurements,...composition]};
+    return {...release,hypothesisBackend,presentComposed,tools:[...release.tools,...structuredPropertyTools,...measurements,...composition]};
   })();
   const loadPropositionEvidence=publicPropositionEvidence?()=>Promise.all([
     import(new URL('skills/public-proposition-evidence/index.mjs',goalToToolRoot)),

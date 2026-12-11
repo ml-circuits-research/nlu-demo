@@ -40,7 +40,13 @@ ex:prism a ex:Building; rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:
     ex:completedOn "1883-03-01"^^xsd:date .
 ex:spire a ex:Building; rdfs:label "Lumen Tower"@en; ex:completedOn "1921"^^xsd:gYear .
 `+(linked?`ex:prism <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q82>; ex:mass "10.20"^^xsd:decimal; ex:curator ex:keeper .
-ex:keeper ex:color "ochre" .
+ex:keeper ex:color "ochre"; ex:mass "0.070"^^xsd:decimal; ex:inscription "1822-02-03+01:00"^^xsd:date .
+ex:otherKeeper ex:mass "0.090"^^xsd:decimal .
+ex:spire ex:curator ex:otherKeeper .
+ex:inscriptionShape rdfs:label "Inscription"@en; sh:path ex:inscription .
+<< ex:keeper ex:mass "0.070"^^xsd:decimal >> ex:restriction "estimate" .
+<< ex:otherKeeper ex:mass "0.090"^^xsd:decimal >> ex:restriction "estimated independently" .
+<< ex:keeper ex:inscription "1822-02-03+01:00"^^xsd:date >> ex:restriction "estimated year" .
 ex:curatorShape rdfs:label "Curator"@en; sh:path ex:curator .
 ex:spire <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q84>; ex:color "cobalt"; ex:spokenLanguage "Avenic"@en .
 ex:prism ex:spokenLanguage "Selwick"@en .
@@ -338,6 +344,21 @@ test('ordinary Node property uses a verified graph ID and exact scoped RDF evide
         assert.ok(composed.trace.originalSemanticGoal.includes('concept="curator"'));
         assert.ok(composed.final.sources.some(row=>row.sourceField==='urn:node:fixture:curator'));
         assert.ok(composed.final.sources.some(row=>row.sourceField==='urn:node:fixture:color'));
+        const partial=await exchange(pipeline,'What is the mass of the curator of Orion Glass?',10);
+        assert.equal(partial.final.status,'partial',partial.final.answer);
+        assert.match(partial.final.answer,/0\.070.*qualifications.*estimate.*remains open/u);
+        assert.ok(partial.final.sources.some(row=>row.sourceField==='urn:node:fixture:mass'));
+        assert.ok(partial.final.sources.some(row=>row.sourceField==='urn:node:fixture:restriction'));
+        const changed=await exchange(pipeline,'What is the mass of the curator of Lumen Tower?',11);
+        assert.equal(changed.final.status,'partial',changed.final.answer);
+        assert.match(changed.final.answer,/0\.090.*estimated independently/u);
+        assert.doesNotMatch(changed.final.answer,/0\.070/u);
+        const date=await exchange(pipeline,'What is the inscription of the curator of Orion Glass?',12);
+        assert.equal(date.final.status,'partial',date.final.answer);
+        assert.match(date.final.answer,/1822-02-03\+01:00.*estimated year/u);
+        const missing=await exchange(pipeline,'What is the inscription of the curator of Lumen Tower?',13);
+        assert.doesNotMatch(missing.final.answer,/1822-02-03/u);
+        assert.ok(!missing.final.sources?.some(row=>row.sourceField==='urn:node:fixture:inscription'));
         await rename(scopedPath+'.hidden',scopedPath);
         const mixed=createWorkspacePipeline({...options,compositionalGraphQueries:true,interpretationMode:'strict'});
         try{
