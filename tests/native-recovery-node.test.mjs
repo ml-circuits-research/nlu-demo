@@ -142,3 +142,63 @@ test('duplicate unresolved readings do not replay a read and retain an attribute
   assert.equal(reply.epistemic,'candidate');
   assert.deepEqual(reply.sources.map(row=>row.id),['notebook-source']);
 });
+
+test('the established read route can use a shared result schema despite an unrelated write producer',async()=>{
+  for(const answer of ['vivid cobalt','muted ochre']){
+    let writes=0,reads=0;
+    const passage={id:'vessel-reference',title:'Blue Vessel',source:'Independent source',
+      url:'https://example.test/catalog/blue-vessel',sourceRevision:'one',
+      text:'Blue Vessel is a sculpture. The color of Blue Vessel is '+answer+'.'};
+    const name='records.unrelated-write';
+    const writer=semanticTool({name,kind:'write',family:'knowledge',
+      inputFields:[field('message','string')],description:'A different requested operation with the ordinary result schema.',
+      async run(){writes++;throw Error('Recovery invoked an unrelated writer');}});
+    const source=semanticTool({name:'records.try-scoped-property',kind:'read',family:'knowledge',
+      parameterOnly:true,nativeParameters:true,continueOnMiss:true,inputFields:[],
+      description:'Independent typed property scope control.',
+      parameters:[field('subject','Record'),field('field','string'),field('criteria','Record')],
+      outputs:[field('answer','Record')],observedFacts:[{concept:'verified-composed-property',required:true,
+        parameters:{subject:'subject',field:'field',criteria:'criteria'},outputs:{answer:'answer'},
+        fields:{subject:'Record',field:'string',criteria:'Record',answer:'Record'}}],
+      async run(){reads++;return result({},'The scoped registry has no verified field.',{status:'not-found'});}});
+    const bind=semanticTool({name:'records.identify-scoped-object',kind:'read',family:'knowledge',
+      parameterOnly:true,nativeParameters:true,continueOnMiss:true,inputFields:[],
+      description:'Read the scope-bound registry identity.',
+      parameters:[field('criteria','Record')],outputs:[field('identity','Record')],
+      observedFacts:[{concept:'composed-query-identity',required:true,parameters:{criteria:'criteria'},outputs:{identity:'identity'},
+        fields:{criteria:'Record',identity:'Record'}}],
+      async run({criteria}){
+        const identity={source:'scope fixture',id:'vessel'};
+        return result({identity},'Registry identity established.',{epistemic:'observed',
+          facts:[{concept:'composed-query-identity',criteria,identity}]});
+      }});
+    const relation=semanticTool({name:'records.try-linked-object',kind:'read',family:'knowledge',
+      parameterOnly:true,nativeParameters:true,continueOnMiss:true,inputFields:[],
+      description:'Read one linked fixture object.',
+      parameters:[field('subject','Record'),field('field','string'),field('criteria','Record')],
+      outputs:[field('identity','Record')],observedFacts:[{concept:'composed-relation-identity',required:true,
+        parameters:{subject:'subject',field:'field',criteria:'criteria'},outputs:{identity:'identity'},
+        fields:{subject:'Record',field:'string',criteria:'Record',identity:'Record'}}],
+      async run(){return result({},'No linked object.',{status:'not-found'});}});
+    const pipe=createWorkspacePipeline({resources:{readers:new Map(),
+      passageSearch:{async search(){return {passages:[passage],complete:true};}},
+      passageQA:{async answer(){
+        const start=passage.text.indexOf(answer);
+        return {status:'answered',answer,confidence:1,evidence:{passageId:passage.id,start,end:start+answer.length}};
+      }}},
+      loadCompositionalProvider:async()=>({tools:[writer,bind,relation,source]})});
+    try {
+      const events=[];
+      await pipe.handleTurn({id:1,text:'What is the color of the sculpture Blue Vessel?',reader:'rvss',spellingMode:'off'},event=>events.push(event));
+      const reply=events.findLast(event=>event.answer);
+      assert.equal(writes,0);
+      assert.equal(reads,1,JSON.stringify(reply));
+      assert.ok(reply.answer.includes(answer),JSON.stringify(reply));
+      assert.deepEqual(reply.sources.map(row=>row.id),[passage.id]);
+      assert.ok(reply.sources[0].text.includes(answer));
+      const trace=JSON.parse(events.findLast(event=>event.stage===3).detail);
+      assert.ok(trace.priorNativeAttempts?.some(row=>row.calls.some(call=>call.tool===source.name)));
+      assert.ok(trace.calls.some(call=>call.tool!==source.name));
+    }finally{await pipe.close();}
+  }
+});

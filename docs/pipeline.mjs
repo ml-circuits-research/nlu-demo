@@ -372,12 +372,6 @@ function createScopedPipeline({
       for (const plan of queue) {
         send({status: 'Running ' + (plan.intent ?? plan.tool ?? plan.skill ?? 'the tool plan') + '…'});
         const previous=!signal?.aborted&&nativeAttempts.get(plan.requestText);
-        if(nativeMisses.length&&!previous&&!agent.canAttemptNativeRead(plan)){
-          turn.status='blocked';
-          stage(3,'Recovered operation unavailable',JSON.stringify({status:turn.status,calls:[]}));
-          send({answer:supportedNativePartial?.answer??'Please restate the intended operation and its arguments.'});
-          return;
-        }
         const {response:initial,source:cached}=previous??(nativeMisses.length||recoveryStarted!==undefined?await runRecoveryPlan(plan):
           {response:await submit('submit',{requestText:plan.requestText,signal,
             ...(plan.reference&&{executionConstraints:{readOnly:true}})})});
@@ -836,7 +830,7 @@ function createScopedPipeline({
         }
       }
       if (decision.plans?.length) {
-        if (interpretation.path === 'recovery' && !decision.plans.every(plan => agent.isReadOnly(plan))) {
+        if (interpretation.path === 'recovery' && !nativeMisses.length && !decision.plans.every(plan => agent.isReadOnly(plan))) {
           turn.status = supportedNativePartial ? 'blocked' : 'needs_input';
           stage(3,'Clarify the recovered operation',JSON.stringify({status:turn.status,calls:[]}));
           send({answer: 'Please confirm the intended operation by restating it with its exact arguments.'});
