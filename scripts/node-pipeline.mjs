@@ -166,7 +166,8 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
   })():options.loadRelationHypotheses;
   let rdfSkill;
   const loadRdfProperty=rdfPropertyRelease===undefined?undefined:()=>rdfSkill??=(async()=>{
-    const paths=typedComparisons?(rdfPropertyRelease.measurementProfilePaths??(rdfPropertyRelease.profilePath||rdfPropertyRelease.identityBridgePath!==undefined?[]:[
+    const coverage=rdfPropertyRelease.coverage??(rdfPropertyRelease.identityBridgePath===undefined?'complete':'positive-subset');
+    const paths=typedComparisons?(rdfPropertyRelease.measurementProfilePaths??(rdfPropertyRelease.profilePath||coverage==='positive-subset'?[]:[
       new URL('skills/rdf-source/yago-birth.sop',goalToToolRoot)])):[];
     if(!Array.isArray(paths)||paths.length>16)throw new TypeError('Expected a bounded list of RDF measurement profiles.');
     const [{createRdfPropertySource},{structuredPropertyTools},profile,measurements,capabilities,identityBridgeText]=await Promise.all([
@@ -184,10 +185,10 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
           .catch(()=>null).then(text=>({text,sha256:rdfPropertyRelease.fieldCapabilitiesSha256})),
       rdfPropertyRelease.identityBridgePath===undefined?undefined:readFile(rdfPropertyRelease.identityBridgePath,'utf8')
     ]);
-    const release=createRdfPropertySource(profile,{...rdfPropertyRelease,identityBridgeText},capabilities);
+    const release=createRdfPropertySource(profile,{...rdfPropertyRelease,coverage,identityBridgeText},capabilities);
     let composition=[], presentComposed;
     if(rdfPropertyRelease.compositional===true){
-      if(!release.bridge)throw new TypeError('RDF composition requires a scoped identity bridge.');
+      if(!release.bridge)throw new TypeError('RDF composition requires an exact identity bridge.');
       const [{createRdfCompositionalTools},{createRdfCompositionalPresenter},rolesText,framesText]=await Promise.all([
         import(new URL('skills/rdf-source/compositional.mjs',goalToToolRoot)),
         import(new URL('skills/rdf-source/compositional-presentation.mjs',goalToToolRoot)),

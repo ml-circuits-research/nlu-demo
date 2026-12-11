@@ -38,13 +38,14 @@ async function readRdfConfig(path){
     if(!path)return {};
     const bytes=await readFile(path);
     const config=JSON.parse(bytes);
-    const allowed=['directory','manifestSha256','profilePath','identityBridgePath','measurementProfilePaths',
+    const allowed=['directory','manifestSha256','coverage','profilePath','identityBridgePath','measurementProfilePaths',
         'fieldCapabilitiesPath','fieldCapabilitiesSha256','compositional','compositionFramesPath',
         'hypothesisPredicatesPath','hypothesisPredicatesSha256'];
     const isDigest=value=>typeof value==='string'&&/^[a-f0-9]{64}$/u.test(value);
     const isPath=value=>typeof value==='string'&&value.trim().length>0;
     if(!config||Array.isArray(config)||typeof config!=='object'||Object.keys(config).some(key=>!allowed.includes(key))||
         !isPath(config.directory)||!isDigest(config.manifestSha256)||
+        config.coverage!==undefined&&!['complete','positive-subset'].includes(config.coverage)||
         ['profilePath','identityBridgePath','fieldCapabilitiesPath','compositionFramesPath','hypothesisPredicatesPath'].some(key=>config[key]!==undefined&&!isPath(config[key]))||
         config.compositional!==undefined&&typeof config.compositional!=='boolean'||
         config.compositionFramesPath!==undefined&&config.compositional!==true||
@@ -58,14 +59,21 @@ async function readRdfConfig(path){
         throw Error('Invalid local RDF property descriptor');
     const local=file=>resolve(dirname(resolve(path)),file);
     const directory=local(config.directory);
-    const manifest=resolve(directory,config.identityBridgePath?'positive-scope.sop':'release.sop');
-    const manifestSha256=await hashFile(manifest);
+    const coverage=config.coverage??(config.identityBridgePath?'positive-subset':'complete');
+    const manifest=resolve(directory,coverage==='positive-subset'?'positive-scope.sop':'release.sop');
+    const manifestText=await readFile(manifest,'utf8');
+    const manifestSha256=createHash('sha256').update(manifestText).digest('hex');
     if(manifestSha256!==config.manifestSha256)throw Error('RDF property manifest digest mismatch');
+    const {parseSop}=await import(pathToFileURL(resolve(toolkit,'lib/sop.mjs')));
+    const [release]=parseSop(manifestText).wires;
+    if(release?.type!=='rdf-source.release'||release.coverage!==coverage)
+        throw Error('RDF property manifest coverage mismatch');
     const profilePath=config.profilePath?local(config.profilePath):resolve(toolkit,'skills/rdf-source/yago-property.sop');
     const identityBridgePath=config.identityBridgePath&&local(config.identityBridgePath);
-    if(identityBridgePath&&!config.profilePath)throw Error('Positive-scope RDF requires an explicit property profile');
+    if(coverage==='positive-subset'&&(!config.profilePath||!identityBridgePath))
+        throw Error('Positive-scope RDF requires an explicit property profile and identity bridge');
     const measurementProfilePaths=typedComparisons?(config.measurementProfilePaths?.map(local)??
-        (config.profilePath||identityBridgePath?[]:[resolve(toolkit,'skills/rdf-source/yago-birth.sop')])):[];
+        (config.profilePath||coverage==='positive-subset'?[]:[resolve(toolkit,'skills/rdf-source/yago-birth.sop')])):[];
     const fieldCapabilitiesPath=config.fieldCapabilitiesPath&&local(config.fieldCapabilitiesPath);
     const compositionFramesPath=config.compositionFramesPath&&local(config.compositionFramesPath);
     const hypothesisPredicatesPath=config.hypothesisPredicatesPath&&local(config.hypothesisPredicatesPath);
@@ -78,10 +86,10 @@ async function readRdfConfig(path){
         throw Error('RDF field capability sidecar digest mismatch');
     if(hypothesisPredicatesPath&&hypothesisPredicatesSha256!==config.hypothesisPredicatesSha256)
         throw Error('RDF predicate hypothesis pack digest mismatch');
-    const rdfPropertyRelease={directory,manifestSha256,profilePath,identityBridgePath,measurementProfilePaths,
+    const rdfPropertyRelease={directory,manifestSha256,...(config.coverage!==undefined&&{coverage}),profilePath,identityBridgePath,measurementProfilePaths,
         fieldCapabilitiesPath,fieldCapabilitiesSha256,compositional:config.compositional,compositionFramesPath,
         hypothesisPredicatesPath,hypothesisPredicatesSha256};
-    return {rdfPropertyRelease,rdfProperty:{configSha256:createHash('sha256').update(bytes).digest('hex'),manifestSha256,
+    return {rdfPropertyRelease,rdfProperty:{configSha256:createHash('sha256').update(bytes).digest('hex'),manifestSha256,coverage,
         profileSha256,identityBridgeSha256,measurementProfileSha256,fieldCapabilitiesSha256,
         ...(config.compositional!==undefined&&{compositional:config.compositional}),compositionFramesSha256,hypothesisPredicatesSha256}};
 }

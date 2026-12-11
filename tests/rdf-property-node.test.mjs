@@ -369,6 +369,18 @@ test('ordinary Node property uses a verified graph ID and exact scoped RDF evide
             assert.ok(crossover.final.sources.some(row=>row.subject==='Q82'&&row.predicate==='P2'&&row.object==='Q84'));
             assert.ok(crossover.final.sources.some(row=>row.sourceField==='http://www.w3.org/2002/07/owl#sameAs'));
         }finally{await mixed.close();}
+        const complete=createWorkspacePipeline({...options,rdfPropertyRelease:{...options.rdfPropertyRelease,
+            coverage:'complete',manifestSha256:descriptor.manifestSha256}});
+        try{
+            const verified=await exchange(complete,'What is the color of Orion Glass?',1);
+            assert.match(verified.final.answer,/ultramarine/u);
+            assert.equal(verified.final.sources[0].recordId,'urn:node:fixture:prism');
+            assert.ok(verified.final.sources.some(row=>row.sourceField==='http://www.w3.org/2002/07/owl#sameAs'));
+            const qualified=await exchange(complete,'What is the mass of the curator of Orion Glass?',2);
+            assert.equal(qualified.final.status,'partial');
+            assert.match(qualified.final.answer,/0\.070.*estimate/u);
+            assert.ok(qualified.final.sources.some(row=>row.sourceField==='urn:node:fixture:restriction'));
+        }finally{await complete.close();}
         const disabled=createWorkspacePipeline({graphDatabasePath:path,graphRelationalQueries:true});
         try{
             const baseline=await exchange(disabled,'What is the color of Orion Glass?',1);
@@ -431,6 +443,20 @@ test('ordinary Node uses the fixed property model to seek exact related RDF evid
         assert.match(second.final.answer,/Avenic/u,second.final.answer);
         assert.doesNotMatch(second.final.answer,/Selwick/u);
     }finally{await pipe.close();}
+    const fullPack=JSON.stringify({...JSON.parse(hypothesisPack),manifest:descriptor.manifestSha256});
+    const fullPackPath=join(dir,'rdf-hypotheses-full.json');
+    await writeFile(fullPackPath,fullPack);
+    const full=createWorkspacePipeline({...options,rdfPropertyRelease:{...options.rdfPropertyRelease,
+        coverage:'complete',manifestSha256:descriptor.manifestSha256,
+        hypothesisPredicatesPath:fullPackPath,hypothesisPredicatesSha256:sha(fullPack)}});
+    try{
+        const reply=await exchange(full,'Which languages did Maris Venn speak?',1);
+        assert.equal(reply.final.status,'partial');
+        assert.match(reply.final.answer,/Selwick.*qualifications.*unconfirmed/u,reply.final.answer);
+        const probe=reply.trace.calls.find(row=>row.tool==='test.read-indexed-property.probe-hypothesis');
+        assert.equal(probe.args.linkedSubject.links.scope.coverage,'complete');
+        assert.ok(reply.final.sources.some(row=>row.sourceField===predicate));
+    }finally{await full.close();}
     const strict=createWorkspacePipeline({...options,interpretationMode:'strict'});
     try{
         const result=await exchange(strict,'Which languages did Maris Venn speak?',1);
