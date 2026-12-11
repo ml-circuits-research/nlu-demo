@@ -1,0 +1,92 @@
+{
+  "scope": "Admission replay of unchanged frozen original reader circuits only. No source reads, final answers, formalization faithfulness assessment or measured quality gain.",
+  "toolkit": "de478fdd10bbffd9e09c3450cb93b9ad756b21fe",
+  "host": "ac7cca69ea935b28a20c3d42faf034498126c5ee",
+  "before": {
+    "p1/rvss": {
+      "questions": 225,
+      "errors": 0,
+      "property": 5,
+      "comparison": 3,
+      "selection": 0
+    },
+    "p1/brainvss": {
+      "questions": 225,
+      "errors": 0,
+      "property": 4,
+      "comparison": 3,
+      "selection": 0
+    },
+    "p2/rvss": {
+      "questions": 225,
+      "errors": 1,
+      "property": 3,
+      "comparison": 0,
+      "selection": 0
+    },
+    "p2/brainvss": {
+      "questions": 225,
+      "errors": 1,
+      "property": 3,
+      "comparison": 0,
+      "selection": 0
+    }
+  },
+  "after": {
+    "p1/rvss": {
+      "questions": 225,
+      "errors": 0,
+      "property": 5,
+      "comparison": 3,
+      "selection": 0
+    },
+    "p1/brainvss": {
+      "questions": 225,
+      "errors": 0,
+      "property": 4,
+      "comparison": 3,
+      "selection": 0
+    },
+    "p2/rvss": {
+      "questions": 225,
+      "errors": 1,
+      "property": 3,
+      "comparison": 0,
+      "selection": 0
+    },
+    "p2/brainvss": {
+      "questions": 225,
+      "errors": 1,
+      "property": 3,
+      "comparison": 0,
+      "selection": 0
+    }
+  },
+  "afterUnion": {
+    "p1": {
+      "questions": 225,
+      "property": 5,
+      "comparison": 3,
+      "selection": 0
+    },
+    "p2": {
+      "questions": 225,
+      "property": 3,
+      "comparison": 0,
+      "selection": 0
+    }
+  },
+  "panels": [
+    {
+      "panel": "p1",
+      "panelSha256": "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75"
+    },
+    {
+      "panel": "p2",
+      "panelSha256": "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe"
+    }
+  ],
+  "readerAssetToolkit": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
+  "originalReaderReportSha256": "29714401650ef6d21feb38612acf0eb2c2dff5e29f51ba318721ac4984639afe",
+  "errorsField": "Thrown reader errors only; returned reader errors also prevent admission but are counted separately in shapes.json."
+}

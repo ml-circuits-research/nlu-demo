@@ -194,6 +194,10 @@ Review of all four changes found two exact answers and two supported answers wit
 
 A separate MiniLM reader trained on QuAC and BoolQ proposed yes/no answers from retrieved source windows. At a fixed confidence of 0.90, it proposed nine answers for 63 eligible unresolved turns on round 6. Replacing those nine final replies while holding earlier conversation history fixed raised exact match from 21.94 to 23.80 and token F1 from 26.14 to 27.99. Five answers matched the references. Only three had direct support in the chosen window. A fourth was reasonably inferable and a fifth depended on evidence elsewhere. The other four contradicted the source. On a separate 381-question QuAC validation subset, 35 of 47 emitted answers matched the polarity label and 21 also overlapped the annotated rationale. Neither answer class met the independent calibration criteria. This reader remains an offline experiment. Confidence and benchmark agreement alone would have admitted unsupported answers into the chat.
 
+## Original-circuit reachability check
+
+Across two frozen 225-question Mintaka panels, previewing both original readers admitted only eight named-property requests and three pairwise comparisons in total; no binary selection was admitted. Replaying the same circuits through the new shared matcher left these counts unchanged. Scoped verification and generated tests establish correctness within supported forms, not broad coverage. The next structural gap is preserving nested relational queries as source-independent obligations that native tools can satisfy incrementally. The full ordinary Node replay is pending. [Method and counts](benchmarks/mintaka/property-projection/README.md)
+
 ## Keeping evaluation independent
 
 - Keep evaluation prompts, answer keys and recorded failures in test and diagnostic data. Exclude them from runtime routing rules, inference knowledge, model fitting and synthetic training prompts. A regression fixture can reproduce a reported failure and its expected outcome.

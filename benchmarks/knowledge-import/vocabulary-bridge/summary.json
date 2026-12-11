@@ -1,0 +1,63 @@
+{
+  "scope": "Mechanical metadata join only. Candidate source-projection aliases, not logical equivalence or published runtime knowledge. Many source properties can merge into one YAGO path, so event/date/role meaning still needs explicit scope/evidence.",
+  "sources": {
+    "yagoRelease": "4.6.0",
+    "wikidataVocabularySha256": "64f3fb5369722a2865c83ab0225716f4eac17e45dc6a5dc06f95573137cd644a",
+    "directClaimSha256": "44a8162d01b476010adf2dcb9e30c9fae8e71fc8b373aaa7dcdc8de68a42472b"
+  },
+  "fromPropertyOccurrences": 222,
+  "distinctSourceProperties": 210,
+  "mappedShapes": 154,
+  "targetPredicates": 154,
+  "candidateAliasBindings": 2147,
+  "distinctAliasStrings": 1994,
+  "ambiguousAliasStrings": 99,
+  "multiOriginShapes": 27,
+  "unmappedDirectClaimBindings": [
+    {
+      "shape": "http://yago-knowledge.org/schema#label_property",
+      "directClaim": "http://www.w3.org/2000/01/rdf-schema#label",
+      "ordinal": 1997
+    },
+    {
+      "shape": "http://yago-knowledge.org/schema#label_property",
+      "directClaim": "http://schema.org/name",
+      "ordinal": 1998
+    },
+    {
+      "shape": "http://yago-knowledge.org/schema#comment_property",
+      "directClaim": "http://www.w3.org/2000/01/rdf-schema#comment",
+      "ordinal": 2016
+    },
+    {
+      "shape": "http://yago-knowledge.org/schema#comment_property",
+      "directClaim": "http://schema.org/description",
+      "ordinal": 2017
+    },
+    {
+      "shape": "http://yago-knowledge.org/schema#sameAs_property",
+      "directClaim": "http://schema.org/sameAs",
+      "ordinal": 2035
+    },
+    {
+      "shape": "http://yago-knowledge.org/schema#alternateName_property",
+      "directClaim": "http://schema.org/alternateName",
+      "ordinal": 2052
+    },
+    {
+      "shape": "http://yago-knowledge.org/schema#alternateName_property",
+      "directClaim": "http://www.w3.org/2004/02/skos/core#altLabel",
+      "ordinal": 2059
+    },
+    {
+      "shape": "http://yago-knowledge.org/schema#siteLinks_property",
+      "directClaim": "http://wikiba.se/ontology#sitelinks",
+      "ordinal": 2097
+    },
+    {
+      "shape": "http://yago-knowledge.org/schema#leader_property",
+      "directClaim": "http://www.wikidata.org/prop/direct/P168",
+      "ordinal": 2165
+    }
+  ]
+}
