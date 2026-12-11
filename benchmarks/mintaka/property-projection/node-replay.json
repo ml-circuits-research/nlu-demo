@@ -34,6 +34,30 @@
     "unanswered": 206
   },
   "gradeLineage": "../transfer-final-replies.jsonl, panel p1, arm comparison; reuse only exact same final text and citations on the same original question.",
-  "latency": "Unmatched earlier timings are not treated as a regression measurement; a same-affinity current-load baseline replay is running.",
+  "latency": {
+    "scope": "One sequential same-affinity baseline/candidate replay under active background RDF conversion; descriptive timing only, not a statistical speed claim. Each arm uses three workers pinned to CPUs12,13,14. Per-turn timers include ordinary handleTurn processing.",
+    "workers": 3,
+    "cpuAffinity": [
+      12,
+      13,
+      14
+    ],
+    "controlOutcomesSha256": "b88c4fce04c6a510abc6648298a66dadb91c64f7863c2a187080aa27f853b181",
+    "controlChangedVersusArchivedFinalReplies": 0,
+    "candidateChangedVersusPairedControl": 0,
+    "control": {
+      "meanMs": 4435.307185239999,
+      "medianMs": 4200.4835109999985,
+      "p95Ms": 7990.014862000011,
+      "maxMs": 19072.204058
+    },
+    "candidate": {
+      "meanMs": 4533.46889948,
+      "medianMs": 4279.798186,
+      "p95Ms": 8286.252200000003,
+      "maxMs": 19204.780458999998
+    },
+    "meanRatio": 1.0221318862798652
+  },
   "inferenceUsedAnnotatedEntitiesOrAnswers": false
 }
