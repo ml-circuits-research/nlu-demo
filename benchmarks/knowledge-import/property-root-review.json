@@ -1,0 +1,166 @@
+{
+  "scope": "Independent authored ordinary-Node integration regression. Synthetic RDF source, not a public benchmark, world knowledge or general quality score.",
+  "before": {
+    "toolkit": "0299f3573aa12a0f76d1adee16c089bd052ca59e",
+    "demo": "a2911d9739a48209d3e929a34416ecd93108d512"
+  },
+  "after": {
+    "toolkit": "04e7aef398db1492a370c20d33aec0fb2b173a16",
+    "demo": "f145569"
+  },
+  "mechanism": "A later read-only provider miss stopped execution after a valid RDF partial. Presentation rejected tool_stopped and did not robustly correlate native argument roles. The repair preserves checked active typed observations without solving the original scalar goal.",
+  "cases": [
+    {
+      "question": "What is the mass of Lysara?",
+      "field": "mass",
+      "before": {
+        "answer": "Root Fixture 1 records mass for lysara as “0.00000000000000000007”.",
+        "sources": [
+          {
+            "id": "783c0e41a9152bc32e7c7922bf0d44d95e016adadc09a5a4082207169e6deb54:12",
+            "recordId": "urn:root:independent:subject",
+            "source": "Independent root fixture",
+            "title": "Root Fixture 1",
+            "url": "https://example.test/root-source.zip",
+            "sourceRevision": "ca83ebf3917bcf433346892fcf22da665db2cb2220ab2ed8682ba18b11cd6e99",
+            "entry": "data.ttl",
+            "ordinal": 12,
+            "sourceField": "urn:root:independent:mass",
+            "license": "CC0-1.0"
+          }
+        ],
+        "nativeStatus": "solved",
+        "failed": false,
+        "interpretation": [
+          "@g1 semantic-goal.query concept=\"mass\" possessor=\"Lysara\""
+        ]
+      },
+      "after": {
+        "answer": "Root Fixture 1 records mass for lysara as “0.00000000000000000007”.",
+        "sources": [
+          {
+            "id": "a726ce028d40d79ccd07b546dcbd3fa991d95366bdf3851aca1bf6de9548a861:12",
+            "recordId": "urn:root:independent:subject",
+            "source": "Independent root fixture",
+            "title": "Root Fixture 1",
+            "url": "https://example.test/root-source.zip",
+            "sourceRevision": "359bf5bbaf8762c5c7b2d4102d6890be07e7280bf52008e3549ea774bf0f6714",
+            "entry": "data.ttl",
+            "ordinal": 12,
+            "sourceField": "urn:root:independent:mass",
+            "license": "CC0-1.0"
+          }
+        ],
+        "nativeStatus": "solved",
+        "failed": false,
+        "interpretation": [
+          "@g1 semantic-goal.query concept=\"mass\" possessor=\"Lysara\""
+        ]
+      }
+    },
+    {
+      "question": "What is the height of Lysara?",
+      "field": "height",
+      "before": {
+        "answer": "The passages did not establish the requested property for that subject. Is there a more specific part of the request I can check?",
+        "sources": [],
+        "nativeStatus": "tool_stopped",
+        "failed": false,
+        "interpretation": [
+          "@g1 semantic-goal.query concept=\"height\" possessor=\"Lysara\""
+        ]
+      },
+      "after": {
+        "answer": "The RDF snapshot has some evidence for height of lysara. The snapshot contains “13”. The requested value stays open because the records carry scope qualifiers.",
+        "sources": [
+          {
+            "id": "a726ce028d40d79ccd07b546dcbd3fa991d95366bdf3851aca1bf6de9548a861:13",
+            "recordId": "urn:root:independent:subject",
+            "source": "Independent root fixture",
+            "title": "Root Fixture 1",
+            "url": "https://example.test/root-source.zip",
+            "sourceRevision": "359bf5bbaf8762c5c7b2d4102d6890be07e7280bf52008e3549ea774bf0f6714",
+            "entry": "data.ttl",
+            "ordinal": 13,
+            "sourceField": "urn:root:independent:height",
+            "license": "CC0-1.0"
+          }
+        ],
+        "nativeStatus": "tool_stopped",
+        "failed": false,
+        "interpretation": [
+          "@g1 semantic-goal.query concept=\"height\" possessor=\"Lysara\""
+        ]
+      }
+    },
+    {
+      "question": "What is the width of Lysara?",
+      "field": "width",
+      "before": {
+        "answer": "The passages did not establish the requested property for that subject. Is there a more specific part of the request I can check?",
+        "sources": [],
+        "nativeStatus": "tool_stopped",
+        "failed": false,
+        "interpretation": [
+          "@g1 semantic-goal.query concept=\"width\" possessor=\"Lysara\""
+        ]
+      },
+      "after": {
+        "answer": "The RDF snapshot has some evidence for width of lysara. The snapshot contains “8” and “9”. The requested value stays open because multiple distinct values are recorded.",
+        "sources": [
+          {
+            "id": "a726ce028d40d79ccd07b546dcbd3fa991d95366bdf3851aca1bf6de9548a861:14",
+            "recordId": "urn:root:independent:subject",
+            "source": "Independent root fixture",
+            "title": "Root Fixture 1",
+            "url": "https://example.test/root-source.zip",
+            "sourceRevision": "359bf5bbaf8762c5c7b2d4102d6890be07e7280bf52008e3549ea774bf0f6714",
+            "entry": "data.ttl",
+            "ordinal": 14,
+            "sourceField": "urn:root:independent:width",
+            "license": "CC0-1.0"
+          },
+          {
+            "id": "a726ce028d40d79ccd07b546dcbd3fa991d95366bdf3851aca1bf6de9548a861:15",
+            "recordId": "urn:root:independent:subject",
+            "source": "Independent root fixture",
+            "title": "Root Fixture 1",
+            "url": "https://example.test/root-source.zip",
+            "sourceRevision": "359bf5bbaf8762c5c7b2d4102d6890be07e7280bf52008e3549ea774bf0f6714",
+            "entry": "data.ttl",
+            "ordinal": 15,
+            "sourceField": "urn:root:independent:width",
+            "license": "CC0-1.0"
+          }
+        ],
+        "nativeStatus": "tool_stopped",
+        "failed": false,
+        "interpretation": [
+          "@g1 semantic-goal.query concept=\"width\" possessor=\"Lysara\""
+        ]
+      }
+    },
+    {
+      "question": "What is the volume of Lysara?",
+      "field": "volume",
+      "before": {
+        "answer": "The passages did not establish the requested property for that subject. Is there a more specific part of the request I can check?",
+        "sources": [],
+        "nativeStatus": "tool_stopped",
+        "failed": false,
+        "interpretation": [
+          "@g1 semantic-goal.query concept=\"volume\" possessor=\"Lysara\""
+        ]
+      },
+      "after": {
+        "answer": "The passages did not establish the requested property for that subject. Is there a more specific part of the request I can check?",
+        "sources": [],
+        "nativeStatus": "tool_stopped",
+        "failed": false,
+        "interpretation": [
+          "@g1 semantic-goal.query concept=\"volume\" possessor=\"Lysara\""
+        ]
+      }
+    }
+  ]
+}

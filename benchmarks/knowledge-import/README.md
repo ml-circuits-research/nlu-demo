@@ -51,3 +51,27 @@ SQLite outside Git. The opt-in runtime provider still needs ordinary Node
 chat evaluation after real data installation. Source integrity, planner
 composition and final-answer quality are distinct measurements.
 [Importer and pilot reproduction](https://github.com/ml-circuits-research/goal-to-tool/blob/4162d991bb05a82e399a47122dd0698fab134bf3/docs/knowledge/rdf-import.md)
+
+## Ordinary Node provider integration
+
+The opt-in provider now uses the shared named-property goal. Field resolution
+uses source ontology labels and asserted SHACL paths, while source selection
+comes from each tool's own capability. Machine observations retain typed
+lexical values and exact qualifiers. Partial reads publish a separate
+`sourced-rdf-values` fact with enumeration completeness, while the requested
+scalar answer remains unproved. A pure consumer test changes its output
+with the observed lexical value and does not execute without that premise.
+
+Root separately authored four English turns against a new synthetic RDF
+release with a renamed provider. A precise decimal survived unchanged.
+A qualified scalar and two distinct values initially disappeared after a
+later source miss ended the native run as `tool_stopped`. The corrected
+presenter retains their actual citations and unresolved status. An absent
+value remains uncited. All four semantic readings were faithful and
+unchanged. [Independent before/after replies](property-root-review.json)
+
+The repaired scope includes 973 toolkit tests, ordinary Node integration
+and invalid/stale/forged observation controls. These authored regressions
+prove specific data-flow and presentation behavior, not broad answer
+quality or GPT-2 parity. Public transfer awaits installation of the complete
+data release; the full conversion is running outside Git.
