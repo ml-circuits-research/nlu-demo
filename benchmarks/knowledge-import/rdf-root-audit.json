@@ -1,0 +1,1245 @@
+{
+  "scope": "Independent root review of emitted actual pilot SOP versus compact SQLite; no final-chat quality claim.",
+  "seed": "root-rdf-review-v1",
+  "sampling": "Ten hash-selected SOP shards per component (all if fewer), up to five independently hash-selected occurrences per shard.",
+  "occurrences": 230,
+  "components": {
+    "schema": 30,
+    "taxonomy": 50,
+    "facts": 50,
+    "labels": 50,
+    "meta": 50
+  },
+  "visitedTerms": {
+    "iri": 766,
+    "blank": 24,
+    "literal": 182,
+    "quoted": 50
+  },
+  "languageVisits": {
+    "en": 18,
+    "": 97,
+    "fr": 5,
+    "zh": 1,
+    "uk": 2,
+    "ja": 2,
+    "it": 3,
+    "nl": 2,
+    "mt": 1,
+    "eu": 2,
+    "hy": 1,
+    "tt": 1,
+    "myv": 1,
+    "de-at": 1,
+    "sl": 2,
+    "bg": 1,
+    "gsw": 1,
+    "pt": 2,
+    "es": 1,
+    "de": 3,
+    "ko": 1,
+    "ca": 1,
+    "fa": 2,
+    "id": 2,
+    "mul": 1,
+    "ar": 2,
+    "nds": 1,
+    "hi": 1,
+    "eml": 2,
+    "tr": 1,
+    "ru": 3,
+    "ky": 1,
+    "mr": 1,
+    "nb": 1,
+    "co": 1,
+    "bar": 1,
+    "nds-nl": 1,
+    "diq": 1,
+    "sv": 1,
+    "vo": 1,
+    "lij": 1,
+    "br": 1,
+    "is": 1,
+    "zh-tw": 1,
+    "jv": 1,
+    "en-gb": 1,
+    "el": 1,
+    "lmo": 1,
+    "ga": 1
+  },
+  "datatypeVisits": {
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#langString": 85,
+    "http://www.w3.org/2001/XMLSchema#integer": 16,
+    "http://www.w3.org/2001/XMLSchema#string": 6,
+    "http://www.w3.org/2001/XMLSchema#anyURI": 22,
+    "http://yago-knowledge.org/resource/Square_kilometre": 1,
+    "http://www.w3.org/2001/XMLSchema#date": 28,
+    "http://www.w3.org/2001/XMLSchema#gYear": 24
+  },
+  "quotedOccurrences": 50,
+  "indexPlans": "Both forward and reverse plans used their declared indexes for every sampled occurrence.",
+  "checks": [
+    {
+      "component": "schema",
+      "ordinal": 5375,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 5366,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 5508,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 5381,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 5408,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 3605,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 3358,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 3650,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 4235,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 3919,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 2580,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 2829,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 2636,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 2619,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 2583,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 313,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 789,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 452,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 878,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 870,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 4932,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 5181,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 5064,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 5229,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 4797,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 1821,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 1397,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 1735,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 1353,
+      "quoted": false
+    },
+    {
+      "component": "schema",
+      "ordinal": 1391,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 53184,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 53235,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 52960,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 52567,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 53203,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 546606,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 546731,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 546498,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 545936,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 546124,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 6310,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 6777,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 6313,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 6700,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 5955,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 797109,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 797272,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 797191,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 796332,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 796505,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 440693,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 441347,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 440857,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 440753,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 441081,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 259519,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 259268,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 259846,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 259843,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 259512,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 790072,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 789763,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 789251,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 789844,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 789684,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 329715,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 328990,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 329189,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 328966,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 328969,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 630822,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 630261,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 630792,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 630869,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 630280,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 600695,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 600454,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 600597,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 600778,
+      "quoted": false
+    },
+    {
+      "component": "taxonomy",
+      "ordinal": 600235,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 76073,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 75694,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 76223,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 76497,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 75656,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 130897,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 131774,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 130742,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 131363,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 131757,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 332309,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 332828,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 332239,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 332815,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 332704,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 390337,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 390920,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 390618,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 391076,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 390956,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 922609,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 922213,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 922376,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 922097,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 921898,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 685374,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 686030,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 685441,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 685415,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 686205,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 715797,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 716100,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 716221,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 715610,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 715999,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 253833,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 253358,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 253598,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 253877,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 253411,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 170858,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 170798,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 170988,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 171183,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 170802,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 663505,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 662746,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 663074,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 662721,
+      "quoted": false
+    },
+    {
+      "component": "facts",
+      "ordinal": 663418,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 840429,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 840222,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 840199,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 840175,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 840140,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 713430,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 713922,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 713398,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 714213,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 714148,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 151391,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 150928,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 151641,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 151025,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 151395,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 326805,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 327346,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 327199,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 327058,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 327103,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 756736,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 756209,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 756238,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 756059,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 755975,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 564959,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 564302,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 565196,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 564422,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 564893,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 450015,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 449896,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 449285,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 449760,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 450064,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 806713,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 807121,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 806979,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 806716,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 806356,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 241576,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 241807,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 241296,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 241122,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 241181,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 813228,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 814089,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 813761,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 813321,
+      "quoted": false
+    },
+    {
+      "component": "labels",
+      "ordinal": 813272,
+      "quoted": false
+    },
+    {
+      "component": "meta",
+      "ordinal": 103160,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 103053,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 103363,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 103285,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 103458,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 40270,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 40396,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 40334,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 40349,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 40382,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 61536,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 61282,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 61498,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 61584,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 61287,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 594097,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 594073,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 594648,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 594652,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 594034,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 481789,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 481909,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 481441,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 481464,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 481575,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 202588,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 202295,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 202590,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 202371,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 202445,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 649775,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 650167,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 649461,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 649505,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 649460,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 160126,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 159727,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 159844,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 160200,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 160165,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 832165,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 831817,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 832002,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 832251,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 831825,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 478230,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 478669,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 478219,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 478577,
+      "quoted": true
+    },
+    {
+      "component": "meta",
+      "ordinal": 478546,
+      "quoted": true
+    }
+  ],
+  "sourceRelease": "YAGO 4.6.0",
+  "sourceLicense": "CC-BY-4.0",
+  "source": "https://zenodo.org/records/10949648",
+  "canonicalPilotToolkit": "509ba6d37e9c488f899888e9f61e595616b5b23e",
+  "compactDatabaseToolkit": "6bf76036fc78946a03220af1afd0bd19631902f8",
+  "sourceArchiveSha256": {
+    "yago-4.6-facts.zip": "f9b57f355f0b1f8bf5b968ac20f33778fce2b521c675c5a7d28f0afd4f1c14b1",
+    "yago-4.6-labels.zip": "aa189157fd48892a4b63d3063a838be03c09de65fe320374d774252bbee1774e",
+    "yago-4.6-meta.zip": "d551720dc88efa941378d0edf374e8308db62f0d87b2bf235d92dc202591c964",
+    "yago-4.6-taxonomy.zip": "6cc9f409ee96208dbba79d571e0471b69efc73d0f2384c3250e8b27942a95278",
+    "yago-4.6-schema.zip": "01a4f4fd80a04ce38375163993644e8370da3b6761b3e8cc703be97cc5a3d07a"
+  }
+}

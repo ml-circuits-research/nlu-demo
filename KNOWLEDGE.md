@@ -22,3 +22,18 @@ qualifiers and claim ranks. The imported alias alternatives can be ambiguous.
 The current Pages release inventory continues to describe the shipped assets.
 [Source format and release](https://deepgraphlearning.github.io/project/wikidata5m)
 [Acquisition and integration status](fail-proposal/missing-data.md#complete-wikidata5m-graph-acquisition)
+
+YAGO 4.6.0 supplies the next structured-source intake: complete published
+English-entity fact and label components, full taxonomy/schema and statement
+metadata. A generic streaming importer has converted a bounded pilot of
+4,005,536 occurrences into validated modular SOP and indexed SQLite. Root
+independently reconstructed 230 sampled source occurrences, including 50
+quoted metadata statements, without a mismatch. [Independent audit](benchmarks/knowledge-import/rdf-root-audit.json)
+
+These are acquired and build-tested sources, not current chat knowledge.
+The complete census checked 269,849,189 parsed occurrences and zero
+oversized records. Capacity-guarded full conversion and SOP-described runtime
+providers remain separate stages. The importer preserves dates, custom
+quantity datatypes, source qualifiers and language tags; later tools must
+respect those meanings before comparing or aggregating values.
+[Source scope and status](fail-proposal/missing-data.md#yago-structured-literals-taxonomy-and-statement-metadata)

@@ -176,7 +176,28 @@ quoted metadata statements, against exact reconstructed database terms
 and both lookup indexes. Prefix-based full-output estimates remain
 uncertain because source ordering is not a representative sample. The
 original whole-component index build exceeds safe scratch headroom;
-bounded indexing is being measured before any full import.
+online indexing now bounds transactions and avoids a whole-component disk
+sort. On the identical pilot it uses 555,220,992 SQLite bytes versus
+536,244,224 with bulk indexes. The largest observed online rollback journal
+was 27,353,672 bytes. Capacity checks retain 25 GiB free plus a 128 MiB
+working allowance. These are measured pilot bounds, not proof of a final
+whole-corpus footprint.
+
+A complete one-core census subsequently parsed all five archives and
+verified their source bytes. It found 269,849,189 occurrences: 74,496,996
+facts, 185,924,920 label-component records, 6,221,745 metadata statements,
+3,199,992 taxonomy statements and 5,536 schema statements. Every metadata
+statement has a quoted subject. The largest measured one-occurrence SOP
+envelope is 2,573 bytes; zero exceed the shard limit. The scan took 14m25s
+with about 199 MiB peak RSS. Histograms are occurrence counts, not unique
+entity counts. [Complete scan artifacts](../benchmarks/knowledge-import/README.md)
+
+Exact occurrence counts combined with the pilot's per-component storage
+rates project about 42.34 GiB for full SOP plus online-indexed SQLite.
+Later term uniqueness and index growth remain uncertain. Full conversion
+is authorized under the resource guard, using independent atomic component
+packs so a late stop preserves earlier completed components. No incomplete
+rollup may be loaded as a complete release.
 
 This source is not yet available to chat. The next integration needs
 source-scoped identity and literal-reading capabilities whose contracts
