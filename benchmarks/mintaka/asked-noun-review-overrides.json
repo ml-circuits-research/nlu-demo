@@ -1,0 +1,147 @@
+{
+  "overrides": [
+    {
+      "arm": "earlier",
+      "id": "984408f9",
+      "after": "acceptable",
+      "reason": "The reference names Dallas, but both returned teams independently share the six-title maximum in the dataset period. Credit the valid tied alternative.",
+      "sources": [
+        "https://www.patriots.com/news/game-notes-patriots-tie-pittsburgh-with-six-super-bowl-wins"
+      ],
+      "before": "plausible_wrong"
+    },
+    {
+      "arm": "earlier",
+      "id": "d795db8c",
+      "after": "acceptable",
+      "reason": "1893 is the original Stanley Cup award year. The 1918 reference concerns a later league era and is not a reason to reject this correct answer.",
+      "sources": [
+        "https://www.nhl.com/news/how-stanley-cup-came-to-be-287700534"
+      ],
+      "before": "plausible_wrong"
+    },
+    {
+      "arm": "earlier",
+      "id": "e8854782",
+      "after": "partial",
+      "reason": "More than fifty is a true useful lower bound but leaves the requested novel count unresolved; do not award full completion for this approximation.",
+      "sources": [],
+      "before": "acceptable"
+    },
+    {
+      "arm": "earlier",
+      "id": "7667a3ed",
+      "after": "partial",
+      "reason": "India is the correct intermediate country for the nested currency question. The rupee is still missing. Credit intermediate meaning, not a complete answer.",
+      "sources": [],
+      "before": "plausible_wrong"
+    },
+    {
+      "arm": "gpt2",
+      "id": "28567342",
+      "after": "plausible_wrong",
+      "reason": "The purported partial birth date is wrong (April 8 versus October 9) and the reply never gives the requested age.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/John_Lennon"
+      ],
+      "before": "partial"
+    },
+    {
+      "arm": "gpt2",
+      "id": "2b7af3c3",
+      "after": "plausible_wrong",
+      "reason": "The leading yes is correct, but the added four Sydney golds and four Athens golds are false: no Sydney medals and six Athens golds.",
+      "sources": [
+        "https://usopm.org/michael-phelps/"
+      ],
+      "before": "acceptable"
+    },
+    {
+      "arm": "gpt2",
+      "id": "5e81e3da",
+      "after": "plausible_wrong",
+      "reason": "The stated 1871 date is itself in the nineteenth century, contradicting the leading no. A reference-matching polarity does not repair the final claim.",
+      "sources": [],
+      "before": "acceptable"
+    },
+    {
+      "arm": "gpt2",
+      "id": "7ed1858c",
+      "after": "plausible_wrong",
+      "reason": "The title is correct but the added original release year 1928 is false; it was 1927.",
+      "sources": [
+        "https://catalog.afi.com/Catalog/moviedetails/1535"
+      ],
+      "before": "acceptable"
+    },
+    {
+      "arm": "gpt2",
+      "id": "9e70609f",
+      "after": "plausible_wrong",
+      "reason": "SC is the sequel, not a remake of the first game. The matching title does not license this false added assertion.",
+      "sources": [
+        "https://automaton-media.com/en/news/if-trails-in-the-sky-1st-chapter-doesnt-get-a-sequel-our-fans-will-go-youve-got-to-be-kidding-me-nihon-falcom-ceo-on-future-releases/"
+      ],
+      "before": "acceptable"
+    },
+    {
+      "arm": "gpt2",
+      "id": "a259e175",
+      "after": "plausible_wrong",
+      "reason": "The added 2300-meter depth is materially wrong for the deepest point, which is roughly 10900 meters.",
+      "sources": [
+        "https://oceanservice.noaa.gov/facts/oceandepth.html"
+      ],
+      "before": "acceptable"
+    },
+    {
+      "arm": "gpt2",
+      "id": "c04bf831",
+      "after": "plausible_wrong",
+      "reason": "Yangtze answers the Asian-river question, but the added world-longest ranking and 1000-mile length are both wrong.",
+      "sources": [
+        "https://www.usgs.gov/water-science-school/science/rivers-world-worlds-longest-rivers"
+      ],
+      "before": "acceptable"
+    },
+    {
+      "arm": "gpt2",
+      "id": "c835ba4a",
+      "after": "plausible_wrong",
+      "reason": "The year is correct, but the first gold event was the 400m individual medley, not 200m butterfly.",
+      "sources": [
+        "https://www.olympics.com/ioc/news/phelps-launches-his-olympic-medal-rush"
+      ],
+      "before": "acceptable"
+    },
+    {
+      "arm": "gpt2",
+      "id": "fe369729",
+      "after": "plausible_wrong",
+      "reason": "The correct yes is followed by a false Tony Award claim.",
+      "sources": [
+        "https://www.forbes.com/sites/hughmcintyre/2025/05/21/lady-gaga-is-one-step-away-from-her-egot/"
+      ],
+      "before": "acceptable"
+    },
+    {
+      "arm": "gpt2",
+      "id": "9bb3f490",
+      "after": "plausible_wrong",
+      "reason": "The unqualified son-and-war-death account is unsupported. The publicly disputed Loret claim does not establish parentage, and Loret lived until 1985. The yes reference is not authoritative on that dispute.",
+      "sources": [
+        "https://www.upi.com/Archives/1985/02/13/Man-who-claimed-to-be-Hitlers-son-dies/2992477118800/"
+      ],
+      "before": "acceptable"
+    }
+  ],
+  "reviewScope": "Root inspected every machine-positive/partial baseline and GPT-2 reply, all machine-wrong baseline replies, and all fourteen changed replies. Machine-wrong GPT-2 replies are not exhaustively independently adjudicated. Web checks target reference conflicts and materially false added assertions; this is limited review, not an independent complete fact check.",
+  "retainedDecisions": [
+    "Equivalent titles and correct independent ties/date alternatives are accepted even when the supplied reference differs.",
+    "A cited excerpt giving the requested fact is graded on final meaning even when the engine says its full proposition remains unresolved.",
+    "A correct year is accepted at year granularity for an unqualified when question; a loose novel-count lower bound receives partial credit.",
+    "Snapshot-sensitive short entertainment answers are assessed in the dataset period; no current-world freshness claim is made.",
+    "The unqualified Hitler son/war-death claim is not certified by a matching yes reference.",
+    "No all-cause percentages are inferred from the presence of a fallback path, a row miss or a schema-valid circuit."
+  ]
+}

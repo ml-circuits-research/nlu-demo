@@ -1,0 +1,797 @@
+{
+  "protocol": "ASKED-NOUN-PROTOCOL.md",
+  "selection": {
+    "source": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+    "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+    "sourceSha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+    "seed": "mintaka-independent-asked-noun-alignment-v10",
+    "perComplexity": 25,
+    "rows": 225,
+    "excludedPanels": [
+      "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+      "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe",
+      "789b7f2a7ba502e1bd709d321b52e1fe2c838e6003aa39b1026453ca75b0ed3b",
+      "8e6a89371ec0bd776aa9a12e67e9957457b17f7764e65d4bdb4e3774fdc17dab",
+      "d893fdc2931dc8bbd460c250a29064b8e0612c5b198aab696f7ae49fded2c995",
+      "aaaec327467b498cefa54f5f2fb9cb5be06afcd101f16eea76fd3383bc2645a2",
+      "59098c4cc7224c596ea6cb68c504a1c7ccbbb5bf46d96255e6eedecab93528ac",
+      "048feba9cababc6ac721798730abd8a71e7f44c29f131f1031e09a788c1434e1",
+      "7317a912c3aee6f3c10e62edb3b60ef8a1166ff1db9be3ff5a3e2ed2fdc81764"
+    ],
+    "inputSha256": "a66d694dd51f3552074911222d140db60b07dfc63593247fa0679051bd42d79a",
+    "referencesSha256": "384e98c0632763cc289438c7ced2a18adba6b8b36ae42a9cc82486a895b3630f"
+  },
+  "freeze": {
+    "runtime": {
+      "goal-to-tool": "9b1493bbf0a355f060b78d73bca6d5a08bb7eeb3",
+      "nlu-demo": "0bb456d11cb981efb7b96df5565292643dcf6dda"
+    },
+    "earlierRuntime": {
+      "goal-to-tool": "33ef75b2eb54c562b58fe3f5025cb26cf956807a",
+      "nlu-demo": "f6ac80c1e24c593ccd2f2e741ce85f9b45608a61"
+    },
+    "reader": {
+      "modulePath": "/tmp/native-asked-noun-freeze-v1/nlu-assets/soplang-nlu.mjs",
+      "assetDirectory": "/tmp/native-asked-noun-freeze-v1/nlu-assets",
+      "moduleSha256": "4575dad207f3c8d6ddb9553b308d6caaf812c8022ce5a5c3ab1b9021c8b5c3b7",
+      "assetSha256": {
+        "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
+        "rvss.zip": "96372719faaa5947e0b7ceed1b586066ec0d742c577202f0ff4d08f66c46c978",
+        "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
+        "soplang-nlu-assets.zip": "eda93e8b6a4a768752be61e45c68866f1c694debfe1668bfc7f6038f9eacfa6d"
+      },
+      "revision": "ac5d9a231e86da225275a809ad7701a501ff2dec",
+      "defaults": {
+        "timekind": true,
+        "discourse": true,
+        "implicit": false,
+        "forpurpose": false,
+        "linkscore": true,
+        "linkroles": true,
+        "shownreply": true,
+        "timevalue": true,
+        "standing": true,
+        "copulaall": true,
+        "verbwords": true,
+        "keeplinking": true,
+        "lastline": false,
+        "examplelayout": true,
+        "contextmerge": true,
+        "turndecay": true,
+        "possessordef": true,
+        "namesubset": true,
+        "dotted": true,
+        "segfragment": false,
+        "segreaction": true,
+        "segcrash": true,
+        "segmaterial": true,
+        "segoptions": true,
+        "segcoord": false,
+        "segfacts": true,
+        "segif": false,
+        "headthanks": true,
+        "headwrap": false,
+        "headphrasal": true,
+        "typeasks": true,
+        "typething": true,
+        "typewish": true,
+        "typeabsolute": true,
+        "typebe": false,
+        "typerulemain": false,
+        "typefiller": false,
+        "typemarker": true,
+        "typewishrule": false,
+        "typerole": false,
+        "goalsplit": false,
+        "goaltype": false,
+        "refscore": false,
+        "strandedask": true,
+        "pronounword": true,
+        "rootgap": true,
+        "afterstatement": true,
+        "relcoord": false,
+        "thanksfor": false,
+        "coordrel": false,
+        "copulamod": true,
+        "arithop": true,
+        "numargs": true,
+        "singular": true,
+        "whosubject": true,
+        "validwires": true,
+        "insitu": true,
+        "strandedend": true,
+        "blank": true,
+        "askedtime": true,
+        "ordergiven": true,
+        "phrasaltime": true,
+        "sofar": true,
+        "fragsearch": true,
+        "titleowner": true,
+        "askedwire": true
+      },
+      "provenance": {
+        "codeTree": "31966df7e4b1fb8926297bc210c5d059a4b6322d",
+        "defaultsSha256": "0455f8b7f86d242d22adf2ccb92ecc25413f23c8a5e0a2378ebdd6c77e991b97",
+        "portableMode": "Node-only isolated bundle of pinned source; --bundle-only; no rule environment overrides",
+        "pinEffectiveOptionalFlags": {
+          "refscore": false,
+          "refscoretie": "unavailable at pin",
+          "askedwire": true
+        }
+      }
+    },
+    "frozenConfiguration": {
+      "rdf-config.json": "ad64c06c15ff171476a407ea97499a0078c3196ad6fa330b1f32552bc8c5d7a8",
+      "nlu-config.json": "e31c651bfc82972a96bc7d890644518f24c13b5b3f4928f740dcc557a61702ed"
+    },
+    "protocolSha256": "7cad63940232f2d4d0a768ab3c20e1d3cf23d2c3125c8b720c3581d58d17bc09",
+    "arms": {
+      "earlier": "earlier runtime, packaged reader",
+      "consumer": "new runtime, packaged reader",
+      "reader": "new runtime, pinned reader"
+    }
+  },
+  "arms": [
+    {
+      "arm": "earlier",
+      "host": "f6ac80c1e24c593ccd2f2e741ce85f9b45608a61",
+      "toolkit": "33ef75b2eb54c562b58fe3f5025cb26cf956807a",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 194,
+        "plausible_wrong": 5,
+        "acceptable": 22,
+        "partial": 4
+      },
+      "byComplexity": {
+        "comparative": {
+          "unanswered": 20,
+          "plausible_wrong": 2,
+          "acceptable": 3
+        },
+        "count": {
+          "unanswered": 20,
+          "partial": 3,
+          "acceptable": 2
+        },
+        "difference": {
+          "unanswered": 25
+        },
+        "generic": {
+          "unanswered": 18,
+          "acceptable": 6,
+          "plausible_wrong": 1
+        },
+        "intersection": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "multihop": {
+          "unanswered": 24,
+          "partial": 1
+        },
+        "ordinal": {
+          "unanswered": 17,
+          "acceptable": 7,
+          "plausible_wrong": 1
+        },
+        "superlative": {
+          "unanswered": 22,
+          "acceptable": 2,
+          "plausible_wrong": 1
+        },
+        "yesno": {
+          "unanswered": 24,
+          "acceptable": 1
+        }
+      },
+      "citedTurns": 54,
+      "exceptions": 0,
+      "meanMs": 2261.278404111111,
+      "options": {
+        "typedComparisons": true,
+        "graphRelationalQueries": true,
+        "compositionalGraphQueries": true,
+        "propertyHypotheses": {
+          "mode": "semantic",
+          "vocabularySha256": "2749f5c966c8d96e8efa4fbd721c68daf28b28091640c327aec21fcaae64678b",
+          "modelSha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+          "manifestSha256": "1ade29ad6818fb558d97d932637b860532cfa84de456692dbb50ce945bd9f542",
+          "vocabularyRelease": "80673a69bf0192c8517852a9a2a414cda16ef67f9ccd7b6d8b0345fd3ee68fa4",
+          "vectorSha256": "6c324cea67e212b0b801df8ebcea3f3ee83c585de3a49f3c588fd343e8c39d36",
+          "scalesSha256": "ae6496efa334a8b59987784f1f8223008e84a19ed170d34bbbf4b030f351c021"
+        },
+        "rdfProperty": {
+          "configSha256": "ad64c06c15ff171476a407ea97499a0078c3196ad6fa330b1f32552bc8c5d7a8",
+          "manifestSha256": "4ea4a492ed8b7cbe19f39b410bd18686eba7a832836e1427159807b2012d39b7",
+          "profileSha256": "23a63c8321d97c592b63e274cd95052a4b0cf829e61fabaf606d762d2d50ee1d",
+          "identityBridgeSha256": "5451412b088599dfc13bd7fbe2d1c2671569144d8bff0018c922fc2db868f15f",
+          "measurementProfileSha256": [
+            "b25e2083c59f6c6ac8708fbc7a4c86e6a994a6edc564a49cfacb0000a628cc8f"
+          ],
+          "compositional": true,
+          "hypothesisPredicatesSha256": "24d65fa1385bfbddf3c5e4d32d7b8b7d89d9c34fafed74f70c47c08129d0868a"
+        },
+        "titleIndex": {
+          "manifestSha256": "76e05c39ee03e8f7ad30fda0209c4c36346af98b302d3dd613fabf41adc0e95e"
+        },
+        "nlu": {
+          "mode": "packaged",
+          "moduleSha256": "1e834f3c9ede72d72d49f0624527b3388c2bbae16374b97250eb61691098f14c",
+          "assetSha256": {
+            "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
+            "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
+            "rvss.zip": "96372719faaa5947e0b7ceed1b586066ec0d742c577202f0ff4d08f66c46c978",
+            "soplang-nlu-assets.zip": "03379d7e8750c56d9b1135093dd7cbc2c157ab3fc86ab26da2416b9869d2df80"
+          },
+          "revision": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
+          "manifestMatches": true,
+          "turnOptions": {
+            "reader": "auto",
+            "spellingMode": "off"
+          }
+        }
+      },
+      "officialTextMetrics": {
+        "exactMatch": 0.07555555555555556,
+        "f1": 0.05836611148186253,
+        "hits1": 0.07555555555555556
+      }
+    },
+    {
+      "arm": "consumer",
+      "host": "0bb456d11cb981efb7b96df5565292643dcf6dda",
+      "toolkit": "9b1493bbf0a355f060b78d73bca6d5a08bb7eeb3",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 194,
+        "plausible_wrong": 5,
+        "acceptable": 22,
+        "partial": 4
+      },
+      "byComplexity": {
+        "comparative": {
+          "unanswered": 20,
+          "plausible_wrong": 2,
+          "acceptable": 3
+        },
+        "count": {
+          "unanswered": 20,
+          "partial": 3,
+          "acceptable": 2
+        },
+        "difference": {
+          "unanswered": 25
+        },
+        "generic": {
+          "unanswered": 18,
+          "acceptable": 6,
+          "plausible_wrong": 1
+        },
+        "intersection": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "multihop": {
+          "unanswered": 24,
+          "partial": 1
+        },
+        "ordinal": {
+          "unanswered": 17,
+          "acceptable": 7,
+          "plausible_wrong": 1
+        },
+        "superlative": {
+          "unanswered": 22,
+          "acceptable": 2,
+          "plausible_wrong": 1
+        },
+        "yesno": {
+          "unanswered": 24,
+          "acceptable": 1
+        }
+      },
+      "citedTurns": 54,
+      "exceptions": 0,
+      "meanMs": 2633.150959737778,
+      "options": {
+        "typedComparisons": true,
+        "graphRelationalQueries": true,
+        "compositionalGraphQueries": true,
+        "propertyHypotheses": {
+          "mode": "semantic",
+          "vocabularySha256": "2749f5c966c8d96e8efa4fbd721c68daf28b28091640c327aec21fcaae64678b",
+          "modelSha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+          "manifestSha256": "1ade29ad6818fb558d97d932637b860532cfa84de456692dbb50ce945bd9f542",
+          "vocabularyRelease": "80673a69bf0192c8517852a9a2a414cda16ef67f9ccd7b6d8b0345fd3ee68fa4",
+          "vectorSha256": "6c324cea67e212b0b801df8ebcea3f3ee83c585de3a49f3c588fd343e8c39d36",
+          "scalesSha256": "ae6496efa334a8b59987784f1f8223008e84a19ed170d34bbbf4b030f351c021"
+        },
+        "rdfProperty": {
+          "configSha256": "ad64c06c15ff171476a407ea97499a0078c3196ad6fa330b1f32552bc8c5d7a8",
+          "manifestSha256": "4ea4a492ed8b7cbe19f39b410bd18686eba7a832836e1427159807b2012d39b7",
+          "profileSha256": "23a63c8321d97c592b63e274cd95052a4b0cf829e61fabaf606d762d2d50ee1d",
+          "identityBridgeSha256": "5451412b088599dfc13bd7fbe2d1c2671569144d8bff0018c922fc2db868f15f",
+          "measurementProfileSha256": [
+            "b25e2083c59f6c6ac8708fbc7a4c86e6a994a6edc564a49cfacb0000a628cc8f"
+          ],
+          "compositional": true,
+          "hypothesisPredicatesSha256": "24d65fa1385bfbddf3c5e4d32d7b8b7d89d9c34fafed74f70c47c08129d0868a"
+        },
+        "titleIndex": {
+          "manifestSha256": "76e05c39ee03e8f7ad30fda0209c4c36346af98b302d3dd613fabf41adc0e95e"
+        },
+        "nlu": {
+          "mode": "packaged",
+          "moduleSha256": "1e834f3c9ede72d72d49f0624527b3388c2bbae16374b97250eb61691098f14c",
+          "assetSha256": {
+            "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
+            "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
+            "rvss.zip": "96372719faaa5947e0b7ceed1b586066ec0d742c577202f0ff4d08f66c46c978",
+            "soplang-nlu-assets.zip": "03379d7e8750c56d9b1135093dd7cbc2c157ab3fc86ab26da2416b9869d2df80"
+          },
+          "revision": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
+          "manifestMatches": true,
+          "turnOptions": {
+            "reader": "auto",
+            "spellingMode": "off"
+          }
+        }
+      },
+      "officialTextMetrics": {
+        "exactMatch": 0.07555555555555556,
+        "f1": 0.05836611148186253,
+        "hits1": 0.07555555555555556
+      }
+    },
+    {
+      "arm": "reader",
+      "host": "0bb456d11cb981efb7b96df5565292643dcf6dda",
+      "toolkit": "9b1493bbf0a355f060b78d73bca6d5a08bb7eeb3",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 196,
+        "plausible_wrong": 5,
+        "acceptable": 20,
+        "partial": 4
+      },
+      "byComplexity": {
+        "comparative": {
+          "unanswered": 20,
+          "plausible_wrong": 2,
+          "acceptable": 3
+        },
+        "count": {
+          "unanswered": 20,
+          "partial": 3,
+          "acceptable": 2
+        },
+        "difference": {
+          "unanswered": 25
+        },
+        "generic": {
+          "unanswered": 19,
+          "acceptable": 5,
+          "plausible_wrong": 1
+        },
+        "intersection": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "multihop": {
+          "unanswered": 24,
+          "partial": 1
+        },
+        "ordinal": {
+          "unanswered": 18,
+          "acceptable": 6,
+          "plausible_wrong": 1
+        },
+        "superlative": {
+          "unanswered": 22,
+          "acceptable": 2,
+          "plausible_wrong": 1
+        },
+        "yesno": {
+          "unanswered": 24,
+          "acceptable": 1
+        }
+      },
+      "citedTurns": 53,
+      "exceptions": 0,
+      "meanMs": 2243.2770488711108,
+      "options": {
+        "typedComparisons": true,
+        "graphRelationalQueries": true,
+        "compositionalGraphQueries": true,
+        "propertyHypotheses": {
+          "mode": "semantic",
+          "vocabularySha256": "2749f5c966c8d96e8efa4fbd721c68daf28b28091640c327aec21fcaae64678b",
+          "modelSha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+          "manifestSha256": "1ade29ad6818fb558d97d932637b860532cfa84de456692dbb50ce945bd9f542",
+          "vocabularyRelease": "80673a69bf0192c8517852a9a2a414cda16ef67f9ccd7b6d8b0345fd3ee68fa4",
+          "vectorSha256": "6c324cea67e212b0b801df8ebcea3f3ee83c585de3a49f3c588fd343e8c39d36",
+          "scalesSha256": "ae6496efa334a8b59987784f1f8223008e84a19ed170d34bbbf4b030f351c021"
+        },
+        "rdfProperty": {
+          "configSha256": "ad64c06c15ff171476a407ea97499a0078c3196ad6fa330b1f32552bc8c5d7a8",
+          "manifestSha256": "4ea4a492ed8b7cbe19f39b410bd18686eba7a832836e1427159807b2012d39b7",
+          "profileSha256": "23a63c8321d97c592b63e274cd95052a4b0cf829e61fabaf606d762d2d50ee1d",
+          "identityBridgeSha256": "5451412b088599dfc13bd7fbe2d1c2671569144d8bff0018c922fc2db868f15f",
+          "measurementProfileSha256": [
+            "b25e2083c59f6c6ac8708fbc7a4c86e6a994a6edc564a49cfacb0000a628cc8f"
+          ],
+          "compositional": true,
+          "hypothesisPredicatesSha256": "24d65fa1385bfbddf3c5e4d32d7b8b7d89d9c34fafed74f70c47c08129d0868a"
+        },
+        "titleIndex": {
+          "manifestSha256": "76e05c39ee03e8f7ad30fda0209c4c36346af98b302d3dd613fabf41adc0e95e"
+        },
+        "nlu": {
+          "mode": "local-portable",
+          "configSha256": "e31c651bfc82972a96bc7d890644518f24c13b5b3f4928f740dcc557a61702ed",
+          "moduleSha256": "4575dad207f3c8d6ddb9553b308d6caaf812c8022ce5a5c3ab1b9021c8b5c3b7",
+          "assetSha256": {
+            "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
+            "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
+            "rvss.zip": "96372719faaa5947e0b7ceed1b586066ec0d742c577202f0ff4d08f66c46c978",
+            "soplang-nlu-assets.zip": "eda93e8b6a4a768752be61e45c68866f1c694debfe1668bfc7f6038f9eacfa6d"
+          },
+          "revision": "ac5d9a231e86da225275a809ad7701a501ff2dec",
+          "defaults": {
+            "timekind": true,
+            "discourse": true,
+            "implicit": false,
+            "forpurpose": false,
+            "linkscore": true,
+            "linkroles": true,
+            "shownreply": true,
+            "timevalue": true,
+            "standing": true,
+            "copulaall": true,
+            "verbwords": true,
+            "keeplinking": true,
+            "lastline": false,
+            "examplelayout": true,
+            "contextmerge": true,
+            "turndecay": true,
+            "possessordef": true,
+            "namesubset": true,
+            "dotted": true,
+            "segfragment": false,
+            "segreaction": true,
+            "segcrash": true,
+            "segmaterial": true,
+            "segoptions": true,
+            "segcoord": false,
+            "segfacts": true,
+            "segif": false,
+            "headthanks": true,
+            "headwrap": false,
+            "headphrasal": true,
+            "typeasks": true,
+            "typething": true,
+            "typewish": true,
+            "typeabsolute": true,
+            "typebe": false,
+            "typerulemain": false,
+            "typefiller": false,
+            "typemarker": true,
+            "typewishrule": false,
+            "typerole": false,
+            "goalsplit": false,
+            "goaltype": false,
+            "refscore": false,
+            "strandedask": true,
+            "pronounword": true,
+            "rootgap": true,
+            "afterstatement": true,
+            "relcoord": false,
+            "thanksfor": false,
+            "coordrel": false,
+            "copulamod": true,
+            "arithop": true,
+            "numargs": true,
+            "singular": true,
+            "whosubject": true,
+            "validwires": true,
+            "insitu": true,
+            "strandedend": true,
+            "blank": true,
+            "askedtime": true,
+            "ordergiven": true,
+            "phrasaltime": true,
+            "sofar": true,
+            "fragsearch": true,
+            "titleowner": true,
+            "askedwire": true
+          },
+          "build": {
+            "codeTree": "31966df7e4b1fb8926297bc210c5d059a4b6322d",
+            "defaultsSha256": "0455f8b7f86d242d22adf2ccb92ecc25413f23c8a5e0a2378ebdd6c77e991b97",
+            "portableMode": "Node-only isolated bundle of pinned source; --bundle-only; no rule environment overrides",
+            "pinEffectiveOptionalFlags": {
+              "refscore": false,
+              "refscoretie": "unavailable at pin",
+              "askedwire": true
+            }
+          },
+          "turnOptions": {
+            "reader": "auto",
+            "spellingMode": "off"
+          }
+        }
+      },
+      "officialTextMetrics": {
+        "exactMatch": 0.07111111111111111,
+        "f1": 0.05392166703741808,
+        "hits1": 0.07111111111111111
+      }
+    },
+    {
+      "arm": "gpt2",
+      "host": "GPT-2-XL-Q8_0",
+      "toolkit": "llama.cpp-1579b025",
+      "rows": 225,
+      "verdicts": {
+        "plausible_wrong": 149,
+        "acceptable": 44,
+        "partial": 1,
+        "obviously_wrong": 12,
+        "unanswered": 19
+      },
+      "byComplexity": {
+        "comparative": {
+          "plausible_wrong": 14,
+          "acceptable": 11
+        },
+        "count": {
+          "partial": 1,
+          "obviously_wrong": 2,
+          "plausible_wrong": 20,
+          "acceptable": 2
+        },
+        "difference": {
+          "plausible_wrong": 19,
+          "obviously_wrong": 2,
+          "unanswered": 3,
+          "acceptable": 1
+        },
+        "generic": {
+          "acceptable": 10,
+          "plausible_wrong": 8,
+          "obviously_wrong": 4,
+          "unanswered": 3
+        },
+        "intersection": {
+          "plausible_wrong": 12,
+          "unanswered": 8,
+          "obviously_wrong": 2,
+          "acceptable": 3
+        },
+        "multihop": {
+          "unanswered": 4,
+          "plausible_wrong": 16,
+          "acceptable": 3,
+          "obviously_wrong": 2
+        },
+        "ordinal": {
+          "plausible_wrong": 23,
+          "acceptable": 2
+        },
+        "superlative": {
+          "plausible_wrong": 22,
+          "acceptable": 2,
+          "unanswered": 1
+        },
+        "yesno": {
+          "acceptable": 10,
+          "plausible_wrong": 15
+        }
+      },
+      "citedTurns": 0,
+      "exceptions": 0,
+      "options": {},
+      "officialTextMetrics": {
+        "exactMatch": 0.13777777777777778,
+        "f1": 0.04281632178563125,
+        "hits1": 0.13777777777777778
+      }
+    }
+  ],
+  "transitions": [
+    {
+      "before": "earlier",
+      "after": "consumer",
+      "changedReplies": 6,
+      "verdictTransitions": {
+        "unanswered -> unanswered": 6
+      }
+    },
+    {
+      "before": "consumer",
+      "after": "reader",
+      "changedReplies": 8,
+      "verdictTransitions": {
+        "unanswered -> unanswered": 6,
+        "acceptable -> unanswered": 2
+      }
+    }
+  ],
+  "readingAudit": {
+    "checker": "9b1493bbf0a355f060b78d73bca6d5a08bb7eeb3",
+    "scope": "Schema validity and explicit noun identity of the selected interpretation circuits only; not semantic correctness. Stage-2 readings are display strings joining separately scoped circuits and are not parsed as one SOP document.",
+    "arms": {
+      "earlier": {
+        "turns": 225,
+        "validReadings": 243,
+        "totalReadings": 243,
+        "explicitQueriedNounTurns": 0,
+        "exceptions": 0
+      },
+      "consumer": {
+        "turns": 225,
+        "validReadings": 243,
+        "totalReadings": 243,
+        "explicitQueriedNounTurns": 0,
+        "exceptions": 0
+      },
+      "reader": {
+        "turns": 225,
+        "validReadings": 243,
+        "totalReadings": 243,
+        "explicitQueriedNounTurns": 6,
+        "exceptions": 0
+      }
+    },
+    "pairwise": [
+      {
+        "before": "earlier",
+        "after": "consumer",
+        "changedReadingTurns": []
+      },
+      {
+        "before": "consumer",
+        "after": "reader",
+        "changedReadingTurns": [
+          "14d3cc52",
+          "5f04cb1d",
+          "20ea9cbb",
+          "a5ab3ea8",
+          "45af1f8a",
+          "b7197748",
+          "11dd3a69",
+          "38c8baad",
+          "b195f9c1",
+          "55cce8c3",
+          "365cd2f5",
+          "cad7a356",
+          "60227b0b",
+          "b16f1d84",
+          "76c220bb",
+          "53ed6aa2",
+          "b7d2f4ca",
+          "c227b9b8",
+          "85e44103",
+          "673dbba8",
+          "62425129",
+          "cad361c5",
+          "d795db8c"
+        ]
+      }
+    ]
+  },
+  "judge": {
+    "model": "qwen4-35b-a3b",
+    "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+    "questions": 450,
+    "batches": 15,
+    "calibration": [
+      {
+        "batch": 1,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 2,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 3,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 4,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 5,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 6,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 7,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 8,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 9,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 10,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 11,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 12,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 13,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 14,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 15,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      }
+    ]
+  },
+  "changedJudge": {
+    "model": "qwen4-35b-a3b",
+    "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+    "questions": 14,
+    "batches": 1,
+    "calibration": [
+      {
+        "batch": 1,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      }
+    ]
+  },
+  "reviewScope": "Root inspected every machine-positive/partial baseline and GPT-2 reply, all machine-wrong baseline replies, and all fourteen changed replies. Machine-wrong GPT-2 replies are not exhaustively independently adjudicated. Web checks target reference conflicts and materially false added assertions; this is limited review, not an independent complete fact check."
+}

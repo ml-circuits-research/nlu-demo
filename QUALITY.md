@@ -12,6 +12,18 @@ coverage remain open.
 
 ## Current server experiments
 
+The tenth disjoint 225-question Mintaka panel gives 22 acceptable and four
+useful partial replies with both the earlier runtime and the revised runtime
+using its existing reader. The optional updated reader gives 20 acceptable
+and four partial replies; GPT-2 XL gives 44 acceptable and one partial.
+Runtime changes improve source attribution but add no answers on this panel.
+The two lost year answers expose unsupported consumers of explicit queried
+nouns, rather than demonstrated worse formalization. Keep the reader update
+optional while adding sound, separately declared tolerant evidence routes.
+All 675 symbolic turns completed without exceptions. This remains far below
+GPT-2 parity. [Matched runtime/reader controls, official metrics and review
+limits](benchmarks/mintaka/ASKED-NOUN-RESULTS.md)
+
 On 225 fresh Mintaka questions balanced over nine complexity types, the
 graph-enabled Node chat gave 12 reviewed acceptable replies, five wrong
 replies and 208 unanswered requests. The matched GPT-2 XL run gave 54

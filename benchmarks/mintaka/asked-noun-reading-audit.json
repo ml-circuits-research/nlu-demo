@@ -1,0 +1,63 @@
+{
+  "checker": "9b1493bbf0a355f060b78d73bca6d5a08bb7eeb3",
+  "scope": "Schema validity and explicit noun identity of the selected interpretation circuits only; not semantic correctness. Stage-2 readings are display strings joining separately scoped circuits and are not parsed as one SOP document.",
+  "arms": {
+    "earlier": {
+      "turns": 225,
+      "validReadings": 243,
+      "totalReadings": 243,
+      "explicitQueriedNounTurns": 0,
+      "exceptions": 0
+    },
+    "consumer": {
+      "turns": 225,
+      "validReadings": 243,
+      "totalReadings": 243,
+      "explicitQueriedNounTurns": 0,
+      "exceptions": 0
+    },
+    "reader": {
+      "turns": 225,
+      "validReadings": 243,
+      "totalReadings": 243,
+      "explicitQueriedNounTurns": 6,
+      "exceptions": 0
+    }
+  },
+  "pairwise": [
+    {
+      "before": "earlier",
+      "after": "consumer",
+      "changedReadingTurns": []
+    },
+    {
+      "before": "consumer",
+      "after": "reader",
+      "changedReadingTurns": [
+        "14d3cc52",
+        "5f04cb1d",
+        "20ea9cbb",
+        "a5ab3ea8",
+        "45af1f8a",
+        "b7197748",
+        "11dd3a69",
+        "38c8baad",
+        "b195f9c1",
+        "55cce8c3",
+        "365cd2f5",
+        "cad7a356",
+        "60227b0b",
+        "b16f1d84",
+        "76c220bb",
+        "53ed6aa2",
+        "b7d2f4ca",
+        "c227b9b8",
+        "85e44103",
+        "673dbba8",
+        "62425129",
+        "cad361c5",
+        "d795db8c"
+      ]
+    }
+  ]
+}
