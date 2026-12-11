@@ -1,0 +1,235 @@
+{
+  "scope": "Root-authored ordinary English Node regression and control. Not a public benchmark or accuracy sample. Original semantic readings unchanged. The previously available value became an attributed partial; no unsupported use relation was certified.",
+  "revisions": {
+    "before": {
+      "toolkit": "de478fdd10bbffd9e09c3450cb93b9ad756b21fe",
+      "host": "ac7cca69ea935b28a20c3d42faf034498126c5ee"
+    },
+    "after": {
+      "toolkit": "25c84ca5b29e220e111022bc91124a87e89d6ecd",
+      "host": "3986c7aa7dad17b5968b24aa00a7b27fd20414c5"
+    },
+    "fixed": {
+      "toolkit": "0f6de78aa5c25f14139c747ef37f238dddd1afc8",
+      "host": "374ae62"
+    }
+  },
+  "compositionalGraphQueries": false,
+  "outcomes": [
+    {
+      "phase": "before",
+      "graph": true,
+      "text": "What currency does Japan use?",
+      "answer": "The source records currency for Japan as Yen (JPY).",
+      "sources": [
+        {
+          "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+          "license": "CC-BY-4.0",
+          "packageDigest": "1e04e7d01327aae367ebf4dc5bafd8e8a9690b072f91478a517391378e4f8d3b",
+          "packageVersion": "1",
+          "datasets": [
+            "countries.sop"
+          ],
+          "id": "stored_1582",
+          "source": "GeoNames",
+          "title": "GeoNames",
+          "observedAt": null
+        }
+      ],
+      "readings": [
+        "@g1 semantic-goal.query concept=\"currency\" property=$q1\n@q1 semantic-goal.query concept=\"use\" tense=present agent=\"Japan\""
+      ],
+      "runStatuses": [
+        "solved"
+      ],
+      "handlers": [
+        "knowledge.offer-factual-source-property"
+      ]
+    },
+    {
+      "phase": "before",
+      "graph": true,
+      "text": "What is the capital of France?",
+      "answer": "The source records capital for France as Paris.",
+      "sources": [
+        {
+          "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+          "license": "CC-BY-4.0",
+          "packageDigest": "1e04e7d01327aae367ebf4dc5bafd8e8a9690b072f91478a517391378e4f8d3b",
+          "packageVersion": "1",
+          "datasets": [
+            "countries.sop"
+          ],
+          "id": "stored_1033",
+          "source": "GeoNames",
+          "title": "GeoNames",
+          "observedAt": null
+        }
+      ],
+      "readings": [
+        "@g1 semantic-goal.query concept=\"capital\" possessor=\"France\""
+      ],
+      "runStatuses": [
+        "solved"
+      ],
+      "handlers": [
+        "knowledge.offer-factual-source-property"
+      ]
+    },
+    {
+      "phase": "after",
+      "graph": true,
+      "text": "What currency does Japan use?",
+      "answer": "These passages did not supply relevant source evidence. Is there a more specific part of the request I can check?",
+      "sources": [],
+      "readings": [
+        "@g1 semantic-goal.query concept=\"currency\" property=$q1\n@q1 semantic-goal.query concept=\"use\" tense=present agent=\"Japan\""
+      ],
+      "runStatuses": [
+        "blocked"
+      ],
+      "handlers": [
+        "knowledge.offer-graph-source-property",
+        "public-scope.find-sources",
+        "public-scope.propose-span"
+      ]
+    },
+    {
+      "phase": "after",
+      "graph": true,
+      "text": "What is the capital of France?",
+      "answer": "The source records capital for France as Paris.",
+      "sources": [
+        {
+          "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+          "license": "CC-BY-4.0",
+          "packageDigest": "1e04e7d01327aae367ebf4dc5bafd8e8a9690b072f91478a517391378e4f8d3b",
+          "packageVersion": "1",
+          "datasets": [
+            "countries.sop"
+          ],
+          "id": "stored_1033",
+          "source": "GeoNames",
+          "title": "GeoNames",
+          "observedAt": null
+        }
+      ],
+      "readings": [
+        "@g1 semantic-goal.query concept=\"capital\" possessor=\"France\""
+      ],
+      "runStatuses": [
+        "solved"
+      ],
+      "handlers": [
+        "knowledge.offer-factual-source-property"
+      ]
+    },
+    {
+      "phase": "fixed",
+      "graph": false,
+      "text": "What currency does Japan use?",
+      "answer": "For Japan, GeoNames lists Yen (JPY) under Currency. The original relation or scope remains unresolved.",
+      "sources": [
+        {
+          "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+          "license": "CC-BY-4.0",
+          "packageDigest": "1e04e7d01327aae367ebf4dc5bafd8e8a9690b072f91478a517391378e4f8d3b",
+          "packageVersion": "1",
+          "datasets": [
+            "countries.sop"
+          ],
+          "id": "stored_1582",
+          "source": "GeoNames",
+          "title": "GeoNames",
+          "observedAt": null
+        }
+      ],
+      "readings": [
+        "@g1 semantic-goal.query concept=\"currency\" property=$q1\n@q1 semantic-goal.query concept=\"use\" tense=present agent=\"Japan\""
+      ],
+      "runStatuses": [
+        "blocked"
+      ],
+      "handlers": [
+        "public-scope.read-related-factual-values"
+      ]
+    },
+    {
+      "phase": "fixed",
+      "graph": false,
+      "text": "What is the capital of France?",
+      "answer": "Capital of France is Paris. Source GeoNames.",
+      "sources": [],
+      "readings": [
+        "@g1 semantic-goal.query concept=\"capital\" possessor=\"France\""
+      ],
+      "runStatuses": [
+        "solved"
+      ],
+      "handlers": [
+        "knowledge.intent.lookup-fact"
+      ]
+    },
+    {
+      "phase": "fixed",
+      "graph": true,
+      "text": "What currency does Japan use?",
+      "answer": "For Japan, GeoNames lists Yen (JPY) under Currency. The original relation or scope remains unresolved.",
+      "sources": [
+        {
+          "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+          "license": "CC-BY-4.0",
+          "packageDigest": "1e04e7d01327aae367ebf4dc5bafd8e8a9690b072f91478a517391378e4f8d3b",
+          "packageVersion": "1",
+          "datasets": [
+            "countries.sop"
+          ],
+          "id": "stored_1582",
+          "source": "GeoNames",
+          "title": "GeoNames",
+          "observedAt": null
+        }
+      ],
+      "readings": [
+        "@g1 semantic-goal.query concept=\"currency\" property=$q1\n@q1 semantic-goal.query concept=\"use\" tense=present agent=\"Japan\""
+      ],
+      "runStatuses": [
+        "blocked"
+      ],
+      "handlers": [
+        "knowledge.offer-graph-source-property",
+        "public-scope.read-related-factual-values"
+      ]
+    },
+    {
+      "phase": "fixed",
+      "graph": true,
+      "text": "What is the capital of France?",
+      "answer": "The source records capital for France as Paris.",
+      "sources": [
+        {
+          "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+          "license": "CC-BY-4.0",
+          "packageDigest": "1e04e7d01327aae367ebf4dc5bafd8e8a9690b072f91478a517391378e4f8d3b",
+          "packageVersion": "1",
+          "datasets": [
+            "countries.sop"
+          ],
+          "id": "stored_1033",
+          "source": "GeoNames",
+          "title": "GeoNames",
+          "observedAt": null
+        }
+      ],
+      "readings": [
+        "@g1 semantic-goal.query concept=\"capital\" possessor=\"France\""
+      ],
+      "runStatuses": [
+        "solved"
+      ],
+      "handlers": [
+        "knowledge.offer-factual-source-property"
+      ]
+    }
+  ]
+}

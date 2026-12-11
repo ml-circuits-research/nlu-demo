@@ -83,3 +83,11 @@ A separate offline audit used the public panels' annotated entity IDs **after in
 Exact source aliases uniquely matched the intended question mention for 212/328 and 232/345 entity occurrences. Twelve and nineteen more were ambiguous but included the intended identity. The remaining 104 and 94 mention strings were not aliases of the annotated identity. Thus, missing entities alone cannot explain the very low final answer rate. Identity grounding, relational interpretation and incremental obligations remain substantial gaps. Literal dates, counts and boolean answers need separate capabilities and source support.
 
 [Aggregate audit and source revisions](graph-source-coverage.json) · [Read-only reproduction script](graph-source-coverage.mjs). Run the script with the graph database, original Mintaka test JSON, two prepared panel inputs, frozen toolkit root and a new output path. It makes only indexed existence, alias and direct-edge queries; it neither edits the database nor fits a runtime rule.
+
+## Retaining facts while preserving semantic scope
+
+An inherited projector treated possession, partitive membership, purpose and use as the same property-owner relation. Preserving their distinct meanings exposed a public Node regression: a known source value disappeared because only the direct factual compatibility API could still produce its partial receipt. Root reproduced the loss with unchanged original semantic circuits and a separate direct-property control.
+
+The native related-value provider now publishes cited candidate context while the original scoped root remains blocked. When no provider can establish the root, a specifically declared read-only evidence investigation may run in tolerant mode after complete blocked search; it does not manufacture a verified effect. Strict mode retains the previous requirement. Root independently checked the repaired reply both with and without the optional graph. The direct-property control remained solved; its pre-existing default compatibility route has an inline source name but no clickable citation array. [Before, regression and fixed ordinary replies](property-scope-root-review.json)
+
+This four-turn follow-up validates information retention and open-goal status. It does not establish general accuracy. Fresh 225-question transfer is running separately.
