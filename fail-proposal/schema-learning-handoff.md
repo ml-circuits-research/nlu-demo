@@ -231,10 +231,18 @@ quality/diversity evidence, not an agent or language score. Development/test
 splits were not downloaded. See the [intake and executable-feedback design](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/intuition/learning-environments.md)
 for provenance, replay code, leakage boundaries and unresolved source bindings.
 
-The Node reader is pinned to upstream `a83e942`, source tree
+The archived P11 benchmark reader is pinned to upstream `a83e942`, source tree
 `702404644aee61f7de1be878d4dbd13b7bcd9edf`. Exact module, converted model,
 defaults and source pins are in the public evaluation freeze. Current upstream
 research work is separate and is not committed by this session.
+
+The current release upgrade separately builds published reader `ba24630` and
+aligns the toolkit's SG contract to that version. It does not replace the
+archived P11 inputs, predictions or scores. Installed brainVSS c24 and rVSS
+d22seg weights are already current; the rebuild includes the current portable
+runtime, goal rules, schema, heads and defaults. The current reference scorer
+remains off because its published control evaluation did not justify enabling
+it. See the current experiment review for parity and integration evidence.
 
 The earlier decimal-checker dependency is resolved. Toolkit `451f449` requires
 core `decimal`, which was initially available only in local upstream work.

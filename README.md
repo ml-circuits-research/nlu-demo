@@ -22,6 +22,15 @@ Keep the three source repositories beside this checkout. Build symbolic-spell wi
 
 After changing only the host UI or worker modules, run `node scripts/release.mjs` with the installed bundles already in `docs/build`. Commit the generated content-addressed modules and the three HTML boot URLs. The static release keeps its current host graph and one predecessor with their matching tool modules and small archives. Syntax reader and passage-reader model archives keep their lazy URLs, so a host-only release can reuse the browser cache. Source modules remain the entry points for the Node runner.
 
+The release queue accepts an explicit full `nlu` commit to build that reader
+and its installed checkpoint archives in an isolated checkout. Without it,
+the queue preserves the shipped reader. An optional full `schemaChecker`
+commit pins verification independently; when omitted for a new reader it uses
+the `nlu` source. Model conversion uses `SOP_NLU_LOCAL_DATA` and the upstream
+portable converter. Inspect actual checkpoint members as well as archive
+hashes: ZIP timestamps can change without changing trained weights. Run the
+upstream portable parity checks and the integrated Node tests before publishing.
+
 To test an upgrade, run Chromium with a local debugging port and use `node tests/release-browser-probe.mjs http://localhost:9222 /path/to/016fce5-worktree/docs`. The probe serves both releases under the same project subpath, changes the files behind that origin, and reloads normally without clearing the cache.
 
 The [quality report](QUALITY.md) ranks the main causes of missed answers and links to measured changes and independent evaluations.

@@ -149,6 +149,48 @@ presentation improvement, not a newly answered question or a source read.
 The revised check judges that distinction rather than requiring a particular
 tool call. Neither request is inference knowledge or a learner example.
 
+## Current reader and integration upgrade
+
+Following the request to ship current models, the release now builds published
+NLU `ba24630b086b0c01219e64bffd33fdb5cda028ac`, replacing the old `ed585ec`
+distribution. The clean conversion uses installed defaults without model/head
+overrides. BrainVSS `v24-ka-c24-slim`, rVSS `vsa2k2hmm-d22seg-e1` and the supported
+goal-head weights are already the current installed checkpoints; this is not
+a new neural training run. The portable runtime, rule code, schemas and shared
+assets are rebuilt from current published source. The reference scorer remains
+off under its documented default: the newer experimental scorer did not show
+a significant gain and broke controls. Spellchecker `253b3dc` is already the
+latest published version, with identical shipped module and asset bytes.
+
+Four official upstream portability tests pass, including syntax/beam parity
+for both readers and semantic rule/head checks. A separate native-versus-portable
+goal-session probe matches 28/28 cases with no errors. The observed five-message
+brainVSS median is 96 ms native and 144 ms portable; this small runtime sample
+is not a general speed comparison. Parsed model-member SHA-256 values are:
+
+| Member | SHA-256 |
+| --- | --- |
+| `brainvss.bin` | `91f5581851987068f242389c1411fea62e46c6827921b29bc035a72a43cade94` |
+| `rvss.bin` | `b180898749f2aa7b51bbd03f730e6b158f1a4e54e346d71e56f4a1af16b823c7` |
+| `goal-heads.bin` | `7d9418442e0cda4901e10b7ce615a5f7b05f82513068665ae5cc23ff82491fef` |
+
+Toolkit `8b11143`/`484cda7` aligns the schema and generated profiles with date
+parts, decimal measurements/bounds and the result role. Previously, valid
+new reader packets could be rejected by the older validator. Admitting a slot
+does not establish a corresponding executable interpretation: unsupported
+clauses must remain open. Consumer checks accept new date/measurement circuits
+without treating them as solved requests. Actual Node addition and occupation
+queries still emit accepted live steps; a scoped date query reads evidence
+but remains unresolved rather than claiming a nonexistent result.
+
+Demo `6a65858` also removes syntax access from the primary semantic-only path.
+The existing Schema.org syntax-assisted interpretation remains in the explicit
+tolerant whole-question path. Strict projection checks and staged/native
+Schema.org controls pass (five tests), and new UI role labels preserve complete
+date/measurement descriptions. These fixes address two integration failures
+found by the first unpublished full release check; neither failure was hidden
+by deleting its test. Final release validation is recorded separately below.
+
 ## Previous studies remain intact
 
 - V3: [frozen inputs](schema-learning-v3/frozen.sop), [full archive](schema-learning-v3/library.sop), [negative outcomes](schema-learning-v3/outcomes.sop). Both arms remain 0/40.
