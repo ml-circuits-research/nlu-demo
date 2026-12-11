@@ -22,7 +22,9 @@ async function fixture(t){
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 ex:shade rdfs:label "Color"@en; sh:path ex:color .
 ex:texture rdfs:label "Texture"@en; sh:path ex:finish .
-ex:prism rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular" .
+ex:size rdfs:label "Width"@en; sh:path ex:width .
+ex:massShape rdfs:label "Mass"@en; sh:path ex:mass .
+ex:prism rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19 .
 `;
     const bytes=zipSync({'one.ttl':Buffer.from(data)});
     await writeFile(join(dir,'one.zip'),bytes);
@@ -67,6 +69,15 @@ test('ordinary Node property turns share an open scoped RDF release', {skip:!ins
         const second=await exchange(pipeline,'What is the texture of Orion Glass?',3);
         assert.match(second.final.answer,/granular/u);
         assert.equal(second.final.sources[0].sourceField,'urn:node:fixture:finish');
+        const open=await exchange(pipeline,'What is the width of Orion Glass?',4);
+        assert.equal(open.trace.status,'tool_stopped');
+        assert.equal(open.trace.calls.at(-1).tool,'public-property.find-sources');
+        assert.equal(open.final.status,'partial');
+        assert.match(open.final.answer,/17.*19/u);
+        assert.deepEqual(open.final.sources.map(row=>row.sourceField),['urn:node:fixture:width','urn:node:fixture:width']);
+        const absent=await exchange(pipeline,'What is the mass of Orion Glass?',5);
+        assert.notEqual(absent.final.status,'partial');
+        assert.deepEqual(absent.final.sources??[],[]);
         const unopened=await exchange(independent,'What is the color of Orion Glass?',1);
         assert.doesNotMatch(unopened.final.answer,/ultramarine/u);
         assert.deepEqual(unopened.final.sources??[],[]);
