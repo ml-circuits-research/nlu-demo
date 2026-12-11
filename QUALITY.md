@@ -68,6 +68,22 @@ investigations by schema compatibility, remaining obligations, cost and
 expected information. Keep source-specific facts out of the planner and
 measure these extensions on fresh populations.
 
+An implementation audit separates two intuition mechanisms. The loaded
+relevance-v3 network has 38 inputs, 24 hidden units and 961 learned
+parameters; it ranks proof premises. Ordinary chat does not currently
+install a learned whole-plan scorer. The available plan-ranking interface
+has six structural counts and only compares eligible plans at the minimum
+cost; higher-cost candidates are pruned before scoring. Many alternative
+single-read providers have identical counts. Increasing model size alone
+cannot distinguish them or create a missing semantic-to-goal mapping.
+Before training a replacement, measure whether a successful candidate
+exists in the eligible pool, whether its features distinguish it, and
+whether the current cost policy permits its selection. Source-owned
+descriptions of actual field/type support are another missing input;
+declared support must remain separate from whether a record has a value.
+[Plan features](https://github.com/ml-circuits-research/goal-to-tool/blob/04e7aef/lib/intuition/plans.mjs)
+· [Planner ordering](https://github.com/ml-circuits-research/goal-to-tool/blob/04e7aef/lib/planner.mjs)
+
 On a second disjoint 240-question PopQA panel, adding the complete graph
 source raised acceptable final replies from 22 to 57 after manual review. The matched GPT-2 XL
 arm gave 37. Reference-alias containment was 24, 42 and 42 respectively.
