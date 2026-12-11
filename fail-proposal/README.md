@@ -4,7 +4,7 @@ This is the single diagnostic proposal directory. The former `fails/` directory 
 
 | Boundary | Current record | Status |
 | --- | --- | --- |
-| Schema learning and intuition review | [Implementation and experiment handoff](schema-learning-handoff.md) | Offline proof schemata, proposed search guidance, deterministic learning environments and explicit review blockers; no neural training or runtime hint yet. |
+| Schema learning and intuition review | [Implementation and experiment handoff](schema-learning-handoff.md) | Contract-backed scalar schemata and optional primary reactive search hints; bounded controls, training-only executable corpus audit and a generated-arena design. No new neural model or broad QA gain. |
 | Goal solving, diagnosis and abstraction | [Persistent diagnosis guide](planning-diagnosis.md) | Controlled native search improves on a bounded family; broad public QA has no new gain. Priority is typed decomposition and structural schema generalization, with unassisted search as a control. |
 | Semantic reading and context | [Reader review](semantic-goal.md), [cases, resolved cases and controls](reader-cases.json) | Latest `a83e942`: 35 unique requests × two actual readers; 14 need further review, 14 former failure cases are resolved, seven remain controls. No exceptions. |
 | Explicit SG constraints → executable obligations | [Implementation handoff](goal-to-tool-implementation-handoff.md), [downstream priorities](downstream.md), [exact calendar values](date-value-consumer-contract.md) | Finite typed-source implementation and persistent Node controls pass. Generic proof reuse meets the four-family search target when enabled. Month-name values now bind through a separate calendar capability; other date representations remain open. |

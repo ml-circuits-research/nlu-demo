@@ -20,10 +20,10 @@ current hypotheses and controlled inspection procedure.
 | Stage | Implementation | Evidence and boundary |
 | --- | --- | --- |
 | Explicit composable obligations | `goal-to-tool/skills/typed-obligations/` | Nine separately described capabilities, independently evaluated finite-source results, source revisions, partial observations and provider substitution |
-| Generic search optimization | `goal-to-tool/lib/search.mjs`, `docs/typed-obligations/grounded-fact-sharing.md` | Same nine-cell matrix, three repeats: 18/27 solved off, 24/27 on; optional and off by default |
+| Generic search optimization | `goal-to-tool/lib/planner.mjs`, `docs/typed-obligations/grounded-fact-sharing.md` | Same nine-cell matrix, three repeats: 18/27 solved off, 24/27 on; optional and off by default |
 | Date normalization and scalar anchors | `skills/calendar-day/`, typed obligation projection | Strict Node controls preserve the original SG and require real binding receipts; no event-role or pronoun repair |
 | Real RDF providers | `skills/rdf-source/typed-obligations.mjs` | Complete pinned release; identity, enumeration, type and exact date reads. Qualified/conflicting/missing/limited evidence remains unknown and is retained in bounded diagnostics |
-| Offline proof schemata | `skills/proof-schemata/` | Extract checked scalar read/pure proofs, independently verify the final value, abstract into closed SOP graphs; not installed in runtime |
+| Proof schemata and optional guidance | `skills/proof-schemata/`, `lib/branch-shape.mjs` | Checked scalar proofs produce closed SOP schemes. An optional hint orders primary reactive branches at equal lower cost; the stored graph cannot execute |
 
 The proof-schemata experiment has six training executions across two chain
 shapes, four operator signatures and three source/provider pairs. Eight held-out
@@ -35,25 +35,42 @@ independently wrong receipt chain is excluded. A valid guarded proof abstains
 because this fragment cannot preserve its guard yet. This is same-family
 recognition, with no demonstrated new-family transfer or search acceleration.
 
+Subsequent contract-backed extraction (`f754dab`) preserves cross-role dataflow
+and anonymous typed input/output ports. A separate native fixture learns five
+cross-role links and matches two held-out executions, including renamed ports
+and a changed observed value. Independent parameters remain separate despite
+coincidentally equal training values. This is another same-family control,
+not evidence of transfer to unrelated structures.
+
+The optional hint (`ced0fc7`, work bounds strengthened in `010b7ff`) now has
+ordinary `runAgent` tests. On a scalar zero-cost chain with 30 equal-cost
+decoys, the unassisted arm exhausts cap 38 and the hinted arm independently
+solves with maximum 33 expansions in an invocation. At cap 1,024 both solve;
+cumulative work changes from 129 to 69 expansions. Repeated wall times are near
+parity. Nonzero-cost controls preserve optimum cost two, show no expansion gain
+and add slight overhead. No general latency or public QA gain is established.
+Lists/records, including the YAGO collection family, remain outside this hint.
+
 The [eleventh public evaluation](../benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md)
 is complete: eight current acceptable replies out of 225, 207 unanswered,
 versus 43 acceptable for fixed GPT-2 XL. Adding full YAGO and typed collection
 providers changes no useful verdict; those collection providers are never
 called. Source-only success and this public result must remain separate.
 
-## Review questions before planner integration
+## Review questions for schema guidance
 
 1. Does the learned graph preserve every dataflow equality implied by the
-   producing contracts? The current generalizer links repeated values only
-   within the same role name. It does not yet encode a contract-backed equality
-   such as a parent's `entity` and a child's differently named `anchor`.
-   Coincidentally equal constants must not become required equalities either.
-   Do not treat this prototype as a complete anti-unifier of arbitrary proofs.
+   producing contracts? `f754dab` resolves the same-role-only gap for supported
+   scalar contracts, including `entity` to `anchor`. It reconstructs unique
+   historical prerequisites and checked observed bindings. Ambiguous historical
+   support, constants inside fact roles, opaque values, guards and incompatible
+   nominal types still abstain. This is not a complete anti-unifier of proofs.
 2. Does template loading reject unknown fields, conditions, malformed references
    and unused/unowned fragments? Closed SOP validation must apply before
    matching. Commit `e035c5e` fixes the observed permissive recognizer and adds
    four focused controls. Silently ignoring a guard is unacceptable even in a
-   ranking hint; the cross-role dataflow gap in item 1 remains open.
+   ranking hint. `010b7ff` also bounds total matching work over shared DAGs;
+   limiting graph-node count alone was insufficient.
 3. Can source/revision identity, policies, polarity and unsupported evidence
    remain explicit? Unsupported structures must abstain rather than lose a
    condition. Opaque whole-question records do not expose their constraints.
@@ -63,22 +80,23 @@ called. Source-only success and this public result must remain separate.
 5. Is guidance useful at fixed budgets and on genuinely unseen structure?
    Renamed records and providers test invariance, not structural diversity.
 
-## Next implementation experiment
+## Optional guidance and next implementation experiment
 
-Keep ordinary unassisted search as the baseline. A proposed optional hook would
-order partial proof candidates only when their existing admissible lower costs
-tie. Expose an anonymous structural view: typed pending/established obligations,
+Keep ordinary unassisted search as the baseline. The optional `branchHint` hook
+orders partial proof candidates only when their existing admissible lower costs
+tie. It exposes an anonymous structural view: typed pending/established obligations,
 role equivalences, grounded inputs, unresolved prerequisites and declared
 costs. Use bounded structural matching first. Unknown templates yield zero hint.
 Keep all branches, eligibility, authorization, deduplication, proof checking,
 replanning and budget rules. A template supplies neither a fact nor a stored
 executable plan.
 
-Before any core change, review how that structural view preserves the above
-invariants. Compare off/on outcomes and search work under the same caps, with
-compatible decoys, provider renaming/substitution, supplied intermediates,
-changed/missing observations and unseen DAGs. A neutral or malformed hint must
-leave ordinary search available. No runtime guidance hook exists yet.
+The compiled matcher has a global 512-visit cap over all schemes, with a
+neutral result on exhaustion. Projection has independent node/field limits;
+the planner scores at most 512 branches per invocation. Invalid or throwing
+score calls are neutral. The API guides primary reactive search only, not
+global, investigation or auxiliary frontier searches. Continue comparing
+off/on outcomes and actual work; fewer expansions need not reduce wall time.
 
 ## Learning as an executable game
 
@@ -122,13 +140,21 @@ replace the symbolic solver with an LLM teacher at inference time.
 
 ## Snapshot and experiment status
 
-At preparation of this handoff, all P11 native arms, GPT-2 replay, batched
-answer judging and advisory semantic audit have finished. The finite proof
-schemata experiment and toolkit verification have finished. There is no neural
-training run, game integration or live planner-guidance experiment. These are
-the next stages, not completed capabilities. One Sol implementation worker is
-used; the parent reviews, evaluates and publishes. Browser bundles remain at
-their previous pins.
+All P11 native arms, GPT-2 replay, batched answer judging and advisory semantic
+audit have finished. Contract-backed scheme mining and optional hint controls
+have finished; no new neural model has been trained. A generated scalar
+planning arena is in design/implementation, with complete worlds sealed before
+goals are chosen and an independent outcome/cost oracle. Its results are not
+yet available. One Sol implementation worker is used; the parent reviews,
+evaluates and publishes. Browser bundles remain at their previous pins.
+
+FinQA's training-only intake is now available outside inference: 6,251 programs
+match their annotated numeric execution answers, with 382 operation/reference
+skeletons but only 36 represented at least ten times. The approximately 0.05 s
+evaluation loop excludes parsing and all agent work. This is teacher-data
+quality/diversity evidence, not an agent or language score. Development/test
+splits were not downloaded. See the [intake and executable-feedback design](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/intuition/learning-environments.md)
+for provenance, replay code, leakage boundaries and unresolved source bindings.
 
 The Node reader is pinned to upstream `a83e942`, source tree
 `702404644aee61f7de1be878d4dbd13b7bcd9edf`. Exact module, converted model,

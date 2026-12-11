@@ -94,6 +94,14 @@ The immediate direction is structural abstraction with bounded systematic
 search. A future intuition model should prioritize possible decompositions;
 it must not establish factual truth or bypass contract and policy checks.
 
+The first optional scalar `branchHint` now orders equal-lower-cost primary
+reactive branches using contract-backed schemes. It reduces expansion work in
+a controlled zero-cost decoy family, but nonzero-cost controls show no work
+gain and wall times do not establish a general speedup. Compound records and
+the YAGO collection family remain unsupported by this hint. The [current
+handoff](schema-learning-handoff.md) records limits, exact controls and the
+training-only executable-data intake.
+
 Extract a typed obligation DAG from independently evaluated successful native
 runs and accepted observations. Parameterize concrete entities, source versions,
 values and provider identities. Preserve role equalities, source/snapshot
@@ -128,3 +136,9 @@ A schema transfers a method. Concrete facts, the meanings of domain relations,
 valid units and source coverage still need evidence. Generalization cannot
 license arbitrary transitivity, invent a relation mapping or convert unknown
 data into a verified result.
+
+The current hint prioritizes existing search branches; it does not yet learn
+new semantic goal-to-capability bridges or synthesize missing decompositions.
+The generated planning arena is intended to measure search and reusable
+structure independently of language. A broad chat claim still needs original
+language, appropriate knowledge and sound obligation compilation together.
