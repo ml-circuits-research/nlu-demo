@@ -84,3 +84,24 @@ test('normal Node preserves the original circuit without adding a downstream pro
         await Promise.all([...(resources.catalogFactHandles?.values()??[])].map(async handle=>(await handle)?.close()));
     }
 });
+
+test('reader date, measurement and result slots display as complete role labels',async()=>{
+    const {checkSemanticGoal:checkGoal}=await import('../../goal-to-tool/lib/semantic-goal.mjs');
+    const circuits=[
+        '@g1 semantic-goal.query concept="book" property=$q1 quantity=several\n'+
+        '@q1 semantic-goal.query concept="publish" tense=past agent=$q2 theme=$g1 time=$i1\n'+
+        '@q2 semantic-goal.query name="Elin" name="Voss"\n'+
+        '@i1 semantic-goal.info concept="date" year=2020 month=1 day=1 relation=after',
+        '@g1 semantic-goal.task concept="use" agent=assistant theme=$t1\n'+
+        '@t1 semantic-goal.task concept="liter" measure=2.5 possessor="water"',
+        '@g1 semantic-goal.info concept="elect" theme="Norah" result="president"'
+    ];
+    for (const [circuit,expected] of circuits.map((text,i)=>[text,[
+        /year 2020, month 1, day 1, relation after/u,/measured amount 2.5/u,/result “president”/u
+    ][i]])) {
+        const description=describeSemanticGoals(circuit,{checkGoal});
+        assert.equal(description.complete,true,JSON.stringify(description.issues));
+        assert.match(description.text,expected);
+        assert.deepEqual(description.circuits,[circuit]);
+    }
+});

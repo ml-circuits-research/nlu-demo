@@ -9,9 +9,9 @@ const headings={
 const roles={
   agent:'actor',theme:'object or topic',recipient:'recipient',possessor:'owner',whole:'whole or group',
   location:'place',time:'time',source:'source',destination:'destination',beneficiary:'beneficiary',instrument:'means',
-  manner:'manner',cause:'cause',concession:'despite',purpose:'purpose',condition:'if',exception:'except when',
+  manner:'manner',cause:'cause',concession:'despite',result:'result',purpose:'purpose',condition:'if',exception:'except when',
   given:'given',depends:'after',topic:'topic',property:'property',speaker:'speaker',quantity:'quantity',identity:'identity',
-  minimum:'minimum quantity',maximum:'maximum quantity',relation:'relation',either:'alternatives',unit:'unit',rate:'rate',
+  year:'year',month:'month',day:'day',measure:'measured amount',minimum:'minimum',maximum:'maximum',relation:'relation',either:'alternatives',unit:'unit',rate:'rate',
   aspect:'aspect',focus:'focus',certainty:'certainty',emphasis:'emphasis',attitude:'attitude',degree:'degree',
   mood:'mood',animacy:'kind',gender:'grammatical gender',most:'highest degree',more:'greater degree',
   less:'lesser degree',least:'lowest degree',standard:'compared with',duration:'duration',frequency:'frequency',accompanier:'with',

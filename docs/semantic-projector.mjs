@@ -11,7 +11,7 @@ const questionRoles = new Set(['agent','theme','recipient','possessor','whole','
 
 export function createSemanticProjector({
   runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
-  workspaceRead, schemaVocabulary, selectedSource
+  workspaceRead, selectedSource
 }) {
   const toolKinds = new Map(definitions.map(({name,kind}) => [name,kind]));
   const readPlan = plan => plan?.status === 'grounded' &&
@@ -103,11 +103,6 @@ export function createSemanticProjector({
           plans.push(plan);
           continue;
         }
-      }
-      const vocabulary=goals.length===1&&schemaVocabulary?.(sop,{text,syntax:result.syntax});
-      if(vocabulary){
-        plans.push(vocabulary);
-        continue;
       }
       const topicRequest = goals.length === 1 && intents && intents.lowerReferenceRequest?.(sop,
         {text, wholeQuestion:true, allowSyntax:false});

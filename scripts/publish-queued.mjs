@@ -36,10 +36,18 @@ async function build(folder,state) {
     const demo = snapshot(folder,'nlu-demo',state.demo);
     const toolkit = snapshot(folder,'goal-to-tool',state.toolkit);
     const manifest = await import(pathToFileURL(join(demo,'docs/build/manifest.mjs')).href);
-    // Preserve the exact published language and spelling distributions.
+    // Preserve published assets unless the queue explicitly pins a new reader.
     for (const [component, destination] of [['nlu','portableLib/dist'], ['spell','dist/browser']]) {
         const pack = manifest.default[component];
-        const checkout = snapshot(folder,pack.repo,pack.revision);
+        const nextReader = component === 'nlu' && state.nlu;
+        const checkout = snapshot(folder,pack.repo,nextReader || pack.revision);
+        if (nextReader) {
+            const portable = join(checkout,'portableLib');
+            process.env.SOP_NLU_LOCAL_DATA ??= join(workspace,'local-data','soplang-nlu');
+            run(portable,'npm','ci','--prefer-offline','--no-audit','--no-fund');
+            run(portable,'npm','run','build');
+            continue;
+        }
         const target = join(checkout,destination);
         mkdirSync(target,{recursive:true});
         for (const [name,expected] of Object.entries(pack.files)) {
@@ -53,9 +61,9 @@ async function build(folder,state) {
     symlinkSync(join(workspace,'sop-knowledge-worlds'),join(folder,'sop-knowledge-worlds'),'dir');
     run(toolkit,'npm','ci','--prefer-offline','--no-audit','--no-fund');
     run(toolkit,'npm','run','verify');
-    if (state.schemaChecker) {
+    if (state.schemaChecker || state.nlu) {
         // Validate against the pinned schema source without replacing shipped reader assets.
-        const checker = snapshot(folder,'soplang-nlu',state.schemaChecker,'schema-checker');
+        const checker = snapshot(folder,'soplang-nlu',state.schemaChecker ?? state.nlu,'schema-checker');
         run(toolkit,process.execPath,'scripts/verify-nlu.mjs',checker);
     } else run(toolkit,'npm','run','verify:nlu');
     run(toolkit,'npm','test');
@@ -92,6 +100,8 @@ async function publish() {
     if (!existsSync(queue)) return;
     let original = readFileSync(queue,'utf8');
     const state = JSON.parse(original);
+    if (Object.hasOwn(state,'nlu') && !commitId(state.nlu))
+        throw Error('Expected a full nlu commit identifier.');
     if (Object.hasOwn(state,'schemaChecker') && !commitId(state.schemaChecker))
         throw Error('Expected a full schemaChecker commit identifier.');
     if (state.built) {

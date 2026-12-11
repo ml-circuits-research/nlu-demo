@@ -472,7 +472,7 @@ export async function startAgent(
       wire.type==='routing.intent'&&wire.name===tools.schemaVocabularyIntent);
   const project=createSemanticProjector({
     runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
-    workspaceRead, schemaVocabulary:hasVocabulary?tools.groundSchemaVocabulary:undefined, selectedSource
+    workspaceRead, selectedSource
   });
   const continuation = tools.createContinuationGrounder({
     catalog: session.registered.catalog,
@@ -488,6 +488,10 @@ export async function startAgent(
       if(scoped?.recognized&&!scoped.requestText)return {status:'unsupported',reason:'pending-typed-obligation',
         message:'The source query has unresolved scope or date criteria.',
         evidence:{pending:scoped.pending,diagnostics:scoped.diagnostics,originalSemanticGoal:scoped.originalSemanticGoal}};
+      if(interpretationMode==='tolerant'&&hasVocabulary&&evidence?.wholeQuestion&&!reading&&!selectedSource){
+        const vocabulary=tools.groundSchemaVocabulary(sop,evidence);
+        if(vocabulary)return vocabulary;
+      }
       return ground(sop,evidence);
     },
     describeWorkspaceView:tools.describeWorkspaceView,
