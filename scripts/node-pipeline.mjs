@@ -33,7 +33,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, publicPropositionEvidence=false, typedComparisons=false, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -104,7 +104,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     }) : undefined;
   let graphStore, graphSkill;
   const loadGraphKnowledge=graphDatabasePath===undefined?undefined:()=>graphSkill??=(async()=>{
-    const [{graphCatalogTools,groundGraphCatalogProperty},{openGraphStore},{structuredPropertyTools}]=await Promise.all([
+    const [{graphCatalogTools},{openGraphStore},{structuredPropertyTools}]=await Promise.all([
       import(new URL('skills/knowledge-graph/tools.mjs',goalToToolRoot)),
       import(new URL('skills/knowledge-graph/store.mjs',goalToToolRoot)),
       import(new URL('skills/catalog-read/structured-property.mjs',goalToToolRoot))
@@ -117,7 +117,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     const open=()=>graphStore??=openGraphStore(graphDatabasePath);
     return {
       tools:[...graphCatalogTools,...structuredPropertyTools,...(relational?.tools??[])],
-      project:(sop,evidence)=>relational?.project(sop)??groundGraphCatalogProperty(sop,evidence),
+      projectRelational:relational?.project,
       catalogExtensions:relational?[relational.catalogText]:[],
       readResult:relational?.readResult,
       store:{
@@ -128,6 +128,15 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       }
     };
   })();
+  let rdfSkill;
+  const loadRdfProperty=rdfPropertyRelease===undefined?undefined:()=>rdfSkill??=Promise.all([
+    import(new URL('skills/rdf-source/property.mjs',goalToToolRoot)),
+    import(new URL('skills/catalog-read/structured-property.mjs',goalToToolRoot)),
+    readFile(rdfPropertyRelease.profilePath??new URL('skills/rdf-source/yago-property.sop',goalToToolRoot),'utf8')
+  ]).then(([skill,structured,profile])=>{
+    const release=skill.createRdfPropertySource(profile,rdfPropertyRelease);
+    return {...release,tools:[...release.tools,...structured.structuredPropertyTools]};
+  });
   const loadPropositionEvidence=publicPropositionEvidence?()=>Promise.all([
     import(new URL('skills/public-proposition-evidence/index.mjs',goalToToolRoot)),
     readFile(new URL('skills/public-proposition-evidence/goal.sop',goalToToolRoot),'utf8')
@@ -141,15 +150,16 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     readFile(new URL('skills/typed-comparison/dimensions.sop',goalToToolRoot),'utf8')
   ]).then(([skill,catalogText,dimensionText])=>skill.createTypedComparisonStrategy({catalogText,dimensionText})):undefined;
   const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
-    rememberCatalogEvidence,loadGraphKnowledge,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,
+    rememberCatalogEvidence,loadGraphKnowledge,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,
     sourcePreparationQueue:lease??sourcePreparationQueue});
-  if (!lease&&!ownsResources&&!loadGraphKnowledge) return pipeline;
+  if (!lease&&!ownsResources&&!loadGraphKnowledge&&!loadRdfProperty) return pipeline;
   let closing;
   return {...pipeline,close() {
     return closing??=(async()=>{
       try {await pipeline.close();}
       finally {
         graphStore?.close();
+        (await rdfSkill?.catch(()=>undefined))?.close();
         await lease?.close();
         if(ownsResources) {
           const vocabulary=await resources.schemaVocabulary?.catch(()=>undefined);

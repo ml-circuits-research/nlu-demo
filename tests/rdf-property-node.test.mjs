@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {access,mkdtemp,readFile,rename,rm,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import test from 'node:test';
+import {createWorkspacePipeline} from '../scripts/node-pipeline.mjs';
+
+const toolkit=new URL('../../goal-to-tool/',import.meta.url);
+const checker=new URL('../../soplang-nlu/lib/schema.mjs',import.meta.url);
+const installed=await Promise.all([access(new URL('tools/knowledge-import/import-rdf.mjs',toolkit)),access(checker)])
+    .then(()=>true,()=>false);
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+
+async function fixture(t){
+    const dir=await mkdtemp(join(tmpdir(),'rdf-property-node-'));
+    t.after(()=>rm(dir,{recursive:true,force:true}));
+    const [{importRdf},{zipSync}]=await Promise.all([
+        import(new URL('tools/knowledge-import/import-rdf.mjs',toolkit)),import(new URL('node_modules/fflate/esm/index.mjs',toolkit))]);
+    const data=`@prefix ex: <urn:node:fixture:> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+ex:shade rdfs:label "Color"@en; sh:path ex:color .
+ex:texture rdfs:label "Texture"@en; sh:path ex:finish .
+ex:prism rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular" .
+`;
+    const bytes=zipSync({'one.ttl':Buffer.from(data)});
+    await writeFile(join(dir,'one.zip'),bytes);
+    const directory=join(dir,'pack');
+    await importRdf({input:dir,output:directory,schemaChecker:decodeURIComponent(checker.pathname),reserve:0,
+        components:[{name:'one',archive:'one.zip',bytes:bytes.length,sha256:sha(bytes),release:'Node Fixture',
+            origin:'https://example.test/one.zip',publisher:'Local test source',license:'CC-BY-4.0',complete:true}]});
+    const manifestHash=sha(await readFile(join(directory,'one','manifest.sop')));
+    const rollup='@release rdf-source.release name="Local test" version="Node Fixture" coverage="complete" component=$only\n'+
+       '@only rdf-source.component name="one" directory="one" manifest_digest="'+manifestHash+'"\n';
+    const manifest=join(directory,'release.sop');
+    await writeFile(manifest,rollup);
+    const profilePath=join(dir,'profile.sop');
+    await writeFile(profilePath,'@property rdf-source.property name="test.read-indexed-property" version="Node Fixture" '+
+        'component="one" ontology="one" language="en" path="http://www.w3.org/ns/shacl#path" '+
+        'property_type="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"\n');
+    return {manifest,descriptor:{directory,manifestSha256:sha(rollup),profilePath}};
+}
+async function exchange(pipeline,text,id){
+    let final,trace;
+    await pipeline.handleTurn({text,id,reader:'rvss',spellingMode:'off'},event=>{
+        if(event.answer)final=event;
+        if(event.stage===3&&event.detail)try{trace=JSON.parse(event.detail);}catch{}
+    });
+    return {final,trace};
+}
+
+test('ordinary Node property turns share an open scoped RDF release', {skip:!installed},async t=>{
+    const {manifest,descriptor}=await fixture(t);
+    const pipeline=createWorkspacePipeline({rdfPropertyRelease:descriptor});
+    const independent=createWorkspacePipeline({rdfPropertyRelease:descriptor});
+    try{
+        await rename(manifest,manifest+'.hidden');
+        const cold=await exchange(pipeline,'Add two and three.',1);
+        assert.match(cold.final.answer,/5/u);
+        await rename(manifest+'.hidden',manifest);
+        const first=await exchange(pipeline,'What is the color of Orion Glass?',2);
+        assert.match(first.final.answer,/ultramarine/u,JSON.stringify(first));
+        assert.equal(first.final.sources[0].recordId,'urn:node:fixture:prism');
+        assert.ok(first.trace.calls.some(call=>call.tool==='test.read-indexed-property'));
+        await rename(manifest,manifest+'.hidden');
+        const second=await exchange(pipeline,'What is the texture of Orion Glass?',3);
+        assert.match(second.final.answer,/granular/u);
+        assert.equal(second.final.sources[0].sourceField,'urn:node:fixture:finish');
+        const unopened=await exchange(independent,'What is the color of Orion Glass?',1);
+        assert.doesNotMatch(unopened.final.answer,/ultramarine/u);
+        assert.deepEqual(unopened.final.sources??[],[]);
+    }finally{await Promise.all([pipeline.close(),independent.close()]);}
+});
