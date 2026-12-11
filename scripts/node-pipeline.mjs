@@ -226,12 +226,13 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     if(!Array.isArray(providers)||!providers.length||getScope!==undefined&&typeof getScope!=='function')
       throw new TypeError('Typed obligations require registered source providers and a selected snapshot.');
     const folder=new URL('skills/typed-obligations/',goalToToolRoot);
-    const [skill,typesText,goalsText,vocabularyText]=await Promise.all([
+    const [skill,typesText,goalsText,vocabularyText,calendarMonthsText,calendarQueryText]=await Promise.all([
       import(new URL('index.mjs',folder)),
       ...['types.sop','goals.sop'].map(file=>readFile(new URL(file,folder),'utf8')),
-      configuredVocabulary??readFile(new URL('vocabulary.sop',folder),'utf8')
+      configuredVocabulary??readFile(new URL('vocabulary.sop',folder),'utf8'),
+      ...['months.sop','query.sop'].map(file=>readFile(new URL('../calendar-day/'+file,folder),'utf8'))
     ]);
-    const strategy=skill.createTypedObligationStrategy({typesText,goalsText,vocabularyText,source,revision,getScope});
+    const strategy=skill.createTypedObligationStrategy({typesText,goalsText,vocabularyText,source,revision,getScope,calendarMonthsText,calendarQueryText});
     return {...strategy,tools:[...providers,...strategy.tools]};
   })();
   const pipeline=createNodePipeline({resources,...options,selectedSourceSkill,loadSelectedPassageOptions,
