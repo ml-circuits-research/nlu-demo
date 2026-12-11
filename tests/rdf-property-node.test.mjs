@@ -39,8 +39,10 @@ ex:sample2 rdfs:label "Lumen"@en; ex:gloss "mirror-like" .
 ex:prism a ex:Building; rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19;
     ex:completedOn "1883-03-01"^^xsd:date .
 ex:spire a ex:Building; rdfs:label "Lumen Tower"@en; ex:completedOn "1921"^^xsd:gYear .
-`+(linked?`ex:prism <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q82>; ex:mass "10.20"^^xsd:decimal .
-ex:spire <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q84> .
+`+(linked?`ex:prism <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q82>; ex:mass "10.20"^^xsd:decimal; ex:curator ex:keeper .
+ex:keeper ex:color "ochre" .
+ex:curatorShape rdfs:label "Curator"@en; sh:path ex:curator .
+ex:spire <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q84>; ex:color "cobalt" .
 ex:annex <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q86>; a ex:Building; ex:completedOn "1883"^^xsd:gYear .
 ex:mill <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q85>; ex:color "green" .
 ex:gate <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q85>; ex:color "gold" .
@@ -275,9 +277,9 @@ test('ordinary Node property uses a verified graph ID and exact scoped RDF evide
     const scopedPath=join(descriptor.directory,'positive-scope.sop');
     await writeFile(scopedPath,manifestText);
     const graph=join(dir,'graph.gz'), archive=join(dir,'aliases.tar.gz'), path=join(dir,'graph.sqlite');
-    const bytes=gzipSync('Q82\tP1\tQ83\n');
+    const bytes=gzipSync('Q82\tP1\tQ83\nQ82\tP2\tQ84\n');
     await Promise.all([writeFile(graph,bytes),writeFile(join(dir,'wikidata5m_entity.txt'),'Q82\tOrion Glass\nQ83\tSecond Record\nQ84\tLumen Tower\nQ85\tIvory Mill\nQ86\tPine Annex\n'),
-        writeFile(join(dir,'wikidata5m_relation.txt'),'P1\tUnrelated Test Relation\n')]);
+        writeFile(join(dir,'wikidata5m_relation.txt'),'P1\tUnrelated Test Relation\nP2\tCurator\n')]);
     execFileSync('tar',['-czf',archive,'-C',dir,'wikidata5m_entity.txt','wikidata5m_relation.txt']);
     const {buildGraphDatabase}=await import(new URL('skills/knowledge-graph/build.mjs',toolkit));
     await buildGraphDatabase({graph,archive,destination:path,expectedGraph:sha(bytes),expectedAliases:sha(await readFile(archive))});
@@ -290,10 +292,11 @@ test('ordinary Node property uses a verified graph ID and exact scoped RDF evide
     const dimensions=await readFile(new URL('skills/typed-comparison/dimensions.sop',toolkit),'utf8');
     await writeFile(comparisonDimensionsPath,dimensions.replace('name="birth-order" label="birth year" unit="year" basis="birth-year"',
         'name="completion-order" label="completion year" unit="year" basis="completion-year"'));
-    const pipeline=createWorkspacePipeline({graphDatabasePath:path,graphRelationalQueries:true,
+    const options={graphDatabasePath:path,graphRelationalQueries:true,
         typedComparisons:true,comparisonDimensionsPath,
-        rdfPropertyRelease:{...descriptor,manifestSha256:sha(manifestText),measurementProfilePaths:[measurementPath],
-            identityBridgePath:new URL('skills/rdf-source/yago-wikidata-identity.sop',toolkit)}});
+        rdfPropertyRelease:{...descriptor,manifestSha256:sha(manifestText),measurementProfilePaths:[measurementPath],compositional:true,
+            identityBridgePath:new URL('skills/rdf-source/yago-wikidata-identity.sop',toolkit)}};
+    const pipeline=createWorkspacePipeline(options);
     try{
         const first=await exchange(pipeline,'What is the color of Orion Glass?',1);
         assert.match(first.final.answer,/ultramarine/u,JSON.stringify(first));
@@ -328,6 +331,20 @@ test('ordinary Node property uses a verified graph ID and exact scoped RDF evide
         assert.equal(qualified.final.status,'partial');
         assert.match(qualified.final.answer,/10\.20.*qualifiers/u);
         assert.equal(qualified.final.sources[0].sourceField,'urn:node:fixture:mass');
+        const composed=await exchange(pipeline,'What is the color of the curator of Orion Glass?',9);
+        assert.match(composed.final.answer,/ochre/u,composed.final.answer);
+        assert.ok(composed.trace.originalSemanticGoal.includes('concept="curator"'));
+        assert.ok(composed.final.sources.some(row=>row.sourceField==='urn:node:fixture:curator'));
+        assert.ok(composed.final.sources.some(row=>row.sourceField==='urn:node:fixture:color'));
+        await rename(scopedPath+'.hidden',scopedPath);
+        const mixed=createWorkspacePipeline({...options,compositionalGraphQueries:true,interpretationMode:'strict'});
+        try{
+            const crossover=await exchange(mixed,'What is the color of the curator of Orion Glass?',1);
+            assert.match(crossover.final.answer,/cobalt/u,crossover.final.answer);
+            assert.equal(crossover.trace.originalSemanticGoal,composed.trace.originalSemanticGoal);
+            assert.ok(crossover.final.sources.some(row=>row.subject==='Q82'&&row.predicate==='P2'&&row.object==='Q84'));
+            assert.ok(crossover.final.sources.some(row=>row.sourceField==='http://www.w3.org/2002/07/owl#sameAs'));
+        }finally{await mixed.close();}
         const disabled=createWorkspacePipeline({graphDatabasePath:path,graphRelationalQueries:true});
         try{
             const baseline=await exchange(disabled,'What is the color of Orion Glass?',1);
