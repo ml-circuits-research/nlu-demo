@@ -86,6 +86,35 @@ semantic role conservation, relation binding and the ordinary planner.
 
 ## Source labels and relation semantics
 
+An additional source-schema intake now exists outside Git at
+`local-data/wikidata-schema/2026-12-11`. It comes from recorded public
+Wikidata Query Service queries over the entire property vocabulary, without
+question or benchmark filters. The definition response contains 14,127
+distinct property IDs with datatypes, available English labels/descriptions
+and 1,007 equivalent-property bindings. A separate 43,456,154-byte response
+preserves all 121,567 bindings for the selected schema predicates: English
+labels, descriptions and aliases, datatypes, equivalent and related
+properties, subproperties, inverse properties and property classes.
+
+This is a live source-vocabulary acquisition, not an atomic Wikidata dump.
+It covers 819 of the historical graph's 828 predicates. Preserve the nine
+unmatched historical IDs and their existing aliases; missing current
+metadata does not establish that a property is invalid. Two current
+properties have no English label and 103 have no English description.
+The complete constraint-statement query ended with an incomplete HTTP
+response and was not accepted as a complete data file. Its acquisition
+remains pending, with service rate limits respected.
+
+The next importer should mechanically preserve every typed binding in
+modular SOP with source query, acquisition time and raw digest, then build
+search/storage indexes from those wires. This intake is not loaded by the
+chat yet. Source-asserted links to RDF type and RDFS subclass semantics
+can support generic future membership tools. Declared datatypes can also
+separate a backend without time/quantity values from a record-level miss.
+Neither an equivalent-property link nor an English description by itself
+authorizes an arbitrary query rewrite.
+[Wikidata data access and formats](https://www.wikidata.org/wiki/Help:Data_access)
+
 The complete graph retains alternative labels whose first position has no
 canonical status. Some output values display foreign-language, misspelled
 or colloquial alternatives. Acquire a complete authoritative English

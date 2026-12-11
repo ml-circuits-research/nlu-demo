@@ -12,6 +12,7 @@ if(!output||!Number.isInteger(jobs)||jobs<1||jobs>6||!['strict','tolerant'].incl
 
 const graphDatabasePath=['graph','graph-nested','graph-evidence'].includes(variant)?process.env.SOP_WIKIDATA5M_SQLITE:undefined;
 if(['graph','graph-nested','graph-evidence'].includes(variant)&&!graphDatabasePath)throw Error('Set SOP_WIKIDATA5M_SQLITE for graph mode.');
+const passageTitleIndexDirectory=variant==='graph-evidence'?process.env.SOP_PASSAGE_TITLE_INDEX_DIR:undefined;
 
 if(isMainThread){
     const bytes=await readFile(panelPath),{partition,cases}=JSON.parse(bytes);
@@ -25,7 +26,10 @@ if(isMainThread){
         new Set(outcomes.map(row=>row.id+'#'+row.turn)).size!==outcomes.length||
         outcomes.some(row=>typeof row.answer!=='string'))throw Error('Incomplete dialogue outcomes');
     const revision=path=>execFileSync('git',['-C',resolve(path),'rev-parse','HEAD'],{encoding:'utf8'}).trim();
+    const titleIndex=passageTitleIndexDirectory?{manifestSha256:createHash('sha256').update(
+        await readFile(resolve(passageTitleIndexDirectory,'titles-manifest.json.gz'))).digest('hex')}:undefined;
     await writeFile(output,JSON.stringify({partition,variant,mode:modeText,host:revision(host),toolkit:revision(toolkit),
+        ...(titleIndex&&{titleIndex}),
         panelSha256:createHash('sha256').update(bytes).digest('hex'),outcomes}),{flag:'wx'});
     console.log(partition,variant,modeText,outcomes.length);
 }else{
@@ -39,7 +43,8 @@ if(isMainThread){
             columns:table.columns.map(key=>({id:key,label:key.replaceAll('_',' '),type:'text',bind:true,clarify:true})),
             rows:table.items.map((cells,i)=>({id:'row_'+i,cells}))};
         const p=createWorkspacePipeline({resources,...(graphDatabasePath&&{graphDatabasePath,graphRelationalQueries:variant==='graph-nested',
-            publicPropositionEvidence:variant==='graph-evidence'}),goalToToolRoot:pathToFileURL(resolve(toolkit)+'/'),
+            publicPropositionEvidence:variant==='graph-evidence'}),...(passageTitleIndexDirectory&&{passageTitleIndexDirectory}),
+            goalToToolRoot:pathToFileURL(resolve(toolkit)+'/'),
             ...(selected&&{structuredTable:selected,allowSelectedSource:true,allowTableBinding:true,allowTableEvidence:true}),
             interpretationMode:modeText,...(variant==='candidate'&&{rememberCatalogEvidence:true})});
         try {
