@@ -1,27 +1,39 @@
 const files = new Map([
   [
     "manifest.mjs",
-    "manifest.06669602b6a6a9a9c8f35688.mjs"
+    "manifest.7aec938d9b28bd03651f4a1f.mjs"
   ],
   [
     "spell/symbolic-spell.mjs",
     "spell/symbolic-spell.c07a6a411e0e83059309bfd6.mjs"
   ],
   [
-    "nlu/soplang-nlu.mjs",
-    "nlu/soplang-nlu.1e834f3c9ede72d72d49f062.mjs"
+    "nlu/soplang-nlu-assets.zip",
+    "nlu/soplang-nlu-assets.dfd0835b0fc844bd59a52ced.zip"
+  ],
+  [
+    "nlu/brainvss.zip",
+    "nlu/brainvss.b145a57364fbc378f12bbe28.zip"
+  ],
+  [
+    "nlu/rvss.zip",
+    "nlu/rvss.96372719faaa5947e0b7ceed.zip"
+  ],
+  [
+    "nlu/goal-heads.zip",
+    "nlu/goal-heads.42584e19bf0bc443ad093f90.zip"
   ],
   [
     "agent/runtime.mjs",
-    "agent/runtime.95a98378735f6da5282ea8b2.mjs"
+    "agent/runtime.cef7de6ce7e836a0e6d7035e.mjs"
   ],
   [
     "agent/tools.mjs",
-    "agent/tools.46e69f68edd5344540da1c44.mjs"
+    "agent/tools.fb48aec4abde22757b20fc83.mjs"
   ],
   [
     "agent/knowledge.mjs",
-    "agent/knowledge.35140f31be9d0d9c5ef246b4.mjs"
+    "agent/knowledge.cd1a7b3e5556f48d3b5e9ffc.mjs"
   ],
   [
     "agent/passage-qa.mjs",
@@ -29,15 +41,15 @@ const files = new Map([
   ],
   [
     "agent/intuition-graph.mjs",
-    "agent/intuition-graph.63fcef7a9ac1a782f2a51ae3.mjs"
+    "agent/intuition-graph.97c82eaffd910bc8af7efed3.mjs"
   ],
   [
     "agent/conversation-tools.zip",
-    "agent/conversation-tools.a1b50a55a56c55e3468b9742.zip"
+    "agent/conversation-tools.6e1a9313f9ebe62538c93e6c.zip"
   ],
   [
     "agent/conversation-knowledge.zip",
-    "agent/conversation-knowledge.171e9d5618f9af536d0d41ab.zip"
+    "agent/conversation-knowledge.51072fbab83a03918e21ced3.zip"
   ],
   [
     "agent/factual-knowledge.zip",
@@ -66,6 +78,10 @@ const files = new Map([
   [
     "agent/sql-wasm-browser.wasm",
     "agent/sql-wasm-browser.6918fd54c1192011b85af036.wasm"
+  ],
+  [
+    "nlu/soplang-nlu.mjs",
+    "nlu/soplang-nlu.4a0d2e4f187b2654bb8fb658.mjs"
   ]
 ]);
 export const asset = path => new URL('../../' + (files.get(path) ?? path), import.meta.url);

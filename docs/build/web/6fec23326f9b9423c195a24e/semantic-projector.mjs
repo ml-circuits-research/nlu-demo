@@ -1,4 +1,4 @@
-// Project the selected reading. Only the tolerant workspace adapter can consult its recorded syntax here.
+// Project the selected reading without adding roles or substituting references.
 const query = 'semantic-goal.query';
 const task = 'semantic-goal.task';
 const reportKinds = new Set(['semantic-goal.info','semantic-goal.profile']);
@@ -11,7 +11,7 @@ const questionRoles = new Set(['agent','theme','recipient','possessor','whole','
 
 export function createSemanticProjector({
   runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
-  workspaceRead, interpretationMode = 'tolerant', selectedSource
+  workspaceRead, selectedSource
 }) {
   const toolKinds = new Map(definitions.map(({name,kind}) => [name,kind]));
   const readPlan = plan => plan?.status === 'grounded' &&
@@ -31,12 +31,14 @@ export function createSemanticProjector({
   function passage({sop,root,wires},text) {
     const targets=new Map(wires.map(wire=>[wire.id,wire]));
     const args=root.slots.filter(slot=>questionRoles.has(slot.key));
-    const asks=args.filter(slot=>slot.kind==='atom' && slot.value==='asked');
-    const grounded=args.some(slot=>
+    const askedTarget=slot=>runtime.queriedTarget?runtime.queriedTarget(slot,targets):
+      slot.kind==='atom'&&slot.value==='asked';
+    const asks=args.filter(askedTarget);
+    const grounded=args.some(slot=>!askedTarget(slot)&&(
       slot.kind==='string' && slot.value.trim() ||
       slot.kind==='integer' ||
       slot.kind==='ref' && targets.get(slot.value.$ref)?.slots.some(field=>
-        ['concept','name'].includes(field.key) && field.kind==='string' && field.value.trim()));
+        ['concept','name'].includes(field.key) && field.kind==='string' && field.value.trim())));
     if (asks.length!==1 || !grounded) return null;
     // This tool pack requires a string in the syntax input port. An empty port
     // carries no syntax evidence. The question text is the reader's query.
@@ -96,7 +98,7 @@ export function createSemanticProjector({
       }
       if (reportKinds.has(root.type)) return unmatched('unconfirmed-claim');
       if (workspaceRead && goals.length===1 && text===originalText) {
-        const plan=workspaceRead(result,{text,mode:interpretationMode});
+        const plan=workspaceRead(result,{text,mode:'strict'});
         if (readPlan(plan) && toolKinds.get(plan.tool)==='read') {
           plans.push(plan);
           continue;

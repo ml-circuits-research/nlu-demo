@@ -15,7 +15,7 @@ function observations(value) {
       .map((citation) => fields(citation, ['id', 'title', 'url', 'start', 'end']))
       .filter((citation) => Object.keys(citation).length);
     return {
-      ...fields(item, ['tool', 'status', 'summary', 'complete']),
+      ...fields(item, ['tool', 'status', 'summary', 'complete', 'epistemic']),
       ...(scalar(result) || Object.keys(result).length ? {result} : {}),
       ...(citations.length ? {citations} : {})
     };
@@ -33,7 +33,7 @@ function execution(value) {
     ...asList(value.attempts), ...asList(value.stopped)
   ]);
   const entry = {
-    ...fields(value, ['tool', 'intent', 'status', 'request', 'requestText', 'reason']),
+    ...fields(value, ['tool', 'intent', 'status', 'request', 'requestText', 'reason', 'openGoal', 'epistemic']),
     ...(value.evidence?.recoveredQuestion === true ? {recoveredQuestion: true} : {}),
     ...(calls.length ? {calls} : {}),
     ...(observed.length ? {observations: observed} : {})
@@ -76,6 +76,7 @@ export function activityEvent(value) {
     return predecessor && typeof source.role === 'string' ? [{key: predecessor, role: source.role}] : [];
   });
   return {key, kind, label, state, startedMs,
+    ...(value.live===true&&{live:true}),
     ...fields(value, ['tool', 'method', 'operation', 'outcome', 'detail']),
     ...(parentKey && {parentKey}),
     ...(dependsOn.length && {dependsOn}),
