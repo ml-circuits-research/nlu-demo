@@ -1,5 +1,11 @@
 # Schema learning, intuition and deterministic feedback: review handoff
 
+**Current priority:** [stop conversational non-answer regressions](conversational-recovery-priority.md).
+Catalog, ontology and learning expansion is stopped. The next implementation
+requires frozen real/oracle/recovered diagnosis at the released inference pins,
+followed by a minimal fix of the dominant cause. The older roadmap below is
+reference material, not permission to continue parallel feature expansion.
+
 ## Current implementation review snapshot — 2026-12-11
 
 The published chat release is `9741490bb3533f74b364314c`, built from toolkit
