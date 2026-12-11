@@ -50,7 +50,7 @@ var init_portable_assets = __esm({
   async "portable:portable:assets"() {
     init_define_process_env();
     init_archive();
-    archive = await inflateArchive(new URL("./soplang-nlu-assets.zip", import.meta.url));
+    archive = await inflateArchive(new URL("./soplang-nlu-assets.dfd0835b0fc844bd59a52ced.zip", import.meta.url));
     assets = new Map(JSON.parse(new TextDecoder().decode(archive)));
     asset = (key) => assets.get(key);
   }
@@ -2676,7 +2676,7 @@ __export(rvss_exports, {
   openWorker: () => openWorker2,
   rvss: () => rvss
 });
-async function loadRvssModel(source = new URL("./rvss.zip", import.meta.url)) {
+async function loadRvssModel(source = new URL("./rvss.96372719faaa5947e0b7ceed.zip", import.meta.url)) {
   let bytes;
   if (source instanceof ArrayBuffer || ArrayBuffer.isView(source)) {
     bytes = new Uint8Array(source.buffer ?? source, source.byteOffset ?? 0, source.byteLength);
@@ -3414,7 +3414,7 @@ var NEUTRAL = new Map(Object.entries({
 var round2 = (value) => Math.round(value * 1e3) / 1e3;
 var cachedModels = /* @__PURE__ */ new Map();
 var inMemoryModels = /* @__PURE__ */ new WeakMap();
-var defaultURL = () => new URL("./goal-heads.zip", import.meta.url);
+var defaultURL = () => new URL("./goal-heads.42584e19bf0bc443ad093f90.zip", import.meta.url);
 function maskWords(words) {
   return words.map((word) => {
     const replacement = NEUTRAL.get(word.toLowerCase());
@@ -9717,7 +9717,7 @@ function createScorer(t, cfg, z) {
 
 // brainvss/model/index.mjs
 init_math();
-async function openModel({ modelURL = new URL("./brainvss.zip", import.meta.url) } = {}) {
+async function openModel({ modelURL = new URL("./brainvss.b145a57364fbc378f12bbe28.zip", import.meta.url) } = {}) {
   const { meta, tables: t } = await loadTables(modelURL);
   registerMatrices(t);
   const cfg = meta.args, d = cfg.D, wi = new Map(meta.words.map((w, i) => [w, i]));

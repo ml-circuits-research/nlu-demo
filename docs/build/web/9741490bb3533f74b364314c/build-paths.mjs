@@ -8,8 +8,20 @@ const files = new Map([
     "spell/symbolic-spell.c07a6a411e0e83059309bfd6.mjs"
   ],
   [
-    "nlu/soplang-nlu.mjs",
-    "nlu/soplang-nlu.e8c2227abb0b076af9065c96.mjs"
+    "nlu/soplang-nlu-assets.zip",
+    "nlu/soplang-nlu-assets.dfd0835b0fc844bd59a52ced.zip"
+  ],
+  [
+    "nlu/brainvss.zip",
+    "nlu/brainvss.b145a57364fbc378f12bbe28.zip"
+  ],
+  [
+    "nlu/rvss.zip",
+    "nlu/rvss.96372719faaa5947e0b7ceed.zip"
+  ],
+  [
+    "nlu/goal-heads.zip",
+    "nlu/goal-heads.42584e19bf0bc443ad093f90.zip"
   ],
   [
     "agent/runtime.mjs",
@@ -66,6 +78,10 @@ const files = new Map([
   [
     "agent/sql-wasm-browser.wasm",
     "agent/sql-wasm-browser.6918fd54c1192011b85af036.wasm"
+  ],
+  [
+    "nlu/soplang-nlu.mjs",
+    "nlu/soplang-nlu.4a0d2e4f187b2654bb8fb658.mjs"
   ]
 ]);
 export const asset = path => new URL('../../' + (files.get(path) ?? path), import.meta.url);
