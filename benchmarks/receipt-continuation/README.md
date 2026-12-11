@@ -38,3 +38,34 @@ node benchmarks/receipt-continuation/score.mjs PANEL BASELINE_RESULTS CANDIDATE_
 Panel SHA-256 values are `7a38329377283456c023c23042bbac3430d6f31486bfdf5dc83273e40ea36b29` for development, `e4f0049233aef765d7b04d17062f9b4e80437615aba135598be82eb7222b7431` for confirmation, and `1c6f63656389f6befdd9ae5e18b8b6e959b4b1b91818c57fbe8eec24183eaec0` for public Stanford. Source licensing and the pinned Stanford distribution are listed in the [task-dialogue study](../task-dialogue/README.md).
 
 For the final activation check, the ordinary tolerant workspace Node configuration reproduced all 120 frozen candidate final replies and citations exactly. The separate packaged Node test exercised matching tool-module and ZIP assets, default versus explicit opt-in, explicit opt-out, strict mode, and the unmodified client entry. The client entry still keeps continuation disabled by default.
+
+### Optional typed RDF collections
+
+Set `SOP_TYPED_OBLIGATION_CONFIG` to a local JSON file with exactly these
+four keys.
+
+```json
+{
+  "directory": "relative/path/to/complete-release",
+  "manifestSha256": "<SHA-256 of release.sop>",
+  "profilePath": "relative/path/to/source-profile.sop",
+  "vocabularyPath": "relative/path/to/semantic-vocabulary.sop"
+}
+```
+
+Relative paths resolve from the descriptor directory. The runner validates
+the complete pinned manifest, component metadata, and both SOP declarations
+before opening the panel. It records the descriptor, manifest, profile, and
+vocabulary digests under `typedObligations`. The runner passes the installed
+capabilities to the same Node pipeline used by ordinary chat. Replay keeps
+network access disabled. Preserve immutable copies of the profile and
+vocabulary with the release reference when freezing an evaluation.
+
+The toolkit ships a YAGO birth-place and birth-day source profile and a
+separate vocabulary for explicit `birth` frames. The a83 reader emitted
+no compatible readings on 14 authored birth probes across rVSS and
+brainVSS. These readings typically used `bear` with an inline place or put
+the ordering or time modifier on a different node. The vocabulary does not
+reinterpret those slots. An independent authored publication question over
+a finite RDF fixture verifies the runner end to end with the same pinned
+reader.
