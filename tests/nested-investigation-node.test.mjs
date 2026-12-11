@@ -142,5 +142,13 @@ test('stock graph investigation uses the archived metadata and witnessed entity 
         assert.deepEqual(answer.sources.map(row=>row.row),[1,2]);
         const probe=calls.find(row=>row.tool==='graph.inspect-nested-property');
         assert.equal(probe.args.candidate.identity.id,'Q386');
+        assert.equal(probe.args.candidate.hypothesis.status,'unconfirmed');
+        assert.equal(probe.args.candidate.hypothesis.predicate,'P50');
+        assert.equal(probe.args.candidate.hypothesis.direction,'forward');
+        assert.equal(probe.args.candidate.hypothesis.method,'lexical');
+        assert.ok(probe.args.candidate.hypothesis.evidence.length);
+        assert.deepEqual(probe.args.candidate.citations.map(row=>row.row),[1]);
+        assert.ok(probe.args.candidate.hypothesis.evidence.every(row=>
+            !probe.args.candidate.citations.some(citation=>citation.id===row.id)));
     }finally{await pipe.close();}
 });
