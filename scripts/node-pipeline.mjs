@@ -105,10 +105,10 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
   let compositionalSkill;
   const loadCompositionalQueries=compositionalGraphQueries||options.loadCompositionalProvider?()=>compositionalSkill??=Promise.all([
     import(new URL('skills/compositional-query/strategy.mjs',goalToToolRoot)),
-    ...['roles.sop','identity-goals.sop','native-goals.sop','described-goals.sop']
+    ...['roles.sop','identity-goals.sop','native-goals.sop','described-goals.sop','cardinality-goals.sop']
       .map(path=>readFile(new URL('skills/compositional-query/'+path,goalToToolRoot),'utf8'))
-  ]).then(([skill,rolesText,identityText,nativeText,describedText])=>
-    skill.createCompositionalStrategy({rolesText,identityText,nativeText,describedText})) : options.loadCompositionalQueries;
+  ]).then(([skill,rolesText,identityText,nativeText,describedText,cardinalityText])=>
+    skill.createCompositionalStrategy({rolesText,identityText,nativeText,describedText,cardinalityText})) : options.loadCompositionalQueries;
   let graphStore, graphSkill;
   const loadGraphKnowledge=graphDatabasePath===undefined?undefined:()=>graphSkill??=(async()=>{
     const [{graphCatalogTools},{openGraphStore},{structuredPropertyTools}]=await Promise.all([

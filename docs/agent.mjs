@@ -223,10 +223,12 @@ export async function startAgent(
   const hasEffect=concept=>extraTools.some(tool=>tool.observedFacts?.some(effect=>effect.concept===concept&&effect.provide!==false));
   const compositional=hasEffect('composed-query-identity')&&await loadCompositionalQueries?.();
   const compositionCatalog=compositional?[compositional.identityText,hasEffect('verified-composed-property')&&compositional.nativeText,
-    hasEffect('verified-described-entity')&&compositional.describedText].filter(Boolean):[];
+    hasEffect('verified-described-entity')&&compositional.describedText,
+    hasEffect('recorded-relation-set')&&compositional.cardinalityText].filter(Boolean):[];
+  const compositionalOperators=hasEffect('recorded-relation-set')?compositional?.tools??[]:[];
   const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,(!nativeCatalog&&catalogEvidence?.routingText)].filter(Boolean);
   const intents = extraTools.length||extraRouting.length ? tools.prepareReferenceIntents(
-    [...tools.conversationToolDefinitions,...extraTools],
+    [...tools.conversationToolDefinitions,...extraTools,...compositionalOperators],
     [compiled.routingText,...extraRouting].join('\n'),compiled,{
       catalogExtensions:[...compositionCatalog,...(compositionalProvider?.catalogExtensions??[]),...(graphKnowledge?.catalogExtensions??[]),...(propositionEvidence?[propositionEvidence.catalogText]:[]),
         ...(typedComparison?[typedComparison.catalogText]:[])]
