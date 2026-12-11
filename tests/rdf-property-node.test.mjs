@@ -144,5 +144,11 @@ test('an independent temporal measurement uses the property reader’s open RDF 
         assert.doesNotMatch(answer.final.answer,/birth/u);
         assert.deepEqual(answer.final.sources.map(row=>row.literal.lexical),['1883-03-01','1921']);
         assert.equal(answer.trace.calls.filter(call=>call.tool==='test.read-establishment-year').length,2);
+        const selected=await exchange(pipeline,'Which is the oldest, Orion Glass or Lumen Tower?',3);
+        assert.match(selected.final.answer,/^Orion Glass\. Recorded establishment year\./u,JSON.stringify(selected));
+        assert.deepEqual(selected.final.sources.map(row=>row.literal.lexical),['1883-03-01','1921']);
+        assert.equal(selected.trace.calls.at(-1).tool,'reason.select-source-extremum');
+        const omitted=await exchange(pipeline,'Which is older, Orion Glass or Lumen Tower?',4);
+        assert.ok(!omitted.trace?.calls?.some(call=>call.tool==='reason.select-source-extremum'));
     }finally{await pipeline.close();}
 });
