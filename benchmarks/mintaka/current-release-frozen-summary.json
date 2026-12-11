@@ -1,0 +1,132 @@
+{
+  "scope": "Frozen offline P12 diagnostic. Prediction arms received only the original English questions.",
+  "selection": {
+    "source": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+    "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+    "sourceSha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+    "seed": "mintaka-current-release-diagnostic-v12",
+    "perComplexity": 25,
+    "rows": 225,
+    "excludedPanels": [
+      "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+      "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe",
+      "789b7f2a7ba502e1bd709d321b52e1fe2c838e6003aa39b1026453ca75b0ed3b",
+      "8e6a89371ec0bd776aa9a12e67e9957457b17f7764e65d4bdb4e3774fdc17dab",
+      "d893fdc2931dc8bbd460c250a29064b8e0612c5b198aab696f7ae49fded2c995",
+      "aaaec327467b498cefa54f5f2fb9cb5be06afcd101f16eea76fd3383bc2645a2",
+      "59098c4cc7224c596ea6cb68c504a1c7ccbbb5bf46d96255e6eedecab93528ac",
+      "048feba9cababc6ac721798730abd8a71e7f44c29f131f1031e09a788c1434e1",
+      "7317a912c3aee6f3c10e62edb3b60ef8a1166ff1db9be3ff5a3e2ed2fdc81764",
+      "a66d694dd51f3552074911222d140db60b07dfc63593247fa0679051bd42d79a",
+      "00286df62d9acd1b12d9f647d31868ddbfdcba2801aaa2a7e06e69c2c13b4f26"
+    ],
+    "inputSha256": "fcc0406a77fcc79d155a09b2027ffaa120fb1d743114b1666a64bf4894a9005d",
+    "referencesSha256": "a509c2911ddc228feaac21455ae10937c053fc4aadfdbf8bc44b6442d8bcb3dd"
+  },
+  "exclusionAudit": {
+    "priorUnique": 2475,
+    "selectedUnique": 225,
+    "domains": {
+      "comparative": 25,
+      "count": 25,
+      "difference": 25,
+      "generic": 25,
+      "intersection": 25,
+      "multihop": 25,
+      "ordinal": 25,
+      "superlative": 25,
+      "yesno": 25
+    }
+  },
+  "freezeSha256": "50c3f7b7e14955c25fe8c43c22d23ffc606edf43294bcbf4e1feceb0844856bf",
+  "runtime": {
+    "nlu-demo": "808f24592c9627b0c98ebaa992141f66bd50c844",
+    "goal-to-tool": "9ea294dd70181363d7d95c7817745bc500dcd644"
+  },
+  "node": "v22.23.2",
+  "turnControls": {
+    "reader": "auto",
+    "spellingMode": "off",
+    "mode": "tolerant",
+    "workers": 3
+  },
+  "nativeRecoveryCaps": {
+    "maxSteps": 40,
+    "maxCost": 40,
+    "timeBudgetMs": 12000
+  },
+  "nluPackage": {
+    "repo": "soplang-nlu",
+    "revision": "ba24630b086b0c01219e64bffd33fdb5cda028ac",
+    "files": {
+      "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
+      "goal-heads.zip": "42584e19bf0bc443ad093f90cadad829995a8ebbfbcd465d5dd52b75b9d27612",
+      "rvss.zip": "96372719faaa5947e0b7ceed1b586066ec0d742c577202f0ff4d08f66c46c978",
+      "soplang-nlu-assets.zip": "dfd0835b0fc844bd59a52ced6507f93eb53afd054018d74fb54e7b80241d194d",
+      "soplang-nlu.mjs": "e8c2227abb0b076af9065c961324cfb3ec63a69dc4e49a1d4047ad9fd436af1e"
+    }
+  },
+  "spellPackage": {
+    "repo": "symbolic-spell",
+    "revision": "253b3dcb70da700c711a6c48080d6c67355d09b0",
+    "files": {
+      "spell-assets.zip": "a5b3f250a49a75e4286286267a9428a7e092adf4d45f1cb98974bf5d619026a5",
+      "symbolic-spell.mjs": "c07a6a411e0e83059309bfd6145287226190ef2fde2d4887b8202f6b05ab3274"
+    }
+  },
+  "completeSourceConfig": {
+    "graphDatabaseSha256": "fc598d8348075ddccf6af1053c64f149982514d7ccaf379ae9a08bea0e36cfae",
+    "rdfDescriptorSha256": "47c1a7237a3c568c414543a28bd8e597c3ecc8407e2699db4881290724fbe66d",
+    "typedDescriptorSha256": "fff14d4617a0b97e5063b5018c88111a09771dfd5eeb48aa2d423f549003d09b",
+    "vectorManifestSha256": "1ade29ad6818fb558d97d932637b860532cfa84de456692dbb50ce945bd9f542",
+    "sourcePins": {
+      "yago-property.sop": "01deebd272acf06080153e1dea5647b389491874855bf0558cc4b0d7ba2c556e",
+      "yago-wikidata-identity.sop": "5451412b088599dfc13bd7fbe2d1c2671569144d8bff0018c922fc2db868f15f",
+      "yago-birth.sop": "b25e2083c59f6c6ac8708fbc7a4c86e6a994a6edc564a49cfacb0000a628cc8f",
+      "hypothesis-predicates-v1.json": "beef678863f7b8693aff36f4f3ddcb2fe6fa570833b06986b4715ba6fb184dbd",
+      "yago-birth-collection.sop": "05c876be6b0cc59932b492a5bb5cecf01e88f7314de7ee331c945b86ac1b48ae",
+      "yago-birth-vocabulary.sop": "3b6128d93f9dbb8c331dfdf2dfc893c239be009d3bd39842d026c26896620b22",
+      "release.sop": "963e33b1f6ffa979bb21acf2fbed0bd579980ee39889eff3444e8b31c748d273",
+      "titles-manifest.json.gz": "76e05c39ee03e8f7ad30fda0209c4c36346af98b302d3dd613fabf41adc0e95e"
+    },
+    "suppliedToDefault": false
+  },
+  "comparisonModels": {
+    "gpt2": {
+      "checkpoint": "GPT-2 XL Q8_0",
+      "llamaRevision": "1579b02545274244eb159d204218d8dfab37baf0",
+      "greedy": true,
+      "maxTokens": 48
+    },
+    "judge": {
+      "checkpoint": "Qwen4-35B-A3B-Q4_K_M",
+      "draft": "mtp-Qwen4-35B-A3B-Q4_0",
+      "temperature": 0,
+      "seed": 41,
+      "batchTurns": 30,
+      "controls": 3
+    },
+    "assets": {
+      "model.gguf": "3787235e7a6918f321fb9f3892e2015124f4d6691d4a0c6c1113b9933e6fe4f4",
+      "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+      "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+      "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
+      "mtp-Qwen4-35B-A3B-Q4_0.gguf": "8dd9648352fd1f95c83998acac8850aa993dc24ced00209708212c1aa08a35a1",
+      "llama-server": "32138595db5743ef41daf0152b6bbb2d572467a53ea0f5cbe626ff7b56e381d4",
+      "panel.py": "053776c29c0ef063f43497ee3d62555d35be1f141863e5ad82f1058542357db9",
+      "run.mjs": "76715c94639b333774ed008d02ee27a077862b9e9aff301b37a61b7e6bcafde4",
+      "judge.mjs": "1e277ff1443fec493ffc53d9bfae34f76338dc4f1483f7d386640edbc39ddfa9",
+      "gpt2.mjs": "d6a85c2766326522302a810394c2aaa5d7fb5fe91bc94d361a74d48cd3ec414d"
+    }
+  },
+  "artifacts": {
+    "default.json": "7d4ebf3099b50f90186d309737fbabd72862107724f271a698bb1a63ea936142",
+    "configured.json": "89f6ce461dcbfe8bda4c3410b93848950ffb5ee161bf00940b9be3b68ee820c5",
+    "gpt2.json": "7e772cec045edc452ac7289f2765ef6cc4a8aa3874f0d1b5b8c1a080e417ae8d",
+    "graded.json": "f2b504178a4228fdf51ed517b72b5b89ad6fa6cb89d374c0b42418b26b0dd88a",
+    "semantic-audit.json": "ccea8c8c0c1a6a499be10501a0744feda537dab16007103f2c88b76cd3382a3e",
+    "cohort-trace-audit.json": "ee4863157aaf734a76476b2ed0418014f6e8623c44b4654e416bcbfbd23a6c63",
+    "constraint-audit.json": "8a78b419bffd7f999b4fd1accf82647b0a8cbeb148cb292dbb6fa02daaa05d54",
+    "current-release-case-audit.json": "1152042f4e384363056e5c74bae50bec9bf63cbb7ccde0ad6da81c7dea73a8fc"
+  }
+}

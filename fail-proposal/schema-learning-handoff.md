@@ -1,5 +1,62 @@
 # Schema learning, intuition and deterministic feedback: review handoff
 
+## Current implementation review snapshot — 2026-12-11
+
+The published chat release is `9741490bb3533f74b364314c`, built from toolkit
+`9ea294dd70181363d7d95c7817745bc500dcd644` and demo runtime `808f245`.
+It includes the current published NLU `ba24630`, its current supported c24,
+rVSS d22seg and goal-head checkpoints, matching SG schema/consumer updates,
+live observed execution steps and content-addressed model archive URLs.
+Later benchmark-only commits do not change that runtime.
+
+The broad downstream pronoun/relative-gap filler has been removed. Do not
+restore it. The main interpretation is the original checked reader circuit;
+the latest consumer fixes accept its explicit participant links without
+inserting missing actors. Strict primary projection does not inspect syntax.
+
+Recovery is not restricted to a proven reader error: the host cannot infer
+reader correctness from schema validity. In tolerant mode it may try the
+second reader when the first interpretation has no executable projection or
+when an eligible read-only native attempt stops without a result. Missing
+source data can therefore trigger another reading even when the first reading
+was semantically correct. Original and recovered circuits remain separate.
+Strict mode disables this host recovery. Useful review targets are
+[reader selection](../docs/interpretation.mjs),
+[native miss eligibility](../docs/pipeline.mjs), and
+[primary versus tolerant adapters](../docs/agent.mjs).
+
+Some narrow downstream reference handling remains in skill code, rather than
+a general pronoun filler: workspace/history selection such as “summarize them”
+and source-dialogue grammar with declared pronoun agreement. Inspect
+[history-reference](https://github.com/ml-circuits-research/goal-to-tool/blob/9ea294d/skills/dialogue/history-reference.mjs),
+[dialogue grounding](https://github.com/ml-circuits-research/goal-to-tool/blob/9ea294d/skills/dialogue/index.mjs), and
+[source-dialogue grammar](https://github.com/ml-circuits-research/goal-to-tool/blob/9ea294d/skills/source-dialogue-grammar/index.mjs).
+This is not a claim that every downstream linguistic adapter has disappeared.
+Whether each remaining path is properly isolated and disabled by strict mode
+is an explicit review concern.
+
+P12 is a completed, fresh 225-question public diagnostic, excluding all 2,475
+previous IDs. No inference code was changed during its three frozen runs.
+All 675 replies and checked circuits are retained in the
+[evaluation-only case audit](../benchmarks/mintaka/current-release-case-audit.json),
+with [frozen configuration](../benchmarks/mintaka/current-release-frozen-summary.json)
+and [protocol](../benchmarks/mintaka/CURRENT-RELEASE-PROTOCOL.md).
+Machine grading gives both native configurations 9 acceptable, 13 wrong and
+203 unanswered replies; GPT-2 XL gives 64 acceptable and four partial replies.
+These are preliminary machine labels; manual adjudication is still pending.
+They cannot be compared as paired progress against P11's different questions.
+The configured server exposes more citations but no machine-graded answer gain.
+
+The main research gap is still typed SG-to-obligation decomposition: 54 cases
+contain valid root-relative property backlinks, while the learned projector
+currently handles narrower single-query-node shapes and finite-source effect
+interfaces. Production sources additionally require uncertainty and closure
+evidence. Renaming their richer observations into a complete fixture set would
+be unsound. Another priority is the opaque whole-question `intent-result`
+path: an internally solved extraction can still ignore rank, exclusion, order
+or answer type in the original question. Review those boundaries before
+expanding the library, rather than treating more citations as solved goals.
+
 ## Mandate
 
 Use the existing symbolic ReAct engine. Intuition is an optional accelerator:
