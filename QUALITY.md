@@ -20,8 +20,11 @@ nine runs reach their search caps. An optional generic reuse of an already-groun
 fact proof changes the four-provider-family case at the unchanged 15,000 cap from
 three budget exits to three verified solutions (maximum 12,376 expansions in one
 search). It defaults to off. These measurements do not establish public QA gains.
-All 12 authored natural-reader circuits now pass the aligned checker, but the
-typed projector still lacks their exact calendar-day value representation.
+All 12 authored natural-reader circuits pass the aligned checker. The subsequent
+pure calendar capability gives verified finite-source answers for four of those
+12 readings without rewriting them. A fresh 16-reading check gives eight verified
+answers, two explicitly unresolved impossible dates and six unsupported forms.
+Other calendar representations and real-source integration remain open.
 [Implementation and finite evidence](https://github.com/ml-circuits-research/goal-to-tool/tree/b7ba09bdc2a187ffd51dd068e85a52a77dc64c02/docs/typed-obligations)
 · [Paired search experiment](https://github.com/ml-circuits-research/goal-to-tool/blob/413873de8432b136950462cb0b9d75deb86165b1/docs/typed-obligations/grounded-fact-sharing.md)
 · [Date-value integration gap](fail-proposal/date-value-consumer-contract.md)

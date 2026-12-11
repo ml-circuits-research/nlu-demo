@@ -1,5 +1,13 @@
 # Exact calendar values at the semantic-goal boundary
 
+The month-name component portion now has a reusable pure calendar capability
+and native query binding in toolkit `5b51072`. On the same 12 authored readings,
+four now produce verified finite-source answers with unchanged original
+circuits. A fresh 16-reading check gives eight verified answers, two explicitly
+unresolved impossible dates and six unsupported forms. These are bounded
+authored checks, not public QA results. Literal ISO-day input to the toolkit
+still works directly. The unresolved producer shapes below remain open.
+
 An exploratory check used the pinned `a83e942` rVSS and brainVSS readers on six
 authored questions. Both the pinned form checker and the synchronized toolkit
 checker accept all 12 recorded circuits. The collection-extremum projector
