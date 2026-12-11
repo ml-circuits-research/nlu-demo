@@ -1,4 +1,4 @@
-// Project the selected reading. Only the tolerant workspace adapter can consult its recorded syntax here.
+// Project the selected reading without adding roles or substituting references.
 const query = 'semantic-goal.query';
 const task = 'semantic-goal.task';
 const reportKinds = new Set(['semantic-goal.info','semantic-goal.profile']);
@@ -11,7 +11,7 @@ const questionRoles = new Set(['agent','theme','recipient','possessor','whole','
 
 export function createSemanticProjector({
   runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
-  workspaceRead, interpretationMode = 'tolerant', selectedSource
+  workspaceRead, schemaVocabulary, selectedSource
 }) {
   const toolKinds = new Map(definitions.map(({name,kind}) => [name,kind]));
   const readPlan = plan => plan?.status === 'grounded' &&
@@ -98,11 +98,16 @@ export function createSemanticProjector({
       }
       if (reportKinds.has(root.type)) return unmatched('unconfirmed-claim');
       if (workspaceRead && goals.length===1 && text===originalText) {
-        const plan=workspaceRead(result,{text,mode:interpretationMode});
+        const plan=workspaceRead(result,{text,mode:'strict'});
         if (readPlan(plan) && toolKinds.get(plan.tool)==='read') {
           plans.push(plan);
           continue;
         }
+      }
+      const vocabulary=goals.length===1&&schemaVocabulary?.(sop,{text,syntax:result.syntax});
+      if(vocabulary){
+        plans.push(vocabulary);
+        continue;
       }
       const topicRequest = goals.length === 1 && intents && intents.lowerReferenceRequest?.(sop,
         {text, wholeQuestion:true, allowSyntax:false});

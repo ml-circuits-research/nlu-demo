@@ -51,10 +51,10 @@ test('workspace Node reads the local policy before the next distribution build',
       await resources.passageQA?.close();
     });
     let answer;
-    await pipeline.handleTurn({id:1,text:'Which workspace questions are open?',reader:'auto',spellingMode:'off'},event=>{
+    await pipeline.handleTurn({id:1,text:'How many open questions are in our workspace?',reader:'auto',spellingMode:'off'},event=>{
       if(typeof event.answer==='string') answer=event.answer;
     });
-    assert.match(answer,/Where is the new lock/u);
+    assert.equal(answer,'1 matching record.');
     assert.doesNotMatch(answer,/map/u);
   });
 
@@ -99,11 +99,8 @@ test('ordinary packaged Node chat retains workspace filters, scope and mode',
   assert.doesNotMatch(filtered.answer,/label-shelves|\{"id"/u);
 
   const questions=await ask('Which workspace questions are open?');
-  assert.equal(questions.record.evidence.projection,'syntax-corroborated');
-  assert.doesNotMatch(questions.record.evidence.originalSemanticGoal,/open/u);
-  assert.deepEqual(questions.record.calls[0].args.input,{status:'open'});
-  assert.match(questions.answer,/Which spare lock fits/u);
-  assert.doesNotMatch(questions.answer,/poster/u);
+  assert.equal(questions.record,undefined);
+  assert.doesNotMatch(questions.answer,/Which spare lock fits/u);
 
   for(const interpretationMode of ['strict','tolerant']){
     const count=await ask('How many open questions are in our workspace?',{interpretationMode});

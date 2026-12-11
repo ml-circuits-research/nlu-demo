@@ -27,14 +27,14 @@ export function createNodePipeline(options={}) {
     };
     installed = true;
   }
-  return createPipeline({...options,rememberCatalogEvidence:options.rememberCatalogEvidence??true});
+  return createPipeline(options);
 }
 
 // Use sibling checkout sources for server development while retaining the
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
-  new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, compositionalGraphQueries=false, nestedRelationInvestigation=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, propertyHypothesisAssets, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  new URL('../../goal-to-tool/', import.meta.url), corroboratePassages,
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, compositionalGraphQueries=false, nestedRelationInvestigation=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, propertyHypothesisAssets, sourceToolCatalog=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -83,26 +83,12 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
   let workspacePolicy;
   resources.loadWorkspaceReadPolicy ??= ()=>
     workspacePolicy ??= readFile(new URL('skills/dialogue/workspace-read.sop',goalToToolRoot),'utf8');
-  const articleSkill=rememberArticle ? Promise.all([
-    import(new URL('skills/remembered-article/index.mjs',goalToToolRoot)),
-    readFile(new URL('skills/remembered-article/routing.sop',goalToToolRoot),'utf8')
-  ]).then(([skill,routingText])=>({...skill,routingText})) : undefined;
   const loadSelectedPassageOptions=selectedPassageOptions(goalToToolRoot,{corroboratePassages,supportingExcerpts,
     corroborationReadings,supportingExcerptReadings,sourcePreparationQueue});
   const defaultPassageReads=corroboratePassages===undefined&&supportingExcerpts===undefined;
   const lease=sourcePreparationQueue===undefined&&defaultPassageReads
     ? leaseSourcePreparation(resources,goalToToolRoot):undefined;
   const selectedSourceSkill=structuredTable===undefined ? options.selectedSourceSkill : prepareStructuredTable(structuredTable,goalToToolRoot,{allowSelectedSource,allowTableBinding});
-  const catalogEvidenceSkill=rememberCatalogEvidence&&options.interpretationMode!=='strict' ?
-    () => Promise.all([import(new URL('skills/catalog-read/continuation.mjs',goalToToolRoot)),
-      readFile(new URL('skills/catalog-read/continuation-routing.sop',goalToToolRoot),'utf8'),
-      readFile(new URL('skills/source-dialogue-grammar/grammar/pronouns.sop',goalToToolRoot),'utf8'),
-      readFile(new URL('skills/catalog-read/reference-forms.sop',goalToToolRoot),'utf8')
-    ]).then(([skill,routingText,forms,addendum])=>({tools:skill.retainedCatalogTools,routingText,
-      referenceGrammar:forms+'\n'+addendum})).catch(error=>{
-      if (error.code==='ERR_MODULE_NOT_FOUND'||error.code==='ENOENT') return undefined;
-      throw error;
-    }) : undefined;
   const allowNestedInvestigation=nestedRelationInvestigation&&options.interpretationMode!=='strict';
   let compositionalSkill;
   const loadCompositionalQueries=compositionalGraphQueries||allowNestedInvestigation||rdfPropertyRelease?.compositional===true||options.loadCompositionalProvider?()=>compositionalSkill??=Promise.all([
@@ -234,8 +220,8 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     readFile(new URL('skills/typed-comparison/goal.sop',goalToToolRoot),'utf8'),
     readFile(comparisonDimensionsPath??new URL('skills/typed-comparison/dimensions.sop',goalToToolRoot),'utf8')
   ]).then(([skill,catalogText,dimensionText])=>skill.createTypedComparisonStrategy({catalogText,dimensionText})):undefined;
-  const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
-    rememberCatalogEvidence,loadGraphKnowledge,loadCompositionalQueries,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,loadRelationHypotheses,
+  const pipeline=createNodePipeline({resources,...options,selectedSourceSkill,loadSelectedPassageOptions,
+    loadGraphKnowledge,loadCompositionalQueries,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,loadRelationHypotheses,
     sourcePreparationQueue:lease??sourcePreparationQueue});
   if (!lease&&!ownsResources&&!loadGraphKnowledge&&!loadRdfProperty) return pipeline;
   let closing;

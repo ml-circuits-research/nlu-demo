@@ -60,8 +60,8 @@ test('a distinct owner proposal displays separately and leaves the original avai
     assert.deepEqual(interpretation.recoveryDescription.circuits,[recovery]);
 });
 
-test('normal Node final replies carry separate original and recovery descriptions',async()=>{
-    const resources={nativeCatalogGoals:true,attestedSourceGoals:true,readers:new Map()};
+test('normal Node preserves the original circuit without adding a downstream proposed person',async()=>{
+    const resources={nativeCatalogGoals:true,readers:new Map()};
     const pipeline=createWorkspacePipeline({resources});
     let id=0;
     async function send(text) {
@@ -71,18 +71,13 @@ test('normal Node final replies carry separate original and recovery description
     }
     try {
         const first=await send('How did Michael Faraday develop his ideas?');
-        assert.equal(first.sources?.length??0,0);
         assert.match(first.interpretation.description.text,/develop/u);
         const answer=await send('Where was he born?');
-        assert.equal(answer.answer,'Recorded birthplace of Michael Faraday: Newington Butts. Source: Pantheon 1.0.');
         assert.match(answer.interpretation.description.text,/Question about “bear”.*place requested/u);
-        assert.equal(answer.interpretation.recoveryDescription.kind,'reference-proposal');
-        assert.match(answer.interpretation.recoveryDescription.text,/Michael Faraday/u);
+        assert.equal(answer.interpretation.recoveryDescription,undefined);
         assert.equal(answer.interpretation.description.circuits.length,1);
-        const displayed=semanticDescriptionEntries(answer.interpretation);
-        assert.match(displayed[0].line,/^Understood as /u);
-        assert.equal(displayed.length,1);
-        assert.equal(answer.interpretation.recoveryDescription.epistemic,'hypothesis');
+        if(answer.sources?.some(row=>row.id==='19727'))
+            assert.match(answer.interpretation.description.circuits[0],/name="Michael".*name="Faraday"/u);
     } finally {
         await pipeline.close();
         await Promise.all([...resources.readers.values()].map(reader=>reader.close?.()));
