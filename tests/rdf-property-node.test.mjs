@@ -30,8 +30,8 @@ ex:glossShape rdfs:label "Finish"@en; sh:path ex:gloss .
 ex:sample1 rdfs:label "Lumen"@en; ex:smoothness "silky" .
 ex:sample2 rdfs:label "Lumen"@en; ex:gloss "mirror-like" .
 ex:prism a ex:Building; rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19;
-    ex:openedOn "1883-03-01"^^xsd:date .
-ex:spire a ex:Building; rdfs:label "Lumen Tower"@en; ex:openedOn "1921"^^xsd:gYear .
+    ex:completedOn "1883-03-01"^^xsd:date .
+ex:spire a ex:Building; rdfs:label "Lumen Tower"@en; ex:completedOn "1921"^^xsd:gYear .
 `;
     const bytes=zipSync({'one.ttl':Buffer.from(data)});
     await writeFile(join(dir,'one.zip'),bytes);
@@ -126,13 +126,14 @@ test('an independent temporal measurement uses the property reader’s open RDF 
     const {dir,manifest,descriptor}=await fixture(t);
     const measurementPath=join(dir,'measurement.sop');
     await writeFile(measurementPath,'@opened rdf-source.measurement name="test.read-establishment-year" '+
-        'dimension="establishment-order" basis="establishment-year" unit="year" predicate="urn:node:fixture:openedOn" '+
-        'subject_type="urn:node:fixture:Building" projection="civil-year" language="en" '+
+        'dimension="establishment-order" basis="establishment-year" unit="year" predicate="urn:node:fixture:completedOn" '+
+        'subject_type="urn:node:fixture:Building" entity_class="building" projection="civil-year" language="en" '+
         'datatype="http://www.w3.org/2001/XMLSchema#date" datatype="http://www.w3.org/2001/XMLSchema#gYear"\n');
     const comparisonDimensionsPath=join(dir,'dimensions.sop');
     const original=await readFile(new URL('skills/typed-comparison/dimensions.sop',toolkit),'utf8');
     await writeFile(comparisonDimensionsPath,original.replace('name="birth-order" label="birth year" unit="year" basis="birth-year"',
-        'name="establishment-order" label="establishment year" unit="year" basis="establishment-year"'));
+        'name="establishment-order" label="establishment year" unit="year" basis="establishment-year"')+
+        '@finish comparison.selection pattern=$scoped_event pattern_head="finish" degree="earlier" entity_class="building" dimension=$birth direction="less"\n');
     const pipeline=createWorkspacePipeline({typedComparisons:true,comparisonDimensionsPath,
         rdfPropertyRelease:{...descriptor,measurementProfilePaths:[measurementPath]}});
     try{
@@ -150,6 +151,13 @@ test('an independent temporal measurement uses the property reader’s open RDF 
         assert.equal(selected.trace.calls.at(-1).tool,'reason.select-source-extremum');
         const omitted=await exchange(pipeline,'Which is older, Orion Glass or Lumen Tower?',4);
         assert.ok(!omitted.trace?.calls?.some(call=>call.tool==='reason.select-source-extremum'));
+        const scoped=await exchange(pipeline,'Which building finished earlier, the Orion Glass or the Lumen Tower?',5);
+        assert.match(scoped.final.answer,/^Orion Glass\. Recorded establishment year\./u,JSON.stringify(scoped));
+        assert.equal(scoped.trace.calls.at(-1).tool,'reason.select-scoped-extremum');
+        assert.equal(scoped.trace.projection.semanticPattern.pattern,'scoped_event');
+        assert.equal(scoped.trace.projection.semanticPattern.witness.length,5);
+        assert.equal(scoped.trace.calls.at(-1).args.first.classification.name,'building');
+        assert.equal(scoped.trace.calls.at(-1).args.second.classification.name,'building');
     }finally{await pipeline.close();}
 });
 

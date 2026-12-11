@@ -287,7 +287,7 @@ function createScopedPipeline({
             request: plan.requestText, status: response.status, calls: response.result?.calls ?? [],
             ...(openGoal&&{openGoal:true}),
             ...(plan.evidence?.originalSemanticGoal&&{originalSemanticGoal:plan.evidence.originalSemanticGoal}),
-            ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand) && {projection:plan.evidence}),
+            ...((plan.evidence?.retainedArticle||plan.evidence?.retainedCatalog||plan.evidence?.catalogFocus||plan.evidence?.attestedDemand||plan.evidence?.semanticPattern) && {projection:plan.evidence}),
             observation, stopped, ...(supplied?.length&&{supplied}), proof: response.result?.assessments,
             ...(response.result?.diagnosis?.issues?.some(issue=>issue.category)&&{blockers:
               response.result.diagnosis.issues.filter(issue=>issue.category)}),

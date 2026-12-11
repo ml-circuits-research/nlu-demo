@@ -47,3 +47,18 @@ test('live ordinary Node queries compare supplied source values and cite both re
         }
     }finally{await pipeline.close();}
 });
+
+test('ordinary nominal sibling questions retain the city class and use actual elevation records',{skip:!live},async()=>{
+    const pipeline=createWorkspacePipeline({typedComparisons:true});
+    try{
+        const solved=await exchange(pipeline,'Which city has the highest elevation, Kathmandu or Flagstaff?',1);
+        assert.match(solved.final.answer,/^Flagstaff\. Recorded elevation.*1317 m.*2104 m/u);
+        assert.deepEqual(solved.final.sources.map(row=>row.recordId),['1283240','5294810']);
+        assert.equal(solved.trace.projection.semanticPattern.pattern,'scoped_have_max');
+        assert.equal(solved.trace.calls.at(-1).args.entityClass,'city');
+        const partial=await exchange(pipeline,'Which city has the greatest elevation, Kathmandu or Nairobi?',2);
+        assert.equal(partial.final.status,'partial');
+        assert.match(partial.final.answer,/Kathmandu.*1317 m.*Nairobi/u);
+        assert.deepEqual(partial.final.sources.map(row=>row.recordId),['1283240']);
+    }finally{await pipeline.close();}
+});
