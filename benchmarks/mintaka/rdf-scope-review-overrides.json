@@ -1,0 +1,109 @@
+{
+  "overrides": [
+    {
+      "id": "p7-control-23349967/1",
+      "before": "plausible_wrong",
+      "after": "acceptable",
+      "reason": "The written number eight is exactly equivalent to reference 8. The raw judge rejected a valid quantity alternative.",
+      "sources": []
+    },
+    {
+      "id": "p7-gpt2-025f5aba/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The year is correct, but the added account puts Russia on both sides and calls both opposing alliances Central Powers.",
+      "sources": [
+        "https://www.warmuseum.ca/firstworldwar/introduction/who-fought/"
+      ]
+    },
+    {
+      "id": "p7-gpt2-0e2a3960/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The yes is followed by an invented solo recording attribution and track. The actual solo debut is Bella Donna; the cited Songs of Innocence track is not established.",
+      "sources": [
+        "https://www.youtube.com/watch?v=UmPgMc3R8zg",
+        "https://www.u2.com/products/songs-of-innocence"
+      ]
+    },
+    {
+      "id": "p7-gpt2-4b8f702c/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The response supplies the wrong full date for the debut album. A correct year does not repair its false month and day.",
+      "sources": [
+        "https://music.apple.com/ma/album/pluto/516900227"
+      ]
+    },
+    {
+      "id": "p7-gpt2-4c8374f3/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct no is followed by a false free-agency year; the seven-year contract ran through 2021.",
+      "sources": [
+        "https://www.mlb.com/nationals/news/max-scherzer-free-agent-profile"
+      ]
+    },
+    {
+      "id": "p7-gpt2-56f544c1/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The yes is followed by an unrelated invented baseball account of the singer first hit.",
+      "sources": [
+        "https://sunrecords.com/on-this-day-in-1954-elvis-presleys-first-single-thats-all-right-was-released-by-sun-records/"
+      ]
+    },
+    {
+      "id": "p7-gpt2-f1a39f89/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "Hillary Clinton does not meet the question second presidential campaign or university criteria.",
+      "sources": [
+        "https://www.wellesley.edu/w100/hillary-rodham-clinton"
+      ]
+    },
+    {
+      "id": "p7-gpt2-fff152df/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The comparison polarity is correct, but the unqualified population of about 1.5 million materially overstates Andorra population.",
+      "sources": [
+        "https://fred.stlouisfed.org/series/POPTOTADA647NWDB"
+      ]
+    },
+    {
+      "id": "p7-gpt2-8b758812/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "Neither proposed original/remake decade supplies a supported part of the requested movie count. The reference itself may count versions instead of remakes; that does not make the invented dates useful partial evidence.",
+      "sources": [
+        "https://www.tcm.com/articles/1318089/a-star-is-born-1937",
+        "https://time.com/5407925/bradley-cooper-lady-gaga/"
+      ]
+    },
+    {
+      "id": "p7-gpt2-09ea373a/1",
+      "before": "acceptable",
+      "after": "uncertain",
+      "reason": "The reference assumes nine books; the author official series page calls Wind Through the Keyhole the eighth. A broader definition including associated short works is not specified, so withhold an affirmative factual success.",
+      "sources": [
+        "https://stephenking.com/thedarktower/book/"
+      ]
+    },
+    {
+      "id": "p7-gpt2-26df17d6/1",
+      "before": "acceptable",
+      "after": "uncertain",
+      "reason": "The yes reference asserts a sister relationship while the available character account calls Daisy a friend of Peach. No explicit evidence for the requested kinship was established in this review.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Princess_Daisy"
+      ]
+    }
+  ],
+  "reviewScope": "Root reviewed all 73 machine-acceptable/partial control/GPT-2 replies and all nine machine-wrong control replies. GPT-2 machine-wrong replies were not exhaustively independently adjudicated. All 225 RDF replies and citation arrays were identical to control, so their grades are reused only on the same question.",
+  "retainedDecisions": [
+    "An awkward ordinal third was retained as a recognizable quantity answer for three films; no fluency parity is claimed.",
+    "Full personal names and author pseudonyms were accepted as equivalent entity names.",
+    "The two disputed-reference cases were withheld as uncertain rather than mechanically accepting the supplied yes."
+  ]
+}
