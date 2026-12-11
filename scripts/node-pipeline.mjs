@@ -158,23 +158,25 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
   })):options.loadRelationHypotheses;
   let rdfSkill;
   const loadRdfProperty=rdfPropertyRelease===undefined?undefined:()=>rdfSkill??=(async()=>{
-    const paths=typedComparisons?(rdfPropertyRelease.measurementProfilePaths??(rdfPropertyRelease.profilePath?[]:[
+    const paths=typedComparisons?(rdfPropertyRelease.measurementProfilePaths??(rdfPropertyRelease.profilePath||rdfPropertyRelease.identityBridgePath!==undefined?[]:[
       new URL('skills/rdf-source/yago-birth.sop',goalToToolRoot)])):[];
     if(!Array.isArray(paths)||paths.length>16)throw new TypeError('Expected a bounded list of RDF measurement profiles.');
-    const [{createRdfPropertySource},{structuredPropertyTools},profile,measurements,capabilities]=await Promise.all([
+    const [{createRdfPropertySource},{structuredPropertyTools},profile,measurements,capabilities,identityBridgeText]=await Promise.all([
       import(new URL('skills/rdf-source/property.mjs',goalToToolRoot)),
       import(new URL('skills/catalog-read/structured-property.mjs',goalToToolRoot)),
       readFile(rdfPropertyRelease.profilePath??new URL('skills/rdf-source/yago-property.sop',goalToToolRoot),'utf8'),
       paths.length?Promise.all([
         import(new URL('skills/rdf-source/measurement.mjs',goalToToolRoot)),
         Promise.all(paths.map(path=>readFile(path,'utf8')))
-      ]).then(([skill,profiles])=>profiles.flatMap(text=>skill.createRdfMeasurementTools(text))):[],
+      ]).then(([skill,profiles])=>profiles.flatMap(text=>skill.createRdfMeasurementTools(text,
+        rdfPropertyRelease.identityBridgePath===undefined?{}:{linkedManifest:rdfPropertyRelease.manifestSha256}))):[],
       rdfPropertyRelease.fieldCapabilitiesPath===undefined&&rdfPropertyRelease.fieldCapabilitiesSha256===undefined?undefined:
         stat(rdfPropertyRelease.fieldCapabilitiesPath).then(info=>info.size<=1_000_000?
           readFile(rdfPropertyRelease.fieldCapabilitiesPath,'utf8'):null)
-          .catch(()=>null).then(text=>({text,sha256:rdfPropertyRelease.fieldCapabilitiesSha256}))
+          .catch(()=>null).then(text=>({text,sha256:rdfPropertyRelease.fieldCapabilitiesSha256})),
+      rdfPropertyRelease.identityBridgePath===undefined?undefined:readFile(rdfPropertyRelease.identityBridgePath,'utf8')
     ]);
-    const release=createRdfPropertySource(profile,rdfPropertyRelease,capabilities);
+    const release=createRdfPropertySource(profile,{...rdfPropertyRelease,identityBridgeText},capabilities);
     return {...release,tools:[...release.tools,...structuredPropertyTools,...measurements]};
   })();
   const loadPropositionEvidence=publicPropositionEvidence?()=>Promise.all([

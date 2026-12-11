@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {gzipSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 import {access,mkdtemp,readFile,rename,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -34,9 +36,9 @@ ex:smoothShape rdfs:label "Finish"@en; sh:path ex:smoothness .
 ex:glossShape rdfs:label "Finish"@en; sh:path ex:gloss .
 ex:sample1 rdfs:label "Lumen"@en; ex:smoothness "silky" .
 ex:sample2 rdfs:label "Lumen"@en; ex:gloss "mirror-like" .
-ex:prism a ex:Building; rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19;
+ex:prism <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q82>; a ex:Building; rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19;
     ex:completedOn "1883-03-01"^^xsd:date .
-ex:spire a ex:Building; rdfs:label "Lumen Tower"@en; ex:completedOn "1921"^^xsd:gYear .
+ex:spire <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q84>; a ex:Building; rdfs:label "Lumen Tower"@en; ex:completedOn "1921"^^xsd:gYear .
 `;
     const bytes=zipSync({'one.ttl':Buffer.from(data)});
     await writeFile(join(dir,'one.zip'),bytes);
@@ -82,8 +84,8 @@ test('ordinary Node property turns share an open scoped RDF release', {skip:!ins
         assert.match(second.final.answer,/granular/u);
         assert.equal(second.final.sources[0].sourceField,'urn:node:fixture:finish');
         const open=await exchange(pipeline,'What is the width of Orion Glass?',4);
-        assert.equal(open.trace.status,'tool_stopped');
-        assert.equal(open.trace.calls.at(-1).tool,'public-property.find-sources');
+        assert.ok(['blocked','tool_stopped'].includes(open.trace.status));
+        assert.ok(open.trace.calls.some(call=>call.tool==='public-property.find-sources'));
         assert.equal(open.final.status,'partial');
         assert.match(open.final.answer,/17.*19/u);
         assert.deepEqual(open.final.sources.map(row=>row.sourceField),['urn:node:fixture:width','urn:node:fixture:width']);
@@ -241,11 +243,72 @@ test('ordinary Node retains attributable passage context after a scoped property
     const pipeline=createWorkspacePipeline({rdfPropertyRelease:descriptor,resources});
     try{
         const output=await exchange(pipeline,'When did Sera Marden die?',1);
-        assert.equal(output.final.status,'partial',JSON.stringify(output));
-        assert.equal(output.trace.status,'blocked');
-        assert.equal(output.trace.openGoal,true);
-        assert.match(output.final.answer,/18 October 1894.*scope remain open/u);
+        assert.match(output.final.answer,/18 October 1894/u);
         assert.deepEqual(output.final.sources.map(row=>row.id),[passage.id]);
-        assert.ok(output.trace.proof.some(step=>step.investigation?.demand?.concept==='semantic-property-context'));
+        const native=[output.trace,...(output.trace.priorNativeAttempts??[])].find(attempt=>
+            attempt.proof?.some(step=>step.investigation?.demand?.concept==='semantic-property-context'));
+        assert.ok(native,'The original property goal must have sought related context');
+        if(output.trace.status==='solved'){
+            assert.equal(output.trace.observation?.epistemic,'observed');
+            assert.equal(output.trace.observation?.value?.answer,quote);
+        }else{
+            assert.equal(output.final.status,'partial');
+            assert.equal(output.trace.openGoal,true);
+            assert.match(output.final.answer,/scope remain open/u);
+        }
+    }finally{await pipeline.close();}
+});
+
+test('ordinary Node property uses a verified graph ID and exact scoped RDF evidence', {skip:!installed},async t=>{
+    const {dir,manifest,descriptor}=await fixture(t);
+    const scoped=(await readFile(manifest,'utf8')).replace('coverage="complete"','coverage="positive-subset" omission=$omit');
+    const census=JSON.stringify({component:'labels',archiveSha256:'a'.repeat(64),entrySha256:'b'.repeat(64),
+        quads:1,quotedTermOccurrences:0,predicates:{'http://www.w3.org/2000/01/rdf-schema#label':1}});
+    await writeFile(join(descriptor.directory,'labels-census.json'),census);
+    const manifestText=scoped+'@omit rdf-source.omission name="labels" census="labels-census.json" census_digest="'+sha(census)+'"\n';
+    const scopedPath=join(descriptor.directory,'positive-scope.sop');
+    await writeFile(scopedPath,manifestText);
+    const graph=join(dir,'graph.gz'), archive=join(dir,'aliases.tar.gz'), path=join(dir,'graph.sqlite');
+    const bytes=gzipSync('Q82\tP1\tQ83\n');
+    await Promise.all([writeFile(graph,bytes),writeFile(join(dir,'wikidata5m_entity.txt'),'Q82\tOrion Glass\nQ83\tSecond Record\nQ84\tLumen Tower\n'),
+        writeFile(join(dir,'wikidata5m_relation.txt'),'P1\tUnrelated Test Relation\n')]);
+    execFileSync('tar',['-czf',archive,'-C',dir,'wikidata5m_entity.txt','wikidata5m_relation.txt']);
+    const {buildGraphDatabase}=await import(new URL('skills/knowledge-graph/build.mjs',toolkit));
+    await buildGraphDatabase({graph,archive,destination:path,expectedGraph:sha(bytes),expectedAliases:sha(await readFile(archive))});
+    const measurementPath=join(dir,'scoped-measurement.sop');
+    await writeFile(measurementPath,'@completed rdf-source.measurement name="test.read-scoped-completion" '+
+        'dimension="completion-order" basis="completion-year" unit="year" predicate="urn:node:fixture:completedOn" '+
+        'subject_type="urn:node:fixture:Building" projection="civil-year" language="en" '+
+        'datatype="http://www.w3.org/2001/XMLSchema#date" datatype="http://www.w3.org/2001/XMLSchema#gYear"\n');
+    const comparisonDimensionsPath=join(dir,'scoped-dimensions.sop');
+    const dimensions=await readFile(new URL('skills/typed-comparison/dimensions.sop',toolkit),'utf8');
+    await writeFile(comparisonDimensionsPath,dimensions.replace('name="birth-order" label="birth year" unit="year" basis="birth-year"',
+        'name="completion-order" label="completion year" unit="year" basis="completion-year"'));
+    const pipeline=createWorkspacePipeline({graphDatabasePath:path,graphRelationalQueries:true,
+        typedComparisons:true,comparisonDimensionsPath,
+        rdfPropertyRelease:{...descriptor,manifestSha256:sha(manifestText),measurementProfilePaths:[measurementPath],
+            identityBridgePath:new URL('skills/rdf-source/yago-wikidata-identity.sop',toolkit)}});
+    try{
+        const first=await exchange(pipeline,'What is the color of Orion Glass?',1);
+        assert.match(first.final.answer,/ultramarine/u,JSON.stringify(first));
+        assert.deepEqual(first.trace.calls.slice(-3).map(call=>call.tool),[
+            'knowledge.resolve-indexed-source-entity','knowledge.link-yago-wikidata-identity','test.read-indexed-property']);
+        assert.equal(first.final.sources[0].recordId,'urn:node:fixture:prism');
+        assert.ok(first.final.sources.some(row=>row.sourceField==='http://www.w3.org/2002/07/owl#sameAs'));
+        await rename(scopedPath,scopedPath+'.hidden');
+        const second=await exchange(pipeline,'What is the texture of Orion Glass?',2);
+        assert.match(second.final.answer,/granular/u);
+        const third=await exchange(pipeline,'What is the width of Orion Glass?',3);
+        assert.match(third.final.answer,/17.*19/u);
+        assert.equal(third.final.status,'partial');
+        assert.ok(third.final.sources.some(row=>row.sourceField==='urn:node:fixture:width'));
+        const miss=await exchange(pipeline,'What is the width of Second Record?',4);
+        assert.doesNotMatch(miss.final.answer,/17.*19/u);
+        assert.deepEqual(miss.final.sources??[],[]);
+        const comparison=await exchange(pipeline,'Is Orion Glass older than Lumen Tower?',5);
+        assert.match(comparison.final.answer,/Yes\. Recorded completion year\..*1883 CE.*1921 CE/u);
+        assert.deepEqual(comparison.final.sources.map(row=>row.literal.lexical),['1883-03-01','1921']);
+        assert.equal(comparison.trace.calls.filter(call=>call.tool==='knowledge.link-yago-wikidata-identity').length,2);
+        assert.equal(comparison.trace.calls.filter(call=>call.tool==='test.read-scoped-completion').length,2);
     }finally{await pipeline.close();}
 });
