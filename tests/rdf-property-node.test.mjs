@@ -50,6 +50,7 @@ ex:inscriptionShape rdfs:label "Inscription"@en; sh:path ex:inscription .
 ex:curatorShape rdfs:label "Curator"@en; sh:path ex:curator .
 ex:spire <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q84>; ex:color "cobalt"; ex:spokenLanguage "Avenic"@en .
 ex:prism ex:spokenLanguage "Selwick"@en .
+ex:spokenLanguage rdfs:label "recorded language evidence"@en .
 << ex:prism ex:spokenLanguage "Selwick"@en >> ex:restriction "attributed" .
 ex:annex <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q86>; a ex:Building; ex:completedOn "1883"^^xsd:gYear .
 ex:mill <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q85>; ex:color "green" .
@@ -418,7 +419,8 @@ test('ordinary Node uses the fixed property model to seek exact related RDF evid
     const pipe=createWorkspacePipeline(options);
     try{
         const first=await exchange(pipe,'Which languages did Maris Venn speak?',1);
-        assert.match(first.final.answer,/Selwick.*qualifications.*unconfirmed/u,first.final.answer);
+        assert.match(first.final.answer,/records “recorded language evidence” from Maris Venn to .*Selwick.*qualifications.*unconfirmed/u,first.final.answer);
+        assert.ok(first.final.sources.some(row=>row.sourceField==='http://www.w3.org/2000/01/rdf-schema#label'));
         assert.equal(first.final.status,'partial');
         assert.ok(first.trace.calls.some(row=>row.tool==='test.read-indexed-property.probe-hypothesis'));
         const probe=first.trace.calls.find(row=>row.tool==='test.read-indexed-property.probe-hypothesis');
