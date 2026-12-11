@@ -469,8 +469,8 @@ test('ordinary Node binds a pinned RDF collection to the typed operators across 
     const extra=`
 ex:reservoir rdfs:label "Opal Basin"@en .
 ex:emptyBasin rdfs:label "Quiet Basin"@en .
-ex:southPool rdfs:label "Twin Basin"@en .
-ex:northPool rdfs:label "Twin Basin"@en .
+ex:southPool rdfs:label "Twinpool"@en .
+ex:northPool rdfs:label "Twinpool"@en .
 ex:fishA a ex:Trout; ex:recordedIn ex:reservoir; ex:sampledOn "2017-05-21"^^xsd:date .
 ex:fishB a ex:Trout; ex:recordedIn ex:reservoir; ex:sampledOn "2018-07-13"^^xsd:date .
 `;
@@ -487,11 +487,17 @@ ex:fishB a ex:Trout; ex:recordedIn ex:reservoir; ex:sampledOn "2018-07-13"^^xsd:
 @after qo.temporal relation="after" comparison="after"
 @before qo.temporal relation="before" comparison="before"
 `;
-    let label='Opal Basin',date='2010-01-01',comparison='after';
-    function original(){return `@root semantic-goal.query concept="trout" property=$sample most="late"
-@sample semantic-goal.query concept="sample" location=$basin time=$window
-@basin semantic-goal.query ${label.split(' ').map(part=>'name='+JSON.stringify(part)).join(' ')}
-@window semantic-goal.query concept="date" relation=${comparison} theme="${date}"`;}
+    let scalar=false,label='Opal Basin',date='2010-01-01',comparison='after';
+    function original(){
+        const anchor=scalar?JSON.stringify(label):'$basin';
+        const names=label.split(' ').map(part=>'name='+JSON.stringify(part)).join(' ');
+        return [
+            '@root semantic-goal.query concept="trout" property=$sample most="late"',
+            '@sample semantic-goal.query concept="sample" location='+anchor+' time=$window',
+            ...(!scalar?['@basin semantic-goal.query '+names]:[]),
+            '@window semantic-goal.query concept="date" relation='+comparison+' theme='+JSON.stringify(date)
+        ].join('\n');
+    }
     const resources={readers:new Map([['rvss',{async propose(){return {candidates:[{sop:'fixture-syntax'}]};}}]]),
         nlu:{async createGoalSession(){return {
             async send(input){return {goals:typeof input==='string'?[{kind:'query',sop:original()}]:[]};},
@@ -517,8 +523,9 @@ ex:fishB a ex:Trout; ex:recordedIn ex:reservoir; ex:sampledOn "2018-07-13"^^xsd:
         const empty=await exchange(pipeline,'Latest trout sampled in Quiet Basin before 2018.',3);
         assert.match(empty.final.answer,/source collection has no qualifying records/u);
         assert.ok(empty.final.sources.some(row=>row.sourceField==='http://www.w3.org/2000/01/rdf-schema#label'));
-        label='Twin Basin';
-        const ambiguous=await exchange(pipeline,'Latest trout sampled in Twin Basin before 2018.',4);
+        scalar=true;
+        label='Twinpool';
+        const ambiguous=await exchange(pipeline,'Latest trout sampled in Twinpool before 2018.',4);
         assert.match(ambiguous.final.answer,/competing identities.*northPool.*southPool|competing identities.*southPool.*northPool/u);
         assert.equal(ambiguous.final.sources.length,2);
         assert.ok(!ambiguous.trace.calls.some(row=>row.tool.endsWith('.enumerate')));

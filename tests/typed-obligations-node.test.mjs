@@ -134,6 +134,28 @@ test('the pinned actual formalizer supplies a calendar bound to ordinary strict 
                     assert.deepEqual(projection.pending,[]);
                 }
             }finally{await pipe.close();}
+            const scalarArchive={...makeArchive(7,{seed:19}),label:'Dunlow'};
+            const scalarPipe=createWorkspacePipeline({resources,interpretationMode:'strict',typedObligations:{
+                providers:fixtureFamily(scalarArchive,'scalar-owner-archive'),
+                source:scalarArchive.source,revision:scalarArchive.revision
+            }});
+            try{
+                const window={bound:'1900-01-01',comparison:'after'};
+                const {final,calls,traces}=await reply(scalarPipe,1,
+                    'What is the latest report published by Dunlow after January 1, 1900?',reader);
+                const expected=evaluateArchive(scalarArchive,window);
+                assert.match(final.answer,/requested extremum/u);
+                for(const winner of expected.winners)assert.ok(final.answer.includes(winner),final.answer);
+                assert.ok(final.answer.includes(expected.bestDate));
+                assert.ok(final.sources?.length);
+                const identity=calls.find(row=>row.tool==='scalar-owner-archive.identify');
+                assert.equal(identity?.args.label,'Dunlow');
+                const projection=traces.find(row=>row.projection?.obligation)?.projection;
+                assert.equal(projection.originalSemanticGoal,final.interpretation.description.circuits[0]);
+                assert.ok(projection.consumed.some(row=>row.role==='agent'&&row.kind==='string'&&row.value==='Dunlow'));
+                assert.deepEqual(projection.pending,[]);
+            }finally{await scalarPipe.close();}
+
         }
     }finally{globalThis.fetch=priorFetch;}
 });
