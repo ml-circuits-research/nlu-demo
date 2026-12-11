@@ -31,12 +31,14 @@ export function createSemanticProjector({
   function passage({sop,root,wires},text) {
     const targets=new Map(wires.map(wire=>[wire.id,wire]));
     const args=root.slots.filter(slot=>questionRoles.has(slot.key));
-    const asks=args.filter(slot=>slot.kind==='atom' && slot.value==='asked');
-    const grounded=args.some(slot=>
+    const askedTarget=slot=>runtime.queriedTarget?runtime.queriedTarget(slot,targets):
+      slot.kind==='atom'&&slot.value==='asked';
+    const asks=args.filter(askedTarget);
+    const grounded=args.some(slot=>!askedTarget(slot)&&(
       slot.kind==='string' && slot.value.trim() ||
       slot.kind==='integer' ||
       slot.kind==='ref' && targets.get(slot.value.$ref)?.slots.some(field=>
-        ['concept','name'].includes(field.key) && field.kind==='string' && field.value.trim()));
+        ['concept','name'].includes(field.key) && field.kind==='string' && field.value.trim())));
     if (asks.length!==1 || !grounded) return null;
     // This tool pack requires a string in the syntax input port. An empty port
     // carries no syntax evidence. The question text is the reader's query.
