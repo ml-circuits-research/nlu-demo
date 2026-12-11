@@ -24,6 +24,12 @@ SG-to-obligation fragment learner, at least 40 distinct structural holdout
 requests with contrasts, and baseline/library comparison at identical budgets.
 The initial target is ten additional correct requests out of 40, zero falsely
 verified replies and an execution trace showing new fragment composition.
+The first frozen run misses that target: both arms verify 0/40 requests across
+all five contrasts. The library lowers the SG but all 200 learned-arm episodes
+reach the native search cap before a tool call. The complete library has 58
+programs and expands 116 matches/794 rules per request. See the linked review
+record for committed case-level failures and the distinction between missing
+projection and post-expansion search failure. No positive transfer is claimed.
 No neural training, corpus intake, NLU/storage/ReAct changes or GPT-2 campaign
 belongs to this iteration. The [experiment review checkpoint](schema-learning-experiment-review.md)
 tracks implementation findings and will index the actual results and failures.
@@ -175,7 +181,8 @@ audit have finished. Contract-backed scheme mining and optional hint controls
 have finished; no new neural model has been trained. The generated scalar
 planning arena has finished and shows no gain from the current hint, as
 reported above. The supplied proposal is now the staged implementation plan;
-the focused SG-to-obligation learner is the active experiment. One Sol implementation worker
+the focused SG-to-obligation learner's first frozen result is complete and
+negative; diagnostic review is the current boundary. One Sol implementation worker
 is used; the parent reviews,
 evaluates and publishes. Browser bundles remain at their previous pins.
 
