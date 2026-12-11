@@ -1,0 +1,285 @@
+{
+  "sampleSha256": "5fb368e5642a2d6d4adcb5e55228b66777b6d802619394784665398cd76cc379",
+  "status": "manually authored and second-reviewed before oracle execution",
+  "entries": [
+    {
+      "id": "11c5224c",
+      "domain": "comparative",
+      "original": "Which war lasted longer, Black War or Pacific War?",
+      "goals": [
+        "@g semantic-goal.query concept=\"war\" property=$duration property=$options identity=asked\n@duration semantic-goal.info concept=\"last\" more=\"long\" tense=past theme=$g\n@options semantic-goal.query either=$a either=$b\n@a semantic-goal.query name=\"Black\" name=\"War\"\n@b semantic-goal.query name=\"Pacific\" name=\"War\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "b6432ffe",
+      "domain": "comparative",
+      "original": "Which state has a larger population, New York or Chicago?",
+      "goals": [
+        "@g semantic-goal.query concept=\"state\" property=$population property=$options identity=asked\n@population semantic-goal.query concept=\"population\" more=\"large\" possessor=$g\n@options semantic-goal.query either=$a either=\"Chicago\"\n@a semantic-goal.query name=\"New\" name=\"York\"\n"
+      ],
+      "limitations": "Chicago is explicitly an alternative despite the question calling both alternatives states. Preserve the requested class and original names; no disambiguating assumption about city versus state."
+    },
+    {
+      "id": "b04bd322",
+      "domain": "comparative",
+      "original": "Did California or Texas have a higher turnout?",
+      "goals": [
+        "@g semantic-goal.query concept=\"turnout\" more=\"high\" tense=past possessor=$choice\n@choice semantic-goal.query concept=\"state\" either=\"California\" either=\"Texas\" identity=asked\n"
+      ],
+      "limitations": "No election, population basis, or time window is named."
+    },
+    {
+      "id": "28f5c28b",
+      "domain": "count",
+      "original": "How many members are in Green Day?",
+      "goals": [
+        "@g semantic-goal.query concept=\"member\" quantity=asked whole=$band\n@band semantic-goal.query name=\"Green\" name=\"Day\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "44b5976b",
+      "domain": "count",
+      "original": "How many US presidents were Catholic?",
+      "goals": [
+        "@g semantic-goal.query concept=\"president\" property=\"Catholic\" quantity=asked possessor=$country\n@country semantic-goal.query name=\"US\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "ceafadba",
+      "domain": "count",
+      "original": "How many The Divergent series movies are there?",
+      "goals": [
+        "@g semantic-goal.query concept=\"movie\" quantity=asked whole=$series\n@series semantic-goal.query concept=\"series\" name=\"The\" name=\"Divergent\"\n"
+      ],
+      "limitations": "No installment boundary or as-of date is stated."
+    },
+    {
+      "id": "0be8e722",
+      "domain": "difference",
+      "original": "Which Republican candidate ran for president in 2008 but did not win presidential primaries?",
+      "goals": [
+        "@g semantic-goal.query concept=\"candidate\" property=\"Republican\" property=$ran property=$lost identity=asked\n@ran semantic-goal.info concept=\"run\" tense=past agent=$g time=$year purpose=\"president\"\n@lost semantic-goal.info concept=\"win\" tense=past polarity=negative agent=$g theme=$primaries time=$year\n@year semantic-goal.info concept=\"date\" year=2008\n@primaries semantic-goal.query concept=\"primary\" property=\"presidential\" quantity=some\n"
+      ],
+      "limitations": "Did not win presidential primaries is retained as negative winning with the stated plural scope. Individual primary versus nomination is unresolved."
+    },
+    {
+      "id": "f7e6d949",
+      "domain": "difference",
+      "original": "What Harry Potter books does Luna Lovegood not appear in?",
+      "goals": [
+        "@g semantic-goal.query concept=\"book\" property=$appearance identity=asked whole=$series\n@series semantic-goal.query concept=\"series\" name=\"Harry\" name=\"Potter\"\n@appearance semantic-goal.info concept=\"appear\" tense=present polarity=negative agent=$person location=$g\n@person semantic-goal.query name=\"Luna\" name=\"Lovegood\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "13e30180",
+      "domain": "difference",
+      "original": "Which Metal Gear game was not made by Kojima?",
+      "goals": [
+        "@g semantic-goal.query concept=\"game\" property=$make identity=asked whole=$series\n@series semantic-goal.query concept=\"series\" name=\"Metal\" name=\"Gear\"\n@make semantic-goal.info concept=\"make\" tense=past polarity=negative agent=\"Kojima\" theme=$g\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "8ec1506b",
+      "domain": "generic",
+      "original": "Who wrote the series of Swedish crime novels called Millennium?",
+      "goals": [
+        "@g semantic-goal.query concept=\"write\" tense=past agent=asked theme=$novels\n@series semantic-goal.query concept=\"series\" name=\"Millennium\"\n@novels semantic-goal.query concept=\"novel\" property=\"Swedish\" property=\"crime\" quantity=some whole=$series\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "319710c1",
+      "domain": "generic",
+      "original": "Which blues song is famously associated with suicides?",
+      "goals": [
+        "@g semantic-goal.query concept=\"song\" property=\"blues\" property=$association identity=asked\n@association semantic-goal.info concept=\"associate\" tense=present theme=$g manner=\"famously\" accompanier=$suicide\n@suicide semantic-goal.query concept=\"suicide\" quantity=some\n"
+      ],
+      "limitations": "Association is asked for; no causal connection is implied."
+    },
+    {
+      "id": "f98a60a0",
+      "domain": "generic",
+      "original": "What type of monarchy does Jordan have?",
+      "goals": [
+        "@g semantic-goal.query concept=\"type\" identity=asked possessor=$monarchy\n@monarchy semantic-goal.query concept=\"monarchy\" possessor=\"Jordan\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "23f20198",
+      "domain": "intersection",
+      "original": "Which baseball team used to be called the Washington Senators and now plays in Texas?",
+      "goals": [
+        "@g semantic-goal.query concept=\"team\" property=\"baseball\" property=$old property=$play identity=asked\n@old semantic-goal.info concept=\"call\" tense=past theme=$g result=$oldName\n@oldName semantic-goal.query name=\"Washington\" name=\"Senators\"\n@play semantic-goal.info concept=\"play\" tense=present agent=$g location=\"Texas\" time=\"now\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "a451078b",
+      "domain": "intersection",
+      "original": "Which movie was directed by Martin Scorsese and won an Academy Award for Best Director?",
+      "goals": [
+        "@g semantic-goal.query concept=\"movie\" property=$direct property=$win identity=asked\n@direct semantic-goal.info concept=\"direct\" tense=past agent=$director theme=$g\n@director semantic-goal.query name=\"Martin\" name=\"Scorsese\"\n@win semantic-goal.info concept=\"win\" tense=past agent=$g theme=$award\n@award semantic-goal.query concept=\"award\" name=\"Academy\" name=\"Award\" topic=$category\n@category semantic-goal.query name=\"Best\" name=\"Director\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "0f57a8c2",
+      "domain": "intersection",
+      "original": "What movie was directed by Bong Joon-ho and won the Academy Award for Best Picture?",
+      "goals": [
+        "@g semantic-goal.query concept=\"movie\" property=$direct property=$win identity=asked\n@direct semantic-goal.info concept=\"direct\" tense=past agent=$director theme=$g\n@director semantic-goal.query name=\"Bong\" name=\"Joon-ho\"\n@win semantic-goal.info concept=\"win\" tense=past agent=$g theme=$award\n@award semantic-goal.query concept=\"award\" name=\"Academy\" name=\"Award\" topic=$category\n@category semantic-goal.query name=\"Best\" name=\"Picture\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "85e4abb6",
+      "domain": "multihop",
+      "original": "What party did the US president during the Iraq war belong to?",
+      "goals": [
+        "@g semantic-goal.query concept=\"belong\" tense=past agent=$president theme=$party\n@party semantic-goal.query concept=\"party\" identity=asked\n@president semantic-goal.query concept=\"president\" possessor=\"US\" time=$war\n@war semantic-goal.query concept=\"war\" name=\"Iraq\" name=\"war\" relation=during\n"
+      ],
+      "limitations": "The war is an interval, not a supplied date or assumed specific president."
+    },
+    {
+      "id": "e669a97c",
+      "domain": "multihop",
+      "original": "When was the director of Harry Potter (2007) born?",
+      "goals": [
+        "@g semantic-goal.query concept=\"birth\" tense=past theme=$director time=asked\n@director semantic-goal.query concept=\"director\" property=$direct\n@direct semantic-goal.info concept=\"direct\" tense=past agent=$director theme=$film\n@film semantic-goal.query concept=\"movie\" name=\"Harry\" name=\"Potter\" time=$year\n@year semantic-goal.info concept=\"date\" year=2007\n"
+      ],
+      "limitations": "The named film and year are criteria; no resolved film or director is supplied."
+    },
+    {
+      "id": "a97cdab1",
+      "domain": "multihop",
+      "original": "Who was the wife of the 22nd US president?",
+      "goals": [
+        "@g semantic-goal.query concept=\"wife\" identity=asked possessor=$president\n@president semantic-goal.query concept=\"president\" property=\"22nd\" possessor=\"US\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "3aa7cadd",
+      "domain": "ordinal",
+      "original": "What is Bob Dylan's last album?",
+      "goals": [
+        "@g semantic-goal.query concept=\"album\" property=\"last\" identity=asked possessor=$artist\n@artist semantic-goal.query name=\"Bob\" name=\"Dylan\"\n"
+      ],
+      "limitations": "Last ordinarily means most recent; album type and as-of date are unstated. Keep literal last criterion."
+    },
+    {
+      "id": "8f0200f5",
+      "domain": "ordinal",
+      "original": "When was Justin Bieber's last album release?",
+      "goals": [
+        "@g semantic-goal.query concept=\"release\" tense=past agent=$artist theme=$album time=asked\n@artist semantic-goal.query name=\"Justin\" name=\"Bieber\"\n@album semantic-goal.query concept=\"album\" property=\"last\" possessor=$artist\n"
+      ],
+      "limitations": "Last ordinarily means most recent; album type and as-of date are unstated."
+    },
+    {
+      "id": "d7a626d3",
+      "domain": "ordinal",
+      "original": "What is the third largest rainforest in the world?",
+      "goals": [
+        "@g semantic-goal.query concept=\"rainforest\" property=\"third\" most=\"large\" identity=asked location=\"world\"\n"
+      ],
+      "limitations": "Ordinal and size ordering are explicit. No size metric is supplied."
+    },
+    {
+      "id": "46f41ba9",
+      "domain": "superlative",
+      "original": "Which NBA player scored the most points in a game?",
+      "goals": [
+        "@g semantic-goal.query concept=\"player\" property=$score identity=asked possessor=\"NBA\"\n@score semantic-goal.info concept=\"score\" tense=past agent=$g theme=$points time=$game\n@points semantic-goal.query concept=\"point\" most=\"many\"\n@game semantic-goal.query concept=\"game\" quantity=1\n"
+      ],
+      "limitations": "Score points in a single game, not an aggregate career total."
+    },
+    {
+      "id": "55574b36",
+      "domain": "superlative",
+      "original": "Which artist had the best album of 2017 according to the Rolling Stones?",
+      "goals": [
+        "@g semantic-goal.query concept=\"artist\" property=$album identity=asked\n@album semantic-goal.query concept=\"album\" most=\"good\" possessor=$g time=$year source=$source\n@year semantic-goal.info concept=\"date\" year=2017\n@source semantic-goal.query name=\"Rolling\" name=\"Stones\"\n"
+      ],
+      "limitations": "Keep the named ranking source; no automatic magazine/artist alias."
+    },
+    {
+      "id": "16b69624",
+      "domain": "superlative",
+      "original": "Who is the oldest senator while they served?",
+      "goals": [
+        "@g semantic-goal.query concept=\"senator\" most=\"old\" identity=asked time=$service\n@service semantic-goal.query concept=\"senatorial\" property=\"service\" relation=during\n"
+      ],
+      "limitations": "Who served is an original criterion; this schema cannot encode age at each person’s term boundary without selected anchor binding. Service during active term is intended, not age today."
+    },
+    {
+      "id": "254e366a",
+      "domain": "yesno",
+      "original": "Did the United States fight multiple wars against Iraq before capturing Saddam Hussein and overthrowing the Iraqi government?",
+      "goals": [
+        "@g semantic-goal.query concept=\"fight\" tense=past polarity=asked agent=$country theme=$wars time=$end\n@country semantic-goal.query name=\"United\" name=\"States\"\n@wars semantic-goal.query concept=\"war\" property=$opposition minimum=2\n@opposition semantic-goal.query name=\"Iraq\" relation=against\n@end semantic-goal.query concept=\"sequence\" property=$capture property=$overthrow relation=before\n@capture semantic-goal.info concept=\"capture\" tense=past agent=$country theme=$saddam\n@saddam semantic-goal.query name=\"Saddam\" name=\"Hussein\"\n@overthrow semantic-goal.info concept=\"overthrow\" tense=past agent=$country theme=$government\n@government semantic-goal.query concept=\"government\" property=\"Iraqi\"\n"
+      ],
+      "limitations": "Both capture and overthrow are later than the requested fighting. The opponent uses the relative against marker under the wars and may be unsupported or read ambiguously by a consumer; this is not an assertion of victory."
+    },
+    {
+      "id": "b4eba8f1",
+      "domain": "yesno",
+      "original": "Are there 3 Hobbit movies by Peter Jackson?",
+      "goals": [
+        "@g semantic-goal.query concept=\"be\" tense=present polarity=asked theme=$movies\n@movies semantic-goal.query concept=\"movie\" property=$by quantity=3 whole=$series\n@series semantic-goal.query name=\"Hobbit\"\n@by semantic-goal.info concept=\"make\" tense=past agent=$director theme=$movies\n@director semantic-goal.query name=\"Peter\" name=\"Jackson\"\n"
+      ],
+      "limitations": "By Peter Jackson is production/authorship scope; the user did not explicitly say directed."
+    },
+    {
+      "id": "e60e04e0",
+      "domain": "yesno",
+      "original": "Is Bulbasaur the first Pokemon in the Pokedex?",
+      "goals": [
+        "@g semantic-goal.query concept=\"first\" tense=present polarity=asked theme=\"Bulbasaur\" whole=$group\n@group semantic-goal.query concept=\"Pokemon\" quantity=all whole=\"Pokedex\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "1c290db1",
+      "domain": "yesno",
+      "original": "Was \"Tim McGraw\" the first song Taylor Swift released?",
+      "goals": [
+        "@g semantic-goal.query concept=\"first\" tense=past polarity=asked theme=$song whole=$releases\n@song semantic-goal.query concept=\"song\" name=\"Tim\" name=\"McGraw\"\n@releases semantic-goal.query concept=\"song\" property=$release quantity=all\n@release semantic-goal.info concept=\"release\" tense=past agent=$artist theme=$releases\n@artist semantic-goal.query name=\"Taylor\" name=\"Swift\"\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "9931e905",
+      "domain": "difference",
+      "original": "In 2000, which major tournament did Tiger Woods not win?",
+      "goals": [
+        "@g semantic-goal.query concept=\"tournament\" property=\"major\" property=$win identity=asked\n@win semantic-goal.info concept=\"win\" tense=past polarity=negative agent=$player theme=$g time=$year\n@player semantic-goal.query name=\"Tiger\" name=\"Woods\"\n@year semantic-goal.info concept=\"date\" year=2000\n"
+      ],
+      "limitations": null
+    },
+    {
+      "id": "d9d5547a",
+      "domain": "count",
+      "original": "How many Final Fantasy games are there?",
+      "goals": [
+        "@g semantic-goal.query concept=\"game\" quantity=asked whole=$series\n@series semantic-goal.query concept=\"series\" name=\"Final\" name=\"Fantasy\"\n"
+      ],
+      "limitations": "Franchise membership, not a prefiltered set of mainline titles; no date is supplied."
+    },
+    {
+      "id": "user-repeated-multiplication",
+      "domain": "authored-arithmetic-regression",
+      "original": "How much is 10 multipled 10 times?",
+      "goals": [
+        "@g semantic-goal.query concept=\"product\" identity=asked theme=$factor frequency=$n\n@factor semantic-goal.query concept=\"factor\" measure=10\n@n semantic-goal.query concept=\"time\" quantity=10\n"
+      ],
+      "limitations": "The expression may mean ten factors total or ten multiplication steps after the initial ten. The semantic-goal records base and frequency without choosing a grouping."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+--- run.mjs
++++ run.mjs
+@@ -101,9 +101,18 @@
+     const nluConfig=await readNluConfig(process.env.SOP_NLU_CONFIG);
+     const nlu={...(nluConfig?.provenance??await describePackagedNlu(host)),turnOptions:{reader:"auto",spellingMode:"off"}};
+     const bytes=await readFile(panelPath),{partition,cases}=JSON.parse(bytes);
++    const injectionPath=process.env.RECOVERY_ORACLE_GOALS;
++    const injectionBytes=injectionPath?await readFile(injectionPath):undefined;
++    const injection=injectionBytes?JSON.parse(injectionBytes).entries:undefined;
++    if(injection){
++        const known=new Map(cases.map(row=>[row.id,row]));
++        if(injection.length!==cases.length||new Set(injection.map(row=>row.id)).size!==cases.length||
++            injection.some(row=>known.get(row.id)?.turns.length!==1||known.get(row.id).turns[0].question!==row.original))
++            throw Error('Oracle inputs must match an isolated single-turn panel');
++    }
+     const usable=cases.map(({id,domain,table,turns})=>({id,domain,table,questions:turns.map(turn=>turn.question)}));
+     const outcomes=(await Promise.all(Array.from({length:jobs},(_,slot)=>new Promise((yes,no)=>{
+-        const worker=new Worker(new URL(import.meta.url),{argv:process.argv.slice(2),workerData:{cases:usable.filter((_,i)=>i%jobs===slot),rdfPropertyRelease,nluConfig,typedObligations,typedObligationProvenance}});
++        const worker=new Worker(new URL(import.meta.url),{argv:process.argv.slice(2),workerData:{cases:usable.filter((_,i)=>i%jobs===slot),rdfPropertyRelease,nluConfig,typedObligations,typedObligationProvenance,injection}});
+         worker.once('message',yes);worker.once('error',no);
+         worker.once('exit',code=>{if(code!==0)no(Error('Dialogue worker exited '+code));});
+     })))).flat();
+@@ -140,13 +149,18 @@
+         nlu,
+         ...(compositionalGraphQueries&&{compositionalGraphQueries:true}),
+         ...(propertyHypotheses&&{propertyHypotheses}),
++        ...(injectionBytes&&{oracleSha256:createHash('sha256').update(injectionBytes).digest('hex')}),
+         panelSha256:createHash('sha256').update(bytes).digest('hex'),outcomes}),{flag:'wx'});
+     console.log(partition,variant,modeText,outcomes.length);
+ }else{
+     await checkTypedObligationProfile(workerData.typedObligations,workerData.typedObligationProvenance);
+     globalThis.fetch=offlineNluFetch(workerData.nluConfig);
+     const nlu=await importLocalNlu(workerData.nluConfig);
+-    const {createWorkspacePipeline,disposeWorkspacePropertyHypotheses}=await import(pathToFileURL(resolve(host,'scripts/node-pipeline.mjs')));
++    const {createNodePipeline,createWorkspacePipeline,disposeWorkspacePropertyHypotheses}=await import(pathToFileURL(resolve(host,'scripts/node-pipeline.mjs')));
++    const injection=new Map((workerData.injection??[]).map(row=>[row.id,row]));
++    if(injection.size)await createNodePipeline().close(); // Install ordinary local-asset fetch routing before eager import.
++    const packaged=injection.size?(nlu??await import(pathToFileURL(resolve(host,'docs/build/nlu/soplang-nlu.mjs')))):undefined;
++    const check=injection.size?(await import(pathToFileURL(resolve(toolkit,'lib/semantic-goal.mjs')))).checkSemanticGoal:undefined;
+     const resources={readers:new Map(),...(nlu&&{nlu}),...(['native','attested','graph','graph-nested','graph-evidence'].includes(variant)&&{nativeCatalogGoals:true}),
+         ...(variant==='attested'&&{attestedSourceGoals:true})};
+     const outcomes=[];
+@@ -154,6 +168,27 @@
+         const selected=table&&{id,title:table.title,record:table.columns[0].replaceAll('_',' '),identity:table.columns[0],
+             columns:table.columns.map(key=>({id:key,label:key.replaceAll('_',' '),type:'text',bind:true,clarify:true})),
+             rows:table.items.map((cells,i)=>({id:'row_'+i,cells}))};
++        const oracle=injection.get(id);
++        const oracleAttempts=[];
++        if(oracle){
++            const goals=oracle.goals.map(sop=>{
++                const checked=check(sop);
++                if(!checked.ok)throw Error('Oracle semantic circuit rejected for '+id);
++                const root=checked.wires.find(wire=>wire.id===checked.root);
++                return {kind:root.type.split('.').at(-1),sop};
++            });
++            resources.nlu={...packaged,async createGoalSession(...args){
++                const session=await packaged.createGoalSession(...args);
++                return {...session,async send(message){
++                    const normal=await session.send(message);
++                    const request=typeof message==='string' ? message :
++                        (message?.role??'request')==='request'?message.text:undefined;
++                    if(request!==oracle.original)return normal;
++                    oracleAttempts.push({originalGoals:normal.goals,error:normal.error,substitutedGoals:goals});
++                    return {...normal,goals:structuredClone(goals)};
++                }};
++            }};
++        }
+         const p=createWorkspacePipeline({resources,...(graphDatabasePath&&{graphDatabasePath,graphRelationalQueries,
+             publicPropositionEvidence:variant==='graph-evidence'}),typedComparisons,compositionalGraphQueries,
+             ...(propertyHypothesisAssets&&{propertyHypothesisAssets}),
+@@ -165,16 +200,19 @@
+             interpretationMode:modeText,...(variant==='candidate'&&{rememberCatalogEvidence:true})});
+         try {
+             for(const [index,text] of questions.entries()) {
+-                const stages=[], readings=[];
++                const stages=[], readings=[], events=[];
+                 let final;
+                 const start=performance.now();
+                 await p.handleTurn({id:index+1,text,reader:'auto',spellingMode:'off'},event=>{
++                    events.push(event);
+                     if(event.stage===2)readings.push(event.detail);
+                     if(event.stage===3)stages.push(...[JSON.parse(event.detail)].flat());
+                     if(typeof event.answer==='string')final=event;
+                 });
+                 outcomes.push({id,domain,turn:index+1,answer:final?.answer,sources:final?.sources??[],
+                     interpretation:final?.interpretation,failed:!!final?.failed,stages,readings,
++                    executionEnvelope:{original:text,precedingTurns:questions.slice(0,index),events,
++                        ...(oracle&&{oracleAttempts})},
+                     handlers:stages.flatMap(stage=>(stage.calls??stage.previous?.flatMap(row=>row.calls??[])??[])
+                         .map(call=>call.handler??call.tool)),ms:performance.now()-start});
+             }

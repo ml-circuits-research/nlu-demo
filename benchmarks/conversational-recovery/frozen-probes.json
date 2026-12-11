@@ -1,0 +1,290 @@
+{
+  "status": "preregistered before examining B result or implementing C",
+  "controls": {
+    "reader": "auto",
+    "spellingModes": [
+      "off",
+      "symbolic"
+    ],
+    "interpretationMode": "tolerant",
+    "catalog": "released unchanged",
+    "sources": "default offline local",
+    "freshPerConversation": true
+  },
+  "regression": [
+    {
+      "id": "reported-spelling-and-iteration",
+      "turns": [
+        {
+          "text": "How much is 10 multipled 10 times?",
+          "check": {
+            "expectedConditional": [
+              "10000000000",
+              "100000000000"
+            ],
+            "note": "Count includes initial factor versus count is additional multiplication steps."
+          }
+        }
+      ]
+    },
+    {
+      "id": "different-base-and-count",
+      "turns": [
+        {
+          "text": "How much is 7 multiplied 3 times?",
+          "check": {
+            "expectedConditional": [
+              "343",
+              "2401"
+            ],
+            "note": "Count includes initial factor versus count is additional multiplication steps."
+          }
+        }
+      ]
+    },
+    {
+      "id": "explicit-operator-typo",
+      "turns": [
+        {
+          "text": "How much is 11 multipled by 8?",
+          "check": {
+            "expected": "88"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ordinary-number-expressions",
+      "turns": [
+        {
+          "text": "What is 2 plus 3 times 4?",
+          "check": {
+            "expected": "14"
+          }
+        },
+        {
+          "text": "What about 6 times 7?",
+          "check": {
+            "expected": "42"
+          }
+        }
+      ]
+    },
+    {
+      "id": "genuine-operand-question",
+      "turns": [
+        {
+          "text": "What is 7 multiplied by?",
+          "check": {
+            "necessaryClarification": "second factor"
+          }
+        },
+        {
+          "text": "By 8.",
+          "check": {
+            "canUseEarlierContext": true,
+            "expectedIfBound": "56"
+          }
+        }
+      ]
+    },
+    {
+      "id": "number-bearing-entity",
+      "turns": [
+        {
+          "text": "What planet did Mariner 10 first visit?",
+          "check": {
+            "legitimateExternalLookup": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ordinary-fact",
+      "turns": [
+        {
+          "text": "What is the capital of France?",
+          "check": {
+            "expected": "Paris"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supported-proof",
+      "turns": [
+        {
+          "text": "The vault is sealed. If the vault is sealed, then the alarm is armed. If the alarm is armed, then the alarm is active. Can you prove that the alarm is active?",
+          "check": {
+            "expectedConclusion": "the alarm is active"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keep-negation",
+      "turns": [
+        {
+          "text": "Is it true that 4 times 3 is not 12?",
+          "check": {
+            "expected": "false",
+            "doNotDropNegation": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "numeric-property-context",
+      "turns": [
+        {
+          "text": "Tell me about Mariner 10.",
+          "check": {
+            "legitimateExternalLookup": true
+          }
+        },
+        {
+          "text": "How much is 12 multiplied by 7?",
+          "check": {
+            "expected": "84",
+            "mustNotUseEarlierEntity": true
+          }
+        }
+      ]
+    }
+  ],
+  "holdout": [
+    {
+      "id": "h01",
+      "turns": [
+        {
+          "text": "How much is 8 multipled 4 times?",
+          "check": {
+            "expectedConditional": [
+              "4096",
+              "32768"
+            ],
+            "note": "Count includes initial factor versus count is additional multiplication steps."
+          }
+        }
+      ]
+    },
+    {
+      "id": "h02",
+      "turns": [
+        {
+          "text": "How much is 6 multiplied 5 times?",
+          "check": {
+            "expectedConditional": [
+              "7776",
+              "46656"
+            ],
+            "note": "Count includes initial factor versus count is additional multiplication steps."
+          }
+        }
+      ]
+    },
+    {
+      "id": "h03",
+      "turns": [
+        {
+          "text": "What is 13 multipled by 9?",
+          "check": {
+            "expected": "117"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h04",
+      "turns": [
+        {
+          "text": "What is 14 times 9 minus 5?",
+          "check": {
+            "expected": "121"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h05",
+      "turns": [
+        {
+          "text": "How much is 21 divided by 7 plus 11?",
+          "check": {
+            "expected": "14"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h06",
+      "turns": [
+        {
+          "text": "How much is 11 multiplied by?",
+          "check": {
+            "necessaryClarification": "second factor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h07",
+      "turns": [
+        {
+          "text": "What year was Apollo 11 launched?",
+          "check": {
+            "legitimateExternalLookup": true,
+            "expected": "1969"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h08",
+      "turns": [
+        {
+          "text": "How much is 5 multiplied 6 times?",
+          "check": {
+            "expectedConditional": [
+              "15625",
+              "78125"
+            ],
+            "note": "Count includes initial factor versus count is additional multiplication steps."
+          }
+        },
+        {
+          "text": "And what is 15 minus 7?",
+          "check": {
+            "expected": "8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h09",
+      "turns": [
+        {
+          "text": "What is 19 minus 3 times 5?",
+          "check": {
+            "expected": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "h10",
+      "turns": [
+        {
+          "text": "How much is 9 multiplied 6 times?",
+          "check": {
+            "expectedConditional": [
+              "531441",
+              "4782969"
+            ],
+            "note": "Count includes initial factor versus count is additional multiplication steps."
+          }
+        }
+      ]
+    }
+  ]
+}

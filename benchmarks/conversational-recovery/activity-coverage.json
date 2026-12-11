@@ -1,0 +1,156 @@
+{
+  "default": {
+    "cases": 225,
+    "rawSha256": "6d60f078cab0aeef73bc4b04dac0fe115b841baf8f011308af40e2180d090b07",
+    "coverageCases": {
+      "blockers": 122,
+      "boundedDebug": 144,
+      "effectiveRequest": 144,
+      "emittedReading": 225,
+      "missingObligations": 141,
+      "objective": 144,
+      "observationSop": 144,
+      "planSop": 144,
+      "readerAttempts": 225,
+      "search": 144,
+      "selectedCircuits": 225
+    },
+    "eventCounts": {
+      "ThinkingSession.submit": 147,
+      "brainvss \u2192 semantic-goal": 223,
+      "createLanguage": 225,
+      "handleTurn": 225,
+      "knowledge.extract-passage-answer": 124,
+      "knowledge.intent.lookup-fact": 144,
+      "knowledge.intent.verify-passage-answer": 22,
+      "knowledge.relational.read": 3,
+      "knowledge.resolve-catalog-property": 144,
+      "knowledge.search-passages": 144,
+      "native.assessed": 603,
+      "native.execution_result": 147,
+      "native.finished": 22,
+      "native.inferred": 22,
+      "native.observed": 581,
+      "native.planned": 581,
+      "projectSemantic": 447,
+      "rvss \u2192 semantic-goal": 225,
+      "startAgent": 225
+    },
+    "exposedSearchKeys": {
+      "candidates": 581,
+      "complete": 581,
+      "expansions": 581,
+      "solutions": 581,
+      "status": 581
+    },
+    "finalStageStatus": {
+      "solved": 22,
+      "tool_stopped": 122,
+      "unmatched": 81
+    },
+    "frozenMs": {
+      "p50": 1733.6319950000034,
+      "p95": 3790.410147999999
+    },
+    "activityRepeatMs": {
+      "p50": 1604.5495230000088,
+      "p95": 3033.9311200000084
+    },
+    "parity": {
+      "compared": 225,
+      "changed": []
+    }
+  },
+  "configured": {
+    "cases": 225,
+    "rawSha256": "935cf2373ca642536773d0cb7a8c5bf10699da33662bf3c9f55f34987ccb9a82",
+    "coverageCases": {
+      "blockers": 138,
+      "boundedDebug": 160,
+      "effectiveRequest": 160,
+      "emittedReading": 225,
+      "missingObligations": 154,
+      "objective": 160,
+      "observationSop": 160,
+      "planSop": 160,
+      "projection": 29,
+      "readerAttempts": 225,
+      "search": 160,
+      "selectedCircuits": 225
+    },
+    "eventCounts": {
+      "ThinkingSession.submit": 200,
+      "brainvss \u2192 semantic-goal": 225,
+      "createLanguage": 225,
+      "graph.check-recorded-collection-class": 1,
+      "graph.collect-composed-relations": 5,
+      "graph.collect-query-identities": 21,
+      "graph.establish-query-identity": 9,
+      "graph.inspect-relation-hypothesis": 26,
+      "graph.read-recorded-relation-set": 1,
+      "handleTurn": 225,
+      "knowledge.check-proposition-evidence": 9,
+      "knowledge.extract-passage-answer": 123,
+      "knowledge.find-proposition-pages": 11,
+      "knowledge.inspect-indexed-source-aliases": 1,
+      "knowledge.intent.lookup-fact": 143,
+      "knowledge.intent.verify-passage-answer": 22,
+      "knowledge.link-yago-wikidata-identity": 21,
+      "knowledge.offer-graph-source-property": 22,
+      "knowledge.prepare-proposition-evidence": 9,
+      "knowledge.rank-relation-hypotheses": 22,
+      "knowledge.read-yago-rdf-property": 20,
+      "knowledge.read-yago-rdf-property.composition.bind-relation": 5,
+      "knowledge.read-yago-rdf-property.composition.read-anchor": 15,
+      "knowledge.read-yago-rdf-property.composition.scope-owner": 5,
+      "knowledge.read-yago-rdf-property.probe-hypothesis": 10,
+      "knowledge.relational.read": 3,
+      "knowledge.resolve-catalog-property": 143,
+      "knowledge.resolve-indexed-source-entity": 22,
+      "knowledge.search-passages": 143,
+      "native.assessed": 917,
+      "native.execution_result": 200,
+      "native.finished": 22,
+      "native.inferred": 22,
+      "native.observed": 856,
+      "native.planned": 856,
+      "projectSemantic": 449,
+      "public-scope.find-sources": 22,
+      "public-scope.read-related-factual-values": 22,
+      "rvss \u2192 semantic-goal": 225,
+      "startAgent": 225
+    },
+    "exposedSearchKeys": {
+      "candidates": 856,
+      "complete": 856,
+      "expansions": 856,
+      "failure": 105,
+      "solutions": 856,
+      "status": 856
+    },
+    "finalStageStatus": {
+      "blocked": 29,
+      "solved": 22,
+      "tool_stopped": 109,
+      "unmatched": 65
+    },
+    "frozenMs": {
+      "p50": 2366.3567740000144,
+      "p95": 4439.108555999992
+    },
+    "activityRepeatMs": {
+      "p50": 2167.0740449999867,
+      "p95": 3765.784501999995
+    },
+    "parity": {
+      "compared": 225,
+      "changed": []
+    }
+  },
+  "limitations": [
+    "No emitted candidate-rejection record is reconstructed from silence.",
+    "Consumed roles and information loss require semantic audit; projection metadata only when emitted.",
+    "Native debug truncates nested/objective previews; trace captures exact exposed bytes.",
+    "Time comparison is diagnostic; these separate processes can experience scheduling and cache differences."
+  ]
+}

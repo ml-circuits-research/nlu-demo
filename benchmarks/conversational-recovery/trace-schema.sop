@@ -1,0 +1,19 @@
+@replay core.module name=replay version=1 exports=case exports=event
+@replay.case core.type of=replay.case closed=true
+@replay.case.identity core.slot of=replay.case key=identity kind=string present=true
+@replay.case.arm core.slot of=replay.case key=arm kind=string present=true
+@replay.case.original core.slot of=replay.case key=original kind=string present=true
+@replay.case.context core.slot of=replay.case key=context kind=string present=true
+@replay.case.host core.slot of=replay.case key=host kind=string present=true
+@replay.case.toolkit core.slot of=replay.case key=toolkit kind=string present=true
+@replay.case.reader core.slot of=replay.case key=reader kind=string present=true
+@replay.case.circuits core.slot of=replay.case key=circuits kind=string present=true
+@replay.case.budget core.slot of=replay.case key=budget kind=string present=true
+@replay.case.final core.slot of=replay.case key=final kind=string present=true
+@replay.case.status core.slot of=replay.case key=status kind=string present=true
+@replay.case.elapsed_us core.slot of=replay.case key=elapsed_us kind=integer present=true
+@replay.event core.type of=replay.event closed=true
+@replay.event.case core.slot of=replay.event key=case kind=ref type=replay.case present=true
+@replay.event.ordinal core.slot of=replay.event key=ordinal kind=integer present=true
+@replay.event.channel core.slot of=replay.event key=channel kind=string present=true
+@replay.event.body core.slot of=replay.event key=body kind=string present=true
