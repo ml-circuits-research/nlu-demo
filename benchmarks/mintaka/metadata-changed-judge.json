@@ -1,0 +1,403 @@
+{
+  "model": "qwen4-35b-a3b",
+  "release": "bee7b27-500d17c",
+  "sampleSha256": "aaaec327467b498cefa54f5f2fb9cb5be06afcd101f16eea76fd3383bc2645a2",
+  "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+  "questions": 40,
+  "batches": 2,
+  "totals": {
+    "acceptable": 0,
+    "partial": 1,
+    "plausible_wrong": 0,
+    "obviously_wrong": 0,
+    "unanswered": 39,
+    "uncertain": 0
+  },
+  "categories": {
+    "referenceMatch": 0,
+    "acceptableAlternative": 0,
+    "partial": 1,
+    "plausible_wrong": 0,
+    "obviously_wrong": 0,
+    "unanswered": 39,
+    "uncertain": 0
+  },
+  "exactAliases": 0,
+  "referenceDisagreements": 0,
+  "calibration": [
+    {
+      "batch": 1,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    },
+    {
+      "batch": 2,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    }
+  ],
+  "rows": [
+    {
+      "id": "p6-changed-001-117a4e82/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-002-a68d1dcd/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-003-6f724847/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-004-faa9f080/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-005-8e8a36be/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-006-462679d9/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-007-13fae201/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-008-55575759/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-009-a00f6827/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-010-2b038924/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-011-64c11b8d/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-012-c98c436b/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-013-587da8d0/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-014-b3bc59d4/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-015-7c6fbf3d/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-016-678c603b/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-017-f53d0773/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-018-cd2bab17/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-019-c2e25490/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-020-a2e9b93e/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-021-2c6f5c06/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-022-a68d1dcd/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-023-6f724847/1",
+      "verdict": "partial",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-024-faa9f080/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-025-13fae201/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-026-55575759/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-027-a00f6827/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-028-2b038924/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-029-64c11b8d/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-030-c98c436b/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-031-587da8d0/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-032-b3bc59d4/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-033-7c6fbf3d/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-034-678c603b/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-035-f53d0773/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-036-cd2bab17/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-037-c2e25490/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-038-a2e9b93e/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-039-2c6f5c06/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p6-changed-040-5aec577b/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    }
+  ]
+}

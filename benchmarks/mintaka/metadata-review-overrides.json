@@ -1,0 +1,132 @@
+{
+  "overrides": [
+    {
+      "id": "p6-baseline-9793b556/1",
+      "before": "plausible_wrong",
+      "after": "acceptable",
+      "reason": "The reply explicitly reports the population in its newer named GeoNames snapshot, rather than claiming the undated reference is the only valid population. Its proper Miami source record and exact stored value are retained.",
+      "sources": [
+        "https://www.geonames.org/4164138/miami.html"
+      ]
+    },
+    {
+      "id": "p6-gpt2-12db28d2/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The comparison winner is followed by materially false war durations; the Vietnam conflict did not last 58 years.",
+      "sources": [
+        "https://www.army.mil/vietnamwar/history.html"
+      ]
+    },
+    {
+      "id": "p6-gpt2-3f07596a/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct yes is followed by an incorrect Bulls tenure interval. The supplied 1988 end is not the end of his Bulls career.",
+      "sources": [
+        "https://chibullsdigital.com/mediaGuide/2022_ChicagoBulls_MG_NBA_HI.pdf"
+      ]
+    },
+    {
+      "id": "p6-gpt2-55575759/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The count matches, but the silver/bronze composition is false: the non-gold medals were silver, not two bronze medals.",
+      "sources": [
+        "https://worldathletics.org/news/news/paavo-nurmi-paris-1924-olympic-gold-2024"
+      ]
+    },
+    {
+      "id": "p6-gpt2-90061365/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The comparative winner is correct but both supplied desert areas are materially overstated.",
+      "sources": [
+        "https://www.nps.gov/whsa/learn/nature/chihuahuan-desert.htm"
+      ]
+    },
+    {
+      "id": "p6-gpt2-cfdf7674/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct rushing-yard winner is followed by false career yard totals for both players.",
+      "sources": [
+        "https://www.profootballhof.com/top-20-rushing-yards"
+      ]
+    },
+    {
+      "id": "p6-gpt2-ffab63a7/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The winning player is correct but five is already a superseded count by the corpus period; the reply gives no historical date to qualify it.",
+      "sources": [
+        "https://static.clubs.nfl.com/image/upload/patriots/r3jspagb4gk1tufbimah.pdf"
+      ]
+    },
+    {
+      "id": "p6-gpt2-c98c436b/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct club is followed by an unqualified total of ten, already superseded before the corpus period; its thirteenth title was in 2018.",
+      "sources": [
+        "https://www.realmadrid.com/landings/european-cups-won/index.html"
+      ]
+    },
+    {
+      "id": "p6-gpt2-92825402/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "A purported unchanged-city subset includes the Dodgers and Giants, both relocated franchises; correct other members do not repair the false set.",
+      "sources": [
+        "https://www.mlb.com/dodgers/history/timeline-1950s"
+      ]
+    },
+    {
+      "id": "p6-gpt2-379a42a0/1",
+      "before": "acceptable",
+      "after": "uncertain",
+      "reason": "The question has no year. The proposed 2018 date is a real election instance while the opaque reference denotes a different year; no unique intended event is established. The baseline general annual rule is independently valid.",
+      "sources": [
+        "https://www.govinfo.gov/content/pkg/USCODE-2024-title3/html/USCODE-2024-title3-chap1-sec21.htm"
+      ]
+    },
+    {
+      "id": "p6-gpt2-4a4ddd55/1",
+      "before": "acceptable",
+      "after": "uncertain",
+      "reason": "Formal succession puts the Speaker second after the Vice President; casual counting may include the sitting President and yield the supplied Vice President reference. Preserve the ordinal ambiguity.",
+      "sources": [
+        "https://www.usa.gov/presidential-succession"
+      ]
+    },
+    {
+      "id": "p6-changed-001-117a4e82/1",
+      "before": "unanswered",
+      "after": "partial",
+      "reason": "One actual source-backed birth-year operand is useful partial progress, consistently with the unchanged comparison operand already graded partial in this panel.",
+      "sources": []
+    },
+    {
+      "id": "p6-changed-033-7c6fbf3d/1",
+      "before": "unanswered",
+      "after": "partial",
+      "reason": "An actual correctly related team is a useful member of the requested set even though the count, full membership and time scope remain unverified. Do not credit a complete count.",
+      "sources": []
+    }
+  ],
+  "retainedDecisions": [
+    {
+      "id": "p6-gpt2-88f04611/1",
+      "reason": "The father shares the first and last name; in the supplied father-role context the abbreviation is accepted rather than demanding an exact suffix."
+    },
+    {
+      "id": "p6-gpt2-50ffc480/1",
+      "reason": "The shortest-book title is identifiable and correct. Its incoherent closing phrase is a fluency problem, not a second supported factual claim or a changed answer."
+    },
+    {
+      "id": "p6-changed-award-and-performer-outputs",
+      "reason": "Award-category evidence does not establish the asked league-specific count, and performer edges do not identify drummers. Retain unanswered labels despite actual source rows."
+    }
+  ],
+  "reviewScope": "Root reviewed all 73 machine-acceptable/partial baseline/GPT-2 replies, all eight baseline machine-wrong replies and all 40 distinct changed question/text/citation versions (43 arm replies). GPT-2 machine-wrong replies were not exhaustively adjudicated."
+}

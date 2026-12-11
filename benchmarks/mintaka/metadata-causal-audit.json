@@ -1,0 +1,426 @@
+{
+  "auditToolkit": "bee7b2730171fc5fa1e4a2e03d9c80f2bf4831b7",
+  "inputs": {
+    "input": "aaaec327467b498cefa54f5f2fb9cb5be06afcd101f16eea76fd3383bc2645a2",
+    "baseline": "8cafdb8be20b806d9f6f81546c86c2700895353481bf323c3d141e49c4f2a2ed",
+    "continuation": "cf05f0b1486aa0f33ae5aa014461c4dc6ae9329406c86f2ffa15495b10ace293",
+    "lexical": "ceb580a107fa6c48223d2defa5f255fa6ae45720b34633da0e3303dc7b64e42c",
+    "semantic": "2c6cd951281b306b336dd4e666406c4fc9e794e4ebd63b8751db9067fba2d602"
+  },
+  "arms": {
+    "baseline": {
+      "cases": 225,
+      "failed": 0,
+      "withAnyTool": 163,
+      "withCitation": 28,
+      "withExactlyOneOriginal": 200,
+      "validExactlyOneOriginal": 200,
+      "projectionCompilableOriginal": 27,
+      "projectableOriginalShape": {
+        "count/agent": 4,
+        "count/theme": 7,
+        "participant/agent": 2,
+        "property/value": 5,
+        "participant/relative-gap": 6,
+        "count/recipient": 1,
+        "count/beneficiary": 1,
+        "participant/theme": 1
+      },
+      "constraintsAllValidOriginal": {
+        "tense": 143,
+        "polar-question": 41,
+        "explicit-time-duration-frequency": 31,
+        "comparison-order-bound": 45,
+        "other-quantity": 51,
+        "explicit-alternatives": 8,
+        "count-asked": 30,
+        "negative": 17
+      },
+      "constraintsProjectedOriginal": {
+        "tense": 21,
+        "count-asked": 13,
+        "other-quantity": 3,
+        "explicit-time-duration-frequency": 3,
+        "negative": 2,
+        "comparison-order-bound": 2
+      },
+      "nativeRootShape": {
+        "verified-public-proposition": 23,
+        "intent-result": 133,
+        "composed-query-identity": 20,
+        "verified-source-property": 2,
+        "source-comparison": 3,
+        "relational-observation": 2
+      },
+      "metadataTurns": 0,
+      "metadataCalls": 0,
+      "probeTurns": 0,
+      "probeCalls": 0,
+      "metadataDispositions": {},
+      "probeReasons": {},
+      "probeReasonsByTurn": {},
+      "probeDirections": {},
+      "directionsByReason": {},
+      "offeredPredicateCount": 0,
+      "attemptedPredicateCount": 0,
+      "offeredHypotheses": 0,
+      "notProbedOffered": 0,
+      "metadataConstraints": {},
+      "pendingRoles": {},
+      "probeConstraints": {},
+      "metadataOutcomes": {},
+      "positiveCandidateTurns": 0,
+      "positiveRowsVisibleTurns": 0,
+      "hypothesesSameNativeScope": 0,
+      "metadataReceiptsMatched": 0,
+      "probeReceiptsMatched": 0,
+      "earlyDefinitiveVerifiedRootTurns": 23
+    },
+    "continuation": {
+      "cases": 225,
+      "failed": 0,
+      "withAnyTool": 163,
+      "withCitation": 29,
+      "withExactlyOneOriginal": 200,
+      "validExactlyOneOriginal": 200,
+      "projectionCompilableOriginal": 27,
+      "projectableOriginalShape": {
+        "count/agent": 4,
+        "count/theme": 7,
+        "participant/agent": 2,
+        "property/value": 5,
+        "participant/relative-gap": 6,
+        "count/recipient": 1,
+        "count/beneficiary": 1,
+        "participant/theme": 1
+      },
+      "constraintsAllValidOriginal": {
+        "tense": 143,
+        "polar-question": 41,
+        "explicit-time-duration-frequency": 31,
+        "comparison-order-bound": 45,
+        "other-quantity": 51,
+        "explicit-alternatives": 8,
+        "count-asked": 30,
+        "negative": 17
+      },
+      "constraintsProjectedOriginal": {
+        "tense": 21,
+        "count-asked": 13,
+        "other-quantity": 3,
+        "explicit-time-duration-frequency": 3,
+        "negative": 2,
+        "comparison-order-bound": 2
+      },
+      "nativeRootShape": {
+        "verified-public-proposition": 23,
+        "intent-result": 133,
+        "composed-query-identity": 20,
+        "verified-source-property": 2,
+        "source-comparison": 3,
+        "relational-observation": 2
+      },
+      "metadataTurns": 0,
+      "metadataCalls": 0,
+      "probeTurns": 0,
+      "probeCalls": 0,
+      "metadataDispositions": {},
+      "probeReasons": {},
+      "probeReasonsByTurn": {},
+      "probeDirections": {},
+      "directionsByReason": {},
+      "offeredPredicateCount": 0,
+      "attemptedPredicateCount": 0,
+      "offeredHypotheses": 0,
+      "notProbedOffered": 0,
+      "metadataConstraints": {},
+      "pendingRoles": {},
+      "probeConstraints": {},
+      "metadataOutcomes": {},
+      "positiveCandidateTurns": 0,
+      "positiveRowsVisibleTurns": 0,
+      "hypothesesSameNativeScope": 0,
+      "metadataReceiptsMatched": 0,
+      "probeReceiptsMatched": 0,
+      "earlyDefinitiveVerifiedRootTurns": 23
+    },
+    "lexical": {
+      "cases": 225,
+      "failed": 0,
+      "withAnyTool": 164,
+      "withCitation": 49,
+      "withExactlyOneOriginal": 200,
+      "validExactlyOneOriginal": 200,
+      "projectionCompilableOriginal": 30,
+      "projectableOriginalShape": {
+        "count/agent": 5,
+        "count/theme": 7,
+        "participant/agent": 2,
+        "property/value": 5,
+        "participant/relative-gap": 7,
+        "count/recipient": 1,
+        "count/beneficiary": 1,
+        "participant/theme": 1,
+        "participant/beneficiary": 1
+      },
+      "constraintsAllValidOriginal": {
+        "tense": 143,
+        "polar-question": 41,
+        "explicit-time-duration-frequency": 31,
+        "comparison-order-bound": 45,
+        "other-quantity": 51,
+        "explicit-alternatives": 8,
+        "count-asked": 30,
+        "negative": 17
+      },
+      "constraintsProjectedOriginal": {
+        "tense": 23,
+        "count-asked": 14,
+        "other-quantity": 5,
+        "explicit-time-duration-frequency": 4,
+        "negative": 2,
+        "comparison-order-bound": 2
+      },
+      "nativeRootShape": {
+        "verified-public-proposition": 23,
+        "intent-result": 133,
+        "verified-semantic-property": 29,
+        "composed-query-identity": 20,
+        "verified-source-property": 2,
+        "source-comparison": 3,
+        "relational-observation": 2
+      },
+      "metadataTurns": 30,
+      "metadataCalls": 32,
+      "probeTurns": 27,
+      "probeCalls": 52,
+      "metadataDispositions": {
+        "proposed": 29,
+        "unsupported-mapping": 3
+      },
+      "probeReasons": {
+        "scoped-source-miss": 45,
+        "identity-not-found": 2,
+        "related-values": 3,
+        "ambiguous-identity": 1,
+        "cutoff": 1
+      },
+      "probeReasonsByTurn": {
+        "scoped-source-miss": 21,
+        "identity-not-found": 2,
+        "related-values": 3,
+        "ambiguous-identity": 1,
+        "cutoff": 1
+      },
+      "probeDirections": {
+        "forward": 29,
+        "reverse": 23
+      },
+      "directionsByReason": {
+        "forward/scoped-source-miss": 23,
+        "reverse/scoped-source-miss": 22,
+        "forward/identity-not-found": 2,
+        "forward/related-values": 3,
+        "forward/ambiguous-identity": 1,
+        "reverse/cutoff": 1
+      },
+      "offeredPredicateCount": 13,
+      "attemptedPredicateCount": 13,
+      "offeredHypotheses": 58,
+      "notProbedOffered": 6,
+      "metadataConstraints": {
+        "tense": 24,
+        "count-asked": 14,
+        "other-quantity": 5,
+        "explicit-time-duration-frequency": 5,
+        "negative": 2,
+        "comparison-order-bound": 2
+      },
+      "pendingRoles": {
+        "tense": 23,
+        "quantity": 2,
+        "property": 12,
+        "answer-class": 22,
+        "requested-count": 14,
+        "aspect": 4,
+        "agent": 2,
+        "time": 3,
+        "most": 1,
+        "property modifier": 5,
+        "source": 1,
+        "manner": 2,
+        "theme": 3,
+        "location": 1,
+        "concept": 1
+      },
+      "probeConstraints": {
+        "tense": 39,
+        "count-asked": 25,
+        "other-quantity": 6,
+        "explicit-time-duration-frequency": 8,
+        "negative": 4,
+        "comparison-order-bound": 1
+      },
+      "metadataOutcomes": {},
+      "positiveCandidateTurns": 4,
+      "positiveRowsVisibleTurns": 1,
+      "hypothesesSameNativeScope": 84,
+      "metadataReceiptsMatched": 32,
+      "probeReceiptsMatched": 52,
+      "earlyDefinitiveVerifiedRootTurns": 23
+    },
+    "semantic": {
+      "cases": 225,
+      "failed": 0,
+      "withAnyTool": 164,
+      "withCitation": 49,
+      "withExactlyOneOriginal": 200,
+      "validExactlyOneOriginal": 200,
+      "projectionCompilableOriginal": 30,
+      "projectableOriginalShape": {
+        "count/agent": 5,
+        "count/theme": 7,
+        "participant/agent": 2,
+        "property/value": 5,
+        "participant/relative-gap": 7,
+        "count/recipient": 1,
+        "count/beneficiary": 1,
+        "participant/theme": 1,
+        "participant/beneficiary": 1
+      },
+      "constraintsAllValidOriginal": {
+        "tense": 143,
+        "polar-question": 41,
+        "explicit-time-duration-frequency": 31,
+        "comparison-order-bound": 45,
+        "other-quantity": 51,
+        "explicit-alternatives": 8,
+        "count-asked": 30,
+        "negative": 17
+      },
+      "constraintsProjectedOriginal": {
+        "tense": 23,
+        "count-asked": 14,
+        "other-quantity": 5,
+        "explicit-time-duration-frequency": 4,
+        "negative": 2,
+        "comparison-order-bound": 2
+      },
+      "nativeRootShape": {
+        "verified-public-proposition": 23,
+        "intent-result": 133,
+        "verified-semantic-property": 29,
+        "composed-query-identity": 20,
+        "verified-source-property": 2,
+        "source-comparison": 3,
+        "relational-observation": 2
+      },
+      "metadataTurns": 30,
+      "metadataCalls": 32,
+      "probeTurns": 29,
+      "probeCalls": 54,
+      "metadataDispositions": {
+        "proposed": 31,
+        "unsupported-mapping": 1
+      },
+      "probeReasons": {
+        "scoped-source-miss": 44,
+        "related-values": 6,
+        "identity-not-found": 2,
+        "ambiguous-identity": 1,
+        "cutoff": 1
+      },
+      "probeReasonsByTurn": {
+        "scoped-source-miss": 21,
+        "related-values": 6,
+        "identity-not-found": 2,
+        "ambiguous-identity": 1,
+        "cutoff": 1
+      },
+      "probeDirections": {
+        "forward": 31,
+        "reverse": 23
+      },
+      "directionsByReason": {
+        "forward/scoped-source-miss": 23,
+        "reverse/scoped-source-miss": 21,
+        "forward/related-values": 5,
+        "forward/identity-not-found": 2,
+        "forward/ambiguous-identity": 1,
+        "reverse/cutoff": 1,
+        "reverse/related-values": 1
+      },
+      "offeredPredicateCount": 20,
+      "attemptedPredicateCount": 20,
+      "offeredHypotheses": 62,
+      "notProbedOffered": 8,
+      "metadataConstraints": {
+        "tense": 24,
+        "count-asked": 14,
+        "other-quantity": 5,
+        "explicit-time-duration-frequency": 5,
+        "negative": 2,
+        "comparison-order-bound": 2
+      },
+      "pendingRoles": {
+        "tense": 23,
+        "quantity": 2,
+        "property": 12,
+        "answer-class": 22,
+        "requested-count": 14,
+        "aspect": 4,
+        "agent": 2,
+        "time": 3,
+        "most": 1,
+        "property modifier": 5,
+        "source": 1,
+        "manner": 2,
+        "theme": 3,
+        "location": 1,
+        "concept": 1
+      },
+      "probeConstraints": {
+        "tense": 41,
+        "count-asked": 24,
+        "other-quantity": 10,
+        "explicit-time-duration-frequency": 10,
+        "negative": 4,
+        "comparison-order-bound": 3
+      },
+      "metadataOutcomes": {},
+      "positiveCandidateTurns": 7,
+      "positiveRowsVisibleTurns": 4,
+      "hypothesesSameNativeScope": 86,
+      "metadataReceiptsMatched": 32,
+      "probeReceiptsMatched": 54,
+      "earlyDefinitiveVerifiedRootTurns": 23
+    }
+  },
+  "paired": {
+    "baseline/continuation": {
+      "answerOrCitationChanged": 1
+    },
+    "baseline/lexical": {
+      "answerOrCitationChanged": 21
+    },
+    "baseline/semantic": {
+      "answerOrCitationChanged": 21
+    },
+    "retriever": {
+      "bothMetadata": 30,
+      "bothProbes": 27,
+      "onlyLexicalProbes": 0,
+      "onlySemanticProbes": 2,
+      "sameOrderedHypotheses": 5,
+      "sameOrderedProbes": 4,
+      "anySharedAttempt": 4,
+      "positiveBoth": 3,
+      "positiveLexicalOnly": 1,
+      "positiveSemanticOnly": 4,
+      "visibleBoth": 1,
+      "visibleLexicalOnly": 0,
+      "visibleSemanticOnly": 3,
+      "changedAnswerOrSource": 20
+    }
+  }
+}

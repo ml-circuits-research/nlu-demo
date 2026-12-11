@@ -1,0 +1,481 @@
+{
+  "protocol": "METADATA-PROTOCOL.md",
+  "selection": {
+    "source": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+    "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+    "sourceSha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+    "seed": "mintaka-independent-metadata-investigation-v6",
+    "perComplexity": 25,
+    "rows": 225,
+    "excludedPanels": [
+      "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+      "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe",
+      "789b7f2a7ba502e1bd709d321b52e1fe2c838e6003aa39b1026453ca75b0ed3b",
+      "8e6a89371ec0bd776aa9a12e67e9957457b17f7764e65d4bdb4e3774fdc17dab",
+      "d893fdc2931dc8bbd460c250a29064b8e0612c5b198aab696f7ae49fded2c995"
+    ],
+    "inputSha256": "aaaec327467b498cefa54f5f2fb9cb5be06afcd101f16eea76fd3383bc2645a2",
+    "referencesSha256": "c14c7f76be248949ffa290f1dcdd32dfd18e88d94abf5a52f83dfe1aab8a83cc"
+  },
+  "arms": [
+    {
+      "arm": "baseline",
+      "host": "096648d718fa190ec70c958b6cf8e023f4d6160b",
+      "toolkit": "19d7ce9724b3a6366ce2fb0c7b69eed58c91e151",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 201,
+        "acceptable": 16,
+        "plausible_wrong": 7,
+        "partial": 1
+      },
+      "byComplexity": {
+        "comparative": {
+          "unanswered": 24,
+          "partial": 1
+        },
+        "count": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "difference": {
+          "unanswered": 25
+        },
+        "generic": {
+          "unanswered": 14,
+          "acceptable": 10,
+          "plausible_wrong": 1
+        },
+        "intersection": {
+          "unanswered": 24,
+          "plausible_wrong": 1
+        },
+        "multihop": {
+          "unanswered": 23,
+          "plausible_wrong": 2
+        },
+        "ordinal": {
+          "unanswered": 20,
+          "acceptable": 4,
+          "plausible_wrong": 1
+        },
+        "superlative": {
+          "unanswered": 22,
+          "plausible_wrong": 2,
+          "acceptable": 1
+        },
+        "yesno": {
+          "unanswered": 25
+        }
+      },
+      "citedTurns": 28,
+      "exceptions": 0,
+      "meanMs": 4891.45304568889,
+      "officialTextMetrics": {
+        "exactMatch": 0.08444444444444445,
+        "f1": 0.06468604663760237,
+        "hits1": 0.08444444444444445
+      }
+    },
+    {
+      "arm": "continuation",
+      "host": "500d17cd5c237cd9f674f47ad86f9b2db2427888",
+      "toolkit": "bee7b2730171fc5fa1e4a2e03d9c80f2bf4831b7",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 200,
+        "acceptable": 16,
+        "plausible_wrong": 7,
+        "partial": 2
+      },
+      "byComplexity": {
+        "comparative": {
+          "unanswered": 23,
+          "partial": 2
+        },
+        "count": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "difference": {
+          "unanswered": 25
+        },
+        "generic": {
+          "unanswered": 14,
+          "acceptable": 10,
+          "plausible_wrong": 1
+        },
+        "intersection": {
+          "unanswered": 24,
+          "plausible_wrong": 1
+        },
+        "multihop": {
+          "unanswered": 23,
+          "plausible_wrong": 2
+        },
+        "ordinal": {
+          "unanswered": 20,
+          "acceptable": 4,
+          "plausible_wrong": 1
+        },
+        "superlative": {
+          "unanswered": 22,
+          "plausible_wrong": 2,
+          "acceptable": 1
+        },
+        "yesno": {
+          "unanswered": 25
+        }
+      },
+      "citedTurns": 29,
+      "exceptions": 0,
+      "meanMs": 2461.65695956,
+      "officialTextMetrics": {
+        "exactMatch": 0.08444444444444445,
+        "f1": 0.06468604663760237,
+        "hits1": 0.08444444444444445
+      }
+    },
+    {
+      "arm": "lexical",
+      "host": "500d17cd5c237cd9f674f47ad86f9b2db2427888",
+      "toolkit": "bee7b2730171fc5fa1e4a2e03d9c80f2bf4831b7",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 200,
+        "acceptable": 16,
+        "plausible_wrong": 7,
+        "partial": 2
+      },
+      "byComplexity": {
+        "comparative": {
+          "unanswered": 23,
+          "partial": 2
+        },
+        "count": {
+          "unanswered": 24,
+          "acceptable": 1
+        },
+        "difference": {
+          "unanswered": 25
+        },
+        "generic": {
+          "unanswered": 14,
+          "acceptable": 10,
+          "plausible_wrong": 1
+        },
+        "intersection": {
+          "unanswered": 24,
+          "plausible_wrong": 1
+        },
+        "multihop": {
+          "unanswered": 23,
+          "plausible_wrong": 2
+        },
+        "ordinal": {
+          "unanswered": 20,
+          "acceptable": 4,
+          "plausible_wrong": 1
+        },
+        "superlative": {
+          "unanswered": 22,
+          "plausible_wrong": 2,
+          "acceptable": 1
+        },
+        "yesno": {
+          "unanswered": 25
+        }
+      },
+      "citedTurns": 49,
+      "exceptions": 0,
+      "meanMs": 3677.4502111600004,
+      "propertyHypotheses": {
+        "mode": "lexical",
+        "vocabularySha256": "2749f5c966c8d96e8efa4fbd721c68daf28b28091640c327aec21fcaae64678b"
+      },
+      "officialTextMetrics": {
+        "exactMatch": 0.07555555555555556,
+        "f1": 0.06438975034130608,
+        "hits1": 0.07555555555555556
+      }
+    },
+    {
+      "arm": "semantic",
+      "host": "500d17cd5c237cd9f674f47ad86f9b2db2427888",
+      "toolkit": "bee7b2730171fc5fa1e4a2e03d9c80f2bf4831b7",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 199,
+        "partial": 3,
+        "acceptable": 16,
+        "plausible_wrong": 7
+      },
+      "byComplexity": {
+        "comparative": {
+          "unanswered": 24,
+          "partial": 1
+        },
+        "count": {
+          "unanswered": 22,
+          "partial": 2,
+          "acceptable": 1
+        },
+        "difference": {
+          "unanswered": 25
+        },
+        "generic": {
+          "unanswered": 14,
+          "acceptable": 10,
+          "plausible_wrong": 1
+        },
+        "intersection": {
+          "unanswered": 24,
+          "plausible_wrong": 1
+        },
+        "multihop": {
+          "unanswered": 23,
+          "plausible_wrong": 2
+        },
+        "ordinal": {
+          "unanswered": 20,
+          "acceptable": 4,
+          "plausible_wrong": 1
+        },
+        "superlative": {
+          "unanswered": 22,
+          "plausible_wrong": 2,
+          "acceptable": 1
+        },
+        "yesno": {
+          "unanswered": 25
+        }
+      },
+      "citedTurns": 49,
+      "exceptions": 0,
+      "meanMs": 4971.989596373335,
+      "propertyHypotheses": {
+        "mode": "semantic",
+        "vocabularySha256": "2749f5c966c8d96e8efa4fbd721c68daf28b28091640c327aec21fcaae64678b",
+        "modelSha256": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+        "manifestSha256": "1ade29ad6818fb558d97d932637b860532cfa84de456692dbb50ce945bd9f542",
+        "vocabularyRelease": "80673a69bf0192c8517852a9a2a414cda16ef67f9ccd7b6d8b0345fd3ee68fa4",
+        "vectorSha256": "6c324cea67e212b0b801df8ebcea3f3ee83c585de3a49f3c588fd343e8c39d36",
+        "scalesSha256": "ae6496efa334a8b59987784f1f8223008e84a19ed170d34bbbf4b030f351c021"
+      },
+      "officialTextMetrics": {
+        "exactMatch": 0.07555555555555556,
+        "f1": 0.06438975034130608,
+        "hits1": 0.07555555555555556
+      }
+    },
+    {
+      "arm": "gpt2",
+      "host": "GPT-2-XL-Q8_0",
+      "toolkit": "llama.cpp-1579b025",
+      "rows": 225,
+      "verdicts": {
+        "plausible_wrong": 151,
+        "acceptable": 45,
+        "obviously_wrong": 20,
+        "unanswered": 5,
+        "uncertain": 2,
+        "partial": 2
+      },
+      "byComplexity": {
+        "comparative": {
+          "plausible_wrong": 14,
+          "acceptable": 11
+        },
+        "count": {
+          "plausible_wrong": 18,
+          "obviously_wrong": 4,
+          "acceptable": 3
+        },
+        "difference": {
+          "obviously_wrong": 7,
+          "plausible_wrong": 14,
+          "acceptable": 2,
+          "unanswered": 2
+        },
+        "generic": {
+          "plausible_wrong": 15,
+          "acceptable": 6,
+          "obviously_wrong": 2,
+          "unanswered": 1,
+          "uncertain": 1
+        },
+        "intersection": {
+          "plausible_wrong": 16,
+          "obviously_wrong": 2,
+          "unanswered": 1,
+          "acceptable": 6
+        },
+        "multihop": {
+          "plausible_wrong": 18,
+          "obviously_wrong": 3,
+          "partial": 1,
+          "unanswered": 1,
+          "acceptable": 2
+        },
+        "ordinal": {
+          "plausible_wrong": 21,
+          "acceptable": 3,
+          "uncertain": 1
+        },
+        "superlative": {
+          "plausible_wrong": 19,
+          "acceptable": 3,
+          "obviously_wrong": 2,
+          "partial": 1
+        },
+        "yesno": {
+          "plausible_wrong": 16,
+          "acceptable": 9
+        }
+      },
+      "citedTurns": 0,
+      "exceptions": 0,
+      "officialTextMetrics": {
+        "exactMatch": 0.11555555555555555,
+        "f1": 0.0806016337233579,
+        "hits1": 0.11555555555555555
+      }
+    }
+  ],
+  "judge": {
+    "baselineAndComparator": {
+      "model": "qwen4-35b-a3b",
+      "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+      "questions": 450,
+      "batches": 15,
+      "calibration": [
+        {
+          "batch": 1,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 2,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 3,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 4,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 5,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 6,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 7,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 8,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 9,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 10,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 11,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 12,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 13,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 14,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 15,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        }
+      ]
+    },
+    "changedReplies": {
+      "model": "qwen4-35b-a3b",
+      "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+      "questions": 40,
+      "batches": 2,
+      "calibration": [
+        {
+          "batch": 1,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        },
+        {
+          "batch": 2,
+          "paraphrase": "acceptable",
+          "wrongEntity": "plausible_wrong",
+          "wrongType": "obviously_wrong"
+        }
+      ]
+    }
+  },
+  "reviewScope": "Root reviewed all 73 machine-acceptable/partial baseline/GPT-2 replies, all eight baseline machine-wrong replies and all 40 distinct changed question/text/citation versions (43 arm replies). GPT-2 machine-wrong replies were not exhaustively adjudicated.",
+  "changedReplies": {
+    "continuation": 1,
+    "lexical": 21,
+    "semantic": 21,
+    "distinct": 40,
+    "newComplete": 0
+  },
+  "data": "Same original graph/passages/title index. Lexical and semantic arms add the identical full imported property vocabulary; only semantic uses the pinned quantized encoder/vector index. No RDF source installed.",
+  "limits": [
+    "All four Node arms retained all 225 turns and had no runtime exceptions.",
+    "One operand partial appears only in continuation/lexical; budget-sensitive final differences are not automatically a retrieval effect.",
+    "Background RDF conversion and overlapping replay/comparator work prevent causal speed claims.",
+    "Candidate citations and observed unrelated values are not complete answers.",
+    "Current/latest references retain corpus-period comparison except explicitly source-dated alternatives. This is not live December 2026 accuracy."
+  ]
+}
