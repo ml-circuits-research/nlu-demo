@@ -24,6 +24,10 @@ ex:shade rdfs:label "Color"@en; sh:path ex:color .
 ex:texture rdfs:label "Texture"@en; sh:path ex:finish .
 ex:size rdfs:label "Width"@en; sh:path ex:width .
 ex:massShape rdfs:label "Mass"@en; sh:path ex:mass .
+ex:smoothShape rdfs:label "Finish"@en; sh:path ex:smoothness .
+ex:glossShape rdfs:label "Finish"@en; sh:path ex:gloss .
+ex:sample1 rdfs:label "Lumen"@en; ex:smoothness "silky" .
+ex:sample2 rdfs:label "Lumen"@en; ex:gloss "mirror-like" .
 ex:prism rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19 .
 `;
     const bytes=zipSync({'one.ttl':Buffer.from(data)});
@@ -82,4 +86,34 @@ test('ordinary Node property turns share an open scoped RDF release', {skip:!ins
         assert.doesNotMatch(unopened.final.answer,/ultramarine/u);
         assert.deepEqual(unopened.final.sources??[],[]);
     }finally{await Promise.all([pipeline.close(),independent.close()]);}
+});
+
+
+test('ordinary Node resumes the unchanged native goal after property and subject choices', {skip:!installed},async t=>{
+    const {descriptor}=await fixture(t);
+    const pipeline=createWorkspacePipeline({rdfPropertyRelease:descriptor});
+    try{
+        const request='What is the finish of Lumen?';
+        const first=await exchange(pipeline,request,1);
+        assert.match(first.final.answer,/property.*smoothness.*gloss/u,first.final.answer);
+        const fieldId=/smoothness\) \[(rdf-[a-f0-9]+)\]/u.exec(first.final.answer)?.[1];
+        assert.ok(fieldId);
+        const second=await exchange(pipeline,fieldId,2);
+        assert.match(second.final.answer,/subject.*sample1.*sample2/u,second.final.answer);
+        const subjectId=/sample1\) \[(rdf-[a-f0-9]+)\]/u.exec(second.final.answer)?.[1];
+        assert.ok(subjectId);
+        const invalid=await exchange(pipeline,'99',3);
+        assert.doesNotMatch(invalid.final.answer,/silky|mirror-like/u);
+        const solved=await exchange(pipeline,subjectId,4);
+        assert.match(solved.final.answer,/silky/u,solved.final.answer);
+        assert.equal(solved.final.sources[0].sourceField,'urn:node:fixture:smoothness');
+        assert.equal(solved.final.sources[0].recordId,'urn:node:fixture:sample1');
+        assert.deepEqual(solved.trace.calls.map(call=>call.tool),['test.read-indexed-property']);
+        await exchange(pipeline,request,5);
+        const stopped=await exchange(pipeline,'Cancel',6);
+        assert.match(stopped.final.answer,/declined|cancelled/iu);
+        const bare=await exchange(pipeline,subjectId,7);
+        assert.doesNotMatch(bare.final.answer,/silky|mirror-like/u);
+        assert.deepEqual(bare.final.sources??[],[]);
+    }finally{await pipeline.close();}
 });
