@@ -17,9 +17,9 @@ const commitId = value => typeof value === 'string' && /^[a-f0-9]{40}$/u.test(va
 const git = (cwd,...args) => execFileSync('git',args,{cwd,encoding:'utf8'}).trim();
 const run = (cwd,command,...args) => execFileSync(command,args,{cwd,stdio:'inherit'});
 
-function snapshot(folder, name, revision) {
+function snapshot(folder, name, revision, directory = name) {
     if (!commitId(revision)) throw Error('Invalid revision for '+name);
-    const destination = join(folder,name);
+    const destination = join(folder,directory);
     run(folder,'git','clone','--quiet','--shared','--no-checkout',join(workspace,name),destination);
     run(destination,'git','checkout','--quiet','--detach',revision);
     return destination;
@@ -53,7 +53,11 @@ async function build(folder,state) {
     symlinkSync(join(workspace,'sop-knowledge-worlds'),join(folder,'sop-knowledge-worlds'),'dir');
     run(toolkit,'npm','ci','--prefer-offline','--no-audit','--no-fund');
     run(toolkit,'npm','run','verify');
-    run(toolkit,'npm','run','verify:nlu');
+    if (state.schemaChecker) {
+        // Validate against the pinned schema source without replacing shipped reader assets.
+        const checker = snapshot(folder,'soplang-nlu',state.schemaChecker,'schema-checker');
+        run(toolkit,process.execPath,'scripts/verify-nlu.mjs',checker);
+    } else run(toolkit,'npm','run','verify:nlu');
     run(toolkit,'npm','test');
     run(toolkit,'npm','run','build');
     run(demo,process.execPath,'scripts/sync.mjs');
@@ -88,6 +92,8 @@ async function publish() {
     if (!existsSync(queue)) return;
     let original = readFileSync(queue,'utf8');
     const state = JSON.parse(original);
+    if (Object.hasOwn(state,'schemaChecker') && !commitId(state.schemaChecker))
+        throw Error('Expected a full schemaChecker commit identifier.');
     if (state.built) {
         if (!commitId(state.built)) throw Error('Invalid staged release revision.');
         git(root,'merge-base','--is-ancestor',state.built,'main');
