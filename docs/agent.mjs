@@ -498,6 +498,7 @@ export async function startAgent(
       if(bound&&intents)return {status:'grounded',plans:[bound]};
       const publicProperty=intents&&reading.goals.length===1&&!reading.error&&!reading.unread?.length&&
         evidence.text===evidence.originalText&&(
+          graphKnowledge?.projectCompositional?.(reading.goals[0].sop)??
           graphKnowledge?.projectRelational?.(reading.goals[0].sop)??
           (hasPublicPropertyProvider&&tools.projectNamedProperty?.(reading.goals[0].sop,
             {text:evidence.text,syntax:reading.syntax})));

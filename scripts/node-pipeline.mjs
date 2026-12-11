@@ -33,7 +33,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, compositionalGraphQueries=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -114,12 +114,19 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       readFile(new URL('skills/knowledge-graph/relational-goals.sop',goalToToolRoot),'utf8'),
       readFile(new URL('skills/knowledge-graph/alias-investigation.sop',goalToToolRoot),'utf8')
     ]).then(([skill,catalogText,investigationText])=>skill.createGraphRelationalStrategy(catalogText,{investigationText})) : undefined;
+    const compositional=compositionalGraphQueries ? await Promise.all([
+      import(new URL('skills/knowledge-graph/compositional.mjs',goalToToolRoot)),
+      ...['compositional-query/roles.sop','compositional-query/native-goals.sop','knowledge-graph/compositional-source.sop',
+        'knowledge-graph/compositional-contract.sop']
+        .map(path=>readFile(new URL('skills/'+path,goalToToolRoot),'utf8'))
+    ]).then(([skill,rolesText,nativeText,sourceText,contractText])=>skill.createGraphCompositionalStrategy({rolesText,nativeText,sourceText,contractText})) : undefined;
     const open=()=>graphStore??=openGraphStore(graphDatabasePath);
     return {
-      tools:[...graphCatalogTools,...structuredPropertyTools,...(relational?.tools??[])],
+      tools:[...graphCatalogTools,...structuredPropertyTools,...(relational?.tools??[]),...(compositional?.tools??[])],
       projectRelational:relational?.project,
-      catalogExtensions:relational?[relational.catalogText]:[],
-      readResult:relational?.readResult,
+      projectCompositional:compositional?.project,
+      catalogExtensions:[relational?.catalogText,compositional?.catalogText].filter(Boolean),
+      readResult:(response,context)=>compositional?.readResult(response,context)??relational?.readResult(response,context),
       store:{
         lookup:(...args)=>open().lookup(...args),
         resolveEntity:(...args)=>open().resolveEntity(...args),
