@@ -38,11 +38,16 @@ for(const turn of run.outcomes){
         const call=stage.calls?.find(row=>row.operation===observation.operation&&row.tool===observation.tool);
         if(!call||stableKey(receipt.input)!==stableKey(call.args.input??call.args))
             throw Error('Source receipt arguments differ');
-        const reason=receipt.value?.reason;
+        const payload=receipt.value?.probe??receipt.value;
+        const reason=payload?.reason;
         const outcome=observation.tool+'/'+receipt.status+'/'+(reason??'');
         tally[outcome]=(tally[outcome]??0)+1;
         rows.push({id:turn.id,turn:turn.turn,tool:observation.tool,status:receipt.status,reason,
-            valueKeys:Object.keys(receipt.value??{}),values:receipt.value?.values?.length??0,
+            valueKeys:Object.keys(receipt.value??{}),values:payload?.values?.length??0,
+            ...(payload?.sourcePredicate&&{predicate:payload.sourcePredicate,
+                direction:payload.hypothesis?.direction,
+                predicateCovered:payload.predicateCovered,
+                termKinds:(payload.values??[]).map(value=>value.term?.[0]).filter(Boolean)}),
             evidence:receipt.evidence?.length??0});
     }
 }
