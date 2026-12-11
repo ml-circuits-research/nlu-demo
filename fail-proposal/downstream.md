@@ -1,41 +1,23 @@
-# Knowledge, tools and planning
+# Current knowledge, tools and planning priorities
 
-The [reviewed downstream cases](../benchmarks/diagnostics/downstream-obligations.md)
-retain valid original semantic goals and replay typed requests against the
-original seeded source. Two archived questions reached zero providers. One
-was a correct task-count query whose `relation=across` workspace scope was
-rejected. The other was a correct recap request whose `beneficiary=user`
-was rejected. A third reached the correct fact-list provider and the reply
-omitted values already verified in the receipt. These are distinct problems
-in admission and presentation rather than missing provider knowledge.
+## Explicit composable obligations
 
-A proposed typed count path selects the existing active-task provider and
-reads its verified `total`:
+The authoritative [implementation handoff](goal-to-tool-implementation-handoff.md) supersedes the earlier planning proposals. Conditions merely stored in `criteria: Record` are not independently plannable filters or comparisons. Expose source, revision, relation, orientation, class, date field, comparison, bound and order as separate typed roles. Keep every original SG slot consumed or pending.
 
-```sop
-@task semantic-goal.task concept="task.list" agent=assistant theme=$problem
-@problem semantic-goal.info concept="value-record" quantity=1 theme=$status
-@status semantic-goal.info concept="value-field" property="status" theme="active"
-```
+Implement the first finite family through ordinary search: identify a source-bound anchor, enumerate a relation, read class/date evidence, filter, intersect with unknowns, compute all tied temporal extrema, then verify scope and completeness. Each source and pure operator owns its SOP prerequisites/effects. A new compatible provider installs only its own contract, implementation and capability knowledge. No host-owned provider sequence or monolithic request-solving tool.
 
-An equivalent provider can meet the same typed obligation. No specific call
-order determines success. The archived native typed fixture produced zero
-workspace revision changes on the three reviewed reads. A status distribution
-can satisfy the bounded recap fixture. A request for a topical narrative
-recap would require an additional disclosure and content contract.
+Use the existing persistent thinking/dialogue lifecycle and seed `registered.domainContextText` once. Keep query-derived internal tasks read-only. Partial observations may drive replanning in the same run; promised effects remain unobserved. First reproduce generated finite-source correctness and provider-substitution controls, then profile the 1–4 provider-family search matrix. Optimize sharing only after recording fixed-budget failures and preserving alternatives, variable identity, policies and support revisions.
 
-The toolkit audit verified 100 isolated default examples, three same-source
-table provider stages and the binding availability of individual optional
-packs. An optional provider that registers successfully can still lack
-executable coverage. The 240-turn WikiSQL experiment obtained one additional
-native attempt and no verified answer. That broader sample does not support
-promoting the nominal parser. It also does not isolate 204 syntax or planner
-defects, because the exact semantic role alignment behind those stops has
-not been independently adjudicated. [Quality findings](../QUALITY.md)
+## Typed requested nouns
 
-The toolkit owns typed intent and provider compatibility, source scoping and
-precondition evidence. A rendering failure belongs to the consumer that
-displays an accepted receipt. Repair these through declared role, scope and
-result contracts in bulk, with positive transfer and no-call controls.
-Measure how many faithful goals reach providers, how many tool results are
-complete and source-verified, and how many requested results are visible.
+A referenced noun with `identity=asked` is part of the original request, not a recovery proposal. Preserve its class, modifiers, role and reference. The tenth public transfer lost two previously acceptable year replies because existing consumers did not support the more explicit shape; that does not establish worse formalization. [Frozen runtime/reader controls](../benchmarks/mintaka/ASKED-NOUN-RESULTS.md)
+
+Keep the strict semantic verifier sound. A separately declared tolerant source-evidence investigation can expose cited typed/literal candidates while leaving unproved relation, class, time and ordinal conditions open. It must consume the original checked request, not fabricate another reading or introduce verb-to-tool routing. Useful conditional evidence and a verified requested result remain different facts.
+
+## Source integration and diagnostics
+
+The earlier RDF projector/handler scope mismatch, exact-bridge restriction to positive subsets, and missing composed-RDF partial presentation now have implementation changes and independent controls. Do not keep them listed as untouched defects. Broader source-predicate labels are distinguished from narrower unconfirmed retrieval cues.
+
+The complete five-component YAGO release is installed and can be selected explicitly. The older four-component scope remains the fixed source of preceding public studies. More rows do not establish a missing semantic mapping, class decision, complete query domain or world-level absence. Report the exact outstanding obligation and actual source observation before attributing failure to missing data or tools. [Bulk source status](missing-data.md)
+
+The optional nested relation prototype has separately registered anchor, candidate and terminal reads, source-correlated receipts and conditional presentation. Native controlled-circuit/provider tests pass; its historical natural-reader admission was zero before the upstream relative-gap update. Do not infer broad answer-quality improvement from these component checks.

@@ -1,19 +1,18 @@
-# Diagnostic proposals
+# Current failure review and implementation proposals
 
-Keep confirmed reader errors in the [failure archive](../fails/README.md).
-Use this directory for unresolved diagnoses, candidate remedies and their
-validation. A tool miss establishes where execution stopped. Compare the original
-text, context, syntax, semantic goal and typed observation before attributing
-the failure. The grouped numbers here describe their cited evaluations and
-should not be added across overlapping captures.
+This is the single diagnostic proposal directory. The former `fails/` directory and duplicate historical proposal indexes have been retired. Case captures and proposed circuits are evaluation material, never inference knowledge or training data.
 
-| Boundary | Proposal | Owner |
+| Boundary | Current record | Status |
 | --- | --- | --- |
-| Original text → syntactic reading | [Syntax](syntax.md) | Upstream syntax reader |
-| Syntax and dialogue context → intended goal | [Semantic goals](semantic-goal.md) | Upstream semantic formalizer |
-| Faithful goal needs absent evidence or vocabulary | [Missing data](missing-data.md) | Knowledge ingestion and source owner |
-| Faithful goal lacks a permissible plan, executable contract or visible result | [Knowledge, tools and planning](downstream.md) | Goal-to-tool and client presentation |
+| Semantic reading and context | [Reader review](semantic-goal.md), [cases, resolved cases and controls](reader-cases.json) | Latest `a83e942`: 35 unique requests × two actual readers; 14 need further review, 14 former failure cases are resolved, seven remain controls. No exceptions. |
+| Explicit SG constraints → executable obligations | [Implementation handoff](goal-to-tool-implementation-handoff.md), [downstream priorities](downstream.md) | Active implementation: scalar roles, independently described providers, verified composition, persistent lifecycle, then measured search optimization. |
+| Bulk knowledge and source scope | [Acquisition status](missing-data.md) | Full YAGO import completed; query-specific evidence, supported semantics and source completeness remain distinct. |
+| Syntax versus semantic attribution | [Syntax review rules](syntax.md) | A changed or awkward syntax reading is not automatically a semantic or planner defect. |
 
-All proposed wires are test or diagnostic material. The runtime consumes
-independently sourced or reviewed knowledge. A proposal from a failure should
-be evaluated on a group of distinct, held-out inputs before it shapes behavior.
+Keep the original input/context, actual selected circuit, exact reader/source revision, expected meaning and confidence in the attribution. Preserve distinctions between reader error, unsupported faithful goal, absent operator, missing connecting evidence, ambiguous identity, actual scoped row miss and exhausted budget. Do not infer exclusive cause percentages from overlapping traces.
+
+The current reader review uses meaning rather than matching one proposed circuit byte for byte. Its `resolved` and `controls` collections are not active failures. Older snapshots remain available through each record's immutable Git link and the benchmark reports. Reopen a resolved case only with a new reproduced observation.
+
+Reproduce the current diagnostic with `node benchmarks/diagnostics/replay-readers.mjs NEW_OUTPUT.json LOCAL_NLU_CONFIG.json`. The optional descriptor pins a local portable module and model ZIPs; omitting it measures the packaged reader. Record which one ran. New output reports actual readings, not a pass/fail comparison to stale strings.
+
+The supplied implementation handoff is preserved as received. New implementation documentation and evidence are written in English under the toolkit's `docs/` directory. [Latest public outcome controls](../benchmarks/mintaka/ASKED-NOUN-RESULTS.md) remain separate from development examples.

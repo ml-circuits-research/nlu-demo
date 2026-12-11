@@ -296,11 +296,12 @@
           training examples. Report known cases separately from disjoint transfer,
           and compare GPT-2 or GPT-3 results with disclosed metric and protocol
           differences.</p>
-        <p>Use <code>fails/</code> for confirmed material semantic-goal errors that
-          survive an actual repair attempt. Save the original user input, scope,
-          syntax, semantic goals, expected meaning and repair result. Keep parser
-          diagnostics, coverage gaps with sound meanings and tool failures in their
-          appropriate diagnostic or test locations. In <code>QUALITY.md</code>, rank
+        <p>Use <code>fail-proposal/</code> as the single current review location for
+          reader errors, downstream gaps and implementation proposals. Separate
+          active, resolved, uncertain and control cases. Save the original user input,
+          scope, syntax, semantic goals, expected meaning, exact source revision and
+          replay result. Historical captures remain evaluation material outside
+          inference and training. In <code>QUALITY.md</code>, rank
           root causes by the expected useful answers that a general repair could
           recover. Work on the largest measured bottlenecks first, then reassess
           against the same budget and new held-out dialogue.</p>
@@ -309,7 +310,7 @@
           <li><a href="https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/review/mvp-test-parity.md">Original test audit</a></li>
           <li><a href="https://github.com/ml-circuits-research/nlu-demo/blob/main/QUALITY.md">Measured coverage limits and open gaps</a></li>
           <li><a href="https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/classic/gpt-comparison.md">Historical language-model comparison</a></li>
-          <li><a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/fails">Reviewed formalization failures</a></li>
+          <li><a href="https://github.com/ml-circuits-research/nlu-demo/tree/main/fail-proposal">Current failure review and implementation proposals</a></li>
         </ul>
       </section>
       <p><a href="./guide.html">Back to the guide</a> · <a href="./">Open the workbench</a></p>

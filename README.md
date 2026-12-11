@@ -28,7 +28,7 @@ The [MVP parity audit](ARCHITECTURE-AUDIT.md) describes the original planner, mo
 
 ## Evaluate a build
 
-The [documentation](docs/guide.html) explains the execution stages, model archives, session memory, and how to export a difficult reading. The [formalization error corpus](fails/README.md) indexes confirmed severe errors. The [diagnostic archive](benchmarks/diagnostics/README.md) keeps mixed observations for replay.
+The [documentation](docs/guide.html) explains the execution stages, model archives, session memory, and how to export a difficult reading. The [single failure review](fail-proposal/README.md) separates current reader cases, resolved captures and downstream implementation work. The [diagnostic archive](benchmarks/diagnostics/README.md) keeps historical mixed observations.
 
 Run `node tests/benchmark.mjs` for the regression dialogues and `node tests/benchmark.mjs --fixtures tests/fixtures/acceptance-v2.json` for the cross-domain suite. The [acceptance report](tests/ACCEPTANCE.md) distinguishes first-run scores from replay after diagnosis. The [classic probes](benchmarks/classic/README.md) run the shipped pipeline against public benchmark questions in Node.js.
 

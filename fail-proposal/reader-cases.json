@@ -1,0 +1,1150 @@
+{
+  "evaluationOnly": true,
+  "reviewedAt": "2026-12-11",
+  "provenance": {
+    "mode": "local-portable",
+    "configSha256": "cb43b1b929a4ab8c09053962533c74f8a6e5d8ebd81ecfb75e9aa5277ea7dbc4",
+    "moduleSha256": "d7d31c5db78e883ac499619f9f9bfe86d3c3f4e39359f1e54bc0acf303609000",
+    "assetSha256": {
+      "brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
+      "goal-heads.zip": "b047520c00c477b8ad51f52d04fb134c01b42789094f7d60096887eda160933c",
+      "rvss.zip": "96372719faaa5947e0b7ceed1b586066ec0d742c577202f0ff4d08f66c46c978",
+      "soplang-nlu-assets.zip": "5b45acc7a06400e3548f468e3faabf953e293049daca79c79fa282891da905ed"
+    },
+    "revision": "a83e942e7feff5f544d10c670bcb96ee504c7465",
+    "defaults": {
+      "timekind": true,
+      "discourse": true,
+      "implicit": false,
+      "forpurpose": false,
+      "linkscore": true,
+      "linkroles": true,
+      "shownreply": true,
+      "timevalue": true,
+      "standing": true,
+      "copulaall": true,
+      "verbwords": true,
+      "keeplinking": true,
+      "lastline": false,
+      "examplelayout": true,
+      "contextmerge": true,
+      "turndecay": true,
+      "possessordef": true,
+      "namesubset": true,
+      "dotted": true,
+      "segfragment": false,
+      "segreaction": true,
+      "segcrash": true,
+      "segmaterial": true,
+      "segoptions": true,
+      "segcoord": false,
+      "segfacts": true,
+      "segif": false,
+      "headthanks": true,
+      "headwrap": false,
+      "headphrasal": true,
+      "typeasks": true,
+      "typething": true,
+      "typewish": true,
+      "typeabsolute": true,
+      "typebe": false,
+      "typerulemain": false,
+      "typefiller": false,
+      "typemarker": true,
+      "typewishrule": false,
+      "typerole": false,
+      "goalsplit": false,
+      "goaltype": false,
+      "refscore": false,
+      "refscoretie": false,
+      "strandedask": true,
+      "pronounword": true,
+      "rootgap": true,
+      "afterstatement": true,
+      "relcoord": false,
+      "thanksfor": false,
+      "coordrel": true,
+      "copulamod": true,
+      "arithop": true,
+      "numargs": true,
+      "singular": true,
+      "whosubject": true,
+      "validwires": true,
+      "insitu": true,
+      "strandedend": true,
+      "blank": true,
+      "askedtime": true,
+      "ordergiven": true,
+      "phrasaltime": true,
+      "sofar": true,
+      "fragsearch": true,
+      "titleowner": true,
+      "askedwire": true,
+      "particular": true,
+      "hearer": true,
+      "timespan": true,
+      "relgap": true
+    },
+    "build": {
+      "codeTree": "702404644aee61f7de1be878d4dbd13b7bcd9edf",
+      "defaultsSha256": "2d15a6143491429067346da6a01ec9461e3a5852697ecf78fd9aafcdb04626ce",
+      "portableMode": "isolated git archive, converted neural ZIPs reused, no research mutation",
+      "nativeParityScope": "Actual portable rVSS/brainVSS syntax; native versus portable goal sessions over identical syntax proposals including native noun-kind head inference. Native syntax checkpoint workers are not rerun."
+    }
+  },
+  "method": "35 unique historical case/control requests, each replayed through actual rVSS and brainVSS with visible context. Meaning was reviewed; exact equality with old proposed wires was not required. This targeted review is not held-out performance or a final-answer benchmark.",
+  "historicalCommit": "330a90cc3e7599e56041e84308168b4bfc9f8996",
+  "cases": [
+    {
+      "id": "a561db6534ad",
+      "family": "convquestions-role-loss",
+      "originalCase": "7072",
+      "context": [
+        {
+          "role": "request",
+          "text": "What was the subtitle of The Hobbit?"
+        },
+        {
+          "role": "response",
+          "text": "There and Back Again"
+        },
+        {
+          "role": "request",
+          "text": "Written by who?"
+        },
+        {
+          "role": "response",
+          "text": "I could not reliably identify the subject of your request. What should I look up or work on?"
+        }
+      ],
+      "input": "Published in what year?",
+      "expectedMeaning": null,
+      "review": "The asked year is explicit, but the publication subject is absent; one reader still emits a task.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/convquestions-role-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"publish\" tense=past time=$q1\n@q1 semantic-goal.query concept=\"year\" identity=asked"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.task concept=\"publish\" agent=assistant time=$q1\n@q1 semantic-goal.query concept=\"year\" identity=asked"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "a0b6d4652fcd",
+      "family": "convquestions-role-loss",
+      "originalCase": "7707",
+      "context": [
+        {
+          "role": "request",
+          "text": "FIFA was formed when?"
+        },
+        {
+          "role": "response",
+          "text": "I picked up the reference to “FIFA”. What would you like to find out about it?"
+        },
+        {
+          "role": "request",
+          "text": "FIFA is short for what?"
+        },
+        {
+          "role": "response",
+          "text": "I picked up “short” in your question. Which person, place, or thing should I connect it to?"
+        }
+      ],
+      "input": "It operates from what country?",
+      "expectedMeaning": null,
+      "review": "The operating organization is not retained as FIFA; the pronoun selects an unrelated word or question.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/convquestions-role-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"operate\" tense=present agent=\"short\" source=$q1\n@q1 semantic-goal.query concept=\"country\" identity=asked"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"operate\" tense=present agent=$q1 source=$q2\n@q1 semantic-goal.query concept=\"question\" possessor=user\n@q2 semantic-goal.query concept=\"country\" identity=asked"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "39e15e345f60",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "answer-ref",
+      "context": [
+        {
+          "role": "request",
+          "text": "What did Nora lend to Max?"
+        },
+        {
+          "role": "response",
+          "text": "Nora lent a compass to Max."
+        }
+      ],
+      "input": "When did he return it?",
+      "expectedMeaning": "Interpret the likely returner as Max and the item as the compass. The date is unknown.",
+      "review": "rVSS preserves the likely borrower and compass; brainVSS selects the lender and changes the object structure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Max\" theme=\"compass\" time=asked"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Nora\" theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"compass\" destination=\"Max\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "f01466fb6cfa",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "latter-item",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira lent Theo a map and a compass."
+        }
+      ],
+      "input": "When did he return the latter?",
+      "expectedMeaning": "Resolve the ordered pair to the compass. The borrower Theo is the likely returner from the loan event; retain uncertainty if the participants are disputed.",
+      "review": "The ordered latter item remains an unbound lexical noun; participant grounding also needs review.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Mira\" theme=$q1 time=asked given=$g2\n@q1 semantic-goal.query concept=\"latter\"\n@g2 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"Theo\" theme=\"map\" theme=\"compass\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Mira\" theme=$q1 time=asked given=$g2\n@q1 semantic-goal.query concept=\"latter\"\n@g2 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"map\" theme=\"compass\" recipient=\"Theo\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "9005732dca58",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "former-item",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira lent Theo a map and a compass."
+        }
+      ],
+      "input": "When did he return the former?",
+      "expectedMeaning": "Resolve the ordered pair to the map. The borrower Theo is the likely returner from the loan event; retain uncertainty if the participants are disputed.",
+      "review": "The ordered former item remains an unbound lexical noun; participant grounding also needs review.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Mira\" theme=$q1 time=asked given=$g2\n@q1 semantic-goal.query concept=\"former\"\n@g2 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"Theo\" theme=\"map\" theme=\"compass\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"return\" tense=past agent=\"Mira\" theme=$q1 time=asked given=$g2\n@q1 semantic-goal.query concept=\"former\"\n@g2 semantic-goal.info concept=\"lend\" tense=past agent=\"Mira\" theme=\"map\" theme=\"compass\" recipient=\"Theo\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "f5e7d7af2454",
+      "family": "inherited-scope-and-tentative-source",
+      "originalCase": "164390",
+      "context": [
+        {
+          "role": "request",
+          "text": "What influenced John Hurt at school?"
+        },
+        {
+          "role": "response",
+          "text": "I found a possible source, “Mississippi John Hurt”. The available evidence did not let me verify an answer. Do you have a source that addresses the specific question?"
+        }
+      ],
+      "input": "When were they born?",
+      "expectedMeaning": "The normal Node follow-up adds location=\"school\" to the person being asked about. School belongs to the preceding influence question. Preserve the person and ask the birth time without importing that location as an entity restriction.",
+      "review": "A school qualifier or tentative source title still contaminates the person reference.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/inherited-scope-and-tentative-source.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$q1 time=asked\n@q1 semantic-goal.query name=\"John\" name=\"Hurt\" location=\"school\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"source\" name=\"Mississippi\" name=\"John\" name=\"Hurt\" property=\"possible\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "93e99e6f1670",
+      "family": "inherited-scope-and-tentative-source",
+      "originalCase": "239672",
+      "context": [
+        {
+          "role": "request",
+          "text": "What influenced Lucius Cornelius Sulla at school?"
+        },
+        {
+          "role": "response",
+          "text": "I found a possible source, “Sulla”. The available evidence did not let me verify an answer. Do you have a source that addresses the specific question?"
+        }
+      ],
+      "input": "When were they born?",
+      "expectedMeaning": "The normal Node follow-up adds location=\"school\" to the person being asked about. School belongs to the preceding influence question. Preserve the person and ask the birth time without importing that location as an entity restriction.",
+      "review": "Both readers select the tentative source title instead of establishing the original person.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/inherited-scope-and-tentative-source.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"source\" name=\"Sulla\" property=\"possible\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$i1 time=asked\n@i1 semantic-goal.query concept=\"source\" name=\"Sulla\" property=\"possible\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "72c3b3989cd4",
+      "family": "mintaka-reference-exception",
+      "originalCase": "7ffb3a16",
+      "context": [],
+      "input": "Who was the Vietnamese general that led North Vietnam in their attack of Saigon in 1975?",
+      "expectedMeaning": "Ask which Vietnamese general led North Vietnam during its 1975 attack of Saigon. Bind their to North Vietnam, preserve the constrained general as the answer, and do not terminate semantic reading with an exception.",
+      "review": "The runtime exception is resolved. The attack location/participant relation is still represented as shared possession and needs semantic review.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/mintaka-reference-exception.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"general\" name=\"Vietnamese\" property=$i1\n@i1 semantic-goal.info concept=\"lead\" tense=past agent=$g1 theme=$q1 location=$q2 time=1975\n@q1 semantic-goal.query name=\"North\" name=\"Vietnam\"\n@q2 semantic-goal.query concept=\"attack\" possessor=$q1 possessor=\"Saigon\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"general\" name=\"Vietnamese\" property=$i1\n@i1 semantic-goal.info concept=\"lead\" tense=past agent=$g1 theme=$q1 location=$q2 time=1975\n@q1 semantic-goal.query name=\"North\" name=\"Vietnam\"\n@q2 semantic-goal.query concept=\"attack\" possessor=$q1 possessor=\"Saigon\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "60e933e16442",
+      "family": "mintaka-role-and-title-loss",
+      "originalCase": "0501b70a",
+      "context": [],
+      "input": "Did All Star come out the same year as I Don't Want to Miss a Thing?",
+      "expectedMeaning": "Compare the release years of the two named songs All Star and I Don't Want to Miss a Thing. The latter title is not a user desire or a negated instruction.",
+      "review": "The second song title is still interpreted as a user desire or negated instruction.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/mintaka-role-and-title-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"come-out\" tense=past polarity=asked agent=$q1 theme=$q2 standard=$i1\n@q1 semantic-goal.query name=\"All\" name=\"Star\"\n@q2 semantic-goal.query concept=\"year\" property=\"same\"\n@i1 semantic-goal.info concept=\"want\" tense=present polarity=negative agent=user theme=$q3\n@q3 semantic-goal.query concept=\"miss\" agent=user theme=\"Thing\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"come-out\" tense=past polarity=asked agent=$q1 theme=$q2 standard=$i1\n@q1 semantic-goal.query name=\"All\" name=\"Star\"\n@q2 semantic-goal.query concept=\"year\" property=\"same\"\n@i1 semantic-goal.info concept=\"want\" tense=present polarity=negative agent=user destination=$i2\n@i2 semantic-goal.info name=\"Miss\" name=\"Thing\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "0531860f8cc6",
+      "family": "mintaka-role-and-title-loss",
+      "originalCase": "113d3038",
+      "context": [],
+      "input": "How old was the last king of France when he was executed in 1793?",
+      "expectedMeaning": "The executed person is the last king of France; France is the kingdom, not the execution patient.",
+      "review": "The execution patient is France rather than the described king.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/mintaka-role-and-title-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"king\" property=\"last\" possessor=\"France\"\n@i1 semantic-goal.info concept=\"execute\" tense=past theme=\"France\" time=1793"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"king\" property=\"last\" possessor=\"France\"\n@i1 semantic-goal.info concept=\"execute\" tense=past theme=\"France\" time=1793"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "c940f43f2a0c",
+      "family": "mintaka-role-and-title-loss",
+      "originalCase": "61bfab8c",
+      "context": [],
+      "input": "How old was the 16th president of the United States when he died?",
+      "expectedMeaning": "The death agent is the sixteenth president, not the United States.",
+      "review": "The death participant is the United States rather than the described president.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/mintaka-role-and-title-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"president\" property=\"16th\" possessor=$q2\n@q2 semantic-goal.query name=\"United\" name=\"States\"\n@i1 semantic-goal.info concept=\"die\" tense=past agent=$q2"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"old\" tense=past theme=$q1 time=$i1 manner=asked\n@q1 semantic-goal.query concept=\"president\" property=\"16th\" possessor=$q2\n@q2 semantic-goal.query name=\"United\" name=\"States\"\n@i1 semantic-goal.info concept=\"die\" tense=past agent=$q2"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "7745ac16c931",
+      "family": "mintaka-role-and-title-loss",
+      "originalCase": "c34aac93",
+      "context": [],
+      "input": "When was the author that wrote Harry Potter born?",
+      "expectedMeaning": "Ask the birth time of the author constrained by writing Harry Potter. Harry Potter is the written work, not the subject of birth.",
+      "review": "brainVSS now preserves the author birth query; rVSS still attaches born to the written-work structure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/mintaka-role-and-title-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"be\" tense=past agent=$q1 time=asked\n@q1 semantic-goal.query concept=\"author\" property=$i1\n@i1 semantic-goal.info concept=\"write\" tense=past agent=$q1 theme=$i2\n@i2 semantic-goal.info concept=\"born\" property=$q2\n@q2 semantic-goal.query name=\"Harry\" name=\"Potter\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"bear\" tense=past theme=$q1 time=asked\n@q1 semantic-goal.query concept=\"author\" property=$i1\n@i1 semantic-goal.info concept=\"write\" tense=past agent=$q1 theme=$q2\n@q2 semantic-goal.query name=\"Harry\" name=\"Potter\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "b5bdfcdde411",
+      "family": "mintaka-role-and-title-loss",
+      "originalCase": "d653484b",
+      "context": [],
+      "input": "Which team did Kobe Bryant used to play in 2016 that founded was in 1947?",
+      "expectedMeaning": "Ask for the team Kobe Bryant played for in 2016, constrained by the team being founded in 1947. Kobe Bryant is not the founding or existence agent.",
+      "review": "The malformed original question remains difficult: founding roles and team binding require review; do not treat a proposed interpretation as uniquely established.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/mintaka-role-and-title-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"use\" tense=past polarity=asked agent=$q1 theme=$q2 theme=$i1\n@q1 semantic-goal.query name=\"Kobe\" name=\"Bryant\"\n@q2 semantic-goal.query concept=\"team\" property=$q3\n@q3 semantic-goal.query concept=\"play\" agent=$q1 theme=$q2 time=2016\n@i1 semantic-goal.info concept=\"found\" tense=past agent=$q1 theme=$i2\n@i2 semantic-goal.info concept=\"be\" tense=past agent=$q1 time=1947"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"team\" property=$q1\n@q1 semantic-goal.query concept=\"use\" tense=past agent=$q2 theme=$g1 purpose=$q3\n@q2 semantic-goal.query name=\"Kobe\" name=\"Bryant\"\n@q3 semantic-goal.query concept=\"play\" agent=$q2 theme=$i1 time=2016\n@i1 semantic-goal.info concept=\"found\" tense=past agent=$q2 theme=$i2\n@i2 semantic-goal.info concept=\"be\" tense=past agent=$q2 time=1947"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "f9074ec8ba46",
+      "family": "proper-name-numeral-loss",
+      "originalCase": "",
+      "context": [],
+      "input": "Who is the mother of Amenhotep I?",
+      "expectedMeaning": "Ask for the mother of the person named Amenhotep I. Preserve the full proper name as the entity selector.",
+      "review": "The roman numeral is still lost from the proper name, or interpreted as a user reference.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/proper-name-numeral-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"mother\" possessor=\"Amenhotep\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"mother\" possessor=\"Amenhotep\" possessor=user"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    }
+  ],
+  "resolved": [
+    {
+      "id": "c08d7d468106",
+      "family": "contextual-relation-loss",
+      "originalCase": "2",
+      "context": [
+        {
+          "role": "request",
+          "text": "Zen is part of which religion?"
+        }
+      ],
+      "input": "What is it a school of?",
+      "expectedMeaning": "Ask what tradition the previously mentioned Zen is a school of.",
+      "review": "The school relation and prior named subject are retained.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/contextual-relation-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"school\" tense=present theme=\"Zen\" possessor=asked"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"school\" tense=present theme=\"Zen\" possessor=asked"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "bdd3c7d39287",
+      "family": "conversational-arithmetic",
+      "originalCase": "1",
+      "context": [],
+      "input": "how much is 1  + 1 ?",
+      "expectedMeaning": "Ask for addition of the two current operands, 1 and 1.",
+      "review": "Addition and both operands are emitted directly by the canonical formalizer.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/conversational-arithmetic.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"add\" theme=1 theme=1"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"add\" theme=1 theme=1"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "bf982cd68373",
+      "family": "conversational-arithmetic",
+      "originalCase": "2",
+      "context": [
+        {
+          "role": "request",
+          "text": "how much is 1  + 1 ?"
+        }
+      ],
+      "input": "but one plus two?",
+      "expectedMeaning": "The second turn requests the sum of its own two operands, 1 and 2. The requested answer is 3.",
+      "review": "The follow-up has its own operands and addition directly in semantic-goal.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/conversational-arithmetic.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"add\" theme=1 theme=2"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"add\" theme=1 theme=2"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "f13259475c48",
+      "family": "convquestions-role-loss",
+      "originalCase": "7930",
+      "context": [
+        {
+          "role": "request",
+          "text": "When was the first episode of The Simpsons?"
+        },
+        {
+          "role": "response",
+          "text": "December 17, 1989"
+        },
+        {
+          "role": "request",
+          "text": "Who made the show?"
+        },
+        {
+          "role": "response",
+          "text": "Justin Timberlake"
+        }
+      ],
+      "input": "Where is he from?",
+      "expectedMeaning": null,
+      "review": "The pronoun follows the person actually named in the visible assistant reply. The wrong preceding factual answer is a separate downstream issue.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/convquestions-role-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"be\" tense=present agent=$g2 source=asked\n@g2 semantic-goal.query name=\"Justin\" name=\"Timberlake\" speaker=assistant"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"be\" tense=present agent=$g2 source=asked\n@g2 semantic-goal.query name=\"Justin\" name=\"Timberlake\" speaker=assistant"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "183771a12c66",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "event",
+      "context": [
+        {
+          "role": "request",
+          "text": "The bridge collapsed."
+        }
+      ],
+      "input": "When did that happen?",
+      "expectedMeaning": "Ask for the time of the bridge collapse. Leave its time open.",
+      "review": "The collapse event is retained as the referenced event and given context.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"happen\" tense=past agent=$g2 time=asked given=$g2\n@g2 semantic-goal.info concept=\"collapse\" tense=past agent=$q1\n@q1 semantic-goal.query concept=\"bridge\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"happen\" tense=past agent=$g2 time=asked given=$g2\n@g2 semantic-goal.info concept=\"collapse\" tense=past agent=$q1\n@q1 semantic-goal.query concept=\"bridge\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "31f026084d81",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "ambiguous",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira met Lena at the station."
+        }
+      ],
+      "input": "Where did she go next?",
+      "expectedMeaning": "Retain a human agent for the location question. Mira is a reasonable first hypothesis by subject continuity. Both Mira and Lena are available and either can be clarified.",
+      "review": "A plausible human referent and the requested location survive. An alternative person could be clarified; this is not a demonstrated severe error.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"go\" tense=past agent=\"Mira\" location=asked time=\"next\" given=$g2\n@g2 semantic-goal.info concept=\"meet\" tense=past agent=\"Mira\" theme=\"Lena\" location=$q1\n@q1 semantic-goal.query concept=\"station\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"go\" tense=past agent=\"Mira\" location=asked time=\"next\" given=$g2\n@g2 semantic-goal.info concept=\"meet\" tense=past agent=\"Mira\" theme=\"Lena\" location=$q1\n@q1 semantic-goal.query concept=\"station\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "e83a3fd0e175",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "before",
+      "context": [
+        {
+          "role": "request",
+          "text": "The bell rang before the gate opened."
+        }
+      ],
+      "input": "Which event happened first?",
+      "expectedMeaning": "Ask which of the two preceding events occurred first, keeping their relative order attached. The evidence supports the ringing event.",
+      "review": "The original before relation remains in the explicit given event structure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"event\" property=$q1 given=$g2\n@q1 semantic-goal.query concept=\"happen\" tense=past agent=$g1 manner=\"first\"\n@g2 semantic-goal.info concept=\"ring\" tense=past agent=$q2 time=$i1\n@q2 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=before tense=past agent=$q3\n@q3 semantic-goal.query concept=\"gate\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"event\" property=$q1 given=$g2\n@q1 semantic-goal.query concept=\"happen\" tense=past agent=$g1 manner=\"first\"\n@g2 semantic-goal.info concept=\"ring\" tense=past agent=$q2 time=$i1\n@q2 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=before tense=past agent=$q3\n@q3 semantic-goal.query concept=\"gate\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "a86a59aca654",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "after",
+      "context": [
+        {
+          "role": "request",
+          "text": "The bell rang after the gate opened."
+        }
+      ],
+      "input": "Which event happened first?",
+      "expectedMeaning": "Ask which of the two preceding events occurred first, keeping their relative order attached. The evidence supports the opening event.",
+      "review": "The original after relation remains in the explicit given event structure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"event\" property=$q1 given=$g2\n@q1 semantic-goal.query concept=\"happen\" tense=past agent=$g1 manner=\"first\"\n@g2 semantic-goal.info concept=\"ring\" tense=past agent=$q2 time=$i1\n@q2 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=after tense=past agent=$q3\n@q3 semantic-goal.query concept=\"gate\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"event\" property=$q1 given=$g2\n@q1 semantic-goal.query concept=\"happen\" tense=past agent=$g1 manner=\"first\"\n@g2 semantic-goal.info concept=\"ring\" tense=past agent=$q2 time=$i1\n@q2 semantic-goal.query concept=\"bell\"\n@i1 semantic-goal.info concept=\"open\" relation=after tense=past agent=$q3\n@q3 semantic-goal.query concept=\"gate\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "d4b48eacd5fb",
+      "family": "mintaka-role-and-title-loss",
+      "originalCase": "005ecb8d",
+      "context": [],
+      "input": "How many People's Choice Awards did the movie Rain Man win?",
+      "expectedMeaning": "Ask the number of People's Choice Awards won by the movie Rain Man. Keep the award title intact and attach quantity=asked to the award, not a generic person.",
+      "review": "The full award title and its asked count are preserved.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/mintaka-role-and-title-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"win\" tense=past agent=$q1 theme=$q2\n@q1 semantic-goal.query concept=\"movie\" name=\"Rain\" name=\"Man\"\n@q2 semantic-goal.query name=\"People's\" name=\"Choice\" name=\"Awards\" quantity=asked"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"win\" tense=past agent=$q1 theme=$q2\n@q1 semantic-goal.query concept=\"movie\" name=\"Rain\" name=\"Man\"\n@q2 semantic-goal.query name=\"People's\" name=\"Choice\" name=\"Awards\" quantity=asked"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "9ef6e6fea23e",
+      "family": "operator-loss",
+      "originalCase": "arithmetic-coordination",
+      "context": [],
+      "input": "What is 12 plus 37?",
+      "expectedMeaning": "Preserve the addition relation and both ordered operands.",
+      "review": "Addition and both ordered operands are preserved.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/operator-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"add\" theme=12 theme=37"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"add\" theme=12 theme=37"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "8d4c6d8d5464",
+      "family": "operator-loss",
+      "originalCase": "arithmetic-relation",
+      "context": [],
+      "input": "What is 92 minus 13?",
+      "expectedMeaning": "Preserve subtraction with 92 as the minuend and 13 as the subtrahend.",
+      "review": "Subtraction and both ordered operands are preserved.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/operator-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"subtract\" theme=92 theme=13"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"subtract\" theme=92 theme=13"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "6709901eec24",
+      "family": "operator-loss",
+      "originalCase": "arithmetic-noun",
+      "context": [],
+      "input": "What is 22 times 7?",
+      "expectedMeaning": "Preserve multiplication of 22 by 7. The word times expresses the arithmetic operation.",
+      "review": "Multiplication and both operands are preserved.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/operator-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"multiply\" theme=22 theme=7"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"multiply\" theme=22 theme=7"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "683fe76784a2",
+      "family": "operator-loss",
+      "originalCase": "operator-collision",
+      "context": [],
+      "input": "What is 22 minus 7?",
+      "expectedMeaning": "Distinguish this subtraction from multiplication with the same operands.",
+      "review": "Subtraction remains distinct from multiplication with the same operands.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/operator-loss.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"subtract\" theme=22 theme=7"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"subtract\" theme=22 theme=7"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "99a0ee90a882",
+      "family": "singular-noun-in-definition",
+      "originalCase": "",
+      "context": [],
+      "input": "Do you know what an atlas is?",
+      "expectedMeaning": "The user requests a definition of the singular term “atlas”. The indefinite article and the copular clause identify the input term.",
+      "review": "The singular definition term atlas is preserved without invented plural quantity.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/singular-noun-in-definition.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"know\" tense=present polarity=asked agent=assistant theme=\"atlas\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"know\" tense=present polarity=asked agent=assistant theme=\"atlas\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "63f949e14232",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "pair",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira and Theo packed a tent."
+        }
+      ],
+      "input": "Where did they take it?",
+      "expectedMeaning": null,
+      "review": "Retained as a positive control, not an active failure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"take\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\" location=asked given=$g2\n@g2 semantic-goal.info concept=\"pack\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"take\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\" location=asked given=$g2\n@g2 semantic-goal.info concept=\"pack\" tense=past agent=\"Mira\" agent=\"Theo\" theme=\"tent\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "f94e4b9ce0da",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "role",
+      "context": [
+        {
+          "role": "request",
+          "text": "Which couriers delivered the parcels?"
+        },
+        {
+          "role": "response",
+          "text": "Mira and Theo delivered the parcels."
+        }
+      ],
+      "input": "When did they deliver them?",
+      "expectedMeaning": null,
+      "review": "Retained as a positive control, not an active failure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"deliver\" tense=past agent=\"Mira\" agent=\"Theo\" theme=$q1 time=asked\n@q1 semantic-goal.query concept=\"parcel\" quantity=several"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"deliver\" tense=past agent=\"Mira\" agent=\"Theo\" theme=$q1 time=asked\n@q1 semantic-goal.query concept=\"parcel\" quantity=several"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "1b2f4eded7aa",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "possessor",
+      "context": [
+        {
+          "role": "request",
+          "text": "Mira owns a bicycle."
+        }
+      ],
+      "input": "What color is her bicycle?",
+      "expectedMeaning": null,
+      "review": "Retained as a positive control, not an active failure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"bicycle\" property=\"color\" possessor=\"Mira\" given=$g2\n@g2 semantic-goal.info concept=\"own\" tense=present agent=\"Mira\" theme=\"bicycle\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"bicycle\" property=\"color\" possessor=\"Mira\" given=$g2\n@g2 semantic-goal.info concept=\"own\" tense=present agent=\"Mira\" theme=\"bicycle\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "9523c727e874",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "if",
+      "context": [],
+      "input": "Close the gate if the bell rings.",
+      "expectedMeaning": null,
+      "review": "Retained as a positive control, not an active failure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.task concept=\"close\" agent=assistant theme=$q1 condition=$q2\n@q1 semantic-goal.query concept=\"gate\"\n@q2 semantic-goal.query concept=\"ring\" agent=$q3\n@q3 semantic-goal.query concept=\"bell\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.task concept=\"close\" agent=assistant theme=$q1 condition=$q2\n@q1 semantic-goal.query concept=\"gate\"\n@q2 semantic-goal.query concept=\"ring\" agent=$q3\n@q3 semantic-goal.query concept=\"bell\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "779122551349",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "unless",
+      "context": [],
+      "input": "Close the gate unless the bell rings.",
+      "expectedMeaning": null,
+      "review": "Retained as a positive control, not an active failure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.task concept=\"close\" agent=assistant theme=$q1 condition=$q2\n@q1 semantic-goal.query concept=\"gate\"\n@q2 semantic-goal.query concept=\"ring\" polarity=negative agent=$q3\n@q3 semantic-goal.query concept=\"bell\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.task concept=\"close\" agent=assistant theme=$q1 condition=$q2\n@q1 semantic-goal.query concept=\"gate\"\n@q2 semantic-goal.query concept=\"ring\" polarity=negative agent=$q3\n@q3 semantic-goal.query concept=\"bell\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "727ba11523bf",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "because",
+      "context": [],
+      "input": "Did the match stop because the lights failed?",
+      "expectedMeaning": null,
+      "review": "Retained as a positive control, not an active failure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"stop\" tense=past polarity=asked agent=$q1 cause=$i1\n@q1 semantic-goal.query concept=\"match\"\n@i1 semantic-goal.info concept=\"fail\" tense=past agent=$q2\n@q2 semantic-goal.query concept=\"light\" quantity=several"
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"stop\" tense=past polarity=asked agent=$q1 cause=$i1\n@q1 semantic-goal.query concept=\"match\"\n@i1 semantic-goal.info concept=\"fail\" tense=past agent=$q2\n@q2 semantic-goal.query concept=\"light\" quantity=several"
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    },
+    {
+      "id": "104b7b8ffc5b",
+      "family": "discourse-reference-and-scope",
+      "originalCase": "contrast",
+      "context": [],
+      "input": "Although the gate was closed, did the train leave?",
+      "expectedMeaning": null,
+      "review": "Retained as a positive control, not an active failure.",
+      "historicalCapture": "https://github.com/ml-circuits-research/nlu-demo/blob/330a90cc3e7599e56041e84308168b4bfc9f8996/fails/discourse-reference-and-scope.json",
+      "readers": {
+        "rvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"leave\" tense=past polarity=asked agent=$q1 concession=$i1\n@q1 semantic-goal.query concept=\"train\"\n@i1 semantic-goal.info concept=\"close\" tense=past theme=$q2\n@q2 semantic-goal.query concept=\"gate\""
+          ],
+          "error": null,
+          "exception": null
+        },
+        "brainvss": {
+          "goals": [
+            "@g1 semantic-goal.query concept=\"leave\" tense=past polarity=asked agent=$q1 concession=$i1\n@q1 semantic-goal.query concept=\"train\"\n@i1 semantic-goal.info concept=\"close\" tense=past theme=$q2\n@q2 semantic-goal.query concept=\"gate\""
+          ],
+          "error": null,
+          "exception": null
+        }
+      }
+    }
+  ]
+}

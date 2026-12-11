@@ -90,7 +90,7 @@ as adequate. Its three reading controls passed in all nine batches. These
 are advisory model judgments: manual review found overdiagnosis in some
 cases, and its coarse operation-family labels are not used as measurements.
 Six unambiguous severe title/role errors were replayed separately and
-preserved in the [failure inventory](../../fails/mintaka-role-and-title-loss.json).
+preserved in the [failure inventory](../../fail-proposal/reader-cases.json).
 The audit does not turn a well-formed circuit into proof of correct meaning.
 
 A separate reader-only arm rebuilt the current upstream NLU and its optional
@@ -155,7 +155,7 @@ other unknown. It establishes no new complete comparison on either panel.
 Neither a new call nor a supported subgoal counts as a complete answer.
 The second-panel exception in the shared pronoun binder remains among the
 225 turns, as unanswered, in every symbolic arm. Both readers reproduce it
-with the current portable package. [Reader failure](../../fails/mintaka-reference-exception.json)
+with the current portable package. [Reader failure](../../fail-proposal/reader-cases.json)
 
 The local judge graded 495 distinct question/reply pairs in 17 batches of at
 most 30, each with three calibration controls. All controls passed. Repeated

@@ -1,6 +1,6 @@
 # Benchmark and reading diagnostics
 
-These captures preserve a mixture of reader outputs, controls, grounding limits, missed references, and tool outcomes. Review the input and preceding turns against the spelling, syntax, selected semantic goal, and execution trace before assigning a cause. The [formalization index](../../fails/README.md) records the confirmed severe cases.
+These historical captures preserve a mixture of reader outputs, controls, grounding limits, missed references, and tool outcomes. Review the input and preceding turns against the spelling, syntax, selected semantic goal, and execution trace before assigning a cause. The [current consolidated review](../../fail-proposal/README.md) separates remaining cases, resolved cases, controls and downstream proposals. Replay with `node benchmarks/diagnostics/replay-readers.mjs NEW_OUTPUT.json LOCAL_NLU_CONFIG.json`; changed circuit strings are observations to review, not automatic failures.
 
 To save a local example, open **Save a reading example** in a turn's execution trace, describe the intended meaning, and download the JSON. Inspect it before sharing. Replay the arithmetic probes against the current local build and collect unclassified benchmark misses with the following commands.
 

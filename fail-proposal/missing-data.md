@@ -21,7 +21,7 @@ as a diagnosis.
 | Verb argument frames | Pin a full official VerbNet release. Verify its distribution terms and inventory XML classes, subclasses, members, frames, role restrictions and mappings before release. | Keep frame alternatives, cross-references and unknown roles. Link to WordNet only where a released mapping validates. [University of Colorado VerbNet](https://github.com/cu-clear/verbnet) |
 | Class, property and relation coverage | Mechanically import the complete Schema.org 30.1 all-HTTPS vocabulary including attic and external references. | Schema vocabulary supplies declarations. Instance facts and tool permissions require independent source records. [Official release and downloaded formats](https://schema.org/version/30.1/) |
 
-The first completed acquisition is the official Schema.org 30.1 JSON-LD
+An initial completed acquisition is the official Schema.org 30.1 JSON-LD
 source, byte-identical to the release-tag copy. The SOP importer under
 `sop-knowledge-worlds/tools/import/schema-org.mjs` is canonical. It records
 source, release, digest, native type schema and an exhaustive inventory. The
@@ -192,17 +192,8 @@ envelope is 2,573 bytes; zero exceed the shard limit. The scan took 14m25s
 with about 199 MiB peak RSS. Histograms are occurrence counts, not unique
 entity counts. [Complete scan artifacts](../benchmarks/knowledge-import/README.md)
 
-Exact occurrence counts combined with the pilot's per-component storage
-rates project about 42.34 GiB for full SOP plus online-indexed SQLite.
-Later term uniqueness and index growth remain uncertain. Full conversion
-is authorized under the resource guard, using independent atomic component
-packs so a late stop preserves earlier completed components. No incomplete
-rollup may be loaded as a complete release.
+The complete five-component conversion finished on 2026-12-11. Its release manifest is `963e33b1f6ffa979bb21acf2fbed0bd579980ee39889eff3444e8b31c748d273`. It preserves 269,849,189 RDF occurrences and 534,026,096 SOP wires in 7,388,282,265 compressed SOP bytes and 37,131,210,752 SQLite bytes. Manifest/census/SQLite checks, all ZIP shard inventories and bounded exact boundary/annotation reads passed. Earlier size projections above are historical capacity measurements, not remaining import work.
 
-This source is not yet available to chat. The next integration needs
-source-scoped identity and literal-reading capabilities whose contracts
-advertise actual datatypes, precision and qualifier support. Preserve
-alternative statements and missing values rather than guessing a scalar.
-The same provider must be discoverable from its own SOP capabilities;
-do not add a host route for YAGO or any benchmark topic.
-[Importer, measured layouts and reproduction](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/knowledge/rdf-import.md)
+The Node source adapter supports explicit complete or positive-subset coverage, exact Wikidata identity links, typed observations, hypotheses and composition. Complete mode retains labels; coverage does not establish world closure. The full pack is opt-in and does not retroactively change older public evaluations. The bulk corpus remains server-local; the browser does not download these multi-gigabyte databases.
+
+Remaining acquisition proposals above are separate from missing runtime mappings or operators. Check the exact indexed source scope before declaring facts absent. [Importer, actual sizes, source license and reproduction](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/knowledge/rdf-import.md)
