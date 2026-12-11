@@ -1,0 +1,79 @@
+{
+  "scope": "Saved attempts only; all counters count turns, not causal prevalence.",
+  "limits": [
+    "A candidate receipt does not establish that it answers the question.",
+    "A scoped source miss is not proof of missing knowledge.",
+    "Absence of a recorded missing-capability finding is not evidence that all needed operators exist.",
+    "Pending roles describe retained query obligations, not adjudicated reader errors.",
+    "Candidate and observed receipts can coexist in the same turn; categories overlap.",
+    "No automatic acceptable-answer labels or global impossibility conclusions are assigned."
+  ],
+  "reports": [
+    {
+      "inputSha256": "76b522f8487e06a66c685929ebda4bba707fdda50de14fafd486ede91272ae6c",
+      "host": "034c6fd854680a8ed96915548336ca2aaefa0636",
+      "toolkit": "075d6368cf6ff051b9723c37b0865b76002d8a29",
+      "turns": 225,
+      "totals": {
+        "hasPlannerAssessment": 169,
+        "hasCategorizedBlocker": 151,
+        "hasCandidateReceipt": 145,
+        "hasObservedReceipt": 23,
+        "citedFinal": 27
+      },
+      "blockerCategoryTurns": {
+        "scoped-source-miss": 151
+      },
+      "searchRejectionTurns": {
+        "exhausted_action": 34
+      },
+      "pendingRoleTurns": {
+        "concept": 10,
+        "property": 11,
+        "tense": 3,
+        "theme": 3,
+        "quantity": 3,
+        "possessor": 1,
+        "focus": 1,
+        "accompanier": 1,
+        "most": 3,
+        "location": 1,
+        "agent": 1
+      }
+    },
+    {
+      "inputSha256": "2a11508dce30fe48543e7590f3cc4eb063f208074136dfff21fa5caff851d5d3",
+      "host": "096648d718fa190ec70c958b6cf8e023f4d6160b",
+      "toolkit": "19d7ce9724b3a6366ce2fb0c7b69eed58c91e151",
+      "turns": 225,
+      "totals": {
+        "hasPlannerAssessment": 169,
+        "hasCategorizedBlocker": 151,
+        "hasCandidateReceipt": 145,
+        "hasObservedReceipt": 24,
+        "citedFinal": 28
+      },
+      "blockerCategoryTurns": {
+        "scoped-source-miss": 151,
+        "missing-compatible-capability": 1
+      },
+      "searchRejectionTurns": {
+        "exhausted_action": 34,
+        "missing_premise": 1
+      },
+      "pendingRoleTurns": {
+        "concept": 11,
+        "property": 11,
+        "tense": 4,
+        "theme": 3,
+        "quantity": 4,
+        "possessor": 1,
+        "focus": 1,
+        "accompanier": 1,
+        "most": 3,
+        "location": 1,
+        "agent": 1
+      }
+    }
+  ]
+}

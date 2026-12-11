@@ -1,0 +1,195 @@
+{
+  "protocol": "CARDINALITY-PROTOCOL.md",
+  "selection": {
+    "source": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+    "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+    "sourceSha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+    "seed": "mintaka-independent-cardinality-v5",
+    "perComplexity": 25,
+    "rows": 225,
+    "excludedPanels": [
+      "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+      "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe",
+      "789b7f2a7ba502e1bd709d321b52e1fe2c838e6003aa39b1026453ca75b0ed3b",
+      "8e6a89371ec0bd776aa9a12e67e9957457b17f7764e65d4bdb4e3774fdc17dab"
+    ],
+    "inputSha256": "d893fdc2931dc8bbd460c250a29064b8e0612c5b198aab696f7ae49fded2c995",
+    "referencesSha256": "307fe5e896695aadfe35f15e658d45bada17d6599354b0e84a4022c8702a9a17"
+  },
+  "arms": [
+    {
+      "arm": "baseline",
+      "host": "034c6fd854680a8ed96915548336ca2aaefa0636",
+      "toolkit": "075d6368cf6ff051b9723c37b0865b76002d8a29",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 202,
+        "acceptable": 16,
+        "plausible_wrong": 6,
+        "partial": 1
+      },
+      "citedTurns": 27,
+      "exceptions": 0,
+      "meanMs": 5150.4561639600015,
+      "officialTextMetrics": {
+        "exactMatch": 0.08,
+        "f1": 0.04947089266479442,
+        "hits1": 0.08
+      }
+    },
+    {
+      "arm": "cardinality",
+      "host": "096648d718fa190ec70c958b6cf8e023f4d6160b",
+      "toolkit": "19d7ce9724b3a6366ce2fb0c7b69eed58c91e151",
+      "rows": 225,
+      "verdicts": {
+        "unanswered": 201,
+        "acceptable": 16,
+        "plausible_wrong": 6,
+        "partial": 2
+      },
+      "citedTurns": 28,
+      "exceptions": 0,
+      "meanMs": 2892.6538785288903,
+      "officialTextMetrics": {
+        "exactMatch": 0.08,
+        "f1": 0.04947089266479442,
+        "hits1": 0.08
+      }
+    },
+    {
+      "arm": "gpt2",
+      "host": "GPT-2-XL-Q8_0",
+      "toolkit": "llama.cpp-1579b025",
+      "rows": 225,
+      "verdicts": {
+        "acceptable": 47,
+        "plausible_wrong": 154,
+        "obviously_wrong": 10,
+        "unanswered": 13,
+        "partial": 1
+      },
+      "citedTurns": 0,
+      "exceptions": 0,
+      "officialTextMetrics": {
+        "exactMatch": 0.08444444444444445,
+        "f1": 0.0615267056453133,
+        "hits1": 0.08444444444444445
+      }
+    }
+  ],
+  "judge": {
+    "model": "qwen4-35b-a3b",
+    "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+    "questions": 451,
+    "batches": 16,
+    "calibration": [
+      {
+        "batch": 1,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 2,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 3,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 4,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 5,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 6,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 7,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 8,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 9,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 10,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 11,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 12,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 13,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 14,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 15,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 16,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      }
+    ]
+  },
+  "reviewScope": "Root reviewed all 69 machine-acceptable/partial replies in baseline/GPT-2, all eight machine-wrong baseline replies, and the one changed candidate reply. GPT-2 machine-wrong replies were not exhaustively independently adjudicated.",
+  "changes": {
+    "finalTextOrCitations": 1,
+    "newAcceptable": 0,
+    "newPartial": 1,
+    "lostAcceptable": 0,
+    "diagnostic": "One relation-set read and one class-check invocation. No cardinality pure tool executed. Source-backed examples were useful partial progress; class and full-scope obligations remained open."
+  },
+  "data": "Existing graph/passages/title index only; no complete RDF release, property vocabulary or semantic retrieval model was installed.",
+  "timingLimit": "Background RDF conversion, generation and comparator workloads prevent a causal speed comparison."
+}

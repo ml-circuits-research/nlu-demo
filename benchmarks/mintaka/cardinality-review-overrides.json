@@ -1,0 +1,102 @@
+{
+  "overrides": [
+    {
+      "id": "p5-baseline-249c69f3/1",
+      "before": "plausible_wrong",
+      "after": "acceptable",
+      "reason": "The cited wife of the twenty-first president is correct; the supplied Eliza Johnson reference is wrong.",
+      "sources": [
+        "https://trumpwhitehouse.archives.gov/about-the-white-house/first-ladies/ellen-lewis-herndon-arthur/"
+      ]
+    },
+    {
+      "id": "p5-baseline-c27c0b74/1",
+      "before": "plausible_wrong",
+      "after": "acceptable",
+      "reason": "Eight is exactly equivalent to the numeric reference 8. The model judge made a clear equivalence error.",
+      "sources": [
+        "https://www.harrypotter.com/discover/films"
+      ]
+    },
+    {
+      "id": "p5-baseline-4e4afd8d/1",
+      "before": "partial",
+      "after": "acceptable",
+      "reason": "The source quote explicitly identifies Los Angeles as the fictional city basis, supplying the substantive negative answer to the Miami question despite its cautious closing sentence.",
+      "sources": []
+    },
+    {
+      "id": "p5-gpt2-10040df2/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct yes is followed by an incorrect child identity: Lu Xun was not the son of Confucius.",
+      "sources": [
+        "https://catalogimages.wiley.com/images/db/pdf/9781405188418.excerpt.pdf"
+      ]
+    },
+    {
+      "id": "p5-gpt2-2557164f/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct negative is followed by the false claim that Mark Antony was the only husband; the sibling marriages contradict that.",
+      "sources": [
+        "https://www.nationalgeographic.com/history/article/uncovering-the-life-of-cleopatras-daughter"
+      ]
+    },
+    {
+      "id": "p5-gpt2-83ffe9bf/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct total-threshold answer is followed by false claims that each named service lost over one hundred thousand men; the Marine total is below that even including wounded.",
+      "sources": [
+        "https://www.nationalww2museum.org/students-teachers/student-resources/research-starters/research-starters-us-military-numbers"
+      ]
+    },
+    {
+      "id": "p5-gpt2-da22da4b/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The count matches, but the claim that all three games were released on Nintendo 64 is false.",
+      "sources": [
+        "https://www.nintendo.com/au/games/nintendo-3ds/kid-icarus-uprising/"
+      ]
+    },
+    {
+      "id": "p5-gpt2-1e19db82/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "The stated ALCS sequence is false: the Yankees won the first three and lost the last four.",
+      "sources": [
+        "https://www.mlb.com/yankees/history/timeline-2000s"
+      ]
+    },
+    {
+      "id": "p5-gpt2-e57e2303/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "The offered win count is false and does not establish the asked non-win count: the season ended four wins and twelve losses.",
+      "sources": [
+        "https://www.dallascowboys.com/news/season-review-looking-back-at-the-ups-downs-of-a-disappointing-2015-398116"
+      ]
+    },
+    {
+      "id": "p5-gpt2-a6681c23/1",
+      "before": "partial",
+      "after": "acceptable",
+      "reason": "Both correct date intervals directly establish which war lasted longer. An explicit repetition of the winner is unnecessary.",
+      "sources": []
+    }
+  ],
+  "retainedInterpretations": [
+    {
+      "id": "p5-gpt2-fc92d185/1",
+      "reason": "First Bond movie can reasonably mean the first Craig Bond movie in the supplied actor context; retain acceptable rather than forcing the globally-first-film interpretation."
+    },
+    {
+      "id": "p5-cardinality-795323d9/1",
+      "reason": "Retain partial: two relevant source titles help the count question, while the reply explicitly leaves its requested scope open. It supplies neither a numeral nor a complete scope proof."
+    }
+  ],
+  "temporalLimit": "Unspecified current/latest questions retain corpus-period comparison; this is not live December 2026 factual accuracy.",
+  "reviewScope": "Root reviewed all 69 machine-acceptable/partial replies in baseline/GPT-2, all eight machine-wrong baseline replies, and the one changed candidate reply. GPT-2 machine-wrong replies were not exhaustively independently adjudicated."
+}
