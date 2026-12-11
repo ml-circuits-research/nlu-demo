@@ -1,0 +1,82 @@
+{
+  "scope": "Saved attempts only; all counters count turns, not causal prevalence.",
+  "limits": [
+    "A candidate receipt does not establish that it answers the question.",
+    "A scoped source miss is not proof of missing knowledge.",
+    "Absence of a recorded missing-capability finding is not evidence that all needed operators exist.",
+    "Pending roles describe retained query obligations, not adjudicated reader errors.",
+    "Candidate and observed receipts can coexist in the same turn; categories overlap.",
+    "No automatic acceptable-answer labels or global impossibility conclusions are assigned."
+  ],
+  "reports": [
+    {
+      "inputSha256": "6e3b3cc8a8189129a880e9f1a7ccdf63040a3de13a13f9dd11bed7d5e9370d7d",
+      "host": "034c6fd854680a8ed96915548336ca2aaefa0636",
+      "toolkit": "075d6368cf6ff051b9723c37b0865b76002d8a29",
+      "turns": 225,
+      "totals": {
+        "hasObservedReceipt": 24,
+        "hasPlannerAssessment": 166,
+        "citedFinal": 27,
+        "hasCandidateReceipt": 142,
+        "hasCategorizedBlocker": 144
+      },
+      "blockerCategoryTurns": {
+        "scoped-source-miss": 144
+      },
+      "searchRejectionTurns": {
+        "exhausted_action": 35
+      },
+      "pendingRoleTurns": {
+        "property": 12,
+        "concept": 12,
+        "tense": 5,
+        "focus": 1,
+        "possessor": 1,
+        "most": 4,
+        "location": 2,
+        "quantity": 6,
+        "animacy": 1,
+        "gender": 1,
+        "theme": 5,
+        "name": 1,
+        "polarity": 2,
+        "purpose": 1,
+        "agent": 1,
+        "source": 1,
+        "time": 1
+      }
+    },
+    {
+      "inputSha256": "e26bb04db941b4120943bffff7910cf98894bdf7d99e876502275b2fef7db226",
+      "host": "034c6fd854680a8ed96915548336ca2aaefa0636",
+      "toolkit": "075d6368cf6ff051b9723c37b0865b76002d8a29",
+      "turns": 225,
+      "totals": {
+        "hasCandidateReceipt": 129,
+        "hasPlannerAssessment": 152,
+        "hasCategorizedBlocker": 131,
+        "hasObservedReceipt": 26,
+        "citedFinal": 27
+      },
+      "blockerCategoryTurns": {
+        "scoped-source-miss": 131
+      },
+      "searchRejectionTurns": {
+        "exhausted_action": 32
+      },
+      "pendingRoleTurns": {
+        "concept": 8,
+        "property": 10,
+        "tense": 3,
+        "theme": 2,
+        "destination": 1,
+        "most": 3,
+        "location": 3,
+        "possessor": 1,
+        "quantity": 2,
+        "agent": 1
+      }
+    }
+  ]
+}

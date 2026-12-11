@@ -116,3 +116,9 @@ an event duration and a present-day age are different types of evidence.
 Teach a ranker which admissible investigation is promising only from
 independent source-generated tasks and execution outcomes; do not turn the
 public questions or their reference answers into runtime knowledge.
+
+The [opaque-query-obligation review](opaque-query-obligations.md) identifies
+the next implementation boundary: pending criteria are retained, but often
+remain inside a provider's structured argument instead of becoming separate
+typed prerequisites that ordinary search can satisfy. Its saved-trace audit
+separates observed candidate retrieval from a claim of missing knowledge.
