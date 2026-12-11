@@ -61,10 +61,22 @@ function stopTimer() {
   clearInterval(timer);
   timer = undefined;
 }
+function renderInterpretation(turn) {
+  const entries = semanticDescriptionEntries(turn.interpretation);
+  const content = $('interpreted-request-content');
+  content.replaceChildren();
+  for (const {line, detail} of entries) {
+    content.append(node('p', line));
+    if (detail) content.append(node('small', detail));
+  }
+  $('interpreted-request').hidden = entries.length === 0;
+}
 function inspect(turn, trigger) {
   selected = turn;
   traceTrigger = trigger;
   $('example').open = false;
+  $('interpreted-request').open = false;
+  renderInterpretation(turn);
   $('intention').value = turn.intention ?? '';
   graph = createTraceGraph($('trace'));
   updateTraceStatus();
@@ -167,8 +179,6 @@ function transcript() {
     blocks.push(
       'Circuit Chat\n' + (turn.done ? turn.answer : '[Reply pending]')
     );
-    for(const {line,detail} of semanticDescriptionEntries(turn.interpretation))
-      blocks.push(detail?line+'\n'+detail:line);
     const sources = (turn.sources ?? [])
       .map((source) => {
         if (source.sourceType === 'user') return 'Supplied passage';
@@ -178,18 +188,7 @@ function transcript() {
     if (sources.length)
       blocks.push('Sources\n' + [...new Set(sources)].join('\n'));
   }
-  const diagnostics = turns.map((turn) =>
-    [
-      'Turn ' + turn.id,
-      turn.reader,
-      'spelling ' + (turn.spellingMode ?? (turn.spell ? 'symbolic' : 'off')),
-      turn.elapsedMs === undefined ? 'pending' : duration(turn.elapsedMs),
-      turn.trace[3]?.summary
-    ]
-      .filter(Boolean)
-      .join(' · ')
-  );
-  return blocks.concat('Turn details\n' + diagnostics.join('\n')).join('\n\n');
+  return blocks.join('\n\n');
 }
 $('copy-chat').onclick = async () => {
   const text = transcript();
@@ -224,17 +223,10 @@ function complete(text, status, sources = [], interpretation) {
   current.answerElement.hidden = false;
   const paragraphs = text.trim().replace(/\r\n?/gu, '\n').split(/\n(?:[ \t]*\n)+/u);
   current.answerElement.replaceChildren(...paragraphs.map(paragraph => node('p', paragraph)));
-  let location=current.answerElement;
-  for(const {line,detail} of semanticDescriptionEntries(interpretation)) {
-    const section=node('div','', 'semantic-description');
-    section.append(node('p',line));
-    if(detail)section.append(node('small',detail));
-    location.after(section);
-    location=section;
-  }
   appendSources(current);
   current.status = status === 'Ready for a request' ? 'Reply received' : status;
   if (selected === current && traceDialog.open) {
+    renderInterpretation(current);
     updateTraceStatus();
     scheduleGraph(current);
   }
