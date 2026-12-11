@@ -414,7 +414,7 @@ export async function startAgent(
   };
   function referenceResult(response) {
     const context={catalog:session.registered.catalog};
-    const sourced=(compositional?compositional.present(response,context):null)??typedComparison?.present(response,context)??propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context)??rdfProperty?.present(response,context)??relationHypotheses?.present(response,context)??tools.readRelatedSemanticProperty?.(response,context);
+    const sourced=(compositional?compositional.present(response,context):null)??typedComparison?.present(response,context)??propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context)??rdfProperty?.present(response,context)??tools.readRelatedSemanticProperty?.(response,context)??relationHypotheses?.present(response,context);
     if(sourced)return sourced;
     const observation = tools.readReferenceIntentResult(response);
     return {
@@ -515,15 +515,14 @@ export async function startAgent(
           (compositional?compositional.project(reading.goals[0].sop,{catalog:session.registered.catalog}):null)??
           graphKnowledge?.projectRelational?.(reading.goals[0].sop)??
           ((hasPublicPropertyProvider||interpretationMode==='tolerant')&&tools.projectNamedProperty?.(reading.goals[0].sop,
-            {text:evidence.text,syntax:reading.syntax,relatedOnly:!hasPublicPropertyProvider})));
+            {text:evidence.text,syntax:reading.syntax,relatedOnly:!hasPublicPropertyProvider,allowOpenRelations:Boolean(relationHypotheses)})));
       if(publicProperty&&session.registered.catalog.intents.has(publicProperty.intent))
         return {status:'grounded',plans:[publicProperty]};
       const base=await project(reading,evidence);
       if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
         return base;
-      const plan=evidence.text===evidence.originalText&&(
-        rememberedArticle?.ground(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax})??
-        relationHypotheses?.project(reading.goals[0].sop,{catalog:session.registered.catalog}));
+      const plan=evidence.text===evidence.originalText&&rememberedArticle?.ground(reading.goals[0].sop,
+        {text:evidence.text,syntax:reading.syntax});
       return plan ? {status:'grounded',plans:[plan]} : base;
     },
     recordOriginalSourceMentions(original) {
@@ -536,7 +535,6 @@ export async function startAgent(
       if(!nativeCatalog)catalogFacts?.context?.beginTurn(order);
     },
     referencePlan,
-    groundRelationHypothesis:sop=>relationHypotheses?.project(sop,{catalog:session.registered.catalog}),
     groundPropositionEvidence:input=>propositionEvidence?.project(input),
     assistedReferenceRequest(sop, evidence) {
       if (!intents || reading || proofWorkspace || selectedSource) return null;

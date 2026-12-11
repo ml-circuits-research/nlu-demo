@@ -414,25 +414,6 @@ function createScopedPipeline({
             sendSupportingExcerpt(excerpt.candidate,traces);
             return;
           }
-          const original=interpretation?.description?.circuits;
-          if(!strict&&queue.length===1&&eligibleMiss(response)&&!response.question&&
-              !observation?.value?.citations?.length&&!citations?.length&&!stopped?.value?.citations?.length&&
-              original?.length===1&&plan.evidence?.originalSemanticGoal===original[0]){
-            const investigation=agent.groundRelationHypothesis?.(original[0]);
-            if(investigation&&investigation.requestText!==plan.requestText&&!nativeAttempts.has(investigation.requestText)){
-              const {response:examined,source:observed}=await runRecoveryPlan(investigation);
-              if(examined.status==='cancelled'){
-                send({answer:'The execution was cancelled.',status:'cancelled'});
-                return;
-              }
-              traces.push(nativeTrace(investigation,examined,observed));
-              if(observed?.openGoal&&observed.presentation&&observed.citations?.length){
-                stage(3,'Symbolic investigation · '+examined.status,JSON.stringify(traces,null,2));
-                send({answer:observed.presentation,sources:observed.citations,status:'partial',epistemic:'candidate'});
-                return;
-              }
-            }
-          }
           stage(3,'Symbolic intent · '+response.status,JSON.stringify(traces.length>1?traces:trace,null,2));
           const supportedPartial = stopped?.status === 'partial' && stopped.value?.citations?.length
             ? stopped.summary : '';

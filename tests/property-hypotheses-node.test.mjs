@@ -38,7 +38,7 @@ async function ask(pipe,id,text){
     });
     assert.ok(final&&!final.failed);
     const allCalls=rows=>[rows].flat().flatMap(row=>[...(row.calls??[]),...allCalls(row.recoveryTrace??[])]);
-    return {...final,calls:allCalls(attempts)};
+    return {...final,attempts,calls:allCalls(attempts)};
 }
 
 test('opt-in hypotheses do not open unavailable assets on an ordinary solved turn',async()=>{
@@ -90,9 +90,28 @@ test('actual semantic metadata retrieval binds an independently loaded graph thr
         assert.ok(!unrelated.calls.some(call=>call.tool==='graph.inspect-relation-hypothesis'));
         const nominal=await ask(pipe,4,'What is the language of Rhea Marlowe?');
         assert.match(nominal.answer,/Eldish.*remains unconfirmed/u);
-        assert.ok(nominal.calls.some(call=>call.tool==='graph.inspect-relation-hypothesis'));
+        const originalRun=nominal.attempts.find(row=>row.calls?.some(call=>call.tool==='graph.inspect-relation-hypothesis'));
+        assert.ok(originalRun);
+        assert.match(originalRun.request,/concept="answer.named-source-field"/u);
+        assert.match(originalRun.originalSemanticGoal,/possessor=/u);
+        assert.ok(originalRun.calls.some(call=>call.tool==='public-property.find-sources'));
+        for(const call of originalRun.calls.filter(call=>
+            ['knowledge.rank-relation-hypotheses','graph.inspect-relation-hypothesis'].includes(call.tool))){
+            assert.equal(call.args.request.sop,originalRun.originalSemanticGoal);
+        }
+        assert.ok(originalRun.calls.some(call=>call.tool==='knowledge.rank-relation-hypotheses'));
+        const traceRows=rows=>[rows].flat().flatMap(row=>[row,...traceRows(row.recoveryTrace??[])]);
+        for(const row of traceRows(nominal.attempts)){
+            assert.ok(!row.request?.includes('investigate.scoped-relation'));
+            if(row.calls?.some(call=>call.tool==='knowledge.rank-relation-hypotheses'))
+                assert.equal(row.request,originalRun.request);
+        }
         const qualified=await ask(pipe,5,'What is the principal instrument of Dorian Field?');
         assert.match(qualified.answer,/Glass Harp.*did not establish property modifier/u);
+        const verified=await ask(pipe,6,'What is the occupation of Anya Fox?');
+        assert.match(verified.answer,/Baker/u);
+        assert.ok(verified.sources.some(row=>row.subject==='Q5'&&row.predicate==='P106'&&row.object==='Q6'));
+        assert.ok(!verified.calls.some(call=>call.tool==='knowledge.rank-relation-hypotheses'));
     }finally{await pipe.close();await disposeWorkspacePropertyHypotheses(resources,root);}
     for(const [mode,interpretationMode] of [['lexical','tolerant'],['semantic','strict']]){
         const baseline=createWorkspacePipeline({graphDatabasePath,interpretationMode,propertyHypothesisAssets:{...config,mode}});
