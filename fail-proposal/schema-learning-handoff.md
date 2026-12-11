@@ -50,13 +50,25 @@ projector with the unchanged learned set/count methods verifies 40/40. Each
 successful episode consumes all 18 original slots and executes 13 calls at
 cost 13. Its 9,078 cumulative expansions include a maximum 2,048 in one native
 search. This is another finite SG composition result, not a public chat score.
-The linked review includes all 600 records and explains the remaining pinned
+The earlier review includes all 600 records and records the then-open pinned
 session-catalog bridge. Atomic mappings are checked SOP, independent of providers.
 No neural training, corpus intake, NLU/storage/ReAct changes or GPT-2 campaign
 belongs to this iteration. The [experiment review record](schema-learning-experiment-review.md)
 indexes the actual results, failures and remaining limits.
 Selected-effect provenance is already implemented and pushed as `3744605`;
 that prerequisite alone does not demonstrate learned composition.
+
+The ordinary session bridge is now implemented (`f67f3b7`, accounting hardening
+`5b36a34`). A new frozen panel (`6d89d99`, evidence `bf98d8c`) submits 40 fresh
+queries across five source revisions each within persistent ThinkingSessions.
+Baseline and atoms-only arms reject the executable root contract in all 200
+episodes, with zero calls. The learned arm verifies all 200 episodes, or 40/40
+robust requests, using 2,600 actual calls and a median 169.87 ms per submission.
+Every query retains its original meaning, exact consumed slots and host caps;
+source revisions and turn namespaces remain distinct. The current review links
+all 600 outcomes and native proofs. This removes the tested fixed-catalog
+obstacle, but production source-contract transfer remains open; the finite
+source interface does not silently match the production RDF catalog.
 
 ## Implemented and measured
 
@@ -205,8 +217,9 @@ planning arena has finished and shows no gain from the current hint, as
 reported above. The supplied proposal is now the staged implementation plan;
 the first negative result is preserved, the fit-selected follow-up verifies one
 finite composition family, and generic query-root projection verifies a second
-composition using unchanged learned methods. Production reader/chat transfer
-remains unestablished. One Sol implementation worker
+composition using unchanged learned methods. Ordinary persistent-session
+integration now passes its own frozen contrast panel; production reader/source
+transfer remains unestablished. One Sol implementation worker
 is used; the parent reviews,
 evaluates and publishes. Browser bundles remain at their previous pins.
 

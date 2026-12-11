@@ -1,106 +1,119 @@
-# SG fragments: generic query-root transfer and review evidence
+# SG fragments: ordinary session integration and review evidence
 
-**The generic projector with the existing learned methods verifies 40/40 new
-requests across all five source contrasts.** The legacy selected projector and
-the generic atoms-only control each verify 0/40. There are 200 episodes per arm
-and zero false-verified replies or exceptions. The study isolates SG projection;
-production chat, natural-language reading and public QA scores are unchanged.
+**The unchanged learned methods now execute through the ordinary persistent
+ThinkingSession: 40/40 fresh requests verify across five source revisions each.**
+The baseline and atoms-only control verify 0/40. This confirms integration of
+the earlier finite-source result; it is not a public chat or language score.
 
-| Measurement | Legacy selected projector | Generic atoms only | Generic atoms + learned methods |
+| Measurement | Baseline | Atoms only | Atoms + learned methods |
 | --- | ---: | ---: | ---: |
-| Robust requests | 0/40 | 0/40 | 40/40 |
+| Requests verified on all five contrasts | 0/40 | 0/40 | 40/40 |
 | Verified episodes | 0/200 | 0/200 | 200/200 |
-| Open projection episodes | 200 | 200 | 0 |
-| Actual tool calls | 0 | 0 | 2,600 |
+| Request-contract rejections | 200 | 200 | 0 |
+| Native calls | 0 | 0 | 2,600 |
 | Cumulative native expansions | 0 | 0 | 1,815,600 |
-| Median projection time | 0.196 ms | 3.327 ms | 3.654 ms |
-| Median native time | not submitted | not submitted | 156.46 ms |
+| Median full session submission | 1.57 ms | 1.55 ms | 169.87 ms |
+| False verified outcomes | 0 | 0 | 0 |
 
-## What this fixes
+The original checked SG asks for a count of the intersection of two constrained
+sets. Both sets use a common class and different metric thresholds. Training
+contains reusable set and count methods, rather than this entire composition.
+The new panel uses seeds 3001–3040. Each session receives the same original
+across five authorized source revisions. Every request has at least three
+different correct counts across its contrasts, including empty results.
 
-The previous implementation accepted only a comparison root and rejected even
-valid set/count roots with applicable learned methods. The portable projector
-now matches typed interfaces at any supported query node. Atomic semantics
-come from checked SOP, and typed effect/operand links from installed tool
-contracts. No JavaScript branch chooses a method by the query concept.
+Both controls pass the original query into a task-oriented native contract
+without an applicable root projection. They stop with `root_kind` before any
+tool call; these are not exhausted searches or evidence that the planner cannot
+solve a supplied executable task. The learned arm accounts for all 18 slots,
+produces a scoped temporary task/catalog extension and executes 13 real calls.
+The existing ReAct loop validates receipts and replans between observations.
 
-The new composition is count(intersection(constrained group A, constrained
-group B)). It applies the unchanged learned set method twice, a declared atomic
-intersection, then the unchanged learned canonicalize-and-count method at the
-root. All 18 original slots are accounted for. Thirteen real calls produce
-validated source observations and intermediate values, with replanning between
-observations. The solver receives source/revision context; source rows remain
-with the tool adapters and independent evaluator.
+All arms have the same installed tools and limits: 20 calls, cost 20, and per
+planning invocation 2,048 expansions, 64 solutions and depth 32. Each successful
+episode costs 13 and uses 9,078 cumulative expansions. The controls consume
+less work because they stop earlier. This is not an equal-compute speedup.
 
-The two groups deliberately use a compatible class and different thresholds.
-The finite worlds include shared members, class-only and separate threshold-only
-distractors, and an empty contrast. Every unchanged request has at least three
-different expected counts across its five variants. The independent oracle
-interprets the actual original SG graph, rather than matching a reference plan.
+## What changed
 
-All arms retain 20-call/cost-20 limits, 2,048 expansions per planning invocation,
-64 solutions and depth 32. Every successful episode costs 13 and consumes
-9,078 cumulative expansions, with maximum 2,048 in one invocation. The controls
-are projection failures, not native search or missing-data failures. This is
-not a speed comparison at equal consumed aggregate compute.
+A trusted, explicitly configured request projector can append typed dataflow
+rules and one fresh goal to the session's catalog for a single turn. It cannot
+replace tools, policies, fact types, providers or the base catalog. Bound tool
+registrations are genuinely recompiled against the active catalog; the catalog
+identity guard remains enforced. Derived rules cannot supply authorization
+prerequisites, including transitive policy dependencies.
 
-## Current review artifacts
+Projection accounts for every original semantic slot exactly once and rejects
+pending roles in a purported complete projection. The original request and its
+controls remain available. Host caps are retained and pinned in the journalled
+request, including fractional time/cost caps. A restored turn regenerates its
+extension using the configured projector and an authorized source revision.
+Source revision, turn namespace and ordinary native proofs prevent an old
+receipt from satisfying a new request merely because its value happens to match.
 
-- [Frozen originals with source and catalog digests](schema-learning-v5/frozen.sop).
-- [Declared atomic semantics](schema-learning-v5/atomic.sop) and [atomic schema](schema-learning-v5/atomic-schema.sop).
-- [All 600 arm outcomes, diagnostics, timings, proofs and receipts](schema-learning-v5/outcomes.sop).
-- [Case/outcome schema](schema-learning-v5/fragment-root-schema.sop).
-- [Unchanged learned methods](schema-learning-v4/selected.sop).
-- [Short report and reproduction commands](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/learning/baseline.md).
-- [Portable runtime and frozen protocol](https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/learned-obligations/root-projection).
+Configuration identity and callback references are pinned when the session
+opens. Coverage declarations are checked for integrity; a trusted semantic
+adapter is still responsible for interpreting those declared roles correctly.
+A coverage list alone is not a proof of semantic equivalence.
 
-Join `case_id` in outcome records to the corresponding frozen case wire. The
-chosen native proof subtrees, scoped receipt facts, original receipt hashes,
-terminal values, source revisions and exact pending clauses are retained.
-Full plan text and original receipt circuits remain reproducible locally.
-These evaluation artifacts are never inference knowledge or fit data.
+## Review artifacts and reproduction
 
-The protocol was committed as `7b8d8bf`; the primary replay used `12bca1f`.
-Shared decoding reproduced the original full fit archive byte for byte. After
-measurement, `6911dc9` restricts the harness to explicit source/revision context;
-all 600 projections remain byte-identical, including native requests and catalog
-extensions. Neither outcomes nor primary timings were replaced.
+- [Frozen originals and source/catalog digests](schema-learning-v6/frozen.sop).
+- [All 600 outcomes with visible replies, exact effective requests, proofs, receipts and timings](schema-learning-v6/outcomes.sop).
+- [Freeze/outcome schema](schema-learning-v6/freeze-schema.sop), with the reused [case schema](schema-learning-v5/fragment-root-schema.sop).
+- Unchanged [atomic declarations](schema-learning-v5/atomic.sop) and [selected learned methods](schema-learning-v4/selected.sop).
+- [Session protocol, fixtures and runner](https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/learned-obligations/session-projection).
+- [Short implementation report](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/learning/baseline.md).
 
-Root independently evaluated all 200 original cases, joined all 600 arm records
-and validated 2,600 typed receipt/proof links, source scope, invocation caps and
-terminal counts. The full suite recorded 1,060 passes, 11 optional skips and
-zero failures. Seven focused final controls and upstream artifact checks pass.
+The panel was frozen in `6d89d99`, executed at `5b36a34` and exported in
+`bf98d8c`. Frozen SHA-256 is
+`44ea59f672595d75b77bb8cc40c093d7d0dcad978ee1ef9191cc2f7aa69a6554`;
+outcomes SHA-256 is
+`8e5415c2da9eab6e3351b4b467b6894b132156be3328c5093d70a24a4937af7d`.
+These hashes identify review artifacts; they are never inference features.
 
-## Remaining review boundaries
+Root independently evaluates the actual SG selectors against the finite rows,
+joins the 600 compact records, and checks terminal support, source/revision,
+turn identity, limits and all 2,600 parsed observation circuits. Focused tests
+cover persistent history, source changes, cancellation, unavailable providers,
+policy denial, exact consumed roles, configuration mutation and
+pause–restore–resume. Journal checks reject coordinated cap/request tampering
+before another tool call. These are authored integration controls, separate
+from the frozen panel.
 
-This is one new composition family over a complete finite source, not a broad
-chat benchmark. The native interface requires source/revision/job/value facts
-and explicit derived input links. Scalar-reference read chains, arbitrary
-guards, incomplete-attribute semantics and ambiguous applicable methods remain
-unsupported. Unknown clauses and type conflicts stay pending. Portable import
-is checked with Node builtins denied; no browser build was run.
+```sh
+node skills/learned-obligations/session-projection/run.mjs /tmp/new-session-run
+node skills/learned-obligations/session-projection/export.mjs /tmp/new-session-run /tmp/new-session-outcomes.sop
+node --test skills/learned-obligations/session-projection.test.mjs
+```
 
-The ordinary chat session pins its catalog before per-turn projection. Safely
-integrating generated per-request rules still requires a session/catalog
-bridge. The production conversational catalog and ReAct protocol are unchanged.
-The active selected library also does not automatically restore omitted methods;
-the full archive is preserved. An audit found no alternative source dependency
-among its current equivalent set/count methods, so restoring them would not
-repair a missing observation.
+## Remaining boundaries and next diagnosis
 
-The previous decimal-checker dependency has been resolved by published upstream
-support. Cross-repository validation and the root/compression artifact checks
-pass against checker source extracted from published commit
-`017c3e10c6ebb3b1f301b9d5e5162bd216357362`; reader/model pins are unchanged.
+The library is opt-in. This removes the ordinary session's fixed-catalog
+integration obstacle for the tested interface. It does not map the existing
+production RDF or conversational tools onto that interface. Those contracts
+have different effects and source-completeness semantics. No language reader,
+production knowledge or public QA score changed in the frozen experiment.
+
+The tested world is finite and complete, with `source/revision/job/value`
+effects and explicit derived input links. Arbitrary guards, ambiguous methods,
+missing-attribute semantics and scalar-reference source-read chains remain
+unsupported. The learner mines expression trees rather than general shared
+DAGs. The selected library does not automatically restore omitted methods.
+
+A future production transfer must first align a real source's typed contracts,
+then submit the same SG through the normal host, substitute providers, vary
+source revisions and supply intermediate observations. Diagnose unmatched SG
+roles, missing observations, missing operators and exhausted search separately.
+Do not relax a verified goal merely to reduce refusal counts. Constructive
+partial replies can state supported observations and the remaining obligation
+without claiming that obligation was proved.
 
 ## Previous studies remain intact
 
-- V3: [frozen inputs](schema-learning-v3/frozen.sop), [archive](schema-learning-v3/library.sop),
-  [negative outcomes](schema-learning-v3/outcomes.sop). Both arms remain 0/40.
-- V4: [fresh inputs](schema-learning-v4/frozen.sop), [selected methods](schema-learning-v4/selected.sop),
-  [600 outcomes](schema-learning-v4/outcomes.sop), [budget audit](schema-learning-v4/budget-audit.sop).
-  Its selected arm remains 40/40; its controls remain 0/40.
-- [Original v3 failure review](https://github.com/ml-circuits-research/nlu-demo/blob/3627681/fail-proposal/schema-learning-experiment-review.md)
-  and [v4 selection review](https://github.com/ml-circuits-research/nlu-demo/blob/6793cb2/fail-proposal/schema-learning-experiment-review.md)
-  preserve the earlier diagnoses and limitations. The panels differ; their raw
-  scores and timings must not be treated as one longitudinal benchmark.
+- V3: [frozen inputs](schema-learning-v3/frozen.sop), [full archive](schema-learning-v3/library.sop), [negative outcomes](schema-learning-v3/outcomes.sop). Both arms remain 0/40.
+- V4: [selected methods](schema-learning-v4/selected.sop), [outcomes](schema-learning-v4/outcomes.sop), [budget audit](schema-learning-v4/budget-audit.sop). Selected 40/40; both controls 0/40.
+- V5: [frozen query-root cases](schema-learning-v5/frozen.sop), [outcomes](schema-learning-v5/outcomes.sop), [original review](https://github.com/ml-circuits-research/nlu-demo/blob/c7b06a8/fail-proposal/schema-learning-experiment-review.md). Generic learned 40/40; both controls 0/40.
+
+These panels use different inputs. Their scores are not one longitudinal
+benchmark, and none establishes GPT-2 or GPT-3 equivalence.
