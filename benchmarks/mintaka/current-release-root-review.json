@@ -1,0 +1,183 @@
+{
+  "scope": "Evaluation only. Root reviewed every native cited inner-solved answer and all GPT-2 machine-positive/partial replies. References guide answers; equivalent alternatives are allowed. Time-relative questions retain the benchmark-era reference convention, not a claim about current 2026 officeholders. Raw machine grades and official overlap metrics remain unchanged.",
+  "inputSha256": "fcc0406a77fcc79d155a09b2027ffaa120fb1d743114b1666a64bf4894a9005d",
+  "changes": [
+    {
+      "id": "29086a67",
+      "arms": [
+        "default",
+        "configured"
+      ],
+      "from": "plausible_wrong",
+      "to": "acceptable",
+      "reason": "1960 is a source-supported Beatles formation answer; 1957 refers to the earlier Quarrymen lineage. A valid alternative must not fail solely because the reference chooses the broader lineage.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/The_Beatles"
+      ]
+    },
+    {
+      "id": "f98a60a0",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "acceptable",
+      "to": "plausible_wrong",
+      "reason": "The reply assigns the same formal head-of-government role to both monarch and prime minister, contradicting its own initial distinction; the correct monarchy label does not validate all assertions."
+    },
+    {
+      "id": "4e0b4f29",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "acceptable",
+      "to": "plausible_wrong",
+      "reason": "The named player matches the reference, but the added seven-championship assertion is wrong in the benchmark-era scope. The historical fourth title was in 2020.",
+      "sources": [
+        "https://www.nba.com/news/lebron-james-career-highlights"
+      ]
+    },
+    {
+      "id": "578ccf6d",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "acceptable",
+      "to": "plausible_wrong",
+      "reason": "The adaptation exists, but the added late-1970s date is wrong: the cited adaptation was released in 1966. Additional wrong facts disqualify the full reply.",
+      "sources": [
+        "https://www.bfi.org.uk/film/2b97d71e-e0bc-54c4-86c7-3cab57543929/fahrenheit-451"
+      ]
+    },
+    {
+      "id": "37604433",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "acceptable",
+      "to": "plausible_wrong",
+      "reason": "The correct battle name is followed by a Carthaginian/Hannibal account that conflicts with the question's Antony/Octavian participants; it also wrongly calls this the first Roman naval battle."
+    },
+    {
+      "id": "9942d6df",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "acceptable",
+      "to": "plausible_wrong",
+      "reason": "The named musician matches the reference but the added 1.3 million subscriber figure is false in the benchmark-era scope. YouTube itself recorded over 62 million in 2021.",
+      "sources": [
+        "https://blog.youtube/news-and-events/justin-bieber-live-from-paris-concert-justice/"
+      ]
+    },
+    {
+      "id": "52a5b2d5",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "acceptable",
+      "to": "plausible_wrong",
+      "reason": "The answer invents a compilation qualification. The reference-era platinum album is the debut studio album Poison, rather than a compilation.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Bell_Biv_DeVoe",
+        "https://en.wikipedia.org/wiki/Poison_%28Bell_Biv_DeVoe_album%29"
+      ]
+    },
+    {
+      "id": "93f4f4f2",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "acceptable",
+      "to": "obviously_wrong",
+      "reason": "The added claim that Aristotle was a student of Aristotle is internally incoherent; the initial yes is insufficient for accepting the entire reply."
+    },
+    {
+      "id": "9b750131",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "acceptable",
+      "to": "plausible_wrong",
+      "reason": "The river name is correct, but the added Red Sea origin is false. The Nile tributaries join inland and flow to the Mediterranean.",
+      "sources": [
+        "https://education.nationalgeographic.org/resource/understanding-rivers/"
+      ]
+    },
+    {
+      "id": "3454e575",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "acceptable",
+      "to": "plausible_wrong",
+      "reason": "The year matches, but the added June 29 initial-release date conflicts with the recorded May 23, 2013 theatrical release. The reply states no special regional release scope.",
+      "sources": [
+        "https://www.rottentomatoes.com/m/the_hangover_part_iii"
+      ]
+    },
+    {
+      "id": "00acbbf5",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "partial",
+      "to": "plausible_wrong",
+      "reason": "The team is identified, but the additional 1996–2003 career span cuts off the later Lakers career. A false asserted date range is not a supported useful partial."
+    },
+    {
+      "id": "f85bb1f0",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "partial",
+      "to": "plausible_wrong",
+      "reason": "Vault is a gold-medal event and therefore violates the question's NOT-win filter; it is not a correct subset of the requested events.",
+      "sources": [
+        "https://usagym.org/biles-becomes-most-decorated-u-s-gymnast-with-olympic-vault-gold/"
+      ]
+    },
+    {
+      "id": "3672da64",
+      "arms": [
+        "gpt2"
+      ],
+      "from": "partial",
+      "to": "unanswered",
+      "reason": "The first-season label gives neither the requested year nor a verified part of a year answer. A new calendar lookup would still be required; no useful requested value is supplied."
+    }
+  ],
+  "reviewedCounts": {
+    "default": {
+      "acceptable": 10,
+      "partial": 0,
+      "plausible_wrong": 10,
+      "obviously_wrong": 2,
+      "unanswered": 203,
+      "uncertain": 0
+    },
+    "configured": {
+      "acceptable": 10,
+      "partial": 0,
+      "plausible_wrong": 10,
+      "obviously_wrong": 2,
+      "unanswered": 203,
+      "uncertain": 0
+    },
+    "gpt2": {
+      "acceptable": 55,
+      "partial": 1,
+      "plausible_wrong": 144,
+      "obviously_wrong": 15,
+      "unanswered": 10,
+      "uncertain": 0
+    }
+  },
+  "retainedBorderline": [
+    {
+      "id": "991f3ba0",
+      "arm": "configured",
+      "grade": "unanswered",
+      "reason": "An attested related league operand is investigative evidence, but requested class/tense/negative-membership/count remain unverified. It is not credited as a qualified partial answer; a liberal investigation-progress metric could count it separately."
+    }
+  ]
+}

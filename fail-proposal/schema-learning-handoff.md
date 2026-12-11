@@ -1,5 +1,13 @@
 # Schema learning, intuition and deterministic feedback: review handoff
 
+**Latest measured A/B result:** [actual versus reviewed semantic goals](../docs/conversational-recovery-ab.md).
+The complete A replay matches all 450 original native runs. In the stratified
+30-failure audit, B adds zero correct substantive answers in either source
+configuration; most reviewed circuits still fail projection into executable
+obligations. No C implementation or further experiment has started. This is a
+downstream projection failure as well as an upstream interpretation problem,
+not evidence that changing the reader alone will fix the chat.
+
 **Current priority:** [stop conversational non-answer regressions](conversational-recovery-priority.md).
 Catalog, ontology and learning expansion is stopped. The next implementation
 requires frozen real/oracle/recovered diagnosis at the released inference pins,
@@ -8,12 +16,14 @@ reference material, not permission to continue parallel feature expansion.
 
 ## Current implementation review snapshot — 2026-12-11
 
-The published chat release is `9741490bb3533f74b364314c`, built from toolkit
+The frozen P12 chat release is `9741490bb3533f74b364314c`, built from toolkit
 `9ea294dd70181363d7d95c7817745bc500dcd644` and demo runtime `808f245`.
 It includes the current published NLU `ba24630`, its current supported c24,
 rVSS d22seg and goal-head checkpoints, matching SG schema/consumer updates,
 live observed execution steps and content-addressed model archive URLs.
-Later benchmark-only commits do not change that runtime.
+Later benchmark-only commits do not change that runtime. Subsequent UI-only
+source `e90a7e9` adds settings and moves the SG description into the trace;
+it retains these inference pins.
 
 The broad downstream pronoun/relative-gap filler has been removed. Do not
 restore it. The main interpretation is the original checked reader circuit;
@@ -49,7 +59,10 @@ with [frozen configuration](../benchmarks/mintaka/current-release-frozen-summary
 and [protocol](../benchmarks/mintaka/CURRENT-RELEASE-PROTOCOL.md).
 Machine grading gives both native configurations 9 acceptable, 13 wrong and
 203 unanswered replies; GPT-2 XL gives 64 acceptable and four partial replies.
-These are preliminary machine labels; manual adjudication is still pending.
+The [root adjudication](../benchmarks/mintaka/current-release-root-review.json)
+accepts one valid native alternative and rejects incorrect added GPT-2 claims:
+native 10 acceptable, 12 wrong, 203 unanswered; GPT-2 XL 55 acceptable, one
+partial, 159 wrong, 10 unanswered. Raw machine labels remain unchanged.
 They cannot be compared as paired progress against P11's different questions.
 The configured server exposes more citations but no machine-graded answer gain.
 
