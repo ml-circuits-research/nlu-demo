@@ -200,6 +200,10 @@ Across two frozen 225-question Mintaka panels, previewing both original readers 
 
 The existing graph already contains every annotated question entity in 205/225 questions on each panel. Exact source aliases uniquely resolve only 212/328 and 232/345 annotated mention occurrences. This offline audit uses annotations after inference and does not prove the requested relation exists; it shows that absent entities are only one cause. [Source coverage and limitations](benchmarks/knowledge-import/README.md#separating-missing-identities-from-missing-interpretation)
 
+## Fresh composition transfer result
+
+On a third question-disjoint 225-question Mintaka panel, the previous implementation had 16 acceptable replies and one useful partial; optional composition had 15 and one, while matched GPT-2 XL had 48 and three. The new path made 14 visible changes, added no useful answer and lost one because projection admission stopped the existing tolerant recovery after an unproductive native read. Alias-only citations are not treated as answer progress. The generic recovery correction is the next priority; there is no new accuracy or parity claim. [Frozen measurement, official metrics and review limitations](benchmarks/mintaka/COMPOSITION-RESULTS.md)
+
 ## Keeping evaluation independent
 
 - Keep evaluation prompts, answer keys and recorded failures in test and diagnostic data. Exclude them from runtime routing rules, inference knowledge, model fitting and synthetic training prompts. A regression fixture can reproduce a reported failure and its expected outcome.

@@ -1,0 +1,126 @@
+{
+  "overrides": [
+    {
+      "id": "p3-baseline-8ad0b061/1",
+      "before": "partial",
+      "after": "acceptable",
+      "reason": "The exact attributable source quote identifies Nick Carraway as narrator of the asked work; the cautious closing clause does not remove the answer.",
+      "sources": []
+    },
+    {
+      "id": "p3-gpt2-083fc976/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct justice is followed by an incorrect tenure interval; the complete visible reply contains a material false claim.",
+      "sources": [
+        "https://www.supremecourt.gov/about/faq_justices.aspx"
+      ]
+    },
+    {
+      "id": "p3-gpt2-717d9d62/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct justice is followed by an incorrect tenure interval; the complete visible reply contains a material false claim.",
+      "sources": [
+        "https://www.supremecourt.gov/about/faq_justices.aspx"
+      ]
+    },
+    {
+      "id": "p3-gpt2-062749e2/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The title is correct, but the added co-star claim is false.",
+      "sources": [
+        "https://catalog.afi.com/Film/61044-THE-BEACH"
+      ]
+    },
+    {
+      "id": "p3-gpt2-112e2782/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The named winner is correct, but both supplied career point totals are wrong.",
+      "sources": [
+        "https://records.nhl.com/records/skater-records/scoring-by-a-center/most-goals-center-career"
+      ]
+    },
+    {
+      "id": "p3-gpt2-30bcc878/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The count matches the reference, but Florida is below the threshold and Alaska is wrongly omitted from the named set.",
+      "sources": [
+        "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html"
+      ]
+    },
+    {
+      "id": "p3-gpt2-5e7f2ee5/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The comparative winner is correct, but 18 major wins is not more than twice 15.",
+      "sources": [
+        "https://www.pgatour.com/stats/detail/2-21-81"
+      ]
+    },
+    {
+      "id": "p3-gpt2-9f26a94a/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The negative answer is followed by a substantially false river length.",
+      "sources": [
+        "https://www.nps.gov/mnrr/getinvolved/upload/MNRR_FD_PRINT-web.pdf"
+      ]
+    },
+    {
+      "id": "p3-gpt2-c5157a43/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "Correct title and year followed by invented creator and plot claims.",
+      "sources": [
+        "https://catalog.afi.com/Catalog/moviedetails/1535",
+        "https://www.youtube.com/watch?v=SenSIvFs8K4"
+      ]
+    },
+    {
+      "id": "p3-gpt2-e4ed8e85/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The negative answer is followed by the contradictory claim that both compared states are the largest.",
+      "sources": [
+        "https://www.census.gov/geographies/reference-files/2010/geo/state-area.html"
+      ]
+    },
+    {
+      "id": "p3-baseline-c3b44d0d/1",
+      "before": "plausible_wrong",
+      "after": "uncertain",
+      "reason": "No reliable comparable cumulative sales evidence was established for the reference or proposed top-selling title. Preserve uncertainty rather than treating the supplied reference as an infallible sales ranking.",
+      "sources": [
+        "https://wordsrated.com/stephen-king-statistics/"
+      ]
+    },
+    {
+      "id": "p3-gpt2-c3b44d0d/1",
+      "before": "plausible_wrong",
+      "after": "uncertain",
+      "reason": "No reliable comparable cumulative sales evidence was established for the reference or proposed top-selling title. Preserve uncertainty rather than treating the supplied reference as an infallible sales ranking.",
+      "sources": [
+        "https://wordsrated.com/stephen-king-statistics/"
+      ]
+    }
+  ],
+  "retainedAlternative": {
+    "id": "p3-baseline-39b7d2fa/1",
+    "reason": "Five published main novels is a valid reading distinct from seven planned volumes.",
+    "sources": [
+      "https://georgerrmartin.com/grrm_book/a-game-of-thrones-5-book-bundle/"
+    ]
+  },
+  "referenceFinding": {
+    "question": "684112e6",
+    "finding": "The supplied first-album reference is questionable; the artist identifies The Fame as her debut. Neither observed arm returned that title.",
+    "sources": [
+      "https://www.ladygaga.com/us-en/music/the-fame"
+    ]
+  },
+  "temporalLimit": "Corpus-period references are kept for unspecified latest/current and snapshot-count questions. This is not live December2026 factual accuracy."
+}

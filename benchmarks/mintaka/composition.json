@@ -1,0 +1,188 @@
+{
+  "protocol": "COMPOSITION-PROTOCOL.md",
+  "selection": {
+    "source": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+    "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+    "sourceSha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+    "seed": "mintaka-independent-composition-v3",
+    "perComplexity": 25,
+    "rows": 225,
+    "excludedPanels": [
+      "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+      "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe"
+    ],
+    "inputSha256": "789b7f2a7ba502e1bd709d321b52e1fe2c838e6003aa39b1026453ca75b0ed3b",
+    "referencesSha256": "a90eb5b1f49bb3393e94c1bdb20b70c67599cdd99688b9c1e060ce3519e132ff"
+  },
+  "judge": {
+    "model": "qwen4-35b-a3b",
+    "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+    "batches": 15,
+    "calibration": [
+      {
+        "batch": 1,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 2,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 3,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 4,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 5,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 6,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 7,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 8,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 9,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 10,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 11,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 12,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 13,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 14,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 15,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      }
+    ]
+  },
+  "reviewScope": "Root reviewed all77 machine-acceptable/partial replies, all8 baseline plausibly-wrong replies, and all14 candidate changes. This is limited review, not an exhaustive independent gold adjudication.",
+  "arms": [
+    {
+      "arm": "baseline",
+      "host": "cb2f43a6c392f712007c6198da9140cabc0abbee",
+      "toolkit": "9376e7e5293c92fa12f0ade708d9b2c9415e0473",
+      "rows": 225,
+      "verdicts": {
+        "acceptable": 16,
+        "unanswered": 200,
+        "plausible_wrong": 7,
+        "partial": 1,
+        "uncertain": 1
+      },
+      "citedTurns": 25,
+      "failed": 0,
+      "meanMs": 4854.320284017777,
+      "officialTextMetrics": {
+        "exactMatch": 0.06222222222222222,
+        "f1": 0.041368948292497515,
+        "hits1": 0.06222222222222222
+      }
+    },
+    {
+      "arm": "composition",
+      "host": "374ae6241399e2f59323103afaecb08fbe383a11",
+      "toolkit": "0f6de78aa5c25f14139c747ef37f238dddd1afc8",
+      "rows": 225,
+      "verdicts": {
+        "acceptable": 15,
+        "unanswered": 201,
+        "plausible_wrong": 7,
+        "partial": 1,
+        "uncertain": 1
+      },
+      "citedTurns": 26,
+      "failed": 0,
+      "meanMs": 4875.673622333335,
+      "officialTextMetrics": {
+        "exactMatch": 0.057777777777777775,
+        "f1": 0.037978078847019064,
+        "hits1": 0.057777777777777775
+      }
+    },
+    {
+      "arm": "gpt2",
+      "host": "GPT-2-XL-Q8_0",
+      "toolkit": "llama.cpp-1579b025",
+      "rows": 225,
+      "verdicts": {
+        "acceptable": 48,
+        "plausible_wrong": 150,
+        "obviously_wrong": 16,
+        "partial": 3,
+        "unanswered": 7,
+        "uncertain": 1
+      },
+      "citedTurns": 0,
+      "failed": 0,
+      "officialTextMetrics": {
+        "exactMatch": 0.16,
+        "f1": 0.08599538849887228,
+        "hits1": 0.16
+      }
+    }
+  ],
+  "compositionChanges": {
+    "finalTextOrCitations": 14,
+    "lostAcceptable": 1,
+    "newUsefulAnswers": 0,
+    "newIdentityOnlyCitedTurns": 2,
+    "diagnostic": "Thirteen alias-collection invocations, two identity checks and no relation-candidate/filter execution; recognition shadowed a previously productive recovery route."
+  },
+  "data": "Existing graph/passages/title-index; complete RDF release and property-vocabulary pack were not installed."
+}

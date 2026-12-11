@@ -233,3 +233,5 @@ Dataset citation: Priyanka Sen, Alham Fikri Aji and Amir Saffari, *Mintaka: A
 Complex, Natural, and Multilingual Dataset for End-to-End Question
 Answering*, COLING 2022. Dataset questions and annotations in the review
 artifacts are distributed under the upstream CC-BY-4.0 license.
+
+The [third-panel composition evaluation](COMPOSITION-RESULTS.md) found one lost acceptable reply and no additional useful answers on 225 fresh questions. It reports the frozen implementation, matched GPT-2 comparison, official metrics, all final replies and limited primary-source review. The result is retained while the general recovery behavior is repaired.
