@@ -146,3 +146,42 @@ clarification. The historical graph assertions retain their original
 source identity. The intake currently lives in local-data/wikidata-labels
 and has passed gzip integrity, JSON row and duplicate-ID checks.
 Runtime indexing and integration remain pending.
+
+## YAGO structured literals, taxonomy and statement metadata
+
+The complete English-Wikipedia-entity components of YAGO 4.6.0 are now
+downloaded under `local-data/yago-4.6`: facts, multilingual labels, full
+taxonomy, schema and fact annotations. These are the publisher's complete
+components, selected independently of questions. The separately published
+beyond-English components and rejection logs are outside this declared
+scope. Every archive passed its published MD5 and a separately recorded
+SHA-256. The five entries contain 19,896,084,150 uncompressed Turtle bytes.
+This is a source-byte count, not an asserted-fact count.
+[Publisher release, CC BY 4.0](https://zenodo.org/records/10949648)
+
+The generic toolkit importer streams a pinned Turtle-star parser into
+independently schema-validated modular SOP ZIP shards. SQLite is derived
+from those actual shards. The bounded pilot covers the complete schema
+and the first million parsed occurrences of each other component:
+4,005,536 occurrences in total. It retains original IRIs, document-scoped
+blank nodes, typed lexical values, source language spellings, duplicate
+occurrences, SHACL/RDFS statements and RDF-star annotations. Quoted triples
+are not silently asserted. Source dates and quantities retain precision
+and datatypes; no calendar or unit normalization is claimed by the importer.
+
+Reindexing the identical pilot SOP reduced SQLite from 975,544,320 to
+536,244,224 bytes. Canonical compressed SOP occupies 127,628,566 bytes.
+Root separately checked 230 hash-sampled actual occurrences, including 50
+quoted metadata statements, against exact reconstructed database terms
+and both lookup indexes. Prefix-based full-output estimates remain
+uncertain because source ordering is not a representative sample. The
+original whole-component index build exceeds safe scratch headroom;
+bounded indexing is being measured before any full import.
+
+This source is not yet available to chat. The next integration needs
+source-scoped identity and literal-reading capabilities whose contracts
+advertise actual datatypes, precision and qualifier support. Preserve
+alternative statements and missing values rather than guessing a scalar.
+The same provider must be discoverable from its own SOP capabilities;
+do not add a host route for YAGO or any benchmark topic.
+[Importer, measured layouts and reproduction](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/knowledge/rdf-import.md)

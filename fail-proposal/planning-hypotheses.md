@@ -34,7 +34,22 @@ requires unique intermediate targets. Passing it establishes value flow
 and evidence preservation for that family; it does not establish broad
 investigation or conversational competence.
 
-## Next general extension
+## Current investigation frontier and remaining extension
+
+The engine now has a bounded investigation frontier. An SOP declaration
+can relate an unresolved typed obligation to a distinct candidate-discovery
+observation while retaining its grounded scope. The same planner chooses
+eligible read-only providers from their contracts. Candidate discovery
+does not establish identity or the original goal. A separate verifier must
+do that. The optional required-prerequisite frontier can also establish an
+independent comparison operand after another operand is unavailable.
+
+Diagnostics distinguish a missing compatible capability, missing grounded
+input, missing connecting prerequisite, an actual scoped source miss and
+an unavailable provider binding. These judgments describe the loaded
+catalog and explored branches. A missing semantic-to-wanted-fact mapping
+is a separate failure before capability search; neither it nor a source
+miss proves that the answer cannot be obtained elsewhere.
 
 A candidate investigation should retain its wanted fact, unresolved typed
 roles, available supporting observations, alternative prerequisites, expected
@@ -71,8 +86,33 @@ intermediate observation while holding the goal fixed to verify that later
 arguments follow the observed value. Supply an existing intermediate fact
 to check that redundant work can be skipped.
 
-Measure recursive clarification and set-valued reasoning separately. The
-current optional nested graph strategy reports candidates and verified
-progress but does not yet resume a nested query from a bare candidate ID.
-The current single-property typed clarification protocol must not be
-presented as covering that missing capability.
+Observed-choice clarification now preserves a checked scoped candidate and
+resubmits the unchanged root goal with that refinement. The next provider
+is selected again from contracts, rather than stored in the answer choice.
+Measure this separately from discovering an unknown decomposition or
+choosing among a set of values by an extremum or temporal condition.
+
+## Latest broad transfer and next operator families
+
+Across two question-disjoint Mintaka panels, 450 original requests, the
+typed comparison module added one sourced partial operand and zero complete
+answers. Its known complete semantic shapes and source fields are too
+narrow for the public task distribution. The title index likewise improved
+source access without a final-answer gain. Preserve these negative results
+when prioritizing further work. [Paired measurements](../benchmarks/mintaka/README.md#confirmation-and-typed-comparison-transfer)
+
+The next generic operator families are selection by minimum/maximum over
+explicit alternatives, comparison against a typed constant, temporal
+relations and duration, and constrained set aggregation. Bind their wanted
+facts from semantic roles, keeping goal meaning separate from the source
+providers. A complete pairwise Boolean comparator does not by itself answer
+which alternative is earliest, or how many events meet a condition. Each
+missing operation should be an independently described capability with
+explicit source-scoped prerequisites, not a host-selected sequence.
+
+Broader structured sources should preserve literal precision, units and
+statement qualifiers before these operators consume them. A year, a date,
+an event duration and a present-day age are different types of evidence.
+Teach a ranker which admissible investigation is promising only from
+independent source-generated tasks and execution outcomes; do not turn the
+public questions or their reference answers into runtime knowledge.
