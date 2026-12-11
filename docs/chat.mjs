@@ -88,7 +88,7 @@ function beginMessages(turn) {
   const user = node('article', '', 'msg user');
   user.append(node('div', 'You', 'author'), node('p', turn.text));
   const reply = node('article', '', 'msg agent');
-  const answer = node('p', '');
+  const answer = node('div', '', 'answer');
   answer.hidden = true;
   const activity = node('div', '', 'question-activity');
   const activityLabel = node('span', turn.status);
@@ -221,7 +221,8 @@ function complete(text, status, sources = [], interpretation) {
   stopTimer();
   current.activityElement.parentElement.hidden = true;
   current.answerElement.hidden = false;
-  current.answerElement.textContent = text;
+  const paragraphs = text.trim().replace(/\r\n?/gu, '\n').split(/\n(?:[ \t]*\n)+/u);
+  current.answerElement.replaceChildren(...paragraphs.map(paragraph => node('p', paragraph)));
   let location=current.answerElement;
   for(const {line,detail} of semanticDescriptionEntries(interpretation)) {
     const section=node('div','', 'semantic-description');
