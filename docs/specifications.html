@@ -253,7 +253,14 @@
         <p>Keep the chat surface simple, with the conversation, editable examples,
           composer and clearly named controls. Show which activity is underway early,
           including opening resources, checking the reader, planning and running tools,
-          then show completion or a meaningful stop. Keep unused horizontal space
+          then show completion or a meaningful stop. While a reply is pending, show
+          a muted, replaceable execution summary directly below the user's question
+          and before the answer. Base it on observable execution: the current goal,
+          selected plan, tool invocation, accepted observation or missing premise.
+          Retain every reported step in the trace, including unsuccessful attempts;
+          replacing the live summary must not erase the history. Do not manufacture
+          an internal monologue or present a proposed plan as an observation.
+          Keep unused horizontal space
           below 20% of the desktop viewport and adapt the layout to smaller screens.
           Offer an expandable execution trace with the original request, each reading,
           syntax and semantic-goal circuits, desired facts or plans, selected methods,
