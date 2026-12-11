@@ -41,9 +41,20 @@ rules replace 116 applications and 794 rules. Each selected episode executes
 planning invocation. This is a completion gain under the configured caps,
 not an overall speedup or equal consumed aggregate compute. The linked review
 indexes all 600 outcomes, receipt-supported proofs and budget checks.
+
+The generic query-root follow-up (`7b8d8bf`, primary `12bca1f`, scope cleanup
+`6911dc9`) removes the hand-written comparison-root restriction. On 40 new
+count-of-intersection requests with five contrasts each, the legacy selected
+projector and generic atoms-only control verify 0/40, while the generic portable
+projector with the unchanged learned set/count methods verifies 40/40. Each
+successful episode consumes all 18 original slots and executes 13 calls at
+cost 13. Its 9,078 cumulative expansions include a maximum 2,048 in one native
+search. This is another finite SG composition result, not a public chat score.
+The linked review includes all 600 records and explains the remaining pinned
+session-catalog bridge. Atomic mappings are checked SOP, independent of providers.
 No neural training, corpus intake, NLU/storage/ReAct changes or GPT-2 campaign
-belongs to this iteration. The [experiment review checkpoint](schema-learning-experiment-review.md)
-tracks implementation findings and will index the actual results and failures.
+belongs to this iteration. The [experiment review record](schema-learning-experiment-review.md)
+indexes the actual results, failures and remaining limits.
 Selected-effect provenance is already implemented and pushed as `3744605`;
 that prerequisite alone does not demonstrate learned composition.
 
@@ -192,8 +203,9 @@ audit have finished. Contract-backed scheme mining and optional hint controls
 have finished; no new neural model has been trained. The generated scalar
 planning arena has finished and shows no gain from the current hint, as
 reported above. The supplied proposal is now the staged implementation plan;
-the first negative result is preserved, and the fit-selected follow-up verifies
-the target on one finite composition family. Production reader/chat transfer
+the first negative result is preserved, the fit-selected follow-up verifies one
+finite composition family, and generic query-root projection verifies a second
+composition using unchanged learned methods. Production reader/chat transfer
 remains unestablished. One Sol implementation worker
 is used; the parent reviews,
 evaluates and publishes. Browser bundles remain at their previous pins.
@@ -211,16 +223,11 @@ The Node reader is pinned to upstream `a83e942`, source tree
 defaults and source pins are in the public evaluation freeze. Current upstream
 research work is separate and is not committed by this session.
 
-There is one cross-repository verification dependency for reviewers: toolkit
-commit `451f449` declares core `decimal` in generated interchange schemas.
-`verify:nlu` passes against the current sibling checker, whose decimal support
-is still an uncommitted upstream change over `c0cfb71` at this snapshot.
-`lib/schema.mjs` SHA-256 is
-`704c06960be21fdd4f6895e004365f7d479ac6d653d6ab97c7da855e5d69bc86`;
-`schemas/core/schema.sop` SHA-256 is
-`9dbb5254be078a580f7edb195b6c806b9460084938854cf380fce11bd97ccc54`.
-A clean older checker does not recognize that core kind. This is not a claim
-of verification against a clean committed upstream checkout. Runtime serving
-and the separately pinned SG schema do not depend on that uncommitted research
-formalizer. The upstream owner must publish the compatible checker or the
-interchange migration must be coordinated before a clean cross-repo release.
+The earlier decimal-checker dependency is resolved. Toolkit `451f449` requires
+core `decimal`, which was initially available only in local upstream work.
+Upstream `657ef66` now publishes that support. Schema verification was repeated
+using checker code extracted from published commit
+`017c3e10c6ebb3b1f301b9d5e5162bd216357362`, with no local upstream edits.
+The full toolkit `verify:nlu` and both root/compression artifact checks pass
+against that committed checker. This removes the old verification limitation;
+it does not update the separately frozen semantic-goal reader or model assets.
