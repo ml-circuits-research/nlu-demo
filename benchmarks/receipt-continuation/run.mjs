@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {createReadStream} from 'node:fs';
 
 const [panelPath,host,toolkit,output,jobsText='4',modeText='tolerant',variant='baseline']=process.argv.slice(2);
 const jobs=Number(jobsText);
@@ -15,6 +16,20 @@ if(['graph','graph-nested','graph-evidence'].includes(variant)&&!graphDatabasePa
 const passageTitleIndexDirectory=variant==='graph-evidence'?process.env.SOP_PASSAGE_TITLE_INDEX_DIR:undefined;
 const typedComparisons=process.env.SOP_TYPED_COMPARISONS==='1';
 const compositionalGraphQueries=process.env.SOP_COMPOSITIONAL_GRAPH_QUERIES==='1';
+const hypothesisMode=process.env.SOP_PROPERTY_HYPOTHESES;
+if(hypothesisMode&&!['lexical','semantic'].includes(hypothesisMode))throw Error('Unknown property hypothesis strategy');
+const propertyHypothesisAssets=hypothesisMode?{mode:hypothesisMode,
+    vocabularyPath:process.env.SOP_PROPERTY_VOCABULARY_SQLITE,
+    ...(hypothesisMode==='semantic'&&{modelPath:process.env.SOP_PROPERTY_ENCODER_ONNX,
+        vectorDirectory:process.env.SOP_PROPERTY_VECTOR_DIR,
+        manifestDigest:process.env.SOP_PROPERTY_VECTOR_MANIFEST_SHA256})}:undefined;
+if(propertyHypothesisAssets&&Object.values(propertyHypothesisAssets).some(value=>!value))
+    throw Error('Missing property vocabulary or semantic encoder/index configuration');
+async function hashFile(path){
+    const hash=createHash('sha256');
+    for await(const bytes of createReadStream(path))hash.update(bytes);
+    return hash.digest('hex');
+}
 
 if(isMainThread){
     const bytes=await readFile(panelPath),{partition,cases}=JSON.parse(bytes);
@@ -30,15 +45,33 @@ if(isMainThread){
     const revision=path=>execFileSync('git',['-C',resolve(path),'rev-parse','HEAD'],{encoding:'utf8'}).trim();
     const titleIndex=passageTitleIndexDirectory?{manifestSha256:createHash('sha256').update(
         await readFile(resolve(passageTitleIndexDirectory,'titles-manifest.json.gz'))).digest('hex')}:undefined;
+    let propertyHypotheses;
+    if(propertyHypothesisAssets){
+        propertyHypotheses={mode:hypothesisMode,vocabularySha256:await hashFile(propertyHypothesisAssets.vocabularyPath)};
+        if(hypothesisMode==='semantic'){
+            const manifest=await readFile(resolve(propertyHypothesisAssets.vectorDirectory,'vectors.metadata'));
+            const digest=createHash('sha256').update(manifest).digest('hex');
+            if(digest!==propertyHypothesisAssets.manifestDigest)throw Error('Property vector manifest differs');
+            const index=JSON.parse(manifest);
+            const [modelSha256,vectorSha256,scalesSha256]=await Promise.all([
+                hashFile(propertyHypothesisAssets.modelPath),
+                hashFile(resolve(propertyHypothesisAssets.vectorDirectory,'vectors.i8')),
+                hashFile(resolve(propertyHypothesisAssets.vectorDirectory,'vectors.scales'))]);
+            if(vectorSha256!==index.index||scalesSha256!==index.scales)throw Error('Property vector bytes differ');
+            Object.assign(propertyHypotheses,{modelSha256,manifestSha256:digest,
+                vocabularyRelease:index.revision,vectorSha256,scalesSha256});
+        }
+    }
     await writeFile(output,JSON.stringify({partition,variant,mode:modeText,host:revision(host),toolkit:revision(toolkit),
         ...(titleIndex&&{titleIndex}),
         ...(typedComparisons&&{typedComparisons:true}),
         ...(compositionalGraphQueries&&{compositionalGraphQueries:true}),
+        ...(propertyHypotheses&&{propertyHypotheses}),
         panelSha256:createHash('sha256').update(bytes).digest('hex'),outcomes}),{flag:'wx'});
     console.log(partition,variant,modeText,outcomes.length);
 }else{
     globalThis.fetch=async()=>{throw Error('Network access is disabled for dialogue replay');};
-    const {createWorkspacePipeline}=await import(pathToFileURL(resolve(host,'scripts/node-pipeline.mjs')));
+    const {createWorkspacePipeline,disposeWorkspacePropertyHypotheses}=await import(pathToFileURL(resolve(host,'scripts/node-pipeline.mjs')));
     const resources={readers:new Map(),...(['native','attested','graph','graph-nested','graph-evidence'].includes(variant)&&{nativeCatalogGoals:true}),
         ...(variant==='attested'&&{attestedSourceGoals:true})};
     const outcomes=[];
@@ -48,6 +81,7 @@ if(isMainThread){
             rows:table.items.map((cells,i)=>({id:'row_'+i,cells}))};
         const p=createWorkspacePipeline({resources,...(graphDatabasePath&&{graphDatabasePath,graphRelationalQueries:variant==='graph-nested',
             publicPropositionEvidence:variant==='graph-evidence'}),typedComparisons,compositionalGraphQueries,
+            ...(propertyHypothesisAssets&&{propertyHypothesisAssets}),
             ...(passageTitleIndexDirectory&&{passageTitleIndexDirectory}),
             goalToToolRoot:pathToFileURL(resolve(toolkit)+'/'),
             ...(selected&&{structuredTable:selected,allowSelectedSource:true,allowTableBinding:true,allowTableEvidence:true}),
@@ -72,5 +106,6 @@ if(isMainThread){
     await Promise.all([...resources.readers.values()].map(reader=>reader.close?.()));
     await Promise.all([...(resources.catalogFactHandles?.values()??[])].map(async handle=>(await handle)?.close()));
     await resources.passageQA?.close();await (await resources.factualStore)?.close();
+    if(propertyHypothesisAssets)await disposeWorkspacePropertyHypotheses(resources,pathToFileURL(resolve(toolkit)+'/'));
     parentPort.postMessage(outcomes);
 }
