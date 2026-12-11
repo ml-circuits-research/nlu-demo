@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Settings · Circuit Chat</title>
+    <link rel="icon" href="data:," />
+    <script type="module" src="./style.mjs"></script>
+    <script type="module" src="./settings.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"><i aria-hidden="true">⌁</i>SOP Lang</a>
+      <nav aria-label="Main">
+        <a href="./">Workbench</a>
+        <a href="./guide.html">Documentation</a>
+        <a href="./settings.html" aria-current="page">Settings</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Settings<span>.</span></h1>
+      <section class="card settings" aria-label="Language settings">
+        <label for="reader">Syntax reader</label>
+        <select id="reader" aria-describedby="reader-help">
+          <option value="auto" selected>Automatic (rVSS → brainVSS)</option>
+          <option value="rvss">rVSS</option>
+          <option value="brainvss">brainVSS</option>
+        </select>
+        <p id="reader-help">Applies when you start a new chat session.</p>
+        <label for="spell">Spelling</label>
+        <select id="spell" aria-describedby="spell-help">
+          <option value="off">Off</option>
+          <option value="browser" selected>Browser</option>
+          <option value="symbolic">Hybrid</option>
+        </select>
+        <p id="spell-help">Browser checks spelling in the editor. Hybrid checks spelling in the chat pipeline.</p>
+        <p id="settings-status" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

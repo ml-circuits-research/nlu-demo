@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {chatPreferencesKey, readChatPreferences, saveChatPreferences} from '../docs/chat-preferences.mjs';
+
+test('browser settings persist allowed values and reject stale or unavailable storage', () => {
+  const stored = new Map();
+  const storage = {getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value)};
+  const defaults = {reader: 'auto', spelling: 'browser'};
+  assert.deepEqual(readChatPreferences(storage), defaults);
+  assert.equal(saveChatPreferences({reader: 'brainvss', spelling: 'symbolic'}, storage), true);
+  assert.deepEqual(readChatPreferences(storage), {reader: 'brainvss', spelling: 'symbolic'});
+  stored.set(chatPreferencesKey, '{"reader":"rvss","spelling":"unknown"}');
+  assert.deepEqual(readChatPreferences(storage), {reader: 'rvss', spelling: 'browser'});
+  stored.set(chatPreferencesKey, '{');
+  assert.deepEqual(readChatPreferences(storage), defaults);
+  assert.deepEqual(readChatPreferences({getItem() { throw Error('denied'); }}), defaults);
+  assert.equal(saveChatPreferences(defaults, {setItem() { throw Error('denied'); }}), false);
+});

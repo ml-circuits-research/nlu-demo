@@ -68,7 +68,7 @@ async function wait(expression) {
 }
 async function askDune() {
   await wait('document.querySelector("#composer")?.onsubmit instanceof Function');
-  assert.equal(await inspect('document.querySelector("#reader").value'), 'auto');
+  assert.ok(await inspect('Boolean(document.querySelector("#reader") || [...document.querySelectorAll("nav a")].find(link=>link.href.endsWith("/settings.html")))'));
   await inspect(`
     document.querySelector('#message').value = 'What do you know about Dune?';
     document.querySelector('#composer').requestSubmit();

@@ -12,7 +12,7 @@
       <a class="brand" href="./"><i aria-hidden="true">⌁</i>SOP Lang</a>
       <nav aria-label="Main">
         <a aria-current="page" href="./">Workbench</a
-        ><a href="./guide.html">Documentation</a>
+        ><a href="./guide.html">Documentation</a><a href="./settings.html" target="_blank" rel="noopener">Settings</a>
       </nav>
     </header>
     <main>
@@ -20,14 +20,6 @@
         <div>
           <h1>Circuit Chat<span>.</span></h1>
         </div>
-        <label class="reader"
-          >Syntax reader
-          <select id="reader">
-            <option value="auto" selected>Automatic (rVSS → brainVSS)</option>
-            <option value="brainvss">brainVSS</option>
-            <option value="rvss">rVSS</option>
-          </select></label
-        >
       </div>
       <div class="layout">
         <section class="card chat" aria-label="Chat">
@@ -72,13 +64,6 @@
               placeholder="Write a message in English…"
             ></textarea>
             <div class="sendrow">
-              <label for="spell">Spelling
-                <select id="spell">
-                  <option value="browser" selected>Browser</option>
-                  <option value="symbolic">Symbolic</option>
-                  <option value="off">Off</option>
-                </select>
-              </label>
               <button class="send" id="send">
                 Send <b aria-hidden="true">↗</b>
               </button>

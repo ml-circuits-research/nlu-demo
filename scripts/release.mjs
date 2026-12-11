@@ -8,6 +8,7 @@ const sha = content => createHash('sha256').update(content).digest('hex');
 const htmlEntries = {
   'index.html': ['style', 'chat'],
   'guide.html': ['style'],
+  'settings.html': ['style', 'settings'],
   'specifications.html': ['style'],
 };
 const nluModule = 'nlu/soplang-nlu.mjs';

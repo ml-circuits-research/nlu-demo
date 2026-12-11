@@ -1,3 +1,4 @@
+import {chatPreferencesKey} from '../docs/chat-preferences.mjs';
 // Run against a local static docs server and an isolated Chromium CDP session.
 import assert from 'node:assert/strict';
 import {setTimeout} from 'node:timers/promises';
@@ -59,7 +60,7 @@ try {
   assert.equal(await inspect('document.querySelector("nav a[href*=guide]").textContent'), 'Documentation');
   assert.equal(await inspect('Boolean(document.querySelector("#reading-source, #proof-settings"))'), false);
   if (integrated) {
-    assert.equal(await inspect('document.querySelector("#reader").value'), 'auto');
+    assert.ok(await inspect('Boolean([...document.querySelectorAll("nav a")].find(link=>link.href.endsWith("/settings.html")))'));
     assert.equal(await inspect('document.querySelector("#message").maxLength'), 16000);
   }
   assert.equal(await inspect('document.querySelector("#copy-chat").disabled'), true);
@@ -78,7 +79,7 @@ try {
   assert.equal(await inspect('document.querySelector("#message").value'), 'What is 12 plus 37?');
   assert.equal(await inspect('document.querySelectorAll(".msg").length'), 0);
   await inspect(`
-    document.querySelector('#reader').value = 'rvss';
+    localStorage.setItem(${JSON.stringify(chatPreferencesKey)}, JSON.stringify({reader:'rvss',spelling:'browser'}));
     document.querySelector('#composer').requestSubmit();
     document.querySelector('.trace-link').click();
   `);

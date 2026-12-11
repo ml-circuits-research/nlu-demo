@@ -1,3 +1,4 @@
+import {chatPreferencesKey, readChatPreferences} from './chat-preferences.mjs';
 import {semanticDescriptionEntries} from './semantic-description.mjs';
 import {asset} from './build-paths.mjs';
 import {activityEvent, traceEvent} from './trace-view.mjs';
@@ -307,29 +308,33 @@ function reset() {
   $('status').textContent = 'Ready for a request';
 }
 $('reset').onclick = reset;
-$('reader').onchange = reset;
-function updateSpelling() {
-  const native = $('spell').value === 'browser';
-  $('message').spellcheck = native;
-  $('message').setAttribute('autocorrect', native ? 'on' : 'off');
+function applyPreferences() {
+  const preferences = readChatPreferences();
+  const message = $('message');
+  const spelling = preferences.spelling === 'browser' && !('spellcheck' in message)
+    ? 'symbolic' : preferences.spelling;
+  const native = spelling === 'browser';
+  message.spellcheck = native;
+  message.setAttribute('autocorrect', native ? 'on' : 'off');
+  return {...preferences, spelling};
 }
-if (!('spellcheck' in $('message'))) {
-  $('spell').querySelector('option[value="browser"]').disabled = true;
-  $('spell').value = 'symbolic';
-}
-$('spell').onchange = updateSpelling;
-updateSpelling();
+window.addEventListener('storage', event => {
+  if (event.key === chatPreferencesKey || event.key === null) applyPreferences();
+});
+window.addEventListener('pageshow', applyPreferences);
+applyPreferences();
 $('composer').onsubmit = (event) => {
   event.preventDefault();
   const text = $('message').value.trim();
   if (current || !text) return;
+  const preferences = applyPreferences();
   current = {
     id: turns.length + 1,
     text,
     started: performance.now(),
-    reader: $('reader').value,
-    spellingMode: $('spell').value,
-    spell: $('spell').value === 'symbolic',
+    reader: turns[0]?.reader ?? preferences.reader,
+    spellingMode: preferences.spelling,
+    spell: preferences.spelling === 'symbolic',
     status: 'Starting request…',
     sequence: 0,
     active: new Map(),

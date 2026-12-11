@@ -54,9 +54,11 @@ test('release hashes select matching tools and retain only one predecessor', asy
   try {
     await mkdir(docs);
     await writeFile(join(docs, 'chat.mjs'), 'import "./build-paths.mjs";');
-    for (const name of ['index', 'guide', 'specifications']) {
+    await writeFile(join(docs, 'settings.mjs'), 'import "./chat-preferences.mjs";');
+    for (const name of ['index', 'guide', 'specifications', 'settings']) {
       await writeFile(join(docs, name + '.html'), '<script src="./style.mjs"></script>' +
-        (name === 'index' ? '<script src="./chat.mjs"></script>' : ''));
+        (name === 'index' ? '<script src="./chat.mjs"></script>' : name === 'settings'
+          ? '<script src="./settings.mjs"></script>' : ''));
     }
     await populate(oldBuild, 'first');
     const first = await buildStaticRelease(docs, oldBuild);
@@ -93,6 +95,7 @@ test('release hashes select matching tools and retain only one predecessor', asy
     await assert.rejects(read(join(nextBuild, pathAlias(sharedArchive, 'first'))), {code:'ENOENT'});
     assert.deepEqual(await readerAssets(nextBuild, third, 'second'), secondReader);
     assert.ok((await read(join(docs, 'guide.html'))).includes('./build/web/' + third + '/style.mjs'));
+    assert.ok((await read(join(docs, 'settings.html'))).includes('./build/web/' + third + '/settings.mjs'));
   } finally {
     await rm(work, {recursive:true, force:true});
   }

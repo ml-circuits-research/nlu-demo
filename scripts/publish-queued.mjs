@@ -72,7 +72,7 @@ async function build(folder,state) {
     process.env.SOP_ARTICLE_TOOLKIT = toolkit;
     const tests = readdirSync(join(demo,'tests')).filter(name=>name.endsWith('.test.mjs')).sort();
     run(demo,process.execPath,'--test',...tests.map(name=>join('tests',name)));
-    git(demo,'add','--','docs/build','docs/index.html','docs/guide.html','docs/specifications.html');
+    git(demo,'add','--','docs/build','docs/index.html','docs/guide.html','docs/specifications.html','docs/settings.html');
     if (git(demo,'diff','--cached','--name-only'))
         git(demo,'commit','-qm','Refresh static chat assets from tested server revisions');
     return demo;
