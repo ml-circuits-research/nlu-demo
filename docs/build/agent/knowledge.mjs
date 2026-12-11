@@ -1,11 +1,10 @@
 import {
-  enumerateRetrievalFrontiers,
-  lookupGoalPattern,
-  relevantRetrievalPatterns
-} from "./chunks/chunk-B7CL7QSV.mjs";
+  lookupGoalPattern
+} from "./chunks/chunk-Z3RPHW6P.mjs";
 import {
   convertKnowledgeDataset,
   defaultKnowledgeLimits,
+  enumerateRetrievalFrontiers,
   knowledgeLimits,
   knowledgeReport,
   knowledgeReportSchemas,
@@ -20,11 +19,12 @@ import {
   prepareKnowledgePackage,
   readInterchangeSop,
   readZipFiles,
+  relevantRetrievalPatterns,
   serializeNativeFacts,
   throwIfAborted,
   validateFact,
   withDeadline
-} from "./chunks/chunk-3TWNDIAG.mjs";
+} from "./chunks/chunk-G4HTLTWY.mjs";
 import {
   require_sql_wasm_browser
 } from "./chunks/chunk-FFFDM2S2.mjs";
@@ -36,7 +36,7 @@ import {
   assertRankingInput,
   loadModel,
   rankCandidates
-} from "./chunks/chunk-SYUERZ3C.mjs";
+} from "./chunks/chunk-JFA7USIQ.mjs";
 import {
   checkSemanticGoal,
   createValueWriter,
@@ -49,7 +49,7 @@ import {
   matchRecord,
   stableKey,
   unboxData
-} from "./chunks/chunk-75ODHX5A.mjs";
+} from "./chunks/chunk-S6W3QRNN.mjs";
 import {
   __toESM,
   parseSop,

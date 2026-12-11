@@ -1,7 +1,7 @@
 const files = new Map([
   [
     "manifest.mjs",
-    "manifest.0db88b10ebf4a020b9c18423.mjs"
+    "manifest.7aec938d9b28bd03651f4a1f.mjs"
   ],
   [
     "spell/symbolic-spell.mjs",
@@ -9,19 +9,19 @@ const files = new Map([
   ],
   [
     "nlu/soplang-nlu.mjs",
-    "nlu/soplang-nlu.1e834f3c9ede72d72d49f062.mjs"
+    "nlu/soplang-nlu.e8c2227abb0b076af9065c96.mjs"
   ],
   [
     "agent/runtime.mjs",
-    "agent/runtime.95a98378735f6da5282ea8b2.mjs"
+    "agent/runtime.cef7de6ce7e836a0e6d7035e.mjs"
   ],
   [
     "agent/tools.mjs",
-    "agent/tools.a342320ee67f52f81c8de4de.mjs"
+    "agent/tools.fb48aec4abde22757b20fc83.mjs"
   ],
   [
     "agent/knowledge.mjs",
-    "agent/knowledge.35140f31be9d0d9c5ef246b4.mjs"
+    "agent/knowledge.cd1a7b3e5556f48d3b5e9ffc.mjs"
   ],
   [
     "agent/passage-qa.mjs",
@@ -29,15 +29,15 @@ const files = new Map([
   ],
   [
     "agent/intuition-graph.mjs",
-    "agent/intuition-graph.63fcef7a9ac1a782f2a51ae3.mjs"
+    "agent/intuition-graph.97c82eaffd910bc8af7efed3.mjs"
   ],
   [
     "agent/conversation-tools.zip",
-    "agent/conversation-tools.37b939e87cc1d58edcacbf24.zip"
+    "agent/conversation-tools.6e1a9313f9ebe62538c93e6c.zip"
   ],
   [
     "agent/conversation-knowledge.zip",
-    "agent/conversation-knowledge.171e9d5618f9af536d0d41ab.zip"
+    "agent/conversation-knowledge.51072fbab83a03918e21ced3.zip"
   ],
   [
     "agent/factual-knowledge.zip",

@@ -278,7 +278,7 @@ var init_schema = __esm({
     init_define_process_env();
     await init_portable_assets();
     CORE_TEXT = asset("schema/core");
-    valueKind = (raw) => raw.startsWith('"') ? "string" : raw.startsWith("$") ? "ref" : /^-?\d+$/u.test(raw) ? "integer" : "atom";
+    valueKind = (raw) => raw.startsWith('"') ? "string" : raw.startsWith("$") ? "ref" : /^-?\d+$/u.test(raw) ? "integer" : /^-?\d*\.\d+$/u.test(raw) ? "decimal" : "atom";
     namespaceOf = (type) => type.includes(".") ? type.slice(0, type.lastIndexOf(".")) : "";
     core = () => coreSchema ??= loadSchema(CORE_TEXT);
     NAME = /^[a-z][a-z0-9]*(?:[-_][a-z0-9]+)*$/u;
@@ -1035,8 +1035,14 @@ var init_segment = __esm({
 var switches_exports = {};
 __export(switches_exports, {
   BUGS: () => BUGS,
+  EXTFAIL: () => EXTFAIL,
+  EXTFAIL2: () => EXTFAIL2,
+  EXTFAIL3: () => EXTFAIL3,
   HEADS: () => HEADS,
   LOST: () => LOST,
+  MEANING: () => MEANING,
+  MISSING_SW: () => MISSING_SW,
+  ROLES_SW: () => ROLES_SW,
   SEG: () => SEG,
   SEG2: () => SEG2,
   STACK_DEFAULTS: () => STACK_DEFAULTS,
@@ -1064,11 +1070,26 @@ function stackOn(name) {
   if (LOST.includes(name) && define_process_env_default.SOP_GOAL_LOST === "on") return true;
   if (LOST.includes(name) && define_process_env_default.SOP_GOAL_LOST === "off") return false;
   if (LOST.includes(name)) return STACK_DEFAULTS[name];
+  if (EXTFAIL.includes(name) && define_process_env_default.SOP_GOAL_EXTFAIL === "on") return true;
+  if (EXTFAIL.includes(name) && define_process_env_default.SOP_GOAL_EXTFAIL === "off") return false;
+  if (EXTFAIL.includes(name)) return STACK_DEFAULTS[name];
+  if (EXTFAIL2.includes(name) && define_process_env_default.SOP_GOAL_EXTFAIL2 === "on") return true;
+  if (EXTFAIL2.includes(name) && define_process_env_default.SOP_GOAL_EXTFAIL2 === "off") return false;
+  if (EXTFAIL2.includes(name)) return STACK_DEFAULTS[name];
+  if (EXTFAIL3.includes(name) && define_process_env_default.SOP_GOAL_EXTFAIL3 === "on") return true;
+  if (EXTFAIL3.includes(name) && define_process_env_default.SOP_GOAL_EXTFAIL3 === "off") return false;
+  if (EXTFAIL3.includes(name)) return STACK_DEFAULTS[name];
+  if (MEANING.includes(name) && define_process_env_default.SOP_GOAL_MEANING === "on") return true;
+  if (MEANING.includes(name) && define_process_env_default.SOP_GOAL_MEANING === "off") return false;
+  if (MEANING.includes(name)) return STACK_DEFAULTS[name];
+  if (ROLES_SW.includes(name) && define_process_env_default.SOP_GOAL_ROLES === "on") return true;
+  if (ROLES_SW.includes(name) && define_process_env_default.SOP_GOAL_ROLES === "off") return false;
+  if (ROLES_SW.includes(name)) return STACK_DEFAULTS[name] ?? false;
   if (!BUGS.includes(name) && define_process_env_default.SOP_GOAL_STACK === "on") return true;
   if (!BUGS.includes(name) && define_process_env_default.SOP_GOAL_STACK === "off") return false;
   return STACK_DEFAULTS[name] ?? false;
 }
-var BUGS, SEG, SEG2, HEADS, TYPES, TYPES_ON, LOST, STACK_DEFAULTS;
+var BUGS, SEG, SEG2, HEADS, TYPES, TYPES_ON, LOST, STACK_DEFAULTS, EXTFAIL, EXTFAIL2, EXTFAIL3, ROLES_SW, MISSING_SW, MEANING;
 var init_switches = __esm({
   "../strategies/goal-rules/switches.mjs"() {
     init_define_process_env();
@@ -1093,7 +1114,25 @@ var init_switches = __esm({
     TYPES = ["typeasks", "typething", "typewish", "typeabsolute", "typebe", "typerulemain", "typefiller", "typemarker", "typewishrule", "typerole"];
     TYPES_ON = ["typeasks", "typething", "typewish", "typeabsolute", "typemarker"];
     LOST = ["relcoord", "thanksfor", "coordrel", "copulamod"];
-    STACK_DEFAULTS = { timekind: true, discourse: true, implicit: false, forpurpose: false, linkscore: true, linkroles: true, ...Object.fromEntries(BUGS.map((b) => [b, b !== "lastline"])), ...Object.fromEntries(SEG.map((b) => [b, b !== "segfragment"])), ...Object.fromEntries(SEG2.map((b) => [b, b === "segfacts"])), ...Object.fromEntries(HEADS.map((b) => [b, b !== "headwrap"])), ...Object.fromEntries(TYPES.map((b) => [b, TYPES_ON.includes(b)])), goalsplit: false, goaltype: false, ...Object.fromEntries(LOST.map((b) => [b, b === "copulamod"])) };
+    STACK_DEFAULTS = { timekind: true, discourse: true, implicit: false, forpurpose: false, linkscore: true, linkroles: true, ...Object.fromEntries(BUGS.map((b) => [b, b !== "lastline"])), ...Object.fromEntries(SEG.map((b) => [b, b !== "segfragment"])), ...Object.fromEntries(SEG2.map((b) => [b, b === "segfacts"])), ...Object.fromEntries(HEADS.map((b) => [b, b !== "headwrap"])), ...Object.fromEntries(TYPES.map((b) => [b, TYPES_ON.includes(b)])), goalsplit: false, goaltype: false, refscore: false, refscoretie: false, strandedask: true, pronounword: true, rootgap: true, afterstatement: true, ...Object.fromEntries(LOST.map((b) => [b, b === "copulamod" || b === "coordrel"])) };
+    EXTFAIL = ["arithop", "numargs", "singular", "whosubject", "validwires", "insitu", "strandedend", "blank"];
+    Object.assign(STACK_DEFAULTS, Object.fromEntries(EXTFAIL.map((b) => [b, true])));
+    EXTFAIL2 = ["askedtime", "ordergiven"];
+    Object.assign(STACK_DEFAULTS, Object.fromEntries(EXTFAIL2.map((b) => [b, true])));
+    EXTFAIL3 = ["phrasaltime", "sofar", "fragsearch", "titleowner"];
+    Object.assign(STACK_DEFAULTS, Object.fromEntries(EXTFAIL3.map((b) => [b, true])));
+    STACK_DEFAULTS.askedwire = true;
+    ROLES_SW = ["hearer", "timespan", "fillerwords"];
+    MISSING_SW = ["indefhead", "particular"];
+    STACK_DEFAULTS.particular = true;
+    STACK_DEFAULTS.hearer = true;
+    STACK_DEFAULTS.timespan = true;
+    STACK_DEFAULTS.relgap = true;
+    STACK_DEFAULTS.relcoord = true;
+    STACK_DEFAULTS.namevalues = true;
+    STACK_DEFAULTS.pairdoers = true;
+    MEANING = ["identity", "goalor", "linkneg", "quantneg", "aspects", "measure", "frames", "dates", "relgapfix"];
+    Object.assign(STACK_DEFAULTS, Object.fromEntries(MEANING.map((b) => [b, true])));
   }
 });
 
@@ -1477,12 +1516,12 @@ var init_legend = __esm({
 });
 
 // ../lib/station-model/tables.mjs
-function stationTables(model3) {
-  const legend = readLegend(model3.legend);
-  legend.variants = new Map(Object.entries(model3.variants ?? {}));
-  const n = legend.stations.length, v = model3.symbols.length;
+function stationTables(model4) {
+  const legend = readLegend(model4.legend);
+  legend.variants = new Map(Object.entries(model4.variants ?? {}));
+  const n = legend.stations.length, v = model4.symbols.length;
   const emission = new Float64Array(n * v);
-  const active = model3.emission.map((row, symbol) => {
+  const active = model4.emission.map((row, symbol) => {
     const stations = [];
     for (let k = 0; k < row.length; k += 2) {
       emission[row[k] * v + symbol] = row[k + 1];
@@ -1493,16 +1532,16 @@ function stationTables(model3) {
   const base = Int32Array.from(legend.stations, (station) => station.like ?? station.index);
   const activeAll = active.map((rows2) => Int32Array.from(legend.stations.filter((station) => rows2.includes(base[station.index])).map((station) => station.index)));
   const book = {
-    symbols: model3.symbols,
-    transition: Float64Array.from(model3.transition),
-    start: Float64Array.from(model3.start),
-    end: Float64Array.from(model3.end),
+    symbols: model4.symbols,
+    transition: Float64Array.from(model4.transition),
+    start: Float64Array.from(model4.start),
+    end: Float64Array.from(model4.end),
     emission,
-    shape: Float64Array.from(model3.shape),
+    shape: Float64Array.from(model4.shape),
     base,
     active: activeAll
   };
-  const index = new Map(model3.symbols.map((symbol, id) => [symbol, id]));
+  const index = new Map(model4.symbols.map((symbol, id) => [symbol, id]));
   return { legend, book, index };
 }
 var init_tables = __esm({
@@ -1692,9 +1731,9 @@ function resolveStationModel(name = DEFAULT_STATION_MODEL) {
   return { name, file: "stations/" + name };
 }
 function openStations(nameOrPath = define_process_env_default.SOP_STATIONS || DEFAULT_STATION_MODEL) {
-  const { name, file: file2 } = resolveStationModel(nameOrPath);
-  if (opened.has(file2)) return opened.get(file2);
-  const { legend, book, index } = stationTables(JSON.parse(asset(file2)));
+  const { name, file } = resolveStationModel(nameOrPath);
+  if (opened.has(file)) return opened.get(file);
+  const { legend, book, index } = stationTables(JSON.parse(asset(file)));
   const STATIONS2 = legend.stations.map((station) => station.name);
   const n = STATIONS2.length, v = book.symbols.length, k = SHAPES.length;
   function posterior(tokens) {
@@ -1769,9 +1808,9 @@ function openStations(nameOrPath = define_process_env_default.SOP_STATIONS || DE
       return { word: token.word, kind: index.has(token.word) ? "known" : symbol.startsWith("~") ? "unknown" : "stem" };
     });
   }
-  const model3 = { name, file: file2, STATIONS: STATIONS2, stationPosteriors: stationPosteriors2, tokenKinds, symbols: v };
-  opened.set(file2, model3);
-  return model3;
+  const model4 = { name, file, STATIONS: STATIONS2, stationPosteriors: stationPosteriors2, tokenKinds, symbols: v };
+  opened.set(file, model4);
+  return model4;
 }
 var DEFAULT_STATION_MODEL, opened, chosen, STATION_MODEL, STATIONS, stationPosteriors;
 var init_stations = __esm({
@@ -2521,7 +2560,7 @@ async function openPilot(metadata, buffer, makeRoles, weightOffset = 0) {
   const labels2 = metadata.labels;
   const allowed = new Map(Object.entries(metadata.allowed).map(([type, ops]) => [type, new Set(ops)]));
   const beam = metadata.reading.beam ?? 1, sync = metadata.reading.sync ?? false;
-  async function expand2(state, kinds2, nextId2, context2) {
+  async function expand3(state, kinds2, nextId2, context2) {
     let legal = legalMoves(state, labels2, allowed);
     if (!legal.length) {
       context2.forced++;
@@ -2580,7 +2619,7 @@ async function openPilot(metadata, buffer, makeRoles, weightOffset = 0) {
           next.push(item);
           continue;
         }
-        for (const [delta, move, nextId2] of await expand2(state, kinds2, id, context2)) {
+        for (const [delta, move, nextId2] of await expand3(state, kinds2, id, context2)) {
           const copy = beam === 1 ? state : state.clone();
           copy.apply(move);
           if (beam > 1 && copy.sincePlace > 12 && next.length + live.length > 1) continue;
@@ -2592,9 +2631,9 @@ async function openPilot(metadata, buffer, makeRoles, weightOffset = 0) {
       if (sync) {
         const buckets = /* @__PURE__ */ new Map();
         for (const item of next) {
-          const bucket2 = item.state.done() ? "done" : item.state.p;
-          if (!buckets.has(bucket2)) buckets.set(bucket2, []);
-          if (buckets.get(bucket2).length < beam) buckets.get(bucket2).push(item);
+          const bucket3 = item.state.done() ? "done" : item.state.p;
+          if (!buckets.has(bucket3)) buckets.set(bucket3, []);
+          if (buckets.get(bucket3).length < beam) buckets.get(bucket3).push(item);
         }
         live = [...buckets.values()].flat();
       } else live = next.slice(0, beam);
@@ -2662,8 +2701,8 @@ async function loadRvssModel(source = new URL("./rvss.zip", import.meta.url)) {
   const metadata = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, headerLength)));
   return { metadata, buffer, weightOffset };
 }
-async function openWorker2({ modelUrl, model: model3 } = {}) {
-  const { metadata, buffer, weightOffset } = model3 ?? await loadRvssModel(modelUrl);
+async function openWorker2({ modelUrl, model: model4 } = {}) {
+  const { metadata, buffer, weightOffset } = model4 ?? await loadRvssModel(modelUrl);
   if (metadata.format !== "rvss-browser-v1") throw Error("Unsupported portable rVSS model format");
   const pilot = await openPilot(metadata, buffer, (words, gaps, tables2, meta) => {
     const gapAtoms = gaps.map((gap2) => Array.from(gap2).slice(0, 3).join(""));
@@ -2700,8 +2739,8 @@ var init_rvss = __esm({
       schema: "syntax",
       async open(options = {}) {
         const worker = await openWorker2(options);
-        const { device, model: model3, kind } = worker.ready;
-        const diagnostics = { projector: "rvss", device, model: model3, kind };
+        const { device, model: model4, kind } = worker.ready;
+        const diagnostics = { projector: "rvss", device, model: model4, kind };
         async function analyse(text) {
           try {
             const input = readerInput(text);
@@ -3448,123 +3487,6 @@ async function createGoalAnnotator({ goalModelURL = defaultURL() } = {}) {
   };
 }
 
-// ../lib/goal-session.mjs
-var ROLES = ["request", "response", "system"];
-function createEntityRegistry() {
-  const entities = [], byNode = /* @__PURE__ */ new Map();
-  const registry = {
-    entities,
-    /** The entity of a node (the node of a thing, a clause, an attachment or a reference), or null. */
-    entityOf: (node3) => byNode.get(node3) ?? null,
-    /** A thing said for the first time: a new entity; a node already known returns its entity. */
-    add(node3, { kind = "thing", number = null, person = null, turn, sentence, word = null, evidence = [] } = {}) {
-      if (byNode.has(node3)) return byNode.get(node3);
-      const e = {
-        id: "e" + (entities.length + 1),
-        kind,
-        number,
-        person,
-        gender: null,
-        turn,
-        sentence,
-        words: word ? [word] : [],
-        evidence: [...evidence],
-        mentions: [{ turn, sentence, word }]
-      };
-      entities.push(e);
-      byNode.set(node3, e);
-      return e;
-    },
-    /** A later mention of an entity: a pronoun, "the X", a name said again. */
-    mention(e, node3, { turn, sentence, word = null } = {}) {
-      if (node3 && !byNode.has(node3)) byNode.set(node3, e);
-      e.mentions.push({ turn, sentence, word });
-      if (word && !e.words.includes(word)) e.words.push(word);
-      return e;
-    },
-    /** What a mention teaches about an entity: a person, a group, a gender (only the first evidence of a gender holds). */
-    learn(e, { person, gender, number, evidence } = {}) {
-      if (person && (!e.person || e.person === "person" && person === "group" && e.number !== "singular")) e.person = person;
-      if (gender && !e.gender) e.gender = gender;
-      if (number && !e.number) e.number = number;
-      if (evidence && !e.evidence.includes(evidence)) e.evidence.push(evidence);
-      return e;
-    },
-    /** A plain view, for the caller and the tests. */
-    list: () => entities.map((e) => ({ ...e, mentions: e.mentions.map((m) => ({ ...m })) }))
-  };
-  return registry;
-}
-async function createGoalSession({ strategy, reader, annotatePieces, goalModelURL }) {
-  const memory = {};
-  let turn = 0, open = true;
-  return {
-    memory,
-    /** The entities mentioned so far (createEntityRegistry), with their ids, number, person and mentions. */
-    entities: () => memory.registry?.list() ?? [],
-    /** send({role, text}) -> {goals: [{kind, sop}], error}. A plain string is sent as a request. */
-    async send(message) {
-      const { role = "request", text } = typeof message === "string" ? { text: message } : message ?? {};
-      if (!open) return { goals: [], error: "The session is closed." };
-      if (!ROLES.includes(role)) return { goals: [], error: `Unknown role "${role}"; expected ${ROLES.join(", ")}.` };
-      if (typeof text !== "string" || !text.trim()) return { goals: [], error: "Expected a nonempty text string." };
-      const pieces = [], errors = [];
-      for (const piece of strategy.piecesOf(text)) {
-        if (piece.attachment) {
-          pieces.push({ ...piece, sop: null });
-          continue;
-        }
-        const { candidates = [], error, hints } = await reader.propose(piece.text);
-        if (!candidates.length) errors.push(`"${piece.text.slice(0, 40)}": ${error ?? "no circuit"}`);
-        pieces.push({ ...piece, sop: candidates[0]?.sop ?? null, ...hints ? { hints } : {} });
-      }
-      if (annotatePieces !== false) {
-        annotatePieces ??= await createGoalAnnotator({ goalModelURL }) ?? false;
-        if (annotatePieces) await annotatePieces(pieces);
-      }
-      const goals = strategy.read(memory, { role, turn: turn++, pieces });
-      return { goals: role === "request" ? goals : [], error: errors.length ? "Unread parts: " + errors.join("; ") : null };
-    },
-    async close() {
-      open = false;
-    }
-  };
-}
-function messagesOf(context2) {
-  if (!context2?.trim()) return [];
-  return context2.split(/\n[ \t]*\n/u).map((text) => text.trim()).filter(Boolean).map((text) => {
-    const role = /^(system|response):\s*/iu.exec(text);
-    return role ? { role: role[1].toLowerCase(), text: text.slice(role[0].length) } : { role: "request", text };
-  });
-}
-function readerMessagesOf(context2, merge) {
-  const out = [];
-  for (const m of messagesOf(context2)) {
-    const last = out.at(-1);
-    if (merge && last && last.role !== "request" && m.role === "request" && (/^\s*(?:[-*•]|\d+[.)])\s+/u.test(m.text) || /:\s*$/u.test(last.text))) {
-      last.text += "\n\n" + m.text;
-      continue;
-    }
-    out.push({ ...m });
-  }
-  return out;
-}
-async function goalsOf({ context: context2, input, strategy, reader, annotatePieces, goalModelURL }) {
-  const session = await createGoalSession({ strategy, reader, annotatePieces, goalModelURL });
-  try {
-    const errors = [];
-    const merge = (await Promise.resolve().then(() => (init_switches(), switches_exports))).stackOn("contextmerge");
-    for (const message of readerMessagesOf(context2, merge)) {
-      const { error } = await session.send(message);
-      if (error) errors.push(error);
-    }
-    const result = await session.send({ role: "request", text: input });
-    return { goals: result.goals, error: [...errors, result.error].filter(Boolean).join("; ") || null };
-  } finally {
-    await session.close();
-  }
-}
-
 // ../lib/semantic-goal.mjs
 init_define_process_env();
 await init_portable_assets();
@@ -3580,9 +3502,9 @@ await init_portable_assets();
 var LEXICON = "lexicon";
 var lexiconPath = (...parts2) => [LEXICON, ...parts2].join("/");
 function readLexicon(...parts2) {
-  const file2 = lexiconPath(...parts2);
-  const text = asset(file2);
-  if (text === void 0) throw Error("Missing lexicon asset: " + file2);
+  const file = lexiconPath(...parts2);
+  const text = asset(file);
+  if (text === void 0) throw Error("Missing lexicon asset: " + file);
   return text;
 }
 
@@ -3651,7 +3573,7 @@ function sequencesIn(words) {
 var valency = (name) => readLexicon("en.valency", name);
 var VERBS = /* @__PURE__ */ new Set();
 var FRAMES = /* @__PURE__ */ new Map();
-for (const file2 of ["verbs.sop", "additions.sop"]) for (const line of valency(file2).split("\n")) {
+for (const file of ["verbs.sop", "additions.sop"]) for (const line of valency(file).split("\n")) {
   const lemma = /lemma="([^"]+)"/u.exec(line)?.[1];
   if (!lemma) continue;
   VERBS.add(lemma);
@@ -3820,6 +3742,16 @@ var atomsOf = (key) => key === "quantity" ? QUANTITY_ATOMS : key === "speaker" ?
 var LINK_KEYS = /* @__PURE__ */ new Set(["given", "depends"]);
 var isLinkingWord = (key) => tables.linking.has(key) || grammarWord(key)?.kind === "linking";
 var ORDERED_KEYS = /* @__PURE__ */ new Set(["name"]);
+var ORDERED_OPERANDS = Object.freeze({ subtract: ["theme"], divide: ["theme"] });
+var conceptOf = (wire) => {
+  const raw = wire.slots.find(([k]) => k === "concept")?.[1];
+  try {
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
+var orderedOperands = (wire, key) => !!ORDERED_OPERANDS[String(conceptOf(wire) ?? "").toLowerCase()]?.includes(key);
 function parseGoalCircuit(sop) {
   return sop.split("\n").filter((line) => line.trim()).map((line, number) => {
     const head = /^@([A-Za-z0-9_.-]+)\s+([a-z][a-z.-]*)(?=\s|$)/u.exec(line);
@@ -3889,7 +3821,9 @@ function checkForm(sop) {
     else findings.push(finding);
   }
   const own = reachable(wires, goal.id, { links: false });
-  if (wires.some((w) => own.has(w.id) && refsOf(w).includes(goal.id))) findings.push({ code: "goal-referred", wire: goal.id });
+  const clause = /* @__PURE__ */ new Set();
+  for (const start2 of refsOf(goal, "property")) for (const id of reachable(wires, start2, { links: false })) if (id !== goal.id) clause.add(id);
+  if (wires.some((w) => own.has(w.id) && !clause.has(w.id) && refsOf(w).includes(goal.id))) findings.push({ code: "goal-referred", wire: goal.id });
   const reached = reachable(wires, goal.id);
   for (const wire of wires) if (!reached.has(wire.id)) findings.push({ code: "loose-wire", wire: wire.id });
   return findings;
@@ -3947,7 +3881,51 @@ function argumentsNeeded(wire, { seen, referrers, head }) {
   if (frames.size && [...frames].every((f) => !OBJECT_FREE_FRAMES.has(f))) needs.push("object");
   return needs;
 }
+function gapOf(finding, byId) {
+  if (finding.code === "missing-argument") return finding.key === "object" ? "missing-object" : "missing-doer";
+  if (finding.code === "missing-wire") return "dangling-reference";
+  if (finding.code === "undecided-reference") return "undecided-reference";
+  const wire = byId.get(finding.wire), keys2 = new Set(wire?.slots.map(([k]) => k) ?? []);
+  if (["tense", "aspect", "modality"].some((k) => keys2.has(k)) || wire?.slots.some(([k, v]) => k === "polarity" && v === "asked")) return "no-verb";
+  return ROLE_KEYS.some((k) => keys2.has(k)) ? "no-content" : "fragment";
+}
+var NOT_CRITERIA = /* @__PURE__ */ new Set([
+  "tense",
+  "aspect",
+  "modality",
+  "polarity",
+  "mood",
+  "speaker",
+  "focus",
+  "certainty",
+  "emphasis",
+  "attitude",
+  "degree",
+  "inferred",
+  "given",
+  "depends"
+]);
 var STANDARD_HEADS = /* @__PURE__ */ new Set(["be", "amount"]);
+function unresolvedThing(wire) {
+  if (kindOfType(wire.type) !== "query") return false;
+  if (wire.slots.some(([k]) => VERBAL_KEYS.includes(k) || k === "polarity")) return false;
+  return wire.slots.some(([k, v]) => !NOT_CRITERIA.has(k) && v !== "asked");
+}
+var pointsAway = (word) => grammarWord(word)?.outcomes.includes("reference") || isClass(word, "pronoun") || isClass(word, "demonstrative");
+function checkComplete(sop) {
+  let wires;
+  try {
+    wires = parseGoalCircuit(sop);
+  } catch (error) {
+    return [{ code: "not-a-circuit", gap: "form", message: error.message }];
+  }
+  const byId = new Map(wires.map((w) => [w.id, w]));
+  const findings = checkCircuit(wires, goalSchemaChecked, { complete: true, needs: argumentsNeeded, atoms: atomsOf }).filter((f) => ["missing-content", "missing-argument", "missing-wire"].includes(f.code)).filter((f) => !(f.code === "missing-content" && byId.has(f.wire) && unresolvedThing(byId.get(f.wire))));
+  for (const wire of wires) for (const [key, raw] of wire.slots) {
+    if (key === "concept" && valueKind(raw) === "string" && pointsAway(JSON.parse(raw))) findings.push({ code: "undecided-reference", wire: wire.id, key, value: JSON.parse(raw) });
+  }
+  return findings.map((f) => ({ ...f, gap: gapOf(f, byId) }));
+}
 var keyRank = (key) => {
   const i = goalSchema.order.indexOf(key);
   return i < 0 ? 1e6 : i;
@@ -3970,6 +3948,7 @@ function goalCore(sop) {
     return keys2.flatMap((key) => {
       const values = wire.slots.filter(([k]) => k === key);
       if (ORDERED_KEYS.has(key)) return values;
+      if (values.length > 1 && orderedOperands(wire, key)) return values.map(([k, raw], i) => [`${k}#${i + 1}`, raw]);
       const label2 = (raw) => raw.startsWith("$") ? signature2(raw.slice(1), [...path, wire.id]) : raw;
       return values.sort((a, b) => label2(a[1]) < label2(b[1]) ? -1 : label2(a[1]) > label2(b[1]) ? 1 : 0);
     });
@@ -4071,7 +4050,7 @@ function validateGoals({ context: context2 = "", input, goals, syntax }) {
   const strings = allWires.flatMap((w) => valuesOf(w).filter(([key]) => key !== "text").map(([key, v]) => ({ wire: w, key, value: v })));
   const valueSet = /* @__PURE__ */ new Set([
     ...strings.map((s) => s.value.toLowerCase()),
-    ...allWires.flatMap((w) => w.slots.filter(([, raw2]) => valueKind(raw2) === "integer").map(([, raw2]) => raw2)),
+    ...allWires.flatMap((w) => w.slots.filter(([, raw2]) => ["integer", "decimal"].includes(valueKind(raw2))).map(([, raw2]) => raw2)),
     ...strings.flatMap((s) => s.value.match(/\d+/gu) ?? []),
     // the numbers inside a written value ("1/4")
     ...strings.flatMap((s) => s.value.includes("-") ? s.value.toLowerCase().split("-") : []),
@@ -4100,9 +4079,11 @@ function validateGoals({ context: context2 = "", input, goals, syntax }) {
     return null;
   };
   const lower6 = inputWords.map((w) => w.text.toLowerCase()), inRun = new Array(lower6.length).fill(false);
+  const runValues = /* @__PURE__ */ new Set();
   for (const { row, at: at2 } of sequencesIn(lower6)) {
-    const key = one(row, "key"), mark = one(row, "mark");
-    if (key && present.has("key:" + key) || (mark === "scope" || mark === "limit") && present.has("type:constraint")) {
+    const key = one(row, "key"), mark = one(row, "mark"), role = one(row, "role");
+    if (role && one(row, "value") && present.has("key:" + role)) runValues.add(one(row, "value").toLowerCase());
+    if (key && present.has("key:" + key) || (mark === "scope" || mark === "limit") && present.has("type:constraint") || role && present.has("key:" + role)) {
       for (let k = 0; k < row.words.length; k++) inRun[at2 + k] = true;
     }
   }
@@ -4113,6 +4094,7 @@ function validateGoals({ context: context2 = "", input, goals, syntax }) {
     }
   }
   const nuanceWord = (at2) => at2 >= 0 && at2 < inputWords.length && [...baseForms(inputWords[at2].text)].some((f) => nuanceWords.has(f.toLowerCase()));
+  let contentWords = 0;
   inputWords.forEach((word, at2) => {
     if (nuanceWord(at2)) return;
     if (nuanceWord(at2 + 1) && [...nuanceWords.values()].includes(word.text.toLowerCase())) return;
@@ -4126,6 +4108,7 @@ function validateGoals({ context: context2 = "", input, goals, syntax }) {
       else if (!numberFound && owner !== null && !grammar.outcomes.some((o) => presentOf[owner].has(o))) add2("grammar", { code: "grammar-word-unaccounted-in-goal", word: word.text, at: at2, goal: owner, may: grammar.outcomes });
       return;
     }
+    contentWords++;
     if (isNumber2) {
       if (!numberFound) add2("content", { code: "content-word-missing", word: word.text, at: at2 });
       return;
@@ -4138,7 +4121,7 @@ function validateGoals({ context: context2 = "", input, goals, syntax }) {
   const raw = (context2 + "\n" + input).split(/\s+/u).map((t) => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}%+]+$/gu, "")).filter(Boolean);
   const session = new Set([...wordsOf(context2 + "\n" + input).map((w) => w.text), ...raw].flatMap((w) => [...baseForms(w)].map((f) => f.toLowerCase())));
   for (const { wire, key, value } of strings) {
-    if (wire.slots.some(([k, v]) => k === "inferred" && v === key) || key === "concept" && STANDARD_HEADS.has(value)) continue;
+    if (wire.slots.some(([k, v]) => k === "inferred" && v === key) || key === "concept" && STANDARD_HEADS.has(value) || runValues.has(value.toLowerCase())) continue;
     const parts2 = value.toLowerCase().split("-").filter(Boolean);
     if (key === "concept" && [...baseForms(value)].some((f) => session.has(f.toLowerCase()))) continue;
     if (!session.has(value.toLowerCase()) && !(parts2.length > 1 && parts2.every((p) => session.has(p)))) add2("invented", { code: "invented-word", goal: parsed.findIndex((ws) => ws.includes(wire)), wire: wire.id, key, value });
@@ -4196,7 +4179,180 @@ function validateGoals({ context: context2 = "", input, goals, syntax }) {
       if (!holds3) add2("syntax", { code: "split-from-syntax", words });
     }
   }
-  return { valid: !findings.length, findings };
+  const missing = findings.filter((f) => f.code === "content-word-missing").length;
+  return { valid: !findings.length, findings, coverage: { contentWords, missing, covered: contentWords - missing } };
+}
+
+// ../lib/goal-session.mjs
+var ROLES = ["request", "response", "system"];
+function createEntityRegistry() {
+  const entities = [], byNode = /* @__PURE__ */ new Map();
+  const registry = {
+    entities,
+    /** The entity of a node (the node of a thing, a clause, an attachment or a reference), or null. */
+    entityOf: (node3) => byNode.get(node3) ?? null,
+    /** A thing said for the first time: a new entity; a node already known returns its entity. */
+    add(node3, { kind = "thing", number = null, person = null, turn, sentence, word = null, evidence = [] } = {}) {
+      if (byNode.has(node3)) return byNode.get(node3);
+      const e = {
+        id: "e" + (entities.length + 1),
+        kind,
+        number,
+        person,
+        gender: null,
+        turn,
+        sentence,
+        words: word ? [word] : [],
+        evidence: [...evidence],
+        mentions: [{ turn, sentence, word }]
+      };
+      entities.push(e);
+      byNode.set(node3, e);
+      return e;
+    },
+    /** A later mention of an entity: a pronoun, "the X", a name said again. */
+    mention(e, node3, { turn, sentence, word = null } = {}) {
+      if (node3 && !byNode.has(node3)) byNode.set(node3, e);
+      e.mentions.push({ turn, sentence, word });
+      if (word && !e.words.includes(word)) e.words.push(word);
+      return e;
+    },
+    /** What a mention teaches about an entity: a person, a group, a gender (only the first evidence of a gender holds). */
+    learn(e, { person, gender, number, evidence } = {}) {
+      if (person && (!e.person || e.person === "person" && person === "group" && e.number !== "singular")) e.person = person;
+      if (gender && !e.gender) e.gender = gender;
+      if (number && !e.number) e.number = number;
+      if (evidence && !e.evidence.includes(evidence)) e.evidence.push(evidence);
+      return e;
+    },
+    /** A plain view, for the caller and the tests. */
+    list: () => entities.map((e) => ({ ...e, mentions: e.mentions.map((m) => ({ ...m })) }))
+  };
+  return registry;
+}
+async function createGoalSession({ strategy, reader, annotatePieces, goalModelURL }) {
+  const memory = {}, said = [];
+  let turn = 0, open = true;
+  return {
+    memory,
+    /** The entities mentioned so far (createEntityRegistry), with their ids, number, person and mentions. */
+    entities: () => memory.registry?.list() ?? [],
+    /** send({role, text}) -> {goals: [{kind, sop}], error}. A plain string is sent as a request. */
+    async send(message) {
+      const { role = "request", text } = typeof message === "string" ? { text: message } : message ?? {};
+      if (!open) return { goals: [], error: "The session is closed." };
+      if (!ROLES.includes(role)) return { goals: [], error: `Unknown role "${role}"; expected ${ROLES.join(", ")}.` };
+      if (typeof text !== "string" || !text.trim()) return { goals: [], error: "Expected a nonempty text string." };
+      const pieces = [], errors = [];
+      for (const piece of strategy.piecesOf(text)) {
+        if (piece.attachment) {
+          pieces.push({ ...piece, sop: null });
+          continue;
+        }
+        const { candidates = [], error: error2, hints } = await reader.propose(piece.text);
+        if (!candidates.length) errors.push(`"${piece.text.slice(0, 40)}": ${error2 ?? "no circuit"}`);
+        pieces.push({ ...piece, sop: candidates[0]?.sop ?? null, ...hints ? { hints } : {} });
+      }
+      if (annotatePieces !== false) {
+        annotatePieces ??= await createGoalAnnotator({ goalModelURL }) ?? false;
+        if (annotatePieces) await annotatePieces(pieces);
+      }
+      const goals = strategy.read(memory, { role, turn: turn++, pieces });
+      const before4 = said.map((m) => (m.role === "request" ? "" : m.role + ": ") + m.text).join("\n\n");
+      said.push({ role, text });
+      const error = errors.length ? "Unread parts: " + errors.join("; ") : null;
+      if (role !== "request") return { goals: [], error };
+      return { ...diagnose(goals, before4, text), error };
+    },
+    async close() {
+      open = false;
+    }
+  };
+}
+function diagnose(goals, context2, input) {
+  let result;
+  try {
+    result = validateGoals({ context: context2, input, goals: goals.map((g) => g.sop) });
+  } catch (e) {
+    return { goals: goals.map((g) => ({ ...g, status: "unknown", issues: [{ check: "validate", code: "validation-failed", message: e.message }] })), unresolved: [], coverage: null };
+  }
+  const out = goals.map((g, i) => {
+    const issues = result.findings.filter((f) => f.goal === i);
+    let gaps = [];
+    try {
+      gaps = checkComplete(g.sop);
+    } catch {
+    }
+    let undecidedRole = [];
+    try {
+      undecidedRole = parseGoalCircuit(g.sop).flatMap((w) => w.slots.filter(([k]) => isLinkingWord(k)).map(([key]) => ({ check: "ambiguous", code: "undecided-role", wire: w.id, key })));
+    } catch {
+    }
+    const all = [...issues, ...gaps.map((x) => ({ check: "complete", ...x })), ...undecidedRole];
+    const status = issues.some((f) => f.check === "form" && !["shown-reply-stand-in", "linking-word-key"].includes(f.code)) ? "invalid" : gaps.some((x) => x.gap === "undecided-reference" || x.code === "undecided-reference") || undecidedRole.length ? "ambiguous" : all.length ? "partial" : "complete";
+    return { ...g, status, issues: all };
+  });
+  const unresolved = result.findings.filter((f) => f.code === "content-word-missing" || f.code === "grammar-word-unaccounted").map((f) => ({ word: f.word, at: f.at, kind: f.check === "content" ? "content" : "grammar", ...f.may ? { may: f.may } : {} }));
+  return { goals: out, unresolved, coverage: result.coverage };
+}
+function messagesOf(context2) {
+  const list = structuredMessages(context2);
+  if (list) return list;
+  if (!context2?.trim()) return [];
+  return context2.split(/\n[ \t]*\n/u).map((text) => text.trim()).filter(Boolean).map((text) => {
+    const role = /^(system|response):\s*/iu.exec(text);
+    return role ? { role: role[1].toLowerCase(), text: text.slice(role[0].length) } : { role: "request", text };
+  });
+}
+var ROLE_ALIASES = { user: "request", assistant: "response", request: "request", response: "response", system: "system" };
+function structuredMessages(context2) {
+  let list = context2;
+  if (typeof context2 === "string") {
+    if (!/^\s*\[\s*\{/u.test(context2)) return null;
+    try {
+      list = JSON.parse(context2);
+    } catch {
+      return null;
+    }
+  }
+  if (!Array.isArray(list)) return null;
+  return list.map((m) => {
+    const role = ROLE_ALIASES[String(m?.role ?? "").toLowerCase()], text = m?.text ?? m?.content;
+    if (!role || typeof text !== "string") throw Error(`A context message needs a role (${Object.keys(ROLE_ALIASES).join(", ")}) and a text: ${JSON.stringify(m).slice(0, 80)}`);
+    return { role, text };
+  }).filter((m) => m.text.trim());
+}
+function contextMessages(context2, { merge = false } = {}) {
+  return structuredMessages(context2) ?? readerMessagesOf(context2, merge);
+}
+function readerMessagesOf(context2, merge) {
+  const list = structuredMessages(context2);
+  if (list) return list;
+  const out = [];
+  for (const m of messagesOf(context2)) {
+    const last = out.at(-1);
+    if (merge && last && last.role !== "request" && m.role === "request" && (/^\s*(?:[-*•]|\d+[.)])\s+/u.test(m.text) || /:\s*$/u.test(last.text))) {
+      last.text += "\n\n" + m.text;
+      continue;
+    }
+    out.push({ ...m });
+  }
+  return out;
+}
+async function goalsOf({ context: context2, input, strategy, reader, annotatePieces, goalModelURL }) {
+  const session = await createGoalSession({ strategy, reader, annotatePieces, goalModelURL });
+  try {
+    const errors = [];
+    const merge = (await Promise.resolve().then(() => (init_switches(), switches_exports))).stackOn("contextmerge");
+    for (const message of contextMessages(context2, { merge })) {
+      const { error } = await session.send(message);
+      if (error) errors.push(error);
+    }
+    const result = await session.send({ role: "request", text: input });
+    return { goals: result.goals, error: [...errors, result.error].filter(Boolean).join("; ") || null, unresolved: result.unresolved, coverage: result.coverage };
+  } finally {
+    await session.close();
+  }
 }
 
 // ../strategies/goal-rules/index.mjs
@@ -4226,7 +4382,7 @@ function blocksOf(text) {
   return blocks;
 }
 var plainBlocks = (text) => text.split(/\n[ \t]*\n/u).map((b) => b.replace(/^\s*\n|\s+$/gu, "")).filter((b) => b.trim()).map((b) => ({ text: b }));
-var codeMarks = (text) => (text.match(/[{}()[\];=<>_#$\\|]/gu) ?? []).length;
+var codeMarks = (text) => ((stackOn("blank") ? text.replace(/(^|\s)_{2,}(?=\s|[.?!]?$)/gu, "$1") : text).match(/[{}()[\];=<>_#$\\|]/gu) ?? []).length;
 function looksLikeCode(text) {
   const lines = text.split("\n");
   if (lines.length > 1 && lines.slice(1).some((line) => /^(?: {2,}|\t)\S/u.test(line))) return true;
@@ -4605,7 +4761,7 @@ init_switches();
 var lower2 = (t) => (t ?? "").toLowerCase();
 var ACT_WORDS = (() => {
   const s = /* @__PURE__ */ new Set();
-  for (const r of tables.sequences) for (const w of r.words) s.add(w);
+  for (const r of tables.sequences) if (!one(r, "switch") || stackOn(one(r, "switch"))) for (const w of r.words) s.add(w);
   return s;
 })();
 function fw(word) {
@@ -4680,6 +4836,7 @@ function nodeFeatures(n) {
 var model;
 function loadModel() {
   if (model !== void 0) return model;
+  const file = "bundled model/goalscore";
   const text = asset("model/goalscore");
   model = text === void 0 ? null : JSON.parse(text);
   if (!model && (stackOn("goalsplit") || stackOn("goaltype"))) console.error("goalscore: no model at " + file + "; the rules choose");
@@ -4927,6 +5084,7 @@ function linkFeatures(ctx, w, site = {}, facts = {}) {
 var model2;
 function loadModel2() {
   if (model2 !== void 0) return model2;
+  const file = "bundled model/linkscore";
   const text = asset("model/linkscore");
   model2 = text === void 0 ? null : JSON.parse(text);
   if (!model2) console.error("linkscore: no model at " + file + "; the first candidate is kept");
@@ -4957,6 +5115,72 @@ function chooseRole(ctx, w, options, facts) {
 function logLinkDecision(ctx, w, roles, facts) {
   if (define_process_env_default.SOP_GOAL_LINKSCORE_LOG !== "on") return;
   (ctx.memory.linkExamples ??= []).push({ wire: ctx.site?.rel?.id ?? null, w, roles, features: linkFeatures(ctx, w, ctx.site, facts) });
+}
+
+// ../strategies/goal-rules/arith.mjs
+init_define_process_env();
+var OPERATORS = /* @__PURE__ */ new Map([
+  ["plus", "add"],
+  ["+", "add"],
+  ["and", null],
+  ["minus", "subtract"],
+  ["-", "subtract"],
+  ["\u2212", "subtract"],
+  ["less", null],
+  ["times", "multiply"],
+  ["x", "multiply"],
+  ["\xD7", "multiply"],
+  ["*", "multiply"],
+  ["multiplied by", "multiply"],
+  ["divided by", "divide"],
+  ["over", null],
+  ["/", "divide"],
+  ["\xF7", "divide"]
+]);
+var operationOf = (word) => OPERATORS.get((word ?? "").toLowerCase().trim().replace(/\s+/gu, " ")) ?? null;
+var NUM = String.raw`\d+(?:\.\d+)?`;
+function inlineExpression(text) {
+  const t = (text ?? "").trim();
+  if (/^\d{4}-\d{2}(?:-\d{2})?$/u.test(t)) return null;
+  const m = new RegExp(String.raw`^(${NUM})\s*([+\-−*×x/÷])\s*(${NUM})((?:\s*[+\-−*×x/÷]\s*${NUM})*)$`, "u").exec(t);
+  if (!m) return null;
+  const signs = t.match(/[+\-−*×x/÷]/gu);
+  if (signs.some((s) => s !== m[2])) return null;
+  const operation = operationOf(m[2]);
+  return operation ? { operation, operands: t.match(new RegExp(NUM, "gu")).map(Number) } : null;
+}
+var isOperand = (v) => v?.num !== void 0 || v?.word !== void 0 && !!numberOf(v.word) && ["numeral", "cardinal"].includes(numberOf(v.word).kind) || !!v?.node?.operation;
+
+// ../strategies/goal-rules/dates.mjs
+init_define_process_env();
+var ISO = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/u;
+function isoDate(text) {
+  const m = ISO.exec(String(text ?? "").trim());
+  return m ? { year: Number(m[1]), month: Number(m[2]), ...m[3] ? { day: Number(m[3]) } : {} } : null;
+}
+function dateExists({ year, month, day }) {
+  if (month !== void 0 && (month < 1 || month > 12)) return false;
+  if (day === void 0) return true;
+  const d = new Date(Date.UTC(year ?? 2e3, (month ?? 1) - 1, day));
+  return day >= 1 && d.getUTCMonth() === (month ?? 1) - 1 && d.getUTCDate() === day;
+}
+var MONTHS = /* @__PURE__ */ new Map();
+for (let m = 0; m < 12; m++) for (const style of ["long", "short"]) {
+  const name = new Intl.DateTimeFormat("en", { month: style, timeZone: "UTC" }).format(new Date(Date.UTC(2e3, m, 15))).toLowerCase();
+  MONTHS.set(name, m + 1);
+  MONTHS.set(name.replace(/\.$/u, ""), m + 1);
+}
+var monthOf = (word) => MONTHS.get(String(word ?? "").toLowerCase().replace(/\.$/u, "")) ?? null;
+var yearLike = (v) => Number.isInteger(v) && v >= 1e3 && v <= 2099;
+function dateNode(parts2, written, extra = {}) {
+  if (!dateExists(parts2)) {
+    const n2 = node("thing", { sign: "known", concept: "date", ...extra });
+    n2.names.push(written);
+    return n2;
+  }
+  const n = node("thing", { type: "info", sign: "new", concept: "date", ...extra });
+  for (const key of ["year", "month", "day"]) if (parts2[key] !== void 0) put(n, key, { num: parts2[key] });
+  return n;
 }
 
 // ../strategies/goal-rules/clauses.mjs
@@ -5029,10 +5253,10 @@ function convertPiece(memory, part, piece) {
   ctx.titleCase = !!part.shoutedText && grammarOn();
   ctx.spans = wordsOf(piece.text);
   ctx.pieceText = piece.text;
-  const partWords = ctx.spans.map((w) => lower4(w.text));
-  ctx.partWords = partWords;
+  const partWords2 = ctx.spans.map((w) => lower4(w.text));
+  ctx.partWords = partWords2;
   ctx.scope = /* @__PURE__ */ new Set();
-  for (const { row, at: at2 } of sequencesIn(partWords)) if (one(row, "mark") === "scope") for (let k = 0; k < row.words.length; k++) ctx.scope.add(at2 + k);
+  for (const { row, at: at2 } of sequencesIn(partWords2)) if (one(row, "mark") === "scope") for (let k = 0; k < row.words.length; k++) ctx.scope.add(at2 + k);
   const tied = /* @__PURE__ */ new Set();
   for (const w of wires) {
     if (w.type === "syntax.relation") refs2(w, "to").forEach((id) => tied.add(id));
@@ -5114,7 +5338,11 @@ function repairs(ctx) {
   }
   for (const r of wires.filter((w) => w.type === "syntax.relation" && ["'s", "\u2019s"].includes(val(w, "marker")))) {
     const X = ctx.byId.get(refs2(r, "from")[0]), Y = ctx.byId.get(refs2(r, "to")[0]);
-    if (X?.type !== "syntax.nominal" || Y?.type !== "syntax.nominal" || X.slots.length !== 1) continue;
+    if (X?.type !== "syntax.nominal" || Y?.type !== "syntax.nominal") continue;
+    if (X.slots.length !== 1) {
+      if (stackOn("titleowner")) titleOwner(ctx, wires, r, X, Y, drop3);
+      continue;
+    }
     const [xh, yh] = [val(X, "head") ?? "", val(Y, "head") ?? ""];
     if (!capitalised(xh) || !capitalised(yh) || /\s/u.test(xh + yh) || vals2(Y, "dependent").some((d) => !rowOf(lower4(d), "article"))) continue;
     if (wires.some((w) => w !== r && w.type === "syntax.relation" && refs2(w, "from")[0] === Y.id)) continue;
@@ -5140,10 +5368,12 @@ function convertRoot(ctx, root) {
     const conjuncts = refs2(root, "conjunct").map((id) => ctx.byId.get(id));
     if (conjuncts.every((c) => c?.type === "syntax.clause")) {
       let subject = null;
+      const before4 = ctx.units.length;
       for (const c of conjuncts) {
         const unit2 = clauseUnit(ctx, c, { inheritedSubject: refs2(c, "subject").length || formOf(c) === "imperative" ? null : subject, extraRelations: ctx.relsFrom.get(root.id) ?? [] });
         subject = unit2?.subjectValues ?? subject;
       }
+      if (stackOn("goalor") && lower4(vals2(root, "conjunction")[0] ?? "") === "or") alternativeGoals(ctx, before4);
       return;
     }
   }
@@ -5164,6 +5394,16 @@ function convertRoot(ctx, root) {
     coordinated
   }));
   if (things.length > 1) count(ctx.memory, "coordinatedThingsAsGoals", things.length - 1);
+}
+function alternativeGoals(ctx, before4) {
+  const made = ctx.units.slice(before4);
+  const clauses = made.filter((u) => u.kind === "clause" && u.node);
+  if (clauses.length < 2) return;
+  const first2 = clauses[0];
+  const choice = node("event", { concept: null, mood: first2.mood, part: ctx.part.index, position: first2.position });
+  for (const u of clauses) put(choice, "either", { node: u.node });
+  ctx.units.splice(before4, made.length, ...made.filter((u) => !clauses.includes(u)), { ...first2, node: choice });
+  count(ctx.memory, "alternativeGoals", clauses.length);
 }
 function holds(name, facts) {
   return !!facts[name];
@@ -5188,6 +5428,11 @@ function clauseUnit(ctx, clause, { inheritedSubject, extraRelations = [] }) {
     made = discourseUnits(ctx, discourse, position);
   }
   void made;
+  if (ctx.insitu && result.mood === "statement" && result.node) {
+    result = { ...result, mood: "question" };
+    count(ctx.memory, "insituQuestions");
+  }
+  ctx.insitu = false;
   if (result.mood === "expressive" || !result.node) return result;
   for (const w of discourse.flatMap(splitWords).map(lower4)) {
     const row = nuanceRow(w);
@@ -5302,16 +5547,22 @@ function expressiveNode(phrase) {
   return n;
 }
 function convertClause(ctx, clause, options) {
-  ctx.visiting ??= /* @__PURE__ */ new Set();
-  if (ctx.visiting.has(clause.id)) {
+  return enterWire(ctx, clause.id, { mood: "statement", node: null }, () => convertClauseOnce(ctx, clause, options));
+}
+function enterWire(ctx, id, onCycle, convert) {
+  ctx.activeWires ??= /* @__PURE__ */ new Set();
+  ctx.convertedWires ??= /* @__PURE__ */ new Set();
+  if (ctx.activeWires.has(id)) {
     count(ctx.memory, "syntaxCycles");
-    return { mood: "statement", node: null };
+    return onCycle;
   }
-  ctx.visiting.add(clause.id);
+  if (ctx.convertedWires.has(id)) count(ctx.memory, "syntaxShared");
+  ctx.activeWires.add(id);
   try {
-    return convertClauseOnce(ctx, clause, options);
+    return convert();
   } finally {
-    ctx.visiting.delete(clause.id);
+    ctx.activeWires.delete(id);
+    ctx.convertedWires.add(id);
   }
 }
 function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelations = [], nested = null }) {
@@ -5400,6 +5651,14 @@ function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelation
     mood = "statement";
     count(memory, "typeAbsolute");
   }
+  if (!nested && stackOn("whosubject") && (mood === "statement" || mood === "request" && form === "nonfinite") && subjectId && verbWord) {
+    const sw = ctx.byId.get(subjectId);
+    const asks = sw?.type === "syntax.nominal" && (isClass(lower4(val(sw, "head") ?? ""), "question") && !vals2(sw, "dependent").length || vals2(sw, "dependent").some((d) => isClass(lower4(d), "question")));
+    if (asks && (ctx.first.get(subjectId) ?? Infinity) <= Math.min(...[...ctx.first.values()]) && opensAsking(ctx.part.text)) {
+      mood = "question";
+      count(memory, "subjectQuestions");
+    }
+  }
   if (mood === "expressive") return { mood, node: null };
   if (mood === "fragment" && !nested) return fragment(ctx, clause, { relations, modifiers, complements, subjectId, facts });
   let verb = mainVerb(verbWord);
@@ -5413,14 +5672,23 @@ function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelation
   const participle = /participle|past/u.test(verb.form);
   const passive = hasBe && participle && verb.lemma !== "be" && verb.form !== "ing";
   if (verb.form === "ing" && hasBe) aspect = "progressive";
-  if (hasHave && (participle || auxRows.some((r) => one(r, "word") === "been"))) aspect = "perfect";
+  if (hasHave && (participle || auxRows.some((r) => one(r, "word") === "been"))) aspect = aspect === "progressive" && stackOn("aspects") ? "perfect progressive" : "perfect";
   if (verb.modal && verb.modality && mood !== "request") modality ??= verb.modality;
   tense ??= /past/u.test(verb.form) && !auxRows.length ? "past" : "present";
   if (nested && form === "nonfinite") tense = null;
   const polarity = facts.negation ? "negative" : form === "interrogative" && !questionWords.length && mood !== "request" ? "asked" : null;
   if (particle) verb = { ...verb, lemma: verb.lemma + "-" + lower4(particle.text) };
   if (particle && stackOn("headphrasal")) {
-    const next = relations.find((r) => !r.repaired && ctx.first.get(r.id) === particle.first + 1 && splitWords(vals2(r, "marker").join(" ")).length === 1);
+    let next = relations.find((r) => !r.repaired && ctx.first.get(r.id) === particle.first + 1 && splitWords(vals2(r, "marker").join(" ")).length === 1);
+    if (next && stackOn("phrasaltime")) {
+      const rows2 = (tables.linking.get(lower4(vals2(next, "marker").join(" "))) ?? []).filter((row) => !one(row, "switch") || stackOn(one(row, "switch")));
+      const timeRow = (row) => ["sure", "role", "may"].some((k) => row.attrs[k]?.includes("time"));
+      const opensClause = ctx.byId.get(refs2(next, "to")[0])?.type === "syntax.clause";
+      if (rows2.length && (opensClause && rows2.some(timeRow) || rows2.every((row) => row.attrs.sure?.includes("time")))) {
+        next = null;
+        count(memory, "phrasalTimeKept");
+      }
+    }
     if (next) {
       verb = { ...verb, lemma: verb.lemma + "-" + lower4(vals2(next, "marker").join(" ")) };
       (ctx.absorbed ??= /* @__PURE__ */ new Set()).add(next.id);
@@ -5452,8 +5720,19 @@ function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelation
   const assigned = assignedTask(info);
   if (assigned) return assigned;
   if (verb.lemma === "be" && !auxRows.some((r) => one(r, "chain") !== "be" && one(r, "chain") !== "do" && one(r, "chain") !== "modal") && (complements.length || modifiers.length || repaired.length || subjectHead === "there")) {
+    let emph = null;
+    if (stackOn("fillerwords") && info.modifiers.length > 1) {
+      const row = info.modifiers.map((m) => emphasisRow(lower4(m.text))).find(Boolean);
+      if (row) {
+        emph = row;
+        info.modifiers = info.modifiers.filter((m) => !emphasisRow(lower4(m.text)));
+      }
+    }
     const collapsed = copula(info);
-    if (collapsed) return collapsed;
+    if (collapsed) {
+      if (emph && collapsed.node) putNuance(collapsed.node, emph);
+      return collapsed;
+    }
   }
   return event(info);
 }
@@ -5550,6 +5829,7 @@ function headWordIndex(ctx, wire) {
   if (wire?.type !== "syntax.nominal") return null;
   return positioned(ctx, wire, "head").at(-1)?.first ?? null;
 }
+var timeLoose = (ctx, wire) => (ctx.part?.timekind?.[headWordIndex(ctx, wire) ?? -1] ?? 0) >= 0.2;
 var timeKind = (ctx, wire) => timeAt(ctx.part, headWordIndex(ctx, wire)) === "time";
 var timeRead = (ctx, wire) => stackOn("timekind") && typeof ctx.part?.timekind?.[headWordIndex(ctx, wire) ?? -1] === "number";
 var splitWords = (text) => text.split(/\s+/u).map((w) => w.replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’%+]+$/gu, "")).filter(Boolean);
@@ -5614,6 +5894,12 @@ function event(info) {
   }
   const nominal2 = info.complements.filter((id) => {
     const wire = ctx.byId.get(id), noun = wire?.type === "syntax.nominal" && vals2(wire, "dependent").some((d) => isClass(d, "question")) && nounBase(val(wire, "head") ?? "").lemma;
+    if (noun && stackOn("askedtime") && !has(n, "time") && vals2(wire, "dependent").flatMap(splitWords).map(lower4).some((d) => d === "what" || d === "which") && !vals2(wire, "dependent").flatMap(splitWords).map(lower4).some((d) => d === "how") && (timeKind(ctx, wire) || passive && stackOn("askedwire") && timeLoose(ctx, wire)) && !/\bwhat\s+if\b/iu.test(ctx.part.text ?? "")) {
+      put(n, "time", askedValue(ctx, wire, noun));
+      ctx.insitu = true;
+      count(ctx.memory, "askedTimeNoun");
+      return false;
+    }
     if (!noun || !goalSchema.slots[noun] || ["concept", "name", "text"].includes(noun) || !ROLES2.has(noun)) return true;
     put(n, noun, { atom: "asked" });
     return false;
@@ -5643,9 +5929,13 @@ function event(info) {
     }
     return true;
   });
-  const personComplement = compValues.length === 1 && compValues[0].values.every(isPerson);
+  const personComplement = compValues.length === 1 && compValues[0].values.every((v) => personLike(ctx, v));
+  const objectControl = compValues.length === 1 && clauseThemes.length > 0 && frameOf(verb.lemma, "control") === "object";
+  const predicative = compValues.length === 2 && frameOf(verb.lemma, "predicative") === "object";
+  if (objectControl || predicative) count(ctx.memory, "verbFrames");
   compValues.forEach(({ values }, i) => {
-    const role = compValues.length >= 2 && i === 0 ? "recipient" : compValues.length === 1 && clauseThemes.length && personComplement ? "recipient" : "theme";
+    const hearer = stackOn("hearer") && compValues.length === 1 && personComplement && one(tables.verbs.get(verb.lemma) ?? { attrs: {} }, "hearer") === "yes";
+    const role = predicative ? i === 0 ? "theme" : "result" : objectControl ? "recipient" : compValues.length >= 2 && i === 0 ? "recipient" : compValues.length === 1 && (clauseThemes.length || hearer) && personComplement ? "recipient" : "theme";
     for (const v of values) put(n, role, v);
   });
   const firstComp = info.complements.length ? Math.min(...info.complements.map((id) => ctx.first.get(id) ?? Infinity)) : Infinity;
@@ -5660,17 +5950,32 @@ function event(info) {
     count(ctx.memory, "resultStates");
   }
   modifiersOf(info, n);
+  if (stackOn("blank") && vals2(clause, "modifier").some((m) => /^_{2,}$/u.test(m.trim()))) {
+    put(n, "theme", { atom: "asked" });
+    ctx.insitu = true;
+    count(ctx.memory, "blankAsked");
+  }
   const themeBefore = has(n, "theme");
   for (const r of [...info.relations, ...info.repaired.map((x) => ({ repaired: x }))]) relation2(info, n, r);
   if (info.facts.quantity_asked && !(stackOn("linkroles") ? themeBefore : has(n, "theme")) && !nominalHas(n, "quantity")) {
     put(n, "theme", { node: node("thing", { sign: "new", concept: info.facts.amount_asked ? AMOUNT : null, slots: [["quantity", { atom: "asked" }]], part: ctx.part.index, position: n.position }) });
   }
-  const askedThing = n.slots.find(([k, v]) => (k === "theme" || k === "agent") && v.node?.kind === "thing" && v.node.asked);
-  if (askedThing && verb.lemma !== "be") {
-    const thing = askedThing[1].node;
+  const participle = stackOn("relgapfix") && formOf(clause) === "nonfinite" && !info.subjectId && /participle|past/u.test(verb.form ?? "") && verb.form !== "ing";
+  if (stackOn("relgap") && info.nested?.relative && !info.nested.gapFilled && verb.lemma !== "be" && n.kind === "event" && participle) {
+    if (!has(n, "theme") && !has(n, "agent")) put(n, "theme", { node: info.nested.relative });
+    count(ctx.memory, "participleGaps");
+  } else if (stackOn("relgap") && info.nested?.relative && !info.nested.gapFilled && verb.lemma !== "be" && n.kind === "event") {
+    if (!info.subjectId && !has(n, "agent") && !has(n, "theme")) put(n, passive ? "theme" : "agent", { node: info.nested.relative });
+    else if (!info.subjectId && !has(n, "agent")) put(n, "agent", { node: info.nested.relative });
+    else if (info.subjectId && !has(n, "theme")) put(n, "theme", { node: info.nested.relative });
+  }
+  const askedThing2 = n.slots.find(([k, v]) => (k === "theme" || k === "agent") && v.node?.kind === "thing" && v.node.asked);
+  if (askedThing2 && verb.lemma !== "be") {
+    const thing = askedThing2[1].node;
     thing.asked = null;
-    n.slots = n.slots.filter((s) => s !== askedThing);
+    n.slots = n.slots.filter((s) => s !== askedThing2);
     put(thing, "property", { node: n });
+    if (stackOn("relgap")) put(n, askedThing2[0], { node: thing });
     thing.position = n.position;
     count(ctx.memory, "askedThingsAsGoal");
     return { node: thing, mood, form: formOf(clause), flags: info.facts, subjectValues };
@@ -5738,19 +6043,27 @@ var drop2 = (n, key) => {
 };
 var NUANCE = ["focus", "certainty", "emphasis", "attitude"];
 var degreeValue = (w) => wordRows(w).map((r) => one(r, "degree")).find(Boolean) ?? null;
-var nuanceRow = (w) => wordRows(w).find((r) => NUANCE.some((k) => one(r, k)));
+var nuanceRow = (w) => wordRows(w).find((r) => NUANCE.some((k) => one(r, k)) && (one(r, "focus") !== "particular" || stackOn("particular")));
+var emphasisRow = (w) => tables.sequences.find((r) => one(r, "switch") === "fillerwords" && one(r, "emphasis") && r.words.length === 1 && r.words[0] === w);
 function putNuance(n, row) {
   for (const k of NUANCE) if (one(row, k) && !has(n, k)) put(n, k, { atom: one(row, k) });
 }
+function soFarIsTime(info, last) {
+  if (info.verb?.lemma === "be") return false;
+  const words = info.ctx.partWords ?? [], at2 = last?.first;
+  const next = at2 === void 0 ? null : words[at2 + 1]?.replace(/[^\p{L}']/gu, "");
+  return !next || !(tables.linking.has(next) || isClass(next, "particle"));
+}
+var trailerConjunct = (w) => !!w && w.type === "syntax.nominal" && stackOn("fillerwords") && !vals2(w, "dependent").length && tables.sequences.some((r) => one(r, "switch") === "fillerwords" && silentMark(r) && r.words.length === 1 && r.words[0] === lower4((val(w, "head") ?? "").replace(/\.$/u, "")));
 function modifiersOf(info, n) {
   const { ctx, mood } = info;
   const mods = info.modifiers;
   for (let i = 0; i < mods.length; i++) {
     const m = mods[i], w = lower4(m.text);
     if (m.used) continue;
-    const run = tables.sequences.find((r) => (one(r, "role") || silentMark(r) || NUANCE.some((k) => one(r, k))) && r.words.every((x, k) => lower4(mods[i + k]?.text) === x));
+    const run = tables.sequences.find((r) => (one(r, "role") || silentMark(r) || NUANCE.some((k) => one(r, k))) && (!one(r, "switch") || stackOn(one(r, "switch"))) && r.words.every((x, k) => lower4(mods[i + k]?.text) === x) && !(one(r, "switch") === "sofar" && !soFarIsTime(info, mods[i + r.words.length - 1])));
     if (run) {
-      if (one(run, "role")) put(n, one(run, "role"), { word: one(run, "value") });
+      if (one(run, "role")) for (const v of decorate([{ word: one(run, "value") }], { relation: one(run, "relation") })) put(n, one(run, "role"), v);
       putNuance(n, run);
       i += run.words.length - 1;
       continue;
@@ -5831,6 +6144,14 @@ function modifiersOf(info, n) {
       continue;
     }
     if (isClass(w, "adverb", "silent", "yes") || isClass(w, "discourse", "silent", "yes")) continue;
+    if (stackOn("strandedend") && tables.linking.has(w) && n.kind === "event" && !n.slots.some(([, v]) => v.atom === "asked") && opensAsking(ctx.part.text) && new RegExp(String.raw`(?:^|\s)${w.replace(/[^\p{L}]/gu, "")}\s*[?.!]*\s*$`, "iu").test(ctx.part.text)) {
+      const role = linkRole(ctx, w, { event: true }, {});
+      if (role && role !== "theme") {
+        put(n, role, { atom: "asked" });
+        count(ctx.memory, "strandedLinkingAsked");
+        continue;
+      }
+    }
     if (tables.linking.has(w)) {
       count(ctx.memory, "particlesDropped");
       continue;
@@ -5863,6 +6184,10 @@ function askedRun(w, next) {
   const row = tables.sequences.find((r) => one(r, "asked") && r.words.length === 2 && r.words[0] === w && r.words[1] === next);
   return row ? one(row, "asked") : null;
 }
+function decimalOf(word) {
+  const w = String(word ?? "").replace(/,/gu, "");
+  return stackOn("measure") && /^\d*\.\d+$/u.test(w) ? { value: Number(w), kind: "decimal" } : null;
+}
 function isPerson(v) {
   if (v.atom === "user" || v.atom === "assistant") return true;
   const n = v.node;
@@ -5870,6 +6195,14 @@ function isPerson(v) {
   return n.kind === "ref" && n.referent === "person";
 }
 var isName = (v) => !!v.node && v.node.kind === "thing" && v.node.names.length > 0 && !v.node.concept;
+var frameOf = (lemma, column) => stackOn("frames") && lemma ? one(tables.verbs.get(lemma.split("-")[0]) ?? { attrs: {} }, column) ?? null : null;
+function personLike(ctx, v) {
+  if (isPerson(v)) return true;
+  if (!stackOn("frames")) return false;
+  if (isName(v)) return true;
+  const t = v.node;
+  return !!t && t.kind === "thing" && t.head !== void 0 && kindAt(ctx.part, t.head) === "living";
+}
 function linkWordOf(marker) {
   const whole = lower4(marker).trim().replace(/\s+/gu, " ");
   if (whole.includes(" ") && tables.linking.has(whole)) return whole;
@@ -5960,6 +6293,15 @@ function relation2(info, n, r) {
   const targetId = r.repaired ? r.repaired.to : refs2(r, "to")[0];
   const target = ctx.byId.get(targetId);
   if (!target) return;
+  if (!r.repaired && marker && stackOn("timespan") && target.type === "syntax.nominal" && !vals2(target, "dependent").length) {
+    const ofRel = (ctx.relsFrom.get(target.id) ?? []).find((x) => lower4(vals2(x, "marker").join(" ")) === "of" && !ctx.absorbed?.has(x.id));
+    const whole = lower4(`${marker} ${val(target, "head") ?? ""} of`);
+    if (ofRel && tables.linking.has(whole)) {
+      (ctx.absorbed ??= /* @__PURE__ */ new Set()).add(ofRel.id);
+      count(ctx.memory, "fixedLinkingWords");
+      return relation2(info, n, { repaired: { marker: whole, to: refs2(ofRel, "to")[0] } });
+    }
+  }
   if (!r.repaired && ctx.scope.has(ctx.first.get(r.id) ?? -1)) return;
   if (marker && target.type === "syntax.nominal" && !vals2(target, "dependent").length && silentRun(lower4(marker) + " " + lower4(val(target, "head") ?? ""))) return;
   if (marker && stackOn("discourse") && target.type === "syntax.nominal" && vals2(target, "dependent").length && !(ctx.relsFrom.get(target.id) ?? []).length && silentRun([marker, ...vals2(target, "dependent"), val(target, "head") ?? ""].flatMap(splitWords).map(lower4).join(" "))) {
@@ -5976,9 +6318,12 @@ function relation2(info, n, r) {
     const complementizer = !marker || splitWords(marker).every((w) => isClass(w, "relative") || isClass(w, "question") && !tables.linking.has(lower4(w)));
     const out2 = {};
     ctx.site = { rel: r, target, host: n };
-    const role2 = complementizer ? "theme" : linkRole(ctx, marker, facts2, out2);
+    const control = n.kind === "event" ? frameOf(n.concept, "control") : null;
+    const framed = control && lower4(marker) === "to" && clauseTargets.every((c) => formOf(c) === "nonfinite");
+    const role2 = complementizer || framed ? "theme" : linkRole(ctx, marker, facts2, out2);
     if (!role2) return;
-    const controller = n.slots.filter(([k]) => k === "recipient").map(([, v]) => v);
+    if (vals2(r, "negation").length) count(ctx.memory, "linkNegationsOnClauses");
+    const controller = control === "subject" && framed ? [] : n.slots.filter(([k]) => k === "recipient").map(([, v]) => v);
     const nestedMood = role2 === "condition" ? "condition" : info.mood;
     let splitAsked;
     for (const t of clauseTargets) {
@@ -5996,7 +6341,7 @@ function relation2(info, n, r) {
     if (clauseTargets.length > 1) count(ctx.memory, "coordinatedClausesInOneRole");
     return;
   }
-  const values = convertArg(ctx, targetId, "relation", n, info);
+  let values = convertArg(ctx, targetId, "relation", n, info);
   if (!marker) {
     for (const v of values) put(n, "theme", v);
     return;
@@ -6029,14 +6374,122 @@ function relation2(info, n, r) {
     const relation3 = relationOf(linkWordOf(marker), "time");
     if (relation3) out.relation = relation3;
   }
-  for (const v of decorate(values, out)) put(n, role, v);
+  negatedLink(ctx, r, out);
+  if (stackOn("dates") && role === "time" && out.relation && values.length === 1 && yearLike(values[0].num)) {
+    values = [{ node: dateNode({ year: values[0].num }, String(values[0].num), { part: ctx.part.index, position: ctx.first.get(targetId) ?? 0 }) }];
+    count(ctx.memory, "datesRead");
+  }
+  for (const v of decorate(insituValues(ctx, values), out)) put(n, role, v);
+}
+function negatedLink(ctx, r, out) {
+  if (!r?.slots || !vals2(r, "negation").length || !stackOn("linkneg")) return;
+  if (out.polarity === "negative") delete out.polarity;
+  else out.polarity = "negative";
+  count(ctx.memory, "linkNegations");
 }
 var AMOUNT = "amount";
+function operationNode(ctx, operation, operands, id) {
+  const n = node("thing", { concept: operation, sign: "new", operation: true, part: ctx.part.index, position: ctx.first.get(id) ?? 0 });
+  for (const v of operands) put(n, "theme", v.node ? v : { num: v.num ?? numberOf(v.word).value });
+  count(ctx.memory, "arithmeticOperations");
+  return n;
+}
+var isNumberWord = (w) => {
+  const n = numberOf(w ?? "");
+  return !!n && ["numeral", "cardinal"].includes(n.kind);
+};
+function looksOperation(ctx, id, depth = 0) {
+  const w = ctx.byId.get(id);
+  if (!w || depth > 6) return false;
+  if (w.type === "syntax.coordination") return !!operationOf(lower4(vals2(w, "conjunction")[0])) && refs2(w, "conjunct").every((c) => looksOperand(ctx, c, depth + 1));
+  if (w.type !== "syntax.nominal") return false;
+  const head = val(w, "head") ?? "", deps = vals2(w, "dependent"), rels = ctx.relsFrom.get(w.id) ?? [];
+  if (!deps.length && inlineExpression(head)) return true;
+  if (operationOf(head) && deps.length === 1 && isNumberWord(deps[0])) return rels.some((r) => !vals2(r, "marker").length && looksOperand(ctx, refs2(r, "to")[0], depth + 1));
+  if (!isNumberWord(head) || deps.length) return false;
+  return rels.some((r) => {
+    if (operationOf(vals2(r, "marker").join(" "))) return looksOperand(ctx, refs2(r, "to")[0], depth + 1);
+    const c = !vals2(r, "marker").length && ctx.byId.get(refs2(r, "to")[0]);
+    const by = c?.type === "syntax.clause" && (ctx.relsFrom.get(c.id) ?? []).find((x) => lower4(vals2(x, "marker").join(" ")) === "by");
+    return !!by && !!operationOf(lower4(val(c, "verb") ?? "") + " by") && looksOperand(ctx, refs2(by, "to")[0], depth + 1);
+  });
+}
+var looksOperand = (ctx, id, depth = 0) => {
+  const w = ctx.byId.get(id);
+  return !!w && (w.type === "syntax.nominal" && isNumberWord(val(w, "head")) && !vals2(w, "dependent").length || looksOperation(ctx, id, depth));
+};
+function nominalDate(ctx, wire, headWords, deps, position) {
+  const part = { part: ctx.part.index, position };
+  if (headWords.length === 1 && !deps.length) {
+    const iso = isoDate(headWords[0]);
+    if (iso) {
+      count(ctx.memory, "datesRead");
+      return dateNode(iso, headWords[0], part);
+    }
+  }
+  const month = headWords.length === 1 && monthOf(headWords[0]);
+  if (!month) return null;
+  const dayDep = deps.length === 1 && /^\d{1,2}(?:st|nd|rd|th)?$/u.test(deps[0].text) ? Number(deps[0].text.replace(/\D/gu, "")) : null;
+  if (deps.length && dayDep === null) return null;
+  const rels = ctx.relsFrom.get(wire.id) ?? [];
+  const yearRel = rels.length === 1 && !vals2(rels[0], "marker").length ? rels[0] : null;
+  const yearWire = yearRel && ctx.byId.get(refs2(yearRel, "to")[0]);
+  const year = yearWire?.type === "syntax.nominal" && !vals2(yearWire, "dependent").length && /^\d{4}$/u.test(val(yearWire, "head") ?? "") ? Number(val(yearWire, "head")) : null;
+  if (rels.length && year === null) return null;
+  if (dayDep === null && year === null) return null;
+  if (yearRel) (ctx.absorbed ??= /* @__PURE__ */ new Set()).add(yearRel.id);
+  const parts2 = { ...year !== null ? { year } : {}, month, ...dayDep !== null ? { day: dayDep } : {} };
+  count(ctx.memory, "datesRead");
+  return dateNode(parts2, [dayDep, headWords[0], year].filter((x) => x !== null).join(" "), part);
+}
+function nominalOperation(ctx, wire, headWords, deps, role, owner, info) {
+  const head = val(wire, "head") ?? "", rels = ctx.relsFrom.get(wire.id) ?? [];
+  const inline = !vals2(wire, "dependent").length && inlineExpression(head);
+  if (inline) return operationNode(ctx, inline.operation, inline.operands.map((num2) => ({ num: num2 })), wire.id);
+  const operandsOf = (r) => looksOperand(ctx, refs2(r, "to")[0]) ? convertArg(ctx, refs2(r, "to")[0], role, owner, info) : [];
+  const number = headWords.length === 1 && numberOf(head);
+  if (number && ["numeral", "cardinal"].includes(number.kind) && !deps.length) {
+    for (const r of rels) {
+      const operation2 = operationOf(vals2(r, "marker").join(" "));
+      if (!operation2) continue;
+      const right = operandsOf(r);
+      if (right.length && right.every(isOperand)) return operationNode(ctx, operation2, [{ num: number.value }, ...right], wire.id);
+    }
+    for (const r of rels.filter((x) => !vals2(x, "marker").length)) {
+      const c = ctx.byId.get(refs2(r, "to")[0]);
+      if (c?.type !== "syntax.clause") continue;
+      const by = (ctx.relsFrom.get(c.id) ?? []).find((x) => lower4(vals2(x, "marker").join(" ")) === "by");
+      const operation2 = by && operationOf(lower4(val(c, "verb") ?? "") + " by");
+      const right = operation2 ? operandsOf(by) : [];
+      if (right.length && right.every(isOperand)) return operationNode(ctx, operation2, [{ num: number.value }, ...right], wire.id);
+    }
+  }
+  const operation = headWords.length === 1 && operationOf(head);
+  const left = deps.length === 1 && numberOf(deps[0].text);
+  if (operation && left && ["numeral", "cardinal"].includes(left.kind)) {
+    const r = rels.find((x) => !vals2(x, "marker").length);
+    const right = r ? operandsOf(r) : [];
+    if (right.length && right.every(isOperand)) return operationNode(ctx, operation, [{ num: left.value }, ...right], wire.id);
+  }
+  return null;
+}
+var OBJECT_AND_POSSESSIVE = /* @__PURE__ */ new Set(["her"]);
+var notPossessive = (w) => {
+  const rows2 = wordRows(w).filter((r) => one(r, "class") === "pronoun");
+  return rows2.length > 0 && !OBJECT_AND_POSSESSIVE.has(lower4(w)) && rows2.every((r) => one(r, "case") === "object");
+};
 function copula(info) {
   const { ctx, clause, mood } = info;
   const subject = info.subjectId && ctx.byId.get(info.subjectId);
-  const comps = info.complements.map((id) => ctx.byId.get(id));
   const questionHead = (w) => w?.type === "syntax.nominal" && isClass(val(w, "head"), "question");
+  if (stackOn("strandedask")) {
+    const stranded = info.complements.filter((id) => questionHead(ctx.byId.get(id)) && info.complements.some((o) => o !== id && (ctx.relsFrom.get(o) ?? []).some((r) => refs2(r, "to")[0] === id)));
+    if (stranded.length) {
+      info.complements = info.complements.filter((id) => !stranded.includes(id));
+      count(ctx.memory, "strandedQuestionWords");
+    }
+  }
+  const comps = info.complements.map((id) => ctx.byId.get(id));
   const questionDependent = (w) => w?.type === "syntax.nominal" && vals2(w, "dependent").some((d) => isClass(d, "question"));
   let hostSlots = null;
   const moveOnto = (target) => {
@@ -6051,6 +6504,14 @@ function copula(info) {
     return target;
   };
   const asThing = (values) => values.find((v) => v.node)?.node ?? (values[0]?.word ? node("thing", { concept: values[0].word, sign: "known", part: ctx.part.index }) : null);
+  const blank = stackOn("blank") && subject && !comps.length && vals2(clause, "modifier").some((m) => /^_{2,}$/u.test(m.trim()));
+  if (blank) {
+    const t = asThing(convertArg(ctx, subject.id, "subject", null, info));
+    if (t) {
+      count(ctx.memory, "blankAsked");
+      return { node: moveOnto(t), mood: "question", form: formOf(clause), flags: info.facts, collapsed: true };
+    }
+  }
   const others = (values) => {
     const rest = info.nested ? [] : values.filter((v) => v.node).map((v) => v.node).slice(1);
     return rest.length && segDecide(ctx.memory, "coord-copula", segFeats(ctx, info, "and", null), coordinationOn()) ? rest : [];
@@ -6079,6 +6540,7 @@ function copula(info) {
   const much = info.modifiers.findIndex((m, i) => lower4(m.text) === "how" && lower4(info.modifiers[i + 1]?.text) === "much");
   if (much >= 0 && subject && !questionHead(subject) && !comps.length) {
     const t = asThing(convertArg(ctx, subject.id, "subject", null, info));
+    if (t?.operation) return { node: moveOnto(t), mood, form: formOf(clause), flags: info.facts, collapsed: true };
     if (t) {
       const amount = node("thing", { sign: "new", concept: AMOUNT, part: ctx.part.index, position: ctx.first.get(clause.id) ?? 0 });
       put(amount, "quantity", { atom: "asked" });
@@ -6188,6 +6650,7 @@ function copula(info) {
       e.concept = c.concept;
       e.names = c.names;
       e.slots.push(...c.slots);
+      if (stackOn("relgapfix")) c.target = { node: e };
     } else if (c && c.kind === "thing" && !c.names.length) e.slots.push(...c.slots);
     else if (values[0]?.word) e.concept = values[0].word;
     else if (values[0]) put(e, "theme", values[0]);
@@ -6203,30 +6666,83 @@ function copula(info) {
 function fragment(ctx, clause, { relations, modifiers, complements, subjectId, facts }) {
   const host = node("event", { concept: null, fragment: true, part: ctx.part.index, position: ctx.first.get(clause.id) ?? 0 });
   const info = { ctx, clause, mood: "fragment", facts, relations, repaired: [], modifiers, complements, subjectId, passive: false };
+  if (stackOn("arithop") && !relations.length && [subjectId, ...complements].filter(Boolean).length === 1 && looksOperation(ctx, [subjectId, ...complements].find(Boolean))) {
+    const values = convertArg(ctx, [subjectId, ...complements].find(Boolean), "complement", null, info);
+    if (values.length === 1 && values[0].node?.operation) {
+      count(ctx.memory, "operationFragments");
+      return { node: values[0].node, mood: "question", form: "fragment", flags: facts, collapsed: true };
+    }
+  }
   modifiersOf(info, host);
   for (const r of relations) relation2(info, host, r);
   for (const id of [subjectId, ...complements].filter(Boolean)) for (const v of convertArg(ctx, id, "complement", host, info)) put(host, "theme", v);
+  if (stackOn("fragsearch") && !vals2(clause, "discourse").length && wholePiece(ctx, clause)) {
+    const found = searchFragment(ctx, host, modifiers, facts);
+    if (found) return found;
+  }
   return { node: host, mood: "fragment", form: "fragment", flags: facts, question: asksPiece(ctx.part.text) };
 }
+function wholePiece(ctx, clause) {
+  if (refs2(clause, "ellipsis").length || ctx.wires.some((w) => w !== clause && w.slots.some(([k, raw]) => raw === "$" + clause.id && !(w.type === "syntax.relation" && k === "from")))) return false;
+  const seen = /* @__PURE__ */ new Set([clause.id]);
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const w of ctx.wires) {
+      const from = w.type === "syntax.relation" ? refs2(w, "from")[0] : null;
+      if (!seen.has(w.id) && from && seen.has(from)) {
+        seen.add(w.id);
+        grew = true;
+      }
+      if (!seen.has(w.id)) continue;
+      for (const id of refs2(w)) if (!seen.has(id)) {
+        seen.add(id);
+        grew = true;
+      }
+    }
+  }
+  return ctx.wires.every((w) => w.type !== "syntax.clause" || seen.has(w.id));
+}
+function searchFragment(ctx, host, modifiers, facts) {
+  if (host.slots.some(([k, v]) => (k === "theme" || k === "topic") && v.node) || !host.slots.length) return null;
+  const { part, memory } = ctx;
+  if (part.indexInTurn || /\bwhat\s+if\b/iu.test(part.text)) return null;
+  const asks = asksPiece(part.text);
+  const earlier = (memory.goals ?? []).filter((g) => g.node.kind !== "attachment" && g.kind !== "expressive" && g.kind !== "attachment" && (g.node.concept || g.node.names?.length) && (g.turn === part.turn || asks));
+  if (earlier.length) return null;
+  const done = (node3, mood, what) => {
+    count(memory, what);
+    delete node3.nestedRole;
+    drop2(node3, "relation");
+    return { node: node3, mood, form: "fragment", flags: facts, collapsed: true };
+  };
+  const held = host.slots.map(([, v]) => v.node).filter(Boolean);
+  const clause = host.slots.find(([k, v]) => k !== "condition" && v.node?.kind === "event" && v.node.concept)?.[1].node;
+  if (clause) return done(clause, asks ? "question" : "statement", "searchFragmentClauses");
+  const innerThings = held.filter((n) => n.kind === "event" && !n.concept).flatMap((n) => n.slots.filter(([, v]) => v.node?.kind === "thing" && (v.node.concept || v.node.names?.length)).map(([, v]) => v.node));
+  const innerThing = innerThings.find((n) => get2(n, "quantity")?.atom === "asked") ?? innerThings.sort((a, b) => (a.position ?? 0) - (b.position ?? 0))[0];
+  if (innerThing && asks) return done(innerThing, "question", "searchFragmentInnerThings");
+  const mods = modifiers.map((m) => lower4(m.text));
+  if (mods.includes("how") && (mods.includes("much") || mods.includes("many"))) {
+    const amount = node("thing", { sign: "new", concept: AMOUNT, part: part.index, position: host.position });
+    put(amount, "quantity", { atom: "asked" });
+    for (const [k, v] of host.slots) put(amount, k, v);
+    return done(amount, "question", "searchFragmentAmounts");
+  }
+  const thing = asks && held.find((n) => n.kind === "thing" && (n.concept || n.names?.length));
+  if (thing) return done(thing, "question", "searchFragmentThings");
+  return null;
+}
 function convertArg(ctx, id, role, owner, info) {
-  ctx.visiting ??= /* @__PURE__ */ new Set();
-  if (ctx.visiting.has(id)) {
-    count(ctx.memory, "syntaxCycles");
-    return [];
-  }
-  ctx.visiting.add(id);
-  try {
-    return convertArgOnce(ctx, id, role, owner, info);
-  } finally {
-    ctx.visiting.delete(id);
-  }
+  return enterWire(ctx, id, [], () => convertArgOnce(ctx, id, role, owner, info));
 }
 function convertArgOnce(ctx, id, role, owner, info) {
   const wire = ctx.byId.get(id);
   if (!wire) return [];
   if (wire.type === "syntax.coordination") {
     const conjunction = lower4(vals2(wire, "conjunction")[0]);
-    const parts2 = refs2(wire, "conjunct").flatMap((c) => convertArg(ctx, c, role, owner, info));
+    const parts2 = refs2(wire, "conjunct").filter((c) => !trailerConjunct(ctx.byId.get(c))).flatMap((c) => convertArg(ctx, c, role, owner, info));
+    const operation = stackOn("arithop") && operationOf(conjunction);
+    if (operation && parts2.length >= 2 && parts2.every(isOperand)) return [{ node: operationNode(ctx, operation, parts2, id) }];
     if (stackOn("coordrel")) coordinationRelations(ctx, wire, parts2, info, conjunction === "or" || conjunction === "nor");
     if (conjunction === "or" || conjunction === "nor") {
       const choice = node("thing", { sign: "new", part: ctx.part.index, position: ctx.first.get(id) ?? 0 });
@@ -6247,7 +6763,7 @@ function convertArgOnce(ctx, id, role, owner, info) {
     return parts2;
   }
   if (wire.type === "syntax.clause") {
-    const inner = convertClause(ctx, wire, { nested: { mood: info?.mood ?? "statement", controller: null } });
+    const inner = convertClauseOnce(ctx, wire, { nested: { mood: info?.mood ?? "statement", controller: null } });
     return inner?.node ? [{ node: inner.node }] : [];
   }
   if (wire.type === "syntax.relation") return [];
@@ -6275,6 +6791,11 @@ function thingRelation(ctx, n, marker, values, target, hosts = [n], rel = null) 
   ctx.site = { rel, target, host: n };
   let roleKey = n.refKind === "one" && lower4(marker) === "of" ? "whole" : linkRole(ctx, marker, facts, out, "topic");
   if (n.refKind === "one" && roleKey === "whole") n.partitive = values.find((v) => v.node)?.node;
+  if (stackOn("numargs") && lower4(marker) === "of" && (values.length > 1 || values[0]?.node?.operation) && values.every(isOperand) && n.kind === "thing" && n.concept && !numberOf(n.concept)) {
+    roleKey = "theme";
+    delete out.relation;
+    count(ctx.memory, "numberArguments");
+  }
   if (roleKey === "unit" && hosts.length === 1 && n.kind === "thing" && n.concept && !n.names.length) {
     const t = values.length === 1 ? values[0].node : null;
     if (t && t.kind === "thing" && t.concept && !t.target && !t.names.length) {
@@ -6294,8 +6815,30 @@ function thingRelation(ctx, n, marker, values, target, hosts = [n], rel = null) 
     if (relation3) out.relation = relation3;
   }
   if (!roleKey) return;
-  const decorated = decorate(values, out);
+  negatedLink(ctx, rel, out);
+  const decorated = decorate(insituValues(ctx, values), out);
   for (const h of hosts) for (const v of decorated) put(h, roleKey, v);
+}
+function insituValues(ctx, values) {
+  if (!stackOn("insitu") || values.length !== 1 || values[0].node?.kind !== "thing" || !values[0].node.asked || !["which", "what"].includes(values[0].node.asked)) return values;
+  if (/\bwhat\s+if\b/iu.test(ctx.part.text ?? "")) return values;
+  ctx.insitu = true;
+  count(ctx.memory, "insituAsked");
+  const thing = values[0].node;
+  if (stackOn("askedwire") && thing.concept && !NAMES_ROLE.has(thing.concept)) return [{ node: askedThing(thing) }];
+  return [{ atom: "asked" }];
+}
+var NAMES_ROLE = /* @__PURE__ */ new Set([...ROLES2, "time", "place", "moment"]);
+function askedThing(thing) {
+  thing.asked = null;
+  thing.type = "query";
+  if (!thing.slots.some(([k]) => k === "identity")) put(thing, "identity", { atom: "asked" });
+  return thing;
+}
+function askedValue(ctx, wire, noun) {
+  if (!stackOn("askedwire") || NAMES_ROLE.has(noun)) return { atom: "asked" };
+  const thing = node("thing", { sign: "new", concept: noun, part: ctx.part.index, position: ctx.first.get(wire) ?? 0 });
+  return { node: askedThing(thing) };
 }
 function shareAcrossConjuncts(ctx, wire, parts2, info) {
   const things = parts2.filter((v) => v.node?.kind === "thing").map((v) => v.node);
@@ -6326,6 +6869,10 @@ function shareAcrossConjuncts(ctx, wire, parts2, info) {
     count(ctx.memory, "sharedRelations");
   }
 }
+function relativeHost(marker, thing) {
+  if (!stackOn("relgapfix")) return thing;
+  return !marker || splitWords(marker).every((w) => isClass(w, "relative") || isClass(w, "question")) ? thing : null;
+}
 function coordinationRelations(ctx, wire, parts2, info, either) {
   const things = parts2.filter((v) => v.node?.kind === "thing").map((v) => v.node);
   if (!things.length) return;
@@ -6335,7 +6882,7 @@ function coordinationRelations(ctx, wire, parts2, info, either) {
     const clauses = target.type === "syntax.clause" ? [target] : target.type === "syntax.coordination" && refs2(target, "conjunct").every((id) => ctx.byId.get(id)?.type === "syntax.clause") ? refs2(target, "conjunct").map((id) => ctx.byId.get(id)) : null;
     if (clauses) {
       for (const clause of clauses) {
-        const inner = convertClause(ctx, clause, { nested: { mood: info?.mood ?? "statement", controller: null, relative: things[0] } });
+        const inner = convertClause(ctx, clause, { nested: { mood: info?.mood ?? "statement", controller: null, relative: relativeHost(marker, things[0]) } });
         if (!inner?.node) continue;
         if (!marker || splitWords(marker).every((w) => isClass(w, "relative") || isClass(w, "question"))) for (const t of things) put(t, "property", { node: inner.node });
         else {
@@ -6353,6 +6900,25 @@ function coordinationRelations(ctx, wire, parts2, info, either) {
       count(ctx.memory, "coordinationEitherRelations");
     }
   }
+}
+function titleOwner(ctx, wires, r, X, Y, drop3) {
+  if (ctx.part.shoutedText) return;
+  if (X.slots.some(([k]) => k !== "dependent" && k !== "head") || Y.slots.some(([k]) => k !== "dependent" && k !== "head")) return;
+  const lead = (d) => rowOf(lower4(d), "article") || isClass(lower4(d), "question") || ["many", "much"].includes(lower4(d));
+  const xDeps = positioned(ctx, X, "dependent");
+  const xLead = xDeps.filter((d) => lead(d.text)), xRest = xDeps.filter((d) => !lead(d.text));
+  const yh = val(Y, "head") ?? "", yd = vals2(Y, "dependent");
+  const xWords = [...xRest.map((d) => d.text), val(X, "head") ?? ""].flatMap(splitWords);
+  if (xWords.length < 2 || !xWords.every((w) => capitalised(w) && !wordRows(lower4(w)).length) || !capitalised(yh) || /\s/u.test(yh) || wordRows(lower4(yh)).length || !nounBase(lower4(yh)).verified || !yd.every(lead)) return;
+  const yHead = (ctx.pos.get(Y.id) ?? []).find((p) => p.key === "head")?.first;
+  const xFirst = Math.min(...[...xRest.map((d) => d.first), ...(ctx.pos.get(X.id) ?? []).filter((p) => p.key === "head").map((p) => p.first)]);
+  if (yHead === void 0 || !Number.isFinite(xFirst) || xFirst - yHead > 2 || xFirst <= yHead || xLead.some((d) => d.first > yHead)) return;
+  if (wires.some((w) => w !== r && w.type === "syntax.relation" && refs2(w, "from")[0] === Y.id)) return;
+  X.slots = [...Y.slots.filter(([k]) => k === "dependent"), ...xLead.map((d) => ["dependent", JSON.stringify(d.text)]), ["head", JSON.stringify(`${yh}${val(r, "marker")} ${xWords.join(" ")}`)]];
+  ctx.pos.set(X.id, [...(ctx.pos.get(Y.id) ?? []).filter((p) => p.key === "dependent"), ...xLead.map((d) => ({ key: "dependent", first: d.first })), { key: "head", first: yHead }]);
+  for (const w of wires) w.slots = w.slots.map(([k, raw]) => raw === "$" + Y.id && w !== r ? [k, "$" + X.id] : [k, raw]);
+  drop3(/* @__PURE__ */ new Set([r.id, Y.id]));
+  count(ctx.memory, "titleOwnersJoined");
 }
 function titleSpan(ctx, from, to) {
   const words = (w) => [...vals2(w, "dependent"), val(w, "head") ?? ""].flatMap(splitWords);
@@ -6399,9 +6965,26 @@ function nominal(ctx, wire, role, owner, info) {
     subjectOf: role === "subject" ? owner?.uid : null,
     ...extra
   });
+  if (stackOn("blank") && /^_{2,}$/u.test(val(wire, "head") ?? "") && !deps.length) {
+    ctx.insitu = true;
+    count(memory, "blankAsked");
+    return [{ atom: "asked" }];
+  }
+  if (stackOn("dates")) {
+    const d = nominalDate(ctx, wire, headWords, deps, position);
+    if (d) return [{ node: d }];
+  }
+  if (stackOn("arithop")) {
+    const op = nominalOperation(ctx, wire, headWords, deps, role, owner, info);
+    if (op) return [{ node: op }];
+  }
   if (info?.nested?.relative && isClass(h, "relative") && !deps.length) {
     if (["who", "whom", "whose"].includes(h)) info.nested.relative.personEvidence ??= "who";
     count(memory, "relativeGaps");
+    if (stackOn("relgap") && h !== "whose") {
+      info.nested.gapFilled = true;
+      return [{ node: info.nested.relative }];
+    }
     return [];
   }
   const amount = !multiName && quantityRun([...deps.map((d) => lower4(d.text)), h], ctx.relsFrom.get(wire.id) ?? []);
@@ -6414,6 +6997,10 @@ function nominal(ctx, wire, role, owner, info) {
     return values;
   }
   const pronoun = rowOf(h, "pronoun");
+  if (pronoun && !deps.length && stackOn("pronounword") && notPossessive(h) && ctx.wires.some((r) => r.type === "syntax.relation" && !vals2(r, "marker").length && refs2(r, "to")[0] === wire.id && ctx.byId.get(refs2(r, "from")[0])?.type === "syntax.nominal")) {
+    count(memory, "pronounsAsWords");
+    return [{ word: h }];
+  }
   if (pronoun && !deps.length) {
     const person = one(pronoun, "person");
     if ((person === "user" || person === "assistant") && owner?.kind === "event" && info) for (const r of ctx.relsFrom.get(wire.id) ?? []) relation2(info, owner, r);
@@ -6472,8 +7059,10 @@ function nominal(ctx, wire, role, owner, info) {
   } else if (quantityHead && !multiName) {
     put(n, "quantity", { atom: one(quantityHead, "value") });
     n.sign = "new";
-  } else if (indefinite) put(n, "quantity", { atom: one(indefinite, "value") });
-  else if (number && number.kind === "ordinal") n.concept = h;
+  } else if (indefinite) {
+    put(n, "quantity", { atom: one(indefinite, "value") });
+    if (stackOn("indefhead") && one(indefinite, "head")) n.concept = one(indefinite, "head");
+  } else if (number && number.kind === "ordinal") n.concept = h;
   else {
     const atStart = position === 0;
     const shouted = headWords.length === 1 && ctx.titleCase;
@@ -6484,7 +7073,11 @@ function nominal(ctx, wire, role, owner, info) {
       n.names.push(...multiName ? headWords : [head]);
       n.sign = "known";
     } else {
-      const base = nounBase(common ? h : head);
+      let base = nounBase(common ? h : head);
+      if (stackOn("singular") && base.plural && !base.verified && deps.length === 1 && ["a", "an"].includes(lower4(deps[0].text))) {
+        base = { lemma: h, plural: false, verified: base.verified };
+        count(memory, "singularByArticle");
+      }
       let lemma = base.lemma;
       if (stackOn("dotted") && /[\p{L}\p{N}]\.[\p{L}\p{N}]/u.test(head)) {
         n.concept = h;
@@ -6506,15 +7099,20 @@ function nominal(ctx, wire, role, owner, info) {
     const d = deps[i], w = lower4(d.text);
     const seq = sequencesIn(deps.slice(i).map((x) => lower4(x.text))).find((s) => s.at === 0);
     if (seq && one(seq.row, "key")) {
-      const next = deps[i + seq.row.words.length], value2 = next && numberOf(next.text);
+      const next = deps[i + seq.row.words.length], value2 = next && (numberOf(next.text) ?? decimalOf(next.text));
       if (value2) {
-        put(n, one(seq.row, "key"), { num: value2.value });
+        put(n, value2.kind === "decimal" && one(seq.row, "key") === "quantity" ? "measure" : one(seq.row, "key"), { num: value2.value });
         i += seq.row.words.length;
         n.sign ??= "new";
         continue;
       }
     }
     if (seq && one(seq.row, "mark")) {
+      i += seq.row.words.length - 1;
+      continue;
+    }
+    if (seq && one(seq.row, "switch") === "fillerwords" && one(seq.row, "emphasis") && stackOn("fillerwords")) {
+      putNuance(n, seq.row);
       i += seq.row.words.length - 1;
       continue;
     }
@@ -6536,6 +7134,11 @@ function nominal(ctx, wire, role, owner, info) {
       continue;
     }
     const pronoun2 = rowOf(w, "pronoun");
+    if (pronoun2 && stackOn("pronounword") && notPossessive(w) && d.first < (headAt ?? Infinity)) {
+      put(n, "property", { word: w });
+      count(memory, "pronounsAsWords");
+      continue;
+    }
     if (pronoun2) {
       n.sign = "known";
       const person = one(pronoun2, "person");
@@ -6578,6 +7181,12 @@ function nominal(ctx, wire, role, owner, info) {
     }
     if (isClass(w, "pointing")) {
       n.pointing = w;
+      continue;
+    }
+    const nextWord = lower4(deps[i + 1]?.text ?? "");
+    if (isClass(w, "negation") && stackOn("quantneg") && nextWord && (rowOf(nextWord, "quantity") || numberOf(nextWord))) {
+      n.polarity = "negative";
+      count(memory, "negatedQuantifiers");
       continue;
     }
     if (isClass(w, "negation")) {
@@ -6627,6 +7236,18 @@ function nominal(ctx, wire, role, owner, info) {
     }
     if ((w.match(/\p{L}/gu) ?? []).length >= 2 && /\d/u.test(w) && !/^\d+(?:st|nd|rd|th|am|pm|s)$/u.test(w) && n.concept) {
       n.names.push(d.text);
+      continue;
+    }
+    const decimal = decimalOf(w);
+    if (decimal && stackOn("measure")) {
+      if (has(n, "measure")) {
+        const low = get2(n, "measure").num;
+        drop2(n, "measure");
+        put(n, "minimum", { num: low });
+        put(n, "maximum", { num: decimal.value });
+      } else put(n, "measure", { num: decimal.value });
+      n.sign ??= "new";
+      count(memory, "measures");
       continue;
     }
     if (/^\d/u.test(w)) {
@@ -6708,7 +7329,7 @@ function nominal(ctx, wire, role, owner, info) {
       if (clauseList.length === 1 && commaRelative(ctx, info, n, r, target, marker)) continue;
       if (clauseList.length > 1) count(memory, "coordinatedClausesOnThing");
       for (const clause of clauseList) {
-        const inner = convertClause(ctx, clause, { nested: { mood: info?.mood ?? "statement", controller: null, relative: n } });
+        const inner = convertClause(ctx, clause, { nested: { mood: info?.mood ?? "statement", controller: null, relative: relativeHost(marker, n) } });
         if (!inner?.node) continue;
         if (!marker || splitWords(marker).every((w) => isClass(w, "relative") || isClass(w, "question"))) {
           put(n, "property", { node: inner.node });
@@ -6736,14 +7357,14 @@ function nominal(ctx, wire, role, owner, info) {
   }
   if (!n.sign && (has(n, "possessor") || n.possessed)) n.sign = "known";
   n.sign ??= has(n, "quantity") || n.plural ? "new" : "bare";
-  if (n.plural && !has(n, "quantity") && !has(n, "minimum") && !has(n, "maximum")) n.pluralOnly = true;
-  const personLike = n.names.length > 0;
-  n.personLike = personLike;
-  const personHint = !personLike && n.slots.some(([k, v]) => k === "possessor" && v.atom);
+  if (n.plural && !has(n, "quantity") && !has(n, "minimum") && !has(n, "maximum") && !has(n, "measure")) n.pluralOnly = true;
+  const personLike2 = n.names.length > 0;
+  n.personLike = personLike2;
+  const personHint = !personLike2 && n.slots.some(([k, v]) => k === "possessor" && v.atom);
   const counted = !(n.names.length && !n.concept && deps.length && !numberOf(deps.at(-1).text));
   mention(n, {
     number: n.plural || counted && (get2(n, "quantity")?.num ?? 1) > 1 ? "plural" : "singular",
-    personLike,
+    personLike: personLike2,
     personHint,
     headAt: positioned(ctx, wire, "head").at(-1)?.first ?? null
   });
@@ -6883,6 +7504,239 @@ function refHint(memory, ref, candidates) {
 
 // ../strategies/goal-rules/references.mjs
 init_switches();
+
+// ../strategies/goal-rules/refscore.mjs
+init_define_process_env();
+await init_portable_assets();
+await init_syntax();
+var DEMOTED = 1;
+var FUNCTION = /* @__PURE__ */ new Set([
+  "and",
+  "but",
+  "or",
+  "so",
+  "because",
+  "when",
+  "if",
+  "that",
+  "which",
+  "who",
+  "then",
+  "while",
+  "as",
+  "is",
+  "was",
+  "are",
+  "were",
+  "be",
+  "been",
+  "do",
+  "does",
+  "did",
+  "can",
+  "could",
+  "will",
+  "would",
+  "should",
+  "may",
+  "might",
+  "must",
+  "has",
+  "have",
+  "had",
+  "to",
+  "not",
+  "the",
+  "a",
+  "an"
+]);
+var fw2 = (w) => {
+  const x = (w ?? "").toLowerCase();
+  return !x ? "<s>" : FUNCTION.has(x) || isLinkingWord(x) ? x : /^\p{P}+$/u.test(x) ? "punct" : "other";
+};
+var bucket2 = (x, cuts) => {
+  for (let i = 0; i < cuts.length; i++) if (x <= cuts[i]) return String(cuts[i]);
+  return ">" + cuts.at(-1);
+};
+function rulesPick(candidates) {
+  const open = candidates.filter((c) => (c.level ?? 0) !== Infinity);
+  if (!open.length) return null;
+  const low = Math.min(...open.map((c) => c.level ?? 0));
+  if (low > DEMOTED) return null;
+  const pool = open.filter((c) => (c.level ?? 0) === low);
+  return pool.reduce((best, c) => (c.weight ?? 0) >= (best.weight ?? 0) ? c : best, pool[0]);
+}
+var wordsCache = /* @__PURE__ */ new WeakMap();
+function partWords(memory, index) {
+  const p = memory.parts?.[index];
+  if (!p) return [];
+  if (!wordsCache.has(p)) wordsCache.set(p, wordsOf(p.text ?? ""));
+  return wordsCache.get(p);
+}
+function refOptions(memory, ref, candidates) {
+  const open = candidates.filter((c) => (c.level ?? 0) !== Infinity);
+  const pick = rulesPick(candidates);
+  const P = "p=" + (ref.word ?? "?").toLowerCase();
+  const byWeight = [...open].sort((a, b) => (b.weight ?? 0) - (a.weight ?? 0));
+  const words = partWords(memory, ref.part);
+  const at2 = ref.position ?? -1;
+  const events = memory.events ?? /* @__PURE__ */ new Map();
+  const refNested = !!events.get(ref.clause)?.nestedRole;
+  const shared = [
+    P,
+    "rn=" + (ref.number ?? "?"),
+    "rr=" + (ref.referent ?? "?"),
+    "rk=" + (ref.refKind ?? "?"),
+    "rrole=" + (ref.role ?? "?"),
+    "rprev=" + fw2(words[at2 - 1]?.text),
+    "rnext=" + fw2(words[at2 + 1]?.text),
+    "rfirst=" + (at2 === 0),
+    "rnested=" + refNested,
+    "rrole2=" + (memory.parts?.[ref.part]?.role ?? "?"),
+    "afterreply=" + !!memory.currentText?.afterUnseenReply,
+    "rpart=" + bucket2(ref.part - (memory.parts?.findIndex((p) => p?.turn === ref.turn) ?? ref.part), [0, 1, 3])
+  ];
+  const options = [];
+  const latestOrder = [...open].sort((a, b) => b.value.part - a.value.part || (b.value.position ?? 0) - (a.value.position ?? 0));
+  for (const c of open) {
+    const m = c.value, n = m.node;
+    const f = ["cand"];
+    const add2 = (k, v) => f.push(k + "=" + v);
+    add2("role", m.clause === true ? "clause" : m.group ? "group" : m.attachment ? "attachment" : m.role ?? "?");
+    add2("lvl", c.level ?? 0);
+    for (const r of c.reasons ?? []) add2("why", r.split(/[:(]/u)[0].trim().split(/\s+/u).slice(0, 5).join("_"));
+    const far = (ref.part ?? 0) - (m.part ?? 0);
+    add2("dist", bucket2(far, [0, 1, 2, 3]));
+    add2("turns", bucket2((ref.turn ?? 0) - (m.turn ?? ref.turn ?? 0), [0, 1]));
+    if (far === 0) add2("wgap", bucket2(at2 - (m.position ?? 0), [1, 3, 6, 12, 25]));
+    add2("sameclause", m.clause !== void 0 && m.clause === ref.clause);
+    add2("rank", bucket2(byWeight.indexOf(c), [0, 1, 2]));
+    add2("recent", bucket2(latestOrder.indexOf(c), [0, 1, 2, 4]));
+    add2("rules", c === pick);
+    add2("w", bucket2(Math.round(c.weight ?? 0), [0, 5, 15, 30, 60, 100]));
+    const num2 = m.group ? "plural" : n?.kind === "ref" ? n.target?.group ? "plural" : m.number : m.number;
+    add2("num", !num2 || !ref.number ? "unknown" : num2 === ref.number ? "agree" : "disagree");
+    add2("person", !!c.person);
+    if (c.sign) add2("sign", c.sign);
+    add2("chain", !!c.chain);
+    add2("kind", n?.kind ?? (m.group ? "group" : "?"));
+    if (m.group) add2("gsource", m.pair ? "pair" : "coord");
+    if (m.group) add2("gmembers", m.group.every((v) => v.node?.names?.length || v.atom === "user" || v.atom === "assistant") ? "names" : m.group.every((v) => v.node?.personEvidence || v.node?.personLike) ? "persons" : "mixed");
+    if (n?.kind === "ref") add2("cword", (n.word ?? "?").toLowerCase());
+    if (n?.kind === "thing") {
+      add2("name", n.names.length > 0);
+      add2("def", !!(n.definite || n.demonstrative));
+      add2("poss", n.slots.some(([k]) => k === "possessor"));
+      add2("plural", !!n.plural);
+    }
+    add2("cfirst", (m.position ?? 0) === 0);
+    const crole = memory.parts?.[m.part]?.role ?? "?";
+    add2("crole", crole);
+    add2("samespeaker", crole === (memory.parts?.[ref.part]?.role ?? "?"));
+    const poss = n?.kind === "thing" ? n.slots.find(([k]) => k === "possessor")?.[1]?.atom : null;
+    if (poss) add2("possatom", poss);
+    add2("cnested", !!events.get(m.clause)?.nestedRole);
+    options.push({ c, features: [...f, "rrole|role=" + (ref.role ?? "?") + "|" + f[1]], cross: P });
+  }
+  const out = [
+    "out",
+    ...shared.map((x) => "out|" + x),
+    "out|nopen=" + bucket2(open.length, [0, 1, 2, 4, 8]),
+    "out|rules=" + !pick,
+    "out|maxw=" + bucket2(Math.round(byWeight[0]?.weight ?? 0), [0, 5, 15, 30, 60, 100]),
+    "out|samepart=" + open.some((c) => c.value.part === ref.part),
+    "out|fits=" + open.some((c) => !c.level),
+    "out|person=" + open.some((c) => c.person),
+    "out|" + P + "|nopen=" + bucket2(open.length, [0, 1, 2, 4]),
+    "out|" + P + "|rules=" + !pick,
+    "out|" + P + "|fits=" + open.some((c) => !c.level)
+  ];
+  options.push({ c: null, features: out });
+  return { options, pick };
+}
+var model3;
+function loadModel3() {
+  if (model3 !== void 0) return model3;
+  const file = "bundled model/refscore";
+  const text = asset("model/refscore");
+  model3 = text === void 0 ? null : JSON.parse(text);
+  if (!model3) console.error("refscore: no model at " + file + "; the rules decide");
+  return model3;
+}
+var expand = (o) => o.cross ? [...o.features, ...o.features.map((x) => o.cross + "|" + x)] : o.features;
+function scoreOptions(options, weights) {
+  const s = options.map((o) => expand(o).reduce((sum, x) => sum + (weights[x] ?? 0), 0));
+  const top = Math.max(...s), e = s.map((x) => Math.exp(x - top)), z = e.reduce((a, b) => a + b, 0);
+  return e.map((x) => x / z);
+}
+function allowedOptions(options, rulesAt, scope = define_process_env_default.SOP_GOAL_REFSCORE_SCOPE ?? "level") {
+  const n = options.length, out = n - 1;
+  if (scope === "all") return options.map((_, i) => i);
+  const lvl = (o) => Number((o.features.find((f) => f.startsWith("lvl=")) ?? "lvl=0").slice(4));
+  const fits = options.slice(0, out).some((o) => lvl(o) === 0);
+  if (rulesAt === out) return fits ? [out] : options.map((_, i) => i);
+  const at2 = lvl(options[rulesAt]);
+  return options.map((o, i) => i).filter((i) => i === out ? !fits : lvl(options[i]) === at2);
+}
+function chooseReference(memory, ref, candidates, tie = false) {
+  const weights = loadModel3()?.weights;
+  if (!weights) return void 0;
+  const { options, pick } = refOptions(memory, ref, candidates);
+  const p = scoreOptions(options, weights);
+  const rulesAt = pick ? options.findIndex((o) => o.c === pick) : options.length - 1;
+  let allowed = allowedOptions(options, rulesAt);
+  if (tie) {
+    if (!options[rulesAt]?.c) return void 0;
+    const top = options[rulesAt].c, w = (c) => c.weight ?? 0;
+    allowed = options.map((o, i) => i).filter((i) => options[i].c && (options[i].c.level ?? 0) === (top.level ?? 0) && w(options[i].c) === w(top) && !options[i].c.value.group === !top.value.group && !options[i].c.person === !top.person);
+    const stats2 = memory.stats.refscore ??= { kept: 0, changed: 0, unsure: 0 };
+    stats2.tied = (stats2.tied ?? 0) + (allowed.length > 1 ? 1 : 0);
+    if (allowed.length < 2) return void 0;
+  }
+  const best = allowed.reduce((b, i) => p[i] > p[b] ? i : b, allowed[0]);
+  const stats = memory.stats.refscore ??= { kept: 0, changed: 0, unsure: 0 };
+  if (best === rulesAt) {
+    stats.kept++;
+    return void 0;
+  }
+  if (p[best] - p[rulesAt] < Number(define_process_env_default.SOP_GOAL_REFSCORE_MIN ?? 0)) {
+    stats.unsure++;
+    return void 0;
+  }
+  stats.changed++;
+  return options[best].c ? { c: options[best].c, p: p[best] } : { out: true, p: p[best] };
+}
+function logReference(memory, ref, candidates) {
+  if (define_process_env_default.SOP_GOAL_REFSCORE_LOG !== "on") return;
+  const { options, pick } = refOptions(memory, ref, candidates);
+  const part = memory.parts?.[ref.part];
+  (memory.refExamples ??= []).push({
+    part: ref.part,
+    turn: ref.turn,
+    piece: part?.text ?? null,
+    position: ref.position,
+    word: ref.word,
+    rules: pick ? options.findIndex((o) => o.c === pick) : options.length - 1,
+    options: options.map((o) => o.c ? {
+      label: o.c.label,
+      part: o.c.value.part,
+      position: o.c.value.position ?? null,
+      group: !!o.c.value.group,
+      clause: o.c.value.clause === true,
+      groupAt: o.c.value.group ? o.c.value.group.map((v) => [v.node?.part ?? null, v.node?.position ?? null]) : void 0,
+      nodeAt: o.c.value.node && !o.c.value.group ? [o.c.value.node.part ?? null, o.c.value.node.position ?? null] : void 0,
+      // where the thing the option binds to was said (an earlier pronoun's own binding followed), for the corpus labels
+      at: (() => {
+        const t = !o.c.value.group && o.c.value.node ? resolved({ node: o.c.value.node })?.node : null;
+        return t && !t.target && t.part !== void 0 ? [t.part, t.position ?? null] : null;
+      })(),
+      features: o.features,
+      cross: o.cross
+    } : { out: true, features: o.features })
+  });
+}
+
+// ../strategies/goal-rules/references.mjs
 var ROLE = { subject: 80, attachment: 80, complement: 50, relation: 40, other: 30 };
 var PERSON_CUE = 30;
 var PARALLEL = 60;
@@ -6910,7 +7764,7 @@ var SINGULAR_THEY = 40;
 var CHAIN = 60;
 var APPOSITION = 1e3;
 var FITS = 0;
-var DEMOTED = 1;
+var DEMOTED2 = 1;
 var WEAK = 2;
 var EXCLUDED = Infinity;
 var NO_PERSON = 30;
@@ -6998,11 +7852,25 @@ function bindAttachment(memory, text, unit2) {
     choice.value.target = { node: a };
   } else count(memory, "attachmentsWithoutName");
 }
+var nameNumbers = (n) => n.slots.filter(([k]) => k === "property").map(([, v]) => v.num != null ? String(v.num) : typeof v.word === "string" ? v.word : v.node && !v.node.slots.length && !v.node.names.length ? v.node.concept : null).filter((w) => typeof w === "string" && /\d/u.test(w)).map((w) => w.toLowerCase());
+var namesAgree = (later, earlier) => !stackOn("namevalues") || nameNumbers(later).every((w) => nameNumbers(earlier).includes(w));
 function bindName(memory, n) {
   const key = n.names.join(" ");
   const on = stackOn("namesubset");
   if (memory.names.has(key) && memory.names.get(key) !== n && (n.slots.length === 0 || on)) {
-    n.target = { node: memory.names.get(key) };
+    const earlier = memory.names.get(key);
+    if (namesAgree(n, earlier)) {
+      n.target = { node: earlier };
+      return;
+    }
+    const same = (memory.namesAll?.get(key) ?? []).filter((t) => t !== n && namesAgree(n, t)).at(-1);
+    if (same) {
+      n.target = { node: same };
+      return;
+    }
+    ;
+    (memory.namesAll ??= /* @__PURE__ */ new Map()).set(key, [...memory.namesAll.get(key) ?? [], n]);
+    count(memory, "nameValuesKeptApart");
     return;
   }
   if (on && !memory.names.has(key)) {
@@ -7099,7 +7967,7 @@ function bindPronoun(memory, ref) {
     }
     const reasons = [];
     let level = FITS;
-    const demote = (why, to = DEMOTED) => {
+    const demote = (why, to = DEMOTED2) => {
       reasons.push(why);
       level = Math.max(level, to);
     };
@@ -7162,11 +8030,23 @@ function bindPronoun(memory, ref) {
       value: { node: clause.node, part: clause.part.index, turn: clause.part.turn, clause: true }
     });
   }
+  const prevStated = statedTurnBefore(memory, ref);
+  if (prevStated && POINTING_ALONE.has(ref.word) && ref.number === "singular") {
+    const unit2 = prevStated.units.filter((u) => u.kind === "clause" && u.node?.kind === "event" && u.node.concept).at(-1);
+    if (unit2 && !candidates.some((c) => c.value.node === unit2.node)) candidates.push({
+      label: "clause:" + unit2.node.concept,
+      weight: CLAUSE / 2,
+      value: { node: unit2.node, part: unit2.part.index, turn: unit2.part.turn, clause: true },
+      reasons: ["the clause of the stated turn before"],
+      level: FITS
+    });
+  }
   if (ref.number === "plural" && !ref.referent && ref.refKind !== "reflexive" && !fits().some((c) => c.person && (c.value.group || c.value.number === "plural"))) {
     const persons = [], seen = /* @__PURE__ */ new Set();
     for (const c of [...fits()].reverse()) {
       const t = c.value.group ? null : resolved({ node: c.value.node })?.node;
       if (!t || !c.person || c.value.number !== "singular" || seen.has(t) || ref.part - c.value.part > 2) continue;
+      if (stackOn("pairdoers") && !doer(c.value)) continue;
       seen.add(t);
       persons.push({ node: t });
       if (persons.length === 2) break;
@@ -7174,7 +8054,7 @@ function bindPronoun(memory, ref) {
     if (persons.length === 2) candidates.push({
       label: persons.map((v) => describe(v.node)).reverse().join("+"),
       weight: ROLE.subject,
-      value: { group: persons.reverse(), part: ref.part, turn: ref.turn, number: "plural" },
+      value: { group: persons.reverse(), part: ref.part, turn: ref.turn, number: "plural", pair: true },
       person: true
     });
   }
@@ -7183,9 +8063,9 @@ function bindPronoun(memory, ref) {
     for (const c of candidates) {
       if (c.level === EXCLUDED || c.person) continue;
       const isDoer = doer(c.value);
-      c.reasons.push(isDoer ? "no sign of a person (a doer)" : "no sign of a person, not a doer");
+      (c.reasons ??= []).push(isDoer ? "no sign of a person (a doer)" : "no sign of a person, not a doer");
       if (isDoer && persons && !(c.sign === "thing" && nounPart("thingdemote"))) c.weight -= NO_PERSON;
-      else c.level = Math.max(c.level ?? 0, isDoer ? DEMOTED : WEAK);
+      else c.level = Math.max(c.level ?? 0, isDoer ? DEMOTED2 : WEAK);
     }
   }
   const open = candidates.filter((c) => c.level !== EXCLUDED);
@@ -7206,7 +8086,7 @@ function bindPronoun(memory, ref) {
   if (hinted?.chosen) candidates.splice(0, candidates.length, hinted.chosen);
   const text = memory.currentText;
   const firstPiece = text && memory.parts.find((p) => p.turn === text.turn)?.index === ref.part;
-  if (text?.afterUnseenReply && ref.turn === text.turn && POINTING_ALONE.has(ref.word) && (!open.some((c) => c.value.turn === text.turn) || firstPiece && !open.some((c) => c.value.turn === text.turn && (c.value.clause || c.value.attachment || c.value.part !== ref.part)))) {
+  if (text?.afterUnseenReply && !prevStated && ref.turn === text.turn && POINTING_ALONE.has(ref.word) && (!open.some((c) => c.value.turn === text.turn) || firstPiece && !open.some((c) => c.value.turn === text.turn && (c.value.clause || c.value.attachment || c.value.part !== ref.part)))) {
     decide(memory, "reference", candidates, { chosen: { label: "the unseen reply" }, part: { index: ref.part }, word: ref.word });
     memory.decisions.at(-1).outside = true;
     ref.undecided = true;
@@ -7217,10 +8097,20 @@ function bindPronoun(memory, ref) {
   }
   for (const c of candidates) if (c.level !== EXCLUDED && (c.value.group ?? [c.value]).some((v) => reaches(v.node, ref))) {
     c.level = EXCLUDED;
-    c.reasons.push("holds the reference (a cycle)");
+    (c.reasons ??= []).push("holds the reference (a cycle)");
     count(memory, "cycleCandidatesExcluded");
   }
-  const choice = decide(memory, "reference", candidates, { part: { index: ref.part }, word: ref.word, upTo: DEMOTED });
+  if (!hinted?.chosen) logReference(memory, ref, candidates);
+  const scored = !hinted?.chosen && (stackOn("refscore") || stackOn("refscoretie")) ? chooseReference(memory, ref, candidates, !stackOn("refscore")) : void 0;
+  if (scored?.out) {
+    decide(memory, "reference", candidates, { chosen: { label: "outside the text (scorer)" }, part: { index: ref.part }, word: ref.word });
+    memory.decisions.at(-1).outside = true;
+    ref.undecided = true;
+    ref.outside = true;
+    count(memory, "undecidedReferences");
+    return;
+  }
+  const choice = decide(memory, "reference", candidates, { part: { index: ref.part }, word: ref.word, upTo: DEMOTED2, ...scored ? { chosen: scored.c } : {} });
   if (!choice) {
     ref.undecided = true;
     ref.outside = true;
@@ -7229,7 +8119,7 @@ function bindPronoun(memory, ref) {
     return;
   }
   const m = choice.value;
-  if (ref.referent === "person" && !choice.person && !m.group || choice.level && !choice.reasons.every((r) => r.startsWith("number:"))) ref.weakBinding = true;
+  if (ref.referent === "person" && !choice.person && !m.group || choice.level && !(choice.reasons ?? []).every((r) => r.startsWith("number:"))) ref.weakBinding = true;
   if (!ref.weakBinding) {
     const t = m.group ? m.group : resolved({ node: m.node })?.group ?? resolved({ node: m.node })?.node;
     const e = t && (memory.registry.entityOf(t) ?? (m.group ? memory.registry.add(m.group, {
@@ -7245,6 +8135,14 @@ function bindPronoun(memory, ref) {
   }
   memory.decisions.at(-1).at = m.group ? m.part : resolved({ node: m.node })?.node?.part ?? m.part;
   ref.target = m.group ? { group: m.group } : resolved({ node: m.node }).group ? { group: resolved({ node: m.node }).group } : { node: resolved({ node: m.node }).node };
+}
+function statedTurnBefore(memory, ref) {
+  const text = memory.currentText;
+  if (!stackOn("afterstatement") || !text?.afterUnseenReply || ref.turn !== text.turn) return null;
+  const prev = (memory.turns ?? []).filter((t) => t !== text && t.turn < text.turn).at(-1);
+  if (!prev || prev.role !== "request") return null;
+  const goals = (memory.goals ?? []).filter((g) => g.turn === prev.turn);
+  return goals.length && goals.every((g) => g.mood === "statement") ? prev : null;
 }
 function reaches(root, target) {
   const seen = /* @__PURE__ */ new Set(), queue = [root];
@@ -7408,6 +8306,7 @@ function slotsOf(root) {
   visit(root, 0);
   return out;
 }
+var askedNoun = (value) => !!value?.node?.slots?.some(([k, v]) => k === "identity" && v.atom === "asked");
 function askedSlot(root) {
   const queue = [root], seen = /* @__PURE__ */ new Set();
   while (queue.length) {
@@ -7415,7 +8314,7 @@ function askedSlot(root) {
     if (!n || seen.has(n)) continue;
     seen.add(n);
     for (const [index, [key, value]] of n.slots.entries()) {
-      if (value.atom === "asked") return { owner: n, index, key };
+      if (value.atom === "asked" || askedNoun(value)) return { owner: n, index, key };
       const r = resolved(value);
       if (r?.node) queue.push(r.node);
     }
@@ -7690,7 +8589,7 @@ function wish(memory, unit2, n, kind, out) {
   out.desire = n;
   count(memory, "indirectRequests");
 }
-var asking = (g) => g.mood === "question" || g.kind === "query" && g.node.slots.some(([, v]) => v.atom === "asked");
+var asking = (g) => g.mood === "question" || g.kind === "query" && g.node.slots.some(([, v]) => v.atom === "asked" || v.node?.slots?.some(([k, x]) => k === "identity" && x.atom === "asked"));
 function finish(memory, text, unit2, out, reply, previous) {
   if (!BACKWARD.has(out.kind) && !(out.kind === "opinion" && out.back)) return out;
   if (out.back === "theme") return out;
@@ -7748,14 +8647,14 @@ function heldNodes(root) {
     if (!n || seen.has(n)) continue;
     seen.add(n);
     out.push(n);
-    for (const [, v] of n.slots) for (const x of expand(v)) if (x.node) queue.push(x.node);
+    for (const [, v] of n.slots) for (const x of expand2(v)) if (x.node) queue.push(x.node);
   }
   return out;
 }
-function expand(value) {
+function expand2(value) {
   const r = resolved(value);
-  if (r?.group) return r.group.flatMap(expand);
-  if (r?.node?.target?.group) return r.node.target.group.flatMap(expand);
+  if (r?.group) return r.group.flatMap(expand2);
+  if (r?.node?.target?.group) return r.node.target.group.flatMap(expand2);
   return r ? [r] : [];
 }
 function kindOf(unit2, sameTextStatements, earlierRequest = false, text = null) {
@@ -7803,7 +8702,7 @@ function typeNodes(goal, memory = null) {
   root.type ??= kind;
   if (root.kind === "event" && !keepsTense(goal.mood)) root.tense = null;
   const visit = (n, ownerKind, inheritedTense) => {
-    for (const [key, v] of n.slots) for (const x of expand(v)) {
+    for (const [key, v] of n.slots) for (const x of expand2(v)) {
       const c = x.node;
       if (!c || c.home) continue;
       c.home = goal;
@@ -7828,7 +8727,7 @@ function typeNodes(goal, memory = null) {
   root.home ??= goal;
   visit(root, kind, keepsTense(goal.mood));
 }
-var ASKED_KEYS = (n) => n.polarity === "asked" || n.slots.some(([, v]) => v.atom === "asked");
+var ASKED_KEYS = (n) => n.polarity === "asked" || n.slots.some(([, v]) => v.atom === "asked" || v.node?.slots?.some(([k, x]) => k === "identity" && x.atom === "asked"));
 function statedInside(c, kind) {
   if (!c.finite || !["task", "query", "constraint"].includes(kind)) return null;
   if (ASKED_KEYS(c)) return "query";
@@ -7998,6 +8897,9 @@ function shownReply(memory, goal) {
   put(n, "possessor", { atom: "assistant" });
   return n;
 }
+var ORDER_WORDS = /* @__PURE__ */ new Set(["first", "last", "earlier", "later", "earliest", "latest", "sooner", "before", "after"]);
+var ORDER_EDGES = /* @__PURE__ */ new Set(["before", "after"]);
+var orderAsked = (root) => heldNodes(root).some((n) => n.kind === "event" && n.slots.some(([k, v]) => (k === "manner" || k === "time") && ORDER_WORDS.has(String(v?.word ?? "").toLowerCase())));
 function link(memory, goal, textGoals) {
   const held = new Set(heldNodes(goal.node));
   const given = /* @__PURE__ */ new Set(), depends = /* @__PURE__ */ new Set();
@@ -8026,6 +8928,11 @@ function link(memory, goal, textGoals) {
         grown = true;
       }
     }
+  }
+  const ordered = stackOn("ordergiven") && (goal.kind === "query" || goal.kind === "task") && orderAsked(goal.node) && statements.filter((s) => s.turn < goal.turn && !given.has(s) && heldNodes(s.node).some((n) => n.slots.some(([k, v]) => k === "relation" && ORDER_EDGES.has(v.atom)))).at(-1);
+  if (ordered) {
+    given.add(ordered);
+    count(memory, "orderGiven");
   }
   for (const g of textGoals) if (g.index < goal.index && STATED.has(g.kind)) given.add(g);
   decide(memory, "bearing", statements.map((s) => ({ label: s.node.concept ?? "?", value: s })), { chosen: { label: [...given].filter((g) => STATED.has(g.kind)).map((g) => g.node.concept).join("+") || "none" }, part: goal.unit.part });
@@ -8063,6 +8970,7 @@ function headWord(n) {
 
 // ../strategies/goal-rules/write.mjs
 init_define_process_env();
+init_switches();
 var LETTER3 = {
   info: "i",
   query: "q",
@@ -8103,6 +9011,7 @@ var needsBe = (n) => n.kind === "event" && (n.copula || n.be) && !n.names.length
 function oneWord(n) {
   if (n.isGoal || n.kind !== "thing" || n.slots.length) return null;
   if (n.undecided) return null;
+  if (stackOn("linkneg") && (n.polarity || n.tense || n.aspect || n.modality || n.speaker || n.speakerValue || n.hypothetical)) return null;
   if (n.demonstrative || n.definite) return null;
   if (n.pluralOnly) return null;
   if (n.concept && !n.names.length) return n.concept;
@@ -8120,6 +9029,21 @@ function writeGoal(memory, goal) {
     order2.push(n);
     return id;
   };
+  const uses = /* @__PURE__ */ new Map();
+  if (stackOn("identity")) {
+    const seen = /* @__PURE__ */ new Set();
+    const walk = (n) => {
+      if (!n || seen.has(n)) return;
+      seen.add(n);
+      const targets = [...n.slots.flatMap(([, value]) => expand2(value)), ...n.speakerValue?.node ? [n.speakerValue] : []];
+      for (const v of targets) if (v.node && !(v.node.kind === "ref" && v.node.none) && v.node !== n) {
+        uses.set(v.node, (uses.get(v.node) ?? 0) + 1);
+        walk(v.node);
+      }
+    };
+    walk(goal.node);
+    for (const g of [...goal.given, ...goal.depends, ...goal.alternatives ?? []]) walk(g.node);
+  }
   const render = (n, withLinks) => {
     const slots = [];
     if (n.kind === "ref") return n.outsideOf === "reply" ? REPLY_SLOTS : criteriaOf(n);
@@ -8128,7 +9052,7 @@ function writeGoal(memory, goal) {
     for (const w of n.names) slots.push(["name", JSON.stringify(w)]);
     if (n.kind === "attachment") slots.push(["text", JSON.stringify(n.text)]);
     if (n.tense) slots.push(["tense", n.tense]);
-    if (n.aspect) slots.push(["aspect", n.aspect]);
+    if (n.aspect) for (const a of n.aspect.split(" ")) slots.push(["aspect", a]);
     if (n.modality) slots.push(["modality", n.modality]);
     if (n.polarity) slots.push(["polarity", n.polarity]);
     if (n.speaker) slots.push(["speaker", n.speaker]);
@@ -8136,15 +9060,20 @@ function writeGoal(memory, goal) {
     if (n.hypothetical) slots.push(["mood", "hypothetical"]);
     if (n.pluralOnly && n.kind === "thing" && !n.slots.some(([k]) => k === "quantity")) slots.push(["quantity", "several"]);
     else if (n.undecided && n.kind === "thing" && !n.concept && !n.slots.some(([k]) => k === "quantity")) slots.push(...criteriaOf(n).filter(([k]) => k === "quantity"));
-    for (const [key, value] of n.slots) for (const v of expand(value)) {
+    for (const [key, value] of n.slots) for (const v of expand2(value)) {
       const kinds2 = goalSchema.slots[key]?.kinds ?? [];
+      if (v.atom && key === "property" && stackOn("validwires") && ["user", "assistant", "asked"].includes(v.atom)) {
+        count(memory, "atomPropertiesRepaired");
+        if (v.atom !== "asked") slots.push(["possessor", v.atom]);
+        continue;
+      }
       if (v.atom) slots.push([key, v.atom]);
-      else if (v.num !== void 0) slots.push([key, kinds2.includes("integer") ? String(v.num) : JSON.stringify(String(v.num))]);
+      else if (v.num !== void 0) slots.push([key, kinds2.includes(Number.isInteger(v.num) ? "integer" : "decimal") ? String(v.num) : JSON.stringify(String(v.num))]);
       else if (v.word) slots.push([key, JSON.stringify(v.word)]);
       else if (v.node) {
         if (v.node.kind === "ref" && v.node.none) continue;
         const self = v.node === n;
-        const word = oneWord(v.node) ?? (self ? value.node && oneWord({ ...value.node, target: void 0, slots: [] }) : null);
+        const word = !self && (uses.get(v.node) ?? 0) > 1 ? null : oneWord(v.node) ?? (self ? value.node && oneWord({ ...value.node, target: void 0, slots: [] }) : null);
         if (self && !word) {
           count(memory, "selfReferencesDropped");
           continue;
@@ -8157,15 +9086,23 @@ function writeGoal(memory, goal) {
       for (const g of goal.given) slots.push(["given", "$" + name(g.node)]);
       for (const g of goal.depends) slots.push(["depends", "$" + name(g.node)]);
     }
-    const seen = /* @__PURE__ */ new Set();
+    const seen = /* @__PURE__ */ new Map();
     const kept = slots.filter(([key, v]) => {
       if (goalSchema.slots[key]?.many) return true;
-      if (seen.has(key)) {
-        count(memory, "repeatedValuesDropped");
+      if (!seen.has(key)) {
+        seen.set(key, v);
+        return true;
+      }
+      if (seen.get(key) === v) {
+        count(memory, "repeatedValuesSame");
         return false;
       }
-      seen.add(key);
-      return true;
+      if (stackOn("quantneg")) {
+        count(memory, "valueConflicts");
+        return true;
+      }
+      count(memory, "repeatedValuesDropped");
+      return false;
     });
     return [
       ...kept.map((s, i) => [...s, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[2] - b[2]).map(([k, v]) => [k, v]),
@@ -8186,12 +9123,53 @@ function writeGoal(memory, goal) {
     }
   };
   emit(goal.node, true);
+  const ownIds = new Set(lines.keys());
   for (const g of [...goal.given, ...goal.depends].sort((a, b) => a.index - b.index)) emit(g.node, false, false);
-  return [...lines.values()].join("\n");
+  if (stackOn("validwires")) repairWires(memory, lines, ownIds, name(goal.node));
+  return [...lines.values()].filter(Boolean).join("\n");
+}
+function repairWires(memory, lines, ownIds, goalId) {
+  const own = /* @__PURE__ */ new Set([goalId]);
+  for (const queue = [goalId]; queue.length; ) {
+    for (const m of (lines.get(queue.pop()) ?? "").matchAll(/ (\w+)=\$(\w+)/gu)) {
+      if (["given", "depends"].includes(m[1]) || own.has(m[2]) || !ownIds.has(m[2])) continue;
+      own.add(m[2]);
+      queue.push(m[2]);
+    }
+  }
+  const clause = /* @__PURE__ */ new Set();
+  if (stackOn("relgap")) for (const queue = [...(lines.get(goalId) ?? "").matchAll(/ property=\$(\w+)/gu)].map((m) => m[1]); queue.length; ) {
+    const id = queue.pop();
+    if (clause.has(id) || id === goalId || !ownIds.has(id)) continue;
+    clause.add(id);
+    for (const m of (lines.get(id) ?? "").matchAll(/ (\w+)=\$(\w+)/gu)) if (!["given", "depends"].includes(m[1])) queue.push(m[2]);
+  }
+  for (const [id, line] of lines) {
+    if (id === goalId || !own.has(id) || !line || clause.has(id)) continue;
+    const back = new RegExp(String.raw` (\w+)=\$${goalId}(?=\s|$)`, "gu"), keys2 = [...line.matchAll(back)].map((m) => m[1]);
+    if (!keys2.length) continue;
+    let out = line.replace(back, "");
+    for (const k of keys2) if (!new RegExp(String.raw` ${k}=`, "u").test(out)) out = out.replace(new RegExp(String.raw` inferred=${k}(?=\s|$)`, "u"), "");
+    lines.set(id, out);
+    count(memory, "backReferencesDropped");
+    const g = lines.get(goalId);
+    if (g) lines.set(goalId, g.replace(new RegExp(String.raw` purpose=\$${id}(?=\s|$)`, "u"), ` property=$${id}`));
+  }
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const [id, line] of [...lines]) {
+      if (id === goalId || !line || / \S+=/u.test(line)) continue;
+      lines.set(id, null);
+      changed = true;
+      count(memory, "emptyWiresDropped");
+      for (const [other, l] of lines) if (l) lines.set(other, l.replace(new RegExp(String.raw` (\w+)=\$${id}(?=\s|$)`, "gu"), ""));
+    }
+  }
 }
 
 // ../strategies/goal-rules/fill.mjs
 init_define_process_env();
+init_switches();
 var infer = (n, key, value) => {
   put(n, key, value);
   (n.inferred ??= /* @__PURE__ */ new Set()).add(key);
@@ -8254,7 +9232,8 @@ function fillRoles(memory, text) {
       }
       if (STEPS.has(1) && missing.includes("object") && !n.tense) {
         const host = (parents.get(n) ?? []).find(([p, key]) => p.kind === "thing" && key !== "property")?.[0];
-        if (host) {
+        if (host && stackOn("rootgap") && host === unit2.node) count(memory, "gap of the goal wire left open");
+        else if (host) {
           infer(n, "theme", { node: host });
           count(memory, "filled: object from the thing it hangs on");
         }
@@ -8557,8 +9536,8 @@ function attend(pi, t, cfg, pass) {
     for (let h = 0; h < H; h++) {
       const logits = vector(k.length, (j) => {
         const d = j - i, abs = Math.abs(d);
-        const bucket2 = abs <= 8 ? abs : Math.min(15, 9 + Math.floor(Math.log2(abs / 8) * 2));
-        return dot(qi.subarray(h * dk, (h + 1) * dk), k[j].subarray(h * dk, (h + 1) * dk)) / Math.sqrt(dk) + t.KAr[pass][h][15 + Math.sign(d) * bucket2];
+        const bucket3 = abs <= 8 ? abs : Math.min(15, 9 + Math.floor(Math.log2(abs / 8) * 2));
+        return dot(qi.subarray(h * dk, (h + 1) * dk), k[j].subarray(h * dk, (h + 1) * dk)) / Math.sqrt(dk) + t.KAr[pass][h][15 + Math.sign(d) * bucket3];
       });
       parts2.push(mix(softmax(logits), pi));
     }
@@ -9697,7 +10676,7 @@ function workerError(error) {
   return message === "no finished reading" ? "RuntimeError: " + message : message;
 }
 async function openWorker(options = {}) {
-  const model3 = await openModel(options);
+  const model4 = await openModel(options);
   let prepared = null;
   let pending = Promise.resolve(), closed = false;
   async function run(request) {
@@ -9707,7 +10686,7 @@ async function openWorker(options = {}) {
         let heads;
         if (words2.length) {
           const key2 = wordKey(words2, gaps2);
-          const current = prepared?.wordKey === key2 ? prepared.message : await model3.prepare(words2, gaps2, []);
+          const current = prepared?.wordKey === key2 ? prepared.message : await model4.prepare(words2, gaps2, []);
           heads = current.segmentHeads;
         }
         return { segScores: segmentScores(heads, labels2) };
@@ -9718,7 +10697,7 @@ async function openWorker(options = {}) {
       if (!request.reuse || prepared?.key !== key) prepared = {
         key,
         wordKey: wordKey(words, gaps),
-        message: await model3.prepare(words, gaps, stations)
+        message: await model4.prepare(words, gaps, stations)
       };
       const { message } = prepared;
       async function decode(beamWidth, branchLimit, oracle) {
@@ -9773,7 +10752,7 @@ async function openWorker(options = {}) {
     }
   }
   return {
-    ready: { ready: true, device: "cpu", model: model3.name ?? "brainvss" },
+    ready: { ready: true, device: "cpu", model: model4.name ?? "brainvss" },
     ask(request) {
       if (closed) throw Error("The brainVSS reader is closed.");
       const next = pending.then(() => run(request));
@@ -9785,7 +10764,7 @@ async function openWorker(options = {}) {
       closed = true;
       await pending;
       prepared = null;
-      await model3.close?.();
+      await model4.close?.();
     }
   };
 }
@@ -10983,28 +11962,28 @@ var SELECTOR_FEATURES = [
   "segTie"
 ];
 function loadSelector(modelPath) {
-  const file2 = "brainvss/first-reading.json";
-  const source = asset(file2);
+  const file = "brainvss/first-reading.json";
+  const source = asset(file);
   if (!source) return null;
   const json = JSON.parse(source);
   const old = ["margin", "greedy", "wires", "clauses", "cosine"];
   const flat = json && !json.weights;
   const weights = flat ? json : json?.weights;
   const names = Object.keys(weights ?? {});
-  if (!weights || (flat ? names.length !== old.length || !old.every((k) => k in weights) : !names.every((k) => SELECTOR_FEATURES.includes(k))) || !names.every((k) => Number.isFinite(weights[k]))) throw Error("brainvss: invalid selector coefficients in " + file2);
+  if (!weights || (flat ? names.length !== old.length || !old.every((k) => k in weights) : !names.every((k) => SELECTOR_FEATURES.includes(k))) || !names.every((k) => Number.isFinite(weights[k]))) throw Error("brainvss: invalid selector coefficients in " + file);
   const segmenter = !flat && json.segmenter ? json.segmenter : null;
-  if (names.some((k) => k.startsWith("seg")) && segmenter !== ".") throw Error("brainvss: selector needs a segmenter checkpoint: " + file2);
+  if (names.some((k) => k.startsWith("seg")) && segmenter !== ".") throw Error("brainvss: selector needs a segmenter checkpoint: " + file);
   return { weights, window: flat ? Infinity : Number(json.window ?? Infinity), segmenter, star: "cosine" in weights };
 }
 function loadEnsemble(modelPath) {
-  const file2 = "brainvss/first-reading-ens.json";
-  const source = asset(file2);
-  if (!source) throw Error("brainvss: the ensemble needs " + file2);
+  const file = "brainvss/first-reading-ens.json";
+  const source = asset(file);
+  if (!source) throw Error("brainvss: the ensemble needs " + file);
   const json = JSON.parse(source);
   const names = Object.keys(json.weights ?? {});
-  if (!names.length || !names.every((k) => ENSEMBLE_FEATURES.includes(k) && Number.isFinite(json.weights[k]))) throw Error("brainvss: invalid ensemble weights in " + file2);
+  if (!names.length || !names.every((k) => ENSEMBLE_FEATURES.includes(k) && Number.isFinite(json.weights[k]))) throw Error("brainvss: invalid ensemble weights in " + file);
   const segmenter = json.segmenter ? json.segmenter : null;
-  if (!segmenter) throw Error("brainvss: the ensemble needs a segmenter: " + file2);
+  if (!segmenter) throw Error("brainvss: the ensemble needs a segmenter: " + file);
   const mode = ["pick", "all", "all-noforce"].includes(json.mode) ? json.mode : "all";
   return { weights: json.weights, window: Number(json.window ?? 3), mode, segmenter };
 }

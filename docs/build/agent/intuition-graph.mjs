@@ -482,14 +482,14 @@ function unzipSync(data2, opts) {
 // lib/semantic-goal.mjs
 var SEMANTIC_GOAL_UPSTREAM = Object.freeze({
   repository: "https://github.com/ml-circuits-research/soplang-nlu",
-  commit: "acff08dbf502dc627c8f81548b8baea0ec113c7b",
+  commit: "ba24630b086b0c01219e64bffd33fdb5cda028ac",
   schemaPath: "schemas/semantic-goal/schema.sop",
-  schemaSha256: "c747d3d09d0a09c5947df68118a4fe88e2ddb98b5c1baae32bed09875794c19f",
+  schemaSha256: "10b5be713319befcaac32b3bd86a1fab37f1d74ecbd5a6d5e20dc46189d17670",
   checkerPath: "lib/semantic-goal.mjs"
 });
 var typeNames = "info query task constraint expressive attachment profile preference desire intention opinion suggestion commitment declaration answer correction agreement disagreement acknowledgement topic".split(" ");
 var schemaRows = String.raw`
-concept kind=string
+concept kind=string head=true
 name kind=string many=true
 property kind=string kind=ref type=semantic-goal.wire many=true
 most kind=string many=true
@@ -497,8 +497,12 @@ more kind=string many=true
 less kind=string many=true
 least kind=string many=true
 quantity kind=integer kind=atom
-minimum kind=integer
-maximum kind=integer
+year kind=integer
+month kind=integer
+day kind=integer
+measure kind=integer kind=decimal
+minimum kind=integer kind=decimal
+maximum kind=integer kind=decimal
 animacy enum=human enum=nonhuman
 gender enum=female enum=male
 unit kind=string kind=ref type=semantic-goal.wire
@@ -510,15 +514,16 @@ tense enum=past enum=present enum=future
 aspect enum=progressive enum=perfect many=true
 modality enum=possibility enum=necessity
 polarity enum=negative enum=asked
-focus enum=addition enum=only enum=even
+identity enum=asked
+focus enum=addition enum=only enum=even enum=particular
 certainty enum=uncertain enum=sure
 emphasis enum=strong
 attitude enum=positive enum=negative enum=hope
 degree enum=high enum=low enum=excess enum=enough
 speaker kind=atom kind=ref type=semantic-goal.wire
 mood enum=hypothetical
-agent kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
-theme kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
+agent kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true argument=subject argument=holder
+theme kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true argument=object argument=holder
 recipient kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
 possessor kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
 whole kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
@@ -531,9 +536,10 @@ instrument kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire m
 manner kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
 cause kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
 concession kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
+result kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
 purpose kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
 condition kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
-topic kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
+topic kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true argument=object
 duration kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
 frequency kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
 accompanier kind=string kind=integer kind=atom kind=ref type=semantic-goal.wire many=true
@@ -565,7 +571,7 @@ var semanticGoalSchema = (() => {
 var LINKING_KEYS = new Set("about above across after against along although among around as at because before behind below beneath beside between beyond by despite down during except for from if in inside into like near of off on onto out outside over past per since so than though through throughout till to toward towards under unless until up upon via when whether while with within without".split(" "));
 
 // lib/types.mjs
-var shape = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var typeSchemas = {
   "type.spec": shape({ name: "string", kind: "string", base: "string?", item: "string?", closed: "boolean?", minimum: "number?", maximum: "number?", description: "string?" }),
   "type.enum": shape({ of: "ref", value: "term" }),
@@ -575,7 +581,7 @@ var typeSchemas = {
 var BUILTIN_TYPES = new Map(["string", "text", "path", "number", "integer", "boolean", "null"].map((name) => [name, Object.freeze({ name, kind: "primitive" })]));
 
 // knowledge/knowledge.mjs
-var shape2 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape2 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var knowledgeSchemas = {
   "rule.spec": shape2({ name: "string", description: "string?" }),
   "rule.when": shape2({ rule: "ref", order: "number", pattern: "ref" }),
@@ -584,7 +590,7 @@ var knowledgeSchemas = {
 };
 
 // lib/policy.mjs
-var shape3 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape3 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var policySchemas = {
   "policy.scope": shape3({ purpose: "string", kind: "string", allowed: "boolean", description: "string?" }),
   "policy.forbid": shape3({ tool: "ref", when: "ref?", purpose: "string?", description: "string?" }),
@@ -592,119 +598,14 @@ var policySchemas = {
 };
 
 // lib/transitions.mjs
-var shape4 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var shape4 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
 var transitionSchemas = {
   "tool.transition": shape4({ tool: "ref", outcome: "string", complete: "boolean", description: "string?" }),
   "tool.effect": shape4({ transition: "ref", action: "string", pattern: "ref" })
 };
 
-// lib/search.mjs
-var shape5 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
-var searchSchemas = { "tool.search": shape5({ tool: "ref", pattern: "ref", source: "string", cursor: "string?", pageSize: "string?", description: "string?" }) };
-
-// lib/contracts.mjs
-var shape6 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
-var patternSlots = Object.fromEntries(semanticGoalSchema.order.filter((key) => !["text", "given", "depends"].includes(key)).map((key) => [key, { type: "term", required: key === "concept" }]));
-var catalogSchemas = {
-  ...typeSchemas,
-  ...knowledgeSchemas,
-  ...policySchemas,
-  ...transitionSchemas,
-  ...searchSchemas,
-  "tool.spec": shape6({ name: "string", handler: "string", kind: "string", cost: "number", retries: "number", idempotent: "boolean", executable: "string?", description: "string?" }),
-  "tool.param": shape6({ tool: "ref", name: "string", variable: "term", datatype: "string", required: "boolean", default: "term?", description: "string?" }),
-  "tool.output": shape6({ tool: "ref", name: "string", variable: "term", datatype: "string", scope: "string?", description: "string?" }),
-  "tool.local": shape6({ tool: "ref", variable: "term", datatype: "string", description: "string?" }),
-  "tool.need": shape6({ tool: "ref", order: "number", pattern: "ref" }),
-  "tool.provide": shape6({ tool: "ref", pattern: "ref" }),
-  "tool.outcome": shape6({ tool: "ref", name: "string", action: "string", applied: "string", description: "string?" }),
-  "tool.observe": shape6({ outcome: "ref", pattern: "ref", required: "boolean" }),
-  "tool.invalidate": shape6({ outcome: "ref", pattern: "ref" }),
-  "tool.reconcile": shape6({ tool: "ref", using: "ref", port: "string", receipt: "ref?" }),
-  "tool.argv": shape6({ tool: "ref", order: "number", value: "term" }),
-  "sg.pattern": { open: false, fields: patternSlots },
-  "kb.pattern": { open: true, fields: { concept: { type: "term", required: true }, polarity: { type: "term", required: false } } },
-  "query.role": shape6({ concept: "string", semantic: "string", field: "string" }),
-  "goal.intent": shape6({ concept: "string", description: "string?" }),
-  "goal.want": shape6({ intent: "ref", order: "number", pattern: "ref" }),
-  "query.binding": shape6({ concept: "string", role: "string" }),
-  "fact.spec": shape6({ concept: "string", mode: "string", description: "string?" }),
-  "fact.key": shape6({ fact: "ref", role: "string", order: "number" }),
-  "fact.slot": shape6({ fact: "ref", role: "string", datatype: "string", required: "boolean", description: "string?" })
-};
-
-// lib/native-facts.mjs
-var shape7 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([key, type]) => [key, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
-var nativeSchemas = {
-  "kb.fact": { open: true, fields: { concept: { type: "string", required: true }, polarity: { type: "string", required: false } } },
-  "kb.observation": shape7({ operation: "string", tool: "string", outcome: "string" }),
-  "kb.evidence": shape7({ fact: "ref", observedAt: "number", source: "string" }),
-  "kb.page": shape7({ source: "string", snapshot: "string", scope: "ref", cursor: "string", nextCursor: "string?", complete: "boolean", count: "number", observedAt: "number?" })
-};
-
-// knowledge/knowledge-package.mjs
-var shape8 = (fields) => ({ open: false, fields: Object.fromEntries(Object.entries(fields).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
-var packageSchemas = {
-  "knowledge.package": shape8({ name: "string", version: "string", catalog: "string", policy: "string", description: "string?" }),
-  "knowledge.source": shape8({ name: "string", uri: "string", license: "string" }),
-  "knowledge.dataset": shape8({ source: "ref", path: "string", format: "string", mapping: "ref?", observedAt: "number?", delimiter: "string?" }),
-  "knowledge.mapping": shape8({ concept: "string" }),
-  "knowledge.field": shape8({ mapping: "ref", column: "string", role: "string", datatype: "string", trim: "boolean?" }),
-  "knowledge.constant": shape8({ mapping: "ref", role: "string", value: "term" }),
-  "knowledge.value": shape8({ mapping: "ref", role: "string", from: "string", to: "term" }),
-  "knowledge.check": shape8({ name: "string", pattern: "ref", min: "number", max: "number?" }),
-  "kb.pattern": { open: true, fields: { concept: { type: "string", required: true }, polarity: { type: "term", required: false } } }
-};
-var knowledgeReportSchemas = {
-  "knowledge.report": shape8({ command: "string", status: "string", name: "string?", version: "string?", facts: "number?", datasets: "number?", warnings: "number?", snapshot: "string?", previousSnapshot: "string?", generation: "number?", imported: "number?", policy: "string?", digest: "string?", error: "string?", detail: "string?" }),
-  "knowledge.count": shape8({ report: "ref", kind: "string", count: "number" }),
-  "knowledge.decision": shape8({ report: "ref", index: "number", identity: "string", kind: "string", reason: "string" }),
-  "knowledge.notice": shape8({ report: "ref", code: "string", message: "string" }),
-  "knowledge.check-result": shape8({ report: "ref", name: "string", status: "string", min: "number", max: "number?", count: "number", complete: "boolean", examined: "number", pages: "number", snapshot: "string?", detail: "string?" })
-};
-var defaultKnowledgeLimits = Object.freeze({ maxFacts: 1e4, maxBytes: 16 * 1024 * 1024, maxDatasets: 100, maxChecks: 100, maxColumns: 1e3 });
-var fail = (message) => {
-  throw new TypeError(message);
-};
-var text = (value, label) => {
-  if (typeof value !== "string" || !value.trim()) fail(label + " must be a nonempty string");
-  return value;
-};
-function packageRelativePath(value) {
-  text(value, "Package path");
-  if (value.includes("\\") || value.includes("\0") || value.startsWith("/") || /^[A-Za-z]:/.test(value) || value.split("/").some((part) => !part || part === "." || part === "..")) fail("Package paths must be confined relative paths: " + value);
-  return value;
-}
-
-// knowledge/zip-files.mjs
-async function readZipFiles(input, { maxBytes, maxFiles }) {
-  if (typeof Blob !== "undefined" && input instanceof Blob) {
-    if (input.size > maxBytes) throw new TypeError("ZIP byte budget exceeded");
-    input = await input.arrayBuffer();
-  }
-  const bytes = input instanceof ArrayBuffer ? new Uint8Array(input) : input;
-  if (!(bytes instanceof Uint8Array)) throw new TypeError("Expected ZIP bytes or a Blob");
-  if (bytes.byteLength > maxBytes) throw new TypeError("ZIP byte budget exceeded");
-  const lengths = /* @__PURE__ */ new Map();
-  let expanded = 0;
-  const files = unzipSync(bytes, { filter(entry) {
-    const directory = entry.name.endsWith("/");
-    const path = packageRelativePath(directory ? entry.name.slice(0, -1) : entry.name);
-    if (lengths.has(path)) throw new TypeError("Duplicate ZIP entry " + path);
-    lengths.set(path, entry.originalSize);
-    if (lengths.size > maxFiles) throw new TypeError("ZIP entry budget exceeded");
-    if (directory && entry.originalSize !== 0 || entry.compression === 0 && entry.size !== entry.originalSize)
-      throw new TypeError("Invalid ZIP entry length for " + path);
-    expanded += entry.originalSize;
-    if (expanded > maxBytes) throw new TypeError("ZIP expansion budget exceeded");
-    return !directory;
-  } });
-  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
-  return new Map(Object.entries(files).map(([name, data2]) => {
-    if (data2.length !== lengths.get(name)) throw new TypeError("Invalid ZIP entry length for " + name);
-    return [name, decoder.decode(data2)];
-  }));
-}
+// lib/intuition/plans.mjs
+var fields = Object.fromEntries([["feature", "string"], ["weight", "number"]].map(([key, type]) => [key, { type, required: true }]));
 
 // lib/priority-queue.mjs
 var PriorityQueue = class {
@@ -752,6 +653,121 @@ var PriorityQueue = class {
     return first;
   }
 };
+
+// lib/investigation.mjs
+var shape5 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/u, ""), required: !type.endsWith("?") }])) });
+var investigationSchemas = {
+  "investigation.spec": shape5({ obligation: "ref", discovery: "ref", role: "string", mode: "string?" })
+};
+
+// lib/search.mjs
+var shape6 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var searchSchemas = { "tool.search": shape6({ tool: "ref", pattern: "ref", source: "string", cursor: "string?", pageSize: "string?", description: "string?" }) };
+
+// lib/contracts.mjs
+var shape7 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var patternSlots = Object.fromEntries(semanticGoalSchema.order.filter((key) => !["text", "given", "depends"].includes(key)).map((key) => [key, { type: "term", required: key === "concept" }]));
+var catalogSchemas = {
+  ...typeSchemas,
+  ...knowledgeSchemas,
+  ...policySchemas,
+  ...transitionSchemas,
+  ...searchSchemas,
+  ...investigationSchemas,
+  "tool.spec": shape7({ name: "string", handler: "string", kind: "string", cost: "number", retries: "number", idempotent: "boolean", executable: "string?", description: "string?" }),
+  "tool.param": shape7({ tool: "ref", name: "string", variable: "term", datatype: "string", required: "boolean", default: "term?", description: "string?" }),
+  "tool.output": shape7({ tool: "ref", name: "string", variable: "term", datatype: "string", scope: "string?", description: "string?" }),
+  "tool.local": shape7({ tool: "ref", variable: "term", datatype: "string", description: "string?" }),
+  "tool.need": shape7({ tool: "ref", order: "number", pattern: "ref" }),
+  "tool.provide": shape7({ tool: "ref", pattern: "ref" }),
+  "tool.outcome": shape7({ tool: "ref", name: "string", action: "string", applied: "string", description: "string?" }),
+  "tool.observe": shape7({ outcome: "ref", pattern: "ref", required: "boolean" }),
+  "tool.invalidate": shape7({ outcome: "ref", pattern: "ref" }),
+  "tool.reconcile": shape7({ tool: "ref", using: "ref", port: "string", receipt: "ref?" }),
+  "tool.argv": shape7({ tool: "ref", order: "number", value: "term" }),
+  "sg.pattern": { open: false, fields: patternSlots },
+  "kb.pattern": { open: true, fields: { concept: { type: "term", required: true }, polarity: { type: "term", required: false } } },
+  "query.role": shape7({ concept: "string", semantic: "string", field: "string" }),
+  "goal.intent": shape7({ concept: "string", description: "string?" }),
+  "goal.want": shape7({ intent: "ref", order: "number", pattern: "ref" }),
+  "query.binding": shape7({ concept: "string", role: "string" }),
+  "fact.spec": shape7({ concept: "string", mode: "string", description: "string?" }),
+  "fact.key": shape7({ fact: "ref", role: "string", order: "number" }),
+  "fact.slot": shape7({ fact: "ref", role: "string", datatype: "string", required: "boolean", description: "string?" })
+};
+
+// lib/native-facts.mjs
+var shape8 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([key, type]) => [key, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var nativeSchemas = {
+  "kb.fact": { open: true, fields: { concept: { type: "string", required: true }, polarity: { type: "string", required: false } } },
+  "kb.observation": shape8({ operation: "string", tool: "string", outcome: "string" }),
+  "kb.evidence": shape8({ fact: "ref", observedAt: "number", source: "string" }),
+  "kb.page": shape8({ source: "string", snapshot: "string", scope: "ref", cursor: "string", nextCursor: "string?", complete: "boolean", count: "number", observedAt: "number?" })
+};
+
+// knowledge/knowledge-package.mjs
+var shape9 = (fields2) => ({ open: false, fields: Object.fromEntries(Object.entries(fields2).map(([name, type]) => [name, { type: type.replace(/\?$/, ""), required: !type.endsWith("?") }])) });
+var packageSchemas = {
+  "knowledge.package": shape9({ name: "string", version: "string", catalog: "string", policy: "string", description: "string?" }),
+  "knowledge.source": shape9({ name: "string", uri: "string", license: "string" }),
+  "knowledge.dataset": shape9({ source: "ref", path: "string", format: "string", mapping: "ref?", observedAt: "number?", delimiter: "string?" }),
+  "knowledge.mapping": shape9({ concept: "string" }),
+  "knowledge.field": shape9({ mapping: "ref", column: "string", role: "string", datatype: "string", trim: "boolean?" }),
+  "knowledge.constant": shape9({ mapping: "ref", role: "string", value: "term" }),
+  "knowledge.value": shape9({ mapping: "ref", role: "string", from: "string", to: "term" }),
+  "knowledge.check": shape9({ name: "string", pattern: "ref", min: "number", max: "number?" }),
+  "kb.pattern": { open: true, fields: { concept: { type: "string", required: true }, polarity: { type: "term", required: false } } }
+};
+var knowledgeReportSchemas = {
+  "knowledge.report": shape9({ command: "string", status: "string", name: "string?", version: "string?", facts: "number?", datasets: "number?", warnings: "number?", snapshot: "string?", previousSnapshot: "string?", generation: "number?", imported: "number?", policy: "string?", digest: "string?", error: "string?", detail: "string?" }),
+  "knowledge.count": shape9({ report: "ref", kind: "string", count: "number" }),
+  "knowledge.decision": shape9({ report: "ref", index: "number", identity: "string", kind: "string", reason: "string" }),
+  "knowledge.notice": shape9({ report: "ref", code: "string", message: "string" }),
+  "knowledge.check-result": shape9({ report: "ref", name: "string", status: "string", min: "number", max: "number?", count: "number", complete: "boolean", examined: "number", pages: "number", snapshot: "string?", detail: "string?" })
+};
+var defaultKnowledgeLimits = Object.freeze({ maxFacts: 1e4, maxBytes: 16 * 1024 * 1024, maxDatasets: 100, maxChecks: 100, maxColumns: 1e3 });
+var fail = (message) => {
+  throw new TypeError(message);
+};
+var text = (value, label) => {
+  if (typeof value !== "string" || !value.trim()) fail(label + " must be a nonempty string");
+  return value;
+};
+function packageRelativePath(value) {
+  text(value, "Package path");
+  if (value.includes("\\") || value.includes("\0") || value.startsWith("/") || /^[A-Za-z]:/.test(value) || value.split("/").some((part) => !part || part === "." || part === "..")) fail("Package paths must be confined relative paths: " + value);
+  return value;
+}
+
+// knowledge/zip-files.mjs
+async function readZipFiles(input, { maxBytes, maxFiles }) {
+  if (typeof Blob !== "undefined" && input instanceof Blob) {
+    if (input.size > maxBytes) throw new TypeError("ZIP byte budget exceeded");
+    input = await input.arrayBuffer();
+  }
+  const bytes = input instanceof ArrayBuffer ? new Uint8Array(input) : input;
+  if (!(bytes instanceof Uint8Array)) throw new TypeError("Expected ZIP bytes or a Blob");
+  if (bytes.byteLength > maxBytes) throw new TypeError("ZIP byte budget exceeded");
+  const lengths = /* @__PURE__ */ new Map();
+  let expanded = 0;
+  const files = unzipSync(bytes, { filter(entry) {
+    const directory = entry.name.endsWith("/");
+    const path = packageRelativePath(directory ? entry.name.slice(0, -1) : entry.name);
+    if (lengths.has(path)) throw new TypeError("Duplicate ZIP entry " + path);
+    lengths.set(path, entry.originalSize);
+    if (lengths.size > maxFiles) throw new TypeError("ZIP entry budget exceeded");
+    if (directory && entry.originalSize !== 0 || entry.compression === 0 && entry.size !== entry.originalSize)
+      throw new TypeError("Invalid ZIP entry length for " + path);
+    expanded += entry.originalSize;
+    if (expanded > maxBytes) throw new TypeError("ZIP expansion budget exceeded");
+    return !directory;
+  } });
+  const decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+  return new Map(Object.entries(files).map(([name, data2]) => {
+    if (data2.length !== lengths.get(name)) throw new TypeError("Invalid ZIP entry length for " + name);
+    return [name, decoder.decode(data2)];
+  }));
+}
 
 // lib/intuition/corridor-features.mjs
 var CORRIDOR_FEATURE_NAMES = Object.freeze([

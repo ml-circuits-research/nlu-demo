@@ -1,9 +1,12 @@
 import {createLanguage} from './language.mjs';
 import {instrumentTools} from './activity.mjs';
+import {checkedPublicPartial} from './progress.mjs';
 // Compose the installed tool and knowledge packs inside a single local session.
 import {createSemanticProjector} from './semantic-projector.mjs';
 import {asset} from './build-paths.mjs';
 export {asset};
+const factualProvenance = new WeakMap();
+const titleSearchByResources = new WeakMap();
 async function bytes(path) {
   const response = await fetch(asset(path));
   if (!response.ok)
@@ -50,12 +53,21 @@ export async function startAgent(
   symbolicReference = true,
   interpretationMode = 'tolerant',
   currentExecution = () => undefined,
-  articleSkill,
   corroborationSkill,
   supportingExcerptSkill,
   selectedSourceSkill,
   sourcePreparationQueue,
-  loadSelectedPassageOptions
+  loadSelectedPassageOptions,
+  loadGraphKnowledge,
+  loadCompositionalQueries,
+  loadCompositionalProvider,
+  loadPropositionEvidence,
+  loadPassageTitleShard,
+  loadTypedComparison,
+  loadRdfProperty,
+  loadRelationHypotheses,
+  loadTypedObligations,
+  traceProtected = false
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -64,7 +76,8 @@ export async function startAgent(
     import(asset('agent/knowledge.mjs').href)
   ]));
   resources.knowledge ??= await Promise.all([
-    bytes('agent/conversation-tools.zip').then(tools.loadToolZip),
+    Promise.resolve(resources.loadToolCatalog?.()).then(source =>
+      source ?? bytes('agent/conversation-tools.zip').then(tools.loadToolZip)),
     bytes('agent/conversation-knowledge.zip').then(knowledge.loadKnowledgeZip),
     bytes('agent/intuition-relevance-v3.zip').then(runtime.loadIntuitionZip),
     bytes('agent/sql-wasm-browser.wasm')
@@ -90,6 +103,11 @@ export async function startAgent(
     });
     try {
       await knowledge.importKnowledgeZip(facts, {store: sqlite});
+      const sources = new Map([...facts.manifest.sources.values()].map(source => [source.name, {
+        url: source.uri, license: source.license, packageDigest: facts.digest, packageVersion: facts.manifest.version,
+        datasets: facts.manifest.datasets.filter(dataset => dataset.source.name === source.name).map(dataset => dataset.path)
+      }]));
+      factualProvenance.set(sqlite, sources);
       return sqlite;
     } catch (error) {
       sqlite.close();
@@ -102,6 +120,10 @@ export async function startAgent(
     async query(...args) {
       resources.factualStore ??= await openFacts();
       return resources.factualStore.query(...args);
+    },
+    async describeSource(name) {
+      const store = await resources.factualStore;
+      return factualProvenance.get(store)?.get(name) ?? await store?.describeSource?.(name);
     }
   };
   async function openWorldCatalog(signal) {
@@ -148,9 +170,21 @@ export async function startAgent(
       compiled
     );
   }
-  const article = interpretationMode==='tolerant' && symbolicReference && !reading && !proofWorkspace && !selectedSource
-    ? await articleSkill : undefined;
-  const rememberedArticle=article?.createRememberedArticle();
+  const graphKnowledge=compiled.catalogGoalText&&compiled.routingText&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
+    ? await loadGraphKnowledge?.() : undefined;
+  const compositionalProvider=symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
+    ? await loadCompositionalProvider?.() : undefined;
+  const rdfProperty=compiled.catalogGoalText&&compiled.routingText&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
+    ? await loadRdfProperty?.() : undefined;
+  const propositionEvidence=interpretationMode==='tolerant'&&symbolicReference&&compiled.routingText&&
+    !reading&&!proofWorkspace&&!selectedSource ? await loadPropositionEvidence?.() : undefined;
+  const relationHypotheses=interpretationMode==='tolerant'&&symbolicReference&&!reading&&!proofWorkspace&&!selectedSource
+    ? await loadRelationHypotheses?.() : undefined;
+  const typedComparison=symbolicReference&&compiled.routingText&&!reading&&!proofWorkspace&&!selectedSource
+    ? await loadTypedComparison?.() : undefined;
+  const typedObligations=symbolicReference&&compiled.routingText&&!reading&&!proofWorkspace&&!selectedSource
+    ? await loadTypedObligations?.() : undefined;
+  const nativeCatalog=Boolean(compiled.catalogGoalText)&&(resources.nativeCatalogGoals===true||Boolean(graphKnowledge||rdfProperty))&&symbolicReference;
   const canReadPassage=interpretationMode==='tolerant' && symbolicReference && reading &&
     compiled.routingText && typeof tools.prepareReferenceIntents==='function';
   const passageOptions=canReadPassage ? await loadSelectedPassageOptions?.() : undefined;
@@ -176,23 +210,39 @@ export async function startAgent(
     sourcePreparation?.dispose();
     sourcePreparation=undefined;
   }
-  const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
-    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[])];
+  const extras=[...(corroboration?.corroborateEvidenceSearchTools??[]),
+    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(graphKnowledge?.tools??[]),...(compositionalProvider?.tools??[]),...(rdfProperty?.tools??[]),...(propositionEvidence?.tools??[]),...(relationHypotheses?.tools??[]),...(typedComparison?.tools??[]),...(typedObligations?.tools??[])];
   const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
-  const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText].filter(Boolean);
-  const intents = extraTools.length ? tools.prepareReferenceIntents(
-    [...tools.conversationToolDefinitions,...extraTools],
-    [compiled.routingText,...extraRouting].join('\n'),compiled
+  const hasPublicPropertyProvider=extraTools.some(tool=>tool.observedFacts?.some(effect=>
+    effect.concept==='verified-source-property'&&effect.provide!==false));
+  const hasEffect=concept=>extraTools.some(tool=>tool.observedFacts?.some(effect=>effect.concept===concept&&effect.provide!==false));
+  const compositional=hasEffect('composed-query-identity')&&await loadCompositionalQueries?.();
+  const nestedComposition=compositional?.nestedText&&hasEffect('observed-nested-relation-property');
+  const hasNestedIdentity=extraTools.some(tool=>tool.observedFacts?.some(effect=>effect.concept==='verified-nested-relation-identity'));
+  const compositionCatalog=compositional?[compositional.identityText,hasEffect('verified-composed-property')&&compositional.nativeText,
+    hasEffect('verified-described-entity')&&compositional.describedText,
+    hasEffect('recorded-relation-set')&&compositional.cardinalityText,
+    nestedComposition&&compositional.nestedText,nestedComposition&&!hasNestedIdentity&&compositional.nestedIdentityText].filter(Boolean):[];
+  const compositionalOperators=hasEffect('recorded-relation-set')?compositional?.tools??[]:[];
+  const extraRouting=[corroboration?.routingText,supporting?.routingText,selectedSource?.routingText].filter(Boolean);
+  const intents = extraTools.length||extraRouting.length ? tools.prepareReferenceIntents(
+    [...tools.conversationToolDefinitions,...extraTools,...compositionalOperators],
+    [compiled.routingText,...extraRouting].join('\n'),compiled,{
+      catalogExtensions:[...compositionCatalog,...(compositionalProvider?.catalogExtensions??[]),...(graphKnowledge?.catalogExtensions??[]),...(propositionEvidence?[propositionEvidence.catalogText]:[]),
+        ...(typedComparison?[typedComparison.catalogText]:[]),
+          ...(typedObligations?[typedObligations.declareMissingObligationFacts(extraTools),typedObligations.catalogText]:[]),
+          ...(relationHypotheses?[relationHypotheses.catalogText]:[])]
+    }
   ) : symbolicReference && resources.referenceIntents;
   const priorReceipts=[];
   let corroborationTurn, sentenceReadings;
-  async function readSentenceGoals(source,signal) {
+  async function readSentenceGoals(source,signal,{includeSyntax=false,limit=48}={}) {
     const sentences=[...new Intl.Segmenter('en',{granularity:'sentence'}).segment(source.text)]
       .filter(row=>row.segment.trim()).map(row=>{
         const start=row.index+row.segment.search(/\S/u), text=row.segment.trim();
         return {start,end:start+text.length,text};
       });
-    if (sentences.length>48) return undefined;
+    if (sentences.length>limit) return undefined;
     if (evidenceReadings) return evidenceReadings(source,{signal});
     const independent=await createLanguage('rvss',resources);
     try {
@@ -200,8 +250,12 @@ export async function startAgent(
         signal?.throwIfAborted();
         const preview=await independent.preview(sentence.text);
         try {
-          if (!preview.error && !preview.unread?.length)
-            sentence.goals=preview.goals.filter(goal=>runtime.checkSemanticGoal(goal.sop).ok).map(goal=>goal.sop);
+          sentence.goals=!preview.error&&!preview.unread?.length?
+            preview.goals.filter(goal=>runtime.checkSemanticGoal(goal.sop).ok).map(goal=>goal.sop):[];
+          if(includeSyntax){
+            sentence.syntax=preview.syntax;
+            sentence.unread=preview.unread??[];
+          }
         } finally {await preview.close();}
       }
       return sentences;
@@ -215,6 +269,10 @@ export async function startAgent(
     knowledgeText: compiled.passageDialogueText,
     additionalVerifiers: selectedVerifier ? [selectedVerifier] : []
   });
+  const sourceRecall=(sop,evidence)=>{
+    const plan=passageDialogue.ground(sop,evidence);
+    return plan?.skill==='encyclopedia-source'||plan?.reason==='missing-verified-source'?plan:{status:'unmatched'};
+  };
   const claimMemory = tools.createClaimMemory();
   const claims = tools.createClaimGrounder({memory: claimMemory});
   const exact = tools.createSkillGrounder({
@@ -238,7 +296,7 @@ export async function startAgent(
     definitions,
     resolveGivens: claimMemory.resolveGivens,
     lowerers: {
-      'prior-source': passageDialogue.ground,
+      'prior-source': sourceRecall,
       workspace: dialogue.ground,
       'session-claims': claims,
       arithmetic: math,
@@ -262,7 +320,48 @@ export async function startAgent(
       throw error;
     });
   }
+  const catalogPolicy=tools.createCatalogFactReader && !reading && !proofWorkspace && !selectedSource &&
+    await (resources.loadCatalogReadPolicy?.() ?? compiled.catalogReadText);
+  function openCatalogFactSource(name) {
+      const handles=resources.catalogFactHandles ??= new Map();
+      if (!handles.has(name)) {
+        const open=resources.openCatalogFacts ?? (async source => {
+          const module=await import(asset('agent/catalog-facts.mjs').href);
+          const spec=module.catalogFactSources[source];
+          if (!spec) return undefined;
+          return module.openBrowserCatalogFacts({
+            database:await bytes('agent/catalog-facts/'+source+'.sqlite.gz'),
+            wasmUrl:asset('agent/sql-wasm-browser.wasm').href
+          },{source,revision:spec.revision});
+        });
+        handles.set(name,open(name).catch(() => {
+          handles.delete(name);
+          return undefined;
+        }));
+      }
+      return handles.get(name);
+  }
+  const catalogFacts=catalogPolicy ? tools.createCatalogFactReader({
+    source:catalogPolicy,open:openCatalogFactSource
+  }) : undefined;
+  function passageSearch() {
+    const loadShard=path=>fetch(asset('agent/passage-search/' + path));
+    if(!loadPassageTitleShard)return resources.passageSearch ??= tools.createPassageSearch({loadShard});
+    let searches=titleSearchByResources.get(resources);
+    if(!searches) {
+      searches=new WeakMap();
+      titleSearchByResources.set(resources,searches);
+    }
+    if(!searches.has(loadPassageTitleShard))
+      searches.set(loadPassageTitleShard,tools.createPassageSearch({loadShard,loadTitleShard:loadPassageTitleShard}));
+    return searches.get(loadPassageTitleShard);
+  }
   const agentContext = {
+    catalogFacts,
+    graphStore:graphKnowledge?.store,
+    ...compositionalProvider?.context,
+    ...(rdfProperty&&{openRdfSource:rdfProperty.open}),
+    ...(typedComparison&&{openMeasurementCatalog:openCatalogFactSource}),
     ...selectedSource?.context,
     schemaVocabulary: {
       async read(input) {
@@ -278,7 +377,6 @@ export async function startAgent(
     worldCatalog,
     proofWorkspace,
     passageDialogue,
-    rememberedArticle,
     ...((corroboration||supporting) && {
       semanticEvidenceContext: async (source,{signal}={})=>{
         if (queuedSource) return {assertions:sourcePreparation?.get(source),turn:corroborationTurn,priorReceipts:[...priorReceipts]};
@@ -291,12 +389,12 @@ export async function startAgent(
       },
       semanticEvidenceReader: ()=>agentContext.passageQA()
     }),
+    ...(propositionEvidence&&{
+      preparePropositionSource:(source,{signal}={})=>readSentenceGoals(source,signal,{includeSyntax:true,limit:24})
+    }),
     historySelection,
     readingSource,
-    passageSearch: () =>
-      (resources.passageSearch ??= tools.createPassageSearch({
-        loadShard: (path) => fetch(asset('agent/passage-search/' + path))
-      })),
+    passageSearch,
     async passageQA() {
       if (!resources.passageQA) {
         reportStatus('Opening the passage reader…');
@@ -315,6 +413,9 @@ export async function startAgent(
       ))
   };
   function referenceResult(response) {
+    const context={catalog:session.registered.catalog};
+    const sourced=(compositional?compositional.present(response,context):null)??typedObligations?.present(response,context)??typedComparison?.present(response,context)??propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context)??rdfProperty?.present(response,context)??tools.readRelatedSemanticProperty?.(response,context)??relationHypotheses?.present(response,context);
+    if(sourced)return sourced;
     const observation = tools.readReferenceIntentResult(response);
     return {
       observation,
@@ -324,8 +425,8 @@ export async function startAgent(
   }
   function referencePlan(sop,{text,syntax,allowPassage=false}) {
     if (!intents) return null;
-    const requestText = tools.lowerReferenceIntent(sop,{
-      text, syntax: Array.isArray(syntax) ? syntax.join('\n') : syntax,
+    const requestText = catalogFacts?.lower(sop,{text,syntax,native:nativeCatalog}) ?? tools.lowerReferenceIntent(sop,{
+      text, syntax:'', syntaxAssist:false,
       wholeQuestion:true, allowPassage
     });
     if (!requestText) return null;
@@ -335,7 +436,7 @@ export async function startAgent(
   const session = runtime.createThinkingSession({
     sessionId: 'workbench',
     presentEvidence: true,
-    definitions: instrumentTools(definitions,currentExecution,{hideDetail:Boolean(selectedSource)}),
+    definitions: instrumentTools(definitions,currentExecution,{hideDetail:Boolean(selectedSource)||traceProtected}),
     compiled: intents?.compiled ?? compiled,
     intuitionModel,
     intuitionRanker,
@@ -351,7 +452,11 @@ export async function startAgent(
         }),
     ...workspace,
     context: agentContext,
-    runOptions: {knowledgeStore: store}
+    runOptions: {knowledgeStore: store,...(selectedSource||traceProtected?{
+      onEvent:event=>currentExecution()?.recordNative?.(event,undefined,{hideDetail:true})
+    }:{
+      onDebug:(event,debug)=>currentExecution()?.recordNative?.(event,debug)
+    })}
   });
   if (interpretationMode==='strict')
     session.dialogue.remember({contextText:'@mode semantic-goal.preference concept="interpretation" property="mode" theme="strict"\n'});
@@ -362,20 +467,34 @@ export async function startAgent(
     ? tools.createWorkspaceReadProjector({source:workspaceReadPolicy,
       routingText:compiled.routingText,definitions})
     : undefined;
+  const hasVocabulary=typeof tools.schemaVocabularyIntent==='string'&&
+    intents?.compiled.routingText&&runtime.parseSop(intents.compiled.routingText).wires.some(wire=>
+      wire.type==='routing.intent'&&wire.name===tools.schemaVocabularyIntent);
   const project=createSemanticProjector({
     runtime, tools, exact, claims, intents, definitions, reading, proofWorkspace, selectedPlan, worldFacts,
-    workspaceRead, interpretationMode, selectedSource
+    workspaceRead, selectedSource
   });
   const continuation = tools.createContinuationGrounder({
     catalog: session.registered.catalog,
     ground: exact
   });
   const selectedProviders=selectedSource && new Map(selectedSource.intents.map(intent=>[intent,
-    new Set(session.registered.catalog.tools.filter(tool=>tool.kind==='read'&&tool.provides.some(pattern=>
-      pattern.concept==='intent-result'&&pattern.intent===intent)).map(tool=>tool.name))]));
+    new Set(session.registered.catalog.tools.filter(tool=>tool.kind==='read'&&(runtime.providesIntent?.(session.registered.catalog,tool.name,intent) ??
+      tool.provides.some(pattern=>pattern.concept==='intent-result'&&pattern.intent===intent))).map(tool=>tool.name))]));
   prepareSelectedSource();
   return {
-    ground,
+    ground(sop,evidence) {
+      const scoped=typedObligations?.project(sop);
+      if(scoped?.recognized&&!scoped.requestText)return {status:'unsupported',reason:'pending-typed-obligation',
+        message:'The source query has unresolved scope or date criteria.',
+        evidence:{pending:scoped.pending,diagnostics:scoped.diagnostics,originalSemanticGoal:scoped.originalSemanticGoal}};
+      if(interpretationMode==='tolerant'&&hasVocabulary&&evidence?.wholeQuestion&&!reading&&!selectedSource){
+        const vocabulary=tools.groundSchemaVocabulary(sop,evidence);
+        if(vocabulary)return vocabulary;
+      }
+      return ground(sop,evidence);
+    },
+    describeWorkspaceView:tools.describeWorkspaceView,
     releaseSourcePreparation,
     corroboratesPassages:Boolean(corroboration),
     supportsPassageExcerpts:Boolean(supporting),
@@ -388,26 +507,33 @@ export async function startAgent(
       }
     }),
     async projectSemantic(reading,evidence) {
-      const base=await project(reading,evidence);
-      if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
-        return base;
-      const plan=evidence.text===evidence.originalText && rememberedArticle?.ground(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax});
-      return plan ? {status:'grounded',plans:[plan]} : base;
+      const scoped=typedObligations&&intents&&!reading.error&&!reading.unread?.length&&reading.goals.length===1&&
+        evidence.text===evidence.originalText&&typedObligations.project(reading.goals[0].sop);
+      if(scoped?.requestText)return {status:'grounded',plans:[{status:'grounded',reference:true,
+        intent:runtime.parseSop(scoped.requestText).wires[0].concept,requestText:scoped.requestText,
+        evidence:{originalSemanticGoal:scoped.originalSemanticGoal,obligation:scoped.obligation,
+          consumed:scoped.consumed,pending:scoped.pending}}]};
+      if(scoped?.recognized)return {status:'unmatched',reason:'pending-typed-obligation',
+        findings:[...scoped.diagnostics,...scoped.pending]};
+      const comparison=typedComparison&&intents&&!reading.error&&!reading.unread?.length&&reading.goals.length===1&&
+        evidence.text===evidence.originalText&&typedComparison.project(reading.goals[0].sop);
+      if(comparison)return {status:'grounded',plans:[comparison]};
+      const catalog=reading.goals.length===1 && !reading.error && !reading.unread?.length &&
+        evidence.text===evidence.originalText && catalogFacts?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax,native:nativeCatalog});
+      if (catalog && intents) return {status:'grounded',plans:[{status:'grounded',reference:true,
+        requestText:catalog,intent:runtime.parseSop(catalog).wires[0].concept,evidence:{originalSemanticGoal:reading.goals[0].sop}}]};
+      const publicProperty=intents&&reading.goals.length===1&&!reading.error&&!reading.unread?.length&&
+        evidence.text===evidence.originalText&&(
+          (compositional?compositional.project(reading.goals[0].sop,{catalog:session.registered.catalog}):null)??
+          graphKnowledge?.projectRelational?.(reading.goals[0].sop)??
+          ((hasPublicPropertyProvider||interpretationMode==='tolerant')&&tools.projectNamedProperty?.(reading.goals[0].sop,
+            {text:evidence.text,syntax:reading.syntax,relatedOnly:!hasPublicPropertyProvider,allowOpenRelations:Boolean(relationHypotheses)})));
+      if(publicProperty&&session.registered.catalog.intents.has(publicProperty.intent))
+        return {status:'grounded',plans:[publicProperty]};
+      return project(reading,evidence);
     },
-    beginArticleTurn: order=>rememberedArticle?.beginTurn(order),
     referencePlan,
-    assistedReferenceRequest(sop, evidence) {
-      if (!intents || reading || proofWorkspace || selectedSource) return null;
-      if (Array.isArray(sop)) {
-        const linked = tools.lowerRelationalIntent?.(sop, {...evidence, wholeQuestion:true});
-        return linked && {status:'grounded', reference:true, intent:'answer.composed-property', ...linked};
-      }
-      const hasVocabulary=typeof tools.schemaVocabularyIntent==='string'&&
-        typeof intents.compiled.routingText==='string'&&runtime.parseSop(intents.compiled.routingText).wires.some(wire=>
-          wire.type==='routing.intent'&&wire.name===tools.schemaVocabularyIntent);
-      return (hasVocabulary&&tools.groundSchemaVocabulary?.(sop,evidence))||
-        intents.lowerReferenceRequest?.(sop, {...evidence, wholeQuestion:true, allowSyntax:true});
-    },
+    groundPropositionEvidence:input=>propositionEvidence?.project(input),
     referenceResult,
     corroboratePassage(reading) {
       return corroboration && !session.dialogue.pendingQuestion
@@ -434,22 +560,27 @@ export async function startAgent(
           !span || span.id!==reading.id || reading.text.slice(span.start,span.end)!==span.text) return null;
       return {...reading,start:span.start,end:span.end,quote:span.text,epistemic:'candidate'};
     },
-    recoverFragment: math.recover,
-    groundRelational(sop, text) {
-      const plan = tools.groundRelationalProof(sop, {text});
-      if (plan.status !== 'grounded') return null;
-      return tools.createRelationalCursor(plan, {
-        async resolveTargets(entity, targets, options) {
-          const found = await worldCatalog.find(entity, {limit: 64, ...options});
-          return {...found, candidates: (found.candidates ?? []).filter(row => targets.includes(row.type))};
-        }
-      });
-    },
     groundProof(sop, evidence) {
       return tools.groundProofQuery(sop, {
         ...evidence,
         workspace: proofWorkspace
       });
+    },
+    publicPartial(response) {
+      if(selectedSource||traceProtected||reading)return null;
+      return checkedPublicPartial(response,{catalog:session.registered.catalog,
+        parseSop:runtime.parseSop,parseObservation:runtime.parseToolObservation});
+    },
+    checkedReadObservations(response) {
+      const run=response.result;
+      const events=runtime.parseSop(run?.traceText??'').wires.filter(row=>row.kind==='observed');
+      return (run?.observations??[]).filter(receipt=>events.some(row=>
+        row.operation===receipt.operation&&row.tool===receipt.tool));
+    },
+    acceptedReadOnly(response) {
+      const catalog=session.registered.catalog;
+      return response?.result?.calls?.every(call=>catalog.tools.some(tool=>
+        tool.name===call.tool&&['read','pure'].includes(tool.kind)))===true;
     },
     isReadOnly(plan) {
       return (
@@ -467,25 +598,14 @@ export async function startAgent(
       if (catalog.status !== 'unmatched') return catalog;
       return tools.groundPassageQuestion(sop, evidence);
     },
-    groundPassage(sop, evidence) {
-      return selectedPlan(tools.groundPassageQuestion(sop, {
-        ...evidence,
-        ...(reading && {sourceId: reading.id})
-      }));
-    },
-    previousSource: (sop,evidence) => selectedPlan(passageDialogue.ground(sop,evidence)),
+    previousSource:sourceRecall,
     isPassageVerification: tool => tool === 'knowledge.verify-passage-answer' || Boolean(selectedVerifier && tool === selectedVerifier),
-    recoverReading(input) {
-      return selectedPlan(tools.recoverSuppliedPassageQuestion({
-        ...input,
-        sourceId: reading?.id
-      }));
-    },
     beginTurn(turn) {
       prepareSelectedSource();
       corroborationTurn=turn;
       continuation.beginTurn();
       historySelection.beginTurn(turn);
+      catalogFacts?.beginTurn?.(turn);
     },
     retainPending: continuation.retainPending,
     takePending: continuation.takePending,
@@ -519,7 +639,6 @@ export async function startAgent(
       );
     },
     observe(event) {
-      rememberedArticle?.observe(event);
       const observed=event?.response?.observation;
       if ((corroboration||supporting) && event.selectionEligible && event.response.status==='solved' &&
           selectedVerifier===observed?.tool && observed.complete && observed.epistemic==='observed') {

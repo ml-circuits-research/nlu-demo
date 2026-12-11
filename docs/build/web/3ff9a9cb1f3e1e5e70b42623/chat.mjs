@@ -1,3 +1,4 @@
+import {semanticDescriptionEntries} from './semantic-description.mjs';
 import {asset} from './build-paths.mjs';
 import {activityEvent, traceEvent} from './trace-view.mjs';
 import {createTraceGraph} from './trace-graph.mjs';
@@ -43,7 +44,8 @@ function updateTraceStatus() {
   updateElapsed(selected);
 }
 function activeLabel(turn) {
-  return [...turn.active.values()].at(-1)?.label ?? turn.status;
+  return [...turn.active.values()].findLast(item=>item.kind==='tool')?.label ?? turn.liveLabel ??
+    [...turn.active.values()].at(-1)?.label ?? turn.status;
 }
 function updateElapsed(turn) {
   const elapsed = duration(turn.elapsedMs ?? performance.now() - turn.started);
@@ -85,11 +87,10 @@ function appendMessage(element) {
 function beginMessages(turn) {
   const user = node('article', '', 'msg user');
   user.append(node('div', 'You', 'author'), node('p', turn.text));
-  appendMessage(user);
   const reply = node('article', '', 'msg agent');
   const answer = node('p', '');
   answer.hidden = true;
-  const activity = node('div', '', 'reply-activity');
+  const activity = node('div', '', 'question-activity');
   const activityLabel = node('span', turn.status);
   activityLabel.setAttribute('role', 'status');
   const activityTimer = node('span', '0.0 s', 'activity-time');
@@ -100,7 +101,9 @@ function beginMessages(turn) {
   button.setAttribute('aria-haspopup', 'dialog');
   button.setAttribute('aria-label', 'Execution trace for turn ' + turn.id);
   button.onclick = () => inspect(turn, button);
-  reply.append(node('div', 'Circuit Chat', 'author'), answer, activity, button);
+  user.append(activity);
+  appendMessage(user);
+  reply.append(node('div', 'Circuit Chat', 'author'), answer, button);
   turn.activityElement = activityLabel;
   turn.timerElement = activityTimer;
   turn.replyElement = reply;
@@ -163,6 +166,8 @@ function transcript() {
     blocks.push(
       'Circuit Chat\n' + (turn.done ? turn.answer : '[Reply pending]')
     );
+    for(const {line,detail} of semanticDescriptionEntries(turn.interpretation))
+      blocks.push(detail?line+'\n'+detail:line);
     const sources = (turn.sources ?? [])
       .map((source) => {
         if (source.sourceType === 'user') return 'Supplied passage';
@@ -206,16 +211,25 @@ $('copy-chat').onclick = async () => {
     }
   }
 };
-function complete(text, status, sources = []) {
+function complete(text, status, sources = [], interpretation) {
   if (!current) return;
   current.elapsedMs = performance.now() - current.started;
   current.done = true;
   current.answer = text;
+  current.interpretation = interpretation;
   current.sources = sources;
   stopTimer();
   current.activityElement.parentElement.hidden = true;
   current.answerElement.hidden = false;
   current.answerElement.textContent = text;
+  let location=current.answerElement;
+  for(const {line,detail} of semanticDescriptionEntries(interpretation)) {
+    const section=node('div','', 'semantic-description');
+    section.append(node('p',line));
+    if(detail)section.append(node('small',detail));
+    location.after(section);
+    location=section;
+  }
   appendSources(current);
   current.status = status === 'Ready for a request' ? 'Reply received' : status;
   if (selected === current && traceDialog.open) {
@@ -244,6 +258,8 @@ function startWorker() {
         const earlier = current.activities.get(activity.key);
         activity.sequence = earlier?.sequence ?? ++current.sequence;
         current.activities.set(activity.key, activity);
+        if (activity.live) current.liveLabel = activity.label;
+        else if (activity.state === 'started' && activity.kind !== 'tool') current.liveLabel = undefined;
         if (activity.state === 'started') current.active.set(activity.key, activity);
         else current.active.delete(activity.key);
         scheduleGraph(current);
@@ -259,7 +275,8 @@ function startWorker() {
       complete(
         data.answer,
         data.failed ? 'Request stopped' : 'Ready for a request',
-        data.sources
+        data.sources,
+        data.interpretation
       );
   };
   instance.onerror = (event) => {
@@ -371,6 +388,7 @@ $('download').onclick = async () => {
       .slice(0, turn.id - 1)
       .map(({text, answer}) => ({text, answer})),
     observedSemanticGoal: turn.trace[2]?.detail ?? null,
+    interpretation: turn.interpretation,
     trace: turn.trace,
     events: turn.events,
     answer: turn.answer,
