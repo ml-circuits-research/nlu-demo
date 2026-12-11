@@ -1,0 +1,1232 @@
+{
+  "auditToolkit": "33ef75b2eb54c562b58fe3f5025cb26cf956807a",
+  "toolkit": "33ef75b2eb54c562b58fe3f5025cb26cf956807a",
+  "panelSha256": "7317a912c3aee6f3c10e62edb3b60ef8a1166ff1db9be3ff5a3e2ed2fdc81764",
+  "tally": {
+    "knowledge.link-yago-wikidata-identity/ok/": 25,
+    "knowledge.read-scoped-yago-rdf-property/not-found/rdf-unconfirmed-relation-mapping": 22,
+    "knowledge.rank-relation-hypotheses/ok/": 28,
+    "knowledge.read-scoped-yago-rdf-property.probe-hypothesis/ok/scoped-source-miss": 7,
+    "knowledge.read-scoped-yago-rdf-property.probe-hypothesis/ok/related-values": 7,
+    "knowledge.link-yago-wikidata-identity/not-found/rdf-identity-not-found": 4,
+    "knowledge.read-scoped-yago-rdf-property/not-found/rdf-field-not-found": 1,
+    "knowledge.rank-relation-hypotheses/ok/unsupported-mapping": 3
+  },
+  "rows": [
+    {
+      "id": "d000a499",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "d000a499",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "fad5b1ef",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "fad5b1ef",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "fad5b1ef",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "0e809449",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "0e809449",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "0e809449",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "ede98e06",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 5
+    },
+    {
+      "id": "ddc11f89",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "ddc11f89",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "ddc11f89",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "ddc11f89",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "ddc11f89",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "ddc11f89",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 7
+    },
+    {
+      "id": "ddc11f89",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "scoped-source-miss",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "predicate": "http://yago-knowledge.org/resource/participant",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [],
+      "evidence": 8
+    },
+    {
+      "id": "b283d1c1",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "b283d1c1",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "b283d1c1",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "f2e89cc4",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "f2e89cc4",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "f2e89cc4",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 5
+    },
+    {
+      "id": "f2e89cc4",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "scoped-source-miss",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "predicate": "http://yago-knowledge.org/resource/floruit",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [],
+      "evidence": 6
+    },
+    {
+      "id": "f2e89cc4",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "scoped-source-miss",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "predicate": "http://yago-knowledge.org/resource/floruit",
+      "direction": "reverse",
+      "predicateCovered": true,
+      "termKinds": [],
+      "evidence": 6
+    },
+    {
+      "id": "4e2f3db4",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "4e2f3db4",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "4e2f3db4",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 7
+    },
+    {
+      "id": "4e2f3db4",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "related-values",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 1,
+      "predicate": "http://schema.org/startDate",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [
+        "literal"
+      ],
+      "evidence": 9
+    },
+    {
+      "id": "1bbfc3ef",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "not-found",
+      "reason": "rdf-identity-not-found",
+      "valueKeys": [
+        "reason",
+        "links",
+        "citations"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "1bbfc3ef",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 7
+    },
+    {
+      "id": "06fd0fba",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 7
+    },
+    {
+      "id": "de7ce39a",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "not-found",
+      "reason": "rdf-identity-not-found",
+      "valueKeys": [
+        "reason",
+        "links",
+        "citations"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "de7ce39a",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 5
+    },
+    {
+      "id": "20dc584e",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "20dc584e",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "20dc584e",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 13
+    },
+    {
+      "id": "20dc584e",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "related-values",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 1,
+      "predicate": "http://yago-knowledge.org/resource/leader",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [
+        "iri"
+      ],
+      "evidence": 15
+    },
+    {
+      "id": "73833ce8",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "73833ce8",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "73833ce8",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 7
+    },
+    {
+      "id": "73833ce8",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "scoped-source-miss",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "predicate": "http://schema.org/startDate",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [],
+      "evidence": 8
+    },
+    {
+      "id": "73833ce8",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "scoped-source-miss",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "predicate": "http://schema.org/startDate",
+      "direction": "reverse",
+      "predicateCovered": true,
+      "termKinds": [],
+      "evidence": 8
+    },
+    {
+      "id": "2601c6b9",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "2601c6b9",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-field-not-found",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "2601c6b9",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "2459c7fb",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "not-found",
+      "reason": "rdf-identity-not-found",
+      "valueKeys": [
+        "reason",
+        "links",
+        "citations"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "2459c7fb",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 5
+    },
+    {
+      "id": "20d583c7",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "20d583c7",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "20d583c7",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 13
+    },
+    {
+      "id": "20d583c7",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "related-values",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 1,
+      "predicate": "http://yago-knowledge.org/resource/leader",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [
+        "iri"
+      ],
+      "evidence": 17
+    },
+    {
+      "id": "20d583c7",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "20d583c7",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "20d583c7",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 13
+    },
+    {
+      "id": "20d583c7",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "related-values",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 1,
+      "predicate": "http://yago-knowledge.org/resource/leader",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [
+        "iri"
+      ],
+      "evidence": 17
+    },
+    {
+      "id": "f5e5e6b6",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "2efbabf8",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "2efbabf8",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "2efbabf8",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 13
+    },
+    {
+      "id": "2efbabf8",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "related-values",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 1,
+      "predicate": "http://yago-knowledge.org/resource/leader",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [
+        "iri"
+      ],
+      "evidence": 17
+    },
+    {
+      "id": "2efbabf8",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "2efbabf8",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "2efbabf8",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 13
+    },
+    {
+      "id": "2efbabf8",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "related-values",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 1,
+      "predicate": "http://yago-knowledge.org/resource/leader",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [
+        "iri"
+      ],
+      "evidence": 17
+    },
+    {
+      "id": "d27c2a7f",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "d27c2a7f",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "d27c2a7f",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 5
+    },
+    {
+      "id": "d27c2a7f",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "scoped-source-miss",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "predicate": "http://schema.org/award",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [],
+      "evidence": 6
+    },
+    {
+      "id": "d27c2a7f",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "d27c2a7f",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "d27c2a7f",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 5
+    },
+    {
+      "id": "d27c2a7f",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "scoped-source-miss",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "predicate": "http://schema.org/award",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [],
+      "evidence": 6
+    },
+    {
+      "id": "fa6449d1",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "fa6449d1",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "fa6449d1",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "reason": "unsupported-mapping",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "ab74c502",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "ab74c502",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "ab74c502",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "dfeb7f01",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "dfeb7f01",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "dfeb7f01",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "9cf8f924",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "9cf8f924",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "9cf8f924",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "reason": "unsupported-mapping",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "9cf8f924",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "9cf8f924",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "9cf8f924",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "reason": "unsupported-mapping",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "d9390e80",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "9d086f48",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "not-found",
+      "reason": "rdf-identity-not-found",
+      "valueKeys": [
+        "reason",
+        "links",
+        "citations"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "9d086f48",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 7
+    },
+    {
+      "id": "4317a7d7",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "4317a7d7",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "4317a7d7",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 3
+    },
+    {
+      "id": "9f926d41",
+      "turn": 1,
+      "tool": "knowledge.link-yago-wikidata-identity",
+      "status": "ok",
+      "valueKeys": [
+        "identity",
+        "links"
+      ],
+      "values": 0,
+      "evidence": 1
+    },
+    {
+      "id": "9f926d41",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property",
+      "status": "not-found",
+      "reason": "rdf-unconfirmed-relation-mapping",
+      "valueKeys": [
+        "reason"
+      ],
+      "values": 0,
+      "evidence": 0
+    },
+    {
+      "id": "9f926d41",
+      "turn": 1,
+      "tool": "knowledge.rank-relation-hypotheses",
+      "status": "ok",
+      "valueKeys": [
+        "ranked"
+      ],
+      "values": 0,
+      "evidence": 13
+    },
+    {
+      "id": "9f926d41",
+      "turn": 1,
+      "tool": "knowledge.read-scoped-yago-rdf-property.probe-hypothesis",
+      "status": "ok",
+      "reason": "related-values",
+      "valueKeys": [
+        "probe"
+      ],
+      "values": 2,
+      "predicate": "http://yago-knowledge.org/resource/leader",
+      "direction": "forward",
+      "predicateCovered": true,
+      "termKinds": [
+        "iri",
+        "iri"
+      ],
+      "evidence": 20
+    }
+  ]
+}

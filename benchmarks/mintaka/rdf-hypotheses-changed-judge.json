@@ -1,0 +1,100 @@
+{
+  "model": "qwen4-35b-a3b",
+  "release": "f6ac80c1e24c593ccd2f2e741ce85f9b45608a61:33ef75b2eb54c562b58fe3f5025cb26cf956807a",
+  "sampleSha256": "7317a912c3aee6f3c10e62edb3b60ef8a1166ff1db9be3ff5a3e2ed2fdc81764",
+  "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+  "questions": 7,
+  "batches": 1,
+  "totals": {
+    "acceptable": 1,
+    "partial": 1,
+    "plausible_wrong": 2,
+    "obviously_wrong": 0,
+    "unanswered": 3,
+    "uncertain": 0
+  },
+  "categories": {
+    "referenceMatch": 0,
+    "acceptableAlternative": 1,
+    "partial": 1,
+    "plausible_wrong": 2,
+    "obviously_wrong": 0,
+    "unanswered": 3,
+    "uncertain": 0
+  },
+  "exactAliases": 0,
+  "referenceDisagreements": 0,
+  "calibration": [
+    {
+      "batch": 1,
+      "paraphrase": "acceptable",
+      "wrongEntity": "plausible_wrong",
+      "wrongType": "obviously_wrong"
+    }
+  ],
+  "rows": [
+    {
+      "id": "p9-hypotheses-20dc584e/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p9-hypotheses-2459c7fb/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p9-hypotheses-2efbabf8/1",
+      "verdict": "plausible_wrong",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p9-hypotheses-4e2f3db4/1",
+      "verdict": "acceptable",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p9-hypotheses-9f926d41/1",
+      "verdict": "partial",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p9-hypotheses-d27c2a7f/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    },
+    {
+      "id": "p9-hypotheses-de7ce39a/1",
+      "verdict": "unanswered",
+      "exactAlias": false,
+      "official": {
+        "em": 0,
+        "f1": 0
+      }
+    }
+  ]
+}

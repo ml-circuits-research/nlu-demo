@@ -1,0 +1,136 @@
+{
+  "overrides": [
+    {
+      "id": "p9-control-080080f3/1",
+      "before": "plausible_wrong",
+      "after": "partial",
+      "reason": "Italy correctly identifies the country needed for the nested population question. The population is still missing; the supplied reference appears to be a city population and is not a substitute for resolving the country question.",
+      "sources": [
+        "https://colosseo.it/en/area/colosseo/"
+      ]
+    },
+    {
+      "id": "p9-gpt2-085cf1d6/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The birthplace is correct but the added 1492 birth year is false.",
+      "sources": []
+    },
+    {
+      "id": "p9-gpt2-10292bff/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The added summer-1997 release/record account is false; the film opened in December and later held the worldwide record for years.",
+      "sources": [
+        "https://www.boxofficemojo.com/title/tt0120338/"
+      ]
+    },
+    {
+      "id": "p9-gpt2-24463b4d/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The yes is followed by false country rankings and a materially understated Brazilian area.",
+      "sources": []
+    },
+    {
+      "id": "p9-gpt2-3e1cc847/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "Super Mario Bros. 3 is not the most-sold Mario game under either the original Mario-platformer or broader-series reading.",
+      "sources": []
+    },
+    {
+      "id": "p9-gpt2-4cbf6c60/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The response confuses seven books with a film count and gives an unqualified already-obsolete production claim.",
+      "sources": []
+    },
+    {
+      "id": "p9-gpt2-4e2f3db4/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct year is accompanied by a false July 4 dedication date.",
+      "sources": [
+        "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"
+      ]
+    },
+    {
+      "id": "p9-gpt2-83bd66f6/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct river is followed by a false route from the Gulf of Mexico to the Atlantic Ocean.",
+      "sources": [
+        "https://www.nps.gov/miss/riverfacts.htm"
+      ]
+    },
+    {
+      "id": "p9-gpt2-86efd8b8/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The correct yes is followed by a false 1945 championship claim: Toronto won that final against Detroit.",
+      "sources": [
+        "https://records.nhl.com/awards/stanley-cup/winners"
+      ]
+    },
+    {
+      "id": "p9-gpt2-917f3dc5/1",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The comparative winner is embedded in a false world-tallest-building assertion.",
+      "sources": [
+        "https://www.skyscrapercenter.com/building/burj-khalifa/3"
+      ]
+    },
+    {
+      "id": "p9-gpt2-2d829171/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "A correct northernmost state is accompanied by a false Alaska population and an unqualified incompatible largest-state answer.",
+      "sources": []
+    },
+    {
+      "id": "p9-gpt2-436483a7/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "The unqualified total of six Final Fantasy games is false for the dataset period; inferring yes does not repair it.",
+      "sources": [
+        "https://na.finalfantasy.com/titles"
+      ]
+    },
+    {
+      "id": "p9-gpt2-7d9bccd9/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "The proposed war-duration partial gives the Persian Gulf War a false 1991-to-2003 span.",
+      "sources": [
+        "https://history.state.gov/milestones/1989-1992/gulf-war"
+      ]
+    },
+    {
+      "id": "p9-gpt2-d9390e80/1",
+      "before": "partial",
+      "after": "plausible_wrong",
+      "reason": "The partial title list falsely assigns the Supreme People Assembly presidium chairmanship to Kim Jong-il.",
+      "sources": []
+    },
+    {
+      "id": "p9-gpt2-5af55ca1/1",
+      "before": "acceptable",
+      "after": "uncertain",
+      "reason": "The reference contradicts the budgets of the original 1984 Terminator and Speed. A franchise/version ambiguity was not resolved, so do not certify the reference-compatible answer.",
+      "sources": [
+        "https://www.bfi.org.uk/interviews/terminator-james-cameron?s=03",
+        "https://www.the-numbers.com/movie/Speed-(1994)"
+      ]
+    }
+  ],
+  "reviewScope": "Root reviewed all 66 machine-acceptable/partial control/GPT-2 replies and all ten machine-wrong control replies, plus all seven changed candidate replies. GPT-2 machine-wrong replies were not exhaustively independently adjudicated. The 218 unchanged hypothesis replies reuse control grades only when same-question final text and citation arrays are identical.",
+  "retainedDecisions": [
+    "The independently correct 1886 year is acceptable in the final reply despite the engine leaving relation proof open; outcome grading does not require a particular internal proof sequence.",
+    "The final Soviet leader candidate list is partial, while a current unrelated-subset leader or wrong ordinal candidate receives no partial credit.",
+    "The 1997 Fallout year is retained; evidence of regional/revised releases makes the added month insufficiently clear to establish an error here.",
+    "The 1999 novelization year is retained at the requested granularity; an unqualified season is not independently resolved across editions.",
+    "Snapshot-dependent reference-compatible entertainment replies are evaluated in the dataset period, not as certified current-world facts."
+  ]
+}
