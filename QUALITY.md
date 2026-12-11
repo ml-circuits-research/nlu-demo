@@ -12,6 +12,20 @@ coverage remain open.
 
 ## Current server experiments
 
+The implementation handoff now has a finite-source realization in the existing
+planner and persistent Node chat: class/time filtering, three-valued intersection,
+all tied extrema and independent scope closure use separate contracts and native
+observations. All 18 solved baseline runs match an independent source evaluator;
+nine runs reach their search caps. An optional generic reuse of an already-grounded
+fact proof changes the four-provider-family case at the unchanged 15,000 cap from
+three budget exits to three verified solutions (maximum 12,376 expansions in one
+search). It defaults to off. These measurements do not establish public QA gains.
+All 12 authored natural-reader circuits now pass the aligned checker, but the
+typed projector still lacks their exact calendar-day value representation.
+[Implementation and finite evidence](https://github.com/ml-circuits-research/goal-to-tool/tree/b7ba09bdc2a187ffd51dd068e85a52a77dc64c02/docs/typed-obligations)
+· [Paired search experiment](https://github.com/ml-circuits-research/goal-to-tool/blob/413873de8432b136950462cb0b9d75deb86165b1/docs/typed-obligations/grounded-fact-sharing.md)
+· [Date-value integration gap](fail-proposal/date-value-consumer-contract.md)
+
 The tenth disjoint 225-question Mintaka panel gives 22 acceptable and four
 useful partial replies with both the earlier runtime and the revised runtime
 using its existing reader. The optional updated reader gives 20 acceptable

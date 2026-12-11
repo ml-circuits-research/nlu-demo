@@ -2,6 +2,8 @@
 
 A static English chat workbench for the SOP Lang pipeline. Each turn exposes spelling, syntax, semantic goals, skill grounding and the tool observation. The browser loads local JavaScript modules, ZIP archives and SQLite WebAssembly. The published site needs only static file hosting.
 
+Server development and the packaged Pages runtime have separate version pins. Node workspace tests use sibling toolkit sources and can inject a pinned portable reader; the browser uses the content-addressed host and component revisions in `docs/build/manifest.mjs`. Source and diagnostic updates do not automatically promote a new browser bundle. The current typed-obligation work is evaluated on Node.
+
 [Open Circuit Chat on GitHub Pages](https://ml-circuits-research.github.io/nlu-demo/) · [Documentation](https://ml-circuits-research.github.io/nlu-demo/guide.html)
 
 The permanent [functional and nonfunctional specifications](docs/specifications.html) describe the intended demo, its architecture, and how to verify each capability. Keep them current when requirements change.
