@@ -1,5 +1,11 @@
 # Current knowledge, tools and planning priorities
 
+The [persistent diagnosis guide](planning-diagnosis.md) records the current
+limits, evidence and repeatable attribution procedure. Following the eleventh
+public transfer, the priority is structural abstraction and typed decomposition
+in the existing planner, with ordinary systematic search retained as a control.
+More source rows alone did not increase useful final replies on that panel.
+
 ## Explicit composable obligations
 
 The authoritative [implementation handoff](goal-to-tool-implementation-handoff.md) supersedes the earlier planning proposals. Conditions merely stored in `criteria: Record` are not independently plannable filters or comparisons. Expose source, revision, relation, orientation, class, date field, comparison, bound and order as separate typed roles. Keep every original SG slot consumed or pending.

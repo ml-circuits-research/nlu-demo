@@ -1,0 +1,134 @@
+{
+  "reviewScope": "Root inspected all 61 baseline machine-positive/partial replies and all seven machine-wrong native replies. Root also inspected all 20 changed final replies and their selected circuits/source lists. Most remaining unanswered replies and machine-negative GPT-2 replies were not independently fact-checked. Machine-negative GPT-2 replies were not exhaustively independently adjudicated. External sources checked disputed dates, counts, types and reference errors; most unchanged matching short answers retain reference-guided judgments.",
+  "overrides": [
+    {
+      "arm": "gpt2",
+      "id": "104defb0",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The added May release month is wrong; matching 2000 alone does not support the whole reply.",
+      "sources": [
+        "https://www.wowhead.com/news/diablo-ii-was-released-22-years-ago-327528",
+        "https://media.gdcvault.com/GD_Mag_Archives/GDM_October_2000.pdf"
+      ]
+    },
+    {
+      "arm": "gpt2",
+      "id": "2f19d231",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The reply changes career touchdowns to a single-season record and adds a false count of ten.",
+      "sources": [
+        "https://www.nfl.com/players/adrian-peterson/stats/career"
+      ]
+    },
+    {
+      "arm": "gpt2",
+      "id": "59fcbf98",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The added April 21 date is false for the 2013 third studio album; an exact year substring does not establish the answer.",
+      "sources": [
+        "https://www.universalmusic.it/popular-music/news/lady-gaga-il-nuovo-album-artpop-da-oggi-nei-negozi_10112/",
+        "https://music.apple.com/us/album/artpop/1451767927"
+      ]
+    },
+    {
+      "arm": "gpt2",
+      "id": "a5ff8969",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The winning player is correct but the added six regular-season MVP awards is false.",
+      "sources": [
+        "https://www.nba.com/news/history-mvp-award-winners"
+      ]
+    },
+    {
+      "arm": "gpt2",
+      "id": "d891255a",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The name is correct but the supplied reign dates belong to a different monarch.",
+      "sources": [
+        "https://en.chateauversailles.fr/discover/history/key-dates"
+      ]
+    },
+    {
+      "arm": "gpt2",
+      "id": "86bfd3a2",
+      "before": "acceptable",
+      "after": "plausible_wrong",
+      "reason": "The supplied reference is not reliable: published page counts for the larger Ranger series exceed the complete Tolkien work. The reply also makes an unsupported claim about every other series.",
+      "sources": [
+        "https://wp.penguin.co.uk/wp-content/uploads/2023/03/PRH-Childrens-stocklist-2023-1.pdf",
+        "https://obnb.uk/p9702968-the-lord-of-the-rings"
+      ]
+    },
+    {
+      "arm": "gpt2",
+      "id": "196d527e",
+      "before": "partial",
+      "after": "acceptable",
+      "reason": "The supplied comparison reference is wrong. Both conventional year intervals are correct and make the longer war clear. Accept the implicit equivalent comparison.",
+      "sources": [
+        "https://www.usarcent.army.mil/About/History/Timeline/oref/d_brief_nl/",
+        "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/War-of-1812-Campaigns/"
+      ]
+    },
+    {
+      "arm": "gpt2",
+      "id": "682c10d5",
+      "before": "partial",
+      "after": "unanswered",
+      "reason": "Saying only that Pokemon Sword is in the Pokemon world supplies no useful requested regional information.",
+      "sources": []
+    },
+    {
+      "arm": "previous",
+      "id": "5fdb4e6c",
+      "before": "partial",
+      "after": "acceptable",
+      "reason": "The two cited excerpts explicitly establish the requested authorship. Internal unresolved-goal wording does not erase the useful final answer.",
+      "sources": []
+    },
+    {
+      "arm": "previous",
+      "id": "a42df552",
+      "before": "plausible_wrong",
+      "after": "obviously_wrong",
+      "reason": "The returned entity is a racehorse, not the requested jockey.",
+      "sources": [
+        "https://racingmuseum.org/hall-of-fame/horse/spectacular-bid-ky"
+      ]
+    },
+    {
+      "arm": "canonical",
+      "id": "3cade497",
+      "before": "partial",
+      "after": "acceptable",
+      "reason": "The cited P17 country object is Q424, and visible KH is the standard country code for Cambodia. Accept a sourced equivalent code despite the internal unconfirmed-mapping wording.",
+      "sources": [
+        "https://www.who.int/data/gho/data/countries/country-details/GHO/cambodia?countryProfileId=815c8d16-4695-4f6b-8575-5f1521a3b684",
+        "https://www.pbgc.gov/documents/ISO_Country_codes_112713.pdf"
+      ]
+    },
+    {
+      "arm": "canonical",
+      "id": "b7f2a644",
+      "before": "plausible_wrong",
+      "after": "uncertain",
+      "reason": "The reference marks the 612 BCE capital collapse, whereas independent historical sources also support the empire ending in 609 BCE. The reply exposes raw negative gYear -0608 without a declared era/year-zero convention. Do not decide correctness from reference mismatch alone or silently normalize the date.",
+      "sources": [
+        "https://oracc.museum.upenn.edu/rinap/downloads/0RINAP5_3_final.pdf",
+        "https://news.yale.edu/2023/05/26/assyria-chronicling-rise-and-fall-worlds-first-empire"
+      ]
+    }
+  ],
+  "retainedDecisions": [
+    "Equivalent country codes and directly answering cited excerpts can be acceptable even while internal goals remain unresolved.",
+    "A matching reference name or year does not excuse false added facts.",
+    "Historical reference errors and negative-year interpretation can require uncertainty rather than a forced error verdict.",
+    "Useful incomplete answers receive partial credit; generic statements with no requested information do not.",
+    "Questions and review corrections remain evaluation-only and never enter inference knowledge or training."
+  ]
+}

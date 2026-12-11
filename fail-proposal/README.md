@@ -4,6 +4,8 @@ This is the single diagnostic proposal directory. The former `fails/` directory 
 
 | Boundary | Current record | Status |
 | --- | --- | --- |
+| Schema learning and intuition review | [Implementation and experiment handoff](schema-learning-handoff.md) | Offline proof schemata, proposed search guidance, deterministic learning environments and explicit review blockers; no neural training or runtime hint yet. |
+| Goal solving, diagnosis and abstraction | [Persistent diagnosis guide](planning-diagnosis.md) | Controlled native search improves on a bounded family; broad public QA has no new gain. Priority is typed decomposition and structural schema generalization, with unassisted search as a control. |
 | Semantic reading and context | [Reader review](semantic-goal.md), [cases, resolved cases and controls](reader-cases.json) | Latest `a83e942`: 35 unique requests × two actual readers; 14 need further review, 14 former failure cases are resolved, seven remain controls. No exceptions. |
 | Explicit SG constraints → executable obligations | [Implementation handoff](goal-to-tool-implementation-handoff.md), [downstream priorities](downstream.md), [exact calendar values](date-value-consumer-contract.md) | Finite typed-source implementation and persistent Node controls pass. Generic proof reuse meets the four-family search target when enabled. Month-name values now bind through a separate calendar capability; other date representations remain open. |
 | Bulk knowledge and source scope | [Acquisition status](missing-data.md) | Full YAGO import completed; query-specific evidence, supported semantics and source completeness remain distinct. |
@@ -15,4 +17,4 @@ The current reader review uses meaning rather than matching one proposed circuit
 
 Reproduce the current diagnostic with `node benchmarks/diagnostics/replay-readers.mjs NEW_OUTPUT.json LOCAL_NLU_CONFIG.json`. The optional descriptor pins a local portable module and model ZIPs; omitting it measures the packaged reader. Record which one ran. New output reports actual readings, not a pass/fail comparison to stale strings.
 
-The supplied implementation handoff is preserved as received. New implementation documentation and evidence are written in English under the toolkit's `docs/` directory. [Latest public outcome controls](../benchmarks/mintaka/ASKED-NOUN-RESULTS.md) remain separate from development examples.
+The supplied implementation handoff is preserved as received. New implementation documentation and evidence are written in English under the toolkit's `docs/` directory. [Latest public outcome controls](../benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md) remain separate from development examples.

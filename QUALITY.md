@@ -2,15 +2,24 @@
 
 The release goal is useful English conversation with a symbolic planning and execution trace. A new skill or a larger knowledge pack earns priority according to how many real failures it can plausibly recover. Compare the complete chat before and after a change. Keep the same budget, measure wrong answers and unwanted writes, and report the result on disjoint conversations as well as known regressions.
 
-The optional reference recovery module preserves original and proposed
-circuits and the contextual evidence for each binding. On 24 authored
-follow-ups it raised verified source answers from zero to 16. On a paired
-200-turn public dialogue replay the switch changed no final reply or citation.
-This identifies a useful supported family while broader binding and relation
-coverage remain open.
-[Recovery transfer and public confirmation](benchmarks/receipt-continuation/attested-transfer.md)
+The [persistent diagnosis guide](fail-proposal/planning-diagnosis.md) records
+current limits, competing failure theories, controlled inspection procedures
+and the structural schema-generalization direction. Local language-completion
+heuristics have been removed from the default Node path. The older
+[reference-recovery experiment](benchmarks/receipt-continuation/attested-transfer.md)
+is historical evidence, not the current strategy.
 
 ## Current server experiments
+
+The eleventh disjoint 225-question Mintaka panel gives eight acceptable current
+replies versus eight for its matched previous package and 43 for GPT-2 XL. The
+current package leaves 207 requests unanswered. Full YAGO plus typed collection
+providers adds no useful replies, and none of those collection providers is
+called. The current package loses one partial and produces more wrong replies.
+All 675 native turns complete without exceptions. This is no public QA gain.
+Focus now is reusable typed decomposition and structural generalization, with
+systematic search before neural training.
+[Frozen controls, official metrics and review limits](benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md)
 
 The implementation handoff now has a finite-source realization in the existing
 planner and persistent Node chat: class/time filtering, three-valued intersection,
@@ -24,7 +33,10 @@ All 12 authored natural-reader circuits pass the aligned checker. The subsequent
 pure calendar capability gives verified finite-source answers for four of those
 12 readings without rewriting them. A fresh 16-reading check gives eight verified
 answers, two explicitly unresolved impossible dates and six unsupported forms.
-Other calendar representations and real-source integration remain open.
+Real-source integration now has six controlled YAGO runs: one verified result,
+two cited partials and three cited identity ambiguities. Natural-language birth
+admission remains zero on a separate 14-reading authored audit. Other calendar
+representations and broader real-language admission remain open.
 [Implementation and finite evidence](https://github.com/ml-circuits-research/goal-to-tool/tree/b7ba09bdc2a187ffd51dd068e85a52a77dc64c02/docs/typed-obligations)
 · [Paired search experiment](https://github.com/ml-circuits-research/goal-to-tool/blob/413873de8432b136950462cb0b9d75deb86165b1/docs/typed-obligations/grounded-fact-sharing.md)
 · [Date-value integration gap](fail-proposal/date-value-consumer-contract.md)

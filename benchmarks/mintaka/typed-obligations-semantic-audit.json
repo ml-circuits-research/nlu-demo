@@ -1,0 +1,1432 @@
+{
+  "model": "qwen4-35b-a3b",
+  "scope": "Offline original-reading diagnosis, not answer scoring.",
+  "panelSha256": "00286df62d9acd1b12d9f647d31868ddbfdcba2801aaa2a7e06e69c2c13b4f26",
+  "rubricSha256": "369da5af7eebdce6dec7b0c156d6f51f841a7af63a0e178327ef075892049d9f",
+  "calibration": [
+    {
+      "batch": 1,
+      "readings": [
+        "adequate",
+        "wrong",
+        "partial"
+      ]
+    },
+    {
+      "batch": 2,
+      "readings": [
+        "adequate",
+        "wrong",
+        "partial"
+      ]
+    },
+    {
+      "batch": 3,
+      "readings": [
+        "adequate",
+        "wrong",
+        "partial"
+      ]
+    },
+    {
+      "batch": 4,
+      "readings": [
+        "adequate",
+        "wrong",
+        "partial"
+      ]
+    },
+    {
+      "batch": 5,
+      "readings": [
+        "adequate",
+        "wrong",
+        "partial"
+      ]
+    },
+    {
+      "batch": 6,
+      "readings": [
+        "adequate",
+        "wrong",
+        "partial"
+      ]
+    },
+    {
+      "batch": 7,
+      "readings": [
+        "adequate",
+        "wrong",
+        "partial"
+      ]
+    },
+    {
+      "batch": 8,
+      "readings": [
+        "adequate",
+        "wrong",
+        "partial"
+      ]
+    },
+    {
+      "batch": 9,
+      "readings": [
+        "adequate",
+        "wrong",
+        "partial"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "000dcb1b",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures third Twilight movie chronologically."
+    },
+    {
+      "id": "00572c13",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies president with shortest time in office."
+    },
+    {
+      "id": "00784bc0",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures second team Tom Brady played for."
+    },
+    {
+      "id": "01af35b8",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains current coach → New England Patriots → age."
+    },
+    {
+      "id": "024c6fdf",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Asks who is older but Chris Evans and Anna Faris are missing."
+    },
+    {
+      "id": "027962b0",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries game count in the Destiny series."
+    },
+    {
+      "id": "03e0ba7c",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Movie directed by Tarantino and came out in 1994 both constraints captured."
+    },
+    {
+      "id": "05d64625",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains first wife → director of Jaws."
+    },
+    {
+      "id": "05e13221",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies novel by Mary Renault before The Persian Boy."
+    },
+    {
+      "id": "06821b41",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies smallest planet in our solar system."
+    },
+    {
+      "id": "06b92cca",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Famous grunge artist who killed himself in 1994 correctly captured."
+    },
+    {
+      "id": "080005fd",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Captures all constraints: memorial, reflective, flat, long, DC, veterans."
+    },
+    {
+      "id": "08457771",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Captures second tallest Washington mountain without Native American name."
+    },
+    {
+      "id": "086527dd",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures election query with Benjamin Franklin, US president, past tense, ever."
+    },
+    {
+      "id": "089a3e40",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies shortest member of Blackpink."
+    },
+    {
+      "id": "09c0f26d",
+      "reading": "wrong",
+      "family": "relational-chain",
+      "reason": "Theme and possessor are swapped; Cloud Strife should be protagonist, not possessor."
+    },
+    {
+      "id": "0a2176eb",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies smallest town in America by population."
+    },
+    {
+      "id": "0a7946f9",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Movie in 3D and featured meatballs both constraints linked to same movie."
+    },
+    {
+      "id": "0ca1ee98",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains oldest state → U.S. → population."
+    },
+    {
+      "id": "0d0d5bac",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains singer → song \"3\" → height."
+    },
+    {
+      "id": "0e2e1ddb",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "College ball played-at relation is garbled; Penn State location and play agent unclear."
+    },
+    {
+      "id": "0eaa4c7e",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures David Justice as agent, World Series as theme, and asked quantity."
+    },
+    {
+      "id": "0fc37336",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures first Grammy winner for Best Female Vocal Performance."
+    },
+    {
+      "id": "0fc92c3d",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for term length in years for a senator."
+    },
+    {
+      "id": "104defb0",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains second game → Blizzard's Diablo series → release time."
+    },
+    {
+      "id": "1141c46d",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Uses agent instead of theme for the name query; Mass Effect trilogy structure is loose."
+    },
+    {
+      "id": "119ea7ee",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Compares carries and yards but Barry Sanders not linked as comparison standard for carries."
+    },
+    {
+      "id": "135b3e90",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Winning constraint uses info not query and loses 'last year' temporal binding to team."
+    },
+    {
+      "id": "14ae1ed7",
+      "reading": "partial",
+      "family": "set-constraint",
+      "reason": "Variable reuse conflates Olympics with medal; men's basketball qualifier weakened."
+    },
+    {
+      "id": "155f4506",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains protagonist → second Legend of Zelda game."
+    },
+    {
+      "id": "15712fa2",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures played-but-not-won Super Bowls by Buffalo Bills."
+    },
+    {
+      "id": "15ee6ebd",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Captures country with most uncontacted people and full isolated tribes."
+    },
+    {
+      "id": "186595b5",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Asks who is younger but Venus Williams and Serena Williams are missing."
+    },
+    {
+      "id": "196d527e",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Compares duration of World War I vs War of 1812."
+    },
+    {
+      "id": "1c1cab46",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Die event agent is KV62 (tomb) instead of the mummy; reference mislinked."
+    },
+    {
+      "id": "1f39a713",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies largest city in America by population."
+    },
+    {
+      "id": "20564bcd",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for end time of Ming Dynasty."
+    },
+    {
+      "id": "218d269b",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies shortest non-intro song on the album."
+    },
+    {
+      "id": "222ef33c",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures whether Tetris was the first mobile phone game."
+    },
+    {
+      "id": "24fc5d0f",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Loses the concept of being a communist country; only retains 'still' and China."
+    },
+    {
+      "id": "252cd8bc",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Daft Punk having 10 studio albums."
+    },
+    {
+      "id": "253af7db",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Ran for president in 2008 and went to Naval Academy both linked to same person."
+    },
+    {
+      "id": "25450272",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly identifies deadliest war in history and asks for its duration."
+    },
+    {
+      "id": "25a8fa0a",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Both constraints (first season in Seattle, member of Brooklyn Nets) linked to same person."
+    },
+    {
+      "id": "25b35e05",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Actress quantity is 'several' instead of 'asked'; total count not properly unified."
+    },
+    {
+      "id": "25de3872",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures US president with Catholic property using info wire."
+    },
+    {
+      "id": "266f2e86",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains lead actor → original Planet of the Apes → birth time."
+    },
+    {
+      "id": "2b204b39",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains female character → debuted → second Street Fighter game."
+    },
+    {
+      "id": "2c380a68",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies Egyptian queen with longest rule."
+    },
+    {
+      "id": "2ce6b87f",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries country count located in the United Kingdom."
+    },
+    {
+      "id": "2e466fdd",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Asks bigger box office movie but Titanic and Avatar are missing."
+    },
+    {
+      "id": "2f19d231",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Loses 'active' as a property of the player; conflates property with query wire."
+    },
+    {
+      "id": "2fe6fee2",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries active volcano count in Hawaii."
+    },
+    {
+      "id": "30cc5bd6",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for release time of Goldfinger movie with James Bond property."
+    },
+    {
+      "id": "31d767b4",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures name of first Ice Cube album."
+    },
+    {
+      "id": "32d1761c",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies US president with longest service."
+    },
+    {
+      "id": "341d13ae",
+      "reading": "adequate",
+      "family": "event-role",
+      "reason": "Correctly captures when White Sox last won World Series."
+    },
+    {
+      "id": "34907853",
+      "reading": "partial",
+      "family": "set-constraint",
+      "reason": "Missing the 'not win' polarity constraint on primaries Reagan ran in."
+    },
+    {
+      "id": "352f62c3",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures Animal Crossing game without furniture interaction."
+    },
+    {
+      "id": "3548d16e",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains second game → God of War series → release time."
+    },
+    {
+      "id": "35c12620",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly asks for tallest mountain not located in Asia."
+    },
+    {
+      "id": "376635f2",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Captures country, Allied membership, WWI context, and 1917 exit constraint."
+    },
+    {
+      "id": "37eeff31",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for founder (agent) of NBA."
+    },
+    {
+      "id": "3823137d",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains dead river → flows through → capital of India → name."
+    },
+    {
+      "id": "382f8d10",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Book in A Song of Ice and Fire series released in 2000 correctly captured."
+    },
+    {
+      "id": "389cf3f7",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly asks if Quake came out before Doom."
+    },
+    {
+      "id": "39190fb3",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Cleopatra having Julius Caesar's baby."
+    },
+    {
+      "id": "39810234",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Babe Ruth as agent, team as theme, and asked quantity."
+    },
+    {
+      "id": "39f801ca",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Captures Little Mix single, first failure, UK Singles Chart number 1 spot."
+    },
+    {
+      "id": "39fd6d4a",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly asks which South American nations the equator crosses."
+    },
+    {
+      "id": "3ac6596e",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures temporal ordering query between Snow White and The Little Mermaid."
+    },
+    {
+      "id": "3cade497",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures possibility-modality find and asks for country."
+    },
+    {
+      "id": "3ff3e04d",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies shortest mountain in the world."
+    },
+    {
+      "id": "40594665",
+      "reading": "wrong",
+      "family": "relational-chain",
+      "reason": "Exile to Elba uses task concept with agent=assistant instead of querying the person."
+    },
+    {
+      "id": "413442e2",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Muslim US president existence query with ever."
+    },
+    {
+      "id": "44ccddf8",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures nominated-but-not-won at 2019 Grammys for Larry Klein."
+    },
+    {
+      "id": "4523019e",
+      "reading": "partial",
+      "family": "ranked-selection",
+      "reason": "Russell Westbrook merged into team name; agent role lost."
+    },
+    {
+      "id": "45330b6c",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for main character of Lord of the Rings."
+    },
+    {
+      "id": "45b38f17",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares electoral votes between North Carolina and South Carolina."
+    },
+    {
+      "id": "463733d9",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for character that was PlayStation mascot for several years."
+    },
+    {
+      "id": "46a12ec5",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures play-for query with Najee Harris and Steelers."
+    },
+    {
+      "id": "46cadec1",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for count of Grammys won by Adele."
+    },
+    {
+      "id": "4766fb88",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies least-famous movie acted by John Travolta."
+    },
+    {
+      "id": "477f487f",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "State in New England that doesn't border Massachusetts with negative polarity correct."
+    },
+    {
+      "id": "4787c06d",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly asks if DiCaprio won Oscar for The Revenant."
+    },
+    {
+      "id": "47f83560",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies tallest volcano in the world."
+    },
+    {
+      "id": "49d47bf8",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Song title incomplete (missing 'on my'); possessor=user is spurious."
+    },
+    {
+      "id": "4ac9c010",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Dragon Age game entirely missing; only Mass Effect referenced."
+    },
+    {
+      "id": "4acfaa2b",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Captures Beverly Cleary as author, book as theme, mouse named Ralph as topic constraint."
+    },
+    {
+      "id": "4b368098",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Both constraints (starred as Bourne, went to Harvard) linked to same actor query."
+    },
+    {
+      "id": "4be9e269",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Donkey Kong Country game property, Super Nintendo location, and asked quantity."
+    },
+    {
+      "id": "4cc76321",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares House seats between Oklahoma and Tennessee."
+    },
+    {
+      "id": "4d782b87",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for largest city by population in the world."
+    },
+    {
+      "id": "4fd0c80f",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures whether Hogwarts is real."
+    },
+    {
+      "id": "51cf678a",
+      "reading": "partial",
+      "family": "event-role",
+      "reason": "Tiger Woods merged into tournament query; agent role lost."
+    },
+    {
+      "id": "530c60ad",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Wesley Snipes planning Black Panther movie in 1992."
+    },
+    {
+      "id": "546ebe34",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries country count in the continent of Australia."
+    },
+    {
+      "id": "5879b4ef",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies shortest river in U.S."
+    },
+    {
+      "id": "599313c8",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies US president with shortest service time."
+    },
+    {
+      "id": "59c6fe4b",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Relative of King Tut and buried at KV35 both linked to same person."
+    },
+    {
+      "id": "59fcbf98",
+      "reading": "adequate",
+      "family": "event-role",
+      "reason": "Correctly captures when Lady Gaga released her third album."
+    },
+    {
+      "id": "5a9e5ec0",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures ancient ruler with no battle loss in 15 years."
+    },
+    {
+      "id": "5ac33fef",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies state with most electoral votes in 2020."
+    },
+    {
+      "id": "5d365a2d",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Names Cardi B and Megan Thee Stallion but older comparison is missing."
+    },
+    {
+      "id": "5e3cd852",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Movie title split into either-node; 2005 as quantity rather than time; star relation weak."
+    },
+    {
+      "id": "5fdb4e6c",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures authorship query for George Orwell and Nineteen Eighty-Four."
+    },
+    {
+      "id": "60609d8e",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures Roosevelt children not from second wife."
+    },
+    {
+      "id": "66acb305",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for form of Hermione Granger's Patronus."
+    },
+    {
+      "id": "6793dc23",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries movie count with Sandlot as name property."
+    },
+    {
+      "id": "682c10d5",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for location where Pokemon Sword takes place."
+    },
+    {
+      "id": "6a5bd9e8",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Asks larger land mass but Canada and Mexico are missing."
+    },
+    {
+      "id": "6ad0be15",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares who was elected president first between Washington and Jefferson."
+    },
+    {
+      "id": "6baa2372",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures competed-but-not-won Master's tournaments by Tiger Woods."
+    },
+    {
+      "id": "6e2b4fc1",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures English as agent, original colony as theme, America as location."
+    },
+    {
+      "id": "70c0419f",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures youngest emperor of Rome."
+    },
+    {
+      "id": "70e964d4",
+      "reading": "partial",
+      "family": "set-constraint",
+      "reason": "Missing the 'not win' polarity constraint on presidential primary."
+    },
+    {
+      "id": "7128550a",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly asks for non-contiguous US states; United States reference is adequate."
+    },
+    {
+      "id": "729dd4d8",
+      "reading": "partial",
+      "family": "set-constraint",
+      "reason": "Conquer constraint has wrong theme reference; agent=assistant is incorrect."
+    },
+    {
+      "id": "72c4faaa",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Publisher constraint uses Ubisoft Toronto instead of Ubisoft; publisher relation mislinked."
+    },
+    {
+      "id": "7367965e",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies who led most laps in Nascar Cup Series."
+    },
+    {
+      "id": "741599e6",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares duration of World War II vs Korean War."
+    },
+    {
+      "id": "751d759e",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares oldest still-standing castle between Germany and Syria."
+    },
+    {
+      "id": "75bd3726",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for location of Moai Statues."
+    },
+    {
+      "id": "77266cda",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures whether Missouri River is longest in North America."
+    },
+    {
+      "id": "7729267a",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly identifies African landlocked countries with all constraints preserved."
+    },
+    {
+      "id": "77c92ca6",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains mother→first name for Vonnegut."
+    },
+    {
+      "id": "77d2e26a",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains drummer → Jimi Hendrix Experience → death time."
+    },
+    {
+      "id": "781e1fb1",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures first African American woman senator."
+    },
+    {
+      "id": "7aa2093b",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures last Greek king before Alexander the Great."
+    },
+    {
+      "id": "7d4dc219",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Album by Tool that came out in 1992 correctly captured."
+    },
+    {
+      "id": "7d62890c",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains director → movie → based on fourth Twilight book."
+    },
+    {
+      "id": "836e70d5",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries game count in the Dishonored series."
+    },
+    {
+      "id": "8442e45f",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies US state with fewest private colleges."
+    },
+    {
+      "id": "864f76d0",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains artist → released CUTIEMARKS → age."
+    },
+    {
+      "id": "86bfd3a2",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares page counts between LOTR and Ranger's Apprentice series."
+    },
+    {
+      "id": "87e0344c",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries time zone count in the United States."
+    },
+    {
+      "id": "88116c97",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly identifies posthumously published Terry Pratchett novel."
+    },
+    {
+      "id": "890bc5b0",
+      "reading": "partial",
+      "family": "ranked-selection",
+      "reason": "Zombies game mode concept is garbled; theme relation unclear."
+    },
+    {
+      "id": "8a68bc27",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures Nintendo console lacking a Mario Kart release."
+    },
+    {
+      "id": "8c921e6f",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies best-selling Sega Genius game."
+    },
+    {
+      "id": "8caa6f86",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Has conflicting time=asked and time=1976; singles constraint uses location instead of proper role."
+    },
+    {
+      "id": "9217e1f2",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries movie count with Fast Furious as property modifier."
+    },
+    {
+      "id": "933962f6",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies tallest active volcano in the United States."
+    },
+    {
+      "id": "944eb9db",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Chris Farley as agent, movie as theme, and asked quantity."
+    },
+    {
+      "id": "954f2068",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Snake and Raiden as playable characters not clearly linked to the game identity."
+    },
+    {
+      "id": "96ab1d5d",
+      "reading": "adequate",
+      "family": "event-role",
+      "reason": "Correctly captures when FDR's third presidential term began."
+    },
+    {
+      "id": "96d14a25",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains singer → song title → height; extra possessor nodes are noise."
+    },
+    {
+      "id": "975771c5",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Captures Jonas Brothers as agent, Billboard Music Award as theme, 2020 time, and asked quantity."
+    },
+    {
+      "id": "99713f0f",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures second-biggest river in Texas."
+    },
+    {
+      "id": "a06a4d3d",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Droid protagonist and British accent in original Star Wars not linked to same entity."
+    },
+    {
+      "id": "a1a056fa",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Secretary of State and First Lady constraints not linked to same person."
+    },
+    {
+      "id": "a1c9e0bc",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains author → wrote The Call of the Wild → death time."
+    },
+    {
+      "id": "a26ddbac",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "NFL team based in California and had Joe Montana both constraints captured."
+    },
+    {
+      "id": "a2c338fa",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains actor → played Qui-Gon Jinn → age."
+    },
+    {
+      "id": "a30906e8",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Cast characters lumped into one name node; 'first' ordering and star relation weakly expressed."
+    },
+    {
+      "id": "a42df552",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies jockey with most Kentucky Derby wins."
+    },
+    {
+      "id": "a5ff8969",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares NBA Season MVPs between LeBron James and Steph Curry."
+    },
+    {
+      "id": "a6003702",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares Cuba vs Benin population."
+    },
+    {
+      "id": "a80e437a",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Julia Roberts as agent, Academy Award as theme, and asked quantity."
+    },
+    {
+      "id": "a92e4af9",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries two main political parties in the USA."
+    },
+    {
+      "id": "a93aee70",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries for books named Lord of the Rings with quantity 6."
+    },
+    {
+      "id": "aa1e4548",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Possessor chain for reign start is vague; unclear whose reign."
+    },
+    {
+      "id": "aa29239f",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Captures tectonic lake, Sumatra location, area constraint with minimum 40 square miles."
+    },
+    {
+      "id": "aab5e97f",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Ran for MA senate in 2012 and went to Rutgers Law School both captured."
+    },
+    {
+      "id": "ac1c507b",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures whether monarchs rule India."
+    },
+    {
+      "id": "acb8747f",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Missing constraints: touches Canada and touches Upper Peninsula of Michigan."
+    },
+    {
+      "id": "aef43333",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures co-writing query between R.E.M. and B-52's song."
+    },
+    {
+      "id": "af1451f4",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains wife → actor → played Iron Man."
+    },
+    {
+      "id": "af8a4050",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Michael Jackson as agent, solo album as theme, and asked quantity."
+    },
+    {
+      "id": "b1b17f16",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures fifth longest river in the U.S."
+    },
+    {
+      "id": "b2d264c4",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly asks which Avengers movie Black Panther did not appear in."
+    },
+    {
+      "id": "b38b9fe0",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly asks if more than 50 Berenstain Bears books published."
+    },
+    {
+      "id": "b4e5665e",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures fifth book in Twilight series."
+    },
+    {
+      "id": "b587f2d7",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for duration of Hundred Years War."
+    },
+    {
+      "id": "b7ae1ed8",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Uses quantity=several for republican instead of some; either structure is acceptable."
+    },
+    {
+      "id": "b7f2a644",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for year Assyrian Empire fell."
+    },
+    {
+      "id": "b87163d3",
+      "reading": "wrong",
+      "family": "comparison",
+      "reason": "Lover album entirely missing; only Folklore and Taylor Swift referenced."
+    },
+    {
+      "id": "b8b938da",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for year Vietnam War ended."
+    },
+    {
+      "id": "bae13746",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures Stephen King books not yet adapted into movies."
+    },
+    {
+      "id": "bbdf912c",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains team → won Super Bowl 43 → quarterback."
+    },
+    {
+      "id": "bd502a6e",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for location of named Basilica."
+    },
+    {
+      "id": "c045e6c9",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures protagonist of seventh Final Fantasy game."
+    },
+    {
+      "id": "c076ca7e",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures second youngest prime minister of Canada."
+    },
+    {
+      "id": "c14e6045",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Two roles with distinct time ranges collapsed into single serve node with mixed sources."
+    },
+    {
+      "id": "c2f9b946",
+      "reading": "adequate",
+      "family": "event-role",
+      "reason": "Correctly captures when Bush won his first term."
+    },
+    {
+      "id": "c36fc9bf",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for winner of 2002 NBA Finals."
+    },
+    {
+      "id": "c3c9f825",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains team → won Super Bowl 15 → quarterback."
+    },
+    {
+      "id": "c49d2d40",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Names Mario and Luigi but taller comparison relation is missing."
+    },
+    {
+      "id": "c5ffb56c",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Zidane Tribal as main character in Final Fantasy X."
+    },
+    {
+      "id": "c6e8770e",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures last movie acted by Chadwick Boseman."
+    },
+    {
+      "id": "c772897e",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries book count in Goosebumps."
+    },
+    {
+      "id": "c7d9a114",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly asks if Civil War started before Emancipation Proclamation."
+    },
+    {
+      "id": "c80491fc",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for time of first televised US presidential debates."
+    },
+    {
+      "id": "c8e69662",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies highest-grossing Harry Potter movie."
+    },
+    {
+      "id": "c912e84e",
+      "reading": "adequate",
+      "family": "event-role",
+      "reason": "Correctly captures when first Twilight book came out."
+    },
+    {
+      "id": "c9fcfcd5",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Aerosmith as agent, Super Bowl halftime show as theme, and asked quantity."
+    },
+    {
+      "id": "caea5e99",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies president with longest term in office."
+    },
+    {
+      "id": "cc516297",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies war with most deaths."
+    },
+    {
+      "id": "d08f41bc",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Singer in G-Idle born in Thailand correctly captured with linked constraints."
+    },
+    {
+      "id": "d6d5a572",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures second MCU movie chronologically."
+    },
+    {
+      "id": "d891255a",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly identifies French monarch with longest reign."
+    },
+    {
+      "id": "dae8d9a1",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures Patriots as agent, Super Bowl victory as theme, and asked quantity."
+    },
+    {
+      "id": "de55500e",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly asks which Twilight book lacks Bella's narrative perspective."
+    },
+    {
+      "id": "e1899c58",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for construction time of Lincoln Monument."
+    },
+    {
+      "id": "e21a6c07",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Actor in Den of Thieves and is a musician both constraints linked to same entity."
+    },
+    {
+      "id": "e3a8a483",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for record of longest punt in NFL game."
+    },
+    {
+      "id": "e88bb8ba",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures medal-winning query for Simone Biles with time constraint."
+    },
+    {
+      "id": "e9256261",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains team → won Super Bowl XLI → quarterback."
+    },
+    {
+      "id": "ea5eff37",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures RuneScape playability on mobile."
+    },
+    {
+      "id": "eb7d7ed8",
+      "reading": "partial",
+      "family": "event-role",
+      "reason": "Hiatus-after constraint poorly structured; agent of release unclear."
+    },
+    {
+      "id": "ecda27f6",
+      "reading": "adequate",
+      "family": "event-role",
+      "reason": "Correctly captures when last Mount Rainier eruption occurred."
+    },
+    {
+      "id": "f08739f4",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains lead vocalist → Senses Fail → duration of membership."
+    },
+    {
+      "id": "f194a145",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares electoral votes of South Carolina vs Oklahoma."
+    },
+    {
+      "id": "f1e6f2cc",
+      "reading": "adequate",
+      "family": "ranked-selection",
+      "reason": "Correctly captures 25th president of USA."
+    },
+    {
+      "id": "f37ccf50",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures years Koufax failed to win Cy Young Award."
+    },
+    {
+      "id": "f46f9461",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly chains biggest dam → USA → state location → name."
+    },
+    {
+      "id": "f5000e4d",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for population of Denver, Colorado in 2019."
+    },
+    {
+      "id": "f60c0917",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly captures hit single query across all four last decades for Mariah Carey."
+    },
+    {
+      "id": "f93bb204",
+      "reading": "partial",
+      "family": "relational-chain",
+      "reason": "Soviet Union placed as property of part rather than as the entity being part of powers."
+    },
+    {
+      "id": "f9617083",
+      "reading": "partial",
+      "family": "comparison",
+      "reason": "Possessor chain for inauguration time is vague; unclear whose inauguration."
+    },
+    {
+      "id": "fa499ce1",
+      "reading": "adequate",
+      "family": "set-constraint",
+      "reason": "Correctly captures played-but-not-won NBA championships by Kobe Bryant."
+    },
+    {
+      "id": "fa542562",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly asks for best-selling hit of Ariana Grande."
+    },
+    {
+      "id": "fa7fb6da",
+      "reading": "partial",
+      "family": "set-constraint",
+      "reason": "Win constraint uses agent=assistant instead of referencing the movie."
+    },
+    {
+      "id": "fbde3bf3",
+      "reading": "adequate",
+      "family": "comparison",
+      "reason": "Correctly compares fewer NFL seasons between Tom Brady and Ben Roethlisberger."
+    },
+    {
+      "id": "ffafae47",
+      "reading": "adequate",
+      "family": "relational-chain",
+      "reason": "Correctly queries movie count in the Harry Potter series."
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Complex public questions: Mintaka transfer
 
+The [eleventh-panel result](TYPED-OBLIGATIONS-RESULTS.md) is the latest frozen
+public evaluation: eight acceptable current replies versus 43 for matched
+GPT-2 XL on 225 new questions. Typed collection component progress does not
+transfer into additional useful public answers. The earlier studies below
+remain historical controls.
+
 Mintaka supplies 20,000 naturally elicited questions, including eight complex
 reasoning types and generic questions. Its official test split has 4,000
 questions. This experiment selects 25 questions per complexity type, for 225

@@ -1,0 +1,150 @@
+# Schema learning, intuition and deterministic feedback: review handoff
+
+## Mandate
+
+Use the existing symbolic ReAct engine. Intuition is an optional accelerator:
+without it, systematic search must retain compatible alternatives and attempt
+feasible problems within the explicit budget. Learn reusable typed schemata,
+relations and decompositions, not question/answer pairs or provider-specific
+plans. All original conditions, policy boundaries and evidence obligations must
+survive abstraction. Neural scores cannot prove facts or authorize actions.
+
+The current priority is structural abstraction and an inexpensive learning
+environment with executable feedback. Broad public QA remains an external
+transfer check. No new public panel is scheduled until there is a substantive
+change to evaluate. The [diagnosis guide](planning-diagnosis.md) records the
+current hypotheses and controlled inspection procedure.
+
+## Implemented and measured
+
+| Stage | Implementation | Evidence and boundary |
+| --- | --- | --- |
+| Explicit composable obligations | `goal-to-tool/skills/typed-obligations/` | Nine separately described capabilities, independently evaluated finite-source results, source revisions, partial observations and provider substitution |
+| Generic search optimization | `goal-to-tool/lib/search.mjs`, `docs/typed-obligations/grounded-fact-sharing.md` | Same nine-cell matrix, three repeats: 18/27 solved off, 24/27 on; optional and off by default |
+| Date normalization and scalar anchors | `skills/calendar-day/`, typed obligation projection | Strict Node controls preserve the original SG and require real binding receipts; no event-role or pronoun repair |
+| Real RDF providers | `skills/rdf-source/typed-obligations.mjs` | Complete pinned release; identity, enumeration, type and exact date reads. Qualified/conflicting/missing/limited evidence remains unknown and is retained in bounded diagnostics |
+| Offline proof schemata | `skills/proof-schemata/` | Extract checked scalar read/pure proofs, independently verify the final value, abstract into closed SOP graphs; not installed in runtime |
+
+The proof-schemata experiment has six training executions across two chain
+shapes, four operator signatures and three source/provider pairs. Eight held-out
+executions across four disjoint pairs match those shapes. Three independently
+solved executions with an unseen shared-prerequisite fork do not match either
+scheme. Across all observations there are three DAG families and six operator
+signatures. A miss and a budget exit are censored. An internally solved but
+independently wrong receipt chain is excluded. A valid guarded proof abstains
+because this fragment cannot preserve its guard yet. This is same-family
+recognition, with no demonstrated new-family transfer or search acceleration.
+
+The [eleventh public evaluation](../benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md)
+is complete: eight current acceptable replies out of 225, 207 unanswered,
+versus 43 acceptable for fixed GPT-2 XL. Adding full YAGO and typed collection
+providers changes no useful verdict; those collection providers are never
+called. Source-only success and this public result must remain separate.
+
+## Review questions before planner integration
+
+1. Does the learned graph preserve every dataflow equality implied by the
+   producing contracts? The current generalizer links repeated values only
+   within the same role name. It does not yet encode a contract-backed equality
+   such as a parent's `entity` and a child's differently named `anchor`.
+   Coincidentally equal constants must not become required equalities either.
+   Do not treat this prototype as a complete anti-unifier of arbitrary proofs.
+2. Does template loading reject unknown fields, conditions, malformed references
+   and unused/unowned fragments? Closed SOP validation must apply before
+   matching. Commit `e035c5e` fixes the observed permissive recognizer and adds
+   four focused controls. Silently ignoring a guard is unacceptable even in a
+   ranking hint; the cross-role dataflow gap in item 1 remains open.
+3. Can source/revision identity, policies, polarity and unsupported evidence
+   remain explicit? Unsupported structures must abstain rather than lose a
+   condition. Opaque whole-question records do not expose their constraints.
+4. Is the final-value oracle independent? Engine `solved` alone is insufficient.
+   Use independently evaluated generated source tasks and accepted observations.
+   Failed source reads are not automatically negative planning examples.
+5. Is guidance useful at fixed budgets and on genuinely unseen structure?
+   Renamed records and providers test invariance, not structural diversity.
+
+## Next implementation experiment
+
+Keep ordinary unassisted search as the baseline. A proposed optional hook would
+order partial proof candidates only when their existing admissible lower costs
+tie. Expose an anonymous structural view: typed pending/established obligations,
+role equivalences, grounded inputs, unresolved prerequisites and declared
+costs. Use bounded structural matching first. Unknown templates yield zero hint.
+Keep all branches, eligibility, authorization, deduplication, proof checking,
+replanning and budget rules. A template supplies neither a fact nor a stored
+executable plan.
+
+Before any core change, review how that structural view preserves the above
+invariants. Compare off/on outcomes and search work under the same caps, with
+compatible decoys, provider renaming/substitution, supplied intermediates,
+changed/missing observations and unseen DAGs. A neutral or malformed hint must
+leave ordinary search available. No runtime guidance hook exists yet.
+
+## Learning as an executable game
+
+An episode supplies a goal, initial observations and a permitted tool catalog.
+The agent chooses one action, receives a checked state transition/observation
+and replans. A deterministic evaluator checks the final outcome or state
+predicate. Any valid solution can win; matching one reference call sequence
+is not the objective. Record success, soundness, source coverage, cost, steps,
+expansions, time and censored budgets separately.
+
+Start with mechanically generated, independently verifiable typed tasks and
+systematic search. Retain whole episode and proof provenance for later schema
+mining. Separate provider, source-snapshot, entity and structural-family splits.
+Count distinct families and operator signatures before deciding whether the
+intuition model has enough diversity to train. Never expose the oracle result,
+reference program or hidden game state to the inference agent.
+
+Potential external inputs, researched but not installed in this stage:
+
+| Source | Useful supervision | Intended role |
+| --- | --- | --- |
+| [TextWorld](https://www.microsoft.com/en-us/research/project/textworld/) and [code](https://github.com/microsoft/TextWorld) | Generated text quests, simulator state and rewards | Sequential tool use, observation, exploration and replanning with outcome checks |
+| [MathQA](https://math-qa.github.io/) | English problems, operation programs and correct options | Arithmetic composition and candidate schema extraction from training-only programs |
+| [FinQA](https://github.com/czyssrs/FinQA) | Report text/tables, annotated programs and execution answers | Typed table acquisition, numeric composition and executable answer evaluation |
+| [ScienceWorld](https://github.com/allenai/ScienceWorld) | Text tasks, simulator observations/rewards and gold action sequences | Later scientific experiments and richer stateful reasoning; keep reference sequences outside inference |
+
+Programs can accidentally return the right answer for the wrong reason.
+MathQA's authors explicitly describe this annotation problem. The
+[FinQA paper](https://aclanthology.org/2021.emnlp-main.300/) also distinguishes
+execution accuracy from exact program accuracy, since equivalent programs can
+differ. Use type/unit checks, independent evaluation, varied inputs
+and metamorphic controls; accept valid alternative methods. A deterministic
+oracle is available only where the task semantics or simulator actually define
+one. External text annotations still require an intake quality audit.
+
+LLMs are not required in the episode judge or core learning loop. An optional
+external assistant may propose missing knowledge, definitions or a tool
+implementation. Treat that as a separately sourced proposal requiring schema,
+execution and independent held-out checks before adoption. Do not silently
+replace the symbolic solver with an LLM teacher at inference time.
+
+## Snapshot and experiment status
+
+At preparation of this handoff, all P11 native arms, GPT-2 replay, batched
+answer judging and advisory semantic audit have finished. The finite proof
+schemata experiment and toolkit verification have finished. There is no neural
+training run, game integration or live planner-guidance experiment. These are
+the next stages, not completed capabilities. One Sol implementation worker is
+used; the parent reviews, evaluates and publishes. Browser bundles remain at
+their previous pins.
+
+The Node reader is pinned to upstream `a83e942`, source tree
+`702404644aee61f7de1be878d4dbd13b7bcd9edf`. Exact module, converted model,
+defaults and source pins are in the public evaluation freeze. Current upstream
+research work is separate and is not committed by this session.
+
+There is one cross-repository verification dependency for reviewers: toolkit
+commit `451f449` declares core `decimal` in generated interchange schemas.
+`verify:nlu` passes against the current sibling checker, whose decimal support
+is still an uncommitted upstream change over `c0cfb71` at this snapshot.
+`lib/schema.mjs` SHA-256 is
+`704c06960be21fdd4f6895e004365f7d479ac6d653d6ab97c7da855e5d69bc86`;
+`schemas/core/schema.sop` SHA-256 is
+`9dbb5254be078a580f7edb195b6c806b9460084938854cf380fce11bd97ccc54`.
+A clean older checker does not recognize that core kind. This is not a claim
+of verification against a clean committed upstream checkout. Runtime serving
+and the separately pinned SG schema do not depend on that uncommitted research
+formalizer. The upstream owner must publish the compatible checker or the
+interchange migration must be coordinated before a clean cross-repo release.
