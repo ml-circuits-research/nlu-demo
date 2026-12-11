@@ -209,6 +209,27 @@ extra/ambiguous operand roles. These are compatibility results, not newly
 measured public answer-quality gains. The first unsuccessful full check is
 retained in the local release log and was never published as a tested build.
 
+Final clean release validation at toolkit `9ea294d` and demo source `83cada6`
+passes: **1,074 toolkit tests**, 11 optional skips, zero failures; **110 demo
+tests**, 16 optional skips, zero failures. Package verification and current
+upstream schema verification also pass. The resulting staged distribution
+uses NLU `ba24630`, rebuilt from its clean published source, and preserves the
+current spell distribution. Runtime/model changes are now tested together;
+the failed intermediate builds were not published. A final packaging check
+also pins the reader's archive URLs by content so a cached shared ZIP cannot
+silently override the selected reader revision.
+
+Static release `9741490bb3533f74b364314c` includes the live UI and the complete
+current component stack. Packaging test `ad15fbf` checks content-addressed
+archive URLs and predecessor retention. A real import of the generated reader
+runs both rVSS and brainVSS on fresh addition text, fetching only the four
+checksum-verified archive aliases. Generated assets are committed in `8fa702e`;
+their canonical component bytes and source manifest match the fully tested
+prepared build. The last actual public generation `79952b6` is retained instead
+of consuming that slot with an unpublished intermediate build. All 21 current
+and 17 predecessor aliases and their chunk references exist and match their
+content hashes. No browser automation was required.
+
 ## Previous studies remain intact
 
 - V3: [frozen inputs](schema-learning-v3/frozen.sop), [full archive](schema-learning-v3/library.sop), [negative outcomes](schema-learning-v3/outcomes.sop). Both arms remain 0/40.
