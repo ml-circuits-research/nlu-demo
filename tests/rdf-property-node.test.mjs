@@ -152,3 +152,42 @@ test('an independent temporal measurement uses the property reader’s open RDF 
         assert.ok(!omitted.trace?.calls?.some(call=>call.tool==='reason.select-source-extremum'));
     }finally{await pipeline.close();}
 });
+
+test('a closed RDF capability sidecar prunes only unsupported fields and fails closed when unavailable',
+    {skip:!installed},async t=>{
+        const {dir,descriptor}=await fixture(t);
+        const {buildRdfFieldCapabilities}=await import(new URL('skills/rdf-source/build-field-capabilities.mjs',toolkit));
+        const index=buildRdfFieldCapabilities(await readFile(descriptor.profilePath,'utf8'),descriptor);
+        const path=join(dir,'field-capabilities.sop');
+        await writeFile(path,index.text);
+        const open=createWorkspacePipeline({rdfPropertyRelease:descriptor});
+        const closed=createWorkspacePipeline({rdfPropertyRelease:{...descriptor,
+            fieldCapabilitiesPath:path,fieldCapabilitiesSha256:index.sha256}});
+        const corrupt=createWorkspacePipeline({rdfPropertyRelease:{...descriptor,
+            fieldCapabilitiesPath:path,fieldCapabilitiesSha256:'0'.repeat(64)}});
+        const missing=createWorkspacePipeline({rdfPropertyRelease:{...descriptor,
+            fieldCapabilitiesPath:path+'.missing',fieldCapabilitiesSha256:index.sha256}});
+        try{
+            const asked='What is the radius of Orion Glass?';
+            const original=await exchange(open,asked,1);
+            const gated=await exchange(closed,asked,1);
+            assert.ok(original.trace.calls.some(call=>call.tool==='test.read-indexed-property'));
+            assert.ok(!gated.trace.calls.some(call=>call.tool==='test.read-indexed-property'));
+            assert.equal(gated.final.answer,original.final.answer);
+            const hit=await exchange(closed,'What is the color of Orion Glass?',2);
+            assert.match(hit.final.answer,/ultramarine/u);
+            const ambiguity=await exchange(closed,'What is the finish of Lumen?',3);
+            assert.match(ambiguity.final.answer,/property.*smoothness.*gloss/u);
+            for(const damaged of [corrupt,missing]){
+                const math=await exchange(damaged,'Add two and three.',1);
+                assert.match(math.final.answer,/5/u);
+                const result=await exchange(damaged,'What is the color of Orion Glass?',2);
+                assert.doesNotMatch(result.final.answer,/ultramarine/u);
+                assert.ok(!result.trace.calls.some(call=>call.tool==='test.read-indexed-property'));
+                assert.match(JSON.stringify(result.trace.blockers),/sidecar/u);
+                const other=await exchange(damaged,'What is the capital of Vanuatu?',3);
+                assert.match(other.final.answer,/Port Vila/u);
+                assert.ok(other.final.sources.length);
+            }
+        }finally{await Promise.all([open,closed,corrupt,missing].map(pipeline=>pipeline.close()));}
+    });

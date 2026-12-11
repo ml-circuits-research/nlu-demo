@@ -1,5 +1,5 @@
 // Adapt local distribution URLs for the same browser ESM entry used by Pages.
-import {readFile} from 'node:fs/promises';
+import {readFile,stat} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {asset} from '../docs/build-paths.mjs';
@@ -133,16 +133,20 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     const paths=typedComparisons?(rdfPropertyRelease.measurementProfilePaths??(rdfPropertyRelease.profilePath?[]:[
       new URL('skills/rdf-source/yago-birth.sop',goalToToolRoot)])):[];
     if(!Array.isArray(paths)||paths.length>16)throw new TypeError('Expected a bounded list of RDF measurement profiles.');
-    const [{createRdfPropertySource},{structuredPropertyTools},profile,measurements]=await Promise.all([
+    const [{createRdfPropertySource},{structuredPropertyTools},profile,measurements,capabilities]=await Promise.all([
       import(new URL('skills/rdf-source/property.mjs',goalToToolRoot)),
       import(new URL('skills/catalog-read/structured-property.mjs',goalToToolRoot)),
       readFile(rdfPropertyRelease.profilePath??new URL('skills/rdf-source/yago-property.sop',goalToToolRoot),'utf8'),
       paths.length?Promise.all([
         import(new URL('skills/rdf-source/measurement.mjs',goalToToolRoot)),
         Promise.all(paths.map(path=>readFile(path,'utf8')))
-      ]).then(([skill,profiles])=>profiles.flatMap(text=>skill.createRdfMeasurementTools(text))):[]
+      ]).then(([skill,profiles])=>profiles.flatMap(text=>skill.createRdfMeasurementTools(text))):[],
+      rdfPropertyRelease.fieldCapabilitiesPath===undefined&&rdfPropertyRelease.fieldCapabilitiesSha256===undefined?undefined:
+        stat(rdfPropertyRelease.fieldCapabilitiesPath).then(info=>info.size<=1_000_000?
+          readFile(rdfPropertyRelease.fieldCapabilitiesPath,'utf8'):null)
+          .catch(()=>null).then(text=>({text,sha256:rdfPropertyRelease.fieldCapabilitiesSha256}))
     ]);
-    const release=createRdfPropertySource(profile,rdfPropertyRelease);
+    const release=createRdfPropertySource(profile,rdfPropertyRelease,capabilities);
     return {...release,tools:[...release.tools,...structuredPropertyTools,...measurements]};
   })();
   const loadPropositionEvidence=publicPropositionEvidence?()=>Promise.all([
