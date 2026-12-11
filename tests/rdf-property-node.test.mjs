@@ -14,7 +14,7 @@ const installed=await Promise.all([access(new URL('tools/knowledge-import/import
     .then(()=>true,()=>false);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-async function fixture(t){
+async function fixture(t,{linked=false}={}){
     const dir=await mkdtemp(join(tmpdir(),'rdf-property-node-'));
     t.after(()=>rm(dir,{recursive:true,force:true}));
     const [{importRdf},{zipSync}]=await Promise.all([
@@ -36,10 +36,16 @@ ex:smoothShape rdfs:label "Finish"@en; sh:path ex:smoothness .
 ex:glossShape rdfs:label "Finish"@en; sh:path ex:gloss .
 ex:sample1 rdfs:label "Lumen"@en; ex:smoothness "silky" .
 ex:sample2 rdfs:label "Lumen"@en; ex:gloss "mirror-like" .
-ex:prism <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q82>; a ex:Building; rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19;
+ex:prism a ex:Building; rdfs:label "Orion Glass"@en; ex:color "ultramarine"; ex:finish "granular"; ex:width 17, 19;
     ex:completedOn "1883-03-01"^^xsd:date .
-ex:spire <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q84>; a ex:Building; rdfs:label "Lumen Tower"@en; ex:completedOn "1921"^^xsd:gYear .
-`;
+ex:spire a ex:Building; rdfs:label "Lumen Tower"@en; ex:completedOn "1921"^^xsd:gYear .
+`+(linked?`ex:prism <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q82>; ex:mass "10.20"^^xsd:decimal .
+ex:spire <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q84> .
+ex:annex <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q86>; a ex:Building; ex:completedOn "1883"^^xsd:gYear .
+ex:mill <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q85>; ex:color "green" .
+ex:gate <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q85>; ex:color "gold" .
+<< ex:prism ex:mass "10.20"^^xsd:decimal >> ex:restriction "estimate" .
+`:'');
     const bytes=zipSync({'one.ttl':Buffer.from(data)});
     await writeFile(join(dir,'one.zip'),bytes);
     const directory=join(dir,'pack');
@@ -260,7 +266,7 @@ test('ordinary Node retains attributable passage context after a scoped property
 });
 
 test('ordinary Node property uses a verified graph ID and exact scoped RDF evidence', {skip:!installed},async t=>{
-    const {dir,manifest,descriptor}=await fixture(t);
+    const {dir,manifest,descriptor}=await fixture(t,{linked:true});
     const scoped=(await readFile(manifest,'utf8')).replace('coverage="complete"','coverage="positive-subset" omission=$omit');
     const census=JSON.stringify({component:'labels',archiveSha256:'a'.repeat(64),entrySha256:'b'.repeat(64),
         quads:1,quotedTermOccurrences:0,predicates:{'http://www.w3.org/2000/01/rdf-schema#label':1}});
@@ -270,7 +276,7 @@ test('ordinary Node property uses a verified graph ID and exact scoped RDF evide
     await writeFile(scopedPath,manifestText);
     const graph=join(dir,'graph.gz'), archive=join(dir,'aliases.tar.gz'), path=join(dir,'graph.sqlite');
     const bytes=gzipSync('Q82\tP1\tQ83\n');
-    await Promise.all([writeFile(graph,bytes),writeFile(join(dir,'wikidata5m_entity.txt'),'Q82\tOrion Glass\nQ83\tSecond Record\nQ84\tLumen Tower\n'),
+    await Promise.all([writeFile(graph,bytes),writeFile(join(dir,'wikidata5m_entity.txt'),'Q82\tOrion Glass\nQ83\tSecond Record\nQ84\tLumen Tower\nQ85\tIvory Mill\nQ86\tPine Annex\n'),
         writeFile(join(dir,'wikidata5m_relation.txt'),'P1\tUnrelated Test Relation\n')]);
     execFileSync('tar',['-czf',archive,'-C',dir,'wikidata5m_entity.txt','wikidata5m_relation.txt']);
     const {buildGraphDatabase}=await import(new URL('skills/knowledge-graph/build.mjs',toolkit));
@@ -310,5 +316,24 @@ test('ordinary Node property uses a verified graph ID and exact scoped RDF evide
         assert.deepEqual(comparison.final.sources.map(row=>row.literal.lexical),['1883-03-01','1921']);
         assert.equal(comparison.trace.calls.filter(call=>call.tool==='knowledge.link-yago-wikidata-identity').length,2);
         assert.equal(comparison.trace.calls.filter(call=>call.tool==='test.read-scoped-completion').length,2);
+        const overlap=await exchange(pipeline,'Is Orion Glass older than Pine Annex?',6);
+        assert.equal(overlap.final.status,'partial');
+        assert.doesNotMatch(overlap.final.answer,/^(Yes|No)\./u);
+        assert.deepEqual(overlap.final.sources.map(row=>row.literal.lexical),['1883-03-01','1883']);
+        const ambiguous=await exchange(pipeline,'What is the color of Ivory Mill?',7);
+        assert.doesNotMatch(ambiguous.final.answer,/as .*(green|gold)/u);
+        assert.ok(ambiguous.trace.calls.some(call=>call.tool==='knowledge.link-yago-wikidata-identity'));
+        assert.ok(!ambiguous.trace.calls.some(call=>call.tool==='test.read-indexed-property'));
+        const qualified=await exchange(pipeline,'What is the mass of Orion Glass?',8);
+        assert.equal(qualified.final.status,'partial');
+        assert.match(qualified.final.answer,/10\.20.*qualifiers/u);
+        assert.equal(qualified.final.sources[0].sourceField,'urn:node:fixture:mass');
+        const disabled=createWorkspacePipeline({graphDatabasePath:path,graphRelationalQueries:true});
+        try{
+            const baseline=await exchange(disabled,'What is the color of Orion Glass?',1);
+            assert.equal(baseline.final.interpretation.description.circuits[0],first.final.interpretation.description.circuits[0]);
+            assert.doesNotMatch(baseline.final.answer,/ultramarine/u);
+            assert.ok(!baseline.trace.calls.some(call=>call.tool==='knowledge.link-yago-wikidata-identity'));
+        }finally{await disabled.close();}
     }finally{await pipeline.close();}
 });
