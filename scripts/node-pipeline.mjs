@@ -4,6 +4,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {asset} from '../docs/build-paths.mjs';
 import {createPipeline} from '../docs/pipeline.mjs';
+import {leasePropertyHypotheses,closePropertyHypothesisResources} from './node-relation-hypotheses.mjs';
 import {prepareStructuredTable} from './structured-table.mjs';
 import {leaseSourcePreparation,selectedPassageOptions,workspaceResources} from './node-passage-defaults.mjs';
 const base = new URL('../docs/build/', import.meta.url);
@@ -33,7 +34,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, compositionalGraphQueries=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, compositionalGraphQueries=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, propertyHypothesisAssets, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -109,6 +110,8 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       .map(path=>readFile(new URL('skills/compositional-query/'+path,goalToToolRoot),'utf8'))
   ]).then(([skill,rolesText,identityText,nativeText,describedText,cardinalityText])=>
     skill.createCompositionalStrategy({rolesText,identityText,nativeText,describedText,cardinalityText})) : options.loadCompositionalQueries;
+  const hypothesisLease=propertyHypothesisAssets&&graphDatabasePath&&options.interpretationMode!=='strict'?
+    leasePropertyHypotheses(resources,goalToToolRoot,propertyHypothesisAssets,{retain:!ownsResources}):undefined;
   let graphStore, graphSkill;
   const loadGraphKnowledge=graphDatabasePath===undefined?undefined:()=>graphSkill??=(async()=>{
     const [{graphCatalogTools},{openGraphStore},{structuredPropertyTools}]=await Promise.all([
@@ -128,19 +131,31 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
         .map(path=>readFile(new URL('skills/'+path,goalToToolRoot),'utf8'))
     ]).then(([skill,rolesText,sourceText,contractText])=>skill.createGraphCompositionalStrategy({rolesText,sourceText,contractText})) : undefined;
     const open=()=>graphStore??=openGraphStore(graphDatabasePath);
+    const store={
+      lookup:(...args)=>open().lookup(...args),
+      resolveEntity:(...args)=>open().resolveEntity(...args),
+      inspectEntityAliases:(...args)=>open().inspectEntityAliases(...args),
+      propertyCapabilities:(...args)=>open().propertyCapabilities(...args),
+      get snapshot(){return open().snapshot;}
+    };
     return {
       tools:[...graphCatalogTools,...structuredPropertyTools,...(relational?.tools??[]),...(compositional?.tools??[])],
       projectRelational:relational?.project,
       catalogExtensions:[relational?.catalogText,compositional?.catalogText].filter(Boolean),
       readResult:relational?.readResult,
-      store:{
-        lookup:(...args)=>open().lookup(...args),
-        resolveEntity:(...args)=>open().resolveEntity(...args),
-        inspectEntityAliases:(...args)=>open().inspectEntityAliases(...args),
-        get snapshot(){return open().snapshot;}
-      }
+      store,
     };
   })();
+  let hypotheses;
+  const loadRelationHypotheses=hypothesisLease?()=>hypotheses??=Promise.all([
+    import(new URL('skills/property-hypotheses/strategy.mjs',goalToToolRoot)),
+    import(new URL('skills/knowledge-graph/hypotheses.mjs',goalToToolRoot)),
+    readFile(new URL('skills/property-hypotheses/goal.sop',goalToToolRoot),'utf8'),
+    readFile(new URL('skills/knowledge-graph/hypothesis-source.sop',goalToToolRoot),'utf8'),
+    loadGraphKnowledge(),
+  ]).then(([skill,source,catalogText,sourceText,graph])=>skill.createRelationHypothesisStrategy({
+    catalogText,openIndex:hypothesisLease.open,backends:[source.createGraphHypothesisBackend({store:graph.store,sourceText})]
+  })):options.loadRelationHypotheses;
   let rdfSkill;
   const loadRdfProperty=rdfPropertyRelease===undefined?undefined:()=>rdfSkill??=(async()=>{
     const paths=typedComparisons?(rdfPropertyRelease.measurementProfilePaths??(rdfPropertyRelease.profilePath?[]:[
@@ -175,7 +190,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     readFile(comparisonDimensionsPath??new URL('skills/typed-comparison/dimensions.sop',goalToToolRoot),'utf8')
   ]).then(([skill,catalogText,dimensionText])=>skill.createTypedComparisonStrategy({catalogText,dimensionText})):undefined;
   const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
-    rememberCatalogEvidence,loadGraphKnowledge,loadCompositionalQueries,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,
+    rememberCatalogEvidence,loadGraphKnowledge,loadCompositionalQueries,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,loadRdfProperty,loadRelationHypotheses,
     sourcePreparationQueue:lease??sourcePreparationQueue});
   if (!lease&&!ownsResources&&!loadGraphKnowledge&&!loadRdfProperty) return pipeline;
   let closing;
@@ -186,6 +201,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
         graphStore?.close();
         (await rdfSkill?.catch(()=>undefined))?.close();
         await lease?.close();
+        await hypothesisLease?.close();
         if(ownsResources) {
           const vocabulary=await resources.schemaVocabulary?.catch(()=>undefined);
           vocabulary?.close();
@@ -197,4 +213,9 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       }
     })();
   }};
+}
+
+/** Dispose retained metadata caches associated with caller-owned workspace resources. */
+export function disposeWorkspacePropertyHypotheses(resources,goalToToolRoot=new URL('../../goal-to-tool/',import.meta.url)){
+  return closePropertyHypothesisResources(workspaceResources(resources,new URL(goalToToolRoot)));
 }

@@ -35,6 +35,7 @@ function createScopedPipeline({
   loadPassageTitleShard,
   loadTypedComparison,
   loadRdfProperty,
+  loadRelationHypotheses,
 } = {}, archive = []) {
   if(!Number.isSafeInteger(nativeRecoveryLimits?.maxSteps)||nativeRecoveryLimits.maxSteps<0||
     !Number.isFinite(nativeRecoveryLimits.maxCost)||nativeRecoveryLimits.maxCost<0||
@@ -265,7 +266,7 @@ function createScopedPipeline({
       return activity.measure('Prepare the tool catalog and session knowledge', 'startAgent',
         () => startAgent(resources, workspace, historyForAgent, readingText, proof,
           status => reportStatus(status), symbolicReference, interpretationMode, () => executionScope, articleSkill, corroborationSkill, supportingExcerptSkill, selectedSourceSkill, sourcePreparationQueue, loadSelectedPassageOptions, catalogEvidenceSkill, rememberCatalogEvidence, loadGraphKnowledge,
-          loadCompositionalQueries, loadCompositionalProvider, loadPropositionEvidence, loadPassageTitleShard, loadTypedComparison, loadRdfProperty));
+          loadCompositionalQueries, loadCompositionalProvider, loadPropositionEvidence, loadPassageTitleShard, loadTypedComparison, loadRdfProperty,loadRelationHypotheses));
     }
     async function tryCorroboration() {
       if (!corroborationInput || agent.session.dialogue.pendingQuestion) return null;
@@ -412,6 +413,25 @@ function createScopedPipeline({
           if (excerpt?.candidate) {
             sendSupportingExcerpt(excerpt.candidate,traces);
             return;
+          }
+          const original=interpretation?.description?.circuits;
+          if(!strict&&queue.length===1&&eligibleMiss(response)&&!response.question&&
+              !observation?.value?.citations?.length&&!citations?.length&&!stopped?.value?.citations?.length&&
+              original?.length===1&&plan.evidence?.originalSemanticGoal===original[0]){
+            const investigation=agent.groundRelationHypothesis?.(original[0]);
+            if(investigation&&investigation.requestText!==plan.requestText&&!nativeAttempts.has(investigation.requestText)){
+              const {response:examined,source:observed}=await runRecoveryPlan(investigation);
+              if(examined.status==='cancelled'){
+                send({answer:'The execution was cancelled.',status:'cancelled'});
+                return;
+              }
+              traces.push(nativeTrace(investigation,examined,observed));
+              if(observed?.openGoal&&observed.presentation&&observed.citations?.length){
+                stage(3,'Symbolic investigation · '+examined.status,JSON.stringify(traces,null,2));
+                send({answer:observed.presentation,sources:observed.citations,status:'partial',epistemic:'candidate'});
+                return;
+              }
+            }
           }
           stage(3,'Symbolic intent · '+response.status,JSON.stringify(traces.length>1?traces:trace,null,2));
           const supportedPartial = stopped?.status === 'partial' && stopped.value?.citations?.length
