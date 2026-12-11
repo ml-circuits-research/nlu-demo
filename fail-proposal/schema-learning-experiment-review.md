@@ -1,89 +1,101 @@
-# SG fragment learning: result and failure review
+# SG fragment learning: selection result and review evidence
 
-**The first frozen experiment is negative: 0/40 requests solved robustly in
-both arms.** Each request has five source contrasts, giving 200 episodes per
-arm. These are synthetic SG-to-obligation/search cases, not newly identified
-natural-language reader failures.
+**The fit-selected library solves 40/40 new requests across all five source
+contrasts.** The no-library and full-library arms each solve 0/40. There are
+200 episodes per arm and zero false-verified outcomes or exceptions. This is
+one controlled SG composition family, with no language reader or chat-score
+claim. The previous negative result remains unchanged.
 
-| Outcome | Baseline | Learned library |
-| --- | ---: | ---: |
-| Verified on all five source contrasts | 0/40 | 0/40 |
-| Verified / false verified episodes | 0 / 0 | 0 / 0 |
-| Projection left open | 200 | 0 |
-| Native search budget exhausted | 0 | 200 |
-| Actual tool calls | 0 | 0 |
-| Total regression expansions | 400 | 409,600 |
+| Measurement | No library | All 58 methods | Two selected methods |
+| --- | ---: | ---: | ---: |
+| Robust requests | 0/40 | 0/40 | 40/40 |
+| Verified episodes | 0/200 | 0/200 | 200/200 |
+| Open projection episodes | 200 | 0 | 0 |
+| Terminal planning-budget stops | 0 | 200 | 0 |
+| Compiler applications per case | 0 | 116 | 4 |
+| Native rules per case | 2 | 794 | 14 |
+| Actual tool calls, total | 0 | 0 | 3,000 |
+| Cumulative regression expansions | 400 | 409,600 | 1,977,200 |
+| Median native runtime | 3.99 ms | 39.39 ms | 195.16 ms |
 
-The learner found 12 set programs and 46 count programs after 2,438 native
-training executions. The complete 58-template library was retained for the
-frozen comparison. Each test request expanded 116 fragment applications into
-794 native rules, then used all 2,048 permitted expansions without invoking a
-tool. No source miss was observed. Redundant methods and eager alternative
-expansion are the leading search explanation, not independently isolated causes.
+## What changed and what the budget means
 
-## Committed review material
+The learner and all 58 verified programs are unchanged. The selector groups by
+exact typed SG interface, literal conditions, output type and typed frontier.
+It picks minimum declared cost, then operation count, then canonical structural
+order. Neither answers, provider IDs, concrete parameters nor proof counts rank
+the methods. The active library contains one five-operation set expression and
+one two-operation count expression. The archived alternatives remain available
+for review; the active arm does not automatically restore them after a miss.
 
-- [Frozen protocol and all 200 original SG/source cases](schema-learning-v3/frozen.sop).
-- [Fitted SOP library](schema-learning-v3/library.sop).
-- [Case outcomes and failure records](schema-learning-v3/outcomes.sop).
-- [Artifact schema](schema-learning-v3/schema.sop).
-- [Short report and reproduction command](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/learning/baseline.md).
-- [Implementation and controls](https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/learned-obligations).
+The selected methods compose before native search. Each count operand obtains
+actual relation, class and threshold observations, intersects them, canonicalizes
+the set and counts. A final tool compares the two observed counts. Replanning
+occurs between accepted observations. Compiler applications are not executions;
+per-case evidence retains both separately.
 
-Join `outcome.caseId` to the corresponding frozen `case` wire. The original SG,
-source variant and catalog checksum are retained. Fragment verification records
-refer to pattern IDs in the fitted library. Proposed/applied fragment expansions
-are distinct from executed tool calls. No complete native proof exists for a
-budget exit; empty proof records must not be interpreted as successful plans.
-Full local traces remain reproducible outside repositories rather than adding
-the 66 MB raw JSON export to Git. These artifacts are evaluation-only and are
-never loaded as inference knowledge or fit examples.
+All arms use 20-call/cost-20 caps and 2,048 expansions **per planning invocation**,
+with 64 solutions and depth 32. Each selected episode costs 15, uses 15 calls
+and consumes 9,886 cumulative expansions. Its largest invocation reaches 2,048.
+The successful arm uses more total work and time than the failed full-library
+arm. This is a completion gain under identical configured limits, not a
+speedup or a comparison at identical consumed aggregate compute. The budget
+instrumentation is a separate replay and does not replace primary timings.
 
-The source/catalog freeze was committed as toolkit `0c6d63c` before training.
-Its canonical SOP checksum is
-`bb4415bb98393770353a92601ac0e79d32c1166d070a44f24fe71c7f3e3f23f7`.
-Library checksum:
-`8a472944627b260b765b293329bc1a1ed51fb9e33071db94adfb874dde8ce664`.
-Implementation and evidence were committed as toolkit `700386a` and `ae27315`.
-Case-evidence checksum:
-`0d374fb8f89caf92bed7dc8465e309fece5c06e751ebb8f6d0258ae598a9663f`.
-The algorithm, cap and library were not tuned against these held-out outcomes.
-The full suite has 1,047 passing tests, 11 optional skips and no failures;
-the export-only update passes five focused controls and upstream schema checks.
-Root independently checked all 200 joins and the mirrored artifact checksums.
+## Current committed evidence
 
-## What reviewers should examine
+- [Frozen 40 requests and 200 source cases](schema-learning-v4/frozen.sop).
+- [Selected library](schema-learning-v4/selected.sop); the [complete fit archive](schema-learning-v3/library.sop) is unchanged.
+- [All 600 arm outcomes, answers, timings, chosen proofs and receipt facts](schema-learning-v4/outcomes.sop).
+- [Independent per-case budget audit](schema-learning-v4/budget-audit.sop).
+- [Outcome and budget schema](schema-learning-v4/schema.sop).
+- [Short report and reproduction commands](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/learning/baseline.md).
+- [Preregistered protocol and code](https://github.com/ml-circuits-research/goal-to-tool/tree/main/skills/learned-obligations/compression).
 
-1. **Library redundancy and native branching.** The grammar retains syntactically
-   different intersection orders and repeated set normalization. Check how these
-   become native alternatives and repeated subexpressions. There is no measured
-   benefit from keeping all methods eagerly available.
-2. **Projection versus search.** Without fragments, the shared experimental
-   interface cannot lower the count/group subgraphs. The existing compositor
-   returns IRs for all 40 requests but leaves every node unresolved; the temporal
-   projector emits no request. The learned arm lowers the SG, then fails in search.
-   Neither result establishes an end-to-end chat improvement.
-3. **Learned boundaries.** The count fragment canonicalizes a typed child set
-   and counts it. The child SG remains a separate obligation with its conditions.
-   Check slot conservation, source/revision bindings and whether the abstraction
-   is valid beyond the declared finite set vocabulary.
-4. **Evidence limits.** There is one held-out composition family with 40
-   parameterized requests, not 40 structural families. Mining covers expression
-   trees, not arbitrary shared DAGs. Atomic semantics and the outer comparator
-   are declared. Authored one-template controls demonstrate feasibility but are
-   excluded from the learned comparison.
+Join `case_id` in outcomes and audits to frozen case IDs. Successful records
+include the native terminal fact, selected-call proof subtrees, scoped receipt
+facts, operation IDs and hashes of the full receipt bytes. Full original
+observation circuits and remaining plan text are recreated by the runner.
+Raw local traces are not added to Git. These are evaluation artifacts and are
+never installed in inference knowledge or fit inputs.
 
-## Review corrections retained
+Inputs and selection were committed as toolkit `3858b12`, and the runner as
+`6bc2aff`, before outcome inspection. Evidence and controls are in `c95a872`.
+The frozen input checksum is
+`00217d882089b25835ab03a4768910a7356cee14797dcd221711c6b23a09da79`;
+the selected library checksum is
+`7765f17e8c7ec90e03a1c50118495cf04011aad9fba431d1d4c9f286d09b1c8b`.
+No budgets, methods or selectors were tuned against this panel's outcomes.
 
-The first pre-fit draft counted ten requests across five source revisions as
-50 distinct requests. Review rejected it and froze 40 distinct requests, each
-with five contrasts, before fit. The first fit also compared boxed SOP lists
-with raw evaluator arrays, falsely rejecting all set candidates; a real native
-five-operation control exposed that decoding error before held-out execution.
-Neither is reported as a learning failure.
+## Review conclusions and limits
 
-The earlier [extended proposal](goal-to-tool-schema-learning-proposals.md)
-remains reference material. No neural model, corpus import, NLU/storage/ReAct
-change or GPT-2 campaign was added. A follow-up should freeze a fit-selected
-compression strategy and new structural holdout before measuring it; selected
-replays must not replace this negative result.
+The three-arm comparison isolates active library selection as the change
+that makes the finite composition executable. It does not prove universal
+semantic equivalence among methods with the same interface. Selection could
+lose a useful alternative in another domain. Ordinary compatible provider
+choices remain in the native planner.
+
+There is one held-out composition family over 40 parameterizations, absent
+from fit, rather than 40 structural families. All 40 requests have at least two
+distinct expected outcomes across their unchanged-circuit source contrasts.
+The learner mines bounded expression trees with typed SG child frontiers;
+shared-DAG abstraction, arbitrary guards, unknown ontologies and production
+reader/dialogue integration remain open. Atomic semantics and the outer
+comparison are declared. Provider renaming/order, denied providers,
+changed/missing reads, altered SG thresholds, operand reversal and an
+unconsumed temporal slot have controls. Arbitrary semantic port renaming is
+not established.
+
+The full suite records 1,054 passes, 11 optional skips and no failures. Six
+focused controls, package checks and upstream artifact checks pass. Root
+independently checked all 600 outcomes, 3,000 typed receipt/proof links, 200
+budget records and a fresh-source end-to-end control.
+
+## Previous failure remains available
+
+The first frozen experiment remains 0/40 for both arms. Its [inputs](schema-learning-v3/frozen.sop),
+[full library](schema-learning-v3/library.sop), [case failures](schema-learning-v3/outcomes.sop)
+and [schema](schema-learning-v3/schema.sop) are unchanged. The
+[original failure review](https://github.com/ml-circuits-research/nlu-demo/blob/3627681/fail-proposal/schema-learning-experiment-review.md)
+preserves its diagnosis and pre-fit corrections. This follow-up uses fresh
+requests; selected replays have not replaced the old negative score.

@@ -29,7 +29,18 @@ all five contrasts. The library lowers the SG but all 200 learned-arm episodes
 reach the native search cap before a tool call. The complete library has 58
 programs and expands 116 matches/794 rules per request. See the linked review
 record for committed case-level failures and the distinction between missing
-projection and post-expansion search failure. No positive transfer is claimed.
+projection and post-expansion search failure. That first panel has no positive transfer.
+
+The frozen follow-up (`3858b12`, runner `6bc2aff`, evidence `c95a872`) selects
+one minimum-cost method per typed SG interface using fit structure only. On
+40 fresh requests with five contrasts each, baseline and full archive remain
+0/40, while the two-method library verifies 40/40 with actual native execution.
+The 58-program archive remains unchanged. Four compiler applications and 14
+rules replace 116 applications and 794 rules. Each selected episode executes
+15 calls at cost 15, with 9,886 cumulative expansions and maximum 2,048 in one
+planning invocation. This is a completion gain under the configured caps,
+not an overall speedup or equal consumed aggregate compute. The linked review
+indexes all 600 outcomes, receipt-supported proofs and budget checks.
 No neural training, corpus intake, NLU/storage/ReAct changes or GPT-2 campaign
 belongs to this iteration. The [experiment review checkpoint](schema-learning-experiment-review.md)
 tracks implementation findings and will index the actual results and failures.
@@ -181,8 +192,9 @@ audit have finished. Contract-backed scheme mining and optional hint controls
 have finished; no new neural model has been trained. The generated scalar
 planning arena has finished and shows no gain from the current hint, as
 reported above. The supplied proposal is now the staged implementation plan;
-the focused SG-to-obligation learner's first frozen result is complete and
-negative; diagnostic review is the current boundary. One Sol implementation worker
+the first negative result is preserved, and the fit-selected follow-up verifies
+the target on one finite composition family. Production reader/chat transfer
+remains unestablished. One Sol implementation worker
 is used; the parent reviews,
 evaluates and publishes. Browser bundles remain at their previous pins.
 
