@@ -196,7 +196,9 @@ A separate MiniLM reader trained on QuAC and BoolQ proposed yes/no answers from 
 
 ## Original-circuit reachability check
 
-Across two frozen 225-question Mintaka panels, previewing both original readers admitted only eight named-property requests and three pairwise comparisons in total; no binary selection was admitted. Replaying the same circuits through the new shared matcher left these counts unchanged. Scoped verification and generated tests establish correctness within supported forms, not broad coverage. The next structural gap is preserving nested relational queries as source-independent obligations that native tools can satisfy incrementally. The full ordinary Node replay is pending. [Method and counts](benchmarks/mintaka/property-projection/README.md)
+Across two frozen 225-question Mintaka panels, previewing both original readers admitted only eight named-property requests and three pairwise comparisons in total; no binary selection was admitted. Replaying the same circuits through the new shared matcher left these counts unchanged. Scoped verification and generated tests establish correctness within supported forms, not broad coverage. The next structural gap is preserving nested relational queries as source-independent obligations that native tools can satisfy incrementally. The complete 225-question ordinary Node replay left all final replies and citations unchanged: 13 acceptable, one useful partial, five plausibly wrong and 206 unanswered. These changes do not yet raise public answer accuracy. [Method and counts](benchmarks/mintaka/property-projection/README.md)
+
+The existing graph already contains every annotated question entity in 205/225 questions on each panel. Exact source aliases uniquely resolve only 212/328 and 232/345 annotated mention occurrences. This offline audit uses annotations after inference and does not prove the requested relation exists; it shows that absent entities are only one cause. [Source coverage and limitations](benchmarks/knowledge-import/README.md#separating-missing-identities-from-missing-interpretation)
 
 ## Keeping evaluation independent
 

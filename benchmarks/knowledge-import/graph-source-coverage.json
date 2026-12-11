@@ -1,0 +1,74 @@
+{
+  "scope": "Offline annotated-entity source coverage only. Annotations are intentionally used here after inference, never in production knowledge or chat requests. Existence, alias agreement and an arbitrary undirected edge do not establish the requested relation, correct formalization, available plan or final answer.",
+  "graphMetadata": {
+    "aliasRevision": "6b2b09672129e280c0c9da97ab58154e9d535e6b",
+    "counts": {
+      "triples": 21354359,
+      "Q": {
+        "rows": 4813491,
+        "labels": 24021703
+      },
+      "P": {
+        "rows": 825,
+        "labels": 3589
+      }
+    },
+    "format": "wikidata5m-local-1",
+    "graphUrl": "https://dl.dropboxusercontent.com/s/563omb11cxaqr83/wikidata5m_all_triplet.txt.gz",
+    "hashes": {
+      "graph": "a7ee770df8df494e92fc9b9ebdbf446663e3b2c30674fd3e4bf38616a1d8bacc",
+      "aliases": "0330f580c9f7a57cbad949ac380835fdd2a2e14d96cc0f13fc435401d6b463a8"
+    },
+    "publisher": "https://deepgraphlearning.github.io/project/wikidata5m"
+  },
+  "panels": [
+    {
+      "panel": "p1",
+      "counts": {
+        "questions": 225,
+        "withEntityQuestionAnnotations": 224,
+        "allQuestionEntitiesPresent": 205,
+        "withEntityAnswer": 132,
+        "allAnswerEntitiesPresent": 127,
+        "allQuestionAndAnswerEntitiesPresent": 115,
+        "withAnyQuestionToAnswerEdgeEitherDirection": 75,
+        "questionEntityOccurrences": 328,
+        "presentQuestionEntityOccurrences": 307,
+        "uniqueIntendedQuestionMention": 212,
+        "ambiguousQuestionMentionIncludesIntended": 12,
+        "questionMentionNotResolvingToIntended": 104
+      },
+      "byAnswerType": {
+        "boolean": 38,
+        "entity": 135,
+        "string": 1,
+        "numerical": 37,
+        "date": 14
+      }
+    },
+    {
+      "panel": "p2",
+      "counts": {
+        "questions": 225,
+        "withEntityQuestionAnnotations": 225,
+        "allQuestionEntitiesPresent": 205,
+        "withEntityAnswer": 134,
+        "allAnswerEntitiesPresent": 128,
+        "allQuestionAndAnswerEntitiesPresent": 117,
+        "withAnyQuestionToAnswerEdgeEitherDirection": 71,
+        "questionEntityOccurrences": 345,
+        "presentQuestionEntityOccurrences": 325,
+        "uniqueIntendedQuestionMention": 232,
+        "ambiguousQuestionMentionIncludesIntended": 19,
+        "questionMentionNotResolvingToIntended": 94
+      },
+      "byAnswerType": {
+        "entity": 138,
+        "boolean": 35,
+        "numerical": 35,
+        "date": 16,
+        "string": 1
+      }
+    }
+  ]
+}

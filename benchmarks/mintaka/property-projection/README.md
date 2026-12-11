@@ -14,4 +14,16 @@ The shared semantic matcher and scoped property contracts improve accounting of 
 
 The most frequent complete primary-reader root shapes are nominal queries containing nested `property` references and event queries containing `agent` and `theme` references. Many have additional temporal, class, quantity or comparison constraints. A general relational interpretation must preserve those constraints, establish intermediate identities from actual observations, and expose set/filter/projection obligations to the planner. Adding isolated event-to-field interpretations alone is insufficient. Circuit validity does not establish faithfulness to the English request; that is a separate assessment.
 
-The live 225-question ordinary Node replay checks the complete reader cascade, existing recovery, source calls and final rendering. It uses the current graph and passage sources while the complete RDF release is still building. Until that replay is graded, there is no new public accuracy claim from this implementation.
+The complete 225-question ordinary Node replay checked the reader cascade, existing recovery, source calls and final rendering with the existing graph and passage sources. **All 225 final replies and citation arrays were unchanged** from the previous comparison arm. Reusing its exact same-question final-meaning labels yields 13 acceptable, one useful partial, five plausibly wrong and 206 unanswered. Nineteen turns had citations; a citation alone does not establish correctness. The full RDF release was still building and was not installed in this run. [Exact replay provenance and result](node-replay.json)
+
+Reproduce with frozen local checkouts of the candidate host/toolkit from the result file:
+
+```sh
+SOP_WIKIDATA5M_SQLITE=/path/to/graph.sqlite \
+SOP_PASSAGE_TITLE_INDEX_DIR=/path/to/title-index \
+SOP_TYPED_COMPARISONS=1 \
+taskset -c 12,13,14 node HOST/benchmarks/receipt-continuation/run.mjs \
+  PANEL/input.json HOST TOOLKIT OUTPUT.json 3 tolerant graph-evidence
+```
+
+The original English requests enter inference, with no annotated entities or reference answers. Grade reuse occurs only afterwards. This replay establishes retained behavior and no public quality gain; it does not establish the new contracts' coverage on fresh English requests. A matched baseline replay is running before attributing any latency difference to implementation.

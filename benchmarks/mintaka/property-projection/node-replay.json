@@ -1,0 +1,39 @@
+{
+  "scope": "Ordinary complete tolerant Node replay of original English requests; legacy graph, source passages, exact-title index and typed comparisons enabled; RDF release disabled because the full build is incomplete. All unchanged final texts and citations reuse the previously reviewed meaning labels. This is a replay, not fresh transfer.",
+  "panelSha256": "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+  "readerAssetToolkit": "ed585ec655994b6de4697c6f9b5e0e39ad1a9145",
+  "baseline": {
+    "host": "cb2f43a6c392f712007c6198da9140cabc0abbee",
+    "toolkit": "9376e7e5293c92fa12f0ade708d9b2c9415e0473",
+    "variant": "graph-evidence",
+    "mode": "tolerant",
+    "titleIndex": {
+      "manifestSha256": "76e05c39ee03e8f7ad30fda0209c4c36346af98b302d3dd613fabf41adc0e95e"
+    },
+    "typedComparisons": true
+  },
+  "candidate": {
+    "host": "ac7cca69ea935b28a20c3d42faf034498126c5ee",
+    "toolkit": "de478fdd10bbffd9e09c3450cb93b9ad756b21fe",
+    "variant": "graph-evidence",
+    "mode": "tolerant",
+    "titleIndex": {
+      "manifestSha256": "76e05c39ee03e8f7ad30fda0209c4c36346af98b302d3dd613fabf41adc0e95e"
+    },
+    "typedComparisons": true
+  },
+  "candidateOutcomesSha256": "aa9e1a489c4b8cf5add944bb2516bc8dd08207028f99d99fe8d9e15e6bb8aeee",
+  "turns": 225,
+  "changedFinalTextsOrCitations": 0,
+  "failed": 0,
+  "citedTurns": 19,
+  "reviewedFinalMeaning": {
+    "acceptable": 13,
+    "useful_partial": 1,
+    "plausible_wrong": 5,
+    "unanswered": 206
+  },
+  "gradeLineage": "../transfer-final-replies.jsonl, panel p1, arm comparison; reuse only exact same final text and citations on the same original question.",
+  "latency": "Unmatched earlier timings are not treated as a regression measurement; a same-affinity current-load baseline replay is running.",
+  "inferenceUsedAnnotatedEntitiesOrAnswers": false
+}

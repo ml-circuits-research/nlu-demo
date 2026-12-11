@@ -75,3 +75,11 @@ and invalid/stale/forged observation controls. These authored regressions
 prove specific data-flow and presentation behavior, not broad answer
 quality or GPT-2 parity. Public transfer awaits installation of the complete
 data release; the full conversion is running outside Git.
+
+## Separating missing identities from missing interpretation
+
+A separate offline audit used the public panels' annotated entity IDs **after inference** to inspect the already installed Wikidata5M graph. Those annotations did not enter runtime knowledge, semantic reading or tool calls. On each 225-question panel, all annotated question entities existed in 205 questions. The graph also contained all annotated entity answers in 127/132 and 128/134 questions with usable entity-answer annotations. These existence checks do not establish the required relationship. An arbitrary direct edge in either direction connected some question entity to some answer entity in 75 and 71 questions; it may be a different relation entirely.
+
+Exact source aliases uniquely matched the intended question mention for 212/328 and 232/345 entity occurrences. Twelve and nineteen more were ambiguous but included the intended identity. The remaining 104 and 94 mention strings were not aliases of the annotated identity. Thus, missing entities alone cannot explain the very low final answer rate. Identity grounding, relational interpretation and incremental obligations remain substantial gaps. Literal dates, counts and boolean answers need separate capabilities and source support.
+
+[Aggregate audit and source revisions](graph-source-coverage.json) · [Read-only reproduction script](graph-source-coverage.mjs). Run the script with the graph database, original Mintaka test JSON, two prepared panel inputs, frozen toolkit root and a new output path. It makes only indexed existence, alias and direct-edge queries; it neither edits the database nor fits a runtime rule.
