@@ -225,9 +225,12 @@ export async function startAgent(
     effect.concept==='verified-source-property'&&effect.provide!==false));
   const hasEffect=concept=>extraTools.some(tool=>tool.observedFacts?.some(effect=>effect.concept===concept&&effect.provide!==false));
   const compositional=hasEffect('composed-query-identity')&&await loadCompositionalQueries?.();
+  const nestedComposition=compositional?.nestedText&&hasEffect('observed-nested-relation-property');
+  const hasNestedIdentity=extraTools.some(tool=>tool.observedFacts?.some(effect=>effect.concept==='verified-nested-relation-identity'));
   const compositionCatalog=compositional?[compositional.identityText,hasEffect('verified-composed-property')&&compositional.nativeText,
     hasEffect('verified-described-entity')&&compositional.describedText,
-    hasEffect('recorded-relation-set')&&compositional.cardinalityText].filter(Boolean):[];
+    hasEffect('recorded-relation-set')&&compositional.cardinalityText,
+    nestedComposition&&compositional.nestedText,nestedComposition&&!hasNestedIdentity&&compositional.nestedIdentityText].filter(Boolean):[];
   const compositionalOperators=hasEffect('recorded-relation-set')?compositional?.tools??[]:[];
   const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,(!nativeCatalog&&catalogEvidence?.routingText)].filter(Boolean);
   const intents = extraTools.length||extraRouting.length ? tools.prepareReferenceIntents(

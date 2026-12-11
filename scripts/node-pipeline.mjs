@@ -34,7 +34,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, compositionalGraphQueries=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, propertyHypothesisAssets, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, compositionalGraphQueries=false, nestedRelationInvestigation=false, rdfPropertyRelease, publicPropositionEvidence=false, typedComparisons=false, comparisonDimensionsPath, passageTitleIndexDirectory, propertyHypothesisAssets, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -103,14 +103,17 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       if (error.code==='ERR_MODULE_NOT_FOUND'||error.code==='ENOENT') return undefined;
       throw error;
     }) : undefined;
+  const allowNestedInvestigation=nestedRelationInvestigation&&options.interpretationMode!=='strict';
   let compositionalSkill;
-  const loadCompositionalQueries=compositionalGraphQueries||rdfPropertyRelease?.compositional===true||options.loadCompositionalProvider?()=>compositionalSkill??=Promise.all([
+  const loadCompositionalQueries=compositionalGraphQueries||allowNestedInvestigation||rdfPropertyRelease?.compositional===true||options.loadCompositionalProvider?()=>compositionalSkill??=Promise.all([
     import(new URL('skills/compositional-query/strategy.mjs',goalToToolRoot)),
     ...['roles.sop','identity-goals.sop','native-goals.sop','described-goals.sop','cardinality-goals.sop']
       .map(path=>readFile(new URL('skills/compositional-query/'+path,goalToToolRoot),'utf8')),
     loadRdfProperty?.().then(source=>source.presentComposed),
-  ]).then(([skill,rolesText,identityText,nativeText,describedText,cardinalityText,presentPartial])=>
-    skill.createCompositionalStrategy({rolesText,identityText,nativeText,describedText,cardinalityText,presentPartial})) : options.loadCompositionalQueries;
+    ...(allowNestedInvestigation?['nested-investigation.sop','nested-identity.sop']
+      .map(path=>readFile(new URL('skills/compositional-query/'+path,goalToToolRoot),'utf8')):[]),
+  ]).then(([skill,rolesText,identityText,nativeText,describedText,cardinalityText,presentPartial,nestedText,nestedIdentityText])=>
+    skill.createCompositionalStrategy({rolesText,identityText,nativeText,describedText,cardinalityText,presentPartial,nestedText,nestedIdentityText})) : options.loadCompositionalQueries;
   const hypothesisLease=propertyHypothesisAssets&&(graphDatabasePath||rdfPropertyRelease?.hypothesisPredicatesPath)&&
     options.interpretationMode!=='strict'?
     leasePropertyHypotheses(resources,goalToToolRoot,propertyHypothesisAssets,{retain:!ownsResources}):undefined;
@@ -126,7 +129,7 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       readFile(new URL('skills/knowledge-graph/relational-goals.sop',goalToToolRoot),'utf8'),
       readFile(new URL('skills/knowledge-graph/alias-investigation.sop',goalToToolRoot),'utf8')
     ]).then(([skill,catalogText,investigationText])=>skill.createGraphRelationalStrategy(catalogText,{investigationText})) : undefined;
-    const compositional=compositionalGraphQueries ? await Promise.all([
+    const compositional=compositionalGraphQueries||allowNestedInvestigation ? await Promise.all([
       import(new URL('skills/knowledge-graph/compositional.mjs',goalToToolRoot)),
       ...['compositional-query/roles.sop','knowledge-graph/compositional-source.sop',
         'knowledge-graph/compositional-contract.sop']
@@ -140,8 +143,14 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       propertyCapabilities:(...args)=>open().propertyCapabilities(...args),
       get snapshot(){return open().snapshot;}
     };
+    const nested=allowNestedInvestigation&&hypothesisLease?await Promise.all([
+      import(new URL('skills/knowledge-graph/nested-investigation.mjs',goalToToolRoot)),
+      import(new URL('skills/knowledge-graph/hypotheses.mjs',goalToToolRoot)),
+      readFile(new URL('skills/knowledge-graph/hypothesis-source.sop',goalToToolRoot),'utf8')
+    ]).then(([skill,source,sourceText])=>skill.createNestedGraphInvestigation({store,
+      backend:source.createGraphHypothesisBackend({store,sourceText}),openIndex:hypothesisLease.open})):undefined;
     return {
-      tools:[...graphCatalogTools,...structuredPropertyTools,...(relational?.tools??[]),...(compositional?.tools??[])],
+      tools:[...graphCatalogTools,...structuredPropertyTools,...(relational?.tools??[]),...(compositional?.tools??[]),...(nested??[])],
       projectRelational:relational?.project,
       catalogExtensions:[relational?.catalogText,compositional?.catalogText].filter(Boolean),
       readResult:relational?.readResult,
