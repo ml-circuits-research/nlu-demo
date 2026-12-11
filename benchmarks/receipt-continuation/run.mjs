@@ -5,6 +5,7 @@ import {Worker,isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createReadStream} from 'node:fs';
+import {describePackagedNlu,importLocalNlu,offlineNluFetch,readNluConfig} from './nlu-config.mjs';
 
 const [panelPath,host,toolkit,output,jobsText='4',modeText='tolerant',variant='baseline']=process.argv.slice(2);
 const jobs=Number(jobsText);
@@ -87,10 +88,12 @@ async function readRdfConfig(path){
 
 if(isMainThread){
     const {rdfPropertyRelease,rdfProperty}=await readRdfConfig(process.env.SOP_RDF_PROPERTY_CONFIG);
+    const nluConfig=await readNluConfig(process.env.SOP_NLU_CONFIG);
+    const nlu={...(nluConfig?.provenance??await describePackagedNlu(host)),turnOptions:{reader:"auto",spellingMode:"off"}};
     const bytes=await readFile(panelPath),{partition,cases}=JSON.parse(bytes);
     const usable=cases.map(({id,domain,table,turns})=>({id,domain,table,questions:turns.map(turn=>turn.question)}));
     const outcomes=(await Promise.all(Array.from({length:jobs},(_,slot)=>new Promise((yes,no)=>{
-        const worker=new Worker(new URL(import.meta.url),{argv:process.argv.slice(2),workerData:{cases:usable.filter((_,i)=>i%jobs===slot),rdfPropertyRelease}});
+        const worker=new Worker(new URL(import.meta.url),{argv:process.argv.slice(2),workerData:{cases:usable.filter((_,i)=>i%jobs===slot),rdfPropertyRelease,nluConfig}});
         worker.once('message',yes);worker.once('error',no);
         worker.once('exit',code=>{if(code!==0)no(Error('Dialogue worker exited '+code));});
     })))).flat();
@@ -122,14 +125,16 @@ if(isMainThread){
         ...(typedComparisons&&{typedComparisons:true}),
         ...(graphRelationalQueries&&{graphRelationalQueries:true}),
         ...(rdfProperty&&{rdfProperty}),
+        nlu,
         ...(compositionalGraphQueries&&{compositionalGraphQueries:true}),
         ...(propertyHypotheses&&{propertyHypotheses}),
         panelSha256:createHash('sha256').update(bytes).digest('hex'),outcomes}),{flag:'wx'});
     console.log(partition,variant,modeText,outcomes.length);
 }else{
-    globalThis.fetch=async()=>{throw Error('Network access is disabled for dialogue replay');};
+    globalThis.fetch=offlineNluFetch(workerData.nluConfig);
+    const nlu=await importLocalNlu(workerData.nluConfig);
     const {createWorkspacePipeline,disposeWorkspacePropertyHypotheses}=await import(pathToFileURL(resolve(host,'scripts/node-pipeline.mjs')));
-    const resources={readers:new Map(),...(['native','attested','graph','graph-nested','graph-evidence'].includes(variant)&&{nativeCatalogGoals:true}),
+    const resources={readers:new Map(),...(nlu&&{nlu}),...(['native','attested','graph','graph-nested','graph-evidence'].includes(variant)&&{nativeCatalogGoals:true}),
         ...(variant==='attested'&&{attestedSourceGoals:true})};
     const outcomes=[];
     for(const {id,domain,table,questions} of workerData.cases) {
