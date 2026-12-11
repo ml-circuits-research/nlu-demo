@@ -33,7 +33,7 @@ export function createNodePipeline(options={}) {
 // packaged knowledge and trained assets. A standalone demo uses createNodePipeline.
 export function createWorkspacePipeline({resources, goalToToolRoot =
   new URL('../../goal-to-tool/', import.meta.url), rememberArticle = false, corroboratePassages,
-  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, publicPropositionEvidence=false, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
+  supportingExcerpts, corroborationReadings, supportingExcerptReadings, sourcePreparationQueue, structuredTable, schemaVocabularyPath, catalogFactsDirectory, graphDatabasePath, graphRelationalQueries=false, publicPropositionEvidence=false, typedComparisons=false, passageTitleIndexDirectory, sourceToolCatalog=true, rememberCatalogEvidence=true, allowSelectedSource = false, allowTableBinding = false, ...options} = {}) {
   const ownsResources=resources===undefined;
   resources??={readers:new Map()};
   goalToToolRoot=new URL(goalToToolRoot);
@@ -134,8 +134,14 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
   ]).then(([skill,catalog])=>skill.createPublicPropositionStrategy(catalog)):undefined;
   const titleDirectory=passageTitleIndexDirectory===undefined?undefined:resolve(passageTitleIndexDirectory);
   const loadPassageTitleShard=titleDirectory===undefined?undefined:path=>readFile(resolve(titleDirectory,path));
+  let comparison;
+  const loadTypedComparison=typedComparisons?()=>comparison??=Promise.all([
+    import(new URL('skills/typed-comparison/index.mjs',goalToToolRoot)),
+    readFile(new URL('skills/typed-comparison/goal.sop',goalToToolRoot),'utf8'),
+    readFile(new URL('skills/typed-comparison/dimensions.sop',goalToToolRoot),'utf8')
+  ]).then(([skill,catalogText,dimensionText])=>skill.createTypedComparisonStrategy({catalogText,dimensionText})):undefined;
   const pipeline=createNodePipeline({resources,...options,articleSkill,selectedSourceSkill,loadSelectedPassageOptions,catalogEvidenceSkill,
-    rememberCatalogEvidence,loadGraphKnowledge,loadPropositionEvidence,loadPassageTitleShard,
+    rememberCatalogEvidence,loadGraphKnowledge,loadPropositionEvidence,loadPassageTitleShard,loadTypedComparison,
     sourcePreparationQueue:lease??sourcePreparationQueue});
   if (!lease&&!ownsResources&&!loadGraphKnowledge) return pipeline;
   let closing;

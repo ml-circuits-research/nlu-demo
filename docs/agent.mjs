@@ -62,7 +62,8 @@ export async function startAgent(
   rememberCatalogEvidence=false,
   loadGraphKnowledge,
   loadPropositionEvidence,
-  loadPassageTitleShard
+  loadPassageTitleShard,
+  loadTypedComparison
 ) {
   if (!['tolerant','strict'].includes(interpretationMode)) throw Error('Unknown interpretation mode.');
   const [runtime, tools, knowledge] = await (resources.agentModules ?? Promise.all([
@@ -172,6 +173,8 @@ export async function startAgent(
     ? await loadGraphKnowledge?.() : undefined;
   const propositionEvidence=interpretationMode==='tolerant'&&symbolicReference&&compiled.routingText&&
     !reading&&!proofWorkspace&&!selectedSource ? await loadPropositionEvidence?.() : undefined;
+  const typedComparison=symbolicReference&&compiled.routingText&&!reading&&!proofWorkspace&&!selectedSource
+    ? await loadTypedComparison?.() : undefined;
   const nativeCatalog=Boolean(compiled.catalogGoalText)&&(resources.nativeCatalogGoals===true||Boolean(graphKnowledge))&&symbolicReference;
   const attestedCatalog=nativeCatalog&&Boolean(compiled.catalogAttestationText)&&resources.attestedSourceGoals===true&&
     typeof tools.collectSourceMentions==='function'&&interpretationMode==='tolerant';
@@ -206,13 +209,14 @@ export async function startAgent(
     sourcePreparation=undefined;
   }
   const extras=[...(article?.rememberedArticleTools??[]),...(corroboration?.corroborateEvidenceSearchTools??[]),
-    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(graphKnowledge?.tools??[]),...(propositionEvidence?.tools??[]),...(!nativeCatalog?catalogEvidence?.tools??[]:[])];
+    ...(supporting?.supportingExcerptTools??[]),...(selectedSource?.tools??[]),...(graphKnowledge?.tools??[]),...(propositionEvidence?.tools??[]),...(typedComparison?.tools??[]),...(!nativeCatalog?catalogEvidence?.tools??[]:[])];
   const extraTools=[...new Map(extras.map(tool=>[tool.name,tool])).values()];
   const extraRouting=[article?.routingText,corroboration?.routingText,supporting?.routingText,selectedSource?.routingText,(!nativeCatalog&&catalogEvidence?.routingText)].filter(Boolean);
   const intents = extraTools.length||extraRouting.length ? tools.prepareReferenceIntents(
     [...tools.conversationToolDefinitions,...extraTools],
     [compiled.routingText,...extraRouting].join('\n'),compiled,{
-      catalogExtensions:[...(graphKnowledge?.catalogExtensions??[]),...(propositionEvidence?[propositionEvidence.catalogText]:[])]
+      catalogExtensions:[...(graphKnowledge?.catalogExtensions??[]),...(propositionEvidence?[propositionEvidence.catalogText]:[]),
+        ...(typedComparison?[typedComparison.catalogText]:[])]
     }
   ) : symbolicReference && resources.referenceIntents;
   const priorReceipts=[];
@@ -299,9 +303,7 @@ export async function startAgent(
   }
   const catalogPolicy=tools.createCatalogFactReader && !reading && !proofWorkspace && !selectedSource &&
     await (resources.loadCatalogReadPolicy?.() ?? compiled.catalogReadText);
-  const catalogFacts=catalogPolicy ? tools.createCatalogFactReader({
-    source:catalogPolicy,referenceGrammar:catalogEvidence?.referenceGrammar,
-    open(name) {
+  function openCatalogFactSource(name) {
       const handles=resources.catalogFactHandles ??= new Map();
       if (!handles.has(name)) {
         const open=resources.openCatalogFacts ?? (async source => {
@@ -319,7 +321,9 @@ export async function startAgent(
         }));
       }
       return handles.get(name);
-    }
+  }
+  const catalogFacts=catalogPolicy ? tools.createCatalogFactReader({
+    source:catalogPolicy,referenceGrammar:catalogEvidence?.referenceGrammar,open:openCatalogFactSource
   }) : undefined;
   function passageSearch() {
     const loadShard=path=>fetch(asset('agent/passage-search/' + path));
@@ -336,6 +340,7 @@ export async function startAgent(
   const agentContext = {
     catalogFacts,
     graphStore:graphKnowledge?.store,
+    ...(typedComparison&&{openMeasurementCatalog:openCatalogFactSource}),
     ...selectedSource?.context,
     schemaVocabulary: {
       async read(input) {
@@ -389,7 +394,7 @@ export async function startAgent(
   };
   function referenceResult(response) {
     const context={catalog:session.registered.catalog};
-    const sourced=propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context);
+    const sourced=typedComparison?.present(response,context)??propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context);
     if(sourced)return sourced;
     const observation = tools.readReferenceIntentResult(response);
     return {
@@ -465,6 +470,9 @@ export async function startAgent(
       }
     }),
     async projectSemantic(reading,evidence) {
+      const comparison=typedComparison&&intents&&!reading.error&&!reading.unread?.length&&reading.goals.length===1&&
+        evidence.text===evidence.originalText&&typedComparison.project(reading.goals[0].sop);
+      if(comparison)return {status:'grounded',plans:[comparison]};
       const catalog=reading.goals.length===1 && !reading.error && !reading.unread?.length &&
         evidence.text===evidence.originalText && catalogFacts?.lower(reading.goals[0].sop,{text:evidence.text,syntax:reading.syntax,native:nativeCatalog});
       if (catalog && intents) return {status:'grounded',plans:[{status:'grounded',reference:true,
