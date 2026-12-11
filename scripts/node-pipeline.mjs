@@ -110,7 +110,8 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       .map(path=>readFile(new URL('skills/compositional-query/'+path,goalToToolRoot),'utf8'))
   ]).then(([skill,rolesText,identityText,nativeText,describedText,cardinalityText])=>
     skill.createCompositionalStrategy({rolesText,identityText,nativeText,describedText,cardinalityText})) : options.loadCompositionalQueries;
-  const hypothesisLease=propertyHypothesisAssets&&graphDatabasePath&&options.interpretationMode!=='strict'?
+  const hypothesisLease=propertyHypothesisAssets&&(graphDatabasePath||rdfPropertyRelease?.hypothesisPredicatesPath)&&
+    options.interpretationMode!=='strict'?
     leasePropertyHypotheses(resources,goalToToolRoot,propertyHypothesisAssets,{retain:!ownsResources}):undefined;
   let graphStore, graphSkill;
   const loadGraphKnowledge=graphDatabasePath===undefined?undefined:()=>graphSkill??=(async()=>{
@@ -147,15 +148,21 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
     };
   })();
   let hypotheses;
-  const loadRelationHypotheses=hypothesisLease?()=>hypotheses??=Promise.all([
-    import(new URL('skills/property-hypotheses/strategy.mjs',goalToToolRoot)),
-    import(new URL('skills/knowledge-graph/hypotheses.mjs',goalToToolRoot)),
-    readFile(new URL('skills/property-hypotheses/goal.sop',goalToToolRoot),'utf8'),
-    readFile(new URL('skills/knowledge-graph/hypothesis-source.sop',goalToToolRoot),'utf8'),
-    loadGraphKnowledge(),
-  ]).then(([skill,source,catalogText,sourceText,graph])=>skill.createRelationHypothesisStrategy({
-    catalogText,openIndex:hypothesisLease.open,backends:[source.createGraphHypothesisBackend({store:graph.store,sourceText})]
-  })):options.loadRelationHypotheses;
+  const loadRelationHypotheses=hypothesisLease?()=>hypotheses??=(async()=>{
+    const [skill,catalogText,graphBackend,rdfBackend]=await Promise.all([
+      import(new URL('skills/property-hypotheses/strategy.mjs',goalToToolRoot)),
+      readFile(new URL('skills/property-hypotheses/goal.sop',goalToToolRoot),'utf8'),
+      graphDatabasePath?Promise.all([
+        import(new URL('skills/knowledge-graph/hypotheses.mjs',goalToToolRoot)),
+        readFile(new URL('skills/knowledge-graph/hypothesis-source.sop',goalToToolRoot),'utf8'),
+        loadGraphKnowledge(),
+      ]).then(([source,sourceText,graph])=>source.createGraphHypothesisBackend({store:graph.store,sourceText})):undefined,
+      loadRdfProperty?.().then(source=>source.hypothesisBackend),
+    ]);
+    return skill.createRelationHypothesisStrategy({
+      catalogText,openIndex:hypothesisLease.open,backends:[graphBackend,rdfBackend].filter(Boolean)
+    });
+  })():options.loadRelationHypotheses;
   let rdfSkill;
   const loadRdfProperty=rdfPropertyRelease===undefined?undefined:()=>rdfSkill??=(async()=>{
     const paths=typedComparisons?(rdfPropertyRelease.measurementProfilePaths??(rdfPropertyRelease.profilePath||rdfPropertyRelease.identityBridgePath!==undefined?[]:[
@@ -187,7 +194,19 @@ export function createWorkspacePipeline({resources, goalToToolRoot =
       ]);
       composition=createRdfCompositionalTools({...release,rolesText,framesText,manifest:rdfPropertyRelease.manifestSha256});
     }
-    return {...release,tools:[...release.tools,...structuredPropertyTools,...measurements,...composition]};
+    let hypothesisBackend;
+    if(hypothesisLease&&rdfPropertyRelease.hypothesisPredicatesPath!==undefined){
+      const [{createRdfHypothesisBackend},pack]=await Promise.all([
+        import(new URL('skills/rdf-source/hypotheses.mjs',goalToToolRoot)),
+        stat(rdfPropertyRelease.hypothesisPredicatesPath).then(info=>{
+          if(info.size>2_000_000)throw new Error('RDF predicate hypothesis pack exceeds the supported size');
+          return readFile(rdfPropertyRelease.hypothesisPredicatesPath,'utf8');
+        }),
+      ]);
+      hypothesisBackend=createRdfHypothesisBackend({source:release,manifest:rdfPropertyRelease.manifestSha256,
+        pack:{text:pack,sha256:rdfPropertyRelease.hypothesisPredicatesSha256}});
+    }
+    return {...release,hypothesisBackend,tools:[...release.tools,...structuredPropertyTools,...measurements,...composition]};
   })();
   const loadPropositionEvidence=publicPropositionEvidence?()=>Promise.all([
     import(new URL('skills/public-proposition-evidence/index.mjs',goalToToolRoot)),

@@ -38,17 +38,20 @@ async function readRdfConfig(path){
     const bytes=await readFile(path);
     const config=JSON.parse(bytes);
     const allowed=['directory','manifestSha256','profilePath','identityBridgePath','measurementProfilePaths',
-        'fieldCapabilitiesPath','fieldCapabilitiesSha256','compositional','compositionFramesPath'];
+        'fieldCapabilitiesPath','fieldCapabilitiesSha256','compositional','compositionFramesPath',
+        'hypothesisPredicatesPath','hypothesisPredicatesSha256'];
     const isDigest=value=>typeof value==='string'&&/^[a-f0-9]{64}$/u.test(value);
     const isPath=value=>typeof value==='string'&&value.trim().length>0;
     if(!config||Array.isArray(config)||typeof config!=='object'||Object.keys(config).some(key=>!allowed.includes(key))||
         !isPath(config.directory)||!isDigest(config.manifestSha256)||
-        ['profilePath','identityBridgePath','fieldCapabilitiesPath','compositionFramesPath'].some(key=>config[key]!==undefined&&!isPath(config[key]))||
+        ['profilePath','identityBridgePath','fieldCapabilitiesPath','compositionFramesPath','hypothesisPredicatesPath'].some(key=>config[key]!==undefined&&!isPath(config[key]))||
         config.compositional!==undefined&&typeof config.compositional!=='boolean'||
         config.compositionFramesPath!==undefined&&config.compositional!==true||
         config.compositional===true&&config.identityBridgePath===undefined||
         config.measurementProfilePaths!==undefined&&(!Array.isArray(config.measurementProfilePaths)||
             config.measurementProfilePaths.length>16||!config.measurementProfilePaths.every(isPath))||
+        (config.hypothesisPredicatesPath===undefined)!==(config.hypothesisPredicatesSha256===undefined)||
+        config.hypothesisPredicatesPath!==undefined&&(!config.identityBridgePath||!isDigest(config.hypothesisPredicatesSha256))||
         (config.fieldCapabilitiesPath===undefined)!==(config.fieldCapabilitiesSha256===undefined)||
         config.fieldCapabilitiesPath!==undefined&&!isDigest(config.fieldCapabilitiesSha256))
         throw Error('Invalid local RDF property descriptor');
@@ -64,18 +67,22 @@ async function readRdfConfig(path){
         (config.profilePath||identityBridgePath?[]:[resolve(toolkit,'skills/rdf-source/yago-birth.sop')])):[];
     const fieldCapabilitiesPath=config.fieldCapabilitiesPath&&local(config.fieldCapabilitiesPath);
     const compositionFramesPath=config.compositionFramesPath&&local(config.compositionFramesPath);
-    const [profileSha256,identityBridgeSha256,measurementProfileSha256,fieldCapabilitiesSha256,compositionFramesSha256]=await Promise.all([
+    const hypothesisPredicatesPath=config.hypothesisPredicatesPath&&local(config.hypothesisPredicatesPath);
+    const [profileSha256,identityBridgeSha256,measurementProfileSha256,fieldCapabilitiesSha256,compositionFramesSha256,hypothesisPredicatesSha256]=await Promise.all([
         hashFile(profilePath),identityBridgePath&&hashFile(identityBridgePath),
         Promise.all(measurementProfilePaths.map(hashFile)),fieldCapabilitiesPath&&hashFile(fieldCapabilitiesPath),
-        compositionFramesPath&&hashFile(compositionFramesPath)
+        compositionFramesPath&&hashFile(compositionFramesPath),hypothesisPredicatesPath&&hashFile(hypothesisPredicatesPath)
     ]);
     if(fieldCapabilitiesPath&&fieldCapabilitiesSha256!==config.fieldCapabilitiesSha256)
         throw Error('RDF field capability sidecar digest mismatch');
+    if(hypothesisPredicatesPath&&hypothesisPredicatesSha256!==config.hypothesisPredicatesSha256)
+        throw Error('RDF predicate hypothesis pack digest mismatch');
     const rdfPropertyRelease={directory,manifestSha256,profilePath,identityBridgePath,measurementProfilePaths,
-        fieldCapabilitiesPath,fieldCapabilitiesSha256,compositional:config.compositional,compositionFramesPath};
+        fieldCapabilitiesPath,fieldCapabilitiesSha256,compositional:config.compositional,compositionFramesPath,
+        hypothesisPredicatesPath,hypothesisPredicatesSha256};
     return {rdfPropertyRelease,rdfProperty:{configSha256:createHash('sha256').update(bytes).digest('hex'),manifestSha256,
         profileSha256,identityBridgeSha256,measurementProfileSha256,fieldCapabilitiesSha256,
-        ...(config.compositional!==undefined&&{compositional:config.compositional}),compositionFramesSha256}};
+        ...(config.compositional!==undefined&&{compositional:config.compositional}),compositionFramesSha256,hypothesisPredicatesSha256}};
 }
 
 if(isMainThread){

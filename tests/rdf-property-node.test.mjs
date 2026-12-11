@@ -42,7 +42,9 @@ ex:spire a ex:Building; rdfs:label "Lumen Tower"@en; ex:completedOn "1921"^^xsd:
 `+(linked?`ex:prism <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q82>; ex:mass "10.20"^^xsd:decimal; ex:curator ex:keeper .
 ex:keeper ex:color "ochre" .
 ex:curatorShape rdfs:label "Curator"@en; sh:path ex:curator .
-ex:spire <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q84>; ex:color "cobalt" .
+ex:spire <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q84>; ex:color "cobalt"; ex:spokenLanguage "Avenic"@en .
+ex:prism ex:spokenLanguage "Selwick"@en .
+<< ex:prism ex:spokenLanguage "Selwick"@en >> ex:restriction "attributed" .
 ex:annex <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q86>; a ex:Building; ex:completedOn "1883"^^xsd:gYear .
 ex:mill <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q85>; ex:color "green" .
 ex:gate <http://www.w3.org/2002/07/owl#sameAs> <http://www.wikidata.org/entity/Q85>; ex:color "gold" .
@@ -353,4 +355,63 @@ test('ordinary Node property uses a verified graph ID and exact scoped RDF evide
             assert.ok(!baseline.trace.calls.some(call=>call.tool==='knowledge.link-yago-wikidata-identity'));
         }finally{await disabled.close();}
     }finally{await pipeline.close();}
+});
+
+const vocabularyPath=process.env.SOP_PROPERTY_VOCABULARY_SQLITE;
+const modelAssets=process.env.SOP_PROPERTY_HYPOTHESIS_ASSETS;
+test('ordinary Node uses the fixed property model to seek exact related RDF evidence',
+    {skip:!installed||!vocabularyPath||!modelAssets},async t=>{
+    const {dir,manifest,descriptor}=await fixture(t,{linked:true});
+    const base=(await readFile(manifest,'utf8')).replace('coverage="complete"','coverage="positive-subset" omission=$omit');
+    const census=JSON.stringify({component:'labels',archiveSha256:'a'.repeat(64),entrySha256:'b'.repeat(64),
+        quads:1,quotedTermOccurrences:0,predicates:{'http://www.w3.org/2000/01/rdf-schema#label':1}});
+    await writeFile(join(descriptor.directory,'labels-census.json'),census);
+    const manifestText=base+'@omit rdf-source.omission name="labels" census="labels-census.json" census_digest="'+sha(census)+'"\n';
+    await writeFile(join(descriptor.directory,'positive-scope.sop'),manifestText);
+    const graph=join(dir,'graph.gz'),archive=join(dir,'aliases.tar.gz'),database=join(dir,'graph.sqlite');
+    const graphBytes=gzipSync('Q82\tP1\tQ83\nQ84\tP1\tQ83\n');
+    await Promise.all([writeFile(graph,graphBytes),writeFile(join(dir,'wikidata5m_entity.txt'),
+        'Q82\tMaris Venn\nQ83\tUnrelated Record\nQ84\tCelia Rowe\n'),
+        writeFile(join(dir,'wikidata5m_relation.txt'),'P1\tUnrelated Relation\n')]);
+    execFileSync('tar',['-czf',archive,'-C',dir,'wikidata5m_entity.txt','wikidata5m_relation.txt']);
+    const {buildGraphDatabase}=await import(new URL('skills/knowledge-graph/build.mjs',toolkit));
+    await buildGraphDatabase({graph,archive,destination:database,expectedGraph:sha(graphBytes),expectedAliases:sha(await readFile(archive))});
+    // The same Wikidata property term is attested in the archived metadata. This
+    // authored backend uses an independent predicate and intentionally disjoint aliases.
+    const predicate='urn:node:fixture:spokenLanguage';
+    const hypothesisPack=JSON.stringify({version:1,manifest:sha(manifestText),directClaimsSha256:'c'.repeat(64),
+        inventory:[{predicate,forward:true,reverse:false,declared:true,assertedComponents:['one']}],
+        mappings:[{predicate,property:'P1412',propertyIri:'http://www.wikidata.org/entity/P1412',
+            claim:'http://www.wikidata.org/prop/direct/P1412',
+            evidence:['origin','path','claim'].map(id=>({id,url:'https://example.test/'+id}))}],
+        unjoinedMappings:[]});
+    const hypothesisPredicatesPath=join(dir,'rdf-hypotheses.json');
+    await writeFile(hypothesisPredicatesPath,hypothesisPack);
+    const vectorDirectory=join(modelAssets,'source-assets');
+    const options={graphDatabasePath:database,graphRelationalQueries:true,
+        rdfPropertyRelease:{...descriptor,manifestSha256:sha(manifestText),hypothesisPredicatesPath,
+            hypothesisPredicatesSha256:sha(hypothesisPack),identityBridgePath:new URL('skills/rdf-source/yago-wikidata-identity.sop',toolkit)},
+        propertyHypothesisAssets:{mode:'semantic',vocabularyPath,vectorDirectory,
+            manifestDigest:sha(await readFile(join(vectorDirectory,'vectors.metadata'))),
+            modelPath:join(modelAssets,'model_qint8_arm64.onnx')}};
+    const pipe=createWorkspacePipeline(options);
+    try{
+        const first=await exchange(pipe,'Which languages did Maris Venn speak?',1);
+        assert.match(first.final.answer,/Selwick.*qualifications.*unconfirmed/u,first.final.answer);
+        assert.equal(first.final.status,'partial');
+        assert.ok(first.trace.calls.some(row=>row.tool==='test.read-indexed-property.probe-hypothesis'));
+        const probe=first.trace.calls.find(row=>row.tool==='test.read-indexed-property.probe-hypothesis');
+        assert.equal(probe.args.request.sop,first.trace.originalSemanticGoal);
+        assert.equal(probe.args.linkedSubject.external.id,'Q82');
+        assert.ok(first.final.sources.some(row=>row.sourceField===predicate));
+        const second=await exchange(pipe,'Which languages did Celia Rowe speak?',2);
+        assert.match(second.final.answer,/Avenic/u,second.final.answer);
+        assert.doesNotMatch(second.final.answer,/Selwick/u);
+    }finally{await pipe.close();}
+    const strict=createWorkspacePipeline({...options,interpretationMode:'strict'});
+    try{
+        const result=await exchange(strict,'Which languages did Maris Venn speak?',1);
+        assert.doesNotMatch(result.final.answer,/Selwick/u);
+        assert.ok(!result.trace?.calls?.some(call=>call.tool.endsWith('.probe-hypothesis')));
+    }finally{await strict.close();}
 });
