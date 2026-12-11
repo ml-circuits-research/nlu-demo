@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {copyFile, mkdir, readFile, readdir, rename, rm, writeFile} from 'node:fs/promises';
-import {dirname, extname, join, resolve} from 'node:path';
+import {basename, dirname, extname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -10,9 +10,12 @@ const htmlEntries = {
   'guide.html': ['style'],
   'specifications.html': ['style'],
 };
+const nluModule = 'nlu/soplang-nlu.mjs';
+const nluArchives = ['soplang-nlu-assets.zip', 'brainvss.zip', 'rvss.zip', 'goal-heads.zip']
+  .map(name => 'nlu/' + name);
 export const releaseAliasPaths = Object.freeze([
   'manifest.mjs',
-  'spell/symbolic-spell.mjs', 'nlu/soplang-nlu.mjs',
+  'spell/symbolic-spell.mjs', nluModule, ...nluArchives,
   'agent/runtime.mjs', 'agent/tools.mjs', 'agent/knowledge.mjs', 'agent/passage-qa.mjs',
   'agent/intuition-graph.mjs', 'agent/conversation-tools.zip', 'agent/conversation-knowledge.zip',
   'agent/factual-knowledge.zip', 'agent/world-facts.zip', 'agent/lexicon.zip', 'agent/proof-example.zip',
@@ -31,8 +34,8 @@ async function readJson(path, fallback) {
   }
 }
 
-async function copyAlias(build, path) {
-  const body = await readFile(join(build, path));
+async function copyAlias(build, path, body) {
+  body ??= await readFile(join(build, path));
   const ext = extname(path);
   const target = path.slice(0, -ext.length) + '.' + sha(body).slice(0, 24) + ext;
   await writeFile(join(build, target), body);
@@ -45,7 +48,21 @@ export async function buildStaticRelease(docs, build) {
     if (name.endsWith('.mjs')) contents.set(name, await readFile(join(docs, name)));
   }
 
-  const table = Object.fromEntries(await Promise.all(releaseAliasPaths.map(path => copyAlias(build, path))));
+  const table = Object.fromEntries(await Promise.all(
+    releaseAliasPaths.filter(path => path !== nluModule).map(path => copyAlias(build, path))
+  ));
+  // Pin the module to its archived default dependencies before hashing the module.
+  // The canonical portable distribution and the source manifest keep their original bytes.
+  let reader = await readFile(join(build, nluModule), 'utf8');
+  for (const path of nluArchives) {
+    const from = './' + basename(path), to = './' + basename(table[path]);
+    const original = reader;
+    for (const quote of ['"', "'"])
+      reader = reader.replaceAll(quote + from + quote, quote + to + quote);
+    if (reader === original) throw Error('Missing default archive URL in reader module: ' + from);
+  }
+  const [, readerAlias] = await copyAlias(build, nluModule, reader);
+  table[nluModule] = readerAlias;
   contents.set('build-paths.mjs',
     'const files = new Map(' + JSON.stringify(Object.entries(table), null, 2) + ');\n' +
     "export const asset = path => new URL('../../' + (files.get(path) ?? path), import.meta.url);\n");
