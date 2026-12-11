@@ -13,6 +13,7 @@ if(!output||!Number.isInteger(jobs)||jobs<1||jobs>6||!['strict','tolerant'].incl
 const graphDatabasePath=['graph','graph-nested','graph-evidence'].includes(variant)?process.env.SOP_WIKIDATA5M_SQLITE:undefined;
 if(['graph','graph-nested','graph-evidence'].includes(variant)&&!graphDatabasePath)throw Error('Set SOP_WIKIDATA5M_SQLITE for graph mode.');
 const passageTitleIndexDirectory=variant==='graph-evidence'?process.env.SOP_PASSAGE_TITLE_INDEX_DIR:undefined;
+const typedComparisons=process.env.SOP_TYPED_COMPARISONS==='1';
 
 if(isMainThread){
     const bytes=await readFile(panelPath),{partition,cases}=JSON.parse(bytes);
@@ -30,6 +31,7 @@ if(isMainThread){
         await readFile(resolve(passageTitleIndexDirectory,'titles-manifest.json.gz'))).digest('hex')}:undefined;
     await writeFile(output,JSON.stringify({partition,variant,mode:modeText,host:revision(host),toolkit:revision(toolkit),
         ...(titleIndex&&{titleIndex}),
+        ...(typedComparisons&&{typedComparisons:true}),
         panelSha256:createHash('sha256').update(bytes).digest('hex'),outcomes}),{flag:'wx'});
     console.log(partition,variant,modeText,outcomes.length);
 }else{
@@ -43,7 +45,8 @@ if(isMainThread){
             columns:table.columns.map(key=>({id:key,label:key.replaceAll('_',' '),type:'text',bind:true,clarify:true})),
             rows:table.items.map((cells,i)=>({id:'row_'+i,cells}))};
         const p=createWorkspacePipeline({resources,...(graphDatabasePath&&{graphDatabasePath,graphRelationalQueries:variant==='graph-nested',
-            publicPropositionEvidence:variant==='graph-evidence'}),...(passageTitleIndexDirectory&&{passageTitleIndexDirectory}),
+            publicPropositionEvidence:variant==='graph-evidence'}),typedComparisons,
+            ...(passageTitleIndexDirectory&&{passageTitleIndexDirectory}),
             goalToToolRoot:pathToFileURL(resolve(toolkit)+'/'),
             ...(selected&&{structuredTable:selected,allowSelectedSource:true,allowTableBinding:true,allowTableEvidence:true}),
             interpretationMode:modeText,...(variant==='candidate'&&{rememberCatalogEvidence:true})});

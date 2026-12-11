@@ -1,0 +1,349 @@
+{
+  "protocol": "Original English, no annotated entities/answers during inference; each question is a new conversation. Identical repeated final texts reuse grades; independent final-reply judge batches at most30+3controls. Three first-panel intermediate-stage boilerplate replies were separately reviewed as unanswered. Manual review is explicitly limited.",
+  "judge": {
+    "model": "qwen4-35b-a3b",
+    "rubricSha256": "29abe49f1c9f3311fec6c7e2dc8b8a15f51d8d85ec04ae5099659be84f9b3504",
+    "uniqueBatchedReplies": 495,
+    "batches": 17,
+    "calibration": [
+      {
+        "batch": 1,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 2,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 3,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 4,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 5,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 6,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 7,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 8,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 9,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 10,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 11,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 12,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 13,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 14,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 15,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 16,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      },
+      {
+        "batch": 17,
+        "paraphrase": "acceptable",
+        "wrongEntity": "plausible_wrong",
+        "wrongType": "obviously_wrong"
+      }
+    ]
+  },
+  "panels": [
+    {
+      "panel": "p1",
+      "selection": {
+        "seed": "mintaka-independent-composition-v1",
+        "perComplexity": 25,
+        "rows": 225,
+        "selection": "SHA256(seed / original ID), first 25 per complexity type",
+        "inputSha256": "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75",
+        "referencesSha256": "e9dc430c4b87d3ccf7751dd852502f29aea942bd056bf51069c1273e841df142",
+        "source": {
+          "repository": "https://github.com/amazon-science/mintaka",
+          "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+          "testUrl": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+          "sha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+          "bytes": 9607585,
+          "license": "CC-BY-4.0"
+        }
+      },
+      "arms": [
+        {
+          "arm": "graph",
+          "host": "75b8353b0ddba1ff57e001c28b31bf867ba2c345",
+          "toolkit": "f834442d11f528d34593c8b245a9c4d88e2b1c66",
+          "rows": 225,
+          "verdicts": {
+            "unanswered": 208,
+            "plausible_wrong": 5,
+            "acceptable": 12
+          },
+          "failed": 0,
+          "citedTurns": 17,
+          "meanMs": 1748.117373,
+          "comparedWith": "graph",
+          "changedFinalTextOrSources": 0,
+          "officialTextMetrics": {
+            "exactMatch": 0.057777777777777775,
+            "f1": 0.051699623486678094,
+            "hits1": 0.057777777777777775
+          }
+        },
+        {
+          "arm": "evidence",
+          "host": "214e14457a014876728f6c59c6c8536b80545b2c",
+          "toolkit": "9fc5ab42b0abaa6b7dcf16f66b533d020038c665",
+          "rows": 225,
+          "verdicts": {
+            "unanswered": 207,
+            "plausible_wrong": 5,
+            "acceptable": 13
+          },
+          "failed": 0,
+          "citedTurns": 18,
+          "meanMs": 1807.7766472800001,
+          "comparedWith": "graph",
+          "changedFinalTextOrSources": 24,
+          "officialTextMetrics": {
+            "exactMatch": 0.057777777777777775,
+            "f1": 0.051699623486678094,
+            "hits1": 0.057777777777777775
+          }
+        },
+        {
+          "arm": "title",
+          "host": "3ce1c24188631596ad179200555850e68c53d651",
+          "toolkit": "282c3e8fa95073047afe45df82e167bfb8bfa294",
+          "rows": 225,
+          "verdicts": {
+            "unanswered": 207,
+            "plausible_wrong": 5,
+            "acceptable": 13
+          },
+          "failed": 0,
+          "citedTurns": 18,
+          "meanMs": 1929.4194593911113,
+          "comparedWith": "evidence",
+          "changedFinalTextOrSources": 0,
+          "officialTextMetrics": {
+            "exactMatch": 0.057777777777777775,
+            "f1": 0.051699623486678094,
+            "hits1": 0.057777777777777775
+          }
+        },
+        {
+          "arm": "comparison",
+          "host": "cb2f43a6c392f712007c6198da9140cabc0abbee",
+          "toolkit": "9376e7e5293c92fa12f0ade708d9b2c9415e0473",
+          "rows": 225,
+          "verdicts": {
+            "unanswered": 206,
+            "partial": 1,
+            "plausible_wrong": 5,
+            "acceptable": 13
+          },
+          "failed": 0,
+          "citedTurns": 19,
+          "meanMs": 2277.505296244444,
+          "comparedWith": "title",
+          "changedFinalTextOrSources": 3,
+          "officialTextMetrics": {
+            "exactMatch": 0.057777777777777775,
+            "f1": 0.051699623486678094,
+            "hits1": 0.057777777777777775
+          }
+        },
+        {
+          "arm": "gpt2",
+          "host": "GPT-2-XL-Q8_0",
+          "toolkit": "llama.cpp-1579b025",
+          "rows": 225,
+          "verdicts": {
+            "acceptable": 54,
+            "plausible_wrong": 137,
+            "obviously_wrong": 27,
+            "unanswered": 5,
+            "partial": 2
+          },
+          "failed": 0,
+          "citedTurns": 0,
+          "meanMs": 0,
+          "comparedWith": "graph",
+          "changedFinalTextOrSources": 225,
+          "officialTextMetrics": {
+            "exactMatch": 0.14222222222222222,
+            "f1": 0.09465594880589528,
+            "hits1": 0.14222222222222222
+          }
+        }
+      ]
+    },
+    {
+      "panel": "p2",
+      "selection": {
+        "source": "https://raw.githubusercontent.com/amazon-science/mintaka/b6146ffb41562803c45df3c028b4cdad8c09dd4d/data/mintaka_test.json",
+        "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+        "sourceSha256": "d2c94a7363d6374c67dacec3bd0ff26ab47c974d9fc5d85de91b555a89163221",
+        "seed": "mintaka-independent-composition-v2",
+        "perComplexity": 25,
+        "rows": 225,
+        "excludedPanels": [
+          "13d250322ce3c0209aaab87443dbc27e7e535ddec050c93cb4e198aacdf62c75"
+        ],
+        "inputSha256": "abb9fff8a5e8de6beba244fb1a47c30d27510d0b25c787ab5626be9f0f589ebe",
+        "referencesSha256": "043b44461fbe923ab1d411175baf49f52dc7a9fcc74eae2a7720a29e0a6a66a3"
+      },
+      "arms": [
+        {
+          "arm": "graph",
+          "host": "75b8353b0ddba1ff57e001c28b31bf867ba2c345",
+          "toolkit": "f834442d11f528d34593c8b245a9c4d88e2b1c66",
+          "rows": 225,
+          "verdicts": {
+            "unanswered": 210,
+            "plausible_wrong": 9,
+            "acceptable": 6
+          },
+          "failed": 1,
+          "citedTurns": 15,
+          "meanMs": 1741.295759995556,
+          "comparedWith": "graph",
+          "changedFinalTextOrSources": 0,
+          "officialTextMetrics": {
+            "exactMatch": 0.04888888888888889,
+            "f1": 0.025109660867343994,
+            "hits1": 0.04888888888888889
+          }
+        },
+        {
+          "arm": "title",
+          "host": "3ce1c24188631596ad179200555850e68c53d651",
+          "toolkit": "282c3e8fa95073047afe45df82e167bfb8bfa294",
+          "rows": 225,
+          "verdicts": {
+            "unanswered": 210,
+            "plausible_wrong": 9,
+            "acceptable": 6
+          },
+          "failed": 1,
+          "citedTurns": 15,
+          "meanMs": 1890.150202715556,
+          "comparedWith": "title",
+          "changedFinalTextOrSources": 0,
+          "officialTextMetrics": {
+            "exactMatch": 0.04888888888888889,
+            "f1": 0.025109660867343994,
+            "hits1": 0.04888888888888889
+          }
+        },
+        {
+          "arm": "comparison",
+          "host": "cb2f43a6c392f712007c6198da9140cabc0abbee",
+          "toolkit": "9376e7e5293c92fa12f0ade708d9b2c9415e0473",
+          "rows": 225,
+          "verdicts": {
+            "unanswered": 210,
+            "plausible_wrong": 9,
+            "acceptable": 6
+          },
+          "failed": 1,
+          "citedTurns": 15,
+          "meanMs": 2275.4902857911106,
+          "comparedWith": "title",
+          "changedFinalTextOrSources": 0,
+          "officialTextMetrics": {
+            "exactMatch": 0.04888888888888889,
+            "f1": 0.025109660867343994,
+            "hits1": 0.04888888888888889
+          }
+        },
+        {
+          "arm": "gpt2",
+          "host": "GPT-2-XL-Q8_0",
+          "toolkit": "llama.cpp-1579b025",
+          "rows": 225,
+          "verdicts": {
+            "acceptable": 52,
+            "plausible_wrong": 152,
+            "obviously_wrong": 12,
+            "partial": 2,
+            "unanswered": 6,
+            "uncertain": 1
+          },
+          "failed": 0,
+          "citedTurns": 0,
+          "meanMs": 0,
+          "comparedWith": "graph",
+          "changedFinalTextOrSources": 225,
+          "officialTextMetrics": {
+            "exactMatch": 0.12444444444444444,
+            "f1": 0.07945071861038247,
+            "hits1": 0.12444444444444444
+          }
+        }
+      ]
+    }
+  ]
+}

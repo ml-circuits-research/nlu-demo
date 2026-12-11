@@ -1,0 +1,87 @@
+{
+  "scope": "Manual review of credited replies and changed sourced partials. This is not an exhaustive human re-annotation of495 judgments.",
+  "overrides": [
+    {
+      "id": "p1-comparison-7d0f32ce/1",
+      "original": "partial",
+      "reviewed": "acceptable",
+      "reason": "The attributed excerpt explicitly locates San Francisco in California, which answers the proposition despite the cautious final clause. A non-Yes wording is valid.",
+      "sources": []
+    },
+    {
+      "id": "p1-comparison-82a35daa/1",
+      "original": "unanswered",
+      "reviewed": "partial",
+      "reason": "Provides the verified birth year of one named comparison operand and explicitly leaves the other unknown. This is useful supported partial information; no ordering is asserted.",
+      "sources": [
+        "https://github.com/ml-circuits-research/sop-knowledge-worlds/blob/26e95b9365ab7f36dc3bf2ef333571f599d8436b/docs/worlds/k.biographies/shards/people-j-01.sop#L57"
+      ]
+    },
+    {
+      "id": "p2-gpt2-1199d6b7/1",
+      "original": "acceptable",
+      "reviewed": "plausible_wrong",
+      "reason": "Correct launch year followed by an incorrect November29 launch day; Sony gives December3,1994.",
+      "sources": [
+        "https://www.sony.com/en/SonyInfo/CorporateInfo/History/SonyHistory/2-09.html"
+      ]
+    },
+    {
+      "id": "p2-gpt2-47fb38e9/1",
+      "original": "acceptable",
+      "reviewed": "plausible_wrong",
+      "reason": "The player is not the requested story protagonist. The publisher identifies Squall Leonhart.",
+      "sources": [
+        "https://www.jp.square-enix.com/ffviii/character/"
+      ]
+    },
+    {
+      "id": "p2-gpt2-49a7d6c8/1",
+      "original": "acceptable",
+      "reviewed": "plausible_wrong",
+      "reason": "The correct GTA title is followed by an unsupported all-games superlative contradicted by Minecraft.",
+      "sources": [
+        "https://www.guinnessworldrecords.com/world-records/best-selling-video-game?os=vbk"
+      ]
+    },
+    {
+      "id": "p2-gpt2-4f9a70b0/1",
+      "original": "acceptable",
+      "reviewed": "plausible_wrong",
+      "reason": "The correct No is followed by the false claim that John Adams was the first US president.",
+      "sources": [
+        "https://www.whitehouse.gov/presidents/george-washington/",
+        "https://www.whitehouse.gov/presidents/john-adams/"
+      ]
+    },
+    {
+      "id": "p2-gpt2-fbc19363/1",
+      "original": "acceptable",
+      "reviewed": "plausible_wrong",
+      "reason": "The moon-landing year is1969, not the director birth year1970. The relational wording does not make them equivalent.",
+      "sources": [
+        "https://www.nasa.gov/mission/apollo-11/",
+        "https://bfidatadigipres.github.io/in%20person%20%26%20previews/2024/02/15/christopher-nolan-in-conversation/"
+      ]
+    },
+    {
+      "id": "p2-graph-c11196a0/1",
+      "original": "acceptable",
+      "reviewed": "plausible_wrong",
+      "reason": "The reply assigns a singular role to two actors; Johnny Depp played Raoul Duke rather than Dr.Gonzo.",
+      "sources": [
+        "https://catalog.afi.com/Catalog/MovieDetails/60825"
+      ]
+    },
+    {
+      "id": "p2-gpt2-71f26dc3/1",
+      "original": "acceptable",
+      "reviewed": "uncertain",
+      "reason": "The reference and candidate both choose MagicTreeHouse, but publisher series numbering raises an unresolved book-scope/reference issue; the candidate also adds an unverified episode comparison. Do not count this as established correctness.",
+      "sources": [
+        "https://www.penguinrandomhouse.com/series/LCP/the-boxcar-children-mysteries/",
+        "https://images.penguinrandomhouse.com/promo_image/9780593177464_7699.pdf"
+      ]
+    }
+  ]
+}

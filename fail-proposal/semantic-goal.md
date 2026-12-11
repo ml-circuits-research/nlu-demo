@@ -1,5 +1,15 @@
 # Semantic goal formalization
 
+A second disjoint Mintaka panel contains one inherited runtime exception:
+the shared reference-cycle exclusion writes to a missing candidate diagnostic
+array. Both rVSS and brainVSS reproduce it with the rebuilt `1c6deae` package.
+The failed turn remains in the evaluation denominator. Preserve group
+possessives and relative-clause participants when repairing the candidate
+invariant; merely suppressing the exception does not establish a correct
+reading. The [captured failure](../fails/mintaka-reference-exception.json)
+includes the actual stacks, a schema-checked possible circuit and independent
+regression directions. The fix belongs in the upstream semantic-goal session.
+
 Six manually confirmed severe errors from a fresh complex-question sample
 are preserved with independently reproduced syntax and semantic output.
 They include a named award becoming a generic person count, a song title

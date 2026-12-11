@@ -1,0 +1,65 @@
+{
+  "source": {
+    "name": "Mintaka",
+    "revision": "b6146ffb41562803c45df3c028b4cdad8c09dd4d",
+    "license": "CC-BY-4.0",
+    "split": "test",
+    "sampleSeed": "mintaka-independent-composition-v2"
+  },
+  "scope": "Confirmed inherited reader exception; diagnostic only, excluded from inference and training.",
+  "cases": [
+    {
+      "id": "7ffb3a16",
+      "input": "Who was the Vietnamese general that led North Vietnam in their attack of Saigon in 1975?",
+      "context": [],
+      "family": "reference-cycle-diagnostic-exception",
+      "meaning": "Ask which Vietnamese general led North Vietnam during its 1975 attack of Saigon. Bind their to North Vietnam, preserve the constrained general as the answer, and do not terminate semantic reading with an exception.",
+      "actual": {
+        "readerPackage": "1c6deae",
+        "probes": [
+          {
+            "reader": "rvss",
+            "error": {
+              "name": "TypeError",
+              "message": "Cannot read properties of undefined (reading 'push')",
+              "stack": "TypeError: Cannot read properties of undefined (reading 'push')\n    at bindPronoun (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/build/nlu/soplang-nlu.mjs:7618:15)\n    at bindReferences (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/build/nlu/soplang-nlu.mjs:7328:31)\n    at Object.read (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/build/nlu/soplang-nlu.mjs:8954:5)\n    at Object.send (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/build/nlu/soplang-nlu.mjs:3536:30)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async send (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/language.mjs:128:22)\n    at async previewTurn (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/language.mjs:213:35)"
+            }
+          },
+          {
+            "reader": "brainvss",
+            "error": {
+              "name": "TypeError",
+              "message": "Cannot read properties of undefined (reading 'push')",
+              "stack": "TypeError: Cannot read properties of undefined (reading 'push')\n    at bindPronoun (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/build/nlu/soplang-nlu.mjs:7618:15)\n    at bindReferences (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/build/nlu/soplang-nlu.mjs:7328:31)\n    at Object.read (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/build/nlu/soplang-nlu.mjs:8954:5)\n    at Object.send (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/build/nlu/soplang-nlu.mjs:3536:30)\n    at async send (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/language.mjs:128:22)\n    at async previewTurn (file:///tmp/mintaka-recursive-v1/nlu-current-host/docs/language.mjs:213:35)"
+            }
+          }
+        ],
+        "finalEvent": {
+          "id": 1,
+          "interpretation": {
+            "mode": "tolerant",
+            "path": "dialogue-control",
+            "attempts": []
+          },
+          "answer": "This turn stopped unexpectedly before I could report a result.",
+          "failed": true
+        },
+        "semanticGoals": null,
+        "syntax": null
+      },
+      "reproduction": "Both independent rvss and brainvss previews throw the same TypeError; the original 225-turn Node baseline and title/comparison treatments each retain this failed turn in their denominator.",
+      "location": {
+        "file": "soplang-nlu/strategies/goal-rules/references.mjs",
+        "function": "bindPronoun",
+        "detail": "The cycle-exclusion branch writes c.reasons.push while this candidate has no reasons array. Inspect construction and diagnostics invariants for all candidate types; initializing the array alone is not evidence of correct reference binding."
+      },
+      "proposed": "@g semantic-goal.query concept=\"general\" property=\"Vietnamese\" property=$lead\n@lead semantic-goal.info concept=\"lead\" tense=past theme=$north time=$attack\n@north semantic-goal.query name=\"North\" name=\"Vietnam\"\n@attack semantic-goal.info concept=\"attack\" tense=past agent=$north theme=\"Saigon\" time=1975",
+      "proposalStatus": "A possible relative-clause and event encoding; schema validity does not establish a preferred reference representation. No factual answer is proposed.",
+      "recommendedChecks": [
+        "Keep cyclic candidates excluded without throwing, including candidates lacking an optional diagnostics array.",
+        "Check both readers on independent possessive/plural group references, nested relatives, genuine cycles and candidates with no antecedent.",
+        "A failed candidate must not prevent trying another admissible antecedent or returning a marked unresolved reference."
+      ]
+    }
+  ]
+}

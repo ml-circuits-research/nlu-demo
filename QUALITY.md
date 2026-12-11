@@ -23,6 +23,20 @@ calls. General proposition, comparison and constrained-set obligations
 remain a large gap even when the reader retains the relevant roles.
 [Fresh complex-question transfer](benchmarks/mintaka/README.md)
 
+Confirmation on another 225 question-disjoint Mintaka requests gave six
+acceptable symbolic answers versus 52 for matched GPT-2 XL. The combined
+proposition-evidence, exact-title and typed-comparison experiment changed
+no useful verdict on that panel. On the first panel it added one explicit
+source answer and one supported partial operand, yielding 13 acceptable
+and one partial. The comparison operator itself added zero complete
+answers across all 450 questions. Its ordinary-entry component tests pass,
+but English goal bindings, selection/aggregation operators and compatible
+typed source values remain major limitations. A missing tool and a missing
+connecting observation require different repairs; the engine's new
+diagnostic categories are relative to its catalog and explored branches.
+They do not prove that an answer is globally unavailable. [Paired results,
+official metrics and reviewed judgments](benchmarks/mintaka/README.md#confirmation-and-typed-comparison-transfer)
+
 Typed source clarification was isolated from language understanding on 240
 complete property circuits generated from raw graph rows. Correct supported
 results rose from 69 to 163, with zero solved results contradicting the

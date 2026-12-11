@@ -130,6 +130,73 @@ eligibility changes and contextual source reading separate from that test.
 
 ## Frozen implementation and reproduction
 
+### Confirmation and typed-comparison transfer
+
+The next panel contains another 225 original questions, 25 per complexity,
+with no question IDs in common with the first panel. Seed
+`mintaka-independent-composition-v2` excludes the first input before sampling.
+It is question-disjoint, not entity-disjoint. The comparison implementation
+was frozen before opening this panel's outputs. The worker did not receive
+its questions or references. [Second selection](confirmation-selection.json)
+
+| Panel and arm | Acceptable | Useful partial | Plausible wrong | Obviously wrong | Unanswered | Uncertain |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First 225, original graph | 12 | 0 | 5 | 0 | 208 | 0 |
+| First 225, evidence + exact titles | 13 | 0 | 5 | 0 | 207 | 0 |
+| First 225, also typed comparisons | 13 | 1 | 5 | 0 | 206 | 0 |
+| Second 225, original graph | 6 | 0 | 9 | 0 | 210 | 0 |
+| Second 225, evidence + exact titles + comparisons | 6 | 0 | 9 | 0 | 210 | 0 |
+| Second 225, matched GPT-2 XL | 52 | 2 | 152 | 12 | 6 | 1 |
+
+The source excerpt on the first panel explicitly answers a location
+proposition; its cautious closing sentence does not invalidate that answer.
+The comparison adds one verified operand's birth year while leaving the
+other unknown. It establishes no new complete comparison on either panel.
+Neither a new call nor a supported subgoal counts as a complete answer.
+The second-panel exception in the shared pronoun binder remains among the
+225 turns, as unanswered, in every symbolic arm. Both readers reproduce it
+with the current portable package. [Reader failure](../../fails/mintaka-reference-exception.json)
+
+The local judge graded 495 distinct question/reply pairs in 17 batches of at
+most 30, each with three calibration controls. All controls passed. Repeated
+identical final text for the same question reuses its verdict. Three earlier
+intermediate-stage boilerplate replies were manually classified unanswered.
+Root review corrected nine judgments, including five GPT-2 replies with a
+wrong role or false added fact, an overinclusive symbolic actor answer, a
+supported partial, an explicit source excerpt, and one uncertain reference
+scope. This is limited review, not exhaustive human gold annotation.
+[Raw judge](transfer-judge.json) · [Corrections and sources](transfer-review-overrides.json)
+
+| Official text metric | Second graph | Second treatment | Second GPT-2 XL |
+| --- | ---: | ---: | ---: |
+| Exact Match / Hits@1 | 4.89% | 4.89% | 12.44% |
+| F1 | 2.51% | 2.51% | 7.95% |
+
+The exact-title index contains every shipped article: 241,787 pointers and
+241,723 normalized keys, including all 64 collision keys. It occupies
+3,222,155 compressed bytes. Independent review checked 128 hash-sampled
+keys plus all collision keys, 256 pointers in total, against source title,
+text digest and URL. On the first panel it enables six further source
+prepare/check chains but changes no final text or citation versus the
+evidence-only arm. On the second panel the combined evidence/title arm
+changes 21 boilerplate replies and no useful verdict. The full title index
+is useful infrastructure, with no demonstrated answer-quality gain here.
+[Independent pointer audit](title-index-audit.json)
+
+The comparison arm uses toolkit `9376e7e` and demo `cb2f43a`, adds
+`typedComparisons: true`, and keeps the same questions, source packs and
+budgets as its title-index baseline. The title baseline uses toolkit
+`282c3e8` and demo `3ce1c24`; the evidence-only arm uses `9fc5ab4` and
+`214e144`. Detailed timings, counts, frozen commits, official metrics and
+selection digests are in [transfer.json](transfer.json). The [reply archive](transfer-final-replies.jsonl)
+preserves the first-panel comparison and every second-panel arm. These
+results remain far below the matched GPT-2 control for complete answers.
+
+Reproduce the treatment with `graph-evidence`,
+`SOP_PASSAGE_TITLE_INDEX_DIR=TITLE_INDEX`, and `SOP_TYPED_COMPARISONS=1`
+in addition to the graph database setting below. Omit the latter variable
+for the title-index baseline. Neither option is enabled by default.
+
 The symbolic runs used demo `75b8353` and toolkit `f834442`, with the
 packaged NLU at `ed585ec`. The nested arm enabled `graphRelationalQueries`;
 both enabled the full graph source and tolerant interpretation. The graph
