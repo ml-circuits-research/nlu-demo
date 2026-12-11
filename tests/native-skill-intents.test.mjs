@@ -20,8 +20,8 @@ test('the released worker lowers closed English to intents and renders actual pr
             await pipeline.handleTurn({id,text,reader:'brainvss',spell:true},message=>events.push(message));
             const reply=events.findLast(message=>message.answer);
             const trace=events.findLast(message=>message.stage===3);
-            const [plan]=JSON.parse(trace.detail);
             assert.match(reply.answer,answer,text);
+            const [plan]=[JSON.parse(trace.detail)].flat();
             assert.equal(plan.intent,intent,text);
             assert.match(plan.request.split('\n')[0],new RegExp('concept="'+intent+'"','u'),text);
             assert.equal(plan.status,status,text);

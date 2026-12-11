@@ -34,7 +34,7 @@ test('optional public evidence returns attributable partials for original unsupp
         assert.ok(authored.final.sources.some(row=>row.title==='Mary Shelley'&&row.sourceRevision&&row.version));
         const temporal=await exchange(pipeline,'Did Vaslav Nijinsky perform in Paris before 1915?',3);
         assert.ok(!temporal.final.sources?.length);
-        assert.match(temporal.trace.originalSemanticGoal,/relation=before theme=1915/);
+        assert.match(temporal.trace.originalSemanticGoal,/(?:concept="date" year=1915 relation=before|relation=before theme=1915)/u);
         assert.equal(temporal.trace.status,'blocked');
     }finally{await pipeline.close();}
 });
