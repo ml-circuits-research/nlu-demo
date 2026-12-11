@@ -25,6 +25,11 @@ ex:shade rdfs:label "Color"@en; sh:path ex:color .
 ex:texture rdfs:label "Texture"@en; sh:path ex:finish .
 ex:size rdfs:label "Width"@en; sh:path ex:width .
 ex:massShape rdfs:label "Mass"@en; sh:path ex:mass .
+ex:dateShape rdfs:label "Death Date"@en; sh:path ex:deathDate; sh:datatype xsd:date .
+ex:placeShape rdfs:label "Death Place"@en; sh:path ex:deathPlace .
+ex:Person rdfs:label "Person"@en .
+ex:Constable rdfs:label "Constable"@en .
+ex:Vesta a ex:Person; rdfs:label "Vesta Vale"@en; ex:deathDate "1821-05-04"^^xsd:date; ex:deathPlace ex:OldPort .
 ex:smoothShape rdfs:label "Finish"@en; sh:path ex:smoothness .
 ex:glossShape rdfs:label "Finish"@en; sh:path ex:gloss .
 ex:sample1 rdfs:label "Lumen"@en; ex:smoothness "silky" .
@@ -199,3 +204,48 @@ test('a closed RDF capability sidecar prunes only unsupported fields and fails c
             }
         }finally{await Promise.all([open,closed,corrupt,missing].map(pipeline=>pipeline.close()));}
     });
+
+
+test('ordinary Node event requests prove the requested role and preserve date precision', {skip:!installed},async t=>{
+    const {descriptor}=await fixture(t);
+    const pipeline=createWorkspacePipeline({rdfPropertyRelease:descriptor});
+    try{
+        const when=await exchange(pipeline,'When did Vesta Vale die?',1);
+        assert.equal(when.trace.status,'solved',JSON.stringify(when));
+        assert.match(when.final.answer,/1821-05-04/u);
+        assert.equal(when.trace.projection.semanticPattern.requestedRole,'time');
+        assert.match(when.trace.request,/answer.semantic-source-property/u);
+        assert.deepEqual(when.final.sources.map(row=>[row.recordId,row.sourceField]),[['urn:node:fixture:Vesta','urn:node:fixture:deathDate']]);
+        const year=await exchange(pipeline,'In what year did Vesta Vale die?',2);
+        assert.match(year.final.answer,/1821 CE/u);
+        assert.doesNotMatch(year.final.answer,/05-04/u);
+        assert.equal(year.trace.observation.value.year,'1821');
+        assert.equal(year.trace.observation.value.values[0].term[1],'1821-05-04');
+        const where=await exchange(pipeline,'Where did Vesta Vale die?',3);
+        assert.match(where.final.answer,/urn:node:fixture:OldPort/u);
+        assert.equal(where.trace.projection.semanticPattern.requestedRole,'location');
+        assert.equal(where.final.sources[0].sourceField,'urn:node:fixture:deathPlace');
+    }finally{await pipeline.close();}
+});
+
+test('ordinary Node retains attributable passage context after a scoped property miss',{skip:!installed},async t=>{
+    const {descriptor}=await fixture(t);
+    const quote='18 October 1894';
+    const passage={id:'reference-81',title:'Sera Marden',source:'Independent reference',
+        url:'https://example.org/sera-marden',sourceRevision:'source-1',text:'Sera Marden died on '+quote+' in her hometown.'};
+    const resources={readers:new Map(),passageSearch:{async search(){return {passages:[passage],complete:true};}},
+        passageQA:{async answer(){
+            const start=passage.text.indexOf(quote);
+            return {status:'answered',answer:quote,confidence:1,evidence:{passageId:passage.id,start,end:start+quote.length}};
+        }}};
+    const pipeline=createWorkspacePipeline({rdfPropertyRelease:descriptor,resources});
+    try{
+        const output=await exchange(pipeline,'When did Sera Marden die?',1);
+        assert.equal(output.final.status,'partial',JSON.stringify(output));
+        assert.equal(output.trace.status,'blocked');
+        assert.equal(output.trace.openGoal,true);
+        assert.match(output.final.answer,/18 October 1894.*scope remain open/u);
+        assert.deepEqual(output.final.sources.map(row=>row.id),[passage.id]);
+        assert.ok(output.trace.proof.some(step=>step.investigation?.demand?.concept==='semantic-property-context'));
+    }finally{await pipeline.close();}
+});

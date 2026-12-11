@@ -400,7 +400,7 @@ export async function startAgent(
   };
   function referenceResult(response) {
     const context={catalog:session.registered.catalog};
-    const sourced=typedComparison?.present(response,context)??propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context)??rdfProperty?.present(response,context);
+    const sourced=typedComparison?.present(response,context)??propositionEvidence?.present(response,context)??graphKnowledge?.readResult?.(response,context)??rdfProperty?.present(response,context)??tools.readRelatedSemanticProperty?.(response,context);
     if(sourced)return sourced;
     const observation = tools.readReferenceIntentResult(response);
     return {
@@ -501,7 +501,8 @@ export async function startAgent(
           graphKnowledge?.projectRelational?.(reading.goals[0].sop)??
           (hasPublicPropertyProvider&&tools.projectNamedProperty?.(reading.goals[0].sop,
             {text:evidence.text,syntax:reading.syntax})));
-      if(publicProperty)return {status:'grounded',plans:[publicProperty]};
+      if(publicProperty&&session.registered.catalog.intents.has(publicProperty.intent))
+        return {status:'grounded',plans:[publicProperty]};
       const base=await project(reading,evidence);
       if (base.status==='grounded' || reading.error || reading.unread?.length || reading.goals.length!==1)
         return base;

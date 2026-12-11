@@ -106,3 +106,15 @@ test('nested graph questions show unresolved candidates and only actually verifi
         assert.equal(conditional.sources?.length??0,0);
     }finally{await pipeline.close();}
 });
+
+test('the graph provider verifies the same typed location role as the shared property projector',{skip:!path||!liveToolkit},async()=>{
+    const pipeline=createWorkspacePipeline({graphDatabasePath:path});
+    try{
+        const reply=await exchange(pipeline,'Where did Galileo Galilei die?',1);
+        assert.match(reply.answer,/Arcetri/iu);
+        const trace=reply.stages.find(row=>row.projection?.semanticPattern?.requestedRole==='location');
+        assert.ok(trace);
+        assert.match(trace.request,/answer.semantic-source-property/u);
+        assert.deepEqual(reply.sources.map(row=>[row.subject,row.predicate,row.object]),[['Q307','P20','Q2031761']]);
+    }finally{await pipeline.close();}
+});
