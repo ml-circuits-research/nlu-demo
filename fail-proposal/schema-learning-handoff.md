@@ -19,9 +19,16 @@ The supplied [schema-learning proposal](goal-to-tool-schema-learning-proposals.m
 has been pulled and reviewed. Its adoption sequence, actual baseline and
 experiment acceptance criteria now live in the toolkit's
 [learning ledger](https://github.com/ml-circuits-research/goal-to-tool/blob/main/docs/learning/baseline.md).
-The next implementation starts with preserving selected effect identity before
-grounding. Bounded typed collections and connected fragments from differently
-shaped solutions follow; another whole-graph recognizer is insufficient.
+The later focused instruction supersedes the broad roadmap: one offline
+SG-to-obligation fragment learner, at least 40 distinct structural holdout
+requests with contrasts, and baseline/library comparison at identical budgets.
+The initial target is ten additional correct requests out of 40, zero falsely
+verified replies and an execution trace showing new fragment composition.
+No neural training, corpus intake, NLU/storage/ReAct changes or GPT-2 campaign
+belongs to this iteration. The [experiment review checkpoint](schema-learning-experiment-review.md)
+tracks implementation findings and will index the actual results and failures.
+Selected-effect provenance is already implemented and pushed as `3744605`;
+that prerequisite alone does not demonstrate learned composition.
 
 ## Implemented and measured
 
@@ -168,7 +175,7 @@ audit have finished. Contract-backed scheme mining and optional hint controls
 have finished; no new neural model has been trained. The generated scalar
 planning arena has finished and shows no gain from the current hint, as
 reported above. The supplied proposal is now the staged implementation plan;
-effect provenance is the first active change. One Sol implementation worker
+the focused SG-to-obligation learner is the active experiment. One Sol implementation worker
 is used; the parent reviews,
 evaluates and publishes. Browser bundles remain at their previous pins.
 
