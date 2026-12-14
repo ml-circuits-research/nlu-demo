@@ -1,108 +1,56 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Circuit Chat · SOP Lang</title>
-    <link rel="icon" href="data:," />
-    <script type="module" src="./build/web/c3d00e761d34abe5ac46f8ad/style.mjs"></script>
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="./"><i aria-hidden="true">⌁</i>SOP Lang</a>
-      <nav aria-label="Main">
-        <a aria-current="page" href="./">Workbench</a
-        ><a href="./guide.html">Documentation</a><a href="./settings.html" target="_blank" rel="noopener">Settings</a>
-      </nav>
-    </header>
-    <main>
-      <div class="intro">
-        <div>
-          <h1>Circuit Chat<span>.</span></h1>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circuit Chat · SOP Lang</title>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css">
+  <script type="module" src="./chat.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="./mark.svg" alt="" width="30" height="30">Circuit Chat</a>
+  <nav><a href="./guide.html">Guide</a><a href="./settings.html">Settings</a></nav>
+</header>
+<main class="workspace">
+  <aside>
+    <div class="tools">
+      <button id="reset"><span aria-hidden="true">＋</span> New chat</button>
+      <button id="export" disabled>Save chat</button>
+    </div>
+    <div class="model">
+      <label for="reader">Syntax reader</label>
+      <select id="reader"><option value="rvss">rVSS</option><option value="brainvss">brainVSS</option></select>
+      <p>Switching readers starts a new chat.</p>
+    </div>
+    <div class="about">
+      <div class="eyebrow">Running locally</div>
+      <h2>wireVSS <span>+ decodeNL</span></h2>
+      <p>English small talk · 12.9M predictor parameters</p>
+      <p>Messages stay in this tab. The model can miss context or misunderstand tone.</p>
+      <a id="spelling" href="./settings.html"></a>
+    </div>
+  </aside>
+  <section class="thread" aria-label="Chat">
+    <div id="scroll">
+      <div id="intro">
+        <img src="./mark.svg" width="62" height="62" alt="">
+        <div class="eyebrow">SOP Lang · conversation lab</div>
+        <h1>How’s your day going?</h1>
+        <p>Try a short conversation in English. Open any reply to inspect its circuits or rate how natural it feels.</p>
+        <div class="starters">
+          <button>Hey, how are you?</button><button>I have some good news!</button><button>I started learning the piano.</button>
         </div>
       </div>
-      <div class="layout">
-        <section class="card chat" aria-label="Chat">
-          <div class="bar">
-            <h2>Conversation</h2>
-            <div class="conversation-actions">
-              <button type="button" class="quiet" id="copy-chat" aria-live="polite" disabled>Copy conversation</button>
-              <button type="button" class="quiet" id="reset">New session</button>
-            </div>
-          </div>
-          <div class="scroll" id="scroll">
-            <section id="welcome">
-              <div class="welcome-heading">
-                <div class="motif" aria-hidden="true">⌁</div>
-                <h3 id="welcome-title">Try a request</h3>
-              </div>
-              <div id="prompts" class="prompts">
-                <button type="button" data-prompt="What is the capital of France?">What is the capital of France?</button>
-                <button type="button" data-prompt="What is 12 plus 37?">What is 12 plus 37?</button>
-                <button type="button" data-prompt="List open questions.">List open questions</button>
-                <button type="button" data-prompt="What currency does Uruguay use?">What currency does Uruguay use?</button>
-                <button type="button" data-prompt="What is the atomic number of cobalt?">What is the atomic number of cobalt?</button>
-                <button type="button" data-prompt="What does covenant mean?">What does covenant mean?</button>
-                <button type="button" data-prompt="Compute the mean of 3, 15 and 24.">Compute the mean of 3, 15 and 24.</button>
-                <button type="button" data-prompt="What is the symbol of the base of time?">What is the symbol of the base of time?</button>
-                <button type="button" data-prompt="The note says “Mira Bell was born in Geneva. She later moved to Paris.” Where was Mira Bell born?">The note says … Where was Mira Bell born?</button>
-                <button type="button" data-prompt="The vault is sealed. If the vault is sealed, then the alarm is armed. If the alarm is armed, then the alarm is active. Can you prove that the alarm is active?">The vault is sealed. … Can you prove that the alarm is active?</button>
-              </div>
-            </section>
-            <div role="log" aria-label="Messages" id="messages"></div>
-          </div>
-          <form id="composer">
-            <label for="message" class="sr">Request in English</label>
-            <textarea
-              id="message"
-              lang="en"
-              spellcheck="true"
-              autocorrect="on"
-              required
-              maxlength="16000"
-              rows="2"
-              placeholder="Write a message in English…"
-            ></textarea>
-            <div class="sendrow">
-              <button class="send" id="send">
-                Send <b aria-hidden="true">↗</b>
-              </button>
-            </div>
-          </form>
-          <p class="status" id="status">Ready for a request</p>
-        </section>
-      </div>
-    </main>
-    <dialog class="trace-dialog" id="trace-dialog" aria-labelledby="trace-title" aria-describedby="turn">
-      <div class="bar">
-        <div>
-          <h2 id="trace-title">Execution trace</h2>
-          <p id="turn"></p>
-        </div>
-        <form method="dialog"><button class="quiet" autofocus>Close</button></form>
-      </div>
-      <div class="trace-body">
-        <p class="trace-status" id="trace-status" role="status"></p>
-        <p class="trace-metrics"><span id="trace-elapsed" aria-live="off"></span><span id="first-status"></span></p>
-        <details id="interpreted-request" hidden class="case-export">
-          <summary>Interpreted request</summary>
-          <div id="interpreted-request-content"></div>
-        </details>
-        <div id="trace"></div>
-        <details id="example" hidden class="case-export">
-          <summary>Save a reading example</summary>
-          <label for="intention">What did you mean?</label>
-          <textarea id="intention" rows="2" placeholder="Describe the missing meaning or the expected action."></textarea>
-          <button type="button" class="quiet" id="download">Download example with preceding turns</button>
-        </details>
-      </div>
-    </dialog>
-    <dialog id="transcript-dialog" aria-labelledby="transcript-title">
-      <h2 id="transcript-title">Copy conversation</h2>
-      <label for="transcript-text">Select and copy the transcript</label>
-      <textarea id="transcript-text" rows="11" readonly></textarea>
-      <form method="dialog"><button class="quiet">Close</button></form>
-    </dialog>
-    <script type="module" src="./build/web/c3d00e761d34abe5ac46f8ad/chat.mjs"></script>
-  </body>
-</html>
+      <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+    </div>
+    <div class="footer">
+      <div class="status"><span id="state" role="status"></span><span id="timing"></span></div>
+      <form id="composer">
+        <textarea lang="en" spellcheck="true" id="message" rows="2" maxlength="420" aria-label="Message" placeholder="Write a message…" required></textarea>
+        <button id="send" aria-label="Send message" type="submit" disabled>↑</button>
+      </form>
+      <div class="hint">Enter to send · Shift + Enter for a new line</div>
+    </div>
+  </section>
+</main>
+</body></html>

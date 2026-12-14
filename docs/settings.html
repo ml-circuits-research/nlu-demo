@@ -1,41 +1,21 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Settings · Circuit Chat</title>
-    <link rel="icon" href="data:," />
-    <script type="module" src="./build/web/c3d00e761d34abe5ac46f8ad/style.mjs"></script>
-    <script type="module" src="./build/web/c3d00e761d34abe5ac46f8ad/settings.mjs"></script>
-  </head>
-  <body>
-    <header>
-      <a class="brand" href="./"><i aria-hidden="true">⌁</i>SOP Lang</a>
-      <nav aria-label="Main">
-        <a href="./">Workbench</a>
-        <a href="./guide.html">Documentation</a>
-        <a href="./settings.html" aria-current="page">Settings</a>
-      </nav>
-    </header>
-    <main>
-      <h1>Settings<span>.</span></h1>
-      <section class="card settings" aria-label="Language settings">
-        <label for="reader">Syntax reader</label>
-        <select id="reader" aria-describedby="reader-help">
-          <option value="auto" selected>Automatic (rVSS → brainVSS)</option>
-          <option value="rvss">rVSS</option>
-          <option value="brainvss">brainVSS</option>
-        </select>
-        <p id="reader-help">Applies when you start a new chat session.</p>
-        <label for="spell">Spelling</label>
-        <select id="spell" aria-describedby="spell-help">
-          <option value="off">Off</option>
-          <option value="browser" selected>Browser</option>
-          <option value="symbolic">Hybrid</option>
-        </select>
-        <p id="spell-help">Browser checks spelling in the editor. Hybrid checks spelling in the chat pipeline.</p>
-        <p id="settings-status" role="status"></p>
-      </section>
-    </main>
-  </body>
-</html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Circuit Chat</title>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css">
+  <script type="module" src="./settings.mjs"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="./mark.svg" alt="" width="30" height="30">Circuit Chat</a>
+  <nav><a href="./guide.html">Guide</a><a href="./settings.html">Settings</a></nav>
+</header>
+<main class="page"><a href="./">← Chat</a><h1>Settings</h1><section>
+<label for="reader">Syntax reader</label>
+<select id="reader"><option value="rvss">rVSS</option><option value="brainvss">brainVSS</option></select>
+<p>rVSS is the default. Only the selected reader loads when you open a conversation.</p>
+<label for="spell">Spelling</label>
+<select id="spell"><option value="browser" selected>Browser</option><option value="symbolic">Hybrid · symbolic-spell</option><option value="off">Off</option></select>
+<p>Browser uses the editor’s native English spell check. Hybrid checks messages locally before reading them. Off disables both.</p>
+<p role="status" id="settings-status"></p><a href="./">Start a new chat →</a></section></main></body></html>

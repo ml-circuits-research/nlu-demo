@@ -5,7 +5,7 @@ import {chatPreferencesKey, readChatPreferences, saveChatPreferences} from '../d
 test('browser settings persist allowed values and reject stale or unavailable storage', () => {
   const stored = new Map();
   const storage = {getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value)};
-  const defaults = {reader: 'auto', spelling: 'browser'};
+  const defaults = {reader: 'rvss', spelling: 'browser'};
   assert.deepEqual(readChatPreferences(storage), defaults);
   assert.equal(saveChatPreferences({reader: 'brainvss', spelling: 'symbolic'}, storage), true);
   assert.deepEqual(readChatPreferences(storage), {reader: 'brainvss', spelling: 'symbolic'});

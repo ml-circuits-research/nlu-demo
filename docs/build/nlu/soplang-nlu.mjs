@@ -1038,6 +1038,7 @@ __export(switches_exports, {
   EXTFAIL: () => EXTFAIL,
   EXTFAIL2: () => EXTFAIL2,
   EXTFAIL3: () => EXTFAIL3,
+  HEADFORM: () => HEADFORM,
   HEADS: () => HEADS,
   LOST: () => LOST,
   MEANING: () => MEANING,
@@ -1089,7 +1090,7 @@ function stackOn(name) {
   if (!BUGS.includes(name) && define_process_env_default.SOP_GOAL_STACK === "off") return false;
   return STACK_DEFAULTS[name] ?? false;
 }
-var BUGS, SEG, SEG2, HEADS, TYPES, TYPES_ON, LOST, STACK_DEFAULTS, EXTFAIL, EXTFAIL2, EXTFAIL3, ROLES_SW, MISSING_SW, MEANING;
+var BUGS, SEG, SEG2, HEADS, TYPES, TYPES_ON, LOST, STACK_DEFAULTS, EXTFAIL, EXTFAIL2, EXTFAIL3, ROLES_SW, MISSING_SW, MEANING, HEADFORM;
 var init_switches = __esm({
   "../strategies/goal-rules/switches.mjs"() {
     init_define_process_env();
@@ -1133,6 +1134,9 @@ var init_switches = __esm({
     STACK_DEFAULTS.pairdoers = true;
     MEANING = ["identity", "goalor", "linkneg", "quantneg", "aspects", "measure", "frames", "dates", "relgapfix"];
     Object.assign(STACK_DEFAULTS, Object.fromEntries(MEANING.map((b) => [b, true])));
+    STACK_DEFAULTS.ownlists = true;
+    HEADFORM = ["causehave", "semimodal", "whatis", "existbe", "coordsplit"];
+    Object.assign(STACK_DEFAULTS, { causehave: true, semimodal: true, whatis: true, existbe: true, coordsplit: false });
   }
 });
 
@@ -3821,9 +3825,9 @@ function checkForm(sop) {
     else findings.push(finding);
   }
   const own = reachable(wires, goal.id, { links: false });
-  const clause = /* @__PURE__ */ new Set();
-  for (const start2 of refsOf(goal, "property")) for (const id of reachable(wires, start2, { links: false })) if (id !== goal.id) clause.add(id);
-  if (wires.some((w) => own.has(w.id) && !clause.has(w.id) && refsOf(w).includes(goal.id))) findings.push({ code: "goal-referred", wire: goal.id });
+  const clause2 = /* @__PURE__ */ new Set();
+  for (const start2 of refsOf(goal, "property")) for (const id of reachable(wires, start2, { links: false })) if (id !== goal.id) clause2.add(id);
+  if (wires.some((w) => own.has(w.id) && !clause2.has(w.id) && refsOf(w).includes(goal.id))) findings.push({ code: "goal-referred", wire: goal.id });
   const reached = reachable(wires, goal.id);
   for (const wire of wires) if (!reached.has(wire.id)) findings.push({ code: "loose-wire", wire: wire.id });
   return findings;
@@ -4487,6 +4491,8 @@ var unquote = (text) => text.trim().replace(/^(?:"([\s\S]*)"|“([\s\S]*)”|'([
 function piecesOf(text) {
   if (stackOn("segmaterial")) text = dedent(text);
   if (stackOn("typemarker")) text = isolateMarkers(text);
+  afterMaterial = false;
+  roleGiven = stackOn("ownlists") && ROLE.test(sentencesOf(text)[0] ?? "");
   return markHeadings(text, examples(labels(cutPieces(text)), text));
 }
 var MARKER_MARK = "(?:[-\u2014\u2013=*#~_]+|\\[)";
@@ -4544,18 +4550,17 @@ function cutPieces(text) {
     if (closing) return [{ text: text.slice(0, closing).trim(), attachment: true, cue: "before an instruction" }, ...blockPieces(text.slice(closing))];
   }
   if (!material) return blockPieces(text);
-  const { cut, start: start2, end, cue } = material;
-  return [
-    ...blockPieces(text.slice(0, cut)),
-    { text: text.slice(start2, end).trim(), attachment: true, cue },
-    ...cutPieces(text.slice(end))
-  ];
+  const { cut, start: start2, end, cue, lead } = material;
+  const before4 = blockPieces(text.slice(0, cut));
+  if (cue === "lead" && ownContent(lead, text.slice(start2, end))) return [...before4, ...ownPieces(text.slice(start2, end)), ...cutPieces(text.slice(end))];
+  if (cue === "lead" && stackOn("ownlists") && editLead(lead)) afterMaterial = true;
+  return [...before4, { text: text.slice(start2, end).trim(), attachment: true, cue }, ...cutPieces(text.slice(end))];
 }
 var HEADING = 5;
 function markHeadings(text, pieces) {
   let from = 0;
   return pieces.map((piece) => {
-    if (piece.attachment) return piece;
+    if (piece.attachment || piece.own) return piece;
     if (stackOn("typemarker") && isMarker(piece.text)) return { ...piece, heading: true, marker: true };
     const at2 = text.indexOf(piece.text, from);
     if (at2 < 0) return piece;
@@ -4634,7 +4639,8 @@ function materialOf(text) {
     if (!wordsIn(material).length || !isLong(material)) continue;
     const lineColon = colonAtEnd ? line.start + line.text.lastIndexOf(":") : null;
     const cut = text[start2 - 1] === ":" ? start2 - 1 : start2 === line.end && lineColon !== null ? lineColon : start2;
-    return { cut, start: start2, end, cue: SEPARATOR.test(line.text) ? "separator" : "lead" };
+    const lead = inLine && start2 === line.start + colon.index + 1 ? line.text.slice(0, colon.index) : line.text;
+    return { cut, start: start2, end, cue: SEPARATOR.test(line.text) ? "separator" : "lead", lead };
   }
   return null;
 }
@@ -4646,20 +4652,29 @@ function blockPieces(text) {
     else if (looksLikeCode(block2.text)) block2.cue = "code";
     else if (stackOn("segmaterial") && codeBlock(block2.text)) block2.cue = "code";
     else if (quotedWhole(block2.text) && wordsIn(block2.text).length >= 6) block2.cue = "quotation";
-    else if (isList(block2.text) && i > 0 && /:\s*$/u.test(blocks[i - 1].text)) block2.cue = "list after a colon";
+    else if (isList(block2.text) && i > 0 && /:\s*$/u.test(blocks[i - 1].text)) {
+      if (ownContent(blocks[i - 1].text, block2.text)) block2.own = true;
+      else block2.cue = "list after a colon";
+    }
   });
   blocks.forEach((block2, i) => {
     if (block2.cue || wordsIn(block2.text).length < LONG) return;
     if (stackOn("segmaterial") && (block2.text.match(/\?(?=\s|$)/gu) ?? []).length >= 2) return;
     const seg = stackOn("segmaterial"), pointsHere = (b, after) => !seg || !(after && /:\s*$/u.test(b.text)) && !wordsIn(b.text).some((w) => COMPLY.has(w));
     const near = [[blocks[i - 1], false], [blocks[i + 1], true]].filter(([b, after]) => b && !b.cue && pointsHere(b, after)).map(([b]) => b);
-    if (near.some((b) => wordsIn(b.text).length <= SHORT && wordsIn(b.text).some((w) => POINTING.has(w)))) block2.cue = "long block next to an instruction";
+    const leads = near.filter((b) => wordsIn(b.text).length <= SHORT && wordsIn(b.text).some((w) => POINTING.has(w)));
+    if (leads.length && ownContent(leads.map((b) => b.text).join("\n"), block2.text)) block2.own = true;
+    else if (leads.length) block2.cue = "long block next to an instruction";
   });
   const pieces = [];
   if (stackOn("segmaterial")) joinCode(blocks);
   for (const block2 of blocks) {
     if (block2.cue) {
       pieces.push({ text: block2.cue === "quotation" ? unquote(block2.text) : block2.text, attachment: true, cue: block2.cue });
+      continue;
+    }
+    if (block2.own) {
+      pieces.push(...ownPieces(block2.text));
       continue;
     }
     const quote = /(?:"([^"]+)"|“([^”]+)”)/u.exec(block2.text);
@@ -4680,7 +4695,8 @@ function colonPieces(text) {
   return out;
 }
 function splitAtColon(text) {
-  const colon = stackOn("segmaterial") ? colonIn(text, true) : /:(?=\s|$)/u.exec(text);
+  const masked = stackOn("ownlists") ? maskQuotes(text) : text;
+  const colon = stackOn("segmaterial") ? colonIn(masked, true) : /:(?=\s|$)/u.exec(masked);
   if (!colon) return [sentencesOf(text).map((s) => ({ text: s }))];
   const before4 = text.slice(0, colon.index), after = text.slice(colon.index + 1).trim();
   const earlier = sentencesOf(before4), lead = earlier.at(-1) ?? "";
@@ -4691,7 +4707,348 @@ function splitAtColon(text) {
   if (!after || !leadWords.length || !afterWords.length || !(forward || long) || leadWords.length > SHORT && !forward) {
     return [sentencesOf(text).map((s) => ({ text: s }))];
   }
+  if (ownContent(earlier.slice(-3).join(" "), after)) return [earlier.map((s) => ({ text: s })), ownPieces(after)];
   return [earlier.map((s) => ({ text: s })), [{ text: quotedWhole(after) ? unquote(after) : after, attachment: true, cue: "colon" }]];
+}
+var PROCESS = /* @__PURE__ */ new Set([
+  ...EDIT,
+  "clean",
+  "tidy",
+  "choose",
+  "pick",
+  "select",
+  "review",
+  "evaluate",
+  "assess",
+  "grade",
+  "classify",
+  "categorize",
+  "categorise",
+  "extract",
+  "convert",
+  "reformat",
+  "interpret",
+  "mean",
+  "critique",
+  "debug",
+  "refactor",
+  "optimize",
+  "optimise",
+  "respond",
+  "reply",
+  "compare",
+  "parse",
+  "transcribe",
+  "transform",
+  "restate",
+  "grammar-check"
+]);
+var WH = /* @__PURE__ */ new Set(["what", "which", "who", "whom", "whose", "why", "how", "where", "when", "whether"]);
+var ITEM_OPENERS = /* @__PURE__ */ new Set([
+  "please",
+  "also",
+  "then",
+  "and",
+  "now",
+  "just",
+  "kindly",
+  "first",
+  "next",
+  "finally",
+  "lastly",
+  "additionally",
+  "so",
+  "but",
+  "or",
+  "pls",
+  "plz",
+  "firstly",
+  "secondly",
+  "thirdly"
+]);
+var RULE_OPENERS = /* @__PURE__ */ new Set(["always", "never", "only", "let"]);
+var HEARER = /* @__PURE__ */ new Set(["you", "your", "yourself"]);
+var NOW_VERBS = /* @__PURE__ */ new Set(["are", "is", "will", "'ll", "'re", "can", "need", "have", "should", "must", "shall", "may"]);
+var PAST_VERBS = /* @__PURE__ */ new Set(["was", "were", "had", "did"]);
+var TITLE_SMALL = /* @__PURE__ */ new Set(["and", "the", "for", "with", "from", "nor", "but", "into", "onto", "over", "than", "via"]);
+var RULE_MODALS = /* @__PURE__ */ new Set(["must", "should", "shall"]);
+var AFTER_VERB = /* @__PURE__ */ new Set([
+  "the",
+  "a",
+  "an",
+  "this",
+  "that",
+  "these",
+  "those",
+  "my",
+  "your",
+  "his",
+  "her",
+  "its",
+  "our",
+  "their",
+  "it",
+  "them",
+  "me",
+  "us",
+  "him",
+  "all",
+  "every",
+  "each",
+  "some",
+  "any",
+  "no",
+  "more",
+  "less",
+  "up",
+  "out",
+  "down",
+  "off",
+  "in",
+  "on",
+  "to",
+  "with",
+  "for",
+  "about",
+  "into",
+  "over",
+  "back",
+  "away",
+  "as",
+  "at",
+  "from",
+  "what",
+  "how",
+  "why",
+  "if",
+  "whether",
+  "only",
+  "not"
+]);
+var LIST_MARK = /^\s*(?:[-*•–]|\(?\d{1,2}[.)]|\(?[a-zA-Z][)]|[a-z][.])\s+/u;
+var POINTS_ON = /* @__PURE__ */ new Set(["following", "follows", "below", "this", "these", "here", "above"]);
+var leadSentences = (lead) => {
+  const ss = sentencesOf(lead);
+  return ss.filter((x, i) => i === ss.length - 1 || wordsIn(x).some((w) => POINTS_ON.has(w)));
+};
+var materialLead = (lead) => leadSentences(lead).some(materialSentence);
+function materialSentence(lead) {
+  const words = wordsIn(lead);
+  if (words.includes("follows") || words.some((w) => COMPLY.has(w))) return false;
+  if (words.some((w) => PROCESS.has(w) || PROCESS.has(verbBase(w).lemma))) return true;
+  if (words.some((w) => verbBase(w).lemma === "make") && words.some((w) => DEGREE.has(w))) return true;
+  if (keepsAs(words)) return true;
+  if (/\bbased?\s+(?:up)?on\s+(?:the\s+following|this|these|that|those)\b/iu.test(lead)) return true;
+  if (foreign(lead)) return true;
+  if (["of", "like", "as"].includes(words.at(-1))) return true;
+  if (words.includes("here") || words.includes("re") || /\b(?:below|above)\s+(?:is|are)\b/iu.test(lead)) return true;
+  const speaker = words.some((w) => w === "i" || w === "we");
+  if (speaker && words.some((w) => POINTS_ON.has(w)) && words.some((w) => GOT.has(verbBase(w).lemma))) return true;
+  if (speaker && words.some((w, k) => HAND.has(verbBase(w).lemma) && words[k + 1] === "you")) return true;
+  const of = /([\p{L}\d]+)\s+of\s+(?:the\s+following|this|these|that|those)\b/iu.exec(lead);
+  if (of && !QUANT.has(of[1].toLowerCase()) && !/^\d+$/u.test(of[1])) return true;
+  const at2 = words.findIndex((w) => POINTS_ON.has(w) && w !== "follows" && w !== "here");
+  if (at2 > 0 && !LINKING_BEFORE.has(words[at2 - 1]) && !(words[at2 - 1] === "the" && LINKING_BEFORE.has(words[at2 - 2])) && words.slice(0, at2).some((w) => CREATE.has(w) && w !== "make" && w !== "plan")) return true;
+  const first2 = words.find((w) => !ITEM_OPENERS.has(w));
+  return WH.has(first2);
+}
+var DEGREE = /* @__PURE__ */ new Set(["more", "less", "better", "worse"]);
+var keepsAs = (words) => words.some((w, k) => ["make", "keep", "get", "turn"].includes(verbBase(w).lemma) && ["this", "these", "it", "that"].includes(words[k + 1]) && words[k + 2] && (usageOf(words[k + 2]).adjective ?? 0) > (usageOf(words[k + 2]).noun ?? 0));
+function foreign(lead) {
+  const last = sentencesOf(lead).at(-1) ?? lead;
+  if (!/\S/u.test(last)) return false;
+  const words = wordsOf(last).map((w) => w.text.toLowerCase()).filter((w) => /\p{L}/u.test(w));
+  if (!words.length) return /[^\p{P}\p{S}\s\d]/u.test(last);
+  const known = words.filter((w) => /^[a-z'’-]+$/u.test(w) && (knownLemma(w) || grammarWord(w) || verbBase(w).verified || nounBase(w).verified));
+  return known.length < words.length * 0.5;
+}
+var QUANT = /* @__PURE__ */ new Set([
+  "all",
+  "one",
+  "each",
+  "any",
+  "some",
+  "none",
+  "both",
+  "either",
+  "neither",
+  "most",
+  "many",
+  "several",
+  "few",
+  "two",
+  "three",
+  "four",
+  "five",
+  "every",
+  "much",
+  "more",
+  "less",
+  "least"
+]);
+var editLead = (lead) => leadSentences(lead).some((x) => {
+  const w = wordsIn(x);
+  return !w.includes("follows") && (w.some((v) => EDIT.has(v) || EDIT.has(verbBase(v).lemma)) || w.some((v) => verbBase(v).lemma === "make") && w.some((v) => DEGREE.has(v)));
+});
+var ROLE = /^\s*(?:you\s+are|you're|act\s+as|act\s+like|pretend\s+(?:to\s+be|you\s+are)|i\s+want\s+you\s+to\s+(?:act|be|play|pretend)|you\s+will\s+(?:be|act|play))\b/iu;
+var roleGiven = false;
+var LINKING_BEFORE = /* @__PURE__ */ new Set(["with", "about", "on", "for", "using", "from", "by", "like", "in", "of", "to", "into"]);
+var CREATE = /* @__PURE__ */ new Set([
+  "write",
+  "create",
+  "generate",
+  "design",
+  "draw",
+  "make",
+  "compose",
+  "build",
+  "produce",
+  "develop",
+  "imagine",
+  "paint",
+  "render",
+  "craft",
+  "invent",
+  "draft",
+  "plan",
+  "code",
+  "program",
+  "implement"
+]);
+var GOT = /* @__PURE__ */ new Set(["get", "receive", "see", "find", "read", "hear", "encounter", "copy", "paste"]);
+var HAND = /* @__PURE__ */ new Set(["give", "send", "show", "paste", "share", "forward"]);
+var maskQuotes = (text) => text.replace(/“[^”]*”|‘[^’\n]*’|"[^"\n]*"/gu, (m) => m[0] + m.slice(1, -1).replace(/[^\n]/gu, " ") + m.at(-1));
+var afterMaterial = false;
+function directive(item) {
+  const t = item.trim();
+  if (!/^\p{L}/u.test(t)) return false;
+  if (/\?["”’)\]]*\s*$/u.test(t)) return true;
+  const label2 = /^[^:\n]{1,30}:\s+(?=\S)/u.exec(t);
+  if (label2 && wordsIn(label2[0]).length <= 3 && !/^\s*(?:always|never|only|please|do|don't)\b/iu.test(t)) return directive(t.slice(label2[0].length));
+  const long = (t.match(/\p{L}[\p{L}'’-]{2,}/gu) ?? []).filter((w) => !TITLE_SMALL.has(w)), caps = (t.match(/\p{L}[\p{L}'’-]+/gu) ?? []).slice(1).filter((w) => /^\p{Lu}/u.test(w));
+  if (long.length >= 2 && caps.length >= 2 && long.every((w) => /^\p{Lu}/u.test(w)) && !/[.!]\s*$/u.test(t)) return false;
+  const all = wordsIn(maskQuotes(t).replace(/[“”"]/gu, " ")), at2 = all.findIndex((w) => !ITEM_OPENERS.has(w) && !(/ly$/u.test(w) && !isVerbLemma(w) && w.length > 4));
+  if (at2 < 0) return false;
+  const words = all.slice(at2), [w0, w1] = words;
+  if (RULE_OPENERS.has(w0)) return true;
+  if (HEARER.has(w0) && words.some((w) => NOW_VERBS.has(w)) && !words.some((w) => PAST_VERBS.has(w))) return true;
+  if (w0 === "no" && words.length >= 2) return true;
+  if (w0 === "do" && (w1 === "n't" || w1 === "not")) return true;
+  if (words.some((w) => RULE_MODALS.has(w))) return true;
+  if (isVerbLemma(w0)) {
+    const u = usageOf(w0);
+    if (!u.noun || (u.verb ?? 0) >= u.noun * 0.5) return true;
+    if (AFTER_VERB.has(w1)) return true;
+  }
+  return false;
+}
+function itemsOf(text) {
+  return text.split("\n").filter((l) => l.trim()).flatMap((line) => {
+    const marks = [...line.matchAll(/(?:^|\s)(\d{1,2})[.)]\s+(?=\S)/gu)];
+    if (!(marks.length >= 2 && Number(marks[1][1]) === Number(marks[0][1]) + 1)) {
+      line = line.replace(LIST_MARK, "");
+      marks.length = 0;
+      marks.push(...line.matchAll(/(?:^|\s)(\d{1,2})[.)]\s+(?=\S)/gu));
+    }
+    const run = [];
+    for (const m of marks) if (!run.length ? true : Number(m[1]) === Number(run.at(-1)[1]) + 1) run.push(m);
+    const parts2 = run.length >= 2 ? [line.slice(0, run[0].index), ...run.map((m, k) => line.slice(m.index + m[0].length, run[k + 1]?.index ?? line.length))] : [line];
+    return parts2.filter((p) => p.trim()).map((p) => p.trim());
+  });
+}
+function ownContent(lead, block2) {
+  const reason = ownReason(lead, block2);
+  if (define_process_env_default.SOP_GOAL_OWNLISTS_TRACE && reason !== "off") console.error(`ownlists: ${reason} | ${JSON.stringify((lead ?? "").slice(-60))} | ${JSON.stringify(block2.slice(0, 60))}`);
+  return reason === "own";
+}
+function ownReason(lead, block2) {
+  if (!stackOn("ownlists") || !block2?.trim()) return "off";
+  if (afterMaterial) return "after material";
+  if (materialLead(lead ?? "")) return "material lead";
+  if (/```/u.test(block2) || looksLikeCode(block2) || codeBlock(block2) || quotedWhole(block2)) return "code or quoted";
+  const q = /^\s*(["“‘])/u.exec(block2);
+  if (q) {
+    const close = block2.indexOf({ '"': '"', "\u201C": "\u201D", "\u2018": "\u2019" }[q[1]], q[0].length);
+    if (close < 0 || sentencesOf(block2.slice(q[0].length, close)).length > 1 || block2.slice(q[0].length, close).includes("\n")) return "opens quoted";
+  }
+  const lastLine = (lead ?? "").split("\n").at(-1);
+  if ((lastLine.match(/“/gu) ?? []).length > (lastLine.match(/”/gu) ?? []).length || (lastLine.match(/"/gu) ?? []).length % 2) return "open quotation";
+  const own = ownPart(block2).own;
+  const speakers = own.split("\n").map((l) => /^\s*([^\s:]+(?:\s[^\s:]+){0,2})\s*:\s*\S/u.exec(l)?.[1]).filter(Boolean);
+  if (speakers.length >= 2 && new Set(speakers).size < speakers.length) return "script";
+  const items = itemsOf(own).flatMap(sentencesOf);
+  if (!items.length || items.every((i) => /^\s*["“'‘]/u.test(i))) return "quoted items";
+  if (items.length < 2) return "one item";
+  if (items.filter((i) => wordsIn(i).some((w) => PAST_VERBS.has(w))).length >= items.length / 3) return "past narrative";
+  const strong = items.filter((i) => directive(i) || firstPerson(i)).length;
+  if (strong >= 1 && strong >= items.length * 0.5) return "own";
+  const create = leadSentences(lead ?? "").some((x) => {
+    const w = wordsIn(x).filter((v) => !ITEM_OPENERS.has(v)), at2 = w.findIndex((v) => POINTS_ON.has(v) && v !== "follows");
+    const pointsThrough = at2 < 0 || LINKING_BEFORE.has(w[at2 - 1]) || w[at2 - 1] === "the" && LINKING_BEFORE.has(w[at2 - 2]);
+    return pointsThrough && (CREATE.has(w[0]) || w.some((v, k) => CREATE.has(v) && ["you", "to", "can", "could", "would", "will", "please"].includes(w[k - 1])));
+  });
+  const weak = items.filter(clause).length;
+  if ((roleGiven || create) && (strong >= 1 || create) && weak >= items.length * 0.5) return "own";
+  return `directive ${strong} of ${items.length}${roleGiven ? ", role" : ""}${create ? ", create" : ""}`;
+}
+function ownPart(block2) {
+  let depth = 0;
+  for (let i = 0; i < block2.length; i++) {
+    if (block2[i] === "[") depth++;
+    else if (block2[i] === "]" && --depth < 0) return { own: block2.slice(0, i), rest: block2.slice(i + 1) };
+  }
+  return { own: block2, rest: "" };
+}
+var FINITE = /* @__PURE__ */ new Set([
+  "is",
+  "are",
+  "was",
+  "were",
+  "am",
+  "has",
+  "have",
+  "had",
+  "will",
+  "would",
+  "can",
+  "could",
+  "may",
+  "might",
+  "must",
+  "should",
+  "shall",
+  "does",
+  "did",
+  "do",
+  "n't",
+  "cannot",
+  "'re",
+  "'m",
+  "'ll",
+  "'ve"
+]);
+var clause = (item) => directive(item) || wordsIn(maskQuotes(item)).some((w) => FINITE.has(w));
+var FIRST = /* @__PURE__ */ new Set(["i", "my", "me", "we", "our", "us", "mine", "myself"]);
+var firstPerson = (item) => /^\p{L}/u.test(item.trim()) && wordsIn(maskQuotes(item)).some((w) => FIRST.has(w));
+function ownPieces(block2) {
+  const { own, rest } = ownPart(block2);
+  const out = [];
+  let things = [];
+  const flush = () => {
+    if (things.length) out.push({ text: things.join("\n"), attachment: true, cue: "list" });
+    things = [];
+  };
+  for (const item of itemsOf(own).flatMap(sentencesOf)) {
+    if (!clause(item)) {
+      things.push(item);
+      continue;
+    }
+    flush();
+    out.push(...colonPieces(item).map((p) => p.attachment ? p : { ...p, own: true }));
+  }
+  flush();
+  const after = blockPieces(rest).map((p, k) => k === 0 && !p.attachment && /^[ \t]*\S/u.test(rest) ? { ...p, own: true } : p);
+  return [...out, ...after];
 }
 
 // ../strategies/goal-rules/clauses.mjs
@@ -5305,12 +5662,12 @@ function repairs(ctx) {
     drop3(gone);
   };
   const repairWord = (w) => one(rowOf(lower4(w), "discourse") ?? { attrs: {} }, "repair") === "yes";
-  for (const clause of wires.filter((w) => w.type === "syntax.clause" && vals2(w, "discourse").some(repairWord))) {
+  for (const clause2 of wires.filter((w) => w.type === "syntax.clause" && vals2(w, "discourse").some(repairWord))) {
     const r = wires.find((w) => unmarked(w) && nominal2(refs2(w, "from")[0]) && nominal2(refs2(w, "to")[0]) && (ctx.first.get(refs2(w, "from")[0]) ?? Infinity) < (ctx.first.get(refs2(w, "to")[0]) ?? -1));
     if (!r) continue;
     const [x, y] = [refs2(r, "from")[0], refs2(r, "to")[0]];
-    const i = clause.slots.findIndex(([k, raw]) => k === "discourse" && repairWord(JSON.parse(raw)));
-    clause.slots.splice(i, 1);
+    const i = clause2.slots.findIndex(([k, raw]) => k === "discourse" && repairWord(JSON.parse(raw)));
+    clause2.slots.splice(i, 1);
     drop3(/* @__PURE__ */ new Set([r.id]));
     replace(x, y);
   }
@@ -5411,20 +5768,20 @@ function holds(name, facts) {
 function fromTable(rows2, facts, match) {
   return rows2.find((row) => Object.entries(match).every(([k, v]) => one(row, k) === v) && (row.attrs.when ?? []).every((c) => holds(c, facts)) && !(row.attrs.unless ?? []).some((c) => holds(c, facts)));
 }
-function clauseUnit(ctx, clause, { inheritedSubject, extraRelations = [] }) {
-  const discourse = vals2(clause, "discourse");
-  const position = ctx.first.get(clause.id) ?? 0;
-  const forRels = stackOn("thanksfor") && discourse.length && !val(clause, "verb") && !refs2(clause, "subject").length && !refs2(clause, "complement").length ? (ctx.relsFrom.get(clause.id) ?? []).filter((r) => lower4(vals2(r, "marker").join(" ")) === "for") : [];
+function clauseUnit(ctx, clause2, { inheritedSubject, extraRelations = [] }) {
+  const discourse = vals2(clause2, "discourse");
+  const position = ctx.first.get(clause2.id) ?? 0;
+  const forRels = stackOn("thanksfor") && discourse.length && !val(clause2, "verb") && !refs2(clause2, "subject").length && !refs2(clause2, "complement").length ? (ctx.relsFrom.get(clause2.id) ?? []).filter((r) => lower4(vals2(r, "marker").join(" ")) === "for") : [];
   let result, made;
   if (forRels.length) {
     const before4 = ctx.units.length;
     made = discourseUnits(ctx, discourse, position);
     const unit2 = ctx.units.slice(before4).filter((u) => u.kind === "expressive").at(-1);
-    if (unit2) ctx.relsFrom.set(clause.id, (ctx.relsFrom.get(clause.id) ?? []).filter((r) => !forRels.includes(r)));
-    result = convertClause(ctx, clause, { inheritedSubject, extraRelations });
+    if (unit2) ctx.relsFrom.set(clause2.id, (ctx.relsFrom.get(clause2.id) ?? []).filter((r) => !forRels.includes(r)));
+    result = convertClause(ctx, clause2, { inheritedSubject, extraRelations });
     if (unit2) expressiveFor(ctx, forRels, unit2);
   } else {
-    result = convertClause(ctx, clause, { inheritedSubject, extraRelations });
+    result = convertClause(ctx, clause2, { inheritedSubject, extraRelations });
     made = discourseUnits(ctx, discourse, position);
   }
   void made;
@@ -5454,9 +5811,9 @@ function clauseUnit(ctx, clause, { inheritedSubject, extraRelations = [] }) {
   return result;
 }
 var FACT_LINKS = /* @__PURE__ */ new Set(["while", "whereas"]);
-function askedClause(ctx, clause) {
-  const heads = ["subject", "complement"].flatMap((k) => refs2(clause, k)).map((id) => ctx.byId.get(id)).filter((w) => w?.type === "syntax.nominal").flatMap((w) => [...vals2(w, "head"), ...vals2(w, "dependent")]);
-  return [...vals2(clause, "modifier"), ...heads].flatMap(splitWords).some((w) => isClass(lower4(w), "question"));
+function askedClause(ctx, clause2) {
+  const heads = ["subject", "complement"].flatMap((k) => refs2(clause2, k)).map((id) => ctx.byId.get(id)).filter((w) => w?.type === "syntax.nominal").flatMap((w) => [...vals2(w, "head"), ...vals2(w, "dependent")]);
+  return [...vals2(clause2, "modifier"), ...heads].flatMap(splitWords).some((w) => isClass(lower4(w), "question"));
 }
 function factClause(ctx, info, target, marker) {
   const scored = stackOn("goalsplit");
@@ -5546,8 +5903,8 @@ function expressiveNode(phrase) {
   } else if (isClass(content[0] ?? "", "greeting")) for (const w of content.slice(1)) put(n, "recipient", { word: w });
   return n;
 }
-function convertClause(ctx, clause, options) {
-  return enterWire(ctx, clause.id, { mood: "statement", node: null }, () => convertClauseOnce(ctx, clause, options));
+function convertClause(ctx, clause2, options) {
+  return enterWire(ctx, clause2.id, { mood: "statement", node: null }, () => convertClauseOnce(ctx, clause2, options));
 }
 function enterWire(ctx, id, onCycle, convert) {
   ctx.activeWires ??= /* @__PURE__ */ new Set();
@@ -5565,11 +5922,11 @@ function enterWire(ctx, id, onCycle, convert) {
     ctx.convertedWires.add(id);
   }
 }
-function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelations = [], nested = null }) {
+function convertClauseOnce(ctx, clause2, { inheritedSubject = null, extraRelations = [], nested = null }) {
   const { memory } = ctx;
-  let verbWords = splitWords(val(clause, "verb") ?? ""), verbAux = [], verbRest = [];
+  let verbWords = splitWords(val(clause2, "verb") ?? ""), verbAux = [], verbRest = [];
   if (verbWords.length > 1 && stackOn("verbwords")) {
-    const at2 = (ctx.pos.get(clause.id) ?? []).find((p) => p.key === "verb")?.first;
+    const at2 = (ctx.pos.get(clause2.id) ?? []).find((p) => p.key === "verb")?.first;
     let j = 0;
     while (j < verbWords.length - 1 && tables.auxiliaries.has(lower4(verbWords[j]))) j++;
     verbAux = verbWords.slice(0, j).map(lower4);
@@ -5578,16 +5935,16 @@ function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelation
     count(ctx.memory, "verbWordsRouted");
   }
   if (verbWords.length > 1) count(ctx.memory, "verbWordsDropped", verbWords.length - 1);
-  const form = formOf(clause), verbWord = verbWords[0], auxes = [...vals2(clause, "auxiliary").flatMap(splitWords).map(lower4), ...verbAux];
-  const negations = vals2(clause, "negation"), discourse = vals2(clause, "discourse");
-  let modifiers = positioned(ctx, clause, "modifier");
+  const form = formOf(clause2), verbWord = verbWords[0], auxes = [...vals2(clause2, "auxiliary").flatMap(splitWords).map(lower4), ...verbAux];
+  const negations = vals2(clause2, "negation"), discourse = vals2(clause2, "discourse");
+  let modifiers = positioned(ctx, clause2, "modifier");
   if (verbRest.length) modifiers = [...modifiers, ...verbRest].sort((a, b) => a.first - b.first);
-  let complements = refs2(clause, "complement").sort((a, b) => (ctx.first.get(a) ?? 0) - (ctx.first.get(b) ?? 0));
-  const relations = [...ctx.relsFrom.get(clause.id) ?? [], ...extraRelations];
-  const subjectId = refs2(clause, "subject")[0];
+  let complements = refs2(clause2, "complement").sort((a, b) => (ctx.first.get(a) ?? 0) - (ctx.first.get(b) ?? 0));
+  const relations = [...ctx.relsFrom.get(clause2.id) ?? [], ...extraRelations];
+  const subjectId = refs2(clause2, "subject")[0];
   const subjectWire = ctx.byId.get(subjectId);
   const subjectHead = lower4(subjectWire && val(subjectWire, "head"));
-  const verbAt = (ctx.pos.get(clause.id) ?? []).find((p) => p.key === "verb")?.first;
+  const verbAt = (ctx.pos.get(clause2.id) ?? []).find((p) => p.key === "verb")?.first;
   let particle = null;
   if (verbWord && verbAt !== void 0 && !tables.auxiliaries.has(lower4(verbWord))) {
     const starts = [...complements.map((id) => ctx.first.get(id)), ...relations.map((r) => ctx.first.get(r.id) ?? ctx.first.get(refs2(r, "to")[0]))].filter((x) => x !== void 0);
@@ -5616,7 +5973,7 @@ function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelation
     }
   }
   modifiers = modifiers.filter((m) => !m.used);
-  const subtree = clauseWords(ctx, clause);
+  const subtree = clauseWords(ctx, clause2);
   const auxRows = auxes.map((a) => tables.auxiliaries.get(a)).filter(Boolean);
   const questionWords = subtree.filter((w) => isClass(w, "question"));
   const verbRow = (lemma) => tables.verbs.get(lemma) ?? { attrs: {} };
@@ -5643,7 +6000,7 @@ function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelation
   };
   const moodRow = fromTable(tables.moods, facts, { form }) ?? { attrs: { mood: ["statement"] } };
   let mood = nested?.mood ?? one(moodRow, "mood");
-  if (!nested && mood === "statement" && form === "declarative" && stackOn("typeasks") && /\?\s*$/u.test(ctx.part.text) && opensAsking(ctx.part.text) && (ctx.first.get(clause.id) ?? Infinity) <= Math.min(...[...ctx.first.values()])) {
+  if (!nested && mood === "statement" && form === "declarative" && stackOn("typeasks") && /\?\s*$/u.test(ctx.part.text) && opensAsking(ctx.part.text) && (ctx.first.get(clause2.id) ?? Infinity) <= Math.min(...[...ctx.first.values()])) {
     mood = "question";
     count(memory, "typeAsksByWord");
   }
@@ -5660,7 +6017,7 @@ function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelation
     }
   }
   if (mood === "expressive") return { mood, node: null };
-  if (mood === "fragment" && !nested) return fragment(ctx, clause, { relations, modifiers, complements, subjectId, facts });
+  if (mood === "fragment" && !nested) return fragment(ctx, clause2, { relations, modifiers, complements, subjectId, facts });
   let verb = mainVerb(verbWord);
   if (verbWord && !verb.verified) count(memory, "unverifiedVerbForms");
   let tense = null, aspect = null, modality = null;
@@ -5697,7 +6054,7 @@ function convertClauseOnce(ctx, clause, { inheritedSubject = null, extraRelation
   }
   const info = {
     ctx,
-    clause,
+    clause: clause2,
     mood,
     facts,
     tense,
@@ -5772,6 +6129,8 @@ function wrapperOf(info, auxRows) {
     if (one(row, "mood") && one(row, "mood") !== mood) continue;
     if (one(row, "negation") === "yes" !== (info.polarity === "negative") && (one(row, "negation") === "yes" || one(row, "certainty") || one(row, "emphasis"))) continue;
     if (one(row, "speaker") && lower4(val(ctx.byId.get(info.subjectId) ?? { slots: [] }, "head") ?? "") !== one(row, "speaker")) continue;
+    if (one(row, "nonspeaker") === "yes" && (!info.subjectId || info.passive || isClass(info.subjectHead ?? "", "pronoun", "person", "user"))) continue;
+    if (one(row, "person") === "yes" && !isClass(info.subjectHead ?? "", "pronoun", "case", "subject")) continue;
     const modifier = one(row, "modifier") ? modifiers.find((m) => lower4(m.text) === one(row, "modifier")) : null;
     if (one(row, "modifier") && !modifier) continue;
     const object = row.attrs.object ? info.complements.find((id) => row.attrs.object.includes(lower4(val(ctx.byId.get(id), "head") ?? ""))) : null;
@@ -5781,6 +6140,7 @@ function wrapperOf(info, auxRows) {
     const relation3 = relations.find((r) => {
       const target = ctx.byId.get(refs2(r, "to")[0]), words = splitWords(vals2(r, "marker").join(" ")).map(lower4);
       if (target?.type !== "syntax.clause" || one(row, "place") !== "any" && (ctx.first.get(target.id) ?? Infinity) < verbAt) return false;
+      if (one(row, "inner") === "subject" && !refs2(target, "subject").length) return false;
       return marker === "none" ? words.every((w) => isClass(w, "relative")) : words.join(" ") === marker;
     });
     if (relation3) return { row, relation: relation3, modifier, object, target: ctx.byId.get(refs2(relation3, "to")[0]) };
@@ -5791,8 +6151,8 @@ function unwrap(info, { row, relation: wrapping, modifier, object, target }) {
   const { ctx, mood } = info;
   count(ctx.memory, "wrappersRemoved");
   if (object) info.complements = info.complements.filter((id) => id !== object);
-  let subject = one(row, "subject") === "we" ? [{ atom: "user" }, { atom: "assistant" }] : info.inheritedSubject;
-  if (!subject?.length && info.subjectId) subject = info.facts.assistant_subject && mood === "request" ? [{ atom: "assistant" }] : convertArg(ctx, info.subjectId, "subject", null, info);
+  let subject = one(row, "subject") === "we" ? [{ atom: "user" }, { atom: "assistant" }] : one(row, "subject") === "none" ? [] : info.inheritedSubject;
+  if (!subject?.length && info.subjectId && one(row, "subject") !== "none") subject = info.facts.assistant_subject && mood === "request" ? [{ atom: "assistant" }] : convertArg(ctx, info.subjectId, "subject", null, info);
   if (!subject?.length && mood === "request") subject = [{ atom: "assistant" }];
   const inner = convertClause(ctx, target, { nested: { mood: info.nested?.mood ?? mood, controller: subject ?? [], role: null, wrapped: true } });
   if (!inner?.node) return { mood, node: null };
@@ -5833,8 +6193,8 @@ var timeLoose = (ctx, wire) => (ctx.part?.timekind?.[headWordIndex(ctx, wire) ??
 var timeKind = (ctx, wire) => timeAt(ctx.part, headWordIndex(ctx, wire)) === "time";
 var timeRead = (ctx, wire) => stackOn("timekind") && typeof ctx.part?.timekind?.[headWordIndex(ctx, wire) ?? -1] === "number";
 var splitWords = (text) => text.split(/\s+/u).map((w) => w.replace(/^[^\p{L}\p{N}'’]+|[^\p{L}\p{N}'’%+]+$/gu, "")).filter(Boolean);
-function clauseWords(ctx, clause) {
-  const ids = /* @__PURE__ */ new Set([clause.id]), queue = [clause.id];
+function clauseWords(ctx, clause2) {
+  const ids = /* @__PURE__ */ new Set([clause2.id]), queue = [clause2.id];
   while (queue.length) {
     const id = queue.pop(), wire = ctx.byId.get(id);
     if (!wire) continue;
@@ -5857,24 +6217,24 @@ function clauseWords(ctx, clause) {
   return positions.sort((a, b) => a.at - b.at).map((p) => p.w);
 }
 function event(info) {
-  const { ctx, clause, mood, tense, aspect, modality, polarity, passive, verb, nested } = info;
+  const { ctx, clause: clause2, mood, tense, aspect, modality, polarity, passive, verb, nested } = info;
   const bare = verb.lemma === "be" || verb.modal;
   if (bare) count(ctx.memory, "wiresWithoutConcept");
   const n = node("event", {
     concept: bare ? null : verb.lemma || null,
     copula: verb.lemma === "be",
     mood,
-    form: formOf(clause),
+    form: formOf(clause2),
     part: ctx.part.index,
-    position: ctx.first.get(clause.id) ?? 0,
+    position: ctx.first.get(clause2.id) ?? 0,
     tense,
     aspect,
     modality,
     polarity,
     flags: info.facts,
-    uid0: clause.id,
-    finite: !!nested && /^(?:declarative|interrogative)$/u.test(formOf(clause) ?? ""),
-    head: (ctx.pos.get(clause.id) ?? []).find((p) => p.key === "verb")?.first
+    uid0: clause2.id,
+    finite: !!nested && /^(?:declarative|interrogative)$/u.test(formOf(clause2) ?? ""),
+    head: (ctx.pos.get(clause2.id) ?? []).find((p) => p.key === "verb")?.first
   });
   ctx.memory.events.set(n.uid, n);
   let subjectValues = info.inheritedSubject;
@@ -5950,7 +6310,7 @@ function event(info) {
     count(ctx.memory, "resultStates");
   }
   modifiersOf(info, n);
-  if (stackOn("blank") && vals2(clause, "modifier").some((m) => /^_{2,}$/u.test(m.trim()))) {
+  if (stackOn("blank") && vals2(clause2, "modifier").some((m) => /^_{2,}$/u.test(m.trim()))) {
     put(n, "theme", { atom: "asked" });
     ctx.insitu = true;
     count(ctx.memory, "blankAsked");
@@ -5960,7 +6320,7 @@ function event(info) {
   if (info.facts.quantity_asked && !(stackOn("linkroles") ? themeBefore : has(n, "theme")) && !nominalHas(n, "quantity")) {
     put(n, "theme", { node: node("thing", { sign: "new", concept: info.facts.amount_asked ? AMOUNT : null, slots: [["quantity", { atom: "asked" }]], part: ctx.part.index, position: n.position }) });
   }
-  const participle = stackOn("relgapfix") && formOf(clause) === "nonfinite" && !info.subjectId && /participle|past/u.test(verb.form ?? "") && verb.form !== "ing";
+  const participle = stackOn("relgapfix") && formOf(clause2) === "nonfinite" && !info.subjectId && /participle|past/u.test(verb.form ?? "") && verb.form !== "ing";
   if (stackOn("relgap") && info.nested?.relative && !info.nested.gapFilled && verb.lemma !== "be" && n.kind === "event" && participle) {
     if (!has(n, "theme") && !has(n, "agent")) put(n, "theme", { node: info.nested.relative });
     count(ctx.memory, "participleGaps");
@@ -5978,9 +6338,9 @@ function event(info) {
     if (stackOn("relgap")) put(n, askedThing2[0], { node: thing });
     thing.position = n.position;
     count(ctx.memory, "askedThingsAsGoal");
-    return { node: thing, mood, form: formOf(clause), flags: info.facts, subjectValues };
+    return { node: thing, mood, form: formOf(clause2), flags: info.facts, subjectValues };
   }
-  return { node: n, mood, form: formOf(clause), flags: info.facts, subjectValues };
+  return { node: n, mood, form: formOf(clause2), flags: info.facts, subjectValues };
 }
 var ROLES2 = /* @__PURE__ */ new Set([
   "agent",
@@ -6326,7 +6686,13 @@ function relation2(info, n, r) {
     const controller = control === "subject" && framed ? [] : n.slots.filter(([k]) => k === "recipient").map(([, v]) => v);
     const nestedMood = role2 === "condition" ? "condition" : info.mood;
     let splitAsked;
-    for (const t of clauseTargets) {
+    const conj = target.type === "syntax.coordination" ? lower4(vals2(target, "conjunction")[0] ?? "") : "";
+    const ownLater = stackOn("coordsplit") && !marker && !info.nested && clauseTargets.length > 1 && (conj === "and" || conj === "but") && clauseTargets.every((c) => /^(?:declarative|interrogative)$/u.test(formOf(c) ?? "") && refs2(c, "subject").length) && !clauseTargets.slice(1).some((c) => askedClause(ctx, c));
+    if (ownLater) for (const t of clauseTargets.slice(1)) {
+      clauseUnit(ctx, t, {});
+      count(ctx.memory, "coordinatedClausesSplit");
+    }
+    for (const t of ownLater ? clauseTargets.slice(0, 1) : clauseTargets) {
       const inner = convertClause(ctx, t, { nested: { mood: nestedMood, controller: controller.length ? controller : n.slots.filter(([k]) => k === "agent").map(([, v]) => v), role: role2 } });
       if (inner?.node) {
         inner.node.nestedRole = role2;
@@ -6479,7 +6845,7 @@ var notPossessive = (w) => {
   return rows2.length > 0 && !OBJECT_AND_POSSESSIVE.has(lower4(w)) && rows2.every((r) => one(r, "case") === "object");
 };
 function copula(info) {
-  const { ctx, clause, mood } = info;
+  const { ctx, clause: clause2, mood } = info;
   const subject = info.subjectId && ctx.byId.get(info.subjectId);
   const questionHead = (w) => w?.type === "syntax.nominal" && isClass(val(w, "head"), "question");
   if (stackOn("strandedask")) {
@@ -6504,12 +6870,12 @@ function copula(info) {
     return target;
   };
   const asThing = (values) => values.find((v) => v.node)?.node ?? (values[0]?.word ? node("thing", { concept: values[0].word, sign: "known", part: ctx.part.index }) : null);
-  const blank = stackOn("blank") && subject && !comps.length && vals2(clause, "modifier").some((m) => /^_{2,}$/u.test(m.trim()));
+  const blank = stackOn("blank") && subject && !comps.length && vals2(clause2, "modifier").some((m) => /^_{2,}$/u.test(m.trim()));
   if (blank) {
     const t = asThing(convertArg(ctx, subject.id, "subject", null, info));
     if (t) {
       count(ctx.memory, "blankAsked");
-      return { node: moveOnto(t), mood: "question", form: formOf(clause), flags: info.facts, collapsed: true };
+      return { node: moveOnto(t), mood: "question", form: formOf(clause2), flags: info.facts, collapsed: true };
     }
   }
   const others = (values) => {
@@ -6523,11 +6889,11 @@ function copula(info) {
       kind: "clause",
       node: moveOnto(t),
       mood,
-      form: formOf(clause),
+      form: formOf(clause2),
       flags: info.facts,
       collapsed: true,
       part: ctx.part,
-      position: (ctx.first.get(clause.id) ?? 0) + (i + 1) * 1e-3,
+      position: (ctx.first.get(clause2.id) ?? 0) + (i + 1) * 1e-3,
       coordinated
     }));
     count(ctx.memory, "coordinatedThingsAsGoals", things.length);
@@ -6535,18 +6901,18 @@ function copula(info) {
   };
   if (subject && !questionHead(subject) && info.modifiers.some((m, i) => askedRun(lower4(m.text), lower4(info.modifiers[i + 1]?.text)))) {
     const t = asThing(convertArg(ctx, subject.id, "subject", null, info));
-    if (t) return { node: moveOnto(t), mood, form: formOf(clause), flags: info.facts, collapsed: true };
+    if (t) return { node: moveOnto(t), mood, form: formOf(clause2), flags: info.facts, collapsed: true };
   }
   const much = info.modifiers.findIndex((m, i) => lower4(m.text) === "how" && lower4(info.modifiers[i + 1]?.text) === "much");
   if (much >= 0 && subject && !questionHead(subject) && !comps.length) {
     const t = asThing(convertArg(ctx, subject.id, "subject", null, info));
-    if (t?.operation) return { node: moveOnto(t), mood, form: formOf(clause), flags: info.facts, collapsed: true };
+    if (t?.operation) return { node: moveOnto(t), mood, form: formOf(clause2), flags: info.facts, collapsed: true };
     if (t) {
-      const amount = node("thing", { sign: "new", concept: AMOUNT, part: ctx.part.index, position: ctx.first.get(clause.id) ?? 0 });
+      const amount = node("thing", { sign: "new", concept: AMOUNT, part: ctx.part.index, position: ctx.first.get(clause2.id) ?? 0 });
       put(amount, "quantity", { atom: "asked" });
       put(amount, "possessor", { node: t });
       info.modifiers = info.modifiers.filter((m, i) => i !== much && i !== much + 1);
-      return { node: moveOnto(amount), mood, form: formOf(clause), flags: info.facts, collapsed: true };
+      return { node: moveOnto(amount), mood, form: formOf(clause2), flags: info.facts, collapsed: true };
     }
   }
   if (subject && questionDependent(subject) && !comps.some((c) => questionHead(c) || questionDependent(c))) {
@@ -6571,18 +6937,63 @@ function copula(info) {
           count(ctx.memory, "copulaDescribingOnAsked");
         }
       }
-      return { node: moveOnto(t), mood, form: formOf(clause), flags: info.facts, collapsed: true };
+      return { node: moveOnto(t), mood, form: formOf(clause2), flags: info.facts, collapsed: true };
     }
   }
   const thereValues = info.subjectHead === "there" && comps.length && stackOn("copulaall") ? comps.flatMap((w) => convertArg(ctx, w.id, "complement", null, info)) : null;
+  if (stackOn("existbe") && info.subjectHead === "there" && comps.length && !info.facts.quantity_asked && !comps.some((c) => questionHead(c) || questionDependent(c))) {
+    const e2 = node("event", {
+      concept: null,
+      copula: true,
+      mood,
+      form: formOf(clause2),
+      part: ctx.part.index,
+      position: ctx.first.get(clause2.id) ?? 0,
+      finite: !!info.nested && /^(?:declarative|interrogative)$/u.test(formOf(clause2) ?? ""),
+      tense: info.tense,
+      aspect: info.aspect,
+      modality: info.modality,
+      polarity: info.polarity,
+      flags: info.facts
+    });
+    ctx.memory.events.set(e2.uid, e2);
+    for (const v of thereValues ?? convertArg(ctx, comps[0].id, "complement", null, info).slice(0, 1)) put(e2, "theme", v);
+    modifiersOf(info, e2);
+    for (const r of [...info.relations, ...info.repaired.map((x) => ({ repaired: x }))]) relation2(info, e2, r);
+    count(ctx.memory, "existentialBe");
+    return { node: e2, mood, form: formOf(clause2), flags: info.facts };
+  }
   if (info.subjectHead === "there" && comps.length && !(thereValues?.length > 1)) {
     const t = asThing(convertArg(ctx, comps[0].id, "complement", null, info));
-    if (t) return { node: moveOnto(t), mood, form: formOf(clause), flags: info.facts, collapsed: true };
+    if (t) return { node: moveOnto(t), mood, form: formOf(clause2), flags: info.facts, collapsed: true };
   }
   const q = comps.find((c) => questionHead(c) || questionDependent(c));
   if (q && subject && !questionHead(subject)) {
     const subjectValues = convertArg(ctx, subject.id, "subject", null, info);
     const t = asThing(subjectValues);
+    if (t && stackOn("whatis") && definitionAsked(ctx, info, q, subject, t)) {
+      const asking2 = (thing) => {
+        const w = node("event", { concept: null, mood, form: formOf(clause2), part: ctx.part.index, position: thing.position ?? ctx.first.get(clause2.id) ?? 0, flags: info.facts });
+        ctx.memory.events.set(w.uid, w);
+        moveOnto(w);
+        put(w, "topic", { node: thing });
+        return w;
+      };
+      count(ctx.memory, "definitionQuestions");
+      const rest = others(subjectValues), coordinated = rest.length ? {} : void 0;
+      rest.forEach((o, i) => ctx.units.push({
+        kind: "clause",
+        node: asking2(o),
+        mood,
+        form: formOf(clause2),
+        flags: info.facts,
+        collapsed: true,
+        part: ctx.part,
+        position: (ctx.first.get(clause2.id) ?? 0) + (i + 1) * 1e-3,
+        coordinated
+      }));
+      return { node: asking2(t), mood, form: formOf(clause2), flags: info.facts, collapsed: true, coordinated };
+    }
     if (t) {
       if (questionDependent(q)) {
         const noun = nounBase(val(q, "head")).lemma;
@@ -6593,14 +7004,14 @@ function copula(info) {
           count(ctx.memory, "questionNounNotARole");
         }
       }
-      const result = { node: moveOnto(t), mood, form: formOf(clause), flags: info.facts, collapsed: true };
+      const result = { node: moveOnto(t), mood, form: formOf(clause2), flags: info.facts, collapsed: true };
       return questionDependent(q) ? result : askEach(others(subjectValues), result);
     }
   }
   if (subject && questionHead(subject) && comps.length) {
     const compValues = convertArg(ctx, comps[0].id, "complement", null, info);
     const t = asThing(compValues);
-    if (t) return askEach(others(compValues), { node: moveOnto(t), mood, form: formOf(clause), flags: info.facts, collapsed: true });
+    if (t) return askEach(others(compValues), { node: moveOnto(t), mood, form: formOf(clause2), flags: info.facts, collapsed: true });
   }
   const runWords = /* @__PURE__ */ new Set(), runBefore = /* @__PURE__ */ new Map();
   info.modifiers.forEach((m, i) => {
@@ -6617,10 +7028,10 @@ function copula(info) {
     concept: null,
     copula: true,
     mood,
-    form: formOf(clause),
+    form: formOf(clause2),
     part: ctx.part.index,
-    position: ctx.first.get(clause.id) ?? 0,
-    finite: !!info.nested && /^(?:declarative|interrogative)$/u.test(formOf(clause) ?? ""),
+    position: ctx.first.get(clause2.id) ?? 0,
+    finite: !!info.nested && /^(?:declarative|interrogative)$/u.test(formOf(clause2) ?? ""),
     tense: info.tense,
     aspect: info.aspect,
     modality: info.modality,
@@ -6661,11 +7072,27 @@ function copula(info) {
   for (const v of info.subjectId && !expletive ? convertArg(ctx, info.subjectId, "subject", e, info) : info.inheritedSubject ?? info.nested?.controller ?? []) put(e, e.several ? "agent" : "theme", v);
   modifiersOf(info, e);
   for (const r of [...info.relations, ...info.repaired.map((x) => ({ repaired: x }))]) relation2(info, e, r);
-  return { node: e, mood, form: formOf(clause), flags: info.facts };
+  return { node: e, mood, form: formOf(clause2), flags: info.facts };
 }
-function fragment(ctx, clause, { relations, modifiers, complements, subjectId, facts }) {
-  const host = node("event", { concept: null, fragment: true, part: ctx.part.index, position: ctx.first.get(clause.id) ?? 0 });
-  const info = { ctx, clause, mood: "fragment", facts, relations, repaired: [], modifiers, complements, subjectId, passive: false };
+function definitionAsked(ctx, info, q, subject, t) {
+  if (info.nested || info.mood !== "question" || info.tense && info.tense !== "present" || info.modality) return false;
+  if (q.type !== "syntax.nominal" || lower4(val(q, "head")) !== "what" || vals2(q, "dependent").length) return false;
+  if ([...info.relations, ...ctx.relsFrom.get(q.id) ?? []].some((r) => refs2(r, "to")[0] === q.id || lower4(vals2(r, "marker").join(" ")) === "like")) return false;
+  if (t.operation || t.asked) return false;
+  const nominals = subject.type === "syntax.coordination" ? refs2(subject, "conjunct").map((id) => ctx.byId.get(id)) : [subject];
+  return nominals.every((w) => {
+    if (w?.type !== "syntax.nominal") return false;
+    const head = lower4(val(w, "head") ?? ""), deps = vals2(w, "dependent").flatMap(splitWords).map(lower4);
+    if (!head || isClass(head, "pronoun") || isClass(head, "demonstrative") || isClass(head, "question") || isClass(head, "quantity") || rowOf(head, "article")) return false;
+    if (deps.some((d) => one(rowOf(d, "article") ?? { attrs: {} }, "sign") === "known" || isClass(d, "demonstrative") || isClass(d, "question") || isClass(d, "pronoun", "case", "possessive"))) return false;
+    if (deps.some((d) => one(rowOf(d, "article") ?? { attrs: {} }, "value") || isClass(d, "quantity") || numberOf(d) != null || /^\d/u.test(d) || degreeOf(d)?.degree === "most" || d === "most")) return false;
+    if (deps.some((d) => describingWord(d))) return false;
+    return !(ctx.relsFrom.get(w.id) ?? []).some((r) => ["'s", "\u2019s"].includes(lower4(vals2(r, "marker").join(" "))) || ctx.byId.get(refs2(r, "to")[0])?.type === "syntax.clause");
+  });
+}
+function fragment(ctx, clause2, { relations, modifiers, complements, subjectId, facts }) {
+  const host = node("event", { concept: null, fragment: true, part: ctx.part.index, position: ctx.first.get(clause2.id) ?? 0 });
+  const info = { ctx, clause: clause2, mood: "fragment", facts, relations, repaired: [], modifiers, complements, subjectId, passive: false };
   if (stackOn("arithop") && !relations.length && [subjectId, ...complements].filter(Boolean).length === 1 && looksOperation(ctx, [subjectId, ...complements].find(Boolean))) {
     const values = convertArg(ctx, [subjectId, ...complements].find(Boolean), "complement", null, info);
     if (values.length === 1 && values[0].node?.operation) {
@@ -6676,15 +7103,15 @@ function fragment(ctx, clause, { relations, modifiers, complements, subjectId, f
   modifiersOf(info, host);
   for (const r of relations) relation2(info, host, r);
   for (const id of [subjectId, ...complements].filter(Boolean)) for (const v of convertArg(ctx, id, "complement", host, info)) put(host, "theme", v);
-  if (stackOn("fragsearch") && !vals2(clause, "discourse").length && wholePiece(ctx, clause)) {
+  if (stackOn("fragsearch") && !vals2(clause2, "discourse").length && wholePiece(ctx, clause2)) {
     const found = searchFragment(ctx, host, modifiers, facts);
     if (found) return found;
   }
   return { node: host, mood: "fragment", form: "fragment", flags: facts, question: asksPiece(ctx.part.text) };
 }
-function wholePiece(ctx, clause) {
-  if (refs2(clause, "ellipsis").length || ctx.wires.some((w) => w !== clause && w.slots.some(([k, raw]) => raw === "$" + clause.id && !(w.type === "syntax.relation" && k === "from")))) return false;
-  const seen = /* @__PURE__ */ new Set([clause.id]);
+function wholePiece(ctx, clause2) {
+  if (refs2(clause2, "ellipsis").length || ctx.wires.some((w) => w !== clause2 && w.slots.some(([k, raw]) => raw === "$" + clause2.id && !(w.type === "syntax.relation" && k === "from")))) return false;
+  const seen = /* @__PURE__ */ new Set([clause2.id]);
   for (let grew = true; grew; ) {
     grew = false;
     for (const w of ctx.wires) {
@@ -6716,8 +7143,8 @@ function searchFragment(ctx, host, modifiers, facts) {
     return { node: node3, mood, form: "fragment", flags: facts, collapsed: true };
   };
   const held = host.slots.map(([, v]) => v.node).filter(Boolean);
-  const clause = host.slots.find(([k, v]) => k !== "condition" && v.node?.kind === "event" && v.node.concept)?.[1].node;
-  if (clause) return done(clause, asks ? "question" : "statement", "searchFragmentClauses");
+  const clause2 = host.slots.find(([k, v]) => k !== "condition" && v.node?.kind === "event" && v.node.concept)?.[1].node;
+  if (clause2) return done(clause2, asks ? "question" : "statement", "searchFragmentClauses");
   const innerThings = held.filter((n) => n.kind === "event" && !n.concept).flatMap((n) => n.slots.filter(([, v]) => v.node?.kind === "thing" && (v.node.concept || v.node.names?.length)).map(([, v]) => v.node));
   const innerThing = innerThings.find((n) => get2(n, "quantity")?.atom === "asked") ?? innerThings.sort((a, b) => (a.position ?? 0) - (b.position ?? 0))[0];
   if (innerThing && asks) return done(innerThing, "question", "searchFragmentInnerThings");
@@ -6881,12 +7308,12 @@ function coordinationRelations(ctx, wire, parts2, info, either) {
     if (!target || /^['’]s$/u.test(marker)) continue;
     const clauses = target.type === "syntax.clause" ? [target] : target.type === "syntax.coordination" && refs2(target, "conjunct").every((id) => ctx.byId.get(id)?.type === "syntax.clause") ? refs2(target, "conjunct").map((id) => ctx.byId.get(id)) : null;
     if (clauses) {
-      for (const clause of clauses) {
-        const inner = convertClause(ctx, clause, { nested: { mood: info?.mood ?? "statement", controller: null, relative: relativeHost(marker, things[0]) } });
+      for (const clause2 of clauses) {
+        const inner = convertClause(ctx, clause2, { nested: { mood: info?.mood ?? "statement", controller: null, relative: relativeHost(marker, things[0]) } });
         if (!inner?.node) continue;
         if (!marker || splitWords(marker).every((w) => isClass(w, "relative") || isClass(w, "question"))) for (const t of things) put(t, "property", { node: inner.node });
         else {
-          ctx.site = { rel: r, target: clause, host: things[0] };
+          ctx.site = { rel: r, target: clause2, host: things[0] };
           const out = {}, role = linkRole(ctx, marker, { clause: true, clause_theme: false, thing_host: true }, out);
           if (role) for (const v of decorate([{ node: inner.node }], out)) for (const t of things) put(t, role, v);
         }
@@ -7328,14 +7755,14 @@ function nominal(ctx, wire, role, owner, info) {
     if (clauseList) {
       if (clauseList.length === 1 && commaRelative(ctx, info, n, r, target, marker)) continue;
       if (clauseList.length > 1) count(memory, "coordinatedClausesOnThing");
-      for (const clause of clauseList) {
-        const inner = convertClause(ctx, clause, { nested: { mood: info?.mood ?? "statement", controller: null, relative: relativeHost(marker, n) } });
+      for (const clause2 of clauseList) {
+        const inner = convertClause(ctx, clause2, { nested: { mood: info?.mood ?? "statement", controller: null, relative: relativeHost(marker, n) } });
         if (!inner?.node) continue;
         if (!marker || splitWords(marker).every((w) => isClass(w, "relative") || isClass(w, "question"))) {
           put(n, "property", { node: inner.node });
           count(memory, "relativeClauses");
         } else {
-          ctx.site = { rel: r, target: clause, host: n };
+          ctx.site = { rel: r, target: clause2, host: n };
           const out = {}, role2 = linkRole(ctx, marker, { clause: true, clause_theme: false, thing_host: true }, out);
           if (role2) for (const v of decorate([{ node: inner.node }], out)) put(n, role2, v);
         }
@@ -7737,7 +8164,7 @@ function logReference(memory, ref, candidates) {
 }
 
 // ../strategies/goal-rules/references.mjs
-var ROLE = { subject: 80, attachment: 80, complement: 50, relation: 40, other: 30 };
+var ROLE2 = { subject: 80, attachment: 80, complement: 50, relation: 40, other: 30 };
 var PERSON_CUE = 30;
 var PARALLEL = 60;
 var DESCRIPTIVE = /* @__PURE__ */ new Set(["property", "most", "more", "less", "least"]);
@@ -7986,7 +8413,7 @@ function bindPronoun(memory, ref) {
     if (entity?.gender && ref.gender && ref.gender !== entity.gender) demote("gender: taken up before by a pronoun of the other gender");
     if (entity?.gender && ref.referent === "thing") demote("taken up before by he or she, not a thing", WEAK);
     if (entity?.thingBy && !entity.person && ref.referent === "person") demote('taken up before by "' + entity.thingBy + '", a thing', WEAK);
-    let weight = ROLE[m2.role] ?? ROLE.other;
+    let weight = ROLE2[m2.role] ?? ROLE2.other;
     if (singularThey || kindThey) weight -= SINGULAR_THEY;
     let person = m2.personLike || m2.personHint || m2.group && m2.group.every(personValue) || !!entity?.person || !!(target?.node ?? m2.node)?.personEvidence;
     const sign = ref.referent ? nounSign(memory, m2) : null;
@@ -8023,11 +8450,11 @@ function bindPronoun(memory, ref) {
   const text0 = memory.currentText;
   if (POINTING_ALONE.has(ref.word) && ref.number === "singular" && text0 && ref.turn === text0.turn) {
     const own = memory.events.get(ref.clause);
-    const clause = text0.units.filter((u) => u.kind === "clause" && u.node?.kind === "event" && u.node !== own && u.node.uid !== ref.clause && (u.part.index < ref.part || u.part.index === ref.part && u.position < ref.position) && !holds2(u.node, ref)).at(-1);
-    if (clause) candidates.push({
-      label: "clause:" + (clause.node.concept ?? "?"),
-      weight: CLAUSE / 2 ** (ref.part - clause.part.index),
-      value: { node: clause.node, part: clause.part.index, turn: clause.part.turn, clause: true }
+    const clause2 = text0.units.filter((u) => u.kind === "clause" && u.node?.kind === "event" && u.node !== own && u.node.uid !== ref.clause && (u.part.index < ref.part || u.part.index === ref.part && u.position < ref.position) && !holds2(u.node, ref)).at(-1);
+    if (clause2) candidates.push({
+      label: "clause:" + (clause2.node.concept ?? "?"),
+      weight: CLAUSE / 2 ** (ref.part - clause2.part.index),
+      value: { node: clause2.node, part: clause2.part.index, turn: clause2.part.turn, clause: true }
     });
   }
   const prevStated = statedTurnBefore(memory, ref);
@@ -8053,7 +8480,7 @@ function bindPronoun(memory, ref) {
     }
     if (persons.length === 2) candidates.push({
       label: persons.map((v) => describe(v.node)).reverse().join("+"),
-      weight: ROLE.subject,
+      weight: ROLE2.subject,
       value: { group: persons.reverse(), part: ref.part, turn: ref.turn, number: "plural", pair: true },
       person: true
     });
@@ -9137,15 +9564,15 @@ function repairWires(memory, lines, ownIds, goalId) {
       queue.push(m[2]);
     }
   }
-  const clause = /* @__PURE__ */ new Set();
+  const clause2 = /* @__PURE__ */ new Set();
   if (stackOn("relgap")) for (const queue = [...(lines.get(goalId) ?? "").matchAll(/ property=\$(\w+)/gu)].map((m) => m[1]); queue.length; ) {
     const id = queue.pop();
-    if (clause.has(id) || id === goalId || !ownIds.has(id)) continue;
-    clause.add(id);
+    if (clause2.has(id) || id === goalId || !ownIds.has(id)) continue;
+    clause2.add(id);
     for (const m of (lines.get(id) ?? "").matchAll(/ (\w+)=\$(\w+)/gu)) if (!["given", "depends"].includes(m[1])) queue.push(m[2]);
   }
   for (const [id, line] of lines) {
-    if (id === goalId || !own.has(id) || !line || clause.has(id)) continue;
+    if (id === goalId || !own.has(id) || !line || clause2.has(id)) continue;
     const back = new RegExp(String.raw` (\w+)=\$${goalId}(?=\s|$)`, "gu"), keys2 = [...line.matchAll(back)].map((m) => m[1]);
     if (!keys2.length) continue;
     let out = line.replace(back, "");
