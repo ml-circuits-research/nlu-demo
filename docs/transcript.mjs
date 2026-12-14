@@ -1,0 +1,15 @@
+// Only the submitted text is available to the app when the browser edits a word natively.
+const line=text=>text.replace(/\r\n?|\n/g,'\n  ')
+export function transcript(header,spelling,turns){
+  const checked=turns.filter(t=>t.spellChecked)
+  const changed=checked.filter(t=>t.clean!==t.user)
+  const info=spelling==='symbolic'
+    ?'Hybrid checked '+checked.length+'/'+turns.length+' · changed '+changed.length
+    :spelling==='browser'?'browser (native edits unavailable)':'off'
+  const dialogue=turns.map(t=>[
+    'You: '+line(t.user),
+    ...(t.spellChecked&&t.clean!==t.user?['Hybrid: '+line(t.clean)]:[]),
+    'Bot: '+line(t.text)+(t.rating?' ['+t.rating+']':'')+(t.copyRetry?' [copy retry]':'')
+  ].join('\n'))
+  return [header+' · spelling '+info,...dialogue].join('\n\n')+'\n'
+}

@@ -28,6 +28,6 @@ for(const name of ['rvss.zip','brainvss.zip','soplang-nlu-assets.zip','soplang-n
   await store('nlu/'+name,nlu+'/portableLib/dist/'+name)
 for(const name of ['symbolic-spell.mjs','spell-assets.zip'])await store('spell/'+name)
 const versions=JSON.parse(await readFile(nlu+'/models/release/versions.json'))
-const manifest={model:'E17 · 10 focused',versions,files}
+const manifest={model:'E17b · 10 focused',versions,files}
 await writeFile(build+'/manifest.mjs','export default '+JSON.stringify(manifest,null,2)+'\n')
 console.log('Packaged',Object.keys(files).length,'files,',Object.values(files).reduce((n,f)=>n+f.bytes,0),'bytes')

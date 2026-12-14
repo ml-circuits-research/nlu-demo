@@ -2,7 +2,7 @@
 
 We compared direct wireVSS and learned searchVSS on 131 English small-talk turns.<br>
 [One masked review](https://github.com/ml-circuits-research/sop-wireVM/tree/main/experiments/e17_review) found 70 and 79 plausible answers respectively. Both still lose coherence.<br>
-Choose either mode in Settings and look for its E17 label above the syntax reader.
+Select both the response mode and the syntax reader in Settings. The chat shows their names.
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Guide](docs/guide.html) · [Model details](docs/specifications.html)
 
@@ -13,7 +13,7 @@ The workbench uses browser spelling by default. Hybrid spelling loads symbolic-s
 
 The model can answer on the wrong topic, forget names or misread emotions. Assess conversational
 plausibility in context. Save chat downloads a compact text transcript with prompts, replies, local ratings
-and a short model, reader and spelling header. Inspect circuits shows wires and timings in the page. No chat transcript is uploaded by the demo.
+and a short model, reader and spelling header. Hybrid records the corrected text only when it differs, plus counts of checked and changed messages. Inspect circuits shows wires and timings in the page. No chat transcript is uploaded by the demo.
 Settings persist locally. Switching modes, changing readers or reloading clears the conversation.
 
 ## Run the checked-in build
@@ -30,7 +30,7 @@ Use Node 22 or later. With sibling checkouts of sop-wireVM and soplang-nlu, buil
 Run `node scripts/build.mjs` to verify and copy the pinned chat ZIP and compressed selector. The script also fingerprints the
 spell checker already installed under `docs/build/spell`. Keep generated files with the host.
 
-Run `node --test tests/chat-preferences.test.mjs` and `node tests/local-session.mjs` from this
+Run `node --test tests/*.test.mjs` and `node tests/local-session.mjs` from this
 checkout. For browser checks run `node tests/smalltalk-browser.mjs http://127.0.0.1:8787/`
 with playwright-core available, or set PLAYWRIGHT_PATH to its index.mjs and CHROMIUM to the
 browser executable. The optional `node tests/reader-panel.mjs` writes reader comparison reports

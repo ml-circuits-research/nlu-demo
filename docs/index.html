@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circuit Chat · SOP Lang</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css">
-  <script type="module" src="./chat.mjs?v=e17"></script>
+  <script type="module" src="./chat.mjs?v=e17b"></script>
 </head>
 <body>
 <header>
@@ -19,9 +19,8 @@
     </div>
     <div class="model">
       <div class="eyebrow" id="active-mode" aria-label="Response mode"></div>
-      <label for="reader">Syntax reader</label>
-      <select id="reader"><option value="rvss">rVSS</option><option value="brainvss">brainVSS</option></select>
-      <p>Change response mode in Settings. Switching readers starts a new chat.</p>
+      <div id="active-reader" aria-label="Syntax reader"></div>
+      <p>Choose a reader and response mode in <a href="./settings.html">Settings</a>.</p>
     </div>
     <div class="about">
       <div class="eyebrow">Running locally</div>

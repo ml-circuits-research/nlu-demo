@@ -1,5 +1,5 @@
 export default {
-  "model": "E17 · 10 focused",
+  "model": "E17b · 10 focused",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -8,8 +8,8 @@ export default {
   },
   "files": {
     "wire/chat.mjs": {
-      "bytes": 9360,
-      "sha256": "e008f9de123018caedf86e1f702e7d18525d7274add1ae1fea8a068a81825b33"
+      "bytes": 10389,
+      "sha256": "7fbd3315ff7c65ce079403e00db5861d4c22a1d56c8068159f97ec57c449fb1c"
     },
     "wire/search.mjs": {
       "bytes": 3380,
@@ -24,8 +24,8 @@ export default {
       "sha256": "e34c8ac18ef0802e3b73a1ecee9d52910764c4a94b74220a93bb0b4d291b857f"
     },
     "wire/repetition.mjs": {
-      "bytes": 774,
-      "sha256": "0b1a0779689db812e0f9074b48a6025dc6e876fb64d24177795d76cdab140301"
+      "bytes": 1121,
+      "sha256": "5feab3fc887109ee84c380e593dd2be2f7f5d9485ffc40e3538c1eee5eaa7657"
     },
     "wire/points.mjs": {
       "bytes": 6439,

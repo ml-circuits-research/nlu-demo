@@ -1,12 +1,14 @@
-import {readChatPreferences,saveChatPreferences} from './chat-preferences.mjs'
+import {transcript} from './transcript.mjs'
+import {readChatPreferences} from './chat-preferences.mjs'
 import manifest from './build/manifest.mjs'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
-const input=el('message'),reader=el('reader'),log=el('log')
+const input=el('message'),log=el('log')
 const turns=[]
 let worker,busy=true,ready=false,waiting
-reader.value=prefs.reader
-el('active-mode').textContent=prefs.mode+' · E17'
+const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
+el('active-reader').textContent=readerName
+el('active-mode').textContent=prefs.mode+' · E17b'
 input.spellcheck=prefs.spelling==='browser'
 input.setAttribute('autocorrect',input.spellcheck?'on':'off')
 el('spelling').textContent='Spelling · '+({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
@@ -47,8 +49,13 @@ function show(turn) {
   block.append(rating)
   const details=node('details','')
   details.append(node('summary','Inspect circuits · '+turn.wires+' wires'))
-  if(turn.clean!==turn.user)details.append(node('h3','After spell check'),node('p',turn.clean))
-  for(const [label,sop] of [['Input · '+reader.selectedOptions[0].text,turn.input],['Output · wireVSS',turn.output]])
+  if(turn.spellChecked){
+    const changed=turn.clean!==turn.user
+    details.append(node('h3',changed?'Hybrid corrected the input':'Hybrid checked the input · unchanged'))
+    if(changed)details.append(node('p',turn.clean))
+  }else if(turn.spelling==='browser')details.append(node('p','Browser spelling · received the submitted text. Native edits are unavailable.'))
+  if(turn.copyRetry)details.append(node('p','Repeated copy detected. This reply used only the current message.'))
+  for(const [label,sop] of [['Input · '+readerName,turn.input],['Output · wireVSS',turn.output]])
     details.append(node('h3',label),node('pre',sop.join('\n\n')))
   details.append(node('p',turn.drift+' VSA differences · '+turn.valid.filter(Boolean).length+'/'+turn.valid.length+
     ' valid circuits · '+turn.status+' · prior exchanges in context '+turn.historyTurns+
@@ -76,6 +83,7 @@ function start(reload) {
     if(data.type==='reply'){
       const turn={user:waiting.textContent,...data.reply,rating:null}
       turns.push(turn)
+      if(turn.spellChecked&&turn.user!==turn.clean)log.append(node('p','Hybrid → '+turn.clean,'correction'))
       waiting=null
       show(turn)
       el('timing').textContent=turn.readingMs+turn.generationMs+' ms'
@@ -83,30 +91,19 @@ function start(reload) {
       scroll()
     }
     ready=true
-    state(reader.selectedOptions[0].text+' ready')
+    state(readerName+' ready')
     input.readOnly=false
     if(matchMedia('(pointer:fine)').matches)input.focus()
   }
   worker.addEventListener('message',({data})=>{if(data.type==='error')input.readOnly=false})
   worker.postMessage({type:'open',...prefs})
 }
-reader.onchange=()=>{
-  prefs.reader=reader.value
-  saveChatPreferences(prefs)
-  input.readOnly=false
-  start(true)
-}
 el('reset').onclick=()=>{input.value='';input.readOnly=false;start(busy)}
 el('export').onclick=()=>{
-  const line=text=>text.replace(/\r\n?|\n/g,'\n  ')
   const method=prefs.mode==='searchVSS'?'searchVSS on wireVSS · '+manifest.files['wire/search-e17.bin.gz'].sha256.slice(0,12):'wireVSS'
   const header=[method,manifest.model,manifest.files['wire/chat-e17-10.zip'].sha256.slice(0,12),
-    reader.selectedOptions[0].text,manifest.versions[prefs.reader],'spelling '+prefs.spelling].join(' · ')
-  const dialogue=turns.map(t=>[
-    'You: '+line(t.user),
-    'Bot: '+line(t.text)+(t.rating?' ['+t.rating+']':'')
-  ].join('\n'))
-  const file=new Blob([[header,...dialogue].join('\n\n')+'\n'],{type:'text/plain;charset=utf-8'})
+    readerName,manifest.versions[prefs.reader]].join(' · ')
+  const file=new Blob([transcript(header,prefs.spelling,turns)],{type:'text/plain;charset=utf-8'})
   const a=node('a','')
   a.href=URL.createObjectURL(file)
   a.download='circuit-chat-'+prefs.reader+'-'+Date.now()+'.txt'

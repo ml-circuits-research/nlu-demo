@@ -29,7 +29,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='searchVSS
     ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
   const search=weights?searchVSS({width:4,validate:nlu.validateSyntax,diagnostics:true,
     selector:await loadSelector(weights)}):null
-  const chat=await createChat(model,wasm,nlu.parseCircuit,{guard:true,search})
+  const chat=await createChat(model,wasm,nlu.parseCircuit,{guard:true,search,copyGuard:true})
   let spell
   if(spelling==='symbolic') {
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs')
@@ -41,7 +41,9 @@ export async function createSession(reader,spelling,stage=()=>{},mode='searchVSS
     async respond(message) {
       const start=performance.now()
       if(!message.trim()||message.length>420)throw Error('Use a short English message of up to 420 characters.')
-      const clean=spell?(await spell.check(message)).cleanText:message
+      if(spell)stage('Checking spelling with Hybrid')
+      const correction=spell?await spell.check(message):null
+      const clean=correction?correction.cleanText:message
       const input=[]
       stage('Reading syntax')
       for(const sentence of clean.trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"$])/u)) {
@@ -54,7 +56,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='searchVSS
       const result=await chat.respond(input)
       const end=performance.now()
       const valid=result.output.map((s,i)=>nlu.validateSyntax(result.sentences[i],s).valid)
-      return {...result,input,clean,mode,reader,spelling,valid,readingMs:Math.round(read-start),generationMs:Math.round(end-read)}
+      return {...result,input,clean,spellChecked:!!correction,mode,reader,spelling,valid,readingMs:Math.round(read-start),generationMs:Math.round(end-read)}
     }
   }
 }
