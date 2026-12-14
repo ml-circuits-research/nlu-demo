@@ -1,8 +1,8 @@
 # Circuit Chat
 
-We compared direct wireVSS and learned searchVSS on 131 English small-talk turns.<br>
-[One masked review](https://github.com/ml-circuits-research/sop-wireVM/tree/main/experiments/e17_review) found 70 and 79 plausible answers respectively. Both still lose coherence.<br>
-Select both the response mode and the syntax reader in Settings. The chat shows their names.
+We tested the E18 chat model with fewer optional follow-up questions on 20 previously reserved conversations.<br>
+[One masked review](https://github.com/ml-circuits-research/sop-wireVM/tree/main/experiments/e18_topics) rated 52 of 80 direct replies plausible, up from 31 with the old direct model. Five conversations stayed plausible throughout.<br>
+Start with wireVSS. Settings keeps any previously saved mode, syntax reader and spelling preference.
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Guide](docs/guide.html) · [Model details](docs/specifications.html)
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Settings · Circuit Chat</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css">
-  <script type="module" src="./settings.mjs"></script>
+  <script type="module" src="./settings.mjs?v=e18-1"></script>
 </head>
 <body>
 <header>
@@ -13,8 +13,8 @@
 </header>
 <main class="page"><a href="./">← Chat</a><h1>Settings</h1><section>
 <label for="mode">Response mode</label>
-<select id="mode"><option value="searchVSS">searchVSS · compare replies</option><option value="wireVSS">wireVSS · direct</option></select>
-<p>Both use the same wireVSS predictor. Direct generation takes one path. Search uses a small learned model to choose from up to four replies and takes longer. Start a new chat to apply the selection.</p>
+<select id="mode"><option value="wireVSS">wireVSS · direct</option><option value="searchVSS">searchVSS · compare replies</option></select>
+<p>Both use the same wireVSS predictor. Direct generation is the default and takes one path. Search uses a small learned model to choose from up to four replies and takes longer. Start a new chat to apply the selection.</p>
 <label for="reader">Syntax reader</label>
 <select id="reader"><option value="rvss">rVSS</option><option value="brainvss">brainVSS</option></select>
 <p>rVSS is the default. Only the selected reader loads when you open a conversation.</p>

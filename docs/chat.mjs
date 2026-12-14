@@ -1,6 +1,6 @@
 import {transcript} from './transcript.mjs'
-import {readChatPreferences} from './chat-preferences.mjs'
-import manifest from './build/manifest.mjs?v=e17b-3'
+import {readChatPreferences} from './chat-preferences.mjs?v=e18-1'
+import manifest from './build/manifest.mjs?v=e18-1'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const input=el('message'),log=el('log')
@@ -75,7 +75,7 @@ function start(reload) {
   if(!reload&&ready){worker.postMessage({type:'reset'});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=e17b-3',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=e18-1',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
@@ -101,7 +101,7 @@ function start(reload) {
 el('reset').onclick=()=>{input.value='';input.readOnly=false;start(busy)}
 el('export').onclick=()=>{
   const method=prefs.mode==='searchVSS'?'searchVSS on wireVSS · '+manifest.files['wire/search-e17.bin.gz'].sha256.slice(0,12):'wireVSS'
-  const header=[method,manifest.model,manifest.files['wire/chat-e17-10.zip'].sha256.slice(0,12),
+  const header=[method,manifest.model,manifest.files['wire/chat-e18-22.zip'].sha256.slice(0,12),
     readerName,manifest.versions[prefs.reader]].join(' · ')
   const file=new Blob([transcript(header,prefs.spelling,turns)],{type:'text/plain;charset=utf-8'})
   const a=node('a','')

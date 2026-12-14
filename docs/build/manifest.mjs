@@ -1,5 +1,5 @@
 export default {
-  "model": "E17b · 10 focused",
+  "model": "E18 · 22 brief",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -8,28 +8,28 @@ export default {
   },
   "files": {
     "wire/chat.mjs": {
-      "bytes": 10416,
-      "sha256": "4abcac1f7e70ba4c5f93d2a5fcc3594391bb8195e648819526e7d7601d186978"
+      "bytes": 10413,
+      "sha256": "c49937288c73f91e24b5b1adc3ceb72144ab1195557d4c1865cedfda5c1ec4e3"
     },
     "wire/search.mjs": {
-      "bytes": 3389,
-      "sha256": "9bca73d6fcd9f289dd8d4d0517da291132ec8bf2d974cb5272b2df0ef6460996"
+      "bytes": 3388,
+      "sha256": "e1e380d05ded81f75500acda47dce053aa706bb6376a504397c2770d0759a972"
     },
     "wire/selector.mjs": {
-      "bytes": 887,
-      "sha256": "f59a58ef11e7c95147e09d9a95f14a229d47787d56bbdfe84c2b71a47da9fcff"
+      "bytes": 885,
+      "sha256": "6dce41031ca0bd79ae095aa8a422922cc54572908344d78827a0df06a629d3a6"
     },
     "wire/relevance.mjs": {
-      "bytes": 2718,
-      "sha256": "ef9119fe8d37aedf4caa54682b71a93434bc24d4c47fb1571bdc6357f4271592"
+      "bytes": 2717,
+      "sha256": "3086019c1da89e134d4f78d5fc747fe963c04373e981a67ba5f5beb927d351bb"
     },
     "wire/repetition.mjs": {
       "bytes": 1121,
       "sha256": "5feab3fc887109ee84c380e593dd2be2f7f5d9485ffc40e3538c1eee5eaa7657"
     },
     "wire/points.mjs": {
-      "bytes": 6448,
-      "sha256": "4094997c9ffa8b5a428a7d49fe3dfd95e86f7c0b0290f0e7769fe92f7d7b6c9a"
+      "bytes": 6447,
+      "sha256": "931966d7a31048e0cce567f5c730919efab23577282be5406a346f1a4be19b0b"
     },
     "wire/network.mjs": {
       "bytes": 8076,
@@ -39,9 +39,9 @@ export default {
       "bytes": 2782,
       "sha256": "780b7941a1e1fb42a05d537d315af4dd03d9b5aa5aca8f33e0bfb6418a2019fc"
     },
-    "wire/chat-e17-10.zip": {
-      "bytes": 15337364,
-      "sha256": "2f89a23453ede9c420d5556086fe99b5c2143a6ce755c93546645f8fad5b615e"
+    "wire/chat-e18-22.zip": {
+      "bytes": 15249282,
+      "sha256": "8f56a8abf1dbfcbe6d6666a679fe411e1102b76485b04ca8a24c605e8c7d2018"
     },
     "wire/search-e17.bin.gz": {
       "bytes": 1449177,

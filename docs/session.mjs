@@ -1,7 +1,7 @@
-import {createChat} from './build/wire/chat.mjs?v=e17b-3'
-import {loadSelector} from './build/wire/selector.mjs?v=e17b-3'
-import {searchVSS} from './build/wire/search.mjs?v=e17b-3'
-import manifest from './build/manifest.mjs?v=e17b-3'
+import {createChat} from './build/wire/chat.mjs?v=e18-1'
+import {loadSelector} from './build/wire/selector.mjs?v=e18-1'
+import {searchVSS} from './build/wire/search.mjs?v=e18-1'
+import manifest from './build/manifest.mjs?v=e18-1'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -15,13 +15,13 @@ async function load(name) {
   if(hex!==spec.sha256)throw Error('Incomplete or outdated '+name+'. Reload the page.')
   return bytes
 }
-export async function createSession(reader,spelling,stage=()=>{},mode='searchVSS') {
+export async function createSession(reader,spelling,stage=()=>{},mode='wireVSS') {
   if(!['wireVSS','searchVSS'].includes(mode))throw Error('Select a response mode.')
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
   const [nlu,readerBytes,model,wasm,weights]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/chat-e17-10.zip'),load('wire/kernels.wasm'),
+    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/chat-e18-22.zip'),load('wire/kernels.wasm'),
     mode==='searchVSS'?load('wire/search-e17.bin.gz'):null
   ])
   stage('Preparing local models')

@@ -1,5 +1,5 @@
 export const chatPreferencesKey = 'circuit-chat.preferences';
-const defaults = Object.freeze({reader: 'rvss', spelling: 'browser', mode: 'searchVSS'});
+const defaults = Object.freeze({reader: 'rvss', spelling: 'browser', mode: 'wireVSS'});
 const readers = ['rvss', 'brainvss'];
 const spellingModes = ['off', 'browser', 'symbolic'];
 

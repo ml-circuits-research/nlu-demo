@@ -1,5 +1,5 @@
 // Optional relevance score for generated circuits. Layout shared with E16 vectors.py.
-import {dot} from './network.mjs?v=e17b-3'
+import {dot} from './network.mjs?v=e18-1'
 
 export function normalize(array,scale=1){
   const divisor=Math.max(1e-6,Math.sqrt(dot(array,array)))

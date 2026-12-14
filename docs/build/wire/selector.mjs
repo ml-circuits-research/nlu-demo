@@ -1,6 +1,6 @@
 // One learned logit per candidate. The archive holds projections and a scalar head only.
-import {dot} from './network.mjs?v=e17b-3'
-import {projections,normalize,prompt,summarize} from './relevance.mjs?v=e17b-3'
+import {dot} from './network.mjs?v=e18-1'
+import {projections,normalize,prompt,summarize} from './relevance.mjs?v=e18-1'
 
 export async function loadSelector(bytes){
   const {layer,finish}=await projections(bytes,'VS01')
