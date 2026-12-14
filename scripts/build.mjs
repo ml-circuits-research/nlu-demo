@@ -18,7 +18,7 @@ async function store(name,source) {
   files[name]={bytes:data.length,sha256:hash(data)}
 }
 await mkdir(build+'/wire',{recursive:true})
-for(const name of ['chat.mjs','points.mjs','network.mjs','kernels.wasm'])await store('wire/'+name,vm+'/browser/'+name)
+for(const name of ['chat.mjs','repetition.mjs','points.mjs','network.mjs','kernels.wasm'])await store('wire/'+name,vm+'/browser/'+name)
 await store('wire/social.zip',model)
 for(const name of ['rvss.zip','brainvss.zip','soplang-nlu-assets.zip','soplang-nlu.mjs'])
   await store('nlu/'+name,nlu+'/portableLib/dist/'+name)

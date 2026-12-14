@@ -33,6 +33,7 @@ try {
   await ask('It took me three tries.')
   await page.locator('.rating button').first().click()
   await page.locator('summary').last().click()
+  assert.match(await page.locator('details p').last().textContent(),/prior exchanges in context 1/)
   const download=page.waitForEvent('download')
   await page.click('#export')
   const file=await download

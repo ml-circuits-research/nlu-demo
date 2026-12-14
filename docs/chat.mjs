@@ -50,7 +50,8 @@ function show(turn) {
   for(const [label,sop] of [['Input · '+reader.selectedOptions[0].text,turn.input],['Output · wireVSS',turn.output]])
     details.append(node('h3',label),node('pre',sop.join('\n\n')))
   details.append(node('p',turn.drift+' VSA differences · '+turn.valid.filter(Boolean).length+'/'+turn.valid.length+
-    ' valid circuits · '+turn.status+(turn.trimmed?' · context shortened':'')+' · '+turn.readingMs+' ms reading · '+turn.generationMs+' ms generation'))
+    ' valid circuits · '+turn.status+' · prior exchanges in context '+turn.historyTurns+
+    (turn.repeated?' · sentence reused from previous reply':'')+(turn.trimmed?' · context shortened':'')+' · '+turn.readingMs+' ms reading · '+turn.generationMs+' ms generation'))
   block.append(details)
   log.append(block)
 }

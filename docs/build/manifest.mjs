@@ -8,8 +8,12 @@ export default {
   },
   "files": {
     "wire/chat.mjs": {
-      "bytes": 6519,
-      "sha256": "1ee2f22b711963220ede047f20c880d2da6756d07471cf44f8644651d8442370"
+      "bytes": 7532,
+      "sha256": "988a2229c6787992b72ded52f565f19ad3de7cb0f12809fe583e41f8bc7c2510"
+    },
+    "wire/repetition.mjs": {
+      "bytes": 774,
+      "sha256": "0b1a0779689db812e0f9074b48a6025dc6e876fb64d24177795d76cdab140301"
     },
     "wire/points.mjs": {
       "bytes": 6439,
