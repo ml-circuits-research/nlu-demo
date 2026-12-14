@@ -1,7 +1,7 @@
-import {createChat} from './build/wire/chat.mjs'
-import {loadSelector} from './build/wire/selector.mjs'
-import {searchVSS} from './build/wire/search.mjs'
-import manifest from './build/manifest.mjs'
+import {createChat} from './build/wire/chat.mjs?v=e17b-3'
+import {loadSelector} from './build/wire/selector.mjs?v=e17b-3'
+import {searchVSS} from './build/wire/search.mjs?v=e17b-3'
+import manifest from './build/manifest.mjs?v=e17b-3'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {

@@ -8,28 +8,28 @@ export default {
   },
   "files": {
     "wire/chat.mjs": {
-      "bytes": 10389,
-      "sha256": "7fbd3315ff7c65ce079403e00db5861d4c22a1d56c8068159f97ec57c449fb1c"
+      "bytes": 10416,
+      "sha256": "4abcac1f7e70ba4c5f93d2a5fcc3594391bb8195e648819526e7d7601d186978"
     },
     "wire/search.mjs": {
-      "bytes": 3380,
-      "sha256": "7f0844717dc73ec246c6b758d6cbecfc74448fba82882c44cda1d1dff872879e"
+      "bytes": 3389,
+      "sha256": "9bca73d6fcd9f289dd8d4d0517da291132ec8bf2d974cb5272b2df0ef6460996"
     },
     "wire/selector.mjs": {
-      "bytes": 869,
-      "sha256": "15e2786368897a3162379fc60eecbbf01a3d6e3699ed9ee03eaae1b89d1932c1"
+      "bytes": 887,
+      "sha256": "f59a58ef11e7c95147e09d9a95f14a229d47787d56bbdfe84c2b71a47da9fcff"
     },
     "wire/relevance.mjs": {
-      "bytes": 2709,
-      "sha256": "e34c8ac18ef0802e3b73a1ecee9d52910764c4a94b74220a93bb0b4d291b857f"
+      "bytes": 2718,
+      "sha256": "ef9119fe8d37aedf4caa54682b71a93434bc24d4c47fb1571bdc6357f4271592"
     },
     "wire/repetition.mjs": {
       "bytes": 1121,
       "sha256": "5feab3fc887109ee84c380e593dd2be2f7f5d9485ffc40e3538c1eee5eaa7657"
     },
     "wire/points.mjs": {
-      "bytes": 6439,
-      "sha256": "8235c3e32ba74538b3326d5320bc49de6ab38a51309521a3a97fe512157818b8"
+      "bytes": 6448,
+      "sha256": "4094997c9ffa8b5a428a7d49fe3dfd95e86f7c0b0290f0e7769fe92f7d7b6c9a"
     },
     "wire/network.mjs": {
       "bytes": 8076,

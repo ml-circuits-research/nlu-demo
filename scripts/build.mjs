@@ -16,7 +16,11 @@ if(hashFile(await readFile(model))!==meta.sha256)throw Error('Unexpected chat mo
 const files={}
 async function store(name,source) {
   const target=resolve(build,name)
-  if(source)await copyFile(source,target)
+  if(source&&name.startsWith('wire/')&&name.endsWith('.mjs')){
+    // Version transitive imports too. Pages may cache an older module at the unqualified URL.
+    const js=await readFile(source,'utf8')
+    await writeFile(target,js.replace(/from '([.][/][a-z-]+[.]mjs)'/g,"from '$1?v=e17b-3'"))
+  }else if(source)await copyFile(source,target)
   const data=await readFile(target)
   files[name]={bytes:data.length,sha256:hashFile(data)}
 }

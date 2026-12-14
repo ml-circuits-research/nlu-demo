@@ -49,6 +49,7 @@ try {
   const saved=await readFile(await file.path(),'utf8')
   const [header,...turns]=saved.trimEnd().split('\n\n')
   assert.match(header,/wireVSS.*[0-9a-f]{12} · rVSS · .+ · spelling browser \(native edits unavailable\)$/)
+  assert.ok(header.includes((await page.textContent('#active-mode')).split(' · ')[1]+' ·'))
   const answers=await page.locator('.reply>p').allTextContents()
   assert.deepEqual(turns,[
     'You: I finally passed my driving test!\nBot: '+answers[0]+' [Natural]',

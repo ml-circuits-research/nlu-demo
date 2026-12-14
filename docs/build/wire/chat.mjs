@@ -1,6 +1,6 @@
-import {signature,loopInside,repeatedAnswer,repeatedCopy} from './repetition.mjs'
-import {dot,loadNetwork} from './network.mjs'
-import {geometry,options,parse,prefix,serialize,strings} from './points.mjs'
+import {signature,loopInside,repeatedAnswer,repeatedCopy} from './repetition.mjs?v=e17b-3'
+import {dot,loadNetwork} from './network.mjs?v=e17b-3'
+import {geometry,options,parse,prefix,serialize,strings} from './points.mjs?v=e17b-3'
 
 function decode(net,entries) {
   const incoming=entries.map(()=>[])

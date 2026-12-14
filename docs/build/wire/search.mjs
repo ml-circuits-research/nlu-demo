@@ -1,5 +1,5 @@
 // Bounded search over wireVSS factors. The selector alone determines the winning score.
-import {signature,repeatedAnswer} from './repetition.mjs'
+import {signature,repeatedAnswer} from './repetition.mjs?v=e17b-3'
 
 function route(branch=-1) {
   let index=0

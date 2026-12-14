@@ -1,4 +1,4 @@
-import {dot} from './network.mjs'
+import {dot} from './network.mjs?v=e17b-3'
 
 const dim=2048
 const mul=(a,b)=>a.map((x,i)=>x*b[i])

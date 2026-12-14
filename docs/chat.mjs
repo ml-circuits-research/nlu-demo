@@ -1,6 +1,6 @@
 import {transcript} from './transcript.mjs'
 import {readChatPreferences} from './chat-preferences.mjs'
-import manifest from './build/manifest.mjs'
+import manifest from './build/manifest.mjs?v=e17b-3'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const input=el('message'),log=el('log')
@@ -8,7 +8,7 @@ const turns=[]
 let worker,busy=true,ready=false,waiting
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 el('active-reader').textContent=readerName
-el('active-mode').textContent=prefs.mode+' · E17b'
+el('active-mode').textContent=prefs.mode+' · '+manifest.model.split(' · ')[0]
 input.spellcheck=prefs.spelling==='browser'
 input.setAttribute('autocorrect',input.spellcheck?'on':'off')
 el('spelling').textContent=({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
@@ -75,7 +75,7 @@ function start(reload) {
   if(!reload&&ready){worker.postMessage({type:'reset'});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=e17b-3',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
