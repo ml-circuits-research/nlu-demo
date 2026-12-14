@@ -1,5 +1,5 @@
 export default {
-  "model": "wireVSS · social 17316",
+  "model": "E17 · 10 focused",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -8,8 +8,20 @@ export default {
   },
   "files": {
     "wire/chat.mjs": {
-      "bytes": 7532,
-      "sha256": "988a2229c6787992b72ded52f565f19ad3de7cb0f12809fe583e41f8bc7c2510"
+      "bytes": 9360,
+      "sha256": "e008f9de123018caedf86e1f702e7d18525d7274add1ae1fea8a068a81825b33"
+    },
+    "wire/search.mjs": {
+      "bytes": 3380,
+      "sha256": "7f0844717dc73ec246c6b758d6cbecfc74448fba82882c44cda1d1dff872879e"
+    },
+    "wire/selector.mjs": {
+      "bytes": 869,
+      "sha256": "15e2786368897a3162379fc60eecbbf01a3d6e3699ed9ee03eaae1b89d1932c1"
+    },
+    "wire/relevance.mjs": {
+      "bytes": 2709,
+      "sha256": "e34c8ac18ef0802e3b73a1ecee9d52910764c4a94b74220a93bb0b4d291b857f"
     },
     "wire/repetition.mjs": {
       "bytes": 774,
@@ -20,16 +32,20 @@ export default {
       "sha256": "8235c3e32ba74538b3326d5320bc49de6ab38a51309521a3a97fe512157818b8"
     },
     "wire/network.mjs": {
-      "bytes": 8068,
-      "sha256": "17496d28f86d794617905753cb9331a06bad828b4a56203df2604da7b49fc271"
+      "bytes": 8076,
+      "sha256": "6f1e1936ec921ea538210c49c3bf593005d01b372b4f572edd5190e0f63bfadd"
     },
     "wire/kernels.wasm": {
       "bytes": 2782,
       "sha256": "780b7941a1e1fb42a05d537d315af4dd03d9b5aa5aca8f33e0bfb6418a2019fc"
     },
-    "wire/social.zip": {
-      "bytes": 15321032,
-      "sha256": "962432434506b1008c75d90b448394ab5838cd359625c69bec26dd3fe2b56644"
+    "wire/chat-e17-10.zip": {
+      "bytes": 15337364,
+      "sha256": "2f89a23453ede9c420d5556086fe99b5c2143a6ce755c93546645f8fad5b615e"
+    },
+    "wire/search-e17.bin.gz": {
+      "bytes": 1449177,
+      "sha256": "8d8f05f85d575fbf2e64790008e469b0b9f5005024a9c2fada3462a946452e51"
     },
     "nlu/rvss.zip": {
       "bytes": 38457565,

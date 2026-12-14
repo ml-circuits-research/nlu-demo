@@ -17,6 +17,7 @@ aside{padding:30px 22px;display:flex;flex-direction:column;gap:30px;border-right
 .tools{flex-direction:column;align-items:stretch;gap:8px}
 .tools button:first-child,#send{background:var(--deep);color:#fff;border-color:transparent}
 .tools button:first-child:hover,#send:hover:not(:disabled){background:#22665b}
+#active-mode{text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--deep)}
 label,.eyebrow,.who{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.105em;font-weight:720;margin:0 0 8px;color:#477065}
 select{width:100%}
 aside p,.hint,.status,details p{font-size:.83rem;color:var(--muted)}
@@ -67,6 +68,7 @@ header{height:56px;padding:0 14px}nav{gap:12px}.brand{font-size:1rem;gap:7px}.br
 .workspace{height:calc(100dvh - 56px);grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
 aside,.tools{flex-direction:row;align-items:center;gap:6px}
 aside{padding:10px 12px;border-bottom:1px solid var(--line);justify-content:space-between;border-right:0}
+#active-mode{margin:0 0 2px;text-align:center;font-size:.68rem;text-transform:none;letter-spacing:0}
 aside .about,.model p,.model label,.tools span{display:none}
 .tools button,select{font-size:.78rem;padding:8px}
 #scroll{padding:10px 16px}

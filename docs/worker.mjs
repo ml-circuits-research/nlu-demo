@@ -4,7 +4,7 @@ const stage=message=>postMessage({type:'stage',message})
 self.onmessage=async ({data})=>{
   try {
     if(data.type==='open') {
-      session=await createSession(data.reader,data.spelling,stage)
+      session=await createSession(data.reader,data.spelling,stage,data.mode)
       postMessage({type:'ready'})
     } else if(data.type==='reset') {
       session.reset()

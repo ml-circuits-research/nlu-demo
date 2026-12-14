@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circuit Chat · SOP Lang</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css">
-  <script type="module" src="./chat.mjs"></script>
+  <script type="module" src="./chat.mjs?v=e17"></script>
 </head>
 <body>
 <header>
@@ -18,14 +18,15 @@
       <button id="export" disabled>Save chat</button>
     </div>
     <div class="model">
+      <div class="eyebrow" id="active-mode" aria-label="Response mode"></div>
       <label for="reader">Syntax reader</label>
       <select id="reader"><option value="rvss">rVSS</option><option value="brainvss">brainVSS</option></select>
-      <p>Switching readers starts a new chat.</p>
+      <p>Change response mode in Settings. Switching readers starts a new chat.</p>
     </div>
     <div class="about">
       <div class="eyebrow">Running locally</div>
       <h2>wireVSS <span>+ decodeNL</span></h2>
-      <p>English small talk · 12.9M predictor parameters</p>
+      <p>E17 · 12.9M predictor parameters</p>
       <p>Messages stay in this tab. The model can miss context or misunderstand tone.</p>
       <a id="spelling" href="./settings.html"></a>
     </div>

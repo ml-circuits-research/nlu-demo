@@ -6,6 +6,7 @@ const input=el('message'),reader=el('reader'),log=el('log')
 const turns=[]
 let worker,busy=true,ready=false,waiting
 reader.value=prefs.reader
+el('active-mode').textContent=prefs.mode+' · E17'
 input.spellcheck=prefs.spelling==='browser'
 input.setAttribute('autocorrect',input.spellcheck?'on':'off')
 el('spelling').textContent='Spelling · '+({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
@@ -52,6 +53,7 @@ function show(turn) {
   details.append(node('p',turn.drift+' VSA differences · '+turn.valid.filter(Boolean).length+'/'+turn.valid.length+
     ' valid circuits · '+turn.status+' · prior exchanges in context '+turn.historyTurns+
     (turn.repeated?' · sentence reused from previous reply':'')+(turn.trimmed?' · context shortened':'')+' · '+turn.readingMs+' ms reading · '+turn.generationMs+' ms generation'))
+  if(turn.search)details.append(node('p','searchVSS selected reply '+(turn.search.selected+1)+' of '+turn.search.options.length+' distinct candidates.'))
   block.append(details)
   log.append(block)
 }
@@ -97,7 +99,8 @@ reader.onchange=()=>{
 el('reset').onclick=()=>{input.value='';input.readOnly=false;start(busy)}
 el('export').onclick=()=>{
   const line=text=>text.replace(/\r\n?|\n/g,'\n  ')
-  const header=[manifest.model,manifest.files['wire/social.zip'].sha256.slice(0,12),
+  const method=prefs.mode==='searchVSS'?'searchVSS on wireVSS · '+manifest.files['wire/search-e17.bin.gz'].sha256.slice(0,12):'wireVSS'
+  const header=[method,manifest.model,manifest.files['wire/chat-e17-10.zip'].sha256.slice(0,12),
     reader.selectedOptions[0].text,manifest.versions[prefs.reader],'spelling '+prefs.spelling].join(' · ')
   const dialogue=turns.map(t=>[
     'You: '+line(t.user),

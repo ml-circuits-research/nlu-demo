@@ -1,4 +1,6 @@
 import {createChat} from './build/wire/chat.mjs'
+import {loadSelector} from './build/wire/selector.mjs'
+import {searchVSS} from './build/wire/search.mjs'
 import manifest from './build/manifest.mjs'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
@@ -13,17 +15,21 @@ async function load(name) {
   if(hex!==spec.sha256)throw Error('Incomplete or outdated '+name+'. Reload the page.')
   return bytes
 }
-export async function createSession(reader,spelling,stage=()=>{}) {
+export async function createSession(reader,spelling,stage=()=>{},mode='searchVSS') {
+  if(!['wireVSS','searchVSS'].includes(mode))throw Error('Select a response mode.')
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
-  stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and wireVSS')
-  const [nlu,readerBytes,model,wasm]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/social.zip'),load('wire/kernels.wasm')
+  stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
+  const [nlu,readerBytes,model,wasm,weights]=await Promise.all([
+    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/chat-e17-10.zip'),load('wire/kernels.wasm'),
+    mode==='searchVSS'?load('wire/search-e17.bin.gz'):null
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,
     ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
-  const chat=await createChat(model,wasm,nlu.parseCircuit)
+  const search=weights?searchVSS({width:4,validate:nlu.validateSyntax,diagnostics:true,
+    selector:await loadSelector(weights)}):null
+  const chat=await createChat(model,wasm,nlu.parseCircuit,{guard:true,search})
   let spell
   if(spelling==='symbolic') {
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs')
@@ -48,7 +54,7 @@ export async function createSession(reader,spelling,stage=()=>{}) {
       const result=await chat.respond(input)
       const end=performance.now()
       const valid=result.output.map((s,i)=>nlu.validateSyntax(result.sentences[i],s).valid)
-      return {...result,input,clean,reader,spelling,valid,readingMs:Math.round(read-start),generationMs:Math.round(end-read)}
+      return {...result,input,clean,mode,reader,spelling,valid,readingMs:Math.round(read-start),generationMs:Math.round(end-read)}
     }
   }
 }

@@ -19,7 +19,7 @@ for(const reader of ['rvss','brainvss']) {
          readingMs:r.readingMs,generationMs:r.generationMs})
     } catch(e){rows.push({session,turn,user,reply:'',error:e.message})}
   }
-  await writeFile(new URL(reader+'.json',base),JSON.stringify(rows,null,2)+'\n')
+  await writeFile(new URL('../../sop-wireVM/experiments/e17_review/wave-10/'+reader+'-live.json',import.meta.url),JSON.stringify(rows,null,2)+'\n')
   console.log(reader,rows.filter(x=>x.sameInput).length,rows.filter(x=>x.sameReply).length,rows.filter(x=>x.error).length)
   await bot.close()
 }
