@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circuit Chat · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css">
-  <script type="module" src="./chat.mjs?v=e17b"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=layout2">
+  <script type="module" src="./chat.mjs?v=e17b-2"></script>
 </head>
 <body>
 <header>
@@ -17,18 +17,15 @@
       <button id="reset"><span aria-hidden="true">＋</span> New chat</button>
       <button id="export" disabled>Save chat</button>
     </div>
-    <div class="model">
-      <div class="eyebrow" id="active-mode" aria-label="Response mode"></div>
-      <div id="active-reader" aria-label="Syntax reader"></div>
-      <p>Choose a reader and response mode in <a href="./settings.html">Settings</a>.</p>
-    </div>
-    <div class="about">
-      <div class="eyebrow">Running locally</div>
-      <h2>wireVSS <span>+ decodeNL</span></h2>
-      <p>E17 · 12.9M predictor parameters</p>
+    <section class="about" aria-labelledby="runtime">
+      <h2 class="eyebrow" id="runtime">Running in browser</h2>
+      <dl class="configuration">
+        <div><dt>Response</dt><dd id="active-mode"></dd></div>
+        <div><dt>Syntax reader</dt><dd id="active-reader"></dd></div>
+        <div><dt>Spelling</dt><dd id="spelling"></dd></div>
+      </dl>
       <p>Messages stay in this tab. The model can miss context or misunderstand tone.</p>
-      <a id="spelling" href="./settings.html"></a>
-    </div>
+    </section>
   </aside>
   <section class="thread" aria-label="Chat">
     <div id="scroll">

@@ -11,7 +11,7 @@ el('active-reader').textContent=readerName
 el('active-mode').textContent=prefs.mode+' · E17b'
 input.spellcheck=prefs.spelling==='browser'
 input.setAttribute('autocorrect',input.spellcheck?'on':'off')
-el('spelling').textContent='Spelling · '+({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
+el('spelling').textContent=({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
 function node(tag,content,cls='') {
   const n=document.createElement(tag)
   n.className=cls
