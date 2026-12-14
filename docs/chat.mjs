@@ -95,11 +95,17 @@ reader.onchange=()=>{
 }
 el('reset').onclick=()=>{input.value='';input.readOnly=false;start(busy)}
 el('export').onclick=()=>{
-  const file=new Blob([JSON.stringify({model:manifest.model,digest:manifest.files['wire/social.zip'].sha256,
-    readerVersion:manifest.versions[prefs.reader],turns},null,2)],{type:'application/json'})
+  const line=text=>text.replace(/\r\n?|\n/g,'\n  ')
+  const header=[manifest.model,manifest.files['wire/social.zip'].sha256.slice(0,12),
+    reader.selectedOptions[0].text,manifest.versions[prefs.reader],'spelling '+prefs.spelling].join(' · ')
+  const dialogue=turns.map(t=>[
+    'You: '+line(t.user),
+    'Bot: '+line(t.text)+(t.rating?' ['+t.rating+']':'')
+  ].join('\n'))
+  const file=new Blob([[header,...dialogue].join('\n\n')+'\n'],{type:'text/plain;charset=utf-8'})
   const a=node('a','')
   a.href=URL.createObjectURL(file)
-  a.download='circuit-chat-'+prefs.reader+'-'+Date.now()+'.json'
+  a.download='circuit-chat-'+prefs.reader+'-'+Date.now()+'.txt'
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }

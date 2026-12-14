@@ -8,8 +8,8 @@ and decodeNL realizes the circuits as text. No chat server or remote inference i
 The workbench uses browser spelling by default. Hybrid spelling loads symbolic-spell on demand.
 
 The model can answer on the wrong topic, forget names or misread emotions. Assess conversational
-plausibility in context. Save chat downloads a file containing the prompts, replies, local ratings,
-SOP circuits, version identifiers and timings. No chat transcript is uploaded by the demo.
+plausibility in context. Save chat downloads a compact text transcript with prompts, replies, local ratings
+and a short model, reader and spelling header. Inspect circuits shows wires and timings in the page. No chat transcript is uploaded by the demo.
 Settings persist locally. Switching readers or reloading clears the conversation.
 
 ## Run the checked-in build

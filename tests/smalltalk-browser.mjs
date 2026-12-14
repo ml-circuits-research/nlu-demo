@@ -35,10 +35,18 @@ try {
   await page.locator('summary').last().click()
   const download=page.waitForEvent('download')
   await page.click('#export')
-  const saved=JSON.parse(await readFile(await (await download).path()))
-  assert.equal(saved.turns.length,2)
-  assert.equal(saved.turns[0].rating,'Natural')
-  assert.ok(saved.turns[1].output[0].includes('syntax.'))
+  const file=await download
+  assert.match(file.suggestedFilename(),/^circuit-chat-rvss-\d+\.txt$/)
+  const saved=await readFile(await file.path(),'utf8')
+  const [header,...turns]=saved.trimEnd().split('\n\n')
+  assert.match(header,/wireVSS.*[0-9a-f]{12} · rVSS · .+ · spelling browser$/)
+  const answers=await page.locator('.reply>p').allTextContents()
+  assert.deepEqual(turns,[
+    'You: I finally passed my driving test!\nBot: '+answers[0]+' [Natural]',
+    'You: It took me three tries.\nBot: '+answers[1]
+  ])
+  assert.doesNotMatch(saved,/syntax\.|generationMs|readingMs/)
+  assert.match(await page.locator('details pre').first().textContent(),/syntax\./)
   await page.screenshot({path:'/tmp/chat-dialogue.png'})
   await page.selectOption('#reader','brainvss')
   assert.equal(await ready(),'brainVSS ready')
