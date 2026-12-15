@@ -1,5 +1,5 @@
 export default {
-  "model": "E18 · 22 brief",
+  "model": "E29 · pass 8",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -8,44 +8,40 @@ export default {
   },
   "files": {
     "wire/chat.mjs": {
-      "bytes": 10413,
-      "sha256": "c49937288c73f91e24b5b1adc3ceb72144ab1195557d4c1865cedfda5c1ec4e3"
+      "bytes": 11385,
+      "sha256": "8048f030f77642736df2d4c3b6e3b167f2c96c2a3f37877926d4e94ac409f2a4"
     },
-    "wire/search.mjs": {
-      "bytes": 3388,
-      "sha256": "e1e380d05ded81f75500acda47dce053aa706bb6376a504397c2770d0759a972"
-    },
-    "wire/selector.mjs": {
-      "bytes": 885,
-      "sha256": "6dce41031ca0bd79ae095aa8a422922cc54572908344d78827a0df06a629d3a6"
-    },
-    "wire/relevance.mjs": {
-      "bytes": 2717,
-      "sha256": "3086019c1da89e134d4f78d5fc747fe963c04373e981a67ba5f5beb927d351bb"
+    "wire/reply.mjs": {
+      "bytes": 5365,
+      "sha256": "52c6b401a141dd22c6399276c31fe7666565f43924599c6c12bfce1c7c54af99"
     },
     "wire/repetition.mjs": {
       "bytes": 1121,
       "sha256": "5feab3fc887109ee84c380e593dd2be2f7f5d9485ffc40e3538c1eee5eaa7657"
     },
     "wire/points.mjs": {
-      "bytes": 6447,
-      "sha256": "931966d7a31048e0cce567f5c730919efab23577282be5406a346f1a4be19b0b"
+      "bytes": 6676,
+      "sha256": "ebaed72fbc54805446e305910da68b632e5dfb443e5d23d11dbdf77cf4b3fd21"
     },
     "wire/network.mjs": {
-      "bytes": 8076,
-      "sha256": "6f1e1936ec921ea538210c49c3bf593005d01b372b4f572edd5190e0f63bfadd"
+      "bytes": 8533,
+      "sha256": "c0193c3bbec9643d24ac0655488f5a23f4b453d003fe7d95a1e71a9743293ce6"
     },
     "wire/kernels.wasm": {
       "bytes": 2782,
-      "sha256": "780b7941a1e1fb42a05d537d315af4dd03d9b5aa5aca8f33e0bfb6418a2019fc"
+      "sha256": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92"
     },
-    "wire/chat-e18-22.zip": {
-      "bytes": 15249282,
-      "sha256": "8f56a8abf1dbfcbe6d6666a679fe411e1102b76485b04ca8a24c605e8c7d2018"
+    "wire/wireVSS.zip": {
+      "bytes": 26722097,
+      "sha256": "5370c875cbc420b70a0c4aa4de13bfd4bafcca085c5662a71e32fe08340632ad"
     },
-    "wire/search-e17.bin.gz": {
-      "bytes": 1449177,
-      "sha256": "8d8f05f85d575fbf2e64790008e469b0b9f5005024a9c2fada3462a946452e51"
+    "wire/pointVSA.zip": {
+      "bytes": 25474372,
+      "sha256": "3763c917968bd16c3af9685d594fea2281e756f92dc2a62b2e53aff1b74fed90"
+    },
+    "wire/circuitVSS.zip": {
+      "bytes": 29280717,
+      "sha256": "ebb077e72ce1b9b656b38e20957ee972f082a523112eb510d4d5fbc3d902682d"
     },
     "nlu/rvss.zip": {
       "bytes": 38457565,

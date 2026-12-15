@@ -5,7 +5,7 @@ const spellingModes = ['off', 'browser', 'symbolic'];
 
 function checked(preferences) {
   return {
-    mode: ['wireVSS', 'searchVSS'].includes(preferences?.mode) ? preferences.mode : defaults.mode,
+    mode: ['wireVSS', 'pointVSA', 'circuitVSS'].includes(preferences?.mode) ? preferences.mode : defaults.mode,
     reader: readers.includes(preferences?.reader) ? preferences.reader : defaults.reader,
     spelling: spellingModes.includes(preferences?.spelling) ? preferences.spelling : defaults.spelling,
   };

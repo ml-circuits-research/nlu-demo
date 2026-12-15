@@ -14,3 +14,9 @@ test('native and disabled spelling make no claim about Hybrid corrections',()=>{
   assert.match(transcript('Model','browser',rows),/native edits unavailable/)
   assert.doesNotMatch(transcript('Model','off',rows),/Hybrid|native/)
 })
+
+test('a failed decode stays visible without attributing a reply to the model',()=>{
+  const saved=transcript('test','off',[{user:'Hello',failure:'No complete response'}])
+  assert.match(saved,/No decoded reply/)
+  assert.doesNotMatch(saved,/Bot:/)
+})

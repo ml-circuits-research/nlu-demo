@@ -1,7 +1,5 @@
-import {createChat} from './build/wire/chat.mjs?v=e18-1'
-import {loadSelector} from './build/wire/selector.mjs?v=e18-1'
-import {searchVSS} from './build/wire/search.mjs?v=e18-1'
-import manifest from './build/manifest.mjs?v=e18-1'
+import {createChat,DecodeError} from './build/wire/chat.mjs?v=e29-1'
+import manifest from './build/manifest.mjs?v=e29-1'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -16,20 +14,17 @@ async function load(name) {
   return bytes
 }
 export async function createSession(reader,spelling,stage=()=>{},mode='wireVSS') {
-  if(!['wireVSS','searchVSS'].includes(mode))throw Error('Select a response mode.')
+  if(!['wireVSS','pointVSA','circuitVSS'].includes(mode))throw Error('Select a response mode.')
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
-  const [nlu,readerBytes,model,wasm,weights]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/chat-e18-22.zip'),load('wire/kernels.wasm'),
-    mode==='searchVSS'?load('wire/search-e17.bin.gz'):null
+  const [nlu,readerBytes,model,wasm]=await Promise.all([
+    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/'+mode+'.zip'),load('wire/kernels.wasm')
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,
     ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
-  const search=weights?searchVSS({width:4,validate:nlu.validateSyntax,diagnostics:true,
-    selector:await loadSelector(weights)}):null
-  const chat=await createChat(model,wasm,nlu.parseCircuit,{guard:true,search,copyGuard:true})
+  const chat=await createChat(model,wasm,nlu.parseCircuit,{guard:true})
   let spell
   if(spelling==='symbolic') {
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs')
@@ -53,7 +48,13 @@ export async function createSession(reader,spelling,stage=()=>{},mode='wireVSS')
       }
       const read=performance.now()
       stage('Generating a reply')
-      const result=await chat.respond(input)
+      let result
+      try {
+        result=await chat.respond(input)
+      } catch(error) {
+        if(!(error instanceof DecodeError))throw error
+        result={status:'undecodable',failure:error.message,text:'',output:[],sentences:[],wires:0}
+      }
       const end=performance.now()
       const valid=result.output.map((s,i)=>nlu.validateSyntax(result.sentences[i],s).valid)
       return {...result,input,clean,spellChecked:!!correction,mode,reader,spelling,valid,readingMs:Math.round(read-start),generationMs:Math.round(end-read)}

@@ -1,4 +1,4 @@
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=e18-1';
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=e29-1';
 
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');

@@ -1,6 +1,6 @@
-import {transcript} from './transcript.mjs'
-import {readChatPreferences} from './chat-preferences.mjs?v=e18-1'
-import manifest from './build/manifest.mjs?v=e18-1'
+import {transcript} from './transcript.mjs?v=e29-1'
+import {readChatPreferences} from './chat-preferences.mjs?v=e29-1'
+import manifest from './build/manifest.mjs?v=e29-1'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const input=el('message'),log=el('log')
@@ -34,8 +34,8 @@ function fail(message) {
 }
 function show(turn) {
   const block=node('article','','reply')
-  const title=node('div','Circuit Chat','who')
-  block.append(title,node('p',turn.text))
+  const title=node('div',turn.failure?'No decoded reply':'Circuit Chat','who')
+  block.append(title,node('p',turn.failure||turn.text))
   const rating=node('div','','rating')
   for(const label of ['Natural','Awkward','Off topic']) {
     const b=node('button',label)
@@ -46,7 +46,7 @@ function show(turn) {
     }
     rating.append(b)
   }
-  block.append(rating)
+  if(!turn.failure)block.append(rating)
   const details=node('details','')
   details.append(node('summary','Inspect circuits · '+turn.wires+' wires'))
   if(turn.spellChecked){
@@ -55,12 +55,11 @@ function show(turn) {
     if(changed)details.append(node('p',turn.clean))
   }else if(turn.spelling==='browser')details.append(node('p','Browser spelling · received the submitted text. Native edits are unavailable.'))
   if(turn.copyRetry)details.append(node('p','Repeated copy detected. This reply used only the current message.'))
-  for(const [label,sop] of [['Input · '+readerName,turn.input],['Output · wireVSS',turn.output]])
+  for(const [label,sop] of [['Input · '+readerName,turn.input],['Output · '+turn.mode,turn.output]])
     details.append(node('h3',label),node('pre',sop.join('\n\n')))
-  details.append(node('p',turn.drift+' VSA differences · '+turn.valid.filter(Boolean).length+'/'+turn.valid.length+
+  if(!turn.failure)details.append(node('p',(turn.drift==null?'':turn.drift+' VSA differences · ')+(turn.cosine==null?'':'Reply cosine '+turn.cosine.toFixed(3)+' · ')+turn.valid.filter(Boolean).length+'/'+turn.valid.length+
     ' valid circuits · '+turn.status+' · prior exchanges in context '+turn.historyTurns+
     (turn.repeated?' · sentence reused from previous reply':'')+(turn.trimmed?' · context shortened':'')+' · '+turn.readingMs+' ms reading · '+turn.generationMs+' ms generation'))
-  if(turn.search)details.append(node('p','searchVSS selected reply '+(turn.search.selected+1)+' of '+turn.search.options.length+' distinct candidates.'))
   block.append(details)
   log.append(block)
 }
@@ -75,7 +74,7 @@ function start(reload) {
   if(!reload&&ready){worker.postMessage({type:'reset'});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=e18-1',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=e29-1',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
@@ -100,8 +99,7 @@ function start(reload) {
 }
 el('reset').onclick=()=>{input.value='';input.readOnly=false;start(busy)}
 el('export').onclick=()=>{
-  const method=prefs.mode==='searchVSS'?'searchVSS on wireVSS · '+manifest.files['wire/search-e17.bin.gz'].sha256.slice(0,12):'wireVSS'
-  const header=[method,manifest.model,manifest.files['wire/chat-e18-22.zip'].sha256.slice(0,12),
+  const header=[prefs.mode,manifest.model,manifest.files['wire/'+prefs.mode+'.zip'].sha256.slice(0,12),
     readerName,manifest.versions[prefs.reader]].join(' · ')
   const file=new Blob([transcript(header,prefs.spelling,turns)],{type:'text/plain;charset=utf-8'})
   const a=node('a','')

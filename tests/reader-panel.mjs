@@ -1,25 +1,66 @@
-import {readFile,writeFile} from 'node:fs/promises'
-import {createSession} from '../docs/session.mjs'
+// Run the release predictor unchanged on three readings of the same scripts.
+import {readFile,writeFile,mkdir} from 'node:fs/promises'
+import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
-const base=new URL('../../sop-wireVM/experiments/e12_social/',import.meta.url)
+import {createSession} from '../docs/session.mjs'
+import {parse} from '../docs/build/wire/points.mjs'
+import {createChat} from '../docs/build/wire/chat.mjs'
+import manifest from '../docs/build/manifest.mjs'
+const base=new URL('../../sop-wireVM/experiments/e17_review/',import.meta.url)
+const out=resolve(import.meta.dirname,'../../external-data/wirevm/e29/reader-panel')
+await mkdir(out,{recursive:true})
 globalThis.fetch=async url=>{
   assert.equal(new URL(url).protocol,'file:')
   return new Response(await readFile(url))
 }
-const {replies}=JSON.parse(await readFile(new URL('volume-17316/social.json',base)))
-for(const reader of ['rvss','brainvss']) {
-  const bot=await createSession(reader,'browser')
-  const rows=[]
-  for(const {session,turn,user,input,reply} of replies) {
-    if(turn==='1')bot.reset()
-    try {
-      const r=await bot.respond(user)
-      rows.push({session,turn,user,reply:r.text,input:r.input,output:r.output,wires:r.wires,drift:r.drift,
-         sameInput:JSON.stringify(r.input)===JSON.stringify(input),sameReply:r.text===reply,
-         readingMs:r.readingMs,generationMs:r.generationMs})
-    } catch(e){rows.push({session,turn,user,reply:'',error:e.message})}
-  }
-  await writeFile(new URL('../../sop-wireVM/experiments/e17_review/wave-10/'+reader+'-live.json',import.meta.url),JSON.stringify(rows,null,2)+'\n')
-  console.log(reader,rows.filter(x=>x.sameInput).length,rows.filter(x=>x.sameReply).length,rows.filter(x=>x.error).length)
-  await bot.close()
+const scripts=[]
+for(const name of ['short','long','fresh']){
+  const cases=JSON.parse(await readFile(new URL(name+'/spacy-direct-inputs.json',base)))
+  scripts.push(...cases.map(r=>({...r,session:name+'/'+r.session})))
 }
+const bytes=async name=>Uint8Array.from(await readFile(new URL('../docs/build/wire/'+name,import.meta.url))).buffer
+const {parseCircuit}=await import('../docs/build/nlu/soplang-nlu.mjs')
+const normalized=rows=>JSON.stringify(rows.map(c=>parse(c,parseCircuit)))
+const data={}
+for(const reader of ['spacy-direct','rvss','brainvss']){
+  const offline=reader==='spacy-direct'
+  const bot=offline?await createChat(await bytes('wireVSS.zip'),await bytes('kernels.wasm'),
+      parseCircuit):await createSession(reader,'browser')
+  const rows=[]
+  for(const {session,turn,user,input,group} of scripts){
+    if(turn==='1')bot.reset()
+    try{
+      const r=await bot.respond(offline?input:user)
+      rows.push({session,turn,user,group,input:r.input??input,text:r.text,output:r.output,status:r.status,
+        readingMs:r.readingMs,generationMs:r.generationMs})
+    }catch(e){rows.push({session,turn,user,group,text:'',error:e.message})}
+  }
+  await writeFile(resolve(out,reader+'.json'),JSON.stringify(rows))
+  data[reader]=rows.filter(r=>r.group==='social')
+  assert.equal(data[reader].length,131)
+  console.log(reader,rows.length,data[reader].filter(r=>!r.text).length)
+  await bot.close?.()
+}
+const report={model:manifest.model,sha256:manifest.files['wire/wireVSS.zip'].sha256,readers:manifest.versions,pairs:[]}
+for(const [first,second] of [['spacy-direct','rvss'],['spacy-direct','brainvss'],['rvss','brainvss']]){
+  const stats={first,second,turns:131,bothAnswered:0,sameInput:0,sameReply:0,sameReadingHistory:0,sameReplyWithSameHistory:0}
+  const firstRows=JSON.parse(await readFile(resolve(out,first+'.json')))
+  const secondRows=JSON.parse(await readFile(resolve(out,second+'.json')))
+  let identical=true
+  for(const [i,a] of firstRows.entries()){
+    const b=secondRows[i]
+    if(a.turn==='1')identical=true
+    const same=!!a.input&&!!b.input&&normalized(a.input)===normalized(b.input)
+    identical=identical&&same
+    if(a.group!=='social')continue
+    const answered=!!(a.text&&b.text)
+    stats.bothAnswered+=Number(answered)
+    stats.sameInput+=Number(same)
+    stats.sameReply+=Number(answered&&a.text===b.text)
+    stats.sameReadingHistory+=Number(identical)
+    stats.sameReplyWithSameHistory+=Number(identical&&answered&&a.text===b.text)
+  }
+  report.pairs.push(stats)
+}
+await writeFile(resolve(out,'summary.json'),JSON.stringify(report,null,2)+'\n')
+console.log(report)

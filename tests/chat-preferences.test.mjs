@@ -7,8 +7,12 @@ test('browser settings persist allowed values and reject stale or unavailable st
   const storage = {getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value)};
   const defaults = {reader: 'rvss', spelling: 'browser', mode: 'wireVSS'};
   assert.deepEqual(readChatPreferences(storage), defaults);
-  assert.equal(saveChatPreferences({reader: 'brainvss', spelling: 'symbolic', mode: 'searchVSS'}, storage), true);
-  assert.deepEqual(readChatPreferences(storage), {reader: 'brainvss', spelling: 'symbolic', mode: 'searchVSS'});
+  assert.equal(saveChatPreferences({reader: 'brainvss', spelling: 'symbolic', mode: 'pointVSA'}, storage), true);
+  assert.deepEqual(readChatPreferences(storage), {reader: 'brainvss', spelling: 'symbolic', mode: 'pointVSA'});
+  saveChatPreferences({...defaults,mode:'circuitVSS'},storage)
+  assert.equal(readChatPreferences(storage).mode,'circuitVSS')
+  stored.set(chatPreferencesKey,'{"mode":"searchVSS"}')
+  assert.equal(readChatPreferences(storage).mode,'wireVSS')
   stored.set(chatPreferencesKey, '{"reader":"rvss","mode":"invalid","spelling":"unknown"}');
   assert.deepEqual(readChatPreferences(storage), {reader: 'rvss', spelling: 'browser', mode: 'wireVSS'});
   stored.set(chatPreferencesKey, '{');
