@@ -7,11 +7,11 @@ Start with toolVSS or switch models in Settings. Check changes and use Undo when
 [Open toolVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=toolVSS) · [Open wireVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=wireVSS) · [Guide](docs/guide.html) · [Training and evaluation](https://github.com/ml-circuits-research/sop-wireVM/tree/main/experiments/editor)
 
 The 2.14 MB toolVSS and 4.02 MB wireVSS archives share the same editor and speech tools.
-The selected reader and shared assets download separately. Help and Examples invoke the catalog directly.
-Typed messages go through the selected model. Inspect steps shows real SOP calls and the outcome.
+The selected reader and shared assets download separately. Help & examples and explicit layout commands call tools directly.
+Translated gestures go through the selected model. Inspect steps shows real SOP calls and the outcome.
 Use the home page for saved preferences. The links above override the mode for one visit.
 
-Earlier text-only experiments, pointVSA and circuitVSS, remain available in Settings.
+The [last text-only build](https://github.com/ml-circuits-research/nlu-demo/tree/a3568ee) is available in Git history.
 All modes run in the browser. The default spell checker is the browser's own. Hybrid spelling loads symbolic-spell on demand.
 
 ## Run the checked-in build

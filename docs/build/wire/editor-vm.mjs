@@ -1,7 +1,7 @@
 // Transactional tool executor. Never expose the proposed calls or their results to an earlier decision.
-import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=voice1'
-import {dimensions,edit,lookup,requireThat as check} from './editor-scene.mjs?v=voice1'
-import {render,verifyImage} from './editor-svg.mjs?v=voice1'
+import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=board1'
+import {dimensions,edit,lookup,requireThat as check} from './editor-scene.mjs?v=board1'
+import {render,verifyImage} from './editor-svg.mjs?v=board1'
 const lower=s=>s.toLowerCase()
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const handle=o=>wire(o.id,'draw.'+o.kind,str('id',o.id),str('label',o.label))
@@ -10,6 +10,7 @@ function view(c,id,o,rev){
   const props=Object.keys(c.cat.property).filter(k=>k!=='label').map(k=>str(k==='background'?'fill':k,o[k]))
   return wire(id,'draw.view',ref('object',o.id),ref('revision',rev),str('label',o.label),...props,
     atom('x',o.x),atom('y',o.y),atom('width',w),atom('height',h),
+    ...(o.font?[atom('font',o.font)]:[]),
     ...(o.kind==='edge'?[ref('from',o.start),ref('to',o.end)]:[]),...o.members.map(k=>ref('member',k)))
 }
 function question(id,[field,anchor,ids]){
@@ -74,8 +75,8 @@ export function parseProgram(program){
   check(calls.length&&calls.at(-1).type,'Incomplete program')
   return calls
 }
-export function begin(c,parse,s,sentences){
-  const state=context(c,s),inputs=perception(c,sentences,s.index)
+export function begin(c,parse,s,sentences,provided=[]){
+  const state=context(c,s),inputs=[...perception(c,sentences,s.index),...provided]
   const mem=new Map(),calls=[],events=[]
   for(const w of [...c.public,...state,...inputs]){
     check(!mem.has(w.id),'Duplicate input wire')
@@ -250,7 +251,7 @@ export function begin(c,parse,s,sentences){
   }
   return {state,inputs,step,finish,events,calls}
 }
-import {sha256} from './drawing-hashes.mjs?v=voice1'
+import {sha256} from './drawing-hashes.mjs?v=board1'
 const encoder=new TextEncoder()
 const digest=svg=>Array.from(sha256(encoder.encode(svg)),b=>b.toString(16).padStart(2,'0')).join('')
 export const program=calls=>calls.map(serialize).join('\n')

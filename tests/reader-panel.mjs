@@ -3,10 +3,21 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 import {createSession} from '../docs/session.mjs'
-import {parse} from '../docs/build/wire/points.mjs'
+function parse(reading,parseCircuit) {
+  const wires=parseCircuit(reading)
+  const index=new Map(wires.map((w,i)=>[w.id,i]))
+  if(!wires.length||index.size!==wires.length)throw Error('Missing or duplicate wire')
+  return wires.map(({type,slots},i)=>[type,slots.map(([k,v])=>{
+    if(v.startsWith('"'))return [k,'str',JSON.parse(v)]
+    if(!v.startsWith('$'))return [k,'atom',v]
+    const j=index.get(v.slice(1))
+    if(j===undefined||j===i)throw Error('Invalid reference')
+    return [k,'ref',j-i]
+  })])
+}
 import {createEditor} from '../docs/build/wire/editor.mjs'
 import manifest from '../docs/build/manifest.mjs'
-const base=new URL('../../sop-wireVM/experiments/e17_review/',import.meta.url)
+const base=new URL('../../sop-wireVM/archive/experiments/e17_review/',import.meta.url)
 const out=resolve(import.meta.dirname,'../../external-data/wirevm/diagram-dialogue/common/reader-panel')
 await mkdir(out,{recursive:true})
 globalThis.fetch=async url=>{

@@ -42,7 +42,7 @@ try{
   assert.equal(await page.textContent('#counts'),'3 nodes · 0 arrows')
   assert.ok(await page.locator('#message').evaluate(e=>e.spellcheck))
   assert.ok(loaded.some(x=>x.endsWith('/toolVSS.zip')))
-  assert.ok(!loaded.some(x=>/brainvss|wireVSS|pointVSA|circuitVSS|spell-assets/.test(x)))
+  assert.ok(!loaded.some(x=>/brainvss|wireVSS|spell-assets/.test(x)))
   assert.ok(await page.evaluate(()=>document.querySelector('#board').getBoundingClientRect().left>=document.querySelector('.thread').getBoundingClientRect().right))
   await picture('desktop')
   await ask('Hello!',/Hi/)

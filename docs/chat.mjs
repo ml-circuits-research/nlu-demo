@@ -1,33 +1,24 @@
-import {attachDictation} from './dictation.mjs?v=voice1'
-import {addFeedback} from './feedback.mjs?v=voice1'
-import {transcript} from './transcript.mjs?v=voice1'
-import {readChatPreferences} from './chat-preferences.mjs?v=voice1'
-import manifest from './build/manifest.mjs?v=voice1'
-import {attachBoard} from './board.mjs?v=voice1'
+import {attachDictation} from './dictation.mjs?v=board1'
+import {addFeedback} from './feedback.mjs?v=board1'
+import {transcript} from './transcript.mjs?v=board1'
+import {readChatPreferences} from './chat-preferences.mjs?v=board1'
+import manifest from './build/manifest.mjs?v=board1'
+import {attachBoard} from './board.mjs?v=board1'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const boardModes=['toolVSS','wireVSS']
 const override=new URL(location.href).searchParams.get('mode')
 if(boardModes.includes(override))prefs.mode=override
-const drawing=boardModes.includes(prefs.mode)
 el('mode-title').textContent=prefs.mode+' · English'
-el('manual').hidden=!drawing
-const model=drawing?manifest.drawing:manifest.model
-document.body.classList.toggle('drawing',drawing)
-el('chat-intro').hidden=el('diagram-link').hidden=drawing
-el('board').hidden=el('drawing-intro').hidden=!drawing
-let controlLabel,blank=false
-const board=drawing?attachBoard((type,label)=>{
-  controlLabel=label
-  state('Updating…',true)
-  worker.postMessage({type})
-}):null
+const model=manifest.drawing
+let blank=false
+const board=attachBoard((control,label)=>submit(control,label))
 const input=el('message'),log=el('log')
 const turns=[]
 let worker,busy=true,ready=false,waiting
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 el('active-reader').textContent=readerName
-el('active-mode').textContent=drawing?prefs.mode:prefs.mode+' · '+model.split(' · ')[0]
+el('active-mode').textContent=prefs.mode
 input.spellcheck=prefs.spelling==='browser'
 input.setAttribute('autocorrect',input.spellcheck?'on':'off')
 el('spelling').textContent=({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
@@ -44,10 +35,10 @@ function update(){
   el('send').disabled=locked||!input.value.trim()
   el('export').disabled=!turns.length
   board?.lock(locked)
-  el('help').disabled=el('samples').disabled=locked
+  el('help').disabled=locked
 }
 function scroll(){el('scroll').scrollTop=el('scroll').scrollHeight}
-if(drawing)window.addEventListener("resize",()=>{if(turns.length)scroll()})
+window.addEventListener("resize",()=>{if(turns.length)scroll()})
 function state(message,active=false,error=false) {
   busy=active
   el('state').textContent=message
@@ -62,45 +53,47 @@ function fail(message) {
 }
 function show(turn) {
   const block=node('article','','reply')
-  const title=node('div',turn.failure?'No decoded reply':'Circuit Chat','who')
+  const title=node('div',turn.failure?'No decoded reply':turn.lesson?'Drawing guide':turn.command?'Direct tool':'Circuit Chat','who')
   block.append(title)
-  if(turn.catalog){
-    block.append(node('p',turn.exampleList?'Choose a step to put it in the message box.':'Drawing and chat tools'))
-    const list=node('div','','reference')
-    for(const [heading,body] of Object.entries(turn.catalog)){
-      const entry=node('details','')
-      entry.append(node('summary',heading))
-      if(turn.exampleList){
-        for(const text of body.split('|')){
-          const b=node('button',text)
-          b.onclick=()=>{if(!busy&&!voice.listening){input.value=text;update();input.focus()}}
-          entry.append(b)
-        }
-      }else entry.append(node('p',body))
-      list.append(entry)
+  if(turn.lesson){
+    const list=node('div','','lesson')
+    for(const {body,example} of turn.lesson.parts){
+      const line=node(example?'button':'p',body)
+      if(example){
+        line.title='Put this example in the message box'
+        line.onclick=()=>{if(!busy&&!voice.listening){input.value=body;update();input.focus()}}
+      }
+      list.append(line)
     }
+    const follow=node('div','','follow')
+    for(const topic of turn.lesson.topics){
+      const button=node('button','Help '+topic)
+      button.onclick=()=>submit({kind:'help',topic},button.textContent)
+      follow.append(button)
+    }
+    list.append(follow)
     block.append(list)
   }else block.append(node('p',turn.failure||turn.text))
-  if(!turn.failure&&!turn.command)addFeedback(block,turn)
+  if(turn.comparison){
+    const {lines,same}=turn.comparison
+    const comparison=node('div','','delta'+(same===false?' different':''))
+    for(const line of lines)comparison.append(node('p',line))
+    block.append(comparison)
+  }
+  if(!turn.failure&&(!turn.fromBoard||turn.comparison?.via==='translated'))addFeedback(block,turn)
   const details=node('details','')
-  details.append(node('summary',drawing?'Inspect steps · '+turn.status:'Inspect circuits · '+turn.wires+' wires'))
-  if(turn.spellChecked){
+  details.append(node('summary','Inspect steps · '+turn.status))
+  if(turn.input.length&&turn.spellChecked){
     const changed=turn.clean!==turn.user
     details.append(node('h3',changed?'Hybrid corrected the input':'Hybrid checked the input · unchanged'))
     if(changed)details.append(node('p',turn.clean))
-  }else if(turn.spelling==='browser')details.append(node('p','Browser spelling · received the submitted text. Native edits are unavailable.'))
-  if(turn.copyRetry)details.append(node('p','Repeated copy detected. This reply used only the current message.'))
-  details.append(node('h3','Input · '+readerName),node('pre',turn.input.join('\n\n')))
-  if(drawing){
-    details.append(node('h3',turn.command?'Direct tool':'Proposed calls'),node('pre',turn.program||'No complete program.'))
-    details.append(node('h3','Execution'),node('pre',turn.trace.map(t=>t.action+(t.result?' → '+t.result:'')).join('\n')))
-    if(turn.status==='refused')details.append(node('p','The entire turn was rolled back.'))
-  }
-  else details.append(node('h3','Output · '+turn.mode),node('pre',turn.output.join('\n\n')))
-  if(drawing&&turn.output.length)details.append(node('h3','Speech · SOP Lang'),node('pre',turn.output.join('\n\n')))
-  if(!drawing&&!turn.failure)details.append(node('p',(turn.drift==null?'':turn.drift+' VSA differences · ')+(turn.cosine==null?'':'Reply cosine '+turn.cosine.toFixed(3)+' · ')+turn.valid.filter(Boolean).length+'/'+turn.valid.length+
-    ' valid circuits · '+turn.status+' · prior exchanges in context '+turn.historyTurns+
-    (turn.repeated?' · sentence reused from previous reply':'')+(turn.trimmed?' · context shortened':'')+' · '+turn.readingMs+' ms reading · '+turn.generationMs+' ms generation'))
+  }else if(turn.input.length&&turn.spelling==='browser')details.append(node('p','Browser spelling · received the submitted text. Native edits are unavailable.'))
+  if(turn.input.length)details.append(node('h3','Input · '+readerName),node('pre',turn.input.join('\n\n')))
+  if(turn.bindings?.length)details.append(node('h3','Values from the controls'),node('pre',turn.bindings.join('\n')))
+  details.append(node('h3',turn.command?'Direct tool':'Proposed calls'),node('pre',turn.program||'No complete program.'))
+  details.append(node('h3','Execution'),node('pre',turn.trace.map(t=>t.action+(t.result?' → '+t.result:'')).join('\n')))
+  if(turn.status==='refused')details.append(node('p','The entire turn was rolled back.'))
+  if(turn.output.length)details.append(node('h3','Speech · SOP Lang'),node('pre',turn.output.join('\n\n')))
   block.append(details)
   log.append(block)
 }
@@ -118,28 +111,24 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=voice1',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=board1',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
     if(data.type==='stage'){state(data.message+'…',true);return}
     if(data.board)board.paint(data.board,data.type==='ready')
-    if(data.type==='board'){
-      turns.push({control:controlLabel})
-      log.append(node('p',controlLabel,'correction'))
-      scroll()
-    }
     if(data.type==='reply'){
       const {board:scene,...reply}=data.reply
-      if(scene)board.paint(scene)
-      const turn={user:waiting.textContent,...reply,rating:null}
+      if(scene)board.paint(scene,false,reply)
+      const turn={user:waiting.textContent,...reply,rating:null,fromBoard:waiting.dataset.board==='true'}
       turns.push(turn)
       if(turn.spellChecked&&turn.user!==turn.clean)log.append(node('p','Hybrid → '+turn.clean,'correction'))
       waiting=null
       show(turn)
       el('timing').textContent=turn.readingMs+turn.generationMs+' ms'
-      if(!turn.command)input.value=''
+      if(!turn.fromBoard)input.value=''
       scroll()
+      if(turn.lesson)log.lastElementChild.scrollIntoView({block:'start'})
     }
     ready=true
     state(readerName+' ready')
@@ -151,7 +140,7 @@ function start(reload,empty=false) {
 }
 function restart(empty){
   voice.abort()
-  if(drawing&&ready&&turns.length&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
+  if(ready&&turns.length&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
   input.value=''
   input.readOnly=false
   start(busy,empty)
@@ -159,7 +148,7 @@ function restart(empty){
 el('reset').onclick=()=>restart(false)
 el('blank').onclick=()=>restart(true)
 el('export').onclick=()=>{
-  const header=[prefs.mode,model+(drawing?(blank?' · blank':' · sample'):''),manifest.files['wire/'+prefs.mode+'.zip'].sha256.slice(0,12),
+  const header=[prefs.mode,model+(blank?' · blank':' · sample'),manifest.files['wire/'+prefs.mode+'.zip'].sha256.slice(0,12),
     readerName,manifest.versions[prefs.reader]].join(' · ')
   const file=new Blob([transcript(header,prefs.spelling,turns)],{type:'text/plain;charset=utf-8'})
   const a=node('a','')
@@ -173,13 +162,13 @@ input.onkeydown=e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)el('composer').requestSubmit()}
 }
 el('composer').onsubmit=e=>{e.preventDefault();submit()}
-el('help').onclick=()=>submit('help')
-el('samples').onclick=()=>submit('examples')
-function submit(command){
+el('help').onclick=()=>submit({kind:'help'},'Help & examples')
+function submit(command,label){
   if(busy||voice.listening||(!command&&!input.value.trim()))return
   el('intro').hidden=true
   input.readOnly=true
-  waiting=node('p',command?(command==='help'?'Help':'Examples'):input.value.trim(),'user')
+  waiting=node('p',command?label:input.value.trim(),command&&command.via!=='translated'?'correction':'user')
+  if(command)waiting.dataset.board='true'
   log.append(waiting)
   state('Reading…',true)
   scroll()

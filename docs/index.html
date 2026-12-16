@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circuit Chat · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=voice1">
-  <script type="module" src="./chat.mjs?v=voice1"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=board1">
+  <script type="module" src="./chat.mjs?v=board1"></script>
 </head>
-<body>
+<body class="drawing">
 <header>
   <a class="brand" href="./"><img src="./mark.svg" alt="" width="30" height="30">Circuit Chat</a>
-  <nav><a id="diagram-link" href="./?mode=toolVSS">Diagram</a><a href="./guide.html">Guide</a><a href="./settings.html">Settings</a></nav>
+  <nav><a href="./guide.html">Guide</a><a href="./settings.html">Settings</a></nav>
 </header>
 <main class="workspace">
   <aside>
@@ -30,10 +30,10 @@
   <section class="thread" aria-label="Chat">
     <div id="scroll">
       <div id="intro">
-        <div id="drawing-intro" hidden>
+        <div id="drawing-intro">
           <div class="eyebrow" id="mode-title"></div>
           <h1>Chat &amp; draw</h1>
-          <p>Describe a change in English. Combine edits in one message, or ask about the board. Undo restores the last drawing.</p>
+          <p>Describe a change in English or click an object to edit it. Try “help arrows” for a guided example.</p>
           <div class="starters" id="examples">
             <button>Connect Client to API.</button>
             <button>Make API bigger and red.</button>
@@ -46,20 +46,11 @@
             <button>Add a node named Cache.</button>
           </div>
         </div>
-        <div id="chat-intro">
-        <img src="./mark.svg" width="62" height="62" alt="">
-        <div class="eyebrow">SOP Lang · conversation lab</div>
-        <h1>How’s your day going?</h1>
-        <p>Try a short conversation in English. Open any reply to inspect its circuits or rate how natural it feels.</p>
-        <div class="starters">
-          <button>Hey, how are you?</button><button>I have some good news!</button><button>I started learning the piano.</button>
-        </div>
-        </div>
       </div>
       <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
     </div>
     <div class="footer">
-      <div id="manual" hidden><button id="help" disabled>Help</button><button id="samples" disabled>Examples</button></div>
+      <div id="manual"><button id="help" disabled>Help &amp; examples</button></div>
       <div class="status"><span id="state" role="status"></span><span id="timing"></span></div>
       <form id="composer">
         <textarea lang="en" spellcheck="true" id="message" rows="2" maxlength="420" aria-label="Message" placeholder="Write a message…" required></textarea>
@@ -71,21 +62,37 @@
       <div id="voice-note" role="status"></div>
     </div>
   </section>
-  <section id="board" aria-label="Diagram board" hidden>
+  <section id="board" aria-label="Diagram board">
     <div class="board-tools">
       <h2>Diagram</h2>
-      <button id="blank" disabled>Blank board</button>
+      <div role="tablist" aria-label="Editor mode" id="board-mode">
+        <button role="tab" id="direct" aria-controls="surface" aria-selected="true">Direct</button>
+        <button role="tab" id="translated" aria-controls="surface" aria-selected="false" tabindex="-1">Translated</button>
+      </div>
+      <button id="add-object" disabled>＋ Add</button>
+      <div class="layout-picker">
+        <button id="layouts" aria-expanded="false" aria-controls="layout-list" disabled>Layout ▾</button>
+        <div id="layout-list" hidden></div>
+      </div>
+      <button id="blank" disabled title="Start with a blank board">Blank</button>
       <button id="undo" disabled>Undo</button>
       <button id="redo" disabled>Redo</button>
       <a id="svg" download="diagram.svg" hidden>↓ SVG</a>
     </div>
+    <div id="mode-note">Edit directly · click an object for properties or drag a node.</div>
+    <div class="board-body" role="tabpanel" aria-labelledby="direct" id="surface">
     <div id="canvas" tabindex="0" aria-label="Diagram preview">
       <div id="sheet">
         <img id="preview" alt="" hidden>
+        <svg id="hit-map" aria-hidden="true"></svg>
         <p id="empty">Loading the board…</p>
       </div>
     </div>
+    <section id="inspector" aria-label="Object properties" hidden></section>
+    </div>
     <div class="board-foot">
+      <select id="objects" aria-label="Objects" disabled><option>Objects</option></select>
+      <button id="legend" aria-pressed="false" disabled>Legend</button>
       <span id="counts" aria-live="polite"></span>
       <div class="zoom">
         <button id="smaller" aria-label="Zoom out">−</button>
