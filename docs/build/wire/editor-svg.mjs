@@ -1,5 +1,5 @@
-import {polygon,connector,midpoint} from './editor-geometry.mjs?v=studio2'
-import {dimensions,measure,nodes,lookup,requireThat as check,round} from './editor-scene.mjs?v=studio2'
+import {polygon,connector,midpoint} from './editor-geometry.mjs?v=studio3'
+import {dimensions,measure,nodes,lookup,requireThat as check,round} from './editor-scene.mjs?v=studio3'
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const tags=(name,attrs,body='')=>'<'+name+' '+Object.entries(attrs).map(([k,v])=>k+'="'+escape(v)+'"').join(' ')+(body?'>'+body+'</'+name+'>':'/>')
 const box=(x,y,width,height,fill,stroke,rx,other={})=>tags('rect',{x,y,width,height,fill,stroke,'stroke-width':2,rx,...other})

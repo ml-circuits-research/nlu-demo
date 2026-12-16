@@ -1,12 +1,12 @@
 // Identical public board, evidence checks, tool contracts and transaction boundaries for all three strategies.
-import {unpack,network} from './editor-network.mjs?v=studio2'
-import {guide,shortcut} from './editor-guide.mjs?v=studio2'
-import {compareGesture} from './editor-intent.mjs?v=studio2'
-import {direct} from './editor-controls.mjs?v=studio2'
-import {initial,start,dimensions,layouts,requireThat as check} from './editor-scene.mjs?v=studio2'
-import {render,verifyImage} from './editor-svg.mjs?v=studio2'
-import {represent,reading,get,serialize} from './editor-wires.mjs?v=studio2'
-import {begin,parseProgram,program,control} from './editor-vm.mjs?v=studio2'
+import {unpack,network} from './editor-network.mjs?v=studio3'
+import {guide,shortcut} from './editor-guide.mjs?v=studio3'
+import {compareGesture} from './editor-intent.mjs?v=studio3'
+import {direct} from './editor-controls.mjs?v=studio3'
+import {initial,start,dimensions,layouts,requireThat as check} from './editor-scene.mjs?v=studio3'
+import {render,verifyImage} from './editor-svg.mjs?v=studio3'
+import {represent,reading,get,serialize} from './editor-wires.mjs?v=studio3'
+import {begin,parseProgram,program,control} from './editor-vm.mjs?v=studio3'
 
 export function sceneText(s){
   const bits=[]

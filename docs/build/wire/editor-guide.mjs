@@ -1,5 +1,5 @@
 // Read-only documentation commands. Only an explicit, complete layout command may edit the drawing.
-import {layouts,nodes} from './editor-scene.mjs?v=studio2'
+import {layouts,nodes} from './editor-scene.mjs?v=studio3'
 
 const topics={
   arrows:'arrow arrows connection connections connector connectors lines line edge edges link links connect direction style label',

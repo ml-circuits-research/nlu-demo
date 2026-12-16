@@ -1,7 +1,7 @@
 // Transactional tool executor. Never expose the proposed calls or their results to an earlier decision.
-import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=studio2'
-import {dimensions,edit,lookup,requireThat as check} from './editor-scene.mjs?v=studio2'
-import {render,verifyImage} from './editor-svg.mjs?v=studio2'
+import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=studio3'
+import {dimensions,edit,lookup,requireThat as check} from './editor-scene.mjs?v=studio3'
+import {render,verifyImage} from './editor-svg.mjs?v=studio3'
 const lower=s=>s.toLowerCase()
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const handle=o=>wire(o.id,'draw.'+o.kind,str('id',o.id),str('label',o.label))
@@ -117,6 +117,7 @@ export function begin(c,parse,s,sentences,provided=[]){
     for(const [k,v] of Object.entries(args)){
       const w=mem.get(v),target=c.types[i][k]
       check(w&&(w.type===target||target==='draw.object'&&object(w)),'Missing or incompatible reference '+v)
+      if(k==='distance')check(evidence.has(v),'Distance needs explicit evidence')
       if(object(w))item(v)
       if(w.type==='draw.revision')check(v===revision,'Stale revision')
       if(w.type==='dialog.turn')check(v==='user','Wrong turn')
@@ -161,6 +162,10 @@ export function begin(c,parse,s,sentences,provided=[]){
     }else if(op==='export'){
       svg=render(c,scene)
       add('svg',ref('by',by),ref('revision',revision),str('digest',digest(svg)))
+    }else if(op==='all'){
+      const list=scene.objects.filter(o=>o.kind==='node')
+      check(list.length>=2,'Not enough nodes')
+      add('selection',ref('source',by),...list.map(n=>ref('member',n.id)))
     }else if(op==='pair'||op==='include'){
       const list=op==='pair'?[a.first,a.second]:[...a.selection,a.member]
       check(new Set(list).size===list.length,'Select distinct nodes.')
@@ -253,7 +258,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   }
   return {state,inputs,step,finish,events,calls}
 }
-import {sha256} from './drawing-hashes.mjs?v=studio2'
+import {sha256} from './drawing-hashes.mjs?v=studio3'
 const encoder=new TextEncoder()
 const digest=svg=>Array.from(sha256(encoder.encode(svg)),b=>b.toString(16).padStart(2,'0')).join('')
 export const program=calls=>calls.map(serialize).join('\n')

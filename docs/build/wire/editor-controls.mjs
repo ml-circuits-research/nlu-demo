@@ -1,7 +1,7 @@
 // Explicit controls supply typed values, independently of the learned policy.
 // The VM still resolves handles, checks the arguments, stages changes and validates the SVG.
-import {str,ref,wire,handle} from './editor-wires.mjs?v=studio2'
-import {lookup,nodes,layouts,requireThat as check} from './editor-scene.mjs?v=studio2'
+import {str,ref,wire,handle} from './editor-wires.mjs?v=studio3'
+import {lookup,nodes,layouts,requireThat as check} from './editor-scene.mjs?v=studio3'
 
 export function direct(session,control){
   const {scene}=session

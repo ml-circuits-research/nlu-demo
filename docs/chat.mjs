@@ -1,9 +1,9 @@
-import {attachDictation} from './dictation.mjs?v=studio2'
-import {addFeedback} from './feedback.mjs?v=studio2'
-import {transcript} from './transcript.mjs?v=studio2'
-import {readChatPreferences} from './chat-preferences.mjs?v=studio2'
-import manifest from './build/manifest.mjs?v=studio2'
-import {attachBoard} from './board.mjs?v=studio2'
+import {attachDictation} from './dictation.mjs?v=studio3'
+import {addFeedback} from './feedback.mjs?v=studio3'
+import {transcript} from './transcript.mjs?v=studio3'
+import {readChatPreferences} from './chat-preferences.mjs?v=studio3'
+import manifest from './build/manifest.mjs?v=studio3'
+import {attachBoard} from './board.mjs?v=studio3'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const boardModes=['toolVSS','wireVSS','toolLLM']
@@ -114,7 +114,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=studio2',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=studio3',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}

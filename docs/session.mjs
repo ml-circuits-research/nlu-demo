@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=studio2'
+import manifest from './build/manifest.mjs?v=studio3'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -19,15 +19,15 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
   const [nlu,readerBytes,model,wasm,editor,catalog]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs?v=studio2'),load('nlu/'+reader+'.zip'),language?null:load('wire/'+mode+'.zip'),language?null:load('wire/kernels.wasm'),
-    import('./build/wire/editor.mjs?v=studio2'),load('wire/catalog.zip')
+    import('./build/nlu/soplang-nlu.mjs?v=studio3'),load('nlu/'+reader+'.zip'),language?null:load('wire/'+mode+'.zip'),language?null:load('wire/kernels.wasm'),
+    import('./build/wire/editor.mjs?v=studio3'),load('wire/catalog.zip')
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,
     ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
   let gemma
   if(language){
-    const [{loadGemma},{unpack}]=await Promise.all([import('./function-gemma.mjs?v=studio2'),import('./build/wire/editor-network.mjs?v=studio2')])
+    const [{loadGemma},{unpack}]=await Promise.all([import('./function-gemma.mjs?v=studio3'),import('./build/wire/editor-network.mjs?v=studio3')])
     gemma=await loadGemma({info:manifest.gemma,load,stage,prompt:editor.prompt,unpack})
   }
   const chat=await editor.createEditor({mode,model,catalog,wasm,generate:gemma?.generate,parse:nlu.parseCircuit,seed:[['Client','blue'],['API','teal'],['Cache','orange']]})

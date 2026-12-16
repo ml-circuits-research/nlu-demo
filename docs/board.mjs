@@ -1,7 +1,7 @@
-import {handles} from './handles.mjs?v=studio2'
-import {floating} from './floating.mjs?v=studio2'
-import {inspector,picker,legend} from './properties.mjs?v=studio2'
-import {intent} from './build/wire/editor-intent.mjs?v=studio2'
+import {handles} from './handles.mjs?v=studio3'
+import {floating} from './floating.mjs?v=studio3'
+import {inspector,picker,legend} from './properties.mjs?v=studio3'
+import {intent} from './build/wire/editor-intent.mjs?v=studio3'
 
 const el=id=>document.getElementById(id)
 const ns='http://www.w3.org/2000/svg'
