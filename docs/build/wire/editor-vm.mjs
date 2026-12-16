@@ -1,7 +1,7 @@
 // Transactional tool executor. Never expose the proposed calls or their results to an earlier decision.
-import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=studio3'
-import {dimensions,edit,lookup,requireThat as check} from './editor-scene.mjs?v=studio3'
-import {render,verifyImage} from './editor-svg.mjs?v=studio3'
+import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=studio4'
+import {dimensions,edit,lookup,requireThat as check} from './editor-scene.mjs?v=studio4'
+import {render,verifyImage} from './editor-svg.mjs?v=studio4'
 const lower=s=>s.toLowerCase()
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const handle=o=>wire(o.id,'draw.'+o.kind,str('id',o.id),str('label',o.label))
@@ -214,7 +214,8 @@ export function begin(c,parse,s,sentences,provided=[]){
         ;[scene,focus]=direction(s,op)
       }else{
         if(op==='bar')check(Object.values(args).every(k=>evidence.has(k)),'Bar chart needs explicit values.')
-        ;[scene,focus]=edit(c,scene,op,a)
+        const newInTurn=op==='set'&&a.property==='shape'&&!s.scene.objects.some(o=>o.id===a.target)
+        ;[scene,focus]=edit(c,scene,op,a,newInTurn)
       }
       const removed=old.objects.filter(o=>!scene.objects.some(n=>o.id===n.id)).map(o=>o.id)
       matches=[]
@@ -258,7 +259,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   }
   return {state,inputs,step,finish,events,calls}
 }
-import {sha256} from './drawing-hashes.mjs?v=studio3'
+import {sha256} from './drawing-hashes.mjs?v=studio4'
 const encoder=new TextEncoder()
 const digest=svg=>Array.from(sha256(encoder.encode(svg)),b=>b.toString(16).padStart(2,'0')).join('')
 export const program=calls=>calls.map(serialize).join('\n')

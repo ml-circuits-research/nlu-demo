@@ -8,6 +8,8 @@ Start with toolVSS or switch models in Settings. Check changes and use Undo when
 
 All three models share the editor and speech tools. toolVSS downloads 2.14 MB of weights and wireVSS 4.02 MB.
 toolLLM uses a [modified FunctionGemma 270M](docs/build/gemma/Notice.txt). Its four ZIPs total 183.67 MB plus about 10 MB for the runtime. Read the [terms](docs/build/gemma/Terms.txt) and [use restrictions](docs/build/gemma/Prohibited-Use.txt).
+Tap the microphone once and say “Layout column, send”, pause, then “Add a star named Spark, send”. Dictation stays on until you stop it or press Escape. The browser may use an online recognition provider. Active layouts apply to new nodes. Dragging a node preserves manual positions until you apply a layout again.
+
 The selected reader and shared assets download separately. Help & examples and explicit layout commands call tools directly.
 Translated describes gestures in English and sends the text through the selected model. Pixel distances and resizes are unreliable. Use Direct for exact edits. Inspect steps shows actual SOP calls and the outcome.
 Use the home page for saved preferences. The links above override the mode for one visit.

@@ -1,5 +1,5 @@
 // A wire has an id, a type, and ordered slots of the form [key, str|atom|ref, value].
-import {hasher} from './editor-network.mjs?v=studio3'
+import {hasher} from './editor-network.mjs?v=studio4'
 export const str=(k,v)=>[k,'str',v],ref=(k,v)=>[k,'ref',v],atom=(k,v)=>[k,'atom',String(v)]
 export const wire=(id,type,...slots)=>({id,type,slots})
 export const get=(w,k,d='')=>w.slots.find(s=>s[0]===k)?.[2]??d

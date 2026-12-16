@@ -1,7 +1,8 @@
-// The browser owns microphone access and recognition. Never submit an utterance automatically.
-export function attachDictation({button,input,note,onChange,recognizer=globalThis.SpeechRecognition??globalThis.webkitSpeechRecognition}){
+// A listening session can span several browser recognition runs. Only final results can send.
+export function attachDictation({button,input,note,onChange,onSend,recognizer=globalThis.SpeechRecognition??globalThis.webkitSpeechRecognition}){
   let session
   const privacy='Your browser may send speech to its recognition provider.'
+  const listening='Listening in English. Say “send” to submit and keep talking. Tap the mic to stop or Esc to cancel.'
   function label(text){
     button.title=text
     button.setAttribute('aria-label',text)
@@ -17,13 +18,14 @@ export function attachDictation({button,input,note,onChange,recognizer=globalThi
     input.readOnly=!!session
     onChange()
   }
-  function end(current,reason='',cancel=false){
+  function end(current,reason,cancel=false){
     if(current!==session)return
+    clearTimeout(current.timer)
     session=null
-    if(cancel)input.value=current.saved
+    if(cancel)input.value=current.original
     update()
-    const caret=cancel?current.start:current.caret
-    input.setSelectionRange(caret,cancel?current.end:caret)
+    const caret=cancel?current.originalStart:current.caret
+    input.setSelectionRange(caret,cancel?current.originalEnd:caret)
     note.textContent=reason||privacy
     if(document.activeElement===button||document.activeElement===input)input.focus()
   }
@@ -31,58 +33,115 @@ export function attachDictation({button,input,note,onChange,recognizer=globalThi
     if(!session)return
     const current=session
     end(current,'Dictation cancelled.',true)
-    try{current.engine.abort()}catch{}
+    try{current.engine?.abort()}catch{}
   }
-  function run(){
-    if(!supported||button.disabled)return
-    if(session){
-      note.textContent='Finishing dictation…'
-      try{session.engine.stop()}catch{abort()}
-      return
+  function commit(current){
+    current.saved=input.value
+    current.start=current.end=current.caret
+  }
+  function write(current,speech){
+    const prefix=current.saved.slice(0,current.start),suffix=current.saved.slice(current.end)
+    const insert=(prefix&&/\S$/.test(prefix)&&!/^[,.?!]/.test(speech)?' ':'')+speech+
+      (suffix&&/^[^\s,.?!]/.test(suffix)?' ':'')
+    if(input.maxLength>0&&prefix.length+insert.length+suffix.length>input.maxLength){
+      end(current,'That command is too long. Try a shorter one.',true)
+      try{current.engine.abort()}catch{}
+      return false
     }
-    const saved=input.value,start=input.selectionStart,endAt=input.selectionEnd
-    const prefix=saved.slice(0,start),suffix=saved.slice(endAt)
+    input.value=prefix+insert+suffix
+    current.caret=prefix.length+insert.length
+    input.setSelectionRange(current.caret,current.caret)
+    input.scrollTop=input.scrollHeight
+    return true
+  }
+  function listen(current){
+    if(session!==current)return
     let engine
-    try{engine=new recognizer()}catch{note.textContent='Could not open speech recognition.';return}
-    const current=session={engine,saved,start,end:endAt,caret:start,heard:false}
+    try{engine=new recognizer()}catch{end(current,'Could not open speech recognition.');return}
+    current.engine=engine
+    let processed=0,finalText=''
+    const active=()=>session===current&&current.engine===engine
     engine.lang='en-US'
     engine.interimResults=true
-    engine.continuous=false
+    engine.continuous=true
     engine.maxAlternatives=1
     engine.onresult=e=>{
-      if(session!==current)return
-      const speech=Array.from(e.results,r=>r[0].transcript.trim()).join(' ').trim()
-      if(!speech)return
-      const insert=(prefix&&/\S$/.test(prefix)&&!/^[,.?!]/.test(speech)?' ':'')+speech+
-        (suffix&&/^[^\s,.?!]/.test(suffix)?' ':'')
-      if(prefix.length+insert.length+suffix.length>input.maxLength&&input.maxLength>0){
-        end(current,'That command is too long. Try a shorter one.',true)
-        try{engine.abort()}catch{}
-        return
+      if(!active())return
+      // The browser repeats older final segments in each event. Consume each just once.
+      const results=Array.from(e.results)
+      while(processed<results.length&&results[processed].isFinal){
+        const part=results[processed++][0].transcript.trim()
+        if(!part)continue
+        const send=/(?:^|[\s,.;:!?])send[.,;:!?]*$/i.exec(part)
+        const words=send?part.slice(0,send.index).trim().replace(/[,;:]+$/,''):part
+        finalText=[finalText,words].filter(Boolean).join(' ')
+        if(send&&!current.stopping){
+          if(finalText&&!write(current,finalText))return
+          const text=finalText?input.value.trim():current.saved.trim()
+          finalText=''
+          if(!text)continue
+          input.value=''
+          current.caret=0
+          commit(current)
+          current.original=''
+          current.originalStart=current.originalEnd=0
+          onSend(text)
+        }
       }
-      current.heard=true
-      input.value=prefix+insert+suffix
-      current.caret=prefix.length+insert.length
-      input.setSelectionRange(current.caret,current.caret)
-      input.scrollTop=input.scrollHeight
+      const interim=results.slice(processed).map(r=>r[0].transcript.trim()).filter(Boolean)
+      const speech=[finalText,...interim].filter(Boolean).join(' ')
+      if(speech)write(current,speech)
+      else{
+        input.value=current.saved
+        input.setSelectionRange(current.start,current.end)
+      }
+    }
+    function restart(){
+      if(!active())return
+      current.engine=null
+      if(current.stopping){end(current,input.value?'Review the text and press Send.':privacy);return}
+      // Silence may close a continuous recognition stream. Carry only confirmed text across runs.
+      if(finalText){
+        if(!write(current,finalText))return
+        commit(current)
+      }else input.value=current.saved
+      current.timer=setTimeout(()=>listen(current),350)
     }
     engine.onerror=e=>{
+      if(!active())return
+      if(e.error==='no-speech'){restart();return}
       const message=({'not-allowed':'Allow microphone access in browser settings to dictate.',
         'service-not-allowed':'Speech recognition is disabled in this browser.',
-        'no-speech':'No speech detected. Try again.',
         'audio-capture':'Microphone unavailable.',
         network:'Browser speech recognition could not connect.'})[e.error]
-      end(current,message||'Dictation stopped. You can type instead.',true)
+      end(current,message||'Dictation stopped. You can type instead.',!finalText)
     }
-    engine.onend=()=>end(current,current.heard?'Review the text and press Send.':'No speech detected. Try again.',!current.heard)
-    update()
-    note.textContent='Listening in English… Tap the mic to stop or press Esc to cancel.'
-    try{engine.start()}catch{end(current,'Could not start dictation. Try again.',true)}
+    engine.onend=restart
+    try{engine.start()}catch{end(current,'Could not start dictation. Try again.')}
   }
-  button.onclick=run
+  button.onclick=()=>{
+    if(!supported||button.disabled)return
+    if(session){
+      const current=session
+      current.stopping=true
+      if(!current.engine){end(current,privacy);return}
+      note.textContent='Finishing dictation…'
+      try{current.engine.stop()}catch{end(current,privacy)}
+      return
+    }
+    const start=input.selectionStart
+    session={saved:input.value,start,end:input.selectionEnd,caret:start,
+      original:input.value,originalStart:start,originalEnd:input.selectionEnd}
+    note.textContent=listening
+    update()
+    listen(session)
+  }
   window.addEventListener('pagehide',abort)
   window.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&session){event.preventDefault();abort()}
   })
-  return {get listening(){return !!session},abort,lock(busy){button.disabled=!supported||busy}}
+  return {get listening(){return !!session},abort,lock(busy){
+    button.disabled=!supported||busy&&!session
+    if(busy)input.readOnly=true
+  }}
 }

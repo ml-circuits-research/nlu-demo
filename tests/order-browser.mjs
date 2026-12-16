@@ -9,7 +9,7 @@ try{
   await page.goto(root+'guide.html')
   for(const mode of ['wireVSS','toolVSS']){
     const results=await page.evaluate(async mode=>{
-      const {createSession}=await import('./session.mjs?v=studio3')
+      const {createSession}=await import('./session.mjs?v=studio4')
       const s=await createSession('rvss','browser',undefined,mode)
       const results=[]
       for(const order of [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]){

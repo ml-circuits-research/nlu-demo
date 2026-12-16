@@ -1,9 +1,9 @@
-import {attachDictation} from './dictation.mjs?v=studio3'
-import {addFeedback} from './feedback.mjs?v=studio3'
-import {transcript} from './transcript.mjs?v=studio3'
-import {readChatPreferences} from './chat-preferences.mjs?v=studio3'
-import manifest from './build/manifest.mjs?v=studio3'
-import {attachBoard} from './board.mjs?v=studio3'
+import {attachDictation} from './dictation.mjs?v=studio4'
+import {addFeedback} from './feedback.mjs?v=studio4'
+import {transcript} from './transcript.mjs?v=studio4'
+import {readChatPreferences} from './chat-preferences.mjs?v=studio4'
+import manifest from './build/manifest.mjs?v=studio4'
+import {attachBoard} from './board.mjs?v=studio4'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const boardModes=['toolVSS','wireVSS','toolLLM']
@@ -31,9 +31,17 @@ function node(tag,content,cls='') {
   n.textContent=content
   return n
 }
-const voice=attachDictation({button:el('mic'),input,note:el('voice-note'),onChange:update})
+const spoken=[]
+function nextSpoken(){
+  if(!busy&&ready&&spoken.length)submit(undefined,spoken.shift(),true)
+}
+const voice=attachDictation({button:el('mic'),input,note:el('voice-note'),onChange:update,
+  onSend(text){spoken.push(text);nextSpoken();update()}})
+
 function update(){
   voice.lock(busy)
+  input.readOnly=busy||voice.listening
+  el('queued').textContent=spoken.length?spoken.length+' queued':''
   const locked=busy||voice.listening
   el('send').disabled=locked||!input.value.trim()
   el('export').disabled=!turns.length
@@ -49,10 +57,12 @@ function state(message,active=false,error=false) {
   update()
 }
 function fail(message) {
+  if(!ready){spoken.length=0;voice.abort()}
   waiting?.remove()
   waiting=null
   if(!ready)el('reset').textContent='Retry loading'
   state(message,!ready,true)
+  nextSpoken()
 }
 function show(turn) {
   const block=node('article','','reply')
@@ -114,7 +124,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=studio3',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=studio4',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
@@ -126,24 +136,25 @@ function start(reload,empty=false) {
       const turn={user:waiting.textContent,...reply,rating:null,fromBoard:waiting.dataset.board==='true'}
       turns.push(turn)
       if(turn.spellChecked&&turn.user!==turn.clean)log.append(node('p','Hybrid → '+turn.clean,'correction'))
+      const dictated=waiting.dataset.spoken==='true'
       waiting=null
       show(turn)
       el('timing').textContent=turn.readingMs+turn.generationMs+' ms'
-      if(!turn.fromBoard)input.value=''
+      if(!turn.fromBoard&&!dictated)input.value=''
       scroll()
       if(turn.lesson)log.lastElementChild.scrollIntoView({block:'start'})
     }
     ready=true
     state((language?'toolLLM':readerName)+' ready')
-    input.readOnly=false
-    if(matchMedia('(pointer:fine)').matches)input.focus()
+    nextSpoken()
+    if(!busy&&!voice.listening&&matchMedia('(pointer:fine)').matches)input.focus()
   }
-  worker.addEventListener('message',({data})=>{if(data.type==='error')input.readOnly=false})
   worker.postMessage({type:'open',...prefs})
 }
 function restart(empty){
   voice.abort()
   if(ready&&turns.length&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
+  spoken.length=0
   input.value=''
   input.readOnly=false
   start(busy,empty)
@@ -166,11 +177,13 @@ input.onkeydown=e=>{
 }
 el('composer').onsubmit=e=>{e.preventDefault();submit()}
 el('help').onclick=()=>submit({kind:'help'},'Help & examples')
-function submit(command,label){
-  if(busy||voice.listening||(!command&&!input.value.trim()))return
+function submit(command,label,dictated=false){
+  const text=command||dictated?label:input.value.trim()
+  if(busy||voice.listening&&!dictated||!text)return
   el('intro').hidden=true
   input.readOnly=true
-  waiting=node('p',command?label:input.value.trim(),command&&command.via!=='translated'?'correction':'user')
+  waiting=node('p',text,command&&command.via!=='translated'?'correction':'user')
+  if(dictated)waiting.dataset.spoken='true'
   if(command)waiting.dataset.board='true'
   log.append(waiting)
   state('Reading…',true)

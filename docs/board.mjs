@@ -1,7 +1,7 @@
-import {handles} from './handles.mjs?v=studio3'
-import {floating} from './floating.mjs?v=studio3'
-import {inspector,picker,legend} from './properties.mjs?v=studio3'
-import {intent} from './build/wire/editor-intent.mjs?v=studio3'
+import {handles} from './handles.mjs?v=studio4'
+import {floating} from './floating.mjs?v=studio4'
+import {inspector,picker,legend} from './properties.mjs?v=studio4'
+import {intent} from './build/wire/editor-intent.mjs?v=studio4'
 
 const el=id=>document.getElementById(id)
 const ns='http://www.w3.org/2000/svg'
@@ -105,7 +105,7 @@ export function attachBoard(submit) {
     el('blank').disabled=el('add-object').disabled=busy||!current
     el('undo').disabled=busy||!current?.canUndo
     el('redo').disabled=busy||!current?.canRedo
-    el('layouts').disabled=busy||!current||current.objects.filter(o=>o.kind==='node').length<2
+    el('layouts').disabled=busy||!current
     select.disabled=el('legend').disabled=busy||!current?.objects.length
     menu.inert=panel.inert=busy
     hits.style.pointerEvents=busy?'none':''
@@ -184,6 +184,13 @@ export function attachBoard(submit) {
     el('empty').textContent='Add your first node in the chat or use + Add.'
     el('message').placeholder=pending?'Answer the question…':'Chat or describe a change…'
     if(!menu.children.length)layoutButtons()
+    const preset=board.layout||'row'
+    const name=preset[0].toUpperCase()+preset.slice(1)
+    const layouts=el('layouts')
+    layouts.textContent=name+' ▾'
+    layouts.title='Layout · '+name+(board.manualLayout?' · manual positions preserved':' · used for new nodes')
+    layouts.setAttribute('aria-label',layouts.title)
+    for(const b of menu.children)b.setAttribute('aria-pressed',String(b.dataset.layout===preset))
     if(selected==='new'&&turn?.status==='changed')selected=current.focus
     if(selected!=='new'&&selected!=='legend'&&!labels.has(selected))selected=''
     if(!objects.length&&selected==='legend')selected=''
