@@ -1,11 +1,11 @@
 export const chatPreferencesKey = 'circuit-chat.preferences';
-const defaults = Object.freeze({reader: 'rvss', spelling: 'browser', mode: 'wireVSS'});
+const defaults = Object.freeze({reader: 'rvss', spelling: 'browser', mode: 'toolVSS'});
 const readers = ['rvss', 'brainvss'];
 const spellingModes = ['off', 'browser', 'symbolic'];
 
 function checked(preferences) {
   return {
-    mode: ['wireVSS', 'pointVSA', 'circuitVSS'].includes(preferences?.mode) ? preferences.mode : defaults.mode,
+    mode: ['toolVSS','wireVSS', 'pointVSA', 'circuitVSS'].includes(preferences?.mode) ? preferences.mode : defaults.mode,
     reader: readers.includes(preferences?.reader) ? preferences.reader : defaults.reader,
     spelling: spellingModes.includes(preferences?.spelling) ? preferences.spelling : defaults.spelling,
   };

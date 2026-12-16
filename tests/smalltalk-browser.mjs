@@ -24,6 +24,10 @@ const ask=async text=>{
   console.log(text,await page.locator('.reply>p').last().textContent(),await page.textContent('#timing'))
 }
 try {
+  await page.addInitScript(()=>{
+    const key='circuit-chat.preferences'
+    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({mode:'wireVSS'}))
+  })
   await page.goto(url)
   assert.equal(await ready(),'rVSS ready')
   assert.equal(await page.locator('#message').evaluate(e=>e.spellcheck),true)

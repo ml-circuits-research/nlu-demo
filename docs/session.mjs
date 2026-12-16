@@ -1,5 +1,5 @@
 import {createChat,DecodeError} from './build/wire/chat.mjs?v=e29-1'
-import manifest from './build/manifest.mjs?v=e29-1'
+import manifest from './build/manifest.mjs?v=draw1'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -13,18 +13,21 @@ async function load(name) {
   if(hex!==spec.sha256)throw Error('Incomplete or outdated '+name+'. Reload the page.')
   return bytes
 }
-export async function createSession(reader,spelling,stage=()=>{},mode='wireVSS') {
-  if(!['wireVSS','pointVSA','circuitVSS'].includes(mode))throw Error('Select a response mode.')
+export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS') {
+  const drawing=mode==='toolVSS'
+  if(!['toolVSS','wireVSS','pointVSA','circuitVSS'].includes(mode))throw Error('Select a response mode.')
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
   const [nlu,readerBytes,model,wasm]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/'+mode+'.zip'),load('wire/kernels.wasm')
+    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/'+mode+'.zip'),drawing?import('./build/wire/drawing.mjs?v=draw1'):load('wire/kernels.wasm')
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,
     ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
-  const chat=await createChat(model,wasm,nlu.parseCircuit,{guard:true})
+  const chat=drawing
+    ?await wasm.createDrawing(model,nlu.parseCircuit,[['Client','blue'],['API','teal'],['Cache','orange']],nlu.validateSyntax)
+    :await createChat(model,wasm,nlu.parseCircuit,{guard:true})
   let spell
   if(spelling==='symbolic') {
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs')
@@ -32,6 +35,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='wireVSS')
   }
   return {
     reset:chat.reset,
+    ...(drawing?{snapshot:chat.snapshot,undo:chat.undo,redo:chat.redo}:{}),
     close:()=>engine.close(),
     async respond(message) {
       const start=performance.now()
@@ -41,13 +45,13 @@ export async function createSession(reader,spelling,stage=()=>{},mode='wireVSS')
       const clean=correction?correction.cleanText:message
       const input=[]
       stage('Reading syntax')
-      for(const sentence of clean.trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"$])/u)) {
+      for(const sentence of drawing?[clean.trim()]:clean.trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"$])/u)) {
         const result=await engine.propose(sentence)
         if(!result.candidates.length)throw Error(result.error||'No valid reading. Try a shorter message.')
         input.push(result.candidates[0].sop)
       }
       const read=performance.now()
-      stage('Generating a reply')
+      stage(drawing?'Planning the edit':'Generating a reply')
       let result
       try {
         result=await chat.respond(input)

@@ -4,9 +4,9 @@ export function transcript(header,spelling,turns){
   const checked=turns.filter(t=>t.spellChecked)
   const changed=checked.filter(t=>t.clean!==t.user)
   const info=spelling==='symbolic'
-    ?'Hybrid checked '+checked.length+'/'+turns.length+' · changed '+changed.length
+    ?'Hybrid checked '+checked.length+'/'+turns.filter(t=>!t.control).length+' · changed '+changed.length
     :spelling==='browser'?'browser (native edits unavailable)':'off'
-  const dialogue=turns.map(t=>[
+  const dialogue=turns.map(t=>t.control?'['+t.control+']':[
     'You: '+line(t.user),
     ...(t.spellChecked&&t.clean!==t.user?['Hybrid: '+line(t.clean)]:[]),
     t.failure?'[No decoded reply · '+line(t.failure)+']':'Bot: '+line(t.text)+(t.rating?' ['+t.rating+']':'')+(t.copyRetry?' [copy retry]':'')

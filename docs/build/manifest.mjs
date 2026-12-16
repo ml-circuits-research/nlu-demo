@@ -1,5 +1,6 @@
 export default {
   "model": "E29 · pass 8",
+  "drawing": "Chat + diagram",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -42,6 +43,30 @@ export default {
     "wire/circuitVSS.zip": {
       "bytes": 29280717,
       "sha256": "ebb077e72ce1b9b656b38e20957ee972f082a523112eb510d4d5fbc3d902682d"
+    },
+    "wire/drawing.mjs": {
+      "bytes": 9842,
+      "sha256": "0cfe7a5d4f04837ebd8ec7ac91a9977baf2c751a4a03816d498770eb964e1c0b"
+    },
+    "wire/drawing-model.mjs": {
+      "bytes": 9243,
+      "sha256": "668b5580e0624a279e4d7c99a8530eedfe7d8e780c2fc80bb74230003b83c571"
+    },
+    "wire/drawing-svg.mjs": {
+      "bytes": 4614,
+      "sha256": "7dffdabd4a0893698395aaf84377ef648ccd1cdcda9c9348482407461e44c016"
+    },
+    "wire/drawing-hashes.mjs": {
+      "bytes": 14463,
+      "sha256": "1bc31e01518f163efa68da731579eba76f66b5091133425c0e1a083d47a2b892"
+    },
+    "wire/drawing-hashes.LICENSE": {
+      "bytes": 1109,
+      "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
+    },
+    "wire/toolVSS.zip": {
+      "bytes": 3219319,
+      "sha256": "dc4fc0e6f9c0c6ed0f77a092a2256334e1af8df1a272b0f333b9ab95ab937bff"
     },
     "nlu/rvss.zip": {
       "bytes": 38457565,

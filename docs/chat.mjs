@@ -1,14 +1,27 @@
-import {transcript} from './transcript.mjs?v=e29-1'
-import {readChatPreferences} from './chat-preferences.mjs?v=e29-1'
-import manifest from './build/manifest.mjs?v=e29-1'
+import {transcript} from './transcript.mjs?v=draw1'
+import {readChatPreferences} from './chat-preferences.mjs?v=draw1'
+import manifest from './build/manifest.mjs?v=draw1'
+import {attachBoard} from './board.mjs?v=draw1'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
+if(new URL(location.href).searchParams.get('mode')==='toolVSS')prefs.mode='toolVSS'
+const drawing=prefs.mode==='toolVSS'
+const model=drawing?manifest.drawing:manifest.model
+document.body.classList.toggle('drawing',drawing)
+el('chat-intro').hidden=el('diagram-link').hidden=drawing
+el('board').hidden=el('drawing-intro').hidden=!drawing
+let controlLabel,blank=false
+const board=drawing?attachBoard((type,label)=>{
+  controlLabel=label
+  state('Updating…',true)
+  worker.postMessage({type})
+}):null
 const input=el('message'),log=el('log')
 const turns=[]
 let worker,busy=true,ready=false,waiting
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 el('active-reader').textContent=readerName
-el('active-mode').textContent=prefs.mode+' · '+manifest.model.split(' · ')[0]
+el('active-mode').textContent=drawing?prefs.mode:prefs.mode+' · '+model.split(' · ')[0]
 input.spellcheck=prefs.spelling==='browser'
 input.setAttribute('autocorrect',input.spellcheck?'on':'off')
 el('spelling').textContent=({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
@@ -18,8 +31,13 @@ function node(tag,content,cls='') {
   n.textContent=content
   return n
 }
-function update(){el('send').disabled=busy||!input.value.trim();el('export').disabled=!turns.length}
+function update(){
+  el('send').disabled=busy||!input.value.trim()
+  el('export').disabled=!turns.length
+  board?.lock(busy)
+}
 function scroll(){el('scroll').scrollTop=el('scroll').scrollHeight}
+if(drawing)window.addEventListener("resize",()=>{if(turns.length)scroll()})
 function state(message,active=false,error=false) {
   busy=active
   el('state').textContent=message
@@ -48,22 +66,27 @@ function show(turn) {
   }
   if(!turn.failure)block.append(rating)
   const details=node('details','')
-  details.append(node('summary','Inspect circuits · '+turn.wires+' wires'))
+  details.append(node('summary',drawing?'Inspect steps · '+turn.status:'Inspect circuits · '+turn.wires+' wires'))
   if(turn.spellChecked){
     const changed=turn.clean!==turn.user
     details.append(node('h3',changed?'Hybrid corrected the input':'Hybrid checked the input · unchanged'))
     if(changed)details.append(node('p',turn.clean))
   }else if(turn.spelling==='browser')details.append(node('p','Browser spelling · received the submitted text. Native edits are unavailable.'))
   if(turn.copyRetry)details.append(node('p','Repeated copy detected. This reply used only the current message.'))
-  for(const [label,sop] of [['Input · '+readerName,turn.input],['Output · '+turn.mode,turn.output]])
-    details.append(node('h3',label),node('pre',sop.join('\n\n')))
-  if(!turn.failure)details.append(node('p',(turn.drift==null?'':turn.drift+' VSA differences · ')+(turn.cosine==null?'':'Reply cosine '+turn.cosine.toFixed(3)+' · ')+turn.valid.filter(Boolean).length+'/'+turn.valid.length+
+  details.append(node('h3','Input · '+readerName),node('pre',turn.input.join('\n\n')))
+  if(drawing)details.append(node('h3','Tool calls'),node('pre',turn.trace.map(t=>t.action+' → '+t.result).join('\n')))
+  else details.append(node('h3','Output · '+turn.mode),node('pre',turn.output.join('\n\n')))
+  if(drawing&&turn.output.length)details.append(node('h3','Speech · SOP Lang'),node('pre',turn.output.join('\n\n')))
+  if(!drawing&&!turn.failure)details.append(node('p',(turn.drift==null?'':turn.drift+' VSA differences · ')+(turn.cosine==null?'':'Reply cosine '+turn.cosine.toFixed(3)+' · ')+turn.valid.filter(Boolean).length+'/'+turn.valid.length+
     ' valid circuits · '+turn.status+' · prior exchanges in context '+turn.historyTurns+
     (turn.repeated?' · sentence reused from previous reply':'')+(turn.trimmed?' · context shortened':'')+' · '+turn.readingMs+' ms reading · '+turn.generationMs+' ms generation'))
   block.append(details)
   log.append(block)
 }
-function start(reload) {
+function start(reload,empty=false) {
+  blank=empty
+  el('examples').hidden=blank
+  el('empty-examples').hidden=!blank
   turns.length=0
   log.replaceChildren()
   waiting=null
@@ -71,16 +94,24 @@ function start(reload) {
   el('timing').textContent=''
   el('reset').innerHTML='<span aria-hidden="true">＋</span> New chat'
   state('Starting…',true)
-  if(!reload&&ready){worker.postMessage({type:'reset'});return}
+  if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=e29-1',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=draw1',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
     if(data.type==='stage'){state(data.message+'…',true);return}
+    if(data.board)board.paint(data.board,data.type==='ready')
+    if(data.type==='board'){
+      turns.push({control:controlLabel})
+      log.append(node('p',controlLabel,'correction'))
+      scroll()
+    }
     if(data.type==='reply'){
-      const turn={user:waiting.textContent,...data.reply,rating:null}
+      const {board:scene,...reply}=data.reply
+      if(scene)board.paint(scene)
+      const turn={user:waiting.textContent,...reply,rating:null}
       turns.push(turn)
       if(turn.spellChecked&&turn.user!==turn.clean)log.append(node('p','Hybrid → '+turn.clean,'correction'))
       waiting=null
@@ -97,9 +128,16 @@ function start(reload) {
   worker.addEventListener('message',({data})=>{if(data.type==='error')input.readOnly=false})
   worker.postMessage({type:'open',...prefs})
 }
-el('reset').onclick=()=>{input.value='';input.readOnly=false;start(busy)}
+function restart(empty){
+  if(drawing&&ready&&turns.length&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
+  input.value=''
+  input.readOnly=false
+  start(busy,empty)
+}
+el('reset').onclick=()=>restart(false)
+el('blank').onclick=()=>restart(true)
 el('export').onclick=()=>{
-  const header=[prefs.mode,manifest.model,manifest.files['wire/'+prefs.mode+'.zip'].sha256.slice(0,12),
+  const header=[prefs.mode,model+(drawing?(blank?' · blank':' · sample'):''),manifest.files['wire/'+prefs.mode+'.zip'].sha256.slice(0,12),
     readerName,manifest.versions[prefs.reader]].join(' · ')
   const file=new Blob([transcript(header,prefs.spelling,turns)],{type:'text/plain;charset=utf-8'})
   const a=node('a','')

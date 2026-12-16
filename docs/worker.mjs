@@ -1,14 +1,16 @@
-import {createSession} from './session.mjs?v=e29-1'
+import {createSession} from './session.mjs?v=draw1'
 let session
 const stage=message=>postMessage({type:'stage',message})
 self.onmessage=async ({data})=>{
   try {
     if(data.type==='open') {
       session=await createSession(data.reader,data.spelling,stage,data.mode)
-      postMessage({type:'ready'})
+      postMessage({type:'ready',board:session.snapshot?.()})
     } else if(data.type==='reset') {
-      session.reset()
-      postMessage({type:'ready'})
+      session.reset(data.blank?[]:undefined)
+      postMessage({type:'ready',board:session.snapshot?.()})
+    } else if(data.type==='undo'||data.type==='redo'){
+      postMessage({type:'board',board:session[data.type](),control:data.type})
     } else if(data.type==='ask') {
       postMessage({type:'reply',reply:await session.respond(data.text)})
     }
