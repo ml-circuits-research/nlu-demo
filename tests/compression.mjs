@@ -27,16 +27,16 @@ try{
         throw Error('Checksum mismatch')
       return bytes
     }
-    const model=await loadGemma({info:manifest.gemma,stage:console.log,prompt,unpack,load})
+    const model=await loadGemma({info:manifest.gemma,stage:console.log,unpack,load})
     for(const {scene,text,tokens} of inputs){
-      const ids=await model.tokenize(prompt(scene,[],text))
+      const ids=await model.tokenize(prompt(scene,text))
       if(JSON.stringify(tokens)!==JSON.stringify(ids))throw Error('Tokenizer disagreement '+text)
     }
     const result=[]
     for(const {scene,text} of inputs){
       const t=performance.now()
       let program='',error=''
-      try{program=await model.generate(scene,[],text)}
+      try{program=await model.generate(prompt(scene,text))}
       catch(e){error=e.message}
       result.push({text,program,error,ms:performance.now()-t})
       if(result.length%16===0)console.log(result.length,'turns',Math.round(performance.now()/1000),'seconds')

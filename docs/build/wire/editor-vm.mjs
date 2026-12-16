@@ -1,7 +1,8 @@
 // Transactional tool executor. Never expose the proposed calls or their results to an earlier decision.
-import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=studio4'
-import {dimensions,edit,lookup,requireThat as check} from './editor-scene.mjs?v=studio4'
-import {render,verifyImage} from './editor-svg.mjs?v=studio4'
+import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=state1'
+import {dimensions,edit,lookup,requireThat as check} from './editor-scene.mjs?v=state1'
+import {render,verifyImage} from './editor-svg.mjs?v=state1'
+import {emptyWorld,dialogueContext,perform} from './editor-dialogue.mjs?v=state1'
 const lower=s=>s.toLowerCase()
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const handle=o=>wire(o.id,'draw.'+o.kind,str('id',o.id),str('label',o.label))
@@ -32,8 +33,9 @@ export function context(c,s){
   state.push(wire('history','draw.history',atom('undo',s.back.length),atom('redo',s.forward.length),str('last',s.last)))
   if(s.pending)state.push(question('pending',s.pending))
   s.scene.bars.forEach((entry,i)=>state.push(bar('bar'+i,entry)))
-  s.names.forEach((entry,i)=>state.push(memory('memory'+i,entry)))
-  return state.concat(s.previous)
+  if(c.dialogue)state.push(...dialogueContext(s.world??emptyWorld()))
+  else s.names.forEach((entry,i)=>state.push(memory('memory'+i,entry)))
+  return state
 }
 function describe(o){
   return o.kind==='node'?o.label+' ('+o.shape+', '+o.colour+', '+o.size+', x='+o.x+', y='+o.y+')':o.kind+' '+(o.label||o.id)
@@ -51,9 +53,9 @@ function stacks(s,op,changed){
   return changed?{back:[...s.back,last],forward:[]}:{}
 }
 export function control(s,op){
-  if(op==='undo'&&s.pending)return {...s,pending:null,previous:[]}
+  if(op==='undo'&&s.pending)return {...s,pending:null}
   const [scene,focus]=direction(s,op)
-  return {...s,...stacks(s,op,true),scene,focus,pending:null,previous:[],last:op+'.'}
+  return {...s,...stacks(s,op,true),scene,focus,pending:null,last:op+'.'}
 }
 export function parseProgram(program){
   const calls=[]
@@ -86,6 +88,7 @@ export function begin(c,parse,s,sentences,provided=[]){
   }
   const evidence=new Set(inputs.map(w=>w.id))
   let {scene,focus,pending,names}=s
+  let world=s.world??emptyWorld()
   let d=0,revision='rev',matches=[],response='',history='',reply='',svg=''
   const id=()=>'d'+(++d)
   const put=w=>{
@@ -125,14 +128,28 @@ export function begin(c,parse,s,sentences,provided=[]){
     }
     const from=events.length
     const by=call(type,args)
-    const op=type.slice(type.indexOf('-')+1)
+    let op=type.slice(type.indexOf('-')+1)
+    if(op==='complete-link'){
+      check(pending,'No open link')
+      const [field,anchor,ids]=pending
+      check((field==='from'||field==='to')&&anchor,'Missing direction or anchor')
+      check(ids.length<2||ids.includes(a.choice),'Not one of the proposed nodes')
+      a[field]=a.choice
+      a[field==='from'?'to':'from']=anchor
+      delete a.choice
+      op='arrow'
+    }
     function answer(text,status='answer',ids=[],removed=[]){
       check(text,'Empty response')
       response=text
       return add('result',ref('by',by),ref('revision',revision),atom('status',status),str('text',text),
                  ...ids.map(k=>ref('object',k)),...removed.map(k=>str('removed',k)))
     }
-    if(op==='help'||op==='examples'){
+    if(c.dialogue?.includes(type)){
+      const updated=perform({book:c.book,op,args,mem,evidence,id,put,answer,index:s.index},world,names)
+      world=updated.world
+      names=updated.names
+    }else if(op==='help'||op==='examples'){
       const entries=op==='help'?c.book.help:c.book.example
       answer(Object.entries(entries).map(([k,v])=>k+' — '+v.replaceAll('|',' → ')).join(' / '))
     }else if(op==='cancel'){
@@ -179,7 +196,7 @@ export function begin(c,parse,s,sentences,provided=[]){
     }else if(op==='ask'||op==='ask-link'){
       pending=[a.problem,a.anchor||'',matches]
       put(question(id(),pending))
-      const custom=a.problem==='which'&&matches.length
+      const custom=(a.problem==='which'&&matches.length)||(a.anchor&&matches.length>1)
       answer(custom?'Which one, '+matches.map(k=>item(k).label).join(' or ')+'?':c.book.issue[a.problem],'question')
     }else if(op==='select'){
       focus=a.target
@@ -253,13 +270,13 @@ export function begin(c,parse,s,sentences,provided=[]){
     check(response&&['draw.result','draw.outcome'].includes(lastWire.type)&&get(lastWire,'by')===calls.at(-1).id,'Unfinished program')
     call('tool.halt',{answer:lastWire.id})
     const last=changed?events.filter(w=>w.type==='draw.result'&&get(w,'status')==='changed').map(w=>get(w,'text')).join(' '):s.last
-    const previous=!pending?[]:s.previous.length?s.previous:turn(inputs.slice(1,1+all(inputs[0],'member').length),s.index,'user')
-    const session={...s,...stacks(s,history,changed),scene,focus,pending,names,previous,last,index:s.index+2}
+    const session={...s,...stacks(s,history,changed),scene,focus,pending,names,last,index:s.index+2}
+    if(c.dialogue)session.world=world
     return {session,requested,calls,events,changed,response,reply,svg}
   }
   return {state,inputs,step,finish,events,calls}
 }
-import {sha256} from './drawing-hashes.mjs?v=studio4'
+import {sha256} from './drawing-hashes.mjs?v=state1'
 const encoder=new TextEncoder()
 const digest=svg=>Array.from(sha256(encoder.encode(svg)),b=>b.toString(16).padStart(2,'0')).join('')
 export const program=calls=>calls.map(serialize).join('\n')

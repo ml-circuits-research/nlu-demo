@@ -42,44 +42,48 @@ export default {
       "sha256": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92"
     },
     "wire/editor.mjs": {
-      "bytes": 8871,
-      "sha256": "1112685d35c403dff54e0f6ef48784922aace7155c9f7cdb7aa3fe65992b6fd7"
+      "bytes": 8749,
+      "sha256": "a9da980d9d28f4a604badcbc866e98b9ea07b4a3faa0b905f8af35db88ca96cd"
     },
     "wire/editor-controls.mjs": {
-      "bytes": 3265,
-      "sha256": "704a026b769927bf3cf7c5ba8edb9562d8039050f44ed0d503df612be47fed2a"
+      "bytes": 3263,
+      "sha256": "c7e800bcef2fd8a2827ffc6a43f1fb5648208cf86d1fcd759bb63376a1096458"
+    },
+    "wire/editor-dialogue.mjs": {
+      "bytes": 7758,
+      "sha256": "557e80168869d234ced3bcdf0a976c4d8ef6aa95ba2f6f2b8b60b26a0e4b976e"
     },
     "wire/editor-guide.mjs": {
-      "bytes": 7119,
-      "sha256": "9b7987f016db8d71ce19acfc399bd80a959bbd4bce6ff200c9f7cc57f6460e84"
+      "bytes": 7118,
+      "sha256": "72530b471008c5fba857554404cec7223ee8a958fc0389155399410bf641a183"
     },
     "wire/editor-geometry.mjs": {
-      "bytes": 5183,
-      "sha256": "0821daea2c405ae3fa1f4c3b7891fa5c957ff8353bccbf81c3263e7f492476e1"
+      "bytes": 5182,
+      "sha256": "bbb540b066f93e887d89cfcd7dde14e5c5d5a23e80e8aa625a6442024b5e3351"
     },
     "wire/editor-intent.mjs": {
-      "bytes": 8537,
-      "sha256": "476daad16ec092d413493f90aecb4d879609db1786d5c68f74e64bf93941d087"
+      "bytes": 8536,
+      "sha256": "4a3e1235e00943c7fe453ebcc3b7b2bfc7d07ead86c1bd8914bb85376cb82301"
     },
     "wire/editor-network.mjs": {
       "bytes": 6981,
       "sha256": "404c66eed72f1d51fdbc3e88b115590b377986d08115ca1df246c3dede64e95e"
     },
     "wire/editor-scene.mjs": {
-      "bytes": 16249,
-      "sha256": "3d7f711cbe135e5c3f100371c6da39d24555546083df07794dab51b8f85b8ed9"
+      "bytes": 16237,
+      "sha256": "10ddeea6d2802059fc5adf531401e48a2a76a065fa03185d2313ab0e90c33852"
     },
     "wire/editor-svg.mjs": {
-      "bytes": 6397,
-      "sha256": "8e900e0cd9492100bbd9dafcc3374aa9f92f9afbd6b557d4d5a54d6627614c9a"
+      "bytes": 6395,
+      "sha256": "f8ecd64644c843681b30d38602a4a7d72b048f508fd3988a95cd220f25934ed2"
     },
     "wire/editor-vm.mjs": {
-      "bytes": 12947,
-      "sha256": "6fbac8e655e8b9030fe25bfec8e2620fa22697a3dda1eb60607b278666cd9255"
+      "bytes": 13599,
+      "sha256": "8958dbbd46a76d5123ee74425ae17ad7f11f04fc61f609b7abbabf07cf0c21dc"
     },
     "wire/editor-wires.mjs": {
-      "bytes": 8871,
-      "sha256": "50dd98ee19411167cfeecd0fc4f19b6090433858307b9f6d240f1a61264657e5"
+      "bytes": 9292,
+      "sha256": "ca0a4570c3f4e0138972d79ae124a8bba15e80a023756a1d5c0ba8092050a020"
     },
     "wire/drawing-hashes.mjs": {
       "bytes": 14463,

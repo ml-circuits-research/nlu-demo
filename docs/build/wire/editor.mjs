@@ -1,12 +1,14 @@
 // Identical public board, evidence checks, tool contracts and transaction boundaries for all three strategies.
-import {unpack,network} from './editor-network.mjs?v=studio4'
-import {guide,shortcut} from './editor-guide.mjs?v=studio4'
-import {compareGesture} from './editor-intent.mjs?v=studio4'
-import {direct} from './editor-controls.mjs?v=studio4'
-import {initial,start,dimensions,layouts,requireThat as check} from './editor-scene.mjs?v=studio4'
-import {render,verifyImage} from './editor-svg.mjs?v=studio4'
-import {represent,reading,get,serialize} from './editor-wires.mjs?v=studio4'
-import {begin,parseProgram,program,control} from './editor-vm.mjs?v=studio4'
+import {unpack,network} from './editor-network.mjs?v=state1'
+import {guide,shortcut} from './editor-guide.mjs?v=state1'
+import {compareGesture} from './editor-intent.mjs?v=state1'
+import {direct} from './editor-controls.mjs?v=state1'
+import {initial,start,dimensions,layouts,requireThat as check} from './editor-scene.mjs?v=state1'
+import {render,verifyImage} from './editor-svg.mjs?v=state1'
+import {represent,reading,get,serialize} from './editor-wires.mjs?v=state1'
+import {begin,parseProgram,program,control} from './editor-vm.mjs?v=state1'
+
+import {dialogueText} from './editor-dialogue.mjs?v=state1'
 
 export function sceneText(s){
   const bits=[]
@@ -21,15 +23,15 @@ export function sceneText(s){
   if(s.scene.bars.length)bits.push('bars '+s.scene.bars.map(([k,v])=>k+' '+v+(Number.isInteger(v)?'.0':'')).join(', '))
   if(s.focus)bits.push('selected '+s.focus)
   if(s.pending)bits.push('waiting '+s.pending[0]+' '+s.pending[1]+' '+s.pending[2].join(' '))
-  for(const [owner,name] of s.names)bits.push(owner+' named '+name)
+  if(s.world)bits.push(...dialogueText(s.world))
+  else for(const [owner,name] of s.names)bits.push(owner+' named '+name)
   bits.push('rev '+s.scene.revision+' undo '+s.back.length+' redo '+s.forward.length)
   if(s.last)bits.push('last edit '+s.last)
   return bits.join('\n')
 }
-export function prompt(session,history,text){
+export function prompt(session,text){
   const clean=s=>s.replaceAll('<','‹').replaceAll('>','›')
-  const prior=history.map(([a,b])=>'User '+clean(a)+'\nAssistant '+clean(b)+'\n').join('')
-  return '<start_of_turn>user\n'+prior+'Board\n'+sceneText(session)+'\nRequest '+clean(text)+'<end_of_turn>\n<start_of_turn>model\n'
+  return '<start_of_turn>user\nBoard\n'+clean(sceneText(session))+'\nRequest '+clean(text)+'<end_of_turn>\n<start_of_turn>model\n'
 }
 
 function trace(vm){
@@ -92,7 +94,7 @@ export async function createEditor({mode,catalog,model,wasm,parse,generate,seed=
   const c=(await unpack(catalog)).get('catalog.json')
   const policy=mode==='toolLLM'?null:await network(model,wasm,c)
   check(policy?policy.mode===mode:typeof generate==='function','Missing or incompatible model')
-  let s,history
+  let s
   function snapshot(){
     const svg=render(c,s.scene)
     verifyImage(c,s.scene,svg)
@@ -102,7 +104,6 @@ export async function createEditor({mode,catalog,model,wasm,parse,generate,seed=
   }
   function reset(nodes=seed){
     s=start(initial(nodes))
-    history=[]
     return snapshot()
   }
   function undo(){
@@ -129,7 +130,7 @@ export async function createEditor({mode,catalog,model,wasm,parse,generate,seed=
           rep.add(vm.step(action))
         }
       }else{
-        raw=await generate(s,history,text)
+        raw=await generate(prompt(s,text))
         for(const action of parseProgram(raw))vm.step(action)
       }
       const result=vm.finish()
@@ -141,16 +142,12 @@ export async function createEditor({mode,catalog,model,wasm,parse,generate,seed=
         // Explicit UI actions update the board and selection but are not dialogue demonstrations.
         s={...result.session,index:s.index}
       }
-      if(!command){
-        s=result.session
-        history.push([text,result.response])
-      }
+      if(!command)s=result.session
       const shown=lesson?lesson.parts.map(p=>p.body).join('\n'):command?.kind==='layout'?'Applied the '+command.preset+' layout.':answer
       return {text:shown,bindings,rawResponse:result.response,status,trace:trace(vm),board:snapshot(),lesson,
         program:program(result.requested),output,sentences:output.length?[result.response]:[],wires:result.calls.length}
     }catch(error){
       // Keep a rejected proposal visible. Never replace it with a different plan.
-      if(!command)history.push([text,''])
       return {bindings,text:'No change. '+error.message,status:'refused',trace:vm?trace(vm):[],program:raw||(vm?program(vm.calls):''),
         board:snapshot(),output:[],sentences:[],wires:vm?.calls.length??0}
     }

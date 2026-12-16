@@ -1,6 +1,6 @@
 // One model per browser worker. The language model only receives public text.
 // The only accepted output consists of SOP calls validated by the shared board.
-export async function loadGemma({info,load,stage,prompt,unpack}){
+export async function loadGemma({info,load,stage,unpack}){
   const {Wllama}=await import('./build/gemma/wllama.mjs?v=4.1.0')
   const wasm=await load('gemma/wllama.wasm')
   const url=URL.createObjectURL(new Blob([wasm],{type:'application/wasm'}))
@@ -27,16 +27,9 @@ export async function loadGemma({info,load,stage,prompt,unpack}){
   return {
     close:()=>llm.exit(),
     tokenize:text=>llm.tokenize(text,{addSpecial:true,parseSpecial:true}),
-    async generate(scene,history,text){
-      // Drop whole earlier exchanges only. Preserve the entire board and current request.
-      let prior=history.slice(-32),request
-      for(;;){
-        request=prompt(scene,prior,text)
-        const tokens=await llm.tokenize(request,{addSpecial:true,parseSpecial:true})
-        if(tokens.length<=2048-384)break
-        if(!prior.length)throw Error('This board and request exceed the model context.')
-        prior=prior.slice(1)
-      }
+    async generate(request){
+      const tokens=await llm.tokenize(request,{addSpecial:true,parseSpecial:true})
+      if(tokens.length>2048-384)throw Error('This board and request exceed the model context.')
       const result=await llm.createCompletion({prompt:request,temperature:0,seed:731,stream:false,
         max_tokens:384,stop:['<end_of_turn>']})
       const choice=result.choices[0]

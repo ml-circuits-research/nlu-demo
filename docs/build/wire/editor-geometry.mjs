@@ -1,5 +1,5 @@
 // Geometry is shared by the committed SVG and the pointer preview. Angles follow SVG y-down.
-import {round} from './editor-scene.mjs?v=studio4'
+import {round} from './editor-scene.mjs?v=state1'
 
 export function polygon(o,custom){
   const [w,h]=o.extent

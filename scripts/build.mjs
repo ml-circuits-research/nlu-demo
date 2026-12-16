@@ -20,7 +20,7 @@ async function store(name,source) {
   if(source&&name.startsWith('wire/')&&name.endsWith('.mjs')){
     // Version transitive imports too. Pages may cache an older module at the unqualified URL.
     const js=await readFile(source,'utf8')
-    const rev='studio4'
+    const rev='state1'
     await writeFile(target,js.replace(/from '([.][/][a-z-]+[.]mjs)'/g,"from '$1?v="+rev+"'"))
   }else if(source)await copyFile(source,target)
   const data=await readFile(target)

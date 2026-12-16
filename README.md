@@ -1,7 +1,7 @@
 # Circuit Chat
 
-We tested dialogue and drawing operations on the same board.<br>
-toolVSS, wireVSS and toolLLM completed 74, 83 and 89 of 128 held-out conversations respectively in the offline test.<br>
+The browser sends each model the current request and structured editor state. The transcript stays in the interface.<br>
+toolVSS, wireVSS and toolLLM completed 74, 83 and 89 of 128 held-out conversations respectively in the earlier offline test that allowed previous messages.<br>
 Start with toolVSS or switch models in Settings. Check changes and use Undo when needed.
 
 [Open toolVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=toolVSS) · [Open wireVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=wireVSS) · [Open toolLLM](https://ml-circuits-research.github.io/nlu-demo/?mode=toolLLM) · [Guide](docs/guide.html) · [Training and evaluation](https://github.com/ml-circuits-research/sop-wireVM/blob/main/experiments/editor/results.md)

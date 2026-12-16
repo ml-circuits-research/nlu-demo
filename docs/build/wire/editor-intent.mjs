@@ -1,4 +1,4 @@
-import {dimensions} from './editor-scene.mjs?v=studio4'
+import {dimensions} from './editor-scene.mjs?v=state1'
 
 const article=word=>(/^[aeiou]/i.test(word)?'an ':'a ')+word
 const pixels=d=>Math.abs(d)+' pixel'+(Math.abs(d)===1?'':'s')

@@ -1,5 +1,5 @@
 // A wire has an id, a type, and ordered slots of the form [key, str|atom|ref, value].
-import {hasher} from './editor-network.mjs?v=studio4'
+import {hasher} from './editor-network.mjs?v=state1'
 export const str=(k,v)=>[k,'str',v],ref=(k,v)=>[k,'ref',v],atom=(k,v)=>[k,'atom',String(v)]
 export const wire=(id,type,...slots)=>({id,type,slots})
 export const get=(w,k,d='')=>w.slots.find(s=>s[0]===k)?.[2]??d
@@ -124,6 +124,8 @@ function evidenceOf(syntax,pair,ordered){
   return v=>evidence.get(v)?.values()??[]
 }
 export function represent(config,state,inputs){
+  if(state.some(w=>!w.type.startsWith('draw.')&&!w.type.startsWith('talk.')))
+    throw Error('Expected only board and world observations')
   const pair=hasher(config.bins)
   const labels=new Set(),paths=new Map(),properties=new Map(),highlight=new Map()
   const handles=[],types=[],features=[],address=new Map(),history=[]
