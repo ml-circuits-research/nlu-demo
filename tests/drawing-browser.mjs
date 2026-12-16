@@ -47,7 +47,7 @@ try{
   await picture('desktop')
   await ask('Hello!',/Hi/)
   await ask('Draw an arrow from the blue node.',/\?$/)
-  await ask('Thanks!',/welcome/)
+  await ask('Thanks!',/welcome|No problem at all/)
   assert.equal(await page.textContent('#undo'),'Cancel')
   assert.equal(await page.textContent('#counts'),'3 nodes · 0 arrows')
   await ask('To API.',/Client → API/)

@@ -23,18 +23,18 @@ export function attachBoard(control) {
   function paint(board,reset=false){
     if(reset)scale(1)
     current=board
-    const {objects,svg,pending}=board
+    const {objects,svg,pending,bars=[]}=board
     const count=kind=>objects.filter(o=>o.kind===kind).length
     const number=(n,word)=>n+' '+word+(n===1?'':'s')
     el('counts').textContent=[number(count('node'),'node'),number(count('edge'),'arrow'),
-      ...(count('group')?[number(count('group'),'group')]:[])].join(' · ')
+      ...(count('group')?[number(count('group'),'group')]:[]),...(bars.length?[number(bars.length,'bar')]:[])].join(' · ')
     el('undo').textContent=pending?'Cancel':'Undo'
     const labels=new Map(objects.map(o=>[o.id,o.label]))
-    preview.alt=objects.map(o=>o.kind==='edge'?labels.get(o.start)+' → '+labels.get(o.end)+' '+o.label:o.colour+' '+o.kind+' '+o.label).join(', ')
+    preview.alt=objects.map(o=>o.kind==='edge'?labels.get(o.start)+' → '+labels.get(o.end)+' '+o.label:o.colour+' '+o.kind+' '+o.label).concat(bars.map(([k,v])=>k+' '+v)).join(', ')
     if(preview.src)URL.revokeObjectURL(preview.src)
     link.href=preview.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}))
-    link.hidden=preview.hidden=!objects.length
-    el('empty').hidden=!!objects.length
+    link.hidden=preview.hidden=!objects.length&&!bars.length
+    el('empty').hidden=!preview.hidden
     el('empty').textContent='Add your first node in the chat.'
     el('message').placeholder=pending?'Answer the question…':'Chat or describe a change…'
   }

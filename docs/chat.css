@@ -173,3 +173,14 @@ aside{flex-wrap:wrap}
  .drawing .footer{padding-block:3px}
  .drawing #message{height:40px}
 }
+.drawing .reply>p{white-space:pre-wrap}
+#manual{display:flex;gap:6px;float:right}
+#manual[hidden]{display:none}
+#manual button{border:0;background:transparent;color:var(--deep);padding:0 3px;font-size:.77rem}
+#manual button:hover{text-decoration:underline}
+.drawing .status{margin-right:122px}
+.reference{margin-bottom:16px}
+.reference details{background:var(--ice);padding:9px 12px;border-radius:10px}
+.reference summary{color:var(--deep);font-weight:600}
+.reference button{display:block;margin-top:7px;text-align:left}
+.reference p{margin:8px 0 0;font-size:.9rem}

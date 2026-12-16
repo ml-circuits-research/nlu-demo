@@ -1,5 +1,5 @@
 import {createChat,DecodeError} from './build/wire/chat.mjs?v=e29-1'
-import manifest from './build/manifest.mjs?v=draw1'
+import manifest from './build/manifest.mjs?v=edit1'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -14,19 +14,20 @@ async function load(name) {
   return bytes
 }
 export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS') {
-  const drawing=mode==='toolVSS'
+  const drawing=['toolVSS','wireVSS'].includes(mode)
   if(!['toolVSS','wireVSS','pointVSA','circuitVSS'].includes(mode))throw Error('Select a response mode.')
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
-  const [nlu,readerBytes,model,wasm]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/'+mode+'.zip'),drawing?import('./build/wire/drawing.mjs?v=draw1'):load('wire/kernels.wasm')
+  const [nlu,readerBytes,model,wasm,editor,catalog]=await Promise.all([
+    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/'+mode+'.zip'),load('wire/kernels.wasm'),
+    drawing?import('./build/wire/editor.mjs?v=edit1'):null,drawing?load('wire/catalog.zip'):null
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,
     ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
   const chat=drawing
-    ?await wasm.createDrawing(model,nlu.parseCircuit,[['Client','blue'],['API','teal'],['Cache','orange']],nlu.validateSyntax)
+    ?await editor.createEditor({mode,model,catalog,wasm,parse:nlu.parseCircuit,seed:[['Client','blue'],['API','teal'],['Cache','orange']]})
     :await createChat(model,wasm,nlu.parseCircuit,{guard:true})
   let spell
   if(spelling==='symbolic') {
@@ -37,7 +38,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
     reset:chat.reset,
     ...(drawing?{snapshot:chat.snapshot,undo:chat.undo,redo:chat.redo}:{}),
     close:()=>engine.close(),
-    async respond(message) {
+    async respond(message,command) {
       const start=performance.now()
       if(!message.trim()||message.length>420)throw Error('Use a short English message of up to 420 characters.')
       if(spell)stage('Checking spelling with Hybrid')
@@ -51,17 +52,17 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
         input.push(result.candidates[0].sop)
       }
       const read=performance.now()
-      stage(drawing?'Planning the edit':'Generating a reply')
+      stage(drawing?'Choosing tools':'Generating a reply')
       let result
       try {
-        result=await chat.respond(input)
+        result=await chat.respond(input,clean,command)
       } catch(error) {
         if(!(error instanceof DecodeError))throw error
         result={status:'undecodable',failure:error.message,text:'',output:[],sentences:[],wires:0}
       }
       const end=performance.now()
       const valid=result.output.map((s,i)=>nlu.validateSyntax(result.sentences[i],s).valid)
-      return {...result,input,clean,spellChecked:!!correction,mode,reader,spelling,valid,readingMs:Math.round(read-start),generationMs:Math.round(end-read)}
+      return {...result,input,clean,command,spellChecked:!!correction,mode,reader,spelling,valid,readingMs:Math.round(read-start),generationMs:Math.round(end-read)}
     }
   }
 }

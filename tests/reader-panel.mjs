@@ -4,10 +4,10 @@ import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
 import {createSession} from '../docs/session.mjs'
 import {parse} from '../docs/build/wire/points.mjs'
-import {createChat} from '../docs/build/wire/chat.mjs'
+import {createEditor} from '../docs/build/wire/editor.mjs'
 import manifest from '../docs/build/manifest.mjs'
 const base=new URL('../../sop-wireVM/experiments/e17_review/',import.meta.url)
-const out=resolve(import.meta.dirname,'../../external-data/wirevm/e29/reader-panel')
+const out=resolve(import.meta.dirname,'../../external-data/wirevm/diagram-dialogue/common/reader-panel')
 await mkdir(out,{recursive:true})
 globalThis.fetch=async url=>{
   assert.equal(new URL(url).protocol,'file:')
@@ -24,13 +24,13 @@ const normalized=rows=>JSON.stringify(rows.map(c=>parse(c,parseCircuit)))
 const data={}
 for(const reader of ['spacy-direct','rvss','brainvss']){
   const offline=reader==='spacy-direct'
-  const bot=offline?await createChat(await bytes('wireVSS.zip'),await bytes('kernels.wasm'),
-      parseCircuit):await createSession(reader,'browser')
+  const bot=offline?await createEditor({mode:'wireVSS',model:await bytes('wireVSS.zip'),wasm:await bytes('kernels.wasm'),
+      catalog:await bytes('catalog.zip'),parse:parseCircuit,seed:[['Client','blue'],['API','teal'],['Cache','orange']]}):await createSession(reader,'browser',undefined,'wireVSS')
   const rows=[]
   for(const {session,turn,user,input,group} of scripts){
     if(turn==='1')bot.reset()
     try{
-      const r=await bot.respond(offline?input:user)
+      const r=await bot.respond(offline?input:user,offline?user:undefined)
       rows.push({session,turn,user,group,input:r.input??input,text:r.text,output:r.output,status:r.status,
         readingMs:r.readingMs,generationMs:r.generationMs})
     }catch(e){rows.push({session,turn,user,group,text:'',error:e.message})}
@@ -41,7 +41,7 @@ for(const reader of ['spacy-direct','rvss','brainvss']){
   console.log(reader,rows.length,data[reader].filter(r=>!r.text).length)
   await bot.close?.()
 }
-const report={model:manifest.model,sha256:manifest.files['wire/wireVSS.zip'].sha256,readers:manifest.versions,pairs:[]}
+const report={model:manifest.drawing,sha256:manifest.files['wire/wireVSS.zip'].sha256,readers:manifest.versions,pairs:[]}
 for(const [first,second] of [['spacy-direct','rvss'],['spacy-direct','brainvss'],['rvss','brainvss']]){
   const stats={first,second,turns:131,bothAnswered:0,sameInput:0,sameReply:0,sameReadingHistory:0,sameReplyWithSameHistory:0}
   const firstRows=JSON.parse(await readFile(resolve(out,first+'.json')))

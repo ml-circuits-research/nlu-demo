@@ -1,11 +1,15 @@
-import {transcript} from './transcript.mjs?v=draw1'
-import {readChatPreferences} from './chat-preferences.mjs?v=draw1'
-import manifest from './build/manifest.mjs?v=draw1'
-import {attachBoard} from './board.mjs?v=draw1'
+import {transcript} from './transcript.mjs?v=edit1'
+import {readChatPreferences} from './chat-preferences.mjs?v=edit1'
+import manifest from './build/manifest.mjs?v=edit1'
+import {attachBoard} from './board.mjs?v=edit1'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
-if(new URL(location.href).searchParams.get('mode')==='toolVSS')prefs.mode='toolVSS'
-const drawing=prefs.mode==='toolVSS'
+const boardModes=['toolVSS','wireVSS']
+const override=new URL(location.href).searchParams.get('mode')
+if(boardModes.includes(override))prefs.mode=override
+const drawing=boardModes.includes(prefs.mode)
+el('mode-title').textContent=prefs.mode+' · English'
+el('manual').hidden=!drawing
 const model=drawing?manifest.drawing:manifest.model
 document.body.classList.toggle('drawing',drawing)
 el('chat-intro').hidden=el('diagram-link').hidden=drawing
@@ -35,6 +39,7 @@ function update(){
   el('send').disabled=busy||!input.value.trim()
   el('export').disabled=!turns.length
   board?.lock(busy)
+  el('help').disabled=el('samples').disabled=busy
 }
 function scroll(){el('scroll').scrollTop=el('scroll').scrollHeight}
 if(drawing)window.addEventListener("resize",()=>{if(turns.length)scroll()})
@@ -53,7 +58,24 @@ function fail(message) {
 function show(turn) {
   const block=node('article','','reply')
   const title=node('div',turn.failure?'No decoded reply':'Circuit Chat','who')
-  block.append(title,node('p',turn.failure||turn.text))
+  block.append(title)
+  if(turn.catalog){
+    block.append(node('p',turn.exampleList?'Choose a step to put it in the message box.':'Drawing and chat tools'))
+    const list=node('div','','reference')
+    for(const [heading,body] of Object.entries(turn.catalog)){
+      const entry=node('details','')
+      entry.append(node('summary',heading))
+      if(turn.exampleList){
+        for(const text of body.split('|')){
+          const b=node('button',text)
+          b.onclick=()=>{if(!busy){input.value=text;update();input.focus()}}
+          entry.append(b)
+        }
+      }else entry.append(node('p',body))
+      list.append(entry)
+    }
+    block.append(list)
+  }else block.append(node('p',turn.failure||turn.text))
   const rating=node('div','','rating')
   for(const label of ['Natural','Awkward','Off topic']) {
     const b=node('button',label)
@@ -64,7 +86,7 @@ function show(turn) {
     }
     rating.append(b)
   }
-  if(!turn.failure)block.append(rating)
+  if(!turn.failure&&!turn.command)block.append(rating)
   const details=node('details','')
   details.append(node('summary',drawing?'Inspect steps · '+turn.status:'Inspect circuits · '+turn.wires+' wires'))
   if(turn.spellChecked){
@@ -74,7 +96,11 @@ function show(turn) {
   }else if(turn.spelling==='browser')details.append(node('p','Browser spelling · received the submitted text. Native edits are unavailable.'))
   if(turn.copyRetry)details.append(node('p','Repeated copy detected. This reply used only the current message.'))
   details.append(node('h3','Input · '+readerName),node('pre',turn.input.join('\n\n')))
-  if(drawing)details.append(node('h3','Tool calls'),node('pre',turn.trace.map(t=>t.action+' → '+t.result).join('\n')))
+  if(drawing){
+    details.append(node('h3',turn.command?'Direct tool':'Proposed calls'),node('pre',turn.program||'No complete program.'))
+    details.append(node('h3','Execution'),node('pre',turn.trace.map(t=>t.action+(t.result?' → '+t.result:'')).join('\n')))
+    if(turn.status==='refused')details.append(node('p','The entire turn was rolled back.'))
+  }
   else details.append(node('h3','Output · '+turn.mode),node('pre',turn.output.join('\n\n')))
   if(drawing&&turn.output.length)details.append(node('h3','Speech · SOP Lang'),node('pre',turn.output.join('\n\n')))
   if(!drawing&&!turn.failure)details.append(node('p',(turn.drift==null?'':turn.drift+' VSA differences · ')+(turn.cosine==null?'':'Reply cosine '+turn.cosine.toFixed(3)+' · ')+turn.valid.filter(Boolean).length+'/'+turn.valid.length+
@@ -97,7 +123,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=draw1',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=edit1',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
@@ -117,7 +143,7 @@ function start(reload,empty=false) {
       waiting=null
       show(turn)
       el('timing').textContent=turn.readingMs+turn.generationMs+' ms'
-      input.value=''
+      if(!turn.command)input.value=''
       scroll()
     }
     ready=true
@@ -150,16 +176,18 @@ input.oninput=update
 input.onkeydown=e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)el('composer').requestSubmit()}
 }
-el('composer').onsubmit=e=>{
-  e.preventDefault()
-  if(busy||!input.value.trim())return
+el('composer').onsubmit=e=>{e.preventDefault();submit()}
+el('help').onclick=()=>submit('help')
+el('samples').onclick=()=>submit('examples')
+function submit(command){
+  if(busy||(!command&&!input.value.trim()))return
   el('intro').hidden=true
   input.readOnly=true
-  waiting=node('p',input.value.trim(),'user')
+  waiting=node('p',command?(command==='help'?'Help':'Examples'):input.value.trim(),'user')
   log.append(waiting)
   state('Reading…',true)
   scroll()
-  worker.postMessage({type:'ask',text:waiting.textContent})
+  worker.postMessage({type:'ask',text:waiting.textContent,command})
 }
 for(const b of document.querySelectorAll('.starters button'))b.onclick=()=>{
   input.value=b.textContent;update();input.focus()

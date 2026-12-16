@@ -1,4 +1,4 @@
-import {createSession} from './session.mjs?v=draw1'
+import {createSession} from './session.mjs?v=edit1'
 let session
 const stage=message=>postMessage({type:'stage',message})
 self.onmessage=async ({data})=>{
@@ -12,7 +12,7 @@ self.onmessage=async ({data})=>{
     } else if(data.type==='undo'||data.type==='redo'){
       postMessage({type:'board',board:session[data.type](),control:data.type})
     } else if(data.type==='ask') {
-      postMessage({type:'reply',reply:await session.respond(data.text)})
+      postMessage({type:'reply',reply:await session.respond(data.text,data.command)})
     }
   } catch(error) {
     postMessage({type:'error',message:error.message??String(error)})

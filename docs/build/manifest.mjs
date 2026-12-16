@@ -1,5 +1,6 @@
 export default {
   "model": "E29 · pass 8",
+  "dataset": "ea34c47d36da28b62941f0b00d4e7f03adfd7b5e49ea16efb56c00dcbee4f189",
   "drawing": "Chat + diagram",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
@@ -32,10 +33,6 @@ export default {
       "bytes": 2782,
       "sha256": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92"
     },
-    "wire/wireVSS.zip": {
-      "bytes": 26722097,
-      "sha256": "5370c875cbc420b70a0c4aa4de13bfd4bafcca085c5662a71e32fe08340632ad"
-    },
     "wire/pointVSA.zip": {
       "bytes": 25474372,
       "sha256": "3763c917968bd16c3af9685d594fea2281e756f92dc2a62b2e53aff1b74fed90"
@@ -44,17 +41,29 @@ export default {
       "bytes": 29280717,
       "sha256": "ebb077e72ce1b9b656b38e20957ee972f082a523112eb510d4d5fbc3d902682d"
     },
-    "wire/drawing.mjs": {
-      "bytes": 9842,
-      "sha256": "0cfe7a5d4f04837ebd8ec7ac91a9977baf2c751a4a03816d498770eb964e1c0b"
+    "wire/editor.mjs": {
+      "bytes": 6638,
+      "sha256": "28b36e7004c3b28aba233122ccb72698107c306723e0c54d4bc7f23c5b8e05c8"
     },
-    "wire/drawing-model.mjs": {
-      "bytes": 9243,
-      "sha256": "668b5580e0624a279e4d7c99a8530eedfe7d8e780c2fc80bb74230003b83c571"
+    "wire/editor-network.mjs": {
+      "bytes": 6662,
+      "sha256": "9a3d0478ac892c7269c272460714c6dba9e350345d6c8a476c0a26bafcee11a2"
     },
-    "wire/drawing-svg.mjs": {
-      "bytes": 4614,
-      "sha256": "7dffdabd4a0893698395aaf84377ef648ccd1cdcda9c9348482407461e44c016"
+    "wire/editor-scene.mjs": {
+      "bytes": 7818,
+      "sha256": "ad4e523ca44d633c18cf4a9d3fd26bae23ba911feb6dd4a4836e5d6869b77884"
+    },
+    "wire/editor-svg.mjs": {
+      "bytes": 7530,
+      "sha256": "773d9958fcc730efcd4c87b1873493b1f56831c41216d7b6172cf3498773fb19"
+    },
+    "wire/editor-vm.mjs": {
+      "bytes": 12338,
+      "sha256": "90853fe3ae40e464a4632eaa278f1addfdd8dc34db6271d79637e90ae72d291a"
+    },
+    "wire/editor-wires.mjs": {
+      "bytes": 7284,
+      "sha256": "cd97b85e543b1dbdf7aa11d3907b116596221513a1fd3812bd1abb5e82ad5756"
     },
     "wire/drawing-hashes.mjs": {
       "bytes": 14463,
@@ -64,9 +73,17 @@ export default {
       "bytes": 1109,
       "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
     },
+    "wire/catalog.zip": {
+      "bytes": 11466,
+      "sha256": "f445450c8a5844f2f2fb9ff22bb0263411d137e418f832351a156797bb97ab62"
+    },
     "wire/toolVSS.zip": {
-      "bytes": 3219319,
-      "sha256": "dc4fc0e6f9c0c6ed0f77a092a2256334e1af8df1a272b0f333b9ab95ab937bff"
+      "bytes": 2140756,
+      "sha256": "e3c79be288522b6f3c1b97b6ce628cde8750d03f164ab5d4deccba962e766fc2"
+    },
+    "wire/wireVSS.zip": {
+      "bytes": 4021862,
+      "sha256": "da59352e7f2d703616f176a2ae149e697aa8bcdc3a805677da24546d39efae8c"
     },
     "nlu/rvss.zip": {
       "bytes": 38457565,

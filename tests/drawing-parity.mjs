@@ -1,7 +1,7 @@
 // Requires the offline Python evaluation corpus. No evaluation text is packaged.
 import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-import {createDrawing} from '../docs/build/wire/drawing.mjs'
+import {createDrawing} from '../../sop-wireVM/browser/drawing.mjs'
 globalThis.fetch=async url=>new Response(await readFile(new URL(url)))
 const nlu=await import('../docs/build/nlu/soplang-nlu.mjs')
 const fixtures=JSON.parse(await readFile(process.argv[2]??'../external-data/wirevm/diagram-dialogue/wording/parity.json'))

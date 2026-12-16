@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circuit Chat · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=draw1">
-  <script type="module" src="./chat.mjs?v=draw1"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=edit1">
+  <script type="module" src="./chat.mjs?v=edit1"></script>
 </head>
 <body>
 <header>
@@ -31,15 +31,15 @@
     <div id="scroll">
       <div id="intro">
         <div id="drawing-intro" hidden>
-          <div class="eyebrow">toolVSS · English</div>
+          <div class="eyebrow" id="mode-title"></div>
           <h1>Chat &amp; draw</h1>
-          <p>Say hello or describe a change to the board. Try one edit at a time. You can undo mistakes.</p>
+          <p>Describe a change in English. Combine edits in one message, or ask about the board. Undo restores the last drawing.</p>
           <div class="starters" id="examples">
             <button>Connect Client to API.</button>
-            <button>What can you do?</button>
-            <button>Make API purple.</button>
+            <button>Make API bigger and red.</button>
+            <button>Move Cache below API.</button>
             <button>Rename Cache to Database.</button>
-            <button>Add a node named Queue.</button>
+            <button>Add a star named Spark.</button>
           </div>
           <div class="starters" id="empty-examples" hidden>
             <button>Add a node named API.</button>
@@ -59,6 +59,7 @@
       <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
     </div>
     <div class="footer">
+      <div id="manual" hidden><button id="help" disabled>Help</button><button id="samples" disabled>Examples</button></div>
       <div class="status"><span id="state" role="status"></span><span id="timing"></span></div>
       <form id="composer">
         <textarea lang="en" spellcheck="true" id="message" rows="2" maxlength="420" aria-label="Message" placeholder="Write a message…" required></textarea>

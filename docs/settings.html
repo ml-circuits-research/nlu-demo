@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Settings · Circuit Chat</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css">
-  <script type="module" src="./settings.mjs?v=draw1"></script>
+  <script type="module" src="./settings.mjs?v=edit1"></script>
 </head>
 <body>
 <header>
@@ -13,8 +13,8 @@
 </header>
 <main class="page"><a href="./">← Chat</a><h1>Settings</h1><section>
 <label for="mode">Response mode</label>
-<select id="mode"><option value="toolVSS">toolVSS · chat and drawing</option><option value="wireVSS">wireVSS · field by field</option><option value="pointVSA">pointVSA · one wire at a time</option><option value="circuitVSS">circuitVSS · whole reply</option></select>
-<p>Choose the model for your next conversation. toolVSS is the default. It chooses between short social replies and diagram edits in the same chat. All four modes work in English. Only the selected model downloads. The experimental whole-reply model needs the most memory and can fail to decode an answer.</p>
+<select id="mode"><option value="toolVSS">toolVSS · chat and drawing</option><option value="wireVSS">wireVSS · chat and drawing</option><option value="pointVSA">pointVSA · one wire at a time</option><option value="circuitVSS">circuitVSS · whole reply</option></select>
+<p>toolVSS (2.14 MB, default) and wireVSS (4.02 MB) choose from the same drawing and dialogue tools. Each can perform several edits in one turn. pointVSA and circuitVSS are earlier chat experiments without a drawing board. Only your selected model downloads. The reader loads separately.</p>
 <label for="reader">Syntax reader</label>
 <select id="reader"><option value="rvss">rVSS</option><option value="brainvss">brainVSS</option></select>
 <p>rVSS is the default. Only the selected reader loads when you open a conversation.</p>
