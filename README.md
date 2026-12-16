@@ -11,6 +11,8 @@ toolLLM uses a [modified FunctionGemma 270M](docs/build/gemma/Notice.txt). Its f
 Tap the microphone once and say “Layout column, send”, pause, then “Add a star named Spark, send”. Dictation stays on until you stop it or press Escape. The browser may use an online recognition provider. Active layouts apply to new nodes. Dragging a node preserves manual positions until you apply a layout again.
 
 The selected reader and shared assets download separately. Help & examples and explicit layout commands call tools directly.
+Chat and Save chat distinguish text, voice, edited dictation, examples, Help and board actions. Direct runs the chosen tool. A shortcut label marks explicit commands like “layout grid”. Dictating “grid layout” asks the selected model to choose the tool.
+
 Translated describes gestures in English and sends the text through the selected model. Pixel distances and resizes are unreliable. Use Direct for exact edits. Inspect steps shows actual SOP calls and the outcome.
 Use the home page for saved preferences. The links above override the mode for one visit.
 

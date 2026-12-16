@@ -1,5 +1,5 @@
 // A listening session can span several browser recognition runs. Only final results can send.
-export function attachDictation({button,input,note,onChange,onSend,recognizer=globalThis.SpeechRecognition??globalThis.webkitSpeechRecognition}){
+export function attachDictation({button,input,note,onChange,onSend,onDraft,recognizer=globalThis.SpeechRecognition??globalThis.webkitSpeechRecognition}){
   let session
   const privacy='Your browser may send speech to its recognition provider.'
   const listening='Listening in English. Say “send” to submit and keep talking. Tap the mic to stop or Esc to cancel.'
@@ -23,6 +23,7 @@ export function attachDictation({button,input,note,onChange,onSend,recognizer=gl
     clearTimeout(current.timer)
     session=null
     if(cancel)input.value=current.original
+    else if(input.value!==current.original)onDraft?.(current.keptText)
     update()
     const caret=cancel?current.originalStart:current.caret
     input.setSelectionRange(caret,cancel?current.originalEnd:caret)
@@ -85,7 +86,8 @@ export function attachDictation({button,input,note,onChange,onSend,recognizer=gl
           commit(current)
           current.original=''
           current.originalStart=current.originalEnd=0
-          onSend(text)
+          onSend(text,current.keptText)
+          current.keptText=false
         }
       }
       const interim=results.slice(processed).map(r=>r[0].transcript.trim()).filter(Boolean)
@@ -131,6 +133,7 @@ export function attachDictation({button,input,note,onChange,onSend,recognizer=gl
     }
     const start=input.selectionStart
     session={saved:input.value,start,end:input.selectionEnd,caret:start,
+      keptText:!!(input.value.slice(0,start)+input.value.slice(input.selectionEnd)).trim(),
       original:input.value,originalStart:start,originalEnd:input.selectionEnd}
     note.textContent=listening
     update()

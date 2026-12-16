@@ -1,9 +1,9 @@
-import {attachDictation} from './dictation.mjs?v=studio4'
+import {attachDictation} from './dictation.mjs?v=studio5'
 import {addFeedback} from './feedback.mjs?v=studio4'
-import {transcript} from './transcript.mjs?v=studio4'
+import {origin,transcript} from './transcript.mjs?v=studio5'
 import {readChatPreferences} from './chat-preferences.mjs?v=studio4'
 import manifest from './build/manifest.mjs?v=studio4'
-import {attachBoard} from './board.mjs?v=studio4'
+import {attachBoard} from './board.mjs?v=studio5'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const boardModes=['toolVSS','wireVSS','toolLLM']
@@ -32,11 +32,28 @@ function node(tag,content,cls='') {
   return n
 }
 const spoken=[]
+let draft='typed'
+function voiceSource(keptText){
+  return keptText&&draft!=='voice'?'mixed':'voice'
+}
+function useExample(text){
+  if(busy||voice.listening)return
+  input.value=text
+  draft='example'
+  update()
+  input.focus()
+}
 function nextSpoken(){
-  if(!busy&&ready&&spoken.length)submit(undefined,spoken.shift(),true)
+  if(!busy&&ready&&spoken.length)submit(undefined,spoken.shift())
 }
 const voice=attachDictation({button:el('mic'),input,note:el('voice-note'),onChange:update,
-  onSend(text){spoken.push(text);nextSpoken();update()}})
+  onDraft(keptText){draft=voiceSource(keptText)},
+  onSend(text,keptText){
+    spoken.push({text,source:voiceSource(keptText)})
+    draft='typed'
+    nextSpoken()
+    update()
+  }})
 
 function update(){
   voice.lock(busy)
@@ -58,7 +75,7 @@ function state(message,active=false,error=false) {
 }
 function fail(message) {
   if(!ready){spoken.length=0;voice.abort()}
-  waiting?.remove()
+  waiting?.container.remove()
   waiting=null
   if(!ready)el('reset').textContent='Retry loading'
   state(message,!ready,true)
@@ -74,7 +91,7 @@ function show(turn) {
       const line=node(example?'button':'p',body)
       if(example){
         line.title='Put this example in the message box'
-        line.onclick=()=>{if(!busy&&!voice.listening){input.value=body;update();input.focus()}}
+        line.onclick=()=>useExample(body)
       }
       list.append(line)
     }
@@ -133,14 +150,15 @@ function start(reload,empty=false) {
     if(data.type==='reply'){
       const {board:scene,...reply}=data.reply
       if(scene)board.paint(scene,false,reply)
-      const turn={user:waiting.textContent,...reply,rating:null,fromBoard:waiting.dataset.board==='true'}
+      const {text:user,source,fromBoard,dictated}=waiting
+      const turn={user,...reply,rating:null,fromBoard,source}
+      waiting.tag.textContent=origin(turn)
       turns.push(turn)
       if(turn.spellChecked&&turn.user!==turn.clean)log.append(node('p','Hybrid → '+turn.clean,'correction'))
-      const dictated=waiting.dataset.spoken==='true'
       waiting=null
       show(turn)
       el('timing').textContent=turn.readingMs+turn.generationMs+' ms'
-      if(!turn.fromBoard&&!dictated)input.value=''
+      if(!fromBoard&&!dictated){input.value='';draft='typed'}
       scroll()
       if(turn.lesson)log.lastElementChild.scrollIntoView({block:'start'})
     }
@@ -156,6 +174,7 @@ function restart(empty){
   if(ready&&turns.length&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
   spoken.length=0
   input.value=''
+  draft='typed'
   input.readOnly=false
   start(busy,empty)
 }
@@ -171,27 +190,30 @@ el('export').onclick=()=>{
   a.click()
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
-input.oninput=update
+input.oninput=()=>{
+  draft=input.value.trim()&&['voice','mixed'].includes(draft)?'mixed':'typed'
+  update()
+}
 input.onkeydown=e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)el('composer').requestSubmit()}
 }
 el('composer').onsubmit=e=>{e.preventDefault();submit()}
 el('help').onclick=()=>submit({kind:'help'},'Help & examples')
-function submit(command,label,dictated=false){
-  const text=command||dictated?label:input.value.trim()
+function submit(command,label){
+  const dictated=!command&&!!label
+  const text=command?label:dictated?label.text:input.value.trim()
+  const source=command?(command.via||'help'):dictated?label.source:draft
   if(busy||voice.listening&&!dictated||!text)return
   el('intro').hidden=true
   input.readOnly=true
-  waiting=node('p',text,command&&command.via!=='translated'?'correction':'user')
-  if(dictated)waiting.dataset.spoken='true'
-  if(command)waiting.dataset.board='true'
-  log.append(waiting)
+  const container=node('div','','request')
+  const tag=node('small',origin({source}),'origin')
+  container.append(tag,node('p',text,command&&command.via!=='translated'?'correction':'user'))
+  waiting={text,source,fromBoard:!!command,dictated,container,tag}
+  log.append(container)
   state('Reading…',true)
   scroll()
-  worker.postMessage({type:'ask',text:waiting.textContent,command})
+  worker.postMessage({type:'ask',text,command})
 }
-for(const b of document.querySelectorAll('.starters button'))b.onclick=()=>{
-  if(voice.listening)return
-  input.value=b.textContent;update();input.focus()
-}
+for(const b of document.querySelectorAll('.starters button'))b.onclick=()=>useExample(b.textContent)
 start(true)

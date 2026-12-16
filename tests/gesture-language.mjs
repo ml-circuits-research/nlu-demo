@@ -1,31 +1,14 @@
 // Diagnostic. Paired descriptions of identical, independently reset gestures. No fallback.
-import {createHash} from 'node:crypto'
-import {readFile,writeFile} from 'node:fs/promises'
+import {stage} from './stage.mjs'
+import {writeFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.env.PLAYWRIGHT_PATH):'playwright-core')
 const root=process.argv[2]??'http://127.0.0.1:8789/'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/usr/bin/chromium',headless:true})
 try{
   const page=await browser.newPage()
-  const candidate=process.env.EDITOR_CANDIDATE
   const modes=process.argv.slice(3)
-  if(candidate){
-    // A local staging build. Only the model/catalog assets and their manifest change.
-    if(!['localhost','127.0.0.1'].includes(new URL(root).hostname)||!modes.length||
-       modes.some(mode=>!['toolVSS','wireVSS'].includes(mode)))throw Error('Choose a local wire model')
-    const {default:manifest}=await import('../docs/build/manifest.mjs')
-    for(const file of ['catalog',...modes]){
-      const name='wire/'+file+'.zip',body=await readFile(candidate+'/'+file+'.zip')
-      manifest.files[name]={bytes:body.length,sha256:createHash('sha256').update(body).digest('hex')}
-      await page.route('**/build/'+name+'*',r=>r.fulfill({body,contentType:'application/zip'}))
-    }
-    const {unpack}=await import('../docs/build/wire/editor-network.mjs')
-    const bytes=Uint8Array.from(await readFile(candidate+'/catalog.zip'))
-    manifest.dataset=(await unpack(bytes.buffer)).get('catalog.json').dataset
-    console.log('Local candidate',manifest.dataset)
-    await page.route('**/build/manifest.mjs*',r=>r.fulfill({body:'export default '+JSON.stringify(manifest),
-      contentType:'application/javascript'}))
-  }
+  await stage(page,root,modes)
   await page.goto(root+'guide.html')
   const report={}
   for(const mode of modes.length?modes:['toolVSS','wireVSS','toolLLM']){

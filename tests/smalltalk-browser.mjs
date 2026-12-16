@@ -55,8 +55,8 @@ try {
   assert.match(header,/wireVSS · Chat \+ diagram/)
   const answers=await page.locator('.reply>p').allTextContents()
   assert.deepEqual(turns,[
-    'You: I finally passed my driving test!\nBot: '+answers[0]+' [Like]',
-    'You: It took me three tries.\nBot: '+answers[1]
+    'You (text): I finally passed my driving test!\nBot: '+answers[0]+' [Like]',
+    'You (text): It took me three tries.\nBot: '+answers[1]
   ])
   assert.doesNotMatch(saved,/syntax\.|generationMs|readingMs/)
   assert.match(await page.locator('details pre').first().textContent(),/syntax\./)
@@ -102,8 +102,8 @@ try {
   await page.click('#export')
   const hybrid=await readFile(await (await again).path(),'utf8')
   assert.match(hybrid,/Hybrid checked 2\/2 · changed 1/)
-  assert.match(hybrid,/You: A new disvoery\.\nHybrid: A new discovery\./)
-  assert.match(hybrid,/You: Hello!\n(?:Bot:|\[No decoded reply)/)
+  assert.match(hybrid,/You \(text\): A new disvoery\.\nHybrid: A new discovery\./)
+  assert.match(hybrid,/You \(text\): Hello!\n(?:Bot:|\[No decoded reply)/)
   assert.equal(await page.locator('.correction').count(),1)
   await page.click('nav a[href="./settings.html"]')
   assert.equal(requests.filter(r=>new URL(r).origin!==new URL(url).origin).length,0)

@@ -43,7 +43,7 @@ export function attachBoard(submit) {
       el(id).tabIndex=id===via?0:-1
     }
     el('surface').setAttribute('aria-labelledby',via)
-    el('mode-note').textContent=via==='direct'?'Drag nodes to move. Select to resize or reshape an arrow.':
+    el('mode-note').textContent=via==='direct'?'Board actions run tools directly. Chat and voice use the model or a shortcut.':
       'The model reads your edit in English. It may ignore distances. Use Direct for precision.'
     el('board').dataset.mode=via
   }

@@ -2,13 +2,16 @@
 import {readFile,writeFile} from 'node:fs/promises'
 import {pathToFileURL, fileURLToPath} from 'node:url'
 import assert from 'node:assert/strict'
+import {stage} from './stage.mjs'
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.env.PLAYWRIGHT_PATH):'playwright-core')
 const root=process.argv[2]??'http://127.0.0.1:8789/'
-const dir=fileURLToPath(new URL('../../external-data/wirevm/diagram-dialogue/common/',import.meta.url))
+const group=process.env.EDITOR_CANDIDATE?'next':'common'
+const dir=fileURLToPath(new URL('../../external-data/wirevm/diagram-dialogue/'+group+'/',import.meta.url))
 const inputs=JSON.parse(await readFile(dir+'compression-inputs.json'))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/usr/bin/chromium',headless:true,args:['--disable-gpu']})
 try{
   const page=await browser.newPage(),other=[]
+  await stage(page,root,['toolLLM'])
   page.on('request',r=>{if(new URL(r.url()).origin!==new URL(root).origin)other.push(r.url())})
   page.on('console',m=>{if(['log','error'].includes(m.type()))console.log(m.text().slice(0,240))})
   await page.goto(root+'guide.html')
