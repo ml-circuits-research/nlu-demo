@@ -28,7 +28,7 @@ async function store(name,source) {
 }
 await mkdir(build+'/wire',{recursive:true})
 await store('wire/kernels.wasm',vm+'/browser/kernels.wasm')
-for(const name of ['editor.mjs','editor-controls.mjs','editor-guide.mjs','editor-geometry.mjs','editor-intent.mjs','editor-network.mjs','editor-scene.mjs','editor-svg.mjs','editor-vm.mjs','editor-wires.mjs',
+for(const name of ['editor.mjs','editor-controls.mjs','editor-dialogue.mjs','editor-guide.mjs','editor-geometry.mjs','editor-intent.mjs','editor-network.mjs','editor-scene.mjs','editor-svg.mjs','editor-vm.mjs','editor-wires.mjs',
                    'drawing-hashes.mjs','drawing-hashes.LICENSE'])
   await store('wire/'+name,resolve(vm,'browser',name))
 for(const name of ['catalog','toolVSS','wireVSS'])await store('wire/'+name+'.zip',resolve(editor,name+'.zip'))
