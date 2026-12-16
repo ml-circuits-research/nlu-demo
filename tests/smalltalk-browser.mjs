@@ -56,7 +56,7 @@ try {
   assert.match(header,/wireVSS · Chat \+ diagram/)
   const answers=await page.locator('.reply>p').allTextContents()
   assert.deepEqual(turns,[
-    'You: I finally passed my driving test!\nBot: '+answers[0]+' [Natural]',
+    'You: I finally passed my driving test!\nBot: '+answers[0]+' [Like]',
     'You: It took me three tries.\nBot: '+answers[1]
   ])
   assert.doesNotMatch(saved,/syntax\.|generationMs|readingMs/)

@@ -1,9 +1,9 @@
 // Identical public board, evidence checks, tool contracts and transaction boundaries for all three strategies.
-import {unpack,network} from './editor-network.mjs?v=edit1'
-import {initial,start,requireThat as check} from './editor-scene.mjs?v=edit1'
-import {render,verifyImage} from './editor-svg.mjs?v=edit1'
-import {represent,reading,get,serialize} from './editor-wires.mjs?v=edit1'
-import {begin,parseProgram,program,control} from './editor-vm.mjs?v=edit1'
+import {unpack,network} from './editor-network.mjs?v=voice1'
+import {initial,start,requireThat as check} from './editor-scene.mjs?v=voice1'
+import {render,verifyImage} from './editor-svg.mjs?v=voice1'
+import {represent,reading,get,serialize} from './editor-wires.mjs?v=voice1'
+import {begin,parseProgram,program,control} from './editor-vm.mjs?v=voice1'
 
 export function sceneText(s){
   const bits=[]
@@ -54,7 +54,7 @@ function summary(vm){
     if(o){
       if(o.kind==='edge')notes.push(labels(o.start)+' → '+labels(o.end)+(o.label?' · '+o.label:'')+(o.style==='solid'?'':' · '+o.style))
       else if(o.kind==='group')notes.push(o.label+' · '+o.members.map(labels).join(', '))
-      else notes.push((created.has(o.id)?'Added ':'')+o.label+' · '+[o.colour,o.size,o.shape].join(' ')+(o.width?' · '+o.width+' × '+o.height:'')+' · ('+o.x+', '+o.y+')')
+      else notes.push((created.has(o.id)?'Added ':'')+o.label+' · '+[o.colour,o.width?'':o.size,o.shape].filter(Boolean).join(' ')+(o.width?' · '+o.width+' × '+o.height:'')+' · ('+o.x+', '+o.y+')')
     }else if(op==='bar')notes.push(scene.bars.map(([k,v])=>k+' '+v).join(' · '))
     else if(op==='clear')notes.push('Cleared the board.')
     else if(op==='clear-chart')notes.push('Cleared the chart.')

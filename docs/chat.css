@@ -184,3 +184,18 @@ aside{flex-wrap:wrap}
 .reference summary{color:var(--deep);font-weight:600}
 .reference button{display:block;margin-top:7px;text-align:left}
 .reference p{margin:8px 0 0;font-size:.9rem}
+#mic,.rating button{display:inline-grid;place-items:center;color:var(--muted)}
+#mic{border-radius:50%;padding:0;flex:0 0 39px;height:39px}
+#mic[aria-pressed=true],.rating button[title="Dislike"][aria-pressed=true]{color:#a1273f;border-color:#e4a3a9;background:#fff0f1}
+#mic[aria-pressed=true] svg{fill:currentColor}
+#voice-note{color:var(--muted);font-size:.74rem;line-height:1.25;margin:7px 2px 0;text-align:center}
+#composer:has(#mic[aria-pressed=true])+#voice-note{color:#a1273f}
+#message{min-width:0}
+.rating button[title="Dislike"] svg{transform:rotate(180deg)}
+.rating button[aria-pressed=true]{color:var(--deep)}
+.rating button,.drawing .rating button{width:36px;height:32px;padding:0;border-radius:9px}
+.feedback{margin-top:10px}
+.feedback textarea{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.93rem;resize:vertical;min-height:60px}
+.feedback textarea:focus{border-color:var(--deep);box-shadow:0 0 0 2px var(--mint)}
+.feedback small{display:block;font-size:.75rem;color:var(--muted);margin-top:5px}
+@media(max-width:760px){#voice-note{font-size:.68rem;margin-top:4px}#composer{gap:6px}}

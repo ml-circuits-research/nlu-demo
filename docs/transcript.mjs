@@ -9,7 +9,8 @@ export function transcript(header,spelling,turns){
   const dialogue=turns.map(t=>t.control?'['+t.control+']':[
     'You: '+line(t.user),
     ...(t.spellChecked&&t.clean!==t.user?['Hybrid: '+line(t.clean)]:[]),
-    t.failure?'[No decoded reply · '+line(t.failure)+']':'Bot: '+line(t.text)+(t.rating?' ['+t.rating+']':'')+(t.copyRetry?' [copy retry]':'')
+    t.failure?'[No decoded reply · '+line(t.failure)+']':'Bot: '+line(t.text)+(t.rating?' ['+t.rating+']':'')+(t.copyRetry?' [copy retry]':''),
+    ...(t.rating==='Dislike'&&t.feedback?.trim()?['Feedback: '+line(t.feedback.trim())]:[])
   ].join('\n'))
   return [header+' · spelling '+info,...dialogue].join('\n\n')+'\n'
 }

@@ -20,3 +20,9 @@ test('a failed decode stays visible without attributing a reply to the model',()
   assert.match(saved,/No decoded reply/)
   assert.doesNotMatch(saved,/Bot:/)
 })
+
+test('keep feedback with its reply and omit cleared notes',()=>{
+  const t={user:'Move it.',text:'Done.',rating:'Dislike',feedback:'Wrong node.\nUse the other one.'}
+  assert.match(transcript('Demo','browser',[t]),/Bot: Done\. \[Dislike\]\nFeedback: Wrong node\.\n  Use the other one\./)
+  assert.doesNotMatch(transcript('Demo','off',[{...t,rating:'Like'}]),/Feedback|Wrong node/)
+})

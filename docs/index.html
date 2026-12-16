@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circuit Chat · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=edit1">
-  <script type="module" src="./chat.mjs?v=edit1"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=voice1">
+  <script type="module" src="./chat.mjs?v=voice1"></script>
 </head>
 <body>
 <header>
@@ -63,9 +63,12 @@
       <div class="status"><span id="state" role="status"></span><span id="timing"></span></div>
       <form id="composer">
         <textarea lang="en" spellcheck="true" id="message" rows="2" maxlength="420" aria-label="Message" placeholder="Write a message…" required></textarea>
+        <button id="mic" type="button" title="Dictate in English" aria-label="Dictate in English" aria-pressed="false" aria-describedby="voice-note" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>
+        </button>
         <button id="send" aria-label="Send message" type="submit" disabled>↑</button>
       </form>
-      <div class="hint">Enter to send · Shift + Enter for a new line</div>
+      <div id="voice-note" role="status"></div>
     </div>
   </section>
   <section id="board" aria-label="Diagram board" hidden>

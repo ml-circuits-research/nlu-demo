@@ -1,7 +1,9 @@
-import {transcript} from './transcript.mjs?v=edit1'
-import {readChatPreferences} from './chat-preferences.mjs?v=edit1'
-import manifest from './build/manifest.mjs?v=edit1'
-import {attachBoard} from './board.mjs?v=edit1'
+import {attachDictation} from './dictation.mjs?v=voice1'
+import {addFeedback} from './feedback.mjs?v=voice1'
+import {transcript} from './transcript.mjs?v=voice1'
+import {readChatPreferences} from './chat-preferences.mjs?v=voice1'
+import manifest from './build/manifest.mjs?v=voice1'
+import {attachBoard} from './board.mjs?v=voice1'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const boardModes=['toolVSS','wireVSS']
@@ -35,11 +37,14 @@ function node(tag,content,cls='') {
   n.textContent=content
   return n
 }
+const voice=attachDictation({button:el('mic'),input,note:el('voice-note'),onChange:update})
 function update(){
-  el('send').disabled=busy||!input.value.trim()
+  voice.lock(busy)
+  const locked=busy||voice.listening
+  el('send').disabled=locked||!input.value.trim()
   el('export').disabled=!turns.length
-  board?.lock(busy)
-  el('help').disabled=el('samples').disabled=busy
+  board?.lock(locked)
+  el('help').disabled=el('samples').disabled=locked
 }
 function scroll(){el('scroll').scrollTop=el('scroll').scrollHeight}
 if(drawing)window.addEventListener("resize",()=>{if(turns.length)scroll()})
@@ -68,7 +73,7 @@ function show(turn) {
       if(turn.exampleList){
         for(const text of body.split('|')){
           const b=node('button',text)
-          b.onclick=()=>{if(!busy){input.value=text;update();input.focus()}}
+          b.onclick=()=>{if(!busy&&!voice.listening){input.value=text;update();input.focus()}}
           entry.append(b)
         }
       }else entry.append(node('p',body))
@@ -76,17 +81,7 @@ function show(turn) {
     }
     block.append(list)
   }else block.append(node('p',turn.failure||turn.text))
-  const rating=node('div','','rating')
-  for(const label of ['Natural','Awkward','Off topic']) {
-    const b=node('button',label)
-    b.setAttribute('aria-pressed','false')
-    b.onclick=()=>{
-      turn.rating=turn.rating===label?null:label
-      for(const btn of rating.children)btn.setAttribute('aria-pressed',String(turn.rating===btn.textContent))
-    }
-    rating.append(b)
-  }
-  if(!turn.failure&&!turn.command)block.append(rating)
+  if(!turn.failure&&!turn.command)addFeedback(block,turn)
   const details=node('details','')
   details.append(node('summary',drawing?'Inspect steps · '+turn.status:'Inspect circuits · '+turn.wires+' wires'))
   if(turn.spellChecked){
@@ -123,7 +118,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=edit1',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=voice1',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
@@ -155,6 +150,7 @@ function start(reload,empty=false) {
   worker.postMessage({type:'open',...prefs})
 }
 function restart(empty){
+  voice.abort()
   if(drawing&&ready&&turns.length&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
   input.value=''
   input.readOnly=false
@@ -180,7 +176,7 @@ el('composer').onsubmit=e=>{e.preventDefault();submit()}
 el('help').onclick=()=>submit('help')
 el('samples').onclick=()=>submit('examples')
 function submit(command){
-  if(busy||(!command&&!input.value.trim()))return
+  if(busy||voice.listening||(!command&&!input.value.trim()))return
   el('intro').hidden=true
   input.readOnly=true
   waiting=node('p',command?(command==='help'?'Help':'Examples'):input.value.trim(),'user')
@@ -190,6 +186,7 @@ function submit(command){
   worker.postMessage({type:'ask',text:waiting.textContent,command})
 }
 for(const b of document.querySelectorAll('.starters button'))b.onclick=()=>{
+  if(voice.listening)return
   input.value=b.textContent;update();input.focus()
 }
 start(true)

@@ -1,5 +1,5 @@
 import {createChat,DecodeError} from './build/wire/chat.mjs?v=e29-1'
-import manifest from './build/manifest.mjs?v=edit1'
+import manifest from './build/manifest.mjs?v=voice1'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -21,7 +21,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
   const [nlu,readerBytes,model,wasm,editor,catalog]=await Promise.all([
     import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/'+mode+'.zip'),load('wire/kernels.wasm'),
-    drawing?import('./build/wire/editor.mjs?v=edit1'):null,drawing?load('wire/catalog.zip'):null
+    drawing?import('./build/wire/editor.mjs?v=voice1'):null,drawing?load('wire/catalog.zip'):null
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,

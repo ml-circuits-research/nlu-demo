@@ -1,7 +1,7 @@
 // Transactional tool executor. Never expose the proposed calls or their results to an earlier decision.
-import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=edit1'
-import {edit,lookup,requireThat as check} from './editor-scene.mjs?v=edit1'
-import {dimensions,render,verifyImage} from './editor-svg.mjs?v=edit1'
+import {wire,str,atom,ref,get,all,object,turn,perception,reading,serialize} from './editor-wires.mjs?v=voice1'
+import {dimensions,edit,lookup,requireThat as check} from './editor-scene.mjs?v=voice1'
+import {render,verifyImage} from './editor-svg.mjs?v=voice1'
 const lower=s=>s.toLowerCase()
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 const handle=o=>wire(o.id,'draw.'+o.kind,str('id',o.id),str('label',o.label))
@@ -250,7 +250,7 @@ export function begin(c,parse,s,sentences){
   }
   return {state,inputs,step,finish,events,calls}
 }
-import {sha256} from './drawing-hashes.mjs?v=edit1'
+import {sha256} from './drawing-hashes.mjs?v=voice1'
 const encoder=new TextEncoder()
 const digest=svg=>Array.from(sha256(encoder.encode(svg)),b=>b.toString(16).padStart(2,'0')).join('')
 export const program=calls=>calls.map(serialize).join('\n')
