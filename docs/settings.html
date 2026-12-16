@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Settings · Circuit Chat</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css">
-  <script type="module" src="./settings.mjs?v=board1"></script>
+  <script type="module" src="./settings.mjs?v=studio2"></script>
 </head>
 <body>
 <header>
@@ -13,8 +13,9 @@
 </header>
 <main class="page"><a href="./">← Chat</a><h1>Settings</h1><section>
 <label for="mode">Response mode</label>
-<select id="mode"><option value="toolVSS">toolVSS · chat and drawing</option><option value="wireVSS">wireVSS · chat and drawing</option></select>
-<p>toolVSS (2.14 MB, default) and wireVSS (4.02 MB) choose from the same drawing and dialogue tools. Each can perform several edits in one turn. Only your selected model downloads. The reader loads separately.</p>
+<select id="mode"><option value="toolVSS">toolVSS · chat and drawing</option><option value="wireVSS">wireVSS · chat and drawing</option><option value="toolLLM">toolLLM · FunctionGemma 270M</option></select>
+<p>toolVSS (2.14 MB, default), wireVSS (4.02 MB) and toolLLM choose from the same drawing and dialogue tools. Each can perform several edits in one turn. Only your selected model downloads. The reader loads separately.</p>
+<p id="language-note" hidden>toolLLM downloads <strong id="model-size"></strong> of weights and a 10 MB runtime on first use. It reads text and the board directly. The editor uses the syntax reader to verify values. This is a <a href="./build/gemma/Notice.txt">modified FunctionGemma model</a>. The <a href="./build/gemma/Terms.txt">Gemma Terms of Use</a>, including section 3.2 and the <a href="./build/gemma/Prohibited-Use.txt">Prohibited Use Policy</a>, apply to all use and distribution.</p>
 <label for="reader">Syntax reader</label>
 <select id="reader"><option value="rvss">rVSS</option><option value="brainvss">brainVSS</option></select>
 <p>rVSS is the default. Only the selected reader loads when you open a conversation.</p>

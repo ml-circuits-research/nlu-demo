@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circuit Chat · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=board1">
-  <script type="module" src="./chat.mjs?v=board1"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=studio2">
+  <script type="module" src="./chat.mjs?v=studio2"></script>
 </head>
 <body class="drawing">
 <header>
@@ -33,6 +33,7 @@
         <div id="drawing-intro">
           <div class="eyebrow" id="mode-title"></div>
           <h1>Chat &amp; draw</h1>
+          <p id="terms" hidden>Modified FunctionGemma 270M · <span id="bytes"></span>. <a href="./build/gemma/Terms.txt">Gemma Terms</a> and <a href="./build/gemma/Prohibited-Use.txt">use restrictions</a> apply.</p>
           <p>Describe a change in English or click an object to edit it. Try “help arrows” for a guided example.</p>
           <div class="starters" id="examples">
             <button>Connect Client to API.</button>
@@ -79,7 +80,7 @@
       <button id="redo" disabled>Redo</button>
       <a id="svg" download="diagram.svg" hidden>↓ SVG</a>
     </div>
-    <div id="mode-note">Edit directly · click an object for properties or drag a node.</div>
+    <div id="mode-note">Drag nodes to move. Select to resize or reshape an arrow.</div>
     <div class="board-body" role="tabpanel" aria-labelledby="direct" id="surface">
     <div id="canvas" tabindex="0" aria-label="Diagram preview">
       <div id="sheet">

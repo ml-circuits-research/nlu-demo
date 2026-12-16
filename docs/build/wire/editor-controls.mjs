@@ -1,7 +1,7 @@
 // Explicit controls supply typed values, independently of the learned policy.
 // The VM still resolves handles, checks the arguments, stages changes and validates the SVG.
-import {str,ref,wire,handle} from './editor-wires.mjs?v=board1'
-import {lookup,nodes,layouts,requireThat as check} from './editor-scene.mjs?v=board1'
+import {str,ref,wire,handle} from './editor-wires.mjs?v=studio2'
+import {lookup,nodes,layouts,requireThat as check} from './editor-scene.mjs?v=studio2'
 
 export function direct(session,control){
   const {scene}=session
@@ -34,7 +34,7 @@ export function direct(session,control){
     else if(kind==='reverse')add(kind,{edge:target})
     else if(kind==='properties'){
       const has=k=>Object.hasOwn(fields,k)
-      const set=(key,val)=>add('set',{target,property:key==='font'?value(key):'p.'+key,value:value(val)})
+      const set=(key,val)=>add('set',{target,property:['font','route','tail','tip'].includes(key)?value(key):'p.'+key,value:value(val)})
       for(const key of ['label','shape','colour','background','style','font']){
         if(has(key))set(key,fields[key])
       }
@@ -51,6 +51,7 @@ export function direct(session,control){
         if(has('end'))moveEnd()
         if(has('start')&&fields.start===o.end)moveStart()
       }
+      for(const k of ['route','tail','tip'])if(has(k))set(k,fields[k])
       check(steps.length,'Change a property before applying.')
     }else throw Error('Unknown board control.')
   }

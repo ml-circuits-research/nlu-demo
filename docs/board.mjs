@@ -1,5 +1,7 @@
-import {inspector,picker,legend} from './properties.mjs?v=board1'
-import {intent} from './build/wire/editor-intent.mjs?v=board1'
+import {handles} from './handles.mjs?v=studio2'
+import {floating} from './floating.mjs?v=studio2'
+import {inspector,picker,legend} from './properties.mjs?v=studio2'
+import {intent} from './build/wire/editor-intent.mjs?v=studio2'
 
 const el=id=>document.getElementById(id)
 const ns='http://www.w3.org/2000/svg'
@@ -28,7 +30,12 @@ function layoutIcon(name){
 export function attachBoard(submit) {
   const preview=el('preview'),link=el('svg'),sheet=el('sheet'),hits=el('hit-map'),panel=el('inspector')
   const menu=el('layout-list'),select=el('objects')
-  let current,zoom=1,busy=true,via='direct',selected='',drag
+  let current,zoom=1,busy=true,via='direct',selected='',frame
+  const place=floating(panel,el('surface'))
+  const edit=handles(hits,(id,fields,gesture)=>{
+    selected=id
+    send({kind:'properties',target:id,fields,...gesture})
+  },choose)
   function mode(next){
     via=next
     for(const id of ['direct','translated']){
@@ -36,8 +43,8 @@ export function attachBoard(submit) {
       el(id).tabIndex=id===via?0:-1
     }
     el('surface').setAttribute('aria-labelledby',via)
-    el('mode-note').textContent=via==='direct'?'Edit directly · click an object for properties or drag a node.':
-      'Each edit goes through the model as English. Compare the result in chat.'
+    el('mode-note').textContent=via==='direct'?'Drag nodes to move. Select to resize or reshape an arrow.':
+      'The model reads your edit in English. It may ignore distances. Use Direct for precision.'
     el('board').dataset.mode=via
   }
   for(const id of ['direct','translated']){
@@ -60,7 +67,7 @@ export function attachBoard(submit) {
   }
   el('smaller').onclick=()=>scale(zoom-.25)
   el('bigger').onclick=()=>scale(zoom+.25)
-  el('fit').onclick=()=>scale(1)
+  el('fit').onclick=()=>{scale(1);frame=null;if(current)paint(current)}
   function send(action){
     if(!current||busy)return
     submit({...action,via},intent(current,action))
@@ -76,8 +83,7 @@ export function attachBoard(submit) {
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return
     if(!menu.hidden)showLayouts(false)
-    else if(drag)cancelDrag()
-    else if(!busy)choose('')
+    else if(!edit.cancel()&&!busy)choose('')
   })
   function layoutButtons(){
     menu.replaceChildren()
@@ -103,16 +109,20 @@ export function attachBoard(submit) {
     select.disabled=el('legend').disabled=busy||!current?.objects.length
     menu.inert=panel.inert=busy
     hits.style.pointerEvents=busy?'none':''
-    if(busy)showLayouts(false)
+    if(busy){edit.cancel();showLayouts(false)}
   }
   function choose(key,notify=false){
     if(!current)return
+    const resetPanel=key!==selected
     selected=key
     el('legend').setAttribute('aria-pressed',String(key==='legend'))
     picker(select,current,selected)
     if(key==='legend')legend(panel,current,id=>choose(id,!!id))
     else inspector(panel,current,key,send,()=>choose(''))
     for(const target of hits.children)target.classList.toggle('picked',target.dataset.id===key)
+    if(resetPanel)panel.scrollTop=0
+    place(Array.from(hits.children).find(g=>g.dataset.id===key),resetPanel)
+    edit.display(current,key)
     if(notify&&key)send({kind:'select',target:key})
   }
   select.onchange=()=>choose(select.value,true)
@@ -120,8 +130,7 @@ export function attachBoard(submit) {
   el('add-object').onclick=()=>choose('new')
 
   // Keep generated SVG in the image. Only whitelisted geometry enters the pointer overlay.
-  function overlay(svg){
-    const doc=new DOMParser().parseFromString(svg,'image/svg+xml')
+  function overlay(doc){
     hits.setAttribute('viewBox',doc.documentElement.getAttribute('viewBox'))
     hits.replaceChildren()
     for(const g of doc.querySelectorAll('g[id][data-kind]')){
@@ -130,6 +139,7 @@ export function attachBoard(submit) {
       target.dataset.kind=g.dataset.kind
       for(const e of g.children){
         if(!['rect','polygon','ellipse','polyline'].includes(e.localName))continue
+        if(e.localName==='polyline'&&g.dataset.kind!=='edge')continue
         const item=document.createElementNS(ns,e.localName)
         for(const k of ['x','y','width','height','rx','ry','cx','cy','points'])
           if(e.hasAttribute(k))item.setAttribute(k,e.getAttribute(k))
@@ -138,48 +148,23 @@ export function attachBoard(submit) {
       hits.append(target)
     }
   }
-  function eventPoint(e,matrix){return new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix)}
-  hits.onpointerdown=e=>{
-    if(busy||e.button!==0||drag)return
-    const g=e.target.closest('[data-id]')
-    if(!g){choose('');return}
-    const o=current.objects.find(o=>o.id===g.dataset.id)
-    const matrix=hits.getScreenCTM().inverse()
-    drag={g,o,matrix,p:eventPoint(e,matrix),pid:e.pointerId,left:e.clientX,top:e.clientY}
-    hits.setPointerCapture(e.pointerId)
+  // Freeze the on-screen frame across selections and edits that fit. The downloaded
+  // SVG always has its own tightly fitted viewBox. Fit explicitly recentres the board.
+  function project(svg,reset){
+    const doc=new DOMParser().parseFromString(svg,'image/svg+xml'),root=doc.documentElement
+    const next=root.getAttribute('viewBox').split(' ').map(Number)
+    if(reset||!frame||next.some((v,i)=>i<2?v<frame[i]-92:v+next[i-2]>frame[i]+frame[i-2]+92))
+      frame=next
+    const [x,y,w,h]=frame
+    for(const [k,v] of Object.entries({width:w,height:h,viewBox:frame.join(' ')}))root.setAttribute(k,v)
+    root.firstElementChild.setAttribute('fill','transparent')
+    overlay(doc)
+    return new XMLSerializer().serializeToString(root)
   }
-  hits.onpointermove=e=>{
-    if(!drag||drag.pid!==e.pointerId||drag.o.kind!=='node')return
-    const {p,matrix,left,top,g}=drag
-    if(Math.hypot(e.clientX-left,e.clientY-top)<4&&!drag.moved)return
-    const pos=eventPoint(e,matrix)
-    drag.dx=Math.round(pos.x-p.x)
-    drag.dy=Math.round(pos.y-p.y)
-    drag.moved=true
-    g.classList.add('dragging')
-    g.setAttribute('transform','translate('+drag.dx+' '+drag.dy+')')
-  }
-  function cancelDrag(){
-    if(!drag)return
-    drag.g.removeAttribute('transform')
-    drag.g.classList.remove('dragging')
-    drag=null
-  }
-  hits.onpointercancel=hits.onlostpointercapture=cancelDrag
-  hits.onpointerup=e=>{
-    if(!drag||e.pointerId!==drag.pid)return
-    const {o,dx,dy,moved}=drag
-    cancelDrag()
-    if(busy)return
-    if(moved&&(dx||dy)){
-      selected=o.id
-      send({kind:'properties',target:o.id,fields:{x:o.x+dx,y:o.y+dy}})
-    }else choose(o.id,true)
-  }
-
   function paint(board,reset=false,turn){
     if(reset){scale(1);selected=''}
-    cancelDrag()
+    edit.cancel()
+    const fresh=!current?.objects.length||!board.objects.length||turn?.program?.includes('tool.draw-layout')
     current=board
     const {objects,svg,pending,bars=[]}=board
     const count=kind=>objects.filter(o=>o.kind===kind).length
@@ -190,18 +175,23 @@ export function attachBoard(submit) {
     const labels=new Map(objects.map(o=>[o.id,o.label]))
     preview.alt=objects.map(o=>o.kind==='edge'?labels.get(o.start)+' → '+labels.get(o.end)+' '+o.label:o.colour+' '+o.kind+' '+o.label).concat(bars.map(([k,v])=>k+' '+v)).join(', ')
     if(preview.src)URL.revokeObjectURL(preview.src)
-    link.href=preview.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}))
+    if(link.hasAttribute('href'))URL.revokeObjectURL(link.href)
+    const image=text=>URL.createObjectURL(new Blob([text],{type:'image/svg+xml;charset=utf-8'}))
+    link.href=image(svg)
+    preview.src=image(project(svg,reset||fresh))
     link.hidden=preview.hidden=!objects.length&&!bars.length
     el('empty').hidden=!preview.hidden
     el('empty').textContent='Add your first node in the chat or use + Add.'
     el('message').placeholder=pending?'Answer the question…':'Chat or describe a change…'
-    overlay(svg)
     if(!menu.children.length)layoutButtons()
     if(selected==='new'&&turn?.status==='changed')selected=current.focus
     if(selected!=='new'&&selected!=='legend'&&!labels.has(selected))selected=''
     if(!objects.length&&selected==='legend')selected=''
     if(turn?.status!=='refused'||panel.hidden||selected==='legend')choose(selected)
-    else for(const target of hits.children)target.classList.toggle('picked',target.dataset.id===selected)
+    else{
+      for(const target of hits.children)target.classList.toggle('picked',target.dataset.id===selected)
+      edit.display(current,selected)
+    }
   }
   return {paint,lock}
 }

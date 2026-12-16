@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=board1'
+import manifest from './build/manifest.mjs?v=studio2'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -13,18 +13,24 @@ async function load(name) {
   return bytes
 }
 export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS') {
-  if(!['toolVSS','wireVSS'].includes(mode))throw Error('Select a response mode.')
+  const language=mode==='toolLLM'
+  if(!['toolVSS','wireVSS','toolLLM'].includes(mode))throw Error('Select a response mode.')
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
   const [nlu,readerBytes,model,wasm,editor,catalog]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs'),load('nlu/'+reader+'.zip'),load('wire/'+mode+'.zip'),load('wire/kernels.wasm'),
-    import('./build/wire/editor.mjs?v=board1'),load('wire/catalog.zip')
+    import('./build/nlu/soplang-nlu.mjs?v=studio2'),load('nlu/'+reader+'.zip'),language?null:load('wire/'+mode+'.zip'),language?null:load('wire/kernels.wasm'),
+    import('./build/wire/editor.mjs?v=studio2'),load('wire/catalog.zip')
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,
     ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
-  const chat=await editor.createEditor({mode,model,catalog,wasm,parse:nlu.parseCircuit,seed:[['Client','blue'],['API','teal'],['Cache','orange']]})
+  let gemma
+  if(language){
+    const [{loadGemma},{unpack}]=await Promise.all([import('./function-gemma.mjs?v=studio2'),import('./build/wire/editor-network.mjs?v=studio2')])
+    gemma=await loadGemma({info:manifest.gemma,load,stage,prompt:editor.prompt,unpack})
+  }
+  const chat=await editor.createEditor({mode,model,catalog,wasm,generate:gemma?.generate,parse:nlu.parseCircuit,seed:[['Client','blue'],['API','teal'],['Cache','orange']]})
   let spell
   if(spelling==='symbolic') {
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs')
@@ -33,7 +39,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
   return {
     reset:chat.reset,
     snapshot:chat.snapshot,undo:chat.undo,redo:chat.redo,
-    close:()=>engine.close(),
+    close:async()=>{await gemma?.close();await engine.close()},
     async respond(message,command) {
       const start=performance.now()
       if(!message.trim()||(!command&&message.length>420))throw Error('Use a short English message of up to 420 characters.')
@@ -47,7 +53,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
       const clean=correction?correction.cleanText:message
       const input=[]
       let problem
-      if(!direct)stage('Reading syntax')
+      if(!direct)stage(language?'Checking input values':'Reading syntax')
       if(!direct){
         const sentence=clean.trim()
         try{
@@ -61,7 +67,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
         }
       }
       const read=performance.now()
-      stage(command?'Running direct tool':'Choosing tools')
+      stage(command?'Running direct tool':language?'FunctionGemma is writing calls':'Choosing tools')
       const result=problem?{status:'refused',text:'No change. '+problem,trace:[],board:chat.snapshot(),output:[],wires:0}:await chat.respond(input,clean,command)
       const end=performance.now()
       const valid=result.output.map((s,i)=>nlu.validateSyntax(result.sentences[i],s).valid)

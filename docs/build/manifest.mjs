@@ -1,4 +1,33 @@
 export default {
+  "gemma": {
+    "name": "toolLLM - Modified FunctionGemma 270M - SOP WireVM editor-v1 fine-tune",
+    "dataset": "ea34c47d36da28b62941f0b00d4e7f03adfd7b5e49ea16efb56c00dcbee4f189",
+    "gguf": "assistant-Q5_0.gguf",
+    "bytes": 191041920,
+    "sha256": "084a6cd73dd56f5e1e9f94951fa70bf56395a63a0518429fed57a50ab56177df",
+    "parts": [
+      {
+        "name": "toolLLM-01.zip",
+        "sha256": "05b06f682313cd83a0a9dac3635371c19baeeb64c444b07a768dd2629b3a201b",
+        "bytes": 45443288
+      },
+      {
+        "name": "toolLLM-02.zip",
+        "sha256": "4235f2b87964f285cea16178162db3c6216cfe6722ec1abe54d232303fc99ba4",
+        "bytes": 50025574
+      },
+      {
+        "name": "toolLLM-03.zip",
+        "sha256": "fecb821cbf9018a0302f944ac0513075055f2891aaca7f59a8fd8872e36af4c5",
+        "bytes": 48277931
+      },
+      {
+        "name": "toolLLM-04.zip",
+        "sha256": "26389e41c6ce5ad2cc59e40433ba9dfc618b6008bcb155a7b2a4f718a8a6301c",
+        "bytes": 39926767
+      }
+    ]
+  },
   "dataset": "ea34c47d36da28b62941f0b00d4e7f03adfd7b5e49ea16efb56c00dcbee4f189",
   "drawing": "Chat + diagram",
   "versions": {
@@ -13,40 +42,44 @@ export default {
       "sha256": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92"
     },
     "wire/editor.mjs": {
-      "bytes": 8607,
-      "sha256": "5a931f7c554d29a033a60ac031aa8729e008a6c80876e7ee5f91bc00f440af9f"
+      "bytes": 8807,
+      "sha256": "8c36c2681507ce1b8fe21f5ffd8ef40fbaa882f77f87f0568e3b45fa8839204c"
     },
     "wire/editor-controls.mjs": {
-      "bytes": 3147,
-      "sha256": "a3f994c5120fbf24886bd59a7ca40d0872accf4676a3efecb2c35ae046691734"
+      "bytes": 3251,
+      "sha256": "7034ab4621d2cbc52eb9bab233be737dc3326f3604cb8fae3ab3aa344098b527"
     },
     "wire/editor-guide.mjs": {
-      "bytes": 6827,
-      "sha256": "8283f9d36edef8fcdfce55cfaaf31f5bd6f7c64ae0f7f40333e68addc50df85a"
+      "bytes": 7043,
+      "sha256": "8ab1ff1d9b7c583421d2ed8507788ff2499ffa966d29169580372da6ef87a501"
+    },
+    "wire/editor-geometry.mjs": {
+      "bytes": 5183,
+      "sha256": "fbaad4e349388a2b8b257942d932b1ca35430c5039ca4a175c96194b2dd9b835"
     },
     "wire/editor-intent.mjs": {
-      "bytes": 5080,
-      "sha256": "d8e691711e34b892cac5ec2ae14d4b858e1f0928c9d1eee5f40faba73d4c400c"
+      "bytes": 8537,
+      "sha256": "aa62d17d363bb32f7d1223bd2fbd255ba74a896b88c595005cd1a308059388a5"
     },
     "wire/editor-network.mjs": {
       "bytes": 6662,
       "sha256": "9a3d0478ac892c7269c272460714c6dba9e350345d6c8a476c0a26bafcee11a2"
     },
     "wire/editor-scene.mjs": {
-      "bytes": 11048,
-      "sha256": "eba771e0a2f749b781b75e5167d45b1928d518d3486b27dea63ac2f322b485bc"
+      "bytes": 11803,
+      "sha256": "aabf26dfd73a99cddcd2dd2d705bbe0a293a7c806fad29860795ae452ff5896a"
     },
     "wire/editor-svg.mjs": {
-      "bytes": 7149,
-      "sha256": "a1aa0c90223b4fea7bf672755bc67e55e832ce4a702d19aef9bd968f9d2534cb"
+      "bytes": 6397,
+      "sha256": "ac7d5d244acbbd59f717b14ab8f34ed98d3c0bd216ff9978a3f3d0c8927b4042"
     },
     "wire/editor-vm.mjs": {
-      "bytes": 12413,
-      "sha256": "6f23f744d42ae7010a4dec53f1651b640a5b6ca7420d9ec63ffa9eefe4fb3144"
+      "bytes": 12549,
+      "sha256": "578173e67892b34ec98b8c4dd3da6073fe6e79bc385e9cf0eb4ed9e9a5513705"
     },
     "wire/editor-wires.mjs": {
-      "bytes": 7285,
-      "sha256": "5c704602a735f18274d7a04ec2cf4c75fba6a3b1c32c0b22b462879901cd0b02"
+      "bytes": 7291,
+      "sha256": "d8630650a5cc368711dff41ecae46c839c3158b12bb34c6c0fb0625a483e768f"
     },
     "wire/drawing-hashes.mjs": {
       "bytes": 14463,
@@ -57,8 +90,8 @@ export default {
       "sha256": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec"
     },
     "wire/catalog.zip": {
-      "bytes": 11466,
-      "sha256": "f445450c8a5844f2f2fb9ff22bb0263411d137e418f832351a156797bb97ab62"
+      "bytes": 12148,
+      "sha256": "a8fa49bbe13b231d09dd47ea265289bfb0f2e66f8a369c104298d1856b192c74"
     },
     "wire/toolVSS.zip": {
       "bytes": 2140756,
@@ -81,8 +114,8 @@ export default {
       "sha256": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3"
     },
     "nlu/soplang-nlu.mjs": {
-      "bytes": 596079,
-      "sha256": "b73dd76c378e6157710b75458dd8029b599eb0d7d4649f8ea326f244ca54fa71"
+      "bytes": 596211,
+      "sha256": "fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399"
     },
     "spell/symbolic-spell.mjs": {
       "bytes": 107464,
@@ -91,6 +124,54 @@ export default {
     "spell/spell-assets.zip": {
       "bytes": 4281072,
       "sha256": "a5b3f250a49a75e4286286267a9428a7e092adf4d45f1cb98974bf5d619026a5"
+    },
+    "gemma/toolLLM-01.zip": {
+      "bytes": 45443288,
+      "sha256": "05b06f682313cd83a0a9dac3635371c19baeeb64c444b07a768dd2629b3a201b"
+    },
+    "gemma/toolLLM-02.zip": {
+      "bytes": 50025574,
+      "sha256": "4235f2b87964f285cea16178162db3c6216cfe6722ec1abe54d232303fc99ba4"
+    },
+    "gemma/toolLLM-03.zip": {
+      "bytes": 48277931,
+      "sha256": "fecb821cbf9018a0302f944ac0513075055f2891aaca7f59a8fd8872e36af4c5"
+    },
+    "gemma/toolLLM-04.zip": {
+      "bytes": 39926767,
+      "sha256": "26389e41c6ce5ad2cc59e40433ba9dfc618b6008bcb155a7b2a4f718a8a6301c"
+    },
+    "gemma/model.json": {
+      "bytes": 932,
+      "sha256": "bc5ed68e667be8be9106fca8fe29ab653c1b67add542621cafaf74a8a2a457ac"
+    },
+    "gemma/wllama.wasm": {
+      "bytes": 10126184,
+      "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+    },
+    "gemma/wllama.mjs": {
+      "bytes": 117737,
+      "sha256": "2ecbe275d43cfcfb853d431dc4a988bfb39252410b4d647f51db867aa7d117c7"
+    },
+    "gemma/wllama.LICENSE": {
+      "bytes": 1071,
+      "sha256": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720"
+    },
+    "gemma/llama.cpp.LICENSE": {
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    },
+    "gemma/Notice.txt": {
+      "bytes": 781,
+      "sha256": "4c2287ec83c41ff1467f14306246a605a5ee030bbda14703c70dbe2c07800b1d"
+    },
+    "gemma/Terms.txt": {
+      "bytes": 10162,
+      "sha256": "62ecf72b0b40271d6ef66d49368be0cfafe66ecb3b98a39ef0e9746af5983ba3"
+    },
+    "gemma/Prohibited-Use.txt": {
+      "bytes": 3891,
+      "sha256": "d3ef3b21a7c5c291b15fcdbc1de75505d2e98ffd8b6f7fe191fcb0a9de4c4dfc"
     }
   }
 }

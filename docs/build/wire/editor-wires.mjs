@@ -1,5 +1,5 @@
 // A wire has an id, a type, and ordered slots of the form [key, str|atom|ref, value].
-import {hasher} from './editor-network.mjs?v=board1'
+import {hasher} from './editor-network.mjs?v=studio2'
 export const str=(k,v)=>[k,'str',v],ref=(k,v)=>[k,'ref',v],atom=(k,v)=>[k,'atom',String(v)]
 export const wire=(id,type,...slots)=>({id,type,slots})
 export const get=(w,k,d='')=>w.slots.find(s=>s[0]===k)?.[2]??d
@@ -114,7 +114,7 @@ export function represent(config,state,inputs){
     if(labels.has(v))return '$object'
     if(Object.hasOwn(config.ink,v))return '$colour'
     if(Object.hasOwn(config.book.shape,v))return '$shape'
-    return /^\p{Decimal_Number}+$/u.test(v)?'$number':v
+    return /^[+-]?\p{Decimal_Number}+$/u.test(v)?'$number':v
   }
   function append(w,source){
     register(w)

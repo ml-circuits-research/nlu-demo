@@ -1,3 +1,40 @@
+import {polygon} from './build/wire/editor-geometry.mjs?v=studio2'
+
+function gallery(board,shape){
+  const group=make('div',null,'shape-gallery wide')
+  for(const key of board.shapes){
+    const b=make('button')
+    b.type='button'
+    b.title=title(key)
+    b.setAttribute('aria-label','Use '+key)
+    const ns='http://www.w3.org/2000/svg'
+    const svg=document.createElementNS(ns,'svg')
+    svg.setAttribute('viewBox','0 0 44 32')
+    const outline=(type,attrs)=>{
+      const p=document.createElementNS(ns,type)
+      for(const [k,v] of Object.entries(attrs))p.setAttribute(k,v)
+      svg.append(p)
+    }
+    const square=['circle','square','star','pentagon','cross'].includes(key)
+    const o={x:22,y:16,extent:[square?26:38,26],shape:key}
+    if(key==='circle'||key==='ellipse')outline('ellipse',{cx:22,cy:16,rx:o.extent[0]/2,ry:13})
+    else if(['square','rectangle','rounded'].includes(key))outline('rect',{x:square?9:3,y:3,width:o.extent[0],height:26,rx:key==='rounded'?6:0})
+    else outline('polygon',{points:polygon(o,board.outlines[key]).join(' ')})
+    if(board.details[key])outline('polyline',{points:polygon(o,board.details[key]).join(' '),fill:'none'})
+    b.append(svg)
+    b.onclick=()=>{
+      shape.value=key
+      shape.dispatchEvent(new Event('change',{bubbles:true}))
+    }
+    group.append(b)
+  }
+  function highlight(){
+    for(const [i,b] of Array.from(group.children).entries())b.setAttribute('aria-pressed',String(board.shapes[i]===shape.value))
+  }
+  shape.addEventListener('change',highlight)
+  highlight()
+  return group
+}
 const make=(tag,label,cls)=>{
   const e=document.createElement(tag)
   if(label)e.textContent=label
@@ -58,6 +95,7 @@ export function inspector(root,board,selection,send,close){
   const name=field('label',edge?'Arrow label':'Label',o?.label??'',null,'text',true)
   name.placeholder=adding?'New name':edge?'Optional':'Name'
   if(node||adding)field('shape','Shape',o?.shape??'rounded',board.shapes,'text',adding)
+  if(adding)form.append(gallery(board,inputs.shape))
   if(edge)field('style','Line',o.style,board.styles)
   if(!adding){
     const inks=Object.keys(board.ink)
@@ -128,6 +166,14 @@ export function inspector(root,board,selection,send,close){
     for(const t of targets)if(t.id!==o.id)to.add(new Option(t.label,t.id))
     line.append(to,button('Connect',()=>send({kind:'arrow',target:o.id,to:to.value})))
     root.append(line)
+  }
+  if(edge){
+    root.append(make('p','Drag a line to bend it. Move either orange end along the shape or onto another node.'))
+    const fields={}
+    if(o.route)fields.route='auto'
+    for(const k of ['tail','tip'])if(o[k]!=null)fields[k]='auto'
+    if(o.route)root.append(button('Remove last bend',()=>send({kind:'properties',target:o.id,fields:{route:o.route.split(' ').slice(0,-1).join(' ')||'auto'}})))
+    if(Object.keys(fields).length)root.append(button('Auto route',()=>send({kind:'properties',target:o.id,fields}),'auto-route'))
   }
   const actions=make('div',null,'actions')
   const kind=node?'copy':edge?'reverse':'ungroup'

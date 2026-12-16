@@ -1,16 +1,19 @@
-import {attachDictation} from './dictation.mjs?v=board1'
-import {addFeedback} from './feedback.mjs?v=board1'
-import {transcript} from './transcript.mjs?v=board1'
-import {readChatPreferences} from './chat-preferences.mjs?v=board1'
-import manifest from './build/manifest.mjs?v=board1'
-import {attachBoard} from './board.mjs?v=board1'
+import {attachDictation} from './dictation.mjs?v=studio2'
+import {addFeedback} from './feedback.mjs?v=studio2'
+import {transcript} from './transcript.mjs?v=studio2'
+import {readChatPreferences} from './chat-preferences.mjs?v=studio2'
+import manifest from './build/manifest.mjs?v=studio2'
+import {attachBoard} from './board.mjs?v=studio2'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
-const boardModes=['toolVSS','wireVSS']
+const boardModes=['toolVSS','wireVSS','toolLLM']
 const override=new URL(location.href).searchParams.get('mode')
 if(boardModes.includes(override))prefs.mode=override
 el('mode-title').textContent=prefs.mode+' · English'
 const model=manifest.drawing
+const language=prefs.mode==='toolLLM'
+el('terms').hidden=!language
+if(language)el('bytes').textContent=Math.ceil(manifest.gemma.parts.reduce((s,f)=>s+f.bytes,0)/1e6)+' MB'
 let blank=false
 const board=attachBoard((control,label)=>submit(control,label))
 const input=el('message'),log=el('log')
@@ -88,7 +91,7 @@ function show(turn) {
     details.append(node('h3',changed?'Hybrid corrected the input':'Hybrid checked the input · unchanged'))
     if(changed)details.append(node('p',turn.clean))
   }else if(turn.input.length&&turn.spelling==='browser')details.append(node('p','Browser spelling · received the submitted text. Native edits are unavailable.'))
-  if(turn.input.length)details.append(node('h3','Input · '+readerName),node('pre',turn.input.join('\n\n')))
+  if(turn.input.length)details.append(node('h3',(language?'Executor evidence · ':'Input · ')+readerName),node('pre',turn.input.join('\n\n')))
   if(turn.bindings?.length)details.append(node('h3','Values from the controls'),node('pre',turn.bindings.join('\n')))
   details.append(node('h3',turn.command?'Direct tool':'Proposed calls'),node('pre',turn.program||'No complete program.'))
   details.append(node('h3','Execution'),node('pre',turn.trace.map(t=>t.action+(t.result?' → '+t.result:'')).join('\n')))
@@ -111,7 +114,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=board1',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=studio2',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
@@ -131,7 +134,7 @@ function start(reload,empty=false) {
       if(turn.lesson)log.lastElementChild.scrollIntoView({block:'start'})
     }
     ready=true
-    state(readerName+' ready')
+    state((language?'toolLLM':readerName)+' ready')
     input.readOnly=false
     if(matchMedia('(pointer:fine)').matches)input.focus()
   }
@@ -148,7 +151,7 @@ function restart(empty){
 el('reset').onclick=()=>restart(false)
 el('blank').onclick=()=>restart(true)
 el('export').onclick=()=>{
-  const header=[prefs.mode,model+(blank?' · blank':' · sample'),manifest.files['wire/'+prefs.mode+'.zip'].sha256.slice(0,12),
+  const header=[prefs.mode,model+(blank?' · blank':' · sample'),(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip']).sha256.slice(0,12),
     readerName,manifest.versions[prefs.reader]].join(' · ')
   const file=new Blob([transcript(header,prefs.spelling,turns)],{type:'text/plain;charset=utf-8'})
   const a=node('a','')

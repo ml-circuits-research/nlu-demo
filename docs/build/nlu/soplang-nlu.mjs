@@ -646,7 +646,7 @@ var init_syntax = __esm({
     init_define_process_env();
     await init_portable_assets();
     await init_schema();
-    WORD = /[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\p{L}\p{M}\p{N}_])|[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})?(?![\p{L}\p{M}\p{N}_])|[+-]?(?:[0-9]+\.[0-9]+|\.[0-9]+)(?![\p{L}\p{M}\p{N}_])|[\p{L}\p{M}\p{N}_]+(?:['’][\p{L}\p{M}\p{N}_]+)*|[^\s]/gu;
+    WORD = /[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\p{L}\p{M}\p{N}_])|[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})?(?![\p{L}\p{M}\p{N}_])|(?<![\p{L}\p{M}\p{N}_+\-])[+-][0-9]+(?![\p{L}\p{M}\p{N}_]|[.:]\d)|[+-]?(?:[0-9]+\.[0-9]+|\.[0-9]+)(?![\p{L}\p{M}\p{N}_])|[\p{L}\p{M}\p{N}_]+(?:['’][\p{L}\p{M}\p{N}_]+)*|[^\s]/gu;
     CLITIC = /(?:n[’']t|[’'](?:s|d|m|re|ve|ll))$/iu;
     MARK = /^[.,;:!?()[\]{}"'“”‘’«»—–\-…/\\]+$/u;
     TITLE = /* @__PURE__ */ new Set(["mr", "mrs", "ms", "dr", "prof", "st", "mt", "vs", "v"]);
@@ -1589,7 +1589,7 @@ var pattern, clitic, fold, isWord, isNumber;
 var init_tokens = __esm({
   "../lib/station-model/tokens.mjs"() {
     init_define_process_env();
-    pattern = /[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\p{L}\p{M}\p{N}_])|[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})?(?![\p{L}\p{M}\p{N}_])|[+-]?(?:[0-9]+\.[0-9]+|\.[0-9]+)(?![\p{L}\p{M}\p{N}_])|[\p{L}\p{M}\p{N}_]+(?:['’][\p{L}\p{M}\p{N}_]+)*|[^\s]/gu;
+    pattern = /[0-9]{4}-[0-9]{2}-[0-9]{2}(?![\p{L}\p{M}\p{N}_])|[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})?(?![\p{L}\p{M}\p{N}_])|(?<![\p{L}\p{M}\p{N}_+\-])[+-][0-9]+(?![\p{L}\p{M}\p{N}_]|[.:]\d)|[+-]?(?:[0-9]+\.[0-9]+|\.[0-9]+)(?![\p{L}\p{M}\p{N}_])|[\p{L}\p{M}\p{N}_]+(?:['’][\p{L}\p{M}\p{N}_]+)*|[^\s]/gu;
     clitic = /(?:n[’']t|[’'](?:s|d|m|re|ve|ll))$/iu;
     fold = (surface) => surface.toLowerCase().replace(/’/gu, "'");
     isWord = /^[\p{L}\p{M}]/u;

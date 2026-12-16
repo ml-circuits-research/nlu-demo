@@ -20,7 +20,7 @@ async function store(name,source) {
   if(source&&name.startsWith('wire/')&&name.endsWith('.mjs')){
     // Version transitive imports too. Pages may cache an older module at the unqualified URL.
     const js=await readFile(source,'utf8')
-    const rev='board1'
+    const rev='studio2'
     await writeFile(target,js.replace(/from '([.][/][a-z-]+[.]mjs)'/g,"from '$1?v="+rev+"'"))
   }else if(source)await copyFile(source,target)
   const data=await readFile(target)
@@ -28,7 +28,7 @@ async function store(name,source) {
 }
 await mkdir(build+'/wire',{recursive:true})
 await store('wire/kernels.wasm',vm+'/browser/kernels.wasm')
-for(const name of ['editor.mjs','editor-controls.mjs','editor-guide.mjs','editor-intent.mjs','editor-network.mjs','editor-scene.mjs','editor-svg.mjs','editor-vm.mjs','editor-wires.mjs',
+for(const name of ['editor.mjs','editor-controls.mjs','editor-guide.mjs','editor-geometry.mjs','editor-intent.mjs','editor-network.mjs','editor-scene.mjs','editor-svg.mjs','editor-vm.mjs','editor-wires.mjs',
                    'drawing-hashes.mjs','drawing-hashes.LICENSE'])
   await store('wire/'+name,resolve(vm,'browser',name))
 for(const name of ['catalog','toolVSS','wireVSS'])await store('wire/'+name+'.zip',resolve(editor,name+'.zip'))
@@ -36,6 +36,14 @@ for(const name of ['rvss.zip','brainvss.zip','soplang-nlu-assets.zip','soplang-n
   await store('nlu/'+name,nlu+'/portableLib/dist/'+name)
 for(const name of ['symbolic-spell.mjs','spell-assets.zip'])await store('spell/'+name)
 const versions=JSON.parse(await readFile(nlu+'/models/release/versions.json'))
-const manifest={dataset:info.dataset,drawing:'Chat + diagram',versions,files}
+const gemma=JSON.parse(await readFile(resolve(build,'gemma/model.json')))
+if(gemma.dataset!==info.dataset)throw Error('Gemma is from a different editor data release')
+for(const f of gemma.parts){
+  await store('gemma/'+f.name)
+  if(files['gemma/'+f.name].sha256!==f.sha256)throw Error('Invalid GGUF part')
+}
+for(const file of ['model.json','wllama.wasm','wllama.mjs','wllama.LICENSE','llama.cpp.LICENSE','Notice.txt','Terms.txt','Prohibited-Use.txt'])
+  await store('gemma/'+file)
+const manifest={gemma,dataset:info.dataset,drawing:'Chat + diagram',versions,files}
 await writeFile(build+'/manifest.mjs','export default '+JSON.stringify(manifest,null,2)+'\n')
 console.log('Packaged',Object.keys(files).length,'files,',Object.values(files).reduce((n,f)=>n+f.bytes,0),'bytes')
