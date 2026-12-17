@@ -1,0 +1,86 @@
+{
+  "items": [
+    {
+      "name": "typed-toolVSS",
+      "arm": "typed",
+      "mode": "toolVSS",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+    },
+    {
+      "name": "plain-toolVSS",
+      "arm": "plain",
+      "mode": "toolVSS",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+    },
+    {
+      "name": "baseline-toolVSS",
+      "arm": "baseline",
+      "mode": "toolVSS",
+      "dataset": "ae5c55d7e0a6e7c8bebe4e25b83ea942af7141ed90ee5540eb460a620030eeea"
+    },
+    {
+      "name": "typed-wireVSS",
+      "arm": "typed",
+      "mode": "wireVSS",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+    },
+    {
+      "name": "plain-wireVSS",
+      "arm": "plain",
+      "mode": "wireVSS",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+    },
+    {
+      "name": "baseline-wireVSS",
+      "arm": "baseline",
+      "mode": "wireVSS",
+      "dataset": "ae5c55d7e0a6e7c8bebe4e25b83ea942af7141ed90ee5540eb460a620030eeea"
+    }
+  ],
+  "files": {
+    "baseline-toolVSS.zip": "d856b6ac0a85a4634121703ce68a107923c25f953b0bd945c4ea14e9f419013f",
+    "baseline-wireVSS.zip": "96fed5571cd03613a5261eed7587eb162744c7992669c3705075ffbd772cc3e2",
+    "gemma/llama.cpp.LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+    "gemma/wllama.LICENSE": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720",
+    "gemma/wllama.mjs": "2ecbe275d43cfcfb853d431dc4a988bfb39252410b4d647f51db867aa7d117c7",
+    "gemma/wllama.wasm": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5",
+    "kernels.wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+    "knowledge/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
+    "knowledge/LICENSES.md": "fd2a6e4efa251230f83d584847ec5c807efd860fede928f53c8f112ae6b4b264",
+    "knowledge/art-0.sqlite.gz": "f2fac87c0f80e38eabd8212cd5d124c0e971e7420c62c12e1ceb60bd9e93c890",
+    "knowledge/basics-0.sqlite.gz": "d80f0026cb15f141d31a33d145347be45881cc76b800c1f9348b823f4bf7134b",
+    "knowledge/biography-0.sqlite.gz": "859b49693b3401c4fc66bd9cdcf289f61c921f7b9acfef73806ba6b32731133e",
+    "knowledge/build.json": "42e9f02526a15d79eaa44123e80ff93477d7b8229236416154b0193be7fdef5e",
+    "knowledge/catalog.json": "937b9a1f840f65f4e2a4dfae0b89d199036add7f16bea8ef812650ba561390de",
+    "knowledge/design-0.sqlite.gz": "e9c0a68ee7b7503c8c908c5ef8c1f29782d3a19d277d0762d7e1ba8185e7ff11",
+    "knowledge/general-0.sqlite.gz": "0f025f14434e5abddb23b9469f06fc9cef0e70abd7aa970e942d55f052a90156",
+    "knowledge/geometry-0.sqlite.gz": "20fc685dfa7c230da62178a2ae885df342454f92da8f182ddd911bb1f994286a",
+    "knowledge/geometry-1.sqlite.gz": "3670229e08eebb8d1da039a9b1238324891149e32602e10dbc5273983e65cc87",
+    "knowledge/geometry-2.sqlite.gz": "b8bcec7eddd084c443f4fde308666e09c4652303f4d02d31de726a4e9068d1cf",
+    "knowledge/geometry-3.sqlite.gz": "8b6cd08969ceaed76e701d366ba4c0569b29363c9e7ad879d28c4b8678ab2edc",
+    "knowledge/language-0.sqlite.gz": "1aae710fc3b5d26079a53cb2a08b459e8aac3caa3229ded79eba6f94fc33b105",
+    "knowledge/metadata-0.sqlite.gz": "b15c69846bb14135a4185a01b13dc07afd9e1133f3b50fd9c9806e317240967c",
+    "knowledge/metadata-1.sqlite.gz": "f61ceb95678a636ae8938eb7422b0a823c3d21267a2cc83919521cf2832c7c20",
+    "knowledge/places-0.sqlite.gz": "7a6bc6856c60f2fa9cb409b55261a0388b7c9c8e8e18c88d02715e59cfedc14e",
+    "knowledge/places-1.sqlite.gz": "e204b8d56127e9b7e21881bd501462251f75e2ad14c67b45e9c1888e43c8b8c1",
+    "knowledge/places-2.sqlite.gz": "fb761f5c2a583db0c5ecc6ed304d10f57fe1d7f9c82b527dfc2aa101ba2843d7",
+    "knowledge/procedures-0.sqlite.gz": "4e5a5624028d9822ea220e6401e17e605bfbd96bfc460170ee2a3153b16e53af",
+    "knowledge/sql-wasm-browser.js": "b9104418b49747fc51956f3be0dffe1208af090c066bb5a08563c33237b09562",
+    "knowledge/sql-wasm-browser.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
+    "knowledge/taxonomy-0.sqlite.gz": "e0424d4abce896cf823a0edd14de97e5de6b14e0842e74043190a70eb7de3971",
+    "knowledge/types.json": "f64c7de1537cfabe75b494b0a0846b30dc1a17b15dbfd6ef87744ae893b5d1de",
+    "nlu/LICENSE": "93611051303e500a0996a6103634772d604e520afb8909a3bddf11e2bad2d7eb",
+    "nlu/morph.mjs": "a9cf418ceee512f06a3224065d12fa895aff84e8934fab7372e9c1dad3cf42d0",
+    "nlu/rvss.zip": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "nlu/soplang-nlu-assets.zip": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3",
+    "nlu/soplang-nlu.mjs": "fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399",
+    "plain-toolVSS.zip": "0e504fe851225fabc789790fee9cd1a4ef3934b46c3cca902acf5dc967a63273",
+    "plain-wireVSS.zip": "de502c33bf10535f23a15f49d6618285bdfdbfca9d3c0e93df6cfa77c16e0a4e",
+    "runtime.zip": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+    "sql/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
+    "sql/sql.mjs": "afe154c4541a1787bdd67ac29a3c25de4465d1f21f396b6dbefffc43022b83a5",
+    "sql/sql.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
+    "typed-toolVSS.zip": "df87a48a6680f7581be4ad66d450d22fd4521ab450dbcdce8e963eb5381c2b02",
+    "typed-wireVSS.zip": "47687e8073aa48383212cc25da748ef47757c10aa1df811aaebc07e1ba436a1a"
+  }
+}
