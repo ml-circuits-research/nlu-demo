@@ -1,49 +1,43 @@
-// Copy only the reader, spell checker and neural chat dependencies of the static site.
-import {copyFile, mkdir, readFile, writeFile, rm} from 'node:fs/promises'
+// Verify the exact self-contained distribution tested by WireVM. With no
+// argument a fresh checkout verifies itself, even without a training machine.
+import assert from 'node:assert/strict'
+import {cp,readFile} from 'node:fs/promises'
+import {resolve,join,relative,isAbsolute} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
-import {resolve} from 'node:path'
-const root=resolve(import.meta.dirname,'..')
-const vm=resolve(root,'../sop-wireVM')
-const nlu=resolve(root,'../soplang-nlu')
-const build=resolve(root,'docs/build')
-function hashFile(buf){return createHash('sha256').update(buf).digest('hex')}
-const editor=resolve(vm,'models/editor')
-const info=JSON.parse(await readFile(resolve(editor,'release.json')))
-for(const mode of ['toolVSS','wireVSS','catalog']){
-  const spec=info.archives[mode]
-  if(spec.name!==mode+'.zip'||hashFile(await readFile(resolve(editor,spec.name)))!==spec.sha256)
-    throw Error('Unexpected archive for '+mode)
+
+const dest=resolve(import.meta.dirname,'../docs')
+const src=resolve(process.argv[2]||process.env.WIREVM_SITE||dest)
+async function checkFiles(root,files){
+  for(const [name,asset] of Object.entries(files)){
+    const path=resolve(root,name)
+    assert(!isAbsolute(name)&&!relative(root,path).startsWith('..'),name)
+    const bytes=await readFile(path)
+    if(typeof asset!=='string')assert.equal(bytes.length,asset.bytes,name)
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),asset.sha256??asset,name)
+  }
 }
-const files={}
-async function store(name,source) {
-  const target=resolve(build,name)
-  if(source&&name.startsWith('wire/')&&name.endsWith('.mjs')){
-    // Version transitive imports too. Pages may cache an older module at the unqualified URL.
-    const js=await readFile(source,'utf8')
-    const rev='state1'
-    await writeFile(target,js.replace(/from '([.][/][a-z-]+[.]mjs)'/g,"from '$1?v="+rev+"'"))
-  }else if(source)await copyFile(source,target)
-  const data=await readFile(target)
-  files[name]={bytes:data.length,sha256:hashFile(data)}
+async function verify(site){
+  const {default:manifest}=await import(pathToFileURL(join(site,'build/manifest.mjs')))
+  const comparison=join(site,'model-comparison')
+  const {files,items,main}=JSON.parse(await readFile(join(comparison,'manifest.json'),'utf8'))
+  assert(manifest.release)
+  for(const mode of ['toolVSS','wireVSS']){
+    const active=manifest.active[mode]
+    assert.equal(main[mode],active.name)
+    assert.equal(files[active.name+'.zip'],active.sha256)
+    assert(items.some(item=>item.name===active.name&&item.mode===mode&&item.dataset===active.dataset&&item.epoch===active.epoch))
+    for(const arm of ['baseline','plain','typed']){
+      const entry=items.find(item=>item.mode===mode&&item.arm===arm)
+      assert(entry&&files[entry.name+'.zip'],mode+' '+arm)
+    }
+  }
+  await checkFiles(join(site,'build'),manifest.files)
+  await checkFiles(join(comparison,'build'),files)
+  console.log('Verified',manifest.release,Object.keys(manifest.files).length+Object.keys(files).length,'assets')
 }
-await mkdir(build+'/wire',{recursive:true})
-await store('wire/kernels.wasm',vm+'/browser/kernels.wasm')
-for(const name of ['editor.mjs','editor-controls.mjs','editor-dialogue.mjs','editor-guide.mjs','editor-geometry.mjs','editor-intent.mjs','editor-network.mjs','editor-scene.mjs','editor-svg.mjs','editor-vm.mjs','editor-wires.mjs',
-                   'drawing-hashes.mjs','drawing-hashes.LICENSE'])
-  await store('wire/'+name,resolve(vm,'browser',name))
-for(const name of ['catalog','toolVSS','wireVSS'])await store('wire/'+name+'.zip',resolve(editor,name+'.zip'))
-for(const name of ['rvss.zip','brainvss.zip','soplang-nlu-assets.zip','soplang-nlu.mjs'])
-  await store('nlu/'+name,nlu+'/portableLib/dist/'+name)
-for(const name of ['symbolic-spell.mjs','spell-assets.zip'])await store('spell/'+name)
-const versions=JSON.parse(await readFile(nlu+'/models/release/versions.json'))
-const gemma=JSON.parse(await readFile(resolve(build,'gemma/model.json')))
-if(gemma.dataset!==info.dataset)throw Error('Gemma is from a different editor data release')
-for(const f of gemma.parts){
-  await store('gemma/'+f.name)
-  if(files['gemma/'+f.name].sha256!==f.sha256)throw Error('Invalid GGUF part')
+await verify(src)
+if(src!==dest){
+  await cp(src,dest,{recursive:true})
+  await verify(dest)
 }
-for(const file of ['model.json','wllama.wasm','wllama.mjs','wllama.LICENSE','llama.cpp.LICENSE','Notice.txt','Terms.txt','Prohibited-Use.txt'])
-  await store('gemma/'+file)
-const manifest={gemma,dataset:info.dataset,drawing:'Chat + diagram',versions,files}
-await writeFile(build+'/manifest.mjs','export default '+JSON.stringify(manifest,null,2)+'\n')
-console.log('Packaged',Object.keys(files).length,'files,',Object.values(files).reduce((n,f)=>n+f.bytes,0),'bytes')

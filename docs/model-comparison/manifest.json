@@ -4,41 +4,47 @@
       "name": "typed-toolVSS",
       "arm": "typed",
       "mode": "toolVSS",
-      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "epoch": 3
     },
     {
       "name": "plain-toolVSS",
       "arm": "plain",
       "mode": "toolVSS",
-      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "epoch": 5
     },
     {
       "name": "baseline-toolVSS",
       "arm": "baseline",
       "mode": "toolVSS",
-      "dataset": "ae5c55d7e0a6e7c8bebe4e25b83ea942af7141ed90ee5540eb460a620030eeea"
+      "dataset": "ae5c55d7e0a6e7c8bebe4e25b83ea942af7141ed90ee5540eb460a620030eeea",
+      "epoch": 4
     },
     {
       "name": "typed-wireVSS",
       "arm": "typed",
       "mode": "wireVSS",
-      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "epoch": 3
     },
     {
       "name": "plain-wireVSS",
       "arm": "plain",
       "mode": "wireVSS",
-      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "epoch": 6
     },
     {
       "name": "baseline-wireVSS",
       "arm": "baseline",
       "mode": "wireVSS",
-      "dataset": "ae5c55d7e0a6e7c8bebe4e25b83ea942af7141ed90ee5540eb460a620030eeea"
+      "dataset": "ae5c55d7e0a6e7c8bebe4e25b83ea942af7141ed90ee5540eb460a620030eeea",
+      "epoch": 3
     }
   ],
   "files": {
-    "baseline-toolVSS.zip": "d856b6ac0a85a4634121703ce68a107923c25f953b0bd945c4ea14e9f419013f",
+    "baseline-toolVSS.zip": "a5475b742bcb4eaf075784636f6493a1b28ac211bad422141371ab6eb5a3c920",
     "baseline-wireVSS.zip": "96fed5571cd03613a5261eed7587eb162744c7992669c3705075ffbd772cc3e2",
     "gemma/llama.cpp.LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
     "gemma/wllama.LICENSE": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720",
@@ -74,13 +80,17 @@
     "nlu/rvss.zip": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
     "nlu/soplang-nlu-assets.zip": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3",
     "nlu/soplang-nlu.mjs": "fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399",
-    "plain-toolVSS.zip": "0e504fe851225fabc789790fee9cd1a4ef3934b46c3cca902acf5dc967a63273",
-    "plain-wireVSS.zip": "de502c33bf10535f23a15f49d6618285bdfdbfca9d3c0e93df6cfa77c16e0a4e",
+    "plain-toolVSS.zip": "cadb9ba36085b0c0b94bc62f52a236f3d2179be802a569de6f7fbc1c619cb19f",
+    "plain-wireVSS.zip": "6f3e9d2f3eec33257ea231953678a2009e75dfa0254e002a5ebaf3b27784d30b",
     "runtime.zip": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
     "sql/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
     "sql/sql.mjs": "afe154c4541a1787bdd67ac29a3c25de4465d1f21f396b6dbefffc43022b83a5",
     "sql/sql.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
     "typed-toolVSS.zip": "df87a48a6680f7581be4ad66d450d22fd4521ab450dbcdce8e963eb5381c2b02",
     "typed-wireVSS.zip": "47687e8073aa48383212cc25da748ef47757c10aa1df811aaebc07e1ba436a1a"
+  },
+  "main": {
+    "toolVSS": "plain-toolVSS",
+    "wireVSS": "baseline-wireVSS"
   }
 }

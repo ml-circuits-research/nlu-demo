@@ -3,24 +3,28 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circuit Chat · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=studio5">
-  <script type="module" src="./chat.mjs?v=state1"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=20d984acec661d94">
+  <script type="module" src="./chat.mjs?v=20d984acec661d94"></script>
 </head>
 <body class="drawing">
 <header>
   <a class="brand" href="./"><img src="./mark.svg" alt="" width="30" height="30">Circuit Chat</a>
-  <nav><a href="./guide.html">Guide</a><a href="./settings.html">Settings</a></nav>
+  <nav><a href="./model-comparison/" id="comparison" hidden>Compare models</a><a href="./guide.html">Guide</a><a href="./settings.html">Settings</a></nav>
 </header>
 <main class="workspace">
   <aside>
     <div class="tools">
       <button id="reset"><span aria-hidden="true">＋</span> New chat</button>
       <button id="export" disabled>Save chat</button>
+      <button id="save-world" disabled title="Save the board and conversation facts, including past edits">Save world</button>
+      <button id="load-world" disabled title="Restore from a local SOP file">Open world</button>
+      <input type="file" id="world-file" hidden accept=".sop">
     </div>
     <section class="about" aria-labelledby="runtime">
       <h2 class="eyebrow" id="runtime">Running in browser</h2>
       <dl class="configuration">
         <div><dt>Response</dt><dd id="active-mode"></dd></div>
+        <div><dt>Build</dt><dd id="active-build"></dd></div>
         <div><dt>Syntax reader</dt><dd id="active-reader"></dd></div>
         <div><dt>Spelling</dt><dd id="spelling"></dd></div>
       </dl>

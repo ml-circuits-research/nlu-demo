@@ -1,4 +1,4 @@
-import {polygon} from './build/wire/editor-geometry.mjs?v=studio4'
+import {polygon} from './model-comparison/browser/editor-geometry.mjs?v=20d984acec661d94'
 
 function gallery(board,shape){
   const group=make('div',null,'shape-gallery wide')

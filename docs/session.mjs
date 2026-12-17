@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=state1'
+import manifest from './build/manifest.mjs?v=20d984acec661d94'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -18,28 +18,39 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
-  const [nlu,readerBytes,model,wasm,editor,catalog]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs?v=state1'),load('nlu/'+reader+'.zip'),language?null:load('wire/'+mode+'.zip'),language?null:load('wire/kernels.wasm'),
-    import('./build/wire/editor.mjs?v=state1'),load('wire/catalog.zip')
+  const [nlu,readerBytes]=await Promise.all([
+    import('./build/nlu/soplang-nlu.mjs?v=20d984acec661d94'),load('nlu/'+reader+'.zip')
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,
     ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
-  let gemma
-  if(language){
-    const [{loadGemma},{unpack}]=await Promise.all([import('./function-gemma.mjs?v=state1'),import('./build/wire/editor-network.mjs?v=state1')])
-    gemma=await loadGemma({info:manifest.gemma,load,stage,unpack})
+  const seed=[['Client','blue'],['API','teal'],['Cache','orange']]
+  let chat,gemma
+  if(manifest.active){
+    const active=manifest.active[mode]
+    if(!active)throw Error('This model is not in this release.')
+    const {createStudio}=await import('./model-comparison/studio.mjs?v=20d984acec661d94')
+    chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed})
+  }else{
+    const [model,wasm,editor,catalog]=await Promise.all([
+      language?null:load('wire/'+mode+'.zip'),language?null:load('wire/kernels.wasm'),
+      import('./model-comparison/browser/editor.mjs?v=20d984acec661d94'),load('wire/catalog.zip')
+    ])
+    if(language){
+      const [{loadGemma},{unpack}]=await Promise.all([import('./function-gemma.mjs?v=20d984acec661d94'),import('./model-comparison/browser/editor-network.mjs?v=20d984acec661d94')])
+      gemma=await loadGemma({info:manifest.gemma,load,stage,unpack})
+    }
+    chat=await editor.createEditor({mode,model,catalog,wasm,generate:gemma?.generate,parse:nlu.parseCircuit,seed})
   }
-  const chat=await editor.createEditor({mode,model,catalog,wasm,generate:gemma?.generate,parse:nlu.parseCircuit,seed:[['Client','blue'],['API','teal'],['Cache','orange']]})
   let spell
   if(spelling==='symbolic') {
-    const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs')
+    const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=20d984acec661d94')
     spell=await createSpellChecker({assets:url('spell/spell-assets.zip'),strategy:'hybrid'})
   }
   return {
-    reset:chat.reset,
+    reset:chat.reset,saveWorld:chat.saveWorld,loadWorld:chat.loadWorld,
     snapshot:chat.snapshot,undo:chat.undo,redo:chat.redo,
-    close:async()=>{await gemma?.close();await engine.close()},
+    close:async()=>{await chat.close?.();await gemma?.close();await engine.close()},
     async respond(message,command) {
       const start=performance.now()
       if(!message.trim()||(!command&&message.length>420))throw Error('Use a short English message of up to 420 characters.')

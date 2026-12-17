@@ -1,4 +1,4 @@
-import {createSession} from './session.mjs?v=state1'
+import {createSession} from './session.mjs?v=20d984acec661d94'
 let session
 const stage=message=>postMessage({type:'stage',message})
 self.onmessage=async ({data})=>{
@@ -6,6 +6,10 @@ self.onmessage=async ({data})=>{
     if(data.type==='open') {
       session=await createSession(data.reader,data.spelling,stage,data.mode)
       postMessage({type:'ready',board:session.snapshot?.()})
+    } else if(data.type==='saveWorld') {
+      postMessage({type:'saved',sop:session.saveWorld()})
+    } else if(data.type==='loadWorld') {
+      postMessage({type:'loaded',board:session.loadWorld(data.sop)})
     } else if(data.type==='reset') {
       session.reset(data.blank?[]:undefined)
       postMessage({type:'ready',board:session.snapshot?.()})
