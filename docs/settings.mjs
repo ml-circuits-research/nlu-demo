@@ -1,6 +1,6 @@
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=45e4417ccc1dc414';
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=092d555f8e78c065';
 
-import manifest from './build/manifest.mjs?v=45e4417ccc1dc414'
+import manifest from './build/manifest.mjs?v=092d555f8e78c065'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
@@ -17,7 +17,7 @@ if(manifest.active&&!manifest.active.toolLLM){
 const apiOption=mode.querySelector('[value="apiLLM"]')
 const apiSection=document.getElementById('api-section')
 if(manifest.active){
-  const {configureApi,apiSettings,notice,label,watchApi}=await import('./model-comparison/api-settings.mjs?v=45e4417ccc1dc414')
+  const {configureApi,apiSettings,notice,label,watchApi}=await import('./model-comparison/api-settings.mjs?v=092d555f8e78c065')
   apiOption.hidden=false
   apiSection.hidden=false
   const showApi=()=>{

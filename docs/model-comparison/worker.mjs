@@ -1,4 +1,4 @@
-import {loadPolicy} from './loader.mjs?v=45e4417ccc1dc414'
+import {loadPolicy} from './loader.mjs?v=092d555f8e78c065'
 import * as nlu from './build/nlu/soplang-nlu.mjs'
 import {verified} from './browser/knowledge-context.mjs'
 import {initial,start} from './browser/editor-scene.mjs'

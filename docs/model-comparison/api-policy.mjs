@@ -1,8 +1,8 @@
 // Loaded only when an API mode was explicitly selected. No API key belongs
 // to the world, the retained transcript, the model manifest or a diagnostic.
-import {apiRequest,browserClient} from './experiments/api/engine.mjs?v=45e4417ccc1dc414'
-import {singleWireClient} from './experiments/api/single.mjs?v=45e4417ccc1dc414'
-import {label} from './api-settings.mjs?v=45e4417ccc1dc414'
+import {apiRequest,browserClient} from './experiments/api/engine.mjs?v=092d555f8e78c065'
+import {singleWireClient} from './experiments/api/single.mjs?v=092d555f8e78c065'
+import {label} from './api-settings.mjs?v=092d555f8e78c065'
 
 export function apiPolicy(config,stage){
   if(!config?.key)throw Error('Open API settings and save a key and model first.')
