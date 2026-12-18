@@ -1,4 +1,4 @@
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=02a608383461e15a';
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=c930a2e9ff4e9603';
 
 import manifest from './build/manifest.mjs?v=bab3746a55e2b812'
 const mode = document.getElementById('mode');

@@ -1,4 +1,4 @@
-import {answerReset} from './reset-consent.mjs?v=02a608383461e15a'
+import {answerReset} from './reset-consent.mjs?v=c930a2e9ff4e9603'
 import {apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=092d555f8e78c065'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
@@ -100,7 +100,7 @@ function open(p){
   p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker('./worker.mjs?v=02a608383461e15a',{type:'module'})
+  const worker=p.worker=new Worker('./worker.mjs?v=c930a2e9ff4e9603',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
