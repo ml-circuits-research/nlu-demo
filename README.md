@@ -1,8 +1,8 @@
 # Circuit Chat
 
 Try [toolVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=toolVSS) or [wireVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=wireVSS) in the editor.
-The [comparison page](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) runs six models on the same requests and shows their actual calls.
-All 20,604 development requests selected the published 66-operation models. toolVSS runs without value-type observations and wireVSS uses them. The previous toolLLM is hidden while the new edition is in preparation.
+The [comparison page](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) includes 14 local checkpoints and shows their actual calls. The older toolVSS is available as `linked-toolVSS`.
+Release `0603b0aac9ef98fc` uses `twice-toolVSS-2714a7cfac61` and `twice-wireVSS-061e149f3e23`. Both use 66 operations and typed observations. Selection uses all 20,604 development requests. The [matched development comparison](https://github.com/ml-circuits-research/sop-wireVM/blob/2678b389/experiments/world_context/results/cases-growth-dev.csv) compares training variants. Compared with the previous public toolVSS, the new checkpoint performs better on drawing and worse on dialogue in the separate common test. The previous toolLLM remains hidden.
 
 The models receive the current request and structured session state. Both active models can query the SQLite catalog. The comparison page also retains the earlier 60-operation variants. Use Like or Dislike, then Save chat to keep local feedback, model identity and calls. Direct gestures execute commands immediately. Translated gestures send English requests through the selected model.
 
