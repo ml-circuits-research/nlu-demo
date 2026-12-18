@@ -2,9 +2,9 @@
 
 Try [toolVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=toolVSS) or [wireVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=wireVSS) in the editor.
 The [comparison page](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) runs six models on the same requests and shows their actual calls.
-Development results selected toolVSS with 66 operations without type hints and wireVSS with 60. The previous toolLLM is hidden while the new edition is in preparation.
+All 20,604 development requests selected the published 66-operation models. toolVSS runs without value-type observations and wireVSS uses them. The previous toolLLM is hidden while the new edition is in preparation.
 
-The models receive the current request and structured session state. The 60-operation model cannot query the SQLite catalog. Use Like or Dislike, then Save chat to keep local feedback, model identity and calls. Direct gestures execute commands immediately. Translated gestures send English requests through the selected model.
+The models receive the current request and structured session state. Both active models can query the SQLite catalog. The comparison page also retains the earlier 60-operation variants. Use Like or Dislike, then Save chat to keep local feedback, model identity and calls. Direct gestures execute commands immediately. Translated gestures send English requests through the selected model.
 
 ## Reproduce the site
 
