@@ -209,6 +209,62 @@
           20604
         ]
       }
+    },
+    {
+      "name": "twice-toolVSS-2714a7cfac61",
+      "arm": "typed",
+      "mode": "toolVSS",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "epoch": 5,
+      "variant": "twice",
+      "label": "toolVSS · 66 · long contexts + growing memory",
+      "seed": 731,
+      "development": {
+        "draw": [
+          9654,
+          11506
+        ],
+        "dialog": [
+          4954,
+          8197
+        ],
+        "supplement": [
+          569,
+          901
+        ],
+        "all": [
+          15177,
+          20604
+        ]
+      }
+    },
+    {
+      "name": "twice-wireVSS-77c87308ef66",
+      "arm": "typed",
+      "mode": "wireVSS",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "epoch": 5,
+      "variant": "twice",
+      "label": "wireVSS · 66 · long contexts + growing memory · experimental",
+      "seed": 731,
+      "development": {
+        "draw": [
+          10625,
+          11506
+        ],
+        "dialog": [
+          5289,
+          8197
+        ],
+        "supplement": [
+          832,
+          901
+        ],
+        "all": [
+          16746,
+          20604
+        ]
+      }
     }
   ],
   "files": {
@@ -261,10 +317,12 @@
     "twice-wireVSS.zip": "03acabca9d664801afaac7ef229f7a89699e734836f5eece6d58926d9e68819e",
     "twice-toolVSS-d4a38f4961b7.zip": "d4a38f4961b7698097a61d76ecf5b77669520a19fe6d235a9b070aa2257a3791",
     "twice-wireVSS-c15b567c6157.zip": "c15b567c6157fbdaf13562fbf8ed6bd84f4c0e3c5cc207541e3a7dd5ec768a72",
-    "twice-wireVSS-061e149f3e23.zip": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
+    "twice-wireVSS-061e149f3e23.zip": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+    "twice-toolVSS-2714a7cfac61.zip": "2714a7cfac61a5fdf32a9c35da4d5a7c9c979b60dec74b3a20694c449304c529",
+    "twice-wireVSS-77c87308ef66.zip": "77c87308ef6630176516810fb128aa01ee4e2224cb08d29bf82af7eea6ed3ad7"
   },
   "main": {
-    "toolVSS": "linked-toolVSS",
+    "toolVSS": "twice-toolVSS-2714a7cfac61",
     "wireVSS": "twice-wireVSS-061e149f3e23"
   }
 }

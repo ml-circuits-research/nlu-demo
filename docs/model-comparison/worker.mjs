@@ -1,7 +1,7 @@
 import {activeMemory} from './browser/editor-state.mjs'
 import {committedReplies} from './committed-replies.mjs?v=785e5d22822b32d3'
 import {confirmModelReset} from './reset-consent.mjs?v=785e5d22822b32d3'
-import {loadPolicy} from './loader.mjs?v=cb9001d9fe9d6f71'
+import {loadPolicy} from './loader.mjs?v=0603b0aac9ef98fc'
 import * as nlu from './build/nlu/soplang-nlu.mjs'
 import {verified} from './browser/knowledge-context.mjs'
 import {initial,start} from './browser/editor-scene.mjs'

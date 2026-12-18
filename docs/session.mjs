@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=cb9001d9fe9d6f71'
+import manifest from './build/manifest.mjs?v=0603b0aac9ef98fc'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -29,7 +29,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   if(manifest.active){
     const active=external?{name:mode}:manifest.active[mode]
     if(!active)throw Error('This model is not in this release.')
-    const {createStudio}=await import('./model-comparison/studio.mjs?v=cb9001d9fe9d6f71')
+    const {createStudio}=await import('./model-comparison/studio.mjs?v=0603b0aac9ef98fc')
     chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api})
   }else{
     const [model,wasm,editor,catalog]=await Promise.all([

@@ -1,5 +1,5 @@
 export default {
-  "release": "cb9001d9fe9d6f71",
+  "release": "0603b0aac9ef98fc",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -34,34 +34,34 @@ export default {
   },
   "active": {
     "toolVSS": {
-      "name": "linked-toolVSS",
+      "name": "twice-toolVSS-2714a7cfac61",
       "arm": "typed",
       "mode": "toolVSS",
       "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-      "epoch": 7,
-      "variant": "linked",
-      "label": "toolVSS · 66 with types · one link pass",
+      "epoch": 5,
+      "variant": "twice",
+      "label": "toolVSS · 66 · long contexts + growing memory",
       "seed": 731,
       "development": {
         "draw": [
-          8563,
+          9654,
           11506
         ],
         "dialog": [
-          4514,
+          4954,
           8197
         ],
         "supplement": [
-          634,
+          569,
           901
         ],
         "all": [
-          13711,
+          15177,
           20604
         ]
       },
-      "bytes": 2266735,
-      "sha256": "a8997e1ef1d39951978aa5ac8a90f9f41c4fb89b64769d3c30b5b6afb275ed08"
+      "bytes": 2264320,
+      "sha256": "2714a7cfac61a5fdf32a9c35da4d5a7c9c979b60dec74b3a20694c449304c529"
     },
     "wireVSS": {
       "name": "twice-wireVSS-061e149f3e23",
