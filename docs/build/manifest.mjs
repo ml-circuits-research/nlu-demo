@@ -1,5 +1,5 @@
 export default {
-  "release": "d22bdf7ffa39d8d0",
+  "release": "bab3746a55e2b812",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -64,14 +64,34 @@ export default {
       "sha256": "a8997e1ef1d39951978aa5ac8a90f9f41c4fb89b64769d3c30b5b6afb275ed08"
     },
     "wireVSS": {
-      "name": "typed-wireVSS",
+      "name": "twice-wireVSS",
       "arm": "typed",
       "mode": "wireVSS",
       "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-      "epoch": 3,
-      "label": "wireVSS · 66 with types",
-      "bytes": 4030149,
-      "sha256": "47687e8073aa48383212cc25da748ef47757c10aa1df811aaebc07e1ba436a1a"
+      "epoch": 4,
+      "variant": "twice",
+      "label": "wireVSS · 66 with types · two link passes",
+      "seed": 731,
+      "development": {
+        "draw": [
+          10580,
+          11506
+        ],
+        "dialog": [
+          5171,
+          8197
+        ],
+        "supplement": [
+          825,
+          901
+        ],
+        "all": [
+          16576,
+          20604
+        ]
+      },
+      "bytes": 4111011,
+      "sha256": "03acabca9d664801afaac7ef229f7a89699e734836f5eece6d58926d9e68819e"
     }
   },
   "gemma": null,

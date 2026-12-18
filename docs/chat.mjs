@@ -1,8 +1,9 @@
+import {answerReset} from './model-comparison/reset-consent.mjs?v=e790dd4a7acc7a39'
 import {attachDictation} from './dictation.mjs?v=092d555f8e78c065'
 import {addFeedback} from './feedback.mjs?v=092d555f8e78c065'
 import {origin,transcript} from './transcript.mjs?v=092d555f8e78c065'
 import {readChatPreferences} from './chat-preferences.mjs?v=092d555f8e78c065'
-import manifest from './build/manifest.mjs?v=d22bdf7ffa39d8d0'
+import manifest from './build/manifest.mjs?v=bab3746a55e2b812'
 import {attachBoard} from './board.mjs?v=092d555f8e78c065'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
@@ -163,9 +164,10 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=d22bdf7ffa39d8d0',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=bab3746a55e2b812',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
+    if(data.type==='confirmDiagramReset'){answerReset(data,prefs.mode);return}
     if(data.type==='error'){fail(data.message);return}
     if(data.type==='stage'){state(data.message+'…',true);return}
     if(data.type==='saved')download(new Blob([data.sop],{type:'text/plain;charset=utf-8'}),'world-'+Date.now()+'.sop')

@@ -1,3 +1,4 @@
+import {answerReset} from './reset-consent.mjs?v=e790dd4a7acc7a39'
 import {apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=092d555f8e78c065'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
@@ -90,7 +91,7 @@ function open(p){
   p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker('./worker.mjs?v=d22bdf7ffa39d8d0',{type:'module'})
+  const worker=p.worker=new Worker('./worker.mjs?v=bab3746a55e2b812',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
@@ -104,6 +105,7 @@ function open(p){
   p.valid=()=>!external||JSON.stringify(apiSettings())===JSON.stringify(config)
   worker.onmessage=({data})=>{
     if(p.worker!==worker)return
+    if(data.type==='confirmDiagramReset'){answerReset(data,p.select.selectedOptions[0].textContent);return}
     if(data.booted){worker.postMessage({start:selected,api:config});return}
     if(data.stage){set(p.status,data.stage);return}
     if(data.error&&!p.initialized){fail(data.error);return}
