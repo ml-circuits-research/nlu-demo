@@ -1,9 +1,9 @@
-import {attachDictation} from './dictation.mjs?v=0a84d5d71e3ee58b'
-import {addFeedback} from './feedback.mjs?v=0a84d5d71e3ee58b'
-import {origin,transcript} from './transcript.mjs?v=0a84d5d71e3ee58b'
-import {readChatPreferences} from './chat-preferences.mjs?v=0a84d5d71e3ee58b'
-import manifest from './build/manifest.mjs?v=0a84d5d71e3ee58b'
-import {attachBoard} from './board.mjs?v=0a84d5d71e3ee58b'
+import {attachDictation} from './dictation.mjs?v=cedfd0bcade10d60'
+import {addFeedback} from './feedback.mjs?v=cedfd0bcade10d60'
+import {origin,transcript} from './transcript.mjs?v=cedfd0bcade10d60'
+import {readChatPreferences} from './chat-preferences.mjs?v=cedfd0bcade10d60'
+import manifest from './build/manifest.mjs?v=cedfd0bcade10d60'
+import {attachBoard} from './board.mjs?v=cedfd0bcade10d60'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const boardModes=['toolVSS','wireVSS','toolLLM']
@@ -11,7 +11,7 @@ const override=new URL(location.href).searchParams.get('mode')
 if(boardModes.includes(override))prefs.mode=override
 const external=!!manifest.active&&prefs.mode==='apiLLM'
 if(!external&&(prefs.mode==='apiLLM'||manifest.active&&!manifest.active[prefs.mode]))prefs.mode='toolVSS'
-const api=external?await import('./model-comparison/api-settings.mjs?v=0a84d5d71e3ee58b'):null
+const api=external?await import('./model-comparison/api-settings.mjs?v=cedfd0bcade10d60'):null
 const apiConfig=api?.apiSettings()
 const active=external?{label:'apiLLM · external',name:'apiLLM · '+api.label(apiConfig)}:manifest.active?.[prefs.mode]
 if(external){
@@ -163,7 +163,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=0a84d5d71e3ee58b',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=cedfd0bcade10d60',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
