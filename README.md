@@ -6,6 +6,12 @@ All 20,604 development requests selected the published 66-operation models. tool
 
 The models receive the current request and structured session state. Both active models can query the SQLite catalog. The comparison page also retains the earlier 60-operation variants. Use Like or Dislike, then Save chat to keep local feedback, model identity and calls. Direct gestures execute commands immediately. Translated gestures send English requests through the selected model.
 
+## Optional external policy
+
+In [Settings](https://ml-circuits-research.github.io/nlu-demo/settings.html) open API settings, enter your provider, a tool-capable model ID and a restricted key, then choose apiLLM and start a new chat. You can also compare apiLLM with a local model on the comparison page. Local models never consult the external API.
+
+Each external step sends your request, public world, tool definitions and transaction results to OpenAI or Anthropic. Turning on history adds earlier successful messages. One turn may incur several charges. The provider selects calls and the same local executor supplies the answer. The key is stored in plain text in your browser and can be read by scripts on the same origin. Use a trusted browser, keep a budget limit with your provider and clear the saved key after testing. Chat exports contain the actions, results and ratings. Keep these exports private.
+
 ## Reproduce the site
 
 Use Node 22 or newer. Run `node scripts/build.mjs` from this checkout to verify the deployed reader and comparison assets against their SHA-256 manifests and check the active selections. Run `node --test tests/*.test.mjs` for unit checks. Serve `docs/` over HTTP with WebAssembly enabled.

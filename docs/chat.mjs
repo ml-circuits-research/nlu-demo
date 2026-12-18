@@ -1,16 +1,25 @@
-import {attachDictation} from './dictation.mjs?v=7833cc31e2e567f5'
-import {addFeedback} from './feedback.mjs?v=7833cc31e2e567f5'
-import {origin,transcript} from './transcript.mjs?v=7833cc31e2e567f5'
-import {readChatPreferences} from './chat-preferences.mjs?v=7833cc31e2e567f5'
-import manifest from './build/manifest.mjs?v=7833cc31e2e567f5'
-import {attachBoard} from './board.mjs?v=7833cc31e2e567f5'
+import {attachDictation} from './dictation.mjs?v=0a84d5d71e3ee58b'
+import {addFeedback} from './feedback.mjs?v=0a84d5d71e3ee58b'
+import {origin,transcript} from './transcript.mjs?v=0a84d5d71e3ee58b'
+import {readChatPreferences} from './chat-preferences.mjs?v=0a84d5d71e3ee58b'
+import manifest from './build/manifest.mjs?v=0a84d5d71e3ee58b'
+import {attachBoard} from './board.mjs?v=0a84d5d71e3ee58b'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const boardModes=['toolVSS','wireVSS','toolLLM']
 const override=new URL(location.href).searchParams.get('mode')
 if(boardModes.includes(override))prefs.mode=override
-if(manifest.active&&!manifest.active[prefs.mode])prefs.mode='toolVSS'
-const active=manifest.active?.[prefs.mode]
+const external=!!manifest.active&&prefs.mode==='apiLLM'
+if(!external&&(prefs.mode==='apiLLM'||manifest.active&&!manifest.active[prefs.mode]))prefs.mode='toolVSS'
+const api=external?await import('./model-comparison/api-settings.mjs?v=0a84d5d71e3ee58b'):null
+const apiConfig=api?.apiSettings()
+const active=external?{label:'apiLLM · external',name:'apiLLM · '+api.label(apiConfig)}:manifest.active?.[prefs.mode]
+if(external){
+  el('runtime').textContent='External API'
+  document.querySelector('.about p').textContent=api.label(apiConfig)
+  el('external-notice').hidden=false
+  el('external-notice').textContent=api.notice(apiConfig)
+}
 if(active)el('comparison').hidden=false
 el('mode-title').textContent=prefs.mode+' · English'
 const model=active?.name??manifest.drawing
@@ -89,7 +98,7 @@ function fail(message) {
 }
 function show(turn) {
   const block=node('article','','reply')
-  const title=node('div',turn.failure?'No decoded reply':turn.lesson?'Drawing guide':turn.command?'Direct tool':'Circuit Chat','who')
+  const title=node('div',turn.apiLines?'LLM via API':turn.failure?'No decoded reply':turn.lesson?'Drawing guide':turn.command?'Direct tool':'Circuit Chat','who')
   block.append(title)
   if(turn.lesson){
     const list=node('div','','lesson')
@@ -129,6 +138,7 @@ function show(turn) {
   if(turn.bindings?.length)details.append(node('h3','Values from the controls'),node('pre',turn.bindings.join('\n')))
   details.append(node('h3',turn.command?'Direct tool':'Proposed calls'),node('pre',turn.program||'No complete program.'))
   details.append(node('h3','Execution'),node('pre',turn.trace.map(t=>t.action+(t.result?' → '+t.result:'')).join('\n')))
+  if(turn.apiLines)details.append(node('h3','API steps'),node('pre',turn.apiLines.join('\n')))
   if(turn.status==='refused')details.append(node('p','The entire turn was rolled back.'))
   if(turn.output.length)details.append(node('h3','Speech · SOP Lang'),node('pre',turn.output.join('\n\n')))
   block.append(details)
@@ -146,10 +156,14 @@ function start(reload,empty=false) {
   el('timing').textContent=''
   el('reset').innerHTML='<span aria-hidden="true">＋</span> New chat'
   state('Starting…',true)
+  if(external&&(!apiConfig||apiChanged)){
+    fail('Configure the API in Settings, then reopen this page.')
+    return
+  }
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=7833cc31e2e567f5',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=0a84d5d71e3ee58b',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
@@ -181,11 +195,11 @@ function start(reload,empty=false) {
       if(turn.lesson)log.lastElementChild.scrollIntoView({block:'start'})
     }
     ready=true
-    state((language?'toolLLM':readerName)+' ready')
+    state((external?'apiLLM':language?'toolLLM':readerName)+' ready')
     nextSpoken()
     if(!busy&&!voice.listening&&matchMedia('(pointer:fine)').matches)input.focus()
   }
-  worker.postMessage({type:'open',...prefs})
+  worker.postMessage({type:'open',...prefs,api:apiConfig})
 }
 function restart(empty){
   voice.abort()
@@ -216,11 +230,12 @@ el('world-file').onchange=async e=>{
   }catch(error){if(active===worker)fail(error.message)}
 }
 el('export').onclick=()=>{
-  const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
+  const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),external?'menu 66 · '+manifest.release.slice(0,12):(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
     readerName,manifest.versions[prefs.reader]].join(' · ')
   const history=turns.map(t=>{
     if(t.control)return t
-    const lines=[...(t.comparison?.lines??[]),'Model · '+model,'Calls · '+(t.program||'No valid calls'),
+    const lines=[...(t.comparison?.lines??[]),'Model · '+(t.command?'Direct tool':model),'Calls · '+(t.program||'No valid calls'),
+      ...(t.apiLines??[]),
       ...(t.sources??[]).map(value=>'Source · '+value)]
     return {...t,comparison:{...t.comparison,lines}}
   })
@@ -260,4 +275,17 @@ function submit(command,label){
   worker.postMessage({type:'ask',text,command})
 }
 for(const b of document.querySelectorAll('.starters button'))b.onclick=()=>useExample(b.textContent)
+let apiChanged=false
+if(external){
+  const revoke=()=>{
+    apiChanged=true
+    worker?.terminate()
+    ready=false
+    fail('API settings changed. Save chat, then reload to continue.')
+  }
+  api.watchApi(revoke)
+  addEventListener('pageshow',e=>{
+    if(e.persisted&&JSON.stringify(apiConfig)!==JSON.stringify(api.apiSettings()))revoke()
+  })
+}
 start(true)
