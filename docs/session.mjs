@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=20d984acec661d94'
+import manifest from './build/manifest.mjs?v=7833cc31e2e567f5'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -19,7 +19,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
   const [nlu,readerBytes]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs?v=20d984acec661d94'),load('nlu/'+reader+'.zip')
+    import('./build/nlu/soplang-nlu.mjs?v=7833cc31e2e567f5'),load('nlu/'+reader+'.zip')
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,
@@ -29,22 +29,22 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS')
   if(manifest.active){
     const active=manifest.active[mode]
     if(!active)throw Error('This model is not in this release.')
-    const {createStudio}=await import('./model-comparison/studio.mjs?v=20d984acec661d94')
+    const {createStudio}=await import('./model-comparison/studio.mjs?v=7833cc31e2e567f5')
     chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed})
   }else{
     const [model,wasm,editor,catalog]=await Promise.all([
       language?null:load('wire/'+mode+'.zip'),language?null:load('wire/kernels.wasm'),
-      import('./model-comparison/browser/editor.mjs?v=20d984acec661d94'),load('wire/catalog.zip')
+      import('./model-comparison/browser/editor.mjs?v=7833cc31e2e567f5'),load('wire/catalog.zip')
     ])
     if(language){
-      const [{loadGemma},{unpack}]=await Promise.all([import('./function-gemma.mjs?v=20d984acec661d94'),import('./model-comparison/browser/editor-network.mjs?v=20d984acec661d94')])
+      const [{loadGemma},{unpack}]=await Promise.all([import('./function-gemma.mjs?v=7833cc31e2e567f5'),import('./model-comparison/browser/editor-network.mjs?v=7833cc31e2e567f5')])
       gemma=await loadGemma({info:manifest.gemma,load,stage,unpack})
     }
     chat=await editor.createEditor({mode,model,catalog,wasm,generate:gemma?.generate,parse:nlu.parseCircuit,seed})
   }
   let spell
   if(spelling==='symbolic') {
-    const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=20d984acec661d94')
+    const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=7833cc31e2e567f5')
     spell=await createSpellChecker({assets:url('spell/spell-assets.zip'),strategy:'hybrid'})
   }
   return {

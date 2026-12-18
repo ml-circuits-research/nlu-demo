@@ -1,9 +1,9 @@
-import {attachDictation} from './dictation.mjs?v=20d984acec661d94'
-import {addFeedback} from './feedback.mjs?v=20d984acec661d94'
-import {origin,transcript} from './transcript.mjs?v=20d984acec661d94'
-import {readChatPreferences} from './chat-preferences.mjs?v=20d984acec661d94'
-import manifest from './build/manifest.mjs?v=20d984acec661d94'
-import {attachBoard} from './board.mjs?v=20d984acec661d94'
+import {attachDictation} from './dictation.mjs?v=7833cc31e2e567f5'
+import {addFeedback} from './feedback.mjs?v=7833cc31e2e567f5'
+import {origin,transcript} from './transcript.mjs?v=7833cc31e2e567f5'
+import {readChatPreferences} from './chat-preferences.mjs?v=7833cc31e2e567f5'
+import manifest from './build/manifest.mjs?v=7833cc31e2e567f5'
+import {attachBoard} from './board.mjs?v=7833cc31e2e567f5'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
 const boardModes=['toolVSS','wireVSS','toolLLM']
@@ -149,7 +149,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=20d984acec661d94',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=7833cc31e2e567f5',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}

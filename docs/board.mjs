@@ -1,7 +1,7 @@
-import {handles} from './handles.mjs?v=20d984acec661d94'
-import {floating} from './floating.mjs?v=20d984acec661d94'
-import {inspector,picker,legend} from './properties.mjs?v=20d984acec661d94'
-import {intent} from './model-comparison/browser/editor-intent.mjs?v=20d984acec661d94'
+import {handles} from './handles.mjs?v=7833cc31e2e567f5'
+import {floating} from './floating.mjs?v=7833cc31e2e567f5'
+import {inspector,picker,legend} from './properties.mjs?v=7833cc31e2e567f5'
+import {intent} from './model-comparison/browser/editor-intent.mjs?v=7833cc31e2e567f5'
 
 const el=id=>document.getElementById(id)
 const ns='http://www.w3.org/2000/svg'

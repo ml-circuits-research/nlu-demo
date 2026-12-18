@@ -2,7 +2,7 @@
 // The only accepted output consists of SOP calls validated by the shared board.
 export async function loadGemma({info,load,stage,unpack}){
   const {languageTokens,programTokens}=info.limits
-  const {Wllama}=await import('./build/gemma/wllama.mjs?v=20d984acec661d94')
+  const {Wllama}=await import('./build/gemma/wllama.mjs?v=7833cc31e2e567f5')
   const wasm=await load('gemma/wllama.wasm')
   const url=URL.createObjectURL(new Blob([wasm],{type:'application/wasm'}))
   const llm=new Wllama({default:url},{suppressNativeLog:true})

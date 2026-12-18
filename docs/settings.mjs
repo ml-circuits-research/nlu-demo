@@ -1,6 +1,6 @@
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=20d984acec661d94';
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=7833cc31e2e567f5';
 
-import manifest from './build/manifest.mjs?v=20d984acec661d94'
+import manifest from './build/manifest.mjs?v=7833cc31e2e567f5'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
