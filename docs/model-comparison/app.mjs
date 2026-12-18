@@ -90,7 +90,7 @@ function open(p){
   p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker('./worker.mjs?v=092d555f8e78c065',{type:'module'})
+  const worker=p.worker=new Worker('./worker.mjs?v=d22bdf7ffa39d8d0',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
@@ -167,7 +167,7 @@ for(const [i,letter] of ['A','B'].entries()){
   set(node.querySelector('b'),letter)
   const p={node,letter,select:node.querySelector('select'),log:node.querySelector('.results'),status:node.querySelector('.status')}
   p.select.setAttribute('aria-label','Model '+letter)
-  for(const m of items)p.select.add(new Option(m.mode+' · '+describe[m.arm],m.name))
+  for(const m of items)p.select.add(new Option(m.label??m.mode+' · '+describe[m.arm],m.name))
   p.select.add(new Option('apiLLM · LLM via API (external)','apiLLM'))
   if(i)p.select.add(new Option('Compare later',''))
   p.select.value=items.find(m=>m.mode===(i?'wireVSS':'toolVSS')&&m.arm==='typed')?.name??items[i]?.name??''

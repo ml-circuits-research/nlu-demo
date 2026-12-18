@@ -1,4 +1,4 @@
-import {createSession} from './session.mjs?v=092d555f8e78c065'
+import {createSession} from './session.mjs?v=d22bdf7ffa39d8d0'
 let session
 const stage=message=>postMessage({type:'stage',message})
 self.onmessage=async ({data})=>{

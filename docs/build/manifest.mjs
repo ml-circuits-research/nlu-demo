@@ -1,5 +1,5 @@
 export default {
-  "release": "7833cc31e2e567f5",
+  "release": "d22bdf7ffa39d8d0",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -34,14 +34,34 @@ export default {
   },
   "active": {
     "toolVSS": {
-      "name": "plain-toolVSS",
-      "arm": "plain",
+      "name": "linked-toolVSS",
+      "arm": "typed",
       "mode": "toolVSS",
       "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-      "epoch": 5,
-      "label": "toolVSS · 66 without types",
-      "bytes": 2167639,
-      "sha256": "cadb9ba36085b0c0b94bc62f52a236f3d2179be802a569de6f7fbc1c619cb19f"
+      "epoch": 7,
+      "variant": "linked",
+      "label": "toolVSS · 66 with types · one link pass",
+      "seed": 731,
+      "development": {
+        "draw": [
+          8563,
+          11506
+        ],
+        "dialog": [
+          4514,
+          8197
+        ],
+        "supplement": [
+          634,
+          901
+        ],
+        "all": [
+          13711,
+          20604
+        ]
+      },
+      "bytes": 2266735,
+      "sha256": "a8997e1ef1d39951978aa5ac8a90f9f41c4fb89b64769d3c30b5b6afb275ed08"
     },
     "wireVSS": {
       "name": "typed-wireVSS",

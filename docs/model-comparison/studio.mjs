@@ -1,6 +1,6 @@
 // UI adapter for the full editor. The same request() drives tests and the
 // side-by-side page. Direct gestures bypass prediction and still use the VM.
-import {loadPolicy} from './loader.mjs?v=092d555f8e78c065'
+import {loadPolicy} from './loader.mjs?v=d22bdf7ffa39d8d0'
 import {request,evidence} from './experiments/compare/inference.mjs'
 import {initial,start,dimensions,layouts} from './browser/editor-scene.mjs'
 import {render,verifyImage} from './browser/editor-svg.mjs'

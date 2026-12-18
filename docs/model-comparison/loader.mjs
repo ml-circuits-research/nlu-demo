@@ -38,6 +38,16 @@ export async function loadPolicy(key,parse,stage,expected,api){
        !config.ops.slice(1).every((op,i)=>JSON.stringify(info.arguments[op])===JSON.stringify(config.slots[i+1])))
       throw Error('Incompatible toolLLM release')
     model=await loadGemma({info,stage,load,unpack})
+  }else if(item.variant){
+    if(!['linked','twice'].includes(item.variant)||item.arm!=='typed'||
+       item.name!==item.variant+'-'+item.mode||!runtime.lib?.observeTypes||config.ops.length!==67)
+      throw Error('Incompatible linked policy or menu')
+    const [{referenceNetwork},zip,wasm]=await Promise.all([
+      import('./experiments/references-3561b46fe21cd9b8/network.mjs'),load(key+'.zip'),load('kernels.wasm')])
+    const info=(await unpack(zip)).get('manifest.json')
+    if(info.variant!==item.variant||info.mode!==item.mode||!info.roles?.length)
+      throw Error('Incorrect linked archive')
+    model=await referenceNetwork(zip,wasm,config)
   }else{
     model=await network(await load(key+'.zip'),await load('kernels.wasm'),config)
     if(model.mode!==item.mode)throw Error('Unexpected model')

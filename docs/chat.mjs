@@ -2,7 +2,7 @@ import {attachDictation} from './dictation.mjs?v=092d555f8e78c065'
 import {addFeedback} from './feedback.mjs?v=092d555f8e78c065'
 import {origin,transcript} from './transcript.mjs?v=092d555f8e78c065'
 import {readChatPreferences} from './chat-preferences.mjs?v=092d555f8e78c065'
-import manifest from './build/manifest.mjs?v=092d555f8e78c065'
+import manifest from './build/manifest.mjs?v=d22bdf7ffa39d8d0'
 import {attachBoard} from './board.mjs?v=092d555f8e78c065'
 const el=id=>document.getElementById(id)
 const prefs=readChatPreferences()
@@ -163,7 +163,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=092d555f8e78c065',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=d22bdf7ffa39d8d0',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='error'){fail(data.message);return}
