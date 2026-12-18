@@ -1,8 +1,8 @@
-import {committedReplies} from './committed-replies.mjs?v=c930a2e9ff4e9603'
-import {confirmModelReset} from './reset-consent.mjs?v=c930a2e9ff4e9603'
+import {committedReplies} from './committed-replies.mjs?v=785e5d22822b32d3'
+import {confirmModelReset} from './reset-consent.mjs?v=785e5d22822b32d3'
 // UI adapter for the full editor. The same request() drives tests and the
 // side-by-side page. Direct gestures bypass prediction and still use the VM.
-import {loadPolicy} from './loader.mjs?v=c930a2e9ff4e9603'
+import {loadPolicy} from './loader.mjs?v=785e5d22822b32d3'
 import {request,evidence} from './experiments/compare/inference.mjs'
 import {initial,start,dimensions,layouts} from './browser/editor-scene.mjs'
 import {render,verifyImage} from './browser/editor-svg.mjs'
@@ -17,6 +17,7 @@ export async function createStudio({active,parse,stage,seed,api}){
   const {runtime,model}=await loadPolicy(active.name,parse,stage,active.sha256,api)
   const c=runtime.host
   let s
+  const reconcile=(next,previous)=>model.reconcile?.(runtime,next,previous)??{...next,current:openState(c,next)}
   function snapshot(){
     const svg=render(c,s.scene)
     verifyImage(c,s.scene,svg)
@@ -35,7 +36,7 @@ export async function createStudio({active,parse,stage,seed,api}){
   function history(op){
     if(op==='undo'?s.pending||s.back.length:!s.pending&&s.forward.length){
       const next=control(s,op)
-      s={...next,current:openState(c,next)}
+      s=reconcile(next,s)
     }
     return snapshot()
   }
@@ -68,8 +69,9 @@ export async function createStudio({active,parse,stage,seed,api}){
       const {text:answer,dialogue,sources,speech}=committedReplies(result,{get,activeMemory,evidence,catalog:c.public})
       if(!command)s=result.session
       else if(result.changed||['select','cancel'].includes(command.kind)){
-        s={...result.session,index:before.index}
-        s.current=s.current.replace('clock',[clock(s)])
+        const next={...result.session,index:before.index}
+        next.current=next.current.replace('clock',[clock(next)])
+        s=reconcile(next,before)
       }
       const op=result.calls.at(-1)?.type
       const lesson=op==='tool.draw-help'||op==='tool.draw-examples'?guide(s.scene,text,command?.topic):null
@@ -88,6 +90,6 @@ export async function createStudio({active,parse,stage,seed,api}){
   }
   reset()
   return {reset,respond,snapshot,shortcut,evaluateGesture,saveWorld:()=>dump(c,s),
-    loadWorld:text=>{s=restore(c,text);model.reset?.();return snapshot()},undo:()=>history('undo'),redo:()=>history('redo'),
+    loadWorld:text=>{s=reconcile(restore(c,text));model.reset?.();return snapshot()},undo:()=>history('undo'),redo:()=>history('redo'),
     close:async()=>{await model.close?.();await runtime.lib?.close?.()}}
 }

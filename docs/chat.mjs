@@ -1,8 +1,8 @@
-import {answerReset} from './model-comparison/reset-consent.mjs?v=c930a2e9ff4e9603'
+import {answerReset} from './model-comparison/reset-consent.mjs?v=785e5d22822b32d3'
 import {attachDictation} from './dictation.mjs?v=092d555f8e78c065'
 import {addFeedback} from './feedback.mjs?v=092d555f8e78c065'
 import {origin,transcript} from './transcript.mjs?v=092d555f8e78c065'
-import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=c930a2e9ff4e9603'
+import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=785e5d22822b32d3'
 import manifest from './build/manifest.mjs?v=bab3746a55e2b812'
 import {attachBoard} from './board.mjs?v=092d555f8e78c065'
 const el=id=>document.getElementById(id)
@@ -14,7 +14,7 @@ const override=new URL(location.href).searchParams.get('mode')
 if(boardModes.includes(override))prefs.mode=override
 const external=!!manifest.active&&prefs.mode==='apiLLM'
 if(!external&&(prefs.mode==='apiLLM'||manifest.active&&!manifest.active[prefs.mode]))prefs.mode='toolVSS'
-const api=external?await import('./model-comparison/api-settings.mjs?v=092d555f8e78c065'):null
+const api=external?await import('./model-comparison/api-settings.mjs?v=785e5d22822b32d3'):null
 const apiConfig=api?.apiSettings()
 const directNL=external&&!prefs.apiSyntax
 const active=external?{label:'apiLLM · '+(apiConfig?.model??'setup required'),name:'apiLLM · '+api.label(apiConfig)}:manifest.active?.[prefs.mode]
@@ -38,7 +38,7 @@ let worker,busy=true,ready=false,waiting
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 el('active-reader').textContent=directNL?'NL Direct · '+readerName+' values':readerName+' · syntax'
 el('active-mode').textContent=active?.label??prefs.mode
-el('active-build').textContent=manifest.release.slice(0,10)
+el('active-build').textContent=external?api.apiMenu:manifest.release.slice(0,10)
 input.spellcheck=prefs.spelling==='browser'
 input.setAttribute('autocorrect',input.spellcheck?'on':'off')
 el('spelling').textContent=({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
@@ -171,7 +171,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=c930a2e9ff4e9603',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=785e5d22822b32d3',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='confirmDiagramReset'){answerReset(data,prefs.mode);return}
@@ -240,7 +240,7 @@ el('world-file').onchange=async e=>{
   }catch(error){if(active===worker)fail(error.message)}
 }
 el('export').onclick=()=>{
-  const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),external?'menu 66 · '+manifest.release.slice(0,12):(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
+  const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),external?api.apiMenu:(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
     external?(directNL?'NL Direct · values from ':'SOP syntax · ')+readerName:readerName,manifest.versions[prefs.reader]].join(' · ')
   const history=turns.map(t=>{
     if(t.control)return t

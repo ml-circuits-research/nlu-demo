@@ -1,5 +1,5 @@
-import {answerReset} from './reset-consent.mjs?v=c930a2e9ff4e9603'
-import {apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=092d555f8e78c065'
+import {answerReset} from './reset-consent.mjs?v=785e5d22822b32d3'
+import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=785e5d22822b32d3'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
 const $=q=>document.querySelector(q)
@@ -90,7 +90,7 @@ function open(p){
   const config=external?apiSettings():undefined
   p.inputMode=$('#api-input').value
   const syntax=p.inputMode==='syntax'
-  const model=external?'apiLLM · '+label(config)+' · '+(syntax?'rVSS syntax':'NL Direct')+' · 66 tools':selected
+  const model=external?'apiLLM · '+label(config)+' · '+(syntax?'rVSS syntax':'NL Direct')+' · '+apiMenu:selected
   if(!selected){
     p.node.classList.add('idle')
     set(p.status,'Single model mode')
@@ -100,7 +100,7 @@ function open(p){
   p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker('./worker.mjs?v=c930a2e9ff4e9603',{type:'module'})
+  const worker=p.worker=new Worker('./worker.mjs?v=785e5d22822b32d3',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
@@ -146,7 +146,7 @@ function open(p){
         block(steps,'summary','API steps')
         block(steps,'pre',data.apiLines.join('\n'))
       }
-      const digest=external?files['runtime.zip']:files[selected==='toolLLM'?'gemma/model.json':selected+'.zip']
+      const digest=external?apiProfile:files[selected==='toolLLM'?'gemma/model.json':selected+'.zip']
       const key=JSON.stringify([p.letter,p.count,model,digest,reply.textContent,calls,data.evidence,data.apiLines])
       if(!reviews.has(key)){
         const lines=['Model '+p.letter+' · '+model+' · '+digest.slice(0,12)+' · turn '+p.count,
@@ -165,7 +165,7 @@ function open(p){
 }
 function next(p){
   p.busy=p.count<requests.length
-  set(p.status,p.busy?'Processing turn '+(p.count+1)+' of '+requests.length:p.selected==='apiLLM'?label(apiSettings())+' · Ready':'Ready')
+  set(p.status,p.busy?'Processing turn '+(p.count+1)+' of '+requests.length:p.selected==='apiLLM'?label(apiSettings())+' · '+apiMenu+' · Ready':'Ready')
   if(p.busy){
     if(!p.valid())return suspendApi()
     p.worker.postMessage({text:requests[p.count]})

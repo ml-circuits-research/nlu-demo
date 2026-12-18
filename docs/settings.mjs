@@ -1,4 +1,4 @@
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=c930a2e9ff4e9603';
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=785e5d22822b32d3';
 
 import manifest from './build/manifest.mjs?v=bab3746a55e2b812'
 const mode = document.getElementById('mode');
@@ -34,7 +34,7 @@ const apiOption=mode.querySelector('[value="apiLLM"]')
 const apiSection=document.getElementById('api-section')
 let showApi=()=>{}
 if(manifest.active){
-  const {configureApi,apiSettings,notice,label,watchApi}=await import('./model-comparison/api-settings.mjs?v=092d555f8e78c065')
+  const {configureApi,apiSettings,notice,label,watchApi}=await import('./model-comparison/api-settings.mjs?v=785e5d22822b32d3')
   apiOption.hidden=false
   apiSection.hidden=mode.value!=='apiLLM'
   const start=document.getElementById('use-api')
