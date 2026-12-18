@@ -29,7 +29,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   if(manifest.active){
     const active=external?{name:mode}:manifest.active[mode]
     if(!active)throw Error('This model is not in this release.')
-    const {createStudio}=await import('./model-comparison/studio.mjs?v=fdbce60cec2d4d17')
+    const {createStudio}=await import('./model-comparison/studio.mjs?v=02a608383461e15a')
     chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api})
   }else{
     const [model,wasm,editor,catalog]=await Promise.all([

@@ -30,7 +30,7 @@ export async function loadPolicy(key,parse,stage,expected,api){
   let model
   if(external){
     if(!runtime.lib||config.ops.length!==67)throw Error('The required 66-operation menu is unavailable.')
-    const {apiPolicy}=await import('./api-policy.mjs?v=092d555f8e78c065')
+    const {apiPolicy}=await import('./api-policy.mjs?v=02a608383461e15a')
     model=apiPolicy(api,stage)
   }else if(item.mode==='toolLLM'){
     const info=JSON.parse(new TextDecoder().decode(await load('gemma/model.json')))

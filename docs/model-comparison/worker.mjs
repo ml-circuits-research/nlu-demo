@@ -1,5 +1,5 @@
-import {confirmModelReset} from './reset-consent.mjs?v=fdbce60cec2d4d17'
-import {loadPolicy} from './loader.mjs?v=bab3746a55e2b812'
+import {confirmModelReset} from './reset-consent.mjs?v=02a608383461e15a'
+import {loadPolicy} from './loader.mjs?v=02a608383461e15a'
 import * as nlu from './build/nlu/soplang-nlu.mjs'
 import {verified} from './browser/knowledge-context.mjs'
 import {initial,start} from './browser/editor-scene.mjs'
