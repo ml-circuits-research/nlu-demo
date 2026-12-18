@@ -1,4 +1,4 @@
-import {confirmModelReset} from './reset-consent.mjs?v=e790dd4a7acc7a39'
+import {confirmModelReset} from './reset-consent.mjs?v=fdbce60cec2d4d17'
 // UI adapter for the full editor. The same request() drives tests and the
 // side-by-side page. Direct gestures bypass prediction and still use the VM.
 import {loadPolicy} from './loader.mjs?v=bab3746a55e2b812'

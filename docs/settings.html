@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="./model-comparison/api-settings.css?v=092d555f8e78c065">
   <title>Settings · Circuit Chat</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=092d555f8e78c065">
-  <script type="module" src="./settings.mjs?v=bab3746a55e2b812"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=fdbce60cec2d4d17">
+  <script type="module" src="./settings.mjs?v=fdbce60cec2d4d17"></script>
 </head>
 <body>
 <header>
@@ -19,6 +19,8 @@
   <p id="api-description"></p>
   <button type="button" id="api-settings">API settings</button>
   <span id="api-config"></span>
+  <p id="api-in-use"></p>
+  <button type="button" id="use-api" hidden></button>
   <a href="./model-comparison/">Compare models</a>
 </div>
 <p>toolVSS (<span id="toolVSS-size"></span>, default), wireVSS (<span id="wireVSS-size"></span>)<span id="language-mention"> and toolLLM</span> handle chat and drawing. Each can perform several edits in one turn. Only your selected model downloads. The reader loads separately.</p>

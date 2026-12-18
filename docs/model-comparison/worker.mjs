@@ -1,4 +1,4 @@
-import {confirmModelReset} from './reset-consent.mjs?v=e790dd4a7acc7a39'
+import {confirmModelReset} from './reset-consent.mjs?v=fdbce60cec2d4d17'
 import {loadPolicy} from './loader.mjs?v=bab3746a55e2b812'
 import * as nlu from './build/nlu/soplang-nlu.mjs'
 import {verified} from './browser/knowledge-context.mjs'
