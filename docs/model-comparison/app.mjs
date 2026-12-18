@@ -1,4 +1,4 @@
-import {apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=cedfd0bcade10d60'
+import {apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=45e4417ccc1dc414'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
 const $=q=>document.querySelector(q)
@@ -90,7 +90,7 @@ function open(p){
   p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker('./worker.mjs?v=cedfd0bcade10d60',{type:'module'})
+  const worker=p.worker=new Worker('./worker.mjs?v=45e4417ccc1dc414',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
