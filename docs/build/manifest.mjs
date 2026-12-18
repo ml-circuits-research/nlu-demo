@@ -1,5 +1,5 @@
 export default {
-  "release": "0603b0aac9ef98fc",
+  "release": "ce85e76758bfaa5d",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -34,34 +34,40 @@ export default {
   },
   "active": {
     "toolVSS": {
-      "name": "twice-toolVSS-2714a7cfac61",
+      "name": "twice-toolVSS-e62cf14521a4",
       "arm": "typed",
-      "mode": "toolVSS",
-      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-      "epoch": 5,
       "variant": "twice",
-      "label": "toolVSS · 66 · long contexts + growing memory",
-      "seed": 731,
+      "dataset": "ded87fca344dc123b4145868c43e98650cbc40350ea87595a11cf0524f134368",
+      "mode": "toolVSS",
+      "epoch": 5,
       "development": {
         "draw": [
-          9654,
+          9866,
           11506
         ],
         "dialog": [
-          4954,
+          5313,
           8197
         ],
         "supplement": [
-          569,
+          807,
           901
         ],
         "all": [
-          15177,
+          15986,
           20604
         ]
       },
-      "bytes": 2264320,
-      "sha256": "2714a7cfac61a5fdf32a9c35da4d5a7c9c979b60dec74b3a20694c449304c529"
+      "seed": 731,
+      "roleOptions": {
+        "arm": "roles",
+        "implementation": "141ad4aebd6a691c29a1578d55828eaf91894c11dbe4d433ef8c8a10d09b997d",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "packDigest": "b8c376b65e52c1746203e2c53999e03152f01d1d3b411005b561dc274707abe8"
+      },
+      "label": "toolVSS · 66 · role evidence",
+      "bytes": 2265027,
+      "sha256": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
     },
     "wireVSS": {
       "name": "twice-wireVSS-061e149f3e23",

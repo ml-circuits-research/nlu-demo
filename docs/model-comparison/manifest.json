@@ -265,6 +265,74 @@
           20604
         ]
       }
+    },
+    {
+      "name": "twice-wireVSS-e7b6e71a1dc3",
+      "arm": "typed",
+      "variant": "twice",
+      "dataset": "ded87fca344dc123b4145868c43e98650cbc40350ea87595a11cf0524f134368",
+      "mode": "wireVSS",
+      "epoch": 3,
+      "development": {
+        "draw": [
+          10458,
+          11506
+        ],
+        "dialog": [
+          5519,
+          8197
+        ],
+        "supplement": [
+          892,
+          901
+        ],
+        "all": [
+          16869,
+          20604
+        ]
+      },
+      "seed": 731,
+      "roleOptions": {
+        "arm": "roles",
+        "implementation": "141ad4aebd6a691c29a1578d55828eaf91894c11dbe4d433ef8c8a10d09b997d",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "packDigest": "b8c376b65e52c1746203e2c53999e03152f01d1d3b411005b561dc274707abe8"
+      },
+      "label": "wireVSS · 66 · role evidence · experimental"
+    },
+    {
+      "name": "twice-toolVSS-e62cf14521a4",
+      "arm": "typed",
+      "variant": "twice",
+      "dataset": "ded87fca344dc123b4145868c43e98650cbc40350ea87595a11cf0524f134368",
+      "mode": "toolVSS",
+      "epoch": 5,
+      "development": {
+        "draw": [
+          9866,
+          11506
+        ],
+        "dialog": [
+          5313,
+          8197
+        ],
+        "supplement": [
+          807,
+          901
+        ],
+        "all": [
+          15986,
+          20604
+        ]
+      },
+      "seed": 731,
+      "roleOptions": {
+        "arm": "roles",
+        "implementation": "141ad4aebd6a691c29a1578d55828eaf91894c11dbe4d433ef8c8a10d09b997d",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "packDigest": "b8c376b65e52c1746203e2c53999e03152f01d1d3b411005b561dc274707abe8"
+      },
+      "label": "toolVSS · 66 · role evidence"
     }
   ],
   "files": {
@@ -319,10 +387,13 @@
     "twice-wireVSS-c15b567c6157.zip": "c15b567c6157fbdaf13562fbf8ed6bd84f4c0e3c5cc207541e3a7dd5ec768a72",
     "twice-wireVSS-061e149f3e23.zip": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
     "twice-toolVSS-2714a7cfac61.zip": "2714a7cfac61a5fdf32a9c35da4d5a7c9c979b60dec74b3a20694c449304c529",
-    "twice-wireVSS-77c87308ef66.zip": "77c87308ef6630176516810fb128aa01ee4e2224cb08d29bf82af7eea6ed3ad7"
+    "twice-wireVSS-77c87308ef66.zip": "77c87308ef6630176516810fb128aa01ee4e2224cb08d29bf82af7eea6ed3ad7",
+    "role-observations.json": "b8c376b65e52c1746203e2c53999e03152f01d1d3b411005b561dc274707abe8",
+    "twice-wireVSS-e7b6e71a1dc3.zip": "e7b6e71a1dc39b3467592a41fd5804908fba663f7dafd4dd29eeaebcf3375080",
+    "twice-toolVSS-e62cf14521a4.zip": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
   },
   "main": {
-    "toolVSS": "twice-toolVSS-2714a7cfac61",
+    "toolVSS": "twice-toolVSS-e62cf14521a4",
     "wireVSS": "twice-wireVSS-061e149f3e23"
   }
 }

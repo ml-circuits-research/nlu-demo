@@ -1,5 +1,5 @@
 import {answerReset} from './reset-consent.mjs?v=785e5d22822b32d3'
-import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=0603b0aac9ef98fc'
+import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=ce85e76758bfaa5d'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
 const $=q=>document.querySelector(q)
@@ -100,7 +100,7 @@ function open(p){
   p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker('./worker.mjs?v=0603b0aac9ef98fc',{type:'module'})
+  const worker=p.worker=new Worker('./worker.mjs?v=ce85e76758bfaa5d',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null

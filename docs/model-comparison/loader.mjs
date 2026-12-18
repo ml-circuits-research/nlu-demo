@@ -23,7 +23,16 @@ export async function loadPolicy(key,parse,stage,expected,api){
   const [bytes,sql]=await Promise.all([load('runtime.zip'),
     item.arm==='baseline'?null:load('sql/sql.wasm').then(wasmBinary=>initSQL({wasmBinary}))])
   const text=new TextDecoder().decode((await unpack(bytes)).get('menu'))
-  const runtime=await restoreMenu(text,item.arm,parse,lemmatiseWord,sql,f=>load('knowledge/'+f))
+  let runtime=await restoreMenu(text,item.arm,parse,lemmatiseWord,sql,f=>load('knowledge/'+f))
+  if(!external&&item.roleOptions){
+    const options=item.roleOptions
+    if(options.arm!=='roles'||item.arm!=='typed'||item.variant!=='twice'||
+       options.packDigest!==files['role-observations.json'])throw Error('Incorrect observation pack')
+    const {referencePolicy}=await import('./experiments/role-observations/reference-policy.mjs')
+    const active=await referencePolicy(runtime,{...options,pack:await load('role-observations.json')})
+    if(active.version.dataset!==item.dataset)throw Error('Observation contract mismatch')
+    runtime=active.runtime
+  }
   const config=runtime.lib?.config??runtime.host
   config.dataset=item.dataset
   stage('Preparing '+(external?'external API':item.mode))
