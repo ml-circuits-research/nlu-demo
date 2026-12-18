@@ -1,5 +1,5 @@
 export default {
-  "release": "122d568b8bbcab85",
+  "release": "cb9001d9fe9d6f71",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -64,34 +64,34 @@ export default {
       "sha256": "a8997e1ef1d39951978aa5ac8a90f9f41c4fb89b64769d3c30b5b6afb275ed08"
     },
     "wireVSS": {
-      "name": "twice-wireVSS-c15b567c6157",
+      "name": "twice-wireVSS-061e149f3e23",
       "arm": "typed",
       "mode": "wireVSS",
       "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
       "epoch": 5,
       "variant": "twice",
-      "label": "wireVSS · 66 · long contexts",
+      "label": "wireVSS · 66 · long contexts + setup turns",
       "seed": 731,
       "development": {
         "draw": [
-          10606,
+          10657,
           11506
         ],
         "dialog": [
-          5204,
+          5536,
           8197
         ],
         "supplement": [
-          779,
+          760,
           901
         ],
         "all": [
-          16589,
+          16953,
           20604
         ]
       },
-      "bytes": 4110886,
-      "sha256": "c15b567c6157fbdaf13562fbf8ed6bd84f4c0e3c5cc207541e3a7dd5ec768a72"
+      "bytes": 4110942,
+      "sha256": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
     }
   },
   "gemma": null,
