@@ -40,12 +40,12 @@ export async function loadPolicy(key,parse,stage,expected,api){
     model=await loadGemma({info,stage,load,unpack})
   }else if(item.variant){
     if(!['linked','twice'].includes(item.variant)||item.arm!=='typed'||
-       item.name!==item.variant+'-'+item.mode||!runtime.lib?.observeTypes||config.ops.length!==67)
+       ![item.variant+'-'+item.mode,item.variant+'-'+item.mode+'-'+hash.slice(0,12)].includes(item.name)||!runtime.lib?.observeTypes||config.ops.length!==67)
       throw Error('Incompatible linked policy or menu')
     const [{referenceNetwork},zip,wasm]=await Promise.all([
       import('./experiments/references-3561b46fe21cd9b8/network.mjs'),load(key+'.zip'),load('kernels.wasm')])
     const info=(await unpack(zip)).get('manifest.json')
-    if(info.variant!==item.variant||info.mode!==item.mode||!info.roles?.length)
+    if(info.dataset!==item.dataset||info.variant!==item.variant||info.mode!==item.mode||!info.roles?.length)
       throw Error('Incorrect linked archive')
     model=await referenceNetwork(zip,wasm,config)
   }else{

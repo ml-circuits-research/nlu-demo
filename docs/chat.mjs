@@ -3,7 +3,7 @@ import {attachDictation} from './dictation.mjs?v=092d555f8e78c065'
 import {addFeedback} from './feedback.mjs?v=092d555f8e78c065'
 import {origin,transcript} from './transcript.mjs?v=092d555f8e78c065'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=785e5d22822b32d3'
-import manifest from './build/manifest.mjs?v=bab3746a55e2b812'
+import manifest from './build/manifest.mjs?v=122d568b8bbcab85'
 import {attachBoard} from './board.mjs?v=092d555f8e78c065'
 const el=id=>document.getElementById(id)
 const initialPrefs=readChatPreferences()
@@ -14,7 +14,7 @@ const override=new URL(location.href).searchParams.get('mode')
 if(boardModes.includes(override))prefs.mode=override
 const external=!!manifest.active&&prefs.mode==='apiLLM'
 if(!external&&(prefs.mode==='apiLLM'||manifest.active&&!manifest.active[prefs.mode]))prefs.mode='toolVSS'
-const api=external?await import('./model-comparison/api-settings.mjs?v=785e5d22822b32d3'):null
+const api=external?await import('./model-comparison/api-settings.mjs?v=122d568b8bbcab85'):null
 const apiConfig=api?.apiSettings()
 const directNL=external&&!prefs.apiSyntax
 const active=external?{label:'apiLLM · '+(apiConfig?.model??'setup required'),name:'apiLLM · '+api.label(apiConfig)}:manifest.active?.[prefs.mode]
@@ -171,7 +171,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=785e5d22822b32d3',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=122d568b8bbcab85',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   worker.onmessage=({data})=>{
     if(data.type==='confirmDiagramReset'){answerReset(data,prefs.mode);return}
