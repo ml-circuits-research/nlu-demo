@@ -15,7 +15,17 @@
       "negative": [
         "contributor"
       ],
-      "follow": "What did the people around you need from you then?"
+      "follow": "What did the people around you need from you then?",
+      "actions": [
+        "led",
+        "lead",
+        "supervise",
+        "direct",
+        "oversee",
+        "managed a team",
+        "coordinated a team",
+        "run a team"
+      ]
     },
     "team": {
       "high": "you’ve worked alongside other people",
@@ -45,7 +55,13 @@
       "follow": "What’s something you enjoy doing together that would feel different on your own?",
       "reply": "It sounds like there’s a shared side to that work.",
       "again": "What would your teammates say you bring to the group?",
-      "contrast": "When you have that space to yourself, what comes more easily?"
+      "contrast": "When you have that space to yourself, what comes more easily?",
+      "actions": [
+        "collaborate",
+        "pair up",
+        "work together",
+        "work alongside"
+      ]
     },
     "craft": {
       "high": "you like to stay with a subject long enough to know its finer points",
@@ -85,7 +101,12 @@
         "brainstorming",
         "unfinished"
       ],
-      "follow": "What changed between your first idea and what you ended up doing?"
+      "follow": "What changed between your first idea and what you ended up doing?",
+      "actions": [
+        "shipped",
+        "delivered",
+        "finished a project"
+      ]
     },
     "mentor": {
       "high": "you make time to help someone else learn",
@@ -107,7 +128,15 @@
       ],
       "follow": "Was there a moment when you saw something click for them?",
       "reply": "What stands out to me is the time you give to helping someone learn.",
-      "again": "How did that change the way you explain it now?"
+      "again": "How did that change the way you explain it now?",
+      "actions": [
+        "mentor",
+        "teach",
+        "tutor",
+        "coach",
+        "train new",
+        "showed them"
+      ]
     },
     "adaptive": {
       "high": "you find ways to adjust when circumstances change",
@@ -126,7 +155,12 @@
         "familiar",
         "stable"
       ],
-      "follow": "What was the first thing you did when you saw how things were going?"
+      "follow": "What was the first thing you did when you saw how things were going?",
+      "actions": [
+        "improvise",
+        "changed course",
+        "adjusted my plans"
+      ]
     },
     "social": {
       "high": "time with other people can leave you energized",
@@ -148,10 +182,17 @@
         "introvert",
         "quiet",
         "myself",
-        "privacy"
+        "privacy",
+        "solitary",
+        "recharge"
       ],
       "follow": "What’s a conversation you found yourself thinking about afterwards?",
-      "contrast": "What do you enjoy most about that time to yourself?"
+      "contrast": "What do you enjoy most about that time to yourself?",
+      "actions": [
+        "meet new people",
+        "talk to strangers",
+        "make friends"
+      ]
     },
     "warmth": {
       "high": "you look for common ground even when you disagree",
@@ -189,7 +230,12 @@
         "routines",
         "precision",
         "sequence",
-        "methodical"
+        "methodical",
+        "meticulous",
+        "precise",
+        "organized",
+        "routine",
+        "timestamps"
       ],
       "negative": [
         "spontaneous",
@@ -199,7 +245,13 @@
         "unexpectedly"
       ],
       "follow": "How does having that routine affect the rest of your day?",
-      "contrast": "What happened the last time you left the day open and followed your instincts?"
+      "contrast": "What happened the last time you left the day open and followed your instincts?",
+      "actions": [
+        "make lists",
+        "plan ahead",
+        "keep a checklist",
+        "make a schedule"
+      ]
     },
     "steady": {
       "high": "you can find a way to stay calm under pressure",
@@ -257,14 +309,27 @@
         "handmade",
         "making",
         "repairs",
-        "carpentry"
+        "carpentry",
+        "workshop",
+        "pottery",
+        "hands",
+        "handmade",
+        "machinery",
+        "woodworking"
       ],
       "negative": [
         "theory",
         "theoretical",
         "conceptual"
       ],
-      "follow": "Which part would you happily spend another hour on?"
+      "follow": "Which part would you happily spend another hour on?",
+      "actions": [
+        "repair",
+        "fix up",
+        "build furniture",
+        "make things by hand",
+        "restore old"
+      ]
     },
     "inquiry": {
       "high": "you like following a question until the pieces fit",
@@ -298,7 +363,18 @@
       ],
       "follow": "What question are you most curious about right now?",
       "reply": "It sounds like the open questions are part of the appeal.",
-      "again": "Was there a result you didn’t expect?"
+      "again": "Was there a result you didn’t expect?",
+      "actions": [
+        "analyze",
+        "analyse",
+        "investigate",
+        "research",
+        "study data",
+        "compare results",
+        "collect samples",
+        "run experiments",
+        "run a study"
+      ]
     },
     "creative": {
       "high": "you like giving your own ideas a form other people can experience",
@@ -321,7 +397,14 @@
         "sketches",
         "sketchbook",
         "illustration",
-        "portraits"
+        "portraits",
+        "ceramics",
+        "ceramic",
+        "pottery",
+        "sculpture",
+        "mural",
+        "novella",
+        "songwriter"
       ],
       "negative": [
         "copying",
@@ -329,7 +412,19 @@
       ],
       "follow": "How would I recognize your own touch in what you made?",
       "reply": "I’d love to know more about what you make.",
-      "again": "What part of the process keeps pulling you back?"
+      "again": "What part of the process keeps pulling you back?",
+      "actions": [
+        "write stories",
+        "write songs",
+        "paint",
+        "sketch",
+        "compose",
+        "write poetry",
+        "draw portraits",
+        "make music",
+        "play guitar",
+        "sculpt"
+      ]
     },
     "helping": {
       "high": "you find reasons to show up when someone needs a hand",
@@ -350,7 +445,11 @@
         "independent",
         "independently"
       ],
-      "follow": "What made that feel worth giving your time to?"
+      "follow": "What made that feel worth giving your time to?",
+      "actions": [
+        "volunteer",
+        "help out"
+      ]
     },
     "enterprise": {
       "high": "you like finding a way to get someone interested in an idea",
@@ -414,7 +513,12 @@
         "joining",
         "instructions"
       ],
-      "follow": "Take me back to the beginning. What made you decide to take that first step?"
+      "follow": "Take me back to the beginning. What made you decide to take that first step?",
+      "actions": [
+        "founded",
+        "launched my",
+        "started my own"
+      ]
     },
     "risk": {
       "high": "you’re willing to consider an uncertain outcome",
@@ -439,7 +543,11 @@
         "predictable"
       ],
       "follow": "What was at stake for you when you made that choice?",
-      "contrast": "What mattered most to you to protect?"
+      "contrast": "What mattered most to you to protect?",
+      "actions": [
+        "took a risk",
+        "risked"
+      ]
     },
     "experiment": {
       "high": "you’re trying things out and seeing what works",
@@ -464,7 +572,13 @@
         "privately",
         "planning"
       ],
-      "follow": "What surprised you once you saw how it worked in practice?"
+      "follow": "What surprised you once you saw how it worked in practice?",
+      "actions": [
+        "built a prototype",
+        "tested a prototype",
+        "tried out a prototype",
+        "piloted"
+      ]
     },
     "opportunity": {
       "high": "you pay attention to the trouble people run into",
@@ -481,7 +595,12 @@
       "negative": [
         "vision"
       ],
-      "follow": "What did you see that made the problem feel real to you?"
+      "follow": "What did you see that made the problem feel real to you?",
+      "actions": [
+        "interviewed customers",
+        "interviewed users",
+        "interviewed clients"
+      ]
     },
     "persist": {
       "high": "you’re willing to keep going through setbacks",
@@ -534,7 +653,12 @@
       "negative": [
         "unsold"
       ],
-      "follow": "What was the moment you learned most about the other side of a deal?"
+      "follow": "What was the moment you learned most about the other side of a deal?",
+      "actions": [
+        "sold",
+        "negotiated a contract",
+        "closed a deal"
+      ]
     },
     "money": {
       "high": "you’ve had to make choices about where the money goes",
@@ -552,12 +676,24 @@
         "funding",
         "margins",
         "payments",
-        "revenue"
+        "revenue",
+        "payroll",
+        "invoices",
+        "projections",
+        "revenue",
+        "financial"
       ],
       "negative": [
         "inexperienced"
       ],
-      "follow": "What did you want to protect when money entered the picture?"
+      "follow": "What did you want to protect when money entered the picture?",
+      "actions": [
+        "managed the budget",
+        "managed our budget",
+        "handled payroll",
+        "kept the books",
+        "manage cash flow"
+      ]
     },
     "people": {
       "high": "you’ve had a hand in putting a team together",
@@ -574,7 +710,12 @@
       "negative": [
         "inexperienced"
       ],
-      "follow": "What have you learned about the kind of person you work well with?"
+      "follow": "What have you learned about the kind of person you work well with?",
+      "actions": [
+        "hired",
+        "recruited",
+        "interviewed candidates"
+      ]
     },
     "product": {
       "high": "you’ve helped shape a product that people use",
@@ -607,7 +748,11 @@
       "negative": [
         "inexperienced"
       ],
-      "follow": "What went on behind the scenes that others rarely saw?"
+      "follow": "What went on behind the scenes that others rarely saw?",
+      "actions": [
+        "scheduled deliveries",
+        "managed inventory"
+      ]
     },
     "autonomy": {
       "high": "having a choice in how you spend your time matters to you",
@@ -642,7 +787,10 @@
         "father",
         "son",
         "kids",
-        "relatives"
+        "relatives",
+        "childcare",
+        "daughter",
+        "son"
       ],
       "negative": [
         "self-reliance",
@@ -827,7 +975,12 @@
       "negative": [],
       "follow": "What was it about the writing that drew you in?",
       "contrast": "How do you prefer to get into a story or an idea?",
-      "reply": "I’d love to hear about something you’ve read that stayed with you."
+      "reply": "I’d love to hear about something you’ve read that stayed with you.",
+      "actions": [
+        "read novels",
+        "read fiction",
+        "read books"
+      ]
     },
     "arts": {
       "high": "art has a place in how you experience the world",
@@ -919,7 +1072,16 @@
         "already"
       ],
       "follow": "What would you love to be able to do a year from now?",
-      "reply": "I’m curious about how you picked that up."
+      "reply": "I’m curious about how you picked that up.",
+      "actions": [
+        "learn",
+        "study",
+        "take a class",
+        "take classes",
+        "take courses",
+        "taught myself",
+        "teach myself"
+      ]
     },
     "movement": {
       "high": "you enjoy being physically active",
@@ -945,7 +1107,17 @@
         "rest",
         "resting"
       ],
-      "follow": "What keeps you coming back to that activity?"
+      "follow": "What keeps you coming back to that activity?",
+      "actions": [
+        "play football",
+        "play soccer",
+        "play tennis",
+        "swim",
+        "cycle",
+        "exercise",
+        "jog",
+        "run marathons"
+      ]
     },
     "nature": {
       "high": "being outdoors means something to you",
@@ -975,7 +1147,13 @@
         "inside"
       ],
       "follow": "What do you find yourself noticing when you’re out there?",
-      "reply": "You seem to find a lot to notice outdoors."
+      "reply": "You seem to find a lot to notice outdoors.",
+      "actions": [
+        "watch wildlife",
+        "watch birds",
+        "hike",
+        "camp outdoors"
+      ]
     },
     "travel": {
       "high": "you enjoy discovering new places",
@@ -992,14 +1170,22 @@
         "journey",
         "travels",
         "cities",
-        "places"
+        "places",
+        "excursion",
+        "backpack"
       ],
       "negative": [
         "home",
         "neighborhood",
         "local"
       ],
-      "follow": "What’s a little detail you still remember from a place you visited?"
+      "follow": "What’s a little detail you still remember from a place you visited?",
+      "actions": [
+        "travel",
+        "explore new",
+        "visit new",
+        "backpack"
+      ]
     },
     "mediate": {
       "high": "you look for a way through disagreements that both sides can live with",
@@ -1049,7 +1235,11 @@
       "negative": [
         "unfamiliar"
       ],
-      "follow": "What part of that work did you enjoy, if any?"
+      "follow": "What part of that work did you enjoy, if any?",
+      "actions": [
+        "ran ads",
+        "ran a campaign"
+      ]
     },
     "retention": {
       "high": "you’ve had to take care of customers after the sale",
@@ -1063,7 +1253,11 @@
       "negative": [
         "unfamiliar"
       ],
-      "follow": "What did you hear from them after that?"
+      "follow": "What did you hear from them after that?",
+      "actions": [
+        "handled refunds",
+        "resolved complaints"
+      ]
     },
     "horizon": {
       "high": "you look at how choices might play out years from now",
@@ -1088,12 +1282,22 @@
         "translating",
         "dialects",
         "bilingual",
+        "vocabulary",
+        "linguistics",
+        "polyglot",
+        "grammar",
+        "dialect",
         "vocabulary"
       ],
       "negative": [
         "translations"
       ],
-      "follow": "Was there a phrase that clicked only after you heard someone use it?"
+      "follow": "Was there a phrase that clicked only after you heard someone use it?",
+      "actions": [
+        "translate",
+        "interpret between",
+        "practice speaking"
+      ]
     },
     "media": {
       "high": "you like hearing a story unfold through interviews or documentaries",

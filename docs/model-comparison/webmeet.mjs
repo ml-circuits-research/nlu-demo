@@ -46,9 +46,9 @@ export default {
     "models/toolVSS/weights/discovery.zip": "712dff14ea54483189fea7533f322cbf0220ff05ef91413003acb0500e4435f8",
     "models/wireVSS/weights/discovery.zip": "af4cd3e881add7b622f9d28d3f43289da8a176780212f112b640857a1defd83b",
     "wireVMTools/profiling/discovery/axes.json": "20b6e5db9979a7e79392c73a5f4403fe538db723d04fe0fe1e582a22ade3ab93",
-    "wireVMTools/profiling/discovery/prompts.json": "ad37abbdb2742a030740911211a07f2880520ab639586cd6c9c5b519412b6027",
+    "wireVMTools/profiling/discovery/prompts.json": "7862b9ea2a7da75f4c2e859e0bd8d5b1bf820900f7e73a47a2ea57799d3cbe27",
     "wireVMTools/profiling/discovery/links.json": "f0a73b16b27dc8ce51b49ada447bdb941df975f1cc78f6b3464f768fcf3f016e",
-    "wireVMTools/profiling/discovery/reflections.json": "02cad8f1598223a3fd44a7ee1b135c822b51f1e7f962ced5d8cca2a20e12c227",
+    "wireVMTools/profiling/discovery/reflections.json": "00236fdcd5f07ca80bc5145b54ff134cc873a5d080adfad8b0bacf3f0cff91c3",
     "wireVMTools/profiling/discovery/frameworks.json": "5f11d6bf547e410319834357f98d475dca5841d97581283247b289f838076fe3"
   },
   "profileGroups": [
@@ -487,7 +487,7 @@ export default {
       ]
     }
   ],
-  "build": "283eedec22a62e4d",
+  "build": "6c83126732c2352b",
   "modules": [
     "diagram",
     "profiling",
