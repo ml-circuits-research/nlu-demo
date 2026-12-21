@@ -1,0 +1,1520 @@
+[
+  {
+    "mode": "wireVSS",
+    "domain": "sol",
+    "changes": 2,
+    "history": "prepared",
+    "before": {
+      "model": "twice-wireVSS-061e149f3e23",
+      "domain": "sol",
+      "source": "simulated-conversation-human-sol-new-dialogue-transfer-v1",
+      "session": "3732a53cd24cd0132dc745f4",
+      "turn": 4,
+      "originalTurn": 6,
+      "example": "target",
+      "text": "And what city did I say he’s from?",
+      "reference": "cd4eaaf63d9618361766ab44b8c0a44ee49327a698a483c46f2256c4e0b2a1ef",
+      "calls": [
+        {
+          "type": "tool.draw-explain",
+          "args": {
+            "revision": "rev"
+          }
+        }
+      ],
+      "response": "node Parakeet.",
+      "decisions": 2,
+      "effect": "be49bbb6d816df155e53818c458bb1b0746f4731549fd41b56a4a7f03d5ebe9a",
+      "ok": false,
+      "prepared": {
+        "calls": [
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "party.user",
+              "field": "field.city"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d2"
+            }
+          }
+        ],
+        "response": "I don’t know that yet.",
+        "decisions": 3,
+        "effect": "cd4eaaf63d9618361766ab44b8c0a44ee49327a698a483c46f2256c4e0b2a1ef",
+        "ok": false
+      }
+    },
+    "after": {
+      "model": "twice-wireVSS-061e149f3e23",
+      "domain": "sol",
+      "source": "simulated-conversation-human-sol-new-dialogue-transfer-v1",
+      "session": "3732a53cd24cd0132dc745f4",
+      "turn": 4,
+      "originalTurn": 6,
+      "example": "target",
+      "text": "And what city did I say he’s from?",
+      "reference": "cd4eaaf63d9618361766ab44b8c0a44ee49327a698a483c46f2256c4e0b2a1ef",
+      "calls": [
+        {
+          "type": "tool.draw-explain",
+          "args": {
+            "revision": "rev"
+          }
+        }
+      ],
+      "response": "node Parakeet.",
+      "decisions": 2,
+      "inputs": [
+        "c8c531efe24b204c6152faa73193828f05239b2597377604831e5c1653a4c351",
+        "79783eba6fc764f0bba36b5fc2b4e66ab56700aba18c7a5ce4101f25214cd004"
+      ],
+      "effect": "be49bbb6d816df155e53818c458bb1b0746f4731549fd41b56a4a7f03d5ebe9a",
+      "ok": false,
+      "prepared": {
+        "calls": [
+          {
+            "type": "tool.dialog-resolve",
+            "args": {
+              "mention": "literal.he"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.city"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d4"
+            }
+          }
+        ],
+        "response": "Okayama.",
+        "decisions": 4,
+        "inputs": [
+          "2adf1233133c39a2f7aaa4404248bd2c5752a6f706893c19df3fa8ffb561c8c8",
+          "17215789d795c1528720333e95b2de4a99101ead34b52730ec582080020d3cf4",
+          "acfcf5d61313a22552d40317e492d14e7b28854887610b233e11b3d8a5e31c63",
+          "0b94b92c088df436297c96398941ad666e23a166f339233144b90e25909533e5"
+        ],
+        "effect": "cd4eaaf63d9618361766ab44b8c0a44ee49327a698a483c46f2256c4e0b2a1ef",
+        "ok": true
+      }
+    },
+    "paths": {
+      "published": [
+        {
+          "turn": 4,
+          "text": "And what city did I say he’s from?",
+          "calls": [
+            {
+              "type": "tool.dialog-resolve",
+              "args": {
+                "mention": "literal.he"
+              }
+            },
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "d1",
+                "field": "field.city"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d4"
+              }
+            }
+          ],
+          "response": "Okayama.",
+          "inputs": [
+            {
+              "bytes": 15426,
+              "sha256": "2adf1233133c39a2f7aaa4404248bd2c5752a6f706893c19df3fa8ffb561c8c8"
+            },
+            {
+              "bytes": 16213,
+              "sha256": "17215789d795c1528720333e95b2de4a99101ead34b52730ec582080020d3cf4"
+            },
+            {
+              "bytes": 16846,
+              "sha256": "acfcf5d61313a22552d40317e492d14e7b28854887610b233e11b3d8a5e31c63"
+            },
+            {
+              "bytes": 17302,
+              "sha256": "0b94b92c088df436297c96398941ad666e23a166f339233144b90e25909533e5"
+            }
+          ]
+        }
+      ],
+      "moved": [
+        {
+          "turn": 4,
+          "text": "And what city did I say he’s from?",
+          "calls": [
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "party.user",
+                "field": "field.city"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d2"
+              }
+            }
+          ],
+          "response": "I don’t know that yet.",
+          "inputs": [
+            {
+              "bytes": 14155,
+              "sha256": "9a38c36ebb50b2fb759b1b60ff2ce15b2b93de19f729e71695ca1a4f33d62453"
+            },
+            {
+              "bytes": 14670,
+              "sha256": "7f5f876651f5ded6e9d714fcc67afc5c348a5abbe7e2cfd8a35d261e56186bdb"
+            },
+            {
+              "bytes": 15132,
+              "sha256": "6b27379e82ae9837e5bcf927b34e447bc4a5e7fa859ccfcb3ed529f59b40f813"
+            }
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "turn": 4,
+          "text": "And what city did I say he’s from?",
+          "calls": [
+            {
+              "type": "tool.dialog-resolve",
+              "args": {
+                "mention": "literal.he"
+              }
+            },
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "d1",
+                "field": "field.city"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d4"
+              }
+            }
+          ],
+          "response": "Okayama.",
+          "inputs": [
+            {
+              "bytes": 15426,
+              "sha256": "2adf1233133c39a2f7aaa4404248bd2c5752a6f706893c19df3fa8ffb561c8c8"
+            },
+            {
+              "bytes": 16213,
+              "sha256": "17215789d795c1528720333e95b2de4a99101ead34b52730ec582080020d3cf4"
+            },
+            {
+              "bytes": 16846,
+              "sha256": "acfcf5d61313a22552d40317e492d14e7b28854887610b233e11b3d8a5e31c63"
+            },
+            {
+              "bytes": 17302,
+              "sha256": "0b94b92c088df436297c96398941ad666e23a166f339233144b90e25909533e5"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "mode": "wireVSS",
+    "domain": "draw",
+    "changes": 69,
+    "history": "own",
+    "before": {
+      "model": "twice-wireVSS-061e149f3e23",
+      "domain": "draw",
+      "source": "generated",
+      "session": "31-20",
+      "turn": 0,
+      "example": "base",
+      "text": "go ahead and call the arrow Open for me",
+      "reference": "735e78f5661ba0189da61fdfebc2e41b889df81b3213f89f144f13cc964b0405",
+      "calls": [
+        {
+          "type": "tool.draw-set",
+          "args": {
+            "target": "obj4",
+            "property": "p.label",
+            "value": "literal.Open"
+          }
+        }
+      ],
+      "response": "set Open.",
+      "decisions": 2,
+      "effect": "d9a782e9b338208b2a353da570aee3ccdd01e8420b924bed430bad4c95da6e59",
+      "ok": false
+    },
+    "after": {
+      "model": "twice-wireVSS-061e149f3e23",
+      "domain": "draw",
+      "source": "generated",
+      "session": "31-20",
+      "turn": 0,
+      "example": "base",
+      "text": "go ahead and call the arrow Open for me",
+      "reference": "735e78f5661ba0189da61fdfebc2e41b889df81b3213f89f144f13cc964b0405",
+      "calls": [
+        {
+          "type": "tool.draw-set",
+          "args": {
+            "target": "obj5",
+            "property": "p.label",
+            "value": "literal.Open"
+          }
+        }
+      ],
+      "response": "set Open.",
+      "decisions": 2,
+      "inputs": [
+        "f5efc4dddac08ed1618623939ab4c236d4c45a3e1c2d38a344d4881c0cb6cc7f",
+        "44afd26dfe119c2faed5ff21e051df872626c52b52d33e876f64671d62996030"
+      ],
+      "effect": "735e78f5661ba0189da61fdfebc2e41b889df81b3213f89f144f13cc964b0405",
+      "ok": true
+    },
+    "paths": {
+      "published": [
+        {
+          "turn": 0,
+          "text": "go ahead and call the arrow Open for me",
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj5",
+                "property": "p.label",
+                "value": "literal.Open"
+              }
+            }
+          ],
+          "response": "set Open.",
+          "inputs": [
+            {
+              "bytes": 15113,
+              "sha256": "f5efc4dddac08ed1618623939ab4c236d4c45a3e1c2d38a344d4881c0cb6cc7f"
+            },
+            {
+              "bytes": 17077,
+              "sha256": "44afd26dfe119c2faed5ff21e051df872626c52b52d33e876f64671d62996030"
+            }
+          ]
+        }
+      ],
+      "moved": [
+        {
+          "turn": 0,
+          "text": "go ahead and call the arrow Open for me",
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj4",
+                "property": "p.label",
+                "value": "literal.Open"
+              }
+            }
+          ],
+          "response": "set Open.",
+          "inputs": [
+            {
+              "bytes": 13969,
+              "sha256": "b12cfd9cb20322aa83eee9623d69d2b9e6083a9d5edb76fef04000e9aa36c081"
+            },
+            {
+              "bytes": 15814,
+              "sha256": "621debf15f3ff67b8ca01850deb45b5c50774b24c69ce17a7b99692220f06a91"
+            }
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "turn": 0,
+          "text": "go ahead and call the arrow Open for me",
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj5",
+                "property": "p.label",
+                "value": "literal.Open"
+              }
+            }
+          ],
+          "response": "set Open.",
+          "inputs": [
+            {
+              "bytes": 15113,
+              "sha256": "f5efc4dddac08ed1618623939ab4c236d4c45a3e1c2d38a344d4881c0cb6cc7f"
+            },
+            {
+              "bytes": 17077,
+              "sha256": "44afd26dfe119c2faed5ff21e051df872626c52b52d33e876f64671d62996030"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "mode": "wireVSS",
+    "domain": "dialog",
+    "changes": 39,
+    "history": "own",
+    "before": {
+      "model": "twice-wireVSS-061e149f3e23",
+      "domain": "dialog",
+      "source": "talk-profile",
+      "session": "talk-test-0",
+      "turn": 11,
+      "example": "base",
+      "text": "What is my tutor called?",
+      "reference": "ef0e0322465f72c154f6ca2fa893ef623c6ccfb419ecf1dfce6802c4ab2e6241",
+      "calls": [
+        {
+          "type": "tool.frame-link",
+          "args": {
+            "parent": "party.user",
+            "relation": "relation.role",
+            "role": "literal.tutor",
+            "kind": "kind.place"
+          }
+        },
+        {
+          "type": "tool.frame-lookup",
+          "args": {
+            "subject": "d1",
+            "field": "field.name"
+          }
+        },
+        {
+          "type": "tool.dialog-report",
+          "args": {
+            "finding": "d3"
+          }
+        }
+      ],
+      "response": "Linda.",
+      "decisions": 4,
+      "effect": "ef0e0322465f72c154f6ca2fa893ef623c6ccfb419ecf1dfce6802c4ab2e6241",
+      "ok": true
+    },
+    "after": {
+      "model": "twice-wireVSS-061e149f3e23",
+      "domain": "dialog",
+      "source": "talk-profile",
+      "session": "talk-test-0",
+      "turn": 11,
+      "example": "base",
+      "text": "What is my tutor called?",
+      "reference": "ef0e0322465f72c154f6ca2fa893ef623c6ccfb419ecf1dfce6802c4ab2e6241",
+      "calls": [
+        {
+          "type": "tool.frame-link",
+          "args": {
+            "parent": "party.user",
+            "relation": "relation.role",
+            "role": "literal.my_20tutor",
+            "kind": "kind.place"
+          }
+        },
+        {
+          "type": "tool.frame-lookup",
+          "args": {
+            "subject": "d1",
+            "field": "field.name"
+          }
+        },
+        {
+          "type": "tool.dialog-report",
+          "args": {
+            "finding": "d3"
+          }
+        }
+      ],
+      "response": "I don’t know that yet.",
+      "decisions": 4,
+      "inputs": [
+        "522477f2d9905df4910e9fa8c31a7c392ea4b623957df853c5836b4fbd959fe9",
+        "4fbdaad96db9646bbd2c9c65f8b61fcaaec5afafb108d91473ef580a03e4c755",
+        "a31f704e0c6354cd689fc7624c8f5d5b37d89bc8ff7580ce617e984aa4889bec",
+        "e1e71e400883517c403592e5a2d0d65278c95c47b62e905366f5535828d59440"
+      ],
+      "effect": "334556a1efa643c2e591ed3f5b4b3335f5f18671d9b14b30bbf57beb448b1755",
+      "ok": false
+    },
+    "paths": {
+      "published": [
+        {
+          "turn": 0,
+          "text": "Click on Soruvo.",
+          "calls": [
+            {
+              "type": "tool.draw-select",
+              "args": {
+                "target": "obj4"
+              }
+            }
+          ],
+          "response": "Selected Soruvo (rounded, grey, medium, x=960, y=0).",
+          "inputs": [
+            {
+              "bytes": 10602,
+              "sha256": "125dfb96412305a54f84c0a6a5c243f74aef8f0c410301fb9e2590f79ae6fc84"
+            },
+            {
+              "bytes": 11266,
+              "sha256": "a44577033f4d92f4850dcc7244a361fc092593af7329ddf9e83356ff6e030737"
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "text": "Paint it red.",
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj4",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            }
+          ],
+          "response": "set Soruvo.",
+          "inputs": [
+            {
+              "bytes": 10861,
+              "sha256": "13e8e6de31ae4dce9f752b5289f07db7eea0389a0939e7f3d00d05b0482afdc3"
+            },
+            {
+              "bytes": 12712,
+              "sha256": "44c180b051226f083ed7f90effefb4404e9c883387d3e8446181832f4528254d"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "text": "I am feeling relieved.",
+          "calls": [
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "party.user",
+                "field": "field.feeling",
+                "act": "act.write",
+                "value": "literal.relieved"
+              }
+            }
+          ],
+          "response": "You are feeling relieved.",
+          "inputs": [
+            {
+              "bytes": 11095,
+              "sha256": "836c9cc13bdfb56633bd77365acfccadb1dbdaf5291db3c425a608ca4344687e"
+            },
+            {
+              "bytes": 12116,
+              "sha256": "d3a5a99c56d4b2824f6c8c9cdcd95cfbae2a17ae781b7b63de96256d5f767ba2"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "text": "Undo the last change.",
+          "calls": [
+            {
+              "type": "tool.draw-undo",
+              "args": {
+                "revision": "rev"
+              }
+            }
+          ],
+          "response": "undo Soruvo.",
+          "inputs": [
+            {
+              "bytes": 12457,
+              "sha256": "e333bd79f72cf63a52cd4c378617fba002d1f565c7a92b8d7924f99bf80cfe1b"
+            },
+            {
+              "bytes": 14190,
+              "sha256": "e99989cc34412774b97a3c4dcda16bacb3a8a79cd5f886d74a9ccd20c27eba70"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "text": "You are feeling happy.",
+          "calls": [
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "party.assistant",
+                "field": "field.feeling",
+                "act": "act.write",
+                "value": "literal.happy"
+              }
+            }
+          ],
+          "response": "I am feeling happy.",
+          "inputs": [
+            {
+              "bytes": 12208,
+              "sha256": "f7013ea001d7c5f67227ba9038084e682c4e93d41d37eb6ff5b3708a94129a67"
+            },
+            {
+              "bytes": 13227,
+              "sha256": "00c2528fa8d047b9c19ec87a77971e2b42adeb852510a769b63006d7358c3b51"
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "text": "My tutor's name is Linda.",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.user",
+                "relation": "relation.role",
+                "role": "literal.tutor",
+                "kind": "kind.place"
+              }
+            },
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "d1",
+                "field": "field.name",
+                "act": "act.write",
+                "value": "literal.Linda"
+              }
+            }
+          ],
+          "response": "Your tutor’s name is Linda.",
+          "inputs": [
+            {
+              "bytes": 14592,
+              "sha256": "1e7689ba76c6491255982b0e02443d0dca7a33bb06204ca4c7e2c7ca94c6d670"
+            },
+            {
+              "bytes": 15276,
+              "sha256": "59372e74ee71ad844f27021a643471088bc1e46e2d2d1e0b326d389496afc4fe"
+            },
+            {
+              "bytes": 16292,
+              "sha256": "40a56a4e98705cd3730da27e4c2d76a389e3929055a176a0f9f22e18ed0a8e09"
+            }
+          ]
+        },
+        {
+          "turn": 6,
+          "text": "How do I feel?",
+          "calls": [
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "party.user",
+                "field": "field.feeling"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d2"
+              }
+            }
+          ],
+          "response": "relieved.",
+          "inputs": [
+            {
+              "bytes": 14469,
+              "sha256": "67cc7f07e1a388f8e20e35e0b559d6e4751840d12f8ccd69f0324630db72795e"
+            },
+            {
+              "bytes": 15107,
+              "sha256": "84011d364e8caaece977a21dff4770e649ff11e2f151e053a00b0bed66859ba8"
+            },
+            {
+              "bytes": 15564,
+              "sha256": "71a2c2dde0ea85428df573ed67b819e349d7c6a81351c873bce3e2e49323a020"
+            }
+          ]
+        },
+        {
+          "turn": 7,
+          "text": "Redo.",
+          "calls": [
+            {
+              "type": "tool.draw-redo",
+              "args": {
+                "revision": "rev"
+              }
+            }
+          ],
+          "response": "redo Soruvo.",
+          "inputs": [
+            {
+              "bytes": 12887,
+              "sha256": "4f021e472362a554999e16dd69221dea5fc384ffca25221e19b695711a5543a4"
+            },
+            {
+              "bytes": 14622,
+              "sha256": "9b0f6e0a9506ce99817349639e766391ca8d41969909490cdd403cee22403f7e"
+            }
+          ]
+        },
+        {
+          "turn": 8,
+          "text": "Connect Mapepi to Kemidi.",
+          "calls": [
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj2"
+              }
+            }
+          ],
+          "response": "arrow.",
+          "inputs": [
+            {
+              "bytes": 14359,
+              "sha256": "7684f02d165544f40bc088cd3227327559463c8ef05abd5338a854df9930e7b6"
+            },
+            {
+              "bytes": 16475,
+              "sha256": "1b53cfa0af37befeb085fb086f17a130ba8c52cc440784d3aab38b973b9d30c9"
+            }
+          ]
+        },
+        {
+          "turn": 9,
+          "text": "How are you feeling?",
+          "calls": [
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "party.assistant",
+                "field": "field.feeling"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d2"
+              }
+            }
+          ],
+          "response": "happy.",
+          "inputs": [
+            {
+              "bytes": 15333,
+              "sha256": "131214e591b3d45185253736157238c5e60bece0337c850e3d67a8d163eee9e9"
+            },
+            {
+              "bytes": 15969,
+              "sha256": "1e92aa49f82a128794c58613b43f18863e50625165fcdf98e23a0e37ca526957"
+            },
+            {
+              "bytes": 16432,
+              "sha256": "9d2299045ca077c3fa8efd64dac7e53363b77c02238df5b57e976535ea538ff6"
+            }
+          ]
+        },
+        {
+          "turn": 10,
+          "text": "Remove Soruvo.",
+          "calls": [
+            {
+              "type": "tool.draw-delete",
+              "args": {
+                "target": "obj4"
+              }
+            }
+          ],
+          "response": "delete.",
+          "inputs": [
+            {
+              "bytes": 14502,
+              "sha256": "fd1b86a5c24f7a9695bdd2b1b9cc4ed347490bb90796e898b17eb178bd0c14eb"
+            },
+            {
+              "bytes": 15282,
+              "sha256": "7e58d72e5f3cb8089a8d752fb269603b5b5b2f6349b49c2e2295058bb14cfa07"
+            }
+          ]
+        },
+        {
+          "turn": 11,
+          "text": "What is my tutor called?",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.user",
+                "relation": "relation.role",
+                "role": "literal.my_20tutor",
+                "kind": "kind.place"
+              }
+            },
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "d1",
+                "field": "field.name"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d3"
+              }
+            }
+          ],
+          "response": "I don’t know that yet.",
+          "inputs": [
+            {
+              "bytes": 14885,
+              "sha256": "522477f2d9905df4910e9fa8c31a7c392ea4b623957df853c5836b4fbd959fe9"
+            },
+            {
+              "bytes": 15573,
+              "sha256": "4fbdaad96db9646bbd2c9c65f8b61fcaaec5afafb108d91473ef580a03e4c755"
+            },
+            {
+              "bytes": 16089,
+              "sha256": "a31f704e0c6354cd689fc7624c8f5d5b37d89bc8ff7580ce617e984aa4889bec"
+            },
+            {
+              "bytes": 16550,
+              "sha256": "e1e71e400883517c403592e5a2d0d65278c95c47b62e905366f5535828d59440"
+            }
+          ]
+        }
+      ],
+      "moved": [
+        {
+          "turn": 0,
+          "text": "Click on Soruvo.",
+          "calls": [
+            {
+              "type": "tool.draw-select",
+              "args": {
+                "target": "obj4"
+              }
+            }
+          ],
+          "response": "Selected Soruvo (rounded, grey, medium, x=960, y=0).",
+          "inputs": [
+            {
+              "bytes": 10602,
+              "sha256": "125dfb96412305a54f84c0a6a5c243f74aef8f0c410301fb9e2590f79ae6fc84"
+            },
+            {
+              "bytes": 11266,
+              "sha256": "a44577033f4d92f4850dcc7244a361fc092593af7329ddf9e83356ff6e030737"
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "text": "Paint it red.",
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj4",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            }
+          ],
+          "response": "set Soruvo.",
+          "inputs": [
+            {
+              "bytes": 10861,
+              "sha256": "13e8e6de31ae4dce9f752b5289f07db7eea0389a0939e7f3d00d05b0482afdc3"
+            },
+            {
+              "bytes": 12712,
+              "sha256": "44c180b051226f083ed7f90effefb4404e9c883387d3e8446181832f4528254d"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "text": "I am feeling relieved.",
+          "calls": [
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "party.user",
+                "field": "field.feeling",
+                "act": "act.write",
+                "value": "literal.relieved"
+              }
+            }
+          ],
+          "response": "You are feeling relieved.",
+          "inputs": [
+            {
+              "bytes": 11095,
+              "sha256": "836c9cc13bdfb56633bd77365acfccadb1dbdaf5291db3c425a608ca4344687e"
+            },
+            {
+              "bytes": 12116,
+              "sha256": "d3a5a99c56d4b2824f6c8c9cdcd95cfbae2a17ae781b7b63de96256d5f767ba2"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "text": "Undo the last change.",
+          "calls": [
+            {
+              "type": "tool.draw-undo",
+              "args": {
+                "revision": "rev"
+              }
+            }
+          ],
+          "response": "undo Soruvo.",
+          "inputs": [
+            {
+              "bytes": 12457,
+              "sha256": "e333bd79f72cf63a52cd4c378617fba002d1f565c7a92b8d7924f99bf80cfe1b"
+            },
+            {
+              "bytes": 14190,
+              "sha256": "e99989cc34412774b97a3c4dcda16bacb3a8a79cd5f886d74a9ccd20c27eba70"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "text": "You are feeling happy.",
+          "calls": [
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "party.assistant",
+                "field": "field.feeling",
+                "act": "act.write",
+                "value": "literal.happy"
+              }
+            }
+          ],
+          "response": "I am feeling happy.",
+          "inputs": [
+            {
+              "bytes": 12208,
+              "sha256": "f7013ea001d7c5f67227ba9038084e682c4e93d41d37eb6ff5b3708a94129a67"
+            },
+            {
+              "bytes": 13227,
+              "sha256": "00c2528fa8d047b9c19ec87a77971e2b42adeb852510a769b63006d7358c3b51"
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "text": "My tutor's name is Linda.",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.user",
+                "relation": "relation.role",
+                "role": "literal.tutor",
+                "kind": "kind.place"
+              }
+            },
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "d1",
+                "field": "field.name",
+                "act": "act.write",
+                "value": "literal.Linda"
+              }
+            }
+          ],
+          "response": "Your tutor’s name is Linda.",
+          "inputs": [
+            {
+              "bytes": 14592,
+              "sha256": "1e7689ba76c6491255982b0e02443d0dca7a33bb06204ca4c7e2c7ca94c6d670"
+            },
+            {
+              "bytes": 15276,
+              "sha256": "59372e74ee71ad844f27021a643471088bc1e46e2d2d1e0b326d389496afc4fe"
+            },
+            {
+              "bytes": 16292,
+              "sha256": "40a56a4e98705cd3730da27e4c2d76a389e3929055a176a0f9f22e18ed0a8e09"
+            }
+          ]
+        },
+        {
+          "turn": 6,
+          "text": "How do I feel?",
+          "calls": [
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "party.user",
+                "field": "field.feeling"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d2"
+              }
+            }
+          ],
+          "response": "relieved.",
+          "inputs": [
+            {
+              "bytes": 14469,
+              "sha256": "67cc7f07e1a388f8e20e35e0b559d6e4751840d12f8ccd69f0324630db72795e"
+            },
+            {
+              "bytes": 15107,
+              "sha256": "84011d364e8caaece977a21dff4770e649ff11e2f151e053a00b0bed66859ba8"
+            },
+            {
+              "bytes": 15564,
+              "sha256": "71a2c2dde0ea85428df573ed67b819e349d7c6a81351c873bce3e2e49323a020"
+            }
+          ]
+        },
+        {
+          "turn": 7,
+          "text": "Redo.",
+          "calls": [
+            {
+              "type": "tool.draw-redo",
+              "args": {
+                "revision": "rev"
+              }
+            }
+          ],
+          "response": "redo Soruvo.",
+          "inputs": [
+            {
+              "bytes": 12887,
+              "sha256": "4f021e472362a554999e16dd69221dea5fc384ffca25221e19b695711a5543a4"
+            },
+            {
+              "bytes": 14622,
+              "sha256": "9b0f6e0a9506ce99817349639e766391ca8d41969909490cdd403cee22403f7e"
+            }
+          ]
+        },
+        {
+          "turn": 8,
+          "text": "Connect Mapepi to Kemidi.",
+          "calls": [
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj2"
+              }
+            }
+          ],
+          "response": "arrow.",
+          "inputs": [
+            {
+              "bytes": 14359,
+              "sha256": "7684f02d165544f40bc088cd3227327559463c8ef05abd5338a854df9930e7b6"
+            },
+            {
+              "bytes": 16475,
+              "sha256": "1b53cfa0af37befeb085fb086f17a130ba8c52cc440784d3aab38b973b9d30c9"
+            }
+          ]
+        },
+        {
+          "turn": 9,
+          "text": "How are you feeling?",
+          "calls": [
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "party.assistant",
+                "field": "field.feeling"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d2"
+              }
+            }
+          ],
+          "response": "happy.",
+          "inputs": [
+            {
+              "bytes": 14071,
+              "sha256": "872cfadaa1ac7f8d118ddc52f625341374dd26e8dfbf45eae5c126550c260bba"
+            },
+            {
+              "bytes": 14708,
+              "sha256": "58dd87e79a6b77f21ed9c8a22beac599e9b3033ffdefce833affa076fe7eb616"
+            },
+            {
+              "bytes": 15168,
+              "sha256": "50a4e2a414de3e46b0971963d346e25ad40eeb3256a4ce9a0c8dcec42846dbf1"
+            }
+          ]
+        },
+        {
+          "turn": 10,
+          "text": "Remove Soruvo.",
+          "calls": [
+            {
+              "type": "tool.draw-delete",
+              "args": {
+                "target": "obj4"
+              }
+            }
+          ],
+          "response": "delete.",
+          "inputs": [
+            {
+              "bytes": 14502,
+              "sha256": "fd1b86a5c24f7a9695bdd2b1b9cc4ed347490bb90796e898b17eb178bd0c14eb"
+            },
+            {
+              "bytes": 15282,
+              "sha256": "7e58d72e5f3cb8089a8d752fb269603b5b5b2f6349b49c2e2295058bb14cfa07"
+            }
+          ]
+        },
+        {
+          "turn": 11,
+          "text": "What is my tutor called?",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.user",
+                "relation": "relation.role",
+                "role": "literal.tutor",
+                "kind": "kind.place"
+              }
+            },
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "d1",
+                "field": "field.name"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d3"
+              }
+            }
+          ],
+          "response": "Linda.",
+          "inputs": [
+            {
+              "bytes": 13789,
+              "sha256": "4b1288515431e3c2f35d2fd3b203e470dbbd9ee95f2a369d42333c3a1fb96a59"
+            },
+            {
+              "bytes": 14477,
+              "sha256": "32d61c7733c00fd3b4a7ecac938a81361fe51cabcecef55363c843fdb9fe1fe9"
+            },
+            {
+              "bytes": 15108,
+              "sha256": "bf9a7b955086836c30cbcbf19619546741b2a396fd7583ffbb9d5af6f9604040"
+            },
+            {
+              "bytes": 15567,
+              "sha256": "048eab6c73414cee81a3043c2afedf50753dcdf4dbc1a834ff6e3ea04ed5c2d9"
+            }
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "turn": 0,
+          "text": "Click on Soruvo.",
+          "calls": [
+            {
+              "type": "tool.draw-select",
+              "args": {
+                "target": "obj4"
+              }
+            }
+          ],
+          "response": "Selected Soruvo (rounded, grey, medium, x=960, y=0).",
+          "inputs": [
+            {
+              "bytes": 10602,
+              "sha256": "125dfb96412305a54f84c0a6a5c243f74aef8f0c410301fb9e2590f79ae6fc84"
+            },
+            {
+              "bytes": 11266,
+              "sha256": "a44577033f4d92f4850dcc7244a361fc092593af7329ddf9e83356ff6e030737"
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "text": "Paint it red.",
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj4",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            }
+          ],
+          "response": "set Soruvo.",
+          "inputs": [
+            {
+              "bytes": 10861,
+              "sha256": "13e8e6de31ae4dce9f752b5289f07db7eea0389a0939e7f3d00d05b0482afdc3"
+            },
+            {
+              "bytes": 12712,
+              "sha256": "44c180b051226f083ed7f90effefb4404e9c883387d3e8446181832f4528254d"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "text": "I am feeling relieved.",
+          "calls": [
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "party.user",
+                "field": "field.feeling",
+                "act": "act.write",
+                "value": "literal.relieved"
+              }
+            }
+          ],
+          "response": "You are feeling relieved.",
+          "inputs": [
+            {
+              "bytes": 11095,
+              "sha256": "836c9cc13bdfb56633bd77365acfccadb1dbdaf5291db3c425a608ca4344687e"
+            },
+            {
+              "bytes": 12116,
+              "sha256": "d3a5a99c56d4b2824f6c8c9cdcd95cfbae2a17ae781b7b63de96256d5f767ba2"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "text": "Undo the last change.",
+          "calls": [
+            {
+              "type": "tool.draw-undo",
+              "args": {
+                "revision": "rev"
+              }
+            }
+          ],
+          "response": "undo Soruvo.",
+          "inputs": [
+            {
+              "bytes": 12457,
+              "sha256": "e333bd79f72cf63a52cd4c378617fba002d1f565c7a92b8d7924f99bf80cfe1b"
+            },
+            {
+              "bytes": 14190,
+              "sha256": "e99989cc34412774b97a3c4dcda16bacb3a8a79cd5f886d74a9ccd20c27eba70"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "text": "You are feeling happy.",
+          "calls": [
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "party.assistant",
+                "field": "field.feeling",
+                "act": "act.write",
+                "value": "literal.happy"
+              }
+            }
+          ],
+          "response": "I am feeling happy.",
+          "inputs": [
+            {
+              "bytes": 12208,
+              "sha256": "f7013ea001d7c5f67227ba9038084e682c4e93d41d37eb6ff5b3708a94129a67"
+            },
+            {
+              "bytes": 13227,
+              "sha256": "00c2528fa8d047b9c19ec87a77971e2b42adeb852510a769b63006d7358c3b51"
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "text": "My tutor's name is Linda.",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.user",
+                "relation": "relation.role",
+                "role": "literal.tutor",
+                "kind": "kind.place"
+              }
+            },
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "d1",
+                "field": "field.name",
+                "act": "act.write",
+                "value": "literal.Linda"
+              }
+            }
+          ],
+          "response": "Your tutor’s name is Linda.",
+          "inputs": [
+            {
+              "bytes": 14592,
+              "sha256": "1e7689ba76c6491255982b0e02443d0dca7a33bb06204ca4c7e2c7ca94c6d670"
+            },
+            {
+              "bytes": 15276,
+              "sha256": "59372e74ee71ad844f27021a643471088bc1e46e2d2d1e0b326d389496afc4fe"
+            },
+            {
+              "bytes": 16292,
+              "sha256": "40a56a4e98705cd3730da27e4c2d76a389e3929055a176a0f9f22e18ed0a8e09"
+            }
+          ]
+        },
+        {
+          "turn": 6,
+          "text": "How do I feel?",
+          "calls": [
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "party.user",
+                "field": "field.feeling"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d2"
+              }
+            }
+          ],
+          "response": "relieved.",
+          "inputs": [
+            {
+              "bytes": 14469,
+              "sha256": "67cc7f07e1a388f8e20e35e0b559d6e4751840d12f8ccd69f0324630db72795e"
+            },
+            {
+              "bytes": 15107,
+              "sha256": "84011d364e8caaece977a21dff4770e649ff11e2f151e053a00b0bed66859ba8"
+            },
+            {
+              "bytes": 15564,
+              "sha256": "71a2c2dde0ea85428df573ed67b819e349d7c6a81351c873bce3e2e49323a020"
+            }
+          ]
+        },
+        {
+          "turn": 7,
+          "text": "Redo.",
+          "calls": [
+            {
+              "type": "tool.draw-redo",
+              "args": {
+                "revision": "rev"
+              }
+            }
+          ],
+          "response": "redo Soruvo.",
+          "inputs": [
+            {
+              "bytes": 12887,
+              "sha256": "4f021e472362a554999e16dd69221dea5fc384ffca25221e19b695711a5543a4"
+            },
+            {
+              "bytes": 14622,
+              "sha256": "9b0f6e0a9506ce99817349639e766391ca8d41969909490cdd403cee22403f7e"
+            }
+          ]
+        },
+        {
+          "turn": 8,
+          "text": "Connect Mapepi to Kemidi.",
+          "calls": [
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj2"
+              }
+            }
+          ],
+          "response": "arrow.",
+          "inputs": [
+            {
+              "bytes": 14359,
+              "sha256": "7684f02d165544f40bc088cd3227327559463c8ef05abd5338a854df9930e7b6"
+            },
+            {
+              "bytes": 16475,
+              "sha256": "1b53cfa0af37befeb085fb086f17a130ba8c52cc440784d3aab38b973b9d30c9"
+            }
+          ]
+        },
+        {
+          "turn": 9,
+          "text": "How are you feeling?",
+          "calls": [
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "party.assistant",
+                "field": "field.feeling"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d2"
+              }
+            }
+          ],
+          "response": "happy.",
+          "inputs": [
+            {
+              "bytes": 15333,
+              "sha256": "131214e591b3d45185253736157238c5e60bece0337c850e3d67a8d163eee9e9"
+            },
+            {
+              "bytes": 15969,
+              "sha256": "1e92aa49f82a128794c58613b43f18863e50625165fcdf98e23a0e37ca526957"
+            },
+            {
+              "bytes": 16432,
+              "sha256": "9d2299045ca077c3fa8efd64dac7e53363b77c02238df5b57e976535ea538ff6"
+            }
+          ]
+        },
+        {
+          "turn": 10,
+          "text": "Remove Soruvo.",
+          "calls": [
+            {
+              "type": "tool.draw-delete",
+              "args": {
+                "target": "obj4"
+              }
+            }
+          ],
+          "response": "delete.",
+          "inputs": [
+            {
+              "bytes": 14502,
+              "sha256": "fd1b86a5c24f7a9695bdd2b1b9cc4ed347490bb90796e898b17eb178bd0c14eb"
+            },
+            {
+              "bytes": 15282,
+              "sha256": "7e58d72e5f3cb8089a8d752fb269603b5b5b2f6349b49c2e2295058bb14cfa07"
+            }
+          ]
+        },
+        {
+          "turn": 11,
+          "text": "What is my tutor called?",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.user",
+                "relation": "relation.role",
+                "role": "literal.my_20tutor",
+                "kind": "kind.place"
+              }
+            },
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "d1",
+                "field": "field.name"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d3"
+              }
+            }
+          ],
+          "response": "I don’t know that yet.",
+          "inputs": [
+            {
+              "bytes": 14885,
+              "sha256": "522477f2d9905df4910e9fa8c31a7c392ea4b623957df853c5836b4fbd959fe9"
+            },
+            {
+              "bytes": 15573,
+              "sha256": "4fbdaad96db9646bbd2c9c65f8b61fcaaec5afafb108d91473ef580a03e4c755"
+            },
+            {
+              "bytes": 16089,
+              "sha256": "a31f704e0c6354cd689fc7624c8f5d5b37d89bc8ff7580ce617e984aa4889bec"
+            },
+            {
+              "bytes": 16550,
+              "sha256": "e1e71e400883517c403592e5a2d0d65278c95c47b62e905366f5535828d59440"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

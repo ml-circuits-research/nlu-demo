@@ -1,0 +1,24 @@
+node:internal/deps/undici/undici:15157
+      Error.captureStackTrace(err);
+            ^
+
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:15157:13
+    at async inflateArchive (file://<workspace>/nlu-demo/docs/build/nlu/soplang-nlu.mjs:25:22)
+    at async portable:portable:assets (file://<workspace>/nlu-demo/docs/build/nlu/soplang-nlu.mjs:53:15)
+    at async ../lib/syntax.mjs (file://<workspace>/nlu-demo/docs/build/nlu/soplang-nlu.mjs:647:5)
+    at async file://<workspace>/nlu-demo/docs/build/nlu/soplang-nlu.mjs:2781:1 {
+  [cause]: Error: not implemented... yet...
+      at makeNetworkError (node:internal/deps/undici/undici:9618:35)
+      at schemeFetch (node:internal/deps/undici/undici:11014:34)
+      at node:internal/deps/undici/undici:10863:26
+      at mainFetch (node:internal/deps/undici/undici:10882:11)
+      at fetching (node:internal/deps/undici/undici:10830:7)
+      at fetch (node:internal/deps/undici/undici:10699:20)
+      at fetch (node:internal/deps/undici/undici:15155:10)
+      at fetch (node:internal/bootstrap/web/exposed-window-or-worker:75:12)
+      at inflateArchive (file://<workspace>/nlu-demo/docs/build/nlu/soplang-nlu.mjs:25:28)
+      at portable:portable:assets (file://<workspace>/nlu-demo/docs/build/nlu/soplang-nlu.mjs:53:21)
+}
+
+Node.js v22.23.2

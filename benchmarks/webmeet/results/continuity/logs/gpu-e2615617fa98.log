@@ -1,0 +1,63 @@
+file://<workspace>/wireVM-webmeet/wireVMTools/profiling/facts.mjs:11
+  for(const f of world.journal){
+                       ^
+
+TypeError: Cannot read properties of undefined (reading 'journal')
+    at view (file://<workspace>/wireVM-webmeet/wireVMTools/profiling/facts.mjs:11:24)
+    at effect (file://<workspace>/wireVM-webmeet/history/experiments/compare/scoring.mjs:16:34)
+    at record (file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:48:56)
+    at session (file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:64:51)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:74:32
+
+Node.js v22.23.2
+toolVSS 0 152 {'sol': 3}
+Traceback (most recent call last):
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/run.py", line 38, in evaluate
+    for i,rows in enumerate(exe.map(predict,sessions)):
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/run.py", line 23, in predict
+    return json.loads(proc.stdout.readline())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/run.py", line 67, in <module>
+    evaluate(a.output,a.panel,sessions,mode,a.workers)
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/run.py", line 29, in evaluate
+    with ExitStack() as stack:
+  File "/usr/lib/python3.12/contextlib.py", line 610, in __exit__
+    raise exc_details[1]
+  File "/usr/lib/python3.12/contextlib.py", line 595, in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1099, in __exit__
+    self.stdin.close()
+BrokenPipeError: [Errno 32] Broken pipe

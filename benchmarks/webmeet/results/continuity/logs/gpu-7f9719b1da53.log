@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/run.py", line 70, in <module>
+    evaluate(a.output,a.panel,sessions,mode,a.workers)
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/run.py", line 41, in evaluate
+    if r['example']=='context':continue
+       ~^^^^^^^^^^^
+KeyError: 'example'

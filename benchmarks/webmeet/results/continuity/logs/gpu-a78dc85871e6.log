@@ -1,0 +1,443 @@
+file://<workspace>/wireVM-webmeet/wireVMTools/common/parser.mjs:190
+    throw new SopError(errors[0].message, errors[0], errors);
+          ^
+
+SopError: line 1, column 35: text after the closing quote of a string
+    at parse (file://<workspace>/wireVM-webmeet/wireVMTools/common/parser.mjs:190:11)
+    at decode (file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:10:26)
+    at reading (file://<workspace>/wireVM-webmeet/wireVMTools/common/wires.mjs:21:10)
+    at file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:11:54
+    at Array.map (<anonymous>)
+    at sentences (file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:11:47)
+    at session (file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:56:18)
+    at file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:74:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  line: 1,
+  column: 35,
+  offset: 34,
+  errors: [
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 35,
+      offset: 34
+    },
+    {
+      message: 'expected key=value, got "syntax.clause"',
+      offset: 56,
+      line: 1,
+      column: 57
+    },
+    {
+      message: 'invalid identifier in the reference $x0%0A@x2',
+      offset: 114,
+      line: 1,
+      column: 115
+    },
+    {
+      message: 'expected key=value, got "syntax.coordination"',
+      offset: 132,
+      line: 1,
+      column: 133
+    },
+    {
+      message: 'invalid identifier in the reference $x4%0A@x3',
+      offset: 183,
+      line: 1,
+      column: 184
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 202,
+      line: 1,
+      column: 203
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 233,
+      offset: 232
+    },
+    {
+      message: 'expected key=value, got "syntax.clause"',
+      offset: 250,
+      line: 1,
+      column: 251
+    }
+  ]
+}
+
+Node.js v22.23.2
+file://<workspace>/wireVM-webmeet/wireVMTools/common/parser.mjs:190
+    throw new SopError(errors[0].message, errors[0], errors);
+          ^
+
+SopError: line 1, column 35: text after the closing quote of a string
+    at parse (file://<workspace>/wireVM-webmeet/wireVMTools/common/parser.mjs:190:11)
+    at decode (file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:10:26)
+    at reading (file://<workspace>/wireVM-webmeet/wireVMTools/common/wires.mjs:21:10)
+    at file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:11:54
+    at Array.map (<anonymous>)
+    at sentences (file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:11:47)
+    at session (file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:56:18)
+    at file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:74:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  line: 1,
+  column: 35,
+  offset: 34,
+  errors: [
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 35,
+      offset: 34
+    },
+    {
+      message: 'expected key=value, got "syntax.clause"',
+      offset: 61,
+      line: 1,
+      column: 62
+    },
+    {
+      message: 'invalid identifier in the reference $x0%0A@x2',
+      offset: 105,
+      line: 1,
+      column: 106
+    },
+    {
+      message: 'expected key=value, got "syntax.relation"',
+      offset: 123,
+      line: 1,
+      column: 124
+    },
+    {
+      message: 'invalid identifier in the reference $x3%0A@x3',
+      offset: 160,
+      line: 1,
+      column: 161
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 173,
+      line: 1,
+      column: 174
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 189,
+      offset: 188
+    },
+    {
+      message: 'expected key=value, got "syntax.coordination"',
+      offset: 206,
+      line: 1,
+      column: 207
+    },
+    {
+      message: 'invalid identifier in the reference $x6%0A@x5',
+      offset: 257,
+      line: 1,
+      column: 258
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 276,
+      line: 1,
+      column: 277
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 307,
+      offset: 306
+    },
+    {
+      message: 'expected key=value, got "syntax.clause"',
+      offset: 338,
+      line: 1,
+      column: 339
+    },
+    {
+      message: 'invalid identifier in the reference $x5%0A@x7',
+      offset: 382,
+      line: 1,
+      column: 383
+    },
+    {
+      message: 'expected key=value, got "syntax.relation"',
+      offset: 400,
+      line: 1,
+      column: 401
+    },
+    {
+      message: 'invalid identifier in the reference $x8%0A@x8',
+      offset: 437,
+      line: 1,
+      column: 438
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 450,
+      line: 1,
+      column: 451
+    }
+  ]
+}
+
+Node.js v22.23.2
+file://<workspace>/wireVM-webmeet/wireVMTools/common/parser.mjs:190
+    throw new SopError(errors[0].message, errors[0], errors);
+          ^
+
+SopError: line 1, column 46: invalid identifier in the reference $x2%0A@x1
+    at parse (file://<workspace>/wireVM-webmeet/wireVMTools/common/parser.mjs:190:11)
+    at decode (file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:10:26)
+    at reading (file://<workspace>/wireVM-webmeet/wireVMTools/common/wires.mjs:21:10)
+    at file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:11:54
+    at Array.map (<anonymous>)
+    at sentences (file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:11:47)
+    at session (file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:56:18)
+    at file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:74:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  line: 1,
+  column: 46,
+  offset: 45,
+  errors: [
+    {
+      message: 'invalid identifier in the reference $x2%0A@x1',
+      offset: 45,
+      line: 1,
+      column: 46
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 66,
+      line: 1,
+      column: 67
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 114,
+      offset: 113
+    },
+    {
+      message: 'expected key=value, got "syntax.coordination"',
+      offset: 137,
+      line: 1,
+      column: 138
+    },
+    {
+      message: 'invalid identifier in the reference $x3%0A@x3',
+      offset: 188,
+      line: 1,
+      column: 189
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 207,
+      line: 1,
+      column: 208
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 255,
+      offset: 254
+    },
+    {
+      message: 'expected key=value, got "syntax.relation"',
+      offset: 274,
+      line: 1,
+      column: 275
+    },
+    {
+      message: 'invalid identifier in the reference $x5%0A@x5',
+      offset: 313,
+      line: 1,
+      column: 314
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 326,
+      line: 1,
+      column: 327
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 357,
+      offset: 356
+    },
+    {
+      message: 'expected key=value, got "syntax.relation"',
+      offset: 375,
+      line: 1,
+      column: 376
+    },
+    {
+      message: 'invalid identifier in the reference $x7%0A@x7',
+      offset: 414,
+      line: 1,
+      column: 415
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 427,
+      line: 1,
+      column: 428
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 443,
+      offset: 442
+    },
+    {
+      message: 'expected key=value, got "syntax.relation"',
+      offset: 466,
+      line: 1,
+      column: 467
+    },
+    {
+      message: 'invalid identifier in the reference $x9%0A@x9',
+      offset: 503,
+      line: 1,
+      column: 504
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 516,
+      line: 1,
+      column: 517
+    }
+  ]
+}
+
+Node.js v22.23.2
+file://<workspace>/wireVM-webmeet/wireVMTools/common/parser.mjs:190
+    throw new SopError(errors[0].message, errors[0], errors);
+          ^
+
+SopError: line 1, column 65: invalid identifier in the reference $x1%0A@x1
+    at parse (file://<workspace>/wireVM-webmeet/wireVMTools/common/parser.mjs:190:11)
+    at decode (file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:10:26)
+    at reading (file://<workspace>/wireVM-webmeet/wireVMTools/common/wires.mjs:21:10)
+    at file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:11:54
+    at Array.map (<anonymous>)
+    at sentences (file://<workspace>/wireVM-webmeet/models/common/training/translate.mjs:11:47)
+    at session (file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:56:18)
+    at file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/replay.mjs:74:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  line: 1,
+  column: 65,
+  offset: 64,
+  errors: [
+    {
+      message: 'invalid identifier in the reference $x1%0A@x1',
+      offset: 64,
+      line: 1,
+      column: 65
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 85,
+      line: 1,
+      column: 86
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 115,
+      offset: 114
+    },
+    {
+      message: 'expected key=value, got "syntax.clause"',
+      offset: 132,
+      line: 1,
+      column: 133
+    },
+    {
+      message: 'invalid identifier in the reference $x4%0A@x4',
+      offset: 176,
+      line: 1,
+      column: 177
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 197,
+      line: 1,
+      column: 198
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 213,
+      offset: 212
+    },
+    {
+      message: 'expected key=value, got "syntax.relation"',
+      offset: 236,
+      line: 1,
+      column: 237
+    },
+    {
+      message: 'invalid identifier in the reference $x6%0A@x6',
+      offset: 273,
+      line: 1,
+      column: 274
+    },
+    {
+      message: 'expected key=value, got "syntax.nominal"',
+      offset: 286,
+      line: 1,
+      column: 287
+    },
+    {
+      message: 'text after the closing quote of a string',
+      line: 1,
+      column: 318,
+      offset: 317
+    },
+    {
+      message: 'expected key=value, got "syntax.relation"',
+      offset: 338,
+      line: 1,
+      column: 339
+    }
+  ]
+}
+
+Node.js v22.23.2
+Traceback (most recent call last):
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/run.py", line 67, in <module>
+    evaluate(a.output,a.panel,sessions,mode,a.workers)
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/run.py", line 38, in evaluate
+    for i,rows in enumerate(exe.map(predict,sessions)):
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/run.py", line 23, in predict
+    return json.loads(proc.stdout.readline())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)

@@ -1,0 +1,791 @@
+[
+  {
+    "mode": "toolVSS",
+    "domain": "sol",
+    "changes": 9,
+    "history": "prepared",
+    "before": {
+      "model": "twice-toolVSS-e62cf14521a4",
+      "domain": "sol",
+      "source": "simulated-conversation-human-sol-new-dialogue-transfer-v1",
+      "session": "cf0af871aae723a921993a11",
+      "turn": 4,
+      "originalTurn": 4,
+      "example": "target",
+      "text": "And what city did I say she’s based in?",
+      "reference": "3149e1fe1dc628690676d0addac10a48e4e7e751433f8ea9ce82cae7f5147e73",
+      "calls": [
+        {
+          "type": "tool.dialog-resolve",
+          "args": {
+            "mention": "literal.she"
+          }
+        },
+        {
+          "type": "tool.frame-lookup",
+          "args": {
+            "subject": "d1",
+            "field": "field.city"
+          }
+        },
+        {
+          "type": "tool.dialog-report",
+          "args": {
+            "finding": "d4"
+          }
+        }
+      ],
+      "response": "I don’t know that yet.",
+      "decisions": 4,
+      "effect": "e8279335250854768790c673d511675699c84500f471409e6427b70655372965",
+      "ok": false,
+      "prepared": {
+        "calls": [
+          {
+            "type": "tool.dialog-resolve",
+            "args": {
+              "mention": "literal.she"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.city"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d4"
+            }
+          }
+        ],
+        "response": "Xinxiang.",
+        "decisions": 4,
+        "effect": "3149e1fe1dc628690676d0addac10a48e4e7e751433f8ea9ce82cae7f5147e73",
+        "ok": true
+      }
+    },
+    "after": {
+      "model": "twice-toolVSS-e62cf14521a4",
+      "domain": "sol",
+      "source": "simulated-conversation-human-sol-new-dialogue-transfer-v1",
+      "session": "cf0af871aae723a921993a11",
+      "turn": 4,
+      "originalTurn": 4,
+      "example": "target",
+      "text": "And what city did I say she’s based in?",
+      "reference": "3149e1fe1dc628690676d0addac10a48e4e7e751433f8ea9ce82cae7f5147e73",
+      "calls": [
+        {
+          "type": "tool.dialog-resolve",
+          "args": {
+            "mention": "literal.she"
+          }
+        },
+        {
+          "type": "tool.frame-lookup",
+          "args": {
+            "subject": "d1",
+            "field": "field.city"
+          }
+        },
+        {
+          "type": "tool.dialog-report",
+          "args": {
+            "finding": "d4"
+          }
+        }
+      ],
+      "response": "I don’t know that yet.",
+      "decisions": 4,
+      "inputs": [
+        "4d7107876395587da578ec35ef0ec5f7e26ba1fa4aa50d4a5e12ff4ee4e4a7eb",
+        "e59e165e7a784769282e4633135a5f0ddb913061f6047eae956582c37e1a4145",
+        "5b026ab2661b9fe241591cbef555f5379040ab0b38832f8ba5fe06b36d76e82c",
+        "33d833c8876ad620e3f2078f83b29c9925bb8debd34eae59c190e1efe5dbde10"
+      ],
+      "effect": "e8279335250854768790c673d511675699c84500f471409e6427b70655372965",
+      "ok": false,
+      "prepared": {
+        "calls": [
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "party.user",
+              "field": "field.city"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d2"
+            }
+          }
+        ],
+        "response": "I don’t know that yet.",
+        "decisions": 3,
+        "inputs": [
+          "4f71345ea2dd572b981ad97671db7efd01f426502ac3383b98ff770c79443727",
+          "8f739f449611f92db3410a31d001026cafd3dc27c5c5d3f70f027007234d0f8c",
+          "d154dae71458901980a08960930444df1c87b6f1077ea27cc600b6a6ea52f658"
+        ],
+        "effect": "3149e1fe1dc628690676d0addac10a48e4e7e751433f8ea9ce82cae7f5147e73",
+        "ok": false
+      }
+    },
+    "paths": {
+      "published": [
+        {
+          "turn": 4,
+          "text": "And what city did I say she’s based in?",
+          "calls": [
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "party.user",
+                "field": "field.city"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d2"
+              }
+            }
+          ],
+          "response": "I don’t know that yet.",
+          "inputs": [
+            {
+              "bytes": 17558,
+              "sha256": "4f71345ea2dd572b981ad97671db7efd01f426502ac3383b98ff770c79443727"
+            },
+            {
+              "bytes": 18072,
+              "sha256": "8f739f449611f92db3410a31d001026cafd3dc27c5c5d3f70f027007234d0f8c"
+            },
+            {
+              "bytes": 18534,
+              "sha256": "d154dae71458901980a08960930444df1c87b6f1077ea27cc600b6a6ea52f658"
+            }
+          ]
+        }
+      ],
+      "moved": [
+        {
+          "turn": 4,
+          "text": "And what city did I say she’s based in?",
+          "calls": [
+            {
+              "type": "tool.dialog-resolve",
+              "args": {
+                "mention": "literal.she"
+              }
+            },
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "d1",
+                "field": "field.city"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d4"
+              }
+            }
+          ],
+          "response": "Xinxiang.",
+          "inputs": [
+            {
+              "bytes": 16263,
+              "sha256": "0b045fcbb36fcda5e56d61a020405cf284f3d60074cc638270b345ec575fe55c"
+            },
+            {
+              "bytes": 17049,
+              "sha256": "5b56394360745fb66923e694997a112fc733dfc8dc0e37988bb5e9c5b8a3e4c3"
+            },
+            {
+              "bytes": 17678,
+              "sha256": "47d25f1e2766164c4f1e0663c95914aafaba6b10d8fc4f61108236680421be43"
+            },
+            {
+              "bytes": 18139,
+              "sha256": "83ac4440258e7af4c0e5b1ddbaa67b9a8b49eed7a873781dd9c5439838a7cd12"
+            }
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "turn": 4,
+          "text": "And what city did I say she’s based in?",
+          "calls": [
+            {
+              "type": "tool.frame-lookup",
+              "args": {
+                "subject": "party.user",
+                "field": "field.city"
+              }
+            },
+            {
+              "type": "tool.dialog-report",
+              "args": {
+                "finding": "d2"
+              }
+            }
+          ],
+          "response": "I don’t know that yet.",
+          "inputs": [
+            {
+              "bytes": 17558,
+              "sha256": "4f71345ea2dd572b981ad97671db7efd01f426502ac3383b98ff770c79443727"
+            },
+            {
+              "bytes": 18072,
+              "sha256": "8f739f449611f92db3410a31d001026cafd3dc27c5c5d3f70f027007234d0f8c"
+            },
+            {
+              "bytes": 18534,
+              "sha256": "d154dae71458901980a08960930444df1c87b6f1077ea27cc600b6a6ea52f658"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "mode": "toolVSS",
+    "domain": "draw",
+    "changes": 69,
+    "history": "own",
+    "before": {
+      "model": "twice-toolVSS-e62cf14521a4",
+      "domain": "draw",
+      "source": "generated",
+      "session": "31-20",
+      "turn": 0,
+      "example": "base",
+      "text": "go ahead and call the arrow Open for me",
+      "reference": "735e78f5661ba0189da61fdfebc2e41b889df81b3213f89f144f13cc964b0405",
+      "calls": [
+        {
+          "type": "tool.draw-ask-link",
+          "args": {
+            "problem": "issue.from",
+            "anchor": "obj3"
+          }
+        }
+      ],
+      "response": "Which node should it start at?",
+      "decisions": 2,
+      "effect": "f3f817f0e4ae904f80c9d0daa417c28731ec0bb3ee0aa47390c8fb3f713f4c96",
+      "ok": false
+    },
+    "after": {
+      "model": "twice-toolVSS-e62cf14521a4",
+      "domain": "draw",
+      "source": "generated",
+      "session": "31-20",
+      "turn": 0,
+      "example": "base",
+      "text": "go ahead and call the arrow Open for me",
+      "reference": "735e78f5661ba0189da61fdfebc2e41b889df81b3213f89f144f13cc964b0405",
+      "calls": [
+        {
+          "type": "tool.draw-set",
+          "args": {
+            "target": "obj5",
+            "property": "p.label",
+            "value": "literal.Open"
+          }
+        }
+      ],
+      "response": "set Open.",
+      "decisions": 2,
+      "inputs": [
+        "d3d664bdee3d78212fbecb021ea945f2fb7bf022d8d5fb20c3140e303703471e",
+        "2ca02830315cd826fc2e9289a4353db1f8d7d37839fc60074c1ed4ea0ae61384"
+      ],
+      "effect": "735e78f5661ba0189da61fdfebc2e41b889df81b3213f89f144f13cc964b0405",
+      "ok": true
+    },
+    "paths": {
+      "published": [
+        {
+          "turn": 0,
+          "text": "go ahead and call the arrow Open for me",
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj5",
+                "property": "p.label",
+                "value": "literal.Open"
+              }
+            }
+          ],
+          "response": "set Open.",
+          "inputs": [
+            {
+              "bytes": 18166,
+              "sha256": "d3d664bdee3d78212fbecb021ea945f2fb7bf022d8d5fb20c3140e303703471e"
+            },
+            {
+              "bytes": 20130,
+              "sha256": "2ca02830315cd826fc2e9289a4353db1f8d7d37839fc60074c1ed4ea0ae61384"
+            }
+          ]
+        }
+      ],
+      "moved": [
+        {
+          "turn": 0,
+          "text": "go ahead and call the arrow Open for me",
+          "calls": [
+            {
+              "type": "tool.draw-ask-link",
+              "args": {
+                "problem": "issue.from",
+                "anchor": "obj3"
+              }
+            }
+          ],
+          "response": "Which node should it start at?",
+          "inputs": [
+            {
+              "bytes": 17022,
+              "sha256": "62217509cd4cad4e892083b609fa27e8e1abfa78bba00309ed113997a196783c"
+            },
+            {
+              "bytes": 17807,
+              "sha256": "a992706bcf6c7addcfe4a3a375da452cfaa85019659e3d0cde637499af5440b5"
+            }
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "turn": 0,
+          "text": "go ahead and call the arrow Open for me",
+          "calls": [
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj5",
+                "property": "p.label",
+                "value": "literal.Open"
+              }
+            }
+          ],
+          "response": "set Open.",
+          "inputs": [
+            {
+              "bytes": 18166,
+              "sha256": "d3d664bdee3d78212fbecb021ea945f2fb7bf022d8d5fb20c3140e303703471e"
+            },
+            {
+              "bytes": 20130,
+              "sha256": "2ca02830315cd826fc2e9289a4353db1f8d7d37839fc60074c1ed4ea0ae61384"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "mode": "toolVSS",
+    "domain": "dialog",
+    "changes": 42,
+    "history": "own",
+    "before": {
+      "model": "twice-toolVSS-e62cf14521a4",
+      "domain": "dialog",
+      "source": "talk-confusion",
+      "session": "talk-test-55",
+      "turn": 2,
+      "example": "base",
+      "text": "Your ferret is called Mario.",
+      "reference": "34de9a0f287d2fd3f3b3f5de7739b8a6d1a4d8872f83f2aeb2a5facb49df6cb8",
+      "calls": [
+        {
+          "type": "tool.frame-link",
+          "args": {
+            "parent": "party.assistant",
+            "relation": "relation.role",
+            "role": "literal.Your_20ferret",
+            "kind": "kind.animal"
+          }
+        },
+        {
+          "type": "tool.frame-set",
+          "args": {
+            "subject": "d1",
+            "field": "field.name",
+            "act": "act.write",
+            "value": "literal.Mario"
+          }
+        }
+      ],
+      "response": "My your ferret’s name is Mario.",
+      "decisions": 3,
+      "effect": "7d86d39c636fa81468da9a48b3d34c54fb7c8a630a551dfce4673c9acdc62d05",
+      "ok": false
+    },
+    "after": {
+      "model": "twice-toolVSS-e62cf14521a4",
+      "domain": "dialog",
+      "source": "talk-confusion",
+      "session": "talk-test-55",
+      "turn": 2,
+      "example": "base",
+      "text": "Your ferret is called Mario.",
+      "reference": "34de9a0f287d2fd3f3b3f5de7739b8a6d1a4d8872f83f2aeb2a5facb49df6cb8",
+      "calls": [
+        {
+          "type": "tool.frame-link",
+          "args": {
+            "parent": "party.assistant",
+            "relation": "relation.role",
+            "role": "literal.ferret",
+            "kind": "kind.animal"
+          }
+        },
+        {
+          "type": "tool.frame-set",
+          "args": {
+            "subject": "d1",
+            "field": "field.name",
+            "act": "act.write",
+            "value": "literal.Mario"
+          }
+        }
+      ],
+      "response": "My ferret’s name is Mario.",
+      "decisions": 3,
+      "inputs": [
+        "ef284ca98287585df5e77271e056aaf67fd2376523333e717010b04d16e3408e",
+        "dc1486ccdc6c780f0a3fa082bfab0356b28dfdc4f50b955b0fc11ba3b4d3494c",
+        "61ec396f9c676996fdfbd294b4c717a77c34f32d331959af4495b3a6ebdc45ed"
+      ],
+      "effect": "34de9a0f287d2fd3f3b3f5de7739b8a6d1a4d8872f83f2aeb2a5facb49df6cb8",
+      "ok": true
+    },
+    "paths": {
+      "published": [
+        {
+          "turn": 0,
+          "text": "Connect Dukufe to Padimi.",
+          "calls": [
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj2"
+              }
+            }
+          ],
+          "response": "arrow.",
+          "inputs": [
+            {
+              "bytes": 11098,
+              "sha256": "37123a96956d825b6ab0b272723f5092767b3c0e415a42bd93e8a2df70d3225d"
+            },
+            {
+              "bytes": 13224,
+              "sha256": "acfddd64828e85437ad4ddcea7ee24ae51a0b85380f0507f9b6257f81308b342"
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "text": "My ferret's name is Mario.",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.user",
+                "relation": "relation.role",
+                "role": "literal.ferret",
+                "kind": "kind.animal"
+              }
+            },
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "d1",
+                "field": "field.name",
+                "act": "act.write",
+                "value": "literal.Mario"
+              }
+            }
+          ],
+          "response": "Your ferret’s name is Mario.",
+          "inputs": [
+            {
+              "bytes": 14884,
+              "sha256": "4c464ea49288cd17a6d4f00cb41c18ae1e4d513fb61d8a83ffc6a758599bc75d"
+            },
+            {
+              "bytes": 15561,
+              "sha256": "e6db31d8bfa68db87bdb41701079f76b5e80e6dbad82dc74a28019618b98e5a7"
+            },
+            {
+              "bytes": 16581,
+              "sha256": "7c3e6bae0f5cc5abab3bbacdd208bb16445f267d2eb06ddf9fdd41b851b4645b"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "text": "Your ferret is called Mario.",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.assistant",
+                "relation": "relation.role",
+                "role": "literal.ferret",
+                "kind": "kind.animal"
+              }
+            },
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "d1",
+                "field": "field.name",
+                "act": "act.write",
+                "value": "literal.Mario"
+              }
+            }
+          ],
+          "response": "My ferret’s name is Mario.",
+          "inputs": [
+            {
+              "bytes": 14965,
+              "sha256": "ef284ca98287585df5e77271e056aaf67fd2376523333e717010b04d16e3408e"
+            },
+            {
+              "bytes": 15650,
+              "sha256": "dc1486ccdc6c780f0a3fa082bfab0356b28dfdc4f50b955b0fc11ba3b4d3494c"
+            },
+            {
+              "bytes": 16670,
+              "sha256": "61ec396f9c676996fdfbd294b4c717a77c34f32d331959af4495b3a6ebdc45ed"
+            }
+          ]
+        }
+      ],
+      "moved": [
+        {
+          "turn": 0,
+          "text": "Connect Dukufe to Padimi.",
+          "calls": [
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj2"
+              }
+            }
+          ],
+          "response": "arrow.",
+          "inputs": [
+            {
+              "bytes": 11098,
+              "sha256": "37123a96956d825b6ab0b272723f5092767b3c0e415a42bd93e8a2df70d3225d"
+            },
+            {
+              "bytes": 13224,
+              "sha256": "acfddd64828e85437ad4ddcea7ee24ae51a0b85380f0507f9b6257f81308b342"
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "text": "My ferret's name is Mario.",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.user",
+                "relation": "relation.role",
+                "role": "literal.ferret",
+                "kind": "kind.animal"
+              }
+            },
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "d1",
+                "field": "field.name",
+                "act": "act.write",
+                "value": "literal.Mario"
+              }
+            }
+          ],
+          "response": "Your ferret’s name is Mario.",
+          "inputs": [
+            {
+              "bytes": 13595,
+              "sha256": "2678e90fe004c9387b24f3fe710f20081f90e8dedeec408d233152aee3d2e1fe"
+            },
+            {
+              "bytes": 14281,
+              "sha256": "84aa64184df42507f9bcc05b0a10e84a5cbef6293db7ceff5786e2ce79541e01"
+            },
+            {
+              "bytes": 15296,
+              "sha256": "0d5899af9d1c4dd53dcb30b90c773aafbc9634ec06af06d8ae9808ca6511128d"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "text": "Your ferret is called Mario.",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.assistant",
+                "relation": "relation.role",
+                "role": "literal.Your_20ferret",
+                "kind": "kind.animal"
+              }
+            },
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "d1",
+                "field": "field.name",
+                "act": "act.write",
+                "value": "literal.Mario"
+              }
+            }
+          ],
+          "response": "My your ferret’s name is Mario.",
+          "inputs": [
+            {
+              "bytes": 13664,
+              "sha256": "b3c8831f29a3fde80472f127a75c09f7a8390b59ec1d54bfebac99dc31bb5973"
+            },
+            {
+              "bytes": 14349,
+              "sha256": "beda76132bded518a1001474c8a5586776c28632ebd5292c448d48d2f2d5cf3a"
+            },
+            {
+              "bytes": 15364,
+              "sha256": "e7f1e5b2ba59d07af787203becad2172e4aaee382220738c91a6f0dbfca9015f"
+            }
+          ]
+        }
+      ],
+      "fixed": [
+        {
+          "turn": 0,
+          "text": "Connect Dukufe to Padimi.",
+          "calls": [
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj2"
+              }
+            }
+          ],
+          "response": "arrow.",
+          "inputs": [
+            {
+              "bytes": 11098,
+              "sha256": "37123a96956d825b6ab0b272723f5092767b3c0e415a42bd93e8a2df70d3225d"
+            },
+            {
+              "bytes": 13224,
+              "sha256": "acfddd64828e85437ad4ddcea7ee24ae51a0b85380f0507f9b6257f81308b342"
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "text": "My ferret's name is Mario.",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.user",
+                "relation": "relation.role",
+                "role": "literal.ferret",
+                "kind": "kind.animal"
+              }
+            },
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "d1",
+                "field": "field.name",
+                "act": "act.write",
+                "value": "literal.Mario"
+              }
+            }
+          ],
+          "response": "Your ferret’s name is Mario.",
+          "inputs": [
+            {
+              "bytes": 14884,
+              "sha256": "4c464ea49288cd17a6d4f00cb41c18ae1e4d513fb61d8a83ffc6a758599bc75d"
+            },
+            {
+              "bytes": 15561,
+              "sha256": "e6db31d8bfa68db87bdb41701079f76b5e80e6dbad82dc74a28019618b98e5a7"
+            },
+            {
+              "bytes": 16581,
+              "sha256": "7c3e6bae0f5cc5abab3bbacdd208bb16445f267d2eb06ddf9fdd41b851b4645b"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "text": "Your ferret is called Mario.",
+          "calls": [
+            {
+              "type": "tool.frame-link",
+              "args": {
+                "parent": "party.assistant",
+                "relation": "relation.role",
+                "role": "literal.ferret",
+                "kind": "kind.animal"
+              }
+            },
+            {
+              "type": "tool.frame-set",
+              "args": {
+                "subject": "d1",
+                "field": "field.name",
+                "act": "act.write",
+                "value": "literal.Mario"
+              }
+            }
+          ],
+          "response": "My ferret’s name is Mario.",
+          "inputs": [
+            {
+              "bytes": 14965,
+              "sha256": "ef284ca98287585df5e77271e056aaf67fd2376523333e717010b04d16e3408e"
+            },
+            {
+              "bytes": 15650,
+              "sha256": "dc1486ccdc6c780f0a3fa082bfab0356b28dfdc4f50b955b0fc11ba3b4d3494c"
+            },
+            {
+              "bytes": 16670,
+              "sha256": "61ec396f9c676996fdfbd294b4c717a77c34f32d331959af4495b3a6ebdc45ed"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

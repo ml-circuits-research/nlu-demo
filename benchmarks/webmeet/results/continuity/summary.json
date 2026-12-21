@@ -1,0 +1,332 @@
+{
+  "contract": {
+    "manifest": "b0814b008b4d0ff4e238d4409da202b30a627ac27b1c66c5492a9801008b3841",
+    "menu": "f999d18dfa56de1bc2c94f208b5b1201f783af105b37343b39e2b2c24ae54e3d",
+    "rows": {
+      "dev": 20670,
+      "test": 29097,
+      "train": 936314
+    },
+    "schema": "bebf73305187518a532a2bcce03d4ed9a7c2acc4079443bd65eea052fa938f79",
+    "stream": "c0af24826d9eb36a85fc0818f7e8b253b5533bf7ca7ef2ed76a600df0d7341ff"
+  },
+  "scorer": "d1c23457ae59bb1f3c97f673217f2f8199390b2c67ac3c33d6ea26b3fab0d09f",
+  "runtime": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+  "pairedCases": "1c649ed950560938edf59c13eff0b15e0d88a840006dc67c0b6bad7883d49db3",
+  "toolVSS": {
+    "name": "twice-toolVSS-e62cf14521a4",
+    "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+    "before": {
+      "generated": {
+        "file": "before-fix/generated-toolVSS.jsonl.gz",
+        "sha256": "d67cdaa76ce1041c8a26032ec4de8aabb7891e41196842ec1cef5d3360be2dc3",
+        "results": {
+          "dialog": [
+            9580,
+            14013
+          ],
+          "draw": [
+            11467,
+            14959
+          ]
+        }
+      },
+      "sol": {
+        "file": "before-fix/sol-toolVSS.jsonl.gz",
+        "sha256": "b1add95531990d09185bc19e6e75be08734490ab80d7460e7c5baaaa3b640bdb",
+        "results": {
+          "sol": [
+            52,
+            515
+          ],
+          "prepared": [
+            157,
+            515
+          ]
+        }
+      }
+    },
+    "restored": {
+      "generated": {
+        "file": "full-state/generated-toolVSS.jsonl.gz",
+        "sha256": "7f2a8687a38663802dc5823ffbca3d5c7c6fc669951de1038110687396a403d6",
+        "results": {
+          "dialog": [
+            9592,
+            14013
+          ],
+          "draw": [
+            11532,
+            14959
+          ]
+        }
+      },
+      "sol": {
+        "file": "full-state/sol-toolVSS.jsonl.gz",
+        "sha256": "24dc04524bbfb5065a551d09eeada594cba95062edf4773c279fc41a309a1cbf",
+        "results": {
+          "sol": [
+            52,
+            515
+          ],
+          "prepared": [
+            154,
+            515
+          ]
+        }
+      },
+      "paired": {
+        "bindingAfterCorrectPrefix": {
+          "tool.draw-arrow": {
+            "wrongObject": 30,
+            "correct": 4
+          },
+          "tool.draw-delete": {
+            "wrongObject": 4
+          }
+        },
+        "file": "full-state/paired-toolVSS.jsonl.gz",
+        "sha256": "3f9e09d9527cb9373ffa4894e398b88f99bb3786eeb124fc1e5da007641ec5c6",
+        "results": {
+          "turns": [
+            463,
+            2880
+          ],
+          "correctThrough1": [
+            163,
+            240
+          ],
+          "correctThrough2": [
+            48,
+            240
+          ],
+          "correctThrough3": [
+            34,
+            240
+          ],
+          "correctThrough4": [
+            34,
+            240
+          ],
+          "correctThrough5": [
+            34,
+            240
+          ],
+          "correctThrough6": [
+            34,
+            240
+          ],
+          "correctThrough7": [
+            4,
+            240
+          ],
+          "correctThrough8": [
+            0,
+            240
+          ],
+          "correctThrough9": [
+            0,
+            240
+          ],
+          "correctThrough10": [
+            0,
+            240
+          ],
+          "correctThrough11": [
+            0,
+            240
+          ],
+          "correctThrough12": [
+            0,
+            240
+          ],
+          "complete": [
+            0,
+            240
+          ]
+        }
+      },
+      "supplements": {
+        "file": "full-state/supplements-toolVSS.jsonl.gz",
+        "sha256": "6b186f210a7f97ed478f7d6d23043bf07a9480b12c02150adb08464394ebf95e",
+        "results": {
+          "identity": [
+            624,
+            780
+          ],
+          "implicit": [
+            138,
+            180
+          ],
+          "knowledge": [
+            338,
+            339
+          ],
+          "paired": [
+            92,
+            93
+          ]
+        }
+      }
+    },
+    "firstDifferences": "64312faf6e598fa7dc2f5cd8ac496edf19eee78734e59031280d266356b13bb8"
+  },
+  "wireVSS": {
+    "name": "twice-wireVSS-061e149f3e23",
+    "weights": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+    "before": {
+      "generated": {
+        "file": "before-fix/generated-wireVSS.jsonl.gz",
+        "sha256": "47e9cf235ef5865a50e1f1b4177bee33c2cbb9e8efc0c83e896edce58903ab25",
+        "results": {
+          "dialog": [
+            8578,
+            14013
+          ],
+          "draw": [
+            12554,
+            14959
+          ]
+        }
+      },
+      "sol": {
+        "file": "before-fix/sol-wireVSS.jsonl.gz",
+        "sha256": "a6746c67a12d386d88875110563a186f3809c1ace63e7b9c93901c715951e4d5",
+        "results": {
+          "sol": [
+            53,
+            515
+          ],
+          "prepared": [
+            138,
+            515
+          ]
+        }
+      }
+    },
+    "restored": {
+      "generated": {
+        "file": "full-state/generated-wireVSS.jsonl.gz",
+        "sha256": "a7f1bd1af5630112ac92de55b5d6830e69b574a1702b46743d8838b12c2b8a07",
+        "results": {
+          "dialog": [
+            8575,
+            14013
+          ],
+          "draw": [
+            12615,
+            14959
+          ]
+        }
+      },
+      "sol": {
+        "file": "full-state/sol-wireVSS.jsonl.gz",
+        "sha256": "c7e0fa1e919c3cef68577abee9d8f7ce2864a01d765f8324604fd6caf3a5242e",
+        "results": {
+          "sol": [
+            53,
+            515
+          ],
+          "prepared": [
+            140,
+            515
+          ]
+        }
+      },
+      "paired": {
+        "bindingAfterCorrectPrefix": {
+          "tool.draw-arrow": {
+            "wrongObject": 82,
+            "correct": 5
+          },
+          "tool.draw-delete": {
+            "wrongObject": 5
+          }
+        },
+        "file": "full-state/paired-wireVSS.jsonl.gz",
+        "sha256": "708394c49ad3385426c28bc113149ed4a49e770a7a4e026e31c495175e9285b1",
+        "results": {
+          "turns": [
+            807,
+            2880
+          ],
+          "correctThrough1": [
+            193,
+            240
+          ],
+          "correctThrough2": [
+            124,
+            240
+          ],
+          "correctThrough3": [
+            87,
+            240
+          ],
+          "correctThrough4": [
+            87,
+            240
+          ],
+          "correctThrough5": [
+            87,
+            240
+          ],
+          "correctThrough6": [
+            87,
+            240
+          ],
+          "correctThrough7": [
+            5,
+            240
+          ],
+          "correctThrough8": [
+            0,
+            240
+          ],
+          "correctThrough9": [
+            0,
+            240
+          ],
+          "correctThrough10": [
+            0,
+            240
+          ],
+          "correctThrough11": [
+            0,
+            240
+          ],
+          "correctThrough12": [
+            0,
+            240
+          ],
+          "complete": [
+            0,
+            240
+          ]
+        }
+      },
+      "supplements": {
+        "file": "full-state/supplements-wireVSS.jsonl.gz",
+        "sha256": "95ac1ead0b920735244f640a40d3c7bcd2c0e637c111158955a37300e9696c67",
+        "results": {
+          "identity": [
+            742,
+            780
+          ],
+          "implicit": [
+            149,
+            180
+          ],
+          "knowledge": [
+            319,
+            339
+          ],
+          "paired": [
+            87,
+            93
+          ]
+        }
+      }
+    },
+    "firstDifferences": "872ca4e59a0a28a92d4970300a9a0ff05a033718c756e1754fdc760116e30fee"
+  }
+}
