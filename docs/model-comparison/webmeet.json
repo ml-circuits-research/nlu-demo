@@ -1,5 +1,5 @@
 {
-  "release": "55671b9073150f18",
+  "release": "c571741d78d1676b",
   "files": {
     "models/index.mjs": "2043fc00d3994774e301fe0487e1b937ed117c3eea37f0475be0a150c117ca1b",
     "models/common/archive.mjs": "de272f042879a649bd90637f02c6dd020f92cc402f7d05cea1e918d9ebdc18d1",
@@ -105,7 +105,7 @@
     "build/sql/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
     "build/sql/sql.mjs": "afe154c4541a1787bdd67ac29a3c25de4465d1f21f396b6dbefffc43022b83a5",
     "build/sql/sql.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
-    "models/profiling/interview.mjs": "19d1e3dd7f4cade3e19aaaa5af0ca93c2c791830286b25813059925d6194bf97",
+    "models/profiling/interview.mjs": "fae46971a7de5cc26b2608d1950ec86fef0d2656b76e5684bf552a1b7ea2ec28",
     "models/profiling/encoder.mjs": "dc8e68dca81805ff991d40793cb44ffce961851e144506d67a44ed5c264270e7",
     "models/profiling/axes.mjs": "1ab2de33551fe7fa1845b6978f763f5de44c2723df1e2f4bb7ec12f022d4f989",
     "models/profiling/terms.mjs": "359f25d521207342e617de12ffb64148c9f0178cdb3f9810d95ae1ac286f90d1",
@@ -119,7 +119,7 @@
     "models/profiling/weights/terms-rvss.json": "a9b72589c7185095e5c037ea0242481b9a2d81b8e3179833bab3493f3a6ed35d",
     "models/profiling/weights/terms-brainvss.json": "c924d833c878cbbf46683926f19b2d81c042fb8722aa13839b65f594430ddbd8",
     "wireVMTools/profiling/discovery/policy.json": "63fb0101855f07f4043227454eddd7be0272b39dac4098549ff3d9031c75093f",
-    "models/toolVSS/weights/interview-v1.zip": "809cd1170e57c66d18dc3da106d28d1d72d5b324c8284d8d442bbc6fceaee4a5",
+    "models/toolVSS/weights/interview-v2.zip": "c609239291b202de4ef7dc3de789ad10e74e9a5fab0c327f21823c827f530e61",
     "models/toolVSS/weights/axes-rvss.zip": "4a7a9656aa903db07ea9f2892f3e10125f7ae6fbfcbcdf73182c81ce37d90f56",
     "models/toolVSS/weights/axes-brainvss.zip": "43e51738dc5c488587b1980c39f33f95ff25910f5a3476173a476b5ac7af0bb5",
     "models/toolVSS/weights/discovery.zip": "712dff14ea54483189fea7533f322cbf0220ff05ef91413003acb0500e4435f8",
@@ -132,7 +132,7 @@
     "wireVMTools/profiling/discovery/links.json": "f0a73b16b27dc8ce51b49ada447bdb941df975f1cc78f6b3464f768fcf3f016e",
     "wireVMTools/profiling/discovery/reflections.json": "6a7b47c4a1b19436532291bbd0c2d8ef2fd10a510dd4d8d613d6461fcf045cb6",
     "wireVMTools/profiling/discovery/frameworks.json": "5f11d6bf547e410319834357f98d475dca5841d97581283247b289f838076fe3",
-    "webmeet.mjs": "23c6df7e93a12f24a2a2a88fe3c02a2180de40b325f25fbf676c182645829702"
+    "webmeet.mjs": "d9490d25ec1be3ebe2ae93037bc45711a2ea7f716e5b0496b77f7adad0d1cba0"
   },
   "active": {
     "toolVSS": {
@@ -196,6 +196,22 @@
           20604
         ]
       }
+    }
+  },
+  "interview": {
+    "toolVSS": {
+      "version": "interview-v2",
+      "file": "models/toolVSS/weights/interview-v2.zip",
+      "sha256": "c609239291b202de4ef7dc3de789ad10e74e9a5fab0c327f21823c827f530e61",
+      "bytes": 2463922,
+      "parent": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
+    },
+    "wireVSS": {
+      "version": "interview-v1",
+      "file": "models/wireVSS/weights/interview-v1.zip",
+      "sha256": "924381aeb996599b208154cf22bdf840685f18d76f885d5377c480f95c7c7c61",
+      "bytes": 4313341,
+      "parent": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
     }
   }
 }

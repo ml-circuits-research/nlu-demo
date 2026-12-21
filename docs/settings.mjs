@@ -1,3 +1,4 @@
+import webmeet from './model-comparison/webmeet.mjs?v=d9490d25ec1be3eb'
 import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=7871eba161558e5a';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
@@ -111,7 +112,7 @@ if(manifest.active){
 mode.value = preferences.mode;
 spelling.value = preferences.spelling;
 for(const name of ['toolVSS','wireVSS']){
-  document.getElementById(name+'-size').textContent=((manifest.active?.[name]??manifest.files['wire/'+name+'.zip']).bytes/1e6).toFixed(2)+' MB'
+  document.getElementById(name+'-size').textContent=((webmeet.interview?.[name]??manifest.active?.[name]??manifest.files['wire/'+name+'.zip']).bytes/1e6).toFixed(2)+' MB'
 }
 function describe(){
   formats()

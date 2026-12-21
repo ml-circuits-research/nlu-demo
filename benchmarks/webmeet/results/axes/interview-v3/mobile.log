@@ -1,0 +1,20 @@
+wireVSS 44218e1b 0 of 54 dimensions 0 of 54 dimensions You like ML rseaerch.
+You work as a ML.
+I don’t know that yet.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+
+'0 of 54 dimensions'
+    at file:///home/salboaie/work/sopworlds/wireVM-webmeet/runs/profile-visitor-v3/workspace/nlu-demo/tests/profile-chat-browser.mjs:31:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '0 of 54 dimensions',
+  expected: '0 of 54 dimensions',
+  operator: 'notStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

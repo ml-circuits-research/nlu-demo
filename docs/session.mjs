@@ -1,4 +1,4 @@
-import webmeet from './model-comparison/webmeet.mjs?v=23c6df7e93a12f24'
+import webmeet from './model-comparison/webmeet.mjs?v=d9490d25ec1be3eb'
 import manifest from './build/manifest.mjs?v=fcc85a0d47b4a7cb'
 
 const url=name=>new URL('./build/'+name,import.meta.url)

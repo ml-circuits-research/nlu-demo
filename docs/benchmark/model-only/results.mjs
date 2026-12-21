@@ -8,8 +8,8 @@ if(ro){
   el('old').href='../?lang=ro'
 }
 const scores=await (await fetch('./summary.json',{cache:'no-cache'})).json()
-put('intro','Existing weights, with the handwritten solutions removed. A request passes only when the resulting state or evidence meets its checks. No new training or human evaluation was performed.',
-  'Aceleași modele, după ce am scos regulile care rezolvau cererile în locul lor. Verificăm ce s-a schimbat efectiv în desen sau ce dovezi există pentru răspuns. Nu am reantrenat modelele și nu avem o evaluare umană nouă.')
+put('intro','Historical evaluation before interview training, after removing handwritten solutions. A request passes only when the resulting state or evidence meets its checks. No new training or human evaluation was performed.',
+  'Evaluare dinaintea antrenării interviului, după ce am scos regulile care rezolvau cererile în locul modelelor. Verificăm ce s-a schimbat efectiv în desen sau ce dovezi există pentru răspuns. Nu am reantrenat modelele și nu avem o evaluare umană nouă.')
 put('measure','Successful requests','Cereri reușite')
 for(const [key,en,local] of [
   ['legacyDrawing','Drawing steps, starting each story empty','Pași de desenare, fiecare poveste începe pe tabla goală'],
@@ -19,7 +19,7 @@ for(const [key,en,local] of [
   ['mixed','Of these, profile and drawing in one message','Dintre acestea, profil și desen în același mesaj'],
   ['completed','Complete new conversations','Conversații noi complet reușite'],
   ['knowledge','Compound factual questions with evidence','Întrebări complexe de cultură generală, cu surse'],
-  ['profiling','Profile axes, currently unsupported','Axe de profil, funcție indisponibilă'],
+  ['profiling','Profile axes, unsupported at that time','Axe de profil, funcție indisponibilă atunci'],
   ['tightened','Earlier drawing conversations, stricter check','Conversații vechi de desenare, verificare mai strictă']
 ]){
   const row=document.querySelector('tbody').insertRow()
@@ -31,8 +31,8 @@ put('method','The suites overlap. Each policy made predictions on 524 of the 526
 put('failure','Where the models fail','Unde greșesc modelele')
 put('difference','In a separate experiment on the old version we restored the expected board before each drawing step and disabled the shortcuts. wireVSS passed 27/86 and toolVSS 16/86. In sequence, a missing node can cause every later edit to fail.',
   'Într-un test separat pe versiunea veche am pregătit tabla corectă înainte de fiecare cerere și am dezactivat scurtăturile. wireVSS a reușit 27/86, iar toolVSS 16/86. Când păstrăm greșelile, un singur nod lipsă poate strica toate modificările care urmează.')
-put('profile','The models can remember a name. They cannot score profile axes with the current operations. The independent interview and chart system is disabled. The visitor texts are fixed and do not adapt to the assistant.',
-  'Modelele pot reține un nume. Nu pot actualiza axele profilului cu operațiile actuale. Am dezactivat sistemul separat de întrebări și grafice. Replicile de test sunt fixe, fără adaptare la răspunsurile primite.')
+put('profile','These earlier checkpoints could remember a name. They had no operations for scoring chart dimensions. The current interview uses other checkpoints. The visitor texts are fixed and do not adapt to the assistant.',
+  'Aceste versiuni puteau reține un nume. Nu aveau operații de scorare a axelor. Interviul actual folosește alte versiuni. Replicile de test sunt fixe, fără adaptare la răspunsurile primite.')
 put('facts','Both models answered four short factual checks, including the population of Ecuador. Neither met all required facts and source checks on any of the 118 complex prompts. These checks measure coverage of specific fragments.',
   'Ambele modele au răspuns la patru întrebări scurte, inclusiv cea despre populația Ecuadorului. La cele 118 cereri complexe, niciun răspuns nu a inclus toate fragmentele și sursa cerute de test.')
 put('history','Why earlier scores differ','De ce rezultatele vechi arătau altfel')

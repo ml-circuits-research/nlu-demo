@@ -1,0 +1,38 @@
+Support passed
+wireVSS 44218e1b 0 of 54 dimensions 0 of 54 dimensions You like ML rseaerch.
+You work as a ML.
+I don’t know that yet.
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+
+'0 of 54 dimensions'
+    at file:///home/salboaie/work/sopworlds/wireVM-webmeet/runs/profile-visitor-v3/workspace/nlu-demo/tests/profile-chat-browser.mjs:31:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '0 of 54 dimensions',
+  expected: '0 of 54 dimensions',
+  operator: 'notStrictEqual',
+toolVSS data-005 [ 0, 0, 1, 3, 10 ] []
+toolVSS data-009 [ 0, 0, 0, 1, 2 ] []
+toolVSS data-013 [ 4, 4, 4, 7, 7 ] [
+  'No change. This action is outside the enabled modules (diagram, profiling, knowledge).'
+]
+toolVSS transfer-003 [ 6, 8, 9, 13, 14 ] []
+toolVSS transfer-007 [ 0, 5, 6, 6, 6 ] []
+toolVSS transfer-011 [ 6, 6, 10, 10, 10 ] []
+toolVSS transfer-016 [ 7, 7, 12, 13, 21 ] []
+wireVSS data-005 [ 1, 2, 2, 3, 5 ] []
+wireVSS data-009 [ 2, 2, 6, 8, 8 ] []
+wireVSS data-013 [ 1, 2, 2, 3, 3 ] [
+  'No change. This action is outside the enabled modules (diagram, profiling, knowledge).'
+]
+wireVSS transfer-003 [ 0, 0, 0, 0, 0 ] []
+wireVSS transfer-007 [ 0, 0, 1, 1, 1 ] [
+  'No change. This action is outside the enabled modules (diagram, profiling, knowledge).'
+]
+wireVSS transfer-011 [ 0, 0, 1, 1, 3 ] []
+wireVSS transfer-016 [ 0, 0, 0, 2, 4 ] []
+{"toolVSS":{"model":{"file":"models/toolVSS/weights/interview-v3.zip","sha256":"d97e10927acd7f352d23fdd6378af5157ea3d7927338146b9c607653d81d5c9a","parent":"e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"},"browser":"154.0.8037.92","visitors":7,"turns":35,"invoked":35,"rejected":1,"aligned":0,"overflow":0,"medianMs":15,"maxMs":47,"total":{"1":{"questions":7,"dimensions":378,"scored":23,"sameDirection":8,"opposite":9,"neutralMismatch":6,"absoluteErrorSum":35},"2":{"questions":14,"dimensions":378,"scored":29,"sameDirection":14,"opposite":9,"neutralMismatch":6,"absoluteErrorSum":39},"3":{"questions":20,"dimensions":378,"scored":35,"sameDirection":18,"opposite":9,"neutralMismatch":8,"absoluteErrorSum":44},"5":{"questions":34,"dimensions":378,"scored":50,"sameDirection":22,"opposite":16,"neutralMismatch":12,"absoluteErrorSum":75.5}}},"wireVSS":{"model":{"file":"models/wireVSS/weights/interview-v3.zip","sha256":"44218e1bc87b34b3e716c7d3608d4067335ce0be06fb9279665e54d395195112","parent":"061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"},"browser":"154.0.8037.92","visitors":7,"turns":35,"invoked":35,"rejected":2,"aligned":0,"overflow":0,"medianMs":46,"maxMs":216,"total":{"1":{"questions":7,"dimensions":378,"scored":4,"sameDirection":1,"opposite":2,"neutralMismatch":1,"absoluteErrorSum":9},"2":{"questions":14,"dimensions":378,"scored":6,"sameDirection":1,"opposite":3,"neutralMismatch":2,"absoluteErrorSum":14},"3":{"questions":21,"dimensions":378,"scored":11,"sameDirection":2,"opposite":6,"neutralMismatch":3,"absoluteErrorSum":25},"5":{"questions":33,"dimensions":378,"scored":17,"sameDirection":5,"opposite":9,"neutralMismatch":3,"absoluteErrorSum":35.5}}}}

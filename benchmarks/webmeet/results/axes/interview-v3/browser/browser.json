@@ -1,0 +1,110 @@
+{
+  "toolVSS": {
+    "model": {
+      "file": "models/toolVSS/weights/interview-v3.zip",
+      "sha256": "d97e10927acd7f352d23fdd6378af5157ea3d7927338146b9c607653d81d5c9a",
+      "parent": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
+    },
+    "browser": "154.0.8037.92",
+    "visitors": 7,
+    "turns": 35,
+    "invoked": 35,
+    "rejected": 1,
+    "aligned": 0,
+    "overflow": 0,
+    "medianMs": 15,
+    "maxMs": 47,
+    "total": {
+      "1": {
+        "questions": 7,
+        "dimensions": 378,
+        "scored": 23,
+        "sameDirection": 8,
+        "opposite": 9,
+        "neutralMismatch": 6,
+        "absoluteErrorSum": 35
+      },
+      "2": {
+        "questions": 14,
+        "dimensions": 378,
+        "scored": 29,
+        "sameDirection": 14,
+        "opposite": 9,
+        "neutralMismatch": 6,
+        "absoluteErrorSum": 39
+      },
+      "3": {
+        "questions": 20,
+        "dimensions": 378,
+        "scored": 35,
+        "sameDirection": 18,
+        "opposite": 9,
+        "neutralMismatch": 8,
+        "absoluteErrorSum": 44
+      },
+      "5": {
+        "questions": 34,
+        "dimensions": 378,
+        "scored": 50,
+        "sameDirection": 22,
+        "opposite": 16,
+        "neutralMismatch": 12,
+        "absoluteErrorSum": 75.5
+      }
+    }
+  },
+  "wireVSS": {
+    "model": {
+      "file": "models/wireVSS/weights/interview-v3.zip",
+      "sha256": "44218e1bc87b34b3e716c7d3608d4067335ce0be06fb9279665e54d395195112",
+      "parent": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
+    },
+    "browser": "154.0.8037.92",
+    "visitors": 7,
+    "turns": 35,
+    "invoked": 35,
+    "rejected": 2,
+    "aligned": 0,
+    "overflow": 0,
+    "medianMs": 46,
+    "maxMs": 216,
+    "total": {
+      "1": {
+        "questions": 7,
+        "dimensions": 378,
+        "scored": 4,
+        "sameDirection": 1,
+        "opposite": 2,
+        "neutralMismatch": 1,
+        "absoluteErrorSum": 9
+      },
+      "2": {
+        "questions": 14,
+        "dimensions": 378,
+        "scored": 6,
+        "sameDirection": 1,
+        "opposite": 3,
+        "neutralMismatch": 2,
+        "absoluteErrorSum": 14
+      },
+      "3": {
+        "questions": 21,
+        "dimensions": 378,
+        "scored": 11,
+        "sameDirection": 2,
+        "opposite": 6,
+        "neutralMismatch": 3,
+        "absoluteErrorSum": 25
+      },
+      "5": {
+        "questions": 33,
+        "dimensions": 378,
+        "scored": 17,
+        "sameDirection": 5,
+        "opposite": 9,
+        "neutralMismatch": 3,
+        "absoluteErrorSum": 35.5
+      }
+    }
+  }
+}

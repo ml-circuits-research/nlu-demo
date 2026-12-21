@@ -66,7 +66,7 @@ function radar(group,large=false,selected){
   return svg
 }
 
-export function attachProfile(groups,frameworks,{preview=false}={}){
+export function attachProfile(groups,frameworks,{preview=false,version='interview-v1'}={}){
   const view=el('profile-view'),tabs=el('view-tabs')
   const axes=groups.flatMap(g=>g.axes)
   const nameOf=id=>axes.find(a=>a.id===id)?.name??id
@@ -124,7 +124,7 @@ export function attachProfile(groups,frameworks,{preview=false}={}){
     view.replaceChildren(hero,note)
     if(!preview){
       const results=tag('a','Experimental · See the development results','profile-basis')
-      results.href='https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/interview-v1'
+      results.href='https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/'+version
       results.target='_blank'
       results.rel='noopener'
       view.append(results)

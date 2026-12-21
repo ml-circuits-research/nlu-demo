@@ -1,0 +1,5 @@
+# Interview v2
+
+Both models used the same visitor set as [v1](../interview-v1/) with 512 varied controls per category. The [training history and weight hashes](training.json) come from pworker gpu-5de3e6730994. [Browser results](browser/browser.json), raw [toolVSS](browser/toolVSS.jsonl) and [wireVSS](browser/wireVSS.jsonl) transcripts, [cross-module tests](support.tap) and [mobile chat](mobile.log) are from gpu-7e6c2537f512. They used an isolated copy of the site with the new verified archives and their digest in the browser manifest.
+
+Both models passed the existing stored-facts, drawing and knowledge sequence. toolVSS passed the connection request it had misrouted in v1. After five replies, toolVSS scored 293 of 378 dimensions and matched the reference direction on 145. wireVSS matched 148 of 292. Both direction rates fell from v1. wireVSS v2 also gave an incoherent answer to the mobile chat example. All seven fictional development visitors were visible for model selection. The replies do not adapt to the predicted questions.

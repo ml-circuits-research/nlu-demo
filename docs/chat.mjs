@@ -1,8 +1,8 @@
-import {attachProfile} from './profile.mjs?v=3c7e71f5eaeb858e'
+import {attachProfile} from './profile.mjs?v=6c2d6cb9d8db2ab4'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=23c6df7e93a12f24'
+import webmeet from './model-comparison/webmeet.mjs?v=d9490d25ec1be3eb'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
@@ -46,7 +46,7 @@ let worker,busy=true,ready=false,waiting,demos,playback
 let openTours=params.has("demos")
 const languages=attachLanguages({note:el('language-note'),input,onChange:update})
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
-const profile=attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:!interview})
+const profile=attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:!interview,version:interview?.version})
 el('active-profile').parentNode.hidden=!interview
 if(interview){
   el('active-profile').textContent=interview.sha256.slice(0,8)
@@ -224,7 +224,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=b498ebfffea95d2f',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=585479069f480fde',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -420,7 +420,7 @@ el('open-settings').onclick=event=>{
       if(!await languages.set(code,report))throw Error(el('language-note').textContent)
     },
   }
-  frame.src=event.currentTarget.href+'?v=e13e8205016b7e76'
+  frame.src=event.currentTarget.href+'?v=ddbf69db17eb93c7'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()

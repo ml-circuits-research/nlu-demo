@@ -1,13 +1,17 @@
 export default {
   "interview": {
     "toolVSS": {
-      "file": "models/toolVSS/weights/interview-v1.zip",
-      "sha256": "809cd1170e57c66d18dc3da106d28d1d72d5b324c8284d8d442bbc6fceaee4a5",
+      "version": "interview-v2",
+      "file": "models/toolVSS/weights/interview-v2.zip",
+      "sha256": "c609239291b202de4ef7dc3de789ad10e74e9a5fab0c327f21823c827f530e61",
+      "bytes": 2463922,
       "parent": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
     },
     "wireVSS": {
+      "version": "interview-v1",
       "file": "models/wireVSS/weights/interview-v1.zip",
       "sha256": "924381aeb996599b208154cf22bdf840685f18d76f885d5377c480f95c7c7c61",
+      "bytes": 4313341,
       "parent": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
     }
   },
@@ -505,7 +509,7 @@ export default {
       ]
     }
   ],
-  "build": "55671b9073150f18",
+  "build": "c571741d78d1676b",
   "modules": [
     "diagram",
     "profiling",
