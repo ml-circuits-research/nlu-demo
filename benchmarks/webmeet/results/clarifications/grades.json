@@ -1,0 +1,882 @@
+[
+  {
+    "mode": "toolVSS",
+    "reader": "rvss",
+    "byKind": {
+      "explicit": {
+        "pairs": 2,
+        "asked": 1,
+        "branches": 4,
+        "complete": 2,
+        "both": 1
+      },
+      "implicit": {
+        "pairs": 3,
+        "asked": 0,
+        "branches": 6,
+        "complete": 0,
+        "both": 0
+      },
+      "detour": {
+        "pairs": 1,
+        "asked": 1,
+        "branches": 2,
+        "complete": 0,
+        "both": 0
+      },
+      "diagram": {
+        "pairs": 4,
+        "asked": 0,
+        "branches": 8,
+        "complete": 0,
+        "both": 0
+      }
+    },
+    "details": [
+      {
+        "id": "van-direct",
+        "both": true,
+        "grades": [
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          },
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "sister-direct",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "van-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "sister-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "dog-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "bike-detour",
+        "both": false,
+        "grades": [
+          {
+            "open": true,
+            "retained": false,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": true,
+            "retained": false,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-start",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": true,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end-reordered",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end-rephrased",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "wireVSS",
+    "reader": "rvss",
+    "byKind": {
+      "explicit": {
+        "pairs": 2,
+        "asked": 1,
+        "branches": 4,
+        "complete": 2,
+        "both": 1
+      },
+      "implicit": {
+        "pairs": 3,
+        "asked": 0,
+        "branches": 6,
+        "complete": 0,
+        "both": 0
+      },
+      "detour": {
+        "pairs": 1,
+        "asked": 1,
+        "branches": 2,
+        "complete": 2,
+        "both": 1
+      },
+      "diagram": {
+        "pairs": 4,
+        "asked": 0,
+        "branches": 8,
+        "complete": 0,
+        "both": 0
+      }
+    },
+    "details": [
+      {
+        "id": "van-direct",
+        "both": true,
+        "grades": [
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          },
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "sister-direct",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "van-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "sister-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "dog-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "bike-detour",
+        "both": true,
+        "grades": [
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          },
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "missing-end",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-start",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": true,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end-reordered",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end-rephrased",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": true,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "toolVSS",
+    "reader": "brainvss",
+    "byKind": {
+      "explicit": {
+        "pairs": 2,
+        "asked": 1,
+        "branches": 4,
+        "complete": 2,
+        "both": 1
+      },
+      "implicit": {
+        "pairs": 3,
+        "asked": 0,
+        "branches": 6,
+        "complete": 0,
+        "both": 0
+      },
+      "detour": {
+        "pairs": 1,
+        "asked": 1,
+        "branches": 2,
+        "complete": 0,
+        "both": 0
+      },
+      "diagram": {
+        "pairs": 4,
+        "asked": 0,
+        "branches": 8,
+        "complete": 0,
+        "both": 0
+      }
+    },
+    "details": [
+      {
+        "id": "van-direct",
+        "both": true,
+        "grades": [
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          },
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "sister-direct",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "van-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "sister-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "dog-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "bike-detour",
+        "both": false,
+        "grades": [
+          {
+            "open": true,
+            "retained": false,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": true,
+            "retained": false,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-start",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": true,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end-reordered",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end-rephrased",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "wireVSS",
+    "reader": "brainvss",
+    "byKind": {
+      "explicit": {
+        "pairs": 2,
+        "asked": 1,
+        "branches": 4,
+        "complete": 2,
+        "both": 1
+      },
+      "implicit": {
+        "pairs": 3,
+        "asked": 0,
+        "branches": 6,
+        "complete": 0,
+        "both": 0
+      },
+      "detour": {
+        "pairs": 1,
+        "asked": 1,
+        "branches": 2,
+        "complete": 2,
+        "both": 1
+      },
+      "diagram": {
+        "pairs": 4,
+        "asked": 0,
+        "branches": 8,
+        "complete": 0,
+        "both": 0
+      }
+    },
+    "details": [
+      {
+        "id": "van-direct",
+        "both": true,
+        "grades": [
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          },
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "sister-direct",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "van-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "sister-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "dog-gap",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "retained": true,
+            "applied": false,
+            "recalled": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "bike-detour",
+        "both": true,
+        "grades": [
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          },
+          {
+            "open": true,
+            "retained": true,
+            "applied": true,
+            "recalled": true,
+            "ok": true
+          }
+        ]
+      },
+      {
+        "id": "missing-end",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-start",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": true,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end-reordered",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "id": "missing-end-rephrased",
+        "both": false,
+        "grades": [
+          {
+            "open": false,
+            "applied": true,
+            "ok": false
+          },
+          {
+            "open": false,
+            "applied": false,
+            "ok": false
+          }
+        ]
+      }
+    ]
+  }
+]

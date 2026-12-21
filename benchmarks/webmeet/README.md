@@ -10,6 +10,7 @@
 | Evaluation | Input | Code | Observations |
 |---|---|---|---|
 | 18 December continuity | [Original panels](cases/continuity/) | [Replay](scripts/continuity/) and [method](protocols/continuity/) | [Original weights, before and after migration fix](results/continuity/) |
+| Clarification and two possible answers | [Development branches](cases/clarifications/) | [Replay](scripts/clarifications/) and [method](protocols/clarifications/) | [Traces and known grading issue](results/clarifications/) |
 | VSS attribution | [Visitors and controls](cases/model-only/) | [Replay and checks](scripts/model-only/) | [Policy traces](results/model-only/) |
 | Long descriptions and edit sequences | [Drawing, Knowledge and profiling](cases/stories/) | [State checks](scripts/stories/) | [Historical application](results/stories/) |
 | Earlier credibility experiment | [Drawing and profile conversations](cases/credibility/) | [Scorers and jobs](scripts/credibility/) | [Dialogue, drawings and ratings](results/credibility/) |

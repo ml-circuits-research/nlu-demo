@@ -1,0 +1,86 @@
+{
+  "Ask me what colour my van is.": {
+    "sop": "@x0 syntax.clause form=imperative verb=\"Ask\" complement=$x1\n@x1 syntax.nominal head=\"me\"\n@x2 syntax.nominal dependent=\"what\" head=\"colour\"\n@x3 syntax.nominal dependent=\"my\" head=\"van\"\n@x5 syntax.clause form=declarative verb=\"is\" complement=$x2 subject=$x3\n@x4 syntax.relation from=$x0 to=$x5"
+  },
+  "It's green.": {
+    "sop": "@x0 syntax.nominal head=\"It\"\n@x1 syntax.clause form=declarative verb=\"'s\" modifier=\"green\" subject=$x0"
+  },
+  "What colour is my van?": {
+    "sop": "@x0 syntax.nominal dependent=\"What\" head=\"colour\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"my\" head=\"van\""
+  },
+  "It's yellow.": {
+    "sop": "@x0 syntax.nominal head=\"It\"\n@x1 syntax.clause form=declarative verb=\"'s\" modifier=\"yellow\" subject=$x0"
+  },
+  "Ask me where my sister lives.": {
+    "sop": "@x0 syntax.clause form=imperative verb=\"Ask\" complement=$x1\n@x1 syntax.nominal head=\"me\"\n@x3 syntax.clause form=declarative modifier=\"where\" verb=\"lives\" subject=$x4\n@x4 syntax.nominal dependent=\"my\" head=\"sister\"\n@x2 syntax.relation from=$x0 to=$x3"
+  },
+  "She lives in Lisbon.": {
+    "sop": "@x0 syntax.nominal head=\"She\"\n@x1 syntax.clause form=declarative verb=\"lives\" subject=$x0\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Lisbon\""
+  },
+  "Which city does my sister live in?": {
+    "sop": "@x0 syntax.nominal dependent=\"Which\" head=\"city\"\n@x1 syntax.clause form=interrogative auxiliary=\"does\" verb=\"live\" subject=$x2\n@x2 syntax.nominal dependent=\"my\" head=\"sister\"\n@x3 syntax.relation marker=\"in\" from=$x1 to=$x0"
+  },
+  "She lives in Oslo.": {
+    "sop": "@x0 syntax.nominal head=\"She\"\n@x1 syntax.clause form=declarative verb=\"lives\" subject=$x0\n@x2 syntax.relation marker=\"in\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Oslo\""
+  },
+  "You need the colour of my van for the parking pass. I left that bit blank.": {
+    "sop": "@w1 syntax.nominal head=\"You\"\n@w2 syntax.clause form=declarative verb=\"need\" subject=$w1 complement=$w3\n@w3 syntax.nominal dependent=\"the\" head=\"colour\"\n@w4 syntax.relation marker=\"of\" from=$w3 to=$w5\n@w5 syntax.nominal dependent=\"my\" head=\"van\"\n@w6 syntax.relation marker=\"for\" from=$w2 to=$w7\n@w7 syntax.nominal dependent=\"the\" dependent=\"parking\" head=\"pass\"\n@w8 syntax.nominal head=\"I\"\n@w9 syntax.clause form=declarative verb=\"left\" modifier=\"blank\" subject=$w8 complement=$w10\n@w10 syntax.nominal dependent=\"that\" head=\"bit\""
+  },
+  "We're missing just one detail for the delivery, the city my sister lives in.": {
+    "sop": "@x0 syntax.nominal head=\"We\"\n@x1 syntax.clause form=declarative auxiliary=\"'re\" verb=\"missing\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"just\" dependent=\"one\" head=\"detail\"\n@x3 syntax.relation marker=\"for\" from=$x2 to=$x4\n@x4 syntax.nominal dependent=\"the\" head=\"delivery\"\n@x6 syntax.nominal dependent=\"the\" head=\"city\"\n@x7 syntax.nominal dependent=\"my\" head=\"sister\"\n@x9 syntax.clause form=declarative verb=\"lives\" subject=$x7\n@x10 syntax.relation marker=\"in\" from=$x9 to=$x6\n@x5 syntax.relation from=$x2 to=$x6\n@x8 syntax.relation from=$x6 to=$x9"
+  },
+  "Let's finish my dog's little ID tag. You still need his name.": {
+    "sop": "@w1 syntax.clause form=imperative verb=\"Let\" complement=$w2\n@w2 syntax.nominal head=\"'s\"\n@w3 syntax.clause form=nonfinite verb=\"finish\" complement=$w6\n@w4 syntax.nominal dependent=\"my\" head=\"dog\"\n@w5 syntax.relation marker=\"'s\" from=$w6 to=$w4\n@w6 syntax.nominal dependent=\"little\" dependent=\"ID\" head=\"tag\"\n@w7 syntax.relation from=$w1 to=$w3\n@w8 syntax.nominal head=\"You\"\n@w9 syntax.clause form=declarative modifier=\"still\" verb=\"need\" subject=$w8 complement=$w10\n@w10 syntax.nominal dependent=\"his\" head=\"name\""
+  },
+  "It's Bruno.": {
+    "sop": "@x0 syntax.nominal head=\"It\"\n@x1 syntax.clause form=declarative verb=\"'s\" subject=$x0 complement=$x2\n@x2 syntax.nominal head=\"Bruno\""
+  },
+  "What is my dog's name?": {
+    "sop": "@x0 syntax.nominal head=\"What\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x4\n@x2 syntax.nominal dependent=\"my\" head=\"dog\"\n@x3 syntax.relation marker=\"'s\" from=$x4 to=$x2\n@x4 syntax.nominal head=\"name\""
+  },
+  "It's Toby.": {
+    "sop": "@x0 syntax.nominal head=\"It\"\n@x1 syntax.clause form=declarative verb=\"'s\" subject=$x0 complement=$x2\n@x2 syntax.nominal head=\"Toby\""
+  },
+  "Ask me about the colour of my bike.": {
+    "sop": "@x0 syntax.clause form=imperative verb=\"Ask\" complement=$x1\n@x1 syntax.nominal head=\"me\"\n@x2 syntax.relation marker=\"about\" from=$x0 to=$x3\n@x3 syntax.nominal dependent=\"the\" head=\"colour\"\n@x4 syntax.relation marker=\"of\" from=$x3 to=$x5\n@x5 syntax.nominal dependent=\"my\" head=\"bike\""
+  },
+  "Draw a node named Garage.": {
+    "sop": "@x0 syntax.clause form=imperative verb=\"Draw\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" head=\"node\"\n@x3 syntax.clause form=nonfinite verb=\"named\" complement=$x4\n@x4 syntax.nominal head=\"Garage\"\n@x2 syntax.relation from=$x1 to=$x3"
+  },
+  "Blue.": {
+    "sop": "@x0 syntax.clause form=fragment modifier=\"Blue\""
+  },
+  "What colour is my bike?": {
+    "sop": "@x0 syntax.nominal dependent=\"What\" head=\"colour\"\n@x1 syntax.clause form=interrogative verb=\"is\" complement=$x0 subject=$x2\n@x2 syntax.nominal dependent=\"my\" head=\"bike\""
+  },
+  "Red.": {
+    "sop": "@x0 syntax.nominal head=\"Red\"\n@x1 syntax.clause form=fragment complement=$x0"
+  },
+  "Draw an arrow from Intake.": {
+    "sop": "@x0 syntax.clause form=imperative verb=\"Draw\" complement=$x1\n@x1 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Intake\""
+  },
+  "Review.": {
+    "sop": "@x0 syntax.nominal head=\"Review\"\n@x1 syntax.clause form=fragment complement=$x0"
+  },
+  "Archive.": {
+    "sop": "@x0 syntax.nominal head=\"Archive\"\n@x1 syntax.clause form=fragment complement=$x0"
+  },
+  "I need an arrow going into Review.": {
+    "sop": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"need\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x4 syntax.clause form=nonfinite verb=\"going\"\n@x5 syntax.relation marker=\"into\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"Review\"\n@x3 syntax.relation from=$x2 to=$x4"
+  },
+  "From Hold.": {
+    "sop": "@x0 syntax.relation marker=\"From\" from=$x2 to=$x1\n@x1 syntax.nominal head=\"Hold\"\n@x2 syntax.clause form=fragment"
+  },
+  "From Intake.": {
+    "sop": "@x0 syntax.relation marker=\"From\" from=$x2 to=$x1\n@x1 syntax.nominal head=\"Intake\"\n@x2 syntax.clause form=fragment"
+  },
+  "Start a connection at Triage. I haven't told you where it goes yet.": {
+    "sop": "@w1 syntax.clause form=imperative verb=\"Start\" complement=$w2\n@w2 syntax.nominal dependent=\"a\" head=\"connection\"\n@w3 syntax.relation marker=\"at\" from=$w2 to=$w4\n@w4 syntax.nominal head=\"Triage\"\n@w5 syntax.nominal head=\"I\"\n@w6 syntax.clause form=declarative auxiliary=\"have\" negation=\"n't\" verb=\"told\" modifier=\"yet\" subject=$w5 complement=$w7\n@w7 syntax.nominal head=\"you\"\n@w8 syntax.clause form=declarative modifier=\"where\" verb=\"goes\" subject=$w9\n@w9 syntax.nominal head=\"it\"\n@w10 syntax.relation from=$w6 to=$w8"
+  },
+  "Send it to Billing.": {
+    "sop": "@x0 syntax.clause form=imperative verb=\"Send\" complement=$x1\n@x1 syntax.nominal head=\"it\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Billing\""
+  },
+  "Send it to Support.": {
+    "sop": "@x0 syntax.clause form=imperative verb=\"Send\" complement=$x1\n@x1 syntax.nominal head=\"it\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Support\""
+  }
+}
