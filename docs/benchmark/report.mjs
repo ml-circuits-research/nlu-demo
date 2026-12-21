@@ -247,6 +247,8 @@ function current(){
 }
 
 function summary(){
+  el('complexLink').textContent=tr('Live demos and complex requests ↗','Demo-uri și cereri complexe ↗')
+  el('complexLink').href='./stories/'+(ro?'?lang=ro':'')
   axisTable()
   const sums=names.map(name=>totals.toolVSS[name])
   const sessions=sums.reduce((n,s)=>n+s.dialogs,0)

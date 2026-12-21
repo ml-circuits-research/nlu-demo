@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto'
 import {readFile,writeFile} from 'node:fs/promises'
 const docs=new URL('../docs/',import.meta.url)
 const hash=async url=>createHash('sha256').update(await readFile(url)).digest('hex').slice(0,16)
-for(const path of ['settings.mjs','settings.html','model-comparison/studio.mjs','session.mjs','worker.mjs','chat.mjs','index.html','benchmark/index.html']){
+for(const path of ['settings.mjs','settings.html','model-comparison/studio.mjs','session.mjs','worker.mjs','chat.mjs','index.html','benchmark/index.html','benchmark/stories/index.html']){
   const url=new URL(path,docs)
   let source=await readFile(url,'utf8')
   for(const [,ref] of source.matchAll(/['"](\.\/[\w./-]+\.(?:mjs|css))\?v=[a-f\d]+['"]/g)){

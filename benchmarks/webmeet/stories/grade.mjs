@@ -26,6 +26,28 @@ export function checkGraph(s,expected){
   if(expected.layout)check(expected.layout===s.layout,'layout')
   return errors
 }
+// Count each requested object at most once, within its own scene.
+export function graphScore(cases,rows){
+  const score={drawn:0,structure:0}
+  for(const key of ['labels','edges'])score[key]={matched:0,extra:0,total:0}
+  for(const [i,{expected}] of cases.entries()){
+    const {actual}=rows[i]
+    if(actual.labels.length)score.drawn++
+    let complete=true
+    for(const key of ['labels','edges']){
+      const rest=[...expected[key]]
+      score[key].total+=rest.length
+      for(const item of actual[key]){
+        const idx=rest.indexOf(item)
+        if(idx===-1){score[key].extra++;complete=false}
+        else{score[key].matched++;rest.splice(idx,1)}
+      }
+      if(rest.length)complete=false
+    }
+    if(complete)score.structure++
+  }
+  return score
+}
 export function checkEdit(before,after,goal){
   const [field,target,value,colour]=goal
   const fresh=after.objects.filter(o=>!before.objects.some(p=>p.id===o.id))

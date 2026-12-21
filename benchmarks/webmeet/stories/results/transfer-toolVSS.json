@@ -1,0 +1,545 @@
+{
+  "build": "890a8c019b51379c",
+  "suite": "transfer",
+  "mode": "toolVSS",
+  "strategy": "mini",
+  "reader": "rvss",
+  "rows": [
+    {
+      "id": "x-bread",
+      "errors": [
+        "nodes",
+        "connections"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 4,
+        "labels": [
+          "Mix",
+          "Bake",
+          "Pack",
+          "Bake straight"
+        ],
+        "edges": [
+          "Mix>Bake",
+          "Bake straight>Pack"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Mix": "grey",
+          "Bake": "orange",
+          "Pack": "grey",
+          "Bake straight": "grey"
+        },
+        "nodeShapes": {
+          "Mix": "rounded",
+          "Bake": "circle",
+          "Pack": "rounded",
+          "Bake straight": "rounded"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 4 nodes and 2 arrows. Mix → Bake · Bake straight → Pack"
+    },
+    {
+      "id": "x-passes",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Print Badge",
+        "colours Print Badge",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "You said “I need a single column with Sign In at the top”. What’s a little moment from that you’d tell a friend about?"
+    },
+    {
+      "id": "x-park",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Park Office",
+        "colours Gardens",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 5, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "x-film",
+      "errors": [
+        "connections"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 4,
+        "labels": [
+          "Reserve",
+          "Collect",
+          "Watch",
+          "Return"
+        ],
+        "edges": [
+          "Reserve>Collect",
+          "Collect>Watch",
+          "Return>Reserve"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Reserve": "grey",
+          "Collect": "grey",
+          "Watch": "grey",
+          "Return": "purple"
+        },
+        "nodeShapes": {
+          "Reserve": "rounded",
+          "Collect": "rounded",
+          "Watch": "rounded",
+          "Return": "star"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 4 nodes and 3 arrows. Reserve → Collect · Collect → Watch · Return → Reserve"
+    },
+    {
+      "id": "x-clinic",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Reception",
+        "colours Reception",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "x-art",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Catalogue",
+        "colours Inspect",
+        "colours Catalogue"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. I need both ends of each connection. Try “Draw a flow from Start to Review to Finish”."
+    },
+    {
+      "id": "x-parcel",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Damaged>Repack",
+        "edgeLabels Damaged>Dispatch"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Scan",
+          "Damaged",
+          "Repack",
+          "Damaged straight",
+          "Dispatch",
+          "Repack should"
+        ],
+        "edges": [
+          "Scan>Damaged",
+          "Damaged>Repack",
+          "Damaged straight>Dispatch",
+          "Repack should>Dispatch"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Scan": "grey",
+          "Damaged": "gold",
+          "Repack": "grey",
+          "Damaged straight": "grey",
+          "Dispatch": "grey",
+          "Repack should": "grey"
+        },
+        "nodeShapes": {
+          "Scan": "rounded",
+          "Damaged": "diamond",
+          "Repack": "rounded",
+          "Damaged straight": "rounded",
+          "Dispatch": "rounded",
+          "Repack should": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 6 nodes and 4 arrows. Scan → Damaged · Damaged → Repack · Damaged straight → Dispatch · Repack should → Dispatch"
+    },
+    {
+      "id": "x-lanes",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Child",
+        "nodeShapes Adult",
+        "colours Shallow Pool",
+        "colours Deep Pool",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge)."
+    },
+    {
+      "id": "x-pottery",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes First Firing",
+        "nodeShapes Final Firing",
+        "colours Final Firing",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge)."
+    },
+    {
+      "id": "x-keys",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Caretaker",
+        "colours Caretaker",
+        "colours Storage",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. I need both ends of each connection. Try “Draw a flow from Start to Review to Finish”."
+    },
+    {
+      "id": "x-audio",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Review>Revise",
+        "edgeLabels Review>Publish",
+        "nodeShapes Review",
+        "nodeShapes Archive",
+        "colours Review",
+        "colours Publish",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give each step a short, distinct name and connect it to another step."
+    },
+    {
+      "id": "x-farm",
+      "errors": [
+        "nodeShapes Farm Stall"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Farm Stall",
+          "Fruit",
+          "Herbs",
+          "Pears",
+          "Apples",
+          "Mint",
+          "Basil"
+        ],
+        "edges": [
+          "Farm Stall>Fruit",
+          "Farm Stall>Herbs",
+          "Fruit>Pears",
+          "Fruit>Apples",
+          "Herbs>Mint",
+          "Herbs>Basil"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Farm Stall": "grey",
+          "Fruit": "grey",
+          "Herbs": "green",
+          "Pears": "grey",
+          "Apples": "red",
+          "Mint": "grey",
+          "Basil": "grey"
+        },
+        "nodeShapes": {
+          "Farm Stall": "rounded",
+          "Fruit": "rounded",
+          "Herbs": "rounded",
+          "Pears": "rounded",
+          "Apples": "circle",
+          "Mint": "rounded",
+          "Basil": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Farm Stall → Fruit · Farm Stall → Herbs · Fruit → Pears · Fruit → Apples · Herbs → Mint · Herbs → Basil"
+    },
+    {
+      "id": "x-prints",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Upload",
+        "nodeShapes Counter",
+        "colours Upload",
+        "colours Counter",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give each step a short, distinct name and connect it to another step."
+    },
+    {
+      "id": "x-linen",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Carts>Rooms",
+        "nodeShapes Laundry",
+        "nodeShapes Carts",
+        "colours Laundry",
+        "colours Carts",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give each step a short, distinct name and connect it to another step."
+    },
+    {
+      "id": "x-festival",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Festival",
+        "nodeShapes Vendors",
+        "colours Festival",
+        "colours Lighting",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge)."
+    },
+    {
+      "id": "x-ceremony",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Awards",
+        "nodeShapes Welcome",
+        "nodeShapes Farewell",
+        "colours Awards",
+        "colours Farewell"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. Missing argument for anchor"
+    },
+    {
+      "id": "x-repairs",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Consent>Repair",
+        "edgeLabels Consent>Pickup",
+        "nodeShapes Quote",
+        "nodeShapes Consent",
+        "nodeShapes Pickup",
+        "colours Consent",
+        "colours Pickup",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 5, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "x-weather",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Recorder",
+        "nodeShapes Backup",
+        "colours Recorder",
+        "colours Backup",
+        "colours Display",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. I need both ends of each connection. Try “Draw a flow from Start to Review to Finish”."
+    },
+    {
+      "id": "x-radio",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Broadcast>Log",
+        "nodeShapes Broadcast",
+        "nodeShapes Log",
+        "colours Broadcast",
+        "colours Log",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 2, give each step a short, distinct name and connect it to another step."
+    },
+    {
+      "id": "x-books",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Condition>Clean",
+        "edgeLabels Condition>Repair",
+        "edgeLabels Condition>Recycle",
+        "nodeShapes Condition",
+        "nodeShapes Register",
+        "colours Condition",
+        "colours Recycle",
+        "colours Register",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 2, give the names of the steps and say how they connect."
+    }
+  ]
+}

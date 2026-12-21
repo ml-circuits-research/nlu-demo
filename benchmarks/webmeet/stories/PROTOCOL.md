@@ -9,3 +9,28 @@ The scripts exercise the same local session that the chat worker uses. They rece
 - **No composite score.** A successful diagram does not compensate for an incorrect profile. These samples are not comparable with the earlier five-turn credibility study. The examples are never training data.
 
 The profile detectors use rVSS for syntax when needed. MiniLM uses the toolVSS conversation policy. The two VSS configurations use their matching tool executor. The saved runs include the release ID, method, replies and comparison fields. Replays were registered through pworker. Keep new runs in new files and record the job and input hash. The web report is a static snapshot, not a client for pworker. The old gallery was assembled from earlier benchmarks. Those cases remain in their original suites, outside training.
+
+## Frozen inputs and replays
+
+The pworker runs below used rVSS, the existing toolVSS and wireVSS models and the bundled MiniLM profile detector. The update changed the shared JavaScript drawing tools. No weights changed. A matching final board may result from a common tool even when the executor settings differ.
+
+| Build | Job | Scope |
+| --- | --- | --- |
+| ee4689cf524e4f67 | gpu-87c8629be01f | Original gallery, profile detectors, knowledge and tours |
+| ee4689cf524e4f67 | gpu-7a4db576b398 | First reading of the 16 independent diagrams with both executors |
+| 890a8c019b51379c | gpu-c0d1e7738b15 | Both executors, retest of the 16, first reading of the 20, gallery and tours with MiniLM |
+| 890a8c019b51379c | gpu-dfd8db01c7fd | Matched detector runs for tours and standalone profiles, and knowledge coverage |
+| 890a8c019b51379c | gpu-6cbd60a78040 | Tool tests, chat regression tests, browser presentation |
+| 890a8c019b51379c | gpu-1c1cfacdce31 | Chat tests including partial counts, bilingual report in Chromium |
+
+The initial 16 cases have SHA-256 `65ffd46a0a8e138a3a0e8677cf1054009fe94f0b7153a688907fd589741f3b08`. They became development examples after the first run. A separate writer supplied [20 further requests](transfer.jsonl) with SHA-256 `07006e4e6d88ecb7db364c10320d13757330ed6f7a7682cec84b1a7531ee3cda`. Their first run followed the freeze of wireVM-webmeet commit `554c871`. Retain the original scores when using either set for later debugging. Fresh claims of generalization require new independent material.
+
+For a one-message diagram the structure metric requires exactly the requested node names and directed connections. Partial counts match within a drawing, including case and direction. A repeated node or arrow can match only once per occurrence requested. Extra items are reported separately. Every request, including a blank result, contributes to the denominator. The exact check also requires a successful change and the requested attributes. The gallery and independent runs start from empty boards. The scripted edits check the board after each turn. The serving demo contains the input text and headings only. The evaluation page downloads saved replies, expectations and hashes separately.
+
+To reproduce, submit the following command as a pworker job from the repository root, choosing a fresh output path. The positional arguments are suite, executor, profile detector, syntax reader and output path.
+
+```sh
+node benchmarks/webmeet/stories/replay.mjs transfer wireVSS mini rvss /tmp/new-transfer-wireVSS.json
+```
+
+Generate the static report from the archived runs with `node benchmarks/webmeet/stories/report.mjs`. Then refresh asset hashes with `node scripts/refresh-ui.mjs`. These two steps read files and do not run models.

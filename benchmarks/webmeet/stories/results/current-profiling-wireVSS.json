@@ -1,0 +1,2769 @@
+{
+  "build": "890a8c019b51379c",
+  "suite": "profiling",
+  "mode": "wireVSS",
+  "strategy": "wireVSS",
+  "reader": "rvss",
+  "rows": [
+    {
+      "id": "p-001",
+      "actual": [
+        "initiative",
+        "execute",
+        "arts",
+        "-reasoning",
+        "-trust"
+      ],
+      "missed": [
+        "lead",
+        "adaptive",
+        "steady"
+      ],
+      "extra": [
+        "initiative",
+        "arts",
+        "-reasoning",
+        "-trust"
+      ],
+      "hits": 1,
+      "targets": 4,
+      "f1": 0.2222222222222222,
+      "ok": false,
+      "reply": "It seems that you’re willing to get something moving yourself. Alongside that, it sounds like getting something finished gives you a sense of momentum. Who was the first person you told, and how did they react?"
+    },
+    {
+      "id": "p-002",
+      "actual": [
+        "social",
+        "opportunity"
+      ],
+      "missed": [
+        "-lead",
+        "craft",
+        "practical",
+        "-social"
+      ],
+      "extra": [
+        "social",
+        "opportunity"
+      ],
+      "hits": 0,
+      "targets": 4,
+      "f1": 0,
+      "ok": false,
+      "reply": "What would you rather be doing?"
+    },
+    {
+      "id": "p-003",
+      "actual": [
+        "arts",
+        "social",
+        "money",
+        "risk",
+        "creative"
+      ],
+      "missed": [
+        "team"
+      ],
+      "extra": [
+        "money",
+        "risk"
+      ],
+      "hits": 3,
+      "targets": 4,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "If you could put on one song for me right now, what would you pick?"
+    },
+    {
+      "id": "p-004",
+      "actual": [
+        "-adaptive",
+        "order",
+        "practical",
+        "-media"
+      ],
+      "missed": [
+        "-team"
+      ],
+      "extra": [
+        "practical",
+        "-media"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like a familiar routine gives you space to do good work, and I’m also hearing that you like having a plan you can count on. What’s a moment that comes to mind when you hear that?"
+    },
+    {
+      "id": "p-005",
+      "actual": [
+        "-craft",
+        "arts",
+        "-reading"
+      ],
+      "missed": [
+        "-execute"
+      ],
+      "extra": [
+        "arts",
+        "-reading"
+      ],
+      "hits": 1,
+      "targets": 2,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you’d rather discover a little about several things than settle on one, and I’m also hearing that art has a place in how you experience the world. Which one would a friend be more likely to notice?"
+    },
+    {
+      "id": "p-006",
+      "actual": [
+        "initiative",
+        "team"
+      ],
+      "missed": [
+        "execute",
+        "resource"
+      ],
+      "extra": [
+        "initiative"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "You said “I found some leftover paper”. What happened next?"
+    },
+    {
+      "id": "p-007",
+      "actual": [
+        "movement",
+        "helping",
+        "mentor",
+        "team"
+      ],
+      "missed": [
+        "-achievement"
+      ],
+      "extra": [
+        "team"
+      ],
+      "hits": 3,
+      "targets": 4,
+      "f1": 0.75,
+      "ok": false,
+      "reply": "What’s one tiny detail you still remember, like a sound or a smell?"
+    },
+    {
+      "id": "p-008",
+      "actual": [
+        "-mentor",
+        "-agency",
+        "care",
+        "-horizon",
+        "arts"
+      ],
+      "missed": [
+        "craft",
+        "achievement"
+      ],
+      "extra": [
+        "-agency",
+        "care",
+        "-horizon",
+        "arts"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.25,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you want to protect time for your own practice, and I’m also hearing that your choices leave room for the people you care about. When have those two gone together, even just for an afternoon?"
+    },
+    {
+      "id": "p-009",
+      "actual": [
+        "initiative",
+        "mediate",
+        "team",
+        "-trust",
+        "execute",
+        "risk"
+      ],
+      "missed": [
+        "warmth",
+        "community"
+      ],
+      "extra": [
+        "team",
+        "-trust",
+        "execute",
+        "risk"
+      ],
+      "hits": 2,
+      "targets": 4,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "What changed for you along the way?"
+    },
+    {
+      "id": "p-010",
+      "actual": [
+        "-warmth",
+        "sales",
+        "fairness",
+        "reasoning"
+      ],
+      "missed": [
+        "-mediate"
+      ],
+      "extra": [
+        "sales",
+        "reasoning"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "One thing I notice is that you’re willing to say something difficult plainly. I wonder if you’ve been involved in turning interest into a sale too. Which one would a friend be more likely to notice?"
+    },
+    {
+      "id": "p-011",
+      "actual": [
+        "social",
+        "travel",
+        "-mentor",
+        "reading",
+        "learning"
+      ],
+      "missed": [
+        "-order",
+        "languages"
+      ],
+      "extra": [
+        "-mentor",
+        "reading",
+        "learning"
+      ],
+      "hits": 2,
+      "targets": 4,
+      "f1": 0.4444444444444444,
+      "ok": false,
+      "reply": "It seems that time with other people can leave you energized. Alongside that, it sounds like you enjoy discovering new places. When did you mean to stay for ten minutes and end up staying for hours?"
+    },
+    {
+      "id": "p-012",
+      "actual": [],
+      "missed": [
+        "-social",
+        "-steady",
+        "reading"
+      ],
+      "extra": [],
+      "hits": 0,
+      "targets": 3,
+      "f1": 0,
+      "ok": false,
+      "reply": "We can leave it open. What’s the bit you keep coming back to?"
+    },
+    {
+      "id": "p-013",
+      "actual": [
+        "-travel",
+        "optimism",
+        "adaptive"
+      ],
+      "missed": [
+        "-open",
+        "care"
+      ],
+      "extra": [
+        "optimism",
+        "adaptive"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.3333333333333333,
+      "ok": false,
+      "reply": "It seems that you get something out of staying close to home. Alongside that, it sounds like you can see a possibility even when things are difficult. Which one would a friend be more likely to notice?"
+    },
+    {
+      "id": "p-014",
+      "actual": [
+        "social",
+        "-helping",
+        "learning",
+        "-reading"
+      ],
+      "missed": [
+        "open",
+        "languages"
+      ],
+      "extra": [
+        "-helping",
+        "learning",
+        "-reading"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "It seems that time with other people can leave you energized. Alongside that, it sounds like you make time to pick up new skills on your own. When did you mean to stay for ten minutes and end up staying for hours?"
+    },
+    {
+      "id": "p-015",
+      "actual": [
+        "systems",
+        "order",
+        "-reasoning"
+      ],
+      "missed": [],
+      "extra": [],
+      "hits": 3,
+      "targets": 3,
+      "f1": 1,
+      "ok": true,
+      "reply": "One thing I notice is that you like putting scattered information into a useful order. I wonder if you like having a plan you can count on too. When did a note you’d almost forgotten about save you some trouble?"
+    },
+    {
+      "id": "p-016",
+      "actual": [
+        "science",
+        "optimism",
+        "movement",
+        "reading",
+        "initiative",
+        "-achievement"
+      ],
+      "missed": [
+        "practical",
+        "-inquiry",
+        "-science"
+      ],
+      "extra": [
+        "science",
+        "optimism",
+        "movement",
+        "reading",
+        "initiative",
+        "-achievement"
+      ],
+      "hits": 0,
+      "targets": 3,
+      "f1": 0,
+      "ok": false,
+      "reply": "It sounds like you like finding out how the world works. I also get the sense that you can see a possibility even when things are difficult. What’s one thing you see differently now that you know how it works?"
+    },
+    {
+      "id": "p-017",
+      "actual": [
+        "science",
+        "inquiry",
+        "-fairness",
+        "enterprise",
+        "-creative"
+      ],
+      "missed": [
+        "reasoning"
+      ],
+      "extra": [
+        "-fairness",
+        "enterprise",
+        "-creative"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5,
+      "ok": false,
+      "reply": "What’s a question you’ve been chasing lately, even when you’re away from your desk?"
+    },
+    {
+      "id": "p-018",
+      "actual": [
+        "team",
+        "creative",
+        "learning",
+        "movement"
+      ],
+      "missed": [
+        "-practical",
+        "-creative"
+      ],
+      "extra": [
+        "team",
+        "creative",
+        "movement"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "What happened that made you feel so supported?"
+    },
+    {
+      "id": "p-019",
+      "actual": [
+        "systems",
+        "-enterprise",
+        "arts"
+      ],
+      "missed": [
+        "creative"
+      ],
+      "extra": [
+        "systems",
+        "arts"
+      ],
+      "hits": 1,
+      "targets": 2,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "What would you rather be doing?"
+    },
+    {
+      "id": "p-020",
+      "actual": [
+        "helping",
+        "-social",
+        "warmth",
+        "-travel"
+      ],
+      "missed": [],
+      "extra": [
+        "-travel"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.8571428571428571,
+      "ok": false,
+      "reply": "It seems that you find reasons to show up when someone needs a hand. Alongside that, it sounds like time on your own helps you recharge. Who helped you out once in a way you’ve since passed on?"
+    },
+    {
+      "id": "p-021",
+      "actual": [
+        "systems",
+        "-team",
+        "-helping",
+        "arts"
+      ],
+      "missed": [],
+      "extra": [
+        "arts"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.8571428571428571,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you like putting scattered information into a useful order, and I’m also hearing that you do some of your best work with room to think alone. When did a note you’d almost forgotten about save you some trouble?"
+    },
+    {
+      "id": "p-022",
+      "actual": [
+        "nature",
+        "lead",
+        "practical",
+        "community",
+        "travel"
+      ],
+      "missed": [
+        "enterprise",
+        "initiative"
+      ],
+      "extra": [
+        "nature",
+        "practical",
+        "travel"
+      ],
+      "hits": 2,
+      "targets": 4,
+      "f1": 0.4444444444444444,
+      "ok": false,
+      "reply": "Take me back to the start. Who first said “let’s actually do this”?"
+    },
+    {
+      "id": "p-023",
+      "actual": [
+        "systems",
+        "-money",
+        "-order"
+      ],
+      "missed": [
+        "-systems"
+      ],
+      "extra": [
+        "systems"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "It sounds like you like putting scattered information into a useful order. I also get the sense that you haven’t had much occasion to handle project finances yourself. When did a note you’d almost forgotten about save you some trouble?"
+    },
+    {
+      "id": "p-024",
+      "actual": [
+        "nature",
+        "-travel",
+        "initiative",
+        "-enterprise"
+      ],
+      "missed": [
+        "movement"
+      ],
+      "extra": [
+        "initiative",
+        "-enterprise"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "It sounds like being outdoors means something to you. I also get the sense that you get something out of staying close to home. If you took a friend along, what would you want to show them first?"
+    },
+    {
+      "id": "p-025",
+      "actual": [
+        "-movement",
+        "social",
+        "-team",
+        "arts",
+        "-horizon"
+      ],
+      "missed": [
+        "-nature",
+        "-social"
+      ],
+      "extra": [
+        "social",
+        "-team",
+        "-horizon"
+      ],
+      "hits": 2,
+      "targets": 4,
+      "f1": 0.4444444444444444,
+      "ok": false,
+      "reply": "One thing I notice is that you like a gentler way to unwind. I wonder if time with other people can leave you energized too. What’s a moment that comes to mind when you hear that?"
+    },
+    {
+      "id": "p-026",
+      "actual": [
+        "-languages",
+        "travel"
+      ],
+      "missed": [
+        "humanities"
+      ],
+      "extra": [],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.8,
+      "ok": false,
+      "reply": "It seems that you feel more at home in a familiar language. Alongside that, it sounds like you enjoy discovering new places. What’s a moment that comes to mind when you hear that?"
+    },
+    {
+      "id": "p-027",
+      "actual": [
+        "helping",
+        "practical",
+        "-horizon"
+      ],
+      "missed": [
+        "care",
+        "purpose"
+      ],
+      "extra": [
+        "practical",
+        "-horizon"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.3333333333333333,
+      "ok": false,
+      "reply": "It seems that you find reasons to show up when someone needs a hand. Alongside that, it sounds like you focus on what’s right in front of you. Who helped you out once in a way you’ve since passed on?"
+    },
+    {
+      "id": "p-028",
+      "actual": [
+        "arts",
+        "-nature",
+        "movement",
+        "reading"
+      ],
+      "missed": [
+        "-arts"
+      ],
+      "extra": [
+        "arts",
+        "reading"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "It sounds like art has a place in how you experience the world. I also get the sense that you enjoy spending your free time indoors. Which scene, song or painting would you go back to for a second look or listen?"
+    },
+    {
+      "id": "p-029",
+      "actual": [
+        "creative",
+        "team",
+        "sales"
+      ],
+      "missed": [
+        "-practical"
+      ],
+      "extra": [
+        "sales"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "What’s the last thing that had everyone on your team leaning over the same screen?"
+    },
+    {
+      "id": "p-030",
+      "actual": [
+        "inquiry",
+        "systems",
+        "science"
+      ],
+      "missed": [
+        "-systems",
+        "-lead"
+      ],
+      "extra": [
+        "systems"
+      ],
+      "hits": 2,
+      "targets": 4,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "You said “I turned down the lab manager job twice”. What’s a little moment from that you’d tell a friend about?"
+    },
+    {
+      "id": "p-031",
+      "actual": [
+        "risk",
+        "initiative",
+        "-security",
+        "-adaptive",
+        "practical",
+        "-achievement"
+      ],
+      "missed": [],
+      "extra": [
+        "-adaptive",
+        "practical",
+        "-achievement"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "What happened the day you thought, “All right, I’ll take the chance”?"
+    },
+    {
+      "id": "p-032",
+      "actual": [
+        "risk",
+        "-travel",
+        "-initiative",
+        "security",
+        "-learning"
+      ],
+      "missed": [
+        "-risk"
+      ],
+      "extra": [
+        "risk",
+        "-travel",
+        "-learning"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5,
+      "ok": false,
+      "reply": "It sounds like you’re willing to consider an uncertain outcome. I also get the sense that you get something out of staying close to home. What did you have in mind in case it went wrong?"
+    },
+    {
+      "id": "p-033",
+      "actual": [
+        "product",
+        "-trust",
+        "team",
+        "risk"
+      ],
+      "missed": [
+        "opportunity",
+        "experiment",
+        "reasoning"
+      ],
+      "extra": [
+        "-trust",
+        "risk"
+      ],
+      "hits": 2,
+      "targets": 5,
+      "f1": 0.4444444444444444,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you’ve helped shape a product that people use, and I’m also hearing that you like to see what people do before relying on them. Which little change got a bigger reaction than you expected?"
+    },
+    {
+      "id": "p-034",
+      "actual": [
+        "-marketing",
+        "creative",
+        "execute",
+        "-media"
+      ],
+      "missed": [
+        "-opportunity",
+        "-experiment"
+      ],
+      "extra": [
+        "-marketing",
+        "execute",
+        "-media"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "It sounds like marketing is still fairly new territory for you. I also get the sense that you like giving your own ideas a form other people can experience. When have those two gone together, even just for an afternoon?"
+    },
+    {
+      "id": "p-035",
+      "actual": [
+        "-optimism",
+        "reading",
+        "persist"
+      ],
+      "missed": [
+        "creative"
+      ],
+      "extra": [
+        "reading"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you like to think through what could go wrong, and I’m also hearing that you like getting absorbed in what you read. Which of those came up most recently?"
+    },
+    {
+      "id": "p-036",
+      "actual": [
+        "-persist",
+        "travel",
+        "adaptive",
+        "risk",
+        "enterprise"
+      ],
+      "missed": [
+        "opportunity"
+      ],
+      "extra": [
+        "travel",
+        "risk",
+        "enterprise"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5,
+      "ok": false,
+      "reply": "It seems that you’re willing to let go of something that isn’t working. Alongside that, it sounds like you enjoy discovering new places. Which of those came up most recently?"
+    },
+    {
+      "id": "p-037",
+      "actual": [
+        "resource",
+        "creative",
+        "-team",
+        "practical",
+        "initiative"
+      ],
+      "missed": [],
+      "extra": [
+        "creative",
+        "-team"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.75,
+      "ok": false,
+      "reply": "It sounds like you find ways to work with what you already have. I also get the sense that you like giving your own ideas a form other people can experience. If you had twice the budget, which little workaround would you still keep?"
+    },
+    {
+      "id": "p-038",
+      "actual": [
+        "-resource",
+        "execute",
+        "systems",
+        "order",
+        "practical",
+        "-risk"
+      ],
+      "missed": [
+        "-experiment"
+      ],
+      "extra": [
+        "execute",
+        "systems",
+        "practical",
+        "-risk"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.4444444444444444,
+      "ok": false,
+      "reply": "It seems that you like to secure what you need before starting. Alongside that, it sounds like getting something finished gives you a sense of momentum. What’s a moment that comes to mind when you hear that?"
+    },
+    {
+      "id": "p-039",
+      "actual": [
+        "persist",
+        "experiment",
+        "-sales",
+        "resource"
+      ],
+      "missed": [],
+      "extra": [
+        "persist"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.8571428571428571,
+      "ok": false,
+      "reply": "One thing I notice is that you’re willing to keep going through setbacks. I wonder if you’re trying things out and seeing what works too. Which early attempt would make a good story now?"
+    },
+    {
+      "id": "p-040",
+      "actual": [
+        "autonomy",
+        "-team",
+        "creative",
+        "risk",
+        "sales",
+        "travel"
+      ],
+      "missed": [
+        "-opportunity"
+      ],
+      "extra": [
+        "creative",
+        "sales",
+        "travel"
+      ],
+      "hits": 3,
+      "targets": 4,
+      "f1": 0.6,
+      "ok": false,
+      "reply": "It sounds like having a choice in how you spend your time matters to you. I also get the sense that you do some of your best work with room to think alone. When did you last turn something down to keep that bit of freedom?"
+    },
+    {
+      "id": "p-041",
+      "actual": [
+        "opportunity",
+        "persist",
+        "-risk",
+        "care"
+      ],
+      "missed": [],
+      "extra": [
+        "care"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.8571428571428571,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you pay attention to the trouble people run into, and I’m also hearing that you’re willing to keep going through setbacks. Who would you want to try it first, and why them?"
+    },
+    {
+      "id": "p-042",
+      "actual": [
+        "-enterprise",
+        "creative",
+        "-initiative",
+        "-execute"
+      ],
+      "missed": [
+        "execute"
+      ],
+      "extra": [
+        "creative",
+        "-execute"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "One thing I notice is that you’re comfortable playing a part behind the scenes. I wonder if you like to have a clear role before getting started too. Which one would a friend be more likely to notice?"
+    },
+    {
+      "id": "p-043",
+      "actual": [
+        "-systems",
+        "initiative",
+        "purpose",
+        "-persist"
+      ],
+      "missed": [
+        "-resource"
+      ],
+      "extra": [
+        "initiative",
+        "purpose"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "What is it about making chutney that doesn’t work for you?"
+    },
+    {
+      "id": "p-044",
+      "actual": [
+        "product",
+        "experiment",
+        "-trust",
+        "team"
+      ],
+      "missed": [
+        "reasoning"
+      ],
+      "extra": [
+        "-trust",
+        "team"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "One thing I notice is that you’ve helped shape a product that people use. I wonder if you’re trying things out and seeing what works too. Which little change got a bigger reaction than you expected?"
+    },
+    {
+      "id": "p-045",
+      "actual": [
+        "team",
+        "-people",
+        "creative",
+        "craft"
+      ],
+      "missed": [
+        "initiative"
+      ],
+      "extra": [
+        "creative",
+        "craft"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "One thing I notice is that you’ve worked alongside other people. I wonder if you haven’t had to take on hiring yourself too. What’s a little habit you’ve picked up from working together?"
+    },
+    {
+      "id": "p-046",
+      "actual": [
+        "sales",
+        "-marketing",
+        "reasoning",
+        "risk",
+        "practical",
+        "travel"
+      ],
+      "missed": [
+        "enterprise"
+      ],
+      "extra": [
+        "reasoning",
+        "risk",
+        "practical",
+        "travel"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.4444444444444444,
+      "ok": false,
+      "reply": "It sounds like you’ve been involved in turning interest into a sale. I also get the sense that marketing is still fairly new territory for you. What do you remember about the first price you had to name out loud?"
+    },
+    {
+      "id": "p-047",
+      "actual": [
+        "money",
+        "-sales",
+        "operations",
+        "-steady"
+      ],
+      "missed": [],
+      "extra": [
+        "operations"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.8571428571428571,
+      "ok": false,
+      "reply": "It seems that you’ve had to make choices about where the money goes. Alongside that, it sounds like you’re still getting to know the sales side. What’s the expense that caught you by surprise when you added it all up?"
+    },
+    {
+      "id": "p-048",
+      "actual": [
+        "operations",
+        "steady",
+        "order",
+        "-team",
+        "practical"
+      ],
+      "missed": [
+        "people",
+        "lead",
+        "adaptive"
+      ],
+      "extra": [
+        "order",
+        "-team",
+        "practical"
+      ],
+      "hits": 2,
+      "targets": 5,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "It seems that you’ve looked after the day-to-day running of a business. Alongside that, it sounds like you can find a way to stay calm under pressure. When does a five-minute delay turn into an hour of catching up?"
+    },
+    {
+      "id": "p-049",
+      "actual": [
+        "product",
+        "sales",
+        "creative",
+        "-mediate",
+        "craft"
+      ],
+      "missed": [
+        "-marketing",
+        "-sales"
+      ],
+      "extra": [
+        "sales",
+        "creative",
+        "-mediate",
+        "craft"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.25,
+      "ok": false,
+      "reply": "It sounds like you’ve helped shape a product that people use. I also get the sense that you’ve been involved in turning interest into a sale. Which little change got a bigger reaction than you expected?"
+    },
+    {
+      "id": "p-050",
+      "actual": [
+        "marketing",
+        "retention",
+        "money"
+      ],
+      "missed": [
+        "-money"
+      ],
+      "extra": [
+        "money"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "You said “I can tell you exactly which subject line got the most clicks”. What happened just before that?"
+    },
+    {
+      "id": "p-051",
+      "actual": [
+        "warmth",
+        "-operations",
+        "order"
+      ],
+      "missed": [
+        "people"
+      ],
+      "extra": [
+        "order"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you look for common ground even when you disagree, and I’m also hearing that you’ve had little involvement in day-to-day operations. What’s something a friend once said that made a tricky conversation easier?"
+    },
+    {
+      "id": "p-052",
+      "actual": [
+        "systems",
+        "operations",
+        "people",
+        "-team"
+      ],
+      "missed": [
+        "-people"
+      ],
+      "extra": [
+        "people",
+        "-team"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "One thing I notice is that you like putting scattered information into a useful order. I wonder if you’ve had a hand in putting a team together too. When did a note you’d almost forgotten about save you some trouble?"
+    },
+    {
+      "id": "p-053",
+      "actual": [
+        "retention",
+        "marketing",
+        "creative",
+        "sales",
+        "-horizon"
+      ],
+      "missed": [
+        "-product"
+      ],
+      "extra": [
+        "marketing",
+        "creative",
+        "-horizon"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you’ve had to take care of customers after the sale, and I’m also hearing that you have some experience in marketing. When did a small fix make a big difference to someone who was about to leave?"
+    },
+    {
+      "id": "p-054",
+      "actual": [
+        "creative",
+        "experiment"
+      ],
+      "missed": [
+        "marketing"
+      ],
+      "extra": [],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.8,
+      "ok": false,
+      "reply": "You said “I write and illustrate all the shop's posters”. What’s a little moment from that you’d tell a friend about?"
+    },
+    {
+      "id": "p-055",
+      "actual": [
+        "-retention",
+        "-sales",
+        "marketing"
+      ],
+      "missed": [
+        "money"
+      ],
+      "extra": [
+        "marketing"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "It seems that handling customer support is new territory for you. Alongside that, it sounds like you’re still getting to know the sales side. When did you last have to choose between the two?"
+    },
+    {
+      "id": "p-056",
+      "actual": [
+        "retention",
+        "steady",
+        "warmth"
+      ],
+      "missed": [
+        "mediate"
+      ],
+      "extra": [
+        "warmth"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "You said “I handle complaints for a coach company”. What’s a little moment from that you’d tell a friend about?"
+    },
+    {
+      "id": "p-057",
+      "actual": [
+        "marketing",
+        "-product",
+        "care",
+        "trust"
+      ],
+      "missed": [
+        "-operations",
+        "-marketing"
+      ],
+      "extra": [
+        "marketing",
+        "care",
+        "trust"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "It sounds like you have some experience in marketing. I also get the sense that your choices leave room for the people you care about. What did you try once that you’d skip next time?"
+    },
+    {
+      "id": "p-058",
+      "actual": [
+        "money",
+        "operations",
+        "-enterprise"
+      ],
+      "missed": [],
+      "extra": [],
+      "hits": 3,
+      "targets": 3,
+      "f1": 1,
+      "ok": true,
+      "reply": "What is it about making a pitch that doesn’t work for you?"
+    },
+    {
+      "id": "p-059",
+      "actual": [
+        "retention",
+        "execute",
+        "order"
+      ],
+      "missed": [
+        "product",
+        "opportunity"
+      ],
+      "extra": [
+        "execute",
+        "order"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.3333333333333333,
+      "ok": false,
+      "reply": "You said “I called a few of them to hear exactly where they got stuck”. What’s a little moment from that you’d tell a friend about?"
+    },
+    {
+      "id": "p-060",
+      "actual": [
+        "people",
+        "autonomy",
+        "-retention",
+        "-team",
+        "-fairness"
+      ],
+      "missed": [
+        "-lead"
+      ],
+      "extra": [
+        "autonomy",
+        "-team",
+        "-fairness"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5,
+      "ok": false,
+      "reply": "It sounds like you’ve had a hand in putting a team together. I also get the sense that having a choice in how you spend your time matters to you. What’s one thing you do for a new person that you wish someone had done for you?"
+    },
+    {
+      "id": "p-061",
+      "actual": [
+        "marketing",
+        "movement",
+        "-operations",
+        "persist",
+        "-team",
+        "sales"
+      ],
+      "missed": [],
+      "extra": [
+        "movement",
+        "persist",
+        "-team"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "It seems that you have some experience in marketing. Alongside that, it sounds like you enjoy being physically active. What did you try once that you’d skip next time?"
+    },
+    {
+      "id": "p-062",
+      "actual": [
+        "product",
+        "people",
+        "reading"
+      ],
+      "missed": [
+        "-people",
+        "-product",
+        "-money"
+      ],
+      "extra": [
+        "product",
+        "people",
+        "reading"
+      ],
+      "hits": 0,
+      "targets": 3,
+      "f1": 0,
+      "ok": false,
+      "reply": "You said “I was brought in for two days to read lines for a training video”. What happened next?"
+    },
+    {
+      "id": "p-063",
+      "actual": [
+        "operations",
+        "-retention",
+        "adaptive",
+        "risk"
+      ],
+      "missed": [],
+      "extra": [
+        "risk"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.8571428571428571,
+      "ok": false,
+      "reply": "One thing I notice is that you’ve looked after the day-to-day running of a business. I wonder if handling customer support is new territory for you too. When does a five-minute delay turn into an hour of catching up?"
+    },
+    {
+      "id": "p-064",
+      "actual": [
+        "nature",
+        "-achievement",
+        "social",
+        "-team",
+        "-reasoning",
+        "-care"
+      ],
+      "missed": [
+        "autonomy",
+        "-social"
+      ],
+      "extra": [
+        "social",
+        "-team",
+        "-reasoning",
+        "-care"
+      ],
+      "hits": 2,
+      "targets": 4,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "What changed for you around the time you stopped watching birds?"
+    },
+    {
+      "id": "p-065",
+      "actual": [
+        "-autonomy",
+        "-adaptive",
+        "team",
+        "travel"
+      ],
+      "missed": [
+        "security",
+        "-open"
+      ],
+      "extra": [
+        "-adaptive",
+        "team",
+        "travel"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "It seems that making a decision together can matter more to you than choosing alone. Alongside that, it sounds like a familiar routine gives you space to do good work. Which one would a friend be more likely to notice?"
+    },
+    {
+      "id": "p-066",
+      "actual": [
+        "care",
+        "optimism",
+        "order"
+      ],
+      "missed": [
+        "-autonomy"
+      ],
+      "extra": [
+        "optimism",
+        "order"
+      ],
+      "hits": 1,
+      "targets": 2,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "You said “I like making the big decisions as a family more than having my own way”. What do you each bring to it?"
+    },
+    {
+      "id": "p-067",
+      "actual": [
+        "agency",
+        "marketing"
+      ],
+      "missed": [
+        "-care",
+        "autonomy",
+        "-community"
+      ],
+      "extra": [
+        "agency",
+        "marketing"
+      ],
+      "hits": 0,
+      "targets": 3,
+      "f1": 0,
+      "ok": false,
+      "reply": "You said “I want each of us to be able to look after ourselves, me included”. How did that become a regular thing?"
+    },
+    {
+      "id": "p-068",
+      "actual": [
+        "helping",
+        "care",
+        "enterprise"
+      ],
+      "missed": [
+        "fairness",
+        "mentor"
+      ],
+      "extra": [
+        "care",
+        "enterprise"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.3333333333333333,
+      "ok": false,
+      "reply": "I want to hear that one. What set everyone off?"
+    },
+    {
+      "id": "p-069",
+      "actual": [
+        "-mediate",
+        "-warmth",
+        "fairness",
+        "-achievement",
+        "trust"
+      ],
+      "missed": [
+        "-fairness"
+      ],
+      "extra": [
+        "fairness",
+        "-achievement",
+        "trust"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5,
+      "ok": false,
+      "reply": "One thing I notice is that you’d rather get the disagreement out in the open. I wonder if you’re willing to say something difficult plainly too. When have those two gone together, even just for an afternoon?"
+    },
+    {
+      "id": "p-070",
+      "actual": [
+        "security",
+        "-risk",
+        "-horizon",
+        "practical"
+      ],
+      "missed": [
+        "horizon"
+      ],
+      "extra": [
+        "-horizon",
+        "practical"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "One thing I notice is that you value having something steady to come back to. I wonder if you want a solid ground to stand on before making a big move too. When did having that settled give you the nerve to try something new?"
+    },
+    {
+      "id": "p-071",
+      "actual": [
+        "-security",
+        "-horizon",
+        "achievement"
+      ],
+      "missed": [
+        "-order"
+      ],
+      "extra": [
+        "achievement"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you’re willing to trade some predictability for a change, and I’m also hearing that you focus on what’s right in front of you. Which of those came up most recently?"
+    },
+    {
+      "id": "p-072",
+      "actual": [
+        "achievement",
+        "execute"
+      ],
+      "missed": [
+        "movement",
+        "persist"
+      ],
+      "extra": [
+        "execute"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "Congratulations! What was the first thing you did when it felt real?"
+    },
+    {
+      "id": "p-073",
+      "actual": [
+        "-trust",
+        "care",
+        "-achievement",
+        "systems",
+        "sales"
+      ],
+      "missed": [
+        "-purpose",
+        "-care"
+      ],
+      "extra": [
+        "-trust",
+        "care",
+        "systems",
+        "sales"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.25,
+      "ok": false,
+      "reply": "What changed for you around the time you stopped fixing ticket machines?"
+    },
+    {
+      "id": "p-074",
+      "actual": [
+        "community",
+        "enterprise",
+        "nature",
+        "resource",
+        "initiative",
+        "horizon"
+      ],
+      "missed": [
+        "purpose"
+      ],
+      "extra": [
+        "enterprise",
+        "nature",
+        "resource"
+      ],
+      "hits": 3,
+      "targets": 4,
+      "f1": 0.6,
+      "ok": false,
+      "reply": "Have you already told someone about it, or are you keeping it a surprise?"
+    },
+    {
+      "id": "p-075",
+      "actual": [
+        "-purpose",
+        "-autonomy",
+        "systems",
+        "achievement",
+        "-initiative"
+      ],
+      "missed": [],
+      "extra": [
+        "systems",
+        "-initiative"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.75,
+      "ok": false,
+      "reply": "It sounds like you give your personal goals a real place in your plans. I also get the sense that making a decision together can matter more to you than choosing alone. When have those two gone together, even just for an afternoon?"
+    },
+    {
+      "id": "p-076",
+      "actual": [
+        "care",
+        "-adaptive",
+        "initiative"
+      ],
+      "missed": [
+        "-security"
+      ],
+      "extra": [
+        "initiative"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "It seems that your choices leave room for the people you care about. Alongside that, it sounds like a familiar routine gives you space to do good work. What’s a little routine you share that you’d miss if it stopped?"
+    },
+    {
+      "id": "p-077",
+      "actual": [
+        "fairness",
+        "trust",
+        "optimism"
+      ],
+      "missed": [
+        "-trust",
+        "-optimism"
+      ],
+      "extra": [
+        "trust",
+        "optimism"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.3333333333333333,
+      "ok": false,
+      "reply": "You said “I made the organizer show me the names”. What happened next?"
+    },
+    {
+      "id": "p-078",
+      "actual": [
+        "-mentor",
+        "-team"
+      ],
+      "missed": [
+        "-fairness",
+        "achievement"
+      ],
+      "extra": [
+        "-team"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "What changed for you along the way?"
+    },
+    {
+      "id": "p-079",
+      "actual": [
+        "-care",
+        "helping",
+        "optimism",
+        "enterprise"
+      ],
+      "missed": [
+        "purpose"
+      ],
+      "extra": [
+        "optimism",
+        "enterprise"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "It sounds like you value being able to look after yourself. I also get the sense that you find reasons to show up when someone needs a hand. Which one would a friend be more likely to notice?"
+    },
+    {
+      "id": "p-080",
+      "actual": [
+        "autonomy",
+        "-purpose",
+        "-social",
+        "reasoning"
+      ],
+      "missed": [
+        "-helping"
+      ],
+      "extra": [
+        "-social",
+        "reasoning"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like having a choice in how you spend your time matters to you, and I’m also hearing that you give your personal goals a real place in your plans. When did you last turn something down to keep that bit of freedom?"
+    },
+    {
+      "id": "p-081",
+      "actual": [
+        "nature",
+        "travel",
+        "-security",
+        "open",
+        "-resource",
+        "learning"
+      ],
+      "missed": [],
+      "extra": [
+        "travel",
+        "learning"
+      ],
+      "hits": 4,
+      "targets": 4,
+      "f1": 0.8,
+      "ok": false,
+      "reply": "It sounds like being outdoors means something to you. I also get the sense that you enjoy discovering new places. If you took a friend along, what would you want to show them first?"
+    },
+    {
+      "id": "p-082",
+      "actual": [
+        "initiative",
+        "optimism",
+        "nature",
+        "team"
+      ],
+      "missed": [
+        "agency",
+        "-community"
+      ],
+      "extra": [
+        "initiative",
+        "nature",
+        "team"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "If you had a whole day free on that trip, how would you spend it?"
+    },
+    {
+      "id": "p-083",
+      "actual": [
+        "-agency",
+        "trust",
+        "-reasoning",
+        "community",
+        "-horizon"
+      ],
+      "missed": [],
+      "extra": [
+        "community",
+        "-horizon"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.75,
+      "ok": false,
+      "reply": "It sounds like you’re willing to accept that some things are out of your hands. I also get the sense that you’re willing to give someone the benefit of the doubt. When have those two gone together, even just for an afternoon?"
+    },
+    {
+      "id": "p-084",
+      "actual": [
+        "movement",
+        "-horizon",
+        "community",
+        "creative",
+        "arts"
+      ],
+      "missed": [
+        "perspective"
+      ],
+      "extra": [
+        "movement",
+        "creative",
+        "arts"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5,
+      "ok": false,
+      "reply": "It seems that you enjoy being physically active. Alongside that, it sounds like you focus on what’s right in front of you. When did you last finish feeling better than when you started?"
+    },
+    {
+      "id": "p-085",
+      "actual": [
+        "enterprise",
+        "-fairness",
+        "arts",
+        "-perspective",
+        "-mediate"
+      ],
+      "missed": [
+        "-trust",
+        "reasoning"
+      ],
+      "extra": [
+        "enterprise",
+        "-fairness",
+        "arts",
+        "-mediate"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.25,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you like finding a way to get someone interested in an idea, and I’m also hearing that you want recognition to reflect what each person contributed. Which question from the other person caught you off guard?"
+    },
+    {
+      "id": "p-086",
+      "actual": [],
+      "missed": [
+        "optimism",
+        "horizon",
+        "-agency"
+      ],
+      "extra": [],
+      "hits": 0,
+      "targets": 3,
+      "f1": 0,
+      "ok": false,
+      "reply": "We can leave it open. What’s the bit you keep coming back to?"
+    },
+    {
+      "id": "p-087",
+      "actual": [
+        "trust",
+        "social",
+        "practical",
+        "reasoning"
+      ],
+      "missed": [],
+      "extra": [
+        "practical",
+        "reasoning"
+      ],
+      "hits": 2,
+      "targets": 2,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "You said “My neighbor moved in yesterday”. What happened next?"
+    },
+    {
+      "id": "p-088",
+      "actual": [
+        "agency",
+        "team",
+        "optimism",
+        "-travel"
+      ],
+      "missed": [
+        "-community",
+        "-optimism"
+      ],
+      "extra": [
+        "team",
+        "optimism",
+        "-travel"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "It sounds like you look for the part of a situation you can change. I also get the sense that you’ve worked alongside other people. Where would you be now if you hadn’t taken that first step?"
+    },
+    {
+      "id": "p-089",
+      "actual": [
+        "perspective",
+        "inquiry",
+        "open",
+        "craft",
+        "team"
+      ],
+      "missed": [
+        "-inquiry"
+      ],
+      "extra": [
+        "inquiry",
+        "craft",
+        "team"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5,
+      "ok": false,
+      "reply": "I’m curious about the twist. What did you think would happen at first?"
+    },
+    {
+      "id": "p-090",
+      "actual": [
+        "execute",
+        "agency",
+        "-horizon",
+        "movement"
+      ],
+      "missed": [
+        "-agency",
+        "-movement"
+      ],
+      "extra": [
+        "execute",
+        "agency",
+        "movement"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like getting something finished gives you a sense of momentum, and I’m also hearing that you look for the part of a situation you can change. What nearly missed the deadline but made it in after all?"
+    },
+    {
+      "id": "p-091",
+      "actual": [],
+      "missed": [
+        "-trust",
+        "-perspective",
+        "-warmth"
+      ],
+      "extra": [],
+      "hits": 0,
+      "targets": 3,
+      "f1": 0,
+      "ok": false,
+      "reply": "What’s the next thing on your calendar that you’re looking forward to?"
+    },
+    {
+      "id": "p-092",
+      "actual": [
+        "mentor",
+        "trust",
+        "reading",
+        "optimism",
+        "-mediate",
+        "opportunity"
+      ],
+      "missed": [],
+      "extra": [
+        "reading",
+        "-mediate",
+        "opportunity"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you make time to help someone else learn, and I’m also hearing that you’re willing to give someone the benefit of the doubt. What’s a trick you picked up from someone you were teaching?"
+    },
+    {
+      "id": "p-093",
+      "actual": [
+        "mediate",
+        "perspective",
+        "care",
+        "reasoning"
+      ],
+      "missed": [
+        "-horizon",
+        "-mediate"
+      ],
+      "extra": [
+        "mediate",
+        "care",
+        "reasoning"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "Have you already told someone about it, or are you keeping it a surprise?"
+    },
+    {
+      "id": "p-094",
+      "actual": [
+        "lead",
+        "-perspective",
+        "opportunity",
+        "science",
+        "horizon"
+      ],
+      "missed": [],
+      "extra": [
+        "opportunity",
+        "science"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.75,
+      "ok": false,
+      "reply": "It sounds like you step in when a group needs direction. I also get the sense that you can stay with a conviction when others disagree. What’s a decision you handed over to someone else that turned out well?"
+    },
+    {
+      "id": "p-095",
+      "actual": [
+        "agency",
+        "learning",
+        "team",
+        "-opportunity"
+      ],
+      "missed": [
+        "-community"
+      ],
+      "extra": [
+        "team",
+        "-opportunity"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "It sounds like you look for the part of a situation you can change. I also get the sense that you’ve worked alongside other people. Where would you be now if you hadn’t taken that first step?"
+    },
+    {
+      "id": "p-096",
+      "actual": [
+        "-trust",
+        "-reasoning",
+        "-learning"
+      ],
+      "missed": [
+        "trust",
+        "optimism"
+      ],
+      "extra": [
+        "-trust",
+        "-learning"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.3333333333333333,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you like to see what people do before relying on them, and I’m also hearing that you tend to start with a gut feeling. Which one would a friend be more likely to notice?"
+    },
+    {
+      "id": "p-097",
+      "actual": [
+        "reading",
+        "humanities",
+        "media",
+        "-initiative"
+      ],
+      "missed": [
+        "-media"
+      ],
+      "extra": [
+        "media",
+        "-initiative"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "What’s an idea you read about that you ended up bringing up over dinner?"
+    },
+    {
+      "id": "p-098",
+      "actual": [
+        "media",
+        "-reading",
+        "marketing"
+      ],
+      "missed": [
+        "science"
+      ],
+      "extra": [
+        "marketing"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "It sounds like you like hearing a story unfold through interviews or documentaries. I also get the sense that books may not be your favorite way into a subject. What did you find yourself looking up afterwards?"
+    },
+    {
+      "id": "p-099",
+      "actual": [
+        "arts",
+        "languages",
+        "-mentor"
+      ],
+      "missed": [
+        "learning"
+      ],
+      "extra": [
+        "-mentor"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "It sounds like art has a place in how you experience the world. I also get the sense that you enjoy moving between languages. Which scene, song or painting would you go back to for a second look or listen?"
+    },
+    {
+      "id": "p-100",
+      "actual": [
+        "media",
+        "humanities",
+        "-reading",
+        "travel"
+      ],
+      "missed": [
+        "-humanities"
+      ],
+      "extra": [
+        "humanities",
+        "travel"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you like hearing a story unfold through interviews or documentaries, and I’m also hearing that you enjoy ideas that put our own time in perspective. What did you find yourself looking up afterwards?"
+    },
+    {
+      "id": "p-101",
+      "actual": [
+        "practical",
+        "learning",
+        "science",
+        "opportunity"
+      ],
+      "missed": [
+        "-learning",
+        "-science"
+      ],
+      "extra": [
+        "learning",
+        "science",
+        "opportunity"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "You said “I still love kneading dough by hand after thirty years”. What happened the last time you got to do that?"
+    },
+    {
+      "id": "p-102",
+      "actual": [
+        "reading",
+        "experiment",
+        "languages",
+        "-learning"
+      ],
+      "missed": [
+        "-languages",
+        "-media"
+      ],
+      "extra": [
+        "experiment",
+        "languages",
+        "-learning"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "It sounds like you like getting absorbed in what you read. I also get the sense that you’re trying things out and seeing what works. How did you find the last book you couldn’t put down?"
+    },
+    {
+      "id": "p-103",
+      "actual": [
+        "science",
+        "arts",
+        "inquiry"
+      ],
+      "missed": [
+        "-arts"
+      ],
+      "extra": [
+        "arts"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "You said “I find physics endlessly interesting”. What happened just before that?"
+    },
+    {
+      "id": "p-104",
+      "actual": [
+        "reading",
+        "humanities",
+        "systems"
+      ],
+      "missed": [],
+      "extra": [
+        "systems"
+      ],
+      "hits": 2,
+      "targets": 2,
+      "f1": 0.8,
+      "ok": false,
+      "reply": "You said “Last summer I practically moved into the records room”. What happened next?"
+    },
+    {
+      "id": "p-105",
+      "actual": [
+        "languages",
+        "media",
+        "warmth"
+      ],
+      "missed": [
+        "-reading"
+      ],
+      "extra": [
+        "warmth"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "You said “I'd rather listen to somebody telling their story in their own voice”. What happened the last time you got to do that?"
+    },
+    {
+      "id": "p-106",
+      "actual": [],
+      "missed": [
+        "-learning",
+        "-creative",
+        "-mentor"
+      ],
+      "extra": [],
+      "hits": 0,
+      "targets": 3,
+      "f1": 0,
+      "ok": false,
+      "reply": "No rush. What got you thinking about it in the first place?"
+    },
+    {
+      "id": "p-107",
+      "actual": [
+        "-horizon",
+        "humanities",
+        "-science",
+        "-media"
+      ],
+      "missed": [
+        "-humanities"
+      ],
+      "extra": [
+        "-horizon",
+        "humanities"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you focus on what’s right in front of you, and I’m also hearing that you prefer to start with everyday experience. When have those two gone together, even just for an afternoon?"
+    },
+    {
+      "id": "p-108",
+      "actual": [
+        "languages",
+        "-travel",
+        "arts"
+      ],
+      "missed": [
+        "-languages"
+      ],
+      "extra": [
+        "languages"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "One thing I notice is that you enjoy moving between languages. I wonder if you get something out of staying close to home too. What would you love to be able to say without stopping to translate in your head?"
+    },
+    {
+      "id": "p-109",
+      "actual": [
+        "learning",
+        "-arts",
+        "-horizon"
+      ],
+      "missed": [
+        "-learning",
+        "-humanities"
+      ],
+      "extra": [
+        "learning",
+        "-horizon"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.3333333333333333,
+      "ok": false,
+      "reply": "It sounds like you make time to pick up new skills on your own. I also get the sense that you’d rather spend your free time on something outside the arts. What helped you get past the awkward first few tries?"
+    },
+    {
+      "id": "p-110",
+      "actual": [
+        "travel",
+        "arts",
+        "-movement"
+      ],
+      "missed": [
+        "-arts"
+      ],
+      "extra": [
+        "arts"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "One thing I notice is that you enjoy discovering new places. I wonder if art has a place in how you experience the world too. Where did a wrong turn or a change of plans take you?"
+    },
+    {
+      "id": "p-111",
+      "actual": [
+        "languages",
+        "-craft",
+        "learning",
+        "marketing"
+      ],
+      "missed": [
+        "humanities",
+        "craft"
+      ],
+      "extra": [
+        "-craft",
+        "learning",
+        "marketing"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.2857142857142857,
+      "ok": false,
+      "reply": "It seems that you enjoy moving between languages. Alongside that, it sounds like you’d rather discover a little about several things than settle on one. What would you love to be able to say without stopping to translate in your head?"
+    },
+    {
+      "id": "p-112",
+      "actual": [
+        "learning",
+        "-inquiry",
+        "creative"
+      ],
+      "missed": [
+        "-creative"
+      ],
+      "extra": [
+        "creative"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you make time to pick up new skills on your own, and I’m also hearing that you’d rather put an answer to use once you have it. What helped you get past the awkward first few tries?"
+    },
+    {
+      "id": "p-113",
+      "actual": [
+        "-team",
+        "-craft",
+        "-execute"
+      ],
+      "missed": [],
+      "extra": [],
+      "hits": 3,
+      "targets": 3,
+      "f1": 1,
+      "ok": true,
+      "reply": "It sounds like you do some of your best work with room to think alone. I also get the sense that you’d rather discover a little about several things than settle on one. What’s a moment that comes to mind when you hear that?"
+    },
+    {
+      "id": "p-114",
+      "actual": [
+        "initiative",
+        "-learning",
+        "-craft",
+        "opportunity",
+        "order"
+      ],
+      "missed": [
+        "-adaptive",
+        "-initiative"
+      ],
+      "extra": [
+        "initiative",
+        "-learning",
+        "opportunity",
+        "order"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.25,
+      "ok": false,
+      "reply": "It sounds like you’re willing to get something moving yourself. I also get the sense that you’d rather discover a little about several things than settle on one. Who was the first person you told, and how did they react?"
+    },
+    {
+      "id": "p-115",
+      "actual": [
+        "steady",
+        "persist",
+        "-reasoning",
+        "-mediate",
+        "practical"
+      ],
+      "missed": [
+        "mediate",
+        "execute"
+      ],
+      "extra": [
+        "persist",
+        "-reasoning",
+        "-mediate",
+        "practical"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.25,
+      "ok": false,
+      "reply": "It sounds like you can find a way to stay calm under pressure. I also get the sense that you tend to start with a gut feeling. When did you surprise yourself by staying calm?"
+    },
+    {
+      "id": "p-116",
+      "actual": [
+        "-nature",
+        "travel",
+        "steady",
+        "-learning",
+        "-initiative"
+      ],
+      "missed": [
+        "-open",
+        "-steady"
+      ],
+      "extra": [
+        "travel",
+        "steady",
+        "-learning",
+        "-initiative"
+      ],
+      "hits": 1,
+      "targets": 3,
+      "f1": 0.25,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you enjoy spending your free time indoors, and I’m also hearing that you enjoy discovering new places. Which one would a friend be more likely to notice?"
+    },
+    {
+      "id": "p-117",
+      "actual": [
+        "-practical",
+        "-execute",
+        "-helping",
+        "creative",
+        "inquiry"
+      ],
+      "missed": [],
+      "extra": [
+        "creative",
+        "inquiry"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.75,
+      "ok": false,
+      "reply": "It sounds like you enjoy thinking through the idea behind a thing. I also get the sense that the early possibilities interest you more than the finish line. Which one would a friend be more likely to notice?"
+    },
+    {
+      "id": "p-118",
+      "actual": [
+        "enterprise",
+        "execute",
+        "-experiment",
+        "science",
+        "movement",
+        "achievement"
+      ],
+      "missed": [
+        "risk"
+      ],
+      "extra": [
+        "execute",
+        "science",
+        "movement",
+        "achievement"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.4444444444444444,
+      "ok": false,
+      "reply": "It sounds like you like finding a way to get someone interested in an idea. I also get the sense that getting something finished gives you a sense of momentum. Which question from the other person caught you off guard?"
+    },
+    {
+      "id": "p-119",
+      "actual": [
+        "experiment",
+        "adaptive",
+        "-persist",
+        "practical",
+        "-opportunity",
+        "creative"
+      ],
+      "missed": [
+        "-experiment"
+      ],
+      "extra": [
+        "experiment",
+        "adaptive",
+        "practical",
+        "creative"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.4444444444444444,
+      "ok": false,
+      "reply": "One thing I notice is that you’re trying things out and seeing what works. I wonder if you find ways to adjust when circumstances change too. If I saw the first version next to today’s, what would jump out at me?"
+    },
+    {
+      "id": "p-120",
+      "actual": [
+        "-practical",
+        "-mentor",
+        "arts",
+        "-fairness"
+      ],
+      "missed": [
+        "-team"
+      ],
+      "extra": [
+        "-mentor",
+        "arts"
+      ],
+      "hits": 2,
+      "targets": 3,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you enjoy thinking through the idea behind a thing, and I’m also hearing that you want to protect time for your own practice. If I’d been there, what would I have seen you doing?"
+    },
+    {
+      "id": "p-121",
+      "actual": [
+        "mediate",
+        "lead",
+        "operations",
+        "-initiative"
+      ],
+      "missed": [],
+      "extra": [
+        "operations"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.8571428571428571,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like you look for a way through disagreements that both sides can live with, and I’m also hearing that you step in when a group needs direction. What was the first small thing both sides could agree on?"
+    },
+    {
+      "id": "p-122",
+      "actual": [
+        "persist",
+        "-steady",
+        "-open",
+        "-horizon",
+        "optimism",
+        "-adaptive"
+      ],
+      "missed": [],
+      "extra": [
+        "persist",
+        "-horizon",
+        "optimism"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "It seems that you’re willing to keep going through setbacks. Alongside that, it sounds like you find something rewarding in returning to the familiar. Which early attempt would make a good story now?"
+    },
+    {
+      "id": "p-123",
+      "actual": [
+        "risk",
+        "resource",
+        "execute",
+        "-persist"
+      ],
+      "missed": [],
+      "extra": [
+        "-persist"
+      ],
+      "hits": 3,
+      "targets": 3,
+      "f1": 0.8571428571428571,
+      "ok": false,
+      "reply": "One thing I notice is that you’re willing to consider an uncertain outcome. I wonder if you find ways to work with what you already have too. What did you have in mind in case it went wrong?"
+    },
+    {
+      "id": "p-124",
+      "actual": [
+        "craft",
+        "-team",
+        "-care"
+      ],
+      "missed": [
+        "-opportunity",
+        "-craft",
+        "-enterprise"
+      ],
+      "extra": [
+        "craft",
+        "-team",
+        "-care"
+      ],
+      "hits": 0,
+      "targets": 3,
+      "f1": 0,
+      "ok": false,
+      "reply": "It sounds like you like to stay with a subject long enough to know its finer points. I also get the sense that you do some of your best work with room to think alone. What once took you all afternoon that you can do almost without thinking now?"
+    },
+    {
+      "id": "p-125",
+      "actual": [
+        "inquiry",
+        "persist",
+        "team",
+        "-fairness"
+      ],
+      "missed": [],
+      "extra": [
+        "persist",
+        "-fairness"
+      ],
+      "hits": 2,
+      "targets": 2,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "It seems that you like following a question until the pieces fit. Alongside that, it sounds like you’re willing to keep going through setbacks. What’s one thing you’ve found out that would surprise someone new to the subject?"
+    },
+    {
+      "id": "p-126",
+      "actual": [
+        "arts",
+        "-movement"
+      ],
+      "missed": [
+        "-steady",
+        "persist"
+      ],
+      "extra": [
+        "arts",
+        "-movement"
+      ],
+      "hits": 0,
+      "targets": 2,
+      "f1": 0,
+      "ok": false,
+      "reply": "It sounds like art has a place in how you experience the world. I also get the sense that you like a gentler way to unwind. Which scene, song or painting would you go back to for a second look or listen?"
+    },
+    {
+      "id": "p-127",
+      "actual": [
+        "science"
+      ],
+      "missed": [
+        "nature"
+      ],
+      "extra": [],
+      "hits": 1,
+      "targets": 2,
+      "f1": 0.6666666666666666,
+      "ok": false,
+      "reply": "You said “My sandwich usually ends up tasting of sea air”. How did that become a regular thing?"
+    },
+    {
+      "id": "p-128",
+      "actual": [
+        "practical",
+        "-creative",
+        "initiative"
+      ],
+      "missed": [],
+      "extra": [
+        "initiative"
+      ],
+      "hits": 2,
+      "targets": 2,
+      "f1": 0.8,
+      "ok": false,
+      "reply": "It sounds like you get satisfaction from making things with your hands. I also get the sense that you enjoy building on a good example. What’s a little trick you learned the messy way?"
+    },
+    {
+      "id": "p-129",
+      "actual": [
+        "arts",
+        "social",
+        "-sales",
+        "money"
+      ],
+      "missed": [
+        "enterprise"
+      ],
+      "extra": [
+        "arts",
+        "social",
+        "money"
+      ],
+      "hits": 1,
+      "targets": 2,
+      "f1": 0.3333333333333333,
+      "ok": false,
+      "reply": "Two things stand out to me. It sounds like art has a place in how you experience the world, and I’m also hearing that you’re still getting to know the sales side. Which scene, song or painting would you go back to for a second look or listen?"
+    },
+    {
+      "id": "p-130",
+      "actual": [
+        "-resource",
+        "practical",
+        "sales"
+      ],
+      "missed": [
+        "care"
+      ],
+      "extra": [
+        "practical",
+        "sales"
+      ],
+      "hits": 1,
+      "targets": 2,
+      "f1": 0.4,
+      "ok": false,
+      "reply": "One thing I notice is that you like to secure what you need before starting. I wonder if you get satisfaction from making things with your hands too. When have those two gone together, even just for an afternoon?"
+    },
+    {
+      "id": "p-131",
+      "actual": [],
+      "missed": [
+        "movement",
+        "-mentor"
+      ],
+      "extra": [],
+      "hits": 0,
+      "targets": 2,
+      "f1": 0,
+      "ok": false,
+      "reply": "If you could try it for a day, what would you try first?"
+    },
+    {
+      "id": "p-132",
+      "actual": [
+        "-mediate",
+        "warmth",
+        "order",
+        "care",
+        "enterprise"
+      ],
+      "missed": [],
+      "extra": [
+        "order",
+        "care",
+        "enterprise"
+      ],
+      "hits": 2,
+      "targets": 2,
+      "f1": 0.5714285714285714,
+      "ok": false,
+      "reply": "One thing I notice is that you’d rather get the disagreement out in the open. I wonder if you look for common ground even when you disagree too. If I’d been there, what would I have seen you doing?"
+    }
+  ]
+}

@@ -1,0 +1,6027 @@
+{
+  "build": "890a8c019b51379c",
+  "suite": "tours",
+  "mode": "toolVSS",
+  "strategy": "mini",
+  "reader": "rvss",
+  "rows": [
+    {
+      "id": "needle",
+      "axes": 6,
+      "turns": [
+        {
+          "caption": "A song for Dad",
+          "module": "profiling",
+          "reply": "You said “We love working in pairs”. What do you each bring to it?",
+          "expected": [
+            "creative",
+            "team",
+            "mentor"
+          ],
+          "actual": {
+            "actual": [
+              "mentor",
+              "creative",
+              "team",
+              "arts"
+            ],
+            "missed": [],
+            "extra": [
+              "arts"
+            ],
+            "hits": 3,
+            "targets": 3,
+            "f1": 0.8571428571428571,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "From mix to test pressing",
+          "module": "diagram",
+          "reply": "Drew 5 nodes and 4 arrows. Mix → Master · Master → Test Cut · Test Cut → Listening · Listening → Approval",
+          "expected": {
+            "count": 5,
+            "labels": [
+              "Mix",
+              "Master",
+              "Test Cut",
+              "Listening",
+              "Approval"
+            ],
+            "edges": [
+              "Mix>Master",
+              "Master>Test Cut",
+              "Test Cut>Listening",
+              "Listening>Approval"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Test Cut": "purple",
+              "Approval": "gold"
+            },
+            "nodeShapes": {
+              "Test Cut": "circle",
+              "Approval": "star"
+            },
+            "layout": "row"
+          },
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Mix",
+              "Master",
+              "Test Cut",
+              "Listening",
+              "Approval"
+            ],
+            "edges": [
+              "Mix>Master",
+              "Master>Test Cut",
+              "Test Cut>Listening",
+              "Listening>Approval"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Mix": "grey",
+              "Master": "grey",
+              "Test Cut": "purple",
+              "Listening": "grey",
+              "Approval": "gold"
+            },
+            "nodeShapes": {
+              "Mix": "rounded",
+              "Master": "rounded",
+              "Test Cut": "circle",
+              "Listening": "rounded",
+              "Approval": "star"
+            },
+            "layout": "row",
+            "sizes": {
+              "Mix": "medium",
+              "Master": "medium",
+              "Test Cut": "medium",
+              "Listening": "medium",
+              "Approval": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A noise under the chorus",
+          "module": "profiling",
+          "reply": "Earlier you mentioned teaching apprentices the process. If I got stuck on the first step, what would you show me?",
+          "expected": [
+            "inquiry",
+            "reasoning",
+            "systems"
+          ],
+          "actual": {
+            "actual": [
+              "warmth"
+            ],
+            "missed": [
+              "inquiry",
+              "reasoning",
+              "systems"
+            ],
+            "extra": [
+              "warmth"
+            ],
+            "hits": 0,
+            "targets": 3,
+            "f1": 0,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Bring the listening test forward",
+          "module": "diagram",
+          "reply": "Made Listening larger.",
+          "expected": [
+            "size",
+            "Listening",
+            "large"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Mix",
+              "Master",
+              "Test Cut",
+              "Listening",
+              "Approval"
+            ],
+            "edges": [
+              "Mix>Master",
+              "Master>Test Cut",
+              "Test Cut>Listening",
+              "Listening>Approval"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Mix": "grey",
+              "Master": "grey",
+              "Test Cut": "purple",
+              "Listening": "grey",
+              "Approval": "gold"
+            },
+            "nodeShapes": {
+              "Mix": "rounded",
+              "Master": "rounded",
+              "Test Cut": "circle",
+              "Listening": "rounded",
+              "Approval": "star"
+            },
+            "layout": "row",
+            "sizes": {
+              "Mix": "medium",
+              "Master": "medium",
+              "Test Cut": "medium",
+              "Listening": "large",
+              "Approval": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Mark the listening check",
+          "module": "diagram",
+          "reply": "Listening is now blue.",
+          "expected": [
+            "colour",
+            "Listening",
+            "blue"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Mix",
+              "Master",
+              "Test Cut",
+              "Listening",
+              "Approval"
+            ],
+            "edges": [
+              "Mix>Master",
+              "Master>Test Cut",
+              "Test Cut>Listening",
+              "Listening>Approval"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Mix": "grey",
+              "Master": "grey",
+              "Test Cut": "purple",
+              "Listening": "blue",
+              "Approval": "gold"
+            },
+            "nodeShapes": {
+              "Mix": "rounded",
+              "Master": "rounded",
+              "Test Cut": "circle",
+              "Listening": "rounded",
+              "Approval": "star"
+            },
+            "layout": "row",
+            "sizes": {
+              "Mix": "medium",
+              "Master": "medium",
+              "Test Cut": "medium",
+              "Listening": "large",
+              "Approval": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A decision at the turntable",
+          "module": "diagram",
+          "reply": "Changed the shape of Listening to diamond.",
+          "expected": [
+            "shape",
+            "Listening",
+            "diamond"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Mix",
+              "Master",
+              "Test Cut",
+              "Listening",
+              "Approval"
+            ],
+            "edges": [
+              "Mix>Master",
+              "Master>Test Cut",
+              "Test Cut>Listening",
+              "Listening>Approval"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Mix": "grey",
+              "Master": "grey",
+              "Test Cut": "purple",
+              "Listening": "blue",
+              "Approval": "gold"
+            },
+            "nodeShapes": {
+              "Mix": "rounded",
+              "Master": "rounded",
+              "Test Cut": "circle",
+              "Listening": "diamond",
+              "Approval": "star"
+            },
+            "layout": "row",
+            "sizes": {
+              "Mix": "medium",
+              "Master": "medium",
+              "Test Cut": "medium",
+              "Listening": "large",
+              "Approval": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Back to the mixing desk",
+          "module": "diagram",
+          "reply": "Connected Listening to Mix.",
+          "expected": [
+            "edge",
+            "Listening>Mix"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Mix",
+              "Master",
+              "Test Cut",
+              "Listening",
+              "Approval"
+            ],
+            "edges": [
+              "Mix>Master",
+              "Master>Test Cut",
+              "Test Cut>Listening",
+              "Listening>Approval",
+              "Listening>Mix"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Mix": "grey",
+              "Master": "grey",
+              "Test Cut": "purple",
+              "Listening": "blue",
+              "Approval": "gold"
+            },
+            "nodeShapes": {
+              "Mix": "rounded",
+              "Master": "rounded",
+              "Test Cut": "circle",
+              "Listening": "diamond",
+              "Approval": "star"
+            },
+            "layout": "row",
+            "sizes": {
+              "Mix": "medium",
+              "Master": "medium",
+              "Test Cut": "medium",
+              "Listening": "large",
+              "Approval": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Name the reason for another take",
+          "module": "diagram",
+          "reply": "Labeled Listening → Mix “buzz”.",
+          "expected": [
+            "label",
+            "Listening>Mix",
+            "buzz"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Mix",
+              "Master",
+              "Test Cut",
+              "Listening",
+              "Approval"
+            ],
+            "edges": [
+              "Mix>Master",
+              "Master>Test Cut",
+              "Test Cut>Listening",
+              "Listening>Approval",
+              "Listening>Mix"
+            ],
+            "edgeLabels": {
+              "Listening>Mix": "buzz"
+            },
+            "colours": {
+              "Mix": "grey",
+              "Master": "grey",
+              "Test Cut": "purple",
+              "Listening": "blue",
+              "Approval": "gold"
+            },
+            "nodeShapes": {
+              "Mix": "rounded",
+              "Master": "rounded",
+              "Test Cut": "circle",
+              "Listening": "diamond",
+              "Approval": "star"
+            },
+            "layout": "row",
+            "sizes": {
+              "Mix": "medium",
+              "Master": "medium",
+              "Test Cut": "medium",
+              "Listening": "large",
+              "Approval": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A lesson in second chances",
+          "module": "profiling",
+          "reply": "What’s the little tip you wish someone had given you when you started?",
+          "expected": [
+            "mentor",
+            "persist"
+          ],
+          "actual": {
+            "actual": [
+              "mentor",
+              "persist"
+            ],
+            "missed": [],
+            "extra": [],
+            "hits": 2,
+            "targets": 2,
+            "f1": 1,
+            "ok": true
+          },
+          "errors": []
+        },
+        {
+          "caption": "Show the second pass",
+          "module": "diagram",
+          "reply": "Applied the ring layout.",
+          "expected": [
+            "layout",
+            "ring"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Mix",
+              "Master",
+              "Test Cut",
+              "Listening",
+              "Approval"
+            ],
+            "edges": [
+              "Mix>Master",
+              "Master>Test Cut",
+              "Test Cut>Listening",
+              "Listening>Approval",
+              "Listening>Mix"
+            ],
+            "edgeLabels": {
+              "Listening>Mix": "buzz"
+            },
+            "colours": {
+              "Mix": "grey",
+              "Master": "grey",
+              "Test Cut": "purple",
+              "Listening": "blue",
+              "Approval": "gold"
+            },
+            "nodeShapes": {
+              "Mix": "rounded",
+              "Master": "rounded",
+              "Test Cut": "circle",
+              "Listening": "diamond",
+              "Approval": "star"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Mix": "medium",
+              "Master": "medium",
+              "Test Cut": "medium",
+              "Listening": "large",
+              "Approval": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Dad gets the last word",
+          "module": "diagram",
+          "reply": "Renamed Approval to Ready.",
+          "expected": [
+            "label",
+            "Approval",
+            "Ready"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Mix",
+              "Master",
+              "Test Cut",
+              "Listening",
+              "Ready"
+            ],
+            "edges": [
+              "Mix>Master",
+              "Master>Test Cut",
+              "Test Cut>Listening",
+              "Listening>Ready",
+              "Listening>Mix"
+            ],
+            "edgeLabels": {
+              "Listening>Mix": "buzz"
+            },
+            "colours": {
+              "Mix": "grey",
+              "Master": "grey",
+              "Test Cut": "purple",
+              "Listening": "blue",
+              "Ready": "gold"
+            },
+            "nodeShapes": {
+              "Mix": "rounded",
+              "Master": "rounded",
+              "Test Cut": "circle",
+              "Listening": "diamond",
+              "Ready": "star"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Mix": "medium",
+              "Master": "medium",
+              "Test Cut": "medium",
+              "Listening": "large",
+              "Ready": "medium"
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "coast",
+      "axes": 8,
+      "turns": [
+        {
+          "caption": "Saturday on the sand",
+          "module": "profiling",
+          "reply": "You said “I like dividing a big job between small teams”. What happened the last time you got to do that?",
+          "expected": [
+            "nature",
+            "community",
+            "helping",
+            "lead"
+          ],
+          "actual": {
+            "actual": [
+              "team",
+              "helping",
+              "community",
+              "nature",
+              "initiative"
+            ],
+            "missed": [
+              "lead"
+            ],
+            "extra": [
+              "team",
+              "initiative"
+            ],
+            "hits": 3,
+            "targets": 4,
+            "f1": 0.6666666666666666,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Two crews, one beach",
+          "module": "diagram",
+          "reply": "Drew 6 nodes and 6 arrows. Briefing → North Team · Briefing → South Team · North Team → Weigh In · South Team → Weigh In · Weigh In → Recycling · Weigh In → Landfill",
+          "expected": {
+            "count": 6,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Briefing": "blue",
+              "Recycling": "green",
+              "Landfill": "brown"
+            },
+            "nodeShapes": {
+              "Briefing": "callout"
+            },
+            "layout": "tree"
+          },
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Briefing": "blue",
+              "North Team": "grey",
+              "South Team": "grey",
+              "Weigh In": "grey",
+              "Recycling": "green",
+              "Landfill": "brown"
+            },
+            "nodeShapes": {
+              "Briefing": "callout",
+              "North Team": "rounded",
+              "South Team": "rounded",
+              "Weigh In": "rounded",
+              "Recycling": "rounded",
+              "Landfill": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Briefing": "medium",
+              "North Team": "medium",
+              "South Team": "medium",
+              "Weigh In": "medium",
+              "Recycling": "medium",
+              "Landfill": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "The same bottle twice",
+          "module": "profiling",
+          "reply": "Have you already told someone about it, or are you keeping it a surprise?",
+          "expected": [
+            "systems",
+            "inquiry"
+          ],
+          "actual": {
+            "actual": [
+              "systems",
+              "mentor"
+            ],
+            "missed": [
+              "inquiry"
+            ],
+            "extra": [
+              "mentor"
+            ],
+            "hits": 1,
+            "targets": 2,
+            "f1": 0.5,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "The scale tells a story",
+          "module": "diagram",
+          "reply": "Made Weigh In larger.",
+          "expected": [
+            "size",
+            "Weigh In",
+            "large"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Briefing": "blue",
+              "North Team": "grey",
+              "South Team": "grey",
+              "Weigh In": "grey",
+              "Recycling": "green",
+              "Landfill": "brown"
+            },
+            "nodeShapes": {
+              "Briefing": "callout",
+              "North Team": "rounded",
+              "South Team": "rounded",
+              "Weigh In": "rounded",
+              "Recycling": "rounded",
+              "Landfill": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Briefing": "medium",
+              "North Team": "medium",
+              "South Team": "medium",
+              "Weigh In": "large",
+              "Recycling": "medium",
+              "Landfill": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Following a floating bottle",
+          "module": "knowledge",
+          "reply": "An ocean current carries water from one place to another. Wind can push water along at the surface, while tides drive currents in and out of coastal passages. Differences in water density also move water at depth.\n\nWind rubbing against the surface of the water creates most ocean waves. As a wave travels across deep water, a water particle moves in a roughly circular path. A floating cork bobs while the wave’s energy travels onward.",
+          "expected": [
+            "current carries water from one place to another",
+            "circular path",
+            "wave’s energy travels onward"
+          ],
+          "actual": {
+            "missing": [],
+            "ok": true
+          },
+          "errors": []
+        },
+        {
+          "caption": "Water blue for both crews",
+          "module": "diagram",
+          "reply": "North Team is now blue.",
+          "expected": [
+            "colour",
+            "North Team",
+            "blue"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Briefing": "blue",
+              "North Team": "blue",
+              "South Team": "grey",
+              "Weigh In": "grey",
+              "Recycling": "green",
+              "Landfill": "brown"
+            },
+            "nodeShapes": {
+              "Briefing": "callout",
+              "North Team": "rounded",
+              "South Team": "rounded",
+              "Weigh In": "rounded",
+              "Recycling": "rounded",
+              "Landfill": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Briefing": "medium",
+              "North Team": "medium",
+              "South Team": "medium",
+              "Weigh In": "large",
+              "Recycling": "medium",
+              "Landfill": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Match the southern crew",
+          "module": "diagram",
+          "reply": "South Team is now blue.",
+          "expected": [
+            "colour",
+            "South Team",
+            "blue"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Briefing": "blue",
+              "North Team": "blue",
+              "South Team": "blue",
+              "Weigh In": "grey",
+              "Recycling": "green",
+              "Landfill": "brown"
+            },
+            "nodeShapes": {
+              "Briefing": "callout",
+              "North Team": "rounded",
+              "South Team": "rounded",
+              "Weigh In": "rounded",
+              "Recycling": "rounded",
+              "Landfill": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Briefing": "medium",
+              "North Team": "medium",
+              "South Team": "medium",
+              "Weigh In": "large",
+              "Recycling": "medium",
+              "Landfill": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "The wood gets another life",
+          "module": "profiling",
+          "reply": "If I sat in on a good day with your team, what would I hear?",
+          "expected": [
+            "practical",
+            "resource"
+          ],
+          "actual": {
+            "actual": [
+              "team",
+              "resource",
+              "systems"
+            ],
+            "missed": [
+              "practical"
+            ],
+            "extra": [
+              "team",
+              "systems"
+            ],
+            "hits": 1,
+            "targets": 2,
+            "f1": 0.4,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "A place for the boards",
+          "module": "diagram",
+          "reply": "Added Workshop.",
+          "expected": [
+            "node",
+            "Workshop",
+            "rounded"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill",
+              "Workshop"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Briefing": "blue",
+              "North Team": "blue",
+              "South Team": "blue",
+              "Weigh In": "grey",
+              "Recycling": "green",
+              "Landfill": "brown",
+              "Workshop": "grey"
+            },
+            "nodeShapes": {
+              "Briefing": "callout",
+              "North Team": "rounded",
+              "South Team": "rounded",
+              "Weigh In": "rounded",
+              "Recycling": "rounded",
+              "Landfill": "rounded",
+              "Workshop": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Briefing": "medium",
+              "North Team": "medium",
+              "South Team": "medium",
+              "Weigh In": "large",
+              "Recycling": "medium",
+              "Landfill": "medium",
+              "Workshop": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A nut for the workbench",
+          "module": "diagram",
+          "reply": "Changed the shape of Workshop to hexagon.",
+          "expected": [
+            "shape",
+            "Workshop",
+            "hexagon"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill",
+              "Workshop"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Briefing": "blue",
+              "North Team": "blue",
+              "South Team": "blue",
+              "Weigh In": "grey",
+              "Recycling": "green",
+              "Landfill": "brown",
+              "Workshop": "grey"
+            },
+            "nodeShapes": {
+              "Briefing": "callout",
+              "North Team": "rounded",
+              "South Team": "rounded",
+              "Weigh In": "rounded",
+              "Recycling": "rounded",
+              "Landfill": "rounded",
+              "Workshop": "hexagon"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Briefing": "medium",
+              "North Team": "medium",
+              "South Team": "medium",
+              "Weigh In": "large",
+              "Recycling": "medium",
+              "Landfill": "medium",
+              "Workshop": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "From driftwood to benches",
+          "module": "diagram",
+          "reply": "Connected Recycling to Workshop.",
+          "expected": [
+            "edge",
+            "Recycling>Workshop"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill",
+              "Workshop"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill",
+              "Recycling>Workshop"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Briefing": "blue",
+              "North Team": "blue",
+              "South Team": "blue",
+              "Weigh In": "grey",
+              "Recycling": "green",
+              "Landfill": "brown",
+              "Workshop": "grey"
+            },
+            "nodeShapes": {
+              "Briefing": "callout",
+              "North Team": "rounded",
+              "South Team": "rounded",
+              "Weigh In": "rounded",
+              "Recycling": "rounded",
+              "Landfill": "rounded",
+              "Workshop": "hexagon"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Briefing": "medium",
+              "North Team": "medium",
+              "South Team": "medium",
+              "Weigh In": "large",
+              "Recycling": "medium",
+              "Landfill": "medium",
+              "Workshop": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Set the driftwood aside",
+          "module": "diagram",
+          "reply": "Labeled Recycling → Workshop “wood”.",
+          "expected": [
+            "label",
+            "Recycling>Workshop",
+            "wood"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill",
+              "Workshop"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill",
+              "Recycling>Workshop"
+            ],
+            "edgeLabels": {
+              "Recycling>Workshop": "wood"
+            },
+            "colours": {
+              "Briefing": "blue",
+              "North Team": "blue",
+              "South Team": "blue",
+              "Weigh In": "grey",
+              "Recycling": "green",
+              "Landfill": "brown",
+              "Workshop": "grey"
+            },
+            "nodeShapes": {
+              "Briefing": "callout",
+              "North Team": "rounded",
+              "South Team": "rounded",
+              "Weigh In": "rounded",
+              "Recycling": "rounded",
+              "Landfill": "rounded",
+              "Workshop": "hexagon"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Briefing": "medium",
+              "North Team": "medium",
+              "South Team": "medium",
+              "Weigh In": "large",
+              "Recycling": "medium",
+              "Landfill": "medium",
+              "Workshop": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Follow the material across",
+          "module": "diagram",
+          "reply": "Applied the flow layout.",
+          "expected": [
+            "layout",
+            "flow"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Briefing",
+              "North Team",
+              "South Team",
+              "Weigh In",
+              "Recycling",
+              "Landfill",
+              "Workshop"
+            ],
+            "edges": [
+              "Briefing>North Team",
+              "Briefing>South Team",
+              "North Team>Weigh In",
+              "South Team>Weigh In",
+              "Weigh In>Recycling",
+              "Weigh In>Landfill",
+              "Recycling>Workshop"
+            ],
+            "edgeLabels": {
+              "Recycling>Workshop": "wood"
+            },
+            "colours": {
+              "Briefing": "blue",
+              "North Team": "blue",
+              "South Team": "blue",
+              "Weigh In": "grey",
+              "Recycling": "green",
+              "Landfill": "brown",
+              "Workshop": "grey"
+            },
+            "nodeShapes": {
+              "Briefing": "callout",
+              "North Team": "rounded",
+              "South Team": "rounded",
+              "Weigh In": "rounded",
+              "Recycling": "rounded",
+              "Landfill": "rounded",
+              "Workshop": "hexagon"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Briefing": "medium",
+              "North Team": "medium",
+              "South Team": "medium",
+              "Weigh In": "large",
+              "Recycling": "medium",
+              "Landfill": "medium",
+              "Workshop": "medium"
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "forecast",
+      "axes": 5,
+      "turns": [
+        {
+          "caption": "The roof becomes a classroom",
+          "module": "profiling",
+          "reply": "You said “I love building things with my hands”. What happened the last time you got to do that?",
+          "expected": [
+            "mentor",
+            "science",
+            "practical",
+            "resource"
+          ],
+          "actual": {
+            "actual": [
+              "practical",
+              "mentor",
+              "science"
+            ],
+            "missed": [
+              "resource"
+            ],
+            "extra": [],
+            "hits": 3,
+            "targets": 4,
+            "f1": 0.8571428571428571,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "One recorder, three instruments",
+          "module": "diagram",
+          "reply": "Drew 6 nodes and 5 arrows. Wind Gauge → Logger · Thermometer → Logger · Rain Gauge → Logger · Logger → Display · Logger → Weather Archive",
+          "expected": {
+            "count": 6,
+            "labels": [
+              "Wind Gauge",
+              "Logger",
+              "Thermometer",
+              "Rain Gauge",
+              "Display",
+              "Weather Archive"
+            ],
+            "edges": [
+              "Wind Gauge>Logger",
+              "Thermometer>Logger",
+              "Rain Gauge>Logger",
+              "Logger>Display",
+              "Logger>Weather Archive"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Logger": "teal",
+              "Weather Archive": "blue",
+              "Display": "orange"
+            },
+            "nodeShapes": {
+              "Logger": "hexagon",
+              "Weather Archive": "database",
+              "Display": "rectangle"
+            },
+            "layout": "hub"
+          },
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Logger",
+              "Wind Gauge",
+              "Thermometer",
+              "Rain Gauge",
+              "Display",
+              "Weather Archive"
+            ],
+            "edges": [
+              "Wind Gauge>Logger",
+              "Thermometer>Logger",
+              "Rain Gauge>Logger",
+              "Logger>Display",
+              "Logger>Weather Archive"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Logger": "teal",
+              "Wind Gauge": "grey",
+              "Thermometer": "grey",
+              "Rain Gauge": "grey",
+              "Display": "orange",
+              "Weather Archive": "blue"
+            },
+            "nodeShapes": {
+              "Logger": "hexagon",
+              "Wind Gauge": "rounded",
+              "Thermometer": "rounded",
+              "Rain Gauge": "rounded",
+              "Display": "rectangle",
+              "Weather Archive": "database"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Logger": "medium",
+              "Wind Gauge": "medium",
+              "Thermometer": "medium",
+              "Rain Gauge": "medium",
+              "Display": "medium",
+              "Weather Archive": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Enlarge the central recorder",
+          "module": "diagram",
+          "reply": "Made Logger larger.",
+          "expected": [
+            "size",
+            "Logger",
+            "large"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Logger",
+              "Wind Gauge",
+              "Thermometer",
+              "Rain Gauge",
+              "Display",
+              "Weather Archive"
+            ],
+            "edges": [
+              "Wind Gauge>Logger",
+              "Thermometer>Logger",
+              "Rain Gauge>Logger",
+              "Logger>Display",
+              "Logger>Weather Archive"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Logger": "teal",
+              "Wind Gauge": "grey",
+              "Thermometer": "grey",
+              "Rain Gauge": "grey",
+              "Display": "orange",
+              "Weather Archive": "blue"
+            },
+            "nodeShapes": {
+              "Logger": "hexagon",
+              "Wind Gauge": "rounded",
+              "Thermometer": "rounded",
+              "Rain Gauge": "rounded",
+              "Display": "rectangle",
+              "Weather Archive": "database"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Logger": "large",
+              "Wind Gauge": "medium",
+              "Thermometer": "medium",
+              "Rain Gauge": "medium",
+              "Display": "medium",
+              "Weather Archive": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A very windy Tuesday",
+          "module": "profiling",
+          "reply": "What’s the last thing that had everyone on your team leaning over the same screen?",
+          "expected": [
+            "inquiry",
+            "reasoning"
+          ],
+          "actual": {
+            "actual": [],
+            "missed": [
+              "inquiry",
+              "reasoning"
+            ],
+            "extra": [],
+            "hits": 0,
+            "targets": 2,
+            "f1": 0,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Flag the suspect reading",
+          "module": "diagram",
+          "reply": "Wind Gauge is now red.",
+          "expected": [
+            "colour",
+            "Wind Gauge",
+            "red"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Logger",
+              "Wind Gauge",
+              "Thermometer",
+              "Rain Gauge",
+              "Display",
+              "Weather Archive"
+            ],
+            "edges": [
+              "Wind Gauge>Logger",
+              "Thermometer>Logger",
+              "Rain Gauge>Logger",
+              "Logger>Display",
+              "Logger>Weather Archive"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Logger": "teal",
+              "Wind Gauge": "red",
+              "Thermometer": "grey",
+              "Rain Gauge": "grey",
+              "Display": "orange",
+              "Weather Archive": "blue"
+            },
+            "nodeShapes": {
+              "Logger": "hexagon",
+              "Wind Gauge": "rounded",
+              "Thermometer": "rounded",
+              "Rain Gauge": "rounded",
+              "Display": "rectangle",
+              "Weather Archive": "database"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Logger": "large",
+              "Wind Gauge": "medium",
+              "Thermometer": "medium",
+              "Rain Gauge": "medium",
+              "Display": "medium",
+              "Weather Archive": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A warning on the roof",
+          "module": "diagram",
+          "reply": "Changed the shape of Wind Gauge to triangle.",
+          "expected": [
+            "shape",
+            "Wind Gauge",
+            "triangle"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Logger",
+              "Wind Gauge",
+              "Thermometer",
+              "Rain Gauge",
+              "Display",
+              "Weather Archive"
+            ],
+            "edges": [
+              "Wind Gauge>Logger",
+              "Thermometer>Logger",
+              "Rain Gauge>Logger",
+              "Logger>Display",
+              "Logger>Weather Archive"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Logger": "teal",
+              "Wind Gauge": "red",
+              "Thermometer": "grey",
+              "Rain Gauge": "grey",
+              "Display": "orange",
+              "Weather Archive": "blue"
+            },
+            "nodeShapes": {
+              "Logger": "hexagon",
+              "Wind Gauge": "triangle",
+              "Thermometer": "rounded",
+              "Rain Gauge": "rounded",
+              "Display": "rectangle",
+              "Weather Archive": "database"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Logger": "large",
+              "Wind Gauge": "medium",
+              "Thermometer": "medium",
+              "Rain Gauge": "medium",
+              "Display": "medium",
+              "Weather Archive": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Weather on another world",
+          "module": "knowledge",
+          "reply": "Neptune is an ice giant more than 30 times as far from the Sun as Earth. Despite the weak sunlight, it has the fastest winds in the solar system. Clouds of frozen methane can race along at over 2,000 kilometers per hour.",
+          "expected": [
+            "over 2,000 kilometers per hour"
+          ],
+          "actual": {
+            "missing": [],
+            "ok": true
+          },
+          "errors": []
+        },
+        {
+          "caption": "A student spots the fault",
+          "module": "profiling",
+          "reply": "What still surprises you about how people used to live?",
+          "expected": [
+            "mentor",
+            "adaptive",
+            "warmth"
+          ],
+          "actual": {
+            "actual": [
+              "mentor",
+              "learning",
+              "adaptive"
+            ],
+            "missed": [
+              "warmth"
+            ],
+            "extra": [
+              "learning"
+            ],
+            "hits": 2,
+            "targets": 3,
+            "f1": 0.6666666666666666,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "A screen for yesterday",
+          "module": "diagram",
+          "reply": "Added Yesterday.",
+          "expected": [
+            "node",
+            "Yesterday",
+            "rounded"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Logger",
+              "Wind Gauge",
+              "Thermometer",
+              "Rain Gauge",
+              "Display",
+              "Weather Archive",
+              "Yesterday"
+            ],
+            "edges": [
+              "Wind Gauge>Logger",
+              "Thermometer>Logger",
+              "Rain Gauge>Logger",
+              "Logger>Display",
+              "Logger>Weather Archive"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Logger": "teal",
+              "Wind Gauge": "red",
+              "Thermometer": "grey",
+              "Rain Gauge": "grey",
+              "Display": "orange",
+              "Weather Archive": "blue",
+              "Yesterday": "grey"
+            },
+            "nodeShapes": {
+              "Logger": "hexagon",
+              "Wind Gauge": "triangle",
+              "Thermometer": "rounded",
+              "Rain Gauge": "rounded",
+              "Display": "rectangle",
+              "Weather Archive": "database",
+              "Yesterday": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Logger": "large",
+              "Wind Gauge": "medium",
+              "Thermometer": "medium",
+              "Rain Gauge": "medium",
+              "Display": "medium",
+              "Weather Archive": "medium",
+              "Yesterday": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Bring stored readings into class",
+          "module": "diagram",
+          "reply": "Connected Weather Archive to Yesterday.",
+          "expected": [
+            "edge",
+            "Weather Archive>Yesterday"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Logger",
+              "Wind Gauge",
+              "Thermometer",
+              "Rain Gauge",
+              "Display",
+              "Weather Archive",
+              "Yesterday"
+            ],
+            "edges": [
+              "Wind Gauge>Logger",
+              "Thermometer>Logger",
+              "Rain Gauge>Logger",
+              "Logger>Display",
+              "Logger>Weather Archive",
+              "Weather Archive>Yesterday"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Logger": "teal",
+              "Wind Gauge": "red",
+              "Thermometer": "grey",
+              "Rain Gauge": "grey",
+              "Display": "orange",
+              "Weather Archive": "blue",
+              "Yesterday": "grey"
+            },
+            "nodeShapes": {
+              "Logger": "hexagon",
+              "Wind Gauge": "triangle",
+              "Thermometer": "rounded",
+              "Rain Gauge": "rounded",
+              "Display": "rectangle",
+              "Weather Archive": "database",
+              "Yesterday": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Logger": "large",
+              "Wind Gauge": "medium",
+              "Thermometer": "medium",
+              "Rain Gauge": "medium",
+              "Display": "medium",
+              "Weather Archive": "medium",
+              "Yesterday": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A day between the readings",
+          "module": "diagram",
+          "reply": "Labeled Weather Archive → Yesterday “24 hours”.",
+          "expected": [
+            "label",
+            "Weather Archive>Yesterday",
+            "24 hours"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Logger",
+              "Wind Gauge",
+              "Thermometer",
+              "Rain Gauge",
+              "Display",
+              "Weather Archive",
+              "Yesterday"
+            ],
+            "edges": [
+              "Wind Gauge>Logger",
+              "Thermometer>Logger",
+              "Rain Gauge>Logger",
+              "Logger>Display",
+              "Logger>Weather Archive",
+              "Weather Archive>Yesterday"
+            ],
+            "edgeLabels": {
+              "Weather Archive>Yesterday": "24 hours"
+            },
+            "colours": {
+              "Logger": "teal",
+              "Wind Gauge": "red",
+              "Thermometer": "grey",
+              "Rain Gauge": "grey",
+              "Display": "orange",
+              "Weather Archive": "blue",
+              "Yesterday": "grey"
+            },
+            "nodeShapes": {
+              "Logger": "hexagon",
+              "Wind Gauge": "triangle",
+              "Thermometer": "rounded",
+              "Rain Gauge": "rounded",
+              "Display": "rectangle",
+              "Weather Archive": "database",
+              "Yesterday": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Logger": "large",
+              "Wind Gauge": "medium",
+              "Thermometer": "medium",
+              "Rain Gauge": "medium",
+              "Display": "medium",
+              "Weather Archive": "medium",
+              "Yesterday": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Read the two paths across",
+          "module": "diagram",
+          "reply": "Applied the flow layout.",
+          "expected": [
+            "layout",
+            "flow"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Logger",
+              "Wind Gauge",
+              "Thermometer",
+              "Rain Gauge",
+              "Display",
+              "Weather Archive",
+              "Yesterday"
+            ],
+            "edges": [
+              "Wind Gauge>Logger",
+              "Thermometer>Logger",
+              "Rain Gauge>Logger",
+              "Logger>Display",
+              "Logger>Weather Archive",
+              "Weather Archive>Yesterday"
+            ],
+            "edgeLabels": {
+              "Weather Archive>Yesterday": "24 hours"
+            },
+            "colours": {
+              "Logger": "teal",
+              "Wind Gauge": "red",
+              "Thermometer": "grey",
+              "Rain Gauge": "grey",
+              "Display": "orange",
+              "Weather Archive": "blue",
+              "Yesterday": "grey"
+            },
+            "nodeShapes": {
+              "Logger": "hexagon",
+              "Wind Gauge": "triangle",
+              "Thermometer": "rounded",
+              "Rain Gauge": "rounded",
+              "Display": "rectangle",
+              "Weather Archive": "database",
+              "Yesterday": "rounded"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Logger": "large",
+              "Wind Gauge": "medium",
+              "Thermometer": "medium",
+              "Rain Gauge": "medium",
+              "Display": "medium",
+              "Weather Archive": "medium",
+              "Yesterday": "medium"
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "loans",
+      "axes": 6,
+      "turns": [
+        {
+          "caption": "An old coat returns",
+          "module": "profiling",
+          "reply": "You said “I spent years learning to match patterns across a seam”. What happened next?",
+          "expected": [
+            "practical",
+            "craft"
+          ],
+          "actual": {
+            "actual": [
+              "travel",
+              "arts"
+            ],
+            "missed": [
+              "practical",
+              "craft"
+            ],
+            "extra": [
+              "travel",
+              "arts"
+            ],
+            "hits": 0,
+            "targets": 2,
+            "f1": 0,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "One trip around the wardrobe",
+          "module": "diagram",
+          "reply": "Drew 5 nodes and 5 arrows. Fitting → Checkout · Checkout → Performance · Performance → Return · Return → Laundry · Laundry → Fitting",
+          "expected": {
+            "count": 5,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Laundry": "cyan",
+              "Performance": "purple"
+            },
+            "nodeShapes": {
+              "Laundry": "circle",
+              "Performance": "star"
+            },
+            "layout": "ring"
+          },
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Fitting": "grey",
+              "Checkout": "grey",
+              "Performance": "purple",
+              "Return": "grey",
+              "Laundry": "cyan"
+            },
+            "nodeShapes": {
+              "Fitting": "rounded",
+              "Checkout": "rounded",
+              "Performance": "star",
+              "Return": "rounded",
+              "Laundry": "circle"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Fitting": "medium",
+              "Checkout": "medium",
+              "Performance": "medium",
+              "Return": "medium",
+              "Laundry": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "The evening of the rip",
+          "module": "profiling",
+          "reply": "When things went wrong last time, what did you do in the first minute?",
+          "expected": [
+            "steady",
+            "resource",
+            "adaptive"
+          ],
+          "actual": {
+            "actual": [
+              "steady"
+            ],
+            "missed": [
+              "resource",
+              "adaptive"
+            ],
+            "extra": [],
+            "hits": 1,
+            "targets": 3,
+            "f1": 0.5,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Two choices after the show",
+          "module": "diagram",
+          "reply": "Changed the shape of Return to diamond.",
+          "expected": [
+            "shape",
+            "Return",
+            "diamond"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Fitting": "grey",
+              "Checkout": "grey",
+              "Performance": "purple",
+              "Return": "grey",
+              "Laundry": "cyan"
+            },
+            "nodeShapes": {
+              "Fitting": "rounded",
+              "Checkout": "rounded",
+              "Performance": "star",
+              "Return": "diamond",
+              "Laundry": "circle"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Fitting": "medium",
+              "Checkout": "medium",
+              "Performance": "medium",
+              "Return": "medium",
+              "Laundry": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Flag the damaged return",
+          "module": "diagram",
+          "reply": "Return is now red.",
+          "expected": [
+            "colour",
+            "Return",
+            "red"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Fitting": "grey",
+              "Checkout": "grey",
+              "Performance": "purple",
+              "Return": "red",
+              "Laundry": "cyan"
+            },
+            "nodeShapes": {
+              "Fitting": "rounded",
+              "Checkout": "rounded",
+              "Performance": "star",
+              "Return": "diamond",
+              "Laundry": "circle"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Fitting": "medium",
+              "Checkout": "medium",
+              "Performance": "medium",
+              "Return": "medium",
+              "Laundry": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Bring the tear into focus",
+          "module": "diagram",
+          "reply": "Made Return larger.",
+          "expected": [
+            "size",
+            "Return",
+            "large"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Fitting": "grey",
+              "Checkout": "grey",
+              "Performance": "purple",
+              "Return": "red",
+              "Laundry": "cyan"
+            },
+            "nodeShapes": {
+              "Fitting": "rounded",
+              "Checkout": "rounded",
+              "Performance": "star",
+              "Return": "diamond",
+              "Laundry": "circle"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Fitting": "medium",
+              "Checkout": "medium",
+              "Performance": "medium",
+              "Return": "large",
+              "Laundry": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Set out the repair bench",
+          "module": "diagram",
+          "reply": "Added Repairs.",
+          "expected": [
+            "node",
+            "Repairs",
+            "rounded"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry",
+              "Repairs"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Fitting": "grey",
+              "Checkout": "grey",
+              "Performance": "purple",
+              "Return": "red",
+              "Laundry": "cyan",
+              "Repairs": "grey"
+            },
+            "nodeShapes": {
+              "Fitting": "rounded",
+              "Checkout": "rounded",
+              "Performance": "star",
+              "Return": "diamond",
+              "Laundry": "circle",
+              "Repairs": "rounded"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Fitting": "medium",
+              "Checkout": "medium",
+              "Performance": "medium",
+              "Return": "large",
+              "Laundry": "medium",
+              "Repairs": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Take the torn sleeve aside",
+          "module": "diagram",
+          "reply": "Connected Return to Repairs.",
+          "expected": [
+            "edge",
+            "Return>Repairs"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry",
+              "Repairs"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting",
+              "Return>Repairs"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Fitting": "grey",
+              "Checkout": "grey",
+              "Performance": "purple",
+              "Return": "red",
+              "Laundry": "cyan",
+              "Repairs": "grey"
+            },
+            "nodeShapes": {
+              "Fitting": "rounded",
+              "Checkout": "rounded",
+              "Performance": "star",
+              "Return": "diamond",
+              "Laundry": "circle",
+              "Repairs": "rounded"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Fitting": "medium",
+              "Checkout": "medium",
+              "Performance": "medium",
+              "Return": "large",
+              "Laundry": "medium",
+              "Repairs": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A detour for damaged coats",
+          "module": "diagram",
+          "reply": "Labeled Return → Repairs “torn”.",
+          "expected": [
+            "label",
+            "Return>Repairs",
+            "torn"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry",
+              "Repairs"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting",
+              "Return>Repairs"
+            ],
+            "edgeLabels": {
+              "Return>Repairs": "torn"
+            },
+            "colours": {
+              "Fitting": "grey",
+              "Checkout": "grey",
+              "Performance": "purple",
+              "Return": "red",
+              "Laundry": "cyan",
+              "Repairs": "grey"
+            },
+            "nodeShapes": {
+              "Fitting": "rounded",
+              "Checkout": "rounded",
+              "Performance": "star",
+              "Return": "diamond",
+              "Laundry": "circle",
+              "Repairs": "rounded"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Fitting": "medium",
+              "Checkout": "medium",
+              "Performance": "medium",
+              "Return": "large",
+              "Laundry": "medium",
+              "Repairs": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A stitch worth passing on",
+          "module": "profiling",
+          "reply": "What’s the last thing you showed someone how to do?",
+          "expected": [
+            "mentor",
+            "practical"
+          ],
+          "actual": {
+            "actual": [
+              "mentor",
+              "practical",
+              "order"
+            ],
+            "missed": [],
+            "extra": [
+              "order"
+            ],
+            "hits": 2,
+            "targets": 2,
+            "f1": 0.8,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Rejoin the regular wash",
+          "module": "diagram",
+          "reply": "Connected Repairs to Laundry.",
+          "expected": [
+            "edge",
+            "Repairs>Laundry"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry",
+              "Repairs"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting",
+              "Return>Repairs",
+              "Repairs>Laundry"
+            ],
+            "edgeLabels": {
+              "Return>Repairs": "torn"
+            },
+            "colours": {
+              "Fitting": "grey",
+              "Checkout": "grey",
+              "Performance": "purple",
+              "Return": "red",
+              "Laundry": "cyan",
+              "Repairs": "grey"
+            },
+            "nodeShapes": {
+              "Fitting": "rounded",
+              "Checkout": "rounded",
+              "Performance": "star",
+              "Return": "diamond",
+              "Laundry": "circle",
+              "Repairs": "rounded"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Fitting": "medium",
+              "Checkout": "medium",
+              "Performance": "medium",
+              "Return": "large",
+              "Laundry": "medium",
+              "Repairs": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Show the quick route too",
+          "module": "diagram",
+          "reply": "Labeled Return → Laundry “intact”.",
+          "expected": [
+            "label",
+            "Return>Laundry",
+            "intact"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Fitting",
+              "Checkout",
+              "Performance",
+              "Return",
+              "Laundry",
+              "Repairs"
+            ],
+            "edges": [
+              "Fitting>Checkout",
+              "Checkout>Performance",
+              "Performance>Return",
+              "Return>Laundry",
+              "Laundry>Fitting",
+              "Return>Repairs",
+              "Repairs>Laundry"
+            ],
+            "edgeLabels": {
+              "Return>Laundry": "intact",
+              "Return>Repairs": "torn"
+            },
+            "colours": {
+              "Fitting": "grey",
+              "Checkout": "grey",
+              "Performance": "purple",
+              "Return": "red",
+              "Laundry": "cyan",
+              "Repairs": "grey"
+            },
+            "nodeShapes": {
+              "Fitting": "rounded",
+              "Checkout": "rounded",
+              "Performance": "star",
+              "Return": "diamond",
+              "Laundry": "circle",
+              "Repairs": "rounded"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Fitting": "medium",
+              "Checkout": "medium",
+              "Performance": "medium",
+              "Return": "large",
+              "Laundry": "medium",
+              "Repairs": "medium"
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "midnight",
+      "axes": 6,
+      "turns": [
+        {
+          "caption": "One hour to print",
+          "module": "profiling",
+          "reply": "You said “I set the deadlines and assign each page to a reporter”. How did that become a regular thing?",
+          "expected": [
+            "lead",
+            "execute",
+            "order"
+          ],
+          "actual": {
+            "actual": [
+              "execute",
+              "order",
+              "team"
+            ],
+            "missed": [
+              "lead"
+            ],
+            "extra": [
+              "team"
+            ],
+            "hits": 2,
+            "targets": 3,
+            "f1": 0.6666666666666666,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "A route through the newsroom",
+          "module": "diagram",
+          "reply": "Drew 5 nodes and 5 arrows. Reporter → Copy Desk · Copy Desk → Proof · Proof → Press · Proof → Corrections · Corrections → Copy Desk",
+          "expected": {
+            "count": 5,
+            "labels": [
+              "Reporter",
+              "Copy Desk",
+              "Proof",
+              "Press",
+              "Corrections"
+            ],
+            "edges": [
+              "Reporter>Copy Desk",
+              "Copy Desk>Proof",
+              "Proof>Press",
+              "Proof>Corrections",
+              "Corrections>Copy Desk"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Proof": "blue",
+              "Press": "green"
+            },
+            "nodeShapes": {
+              "Proof": "document",
+              "Press": "circle"
+            },
+            "layout": "flow"
+          },
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Reporter",
+              "Copy Desk",
+              "Proof",
+              "Press",
+              "Corrections"
+            ],
+            "edges": [
+              "Reporter>Copy Desk",
+              "Copy Desk>Proof",
+              "Proof>Press",
+              "Proof>Corrections",
+              "Corrections>Copy Desk"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Reporter": "grey",
+              "Copy Desk": "grey",
+              "Proof": "blue",
+              "Press": "green",
+              "Corrections": "grey"
+            },
+            "nodeShapes": {
+              "Reporter": "rounded",
+              "Copy Desk": "rounded",
+              "Proof": "document",
+              "Press": "circle",
+              "Corrections": "rounded"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Reporter": "medium",
+              "Copy Desk": "medium",
+              "Proof": "medium",
+              "Press": "medium",
+              "Corrections": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Proof gets a second look",
+          "module": "diagram",
+          "reply": "Made Proof larger.",
+          "expected": [
+            "size",
+            "Proof",
+            "large"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Reporter",
+              "Copy Desk",
+              "Proof",
+              "Press",
+              "Corrections"
+            ],
+            "edges": [
+              "Reporter>Copy Desk",
+              "Copy Desk>Proof",
+              "Proof>Press",
+              "Proof>Corrections",
+              "Corrections>Copy Desk"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Reporter": "grey",
+              "Copy Desk": "grey",
+              "Proof": "blue",
+              "Press": "green",
+              "Corrections": "grey"
+            },
+            "nodeShapes": {
+              "Reporter": "rounded",
+              "Copy Desk": "rounded",
+              "Proof": "document",
+              "Press": "circle",
+              "Corrections": "rounded"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Reporter": "medium",
+              "Copy Desk": "medium",
+              "Proof": "large",
+              "Press": "medium",
+              "Corrections": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Something about those canals",
+          "module": "profiling",
+          "reply": "What still surprises you about how people used to live?",
+          "expected": [
+            "reading",
+            "humanities",
+            "reasoning"
+          ],
+          "actual": {
+            "actual": [
+              "reasoning",
+              "travel"
+            ],
+            "missed": [
+              "reading",
+              "humanities"
+            ],
+            "extra": [
+              "travel"
+            ],
+            "hits": 1,
+            "targets": 3,
+            "f1": 0.4,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Two cities on water",
+          "module": "knowledge",
+          "reply": "Venice grew across 118 small islands in a lagoon in Italy. As the islands became one city, water channels between them became routes through town, including the Grand Canal. By the tenth century Venice had become a major power at sea.\n\nAmsterdam is the capital of the Netherlands. As the port expanded, planners laid out arcs of canals around the old center to drain marshy land. Builders filled the spaces between the canals and used the new ground for streets and houses.",
+          "expected": [
+            "118 small islands",
+            "water channels",
+            "arcs of canals",
+            "drain marshy land"
+          ],
+          "actual": {
+            "missing": [],
+            "ok": true
+          },
+          "errors": []
+        },
+        {
+          "caption": "Flag the disputed copy",
+          "module": "diagram",
+          "reply": "Corrections is now orange.",
+          "expected": [
+            "colour",
+            "Corrections",
+            "orange"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Reporter",
+              "Copy Desk",
+              "Proof",
+              "Press",
+              "Corrections"
+            ],
+            "edges": [
+              "Reporter>Copy Desk",
+              "Copy Desk>Proof",
+              "Proof>Press",
+              "Proof>Corrections",
+              "Corrections>Copy Desk"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Reporter": "grey",
+              "Copy Desk": "grey",
+              "Proof": "blue",
+              "Press": "green",
+              "Corrections": "orange"
+            },
+            "nodeShapes": {
+              "Reporter": "rounded",
+              "Copy Desk": "rounded",
+              "Proof": "document",
+              "Press": "circle",
+              "Corrections": "rounded"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Reporter": "medium",
+              "Copy Desk": "medium",
+              "Proof": "large",
+              "Press": "medium",
+              "Corrections": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A question at the desk",
+          "module": "diagram",
+          "reply": "Changed the shape of Corrections to diamond.",
+          "expected": [
+            "shape",
+            "Corrections",
+            "diamond"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Reporter",
+              "Copy Desk",
+              "Proof",
+              "Press",
+              "Corrections"
+            ],
+            "edges": [
+              "Reporter>Copy Desk",
+              "Copy Desk>Proof",
+              "Proof>Press",
+              "Proof>Corrections",
+              "Corrections>Copy Desk"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Reporter": "grey",
+              "Copy Desk": "grey",
+              "Proof": "blue",
+              "Press": "green",
+              "Corrections": "orange"
+            },
+            "nodeShapes": {
+              "Reporter": "rounded",
+              "Copy Desk": "rounded",
+              "Proof": "document",
+              "Press": "circle",
+              "Corrections": "diamond"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Reporter": "medium",
+              "Copy Desk": "medium",
+              "Proof": "large",
+              "Press": "medium",
+              "Corrections": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A voice at the desk",
+          "module": "profiling",
+          "reply": "What’s one tiny detail you still remember, like a sound or a smell?",
+          "expected": [
+            "perspective",
+            "fairness"
+          ],
+          "actual": {
+            "actual": [
+              "reasoning",
+              "social"
+            ],
+            "missed": [
+              "perspective",
+              "fairness"
+            ],
+            "extra": [
+              "reasoning",
+              "social"
+            ],
+            "hits": 0,
+            "targets": 2,
+            "f1": 0,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Give the writer a say",
+          "module": "diagram",
+          "reply": "Connected Corrections to Reporter.",
+          "expected": [
+            "edge",
+            "Corrections>Reporter"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Reporter",
+              "Copy Desk",
+              "Proof",
+              "Press",
+              "Corrections"
+            ],
+            "edges": [
+              "Reporter>Copy Desk",
+              "Copy Desk>Proof",
+              "Proof>Press",
+              "Proof>Corrections",
+              "Corrections>Copy Desk",
+              "Corrections>Reporter"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Reporter": "grey",
+              "Copy Desk": "grey",
+              "Proof": "blue",
+              "Press": "green",
+              "Corrections": "orange"
+            },
+            "nodeShapes": {
+              "Reporter": "rounded",
+              "Copy Desk": "rounded",
+              "Proof": "document",
+              "Press": "circle",
+              "Corrections": "diamond"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Reporter": "medium",
+              "Copy Desk": "medium",
+              "Proof": "large",
+              "Press": "medium",
+              "Corrections": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Ask for the original source",
+          "module": "diagram",
+          "reply": "Labeled Corrections → Reporter “source”.",
+          "expected": [
+            "label",
+            "Corrections>Reporter",
+            "source"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Reporter",
+              "Copy Desk",
+              "Proof",
+              "Press",
+              "Corrections"
+            ],
+            "edges": [
+              "Reporter>Copy Desk",
+              "Copy Desk>Proof",
+              "Proof>Press",
+              "Proof>Corrections",
+              "Corrections>Copy Desk",
+              "Corrections>Reporter"
+            ],
+            "edgeLabels": {
+              "Corrections>Reporter": "source"
+            },
+            "colours": {
+              "Reporter": "grey",
+              "Copy Desk": "grey",
+              "Proof": "blue",
+              "Press": "green",
+              "Corrections": "orange"
+            },
+            "nodeShapes": {
+              "Reporter": "rounded",
+              "Copy Desk": "rounded",
+              "Proof": "document",
+              "Press": "circle",
+              "Corrections": "diamond"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Reporter": "medium",
+              "Copy Desk": "medium",
+              "Proof": "large",
+              "Press": "medium",
+              "Corrections": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Highlight the author’s part",
+          "module": "diagram",
+          "reply": "Reporter is now teal.",
+          "expected": [
+            "colour",
+            "Reporter",
+            "teal"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Reporter",
+              "Copy Desk",
+              "Proof",
+              "Press",
+              "Corrections"
+            ],
+            "edges": [
+              "Reporter>Copy Desk",
+              "Copy Desk>Proof",
+              "Proof>Press",
+              "Proof>Corrections",
+              "Corrections>Copy Desk",
+              "Corrections>Reporter"
+            ],
+            "edgeLabels": {
+              "Corrections>Reporter": "source"
+            },
+            "colours": {
+              "Reporter": "teal",
+              "Copy Desk": "grey",
+              "Proof": "blue",
+              "Press": "green",
+              "Corrections": "orange"
+            },
+            "nodeShapes": {
+              "Reporter": "rounded",
+              "Copy Desk": "rounded",
+              "Proof": "document",
+              "Press": "circle",
+              "Corrections": "diamond"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Reporter": "medium",
+              "Copy Desk": "medium",
+              "Proof": "large",
+              "Press": "medium",
+              "Corrections": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Mark the final decision",
+          "module": "diagram",
+          "reply": "Labeled Proof → Press “checked”.",
+          "expected": [
+            "label",
+            "Proof>Press",
+            "checked"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Reporter",
+              "Copy Desk",
+              "Proof",
+              "Press",
+              "Corrections"
+            ],
+            "edges": [
+              "Reporter>Copy Desk",
+              "Copy Desk>Proof",
+              "Proof>Press",
+              "Proof>Corrections",
+              "Corrections>Copy Desk",
+              "Corrections>Reporter"
+            ],
+            "edgeLabels": {
+              "Proof>Press": "checked",
+              "Corrections>Reporter": "source"
+            },
+            "colours": {
+              "Reporter": "teal",
+              "Copy Desk": "grey",
+              "Proof": "blue",
+              "Press": "green",
+              "Corrections": "orange"
+            },
+            "nodeShapes": {
+              "Reporter": "rounded",
+              "Copy Desk": "rounded",
+              "Proof": "document",
+              "Press": "circle",
+              "Corrections": "diamond"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Reporter": "medium",
+              "Copy Desk": "medium",
+              "Proof": "large",
+              "Press": "medium",
+              "Corrections": "medium"
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "supper",
+      "axes": 6,
+      "turns": [
+        {
+          "caption": "Bread at closing time",
+          "module": "profiling",
+          "reply": "Take me back to the start. Who first said “let’s actually do this”?",
+          "expected": [
+            "initiative",
+            "enterprise",
+            "community",
+            "operations"
+          ],
+          "actual": {
+            "actual": [
+              "enterprise",
+              "systems",
+              "initiative"
+            ],
+            "missed": [
+              "community",
+              "operations"
+            ],
+            "extra": [
+              "systems"
+            ],
+            "hits": 2,
+            "targets": 4,
+            "f1": 0.5714285714285714,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Two shops at one table",
+          "module": "diagram",
+          "reply": "Drew 5 nodes and 4 arrows. Bakery → Sort · Greengrocer → Sort · Sort → Community Fridge · Sort → Compost (spoiled)",
+          "expected": {
+            "count": 5,
+            "labels": [
+              "Bakery",
+              "Sort",
+              "Greengrocer",
+              "Community Fridge",
+              "Compost"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled"
+            },
+            "colours": {
+              "Sort": "gold",
+              "Community Fridge": "green"
+            },
+            "nodeShapes": {
+              "Sort": "diamond"
+            },
+            "layout": "tree"
+          },
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Bakery",
+              "Greengrocer",
+              "Sort",
+              "Community Fridge",
+              "Compost"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled"
+            },
+            "colours": {
+              "Bakery": "grey",
+              "Greengrocer": "grey",
+              "Sort": "gold",
+              "Community Fridge": "green",
+              "Compost": "grey"
+            },
+            "nodeShapes": {
+              "Bakery": "rounded",
+              "Greengrocer": "rounded",
+              "Sort": "diamond",
+              "Community Fridge": "rounded",
+              "Compost": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bakery": "medium",
+              "Greengrocer": "medium",
+              "Sort": "medium",
+              "Community Fridge": "medium",
+              "Compost": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Everyone meets at one table",
+          "module": "diagram",
+          "reply": "Made Sort larger.",
+          "expected": [
+            "size",
+            "Sort",
+            "large"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Bakery",
+              "Greengrocer",
+              "Sort",
+              "Community Fridge",
+              "Compost"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled"
+            },
+            "colours": {
+              "Bakery": "grey",
+              "Greengrocer": "grey",
+              "Sort": "gold",
+              "Community Fridge": "green",
+              "Compost": "grey"
+            },
+            "nodeShapes": {
+              "Bakery": "rounded",
+              "Greengrocer": "rounded",
+              "Sort": "diamond",
+              "Community Fridge": "rounded",
+              "Compost": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bakery": "medium",
+              "Greengrocer": "medium",
+              "Sort": "large",
+              "Community Fridge": "medium",
+              "Compost": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Another shop joins in",
+          "module": "profiling",
+          "reply": "What did you get up to the last time you helped out?",
+          "expected": [
+            "helping",
+            "enterprise",
+            "fairness"
+          ],
+          "actual": {
+            "actual": [
+              "helping"
+            ],
+            "missed": [
+              "enterprise",
+              "fairness"
+            ],
+            "extra": [],
+            "hits": 1,
+            "targets": 3,
+            "f1": 0.5,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Room for the apple crates",
+          "module": "diagram",
+          "reply": "Added Market.",
+          "expected": [
+            "node",
+            "Market",
+            "rounded"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bakery",
+              "Greengrocer",
+              "Sort",
+              "Community Fridge",
+              "Compost",
+              "Market"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled"
+            },
+            "colours": {
+              "Bakery": "grey",
+              "Greengrocer": "grey",
+              "Sort": "gold",
+              "Community Fridge": "green",
+              "Compost": "grey",
+              "Market": "grey"
+            },
+            "nodeShapes": {
+              "Bakery": "rounded",
+              "Greengrocer": "rounded",
+              "Sort": "diamond",
+              "Community Fridge": "rounded",
+              "Compost": "rounded",
+              "Market": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bakery": "medium",
+              "Greengrocer": "medium",
+              "Sort": "large",
+              "Community Fridge": "medium",
+              "Compost": "medium",
+              "Market": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Red for the apples",
+          "module": "diagram",
+          "reply": "Market is now red.",
+          "expected": [
+            "colour",
+            "Market",
+            "red"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bakery",
+              "Greengrocer",
+              "Sort",
+              "Community Fridge",
+              "Compost",
+              "Market"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled"
+            },
+            "colours": {
+              "Bakery": "grey",
+              "Greengrocer": "grey",
+              "Sort": "gold",
+              "Community Fridge": "green",
+              "Compost": "grey",
+              "Market": "red"
+            },
+            "nodeShapes": {
+              "Bakery": "rounded",
+              "Greengrocer": "rounded",
+              "Sort": "diamond",
+              "Community Fridge": "rounded",
+              "Compost": "rounded",
+              "Market": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bakery": "medium",
+              "Greengrocer": "medium",
+              "Sort": "large",
+              "Community Fridge": "medium",
+              "Compost": "medium",
+              "Market": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "All donations get checked",
+          "module": "diagram",
+          "reply": "Connected Market to Sort.",
+          "expected": [
+            "edge",
+            "Market>Sort"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bakery",
+              "Greengrocer",
+              "Sort",
+              "Community Fridge",
+              "Compost",
+              "Market"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost",
+              "Market>Sort"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled"
+            },
+            "colours": {
+              "Bakery": "grey",
+              "Greengrocer": "grey",
+              "Sort": "gold",
+              "Community Fridge": "green",
+              "Compost": "grey",
+              "Market": "red"
+            },
+            "nodeShapes": {
+              "Bakery": "rounded",
+              "Greengrocer": "rounded",
+              "Sort": "diamond",
+              "Community Fridge": "rounded",
+              "Compost": "rounded",
+              "Market": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bakery": "medium",
+              "Greengrocer": "medium",
+              "Sort": "large",
+              "Community Fridge": "medium",
+              "Compost": "medium",
+              "Market": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Name the first delivery",
+          "module": "diagram",
+          "reply": "Labeled Market → Sort “apples”.",
+          "expected": [
+            "label",
+            "Market>Sort",
+            "apples"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bakery",
+              "Greengrocer",
+              "Sort",
+              "Community Fridge",
+              "Compost",
+              "Market"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost",
+              "Market>Sort"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled",
+              "Market>Sort": "apples"
+            },
+            "colours": {
+              "Bakery": "grey",
+              "Greengrocer": "grey",
+              "Sort": "gold",
+              "Community Fridge": "green",
+              "Compost": "grey",
+              "Market": "red"
+            },
+            "nodeShapes": {
+              "Bakery": "rounded",
+              "Greengrocer": "rounded",
+              "Sort": "diamond",
+              "Community Fridge": "rounded",
+              "Compost": "rounded",
+              "Market": "rounded"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bakery": "medium",
+              "Greengrocer": "medium",
+              "Sort": "large",
+              "Community Fridge": "medium",
+              "Compost": "medium",
+              "Market": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Next spring’s tomatoes",
+          "module": "profiling",
+          "reply": "Have you already told someone about it, or are you keeping it a surprise?",
+          "expected": [
+            "nature",
+            "care",
+            "horizon"
+          ],
+          "actual": {
+            "actual": [
+              "nature",
+              "care"
+            ],
+            "missed": [
+              "horizon"
+            ],
+            "extra": [],
+            "hits": 2,
+            "targets": 3,
+            "f1": 0.8,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "A patch for tomatoes",
+          "module": "diagram",
+          "reply": "Added Garden.",
+          "expected": [
+            "node",
+            "Garden",
+            "circle",
+            "green"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Bakery",
+              "Greengrocer",
+              "Sort",
+              "Community Fridge",
+              "Compost",
+              "Market",
+              "Garden"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost",
+              "Market>Sort"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled",
+              "Market>Sort": "apples"
+            },
+            "colours": {
+              "Bakery": "grey",
+              "Greengrocer": "grey",
+              "Sort": "gold",
+              "Community Fridge": "green",
+              "Compost": "grey",
+              "Market": "red",
+              "Garden": "green"
+            },
+            "nodeShapes": {
+              "Bakery": "rounded",
+              "Greengrocer": "rounded",
+              "Sort": "diamond",
+              "Community Fridge": "rounded",
+              "Compost": "rounded",
+              "Market": "rounded",
+              "Garden": "circle"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bakery": "medium",
+              "Greengrocer": "medium",
+              "Sort": "large",
+              "Community Fridge": "medium",
+              "Compost": "medium",
+              "Market": "medium",
+              "Garden": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Put the scraps to work",
+          "module": "diagram",
+          "reply": "Connected Compost to Garden.",
+          "expected": [
+            "edge",
+            "Compost>Garden"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Bakery",
+              "Greengrocer",
+              "Sort",
+              "Community Fridge",
+              "Compost",
+              "Market",
+              "Garden"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost",
+              "Market>Sort",
+              "Compost>Garden"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled",
+              "Market>Sort": "apples"
+            },
+            "colours": {
+              "Bakery": "grey",
+              "Greengrocer": "grey",
+              "Sort": "gold",
+              "Community Fridge": "green",
+              "Compost": "grey",
+              "Market": "red",
+              "Garden": "green"
+            },
+            "nodeShapes": {
+              "Bakery": "rounded",
+              "Greengrocer": "rounded",
+              "Sort": "diamond",
+              "Community Fridge": "rounded",
+              "Compost": "rounded",
+              "Market": "rounded",
+              "Garden": "circle"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bakery": "medium",
+              "Greengrocer": "medium",
+              "Sort": "large",
+              "Community Fridge": "medium",
+              "Compost": "medium",
+              "Market": "medium",
+              "Garden": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Let winter turn to spring",
+          "module": "diagram",
+          "reply": "Labeled Compost → Garden “spring”.",
+          "expected": [
+            "label",
+            "Compost>Garden",
+            "spring"
+          ],
+          "actual": {
+            "count": 7,
+            "labels": [
+              "Bakery",
+              "Greengrocer",
+              "Sort",
+              "Community Fridge",
+              "Compost",
+              "Market",
+              "Garden"
+            ],
+            "edges": [
+              "Bakery>Sort",
+              "Greengrocer>Sort",
+              "Sort>Community Fridge",
+              "Sort>Compost",
+              "Market>Sort",
+              "Compost>Garden"
+            ],
+            "edgeLabels": {
+              "Sort>Compost": "spoiled",
+              "Market>Sort": "apples",
+              "Compost>Garden": "spring"
+            },
+            "colours": {
+              "Bakery": "grey",
+              "Greengrocer": "grey",
+              "Sort": "gold",
+              "Community Fridge": "green",
+              "Compost": "grey",
+              "Market": "red",
+              "Garden": "green"
+            },
+            "nodeShapes": {
+              "Bakery": "rounded",
+              "Greengrocer": "rounded",
+              "Sort": "diamond",
+              "Community Fridge": "rounded",
+              "Compost": "rounded",
+              "Market": "rounded",
+              "Garden": "circle"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bakery": "medium",
+              "Greengrocer": "medium",
+              "Sort": "large",
+              "Community Fridge": "medium",
+              "Compost": "medium",
+              "Market": "medium",
+              "Garden": "medium"
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "oldvoices",
+      "axes": 8,
+      "turns": [
+        {
+          "caption": "A kitchen full of voices",
+          "module": "profiling",
+          "reply": "You said “I want a narrow chart I can tuck inside each interview folder”. How did that become a regular thing?",
+          "expected": [
+            "humanities",
+            "systems"
+          ],
+          "actual": {
+            "actual": [
+              "systems",
+              "reading",
+              "humanities",
+              "media"
+            ],
+            "missed": [],
+            "extra": [
+              "reading",
+              "media"
+            ],
+            "hits": 2,
+            "targets": 2,
+            "f1": 0.6666666666666666,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "A guide inside each folder",
+          "module": "diagram",
+          "reply": "Drew 5 nodes and 4 arrows. Consent → Interview · Interview → Transcript · Transcript → Review · Review → Deposit",
+          "expected": {
+            "count": 5,
+            "labels": [
+              "Consent",
+              "Interview",
+              "Transcript",
+              "Review",
+              "Deposit"
+            ],
+            "edges": [
+              "Consent>Interview",
+              "Interview>Transcript",
+              "Transcript>Review",
+              "Review>Deposit"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Consent": "gold",
+              "Interview": "cyan",
+              "Deposit": "purple"
+            },
+            "nodeShapes": {
+              "Consent": "document",
+              "Interview": "callout",
+              "Deposit": "database"
+            },
+            "layout": "column"
+          },
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Consent",
+              "Interview",
+              "Transcript",
+              "Review",
+              "Deposit"
+            ],
+            "edges": [
+              "Consent>Interview",
+              "Interview>Transcript",
+              "Transcript>Review",
+              "Review>Deposit"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Consent": "gold",
+              "Interview": "cyan",
+              "Transcript": "grey",
+              "Review": "grey",
+              "Deposit": "purple"
+            },
+            "nodeShapes": {
+              "Consent": "document",
+              "Interview": "callout",
+              "Transcript": "rounded",
+              "Review": "rounded",
+              "Deposit": "database"
+            },
+            "layout": "column",
+            "sizes": {
+              "Consent": "medium",
+              "Interview": "medium",
+              "Transcript": "medium",
+              "Review": "medium",
+              "Deposit": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A city grows in rings",
+          "module": "knowledge",
+          "reply": "Amsterdam is the capital of the Netherlands. As the port expanded, planners laid out arcs of canals around the old center to drain marshy land. Builders filled the spaces between the canals and used the new ground for streets and houses.",
+          "expected": [
+            "port expanded",
+            "arcs of canals",
+            "drain marshy land",
+            "filled the spaces"
+          ],
+          "actual": {
+            "missing": [],
+            "ok": true
+          },
+          "errors": []
+        },
+        {
+          "caption": "Grandma catches a mistake",
+          "module": "profiling",
+          "reply": "I want to hear that one. What set everyone off?",
+          "expected": [
+            "languages",
+            "perspective"
+          ],
+          "actual": {
+            "actual": [
+              "languages",
+              "warmth"
+            ],
+            "missed": [
+              "perspective"
+            ],
+            "extra": [
+              "warmth"
+            ],
+            "hits": 1,
+            "targets": 2,
+            "f1": 0.5,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Make the review a decision",
+          "module": "diagram",
+          "reply": "Changed the shape of Review to diamond.",
+          "expected": [
+            "shape",
+            "Review",
+            "diamond"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Consent",
+              "Interview",
+              "Transcript",
+              "Review",
+              "Deposit"
+            ],
+            "edges": [
+              "Consent>Interview",
+              "Interview>Transcript",
+              "Transcript>Review",
+              "Review>Deposit"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Consent": "gold",
+              "Interview": "cyan",
+              "Transcript": "grey",
+              "Review": "grey",
+              "Deposit": "purple"
+            },
+            "nodeShapes": {
+              "Consent": "document",
+              "Interview": "callout",
+              "Transcript": "rounded",
+              "Review": "diamond",
+              "Deposit": "database"
+            },
+            "layout": "column",
+            "sizes": {
+              "Consent": "medium",
+              "Interview": "medium",
+              "Transcript": "medium",
+              "Review": "medium",
+              "Deposit": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Give speakers another pass",
+          "module": "diagram",
+          "reply": "Connected Review to Transcript.",
+          "expected": [
+            "edge",
+            "Review>Transcript"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Consent",
+              "Interview",
+              "Transcript",
+              "Review",
+              "Deposit"
+            ],
+            "edges": [
+              "Consent>Interview",
+              "Interview>Transcript",
+              "Transcript>Review",
+              "Review>Deposit",
+              "Review>Transcript"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Consent": "gold",
+              "Interview": "cyan",
+              "Transcript": "grey",
+              "Review": "grey",
+              "Deposit": "purple"
+            },
+            "nodeShapes": {
+              "Consent": "document",
+              "Interview": "callout",
+              "Transcript": "rounded",
+              "Review": "diamond",
+              "Deposit": "database"
+            },
+            "layout": "column",
+            "sizes": {
+              "Consent": "medium",
+              "Interview": "medium",
+              "Transcript": "medium",
+              "Review": "medium",
+              "Deposit": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A word needs another listen",
+          "module": "diagram",
+          "reply": "Labeled Review → Transcript “revise”.",
+          "expected": [
+            "label",
+            "Review>Transcript",
+            "revise"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Consent",
+              "Interview",
+              "Transcript",
+              "Review",
+              "Deposit"
+            ],
+            "edges": [
+              "Consent>Interview",
+              "Interview>Transcript",
+              "Transcript>Review",
+              "Review>Deposit",
+              "Review>Transcript"
+            ],
+            "edgeLabels": {
+              "Review>Transcript": "revise"
+            },
+            "colours": {
+              "Consent": "gold",
+              "Interview": "cyan",
+              "Transcript": "grey",
+              "Review": "grey",
+              "Deposit": "purple"
+            },
+            "nodeShapes": {
+              "Consent": "document",
+              "Interview": "callout",
+              "Transcript": "rounded",
+              "Review": "diamond",
+              "Deposit": "database"
+            },
+            "layout": "column",
+            "sizes": {
+              "Consent": "medium",
+              "Interview": "medium",
+              "Transcript": "medium",
+              "Review": "medium",
+              "Deposit": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Highlight the speaker’s turn",
+          "module": "diagram",
+          "reply": "Review is now orange.",
+          "expected": [
+            "colour",
+            "Review",
+            "orange"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Consent",
+              "Interview",
+              "Transcript",
+              "Review",
+              "Deposit"
+            ],
+            "edges": [
+              "Consent>Interview",
+              "Interview>Transcript",
+              "Transcript>Review",
+              "Review>Deposit",
+              "Review>Transcript"
+            ],
+            "edgeLabels": {
+              "Review>Transcript": "revise"
+            },
+            "colours": {
+              "Consent": "gold",
+              "Interview": "cyan",
+              "Transcript": "grey",
+              "Review": "orange",
+              "Deposit": "purple"
+            },
+            "nodeShapes": {
+              "Consent": "document",
+              "Interview": "callout",
+              "Transcript": "rounded",
+              "Review": "diamond",
+              "Deposit": "database"
+            },
+            "layout": "column",
+            "sizes": {
+              "Consent": "medium",
+              "Interview": "medium",
+              "Transcript": "medium",
+              "Review": "medium",
+              "Deposit": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A label for the grandchildren",
+          "module": "profiling",
+          "reply": "What did you get up to the last time you helped out?",
+          "expected": [
+            "purpose",
+            "helping",
+            "horizon"
+          ],
+          "actual": {
+            "actual": [
+              "helping",
+              "care"
+            ],
+            "missed": [
+              "purpose",
+              "horizon"
+            ],
+            "extra": [
+              "care"
+            ],
+            "hits": 1,
+            "targets": 3,
+            "f1": 0.4,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Big enough for the back row",
+          "module": "diagram",
+          "reply": "Made Interview larger.",
+          "expected": [
+            "size",
+            "Interview",
+            "large"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Consent",
+              "Interview",
+              "Transcript",
+              "Review",
+              "Deposit"
+            ],
+            "edges": [
+              "Consent>Interview",
+              "Interview>Transcript",
+              "Transcript>Review",
+              "Review>Deposit",
+              "Review>Transcript"
+            ],
+            "edgeLabels": {
+              "Review>Transcript": "revise"
+            },
+            "colours": {
+              "Consent": "gold",
+              "Interview": "cyan",
+              "Transcript": "grey",
+              "Review": "orange",
+              "Deposit": "purple"
+            },
+            "nodeShapes": {
+              "Consent": "document",
+              "Interview": "callout",
+              "Transcript": "rounded",
+              "Review": "diamond",
+              "Deposit": "database"
+            },
+            "layout": "column",
+            "sizes": {
+              "Consent": "medium",
+              "Interview": "large",
+              "Transcript": "medium",
+              "Review": "medium",
+              "Deposit": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Call it the archive",
+          "module": "diagram",
+          "reply": "Renamed Deposit to Archive.",
+          "expected": [
+            "label",
+            "Deposit",
+            "Archive"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Consent",
+              "Interview",
+              "Transcript",
+              "Review",
+              "Archive"
+            ],
+            "edges": [
+              "Consent>Interview",
+              "Interview>Transcript",
+              "Transcript>Review",
+              "Review>Archive",
+              "Review>Transcript"
+            ],
+            "edgeLabels": {
+              "Review>Transcript": "revise"
+            },
+            "colours": {
+              "Consent": "gold",
+              "Interview": "cyan",
+              "Transcript": "grey",
+              "Review": "orange",
+              "Archive": "purple"
+            },
+            "nodeShapes": {
+              "Consent": "document",
+              "Interview": "callout",
+              "Transcript": "rounded",
+              "Review": "diamond",
+              "Archive": "database"
+            },
+            "layout": "column",
+            "sizes": {
+              "Consent": "medium",
+              "Interview": "large",
+              "Transcript": "medium",
+              "Review": "medium",
+              "Archive": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Fit the classroom screen",
+          "module": "diagram",
+          "reply": "Applied the flow layout.",
+          "expected": [
+            "layout",
+            "flow"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Consent",
+              "Interview",
+              "Transcript",
+              "Review",
+              "Archive"
+            ],
+            "edges": [
+              "Consent>Interview",
+              "Interview>Transcript",
+              "Transcript>Review",
+              "Review>Archive",
+              "Review>Transcript"
+            ],
+            "edgeLabels": {
+              "Review>Transcript": "revise"
+            },
+            "colours": {
+              "Consent": "gold",
+              "Interview": "cyan",
+              "Transcript": "grey",
+              "Review": "orange",
+              "Archive": "purple"
+            },
+            "nodeShapes": {
+              "Consent": "document",
+              "Interview": "callout",
+              "Transcript": "rounded",
+              "Review": "diamond",
+              "Archive": "database"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Consent": "medium",
+              "Interview": "large",
+              "Transcript": "medium",
+              "Review": "medium",
+              "Archive": "medium"
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "firstmile",
+      "axes": 4,
+      "turns": [
+        {
+          "caption": "A choice on the hill",
+          "module": "profiling",
+          "reply": "You said “I guide walking groups in the mountains and hike most weekends for fun”. What’s a little moment from that you’d tell a friend about?",
+          "expected": [
+            "nature",
+            "movement",
+            "initiative",
+            "order"
+          ],
+          "actual": {
+            "actual": [
+              "nature"
+            ],
+            "missed": [
+              "movement",
+              "initiative",
+              "order"
+            ],
+            "extra": [],
+            "hits": 1,
+            "targets": 4,
+            "f1": 0.4,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "The choice at the pass",
+          "module": "diagram",
+          "reply": "Drew 6 nodes and 6 arrows. Bus Stop → Trailhead · Trailhead → Pass · Pass → Ridge (steep) · Pass → Valley · Ridge → Camp · Valley → Camp",
+          "expected": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "Valley",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>Valley",
+              "Ridge>Camp",
+              "Valley>Camp"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep"
+            },
+            "colours": {
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Camp": "star"
+            },
+            "layout": "tree"
+          },
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "Valley",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>Valley",
+              "Ridge>Camp",
+              "Valley>Camp"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep"
+            },
+            "colours": {
+              "Bus Stop": "grey",
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Ridge": "grey",
+              "Valley": "grey",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Bus Stop": "rounded",
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Ridge": "rounded",
+              "Valley": "rounded",
+              "Camp": "star"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bus Stop": "medium",
+              "Trailhead": "medium",
+              "Pass": "medium",
+              "Ridge": "medium",
+              "Valley": "medium",
+              "Camp": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "The quiet route counts too",
+          "module": "profiling",
+          "reply": "What’s the last thing you showed someone how to do?",
+          "expected": [
+            "mentor",
+            "warmth"
+          ],
+          "actual": {
+            "actual": [
+              "mentor",
+              "warmth"
+            ],
+            "missed": [],
+            "extra": [],
+            "hits": 2,
+            "targets": 2,
+            "f1": 1,
+            "ok": true
+          },
+          "errors": []
+        },
+        {
+          "caption": "The river gets a name",
+          "module": "diagram",
+          "reply": "Renamed Valley to River.",
+          "expected": [
+            "label",
+            "Valley",
+            "River"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "River",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>River",
+              "Ridge>Camp",
+              "River>Camp"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep"
+            },
+            "colours": {
+              "Bus Stop": "grey",
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Ridge": "grey",
+              "River": "grey",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Bus Stop": "rounded",
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Ridge": "rounded",
+              "River": "rounded",
+              "Camp": "star"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bus Stop": "medium",
+              "Trailhead": "medium",
+              "Pass": "medium",
+              "Ridge": "medium",
+              "River": "medium",
+              "Camp": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Make the easier route visible",
+          "module": "diagram",
+          "reply": "Made River larger.",
+          "expected": [
+            "size",
+            "River",
+            "large"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "River",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>River",
+              "Ridge>Camp",
+              "River>Camp"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep"
+            },
+            "colours": {
+              "Bus Stop": "grey",
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Ridge": "grey",
+              "River": "grey",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Bus Stop": "rounded",
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Ridge": "rounded",
+              "River": "rounded",
+              "Camp": "star"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bus Stop": "medium",
+              "Trailhead": "medium",
+              "Pass": "medium",
+              "Ridge": "medium",
+              "River": "large",
+              "Camp": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Match the trail signs",
+          "module": "diagram",
+          "reply": "River is now blue.",
+          "expected": [
+            "colour",
+            "River",
+            "blue"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "River",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>River",
+              "Ridge>Camp",
+              "River>Camp"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep"
+            },
+            "colours": {
+              "Bus Stop": "grey",
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Ridge": "grey",
+              "River": "blue",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Bus Stop": "rounded",
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Ridge": "rounded",
+              "River": "rounded",
+              "Camp": "star"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bus Stop": "medium",
+              "Trailhead": "medium",
+              "Pass": "medium",
+              "Ridge": "medium",
+              "River": "large",
+              "Camp": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A gentler choice at the pass",
+          "module": "diagram",
+          "reply": "Labeled Pass → River “gentle”.",
+          "expected": [
+            "label",
+            "Pass>River",
+            "gentle"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "River",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>River",
+              "Ridge>Camp",
+              "River>Camp"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep",
+              "Pass>River": "gentle"
+            },
+            "colours": {
+              "Bus Stop": "grey",
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Ridge": "grey",
+              "River": "blue",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Bus Stop": "rounded",
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Ridge": "rounded",
+              "River": "rounded",
+              "Camp": "star"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bus Stop": "medium",
+              "Trailhead": "medium",
+              "Pass": "medium",
+              "Ridge": "medium",
+              "River": "large",
+              "Camp": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "An afternoon of thick fog",
+          "module": "profiling",
+          "reply": "When things went wrong last time, what did you do in the first minute?",
+          "expected": [
+            "steady",
+            "adaptive",
+            "lead"
+          ],
+          "actual": {
+            "actual": [
+              "nature",
+              "steady"
+            ],
+            "missed": [
+              "adaptive",
+              "lead"
+            ],
+            "extra": [
+              "nature"
+            ],
+            "hits": 1,
+            "targets": 3,
+            "f1": 0.4,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Keep the crossing visible",
+          "module": "diagram",
+          "reply": "Connected Ridge to River.",
+          "expected": [
+            "edge",
+            "Ridge>River"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "River",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>River",
+              "Ridge>Camp",
+              "River>Camp",
+              "Ridge>River"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep",
+              "Pass>River": "gentle"
+            },
+            "colours": {
+              "Bus Stop": "grey",
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Ridge": "grey",
+              "River": "blue",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Bus Stop": "rounded",
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Ridge": "rounded",
+              "River": "rounded",
+              "Camp": "star"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bus Stop": "medium",
+              "Trailhead": "medium",
+              "Pass": "medium",
+              "Ridge": "medium",
+              "River": "large",
+              "Camp": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A route out of the fog",
+          "module": "diagram",
+          "reply": "Labeled Ridge → River “fog”.",
+          "expected": [
+            "label",
+            "Ridge>River",
+            "fog"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "River",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>River",
+              "Ridge>Camp",
+              "River>Camp",
+              "Ridge>River"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep",
+              "Pass>River": "gentle",
+              "Ridge>River": "fog"
+            },
+            "colours": {
+              "Bus Stop": "grey",
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Ridge": "grey",
+              "River": "blue",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Bus Stop": "rounded",
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Ridge": "rounded",
+              "River": "rounded",
+              "Camp": "star"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bus Stop": "medium",
+              "Trailhead": "medium",
+              "Pass": "medium",
+              "Ridge": "medium",
+              "River": "large",
+              "Camp": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Mark the second decision",
+          "module": "diagram",
+          "reply": "Ridge is now orange.",
+          "expected": [
+            "colour",
+            "Ridge",
+            "orange"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "River",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>River",
+              "Ridge>Camp",
+              "River>Camp",
+              "Ridge>River"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep",
+              "Pass>River": "gentle",
+              "Ridge>River": "fog"
+            },
+            "colours": {
+              "Bus Stop": "grey",
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Ridge": "orange",
+              "River": "blue",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Bus Stop": "rounded",
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Ridge": "rounded",
+              "River": "rounded",
+              "Camp": "star"
+            },
+            "layout": "tree",
+            "sizes": {
+              "Bus Stop": "medium",
+              "Trailhead": "medium",
+              "Pass": "medium",
+              "Ridge": "medium",
+              "River": "large",
+              "Camp": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Trace both ways to camp",
+          "module": "diagram",
+          "reply": "Applied the flow layout.",
+          "expected": [
+            "layout",
+            "flow"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Bus Stop",
+              "Trailhead",
+              "Pass",
+              "Ridge",
+              "River",
+              "Camp"
+            ],
+            "edges": [
+              "Bus Stop>Trailhead",
+              "Trailhead>Pass",
+              "Pass>Ridge",
+              "Pass>River",
+              "Ridge>Camp",
+              "River>Camp",
+              "Ridge>River"
+            ],
+            "edgeLabels": {
+              "Pass>Ridge": "steep",
+              "Pass>River": "gentle",
+              "Ridge>River": "fog"
+            },
+            "colours": {
+              "Bus Stop": "grey",
+              "Trailhead": "green",
+              "Pass": "orange",
+              "Ridge": "orange",
+              "River": "blue",
+              "Camp": "purple"
+            },
+            "nodeShapes": {
+              "Bus Stop": "rounded",
+              "Trailhead": "triangle",
+              "Pass": "diamond",
+              "Ridge": "rounded",
+              "River": "rounded",
+              "Camp": "star"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Bus Stop": "medium",
+              "Trailhead": "medium",
+              "Pass": "medium",
+              "Ridge": "medium",
+              "River": "large",
+              "Camp": "medium"
+            }
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "scarlet",
+      "axes": 8,
+      "turns": [
+        {
+          "caption": "The shortest visitor in the room",
+          "module": "profiling",
+          "reply": "What’s something you saw or heard that made you want to make your own version?",
+          "expected": [
+            "arts",
+            "experiment",
+            "product"
+          ],
+          "actual": {
+            "actual": [
+              "arts",
+              "travel",
+              "creative",
+              "experiment"
+            ],
+            "missed": [
+              "product"
+            ],
+            "extra": [
+              "travel",
+              "creative"
+            ],
+            "hits": 2,
+            "targets": 3,
+            "f1": 0.5714285714285714,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Four ways into the collection",
+          "module": "diagram",
+          "reply": "Drew 5 nodes and 5 arrows. Kiosk → Paintings · Kiosk → Sculpture · Kiosk → Film · Kiosk → Textiles · Film → Kiosk",
+          "expected": {
+            "count": 5,
+            "labels": [
+              "Kiosk",
+              "Paintings",
+              "Sculpture",
+              "Film",
+              "Textiles"
+            ],
+            "edges": [
+              "Kiosk>Paintings",
+              "Kiosk>Sculpture",
+              "Kiosk>Film",
+              "Kiosk>Textiles",
+              "Film>Kiosk"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Kiosk": "navy",
+              "Film": "red",
+              "Paintings": "violet",
+              "Sculpture": "violet",
+              "Textiles": "violet"
+            },
+            "nodeShapes": {
+              "Kiosk": "rectangle",
+              "Film": "circle"
+            },
+            "layout": "hub"
+          },
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Kiosk",
+              "Paintings",
+              "Sculpture",
+              "Film",
+              "Textiles"
+            ],
+            "edges": [
+              "Kiosk>Paintings",
+              "Kiosk>Sculpture",
+              "Kiosk>Film",
+              "Kiosk>Textiles",
+              "Film>Kiosk"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Kiosk": "navy",
+              "Paintings": "violet",
+              "Sculpture": "violet",
+              "Film": "red",
+              "Textiles": "violet"
+            },
+            "nodeShapes": {
+              "Kiosk": "rectangle",
+              "Paintings": "rounded",
+              "Sculpture": "rounded",
+              "Film": "circle",
+              "Textiles": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Kiosk": "medium",
+              "Paintings": "medium",
+              "Sculpture": "medium",
+              "Film": "medium",
+              "Textiles": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A flash of red",
+          "module": "profiling",
+          "reply": "Which scene, song or painting would you go back to for a second look or listen?",
+          "expected": [
+            "opportunity",
+            "inquiry"
+          ],
+          "actual": {
+            "actual": [
+              "arts",
+              "media",
+              "nature",
+              "opportunity"
+            ],
+            "missed": [
+              "inquiry"
+            ],
+            "extra": [
+              "arts",
+              "media",
+              "nature"
+            ],
+            "hits": 1,
+            "targets": 2,
+            "f1": 0.3333333333333333,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "See it from child height",
+          "module": "diagram",
+          "reply": "Made Paintings larger.",
+          "expected": [
+            "size",
+            "Paintings",
+            "large"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Kiosk",
+              "Paintings",
+              "Sculpture",
+              "Film",
+              "Textiles"
+            ],
+            "edges": [
+              "Kiosk>Paintings",
+              "Kiosk>Sculpture",
+              "Kiosk>Film",
+              "Kiosk>Textiles",
+              "Film>Kiosk"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Kiosk": "navy",
+              "Paintings": "violet",
+              "Sculpture": "violet",
+              "Film": "red",
+              "Textiles": "violet"
+            },
+            "nodeShapes": {
+              "Kiosk": "rectangle",
+              "Paintings": "rounded",
+              "Sculpture": "rounded",
+              "Film": "circle",
+              "Textiles": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Kiosk": "medium",
+              "Paintings": "large",
+              "Sculpture": "medium",
+              "Film": "medium",
+              "Textiles": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Follow the little fish",
+          "module": "diagram",
+          "reply": "Connected Paintings to Film.",
+          "expected": [
+            "edge",
+            "Paintings>Film"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Kiosk",
+              "Paintings",
+              "Sculpture",
+              "Film",
+              "Textiles"
+            ],
+            "edges": [
+              "Kiosk>Paintings",
+              "Kiosk>Sculpture",
+              "Kiosk>Film",
+              "Kiosk>Textiles",
+              "Film>Kiosk",
+              "Paintings>Film"
+            ],
+            "edgeLabels": {},
+            "colours": {
+              "Kiosk": "navy",
+              "Paintings": "violet",
+              "Sculpture": "violet",
+              "Film": "red",
+              "Textiles": "violet"
+            },
+            "nodeShapes": {
+              "Kiosk": "rectangle",
+              "Paintings": "rounded",
+              "Sculpture": "rounded",
+              "Film": "circle",
+              "Textiles": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Kiosk": "medium",
+              "Paintings": "large",
+              "Sculpture": "medium",
+              "Film": "medium",
+              "Textiles": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Name the new trail",
+          "module": "diagram",
+          "reply": "Labeled Paintings → Film “fish”.",
+          "expected": [
+            "label",
+            "Paintings>Film",
+            "fish"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Kiosk",
+              "Paintings",
+              "Sculpture",
+              "Film",
+              "Textiles"
+            ],
+            "edges": [
+              "Kiosk>Paintings",
+              "Kiosk>Sculpture",
+              "Kiosk>Film",
+              "Kiosk>Textiles",
+              "Film>Kiosk",
+              "Paintings>Film"
+            ],
+            "edgeLabels": {
+              "Paintings>Film": "fish"
+            },
+            "colours": {
+              "Kiosk": "navy",
+              "Paintings": "violet",
+              "Sculpture": "violet",
+              "Film": "red",
+              "Textiles": "violet"
+            },
+            "nodeShapes": {
+              "Kiosk": "rectangle",
+              "Paintings": "rounded",
+              "Sculpture": "rounded",
+              "Film": "circle",
+              "Textiles": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Kiosk": "medium",
+              "Paintings": "large",
+              "Sculpture": "medium",
+              "Film": "medium",
+              "Textiles": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Match the red in the film",
+          "module": "diagram",
+          "reply": "Paintings is now red.",
+          "expected": [
+            "colour",
+            "Paintings",
+            "red"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Kiosk",
+              "Paintings",
+              "Sculpture",
+              "Film",
+              "Textiles"
+            ],
+            "edges": [
+              "Kiosk>Paintings",
+              "Kiosk>Sculpture",
+              "Kiosk>Film",
+              "Kiosk>Textiles",
+              "Film>Kiosk",
+              "Paintings>Film"
+            ],
+            "edgeLabels": {
+              "Paintings>Film": "fish"
+            },
+            "colours": {
+              "Kiosk": "navy",
+              "Paintings": "red",
+              "Sculpture": "violet",
+              "Film": "red",
+              "Textiles": "violet"
+            },
+            "nodeShapes": {
+              "Kiosk": "rectangle",
+              "Paintings": "rounded",
+              "Sculpture": "rounded",
+              "Film": "circle",
+              "Textiles": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Kiosk": "medium",
+              "Paintings": "large",
+              "Sculpture": "medium",
+              "Film": "medium",
+              "Textiles": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A question after the credits",
+          "module": "profiling",
+          "reply": "You said “I make little documentaries in my spare time”. What’s a little moment from that you’d tell a friend about?",
+          "expected": [
+            "creative",
+            "team",
+            "opportunity"
+          ],
+          "actual": {
+            "actual": [
+              "media",
+              "creative",
+              "team"
+            ],
+            "missed": [
+              "opportunity"
+            ],
+            "extra": [
+              "media"
+            ],
+            "hits": 2,
+            "targets": 3,
+            "f1": 0.6666666666666666,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "A star for the screening",
+          "module": "diagram",
+          "reply": "Changed the shape of Film to star.",
+          "expected": [
+            "shape",
+            "Film",
+            "star"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Kiosk",
+              "Paintings",
+              "Sculpture",
+              "Film",
+              "Textiles"
+            ],
+            "edges": [
+              "Kiosk>Paintings",
+              "Kiosk>Sculpture",
+              "Kiosk>Film",
+              "Kiosk>Textiles",
+              "Film>Kiosk",
+              "Paintings>Film"
+            ],
+            "edgeLabels": {
+              "Paintings>Film": "fish"
+            },
+            "colours": {
+              "Kiosk": "navy",
+              "Paintings": "red",
+              "Sculpture": "violet",
+              "Film": "red",
+              "Textiles": "violet"
+            },
+            "nodeShapes": {
+              "Kiosk": "rectangle",
+              "Paintings": "rounded",
+              "Sculpture": "rounded",
+              "Film": "star",
+              "Textiles": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Kiosk": "medium",
+              "Paintings": "large",
+              "Sculpture": "medium",
+              "Film": "medium",
+              "Textiles": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A title on the menu",
+          "module": "diagram",
+          "reply": "Renamed Film to Reef.",
+          "expected": [
+            "label",
+            "Film",
+            "Reef"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Kiosk",
+              "Paintings",
+              "Sculpture",
+              "Reef",
+              "Textiles"
+            ],
+            "edges": [
+              "Kiosk>Paintings",
+              "Kiosk>Sculpture",
+              "Kiosk>Reef",
+              "Kiosk>Textiles",
+              "Reef>Kiosk",
+              "Paintings>Reef"
+            ],
+            "edgeLabels": {
+              "Paintings>Reef": "fish"
+            },
+            "colours": {
+              "Kiosk": "navy",
+              "Paintings": "red",
+              "Sculpture": "violet",
+              "Reef": "red",
+              "Textiles": "violet"
+            },
+            "nodeShapes": {
+              "Kiosk": "rectangle",
+              "Paintings": "rounded",
+              "Sculpture": "rounded",
+              "Reef": "star",
+              "Textiles": "rounded"
+            },
+            "layout": "hub",
+            "sizes": {
+              "Kiosk": "medium",
+              "Paintings": "large",
+              "Sculpture": "medium",
+              "Reef": "medium",
+              "Textiles": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "The question from the front row",
+          "module": "knowledge",
+          "reply": "Corals are animals that live attached to a surface. Many host tiny algae that supply food and much of their color. Heat stress can make a coral expel the algae and turn white. A bleached coral is still alive at first and may recover if the stress eases.",
+          "expected": [
+            "Corals are animals",
+            "still alive at first",
+            "may recover"
+          ],
+          "actual": {
+            "missing": [],
+            "ok": true
+          },
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "axes": 11,
+      "turns": [
+        {
+          "caption": "Thirty seats and one cook",
+          "module": "profiling",
+          "reply": "What would you rather be doing?",
+          "expected": [
+            "risk",
+            "money",
+            "operations"
+          ],
+          "actual": {
+            "actual": [
+              "money",
+              "risk",
+              "resource",
+              "security",
+              "initiative"
+            ],
+            "missed": [
+              "operations"
+            ],
+            "extra": [
+              "resource",
+              "security",
+              "initiative"
+            ],
+            "hits": 2,
+            "targets": 3,
+            "f1": 0.5,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "A shortcut to the kitchen",
+          "module": "diagram",
+          "reply": "Drew 5 nodes and 5 arrows. Menu → Stock Check · Stock Check → Order · Order → Delivery · Delivery → Prep · Stock Check → Prep (in stock)",
+          "expected": {
+            "count": 5,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Prep",
+              "Delivery"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Stock Check>Prep",
+              "Order>Delivery",
+              "Delivery>Prep"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock"
+            },
+            "colours": {
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Prep": "green"
+            },
+            "nodeShapes": {
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Prep": "rounded"
+            },
+            "layout": "flow"
+          },
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock"
+            },
+            "colours": {
+              "Menu": "grey",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green"
+            },
+            "nodeShapes": {
+              "Menu": "rounded",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "An unexpected crate",
+          "module": "profiling",
+          "reply": "What was going through your mind when you realized what was happening?",
+          "expected": [
+            "practical",
+            "adaptive"
+          ],
+          "actual": {
+            "actual": [
+              "practical",
+              "operations",
+              "adaptive",
+              "execute",
+              "opportunity"
+            ],
+            "missed": [],
+            "extra": [
+              "operations",
+              "execute",
+              "opportunity"
+            ],
+            "hits": 2,
+            "targets": 2,
+            "f1": 0.5714285714285714,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "Let the harvest steer dinner",
+          "module": "diagram",
+          "reply": "Connected Delivery to Menu.",
+          "expected": [
+            "edge",
+            "Delivery>Menu"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock"
+            },
+            "colours": {
+              "Menu": "grey",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green"
+            },
+            "nodeShapes": {
+              "Menu": "rounded",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A crate changes the menu",
+          "module": "diagram",
+          "reply": "Labeled Delivery → Menu “special”.",
+          "expected": [
+            "label",
+            "Delivery>Menu",
+            "special"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock",
+              "Delivery>Menu": "special"
+            },
+            "colours": {
+              "Menu": "grey",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green"
+            },
+            "nodeShapes": {
+              "Menu": "rounded",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Bring in the red chalk",
+          "module": "diagram",
+          "reply": "Menu is now red.",
+          "expected": [
+            "colour",
+            "Menu",
+            "red"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock",
+              "Delivery>Menu": "special"
+            },
+            "colours": {
+              "Menu": "red",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green"
+            },
+            "nodeShapes": {
+              "Menu": "rounded",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "A menu for the wall",
+          "module": "diagram",
+          "reply": "Changed the shape of Menu to document.",
+          "expected": [
+            "shape",
+            "Menu",
+            "document"
+          ],
+          "actual": {
+            "count": 5,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock",
+              "Delivery>Menu": "special"
+            },
+            "colours": {
+              "Menu": "red",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green"
+            },
+            "nodeShapes": {
+              "Menu": "document",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "What came back on the plates",
+          "module": "profiling",
+          "reply": "Have you already told someone about it, or are you keeping it a surprise?",
+          "expected": [
+            "opportunity",
+            "systems",
+            "product"
+          ],
+          "actual": {
+            "actual": [
+              "opportunity",
+              "social"
+            ],
+            "missed": [
+              "systems",
+              "product"
+            ],
+            "extra": [
+              "social"
+            ],
+            "hits": 1,
+            "targets": 3,
+            "f1": 0.4,
+            "ok": false
+          },
+          "errors": [
+            "Profile differs"
+          ]
+        },
+        {
+          "caption": "A seat at the table",
+          "module": "diagram",
+          "reply": "Added Diners.",
+          "expected": [
+            "node",
+            "Diners",
+            "star",
+            "gold"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep",
+              "Diners"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock",
+              "Delivery>Menu": "special"
+            },
+            "colours": {
+              "Menu": "red",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green",
+              "Diners": "gold"
+            },
+            "nodeShapes": {
+              "Menu": "document",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded",
+              "Diners": "star"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium",
+              "Diners": "medium"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Room for the guest of honor",
+          "module": "diagram",
+          "reply": "Made Diners larger.",
+          "expected": [
+            "size",
+            "Diners",
+            "large"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep",
+              "Diners"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock",
+              "Delivery>Menu": "special"
+            },
+            "colours": {
+              "Menu": "red",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green",
+              "Diners": "gold"
+            },
+            "nodeShapes": {
+              "Menu": "document",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded",
+              "Diners": "star"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium",
+              "Diners": "large"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Take the soup out",
+          "module": "diagram",
+          "reply": "Connected Prep to Diners.",
+          "expected": [
+            "edge",
+            "Prep>Diners"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep",
+              "Diners"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu",
+              "Prep>Diners"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock",
+              "Delivery>Menu": "special"
+            },
+            "colours": {
+              "Menu": "red",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green",
+              "Diners": "gold"
+            },
+            "nodeShapes": {
+              "Menu": "document",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded",
+              "Diners": "star"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium",
+              "Diners": "large"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Bring the comments back",
+          "module": "diagram",
+          "reply": "Connected Diners to Menu.",
+          "expected": [
+            "edge",
+            "Diners>Menu"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep",
+              "Diners"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu",
+              "Prep>Diners",
+              "Diners>Menu"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock",
+              "Delivery>Menu": "special"
+            },
+            "colours": {
+              "Menu": "red",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green",
+              "Diners": "gold"
+            },
+            "nodeShapes": {
+              "Menu": "document",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded",
+              "Diners": "star"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium",
+              "Diners": "large"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "The next recipe starts here",
+          "module": "diagram",
+          "reply": "Labeled Diners → Menu “ideas”.",
+          "expected": [
+            "label",
+            "Diners>Menu",
+            "ideas"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep",
+              "Diners"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu",
+              "Prep>Diners",
+              "Diners>Menu"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock",
+              "Delivery>Menu": "special",
+              "Diners>Menu": "ideas"
+            },
+            "colours": {
+              "Menu": "red",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green",
+              "Diners": "gold"
+            },
+            "nodeShapes": {
+              "Menu": "document",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded",
+              "Diners": "star"
+            },
+            "layout": "flow",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium",
+              "Diners": "large"
+            }
+          },
+          "errors": []
+        },
+        {
+          "caption": "Follow dinner around the room",
+          "module": "diagram",
+          "reply": "Applied the ring layout.",
+          "expected": [
+            "layout",
+            "ring"
+          ],
+          "actual": {
+            "count": 6,
+            "labels": [
+              "Menu",
+              "Stock Check",
+              "Order",
+              "Delivery",
+              "Prep",
+              "Diners"
+            ],
+            "edges": [
+              "Menu>Stock Check",
+              "Stock Check>Order",
+              "Order>Delivery",
+              "Delivery>Prep",
+              "Stock Check>Prep",
+              "Delivery>Menu",
+              "Prep>Diners",
+              "Diners>Menu"
+            ],
+            "edgeLabels": {
+              "Stock Check>Prep": "in stock",
+              "Delivery>Menu": "special",
+              "Diners>Menu": "ideas"
+            },
+            "colours": {
+              "Menu": "red",
+              "Stock Check": "gold",
+              "Order": "blue",
+              "Delivery": "grey",
+              "Prep": "green",
+              "Diners": "gold"
+            },
+            "nodeShapes": {
+              "Menu": "document",
+              "Stock Check": "diamond",
+              "Order": "document",
+              "Delivery": "rounded",
+              "Prep": "rounded",
+              "Diners": "star"
+            },
+            "layout": "ring",
+            "sizes": {
+              "Menu": "medium",
+              "Stock Check": "medium",
+              "Order": "medium",
+              "Delivery": "medium",
+              "Prep": "medium",
+              "Diners": "large"
+            }
+          },
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

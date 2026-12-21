@@ -1,5 +1,5 @@
 import {reading} from './model-comparison/wireVMTools/common/wires.mjs'
-import webmeet from './model-comparison/webmeet.mjs?v=dc20c06f042e69c4'
+import webmeet from './model-comparison/webmeet.mjs?v=1fc8a3141558c6db'
 import {support} from './model-comparison/wireVMTools/index.mjs'
 import {verified} from './model-comparison/wireVMTools/common/knowledge-context.mjs'
 import manifest from './build/manifest.mjs?v=fcc85a0d47b4a7cb'

@@ -1,0 +1,689 @@
+{
+  "build": "890a8c019b51379c",
+  "suite": "unseen",
+  "mode": "wireVSS",
+  "strategy": "mini",
+  "reader": "rvss",
+  "rows": [
+    {
+      "id": "u-bicycle",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 4,
+        "labels": [
+          "Intake",
+          "Test",
+          "Repair",
+          "Pickup"
+        ],
+        "edges": [
+          "Intake>Test",
+          "Test>Pickup",
+          "Test>Repair",
+          "Repair>Test"
+        ],
+        "edgeLabels": {
+          "Test>Pickup": "pass",
+          "Test>Repair": "fail"
+        },
+        "colours": {
+          "Intake": "grey",
+          "Test": "grey",
+          "Repair": "grey",
+          "Pickup": "grey"
+        },
+        "nodeShapes": {
+          "Intake": "rounded",
+          "Test": "diamond",
+          "Repair": "rounded",
+          "Pickup": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 4 nodes and 4 arrows. Intake → Test · Test → Pickup (pass) · Test → Repair (fail) · Repair → Test"
+    },
+    {
+      "id": "u-gallery",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Collection",
+          "Paintings",
+          "Prints",
+          "Oils",
+          "Watercolours",
+          "Etchings",
+          "Woodcuts"
+        ],
+        "edges": [
+          "Collection>Paintings",
+          "Collection>Prints",
+          "Paintings>Oils",
+          "Paintings>Watercolours",
+          "Prints>Etchings",
+          "Prints>Woodcuts"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Collection": "gold",
+          "Paintings": "grey",
+          "Prints": "grey",
+          "Oils": "grey",
+          "Watercolours": "grey",
+          "Etchings": "grey",
+          "Woodcuts": "grey"
+        },
+        "nodeShapes": {
+          "Collection": "star",
+          "Paintings": "rounded",
+          "Prints": "rounded",
+          "Oils": "rounded",
+          "Watercolours": "rounded",
+          "Etchings": "rounded",
+          "Woodcuts": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Collection → Paintings · Collection → Prints · Paintings → Oils · Paintings → Watercolours · Prints → Etchings · Prints → Woodcuts"
+    },
+    {
+      "id": "u-sound",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Mixer",
+          "Vocals",
+          "Guitar",
+          "Drums",
+          "Speakers",
+          "Monitors"
+        ],
+        "edges": [
+          "Vocals>Mixer",
+          "Guitar>Mixer",
+          "Drums>Mixer",
+          "Mixer>Speakers",
+          "Mixer>Monitors"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Mixer": "purple",
+          "Vocals": "grey",
+          "Guitar": "grey",
+          "Drums": "grey",
+          "Speakers": "grey",
+          "Monitors": "grey"
+        },
+        "nodeShapes": {
+          "Mixer": "hexagon",
+          "Vocals": "rounded",
+          "Guitar": "rounded",
+          "Drums": "rounded",
+          "Speakers": "rounded",
+          "Monitors": "rounded"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Vocals → Mixer · Guitar → Mixer · Drums → Mixer · Mixer → Speakers · Mixer → Monitors"
+    },
+    {
+      "id": "u-shuttle",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Pier",
+          "Market",
+          "Mill",
+          "Beach",
+          "Fort"
+        ],
+        "edges": [
+          "Pier>Market",
+          "Market>Mill",
+          "Mill>Beach",
+          "Beach>Fort",
+          "Fort>Pier"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Pier": "blue",
+          "Market": "grey",
+          "Mill": "grey",
+          "Beach": "grey",
+          "Fort": "grey"
+        },
+        "nodeShapes": {
+          "Pier": "circle",
+          "Market": "rounded",
+          "Mill": "rounded",
+          "Beach": "rounded",
+          "Fort": "rounded"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Pier → Market · Market → Mill · Mill → Beach · Beach → Fort · Fort → Pier"
+    },
+    {
+      "id": "u-orchard",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Tank",
+          "Pump",
+          "North Valve",
+          "South Valve",
+          "Apples",
+          "Pears"
+        ],
+        "edges": [
+          "Tank>Pump",
+          "Pump>North Valve",
+          "Pump>South Valve",
+          "North Valve>Apples",
+          "South Valve>Pears"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Tank": "teal",
+          "Pump": "orange",
+          "North Valve": "grey",
+          "South Valve": "grey",
+          "Apples": "grey",
+          "Pears": "grey"
+        },
+        "nodeShapes": {
+          "Tank": "rounded",
+          "Pump": "rounded",
+          "North Valve": "rounded",
+          "South Valve": "rounded",
+          "Apples": "rounded",
+          "Pears": "rounded"
+        },
+        "layout": "grid"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Tank → Pump · Pump → North Valve · Pump → South Valve · North Valve → Apples · South Valve → Pears"
+    },
+    {
+      "id": "u-kiln",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Clay",
+          "Wheel",
+          "Kiln",
+          "Inspection",
+          "Shelf"
+        ],
+        "edges": [
+          "Clay>Wheel",
+          "Wheel>Kiln",
+          "Kiln>Inspection",
+          "Inspection>Shelf",
+          "Inspection>Kiln"
+        ],
+        "edgeLabels": {
+          "Inspection>Kiln": "refire"
+        },
+        "colours": {
+          "Clay": "grey",
+          "Wheel": "grey",
+          "Kiln": "red",
+          "Inspection": "grey",
+          "Shelf": "grey"
+        },
+        "nodeShapes": {
+          "Clay": "rounded",
+          "Wheel": "rounded",
+          "Kiln": "rounded",
+          "Inspection": "diamond",
+          "Shelf": "rounded"
+        },
+        "layout": "column"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Clay → Wheel · Wheel → Kiln · Kiln → Inspection · Inspection → Shelf · Inspection → Kiln (refire)"
+    },
+    {
+      "id": "u-press",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 4,
+        "labels": [
+          "Reporter",
+          "Editor",
+          "Proofreader",
+          "Press"
+        ],
+        "edges": [
+          "Reporter>Editor",
+          "Editor>Proofreader",
+          "Proofreader>Press",
+          "Editor>Press"
+        ],
+        "edgeLabels": {
+          "Editor>Press": "urgent"
+        },
+        "colours": {
+          "Reporter": "grey",
+          "Editor": "grey",
+          "Proofreader": "grey",
+          "Press": "green"
+        },
+        "nodeShapes": {
+          "Reporter": "rounded",
+          "Editor": "rounded",
+          "Proofreader": "rounded",
+          "Press": "rounded"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 4 nodes and 4 arrows. Reporter → Editor · Editor → Proofreader · Proofreader → Press · Editor → Press (urgent)"
+    },
+    {
+      "id": "u-survey",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Cliff Team",
+          "Boat Team",
+          "Logbook",
+          "Review",
+          "Archive",
+          "Report"
+        ],
+        "edges": [
+          "Cliff Team>Logbook",
+          "Boat Team>Logbook",
+          "Logbook>Review",
+          "Review>Archive",
+          "Review>Report"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Cliff Team": "grey",
+          "Boat Team": "grey",
+          "Logbook": "grey",
+          "Review": "grey",
+          "Archive": "grey",
+          "Report": "grey"
+        },
+        "nodeShapes": {
+          "Cliff Team": "rounded",
+          "Boat Team": "rounded",
+          "Logbook": "rounded",
+          "Review": "rounded",
+          "Archive": "database",
+          "Report": "document"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Cliff Team → Logbook · Boat Team → Logbook · Logbook → Review · Review → Archive · Review → Report"
+    },
+    {
+      "id": "u-theatre",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Director",
+          "Cast",
+          "Stage Crew",
+          "Box Office",
+          "Lighting",
+          "Props"
+        ],
+        "edges": [
+          "Director>Cast",
+          "Director>Stage Crew",
+          "Director>Box Office",
+          "Stage Crew>Lighting",
+          "Stage Crew>Props"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Director": "grey",
+          "Cast": "grey",
+          "Stage Crew": "grey",
+          "Box Office": "grey",
+          "Lighting": "gold",
+          "Props": "grey"
+        },
+        "nodeShapes": {
+          "Director": "triangle",
+          "Cast": "rounded",
+          "Stage Crew": "rounded",
+          "Box Office": "rounded",
+          "Lighting": "rounded",
+          "Props": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Director → Cast · Director → Stage Crew · Director → Box Office · Stage Crew → Lighting · Stage Crew → Props"
+    },
+    {
+      "id": "u-weather",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Station",
+          "Wind",
+          "Rain",
+          "Temperature",
+          "Display",
+          "Backup"
+        ],
+        "edges": [
+          "Wind>Station",
+          "Rain>Station",
+          "Temperature>Station",
+          "Station>Display",
+          "Station>Backup"
+        ],
+        "edgeLabels": {
+          "Station>Display": "live",
+          "Station>Backup": "hourly"
+        },
+        "colours": {
+          "Station": "grey",
+          "Wind": "grey",
+          "Rain": "grey",
+          "Temperature": "grey",
+          "Display": "grey",
+          "Backup": "grey"
+        },
+        "nodeShapes": {
+          "Station": "rectangle",
+          "Wind": "rounded",
+          "Rain": "rounded",
+          "Temperature": "rounded",
+          "Display": "rounded",
+          "Backup": "rounded"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Wind → Station · Rain → Station · Temperature → Station · Station → Display (live) · Station → Backup (hourly)"
+    },
+    {
+      "id": "u-seed",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Seed",
+          "Sprout",
+          "Plant",
+          "Flower",
+          "Fruit",
+          "Harvest"
+        ],
+        "edges": [
+          "Seed>Sprout",
+          "Sprout>Plant",
+          "Plant>Flower",
+          "Flower>Fruit",
+          "Fruit>Harvest",
+          "Harvest>Seed"
+        ],
+        "edgeLabels": {
+          "Harvest>Seed": "save seeds"
+        },
+        "colours": {
+          "Seed": "grey",
+          "Sprout": "green",
+          "Plant": "grey",
+          "Flower": "purple",
+          "Fruit": "grey",
+          "Harvest": "grey"
+        },
+        "nodeShapes": {
+          "Seed": "rounded",
+          "Sprout": "rounded",
+          "Plant": "rounded",
+          "Flower": "rounded",
+          "Fruit": "rounded",
+          "Harvest": "rounded"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Seed → Sprout · Sprout → Plant · Plant → Flower · Flower → Fruit · Fruit → Harvest · Harvest → Seed (save seeds)"
+    },
+    {
+      "id": "u-kitchen",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Order",
+          "Grill",
+          "Salad",
+          "Plating",
+          "Check",
+          "Table"
+        ],
+        "edges": [
+          "Order>Grill",
+          "Grill>Plating",
+          "Order>Salad",
+          "Salad>Plating",
+          "Plating>Check",
+          "Check>Table",
+          "Check>Plating"
+        ],
+        "edgeLabels": {
+          "Check>Plating": "redo"
+        },
+        "colours": {
+          "Order": "grey",
+          "Grill": "orange",
+          "Salad": "grey",
+          "Plating": "grey",
+          "Check": "grey",
+          "Table": "grey"
+        },
+        "nodeShapes": {
+          "Order": "document",
+          "Grill": "rounded",
+          "Salad": "rounded",
+          "Plating": "rounded",
+          "Check": "rounded",
+          "Table": "rounded"
+        },
+        "layout": "grid"
+      },
+      "reply": "Drew 6 nodes and 7 arrows. Order → Grill · Grill → Plating · Order → Salad · Salad → Plating · Plating → Check · Check → Table · Check → Plating (redo)"
+    },
+    {
+      "id": "u-fiction",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Outline",
+          "Draft",
+          "Feedback",
+          "Revision",
+          "Manuscript"
+        ],
+        "edges": [
+          "Outline>Draft",
+          "Draft>Feedback",
+          "Feedback>Revision",
+          "Revision>Feedback",
+          "Revision>Manuscript"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Outline": "grey",
+          "Draft": "grey",
+          "Feedback": "grey",
+          "Revision": "grey",
+          "Manuscript": "teal"
+        },
+        "nodeShapes": {
+          "Outline": "rounded",
+          "Draft": "rounded",
+          "Feedback": "rounded",
+          "Revision": "rounded",
+          "Manuscript": "document"
+        },
+        "layout": "column"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Outline → Draft · Draft → Feedback · Feedback → Revision · Revision → Feedback · Revision → Manuscript"
+    },
+    {
+      "id": "u-train",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Harbour",
+          "Park",
+          "Library",
+          "Stadium",
+          "Airport"
+        ],
+        "edges": [
+          "Harbour>Park",
+          "Park>Library",
+          "Library>Stadium",
+          "Stadium>Airport",
+          "Harbour>Stadium",
+          "Park>Airport"
+        ],
+        "edgeLabels": {
+          "Harbour>Stadium": "express",
+          "Park>Airport": "flyer"
+        },
+        "colours": {
+          "Harbour": "grey",
+          "Park": "grey",
+          "Library": "grey",
+          "Stadium": "grey",
+          "Airport": "blue"
+        },
+        "nodeShapes": {
+          "Harbour": "rounded",
+          "Park": "rounded",
+          "Library": "rounded",
+          "Stadium": "rounded",
+          "Airport": "star"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 5 nodes and 6 arrows. Harbour → Park · Park → Library · Library → Stadium · Stadium → Airport · Harbour → Stadium (express) · Park → Airport (flyer)"
+    },
+    {
+      "id": "u-hosting",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Phone",
+          "Upload",
+          "Camera",
+          "Storage",
+          "Resize",
+          "Preview",
+          "Gallery"
+        ],
+        "edges": [
+          "Phone>Upload",
+          "Camera>Upload",
+          "Upload>Storage",
+          "Upload>Resize",
+          "Resize>Preview",
+          "Preview>Gallery",
+          "Storage>Gallery"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Phone": "grey",
+          "Upload": "grey",
+          "Camera": "grey",
+          "Storage": "grey",
+          "Resize": "grey",
+          "Preview": "grey",
+          "Gallery": "gold"
+        },
+        "nodeShapes": {
+          "Phone": "rounded",
+          "Upload": "rounded",
+          "Camera": "rounded",
+          "Storage": "cloud",
+          "Resize": "rounded",
+          "Preview": "rounded",
+          "Gallery": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 7 nodes and 7 arrows. Phone → Upload · Camera → Upload · Upload → Storage · Upload → Resize · Resize → Preview · Preview → Gallery · Storage → Gallery"
+    },
+    {
+      "id": "u-books",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Library",
+          "Fiction",
+          "Reference",
+          "Mystery",
+          "Fantasy",
+          "Folklore",
+          "Atlases"
+        ],
+        "edges": [
+          "Library>Fiction",
+          "Library>Reference",
+          "Fiction>Mystery",
+          "Fiction>Fantasy",
+          "Fantasy>Folklore",
+          "Reference>Atlases"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Library": "grey",
+          "Fiction": "purple",
+          "Reference": "grey",
+          "Mystery": "grey",
+          "Fantasy": "grey",
+          "Folklore": "grey",
+          "Atlases": "grey"
+        },
+        "nodeShapes": {
+          "Library": "rounded",
+          "Fiction": "rounded",
+          "Reference": "rounded",
+          "Mystery": "rounded",
+          "Fantasy": "rounded",
+          "Folklore": "rounded",
+          "Atlases": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Library → Fiction · Library → Reference · Fiction → Mystery · Fiction → Fantasy · Fantasy → Folklore · Reference → Atlases"
+    }
+  ]
+}

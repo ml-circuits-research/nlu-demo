@@ -2,7 +2,7 @@ import {attachDemos} from './demos.mjs?v=f2cee7c484b5329f'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachProfile} from './profile.mjs?v=1b7ccebc26334833'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=dc20c06f042e69c4'
+import webmeet from './model-comparison/webmeet.mjs?v=1fc8a3141558c6db'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
@@ -257,7 +257,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=330aa7c7d8b7bf0d',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=5d8d34ea352971d5',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -481,7 +481,7 @@ el('open-settings').onclick=event=>{
       update()
     }
   }
-  frame.src=event.currentTarget.href+'?v=972ce316a4f718ae'
+  frame.src=event.currentTarget.href+'?v=a678eb2db41da6f8'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()

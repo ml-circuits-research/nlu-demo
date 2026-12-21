@@ -418,7 +418,7 @@ aside{flex-wrap:wrap}
 .play-buttons{display:flex;gap:4px}
 .play-buttons button{font-size:.77rem;padding:7px 9px}
 .presenting #message{height:clamp(72px,13vh,138px);max-height:17vh}
-.presenting #open-settings,.presenting #profile-view button:not(.profile-tile):not(.profile-axis){pointer-events:none}
+.presenting #open-settings{pointer-events:none}
 .presenting .request p.user{background:#e1edfa}
 .reply>p:first-child{white-space:pre-wrap}
 @media(max-width:680px){

@@ -62,7 +62,7 @@ try{
         const {missing,ok}=knowledge(c.facts,r)
         rows.push({id:c.id,missing,ok,reply:r.text,sources:r.sources??[]})
         if(!rows.at(-1).ok)console.log(c.id,missing,r.text.slice(0,85))
-      }else if(suite==='diagram'||suite==='unseen'){
+      }else if(['diagram','unseen','transfer'].includes(suite)){
         const errors=checkGraph(session.snapshot(),c.expected)
         rows.push({id:c.id,errors,ok:r.status==='changed'&&!errors.length,actual:graph(session.snapshot()),reply:r.text})
         if(!rows.at(-1).ok)console.log(c.id,errors,r.text.slice(0,90))

@@ -1,0 +1,2973 @@
+{
+  "build": "890a8c019b51379c",
+  "suite": "diagram",
+  "mode": "wireVSS",
+  "strategy": "mini",
+  "reader": "rvss",
+  "rows": [
+    {
+      "id": "d-fridge",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Bakery",
+          "Greengrocer",
+          "Sort",
+          "Community Fridge",
+          "Compost"
+        ],
+        "edges": [
+          "Bakery>Sort",
+          "Greengrocer>Sort",
+          "Sort>Community Fridge",
+          "Sort>Compost"
+        ],
+        "edgeLabels": {
+          "Sort>Compost": "spoiled"
+        },
+        "colours": {
+          "Bakery": "grey",
+          "Greengrocer": "grey",
+          "Sort": "gold",
+          "Community Fridge": "green",
+          "Compost": "grey"
+        },
+        "nodeShapes": {
+          "Bakery": "rounded",
+          "Greengrocer": "rounded",
+          "Sort": "diamond",
+          "Community Fridge": "rounded",
+          "Compost": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Bakery → Sort · Greengrocer → Sort · Sort → Community Fridge · Sort → Compost (spoiled)"
+    },
+    {
+      "id": "d-press",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Reporter",
+          "Copy Desk",
+          "Proof",
+          "Press",
+          "Corrections"
+        ],
+        "edges": [
+          "Reporter>Copy Desk",
+          "Copy Desk>Proof",
+          "Proof>Press",
+          "Proof>Corrections",
+          "Corrections>Copy Desk"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Reporter": "grey",
+          "Copy Desk": "grey",
+          "Proof": "blue",
+          "Press": "green",
+          "Corrections": "grey"
+        },
+        "nodeShapes": {
+          "Reporter": "rounded",
+          "Copy Desk": "rounded",
+          "Proof": "document",
+          "Press": "circle",
+          "Corrections": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Reporter → Copy Desk · Copy Desk → Proof · Proof → Press · Proof → Corrections · Corrections → Copy Desk"
+    },
+    {
+      "id": "d-mooring",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "West Pier",
+          "Boarding",
+          "Crossing",
+          "East Pier",
+          "Return Trip"
+        ],
+        "edges": [
+          "West Pier>Boarding",
+          "Boarding>Crossing",
+          "Crossing>East Pier",
+          "East Pier>Return Trip",
+          "Return Trip>West Pier"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "West Pier": "teal",
+          "Boarding": "grey",
+          "Crossing": "blue",
+          "East Pier": "teal",
+          "Return Trip": "grey"
+        },
+        "nodeShapes": {
+          "West Pier": "rectangle",
+          "Boarding": "rounded",
+          "Crossing": "rounded",
+          "East Pier": "rectangle",
+          "Return Trip": "rounded"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. West Pier → Boarding · Boarding → Crossing · Crossing → East Pier · East Pier → Return Trip · Return Trip → West Pier"
+    },
+    {
+      "id": "d-record",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Mix",
+          "Master",
+          "Test Cut",
+          "Listening",
+          "Approval"
+        ],
+        "edges": [
+          "Mix>Master",
+          "Master>Test Cut",
+          "Test Cut>Listening",
+          "Listening>Approval"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Mix": "grey",
+          "Master": "grey",
+          "Test Cut": "purple",
+          "Listening": "grey",
+          "Approval": "gold"
+        },
+        "nodeShapes": {
+          "Mix": "rounded",
+          "Master": "rounded",
+          "Test Cut": "circle",
+          "Listening": "rounded",
+          "Approval": "star"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Mix → Master · Master → Test Cut · Test Cut → Listening · Listening → Approval"
+    },
+    {
+      "id": "d-crew",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Radio Desk",
+          "Gate",
+          "First Aid",
+          "Stage",
+          "Lost Property"
+        ],
+        "edges": [
+          "Radio Desk>Gate",
+          "Radio Desk>First Aid",
+          "Radio Desk>Stage",
+          "Radio Desk>Lost Property",
+          "Gate>Radio Desk",
+          "Stage>Radio Desk"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Radio Desk": "navy",
+          "Gate": "grey",
+          "First Aid": "red",
+          "Stage": "grey",
+          "Lost Property": "grey"
+        },
+        "nodeShapes": {
+          "Radio Desk": "hexagon",
+          "Gate": "rounded",
+          "First Aid": "cross",
+          "Stage": "rounded",
+          "Lost Property": "rounded"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 5 nodes and 6 arrows. Radio Desk → Gate · Radio Desk → First Aid · Radio Desk → Stage · Radio Desk → Lost Property · Gate → Radio Desk · Stage → Radio Desk"
+    },
+    {
+      "id": "d-nursery",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Roof",
+          "Well",
+          "Filter",
+          "Tank",
+          "Seedlings",
+          "Herbs",
+          "Fruit Trees"
+        ],
+        "edges": [
+          "Roof>Filter",
+          "Well>Filter",
+          "Filter>Tank",
+          "Tank>Seedlings",
+          "Tank>Herbs",
+          "Tank>Fruit Trees"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Roof": "grey",
+          "Well": "grey",
+          "Filter": "orange",
+          "Tank": "blue",
+          "Seedlings": "grey",
+          "Herbs": "grey",
+          "Fruit Trees": "grey"
+        },
+        "nodeShapes": {
+          "Roof": "rounded",
+          "Well": "rounded",
+          "Filter": "diamond",
+          "Tank": "database",
+          "Seedlings": "rounded",
+          "Herbs": "rounded",
+          "Fruit Trees": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Roof → Filter · Well → Filter · Filter → Tank · Tank → Seedlings · Tank → Herbs · Tank → Fruit Trees"
+    },
+    {
+      "id": "d-microscope",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Collect",
+          "Fix",
+          "Stain",
+          "Mount",
+          "Inspect"
+        ],
+        "edges": [
+          "Collect>Fix",
+          "Fix>Stain",
+          "Stain>Mount",
+          "Mount>Inspect"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Collect": "grey",
+          "Fix": "grey",
+          "Stain": "magenta",
+          "Mount": "grey",
+          "Inspect": "teal"
+        },
+        "nodeShapes": {
+          "Collect": "rounded",
+          "Fix": "rounded",
+          "Stain": "ellipse",
+          "Mount": "rounded",
+          "Inspect": "circle"
+        },
+        "layout": "column"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Collect → Fix · Fix → Stain · Stain → Mount · Mount → Inspect"
+    },
+    {
+      "id": "d-shelter",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Arrival",
+          "Health Check",
+          "Isolation",
+          "Kennels",
+          "Foster Home"
+        ],
+        "edges": [
+          "Arrival>Health Check",
+          "Health Check>Isolation",
+          "Health Check>Kennels",
+          "Isolation>Health Check",
+          "Kennels>Foster Home"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Arrival": "blue",
+          "Health Check": "gold",
+          "Isolation": "red",
+          "Kennels": "grey",
+          "Foster Home": "grey"
+        },
+        "nodeShapes": {
+          "Arrival": "circle",
+          "Health Check": "diamond",
+          "Isolation": "rounded",
+          "Kennels": "rounded",
+          "Foster Home": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Arrival → Health Check · Health Check → Isolation · Health Check → Kennels · Isolation → Health Check · Kennels → Foster Home"
+    },
+    {
+      "id": "d-wardrobe",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Fitting",
+          "Checkout",
+          "Performance",
+          "Return",
+          "Laundry"
+        ],
+        "edges": [
+          "Fitting>Checkout",
+          "Checkout>Performance",
+          "Performance>Return",
+          "Return>Laundry",
+          "Laundry>Fitting"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Fitting": "grey",
+          "Checkout": "grey",
+          "Performance": "purple",
+          "Return": "grey",
+          "Laundry": "cyan"
+        },
+        "nodeShapes": {
+          "Fitting": "rounded",
+          "Checkout": "rounded",
+          "Performance": "star",
+          "Return": "rounded",
+          "Laundry": "circle"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Fitting → Checkout · Checkout → Performance · Performance → Return · Return → Laundry · Laundry → Fitting"
+    },
+    {
+      "id": "d-apprentice",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 4,
+        "labels": [
+          "Workshop",
+          "Assessment",
+          "Certificate",
+          "More Practice"
+        ],
+        "edges": [
+          "Workshop>Assessment",
+          "Assessment>Certificate",
+          "Assessment>More Practice",
+          "More Practice>Workshop"
+        ],
+        "edgeLabels": {
+          "Assessment>Certificate": "pass",
+          "Assessment>More Practice": "try again"
+        },
+        "colours": {
+          "Workshop": "grey",
+          "Assessment": "orange",
+          "Certificate": "green",
+          "More Practice": "grey"
+        },
+        "nodeShapes": {
+          "Workshop": "rounded",
+          "Assessment": "diamond",
+          "Certificate": "document",
+          "More Practice": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 4 nodes and 4 arrows. Workshop → Assessment · Assessment → Certificate (pass) · Assessment → More Practice (try again) · More Practice → Workshop"
+    },
+    {
+      "id": "d-locker",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Badge Reader",
+          "Access Check",
+          "Open Drawer",
+          "Help Desk",
+          "Log"
+        ],
+        "edges": [
+          "Badge Reader>Access Check",
+          "Access Check>Open Drawer",
+          "Access Check>Help Desk",
+          "Open Drawer>Log",
+          "Help Desk>Log"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Badge Reader": "teal",
+          "Access Check": "gold",
+          "Open Drawer": "grey",
+          "Help Desk": "grey",
+          "Log": "navy"
+        },
+        "nodeShapes": {
+          "Badge Reader": "rectangle",
+          "Access Check": "diamond",
+          "Open Drawer": "rounded",
+          "Help Desk": "rounded",
+          "Log": "database"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Badge Reader → Access Check · Access Check → Open Drawer · Access Check → Help Desk · Open Drawer → Log · Help Desk → Log"
+    },
+    {
+      "id": "d-weaving",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Dye",
+          "Dry",
+          "Wind",
+          "Warp",
+          "Weave"
+        ],
+        "edges": [
+          "Dye>Dry",
+          "Dry>Wind",
+          "Wind>Warp",
+          "Warp>Weave"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Dye": "violet",
+          "Dry": "grey",
+          "Wind": "grey",
+          "Warp": "orange",
+          "Weave": "grey"
+        },
+        "nodeShapes": {
+          "Dye": "ellipse",
+          "Dry": "rounded",
+          "Wind": "rounded",
+          "Warp": "parallelogram",
+          "Weave": "rounded"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Dye → Dry · Dry → Wind · Wind → Warp · Warp → Weave"
+    },
+    {
+      "id": "d-probes",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Logger",
+          "Wind Gauge",
+          "Thermometer",
+          "Rain Gauge",
+          "Display",
+          "Weather Archive"
+        ],
+        "edges": [
+          "Wind Gauge>Logger",
+          "Thermometer>Logger",
+          "Rain Gauge>Logger",
+          "Logger>Display",
+          "Logger>Weather Archive"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Logger": "teal",
+          "Wind Gauge": "grey",
+          "Thermometer": "grey",
+          "Rain Gauge": "grey",
+          "Display": "orange",
+          "Weather Archive": "blue"
+        },
+        "nodeShapes": {
+          "Logger": "hexagon",
+          "Wind Gauge": "rounded",
+          "Thermometer": "rounded",
+          "Rain Gauge": "rounded",
+          "Display": "rectangle",
+          "Weather Archive": "database"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Wind Gauge → Logger · Thermometer → Logger · Rain Gauge → Logger · Logger → Display · Logger → Weather Archive"
+    },
+    {
+      "id": "d-binding",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Spine Check",
+          "Resew",
+          "Glue",
+          "Clamp",
+          "Drying Rack",
+          "Return Shelf"
+        ],
+        "edges": [
+          "Spine Check>Resew",
+          "Spine Check>Glue",
+          "Resew>Clamp",
+          "Glue>Clamp",
+          "Clamp>Drying Rack",
+          "Drying Rack>Return Shelf"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Spine Check": "purple",
+          "Resew": "grey",
+          "Glue": "grey",
+          "Clamp": "grey",
+          "Drying Rack": "brown",
+          "Return Shelf": "green"
+        },
+        "nodeShapes": {
+          "Spine Check": "diamond",
+          "Resew": "rounded",
+          "Glue": "rounded",
+          "Clamp": "rounded",
+          "Drying Rack": "rounded",
+          "Return Shelf": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Spine Check → Resew · Spine Check → Glue · Resew → Clamp · Glue → Clamp · Clamp → Drying Rack · Drying Rack → Return Shelf"
+    },
+    {
+      "id": "d-shore",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Briefing",
+          "North Team",
+          "South Team",
+          "Weigh In",
+          "Recycling",
+          "Landfill"
+        ],
+        "edges": [
+          "Briefing>North Team",
+          "Briefing>South Team",
+          "North Team>Weigh In",
+          "South Team>Weigh In",
+          "Weigh In>Recycling",
+          "Weigh In>Landfill"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Briefing": "blue",
+          "North Team": "grey",
+          "South Team": "grey",
+          "Weigh In": "grey",
+          "Recycling": "green",
+          "Landfill": "brown"
+        },
+        "nodeShapes": {
+          "Briefing": "callout",
+          "North Team": "rounded",
+          "South Team": "rounded",
+          "Weigh In": "rounded",
+          "Recycling": "rounded",
+          "Landfill": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Briefing → North Team · Briefing → South Team · North Team → Weigh In · South Team → Weigh In · Weigh In → Recycling · Weigh In → Landfill"
+    },
+    {
+      "id": "d-biofilter",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Tank",
+          "Pump",
+          "Foam Filter",
+          "Biofilter",
+          "Spray Bar"
+        ],
+        "edges": [
+          "Tank>Pump",
+          "Pump>Foam Filter",
+          "Foam Filter>Biofilter",
+          "Biofilter>Spray Bar",
+          "Spray Bar>Tank"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Tank": "cyan",
+          "Pump": "blue",
+          "Foam Filter": "grey",
+          "Biofilter": "green",
+          "Spray Bar": "grey"
+        },
+        "nodeShapes": {
+          "Tank": "rectangle",
+          "Pump": "circle",
+          "Foam Filter": "rounded",
+          "Biofilter": "hexagon",
+          "Spray Bar": "rounded"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Tank → Pump · Pump → Foam Filter · Foam Filter → Biofilter · Biofilter → Spray Bar · Spray Bar → Tank"
+    },
+    {
+      "id": "d-tent",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Breakfast",
+          "Lunch",
+          "Dinner",
+          "Wash Up",
+          "Check Supplies",
+          "Shopping"
+        ],
+        "edges": [
+          "Breakfast>Wash Up",
+          "Lunch>Wash Up",
+          "Dinner>Wash Up",
+          "Wash Up>Check Supplies",
+          "Check Supplies>Shopping"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Breakfast": "gold",
+          "Lunch": "gold",
+          "Dinner": "gold",
+          "Wash Up": "teal",
+          "Check Supplies": "grey",
+          "Shopping": "green"
+        },
+        "nodeShapes": {
+          "Breakfast": "ellipse",
+          "Lunch": "ellipse",
+          "Dinner": "ellipse",
+          "Wash Up": "rounded",
+          "Check Supplies": "rounded",
+          "Shopping": "note"
+        },
+        "layout": "grid"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Breakfast → Wash Up · Lunch → Wash Up · Dinner → Wash Up · Wash Up → Check Supplies · Check Supplies → Shopping"
+    },
+    {
+      "id": "d-subtitles",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Video",
+          "Transcript",
+          "Timing",
+          "Preview",
+          "Publish",
+          "Corrections"
+        ],
+        "edges": [
+          "Video>Timing",
+          "Transcript>Timing",
+          "Timing>Preview",
+          "Preview>Publish",
+          "Preview>Corrections",
+          "Corrections>Timing"
+        ],
+        "edgeLabels": {
+          "Preview>Corrections": "out of sync"
+        },
+        "colours": {
+          "Video": "purple",
+          "Transcript": "blue",
+          "Timing": "grey",
+          "Preview": "gold",
+          "Publish": "grey",
+          "Corrections": "grey"
+        },
+        "nodeShapes": {
+          "Video": "rectangle",
+          "Transcript": "document",
+          "Timing": "rounded",
+          "Preview": "diamond",
+          "Publish": "rounded",
+          "Corrections": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Video → Timing · Transcript → Timing · Timing → Preview · Preview → Publish · Preview → Corrections (out of sync) · Corrections → Timing"
+    },
+    {
+      "id": "d-triathlon",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Swim",
+          "First Transition",
+          "Bike",
+          "Second Transition",
+          "Run",
+          "Finish"
+        ],
+        "edges": [
+          "Swim>First Transition",
+          "First Transition>Bike",
+          "Bike>Second Transition",
+          "Second Transition>Run",
+          "Run>Finish"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Swim": "blue",
+          "First Transition": "orange",
+          "Bike": "grey",
+          "Second Transition": "orange",
+          "Run": "grey",
+          "Finish": "gold"
+        },
+        "nodeShapes": {
+          "Swim": "circle",
+          "First Transition": "diamond",
+          "Bike": "rounded",
+          "Second Transition": "diamond",
+          "Run": "rounded",
+          "Finish": "star"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Swim → First Transition · First Transition → Bike · Bike → Second Transition · Second Transition → Run · Run → Finish"
+    },
+    {
+      "id": "d-studio",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Mixer",
+          "Vocals",
+          "Guitar",
+          "Keyboard",
+          "Monitors",
+          "Recorder",
+          "Speakers"
+        ],
+        "edges": [
+          "Vocals>Mixer",
+          "Guitar>Mixer",
+          "Keyboard>Mixer",
+          "Mixer>Monitors",
+          "Mixer>Recorder",
+          "Mixer>Speakers"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Mixer": "navy",
+          "Vocals": "grey",
+          "Guitar": "grey",
+          "Keyboard": "grey",
+          "Monitors": "teal",
+          "Recorder": "red",
+          "Speakers": "teal"
+        },
+        "nodeShapes": {
+          "Mixer": "square",
+          "Vocals": "rounded",
+          "Guitar": "rounded",
+          "Keyboard": "rounded",
+          "Monitors": "rounded",
+          "Recorder": "circle",
+          "Speakers": "rounded"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Vocals → Mixer · Guitar → Mixer · Keyboard → Mixer · Mixer → Monitors · Mixer → Recorder · Mixer → Speakers"
+    },
+    {
+      "id": "d-archive",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Consent",
+          "Interview",
+          "Transcript",
+          "Review",
+          "Deposit"
+        ],
+        "edges": [
+          "Consent>Interview",
+          "Interview>Transcript",
+          "Transcript>Review",
+          "Review>Deposit"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Consent": "gold",
+          "Interview": "cyan",
+          "Transcript": "grey",
+          "Review": "grey",
+          "Deposit": "purple"
+        },
+        "nodeShapes": {
+          "Consent": "document",
+          "Interview": "callout",
+          "Transcript": "rounded",
+          "Review": "rounded",
+          "Deposit": "database"
+        },
+        "layout": "column"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Consent → Interview · Interview → Transcript · Transcript → Review · Review → Deposit"
+    },
+    {
+      "id": "d-brass",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Disassemble",
+          "Clean",
+          "Leak Test",
+          "Valve Repair",
+          "Polish",
+          "Case"
+        ],
+        "edges": [
+          "Disassemble>Clean",
+          "Clean>Leak Test",
+          "Leak Test>Valve Repair",
+          "Leak Test>Polish",
+          "Valve Repair>Leak Test",
+          "Polish>Case"
+        ],
+        "edgeLabels": {
+          "Leak Test>Polish": "sealed"
+        },
+        "colours": {
+          "Disassemble": "grey",
+          "Clean": "grey",
+          "Leak Test": "gold",
+          "Valve Repair": "red",
+          "Polish": "grey",
+          "Case": "green"
+        },
+        "nodeShapes": {
+          "Disassemble": "rounded",
+          "Clean": "rounded",
+          "Leak Test": "diamond",
+          "Valve Repair": "rounded",
+          "Polish": "rounded",
+          "Case": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Disassemble → Clean · Clean → Leak Test · Leak Test → Valve Repair · Leak Test → Polish (sealed) · Valve Repair → Leak Test · Polish → Case"
+    },
+    {
+      "id": "d-maple",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Buckets",
+          "Tubing",
+          "Collection Tank",
+          "Evaporator",
+          "Light Syrup",
+          "Dark Syrup"
+        ],
+        "edges": [
+          "Buckets>Collection Tank",
+          "Tubing>Collection Tank",
+          "Collection Tank>Evaporator",
+          "Evaporator>Light Syrup",
+          "Evaporator>Dark Syrup"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Buckets": "grey",
+          "Tubing": "grey",
+          "Collection Tank": "cyan",
+          "Evaporator": "orange",
+          "Light Syrup": "gold",
+          "Dark Syrup": "brown"
+        },
+        "nodeShapes": {
+          "Buckets": "rounded",
+          "Tubing": "rounded",
+          "Collection Tank": "database",
+          "Evaporator": "hexagon",
+          "Light Syrup": "rounded",
+          "Dark Syrup": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Buckets → Collection Tank · Tubing → Collection Tank · Collection Tank → Evaporator · Evaporator → Light Syrup · Evaporator → Dark Syrup"
+    },
+    {
+      "id": "d-bikes",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Dock",
+          "Unlock",
+          "Ride",
+          "Return",
+          "Inspection"
+        ],
+        "edges": [
+          "Dock>Unlock",
+          "Unlock>Ride",
+          "Ride>Return",
+          "Return>Inspection",
+          "Inspection>Dock"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Dock": "teal",
+          "Unlock": "grey",
+          "Ride": "green",
+          "Return": "grey",
+          "Inspection": "orange"
+        },
+        "nodeShapes": {
+          "Dock": "rounded",
+          "Unlock": "rounded",
+          "Ride": "circle",
+          "Return": "rounded",
+          "Inspection": "diamond"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Dock → Unlock · Unlock → Ride · Ride → Return · Return → Inspection · Inspection → Dock"
+    },
+    {
+      "id": "d-scout",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Bus Stop",
+          "Trailhead",
+          "Pass",
+          "Ridge",
+          "Valley",
+          "Camp"
+        ],
+        "edges": [
+          "Bus Stop>Trailhead",
+          "Trailhead>Pass",
+          "Pass>Ridge",
+          "Pass>Valley",
+          "Ridge>Camp",
+          "Valley>Camp"
+        ],
+        "edgeLabels": {
+          "Pass>Ridge": "steep"
+        },
+        "colours": {
+          "Bus Stop": "grey",
+          "Trailhead": "green",
+          "Pass": "orange",
+          "Ridge": "grey",
+          "Valley": "grey",
+          "Camp": "purple"
+        },
+        "nodeShapes": {
+          "Bus Stop": "rounded",
+          "Trailhead": "triangle",
+          "Pass": "diamond",
+          "Ridge": "rounded",
+          "Valley": "rounded",
+          "Camp": "star"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Bus Stop → Trailhead · Trailhead → Pass · Pass → Ridge (steep) · Pass → Valley · Ridge → Camp · Valley → Camp"
+    },
+    {
+      "id": "d-pantry",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Menu",
+          "Stock Check",
+          "Order",
+          "Delivery",
+          "Prep"
+        ],
+        "edges": [
+          "Menu>Stock Check",
+          "Stock Check>Order",
+          "Order>Delivery",
+          "Delivery>Prep",
+          "Stock Check>Prep"
+        ],
+        "edgeLabels": {
+          "Stock Check>Prep": "in stock"
+        },
+        "colours": {
+          "Menu": "grey",
+          "Stock Check": "gold",
+          "Order": "blue",
+          "Delivery": "grey",
+          "Prep": "green"
+        },
+        "nodeShapes": {
+          "Menu": "rounded",
+          "Stock Check": "diamond",
+          "Order": "document",
+          "Delivery": "rounded",
+          "Prep": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Menu → Stock Check · Stock Check → Order · Order → Delivery · Delivery → Prep · Stock Check → Prep (in stock)"
+    },
+    {
+      "id": "d-museum",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Kiosk",
+          "Paintings",
+          "Sculpture",
+          "Film",
+          "Textiles"
+        ],
+        "edges": [
+          "Kiosk>Paintings",
+          "Kiosk>Sculpture",
+          "Kiosk>Film",
+          "Kiosk>Textiles",
+          "Film>Kiosk"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Kiosk": "navy",
+          "Paintings": "violet",
+          "Sculpture": "violet",
+          "Film": "red",
+          "Textiles": "violet"
+        },
+        "nodeShapes": {
+          "Kiosk": "rectangle",
+          "Paintings": "rounded",
+          "Sculpture": "rounded",
+          "Film": "circle",
+          "Textiles": "rounded"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Kiosk → Paintings · Kiosk → Sculpture · Kiosk → Film · Kiosk → Textiles · Film → Kiosk"
+    },
+    {
+      "id": "d-lathe",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Blank",
+          "Turning",
+          "Sanding",
+          "Oil",
+          "Final Check"
+        ],
+        "edges": [
+          "Blank>Turning",
+          "Turning>Sanding",
+          "Sanding>Oil",
+          "Oil>Final Check"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Blank": "brown",
+          "Turning": "teal",
+          "Sanding": "grey",
+          "Oil": "grey",
+          "Final Check": "gold"
+        },
+        "nodeShapes": {
+          "Blank": "rectangle",
+          "Turning": "circle",
+          "Sanding": "rounded",
+          "Oil": "rounded",
+          "Final Check": "diamond"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Blank → Turning · Turning → Sanding · Sanding → Oil · Oil → Final Check"
+    },
+    {
+      "id": "d-rumour",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Tip",
+          "Source Check",
+          "Second Source",
+          "Hold",
+          "Editor"
+        ],
+        "edges": [
+          "Tip>Source Check",
+          "Source Check>Second Source",
+          "Source Check>Hold",
+          "Second Source>Editor",
+          "Hold>Source Check"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Tip": "cyan",
+          "Source Check": "orange",
+          "Second Source": "grey",
+          "Hold": "red",
+          "Editor": "green"
+        },
+        "nodeShapes": {
+          "Tip": "callout",
+          "Source Check": "diamond",
+          "Second Source": "rounded",
+          "Hold": "octagon",
+          "Editor": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Tip → Source Check · Source Check → Second Source · Source Check → Hold · Second Source → Editor · Hold → Source Check"
+    },
+    {
+      "id": "d-rain",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Pond",
+          "Evaporation",
+          "Clouds",
+          "Rain",
+          "Runoff"
+        ],
+        "edges": [
+          "Pond>Evaporation",
+          "Evaporation>Clouds",
+          "Clouds>Rain",
+          "Rain>Runoff",
+          "Runoff>Pond"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Pond": "cyan",
+          "Evaporation": "grey",
+          "Clouds": "blue",
+          "Rain": "teal",
+          "Runoff": "grey"
+        },
+        "nodeShapes": {
+          "Pond": "ellipse",
+          "Evaporation": "rounded",
+          "Clouds": "cloud",
+          "Rain": "rounded",
+          "Runoff": "rounded"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Pond → Evaporation · Evaporation → Clouds · Clouds → Rain · Rain → Runoff · Runoff → Pond"
+    },
+    {
+      "id": "d-remix",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Drums",
+          "Bass",
+          "Synth",
+          "Voice",
+          "Session",
+          "Remix",
+          "Instrumental"
+        ],
+        "edges": [
+          "Drums>Session",
+          "Bass>Session",
+          "Synth>Session",
+          "Voice>Session",
+          "Session>Remix",
+          "Session>Instrumental"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Drums": "gold",
+          "Bass": "gold",
+          "Synth": "violet",
+          "Voice": "violet",
+          "Session": "blue",
+          "Remix": "grey",
+          "Instrumental": "grey"
+        },
+        "nodeShapes": {
+          "Drums": "circle",
+          "Bass": "circle",
+          "Synth": "square",
+          "Voice": "square",
+          "Session": "database",
+          "Remix": "rounded",
+          "Instrumental": "rounded"
+        },
+        "layout": "grid"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Drums → Session · Bass → Session · Synth → Session · Voice → Session · Session → Remix · Session → Instrumental"
+    },
+    {
+      "id": "d-garden",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Borrow",
+          "Sow",
+          "Grow",
+          "Harvest",
+          "Dry",
+          "Donate"
+        ],
+        "edges": [
+          "Borrow>Sow",
+          "Sow>Grow",
+          "Grow>Harvest",
+          "Harvest>Dry",
+          "Dry>Donate",
+          "Donate>Borrow"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Borrow": "blue",
+          "Sow": "grey",
+          "Grow": "green",
+          "Harvest": "orange",
+          "Dry": "grey",
+          "Donate": "blue"
+        },
+        "nodeShapes": {
+          "Borrow": "document",
+          "Sow": "rounded",
+          "Grow": "circle",
+          "Harvest": "star",
+          "Dry": "rounded",
+          "Donate": "document"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Borrow → Sow · Sow → Grow · Grow → Harvest · Harvest → Dry · Dry → Donate · Donate → Borrow"
+    },
+    {
+      "id": "d-film",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Inspect",
+          "Clean",
+          "Scan",
+          "Metadata",
+          "Vault"
+        ],
+        "edges": [
+          "Inspect>Clean",
+          "Clean>Scan",
+          "Scan>Metadata",
+          "Metadata>Vault"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Inspect": "grey",
+          "Clean": "grey",
+          "Scan": "purple",
+          "Metadata": "gold",
+          "Vault": "navy"
+        },
+        "nodeShapes": {
+          "Inspect": "rounded",
+          "Clean": "rounded",
+          "Scan": "rectangle",
+          "Metadata": "note",
+          "Vault": "database"
+        },
+        "layout": "column"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Inspect → Clean · Clean → Scan · Scan → Metadata · Metadata → Vault"
+    },
+    {
+      "id": "d-samples",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Field Team",
+          "Lab Desk",
+          "Chemistry",
+          "Microscopy",
+          "Report"
+        ],
+        "edges": [
+          "Field Team>Lab Desk",
+          "Lab Desk>Chemistry",
+          "Lab Desk>Microscopy",
+          "Chemistry>Report",
+          "Microscopy>Report",
+          "Report>Field Team"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Field Team": "grey",
+          "Lab Desk": "blue",
+          "Chemistry": "violet",
+          "Microscopy": "teal",
+          "Report": "green"
+        },
+        "nodeShapes": {
+          "Field Team": "rounded",
+          "Lab Desk": "rounded",
+          "Chemistry": "hexagon",
+          "Microscopy": "circle",
+          "Report": "document"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 5 nodes and 6 arrows. Field Team → Lab Desk · Lab Desk → Chemistry · Lab Desk → Microscopy · Chemistry → Report · Microscopy → Report · Report → Field Team"
+    },
+    {
+      "id": "d-night-shift",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 4,
+        "labels": [
+          "Day Shift",
+          "Briefing",
+          "Key Transfer",
+          "Night Shift"
+        ],
+        "edges": [
+          "Day Shift>Briefing",
+          "Briefing>Key Transfer",
+          "Key Transfer>Night Shift"
+        ],
+        "edgeLabels": {
+          "Briefing>Key Transfer": "sign here"
+        },
+        "colours": {
+          "Day Shift": "gold",
+          "Briefing": "teal",
+          "Key Transfer": "grey",
+          "Night Shift": "navy"
+        },
+        "nodeShapes": {
+          "Day Shift": "circle",
+          "Briefing": "callout",
+          "Key Transfer": "rounded",
+          "Night Shift": "circle"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 4 nodes and 3 arrows. Day Shift → Briefing · Briefing → Key Transfer (sign here) · Key Transfer → Night Shift"
+    },
+    {
+      "id": "d-hotline",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Call",
+          "Language Choice",
+          "English Desk",
+          "Spanish Desk",
+          "Interpreter"
+        ],
+        "edges": [
+          "Call>Language Choice",
+          "Language Choice>English Desk",
+          "Language Choice>Spanish Desk",
+          "Language Choice>Interpreter",
+          "Interpreter>Spanish Desk"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Call": "blue",
+          "Language Choice": "purple",
+          "English Desk": "grey",
+          "Spanish Desk": "grey",
+          "Interpreter": "orange"
+        },
+        "nodeShapes": {
+          "Call": "callout",
+          "Language Choice": "diamond",
+          "English Desk": "rounded",
+          "Spanish Desk": "rounded",
+          "Interpreter": "hexagon"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Call → Language Choice · Language Choice → English Desk · Language Choice → Spanish Desk · Language Choice → Interpreter · Interpreter → Spanish Desk"
+    },
+    {
+      "id": "d-homegrid",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Inverter",
+          "Solar",
+          "Battery",
+          "Grid",
+          "House"
+        ],
+        "edges": [
+          "Solar>Inverter",
+          "Battery>Inverter",
+          "Grid>Inverter",
+          "Inverter>House",
+          "Inverter>Battery"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Inverter": "orange",
+          "Solar": "gold",
+          "Battery": "green",
+          "Grid": "blue",
+          "House": "grey"
+        },
+        "nodeShapes": {
+          "Inverter": "hexagon",
+          "Solar": "star",
+          "Battery": "rectangle",
+          "Grid": "cloud",
+          "House": "rounded"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Solar → Inverter · Battery → Inverter · Grid → Inverter · Inverter → House · Inverter → Battery"
+    },
+    {
+      "id": "d-swap",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Check In",
+          "Tag Table",
+          "Clothes",
+          "Books",
+          "Games",
+          "Swap Desk",
+          "Donation Bin"
+        ],
+        "edges": [
+          "Check In>Tag Table",
+          "Tag Table>Clothes",
+          "Tag Table>Books",
+          "Tag Table>Games",
+          "Clothes>Swap Desk",
+          "Books>Swap Desk",
+          "Games>Swap Desk",
+          "Swap Desk>Donation Bin"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Check In": "blue",
+          "Tag Table": "gold",
+          "Clothes": "grey",
+          "Books": "grey",
+          "Games": "grey",
+          "Swap Desk": "grey",
+          "Donation Bin": "green"
+        },
+        "nodeShapes": {
+          "Check In": "circle",
+          "Tag Table": "note",
+          "Clothes": "rounded",
+          "Books": "rounded",
+          "Games": "rounded",
+          "Swap Desk": "rounded",
+          "Donation Bin": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 7 nodes and 8 arrows. Check In → Tag Table · Tag Table → Clothes · Tag Table → Books · Tag Table → Games · Clothes → Swap Desk · Books → Swap Desk · Games → Swap Desk · Swap Desk → Donation Bin"
+    },
+    {
+      "id": "d-compost",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Kitchen Scraps",
+          "Leaves",
+          "Heap",
+          "Compost",
+          "Garden"
+        ],
+        "edges": [
+          "Kitchen Scraps>Heap",
+          "Leaves>Heap",
+          "Heap>Compost",
+          "Compost>Garden",
+          "Garden>Kitchen Scraps"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Kitchen Scraps": "orange",
+          "Leaves": "green",
+          "Heap": "brown",
+          "Compost": "grey",
+          "Garden": "teal"
+        },
+        "nodeShapes": {
+          "Kitchen Scraps": "rounded",
+          "Leaves": "ellipse",
+          "Heap": "triangle",
+          "Compost": "rounded",
+          "Garden": "circle"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Kitchen Scraps → Heap · Leaves → Heap · Heap → Compost · Compost → Garden · Garden → Kitchen Scraps"
+    },
+    {
+      "id": "d-camera",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Card Reader",
+          "Import",
+          "Backup",
+          "Selection",
+          "Edit",
+          "Delivery",
+          "Archive"
+        ],
+        "edges": [
+          "Card Reader>Import",
+          "Import>Backup",
+          "Import>Selection",
+          "Selection>Edit",
+          "Edit>Delivery",
+          "Backup>Archive"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Card Reader": "grey",
+          "Import": "teal",
+          "Backup": "blue",
+          "Selection": "grey",
+          "Edit": "grey",
+          "Delivery": "purple",
+          "Archive": "blue"
+        },
+        "nodeShapes": {
+          "Card Reader": "rectangle",
+          "Import": "circle",
+          "Backup": "database",
+          "Selection": "rounded",
+          "Edit": "rounded",
+          "Delivery": "cloud",
+          "Archive": "database"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Card Reader → Import · Import → Backup · Import → Selection · Selection → Edit · Edit → Delivery · Backup → Archive"
+    },
+    {
+      "id": "d-laundry",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Floor One",
+          "Floor Two",
+          "Collection",
+          "Wash",
+          "Fold"
+        ],
+        "edges": [
+          "Floor One>Collection",
+          "Floor Two>Collection",
+          "Collection>Wash",
+          "Wash>Fold",
+          "Fold>Floor One",
+          "Fold>Floor Two"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Floor One": "blue",
+          "Floor Two": "blue",
+          "Collection": "purple",
+          "Wash": "cyan",
+          "Fold": "grey"
+        },
+        "nodeShapes": {
+          "Floor One": "rounded",
+          "Floor Two": "rounded",
+          "Collection": "diamond",
+          "Wash": "circle",
+          "Fold": "rounded"
+        },
+        "layout": "grid"
+      },
+      "reply": "Drew 5 nodes and 6 arrows. Floor One → Collection · Floor Two → Collection · Collection → Wash · Wash → Fold · Fold → Floor One · Fold → Floor Two"
+    },
+    {
+      "id": "d-stock",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Shelf",
+          "Condition",
+          "Clearance",
+          "Wholesaler",
+          "Credit"
+        ],
+        "edges": [
+          "Shelf>Condition",
+          "Condition>Clearance",
+          "Condition>Wholesaler",
+          "Wholesaler>Credit"
+        ],
+        "edgeLabels": {
+          "Condition>Wholesaler": "unopened"
+        },
+        "colours": {
+          "Shelf": "grey",
+          "Condition": "orange",
+          "Clearance": "gold",
+          "Wholesaler": "grey",
+          "Credit": "green"
+        },
+        "nodeShapes": {
+          "Shelf": "rounded",
+          "Condition": "diamond",
+          "Clearance": "star",
+          "Wholesaler": "rounded",
+          "Credit": "document"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Shelf → Condition · Condition → Clearance · Condition → Wholesaler (unopened) · Wholesaler → Credit"
+    },
+    {
+      "id": "d-choir",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Warm Up",
+          "Section Work",
+          "Full Choir",
+          "Recording",
+          "Notes"
+        ],
+        "edges": [
+          "Warm Up>Section Work",
+          "Section Work>Full Choir",
+          "Full Choir>Recording",
+          "Recording>Notes"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Warm Up": "orange",
+          "Section Work": "grey",
+          "Full Choir": "blue",
+          "Recording": "red",
+          "Notes": "yellow"
+        },
+        "nodeShapes": {
+          "Warm Up": "ellipse",
+          "Section Work": "rounded",
+          "Full Choir": "circle",
+          "Recording": "rounded",
+          "Notes": "note"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Warm Up → Section Work · Section Work → Full Choir · Full Choir → Recording · Recording → Notes"
+    },
+    {
+      "id": "d-referee",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Paper",
+          "Chair",
+          "Reader One",
+          "Reader Two",
+          "Decision",
+          "Accept",
+          "Revise"
+        ],
+        "edges": [
+          "Paper>Chair",
+          "Chair>Reader One",
+          "Chair>Reader Two",
+          "Reader One>Decision",
+          "Reader Two>Decision",
+          "Decision>Accept",
+          "Decision>Revise",
+          "Revise>Paper"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Paper": "blue",
+          "Chair": "grey",
+          "Reader One": "grey",
+          "Reader Two": "grey",
+          "Decision": "gold",
+          "Accept": "green",
+          "Revise": "orange"
+        },
+        "nodeShapes": {
+          "Paper": "document",
+          "Chair": "rounded",
+          "Reader One": "rounded",
+          "Reader Two": "rounded",
+          "Decision": "diamond",
+          "Accept": "star",
+          "Revise": "rounded"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 7 nodes and 8 arrows. Paper → Chair · Chair → Reader One · Chair → Reader Two · Reader One → Decision · Reader Two → Decision · Decision → Accept · Decision → Revise · Revise → Paper"
+    },
+    {
+      "id": "d-radio",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Microphone",
+          "Preamp",
+          "Delay",
+          "Transmitter",
+          "Listener"
+        ],
+        "edges": [
+          "Microphone>Preamp",
+          "Preamp>Delay",
+          "Delay>Transmitter",
+          "Transmitter>Listener"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Microphone": "red",
+          "Preamp": "grey",
+          "Delay": "orange",
+          "Transmitter": "navy",
+          "Listener": "green"
+        },
+        "nodeShapes": {
+          "Microphone": "circle",
+          "Preamp": "rounded",
+          "Delay": "square",
+          "Transmitter": "triangle",
+          "Listener": "callout"
+        },
+        "layout": "column"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Microphone → Preamp · Preamp → Delay · Delay → Transmitter · Transmitter → Listener"
+    },
+    {
+      "id": "d-packing",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Kiln",
+          "Inspection",
+          "Rejects",
+          "Wrapping",
+          "Card",
+          "Carton",
+          "Dispatch"
+        ],
+        "edges": [
+          "Kiln>Inspection",
+          "Inspection>Rejects",
+          "Inspection>Wrapping",
+          "Wrapping>Carton",
+          "Card>Carton",
+          "Carton>Dispatch"
+        ],
+        "edgeLabels": {
+          "Inspection>Rejects": "cracked"
+        },
+        "colours": {
+          "Kiln": "red",
+          "Inspection": "orange",
+          "Rejects": "grey",
+          "Wrapping": "grey",
+          "Card": "purple",
+          "Carton": "brown",
+          "Dispatch": "grey"
+        },
+        "nodeShapes": {
+          "Kiln": "hexagon",
+          "Inspection": "diamond",
+          "Rejects": "rounded",
+          "Wrapping": "rounded",
+          "Card": "document",
+          "Carton": "rounded",
+          "Dispatch": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Kiln → Inspection · Inspection → Rejects (cracked) · Inspection → Wrapping · Wrapping → Carton · Card → Carton · Carton → Dispatch"
+    },
+    {
+      "id": "d-backstage",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 4,
+        "labels": [
+          "Cue Desk",
+          "Lights",
+          "Sound",
+          "Curtain"
+        ],
+        "edges": [
+          "Cue Desk>Lights",
+          "Cue Desk>Sound",
+          "Cue Desk>Curtain",
+          "Lights>Cue Desk",
+          "Sound>Cue Desk",
+          "Curtain>Cue Desk"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Cue Desk": "purple",
+          "Lights": "yellow",
+          "Sound": "blue",
+          "Curtain": "red"
+        },
+        "nodeShapes": {
+          "Cue Desk": "hexagon",
+          "Lights": "star",
+          "Sound": "circle",
+          "Curtain": "rectangle"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 4 nodes and 6 arrows. Cue Desk → Lights · Cue Desk → Sound · Cue Desk → Curtain · Lights → Cue Desk · Sound → Cue Desk · Curtain → Cue Desk"
+    },
+    {
+      "id": "d-grove",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Pruning",
+          "Blossom",
+          "Fruit Set",
+          "Picking",
+          "Rest"
+        ],
+        "edges": [
+          "Pruning>Blossom",
+          "Blossom>Fruit Set",
+          "Fruit Set>Picking",
+          "Picking>Rest",
+          "Rest>Pruning"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Pruning": "grey",
+          "Blossom": "pink",
+          "Fruit Set": "grey",
+          "Picking": "orange",
+          "Rest": "blue"
+        },
+        "nodeShapes": {
+          "Pruning": "rounded",
+          "Blossom": "star",
+          "Fruit Set": "rounded",
+          "Picking": "circle",
+          "Rest": "ellipse"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Pruning → Blossom · Blossom → Fruit Set · Fruit Set → Picking · Picking → Rest · Rest → Pruning"
+    },
+    {
+      "id": "d-fault",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Complaint",
+          "Router Check",
+          "Restart",
+          "Line Test",
+          "Provider"
+        ],
+        "edges": [
+          "Complaint>Router Check",
+          "Router Check>Restart",
+          "Restart>Router Check",
+          "Router Check>Line Test",
+          "Line Test>Provider"
+        ],
+        "edgeLabels": {
+          "Router Check>Line Test": "power is on"
+        },
+        "colours": {
+          "Complaint": "blue",
+          "Router Check": "orange",
+          "Restart": "purple",
+          "Line Test": "grey",
+          "Provider": "grey"
+        },
+        "nodeShapes": {
+          "Complaint": "callout",
+          "Router Check": "diamond",
+          "Restart": "circle",
+          "Line Test": "rounded",
+          "Provider": "cloud"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Complaint → Router Check · Router Check → Restart · Restart → Router Check · Router Check → Line Test (power is on) · Line Test → Provider"
+    },
+    {
+      "id": "d-curtains",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Measurements",
+          "Estimate",
+          "Fabric",
+          "Cutting",
+          "Sewing",
+          "Installation"
+        ],
+        "edges": [
+          "Measurements>Estimate",
+          "Estimate>Fabric",
+          "Fabric>Cutting",
+          "Cutting>Sewing",
+          "Sewing>Installation"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Measurements": "blue",
+          "Estimate": "gold",
+          "Fabric": "violet",
+          "Cutting": "grey",
+          "Sewing": "grey",
+          "Installation": "green"
+        },
+        "nodeShapes": {
+          "Measurements": "note",
+          "Estimate": "document",
+          "Fabric": "rectangle",
+          "Cutting": "rounded",
+          "Sewing": "rounded",
+          "Installation": "star"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Measurements → Estimate · Estimate → Fabric · Fabric → Cutting · Cutting → Sewing · Sewing → Installation"
+    },
+    {
+      "id": "d-space",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Relay",
+          "Rover",
+          "Orbiter",
+          "Earth Station",
+          "Backup Dish"
+        ],
+        "edges": [
+          "Rover>Relay",
+          "Orbiter>Relay",
+          "Relay>Earth Station",
+          "Relay>Backup Dish",
+          "Earth Station>Relay"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Relay": "purple",
+          "Rover": "orange",
+          "Orbiter": "blue",
+          "Earth Station": "grey",
+          "Backup Dish": "grey"
+        },
+        "nodeShapes": {
+          "Relay": "hexagon",
+          "Rover": "square",
+          "Orbiter": "circle",
+          "Earth Station": "rounded",
+          "Backup Dish": "rounded"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Rover → Relay · Orbiter → Relay · Relay → Earth Station · Relay → Backup Dish · Earth Station → Relay"
+    },
+    {
+      "id": "d-strings",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Tune",
+          "Scales",
+          "Etude",
+          "Record",
+          "Listen"
+        ],
+        "edges": [
+          "Tune>Scales",
+          "Scales>Etude",
+          "Etude>Record",
+          "Record>Listen",
+          "Listen>Tune"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Tune": "green",
+          "Scales": "grey",
+          "Etude": "grey",
+          "Record": "red",
+          "Listen": "teal"
+        },
+        "nodeShapes": {
+          "Tune": "circle",
+          "Scales": "rounded",
+          "Etude": "rounded",
+          "Record": "circle",
+          "Listen": "callout"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Tune → Scales · Scales → Etude · Etude → Record · Record → Listen · Listen → Tune"
+    },
+    {
+      "id": "d-survey",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Paper Forms",
+          "Online Forms",
+          "Combine",
+          "Remove Duplicates",
+          "Analysis",
+          "Charts",
+          "Summary"
+        ],
+        "edges": [
+          "Paper Forms>Combine",
+          "Online Forms>Combine",
+          "Combine>Remove Duplicates",
+          "Remove Duplicates>Analysis",
+          "Analysis>Charts",
+          "Analysis>Summary"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Paper Forms": "grey",
+          "Online Forms": "grey",
+          "Combine": "teal",
+          "Remove Duplicates": "orange",
+          "Analysis": "grey",
+          "Charts": "grey",
+          "Summary": "navy"
+        },
+        "nodeShapes": {
+          "Paper Forms": "rounded",
+          "Online Forms": "rounded",
+          "Combine": "database",
+          "Remove Duplicates": "diamond",
+          "Analysis": "rounded",
+          "Charts": "rounded",
+          "Summary": "document"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Paper Forms → Combine · Online Forms → Combine · Combine → Remove Duplicates · Remove Duplicates → Analysis · Analysis → Charts · Analysis → Summary"
+    },
+    {
+      "id": "d-artfair",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Entrance",
+          "Painting",
+          "Ceramics",
+          "Printmaking",
+          "Glass",
+          "Cafe"
+        ],
+        "edges": [
+          "Entrance>Painting",
+          "Entrance>Ceramics",
+          "Painting>Printmaking",
+          "Ceramics>Glass",
+          "Printmaking>Cafe",
+          "Glass>Cafe"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Entrance": "green",
+          "Painting": "blue",
+          "Ceramics": "blue",
+          "Printmaking": "purple",
+          "Glass": "purple",
+          "Cafe": "orange"
+        },
+        "nodeShapes": {
+          "Entrance": "triangle",
+          "Painting": "rectangle",
+          "Ceramics": "rectangle",
+          "Printmaking": "square",
+          "Glass": "square",
+          "Cafe": "circle"
+        },
+        "layout": "grid"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Entrance → Painting · Entrance → Ceramics · Painting → Printmaking · Ceramics → Glass · Printmaking → Cafe · Glass → Cafe"
+    },
+    {
+      "id": "d-reheating",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Boiler",
+          "Supply",
+          "Main Valve",
+          "Radiators",
+          "Return Pipe"
+        ],
+        "edges": [
+          "Boiler>Supply",
+          "Supply>Main Valve",
+          "Main Valve>Radiators",
+          "Radiators>Return Pipe",
+          "Return Pipe>Boiler"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Boiler": "red",
+          "Supply": "orange",
+          "Main Valve": "gold",
+          "Radiators": "brown",
+          "Return Pipe": "blue"
+        },
+        "nodeShapes": {
+          "Boiler": "hexagon",
+          "Supply": "rounded",
+          "Main Valve": "diamond",
+          "Radiators": "rectangle",
+          "Return Pipe": "rounded"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Boiler → Supply · Supply → Main Valve · Main Valve → Radiators · Radiators → Return Pipe · Return Pipe → Boiler"
+    },
+    {
+      "id": "d-language",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "New Word",
+          "Recall",
+          "Example",
+          "Hint",
+          "Review"
+        ],
+        "edges": [
+          "New Word>Recall",
+          "Recall>Example",
+          "Recall>Hint",
+          "Hint>Recall",
+          "Example>Review"
+        ],
+        "edgeLabels": {
+          "Recall>Hint": "stuck"
+        },
+        "colours": {
+          "New Word": "cyan",
+          "Recall": "orange",
+          "Example": "grey",
+          "Hint": "purple",
+          "Review": "green"
+        },
+        "nodeShapes": {
+          "New Word": "note",
+          "Recall": "diamond",
+          "Example": "rounded",
+          "Hint": "callout",
+          "Review": "star"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. New Word → Recall · Recall → Example · Recall → Hint (stuck) · Hint → Recall · Example → Review"
+    },
+    {
+      "id": "d-cue",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Camera One",
+          "Camera Two",
+          "Slow Motion",
+          "Producer",
+          "Live",
+          "Replay",
+          "Archive"
+        ],
+        "edges": [
+          "Camera One>Producer",
+          "Camera Two>Producer",
+          "Slow Motion>Producer",
+          "Producer>Live",
+          "Producer>Replay",
+          "Replay>Archive"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Camera One": "navy",
+          "Camera Two": "navy",
+          "Slow Motion": "blue",
+          "Producer": "orange",
+          "Live": "red",
+          "Replay": "grey",
+          "Archive": "purple"
+        },
+        "nodeShapes": {
+          "Camera One": "rectangle",
+          "Camera Two": "rectangle",
+          "Slow Motion": "ellipse",
+          "Producer": "diamond",
+          "Live": "rounded",
+          "Replay": "rounded",
+          "Archive": "database"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Camera One → Producer · Camera Two → Producer · Slow Motion → Producer · Producer → Live · Producer → Replay · Replay → Archive"
+    },
+    {
+      "id": "d-board",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Proposal",
+          "Notice",
+          "Hearing",
+          "Amendments",
+          "Vote",
+          "Minutes"
+        ],
+        "edges": [
+          "Proposal>Notice",
+          "Notice>Hearing",
+          "Hearing>Amendments",
+          "Amendments>Vote",
+          "Vote>Minutes"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Proposal": "navy",
+          "Notice": "grey",
+          "Hearing": "teal",
+          "Amendments": "grey",
+          "Vote": "gold",
+          "Minutes": "navy"
+        },
+        "nodeShapes": {
+          "Proposal": "document",
+          "Notice": "rounded",
+          "Hearing": "callout",
+          "Amendments": "rounded",
+          "Vote": "diamond",
+          "Minutes": "document"
+        },
+        "layout": "column"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Proposal → Notice · Notice → Hearing · Hearing → Amendments · Amendments → Vote · Vote → Minutes"
+    },
+    {
+      "id": "d-cider",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Apples",
+          "Mill",
+          "Press",
+          "Juice",
+          "Pulp",
+          "Barrel",
+          "Compost"
+        ],
+        "edges": [
+          "Apples>Mill",
+          "Mill>Press",
+          "Press>Juice",
+          "Press>Pulp",
+          "Juice>Barrel",
+          "Pulp>Compost"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Apples": "green",
+          "Mill": "grey",
+          "Press": "orange",
+          "Juice": "grey",
+          "Pulp": "grey",
+          "Barrel": "brown",
+          "Compost": "teal"
+        },
+        "nodeShapes": {
+          "Apples": "circle",
+          "Mill": "rounded",
+          "Press": "hexagon",
+          "Juice": "rounded",
+          "Pulp": "rounded",
+          "Barrel": "database",
+          "Compost": "triangle"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Apples → Mill · Mill → Press · Press → Juice · Press → Pulp · Juice → Barrel · Pulp → Compost"
+    },
+    {
+      "id": "d-parking",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Station",
+          "Hotel",
+          "Arena",
+          "Conference Hall",
+          "Garage"
+        ],
+        "edges": [
+          "Station>Hotel",
+          "Station>Arena",
+          "Station>Conference Hall",
+          "Station>Garage",
+          "Garage>Station"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Station": "navy",
+          "Hotel": "teal",
+          "Arena": "green",
+          "Conference Hall": "teal",
+          "Garage": "grey"
+        },
+        "nodeShapes": {
+          "Station": "square",
+          "Hotel": "rectangle",
+          "Arena": "ellipse",
+          "Conference Hall": "rectangle",
+          "Garage": "rounded"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 5 nodes and 5 arrows. Station → Hotel · Station → Arena · Station → Conference Hall · Station → Garage · Garage → Station"
+    },
+    {
+      "id": "d-conveyor",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Belt",
+          "Scanner",
+          "Glass",
+          "Metal",
+          "Other",
+          "Manual Check"
+        ],
+        "edges": [
+          "Belt>Scanner",
+          "Scanner>Glass",
+          "Scanner>Metal",
+          "Scanner>Other",
+          "Other>Manual Check",
+          "Manual Check>Belt"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Belt": "grey",
+          "Scanner": "purple",
+          "Glass": "teal",
+          "Metal": "grey",
+          "Other": "grey",
+          "Manual Check": "gold"
+        },
+        "nodeShapes": {
+          "Belt": "rounded",
+          "Scanner": "diamond",
+          "Glass": "rounded",
+          "Metal": "rounded",
+          "Other": "rounded",
+          "Manual Check": "hexagon"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Belt → Scanner · Scanner → Glass · Scanner → Metal · Scanner → Other · Other → Manual Check · Manual Check → Belt"
+    },
+    {
+      "id": "d-dance",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 4,
+        "labels": [
+          "Step",
+          "Slide",
+          "Turn",
+          "Clap"
+        ],
+        "edges": [
+          "Step>Slide",
+          "Slide>Turn",
+          "Turn>Clap",
+          "Clap>Step"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Step": "navy",
+          "Slide": "blue",
+          "Turn": "orange",
+          "Clap": "gold"
+        },
+        "nodeShapes": {
+          "Step": "circle",
+          "Slide": "chevron",
+          "Turn": "diamond",
+          "Clap": "star"
+        },
+        "layout": "ring"
+      },
+      "reply": "Drew 4 nodes and 4 arrows. Step → Slide · Slide → Turn · Turn → Clap · Clap → Step"
+    },
+    {
+      "id": "d-share",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Sketch",
+          "Prototype",
+          "Review",
+          "Changes",
+          "Release",
+          "Public Link"
+        ],
+        "edges": [
+          "Sketch>Prototype",
+          "Prototype>Review",
+          "Review>Changes",
+          "Review>Release",
+          "Changes>Prototype",
+          "Release>Public Link"
+        ],
+        "edgeLabels": {
+          "Review>Release": "approved"
+        },
+        "colours": {
+          "Sketch": "blue",
+          "Prototype": "grey",
+          "Review": "violet",
+          "Changes": "orange",
+          "Release": "grey",
+          "Public Link": "green"
+        },
+        "nodeShapes": {
+          "Sketch": "note",
+          "Prototype": "rounded",
+          "Review": "diamond",
+          "Changes": "rounded",
+          "Release": "rounded",
+          "Public Link": "cloud"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Sketch → Prototype · Prototype → Review · Review → Changes · Review → Release (approved) · Changes → Prototype · Release → Public Link"
+    },
+    {
+      "id": "d-report",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Monday",
+          "Wednesday",
+          "Friday",
+          "Totals",
+          "Coordinator",
+          "Treasurer"
+        ],
+        "edges": [
+          "Monday>Totals",
+          "Wednesday>Totals",
+          "Friday>Totals",
+          "Totals>Coordinator",
+          "Totals>Treasurer"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Monday": "cyan",
+          "Wednesday": "cyan",
+          "Friday": "cyan",
+          "Totals": "navy",
+          "Coordinator": "orange",
+          "Treasurer": "orange"
+        },
+        "nodeShapes": {
+          "Monday": "square",
+          "Wednesday": "square",
+          "Friday": "square",
+          "Totals": "database",
+          "Coordinator": "circle",
+          "Treasurer": "circle"
+        },
+        "layout": "grid"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Monday → Totals · Wednesday → Totals · Friday → Totals · Totals → Coordinator · Totals → Treasurer"
+    },
+    {
+      "id": "d-bread",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Starter",
+          "Mix",
+          "Rest",
+          "Shape",
+          "Proof",
+          "Bake"
+        ],
+        "edges": [
+          "Starter>Mix",
+          "Mix>Rest",
+          "Rest>Shape",
+          "Shape>Proof",
+          "Proof>Bake"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Starter": "gold",
+          "Mix": "grey",
+          "Rest": "grey",
+          "Shape": "brown",
+          "Proof": "grey",
+          "Bake": "orange"
+        },
+        "nodeShapes": {
+          "Starter": "circle",
+          "Mix": "rounded",
+          "Rest": "rounded",
+          "Shape": "ellipse",
+          "Proof": "rounded",
+          "Bake": "hexagon"
+        },
+        "layout": "column"
+      },
+      "reply": "Drew 6 nodes and 5 arrows. Starter → Mix · Mix → Rest · Rest → Shape · Shape → Proof · Proof → Bake"
+    },
+    {
+      "id": "d-despatch",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Dispatch",
+          "East Team",
+          "West Team",
+          "North Team",
+          "Customer"
+        ],
+        "edges": [
+          "East Team>Dispatch",
+          "West Team>Dispatch",
+          "Dispatch>North Team",
+          "Dispatch>East Team",
+          "Dispatch>West Team",
+          "Dispatch>Customer"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Dispatch": "purple",
+          "East Team": "blue",
+          "West Team": "blue",
+          "North Team": "blue",
+          "Customer": "green"
+        },
+        "nodeShapes": {
+          "Dispatch": "diamond",
+          "East Team": "circle",
+          "West Team": "circle",
+          "North Team": "circle",
+          "Customer": "callout"
+        },
+        "layout": "hub"
+      },
+      "reply": "Drew 5 nodes and 6 arrows. East Team → Dispatch · West Team → Dispatch · Dispatch → North Team · Dispatch → East Team · Dispatch → West Team · Dispatch → Customer"
+    },
+    {
+      "id": "d-workshop",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Strip",
+          "Sand",
+          "Seal",
+          "Wax",
+          "Buff"
+        ],
+        "edges": [
+          "Strip>Sand",
+          "Sand>Seal",
+          "Seal>Wax",
+          "Wax>Buff"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Strip": "orange",
+          "Sand": "grey",
+          "Seal": "navy",
+          "Wax": "grey",
+          "Buff": "gold"
+        },
+        "nodeShapes": {
+          "Strip": "trapezoid",
+          "Sand": "rounded",
+          "Seal": "shield",
+          "Wax": "rounded",
+          "Buff": "star"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Strip → Sand · Sand → Seal · Seal → Wax · Wax → Buff"
+    },
+    {
+      "id": "d-gallery",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Offer",
+          "Curator",
+          "Decline",
+          "Contract",
+          "Transport",
+          "Installation",
+          "Return"
+        ],
+        "edges": [
+          "Offer>Curator",
+          "Curator>Decline",
+          "Curator>Contract",
+          "Contract>Transport",
+          "Transport>Installation",
+          "Installation>Return"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Offer": "cyan",
+          "Curator": "orange",
+          "Decline": "red",
+          "Contract": "grey",
+          "Transport": "grey",
+          "Installation": "teal",
+          "Return": "grey"
+        },
+        "nodeShapes": {
+          "Offer": "document",
+          "Curator": "diamond",
+          "Decline": "octagon",
+          "Contract": "rounded",
+          "Transport": "rounded",
+          "Installation": "star",
+          "Return": "rounded"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 7 nodes and 6 arrows. Offer → Curator · Curator → Decline · Curator → Contract · Contract → Transport · Transport → Installation · Installation → Return"
+    },
+    {
+      "id": "d-stream",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 7,
+        "labels": [
+          "Spring",
+          "Brook",
+          "Creek",
+          "Wetland",
+          "Canal",
+          "Estuary",
+          "Sea"
+        ],
+        "edges": [
+          "Spring>Creek",
+          "Brook>Creek",
+          "Creek>Wetland",
+          "Creek>Canal",
+          "Wetland>Estuary",
+          "Canal>Estuary",
+          "Estuary>Sea"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Spring": "blue",
+          "Brook": "blue",
+          "Creek": "grey",
+          "Wetland": "green",
+          "Canal": "grey",
+          "Estuary": "teal",
+          "Sea": "navy"
+        },
+        "nodeShapes": {
+          "Spring": "circle",
+          "Brook": "circle",
+          "Creek": "rounded",
+          "Wetland": "ellipse",
+          "Canal": "rounded",
+          "Estuary": "rounded",
+          "Sea": "cloud"
+        },
+        "layout": "tree"
+      },
+      "reply": "Drew 7 nodes and 7 arrows. Spring → Creek · Brook → Creek · Creek → Wetland · Creek → Canal · Wetland → Estuary · Canal → Estuary · Estuary → Sea"
+    },
+    {
+      "id": "d-parade",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Library",
+          "Bridge",
+          "Market Square",
+          "Old Gate",
+          "River Bank"
+        ],
+        "edges": [
+          "Library>Bridge",
+          "Bridge>Market Square",
+          "Market Square>Old Gate",
+          "Old Gate>River Bank"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Library": "gold",
+          "Bridge": "brown",
+          "Market Square": "orange",
+          "Old Gate": "grey",
+          "River Bank": "blue"
+        },
+        "nodeShapes": {
+          "Library": "rectangle",
+          "Bridge": "trapezoid",
+          "Market Square": "square",
+          "Old Gate": "rounded",
+          "River Bank": "ellipse"
+        },
+        "layout": "row"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Library → Bridge · Bridge → Market Square · Market Square → Old Gate · Old Gate → River Bank"
+    },
+    {
+      "id": "d-satellite",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 5,
+        "labels": [
+          "Camera",
+          "Onboard Storage",
+          "Downlink",
+          "Ground Station",
+          "Image Archive"
+        ],
+        "edges": [
+          "Camera>Onboard Storage",
+          "Onboard Storage>Downlink",
+          "Downlink>Ground Station",
+          "Ground Station>Image Archive"
+        ],
+        "edgeLabels": {},
+        "colours": {
+          "Camera": "purple",
+          "Onboard Storage": "blue",
+          "Downlink": "orange",
+          "Ground Station": "grey",
+          "Image Archive": "blue"
+        },
+        "nodeShapes": {
+          "Camera": "circle",
+          "Onboard Storage": "database",
+          "Downlink": "triangle",
+          "Ground Station": "rounded",
+          "Image Archive": "database"
+        },
+        "layout": "column"
+      },
+      "reply": "Drew 5 nodes and 4 arrows. Camera → Onboard Storage · Onboard Storage → Downlink · Downlink → Ground Station · Ground Station → Image Archive"
+    },
+    {
+      "id": "d-theatre",
+      "errors": [],
+      "ok": true,
+      "actual": {
+        "count": 6,
+        "labels": [
+          "Outline",
+          "Draft",
+          "Read Through",
+          "Revisions",
+          "Rehearsal",
+          "Opening Night"
+        ],
+        "edges": [
+          "Outline>Draft",
+          "Draft>Read Through",
+          "Read Through>Revisions",
+          "Read Through>Rehearsal",
+          "Revisions>Draft",
+          "Rehearsal>Opening Night"
+        ],
+        "edgeLabels": {
+          "Read Through>Revisions": "needs work"
+        },
+        "colours": {
+          "Outline": "grey",
+          "Draft": "blue",
+          "Read Through": "gold",
+          "Revisions": "orange",
+          "Rehearsal": "grey",
+          "Opening Night": "green"
+        },
+        "nodeShapes": {
+          "Outline": "rounded",
+          "Draft": "document",
+          "Read Through": "diamond",
+          "Revisions": "note",
+          "Rehearsal": "rounded",
+          "Opening Night": "star"
+        },
+        "layout": "flow"
+      },
+      "reply": "Drew 6 nodes and 6 arrows. Outline → Draft · Draft → Read Through · Read Through → Revisions (needs work) · Read Through → Rehearsal · Revisions → Draft · Rehearsal → Opening Night"
+    }
+  ]
+}
