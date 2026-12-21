@@ -125,8 +125,8 @@ try{
   await ready()
   assert.match(await page.textContent('#layouts'),/Column/)
   assert.deepEqual(await page.locator('.origin').allTextContents(),['You (voice + text) · shortcut','You (text)',
-    'You (voice)','You (voice)','You (voice)','You (voice) · shortcut','You (voice)'])
-  assert.match(await transcript(),/You \(voice\) · shortcut: Layout column[\s\S]+You \(voice\): Add a star named Spark\./)
+    'You (voice)','You (voice)','You (voice)','You (voice) · shortcut','You (voice) · shortcut'])
+  assert.match(await transcript(),/You \(voice\) · shortcut: Layout column[\s\S]+You \(voice\) · shortcut: Add a star named Spark\./)
   const positions=await page.locator('#svg').evaluate(async a=>{
     const doc=new DOMParser().parseFromString(await (await fetch(a.href)).text(),'image/svg+xml')
     return [...doc.querySelectorAll('g[data-kind="node"] text')].map(t=>[t.textContent,t.getAttribute('x'),Number(t.getAttribute('y'))])
