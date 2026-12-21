@@ -1,0 +1,351 @@
+{
+  "build": "ee4689cf524e4f67",
+  "suite": "unseen",
+  "mode": "wireVSS",
+  "strategy": "mini",
+  "reader": "rvss",
+  "rows": [
+    {
+      "id": "u-bicycle",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Test>Pickup",
+        "edgeLabels Test>Repair",
+        "nodeShapes Test",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 2, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "u-gallery",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Collection",
+        "colours Collection",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 4, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "u-sound",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Mixer",
+        "colours Mixer",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "u-shuttle",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Pier",
+        "colours Pier",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. Two different nodes required"
+    },
+    {
+      "id": "u-orchard",
+      "errors": [
+        "nodes",
+        "connections",
+        "colours Tank",
+        "colours Pump",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "u-kiln",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Inspection>Kiln",
+        "nodeShapes Inspection",
+        "colours Kiln",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give each step a short, distinct name and connect it to another step."
+    },
+    {
+      "id": "u-press",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Editor>Press",
+        "colours Press"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge)."
+    },
+    {
+      "id": "u-survey",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Archive",
+        "nodeShapes Report",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "What still surprises you about how people used to live?"
+    },
+    {
+      "id": "u-theatre",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Director",
+        "colours Lighting",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 4, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "u-weather",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Station>Display",
+        "edgeLabels Station>Backup",
+        "nodeShapes Station",
+        "colours Station",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "u-seed",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Harvest>Seed",
+        "colours Sprout",
+        "colours Flower",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "u-kitchen",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Check>Plating",
+        "nodeShapes Order",
+        "colours Grill",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give the names of the steps and say how they connect."
+    },
+    {
+      "id": "u-fiction",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Manuscript",
+        "colours Manuscript",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "What’s something a customer said that stuck with you?"
+    },
+    {
+      "id": "u-train",
+      "errors": [
+        "nodes",
+        "connections",
+        "edgeLabels Harbour>Stadium",
+        "edgeLabels Park>Airport",
+        "nodeShapes Airport",
+        "colours Airport"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. Cannot place a node relative to itself"
+    },
+    {
+      "id": "u-hosting",
+      "errors": [
+        "nodes",
+        "connections",
+        "nodeShapes Storage",
+        "colours Gallery",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 2, give each step a short, distinct name and connect it to another step."
+    },
+    {
+      "id": "u-books",
+      "errors": [
+        "nodes",
+        "connections",
+        "colours Fiction",
+        "colours Reference",
+        "layout"
+      ],
+      "ok": false,
+      "actual": {
+        "count": 0,
+        "labels": [],
+        "edges": [],
+        "edgeLabels": {},
+        "colours": {},
+        "nodeShapes": {},
+        "layout": "row"
+      },
+      "reply": "No change. On line 3, give the names of the steps and say how they connect."
+    }
+  ]
+}

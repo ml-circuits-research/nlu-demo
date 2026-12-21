@@ -24,7 +24,7 @@ export function attachExamples(input,insert){
         button.dataset.module=key
         button.dataset.level=row.level
         const title=document.createElement('strong')
-        title.textContent=row.topic+' · '+(row.level==='simple'?'Simple':'Complex')
+        title.textContent=row.topic+' · '+(row.level==='simple'?'Compact':'Extended')
         const message=document.createElement('span')
         message.textContent=row.text
         button.append(title,message)

@@ -1,14 +1,15 @@
-import {attachExamples} from './examples.mjs?v=8785b0b89003dc1b'
+import {attachDemos} from './demos.mjs?v=f2cee7c484b5329f'
+import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachProfile} from './profile.mjs?v=1b7ccebc26334833'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=7cb5793b0c83ab5f'
-import {answerReset} from './model-comparison/reset-consent.mjs?v=785e5d22822b32d3'
+import webmeet from './model-comparison/webmeet.mjs?v=dc20c06f042e69c4'
+import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
-import {origin,transcript} from './transcript.mjs?v=cd3887f5f16d4ed5'
-import {readChatPreferences,chatPreferencesKey,localProfiles} from './chat-preferences.mjs?v=ba4d3fd8b53172d6'
-import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
-import {attachBoard} from './board.mjs?v=7ee11d2c457d64e7'
+import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
+import {readChatPreferences,chatPreferencesKey,localProfiles} from './chat-preferences.mjs?v=7871eba161558e5a'
+import manifest from './build/manifest.mjs?v=fcc85a0d47b4a7cb'
+import {attachBoard} from './board.mjs?v=d0f2587f77815ba1'
 const el=id=>document.getElementById(id)
 const initialPrefs=readChatPreferences()
 const prefs={...initialPrefs}
@@ -20,7 +21,7 @@ const params=new URL(location.href).searchParams
 if(['rvss','brainvss'].includes(params.get('reader')))prefs.reader=params.get('reader')
 const external=!!manifest.active&&prefs.mode==='apiLLM'
 if(!external&&(prefs.mode==='apiLLM'||manifest.active&&!manifest.active[prefs.mode]))prefs.mode='toolVSS'
-const api=external?await import('./model-comparison/api-settings.mjs?v=ce85e76758bfaa5d'):null
+const api=external?await import('./model-comparison/api-settings.mjs?v=556896a22c468de6'):null
 const apiConfig=api?.apiSettings()
 const directNL=external&&!prefs.apiSyntax
 const active=external?{label:'apiLLM · '+(apiConfig?.model??'setup required'),name:'apiLLM · '+api.label(apiConfig)}:manifest.active?.[prefs.mode]
@@ -40,7 +41,8 @@ let restored=false,blank=false
 const board=attachBoard((control,label)=>submit(control,label))
 const input=el('message'),log=el('log')
 const turns=[]
-let worker,busy=true,ready=false,waiting
+let worker,busy=true,ready=false,waiting,demos,playback
+let openTours=params.has("demos")
 const languages=attachLanguages({note:el('language-note'),input,onChange:update})
 const game=webmeet.profileGroups?attachProfile(webmeet.profileGroups,webmeet.frameworks):null
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
@@ -77,7 +79,7 @@ function voiceSource(keptText){
   return keptText&&draft!=='voice'?'mixed':'voice'
 }
 function useExample(text){
-  if(busy||voice.listening||languages.busy)return
+  if(demos?.running||busy||voice.listening||languages.busy)return
   input.value=text
   draft='example'
   update()
@@ -96,10 +98,13 @@ const voice=attachDictation({button:el('mic'),input,note:el('voice-note'),onChan
   }})
 
 function update(){
-  const locked=busy||voice.listening||languages.busy
-  voice.lock(busy||languages.busy)
+  const playing=demos?.running
+  const locked=busy||voice.listening||languages.busy||playing
+  el('reset').disabled=!!playing&&busy
+  el('demos').disabled=el('play-intro').disabled=!!locked||!ready
+  voice.lock(busy||languages.busy||playing)
   input.readOnly=locked
-  input.maxLength=game&&detector!=='off'?1400:420
+  input.maxLength=1400
   el('mode-title').textContent=prefs.mode+' · '+languageName(languages.code)
   input.placeholder='Message in '+languageName(languages.code)+'…'
   el('queued').textContent=spoken.length?spoken.length+' queued':''
@@ -119,6 +124,8 @@ function state(message,active=false,error=false) {
   update()
 }
 function fail(message) {
+  playback?.reject(Error(message))
+  playback=null
   if(!ready){spoken.length=0;voice.abort()}
   waiting?.container.remove()
   waiting=null
@@ -152,7 +159,7 @@ function profileReply(text,turn){
 function show(turn) {
   if(turn.profile){profileReply(turn.text,turn);return}
   const block=node('article','','reply')
-  const title=node('div',turn.apiLines?active.label:turn.failure?'No decoded reply':turn.lesson?'Drawing guide':turn.command?'Diagram tool':prefs.mode,'who')
+  const title=node('div',turn.apiLines?active.label:turn.failure?'No decoded reply':turn.lesson?'Drawing guide':turn.command?'Diagram tool':turn.knowledge?'Knowledge':prefs.mode,'who')
   block.append(title)
   if(turn.lesson){
     const list=node('div','','lesson')
@@ -177,6 +184,17 @@ function show(turn) {
     message.dir='auto'
     block.append(message)
   }
+  if(turn.citations?.length){
+    const refs=node('div','','knowledge-sources')
+    refs.hidden=!prefs.citations
+    refs.append(node('small','Sources'))
+    for(const {title,url} of turn.citations){
+      const link=node(url?'a':'span',title)
+      if(url){link.href=url;link.rel='noopener noreferrer';link.target='_blank'}
+      refs.append(link)
+    }
+    block.append(refs)
+  }
   if(turn.comparison){
     const {lines,same}=turn.comparison
     const comparison=node('div','','delta'+(same===false?' different':''))
@@ -195,7 +213,7 @@ function show(turn) {
   for(const text of turn.sources??[])details.append(node('p',text))
   if(turn.input.length)details.append(node('h3',(language||directNL?'Executor evidence · ':'Input · ')+readerName),node('pre',turn.input.join('\n\n')))
   if(turn.bindings?.length)details.append(node('h3','Values from the controls'),node('pre',turn.bindings.join('\n')))
-  details.append(node('h3',turn.command?'Diagram tool':'Proposed calls'),node('pre',turn.program||'No complete program.'))
+  details.append(node('h3',turn.command?'Diagram tool':turn.knowledge?'Knowledge tools':'Proposed calls'),node('pre',turn.program||'No complete program.'))
   details.append(node('h3','Execution'),node('pre',turn.trace.map(t=>t.action+(t.result?' → '+t.result:'')).join('\n')))
   if(turn.apiLines)details.append(node('h3','API steps'),node('pre',turn.apiLines.join('\n')))
   if(turn.status==='refused')details.append(node('p','The entire turn was rolled back.'))
@@ -239,7 +257,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=df728cb940729314',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=330aa7c7d8b7bf0d',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -298,14 +316,24 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
     }
     ready=true
     state(prefs.mode+' ready')
+    if(data.type==='reply'&&playback){
+      playback.resolve(data.reply)
+      playback=null
+    }
+    if(openTours&&data.type==='ready'){
+      openTours=false
+      demos.openMenu()
+    }
     nextSpoken()
-    if(!busy&&!voice.listening&&matchMedia('(pointer:fine)').matches)input.focus()
+    if(!demos.running&&!busy&&!voice.listening&&matchMedia('(pointer:fine)').matches)input.focus()
   }
   worker.postMessage({type:'open',blank,...prefs,api:apiConfig?{...apiConfig,syntax:!!prefs.apiSyntax}:undefined})
 }
 function restart(empty){
+  if(demos.running&&busy)return
   voice.abort()
   if((restored||turns.length||game?.started)&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
+  demos?.end()
   if(settingsChanged||apiChanged){location.replace('./');return}
   spoken.length=0
   input.value=''
@@ -337,7 +365,7 @@ el('export').onclick=()=>{
     external?(directNL?'NL Direct · values from ':'SOP syntax · ')+readerName:readerName,manifest.versions[prefs.reader]].join(' · ')
   const history=turns.filter(t=>!t.profile).map(t=>{
     if(t.control)return t
-    const lines=[...(t.comparison?.lines??[]),'Model · '+(t.command?'Diagram tool':model),'Calls · '+(t.program||'No valid calls'),
+    const lines=[...(t.comparison?.lines??[]),'Model · '+(t.command?'Diagram tool':t.knowledge?'Knowledge tools':model),'Calls · '+(t.program||'No valid calls'),
       ...(t.apiLines??[]),
       ...(t.sources??[]).map(value=>'Source · '+value)]
     return {...t,comparison:{...t.comparison,lines}}
@@ -364,7 +392,7 @@ async function submit(command,label){
   const dictated=!command&&!!label
   const text=command?label:dictated?label.text:input.value.trim()
   const source=command?(command.via||'help'):dictated?label.source:draft
-  if(busy||languages.busy||voice.listening&&!dictated||!text)return
+  if(busy||languages.busy||voice.listening&&!dictated||!text||demos.running&&source!=='demo')return
   el('intro').hidden=true
   input.readOnly=true
   const container=node('div','','request')
@@ -376,7 +404,7 @@ async function submit(command,label){
   state('Reading…',true)
   scroll()
   const request=waiting
-  if(!command&&source!=='example'&&languages.code!=='en'){
+  if(!command&&source!=='example'&&source!=='demo'&&languages.code!=='en'){
     state('Translating…',true)
     try{request.english=await languages.incoming(text)}
     catch{
@@ -401,8 +429,13 @@ attachExamples(input,text=>{
   return true
 })
 let apiChanged=false,settingsChanged=false
+function setCitations(enabled){
+  prefs.citations=enabled
+  for(const row of log.querySelectorAll('.knowledge-sources'))row.hidden=!enabled
+}
 function checkPreferences(){
   const next=readChatPreferences()
+  setCitations(!!next.citations)
   settingsChanged=['mode','reader','apiSyntax','spelling'].some(key=>initialPrefs[key]!==next[key])
   const panel=el('changed-settings')
   panel.hidden=!settingsChanged&&!apiChanged
@@ -430,8 +463,9 @@ const settings=el('settings-panel'),frame=el('settings-frame')
 el('open-settings').onclick=event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
   event.preventDefault()
+  if(demos.running)return
   frame.chatSettings={
-    external,detector,language:languages.code,
+    external,detector,language:languages.code,citations:!!prefs.citations,setCitations,
     locked:()=>!!waiting||voice.listening||spoken.length>0||languages.busy,
     async setLanguage(code,report){
       if(!await languages.set(code,report))throw Error(el('language-note').textContent)
@@ -447,14 +481,33 @@ el('open-settings').onclick=event=>{
       update()
     }
   }
-  frame.src=event.currentTarget.href+'?v=f65ccb7c435ab1b3'
+  frame.src=event.currentTarget.href+'?v=972ce316a4f718ae'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()
 settings.onclose=()=>{
   frame.removeAttribute('src')
   checkPreferences()
-  if(!busy)input.focus()
+  if(!busy&&!demos.running)input.focus()
 }
+demos=attachDemos({input,update,external,
+  canStart:()=>!busy&&ready&&!waiting&&!voice.listening&&!languages.busy&&!spoken.length,
+  reset(){
+    if((restored||turns.length||game?.started||input.value.trim())&&!confirm('Start the demo in a fresh chat? This replaces the current chat, profile, drawing and draft.'))return false
+    draft='typed'
+    input.value=''
+    start(false,true)
+    game?.choose('diagram')
+    return true
+  },
+  send(text){
+    return new Promise((resolve,reject)=>{
+      if(busy||!ready||waiting||input.value!==text){reject(Error('Playback interrupted.'));return}
+      playback={resolve,reject}
+      draft='demo'
+      submit().catch(reject)
+    })
+  }
+})
 start(true)
 languages.set(prefs.language)

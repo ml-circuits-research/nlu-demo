@@ -1,8 +1,8 @@
 import {reading} from './model-comparison/wireVMTools/common/wires.mjs'
-import webmeet from './model-comparison/webmeet.mjs?v=7cb5793b0c83ab5f'
+import webmeet from './model-comparison/webmeet.mjs?v=dc20c06f042e69c4'
 import {support} from './model-comparison/wireVMTools/index.mjs'
 import {verified} from './model-comparison/wireVMTools/common/knowledge-context.mjs'
-import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
+import manifest from './build/manifest.mjs?v=fcc85a0d47b4a7cb'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -17,6 +17,14 @@ async function load(name) {
   return bytes
 }
 async function loadActivityAsset(name){
+  if(Object.hasOwn(webmeet.knowledgeAssets??{},name)){
+    const hash=webmeet.knowledgeAssets[name]
+    const url=new URL('./model-comparison/'+name,import.meta.url)
+    url.searchParams.set('v',hash.slice(0,12))
+    const response=await fetch(url)
+    if(!response.ok)throw Error('Could not load public references.')
+    return verified(await response.arrayBuffer(),hash)
+  }
   if(!Object.hasOwn(webmeet.profileAssets??{},name))throw Error('Unknown profile asset')
   const hash=webmeet.profileAssets[name]
   const file=new URL('./model-comparison/'+name,import.meta.url)
@@ -33,7 +41,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
   const [nlu,readerBytes]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs?v=092d555f8e78c065'),load('nlu/'+reader+'.zip')
+    import('./build/nlu/soplang-nlu.mjs?v=fc79a9eda629c34b'),load('nlu/'+reader+'.zip')
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,
@@ -41,11 +49,11 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   const seed=[['Client','blue'],['API','teal'],['Cache','orange']]
   const active=external?{name:mode}:manifest.active[mode]
   if(!active)throw Error('This model is not in this release.')
-  const {createStudio}=await import('./model-comparison/studio.mjs?v=ab22188bae3ae526')
+  const {createStudio}=await import('./model-comparison/studio.mjs?v=ebadea961dc93017')
   const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api})
   let spell
   if(spelling==='symbolic') {
-    const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=092d555f8e78c065')
+    const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=c07a6a411e0e8305')
     spell=await createSpellChecker({assets:url('spell/spell-assets.zip'),strategy:'hybrid'})
   }
   // Reuse downloaded weights across chats. A reset discards all observations.
@@ -73,14 +81,19 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
     close:async()=>{activity=undefined;await chat.close?.();await engine.close()},
     async respond(message,command,profileStrategy=external?'off':'mini') {
       const start=performance.now()
-      const limit=profileStrategy!=='off'&&webmeet.profileAssets?1400:420
+      const limit=1400
       if(!message.trim()||(!command&&message.length>limit))throw Error('Use a message of up to '+limit+' characters.')
-      if(!command&&(!external||profileStrategy!=='off'))command=chat.shortcut(message)
+      if(!command)command=chat.shortcut(message)
+      if(!command&&webmeet.knowledgeAssets){
+        const answer=await chat.reference(message,loadActivityAsset)
+        if(answer)return {...answer,mode,reader,spelling,input:[],valid:[],readingMs:0,
+          clean:message,generationMs:Math.round(performance.now()-start)}
+      }
       const profiling=!command&&profileStrategy!=='off'&&webmeet.profileAssets
       const syntaxProfile=profiling&&['toolVSS','wireVSS'].includes(profileStrategy)
-      async function profileTurn(input=[],wires=[]){
+      async function profileTurn(input=[],wires=[],parts=[]){
         const read=performance.now()
-        const answer=await (await getActivity()).message(message,profileStrategy,wires)
+        const answer=await (await getActivity()).message(message,profileStrategy,wires,parts)
         if(!answer)return null
         const trace=(answer.records??[]).map(r=>({action:r.operation}))
         return {...answer,status:'profile',input,output:[],valid:[],trace,clean:message,
@@ -102,6 +115,23 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
       if(!direct)stage('Reading syntax')
       if(!direct){
         const sentence=clean.trim()
+        if(syntaxProfile&&message.length>140&&/\b(?:I|we)\b/i.test(message)&&!message.endsWith('?')){
+          const pieces=message.split(/(?<=[.!?;])\s+|\n+|,\s+(?:but |and )?(?=(?:I|we)\b)/i).map(s=>s.trim()).filter(Boolean)
+          if(pieces.length>1&&pieces.length<=12){
+            const parts=[]
+            for(const quote of pieces){
+              try{
+                const prediction=await engine.propose(quote)
+                if(!prediction.candidates.length)continue
+                const sop=prediction.candidates[0].sop
+                const wires=reading(nlu.parseCircuit,sop)
+                input.push(sop)
+                parts.push({quote,wires})
+              }catch{/* A failed reading cannot support an observation. */}
+            }
+            return profileTurn(input,[],parts)
+          }
+        }
         try{
           if(!syntaxProfile&&sentence.length>420)throw Error('The translated request exceeds 420 characters.')
           const result=await engine.propose(sentence)

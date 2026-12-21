@@ -1,7 +1,7 @@
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=ba4d3fd8b53172d6';
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=7871eba161558e5a';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
+import manifest from './build/manifest.mjs?v=fcc85a0d47b4a7cb'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
@@ -26,6 +26,12 @@ function saveChoice(change){
   const saved=saveChatPreferences({...readChatPreferences(),...change})
   status.textContent=saved?(chat?'Updated this chat and saved for future chats.':'Saved for future chats.'):
     chat?'Applied to this chat only. Your browser blocked storage.':'This browser could not save your settings.'
+}
+const citations=document.getElementById('knowledge-citations')
+citations.checked=chat?.citations??!!preferences.citations
+citations.onchange=()=>{
+  chat?.setCitations(citations.checked)
+  saveChoice({citations:citations.checked})
 }
 language.onchange=async()=>{
   if(locked()){language.value=selectedLanguage;return}
@@ -98,7 +104,7 @@ const apiOption=mode.querySelector('[value="apiLLM"]')
 const apiSection=document.getElementById('api-section')
 let showApi=()=>{}
 if(manifest.active){
-  const {configureApi,apiSettings,notice,label,watchApi}=await import('./model-comparison/api-settings.mjs?v=ce85e76758bfaa5d')
+  const {configureApi,apiSettings,notice,label,watchApi}=await import('./model-comparison/api-settings.mjs?v=556896a22c468de6')
   apiOption.hidden=false
   apiSection.hidden=mode.value!=='apiLLM'
   const start=document.getElementById('use-api')

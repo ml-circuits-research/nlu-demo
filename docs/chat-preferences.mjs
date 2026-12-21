@@ -8,6 +8,7 @@ const spellingModes = ['off', 'browser', 'symbolic'];
 
 function checked(preferences) {
   return {
+    ...(preferences?.citations===true?{citations:true}:{}),
     ...(preferences?.apiSyntax===true?{apiSyntax:true}:{}),
     language: languages.includes(preferences?.language) ? preferences.language : defaults.language,
     profile: localProfiles.includes(preferences?.profile) ? preferences.profile : defaults.profile,

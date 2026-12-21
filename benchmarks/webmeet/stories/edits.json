@@ -1,0 +1,12 @@
+{
+  "needle":[["size","Listening","large"],["colour","Listening","blue"],["shape","Listening","diamond"],["edge","Listening>Mix"],["label","Listening>Mix","buzz"],["layout","ring"],["label","Approval","Ready"]],
+  "coast":[["size","Weigh In","large"],["colour","North Team","blue"],["colour","South Team","blue"],["node","Workshop","rounded"],["shape","Workshop","hexagon"],["edge","Recycling>Workshop"],["label","Recycling>Workshop","wood"],["layout","flow"]],
+  "forecast":[["size","Logger","large"],["colour","Wind Gauge","red"],["shape","Wind Gauge","triangle"],["node","Yesterday","rounded"],["edge","Weather Archive>Yesterday"],["label","Weather Archive>Yesterday","24 hours"],["layout","flow"]],
+  "loans":[["shape","Return","diamond"],["colour","Return","red"],["size","Return","large"],["node","Repairs","rounded"],["edge","Return>Repairs"],["label","Return>Repairs","torn"],["edge","Repairs>Laundry"],["label","Return>Laundry","intact"]],
+  "midnight":[["size","Proof","large"],["colour","Corrections","orange"],["shape","Corrections","diamond"],["edge","Corrections>Reporter"],["label","Corrections>Reporter","source"],["colour","Reporter","teal"],["label","Proof>Press","checked"]],
+  "supper":[["size","Sort","large"],["node","Market","rounded"],["colour","Market","red"],["edge","Market>Sort"],["label","Market>Sort","apples"],["node","Garden","circle","green"],["edge","Compost>Garden"],["label","Compost>Garden","spring"]],
+  "oldvoices":[["shape","Review","diamond"],["edge","Review>Transcript"],["label","Review>Transcript","revise"],["colour","Review","orange"],["size","Interview","large"],["label","Deposit","Archive"],["layout","flow"]],
+  "firstmile":[["label","Valley","River"],["size","River","large"],["colour","River","blue"],["label","Pass>River","gentle"],["edge","Ridge>River"],["label","Ridge>River","fog"],["colour","Ridge","orange"],["layout","flow"]],
+  "scarlet":[["size","Paintings","large"],["edge","Paintings>Film"],["label","Paintings>Film","fish"],["colour","Paintings","red"],["shape","Film","star"],["label","Film","Reef"]],
+  "pantry":[["edge","Delivery>Menu"],["label","Delivery>Menu","special"],["colour","Menu","red"],["shape","Menu","document"],["node","Diners","star","gold"],["size","Diners","large"],["edge","Prep>Diners"],["edge","Diners>Menu"],["label","Diners>Menu","ideas"],["layout","ring"]]
+}

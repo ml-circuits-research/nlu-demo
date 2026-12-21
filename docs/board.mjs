@@ -129,7 +129,7 @@ export function attachBoard(submit) {
   }
   // Freeze the on-screen frame across selections and edits that fit. The downloaded
   // SVG always has its own tightly fitted viewBox. Fit explicitly recentres the board.
-  function project(svg,reset){
+  function project(svg,reset,changed){
     const doc=new DOMParser().parseFromString(svg,'image/svg+xml'),root=doc.documentElement
     const next=root.getAttribute('viewBox').split(' ').map(Number)
     if(reset||!frame||next.some((v,i)=>i<2?v<frame[i]-92:v+next[i-2]>frame[i]+frame[i-2]+92))
@@ -138,12 +138,62 @@ export function attachBoard(submit) {
     for(const [k,v] of Object.entries({width:w,height:h,viewBox:frame.join(' ')}))root.setAttribute(k,v)
     root.firstElementChild.setAttribute('fill','transparent')
     overlay(doc)
+    // The preview can animate. Export and world history retain the verified SVG.
+    if(changed?.size){
+      const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
+      const moving=[...changed.values()].some(({old,item})=>old&&(old.x!==item.x||old.y!==item.y))
+      const groups=[...root.querySelectorAll('g[id][data-kind]')]
+      const animate=(group,tag,attrs)=>{
+        const node=doc.createElementNS(ns,tag)
+        for(const [key,v] of Object.entries(attrs))node.setAttribute(key,v)
+        group.append(node)
+      }
+      let delay=0
+      for(const group of groups.sort((a,b)=>Number(b.dataset.kind==='node')-Number(a.dataset.kind==='node'))){
+        const item=current.objects.find(o=>o.id===group.id)
+        if(!item)continue
+        const edge=item.kind==='edge'
+        const text=group.querySelector('text')
+        if(text&&!edge&&item.extent&&!item.font){
+          const [width,height,font]=item.extent
+          const room=(item.shape==='diamond'||item.shape==='star' ? .52 : .8)*width
+          const size=Math.max(font,Math.min(font*1.55,room/(.63*item.label.length),height*.32))
+          text.setAttribute('font-size',size)
+          text.setAttribute('font-weight',550)
+          text.setAttribute('y',item.y+size*.34)
+        }
+        if(!edge)for(const paint of group.querySelectorAll('[stroke-width]'))paint.setAttribute('stroke-width',3.6)
+        if(!motion||!changed.has(item.id)&&!(edge&&moving))continue
+        const old=changed.get(item.id)?.old
+        const start=moving?edge?430:0:delay
+        if(!edge&&old&&(old.x!==item.x||old.y!==item.y)){
+          animate(group,'animateTransform',{attributeName:'transform',type:'translate',
+            from:(old.x-item.x)+' '+(old.y-item.y),to:'0 0',dur:'.58s',calcMode:'spline',keySplines:'.24 .72 .26 1'})
+        }else{
+          // A single timeline leaves the base drawing visible if motion is disabled.
+          const duration=start+480
+          animate(group,'animate',{attributeName:'opacity',values:start?'0;0;1':'0.28;1',
+            keyTimes:start?'0;'+start/duration+';1':'0;1',dur:duration+'ms'})
+        }
+        if(edge&&group.querySelector('polyline')&&!moving&&item.style==='solid'){
+          const line=group.querySelector('polyline')
+          line.setAttribute('pathLength','1')
+          animate(line,'animate',{attributeName:'stroke-dasharray',values:'0 1;1 1',begin:start+'ms',dur:'.5s'})
+        }
+        delay=Math.min(1300,delay+135)
+      }
+    }
     return new XMLSerializer().serializeToString(root)
   }
   function paint(board,reset=false,turn){
     if(reset){scale(1);selected=''}
     edit.cancel()
     const fresh=!current?.objects.length||!board.objects.length||turn?.program?.includes('tool.draw-layout')
+    let changed
+    if(document.body.classList.contains('presenting')&&turn?.status==='changed'){
+      const old=new Map(current?.objects.map(o=>[o.id,o]))
+      changed=new Map(board.objects.filter(o=>JSON.stringify(old.get(o.id))!==JSON.stringify(o)).map(item=>[item.id,{old:old.get(item.id),item}]))
+    }
     current=board
     const {objects,svg,pending,bars=[]}=board
     const count=kind=>objects.filter(o=>o.kind===kind).length
@@ -157,7 +207,7 @@ export function attachBoard(submit) {
     if(link.hasAttribute('href'))URL.revokeObjectURL(link.href)
     const image=text=>URL.createObjectURL(new Blob([text],{type:'image/svg+xml;charset=utf-8'}))
     link.href=image(svg)
-    preview.src=image(project(svg,reset||fresh))
+    preview.src=image(project(svg,reset||fresh,changed))
     link.hidden=preview.hidden=!objects.length&&!bars.length
     el('empty').hidden=!preview.hidden
     el('empty').textContent='Add your first node in the chat or use + Add.'

@@ -46,7 +46,7 @@ try{
     assert.match(await send('Draw a diagram where Web connects to Search and Archive.'),/3 nodes/)
     assert.match(await send('Rename Archive to Records.'),/Records/)
     assert.match(await send('Make Records blue.'),/blue/)
-    assert.match(await send('How many legs does a hen have?'),/hand-core/)
+    assert.match(await send('How many legs does a hen have?'),/A hen has 2 legs/)
     await changeStrategy('wireVSS','mini')
     const reply=await send('I enjoy mentoring junior researchers.')
     assert.match(reply,/MiniLM/i)

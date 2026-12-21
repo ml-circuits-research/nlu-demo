@@ -1,6 +1,6 @@
 // Only the submitted text is available to the app when the browser edits a word natively.
 const line=text=>text.replace(/\r\n?|\n/g,'\n  ')
-const labels={typed:'You (text)',voice:'You (voice)',mixed:'You (voice + text)',
+const labels={demo:'Demo visitor',typed:'You (text)',voice:'You (voice)',mixed:'You (voice + text)',
   direct:'Board (Direct)',translated:'Board (Translated)',help:'UI (Help)',example:'UI (Example)'}
 export function origin({source,comparison,command,fromBoard}){
   const label=labels[source]??labels[comparison?.via]??'You'
