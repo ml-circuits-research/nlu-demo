@@ -1,11 +1,16 @@
+import {languageGroups} from './translation.mjs?v=55fc5ac1af6419f1';
 export const chatPreferencesKey = 'circuit-chat.preferences';
-const defaults = Object.freeze({reader: 'rvss', spelling: 'browser', mode: 'toolVSS'});
+const defaults = Object.freeze({reader: 'rvss', spelling: 'browser', mode: 'toolVSS', language: 'en', profile: 'mini'});
+export const localProfiles = ['mini', 'toolVSS', 'wireVSS'];
+const languages = Object.values(languageGroups).flat();
 const readers = ['rvss', 'brainvss'];
 const spellingModes = ['off', 'browser', 'symbolic'];
 
 function checked(preferences) {
   return {
     ...(preferences?.apiSyntax===true?{apiSyntax:true}:{}),
+    language: languages.includes(preferences?.language) ? preferences.language : defaults.language,
+    profile: localProfiles.includes(preferences?.profile) ? preferences.profile : defaults.profile,
     mode: ['toolVSS','wireVSS','toolLLM','apiLLM'].includes(preferences?.mode) ? preferences.mode : defaults.mode,
     reader: readers.includes(preferences?.reader) ? preferences.reader : defaults.reader,
     spelling: spellingModes.includes(preferences?.spelling) ? preferences.spelling : defaults.spelling,

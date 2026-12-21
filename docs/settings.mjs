@@ -1,11 +1,75 @@
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=785e5d22822b32d3';
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=ba4d3fd8b53172d6';
 
+import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
 import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
 const status = document.getElementById('settings-status');
 const preferences = readChatPreferences();
+const chat=window.frameElement?.chatSettings
+if(chat)document.body.classList.add('embedded-settings')
+const language=document.getElementById('chat-language')
+const strategy=document.getElementById('profile-strategy')
+const note=document.getElementById('chat-language-note')
+const strategyNote=document.getElementById('profile-strategy-note')
+languageOptions(language)
+let selectedLanguage=chat?.language??preferences.language
+language.value=selectedLanguage
+let selectedProfile=chat?.detector??preferences.profile
+const locked=()=>{
+  if(!chat?.locked())return false
+  status.textContent='Finish the current message or download before changing this setting.'
+  return true
+}
+function saveChoice(change){
+  const saved=saveChatPreferences({...readChatPreferences(),...change})
+  status.textContent=saved?(chat?'Updated this chat and saved for future chats.':'Saved for future chats.'):
+    chat?'Applied to this chat only. Your browser blocked storage.':'This browser could not save your settings.'
+}
+language.onchange=async()=>{
+  if(locked()){language.value=selectedLanguage;return}
+  const code=language.value
+  language.disabled=true
+  note.textContent='Preparing '+languageName(code)+'…'
+  try{
+    if(chat){
+      await chat.setLanguage(code,n=>note.textContent=n)
+    }else{
+      const pack=await openTranslation(code,n=>note.textContent='Downloading translation · '+n+'%')
+      pack.close()
+    }
+    selectedLanguage=code
+    saveChoice({language:code})
+    note.textContent=code==='en'?'English works without translation.':'Your browser translates between '+languageName(code)+' and English.'
+  }catch(error){
+    language.value=selectedLanguage
+    note.textContent=error.message
+  }finally{language.disabled=false}
+}
+function showStrategy(){
+  const external=chat?.external??(mode.value==='apiLLM')
+  if(external&&!strategy.querySelector('[value="off"]')){
+    strategy.add(new Option('Off','off'),0)
+    if(chat)strategy.add(new Option('apiLLM · external','apiLLM'))
+  }else if(!external)strategy.querySelector('[value="off"]')?.remove()
+  strategy.disabled=external&&!chat
+  strategy.value=strategy.disabled?'off':selectedProfile
+  strategyNote.textContent=external?(chat?'Choose a strategy for this chat only. Selecting apiLLM sends your next messages to the provider for profiling.':'API chats start with profiling off. To enable it, open Settings during the chat.'):
+    'MiniLM reads English text. toolVSS and wireVSS use syntax wires from the selected reader. Switching keeps your previous answers.'
+}
+strategy.onchange=()=>{
+  const value=strategy.value
+  if(locked()||value==='apiLLM'&&!confirm('Send each new message in English and the public axis descriptions to your configured API provider for this chat? This includes translated text in syntax mode. API charges may apply.')){
+    strategy.value=selectedProfile
+    return
+  }
+  selectedProfile=value
+  chat?.setStrategy(value)
+  if(chat?.external)status.textContent='Updated for this API chat only.'
+  else saveChoice({profile:value})
+}
+showStrategy()
 const direct=reader.querySelector('[value="direct"]')
 let localReader=preferences.reader,apiSyntax=!!preferences.apiSyntax
 const readerName=()=>localReader==='brainvss'?'brainVSS':'rVSS'
@@ -71,6 +135,7 @@ for(const name of ['toolVSS','wireVSS']){
 }
 function describe(){
   formats()
+  showStrategy()
   apiSection.hidden=mode.value!=='apiLLM'
   showApi()
   apiSection.classList.toggle('selected',mode.value==='apiLLM')
@@ -81,7 +146,7 @@ function describe(){
 describe()
 function save() {
   describe()
-  const saved=saveChatPreferences({mode:mode.value,reader:localReader,apiSyntax,spelling:spelling.value})
+  const saved=saveChatPreferences({...readChatPreferences(),mode:mode.value,reader:localReader,apiSyntax,spelling:spelling.value})
   status.textContent=saved?'Saved for new chats in this browser.':'This browser could not save your settings.'
   return saved
 }

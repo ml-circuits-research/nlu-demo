@@ -1,11 +1,12 @@
+import {attachExamples} from './examples.mjs?v=8785b0b89003dc1b'
 import {attachProfile} from './profile.mjs?v=1b7ccebc26334833'
-import {attachLanguages,languageName} from './translation.mjs?v=e0d063ebee801480'
+import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
 import webmeet from './model-comparison/webmeet.mjs'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=785e5d22822b32d3'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=cd3887f5f16d4ed5'
-import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=785e5d22822b32d3'
+import {readChatPreferences,chatPreferencesKey,localProfiles} from './chat-preferences.mjs?v=ba4d3fd8b53172d6'
 import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
 import {attachBoard} from './board.mjs?v=7ee11d2c457d64e7'
 const el=id=>document.getElementById(id)
@@ -40,32 +41,19 @@ const board=attachBoard((control,label)=>submit(control,label))
 const input=el('message'),log=el('log')
 const turns=[]
 let worker,busy=true,ready=false,waiting
-const languages=attachLanguages({select:el('chat-language'),note:el('language-note'),input,onChange:update})
+const languages=attachLanguages({note:el('language-note'),input,onChange:update})
 const game=webmeet.profileGroups?attachProfile(webmeet.profileGroups,webmeet.frameworks):null
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
-const detector=el('profile-strategy')
-el('detector-control').hidden=!game
-if(external){
-  detector.add(new Option('Off','off'),0)
-  detector.add(new Option('apiLLM · external','apiLLM'))
-  detector.value='off'
-  el('profile-notice').hidden=true
-}else if(['mini','toolVSS','wireVSS'].includes(params.get('profile')))detector.value=params.get('profile')
-const detectorLabel=()=>detector.value==='mini'?'MiniLM':detector.value==='apiLLM'?'apiLLM':readerName+' → '+detector.value
-let previousDetector=detector.value
-detector.onchange=()=>{
-  if(detector.value==='apiLLM'&&!confirm('Send each new message in English and the public axis descriptions to your configured API provider? This also sends translated text in syntax mode. API charges may apply.'))detector.value=previousDetector
-  previousDetector=detector.value
-  el('profile-notice').hidden=detector.value==='off'
-  el('profile-provider').hidden=detector.value!=='apiLLM'
+const linkedProfile=params.get('profile')
+let detector=external?'off':localProfiles.includes(linkedProfile)?linkedProfile:prefs.profile
+const detectorLabel=()=>detector==='off'?'Off':detector==='mini'?'MiniLM':detector==='apiLLM'?'apiLLM':readerName+' → '+detector
+function showStrategy(){
+  el('active-profile').textContent=detectorLabel()
+  el('profile-notice').hidden=!game||detector==='off'
+  el('profile-provider').hidden=detector!=='apiLLM'
   el('profile-provider').textContent='API profiling sends each new message in English to your provider. Prior profile answers and charts stay here.'
-  if(!external){
-    const url=new URL(location.href)
-    url.searchParams.set('profile',detector.value)
-    history.replaceState(null,'',url)
-  }
-  update()
 }
+showStrategy()
 el('active-reader').textContent=directNL?'NL Direct · '+readerName+' values':readerName+' · syntax'
 el('active-mode').textContent=prefs.mode
 el('active-mode').title=active?.label??prefs.mode
@@ -105,18 +93,16 @@ const voice=attachDictation({button:el('mic'),input,note:el('voice-note'),onChan
 
 function update(){
   const locked=busy||voice.listening||languages.busy
-  detector.disabled=locked||spoken.length>0
-  el('chat-language').disabled=busy||voice.listening||spoken.length>0
   voice.lock(busy||languages.busy)
   input.readOnly=locked
-  input.maxLength=game&&detector.value!=='off'?1400:420
+  input.maxLength=game&&detector!=='off'?1400:420
   el('mode-title').textContent=prefs.mode+' · '+languageName(languages.code)
   input.placeholder='Message in '+languageName(languages.code)+'…'
   el('queued').textContent=spoken.length?spoken.length+' queued':''
   el('send').disabled=locked||!input.value.trim()
   el('export').disabled=!turns.some(t=>!t.profile)
   board?.lock(locked)
-  el('help').disabled=locked
+  el('examples').disabled=locked
   el('save-world').disabled=locked||!ready
   el('load-world').disabled=locked||!ready
 }
@@ -231,11 +217,10 @@ function resetLabel(label){
 }
 function start(reload,empty=!external&&new URL(location.href).searchParams.get('sample')!=='1') {
   restored=false
+  if(external){detector='off';showStrategy()}
   blank=empty
   game?.paint()
   el('profile').hidden=true
-  el('examples').hidden=blank
-  el('empty-examples').hidden=!blank
   turns.length=0
   log.replaceChildren()
   waiting=null
@@ -371,7 +356,6 @@ input.onkeydown=e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)el('composer').requestSubmit()}
 }
 el('composer').onsubmit=e=>{e.preventDefault();submit()}
-el('help').onclick=()=>submit({kind:'help'},'Help & examples')
 async function submit(command,label){
   const dictated=!command&&!!label
   const text=command?label:dictated?label.text:input.value.trim()
@@ -400,21 +384,22 @@ async function submit(command,label){
     }
     if(request!==waiting)return
   }
-  worker.postMessage({type:'ask',text:request.english??text,command,profileStrategy:game?detector.value:'off'})
+  worker.postMessage({type:'ask',text:request.english??text,command,profileStrategy:game?detector:'off'})
 }
-for(const [id,examples] of [['examples',webmeet.examples],['empty-examples',webmeet.emptyExamples]]){
-  for(const {name,label,text} of examples){
-    const button=node('button',text)
-    button.dataset.module=name
-    button.dataset.label=label
-    button.onclick=()=>useExample(text)
-    el(id).append(button)
-  }
-}
+attachExamples(input,text=>{
+  const value=input.value
+  const separator=value&&!/\s$/.test(value)?'\n':''
+  const message=value+separator+text
+  if(message.length>input.maxLength)return false
+  const source=value.trim()?draft:'example'
+  useExample(message)
+  draft=source
+  return true
+})
 let apiChanged=false,settingsChanged=false
 function checkPreferences(){
   const next=readChatPreferences()
-  settingsChanged=JSON.stringify(initialPrefs)!==JSON.stringify(next)
+  settingsChanged=['mode','reader','apiSyntax','spelling'].some(key=>initialPrefs[key]!==next[key])
   const panel=el('changed-settings')
   panel.hidden=!settingsChanged&&!apiChanged
   el('apply-settings').textContent='Start new chat with '+next.mode
@@ -436,4 +421,36 @@ if(external){
     if(e.persisted&&JSON.stringify(apiConfig)!==JSON.stringify(api.apiSettings()))revokeApi()
   })
 }
+// The settings page also works on its own. Only a live chat can enable external profiling.
+const settings=el('settings-panel'),frame=el('settings-frame')
+el('open-settings').onclick=event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  frame.chatSettings={
+    external,detector,language:languages.code,
+    locked:()=>!!waiting||voice.listening||spoken.length>0||languages.busy,
+    async setLanguage(code,report){
+      if(!await languages.set(code,report))throw Error(el('language-note').textContent)
+    },
+    setStrategy(value){
+      detector=value
+      if(!external&&localProfiles.includes(linkedProfile)){
+        const url=new URL(location.href)
+        url.searchParams.set('profile',value)
+        history.replaceState(history.state,'',url)
+      }
+      showStrategy()
+      update()
+    }
+  }
+  frame.src=event.currentTarget.href+'?v=f65ccb7c435ab1b3'
+  settings.showModal()
+}
+el('close-settings').onclick=()=>settings.close()
+settings.onclose=()=>{
+  frame.removeAttribute('src')
+  checkPreferences()
+  if(!busy)input.focus()
+}
 start(true)
+languages.set(prefs.language)

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WebMeet Support · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=5ad3faf51e982fd5">
-  <script type="module" src="./chat.mjs?v=94149efe75ec4033"></script>
-  <link rel="stylesheet" href="./profile.css?v=fe9ac957600c34e6">
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=f90f6dec78da3695">
+  <script type="module" src="./chat.mjs?v=0f085648ac8c42f6"></script>
+  <link rel="stylesheet" href="./profile.css?v=490d93f686b04dc0">
 </head>
 <body class="drawing">
 <header>
   <a class="brand" href="./"><img src="./mark.svg" alt="" width="30" height="30">WebMeet Support</a>
-  <nav><a href="./model-comparison/" id="comparison" hidden>Compare models</a><a href="./guide.html">Guide</a><a href="./settings.html">Settings</a></nav>
+  <nav><a href="./model-comparison/" id="comparison" hidden>Compare models</a><a href="./guide.html">Guide</a><a id="open-settings" href="./settings.html" aria-haspopup="dialog">Settings</a></nav>
 </header>
 <main class="workspace">
   <aside>
@@ -27,6 +27,7 @@
       <button id="load-world" type="button" disabled aria-label="Open world" title="Open world · load a saved SOP file">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h6a2 2 0 0 1 2 2v2M3 18l2.5-7H22l-2.5 7.5A2 2 0 0 1 17.6 20H5a2 2 0 0 1-2-2Z"/></svg>
       </button>
+      <button type="button" id="examples" disabled aria-haspopup="dialog" aria-controls="examples-panel">Examples</button>
       <input type="file" id="world-file" hidden accept=".sop">
     </div>
     <section class="about" aria-labelledby="runtime">
@@ -35,6 +36,7 @@
         <div><dt>Response</dt><dd id="active-mode"></dd></div>
         <div><dt>Build</dt><dd id="active-build"></dd></div>
         <div><dt>Input format</dt><dd id="active-reader"></dd></div>
+        <div><dt>Profile</dt><dd id="active-profile"></dd></div>
         <div><dt>Spelling</dt><dd id="spelling"></dd></div>
       </dl>
       <p>Messages stay in this tab. The model can miss context or misunderstand tone.</p>
@@ -47,10 +49,8 @@
           <div class="eyebrow" id="mode-title"></div>
           <h1>What are you working on?</h1>
           <p id="terms" hidden>Modified FunctionGemma 270M · <span id="bytes"></span>. <a href="./build/gemma/Terms.txt">Gemma Terms</a> and <a href="./build/gemma/Prohibited-Use.txt">use restrictions</a> apply.</p>
-          <p>Tell me about something you enjoy or describe a diagram. I can also look up facts with sources.</p>
-          <p id="profile-notice" hidden>Your stories update Profile as we chat. Estimates stay in this tab. You can tell me to stop asking personal questions.</p>
-          <div class="starters" id="examples"></div>
-          <div class="starters" id="empty-examples" hidden></div>
+          <p>Open <strong>Examples</strong> to try a profile conversation, draw a diagram or ask a factual question.</p>
+          <p id="profile-notice" hidden>Profile estimates stay in this tab. You can ask to stop personal questions.</p>
         </div>
       </div>
       <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
@@ -62,12 +62,6 @@
       </details>
       <div id="changed-settings" hidden role="status">Settings changed. <button id="apply-settings" type="button">Start a new chat</button></div>
       <div id="external-notice" role="status" hidden></div>
-      <div id="manual"><button id="help" disabled>Help &amp; examples</button></div>
-      <div id="language-control"><select id="chat-language" aria-label="Chat language" title="Translate your messages and replies with the browser"></select>
-        <label id="detector-control" hidden>Profile <select id="profile-strategy" aria-label="Profile strategy">
-          <option value="mini">MiniLM</option><option value="toolVSS">toolVSS</option><option value="wireVSS">wireVSS</option>
-        </select></label>
-      </div>
       <div id="profile-provider" role="status" hidden></div>
       <div id="language-note" role="status"></div>
       <div class="status"><span id="state" role="status"></span><span id="queued" role="status"></span><span id="timing"></span></div>
@@ -122,4 +116,31 @@
     </div>
   </section>
 </main>
+<dialog id="examples-panel" aria-labelledby="examples-title">
+  <div class="examples-head">
+    <h2 id="examples-title">Examples</h2>
+    <button id="close-examples" type="button">Close</button>
+  </div>
+  <p id="examples-instructions">Choose a message to edit before sending.</p>
+  <div class="examples-filters">
+    <input type="search" id="example-search" aria-label="Search examples" placeholder="Search examples or topics" autofocus>
+    <select id="example-module" aria-label="Module">
+      <option value="">All modules</option>
+      <option value="profiling">Profiling</option>
+      <option value="diagram">Diagram</option>
+      <option value="knowledge">Knowledge</option>
+    </select>
+    <select id="example-level" aria-label="Complexity">
+      <option value="">All levels</option>
+      <option value="simple">Simple</option>
+      <option value="complex">Complex</option>
+    </select>
+  </div>
+  <p id="example-count" role="status"></p>
+  <div id="example-list"></div>
+</dialog>
+<dialog id="settings-panel" aria-label="Settings">
+  <button type="button" id="close-settings" autofocus>Back to chat</button>
+  <iframe title="Settings" id="settings-frame"></iframe>
+</dialog>
 </body></html>

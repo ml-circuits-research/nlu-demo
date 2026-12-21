@@ -35,7 +35,7 @@ try{
   await msg.evaluate(e=>e.setSelectionRange(5,16))
   await mic.click()
   assert.ok(await page.isDisabled('#send'))
-  assert.ok(await page.isDisabled('#help'))
+  assert.ok(await page.isDisabled('#examples'))
   assert.equal(await page.evaluate(()=>speech.lang),'en-US')
   await page.evaluate(()=>speech.say('Cloud'))
   assert.equal(await msg.inputValue(),'Move Cloud API.')

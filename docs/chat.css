@@ -9,7 +9,7 @@ body{margin:0}
 #external-notice{line-height:1.35}
 
 a{color:var(--deep);text-underline-offset:.24em}
-header,nav,.brand,.tools,.status,form,.rating,.starters{display:flex;align-items:center;gap:12px}
+header,nav,.brand,.tools,.status,form,.rating{display:flex;align-items:center;gap:12px}
 header{padding:0 max(4vw,20px);height:70px;justify-content:space-between;border-bottom:1px solid var(--line);background:#fff}
 header a{text-decoration:none;font-weight:550;font-size:.9rem}
 nav{gap:24px}
@@ -39,8 +39,6 @@ aside p{margin:.55rem 0 0}
 #intro img{margin-bottom:14px}
 #intro h1{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.055em;line-height:1.12;margin:14px 0}
 #intro p{max-width:470px;margin:0 auto 30px;color:var(--muted)}
-.starters{flex-wrap:wrap;justify-content:center;gap:8px}
-.starters button{font-size:.82rem;font-weight:480;border-radius:99px}
 #log,.footer{width:100%;max-width:1220px;padding-inline:clamp(24px,3vw,56px);margin:0 auto;min-width:0;overflow-wrap:anywhere}
 #log:empty{display:none}
 .request{margin:14px 0 22px}
@@ -122,9 +120,6 @@ aside{flex-wrap:wrap}
 .drawing #intro{text-align:left;padding:20px clamp(22px,2.4vw,40px);width:100%}
 .drawing #intro h1{font-size:clamp(1.8rem,2.45vw,2.5rem);margin:10px 0 16px}
 .drawing #intro p{font-size:.95rem;margin:0 0 22px}
-.drawing .starters{align-items:flex-start;flex-direction:column}
-.drawing .starters button{font-size:.86rem;padding:9px 14px;text-align:left}
-.drawing .starters button:before{content:'↗';margin-right:10px;color:#378172}
 .drawing .footer,.drawing #log{padding-inline:20px}
 .drawing #send{font-size:1.35rem;border-radius:50%;padding:0}
 .drawing .rating button{font-size:.76rem;padding:4px 8px}
@@ -163,9 +158,6 @@ aside{flex-wrap:wrap}
  .drawing #intro{padding:4px 14px}
  .drawing #intro h1,.drawing #intro .eyebrow{display:none}
  .drawing #intro p{font-size:.85rem;margin-bottom:10px}
- .drawing .starters{flex-direction:row;justify-content:start;gap:6px}
- .drawing .starters button{font-size:.76rem;padding:6px}
- .drawing .starters button:before{margin-right:4px}
  .drawing .footer,.drawing #log{padding-inline:12px}
  .drawing form{padding:6px}
  .drawing .hint{display:none}
@@ -177,17 +169,13 @@ aside{flex-wrap:wrap}
  .drawing .configuration{font-size:.65rem}
 }
 @media(max-width:760px) and (max-height:540px){
- .drawing .workspace{grid-template-rows:31% minmax(0,1fr)}
- .drawing aside,.drawing .board-foot{display:none}
+ .drawing .board-foot,.drawing .about{display:none}
+ .drawing aside{padding-block:2px}
+ .drawing .workspace{grid-template-rows:28% auto minmax(0,1fr)}
  .drawing .footer{padding-block:3px}
  .drawing #message{height:40px}
 }
 .drawing .reply>p{white-space:pre-wrap}
-#manual{display:flex;gap:6px;float:right}
-#manual[hidden]{display:none}
-#manual button{border:0;background:transparent;color:var(--deep);padding:0 3px;font-size:.77rem}
-#manual button:hover{text-decoration:underline}
-.drawing .status{margin-right:122px}
 .reference{margin-bottom:16px}
 .reference details{background:var(--ice);padding:9px 12px;border-radius:10px}
 .reference summary{color:var(--deep);font-weight:600}
@@ -351,7 +339,6 @@ aside{flex-wrap:wrap}
 @media(max-width:540px){.model-choice{grid-template-columns:1fr}}
 
 /* Examples come from the active support modules. */
-.drawing .starters button::before{content:attr(data-label);font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 #profile{margin:0 0 10px;padding:9px 12px;background:var(--ice);border:1px solid var(--line);border-radius:12px;font-size:.83rem;color:var(--deep)}
 #profile summary{cursor:pointer;font-weight:650}
 #profile summary span{float:right;font-size:.76rem;color:var(--muted);font-weight:400}
@@ -361,3 +348,37 @@ aside{flex-wrap:wrap}
 #profile dd{margin:0;font-weight:600}
 @media(max-width:760px){#profile{padding:5px 9px;margin-bottom:4px}#profile dl{max-height:7vh}}
 #profile-notice{font-size:.85rem;color:#46625c}
+
+#settings-panel{padding:0;width:min(720px,96vw);border:1px solid var(--line);border-radius:18px;color:var(--ink);background:var(--bg)}
+#settings-panel::backdrop{background:#082e2a70}
+#settings-frame{display:block;width:100%;height:min(77dvh,780px);border:0}
+#close-settings{display:block;margin:12px 18px 0 auto;background:var(--deep);color:#fff}
+.embedded-settings header,.embedded-settings .page>a,.embedded-settings #start-chat,.embedded-settings #use-api{display:none}
+.embedded-settings .page{margin:0 auto;padding:0 14px 14px}
+.embedded-settings .page h1{font-size:1.6rem;margin:0 0 12px}
+.embedded-settings .page section{padding:18px}
+#settings-status,#chat-language-note,#profile-strategy-note{font-size:.9rem}
+#settings-status:not(:empty){color:var(--deep);padding:8px;background:var(--ice);border-radius:8px}
+
+.drawing .tools #examples{width:auto;padding-inline:10px;color:var(--deep);background:var(--ice)}
+#examples-panel{width:min(760px,96vw);height:min(780px,90dvh);padding:22px;border:1px solid var(--line);border-radius:18px;color:var(--ink)}
+#examples-panel[open]{display:flex;flex-direction:column}
+#examples-panel::backdrop{background:#082e2a70}
+.examples-head{display:flex;align-items:center;justify-content:space-between}
+.examples-head h2{font-size:1.45rem;letter-spacing:-.03em;margin:0}
+#examples-panel p{color:var(--muted);font-size:.89rem;margin:8px 0 14px}
+.examples-filters{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.examples-filters select,#example-search{min-width:0;padding:9px 11px;color:var(--ink);border:1px solid #afc6b9;border-radius:10px;background:white;font:inherit;font-size:.9rem}
+#example-list{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 6px 6px}
+#example-list h3{position:sticky;top:0;margin:0 -4px;padding:7px 8px;background:var(--ice);font-size:.92rem;border-radius:6px}
+#example-list button{width:100%;display:block;margin:8px 0;text-align:left;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem;font-weight:450}
+#example-list small{display:block;color:var(--muted);font-size:.8rem;margin-top:6px}
+#example-list strong{display:block;font-size:.78rem;color:#26705d;margin-bottom:4px}
+#example-list [data-module=diagram] strong{color:#305c90}
+#example-list [data-module=knowledge] strong{color:#725080}
+@media(max-width:540px){
+ #examples-panel{padding:14px}
+ .examples-filters{grid-template-columns:1fr 1fr}
+ #example-search{grid-column:1/-1}
+ #example-list button{font-size:.89rem}
+}

@@ -4,7 +4,7 @@
 #view-tabs button[aria-selected=true]{border-color:#197664;color:var(--deep)}
 #board[data-view=profile]>:not(#view-tabs):not(#profile-view){display:none!important}
 #profile-view{container-type:inline-size;flex:1;overflow:auto;min-height:0;padding:clamp(12px,2.3vw,36px);background:linear-gradient(145deg,#f5f8f1,#eff3f6);scrollbar-gutter:stable}
-.profile-head,.profile-actions,.profile-panel-title,#language-control{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.profile-head,.profile-actions,.profile-panel-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .profile-head,.profile-panel-title{justify-content:space-between}
 .profile-head h2,.profile-panel h3,.profile-head .eyebrow,.profile-panel p{margin:0}
 .profile-head h2{font-size:1.7rem;font-weight:670;letter-spacing:-.04em}
@@ -32,7 +32,6 @@
 #profile-view .profile-tile:is([aria-pressed=true],:hover){border-color:var(--tone);background:color-mix(in srgb,var(--tone) 6%,white)}
 .profile-tile svg{width:82px}
 .profile-tile small{display:block;font-size:.72rem;color:var(--muted);margin-top:4px}
-#language-control{margin-bottom:6px}
 #language-note{color:var(--muted);font-size:.75rem;clear:both}
 #language-note:not(:empty){margin-bottom:6px}
 .profile-turn.reply>p{white-space:pre-wrap}
@@ -60,7 +59,6 @@
  #view-tabs{padding-inline:12px}
  #view-tabs button{padding-block:5px 4px;font-size:.75rem}
  #profile-view{padding:9px}
- #language-control{margin-bottom:3px}
 }
 #profile-view{position:relative}
 #profile-view .profile-tile{position:relative}
@@ -95,9 +93,6 @@
 .profile-updates{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;margin:0 0 9px;color:#49635c}
 #profile-view .profile-updates button{color:var(--tone);padding:3px 8px;font-size:.79rem;border:1px solid color-mix(in srgb,var(--tone) 25%,white);border-radius:16px}
 
-#detector-control{font-size:.8rem;font-weight:600;color:var(--muted)}
-#detector-control select{max-width:10em;margin-left:3px}
-#language-control select{font:inherit;font-size:.82rem;background:white;border:1px solid var(--line);border-radius:7px;padding:4px;color:var(--deep)}
 #profile-provider{font-size:.78rem;color:#774428;margin-bottom:6px}
 .profile-trace{margin-top:6px;font-size:.78rem;color:#515364}
 .profile-trace summary{cursor:pointer}

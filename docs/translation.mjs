@@ -41,7 +41,7 @@ export async function openTranslation(code,progress=()=>{},api=globalThis.Transl
   return {code,incoming:text=>translate(0,text),outgoing:text=>translate(1,text),close}
 }
 
-export function attachLanguages({select,note,input,onChange}){
+export function languageOptions(select){
   const english=new Option('English','en',true,true)
   select.add(english)
   for(const [label,codes] of Object.entries(languageGroups)){
@@ -53,13 +53,20 @@ export function attachLanguages({select,note,input,onChange}){
     }
     select.append(group)
   }
+}
+
+export function attachLanguages({note,input,onChange}){
   let pair,pending
-  select.onchange=async()=>{
-    const code=select.value
+  async function set(code,notify){
+    if(!pending&&code===(pair?.code??'en'))return true
     pending?.abort()
     const job=pending=new AbortController()
     onChange()
-    const report=text=>{if(job===pending)note.textContent=text}
+    const report=text=>{
+      if(job!==pending)return
+      note.textContent=text
+      notify?.(text)
+    }
     report('Preparing '+languageName(code)+'…')
     try{
       const next=await openTranslation(code,n=>report('Loading browser translation · '+n+'%'),globalThis.Translator,job.signal)
@@ -69,15 +76,17 @@ export function attachLanguages({select,note,input,onChange}){
       input.lang=code
       input.dir='auto'
       report(code==='en'?'':'Browser translation · '+languageName(code)+' ↔ English')
+      return true
     }catch(error){
       if(job!==pending)return
-      select.value=pair?.code??'en'
-      report(error.message+' Chat stays in '+languageName(select.value)+'.')
+      report(error.message+' Chat stays in '+languageName(pair?.code??'en')+'.')
+      return false
     }finally{
       if(job===pending){pending=undefined;onChange()}
     }
   }
   return {
+    set,
     get busy(){return !!pending},
     get code(){return pair?.code??'en'},
     incoming:text=>pair?.incoming(text)??text,
