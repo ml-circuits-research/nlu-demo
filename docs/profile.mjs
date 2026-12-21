@@ -105,7 +105,7 @@ export function attachProfile(groups,frameworks){
     const line=tag('p',data.asked?
       found+' from your words · '+guesses+' possible links. Choose a dimension to see what led to it.':
       'Your first story is enough to begin. Pick a chart to see what it means. Unexplored areas stay blank.','profile-note')
-    if(data.asked){
+    if(data.asked&&data.turn){
       const count=tag('span',String(data.turn)+(data.turn===1?' answer':' answers'),'compact-count')
       hero.prepend(count)
     }
@@ -178,7 +178,14 @@ export function attachProfile(groups,frameworks){
       }
       panel.append(detail)
     }
+    if(data.goals?.length&&!data.turn)line.textContent='Your goals in your own words. Select a chart to explore a related interest.'
     view.replaceChildren(hero,line)
+    if(data.goals?.length){
+      const goals=tag('div','','profile-goals')
+      goals.append(tag('strong','What you want to do'))
+      for(const phrase of data.goals.slice(-3).reverse())goals.append(tag('div','“'+phrase+'”'))
+      view.append(goals)
+    }
     if(data.turn){
       const latest=axes.filter(a=>a.history.at(-1)?.turn===data.turn)
       const list=tag('div','','profile-updates')
@@ -205,7 +212,7 @@ export function attachProfile(groups,frameworks){
     if(!snapshot){groupId=groups[0].id;axisId=undefined}
     if(data.turn>previous.turn){groupId=data.group;axisId=data.recent;view.scrollTop=0}
     if(!snapshot)view.scrollTop=0
-    if(data.turn>previous.turn)choose('profile')
+    if(data.turn>previous.turn||data.goals?.at(-1)&&data.goals.at(-1)!==previous.goals?.at(-1))choose('profile')
     draw()
   }
   draw()
