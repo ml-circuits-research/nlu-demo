@@ -1,0 +1,704 @@
+{
+  "mode": "wireVSS",
+  "build": "5a10a668d5c46618",
+  "rows": [
+    {
+      "say": "Connect Client to API.",
+      "decision": "wireVSS",
+      "decisions": 2,
+      "status": "changed",
+      "program": "@t1 tool.draw-arrow from=$obj1 to=$obj2",
+      "text": "arrow.",
+      "knowledge": false,
+      "citations": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Client",
+          "colour": "blue",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "API",
+          "colour": "teal",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj3",
+          "kind": "edge",
+          "label": "",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "obj1",
+          "end": "obj2",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "startcap": "none",
+          "endcap": "arrow",
+          "routing": "auto"
+        }
+      ],
+      "facts": []
+    },
+    {
+      "say": "Add a node named Database.",
+      "decision": "wireVSS",
+      "decisions": 2,
+      "status": "changed",
+      "program": "@t1 tool.draw-node name=$literal.Database",
+      "text": "node Database.",
+      "knowledge": false,
+      "citations": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Client",
+          "colour": "blue",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "API",
+          "colour": "teal",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj3",
+          "kind": "node",
+          "label": "Database",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 640,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        }
+      ],
+      "facts": []
+    },
+    {
+      "say": "Make Client red.",
+      "decision": "wireVSS",
+      "decisions": 2,
+      "status": "changed",
+      "program": "@t1 tool.draw-set target=$obj1 property=$p.colour value=$literal.red",
+      "text": "set Client.",
+      "knowledge": false,
+      "citations": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Client",
+          "colour": "red",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "API",
+          "colour": "teal",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        }
+      ],
+      "facts": []
+    },
+    {
+      "say": "Draw a flow from Start to Review to Finish.",
+      "decision": "wireVSS",
+      "decisions": 3,
+      "status": "changed",
+      "program": "@t1 tool.draw-arrow from=$obj1 to=$obj2\n@t2 tool.draw-arrow from=$obj2 to=$obj1",
+      "text": "arrow.",
+      "knowledge": false,
+      "citations": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Client",
+          "colour": "blue",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "API",
+          "colour": "teal",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj3",
+          "kind": "edge",
+          "label": "",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "obj1",
+          "end": "obj2",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "startcap": "none",
+          "endcap": "arrow",
+          "routing": "auto"
+        },
+        {
+          "id": "obj4",
+          "kind": "edge",
+          "label": "",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "obj2",
+          "end": "obj1",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "startcap": "none",
+          "endcap": "arrow",
+          "routing": "auto"
+        }
+      ],
+      "facts": []
+    },
+    {
+      "say": "Could you link the client with the API, please?",
+      "decision": "wireVSS",
+      "decisions": 2,
+      "status": "changed",
+      "program": "@t1 tool.draw-arrow from=$obj1 to=$obj2",
+      "text": "arrow.",
+      "knowledge": false,
+      "citations": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Client",
+          "colour": "blue",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "API",
+          "colour": "teal",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj3",
+          "kind": "edge",
+          "label": "",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "obj1",
+          "end": "obj2",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "startcap": "none",
+          "endcap": "arrow",
+          "routing": "auto"
+        }
+      ],
+      "facts": []
+    },
+    {
+      "say": "Put a box for the database under the API and join them.",
+      "decision": "wireVSS",
+      "decisions": 1,
+      "status": "refused",
+      "program": "@t1 tool.draw-node name=$literal.API",
+      "text": "No change. Duplicate name",
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Client",
+          "colour": "blue",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "tail": null,
+          "tip": null,
+          "route": "",
+          "start": "",
+          "end": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "API",
+          "colour": "teal",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "tail": null,
+          "tip": null,
+          "route": "",
+          "start": "",
+          "end": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        }
+      ],
+      "facts": []
+    },
+    {
+      "say": "My name is Alex.",
+      "decision": "wireVSS",
+      "decisions": 2,
+      "status": "answer",
+      "program": "@t1 tool.frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Alex",
+      "text": "Your name is Alex.",
+      "knowledge": false,
+      "citations": [],
+      "objects": [],
+      "facts": [
+        {
+          "field": "name",
+          "value": "Alex",
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "say": "What is my name?",
+      "decision": "wireVSS",
+      "decisions": 3,
+      "status": "answer",
+      "program": "@t1 tool.frame-lookup subject=$party.user field=$field.name\n@t2 tool.dialog-report finding=$d2",
+      "text": "Alex.",
+      "knowledge": false,
+      "citations": [],
+      "objects": [],
+      "facts": [
+        {
+          "field": "name",
+          "value": "Alex",
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "say": "What is a baby nightingale called?",
+      "decision": "wireVSS",
+      "decisions": 3,
+      "status": "answer",
+      "program": "@t1 tool.knowledge-find query=$literal.nightingale source=$knowledge.general\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.baby direction=$direction.value",
+      "text": "chick",
+      "knowledge": true,
+      "citations": [
+        {
+          "title": "k.animals.animal.nightingale · hand-core 1"
+        }
+      ],
+      "objects": [],
+      "facts": []
+    },
+    {
+      "say": "What does a canary eat?",
+      "decision": "wireVSS",
+      "decisions": 3,
+      "status": "answer",
+      "program": "@t1 tool.knowledge-find query=$literal.canary source=$knowledge.general\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.eats direction=$direction.out",
+      "text": "seeds",
+      "knowledge": true,
+      "citations": [
+        {
+          "title": "k.animals.animal.canary · hand-core 1"
+        }
+      ],
+      "objects": [],
+      "facts": []
+    },
+    {
+      "say": "What is a baby whale called?",
+      "decision": "wireVSS",
+      "decisions": 3,
+      "status": "answer",
+      "program": "@t1 tool.knowledge-find query=$literal.whale source=$knowledge.general\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.baby direction=$direction.value",
+      "text": "calf",
+      "knowledge": true,
+      "citations": [
+        {
+          "title": "k.animals.animal.whale · hand-core 1"
+        }
+      ],
+      "objects": [],
+      "facts": []
+    },
+    {
+      "say": "What is the population of Ecuador?",
+      "decision": "wireVSS",
+      "decisions": 3,
+      "status": "answer",
+      "program": "@t1 tool.knowledge-find query=$literal.Ecuador source=$knowledge.places\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.population direction=$direction.value",
+      "text": "17373662",
+      "knowledge": true,
+      "citations": [
+        {
+          "title": "k.geo.country.ECU · natural-earth 5.1.2"
+        }
+      ],
+      "objects": [],
+      "facts": []
+    },
+    {
+      "say": "What is Paris?",
+      "decision": "wireVSS",
+      "decisions": 2,
+      "status": "refused",
+      "program": "@t1 tool.knowledge-find query=$literal.Paris source=$knowledge.general\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.habitat direction=$direction.value",
+      "text": "No change. No evidence for that field and direction",
+      "objects": [],
+      "facts": []
+    },
+    {
+      "say": "Add a diagram with 5 nodes",
+      "decision": "wireVSS",
+      "decisions": 3,
+      "status": "refused",
+      "program": "@t1 tool.draw-bar label=$literal.5_20nodes amount=$literal.5\n@t2 tool.draw-bar label=$literal.Add amount=$literal.5\n@t3 tool.draw-bar label=$literal.nodes amount=$literal.with",
+      "text": "No change. Number outside range",
+      "objects": [],
+      "facts": []
+    },
+    {
+      "say": "create 5 random nodes",
+      "decision": "wireVSS",
+      "decisions": 3,
+      "status": "changed",
+      "program": "@t1 tool.draw-bar label=$literal.5_20random_20nodes amount=$literal.5\n@t2 tool.draw-bar label=$literal.nodes amount=$literal.5",
+      "text": "bar.",
+      "knowledge": false,
+      "citations": [],
+      "objects": [],
+      "facts": []
+    },
+    {
+      "say": "creata a graph with 5 nodes",
+      "decision": "wireVSS",
+      "decisions": 2,
+      "status": "refused",
+      "program": "@t1 tool.draw-bar label=$literal.5_20nodes amount=$literal.5\n@t2 tool.draw-bar label=$literal.a_20graph amount=$literal.graph",
+      "text": "No change. Number outside range",
+      "objects": [],
+      "facts": []
+    },
+    {
+      "say": "add a simple graph with 2 nodes one is a box and one a circle",
+      "decision": "wireVSS",
+      "decisions": 4,
+      "status": "refused",
+      "program": "@t1 tool.draw-node name=$literal.2_20nodes\n@t2 tool.draw-set target=$obj1 property=$p.shape value=$literal.circle\n@t3 tool.frame-find field=$field.name value=$literal.2_20nodes\n@t4 tool.draw-arrow from=$obj1 to=$obj1",
+      "text": "No change. Two different nodes required",
+      "objects": [],
+      "facts": []
+    },
+    {
+      "say": "I like do do ML rseaerch, i'm wroning with a small team",
+      "decision": "wireVSS",
+      "decisions": 5,
+      "status": "answer",
+      "program": "@t1 tool.frame-set subject=$party.user field=$field.likes act=$act.write value=$literal.ML_20rseaerch\n@t2 tool.frame-set subject=$party.user field=$field.work act=$act.write value=$literal.ML\n@t3 tool.frame-lookup subject=$party.assistant field=$field.name\n@t4 tool.dialog-report finding=$d8",
+      "text": "You like ML rseaerch.\nYou work as a ML.\nI don’t know that yet.",
+      "knowledge": false,
+      "citations": [],
+      "objects": [],
+      "facts": [
+        {
+          "field": "likes",
+          "value": "ML rseaerch",
+          "turn": 0
+        },
+        {
+          "field": "work",
+          "value": "ML",
+          "turn": 0
+        }
+      ]
+    }
+  ]
+}

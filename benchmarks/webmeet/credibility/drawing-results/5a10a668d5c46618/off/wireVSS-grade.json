@@ -1,0 +1,2633 @@
+{
+  "meta": {
+    "build": "5a10a668d5c46618",
+    "reader": "vsa2k2hmm-d22seg-e1",
+    "mode": "wireVSS",
+    "policy": "twice-wireVSS-061e149f3e23",
+    "site": "https://ml-circuits-research.github.io/nlu-demo/",
+    "strategy": "off",
+    "consent": "explicit deletion requests only",
+    "preview": "local overlay",
+    "hash": "12b21c982efdc68e58dbda8c012ab87ce70eda37cfdf3e2260119a4863c834b9"
+  },
+  "stats": {
+    "turns": 106,
+    "passedTurns": 35,
+    "stories": 32,
+    "passedStories": 2,
+    "lastPassed": 15
+  },
+  "review": [
+    {
+      "id": "quick-circles",
+      "turns": [
+        {
+          "say": "Could you put four circles on the canvas?",
+          "expect": {
+            "count": 4,
+            "shapes": {
+              "circle": 4
+            }
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 4 nodes, received 0",
+            "expected 4 circle, received 0"
+          ]
+        },
+        {
+          "say": "Actually I need two more circles.",
+          "expect": {
+            "count": 6,
+            "shapes": {
+              "circle": 6
+            }
+          },
+          "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 6 nodes, received 0",
+            "expected 6 circle, received 0",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Undo the last change.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "0.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "box-numbers",
+      "turns": [
+        {
+          "say": "Add 3 rectangles, please.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "rectangle": 3
+            }
+          },
+          "reply": "bar.",
+          "status": "changed",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "expected 3 rectangle, received 0"
+          ]
+        },
+        {
+          "say": "Make that five rectangles altogether.",
+          "expect": {
+            "count": 5,
+            "shapes": {
+              "rectangle": 5
+            }
+          },
+          "reply": "No change. Diagram reset cancelled. The entire request was discarded.",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 5 nodes, received 0",
+            "expected 5 rectangle, received 0",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Add one triangle.",
+          "expect": {
+            "count": 6,
+            "shapes": {
+              "rectangle": 5,
+              "triangle": 1
+            }
+          },
+          "reply": "shape Triangle.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Triangle",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 6 nodes, received 1",
+            "expected 5 rectangle, received 0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed-batch",
+      "turns": [
+        {
+          "say": "I need two circles and three squares.",
+          "expect": {
+            "count": 5,
+            "shapes": {
+              "circle": 2,
+              "square": 3
+            }
+          },
+          "reply": "I don’t know that yet.\nI don’t know that yet.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 5 nodes, received 0",
+            "expected 2 circle, received 0",
+            "expected 3 square, received 0"
+          ]
+        },
+        {
+          "say": "Also a triangle and a rectangle.",
+          "expect": {
+            "count": 7,
+            "shapes": {
+              "circle": 2,
+              "square": 3,
+              "triangle": 1,
+              "rectangle": 1
+            }
+          },
+          "reply": "shape Triangle.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Triangle",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 7 nodes, received 1",
+            "expected 2 circle, received 0",
+            "expected 3 square, received 0",
+            "expected 1 rectangle, received 0"
+          ]
+        },
+        {
+          "say": "undo",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "undo.",
+          "status": "changed",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "random-shapes",
+      "turns": [
+        {
+          "say": "Put a random assortment of seven shapes on the page.",
+          "expect": {
+            "count": 7,
+            "shapes": {}
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 7 nodes, received 0"
+          ]
+        },
+        {
+          "say": "Add two stars.",
+          "expect": {
+            "count": 9,
+            "shapes": {
+              "star": 2
+            }
+          },
+          "reply": "No change. No evidence for that field and direction",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 9 nodes, received 0",
+            "expected 2 star, received 0",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Layout grid",
+          "expect": {
+            "count": 9,
+            "layout": "grid",
+            "preserve": true
+          },
+          "reply": "No change. Use a library result before committing",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 9 nodes, received 0",
+            "wrong layout",
+            "edit refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "number-labels",
+      "turns": [
+        {
+          "say": "Create two circles called \"1\" and \"2\".",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "circle": 2
+            },
+            "labels": [
+              "1",
+              "2"
+            ]
+          },
+          "reply": "bar.",
+          "status": "changed",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "expected 2 circle, received 0"
+          ]
+        },
+        {
+          "say": "Connect 1 to 2.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "1",
+              "2"
+            ],
+            "edges": [
+              "1>2"
+            ]
+          },
+          "reply": "bar.",
+          "status": "changed",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges "
+          ]
+        },
+        {
+          "say": "Rename 2 to \"Second station\".",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "1",
+              "Second station"
+            ],
+            "edges": [
+              "1>Second station"
+            ]
+          },
+          "reply": "bar.",
+          "status": "changed",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-map",
+      "turns": [
+        {
+          "say": "Add a rectangle named \"Front desk\".",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "rectangle": 1
+            },
+            "labels": [
+              "Front desk"
+            ]
+          },
+          "reply": "set Front.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Front",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "labels Front"
+          ]
+        },
+        {
+          "say": "Add a circle named \"Waiting area\".",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "rectangle": 1,
+              "circle": 1
+            },
+            "labels": [
+              "Front desk",
+              "Waiting area"
+            ]
+          },
+          "reply": "node Waiting.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Front",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Waiting",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "labels Front, Waiting",
+            "expected 1 circle, received 0"
+          ]
+        },
+        {
+          "say": "Can you join Front desk to Waiting area with an arrow?",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Front desk",
+              "Waiting area"
+            ],
+            "edges": [
+              "Front desk>Waiting area"
+            ]
+          },
+          "reply": "arrow.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Front",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Waiting",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "labels Front, Waiting",
+            "edges Front>Waiting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "short-labels",
+      "turns": [
+        {
+          "say": "Draw three squares named Oak, Elm and Ash.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "square": 3
+            },
+            "labels": [
+              "Oak",
+              "Elm",
+              "Ash"
+            ]
+          },
+          "reply": "My name is Elm.\nYou live in Ash.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "expected 3 square, received 0"
+          ]
+        },
+        {
+          "say": "Make Elm green.",
+          "expect": {
+            "count": 3,
+            "colours": {
+              "Elm": "green"
+            }
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "wrong colour for Elm",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Rename Ash to Birch.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "square": 3
+            },
+            "labels": [
+              "Oak",
+              "Elm",
+              "Birch"
+            ]
+          },
+          "reply": "No change. Identity must be unique",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "expected 3 square, received 0",
+            "edit refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quoted-list",
+      "turns": [
+        {
+          "say": "Add rectangles called \"First draft\", \"Peer review\" and \"Release notes\".",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "rectangle": 3
+            },
+            "labels": [
+              "First draft",
+              "Peer review",
+              "Release notes"
+            ]
+          },
+          "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "expected 3 rectangle, received 0",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Connect \"First draft\" to \"Peer review\".",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "First draft",
+              "Peer review",
+              "Release notes"
+            ],
+            "edges": [
+              "First draft>Peer review"
+            ]
+          },
+          "reply": "No change. Missing argument for from",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Then connect \"Peer review\" to \"Release notes\".",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "First draft",
+              "Peer review",
+              "Release notes"
+            ],
+            "edges": [
+              "First draft>Peer review",
+              "Peer review>Release notes"
+            ]
+          },
+          "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "order-stages",
+      "turns": [
+        {
+          "say": "Connect Packing to Dispatch.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Packing",
+              "Dispatch"
+            ],
+            "edges": [
+              "Packing>Dispatch"
+            ]
+          },
+          "reply": "No change. Missing argument for from",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Connect Dispatch to Tracking.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Packing",
+              "Dispatch",
+              "Tracking"
+            ],
+            "edges": [
+              "Packing>Dispatch",
+              "Dispatch>Tracking"
+            ]
+          },
+          "reply": "No change. Missing argument for from",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Link Tracking back to Packing.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Packing",
+              "Dispatch",
+              "Tracking"
+            ],
+            "edges": [
+              "Packing>Dispatch",
+              "Dispatch>Tracking",
+              "Tracking>Packing"
+            ]
+          },
+          "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-stream",
+      "turns": [
+        {
+          "say": "Draw a flow: Sensor -> Collector -> Monitor.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Sensor",
+              "Collector",
+              "Monitor"
+            ],
+            "edges": [
+              "Sensor>Collector",
+              "Collector>Monitor"
+            ]
+          },
+          "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Make Collector red.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Sensor",
+              "Collector",
+              "Monitor"
+            ],
+            "edges": [
+              "Sensor>Collector",
+              "Collector>Monitor"
+            ],
+            "colours": {
+              "Collector": "red"
+            }
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong colour for Collector",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Move Collector below Monitor.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Sensor",
+              "Collector",
+              "Monitor"
+            ],
+            "edges": [
+              "Sensor>Collector",
+              "Collector>Monitor"
+            ],
+            "below": [
+              "Collector",
+              "Monitor"
+            ]
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong relative position",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "No change. Empty history",
+          "status": "refused",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "ticket-split",
+      "turns": [
+        {
+          "say": "Tickets go to Triage and then Triage routes to Urgent and Routine. Draw that.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "Tickets",
+              "Triage",
+              "Urgent",
+              "Routine"
+            ],
+            "edges": [
+              "Tickets>Triage",
+              "Triage>Urgent",
+              "Triage>Routine"
+            ]
+          },
+          "reply": "Your name is Triage.\nYou live in Tickets.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges "
+          ]
+        },
+        {
+          "say": "Rename Routine to Standard.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "Tickets",
+              "Triage",
+              "Urgent",
+              "Standard"
+            ],
+            "edges": [
+              "Tickets>Triage",
+              "Triage>Urgent",
+              "Triage>Standard"
+            ]
+          },
+          "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Make Triage orange.",
+          "expect": {
+            "count": 4,
+            "colours": {
+              "Triage": "orange"
+            }
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 4 nodes, received 0",
+            "wrong colour for Triage",
+            "edit refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "market-flow",
+      "turns": [
+        {
+          "say": "Draw the steps: Browse -> Basket -> Pay -> Confirm.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "Browse",
+              "Basket",
+              "Pay",
+              "Confirm"
+            ],
+            "edges": [
+              "Browse>Basket",
+              "Basket>Pay",
+              "Pay>Confirm"
+            ]
+          },
+          "reply": "Your name is Browse -> Basket -> Pay -> Confirm.\nYou live in Confirm.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges "
+          ]
+        },
+        {
+          "say": "What is on my board?",
+          "expect": {
+            "same": true
+          },
+          "reply": "No change. No evidence for that field and direction",
+          "status": "refused",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Move Pay below Basket.",
+          "expect": {
+            "count": 4,
+            "below": [
+              "Pay",
+              "Basket"
+            ],
+            "preserve": true
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 4 nodes, received 0",
+            "wrong relative position",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Undo the move.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "What labels and values should I plot?",
+          "status": "question",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "merge-branches",
+      "turns": [
+        {
+          "say": "Draw a diagram: North -> Hub; South -> Hub; Hub -> Exit.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "North",
+              "South",
+              "Hub",
+              "Exit"
+            ],
+            "edges": [
+              "North>Hub",
+              "South>Hub",
+              "Hub>Exit"
+            ]
+          },
+          "reply": "No change. Cannot set shape to diagram on North.",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Rename Exit to Main exit.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "North",
+              "South",
+              "Hub",
+              "Main exit"
+            ],
+            "edges": [
+              "North>Hub",
+              "South>Hub",
+              "Hub>Main exit"
+            ]
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Layout ring.",
+          "expect": {
+            "count": 4,
+            "layout": "ring",
+            "preserve": true
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 4 nodes, received 0",
+            "wrong layout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layout-first",
+      "turns": [
+        {
+          "say": "Layout grid.",
+          "expect": {
+            "count": 0,
+            "layout": "grid"
+          },
+          "reply": "No change. Use a library result before committing",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "wrong layout",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Make six squares.",
+          "expect": {
+            "count": 6,
+            "shapes": {
+              "square": 6
+            },
+            "layout": "grid"
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 6 nodes, received 0",
+            "expected 6 square, received 0",
+            "wrong layout",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Layout ring.",
+          "expect": {
+            "count": 6,
+            "layout": "ring",
+            "preserve": true
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 6 nodes, received 0",
+            "wrong layout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "typo-shape",
+      "turns": [
+        {
+          "say": "Add a cirlce named Moon.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "circle": 1
+            },
+            "labels": [
+              "Moon"
+            ]
+          },
+          "reply": "No change. Cannot set shape to a cirlce on Moon.",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 1 nodes, received 0",
+            "labels ",
+            "expected 1 circle, received 0",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Sorry, a circle named Moon.",
+          "expect": {
+            "any": [
+              {
+                "count": 1,
+                "shapes": {
+                  "circle": 1
+                },
+                "labels": [
+                  "Moon"
+                ]
+              },
+              {
+                "count": 2,
+                "shapes": {
+                  "circle": 2
+                },
+                "labels": [
+                  "Moon",
+                  "Moon"
+                ]
+              }
+            ]
+          },
+          "reply": "set Moon.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Moon",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Moon yellow.",
+          "expect": {
+            "colours": {
+              "Moon": "yellow"
+            }
+          },
+          "reply": "set Moon.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Moon",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "yellow",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "typo-label",
+      "turns": [
+        {
+          "say": "Add a triangle named Dock.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "triangle": 1
+            },
+            "labels": [
+              "Dock"
+            ]
+          },
+          "reply": "set Dock.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Dock",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Rname Dock to Pier.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "triangle": 1
+            },
+            "labels": [
+              "Pier"
+            ]
+          },
+          "reply": "I don’t know that yet.",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Dock",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "labels Dock"
+          ]
+        },
+        {
+          "say": "I mean rename Dock to Pier.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "triangle": 1
+            },
+            "labels": [
+              "Pier"
+            ]
+          },
+          "reply": "You live in Pier.",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Dock",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "labels Dock"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "help-then-create",
+      "turns": [
+        {
+          "say": "What can I draw here?",
+          "expect": {
+            "same": true
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "help arrows",
+          "expect": {
+            "same": true
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Can you draw an arrow from Garden to Gate?",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Garden",
+              "Gate"
+            ],
+            "edges": [
+              "Garden>Gate"
+            ]
+          },
+          "reply": "No change. Missing argument for from",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "help layout",
+          "expect": {
+            "same": true
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "help-editing",
+      "turns": [
+        {
+          "say": "help editing",
+          "expect": {
+            "same": true
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Add a cloud named Network.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "cloud": 1
+            },
+            "labels": [
+              "Network"
+            ]
+          },
+          "reply": "set Network.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Network",
+              "kind": "node",
+              "shape": "cloud",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "help editing",
+          "expect": {
+            "same": true
+          },
+          "reply": "No change. Empty history",
+          "status": "refused",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Network",
+              "kind": "node",
+              "shape": "cloud",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Network blue.",
+          "expect": {
+            "count": 1,
+            "colours": {
+              "Network": "blue"
+            }
+          },
+          "reply": "set Network.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Network",
+              "kind": "node",
+              "shape": "cloud",
+              "start": "",
+              "end": "",
+              "colour": "blue",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "pending-destination",
+      "turns": [
+        {
+          "say": "Add a circle named Acorn.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "circle": 1
+            },
+            "labels": [
+              "Acorn"
+            ]
+          },
+          "reply": "set Acorn.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Acorn",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add a square named Leaf.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "square": 1,
+              "circle": 1
+            },
+            "labels": [
+              "Acorn",
+              "Leaf"
+            ]
+          },
+          "reply": "node Leaf.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Acorn",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Leaf",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 1 square, received 0"
+          ]
+        },
+        {
+          "say": "Draw an arrow from Acorn.",
+          "expect": {
+            "same": true
+          },
+          "reply": "arrow.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Acorn",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Leaf",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "control modified drawing"
+          ]
+        },
+        {
+          "say": "To Leaf.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Acorn",
+              "Leaf"
+            ],
+            "edges": [
+              "Acorn>Leaf"
+            ]
+          },
+          "reply": "I don’t know that yet.",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Acorn",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Leaf",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "cancel-arrow",
+      "turns": [
+        {
+          "say": "Add a rectangle named Airport.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "rectangle": 1
+            },
+            "labels": [
+              "Airport"
+            ]
+          },
+          "reply": "set Airport.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Airport",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Draw an arrow from Airport.",
+          "expect": {
+            "same": true
+          },
+          "reply": "Which node should it point to?",
+          "status": "question",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Airport",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Cancel.",
+          "expect": {
+            "same": true
+          },
+          "reply": "No change. Empty history",
+          "status": "refused",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Airport",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add a circle named Station.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "rectangle": 1,
+              "circle": 1
+            },
+            "labels": [
+              "Airport",
+              "Station"
+            ]
+          },
+          "reply": "No change. Two different nodes required",
+          "status": "refused",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Airport",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Airport",
+            "expected 1 circle, received 0",
+            "edit refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "invalid-edit",
+      "turns": [
+        {
+          "say": "Make a circle named Sunrise.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "circle": 1
+            },
+            "labels": [
+              "Sunrise"
+            ]
+          },
+          "reply": "set Sunrise.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sunrise",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Move Sunrise below a node called Sunset.",
+          "expect": {
+            "same": true
+          },
+          "reply": "node Sunset.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sunrise",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Sunset",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "control modified drawing"
+          ]
+        },
+        {
+          "say": "Make Sunrise purple.",
+          "expect": {
+            "count": 1,
+            "colours": {
+              "Sunrise": "purple"
+            }
+          },
+          "reply": "set Sunset.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sunrise",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Sunset",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "purple",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 1 nodes, received 2",
+            "wrong colour for Sunrise"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blank-questions",
+      "turns": [
+        {
+          "say": "How many circles are here?",
+          "expect": {
+            "same": true
+          },
+          "reply": "No change. No evidence for that field and direction",
+          "status": "refused",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Draw two circles.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "circle": 2
+            }
+          },
+          "reply": "What labels and values should I plot?",
+          "status": "question",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "expected 2 circle, received 0"
+          ]
+        },
+        {
+          "say": "How many circles now?",
+          "expect": {
+            "same": true
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Add another.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "circle": 3
+            }
+          },
+          "reply": "reset.",
+          "status": "changed",
+          "actual": [],
+          "errors": [
+            "expected 3 nodes, received 0",
+            "expected 3 circle, received 0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color-and-undo",
+      "turns": [
+        {
+          "say": "Add a square named Library.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "square": 1
+            },
+            "labels": [
+              "Library"
+            ]
+          },
+          "reply": "set Library.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Library",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Library green.",
+          "expect": {
+            "count": 1,
+            "colours": {
+              "Library": "green"
+            }
+          },
+          "reply": "set Library.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Library",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Library yellow.",
+          "expect": {
+            "count": 1,
+            "colours": {
+              "Library": "yellow"
+            }
+          },
+          "reply": "set Library.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Library",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "yellow",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo that.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "undo Library.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Library",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "line-label",
+      "turns": [
+        {
+          "say": "Create a flowchart: Inquiry -> Reply.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Inquiry",
+              "Reply"
+            ],
+            "edges": [
+              "Inquiry>Reply"
+            ]
+          },
+          "reply": "What labels and values should I plot?",
+          "status": "question",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges "
+          ]
+        },
+        {
+          "say": "Label the arrow \"message\".",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Inquiry",
+              "Reply"
+            ],
+            "edges": [
+              "Inquiry>Reply"
+            ],
+            "edgeLabels": {
+              "Inquiry>Reply": "message"
+            }
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong arrow label",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "two-words",
+      "turns": [
+        {
+          "say": "Please add a star called \"Morning light\".",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "star": 1
+            },
+            "labels": [
+              "Morning light"
+            ]
+          },
+          "reply": "set Morning.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Morning",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "labels Morning"
+          ]
+        },
+        {
+          "say": "Create a square called \"Evening sky\".",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "star": 1,
+              "square": 1
+            },
+            "labels": [
+              "Morning light",
+              "Evening sky"
+            ]
+          },
+          "reply": "set Evening sky.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Morning",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Evening sky",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 360,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "labels Morning, Evening sky"
+          ]
+        },
+        {
+          "say": "Connect Morning light to Evening sky.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Morning light",
+              "Evening sky"
+            ],
+            "edges": [
+              "Morning light>Evening sky"
+            ]
+          },
+          "reply": "arrow.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Morning",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Evening sky",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 360,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "labels Morning, Evening sky",
+            "edges Morning>Evening sky"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shop-parts",
+      "turns": [
+        {
+          "say": "Draw a database named Stock and a cloud named Internet.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "database": 1,
+              "cloud": 1
+            },
+            "labels": [
+              "Stock",
+              "Internet"
+            ]
+          },
+          "reply": "No change. Two different nodes required",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "expected 1 database, received 0",
+            "expected 1 cloud, received 0",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Add a document named Invoice.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "database": 1,
+              "cloud": 1,
+              "document": 1
+            },
+            "labels": [
+              "Stock",
+              "Internet",
+              "Invoice"
+            ]
+          },
+          "reply": "set Invoice.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Invoice",
+              "kind": "node",
+              "shape": "document",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 3 nodes, received 1",
+            "labels Invoice",
+            "expected 1 database, received 0",
+            "expected 1 cloud, received 0"
+          ]
+        },
+        {
+          "say": "Stock sends data to Invoice.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Stock",
+              "Internet",
+              "Invoice"
+            ],
+            "edges": [
+              "Stock>Invoice"
+            ]
+          },
+          "reply": "No change. Two different nodes required",
+          "status": "refused",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Invoice",
+              "kind": "node",
+              "shape": "document",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 3 nodes, received 1",
+            "labels Invoice",
+            "edges ",
+            "edit refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explicit-layout",
+      "turns": [
+        {
+          "say": "Draw five triangles.",
+          "expect": {
+            "count": 5,
+            "shapes": {
+              "triangle": 5
+            }
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 5 nodes, received 0",
+            "expected 5 triangle, received 0"
+          ]
+        },
+        {
+          "say": "Layout ring.",
+          "expect": {
+            "count": 5,
+            "layout": "ring",
+            "preserve": true
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 5 nodes, received 0",
+            "wrong layout"
+          ]
+        },
+        {
+          "say": "Layout grid.",
+          "expect": {
+            "count": 5,
+            "layout": "grid",
+            "preserve": true
+          },
+          "reply": "What labels and values should I plot?",
+          "status": "question",
+          "actual": [],
+          "errors": [
+            "expected 5 nodes, received 0",
+            "wrong layout"
+          ]
+        },
+        {
+          "say": "Undo layout.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "redo-change",
+      "turns": [
+        {
+          "say": "Add two squares.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "square": 2
+            }
+          },
+          "reply": "What labels and values should I plot?",
+          "status": "question",
+          "actual": [],
+          "errors": [
+            "expected 2 nodes, received 0",
+            "expected 2 square, received 0"
+          ]
+        },
+        {
+          "say": "Add a circle.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "square": 2,
+              "circle": 1
+            }
+          },
+          "reply": "shape Circle.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 3 nodes, received 1",
+            "expected 2 square, received 0"
+          ]
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "undo.",
+          "status": "changed",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Redo.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "redo Circle.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "dock-duplicate",
+      "turns": [
+        {
+          "say": "Add a rectangle named Port.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "rectangle": 1
+            },
+            "labels": [
+              "Port"
+            ]
+          },
+          "reply": "set Port.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Port",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Draw a flow from Port to Harbor.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Port",
+              "Harbor"
+            ],
+            "edges": [
+              "Port>Harbor"
+            ]
+          },
+          "reply": "No change. Two different nodes required",
+          "status": "refused",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Port",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Port",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Draw a flow from Harbor to Lighthouse.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Port",
+              "Harbor",
+              "Lighthouse"
+            ],
+            "edges": [
+              "Port>Harbor",
+              "Harbor>Lighthouse"
+            ]
+          },
+          "reply": "No change. Two different nodes required",
+          "status": "refused",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Port",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": [
+            "expected 3 nodes, received 1",
+            "labels Port",
+            "edges ",
+            "edit refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallel-paths",
+      "turns": [
+        {
+          "say": "Draw a diagram: Intake -> Check -> Release. Intake -> Hold -> Review.",
+          "expect": {
+            "count": 5,
+            "labels": [
+              "Intake",
+              "Check",
+              "Release",
+              "Hold",
+              "Review"
+            ],
+            "edges": [
+              "Intake>Check",
+              "Check>Release",
+              "Intake>Hold",
+              "Hold>Review"
+            ]
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 5 nodes, received 0",
+            "labels ",
+            "edges "
+          ]
+        },
+        {
+          "say": "Review feeds Release.",
+          "expect": {
+            "count": 5,
+            "labels": [
+              "Intake",
+              "Check",
+              "Release",
+              "Hold",
+              "Review"
+            ],
+            "edges": [
+              "Intake>Check",
+              "Check>Release",
+              "Intake>Hold",
+              "Hold>Review",
+              "Review>Release"
+            ]
+          },
+          "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 5 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Undo that.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "status": "refused",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "count-words",
+      "turns": [
+        {
+          "say": "Put a dozen circles on the board.",
+          "expect": {
+            "count": 12,
+            "shapes": {
+              "circle": 12
+            }
+          },
+          "reply": "No change. Unknown shape",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 12 nodes, received 0",
+            "expected 12 circle, received 0",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Add half a dozen squares too.",
+          "expect": {
+            "count": 18,
+            "shapes": {
+              "circle": 12,
+              "square": 6
+            }
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": [
+            "expected 18 nodes, received 0",
+            "expected 12 circle, received 0",
+            "expected 6 square, received 0"
+          ]
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "spelled-counts",
+      "turns": [
+        {
+          "say": "Can we start with eight stars?",
+          "expect": {
+            "count": 8,
+            "shapes": {
+              "star": 8
+            }
+          },
+          "reply": "No change. This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 8 nodes, received 0",
+            "expected 8 star, received 0",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Add three more.",
+          "expect": {
+            "count": 11,
+            "shapes": {
+              "star": 11
+            }
+          },
+          "reply": "No change. Missing argument for target",
+          "status": "refused",
+          "actual": [],
+          "errors": [
+            "expected 11 nodes, received 0",
+            "expected 11 star, received 0",
+            "edit refused"
+          ]
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "No change. Empty history",
+          "status": "refused",
+          "actual": [],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

@@ -4,47 +4,24 @@ import {readFile} from 'node:fs/promises'
 import {createSession} from '../docs/session.mjs'
 import {languageGroups,openTranslation} from '../docs/translation.mjs'
 
-for(const mode of ['toolVSS','wireVSS'])test(mode+' mixes local discovery, drawing and sourced questions without exporting guesses',async t=>{
-  const urls=[]
-  let corrupt=true
+for(const mode of ['toolVSS','wireVSS'])test(mode+' never substitutes a profile interview for a failed tool prediction',async t=>{
+  const reads=[]
   const original=globalThis.fetch
   globalThis.fetch=async url=>{
-    const path=new URL(url)
-    assert.equal(path.protocol,'file:')
-    urls.push(path.pathname)
-    if(corrupt&&path.pathname.endsWith('/links.json'))return new Response('{}')
-    return new Response(await readFile(path))
+    reads.push(new URL(url).pathname)
+    return new Response(await readFile(url))
   }
   t.after(()=>{globalThis.fetch=original})
   const chat=await createSession('rvss','browser',undefined,mode)
   t.after(()=>chat.close())
-  const saved=chat.saveWorld()
-  assert.ok(!urls.some(x=>x.endsWith('/encoder.zip')))
-  await assert.rejects(chat.respond('I am learning to paint.'),/digest/)
-  corrupt=false
-  const reply=await chat.respond('I quit my job to start a company with two friends.')
-  assert.equal(reply.status,'profile')
-  assert.equal(reply.profile.turn,1)
-  assert.equal(reply.profile.mode,mode)
-  assert.equal(reply.profile.policy[0],'tool.profile-assess')
-  assert.ok(urls.some(path=>path.endsWith('/'+mode+'/weights/discovery.zip')))
-  assert.equal(chat.saveWorld(),saved)
-  const draw=await chat.respond('Connect Client to API.')
-  assert.equal(draw.status,'changed')
-  const answer=await chat.respond('How many legs does a hen have?')
-  assert.equal(answer.text,"A hen has 2 legs.")
-  assert.ok(answer.sources.some(s=>s.includes("hand-core")))
-  assert.equal(chat.profileSnapshot().turn,1)
-  const board=chat.saveWorld()
-  await chat.profile({action:'clear'})
-  assert.equal(chat.saveWorld(),board)
-  assert.equal(chat.profileSnapshot().turn,0)
-  await chat.profile({action:'start'})
-  chat.loadWorld(saved)
-  assert.equal(chat.profileSnapshot(),undefined)
-  await chat.profile({action:'start'})
-  chat.reset()
-  assert.equal(chat.profileSnapshot(),undefined)
+  for(const phrase of ['I quit my job to start a company with two friends.', 'I want to conquer the sky.']){
+    const reply=await chat.respond(phrase)
+    assert.equal(reply.decision,mode)
+    assert.ok(reply.decisions>0)
+    assert.equal(reply.profile,undefined)
+    assert.notEqual(reply.status,'profile')
+  }
+  assert.ok(!reads.some(path=>path.includes('discovery.zip')||path.includes('encoder.zip')))
 })
 
 test('English requires no API and each other language checks both browser directions',async()=>{

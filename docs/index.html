@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WebMeet Support · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=15e5b09c1194eac4">
-  <script type="module" src="./chat.mjs?v=7d097bfc4e08807d"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=c49793249d2fa3b3">
+  <script type="module" src="./chat.mjs?v=158adde669bb9167"></script>
   <link rel="stylesheet" href="./profile.css?v=490d93f686b04dc0">
 </head>
 <body class="drawing">
@@ -28,7 +28,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h6a2 2 0 0 1 2 2v2M3 18l2.5-7H22l-2.5 7.5A2 2 0 0 1 17.6 20H5a2 2 0 0 1-2-2Z"/></svg>
       </button>
       <button type="button" id="examples" disabled aria-haspopup="dialog" aria-controls="examples-panel" aria-label="Examples" title="Examples · insert a message into your draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h-4A2.5 2.5 0 0 1 3 15.5v-10A2.5 2.5 0 0 1 5.5 3H16a2.5 2.5 0 0 1 2.5 2.5V8M7 8h7M7 12h3M17 11c.7 3.8 1.4 4.5 5 5.3-3.6.7-4.3 1.6-5 5.2-.8-3.6-1.5-4.5-5-5.2 3.5-.8 4.2-1.5 5-5.3Z"/></svg></button>
-      <button type="button" id="demos" aria-label="Live demos" title="Live demos · watch a story unfold" aria-haspopup="dialog" aria-controls="demo-panel" disabled>
+      <button type="button" id="demos" aria-label="Replay tests" title="Replay a test conversation" aria-haspopup="dialog" aria-controls="demo-panel" disabled>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="m10 8 5 3-5 3ZM9 21h6"/></svg>
       </button>
       <input type="file" id="world-file" hidden accept=".sop">
@@ -74,9 +74,9 @@
           <div class="eyebrow" id="mode-title"></div>
           <h1>What are you working on?</h1>
           <p id="terms" hidden>Modified FunctionGemma 270M · <span id="bytes"></span>. <a href="./build/gemma/Terms.txt">Gemma Terms</a> and <a href="./build/gemma/Prohibited-Use.txt">use restrictions</a> apply.</p>
-          <p>Tell me a story, describe a diagram or ask a factual question. Need an idea? Try <strong class="examples-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h-4A2.5 2.5 0 0 1 3 15.5v-10A2.5 2.5 0 0 1 5.5 3H16a2.5 2.5 0 0 1 2.5 2.5V8M7 8h7M7 12h3M17 11c.7 3.8 1.4 4.5 5 5.3-3.6.7-4.3 1.6-5 5.2-.8-3.6-1.5-4.5-5-5.2 3.5-.8 4.2-1.5 5-5.3Z"/></svg> Examples</strong> above.</p>
-          <button type="button" id="play-intro" disabled><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7Z" fill="currentColor"/></svg> Watch a live demo</button>
-          <p id="profile-notice" hidden>Profile estimates stay in this tab. You can ask to stop personal questions.</p>
+          <p>Try a drawing command or a factual question. The selected model predicts each tool call. Some requests will fail. Need an idea? Try <strong class="examples-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h-4A2.5 2.5 0 0 1 3 15.5v-10A2.5 2.5 0 0 1 5.5 3H16a2.5 2.5 0 0 1 2.5 2.5V8M7 8h7M7 12h3M17 11c.7 3.8 1.4 4.5 5 5.3-3.6.7-4.3 1.6-5 5.2-.8-3.6-1.5-4.5-5-5.2 3.5-.8 4.2-1.5 5-5.3Z"/></svg> Examples</strong> above.</p>
+          <button type="button" id="play-intro" disabled><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7Z" fill="currentColor"/></svg> Replay test messages</button>
+          <p><a href="./benchmark/model-only/">See measured results and failures</a></p>
         </div>
       </div>
       <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
@@ -88,11 +88,11 @@
       </details>
       <div id="changed-settings" hidden role="status">Settings changed. <button id="apply-settings" type="button">Start a new chat</button></div>
       <div id="external-notice" role="status" hidden></div>
-      <div id="profile-provider" role="status" hidden></div>
+
       <div id="language-note" role="status"></div>
       <div class="status"><span id="state" role="status"></span><span id="queued" role="status"></span><span id="timing"></span></div>
       <form id="composer">
-        <textarea lang="en" spellcheck="true" id="message" rows="2" maxlength="420" aria-label="Message" placeholder="Tell me what you need in English…" required></textarea>
+        <textarea lang="en" spellcheck="true" id="message" rows="2" maxlength="1400" aria-label="Message" placeholder="Tell me what you need in English…" required></textarea>
         <button id="mic" type="button" title="Dictate in English" aria-label="Dictate in English" aria-pressed="false" aria-describedby="voice-note" disabled>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>
         </button>
@@ -143,9 +143,9 @@
   </section>
 </main>
 <dialog id="demo-panel" aria-labelledby="demo-heading">
-  <div class="demo-header"><div><small>Live demos</small><h2 id="demo-heading">Meet the people behind the diagrams</h2></div>
+  <div class="demo-header"><div><small>Replay tests</small><h2 id="demo-heading">Test a conversation</h2></div>
     <button type="button" id="close-demos">Close</button></div>
-  <p id="demo-note">Choose a story to start a fresh chat. Only the visitor’s lines are scripted. Watch the assistant reply, draw and update the profile live.</p>
+  <p id="demo-note">Each test starts a fresh chat. Only visitor messages are scripted. The selected model predicts each action. Replays stop on rejection. The current models cannot score profile axes.</p>
   <div id="demo-list"></div>
 </dialog>
 <dialog id="examples-panel" aria-labelledby="examples-title">

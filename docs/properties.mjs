@@ -1,4 +1,5 @@
-import {polygon} from './model-comparison/wireVMTools/diagram/geometry.mjs?v=7833cc31e2e567f5'
+import {polygon} from './model-comparison/wireVMTools/diagram/geometry.mjs?v=467063b5c42f6045'
+import {caps,capShape,endDefaults} from './model-comparison/wireVMTools/diagram/ends.mjs?v=4a306fb3fc432783'
 
 function gallery(board,shape){
   const group=make('div',null,'shape-gallery wide')
@@ -131,6 +132,28 @@ export function inspector(root,board,selection,send,close){
     if(edge){
       field('start','From',o.start,targets)
       field('end','To',o.end,targets)
+      for(const [key,name] of [['tail','Exit side'],['tip','Entry side']]){
+        const options=[{id:'auto',label:'Automatic'},...['Right','Bottom right','Bottom','Bottom left','Left','Top left','Top','Top right'].map((label,i)=>({id:String(i*45),label}))]
+        if(o[key]!=null&&o[key]%45)options.push({id:String(o[key]),label:'Custom · '+o[key]+'°'})
+        field(key,name,o[key]??'auto',options)
+      }
+      const types=Object.keys(caps)
+      field('startcap','Start marker',o.startcap??endDefaults.startcap,types)
+      field('endcap','End marker',o.endcap??endDefaults.endcap,types)
+      const preview=make('div',null,'connector-sample wide')
+      function sample(){
+        const stroke=board.ink[inputs.colour.value]
+        const dash=({dotted:'2 5',dashed:'7 5'})[inputs.style.value]??'none'
+        const start=inputs.startcap.value,end=inputs.endcap.value
+        preview.setAttribute('aria-label','From '+start+' to '+end)
+        preview.innerHTML='<svg viewBox="0 0 230 32" aria-hidden="true"><path d="M10 16H220" stroke="'+stroke+'" stroke-width="2.5" stroke-dasharray="'+dash+'"/>'+
+          '<g transform="translate(28 7) translate(0 18) rotate(180)">'+capShape(start,stroke)+'</g>'+
+          '<g transform="translate(202 7)">'+capShape(end,stroke)+'</g></svg>'
+      }
+      form.append(preview)
+      form.addEventListener('change',sample)
+      sample()
+      field('routing','Path',o.routing??'auto',[{id:'auto',label:'Automatic elbows'},{id:'straight',label:'Straight when clear'}],'text',true)
     }
   }
   form.append(apply)
@@ -168,9 +191,10 @@ export function inspector(root,board,selection,send,close){
     root.append(line)
   }
   if(edge){
-    root.append(make('p','Drag a line to bend it. Move either orange end along the shape or onto another node.'))
+    root.append(make('p','Drag a line to bend it. Drag either orange end to pin it to the outline. Pins and manual bends take priority over straight lines.'))
     const fields={}
     if(o.route)fields.route='auto'
+    if(o.routing==='straight')fields.routing='auto'
     for(const k of ['tail','tip'])if(o[k]!=null)fields[k]='auto'
     if(o.route)root.append(button('Remove last bend',()=>send({kind:'properties',target:o.id,fields:{route:o.route.split(' ').slice(0,-1).join(' ')||'auto'}})))
     if(Object.keys(fields).length)root.append(button('Auto route',()=>send({kind:'properties',target:o.id,fields}),'auto-route'))

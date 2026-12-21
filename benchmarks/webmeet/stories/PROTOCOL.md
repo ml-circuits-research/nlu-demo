@@ -1,5 +1,7 @@
 # From intent to result
 
+> Historical application results include handwritten shortcuts or a separate profile detector. The selected strategy name does not establish authorship. See the [current evaluation and attribution audit](../model-only/README.md). The original ten presentations are development material.
+
 The scripts exercise the same local session that the chat worker uses. They receive English text only. Neither a desired graph nor a profile label is a model input. See [the live demos](https://ml-circuits-research.github.io/nlu-demo/?demos=1) and [the separate report](https://ml-circuits-research.github.io/nlu-demo/benchmark/stories/).
 
 - **Scripted presentations.** Each of ten visitors starts with a blank board and profile. Replay all turns, in order. Compare the initial scene to the requested graph, then compare every edit to [the intended changes](edits.json). Check target, property, colour, shape, size, labels, direction, layout, additions, removals, and preservation of unrelated object identities and attributes. A layout must move nodes. Changes to coordinates caused by automatic routing are allowed. Knowledge and profile turns must leave the board untouched. Interactions are scripted, never adaptive human conversations. Answers and tool decisions are live. A recorded reply is one sample, phrasing can vary.

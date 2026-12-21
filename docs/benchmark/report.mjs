@@ -247,7 +247,11 @@ function current(){
 }
 
 function summary(){
-  el('complexLink').textContent=tr('Live demos and complex requests ↗','Demo-uri și cereri complexe ↗')
+  el('strictReport').href='./model-only/'+(ro?'?lang=ro':'')
+  el('strictReport').textContent=tr('Current VSS results ↗','Rezultatele actuale VSS ↗')
+  el('archivalNotice').textContent=tr('Archive. Earlier versions used hand-coded drawing rules and a separate profile detector. The composite below cannot be attributed to either tool model alone.',
+    'Arhivă. Versiunile vechi foloseau reguli de desenare scrise manual și un sistem separat pentru profil. Scorul de mai jos nu măsoară ce poate face fiecare model singur.')
+  el('complexLink').textContent=tr('Archive of complex requests ↗','Arhiva cererilor complexe ↗')
   el('complexLink').href='./stories/'+(ro?'?lang=ro':'')
   axisTable()
   const sums=names.map(name=>totals.toolVSS[name])

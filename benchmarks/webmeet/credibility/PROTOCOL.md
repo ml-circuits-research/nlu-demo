@@ -1,5 +1,7 @@
 # Demo credibility protocol v1
 
+> Historical application results include handwritten shortcuts or a separate profile detector. The selected strategy name does not establish authorship. See the [current evaluation and attribution audit](../model-only/README.md). The original ten presentations are development material.
+
 Fixed before running the candidate on the new conversations. The percentage is a project score. It is not the probability that an assistant is human or that a psychological assessment is true.
 
 1. **40 points for the profile.** Use 24 new five-turn fictional conversations from a separate writer who saw only the axis identifiers, groups and poles. The hidden target is the set of distinct signed axes per person. Use the harmonic mean of precision and recall on all directly observed signed axes accumulated over five replies, then average across people. Both signs on one axis count separately. Unsupported guesses count against precision. Never count chart hints as observations. [Inputs](holdout.jsonl) have SHA-256 61dd85f84d362b1e5544928e4e71c285e24ea02b50e1e05503c106b3e2a102d5. There are 144 signed targets, 64 toward the low pole, 48 single-axis turns and 48 two-axis turns.

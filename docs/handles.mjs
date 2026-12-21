@@ -1,4 +1,4 @@
-import {bends,connector,polygon} from './model-comparison/wireVMTools/diagram/geometry.mjs?v=7833cc31e2e567f5'
+import {bends,routesFor,polygon} from './model-comparison/wireVMTools/diagram/geometry.mjs?v=467063b5c42f6045'
 
 const ns='http://www.w3.org/2000/svg'
 function svg(parent,tag,attrs){
@@ -117,10 +117,14 @@ export function handles(hits,commit,select){
       svg(layer,'text',{x:updated.x,y:y-13*unit(),'font-size':13*unit(),'text-anchor':'middle'}).textContent=
         fields.width?width+' × '+height:updated.x+', '+updated.y
     }
-    for(const edge of state.objects)if(edge.kind==='edge'&&(edge===o||edge.start===o.id||edge.end===o.id)){
-      const path=connector(edge===o?updated:edge,nodes,state.outlines)
+    const edges=state.objects.filter(e=>e.kind==='edge').map(e=>e===o?updated:e)
+    const routes=routesFor(edges,nodes,state.outlines)
+    for(const edge of edges){
+      const path=routes.get(edge.id)
+      if(edge.id!==o.id&&edge.start!==o.id&&edge.end!==o.id&&
+          target(edge.id).querySelector('polyline').getAttribute('points')===path.join(' '))continue
       svg(layer,'polyline',{points:path.join(' ')})
-      if(edge===o)for(const p of [path[0],path.at(-1),...bends(updated)])
+      if(edge.id===o.id)for(const p of [path[0],path.at(-1),...bends(updated)])
         svg(layer,'circle',{cx:p[0],cy:p[1],r:5*unit()})
     }
   }

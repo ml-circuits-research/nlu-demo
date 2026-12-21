@@ -1,7 +1,4 @@
 export default {
-  "knowledgeAssets": {
-    "wireVMTools/knowledge/reference.json": "815d0b28ca12e1b26f097e9e23076e2073c9259a2abfba041690a4160fee76d6"
-  },
   "frameworks": {
     "work": {
       "basis": "Work habits · seven project dimensions",
@@ -496,7 +493,7 @@ export default {
       ]
     }
   ],
-  "build": "890a8c019b51379c",
+  "build": "5a10a668d5c46618",
   "modules": [
     "diagram",
     "profiling",

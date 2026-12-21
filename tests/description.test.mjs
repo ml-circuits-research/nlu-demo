@@ -2,69 +2,27 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {createSession} from '../docs/session.mjs'
-for(const mode of ['toolVSS','wireVSS'])test(mode+' starts with free text, draws in one turn and restores the exact previous scene',async t=>{
-  const original=globalThis.fetch
-  globalThis.fetch=async url=>new Response(await readFile(new URL(url)))
-  t.after(()=>{globalThis.fetch=original})
+
+for(const mode of ['wireVSS','toolVSS'])test(mode+' sends free text and board instructions to the same learned policy',async t=>{
+  const old=globalThis.fetch
+  globalThis.fetch=async url=>new Response(await readFile(url))
+  t.after(()=>{globalThis.fetch=old})
   const chat=await createSession('rvss','browser',undefined,mode)
   t.after(()=>chat.close())
-  chat.reset([])
-  const first=await chat.respond("I like resarch in ML, I'm working with a team of four.")
-  assert.deepEqual(new Set(first.records.map(r=>r.axis)),new Set(['inquiry','team']))
-  assert.ok(first.records.some(r=>r.quote.includes('resarch')))
-  assert.equal(first.profile.turn,1)
-  assert.equal(first.profile.mode,mode)
-  const next=await chat.respond('I enjoy running experiments.')
-  assert.ok(!next.records?.some(r=>r.axis==='movement'))
-  const graph=await chat.respond('Draw a diagram where Studio sends messages to Queue. Queue connects to Music and Video.')
-  const objects=()=>chat.snapshot().objects
-  const edges=()=>objects().filter(o=>o.kind==='edge').map(o=>[o.start,o.end].map(id=>objects().find(n=>n.id===id).label).join('/'))
-  assert.equal(graph.status,'changed')
-  assert.deepEqual(edges(),['Studio/Queue','Queue/Music','Queue/Video'])
-  assert.equal(chat.undo().objects.length,0)
-  chat.redo()
-  const before=objects()
-  const fail=await chat.respond('Draw a flow: Studio -> Hub -> Hub.')
-  assert.equal(fail.status,'refused')
-  assert.deepEqual(objects(),before)
-  await chat.respond('Rename Music to Audio.')
-  assert.ok(edges().includes('Queue/Audio'))
-  await chat.respond('Move Audio below Studio.')
-  assert.ok(objects().find(o=>o.label==='Audio').y>objects().find(o=>o.label==='Studio').y)
-  await chat.respond('Undo that move.')
-  assert.equal(objects().find(o=>o.label==='Audio').y,before.find(o=>o.label==='Music').y)
-  assert.equal(chat.profileSnapshot().turn,next.profile.turn)
-  chat.reset([])
-  const labels=Array.from({length:16},(_,i)=>'Step '+(i+1))
-  const large=await chat.respond('Draw a process: '+labels.join(' -> '))
-  assert.equal(large.status,'changed')
-  assert.equal(edges().length,15)
-  assert.equal(chat.undo().objects.length,0)
-  assert.equal(chat.redo().objects.length,31)
-})
-
-test('named steps link across clauses, forks, joins and explicit edits',async t=>{
-  const previous=globalThis.fetch
-  globalThis.fetch=async url=>new Response(await readFile(new URL(url)))
-  t.after(()=>{globalThis.fetch=previous})
-  const chat=await createSession('rvss','browser')
-  t.after(()=>chat.close())
-  chat.reset([])
-  const ask=async text=>{
-    const result=await chat.respond(text)
-    assert.equal(result.status,'changed',result.text)
-    return result
+  for(const message of ['Connect Client to API.', 'Make Client red.', 'Add a node named Database.',
+    'Draw a flow from Start to Review to Finish.', 'Could you link the client with the API, please?',
+    'Put a box for the database under the API and join them.', 'What is Paris?', 'I like working in pairs.']){
+    chat.reset()
+    const revision=chat.snapshot().revision
+    const response=await chat.respond(message)
+    assert.equal(response.decision,mode,message)
+    assert.ok(response.decisions>0&&response.input[0].includes('syntax.'),message)
+    assert.equal(response.command,undefined)
+    assert.equal(response.status==='changed',response.board.revision!==revision,message)
   }
-  const {board}=await ask('Draw an architecture diagram. Portal publishes to Topic, Topic feeds Jobs, and Jobs sends results to History.')
-  assert.deepEqual(board.objects.filter(o=>o.kind==='node').map(o=>o.label),['Portal','Topic','Jobs','History'])
-  await ask('Add a node named Monitor.')
-  await ask('Connect Jobs to Monitor.')
-  assert.match((await ask('Rename Monitor to Activity.')).text,/Renamed Monitor to Activity/)
-  await ask('Make Activity red.')
-  assert.equal(chat.snapshot().objects.find(o=>o.label==='Activity').colour,'red')
   chat.reset([])
-  await ask('Draw A -> B -> C.')
-  await ask('Draw a diagram where B connects to D and E, and E connects to F.')
-  assert.equal(chat.snapshot().objects.filter(o=>o.kind==='node').length,6)
-  assert.equal(chat.snapshot().objects.filter(o=>o.kind==='edge').length,5)
+  const r=await chat.respond('My name is Ada.',{kind:'node',label:'Injected',via:'direct'})
+  assert.ok(r.decisions>0)
+  assert.equal(r.status,'refused')
+  assert.equal(chat.snapshot().objects.length,0)
 })

@@ -41,8 +41,8 @@ function dashboard(){
   const timeline=tours.wireVSS.rows.flatMap(t=>t.turns)
   const drawn=timeline.filter(t=>t.module==='diagram')
   const steps=fraction(drawn,r=>!r.errors.length)
-  put('progress','In the ten scripted demos, '+steps+' drawing steps matched with wireVSS. Below, each item is an entire drawing requested in a single message. Select a row to inspect the replies.',
-    'În cele zece demo-uri pregătite, '+steps+' pași de desenare au ieșit corect cu wireVSS. În tabel, fiecare cerere descrie un desen întreg într-un mesaj. Apasă pe numele testului ca să vezi răspunsurile.')
+  put('progress','The rules completed '+steps+' drawing steps. The selected VSS policy was never called on these steps or the 72 gallery drawings.',
+    'Regulile au rezolvat '+steps+' pași de desenare. Modelul VSS selectat nu a fost apelat la acești pași sau la cele 72 de desene din galerie.')
   const drawing=[]
   const counts=metric=>metric.matched+' / '+metric.total+(metric.extra?' (+'+metric.extra+')':'')
   for(const name of ['transfer','unseen','retest','diagram']){
@@ -51,7 +51,7 @@ function dashboard(){
         counts(score.labels),counts(score.edges),label(key),build.slice(0,8)])
     }
   }
-  table('graphs',[tr('Drawing tasks','Desenare'),'Exact',tr('Nonempty','Cu noduri'),tr('Structure','Structură'),tr('Nodes','Noduri'),tr('Arrows','Săgeți'),'Executor','Build'],drawing)
+  table('graphs',[tr('Drawing tasks','Desenare'),'Exact',tr('Nonempty','Cu noduri'),tr('Structure','Structură'),tr('Nodes','Noduri'),tr('Arrows','Săgeți'),tr('Setting','Setare'),'Build'],drawing)
   const people=[]
   for(const [key,r] of Object.entries(suites.profiling.runs)){
     const story=tours[key].rows.flatMap(t=>t.turns.filter(v=>v.module==='profiling').map(v=>v.actual))
@@ -135,10 +135,11 @@ function selectGroup(key,id){
 function render(name,key,id){
   document.documentElement.lang=ro?'ro':'en'
   put('language','Română','English')
-  put('heading','From request to result','De la cerere la rezultat')
-  put('watch','Watch a demo','Pornește un demo')
-  put('intro','Read the actual replies and compare the resulting drawing or profile to the writer’s intent. Every replay used text only. The three tasks have separate scores.',
-    'Compară răspunsurile, desenul și profilul cu ce a intenționat autorul. Chatul a primit doar text. Evaluăm separat cele trei sarcini.')
+  put('heading','From request to result · Archive','De la cerere la rezultat · Arhivă')
+  put('watch','Current evaluation ↗','Evaluarea actuală ↗')
+  el('watch').href='../model-only/'+(ro?'?lang=ro':'')
+  put('intro','Archive of the old application. The strategy names indicate the settings in use. Handwritten rules and a separate profile detector also contributed.',
+    'Arhiva aplicației vechi. Numele modelelor indică setările alese. La rezultate au contribuit reguli scrise manual și un sistem separat de profil.')
   put('drawing','Does the drawing match?','A ieșit desenul cerut?')
   put('limitations','Structure requires every named node and directed arrow with no extras. Exact also checks styles, labels and the requested layout. Parentheses show extra items. Both executors share the drawing tools. The gallery and the second run of the first 16 requests measure development progress. Separate writers prepared each independent test without seeing the gallery or code.',
     'Structura cere toate nodurile și săgețile în sensul corect, fără obiecte în plus. La potrivirea exactă verificăm și stilurile, etichetele și așezarea cerută. În paranteze apar obiectele în plus. Ambele strategii folosesc aceleași tooluri de desenare. Am folosit galeria și cele 16 cereri la corecții. Autorii testelor independente nu au văzut galeria sau codul.')

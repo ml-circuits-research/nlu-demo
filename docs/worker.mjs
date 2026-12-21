@@ -1,4 +1,4 @@
-import {createSession} from './session.mjs?v=1d01b304c4eafd58'
+import {createSession} from './session.mjs?v=5bc22eb829eb78ba'
 let session
 const stage=message=>postMessage({type:'stage',message})
 self.onmessage=async ({data})=>{
@@ -14,12 +14,8 @@ self.onmessage=async ({data})=>{
     } else if(data.type==='reset') {
       session.reset(data.blank?[]:undefined)
       postMessage({type:'ready',board:session.snapshot?.()})
-    } else if(data.type==='undo'||data.type==='redo'){
-      postMessage({type:'board',board:session[data.type](),control:data.type})
-    } else if(data.type==='profile'){
-      postMessage({type:'profile',action:data.control.action,...await session.profile(data.control)})
     } else if(data.type==='ask') {
-      postMessage({type:'reply',reply:await session.respond(data.text,data.command,data.profileStrategy)})
+      postMessage({type:'reply',reply:await session.respond(data.text,data.command)})
     }
   } catch(error) {
     postMessage({type:'error',message:error.message??String(error)})

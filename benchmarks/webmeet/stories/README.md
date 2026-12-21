@@ -1,6 +1,8 @@
 # From request to result
 
-[Interactive report](https://ml-circuits-research.github.io/nlu-demo/benchmark/stories/) · [Raport în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/stories/?lang=ro) · [Ten live demos](https://ml-circuits-research.github.io/nlu-demo/?demos=1)
+> Historical application results include handwritten shortcuts or a separate profile detector. The selected strategy name does not establish authorship. See the [current evaluation and attribution audit](../model-only/README.md). The original ten presentations are development material.
+
+[Interactive report](https://ml-circuits-research.github.io/nlu-demo/benchmark/stories/) · [Raport în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/stories/?lang=ro) · [Original scripts](tours.json)
 
 Compare each visitor message with the actual output of the chat session. [Read the scoring rules](PROTOCOL.md), inspect the [assertions](grade.mjs) or open the [raw runs](results). The independent drawing tests were written by separate agents. All results are programmatic. No human panel rated these conversations.
 

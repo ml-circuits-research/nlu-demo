@@ -57,7 +57,15 @@ if(webmeet){
     for(const [key,sum] of Object.entries(result.files)){
       if(key.startsWith('build/'))assert.equal(files[key.slice(6)],sum,key)
     }
+    // Drop retired generated modules as well as replacing current files.
+    const old=JSON.parse(await readFile(join(target,'webmeet.json'),'utf8'))
     await cp(stage,target,{recursive:true})
+    for(const file of Object.keys(old.files)){
+      if(Object.hasOwn(result.files,file)||!file.startsWith('wireVMTools/'))continue
+      const path=resolve(target,file)
+      assert(!relative(target,path).startsWith('..')&&!isAbsolute(relative(target,path)))
+      await rm(path,{force:true})
+    }
   }finally{await rm(stage,{recursive:true,force:true})}
 }
 await verify(src)

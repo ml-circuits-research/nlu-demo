@@ -116,7 +116,7 @@ export function attachDemos({input,canStart,reset,send,update,external}){
         state.typing=false
         const result=await send(turn.say)
         if(active!==state)return
-        if(result.status==='refused')throw Error('Edit declined. Take over to continue.')
+        if(result.status==='refused')throw Error('Prediction rejected. See Inspect steps in the chat.')
         for(const record of result.records??[])observations.add(record.axis)
         if(observations.size)tally.textContent=observations.size+' profile '+(observations.size===1?'axis':'axes')+' with observations'
         progress.value=i+1

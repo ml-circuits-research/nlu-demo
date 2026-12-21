@@ -1,0 +1,14 @@
+--- a/docs/session.mjs
++++ b/docs/session.mjs
+@@ -86,2 +86,2 @@
+-      if(!command)command=chat.shortcut(message)
+-      if(!command&&webmeet.knowledgeAssets){
++      if(!command&&!globalThis.rawOnly)command=chat.shortcut(message)
++      if(!command&&!globalThis.rawOnly&&webmeet.knowledgeAssets){
+@@ -137 +137 @@
+-          const result=await engine.propose(sentence)
++          globalThis.counters.read++;const result=await engine.propose(sentence)
+--- a/docs/model-comparison/studio.mjs
++++ b/docs/model-comparison/studio.mjs
+@@ -60,0 +61 @@
++      if(!command)globalThis.counters.model++

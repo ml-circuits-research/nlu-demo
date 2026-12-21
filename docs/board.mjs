@@ -1,7 +1,7 @@
-import {handles} from './handles.mjs?v=7833cc31e2e567f5'
-import {floating} from './floating.mjs?v=7833cc31e2e567f5'
-import {inspector,picker,legend} from './properties.mjs?v=7833cc31e2e567f5'
-import {intent} from './model-comparison/wireVMTools/diagram/intent.mjs?v=7833cc31e2e567f5'
+import {handles} from './handles.mjs?v=e1e0938c2017f155'
+import {floating} from './floating.mjs?v=97587430c8c729ae'
+import {inspector,picker,legend} from './properties.mjs?v=41e7c02b7843c969'
+import {intent} from './model-comparison/wireVMTools/diagram/intent.mjs?v=b751fd24fec3e150'
 
 const el=id=>document.getElementById(id)
 const ns='http://www.w3.org/2000/svg'
@@ -49,7 +49,7 @@ export function attachBoard(submit) {
   el('fit').onclick=()=>{scale(1);frame=null;if(current)paint(current)}
   function send(action){
     if(!current||busy)return
-    submit({...action,via:'direct'},intent(current,action))
+    submit({...action,via:'translated'},intent(current,action))
   }
   el('undo').onclick=()=>send({kind:current.pending?'cancel':'undo'})
   el('redo').onclick=()=>send({kind:'redo'})

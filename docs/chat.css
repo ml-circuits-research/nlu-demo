@@ -225,6 +225,8 @@ aside{flex-wrap:wrap}
 .inspect-head button{border:0;background:var(--ice);font-size:1.1rem;line-height:1;padding:6px 9px}
 #properties{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;border:0;box-shadow:none;padding:0}
 #properties .wide{grid-column:1/-1}
+#properties .connector-sample{background:#f2f6f6;border-radius:7px;padding:1px 9px}
+#properties .connector-sample svg{display:block;width:100%;height:32px}
 #properties label{font-size:.74rem;text-transform:none;letter-spacing:0;font-weight:550;margin:0}
 #inspector input,#inspector select{display:block;width:100%;font:inherit;font-size:.82rem;font-weight:460;color:var(--ink);min-width:0;background:white;border:1px solid #cadbd6;border-radius:7px;padding:6px;height:35px;margin-top:2px}
 #inspector .connect-to select{flex:1;margin:0}

@@ -1,5 +1,7 @@
 # WebMeet credibility
 
+> Historical application results include handwritten shortcuts or a separate profile detector. The selected strategy name does not establish authorship. See the [current evaluation and attribution audit](../model-only/README.md). The original ten presentations are development material.
+
 [Results and conversation viewer](https://ml-circuits-research.github.io/nlu-demo/benchmark/) · [Română](https://ml-circuits-research.github.io/nlu-demo/benchmark/?lang=ro) · [Scoring protocol](PROTOCOL.md) · [Training messages and cues](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/profiling/discovery/axes/v3)
 
 ## What the score means

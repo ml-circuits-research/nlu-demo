@@ -10,13 +10,10 @@ const preferences = readChatPreferences();
 const chat=window.frameElement?.chatSettings
 if(chat)document.body.classList.add('embedded-settings')
 const language=document.getElementById('chat-language')
-const strategy=document.getElementById('profile-strategy')
 const note=document.getElementById('chat-language-note')
-const strategyNote=document.getElementById('profile-strategy-note')
 languageOptions(language)
 let selectedLanguage=chat?.language??preferences.language
 language.value=selectedLanguage
-let selectedProfile=chat?.detector??preferences.profile
 const locked=()=>{
   if(!chat?.locked())return false
   status.textContent='Finish the current message or download before changing this setting.'
@@ -53,29 +50,6 @@ language.onchange=async()=>{
     note.textContent=error.message
   }finally{language.disabled=false}
 }
-function showStrategy(){
-  const external=chat?.external??(mode.value==='apiLLM')
-  if(external&&!strategy.querySelector('[value="off"]')){
-    strategy.add(new Option('Off','off'),0)
-    if(chat)strategy.add(new Option('apiLLM · external','apiLLM'))
-  }else if(!external)strategy.querySelector('[value="off"]')?.remove()
-  strategy.disabled=external&&!chat
-  strategy.value=strategy.disabled?'off':selectedProfile
-  strategyNote.textContent=external?(chat?'Choose a strategy for this chat only. Selecting apiLLM sends your next messages to the provider for profiling.':'API chats start with profiling off. To enable it, open Settings during the chat.'):
-    'MiniLM reads English text. toolVSS and wireVSS use syntax wires from the selected reader. Switching keeps your previous answers.'
-}
-strategy.onchange=()=>{
-  const value=strategy.value
-  if(locked()||value==='apiLLM'&&!confirm('Send each new message in English and the public axis descriptions to your configured API provider for this chat? This includes translated text in syntax mode. API charges may apply.')){
-    strategy.value=selectedProfile
-    return
-  }
-  selectedProfile=value
-  chat?.setStrategy(value)
-  if(chat?.external)status.textContent='Updated for this API chat only.'
-  else saveChoice({profile:value})
-}
-showStrategy()
 const direct=reader.querySelector('[value="direct"]')
 let localReader=preferences.reader,apiSyntax=!!preferences.apiSyntax
 const readerName=()=>localReader==='brainvss'?'brainVSS':'rVSS'
@@ -141,7 +115,6 @@ for(const name of ['toolVSS','wireVSS']){
 }
 function describe(){
   formats()
-  showStrategy()
   apiSection.hidden=mode.value!=='apiLLM'
   showApi()
   apiSection.classList.toggle('selected',mode.value==='apiLLM')

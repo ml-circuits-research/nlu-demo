@@ -1,0 +1,1364 @@
+[
+  {
+    "id": "bells",
+    "title": "Two red gates in the fog",
+    "summary": "Rowan volunteers with mountain rescue. A teenager on a foggy hillside gives the team a clue they can hear.",
+    "turns": [
+      {
+        "module": "profiling",
+        "caption": "A call in the middle of dinner",
+        "say": "I'm Rowan. I volunteer with mountain rescue. Last Sunday my wife took over the cooking while I spent an hour on the phone with a lost teenager in thick fog. I wanted him to feel he could tell me anything, even the embarrassing bits.",
+        "signals": [
+          "helping",
+          "warmth"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "Two ways up to the lookout",
+        "say": "I stayed on the line. He'd taken a shortcut to impress his mates and kept saying sorry. I told him about the time I got lost behind our own base. That got a laugh. All he could see was a red gate. We had two. Let me sketch what happened.\nStart a fresh drawing of our search that Sunday.\nStart with Caller and point it to Radio Tent.\nRadio Tent sends teams to Quarry Gate and Forest Gate.\nBoth trails meet at Lookout.\nUse red boxes for Quarry Gate and Forest Gate. Give Lookout a blue triangle.\nShow it as a tree.",
+        "signals": [
+          "warmth",
+          "steady"
+        ],
+        "expected": {
+          "count": 5,
+          "labels": [
+            "Caller",
+            "Radio Tent",
+            "Quarry Gate",
+            "Forest Gate",
+            "Lookout"
+          ],
+          "edges": [
+            "Caller>Radio Tent",
+            "Radio Tent>Quarry Gate",
+            "Radio Tent>Forest Gate",
+            "Quarry Gate>Lookout",
+            "Forest Gate>Lookout"
+          ],
+          "edgeLabels": {},
+          "nodeShapes": {
+            "Quarry Gate": "rounded",
+            "Forest Gate": "rounded",
+            "Lookout": "triangle"
+          },
+          "colours": {
+            "Quarry Gate": "red",
+            "Forest Gate": "red",
+            "Lookout": "blue"
+          },
+          "layout": "tree"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "The landmark Bea recognized",
+        "say": "There was this little clink every few seconds. I held the handset out to Bea, our newest volunteer. She grew up on that hill. She knew the sound of her uncle's sheep bells. His flock grazes right by the forest gate. I'll show you on the diagram.\nRename Forest Gate to Bell Gate.",
+        "signals": [
+          "inquiry",
+          "team"
+        ],
+        "expected": [
+          "label",
+          "Forest Gate",
+          "Bell Gate"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "The gate we could hear",
+        "say": "Make Bell Gate bigger.",
+        "expected": [
+          "size",
+          "Bell Gate",
+          "large"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "What sent us up that trail",
+        "say": "Label the arrow from Radio Tent to Bell Gate as \"sheep bells\".",
+        "expected": [
+          "label",
+          "Radio Tent>Bell Gate",
+          "sheep bells"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "Bea gets a gold star",
+        "say": "Bea found him sitting on his pack with his hood over his knees. At the debrief she sat right at the back. I handed her the microphone. Now she teaches the new recruits what to listen for. I left her off my sketch. Let me add her to the diagram.\nAdd a gold star named Bea.",
+        "signals": [
+          "mentor",
+          "team",
+          "fairness"
+        ],
+        "expected": [
+          "node",
+          "Bea",
+          "star",
+          "gold"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Who recognized the sound",
+        "say": "Connect Bea to Radio Tent.",
+        "expected": [
+          "edge",
+          "Bea>Radio Tent"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Her question for the next caller",
+        "say": "Label the arrow from Bea to Radio Tent as \"What can you hear?\".",
+        "expected": [
+          "label",
+          "Bea>Radio Tent",
+          "What can you hear?"
+        ]
+      },
+      {
+        "module": "profiling",
+        "caption": "Sunday dinner, reheated",
+        "say": "His dad dropped off a tin of biscuits with a note for Bea. I saved her the ones with chocolate on both sides. My wife saved me a plate of roast potatoes. That's the end of my story.",
+        "signals": [
+          "warmth"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dial",
+    "title": "The little pencil mark",
+    "summary": "Felix fixes the tuning dial on his grandmother’s radio and discovers why she kept a pencil by the kettle.",
+    "turns": [
+      {
+        "module": "profiling",
+        "caption": "Static in the kitchen",
+        "say": "I'm Felix. I build little machines out of things people throw away. On Saturday I took my grandmother's radio apart on the kitchen table. The pointer wouldn't move. Everyone offered to buy her a new one. She wanted this one.",
+        "signals": [
+          "craft",
+          "practical",
+          "care"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "Behind the wooden case",
+        "say": "The first thing I did was turn the knob with the back off. The pointer sat still. I tried again, very slowly, and a tiny length of broken cord fell into my tea. I love the moment a fault starts to make sense. I'll draw it for you.\nPlease draw a fresh diagram of the tuning mechanism in Gran's radio.\nDraw an arrow from Knob to Pulley.\nPulley leads to Cord.\nCord leads to Pointer and Pointer leads to Dial.\nMake Knob a brown circle, Pulley a grey circle and Pointer a red triangle.\nKeep it all in one row.",
+        "signals": [
+          "inquiry",
+          "practical"
+        ],
+        "expected": {
+          "count": 5,
+          "labels": [
+            "Knob",
+            "Pulley",
+            "Cord",
+            "Pointer",
+            "Dial"
+          ],
+          "edges": [
+            "Knob>Pulley",
+            "Pulley>Cord",
+            "Cord>Pointer",
+            "Pointer>Dial"
+          ],
+          "edgeLabels": {},
+          "nodeShapes": {
+            "Knob": "circle",
+            "Pulley": "circle",
+            "Pointer": "triangle"
+          },
+          "colours": {
+            "Knob": "brown",
+            "Pulley": "grey",
+            "Pointer": "red"
+          },
+          "layout": "row"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "The sewing tin comes in handy",
+        "say": "I had two goes with ordinary string. It kept slipping off the pulley. Gran nudged her sewing tin across the table. On the third try I used her blue waxed thread. We got the pointer all the way across and back. Let me show you what changed on the diagram.\nRename Cord to Thread.",
+        "signals": [
+          "persist",
+          "craft",
+          "experiment"
+        ],
+        "expected": [
+          "label",
+          "Cord",
+          "Thread"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Gran's blue thread",
+        "say": "Color Thread blue.",
+        "expected": [
+          "colour",
+          "Thread",
+          "blue"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "The part that had been slipping",
+        "say": "Label the arrow from Pulley to Thread as \"third try\".",
+        "expected": [
+          "label",
+          "Pulley>Thread",
+          "third try"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "The mark on the glass",
+        "say": "I'd nearly rubbed off a little pencil mark on the glass. Gran caught my wrist. That mark was where she used to tune in to the Saturday dance show with Grandad. I cleaned around it. The best part is still missing. Let me add it to the diagram.\nMake Dial larger.",
+        "signals": [
+          "care",
+          "craft"
+        ],
+        "expected": [
+          "size",
+          "Dial",
+          "large"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Their Saturday program",
+        "say": "Add a gold star called Dance Show.",
+        "expected": [
+          "node",
+          "Dance Show",
+          "star",
+          "gold"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Where the pointer stops",
+        "say": "Connect Dial to Dance Show.",
+        "expected": [
+          "edge",
+          "Dial>Dance Show"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Keep the mark",
+        "say": "Label the arrow from Dial to Dance Show as \"pencil mark\".",
+        "expected": [
+          "label",
+          "Dial>Dance Show",
+          "pencil mark"
+        ]
+      },
+      {
+        "module": "profiling",
+        "caption": "A waltz in slippers",
+        "say": "We caught the last waltz. She made me put down my screwdriver and count out loud while she taught me the steps. I can still hear her saying, 'Other left, Felix.' That's the end of my story.",
+        "signals": [
+          "learning",
+          "warmth"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "snail",
+    "title": "Six frames of courage",
+    "summary": "On her first solo animation job, Nia has to decide how long a little snail should hesitate before crossing a bakery window.",
+    "turns": [
+      {
+        "module": "profiling",
+        "caption": "A very small leading role",
+        "say": "I'm Nia. I draw little animated creatures after work. I love working alone. A baker just paid me to make a film for his shop window. It's my first solo job. I nearly let the phone ring out. I'm much braver with a pencil.",
+        "signals": [
+          "creative",
+          "arts",
+          "-social",
+          "autonomy"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "From a raisin to a film",
+        "say": "I said yes. Then I hid in the corner of the bakery with a sketchbook. A raisin rolled off a bun and I thought, what if a tiny snail had to cross the whole window to get it? I did every frame myself. Let me sketch how I made it.\nCould you start a fresh diagram of my little film project?\nThe steps in order are Sketch, Frames, Preview and Window.\nPut Sketch in a purple box and give Frames a blue rectangle.\nUse a gold star for Window.\nI'd like it to read from left to right.",
+        "signals": [
+          "autonomy",
+          "creative"
+        ],
+        "expected": {
+          "count": 4,
+          "labels": [
+            "Sketch",
+            "Frames",
+            "Preview",
+            "Window"
+          ],
+          "edges": [
+            "Sketch>Frames",
+            "Frames>Preview",
+            "Preview>Window"
+          ],
+          "edgeLabels": {},
+          "nodeShapes": {
+            "Sketch": "rounded",
+            "Frames": "rectangle",
+            "Window": "star"
+          },
+          "colours": {
+            "Sketch": "purple",
+            "Frames": "blue",
+            "Window": "gold"
+          },
+          "layout": "flow"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "Should the snail go for it?",
+        "say": "At the first preview the baker said, 'He's awfully sure of himself.' He had a point. The snail was supposed to be a bit like me. I tried holding him still for two frames, then six, then twelve. At six the baker leaned forward. I'll show you on the diagram.\nTurn Preview into a diamond.",
+        "signals": [
+          "experiment",
+          "creative"
+        ],
+        "expected": [
+          "shape",
+          "Preview",
+          "diamond"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Back to the drawings",
+        "say": "Connect Preview back to Frames.",
+        "expected": [
+          "edge",
+          "Preview>Frames"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Just long enough to wonder",
+        "say": "Label the arrow from Preview to Frames as \"six frames\".",
+        "expected": [
+          "label",
+          "Preview>Frames",
+          "six frames"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "The gift on the windowsill",
+        "say": "I stood across the street on opening day, pretending to read a bus timetable. A girl in a yellow coat kept waiting for the film to start over. Then she put a real raisin on the sill. I've got to put that raisin in the picture. Let me draw it for you.\nAdd a purple circle named Raisin.",
+        "signals": [
+          "-social",
+          "arts"
+        ],
+        "expected": [
+          "node",
+          "Raisin",
+          "circle",
+          "purple"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "One last stop for the snail",
+        "say": "Connect Window to Raisin.",
+        "expected": [
+          "edge",
+          "Window>Raisin"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "A second look",
+        "say": "Connect Raisin back to Sketch.",
+        "expected": [
+          "edge",
+          "Raisin>Sketch"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Round and round it plays",
+        "say": "Arrange the nodes in a ring.",
+        "expected": [
+          "layout",
+          "ring"
+        ]
+      },
+      {
+        "module": "profiling",
+        "caption": "A signature in the corner",
+        "say": "I usually leave my name off things. This time I signed the last frame. The baker asked me to do the Christmas window and I picked up on the first ring. That's the end of my story.",
+        "signals": [
+          "achievement",
+          "initiative"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mulberry",
+    "title": "Meet me under the mulberry tree",
+    "summary": "A school pickup plan gets Sam’s son home on time but costs him ten minutes with his friends. The children find a better route.",
+    "turns": [
+      {
+        "module": "profiling",
+        "caption": "The empty gate",
+        "say": "I'm Sam, Leo's dad. I organize pickup at our primary school. On Monday I saw my son waiting alone by the side gate in his wheelchair while his friends traded football stickers out front. I was the one who'd planned it that way.",
+        "signals": [
+          "lead",
+          "community",
+          "care"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "Two different ways out",
+        "say": "Leo had an answer ready when I sat down beside him. He said, 'Dad, I need a goalkeeper.' Took me a minute. He was one sticker short of a full team. He wanted to be where the swaps happened. I'd timed every route and missed that completely. I care about kids feeling included. I'll draw the two routes for you.\nStart a fresh drawing of our school pickup routes.\nFrom Classroom, split the path between Steps and Ramp.\nSteps leads to Mulberry Tree.\nRamp leads to Side Gate.\nUse a green circle for “Mulberry Tree” and a grey rectangle for Side Gate.\nArrange it as a tree.",
+        "signals": [
+          "warmth",
+          "order",
+          "adaptive"
+        ],
+        "expected": {
+          "count": 5,
+          "labels": [
+            "Classroom",
+            "Steps",
+            "Ramp",
+            "Mulberry Tree",
+            "Side Gate"
+          ],
+          "edges": [
+            "Classroom>Steps",
+            "Classroom>Ramp",
+            "Steps>Mulberry Tree",
+            "Ramp>Side Gate"
+          ],
+          "edgeLabels": {},
+          "nodeShapes": {
+            "Mulberry Tree": "circle",
+            "Side Gate": "rectangle"
+          },
+          "colours": {
+            "Mulberry Tree": "green",
+            "Side Gate": "grey"
+          },
+          "layout": "tree"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "Where the whales are",
+        "say": "Leo and his friend Imani took me past the painted whales on the courtyard wall. There's a wide, level path from the bottom of the ramp all the way round to the tree. They'd worked it out at lunch. I'll show you where it goes on the diagram.\nAdd a blue box called Mural.",
+        "signals": [
+          "open",
+          "team",
+          "practical"
+        ],
+        "expected": [
+          "node",
+          "Mural",
+          "rounded",
+          "blue"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "A turn at the bottom of the ramp",
+        "say": "Connect Ramp to Mural.",
+        "expected": [
+          "edge",
+          "Ramp>Mural"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Back together under the tree",
+        "say": "Connect Mural to Mulberry Tree.",
+        "expected": [
+          "edge",
+          "Mural>Mulberry Tree"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "Leo's name for the tree",
+        "say": "At the parents' meeting I handed Leo the marker. He drew his route in blue and wrote 'Swap Spot' over the tree. We agreed to meet there on Fridays. Anyone who needs the side gate can still use it. Let me make his changes on the drawing.\nRename Mulberry Tree to Swap Spot.",
+        "signals": [
+          "fairness",
+          "community",
+          "team"
+        ],
+        "expected": [
+          "label",
+          "Mulberry Tree",
+          "Swap Spot"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Room for the whole class",
+        "say": "Enlarge Swap Spot.",
+        "expected": [
+          "size",
+          "Swap Spot",
+          "large"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "When to bring the stickers",
+        "say": "Label the arrow from Mural to Swap Spot as \"Fridays\".",
+        "expected": [
+          "label",
+          "Mural>Swap Spot",
+          "Fridays"
+        ]
+      },
+      {
+        "module": "profiling",
+        "caption": "A complete team",
+        "say": "Imani had the goalkeeper all along. Apparently she was holding out for two defenders and a shiny club badge. On Friday I stood back and let them negotiate. That's the end of my story.",
+        "signals": [
+          "warmth",
+          "care"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "peel",
+    "title": "A spoonful of marmalade",
+    "summary": "Inez runs a tiny coffee roastery. Two batches of the same beans and a regular with a jar of marmalade change what she prints on the bag.",
+    "turns": [
+      {
+        "module": "profiling",
+        "caption": "An awkward question at the counter",
+        "say": "I'm Inez. I roast coffee in a little shop with six stools. Yesterday a regular held up a bag and asked, 'Where are you getting peach from?' I'd written the tasting notes myself. I hate selling someone a promise I can't keep.",
+        "signals": [
+          "enterprise",
+          "sales",
+          "fairness"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "Two cups with the names hidden",
+        "say": "He agreed to come back before opening. I split the same beans into two batches, stopped one roast a little earlier and kept everything else the same. Could I pick out that peach with my eyes shut? I honestly had no idea. Let me draw the experiment.\nDraw a fresh diagram of my tasting experiment.\nRoaster sends beans to Early Roast and Late Roast.\nBoth batches meet at Blind Tasting.\nBlind Tasting leads to Bag.\nUse a gold circle for Early Roast, a brown circle for Late Roast and a blue diamond for Blind Tasting.\nMake this a left-to-right flow.",
+        "signals": [
+          "experiment",
+          "inquiry",
+          "reasoning"
+        ],
+        "expected": {
+          "count": 5,
+          "labels": [
+            "Roaster",
+            "Early Roast",
+            "Late Roast",
+            "Blind Tasting",
+            "Bag"
+          ],
+          "edges": [
+            "Roaster>Early Roast",
+            "Roaster>Late Roast",
+            "Early Roast>Blind Tasting",
+            "Late Roast>Blind Tasting",
+            "Blind Tasting>Bag"
+          ],
+          "edgeLabels": {},
+          "nodeShapes": {
+            "Early Roast": "circle",
+            "Late Roast": "circle",
+            "Blind Tasting": "diamond"
+          },
+          "colours": {
+            "Early Roast": "gold",
+            "Late Roast": "brown",
+            "Blind Tasting": "blue"
+          },
+          "layout": "flow"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "His tasting note",
+        "say": "I tasted peach in the late roast. He tasted bitter orange in the early one and pulled a jar of his own marmalade out of his bag. One spoonful and I knew exactly what he meant. We wrote our guesses down before I uncovered the cups. I'll show you on the diagram.\nLabel the arrow from Early Roast to Blind Tasting as \"bitter orange\".",
+        "signals": [
+          "open",
+          "experiment",
+          "team"
+        ],
+        "expected": [
+          "label",
+          "Early Roast>Blind Tasting",
+          "bitter orange"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "My tasting note",
+        "say": "Label the arrow from Late Roast to Blind Tasting as \"peach\".",
+        "expected": [
+          "label",
+          "Late Roast>Blind Tasting",
+          "peach"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "The colour of that spoonful",
+        "say": "Make Early Roast orange.",
+        "expected": [
+          "colour",
+          "Early Roast",
+          "orange"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "Room for an answer",
+        "say": "I tried something on the next ten bags. I printed 'What do you taste?' with a blank line underneath. Seven people came back with answers. I invited them to the next tasting. That changed who gets a say in the roast. Let me put those people in the picture.\nTurn Bag into a note.",
+        "signals": [
+          "product",
+          "retention",
+          "experiment"
+        ],
+        "expected": [
+          "shape",
+          "Bag",
+          "note"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Seven people came back",
+        "say": "Add a teal callout named Regulars.",
+        "expected": [
+          "node",
+          "Regulars",
+          "callout",
+          "teal"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "Send out the question",
+        "say": "Connect Bag to Regulars.",
+        "expected": [
+          "edge",
+          "Bag>Regulars"
+        ]
+      },
+      {
+        "module": "diagram",
+        "caption": "The invitation back",
+        "say": "Connect Regulars to Blind Tasting.",
+        "expected": [
+          "edge",
+          "Regulars>Blind Tasting"
+        ]
+      },
+      {
+        "module": "profiling",
+        "caption": "The seventh answer",
+        "say": "My favorite answer was 'Sunday at my sister's.' Try fitting that into a tasting chart. I kept that bag above the roaster, and we've got a seventh stool now. That's the end of my story.",
+        "signals": [
+          "warmth",
+          "community"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "endpapers",
+    "title": "A note for the next detective",
+    "summary": "Nell starts a neighborhood book exchange. A boy who puts a mystery back on the shelf gives her an idea for a quieter way to borrow.",
+    "turns": [
+      {
+        "module": "profiling",
+        "say": "I’m Nell. I love reading, and small talk wears me out. On Saturday I opened a neighborhood book exchange and spent ten minutes rehearsing my welcome speech in the stairwell. I want other shy people to feel at home here.",
+        "caption": "Ten minutes in the stairwell",
+        "signals": [
+          "reading",
+          "-social",
+          "community"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "The original route through the lobby",
+        "say": "It was the boy in the yellow boots. He’d picked out a detective story. Then he saw the little crowd at my desk, put the book back and edged out. I’ve done that myself. Let me sketch what happened.\nDraw a fresh diagram of the book exchange in our lobby.\nStart at Door and go to Shelf.\nFrom Shelf go to Desk and then to Home.\nShow Shelf as a green rectangle and Home as a blue circle.\nKeep all four stops in a single row.",
+        "signals": [
+          "-social",
+          "perspective"
+        ],
+        "expected": {
+          "count": 4,
+          "labels": [
+            "Door",
+            "Shelf",
+            "Desk",
+            "Home"
+          ],
+          "edges": [
+            "Door>Shelf",
+            "Shelf>Desk",
+            "Desk>Home"
+          ],
+          "edgeLabels": {},
+          "colours": {
+            "Shelf": "green",
+            "Home": "blue"
+          },
+          "nodeShapes": {
+            "Shelf": "rectangle",
+            "Home": "circle"
+          },
+          "layout": "row"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "The choice happens at the shelf",
+        "say": "I took a pencil out to the steps and we made a sign together. He drew a big fork in the path by the books. One way went straight home, and in tiny letters he wrote “quiet” over it. I’ll show you on the diagram.\nSet the shape of Shelf to a diamond.",
+        "signals": [
+          "team",
+          "creative"
+        ],
+        "expected": [
+          "shape",
+          "Shelf",
+          "diamond"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Shelf to Home.",
+        "caption": "Walk straight out with a book",
+        "expected": [
+          "edge",
+          "Shelf>Home"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Label the arrow from Shelf to Home as \"quiet\".",
+        "caption": "His own word for the shortcut",
+        "expected": [
+          "label",
+          "Shelf>Home",
+          "quiet"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "A biscuit tin for readers’ notes",
+        "say": "On Tuesday the book came back with a note tucked inside. “Dear next detective, watch the gardener.” I love a good mystery, so I found an old biscuit tin for notes to slip into the books before they go back on the shelf. Let me draw that part too.\nAdd a box named Tin.",
+        "signals": [
+          "reading",
+          "practical"
+        ],
+        "expected": [
+          "node",
+          "Tin",
+          "rounded"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Make Tin gold.",
+        "caption": "The old gold biscuit tin",
+        "expected": [
+          "colour",
+          "Tin",
+          "gold"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Home to Tin.",
+        "caption": "Bring a note back with the book",
+        "expected": [
+          "edge",
+          "Home>Tin"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Tin to Shelf.",
+        "caption": "Tuck the clue inside for the next reader",
+        "expected": [
+          "edge",
+          "Tin>Shelf"
+        ]
+      },
+      {
+        "module": "profiling",
+        "say": "This morning I found a reply in the tin. “I watched the gardener. You got me.” I think I’ve started a book club I’d actually go to. That’s the end of my story.",
+        "caption": "The next detective writes back",
+        "signals": [
+          "reading",
+          "community"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "socks",
+    "title": "Nine minutes for a pair of socks",
+    "summary": "Kit promises a runner’s daughter a delivery before the starting horn. A raised bridge leaves the bicycle courier nine minutes to get across the river.",
+    "turns": [
+      {
+        "module": "profiling",
+        "say": "I’m Kit, a bicycle courier. At six this morning I promised a girl I’d get her dad’s lucky socks to the start of the half marathon by six thirty. I love racing the clock, and I hate letting kids down.",
+        "caption": "A promise before breakfast",
+        "signals": [
+          "movement",
+          "achievement",
+          "care"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "The usual ride across the river",
+        "say": "They had little fried eggs on them. She’d washed them herself and left them drying at her mum’s café. I figured I had time to spare because I cycle that route every day. I’ll draw it for you.\nReplace the old drawing with a map of my delivery route.\nThe stops in order are Cafe, Quay, Bridge, Park and Stadium.\nMake Cafe an orange circle.\nMark Stadium with a gold star.\nRun the flow from left to right.",
+        "signals": [
+          "movement"
+        ],
+        "expected": {
+          "count": 5,
+          "labels": [
+            "Cafe",
+            "Quay",
+            "Bridge",
+            "Park",
+            "Stadium"
+          ],
+          "edges": [
+            "Cafe>Quay",
+            "Quay>Bridge",
+            "Bridge>Park",
+            "Park>Stadium"
+          ],
+          "edgeLabels": {},
+          "colours": {
+            "Cafe": "orange",
+            "Stadium": "gold"
+          },
+          "nodeShapes": {
+            "Cafe": "circle",
+            "Stadium": "star"
+          },
+          "layout": "flow"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "The crossing is closed",
+        "say": "At the quay I heard the bell. Up went the bridge to let a barge through. Nine minutes left. I know myself, I’ll stand there bargaining with a red light if I haven’t picked a backup route. That morning I made the decision right on the quay. I’ll show you where on the map.\nMake Bridge red.",
+        "signals": [
+          "adaptive",
+          "reasoning"
+        ],
+        "expected": [
+          "colour",
+          "Bridge",
+          "red"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Set the shape of Quay to a diamond.",
+        "caption": "Choose a route at the quay",
+        "expected": [
+          "shape",
+          "Quay",
+          "diamond"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Label the arrow from Quay to Bridge as \"open\".",
+        "caption": "Only ride this way when the bridge is open",
+        "expected": [
+          "label",
+          "Quay>Bridge",
+          "open"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "The old pedestrian tunnel",
+        "say": "Then I spotted a pram coming up the steps. The old foot tunnel! I shouldered the bike, jogged down, walked through and came up in the park with three minutes left. I’m glad I still do those hill sprints. Let me add the detour to the map.\nAdd a box named Tunnel.",
+        "signals": [
+          "movement",
+          "adaptive"
+        ],
+        "expected": [
+          "node",
+          "Tunnel",
+          "rounded"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Quay to Tunnel.",
+        "caption": "Down the steps with the bike",
+        "expected": [
+          "edge",
+          "Quay>Tunnel"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Label the arrow from Quay to Tunnel as \"closed\".",
+        "caption": "Take the steps when the bridge is closed",
+        "expected": [
+          "label",
+          "Quay>Tunnel",
+          "closed"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Tunnel to Park.",
+        "caption": "Back above ground in the park",
+        "expected": [
+          "edge",
+          "Tunnel>Park"
+        ]
+      },
+      {
+        "module": "profiling",
+        "say": "Six twenty-nine. I got there as he was tying his shoes. He pulled the socks over his hands, waved both fried eggs at his daughter and ran the first mile like that. I kept my promise. That’s the end of my story.",
+        "caption": "Two fried eggs at the starting line",
+        "signals": [
+          "execute"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sleeve",
+    "title": "A dandelion takes the bus",
+    "summary": "Botanist Inez draws a dandelion’s life with her class. A small passenger on a child’s sleeve changes the picture.",
+    "turns": [
+      {
+        "module": "profiling",
+        "say": "I’m Inez, a botanist. On Monday I took my class out to draw dandelions. A girl handed me a completely blank page and said hers had flown away. I teach through drawing because I love seeing what children notice.",
+        "caption": "A blank page in the meadow",
+        "signals": [
+          "science",
+          "mentor",
+          "creative"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "From a yellow flower to a new sprout",
+        "say": "She meant the whole white puff. She’d put down her pencil to tie a shoelace, and a gust had stripped it bare. We sat down in the grass and drew the bits of its life she’d already seen. Let me sketch those for you.\nStart a new drawing of a dandelion’s life.\nBegin with Flower, followed by Puff and then Seed.\nFrom Seed continue to Soil and finally Sprout.\nMake Flower a gold circle and Sprout green.\nPut the five stages in a single row.",
+        "signals": [
+          "nature",
+          "mentor"
+        ],
+        "expected": {
+          "count": 5,
+          "labels": [
+            "Flower",
+            "Puff",
+            "Seed",
+            "Soil",
+            "Sprout"
+          ],
+          "edges": [
+            "Flower>Puff",
+            "Puff>Seed",
+            "Seed>Soil",
+            "Soil>Sprout"
+          ],
+          "edgeLabels": {},
+          "colours": {
+            "Flower": "gold",
+            "Sprout": "green"
+          },
+          "nodeShapes": {
+            "Flower": "circle"
+          },
+          "layout": "row"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "A sprout grows into a flowering plant",
+        "say": "She turned the paper sideways. “When it grows up, will I need a new page?” I try to give children time to answer their own questions. She bent the page until the sprout touched the flower and grinned. I’ll show you on the diagram.\nConnect Sprout to Flower.",
+        "signals": [
+          "mentor",
+          "inquiry"
+        ],
+        "expected": [
+          "edge",
+          "Sprout>Flower"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Label the arrow from Sprout to Flower as \"grows\".",
+        "caption": "Her word for the missing step",
+        "expected": [
+          "label",
+          "Sprout>Flower",
+          "grows"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Layout ring.",
+        "caption": "Fit every generation on one page",
+        "expected": [
+          "layout",
+          "ring"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "A stop on the way to school",
+        "say": "On the bus she found a seed caught in the purple wool of her sleeve. We got off at school and watched it drop onto the soil by the gate. She insisted our drawing needed room for what we’d actually observed. I’ll draw her version now.\nAdd a box named Sleeve.",
+        "signals": [
+          "inquiry",
+          "science"
+        ],
+        "expected": [
+          "node",
+          "Sleeve",
+          "rounded"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Make Sleeve purple.",
+        "caption": "The color of her sweater",
+        "expected": [
+          "colour",
+          "Sleeve",
+          "purple"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Seed to Sleeve.",
+        "caption": "The seed catches in the wool",
+        "expected": [
+          "edge",
+          "Seed>Sleeve"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Sleeve to Soil.",
+        "caption": "It drops by the school gate",
+        "expected": [
+          "edge",
+          "Sleeve>Soil"
+        ]
+      },
+      {
+        "module": "profiling",
+        "say": "She signed the drawing on the bus ride home. Under my name she put “botanist.” Under hers she put “botanist with better eyes.” I’m keeping that page for my next class. That’s the end of my story.",
+        "caption": "Two botanists sign the drawing",
+        "signals": [
+          "mentor",
+          "science"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "aprons",
+    "title": "The hour after we sold out",
+    "summary": "Old friends Bea and Mo open a two-person co-op bakery. A floury phone call reveals an hour of work missing from their first payday.",
+    "turns": [
+      {
+        "module": "profiling",
+        "say": "I’m Bea. My best friend Mo and I opened a tiny co-op bakery last Saturday. We sold every loaf before noon and split our first takings at the kitchen table. I wanted to run a business where we both get an equal say.",
+        "caption": "Two friends and one borrowed oven",
+        "signals": [
+          "team",
+          "enterprise",
+          "fairness"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "The chart on the fridge",
+        "say": "I thought we’d been terribly clever. We’d pay ourselves the same rate for every hour worked, right down to the quarter hour. I’m the one who loves keeping records, so I drew up a little chart. Let me sketch it for you.\nDraw a fresh diagram of how we work out our pay.\nMixing, Baking and Sales all feed into Hours.\nFrom Hours draw separate arrows to Bea and Mo.\nUse Hours as the hub with the other nodes around it.\nShow Hours as a blue document.",
+        "signals": [
+          "order",
+          "fairness"
+        ],
+        "expected": {
+          "count": 6,
+          "labels": [
+            "Mixing",
+            "Baking",
+            "Sales",
+            "Hours",
+            "Bea",
+            "Mo"
+          ],
+          "edges": [
+            "Mixing>Hours",
+            "Baking>Hours",
+            "Sales>Hours",
+            "Hours>Bea",
+            "Hours>Mo"
+          ],
+          "edgeLabels": {},
+          "colours": {
+            "Hours": "blue"
+          },
+          "nodeShapes": {
+            "Hours": "document"
+          },
+          "layout": "hub"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "Count the work after closing",
+        "say": "An hour later I rang Mo to brag about my lovely long bath. She’d spent that same hour scrubbing trays alone, with the phone tucked under her chin. I felt awful. My beautiful chart had nowhere for her to put that hour. I’ll show you what we added.\nAdd a box named Cleanup.",
+        "signals": [
+          "care",
+          "fairness"
+        ],
+        "expected": [
+          "node",
+          "Cleanup",
+          "rounded"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Cleanup to Hours.",
+        "caption": "Include washing up on the time sheet",
+        "expected": [
+          "edge",
+          "Cleanup>Hours"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Label the arrow from Cleanup to Hours as \"one hour\".",
+        "caption": "Give Mo credit for Saturday",
+        "expected": [
+          "label",
+          "Cleanup>Hours",
+          "one hour"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "Bea takes a tea towel",
+        "say": "I went back and took a tea towel. We talked it over. Mo wanted company at the sink. I wanted my bath. We settled on half an hour together, with both our names in green on the rota. We pinned a huge time sheet above the taps. Let me show you how it looks.\nMake Bea green.",
+        "signals": [
+          "mediate",
+          "team"
+        ],
+        "expected": [
+          "colour",
+          "Bea",
+          "green"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Make Mo green.",
+        "caption": "Mo takes the other end of the sink",
+        "expected": [
+          "colour",
+          "Mo",
+          "green"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Make Hours bigger.",
+        "caption": "A time sheet you can read through the steam",
+        "expected": [
+          "size",
+          "Hours",
+          "large"
+        ]
+      },
+      {
+        "module": "profiling",
+        "say": "This Saturday we finished in twenty-eight minutes. Mo rounded it up to thirty and paid us both. Then we sat on the back step eating the one bun we’d had the sense to hide. That’s the end of my story.",
+        "caption": "Half a bun apiece",
+        "signals": [
+          "team",
+          "fairness"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thunder",
+    "title": "Thunder on a baking tray",
+    "summary": "Len runs the cues for a community theatre storm. When the sound cuts out, a volunteer in the wings takes the weather into her own hands.",
+    "turns": [
+      {
+        "module": "profiling",
+        "say": "I’m Len, stage manager at our community theatre. Last night our storm scene went dead silent in front of eighty people. I’m calm in a crisis, and I care about giving every volunteer a job they can be proud of.",
+        "caption": "A very quiet storm",
+        "signals": [
+          "lead",
+          "steady",
+          "community"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "Five cues in the prompt book",
+        "say": "I was waiting for the thunder. Our captain takes his cue from that first rumble, and there he was, gripping the wheel, waiting for me. I always keep the running order in pencil beside my headset. I’ll draw it for you.\nReplace the current diagram with the cues for our storm scene.\nStart with Flash and go to Thunder.\nThunder leads to Speech, then Shipwreck and finally Blackout.\nMake Flash a gold star and Blackout a grey rectangle.\nArrange the cues in a single column.",
+        "signals": [
+          "order"
+        ],
+        "expected": {
+          "count": 5,
+          "labels": [
+            "Flash",
+            "Thunder",
+            "Speech",
+            "Shipwreck",
+            "Blackout"
+          ],
+          "edges": [
+            "Flash>Thunder",
+            "Thunder>Speech",
+            "Speech>Shipwreck",
+            "Shipwreck>Blackout"
+          ],
+          "edgeLabels": {},
+          "colours": {
+            "Flash": "gold",
+            "Blackout": "grey"
+          },
+          "nodeShapes": {
+            "Flash": "star",
+            "Blackout": "rectangle"
+          },
+          "layout": "column"
+        }
+      },
+      {
+        "module": "mixed",
+        "caption": "A prop from the tea table",
+        "say": "I had one hand on the sound desk when I saw June holding a baking tray from the interval tea. I nodded. She flexed it. Best thunder we’ve ever had. The captain heard it and launched straight into his speech. Let me draw the rescue.\nAdd a box named Tray.",
+        "signals": [
+          "adaptive",
+          "team"
+        ],
+        "expected": [
+          "node",
+          "Tray",
+          "rounded"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Flash to Tray.",
+        "caption": "June watches the lightning cue",
+        "expected": [
+          "edge",
+          "Flash>Tray"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Connect Tray to Speech.",
+        "caption": "The captain hears his cue",
+        "expected": [
+          "edge",
+          "Tray>Speech"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Label the arrow from Tray to Speech as \"rumble\".",
+        "caption": "The noise that starts the speech",
+        "expected": [
+          "label",
+          "Tray>Speech",
+          "rumble"
+        ]
+      },
+      {
+        "module": "mixed",
+        "caption": "A credit in the prompt book",
+        "say": "After the show June told me she’d been trying to get a backstage job for two years. I asked if she’d teach the rest of us that trick. She agreed on one condition. Her name goes in the book beside a big purple star. I’ll put that on the diagram.\nRename Tray to June.",
+        "signals": [
+          "community",
+          "learning"
+        ],
+        "expected": [
+          "label",
+          "Tray",
+          "June"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Set the shape of June to a star.",
+        "caption": "A star for the new sound artist",
+        "expected": [
+          "shape",
+          "June",
+          "star"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Make June purple.",
+        "caption": "June picks the ink",
+        "expected": [
+          "colour",
+          "June",
+          "purple"
+        ]
+      },
+      {
+        "module": "diagram",
+        "say": "Make June bigger.",
+        "caption": "Big enough to see from the wings",
+        "expected": [
+          "size",
+          "June",
+          "large"
+        ]
+      },
+      {
+        "module": "profiling",
+        "say": "Tonight I called “Stand by, June” over the headset. She whispered back, “Which tray? I’ve brought three.” I love working with this crew. That’s the end of my story.",
+        "caption": "A choice of three storms",
+        "signals": [
+          "team",
+          "warmth"
+        ]
+      }
+    ]
+  }
+]
