@@ -1,0 +1,723 @@
+{
+  "mode": "wireVSS",
+  "weights": false,
+  "positions": 4096,
+  "rows": [
+    {
+      "id": "adaptive-transfer-094",
+      "dataset": "47d88cef8376ffe010ac8e45f66cc44c3074a86f453027e5a62f6144d6de65e0",
+      "turns": [
+        {
+          "input": "f21c49a57967a7c5a0389e858619aef9a506e14c415f04451fab63aa9dbc6407",
+          "turn": 1,
+          "used": [
+            186,
+            189,
+            192,
+            205
+          ],
+          "detail": {
+            "question": {
+              "id": "profile.question.0.0",
+              "turn": 0,
+              "axis": "persist",
+              "prompt": "What told you to keep going, or to let go, the last time something got hard?",
+              "status": null
+            },
+            "markers": [
+              "@match.0 frames.match field=$field.city value=$literal.Last basis=wordnet",
+              "@match.1 frames.match field=$field.age value=$literal.old basis=declared",
+              "@match.2 frames.match field=$field.companion value=$literal.with basis=declared",
+              "@kind.0 frames.value-kind value=$literal.winter kind=k.time.season record=\"k.time.season.winter\" field=$field.time",
+              "@profile.question.0.0 profile.question turn=0 axis=$axis.persist prompt=\"What told you to keep going, or to let go, the last time something got hard?\"",
+              "@profile.question.0.0.0.u0 channel.turn speaker=assistant listener=user index=0 member=$profile.question.0.0.0.u0.x0 member=$profile.question.0.0.0.u0.x1 member=$profile.question.0.0.0.u0.x2 member=$profile.question.0.0.0.u0.x3 member=$profile.question.0.0.0.u0.x4 member=$profile.question.0.0.0.u0.x6 member=$profile.question.0.0.0.u0.x7 member=$profile.question.0.0.0.u0.x8 member=$profile.question.0.0.0.u0.x9 member=$profile.question.0.0.0.u0.x11 member=$profile.question.0.0.0.u0.x12 member=$profile.question.0.0.0.u0.x13 member=$profile.question.0.0.0.u0.x15 member=$profile.question.0.0.0.u0.x5 member=$profile.question.0.0.0.u0.x10 member=$profile.question.0.0.0.u0.x14 member=$profile.question.0.0.0.u0.x16",
+              "@profile.question.0.0.0.u0.x0 syntax.nominal head=\"What\"",
+              "@profile.question.0.0.0.u0.x1 syntax.clause form=interrogative verb=\"told\" subject=$profile.question.0.0.0.u0.x0 complement=$profile.question.0.0.0.u0.x2",
+              "@profile.question.0.0.0.u0.x2 syntax.nominal head=\"you\"",
+              "@profile.question.0.0.0.u0.x3 syntax.relation marker=\"to\" from=$profile.question.0.0.0.u0.x1 to=$profile.question.0.0.0.u0.x4",
+              "@profile.question.0.0.0.u0.x4 syntax.clause form=nonfinite verb=\"keep\"",
+              "@profile.question.0.0.0.u0.x6 syntax.clause form=nonfinite verb=\"going\"",
+              "@profile.question.0.0.0.u0.x7 syntax.coordination conjunction=\"or\" conjunct=$profile.question.0.0.0.u0.x1 conjunct=$profile.question.0.0.0.u0.x16",
+              "@profile.question.0.0.0.u0.x8 syntax.relation marker=\"to\" from=$profile.question.0.0.0.u0.x16 to=$profile.question.0.0.0.u0.x9",
+              "@profile.question.0.0.0.u0.x9 syntax.clause form=nonfinite verb=\"let\"",
+              "@profile.question.0.0.0.u0.x11 syntax.clause form=nonfinite verb=\"go\"",
+              "@profile.question.0.0.0.u0.x12 syntax.nominal dependent=\"the\" dependent=\"last\" head=\"time\"",
+              "@profile.question.0.0.0.u0.x13 syntax.nominal head=\"something\"",
+              "@profile.question.0.0.0.u0.x15 syntax.clause form=declarative verb=\"got\" modifier=\"hard\" subject=$profile.question.0.0.0.u0.x13",
+              "@profile.question.0.0.0.u0.x5 syntax.relation from=$profile.question.0.0.0.u0.x4 to=$profile.question.0.0.0.u0.x6",
+              "@profile.question.0.0.0.u0.x10 syntax.relation from=$profile.question.0.0.0.u0.x9 to=$profile.question.0.0.0.u0.x11",
+              "@profile.question.0.0.0.u0.x14 syntax.relation from=$profile.question.0.0.0.u0.x12 to=$profile.question.0.0.0.u0.x15",
+              "@profile.question.0.0.0.u0.x16 syntax.clause form=fragment complement=$profile.question.0.0.0.u0.x12 ellipsis=$profile.question.0.0.0.u0.x1",
+              "@profile.question.0.0.0.open profile.open-reading question=$profile.question.0.0 utterance=$profile.question.0.0.0.u0",
+              "@source.1.u0.w1 profile.live-source turn=1 wire=\"u0.w1\" syntax=$u0.w1",
+              "@source.1.u0.w2 profile.live-source turn=1 wire=\"u0.w2\" syntax=$u0.w2",
+              "@source.1.u0.w3 profile.live-source turn=1 wire=\"u0.w3\" syntax=$u0.w3",
+              "@source.1.u0.w4 profile.live-source turn=1 wire=\"u0.w4\" syntax=$u0.w4",
+              "@source.1.u0.w5 profile.live-source turn=1 wire=\"u0.w5\" syntax=$u0.w5",
+              "@source.1.u0.w6 profile.live-source turn=1 wire=\"u0.w6\" syntax=$u0.w6",
+              "@source.1.u0.w7 profile.live-source turn=1 wire=\"u0.w7\" syntax=$u0.w7",
+              "@source.1.u0.w8 profile.live-source turn=1 wire=\"u0.w8\" syntax=$u0.w8",
+              "@source.1.u0.w9 profile.live-source turn=1 wire=\"u0.w9\" syntax=$u0.w9",
+              "@source.1.u0.w10 profile.live-source turn=1 wire=\"u0.w10\" syntax=$u0.w10",
+              "@source.1.u0.w11 profile.live-source turn=1 wire=\"u0.w11\" syntax=$u0.w11",
+              "@source.1.u0.w12 profile.live-source turn=1 wire=\"u0.w12\" syntax=$u0.w12",
+              "@source.1.u0.w13 profile.live-source turn=1 wire=\"u0.w13\" syntax=$u0.w13",
+              "@source.1.u0.w14 profile.live-source turn=1 wire=\"u0.w14\" syntax=$u0.w14",
+              "@source.1.u0.w15 profile.live-source turn=1 wire=\"u0.w15\" syntax=$u0.w15",
+              "@source.1.u0.w16 profile.live-source turn=1 wire=\"u0.w16\" syntax=$u0.w16",
+              "@source.1.u0.w17 profile.live-source turn=1 wire=\"u0.w17\" syntax=$u0.w17",
+              "@source.1.u0.w18 profile.live-source turn=1 wire=\"u0.w18\" syntax=$u0.w18",
+              "@source.1.u0.w19 profile.live-source turn=1 wire=\"u0.w19\" syntax=$u0.w19",
+              "@source.1.u0.w20 profile.live-source turn=1 wire=\"u0.w20\" syntax=$u0.w20",
+              "@source.1.u0.w21 profile.live-source turn=1 wire=\"u0.w21\" syntax=$u0.w21",
+              "@source.1.u0.w22 profile.live-source turn=1 wire=\"u0.w22\" syntax=$u0.w22",
+              "@source.1.u0.w23 profile.live-source turn=1 wire=\"u0.w23\" syntax=$u0.w23",
+              "@source.1.u0.w24 profile.live-source turn=1 wire=\"u0.w24\" syntax=$u0.w24",
+              "@source.1.u0.w25 profile.live-source turn=1 wire=\"u0.w25\" syntax=$u0.w25",
+              "@source.1.u0.w26 profile.live-source turn=1 wire=\"u0.w26\" syntax=$u0.w26",
+              "@source.1.u0.w27 profile.live-source turn=1 wire=\"u0.w27\" syntax=$u0.w27",
+              "@source.1.u0.w28 profile.live-source turn=1 wire=\"u0.w28\" syntax=$u0.w28",
+              "@source.1.u0.w29 profile.live-source turn=1 wire=\"u0.w29\" syntax=$u0.w29",
+              "@source.1.u0.w30 profile.live-source turn=1 wire=\"u0.w30\" syntax=$u0.w30",
+              "@source.1.u0.w31 profile.live-source turn=1 wire=\"u0.w31\" syntax=$u0.w31",
+              "@source.1.u0.w32 profile.live-source turn=1 wire=\"u0.w32\" syntax=$u0.w32",
+              "@source.1.u0.w33 profile.live-source turn=1 wire=\"u0.w33\" syntax=$u0.w33",
+              "@source.1.u0.w34 profile.live-source turn=1 wire=\"u0.w34\" syntax=$u0.w34",
+              "@source.1.u0.w35 profile.live-source turn=1 wire=\"u0.w35\" syntax=$u0.w35",
+              "@source.1.u0.w36 profile.live-source turn=1 wire=\"u0.w36\" syntax=$u0.w36",
+              "@source.1.u0.w37 profile.live-source turn=1 wire=\"u0.w37\" syntax=$u0.w37",
+              "@source.1.u0.w38 profile.live-source turn=1 wire=\"u0.w38\" syntax=$u0.w38",
+              "@source.1.u0.w39 profile.live-source turn=1 wire=\"u0.w39\" syntax=$u0.w39",
+              "@source.1.u0.w40 profile.live-source turn=1 wire=\"u0.w40\" syntax=$u0.w40",
+              "@source.1.u0.w41 profile.live-source turn=1 wire=\"u0.w41\" syntax=$u0.w41",
+              "@source.1.u0.w42 profile.live-source turn=1 wire=\"u0.w42\" syntax=$u0.w42"
+            ],
+            "steps": [
+              {
+                "gold": [
+                  185,
+                  71,
+                  362,
+                  183,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t1 tool.profile-close question=$profile.question.0.0 status=$status.answered",
+                  "@profile.answer.1.0 profile.answer turn=1 question=$profile.question.0.0 status=$status.answered"
+                ]
+              },
+              {
+                "gold": [
+                  188,
+                  67,
+                  210,
+                  179,
+                  418,
+                  -1
+                ],
+                "added": [
+                  "@t2 tool.profile-observe axis=$axis.persist score=$score.5 source=$source.1.u0.w37",
+                  "@profile.observation.1.2 profile.observation turn=1 axis=$axis.persist score=$score.5 source=$source.1.u0.w37 basis=stated answer=$profile.answer.1.0"
+                ]
+              },
+              {
+                "gold": [
+                  191,
+                  70,
+                  180,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t3 tool.profile-ask action=$action.continue",
+                  "@profile.question.1.3 profile.question turn=1 axis=$axis.initiative prompt=\"What did you start without anyone asking you to?\"",
+                  "@profile.question.1.3.0.u1 channel.turn speaker=assistant listener=user index=1 member=$profile.question.1.3.0.u1.x0 member=$profile.question.1.3.0.u1.x1 member=$profile.question.1.3.0.u1.x2 member=$profile.question.1.3.0.u1.x3 member=$profile.question.1.3.0.u1.x4 member=$profile.question.1.3.0.u1.x5 member=$profile.question.1.3.0.u1.x6 member=$profile.question.1.3.0.u1.x7",
+                  "@profile.question.1.3.0.u1.x0 syntax.nominal head=\"What\"",
+                  "@profile.question.1.3.0.u1.x1 syntax.clause form=interrogative auxiliary=\"did\" verb=\"start\" complement=$profile.question.1.3.0.u1.x0 subject=$profile.question.1.3.0.u1.x2",
+                  "@profile.question.1.3.0.u1.x2 syntax.nominal head=\"you\"",
+                  "@profile.question.1.3.0.u1.x3 syntax.relation marker=\"without\" from=$profile.question.1.3.0.u1.x1 to=$profile.question.1.3.0.u1.x5",
+                  "@profile.question.1.3.0.u1.x4 syntax.nominal head=\"anyone\"",
+                  "@profile.question.1.3.0.u1.x5 syntax.clause form=nonfinite verb=\"asking\" subject=$profile.question.1.3.0.u1.x4 complement=$profile.question.1.3.0.u1.x6",
+                  "@profile.question.1.3.0.u1.x6 syntax.nominal head=\"you\"",
+                  "@profile.question.1.3.0.u1.x7 syntax.relation marker=\"to\" from=$profile.question.1.3.0.u1.x5 to=$profile.question.1.3.0.u1.x0",
+                  "@profile.question.1.3.0.open profile.open-reading question=$profile.question.1.3 utterance=$profile.question.1.3.0.u1"
+                ]
+              }
+            ],
+            "stop": [
+              204,
+              0,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "next": "What did you start without anyone asking you to?"
+          }
+        },
+        {
+          "input": "b28451d84cb162ce607af8d497413da6b2dac5d5a2b9b802f29632bd7963cc18",
+          "turn": 2,
+          "used": [
+            146,
+            149,
+            152,
+            170
+          ],
+          "detail": {
+            "question": {
+              "id": "profile.question.1.3",
+              "turn": 1,
+              "axis": "initiative",
+              "prompt": "What did you start without anyone asking you to?",
+              "status": null
+            },
+            "markers": [
+              "@kind.0 frames.value-kind value=$literal.Sunday kind=k.time.weekday record=\"k.time.weekday.Sunday\" field=$field.time",
+              "@profile.question.0.0 profile.question turn=0 axis=$axis.persist prompt=\"What told you to keep going, or to let go, the last time something got hard?\"",
+              "@profile.answer.1.0 profile.answer turn=1 question=$profile.question.0.0 status=$status.answered",
+              "@source.1.u0.w37 profile.source turn=1 wire=\"u0.w37\"",
+              "@profile.observation.1.2 profile.observation turn=1 axis=$axis.persist score=$score.5 source=$source.1.u0.w37 basis=stated answer=$profile.answer.1.0",
+              "@profile.question.1.3 profile.question turn=1 axis=$axis.initiative prompt=\"What did you start without anyone asking you to?\"",
+              "@profile.question.1.3.0.u1 channel.turn speaker=assistant listener=user index=1 member=$profile.question.1.3.0.u1.x0 member=$profile.question.1.3.0.u1.x1 member=$profile.question.1.3.0.u1.x2 member=$profile.question.1.3.0.u1.x3 member=$profile.question.1.3.0.u1.x4 member=$profile.question.1.3.0.u1.x5 member=$profile.question.1.3.0.u1.x6 member=$profile.question.1.3.0.u1.x7",
+              "@profile.question.1.3.0.u1.x0 syntax.nominal head=\"What\"",
+              "@profile.question.1.3.0.u1.x1 syntax.clause form=interrogative auxiliary=\"did\" verb=\"start\" complement=$profile.question.1.3.0.u1.x0 subject=$profile.question.1.3.0.u1.x2",
+              "@profile.question.1.3.0.u1.x2 syntax.nominal head=\"you\"",
+              "@profile.question.1.3.0.u1.x3 syntax.relation marker=\"without\" from=$profile.question.1.3.0.u1.x1 to=$profile.question.1.3.0.u1.x5",
+              "@profile.question.1.3.0.u1.x4 syntax.nominal head=\"anyone\"",
+              "@profile.question.1.3.0.u1.x5 syntax.clause form=nonfinite verb=\"asking\" subject=$profile.question.1.3.0.u1.x4 complement=$profile.question.1.3.0.u1.x6",
+              "@profile.question.1.3.0.u1.x6 syntax.nominal head=\"you\"",
+              "@profile.question.1.3.0.u1.x7 syntax.relation marker=\"to\" from=$profile.question.1.3.0.u1.x5 to=$profile.question.1.3.0.u1.x0",
+              "@profile.question.1.3.0.open profile.open-reading question=$profile.question.1.3 utterance=$profile.question.1.3.0.u1",
+              "@source.2.u0.w1 profile.live-source turn=2 wire=\"u0.w1\" syntax=$u0.w1",
+              "@source.2.u0.w2 profile.live-source turn=2 wire=\"u0.w2\" syntax=$u0.w2",
+              "@source.2.u0.w3 profile.live-source turn=2 wire=\"u0.w3\" syntax=$u0.w3",
+              "@source.2.u0.w4 profile.live-source turn=2 wire=\"u0.w4\" syntax=$u0.w4",
+              "@source.2.u0.w5 profile.live-source turn=2 wire=\"u0.w5\" syntax=$u0.w5",
+              "@source.2.u0.w6 profile.live-source turn=2 wire=\"u0.w6\" syntax=$u0.w6",
+              "@source.2.u0.w7 profile.live-source turn=2 wire=\"u0.w7\" syntax=$u0.w7",
+              "@source.2.u0.w8 profile.live-source turn=2 wire=\"u0.w8\" syntax=$u0.w8",
+              "@source.2.u0.w9 profile.live-source turn=2 wire=\"u0.w9\" syntax=$u0.w9",
+              "@source.2.u0.w10 profile.live-source turn=2 wire=\"u0.w10\" syntax=$u0.w10",
+              "@source.2.u0.w11 profile.live-source turn=2 wire=\"u0.w11\" syntax=$u0.w11",
+              "@source.2.u0.w12 profile.live-source turn=2 wire=\"u0.w12\" syntax=$u0.w12",
+              "@source.2.u0.w13 profile.live-source turn=2 wire=\"u0.w13\" syntax=$u0.w13",
+              "@source.2.u0.w14 profile.live-source turn=2 wire=\"u0.w14\" syntax=$u0.w14",
+              "@source.2.u0.w15 profile.live-source turn=2 wire=\"u0.w15\" syntax=$u0.w15",
+              "@source.2.u0.w16 profile.live-source turn=2 wire=\"u0.w16\" syntax=$u0.w16",
+              "@source.2.u0.w17 profile.live-source turn=2 wire=\"u0.w17\" syntax=$u0.w17",
+              "@source.2.u0.w18 profile.live-source turn=2 wire=\"u0.w18\" syntax=$u0.w18",
+              "@source.2.u0.w19 profile.live-source turn=2 wire=\"u0.w19\" syntax=$u0.w19",
+              "@source.2.u0.w20 profile.live-source turn=2 wire=\"u0.w20\" syntax=$u0.w20",
+              "@source.2.u0.w21 profile.live-source turn=2 wire=\"u0.w21\" syntax=$u0.w21",
+              "@source.2.u0.w22 profile.live-source turn=2 wire=\"u0.w22\" syntax=$u0.w22",
+              "@source.2.u0.w23 profile.live-source turn=2 wire=\"u0.w23\" syntax=$u0.w23",
+              "@source.2.u0.w24 profile.live-source turn=2 wire=\"u0.w24\" syntax=$u0.w24",
+              "@source.2.u0.w25 profile.live-source turn=2 wire=\"u0.w25\" syntax=$u0.w25",
+              "@source.2.u0.w26 profile.live-source turn=2 wire=\"u0.w26\" syntax=$u0.w26",
+              "@source.2.u0.w27 profile.live-source turn=2 wire=\"u0.w27\" syntax=$u0.w27",
+              "@source.2.u0.w28 profile.live-source turn=2 wire=\"u0.w28\" syntax=$u0.w28",
+              "@source.2.u0.w29 profile.live-source turn=2 wire=\"u0.w29\" syntax=$u0.w29",
+              "@source.2.u0.w30 profile.live-source turn=2 wire=\"u0.w30\" syntax=$u0.w30",
+              "@source.2.u0.w31 profile.live-source turn=2 wire=\"u0.w31\" syntax=$u0.w31",
+              "@source.2.u0.w32 profile.live-source turn=2 wire=\"u0.w32\" syntax=$u0.w32",
+              "@source.2.u0.w33 profile.live-source turn=2 wire=\"u0.w33\" syntax=$u0.w33"
+            ],
+            "steps": [
+              {
+                "gold": [
+                  145,
+                  71,
+                  340,
+                  183,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t1 tool.profile-close question=$profile.question.1.3 status=$status.answered",
+                  "@profile.answer.2.0 profile.answer turn=2 question=$profile.question.1.3 status=$status.answered"
+                ]
+              },
+              {
+                "gold": [
+                  148,
+                  67,
+                  206,
+                  178,
+                  354,
+                  -1
+                ],
+                "added": [
+                  "@t2 tool.profile-observe axis=$axis.initiative score=$score.4 source=$source.2.u0.w4",
+                  "@profile.observation.2.2 profile.observation turn=2 axis=$axis.initiative score=$score.4 source=$source.2.u0.w4 basis=stated answer=$profile.answer.2.0"
+                ]
+              },
+              {
+                "gold": [
+                  151,
+                  70,
+                  180,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t3 tool.profile-ask action=$action.continue",
+                  "@profile.question.2.3 profile.question turn=2 axis=$axis.resource prompt=\"What did you do the last time you ran out of time or money for an idea?\"",
+                  "@profile.question.2.3.0.u2 channel.turn speaker=assistant listener=user index=2 member=$profile.question.2.3.0.u2.x0 member=$profile.question.2.3.0.u2.x1 member=$profile.question.2.3.0.u2.x2 member=$profile.question.2.3.0.u2.x3 member=$profile.question.2.3.0.u2.x4 member=$profile.question.2.3.0.u2.x6 member=$profile.question.2.3.0.u2.x7 member=$profile.question.2.3.0.u2.x8 member=$profile.question.2.3.0.u2.x9 member=$profile.question.2.3.0.u2.x10 member=$profile.question.2.3.0.u2.x11 member=$profile.question.2.3.0.u2.x12 member=$profile.question.2.3.0.u2.x5",
+                  "@profile.question.2.3.0.u2.x0 syntax.nominal head=\"What\"",
+                  "@profile.question.2.3.0.u2.x1 syntax.clause form=interrogative auxiliary=\"did\" verb=\"do\" complement=$profile.question.2.3.0.u2.x0 subject=$profile.question.2.3.0.u2.x2 complement=$profile.question.2.3.0.u2.x3",
+                  "@profile.question.2.3.0.u2.x2 syntax.nominal head=\"you\"",
+                  "@profile.question.2.3.0.u2.x3 syntax.nominal dependent=\"the\" dependent=\"last\" head=\"time\"",
+                  "@profile.question.2.3.0.u2.x4 syntax.nominal head=\"you\"",
+                  "@profile.question.2.3.0.u2.x6 syntax.clause form=declarative verb=\"ran\" subject=$profile.question.2.3.0.u2.x4",
+                  "@profile.question.2.3.0.u2.x7 syntax.relation marker=\"out of\" from=$profile.question.2.3.0.u2.x6 to=$profile.question.2.3.0.u2.x9",
+                  "@profile.question.2.3.0.u2.x8 syntax.nominal head=\"time\"",
+                  "@profile.question.2.3.0.u2.x9 syntax.coordination conjunction=\"or\" conjunct=$profile.question.2.3.0.u2.x8 conjunct=$profile.question.2.3.0.u2.x10",
+                  "@profile.question.2.3.0.u2.x10 syntax.nominal head=\"money\"",
+                  "@profile.question.2.3.0.u2.x11 syntax.relation marker=\"for\" from=$profile.question.2.3.0.u2.x6 to=$profile.question.2.3.0.u2.x12",
+                  "@profile.question.2.3.0.u2.x12 syntax.nominal dependent=\"an\" head=\"idea\"",
+                  "@profile.question.2.3.0.u2.x5 syntax.relation from=$profile.question.2.3.0.u2.x3 to=$profile.question.2.3.0.u2.x6",
+                  "@profile.question.2.3.0.open profile.open-reading question=$profile.question.2.3 utterance=$profile.question.2.3.0.u2"
+                ]
+              }
+            ],
+            "stop": [
+              169,
+              0,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "next": "What did you do the last time you ran out of time or money for an idea?"
+          }
+        },
+        {
+          "input": "1ba01a05320d09d38a657088dda9b0268f8919ca07b72e9c8b6624ff991d5762",
+          "turn": 3,
+          "used": [
+            156,
+            159,
+            162,
+            176
+          ],
+          "detail": {
+            "question": {
+              "id": "profile.question.2.3",
+              "turn": 2,
+              "axis": "resource",
+              "prompt": "What did you do the last time you ran out of time or money for an idea?",
+              "status": null
+            },
+            "markers": [
+              "@match.0 frames.match field=$field.cause value=$literal.driver basis=wordnet",
+              "@match.1 frames.match field=$field.goal value=$literal.wanted basis=declared",
+              "@kind.0 frames.value-kind value=$literal.Sunday kind=k.time.weekday record=\"k.time.weekday.Sunday\" field=$field.time",
+              "@profile.question.0.0 profile.question turn=0 axis=$axis.persist prompt=\"What told you to keep going, or to let go, the last time something got hard?\"",
+              "@profile.answer.1.0 profile.answer turn=1 question=$profile.question.0.0 status=$status.answered",
+              "@source.1.u0.w37 profile.source turn=1 wire=\"u0.w37\"",
+              "@profile.observation.1.2 profile.observation turn=1 axis=$axis.persist score=$score.5 source=$source.1.u0.w37 basis=stated answer=$profile.answer.1.0",
+              "@profile.question.1.3 profile.question turn=1 axis=$axis.initiative prompt=\"What did you start without anyone asking you to?\"",
+              "@profile.answer.2.0 profile.answer turn=2 question=$profile.question.1.3 status=$status.answered",
+              "@source.2.u0.w4 profile.source turn=2 wire=\"u0.w4\"",
+              "@profile.observation.2.2 profile.observation turn=2 axis=$axis.initiative score=$score.4 source=$source.2.u0.w4 basis=stated answer=$profile.answer.2.0",
+              "@profile.question.2.3 profile.question turn=2 axis=$axis.resource prompt=\"What did you do the last time you ran out of time or money for an idea?\"",
+              "@profile.question.2.3.0.u2 channel.turn speaker=assistant listener=user index=2 member=$profile.question.2.3.0.u2.x0 member=$profile.question.2.3.0.u2.x1 member=$profile.question.2.3.0.u2.x2 member=$profile.question.2.3.0.u2.x3 member=$profile.question.2.3.0.u2.x4 member=$profile.question.2.3.0.u2.x6 member=$profile.question.2.3.0.u2.x7 member=$profile.question.2.3.0.u2.x8 member=$profile.question.2.3.0.u2.x9 member=$profile.question.2.3.0.u2.x10 member=$profile.question.2.3.0.u2.x11 member=$profile.question.2.3.0.u2.x12 member=$profile.question.2.3.0.u2.x5",
+              "@profile.question.2.3.0.u2.x0 syntax.nominal head=\"What\"",
+              "@profile.question.2.3.0.u2.x1 syntax.clause form=interrogative auxiliary=\"did\" verb=\"do\" complement=$profile.question.2.3.0.u2.x0 subject=$profile.question.2.3.0.u2.x2 complement=$profile.question.2.3.0.u2.x3",
+              "@profile.question.2.3.0.u2.x2 syntax.nominal head=\"you\"",
+              "@profile.question.2.3.0.u2.x3 syntax.nominal dependent=\"the\" dependent=\"last\" head=\"time\"",
+              "@profile.question.2.3.0.u2.x4 syntax.nominal head=\"you\"",
+              "@profile.question.2.3.0.u2.x6 syntax.clause form=declarative verb=\"ran\" subject=$profile.question.2.3.0.u2.x4",
+              "@profile.question.2.3.0.u2.x7 syntax.relation marker=\"out of\" from=$profile.question.2.3.0.u2.x6 to=$profile.question.2.3.0.u2.x9",
+              "@profile.question.2.3.0.u2.x8 syntax.nominal head=\"time\"",
+              "@profile.question.2.3.0.u2.x9 syntax.coordination conjunction=\"or\" conjunct=$profile.question.2.3.0.u2.x8 conjunct=$profile.question.2.3.0.u2.x10",
+              "@profile.question.2.3.0.u2.x10 syntax.nominal head=\"money\"",
+              "@profile.question.2.3.0.u2.x11 syntax.relation marker=\"for\" from=$profile.question.2.3.0.u2.x6 to=$profile.question.2.3.0.u2.x12",
+              "@profile.question.2.3.0.u2.x12 syntax.nominal dependent=\"an\" head=\"idea\"",
+              "@profile.question.2.3.0.u2.x5 syntax.relation from=$profile.question.2.3.0.u2.x3 to=$profile.question.2.3.0.u2.x6",
+              "@profile.question.2.3.0.open profile.open-reading question=$profile.question.2.3 utterance=$profile.question.2.3.0.u2",
+              "@source.3.u0.w1 profile.live-source turn=3 wire=\"u0.w1\" syntax=$u0.w1",
+              "@source.3.u0.w2 profile.live-source turn=3 wire=\"u0.w2\" syntax=$u0.w2",
+              "@source.3.u0.w3 profile.live-source turn=3 wire=\"u0.w3\" syntax=$u0.w3",
+              "@source.3.u0.w4 profile.live-source turn=3 wire=\"u0.w4\" syntax=$u0.w4",
+              "@source.3.u0.w5 profile.live-source turn=3 wire=\"u0.w5\" syntax=$u0.w5",
+              "@source.3.u0.w6 profile.live-source turn=3 wire=\"u0.w6\" syntax=$u0.w6",
+              "@source.3.u0.w7 profile.live-source turn=3 wire=\"u0.w7\" syntax=$u0.w7",
+              "@source.3.u0.w8 profile.live-source turn=3 wire=\"u0.w8\" syntax=$u0.w8",
+              "@source.3.u0.w9 profile.live-source turn=3 wire=\"u0.w9\" syntax=$u0.w9",
+              "@source.3.u0.w10 profile.live-source turn=3 wire=\"u0.w10\" syntax=$u0.w10",
+              "@source.3.u0.w11 profile.live-source turn=3 wire=\"u0.w11\" syntax=$u0.w11",
+              "@source.3.u0.w12 profile.live-source turn=3 wire=\"u0.w12\" syntax=$u0.w12",
+              "@source.3.u0.w13 profile.live-source turn=3 wire=\"u0.w13\" syntax=$u0.w13",
+              "@source.3.u0.w14 profile.live-source turn=3 wire=\"u0.w14\" syntax=$u0.w14",
+              "@source.3.u0.w15 profile.live-source turn=3 wire=\"u0.w15\" syntax=$u0.w15",
+              "@source.3.u0.w16 profile.live-source turn=3 wire=\"u0.w16\" syntax=$u0.w16",
+              "@source.3.u0.w17 profile.live-source turn=3 wire=\"u0.w17\" syntax=$u0.w17",
+              "@source.3.u0.w18 profile.live-source turn=3 wire=\"u0.w18\" syntax=$u0.w18",
+              "@source.3.u0.w19 profile.live-source turn=3 wire=\"u0.w19\" syntax=$u0.w19",
+              "@source.3.u0.w20 profile.live-source turn=3 wire=\"u0.w20\" syntax=$u0.w20",
+              "@source.3.u0.w21 profile.live-source turn=3 wire=\"u0.w21\" syntax=$u0.w21",
+              "@source.3.u0.w22 profile.live-source turn=3 wire=\"u0.w22\" syntax=$u0.w22",
+              "@source.3.u0.w23 profile.live-source turn=3 wire=\"u0.w23\" syntax=$u0.w23",
+              "@source.3.u0.w24 profile.live-source turn=3 wire=\"u0.w24\" syntax=$u0.w24",
+              "@source.3.u0.w25 profile.live-source turn=3 wire=\"u0.w25\" syntax=$u0.w25",
+              "@source.3.u0.w26 profile.live-source turn=3 wire=\"u0.w26\" syntax=$u0.w26",
+              "@source.3.u0.w27 profile.live-source turn=3 wire=\"u0.w27\" syntax=$u0.w27",
+              "@source.3.u0.w28 profile.live-source turn=3 wire=\"u0.w28\" syntax=$u0.w28",
+              "@source.3.u0.w29 profile.live-source turn=3 wire=\"u0.w29\" syntax=$u0.w29",
+              "@source.3.u0.w30 profile.live-source turn=3 wire=\"u0.w30\" syntax=$u0.w30"
+            ],
+            "steps": [
+              {
+                "gold": [
+                  155,
+                  71,
+                  348,
+                  183,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t1 tool.profile-close question=$profile.question.2.3 status=$status.answered",
+                  "@profile.answer.3.0 profile.answer turn=3 question=$profile.question.2.3 status=$status.answered"
+                ]
+              },
+              {
+                "gold": [
+                  158,
+                  67,
+                  211,
+                  176,
+                  384,
+                  -1
+                ],
+                "added": [
+                  "@t2 tool.profile-observe axis=$axis.resource score=$score.2 source=$source.3.u0.w21",
+                  "@profile.observation.3.2 profile.observation turn=3 axis=$axis.resource score=$score.2 source=$source.3.u0.w21 basis=stated answer=$profile.answer.3.0"
+                ]
+              },
+              {
+                "gold": [
+                  161,
+                  70,
+                  180,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t3 tool.profile-ask action=$action.continue",
+                  "@profile.question.3.3 profile.question turn=3 axis=$axis.opportunity prompt=\"How did you first notice a problem that other people had learned to live with?\"",
+                  "@profile.question.3.3.0.u3 channel.turn speaker=assistant listener=user index=3 member=$profile.question.3.3.0.u3.x0 member=$profile.question.3.3.0.u3.x1 member=$profile.question.3.3.0.u3.x2 member=$profile.question.3.3.0.u3.x3 member=$profile.question.3.3.0.u3.x4 member=$profile.question.3.3.0.u3.x5 member=$profile.question.3.3.0.u3.x6 member=$profile.question.3.3.0.u3.x7 member=$profile.question.3.3.0.u3.x8",
+                  "@profile.question.3.3.0.u3.x0 syntax.clause form=interrogative modifier=\"How\" auxiliary=\"did\" modifier=\"first\" verb=\"notice\" subject=$profile.question.3.3.0.u3.x1 complement=$profile.question.3.3.0.u3.x2",
+                  "@profile.question.3.3.0.u3.x1 syntax.nominal head=\"you\"",
+                  "@profile.question.3.3.0.u3.x2 syntax.nominal dependent=\"a\" head=\"problem\"",
+                  "@profile.question.3.3.0.u3.x3 syntax.relation marker=\"that\" from=$profile.question.3.3.0.u3.x2 to=$profile.question.3.3.0.u3.x5",
+                  "@profile.question.3.3.0.u3.x4 syntax.nominal dependent=\"other\" head=\"people\"",
+                  "@profile.question.3.3.0.u3.x5 syntax.clause form=declarative auxiliary=\"had\" verb=\"learned\" subject=$profile.question.3.3.0.u3.x4",
+                  "@profile.question.3.3.0.u3.x6 syntax.relation marker=\"to\" from=$profile.question.3.3.0.u3.x5 to=$profile.question.3.3.0.u3.x7",
+                  "@profile.question.3.3.0.u3.x7 syntax.clause form=nonfinite verb=\"live\"",
+                  "@profile.question.3.3.0.u3.x8 syntax.relation marker=\"with\" from=$profile.question.3.3.0.u3.x7 to=$profile.question.3.3.0.u3.x2",
+                  "@profile.question.3.3.0.open profile.open-reading question=$profile.question.3.3 utterance=$profile.question.3.3.0.u3"
+                ]
+              }
+            ],
+            "stop": [
+              175,
+              0,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "next": "How did you first notice a problem that other people had learned to live with?"
+          }
+        },
+        {
+          "input": "9ed1e4568740d96d2531fb3b6ee0aacd911febada67bcecaa5a048769c4ef8e6",
+          "turn": 4,
+          "used": [
+            145,
+            148,
+            166
+          ],
+          "detail": {
+            "question": {
+              "id": "profile.question.3.3",
+              "turn": 3,
+              "axis": "opportunity",
+              "prompt": "How did you first notice a problem that other people had learned to live with?",
+              "status": null
+            },
+            "markers": [
+              "@match.0 frames.match field=$field.age value=$literal.older basis=declared",
+              "@match.1 frames.match field=$field.hobby value=$literal.sideline basis=wordnet",
+              "@profile.question.0.0 profile.question turn=0 axis=$axis.persist prompt=\"What told you to keep going, or to let go, the last time something got hard?\"",
+              "@profile.answer.1.0 profile.answer turn=1 question=$profile.question.0.0 status=$status.answered",
+              "@source.1.u0.w37 profile.source turn=1 wire=\"u0.w37\"",
+              "@profile.observation.1.2 profile.observation turn=1 axis=$axis.persist score=$score.5 source=$source.1.u0.w37 basis=stated answer=$profile.answer.1.0",
+              "@profile.question.1.3 profile.question turn=1 axis=$axis.initiative prompt=\"What did you start without anyone asking you to?\"",
+              "@profile.answer.2.0 profile.answer turn=2 question=$profile.question.1.3 status=$status.answered",
+              "@source.2.u0.w4 profile.source turn=2 wire=\"u0.w4\"",
+              "@profile.observation.2.2 profile.observation turn=2 axis=$axis.initiative score=$score.4 source=$source.2.u0.w4 basis=stated answer=$profile.answer.2.0",
+              "@profile.question.2.3 profile.question turn=2 axis=$axis.resource prompt=\"What did you do the last time you ran out of time or money for an idea?\"",
+              "@profile.answer.3.0 profile.answer turn=3 question=$profile.question.2.3 status=$status.answered",
+              "@source.3.u0.w21 profile.source turn=3 wire=\"u0.w21\"",
+              "@profile.observation.3.2 profile.observation turn=3 axis=$axis.resource score=$score.2 source=$source.3.u0.w21 basis=stated answer=$profile.answer.3.0",
+              "@profile.question.3.3 profile.question turn=3 axis=$axis.opportunity prompt=\"How did you first notice a problem that other people had learned to live with?\"",
+              "@profile.question.3.3.0.u3 channel.turn speaker=assistant listener=user index=3 member=$profile.question.3.3.0.u3.x0 member=$profile.question.3.3.0.u3.x1 member=$profile.question.3.3.0.u3.x2 member=$profile.question.3.3.0.u3.x3 member=$profile.question.3.3.0.u3.x4 member=$profile.question.3.3.0.u3.x5 member=$profile.question.3.3.0.u3.x6 member=$profile.question.3.3.0.u3.x7 member=$profile.question.3.3.0.u3.x8",
+              "@profile.question.3.3.0.u3.x0 syntax.clause form=interrogative modifier=\"How\" auxiliary=\"did\" modifier=\"first\" verb=\"notice\" subject=$profile.question.3.3.0.u3.x1 complement=$profile.question.3.3.0.u3.x2",
+              "@profile.question.3.3.0.u3.x1 syntax.nominal head=\"you\"",
+              "@profile.question.3.3.0.u3.x2 syntax.nominal dependent=\"a\" head=\"problem\"",
+              "@profile.question.3.3.0.u3.x3 syntax.relation marker=\"that\" from=$profile.question.3.3.0.u3.x2 to=$profile.question.3.3.0.u3.x5",
+              "@profile.question.3.3.0.u3.x4 syntax.nominal dependent=\"other\" head=\"people\"",
+              "@profile.question.3.3.0.u3.x5 syntax.clause form=declarative auxiliary=\"had\" verb=\"learned\" subject=$profile.question.3.3.0.u3.x4",
+              "@profile.question.3.3.0.u3.x6 syntax.relation marker=\"to\" from=$profile.question.3.3.0.u3.x5 to=$profile.question.3.3.0.u3.x7",
+              "@profile.question.3.3.0.u3.x7 syntax.clause form=nonfinite verb=\"live\"",
+              "@profile.question.3.3.0.u3.x8 syntax.relation marker=\"with\" from=$profile.question.3.3.0.u3.x7 to=$profile.question.3.3.0.u3.x2",
+              "@profile.question.3.3.0.open profile.open-reading question=$profile.question.3.3 utterance=$profile.question.3.3.0.u3",
+              "@source.4.u0.w1 profile.live-source turn=4 wire=\"u0.w1\" syntax=$u0.w1",
+              "@source.4.u0.w2 profile.live-source turn=4 wire=\"u0.w2\" syntax=$u0.w2",
+              "@source.4.u0.w3 profile.live-source turn=4 wire=\"u0.w3\" syntax=$u0.w3",
+              "@source.4.u0.w4 profile.live-source turn=4 wire=\"u0.w4\" syntax=$u0.w4",
+              "@source.4.u0.w5 profile.live-source turn=4 wire=\"u0.w5\" syntax=$u0.w5",
+              "@source.4.u0.w6 profile.live-source turn=4 wire=\"u0.w6\" syntax=$u0.w6",
+              "@source.4.u0.w7 profile.live-source turn=4 wire=\"u0.w7\" syntax=$u0.w7",
+              "@source.4.u0.w8 profile.live-source turn=4 wire=\"u0.w8\" syntax=$u0.w8",
+              "@source.4.u0.w9 profile.live-source turn=4 wire=\"u0.w9\" syntax=$u0.w9",
+              "@source.4.u0.w10 profile.live-source turn=4 wire=\"u0.w10\" syntax=$u0.w10",
+              "@source.4.u0.w11 profile.live-source turn=4 wire=\"u0.w11\" syntax=$u0.w11",
+              "@source.4.u0.w12 profile.live-source turn=4 wire=\"u0.w12\" syntax=$u0.w12",
+              "@source.4.u0.w13 profile.live-source turn=4 wire=\"u0.w13\" syntax=$u0.w13",
+              "@source.4.u0.w14 profile.live-source turn=4 wire=\"u0.w14\" syntax=$u0.w14",
+              "@source.4.u0.w15 profile.live-source turn=4 wire=\"u0.w15\" syntax=$u0.w15",
+              "@source.4.u0.w16 profile.live-source turn=4 wire=\"u0.w16\" syntax=$u0.w16",
+              "@source.4.u0.w17 profile.live-source turn=4 wire=\"u0.w17\" syntax=$u0.w17",
+              "@source.4.u0.w18 profile.live-source turn=4 wire=\"u0.w18\" syntax=$u0.w18",
+              "@source.4.u0.w19 profile.live-source turn=4 wire=\"u0.w19\" syntax=$u0.w19",
+              "@source.4.u0.w20 profile.live-source turn=4 wire=\"u0.w20\" syntax=$u0.w20",
+              "@source.4.u0.w21 profile.live-source turn=4 wire=\"u0.w21\" syntax=$u0.w21",
+              "@source.4.u0.w22 profile.live-source turn=4 wire=\"u0.w22\" syntax=$u0.w22",
+              "@source.4.u0.w23 profile.live-source turn=4 wire=\"u0.w23\" syntax=$u0.w23",
+              "@source.4.u0.w24 profile.live-source turn=4 wire=\"u0.w24\" syntax=$u0.w24",
+              "@source.4.u0.w25 profile.live-source turn=4 wire=\"u0.w25\" syntax=$u0.w25",
+              "@source.4.u0.w26 profile.live-source turn=4 wire=\"u0.w26\" syntax=$u0.w26",
+              "@source.4.u0.w27 profile.live-source turn=4 wire=\"u0.w27\" syntax=$u0.w27",
+              "@source.4.u0.w28 profile.live-source turn=4 wire=\"u0.w28\" syntax=$u0.w28",
+              "@source.4.u0.w29 profile.live-source turn=4 wire=\"u0.w29\" syntax=$u0.w29"
+            ],
+            "steps": [
+              {
+                "gold": [
+                  144,
+                  71,
+                  342,
+                  183,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t1 tool.profile-close question=$profile.question.3.3 status=$status.answered",
+                  "@profile.answer.4.0 profile.answer turn=4 question=$profile.question.3.3 status=$status.answered"
+                ]
+              },
+              {
+                "gold": [
+                  147,
+                  70,
+                  180,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t2 tool.profile-ask action=$action.continue",
+                  "@profile.question.4.1 profile.question turn=4 axis=$axis.experiment prompt=\"What’s the smallest thing you ever built to see whether an idea was worth pursuing?\"",
+                  "@profile.question.4.1.0.u4 channel.turn speaker=assistant listener=user index=4 member=$profile.question.4.1.0.u4.x0 member=$profile.question.4.1.0.u4.x1 member=$profile.question.4.1.0.u4.x2 member=$profile.question.4.1.0.u4.x3 member=$profile.question.4.1.0.u4.x5 member=$profile.question.4.1.0.u4.x6 member=$profile.question.4.1.0.u4.x7 member=$profile.question.4.1.0.u4.x8 member=$profile.question.4.1.0.u4.x9 member=$profile.question.4.1.0.u4.x10 member=$profile.question.4.1.0.u4.x12 member=$profile.question.4.1.0.u4.x4 member=$profile.question.4.1.0.u4.x11",
+                  "@profile.question.4.1.0.u4.x0 syntax.nominal head=\"What\"",
+                  "@profile.question.4.1.0.u4.x1 syntax.clause form=interrogative verb=\"’s\" complement=$profile.question.4.1.0.u4.x0 subject=$profile.question.4.1.0.u4.x2",
+                  "@profile.question.4.1.0.u4.x2 syntax.nominal dependent=\"the\" dependent=\"smallest\" head=\"thing\"",
+                  "@profile.question.4.1.0.u4.x3 syntax.nominal head=\"you\"",
+                  "@profile.question.4.1.0.u4.x5 syntax.clause form=declarative modifier=\"ever\" verb=\"built\" subject=$profile.question.4.1.0.u4.x3",
+                  "@profile.question.4.1.0.u4.x6 syntax.relation marker=\"to\" from=$profile.question.4.1.0.u4.x5 to=$profile.question.4.1.0.u4.x7",
+                  "@profile.question.4.1.0.u4.x7 syntax.clause form=nonfinite verb=\"see\"",
+                  "@profile.question.4.1.0.u4.x8 syntax.relation marker=\"whether\" from=$profile.question.4.1.0.u4.x7 to=$profile.question.4.1.0.u4.x10",
+                  "@profile.question.4.1.0.u4.x9 syntax.nominal dependent=\"an\" head=\"idea\"",
+                  "@profile.question.4.1.0.u4.x10 syntax.clause form=declarative verb=\"was\" modifier=\"worth\" subject=$profile.question.4.1.0.u4.x9",
+                  "@profile.question.4.1.0.u4.x12 syntax.clause form=nonfinite verb=\"pursuing\"",
+                  "@profile.question.4.1.0.u4.x4 syntax.relation from=$profile.question.4.1.0.u4.x2 to=$profile.question.4.1.0.u4.x5",
+                  "@profile.question.4.1.0.u4.x11 syntax.relation from=$profile.question.4.1.0.u4.x10 to=$profile.question.4.1.0.u4.x12",
+                  "@profile.question.4.1.0.open profile.open-reading question=$profile.question.4.1 utterance=$profile.question.4.1.0.u4"
+                ]
+              }
+            ],
+            "stop": [
+              165,
+              0,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "next": "What’s the smallest thing you ever built to see whether an idea was worth pursuing?"
+          }
+        },
+        {
+          "input": "aec7911f522b07449f7f85ecac90df6ad973740212984db02779f0efcd27327a",
+          "turn": 5,
+          "used": [
+            160,
+            163,
+            166,
+            179
+          ],
+          "detail": {
+            "question": {
+              "id": "profile.question.4.1",
+              "turn": 4,
+              "axis": "experiment",
+              "prompt": "What’s the smallest thing you ever built to see whether an idea was worth pursuing?",
+              "status": null
+            },
+            "markers": [
+              "@match.0 frames.match field=$field.goal value=$literal.programme basis=wordnet",
+              "@match.1 frames.match field=$field.place value=$literal.put basis=wordnet",
+              "@match.2 frames.match field=$field.time value=$literal.times basis=declared",
+              "@match.3 frames.match field=$field.place value=$literal.where basis=declared",
+              "@match.4 frames.match field=$field.companion value=$literal.with basis=declared",
+              "@match.5 frames.match field=$field.work value=$literal.worked basis=declared",
+              "@profile.question.0.0 profile.question turn=0 axis=$axis.persist prompt=\"What told you to keep going, or to let go, the last time something got hard?\"",
+              "@profile.answer.1.0 profile.answer turn=1 question=$profile.question.0.0 status=$status.answered",
+              "@source.1.u0.w37 profile.source turn=1 wire=\"u0.w37\"",
+              "@profile.observation.1.2 profile.observation turn=1 axis=$axis.persist score=$score.5 source=$source.1.u0.w37 basis=stated answer=$profile.answer.1.0",
+              "@profile.question.1.3 profile.question turn=1 axis=$axis.initiative prompt=\"What did you start without anyone asking you to?\"",
+              "@profile.answer.2.0 profile.answer turn=2 question=$profile.question.1.3 status=$status.answered",
+              "@source.2.u0.w4 profile.source turn=2 wire=\"u0.w4\"",
+              "@profile.observation.2.2 profile.observation turn=2 axis=$axis.initiative score=$score.4 source=$source.2.u0.w4 basis=stated answer=$profile.answer.2.0",
+              "@profile.question.2.3 profile.question turn=2 axis=$axis.resource prompt=\"What did you do the last time you ran out of time or money for an idea?\"",
+              "@profile.answer.3.0 profile.answer turn=3 question=$profile.question.2.3 status=$status.answered",
+              "@source.3.u0.w21 profile.source turn=3 wire=\"u0.w21\"",
+              "@profile.observation.3.2 profile.observation turn=3 axis=$axis.resource score=$score.2 source=$source.3.u0.w21 basis=stated answer=$profile.answer.3.0",
+              "@profile.question.3.3 profile.question turn=3 axis=$axis.opportunity prompt=\"How did you first notice a problem that other people had learned to live with?\"",
+              "@profile.answer.4.0 profile.answer turn=4 question=$profile.question.3.3 status=$status.answered",
+              "@profile.question.4.1 profile.question turn=4 axis=$axis.experiment prompt=\"What’s the smallest thing you ever built to see whether an idea was worth pursuing?\"",
+              "@profile.question.4.1.0.u4 channel.turn speaker=assistant listener=user index=4 member=$profile.question.4.1.0.u4.x0 member=$profile.question.4.1.0.u4.x1 member=$profile.question.4.1.0.u4.x2 member=$profile.question.4.1.0.u4.x3 member=$profile.question.4.1.0.u4.x5 member=$profile.question.4.1.0.u4.x6 member=$profile.question.4.1.0.u4.x7 member=$profile.question.4.1.0.u4.x8 member=$profile.question.4.1.0.u4.x9 member=$profile.question.4.1.0.u4.x10 member=$profile.question.4.1.0.u4.x12 member=$profile.question.4.1.0.u4.x4 member=$profile.question.4.1.0.u4.x11",
+              "@profile.question.4.1.0.u4.x0 syntax.nominal head=\"What\"",
+              "@profile.question.4.1.0.u4.x1 syntax.clause form=interrogative verb=\"’s\" complement=$profile.question.4.1.0.u4.x0 subject=$profile.question.4.1.0.u4.x2",
+              "@profile.question.4.1.0.u4.x2 syntax.nominal dependent=\"the\" dependent=\"smallest\" head=\"thing\"",
+              "@profile.question.4.1.0.u4.x3 syntax.nominal head=\"you\"",
+              "@profile.question.4.1.0.u4.x5 syntax.clause form=declarative modifier=\"ever\" verb=\"built\" subject=$profile.question.4.1.0.u4.x3",
+              "@profile.question.4.1.0.u4.x6 syntax.relation marker=\"to\" from=$profile.question.4.1.0.u4.x5 to=$profile.question.4.1.0.u4.x7",
+              "@profile.question.4.1.0.u4.x7 syntax.clause form=nonfinite verb=\"see\"",
+              "@profile.question.4.1.0.u4.x8 syntax.relation marker=\"whether\" from=$profile.question.4.1.0.u4.x7 to=$profile.question.4.1.0.u4.x10",
+              "@profile.question.4.1.0.u4.x9 syntax.nominal dependent=\"an\" head=\"idea\"",
+              "@profile.question.4.1.0.u4.x10 syntax.clause form=declarative verb=\"was\" modifier=\"worth\" subject=$profile.question.4.1.0.u4.x9",
+              "@profile.question.4.1.0.u4.x12 syntax.clause form=nonfinite verb=\"pursuing\"",
+              "@profile.question.4.1.0.u4.x4 syntax.relation from=$profile.question.4.1.0.u4.x2 to=$profile.question.4.1.0.u4.x5",
+              "@profile.question.4.1.0.u4.x11 syntax.relation from=$profile.question.4.1.0.u4.x10 to=$profile.question.4.1.0.u4.x12",
+              "@profile.question.4.1.0.open profile.open-reading question=$profile.question.4.1 utterance=$profile.question.4.1.0.u4",
+              "@source.5.u0.w1 profile.live-source turn=5 wire=\"u0.w1\" syntax=$u0.w1",
+              "@source.5.u0.w2 profile.live-source turn=5 wire=\"u0.w2\" syntax=$u0.w2",
+              "@source.5.u0.w3 profile.live-source turn=5 wire=\"u0.w3\" syntax=$u0.w3",
+              "@source.5.u0.w4 profile.live-source turn=5 wire=\"u0.w4\" syntax=$u0.w4",
+              "@source.5.u0.w5 profile.live-source turn=5 wire=\"u0.w5\" syntax=$u0.w5",
+              "@source.5.u0.w6 profile.live-source turn=5 wire=\"u0.w6\" syntax=$u0.w6",
+              "@source.5.u0.w7 profile.live-source turn=5 wire=\"u0.w7\" syntax=$u0.w7",
+              "@source.5.u0.w8 profile.live-source turn=5 wire=\"u0.w8\" syntax=$u0.w8",
+              "@source.5.u0.w9 profile.live-source turn=5 wire=\"u0.w9\" syntax=$u0.w9",
+              "@source.5.u0.w10 profile.live-source turn=5 wire=\"u0.w10\" syntax=$u0.w10",
+              "@source.5.u0.w11 profile.live-source turn=5 wire=\"u0.w11\" syntax=$u0.w11",
+              "@source.5.u0.w12 profile.live-source turn=5 wire=\"u0.w12\" syntax=$u0.w12",
+              "@source.5.u0.w13 profile.live-source turn=5 wire=\"u0.w13\" syntax=$u0.w13",
+              "@source.5.u0.w14 profile.live-source turn=5 wire=\"u0.w14\" syntax=$u0.w14",
+              "@source.5.u0.w15 profile.live-source turn=5 wire=\"u0.w15\" syntax=$u0.w15",
+              "@source.5.u0.w16 profile.live-source turn=5 wire=\"u0.w16\" syntax=$u0.w16",
+              "@source.5.u0.w17 profile.live-source turn=5 wire=\"u0.w17\" syntax=$u0.w17",
+              "@source.5.u0.w18 profile.live-source turn=5 wire=\"u0.w18\" syntax=$u0.w18",
+              "@source.5.u0.w19 profile.live-source turn=5 wire=\"u0.w19\" syntax=$u0.w19",
+              "@source.5.u0.w20 profile.live-source turn=5 wire=\"u0.w20\" syntax=$u0.w20",
+              "@source.5.u0.w21 profile.live-source turn=5 wire=\"u0.w21\" syntax=$u0.w21",
+              "@source.5.u0.w22 profile.live-source turn=5 wire=\"u0.w22\" syntax=$u0.w22",
+              "@source.5.u0.w23 profile.live-source turn=5 wire=\"u0.w23\" syntax=$u0.w23",
+              "@source.5.u0.w24 profile.live-source turn=5 wire=\"u0.w24\" syntax=$u0.w24",
+              "@source.5.u0.w25 profile.live-source turn=5 wire=\"u0.w25\" syntax=$u0.w25",
+              "@source.5.u0.w26 profile.live-source turn=5 wire=\"u0.w26\" syntax=$u0.w26",
+              "@source.5.u0.w27 profile.live-source turn=5 wire=\"u0.w27\" syntax=$u0.w27",
+              "@source.5.u0.w28 profile.live-source turn=5 wire=\"u0.w28\" syntax=$u0.w28",
+              "@source.5.u0.w29 profile.live-source turn=5 wire=\"u0.w29\" syntax=$u0.w29",
+              "@source.5.u0.w30 profile.live-source turn=5 wire=\"u0.w30\" syntax=$u0.w30",
+              "@source.5.u0.w31 profile.live-source turn=5 wire=\"u0.w31\" syntax=$u0.w31"
+            ],
+            "steps": [
+              {
+                "gold": [
+                  159,
+                  71,
+                  351,
+                  183,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t1 tool.profile-close question=$profile.question.4.1 status=$status.answered",
+                  "@profile.answer.5.0 profile.answer turn=5 question=$profile.question.4.1 status=$status.answered"
+                ]
+              },
+              {
+                "gold": [
+                  162,
+                  67,
+                  208,
+                  176,
+                  394,
+                  -1
+                ],
+                "added": [
+                  "@t2 tool.profile-observe axis=$axis.experiment score=$score.2 source=$source.5.u0.w28",
+                  "@profile.observation.5.2 profile.observation turn=5 axis=$axis.experiment score=$score.2 source=$source.5.u0.w28 basis=stated answer=$profile.answer.5.0"
+                ]
+              },
+              {
+                "gold": [
+                  165,
+                  70,
+                  180,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "added": [
+                  "@t3 tool.profile-ask action=$action.continue",
+                  "@profile.question.5.3 profile.question turn=5 axis=$axis.risk prompt=\"When did you last have to choose between a safe option and an exciting one?\"",
+                  "@profile.question.5.3.0.u5 channel.turn speaker=assistant listener=user index=5 member=$profile.question.5.3.0.u5.x0 member=$profile.question.5.3.0.u5.x1 member=$profile.question.5.3.0.u5.x2 member=$profile.question.5.3.0.u5.x3 member=$profile.question.5.3.0.u5.x4 member=$profile.question.5.3.0.u5.x5 member=$profile.question.5.3.0.u5.x6 member=$profile.question.5.3.0.u5.x7",
+                  "@profile.question.5.3.0.u5.x0 syntax.clause form=interrogative modifier=\"When\" auxiliary=\"did\" modifier=\"last\" verb=\"have\" subject=$profile.question.5.3.0.u5.x1",
+                  "@profile.question.5.3.0.u5.x1 syntax.nominal head=\"you\"",
+                  "@profile.question.5.3.0.u5.x2 syntax.relation marker=\"to\" from=$profile.question.5.3.0.u5.x0 to=$profile.question.5.3.0.u5.x3",
+                  "@profile.question.5.3.0.u5.x3 syntax.clause form=nonfinite verb=\"choose\"",
+                  "@profile.question.5.3.0.u5.x4 syntax.relation marker=\"between\" from=$profile.question.5.3.0.u5.x3 to=$profile.question.5.3.0.u5.x6",
+                  "@profile.question.5.3.0.u5.x5 syntax.nominal dependent=\"a\" dependent=\"safe\" head=\"option\"",
+                  "@profile.question.5.3.0.u5.x6 syntax.coordination conjunction=\"and\" conjunct=$profile.question.5.3.0.u5.x5 conjunct=$profile.question.5.3.0.u5.x7",
+                  "@profile.question.5.3.0.u5.x7 syntax.nominal dependent=\"an\" dependent=\"exciting\" head=\"one\"",
+                  "@profile.question.5.3.0.open profile.open-reading question=$profile.question.5.3 utterance=$profile.question.5.3.0.u5"
+                ]
+              }
+            ],
+            "stop": [
+              178,
+              0,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            "next": "When did you last have to choose between a safe option and an exciting one?"
+          }
+        }
+      ]
+    }
+  ]
+}
