@@ -11,8 +11,8 @@ Use Node 22.15+ and place nlu-demo, sop-llm-dataset and wireVM-webmeet alongside
 ```sh
 git clone https://github.com/ml-circuits-research/sop-llm-dataset.git
 git clone https://github.com/ml-circuits-research/wireVM-webmeet.git
-git -C sop-llm-dataset switch --detach 059a21c45bb696cd721c059b04fcd23704295daf
-git -C wireVM-webmeet switch --detach dcf68210c93dbeffbed7d6e152aa89556708b223
+git -C sop-llm-dataset switch --detach f0ba27adaeabbb9523aa86800b39ebf30d500d37
+git -C wireVM-webmeet switch --detach d461ba8413eca491a4f68f182b5d2e7426e6e06c
 ```
 
 From the nlu-demo directory, rebuild, verify and serve the site.

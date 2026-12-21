@@ -1,5 +1,5 @@
 export default {
-  "build": "cda0a4b7efcc4509",
+  "build": "1541ef81ebf1b895",
   "modules": [
     "diagram",
     "profiling",

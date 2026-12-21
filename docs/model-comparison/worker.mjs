@@ -1,13 +1,13 @@
 import {activeMemory} from './wireVMTools/common/state.mjs'
 import {committedReplies} from './committed-replies.mjs?v=785e5d22822b32d3'
 import {confirmModelReset} from './reset-consent.mjs?v=785e5d22822b32d3'
-import {loadPolicy} from './loader.mjs?v=ce85e76758bfaa5d'
+import {loadPolicy} from './loader.mjs'
 import * as nlu from './build/nlu/soplang-nlu.mjs'
 import {verified} from './wireVMTools/common/knowledge-context.mjs'
 import {initial,start} from './wireVMTools/diagram/scene.mjs'
 import {render} from './wireVMTools/diagram/svg.mjs'
 import {get,reading,serialize} from './wireVMTools/common/wires.mjs'
-import {request,evidence} from './wireVMTools/common/inference.mjs'
+import {evidence} from './wireVMTools/common/inference.mjs'
 
 const stage=message=>postMessage({stage:message})
 let runtime,model,engine,state
@@ -33,8 +33,7 @@ async function run(text){
   if(!syntax.candidates?.length)throw Error(syntax.error||'No valid syntax reading.')
   const inputs=[reading(nlu.parseCircuit,syntax.candidates[0].sop)]
   const before=state
-  const proposal=model.mode==='apiLLM'?await model.run(runtime,state,inputs,text)
-    :await request(runtime,state,inputs,text).predict(model)
+  const proposal=await model.run(runtime,state,inputs,text)
   const result=await confirmModelReset(before,proposal)
   if(before!==state)return
   const presented=committedReplies(result,{get,activeMemory,evidence,catalog:runtime.host.public})

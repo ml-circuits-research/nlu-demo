@@ -9,3 +9,7 @@
 - During review, hold the goal fixed and change the available provider or intermediate observation. Check that the engine can change its next action and that the final answer remains supported. For broad quality claims, evaluate final replies over fresh, held-out conversations and report plausible alternatives and errors.
 
 Consult the [functional specifications](docs/specifications.html) and the [inventory of remaining host decisions](ARCHITECTURE-AUDIT.md) when changing the turn controller.
+
+## Language
+
+Write code, identifiers, comments and developer notes in English. Maintain the WebMeet documentation in English and Romanian, with English as the default. Preserve original source data, language fixtures, and dictionary entries.

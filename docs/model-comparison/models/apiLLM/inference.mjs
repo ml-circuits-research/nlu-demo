@@ -1,13 +1,12 @@
 // Loaded only when an API mode was explicitly selected. No API key belongs
 // to the world, the retained transcript, the model manifest or a diagnostic.
-import {apiRequest,browserClient} from './models/apiLLM/engine.mjs'
-import {singleWireClient} from './models/apiLLM/single.mjs'
-import {label,apiMenu,apiProfile} from './api-settings.mjs?v=785e5d22822b32d3'
-import {applyProfile} from './wireVMTools/common/profile.mjs'
-import {questionState} from './wireVMTools/profiling/questions/provider.mjs'
-import {history} from './wireVMTools/profiling/questions/state.mjs'
-import {openState} from './wireVMTools/common/state.mjs'
-import {turn,serialize} from './wireVMTools/common/wires.mjs'
+import {apiRequest,browserClient} from './engine.mjs'
+import {singleWireClient} from './single.mjs'
+import {applyProfile} from '../../wireVMTools/common/profile.mjs'
+import {questionState} from '../../wireVMTools/profiling/questions/provider.mjs'
+import {history} from '../../wireVMTools/profiling/questions/state.mjs'
+import {openState} from '../../wireVMTools/common/state.mjs'
+import {turn,serialize} from '../../wireVMTools/common/wires.mjs'
 
 // The executor always derives its available values from the same reading.
 // Only the request field sent to the external policy changes between modes.
@@ -18,18 +17,15 @@ export function visibleRequest(reading,text,syntax){
   return 'SOP syntax for the current user request\n'+wires.map(serialize).join('\n')
 }
 
-export async function loadApiPolicy(runtime,api,stage){
-  try{
-    const active=applyProfile(runtime)
-    return {runtime:active,model:apiPolicy(api,stage)}
-  }catch(error){await runtime.lib.close?.();throw error}
+export function createStrategy({runtime,api,stage=()=>{},client}){
+  return {runtime:applyProfile(runtime),model:apiPolicy(api,stage,client)}
 }
 
-function apiPolicy(config,stage){
-  if(!config?.key)throw Error('Open API settings and save a key and model first.')
-  const client=singleWireClient(browserClient({provider:config.provider,model:config.model,key:config.key}))
-  const identity='apiLLM · '+label(config)+(config.syntax?' · SOP syntax':' · NL Direct')+' · '+apiMenu
-  const clean=text=>String(text).replaceAll(config.key,'[redacted]')
+function apiPolicy(config,stage,transport){
+  if(!transport&&!config?.key)throw Error('Open API settings and save a key and model first.')
+  const client=singleWireClient(transport??browserClient(config))
+  const identity=['apiLLM',config.label??config.model,config.syntax?'SOP syntax':'NL Direct',config.menu].filter(Boolean).join(' · ')
+  const clean=text=>config.key?String(text).replaceAll(config.key,'[redacted]'):String(text)
   return {mode:'apiLLM',
     // History controls rebuild the document projection. Retain the durable
     // questions, then check all offered identities against the edited board.
@@ -63,7 +59,7 @@ function apiPolicy(config,stage){
         return clean(['Step '+(i+1)+' · '+proposal,
           ...(error?['Rejected · '+error]:[]),...(wires??[])].join('\n'))
       })
-      const lines=[identity,'Profile SHA-256 · '+apiProfile,...details]
+      const lines=[identity,...(config.profile?['Profile SHA-256 · '+config.profile]:[]),...details]
       if(result.usage){
         const u=result.usage
         lines.push('Provider requests · '+u.requests+' · '+u.inputTokens+' input tokens · '+u.outputTokens+' output tokens')

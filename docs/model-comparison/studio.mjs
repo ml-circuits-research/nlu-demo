@@ -2,8 +2,8 @@ import {committedReplies} from './committed-replies.mjs?v=785e5d22822b32d3'
 import {confirmModelReset} from './reset-consent.mjs?v=785e5d22822b32d3'
 // UI adapter for the full editor. The same request() drives tests and the
 // side-by-side page. Direct gestures bypass prediction and still use the VM.
-import {loadPolicy} from './loader.mjs?v=ce85e76758bfaa5d'
-import {request,evidence} from './wireVMTools/common/inference.mjs'
+import {loadPolicy} from './loader.mjs'
+import {evidence} from './wireVMTools/common/inference.mjs'
 import {initial,start,dimensions,layouts} from './wireVMTools/diagram/scene.mjs'
 import {render,verifyImage} from './wireVMTools/diagram/svg.mjs'
 import {direct} from './wireVMTools/diagram/controls.mjs'
@@ -60,8 +60,7 @@ export async function createStudio({active,parse,stage,seed,api}){
     let result,calls=''
     try{
       const syntax=input.map(sop=>reading(parse,sop))
-      result=command?gesture(s,command,syntax):model.mode==='apiLLM'
-        ?await model.run(runtime,s,syntax,text):await request(runtime,s,syntax,text).predict(model)
+      result=command?gesture(s,command,syntax):await model.run(runtime,s,syntax,text)
       if(!command)result=await confirmModelReset(before,result)
       if(s!==before)throw Error("Session changed during this request.")
       calls=result.calls.map(({type,args},i)=>'@t'+(i+1)+' '+type+' '+Object.entries(args).map(([k,v])=>k+'=$'+v).join(' ')).join('\n')
