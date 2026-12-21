@@ -5,7 +5,7 @@ entity/role and the inventory of the eligible source. An absent passage span
 or an unsupported query plan can also yield no answer. The Natural Questions
 runtime contrasts include a search that executed and stopped during extraction,
 and a separate verified span whose content missed the question. Neither proves
-the fact is absent from the index. [Captured contrasts](../benchmarks/diagnostics/nq-runtime-audit.md)
+the fact is absent from the index. [Captured contrasts](../legacy/benchmarks/diagnostics/nq-runtime-audit.md)
 
 A typed source check can express a concrete obligation to locate a declared
 term and its named property relation. A published class and a
@@ -82,7 +82,7 @@ own attribution.
 The staged import addresses the evidence gaps measured over the 240-question
 public panel. A final chat outcome still depends on source identification,
 semantic role conservation, relation binding and the ordinary planner.
-[Extractor evidence audit](../benchmarks/popqa/extractor-audit.md)
+[Extractor evidence audit](../legacy/benchmarks/popqa/extractor-audit.md)
 
 ## Source labels and relation semantics
 
@@ -190,7 +190,7 @@ facts, 185,924,920 label-component records, 6,221,745 metadata statements,
 statement has a quoted subject. The largest measured one-occurrence SOP
 envelope is 2,573 bytes; zero exceed the shard limit. The scan took 14m25s
 with about 199 MiB peak RSS. Histograms are occurrence counts, not unique
-entity counts. [Complete scan artifacts](../benchmarks/knowledge-import/README.md)
+entity counts. [Complete scan artifacts](../legacy/benchmarks/knowledge-import/README.md)
 
 The complete five-component conversion finished on 2026-12-11. Its release manifest is `963e33b1f6ffa979bb21acf2fbed0bd579980ee39889eff3444e8b31c748d273`. It preserves 269,849,189 RDF occurrences and 534,026,096 SOP wires in 7,388,282,265 compressed SOP bytes and 37,131,210,752 SQLite bytes. Manifest/census/SQLite checks, all ZIP shard inventories and bounded exact boundary/annotation reads passed. Earlier size projections above are historical capacity measurements, not remaining import work.
 

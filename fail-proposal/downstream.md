@@ -16,7 +16,7 @@ Use the existing persistent thinking/dialogue lifecycle and seed `registered.dom
 
 ## Typed requested nouns
 
-A referenced noun with `identity=asked` is part of the original request, not a recovery proposal. Preserve its class, modifiers, role and reference. The tenth public transfer lost two previously acceptable year replies because existing consumers did not support the more explicit shape; that does not establish worse formalization. [Frozen runtime/reader controls](../benchmarks/mintaka/ASKED-NOUN-RESULTS.md)
+A referenced noun with `identity=asked` is part of the original request, not a recovery proposal. Preserve its class, modifiers, role and reference. The tenth public transfer lost two previously acceptable year replies because existing consumers did not support the more explicit shape; that does not establish worse formalization. [Frozen runtime/reader controls](../legacy/benchmarks/mintaka/ASKED-NOUN-RESULTS.md)
 
 Keep the strict semantic verifier sound. A separately declared tolerant source-evidence investigation can expose cited typed/literal candidates while leaving unproved relation, class, time and ordinal conditions open. It must consume the original checked request, not fabricate another reading or introduce verb-to-tool routing. Useful conditional evidence and a verified requested result remain different facts.
 

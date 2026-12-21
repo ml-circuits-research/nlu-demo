@@ -11,7 +11,7 @@ The [shipped inventory](QUALITY.md#knowledge-available-to-the-chat) counts the p
 | WebMeet human annotations | Counting CSV data rows yields 1,070,647 training rows and 43,527 held-out rows across the annotation collection. The sources label dialogue acts, intents, slots and references. | Source-specific training and transfer evaluation for semantic goals and reference tracking. Keep evaluation data out of training and inference, and check the terms for each corpus. The 15 English WebMeet lexicon SOP files are already byte-identical to entries in the shipped NLU asset ZIP. [Annotation catalog](https://github.com/ml-circuits-research/webmeet-dataset/tree/6ac7f6fdff/corpus-annotations) |
 | Other licensed world records | Of 360,689 source wires excluded from the public-domain catalog profile, audited roles include 43,615 lexical and 12,048 graph records. Many others describe drawings. | Use a relation-aware loader for graph edges and a lexical loader for senses. Each optional pack needs its own provenance. [Audit by source and representation](https://github.com/ml-circuits-research/goal-to-tool/tree/9ad32e4/skills/world-catalog/optional) |
 
-For conversational coverage, start with English grammar and verified session evidence. For multi-step reasoning, start with procedure bindings and typed relations. The [paired chat measurements](benchmarks/world-catalog/README.md) show why both the knowledge and its path through the live reader need to be evaluated.
+For conversational coverage, start with English grammar and verified session evidence. For multi-step reasoning, start with procedure bindings and typed relations. The [paired chat measurements](legacy/benchmarks/world-catalog/README.md) show why both the knowledge and its path through the live reader need to be evaluated.
 
 A new server-side acquisition contains the complete raw Wikidata5M graph,
 with 21,354,359 triples over 828 property IDs, plus 4,813,491 entity alias
@@ -28,7 +28,7 @@ English-entity fact and label components, full taxonomy/schema and statement
 metadata. A generic streaming importer has converted a bounded pilot of
 4,005,536 occurrences into validated modular SOP and indexed SQLite. Root
 independently reconstructed 230 sampled source occurrences, including 50
-quoted metadata statements, without a mismatch. [Independent audit](benchmarks/knowledge-import/rdf-root-audit.json)
+quoted metadata statements, without a mismatch. [Independent audit](legacy/benchmarks/knowledge-import/rdf-root-audit.json)
 
 These are acquired and build-tested sources, not current chat knowledge.
 The complete census checked 269,849,189 parsed occurrences and zero

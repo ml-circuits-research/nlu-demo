@@ -54,12 +54,12 @@ is an explicit review concern.
 P12 is a completed, fresh 225-question public diagnostic, excluding all 2,475
 previous IDs. No inference code was changed during its three frozen runs.
 All 675 replies and checked circuits are retained in the
-[evaluation-only case audit](../benchmarks/mintaka/current-release-case-audit.json),
-with [frozen configuration](../benchmarks/mintaka/current-release-frozen-summary.json)
-and [protocol](../benchmarks/mintaka/CURRENT-RELEASE-PROTOCOL.md).
+[evaluation-only case audit](../legacy/benchmarks/mintaka/current-release-case-audit.json),
+with [frozen configuration](../legacy/benchmarks/mintaka/current-release-frozen-summary.json)
+and [protocol](../legacy/benchmarks/mintaka/CURRENT-RELEASE-PROTOCOL.md).
 Machine grading gives both native configurations 9 acceptable, 13 wrong and
 203 unanswered replies; GPT-2 XL gives 64 acceptable and four partial replies.
-The [root adjudication](../benchmarks/mintaka/current-release-root-review.json)
+The [root adjudication](../legacy/benchmarks/mintaka/current-release-root-review.json)
 accepts one valid native alternative and rejects incorrect added GPT-2 claims:
 native 10 acceptable, 12 wrong, 203 unanswered; GPT-2 XL 55 acceptable, one
 partial, 159 wrong, 10 unanswered. Raw machine labels remain unchanged.
@@ -193,7 +193,7 @@ justify moving from whole-graph matching to reusable fragments; they do not
 establish search acceleration or chat progress. Full partition accounting and
 oracle limits are recorded in the learning ledger.
 
-The [eleventh public evaluation](../benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md)
+The [eleventh public evaluation](../legacy/benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md)
 is complete: eight current acceptable replies out of 225, 207 unanswered,
 versus 43 acceptable for fixed GPT-2 XL. Adding full YAGO and typed collection
 providers changes no useful verdict; those collection providers are never

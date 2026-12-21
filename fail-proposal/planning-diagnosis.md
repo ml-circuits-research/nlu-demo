@@ -29,7 +29,7 @@ representation gap without repairing event roles or adding verb aliases.
 It has strict Node tests on unrelated finite-source publication questions.
 These results do not establish broad real-language coverage.
 
-The [eleventh public transfer](../benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md)
+The [eleventh public transfer](../legacy/benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md)
 has eight acceptable current replies out of 225 versus 43 for matched GPT-2 XL,
 with 207 current requests unanswered. Full YAGO and the new typed collection
 providers add no useful final replies; the latter are never called. Even

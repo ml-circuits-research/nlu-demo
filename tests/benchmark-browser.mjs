@@ -71,7 +71,7 @@ await page.setViewportSize({width:390,height:844})
 assert.equal(await page.evaluate(()=>document.body.scrollWidth<=innerWidth),true)
 assert.equal(await page.locator('#comparison article').count(),5)
 await page.goto(base+'guide.html')
-assert.equal(await page.locator('a[href="./benchmark/"]').count(),1)
+assert.equal(await page.locator('a[href="./benchmark/model-only/"]').count(),1)
 assert.deepEqual(errors,[])
 console.log('Conversation comparison passed.')
 }finally{await browser.close()}

@@ -1,12 +1,8 @@
 # WebMeet Support
 
-[Open chat](https://ml-circuits-research.github.io/nlu-demo/?view=profile) · [Compare training runs and read conversations](https://ml-circuits-research.github.io/nlu-demo/benchmark/) · [Test cases and methods](benchmarks/webmeet/)
+[Open chat](https://ml-circuits-research.github.io/nlu-demo/) · [Guide](https://ml-circuits-research.github.io/nlu-demo/guide.html) · [VSS results](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Rezultate în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro) · [Benchmark inputs and traces](benchmarks/) · [Training plan](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/PLAN.md)
 
-Use English to edit a diagram, share details about yourself or ask a question about the bundled knowledge catalog. The active tools come from the adjacent wireVM-webmeet checkout. Small talk is disabled.
-
-Try “My name is Alex.”, “Connect Client to API.” and “What is my name?” The profile panel reads active facts about the speaker from the committed session. New chat clears them. Saved worlds may include past corrections and other people. Treat them as private. A public question such as “How many legs does a hen have?” should return a source. Models can choose an incorrect tool. Inspect steps shows the actual calls.
-
-Open Settings during a conversation to change Chat language or Profile strategy, then choose Back to chat. The browser remembers your local choices. English is the default. Other languages use the browser Translator API in both directions and may require a download. The default MiniLM detector reads English text. For toolVSS and wireVSS the reader in Settings produces SOP Lang wires. The eight charts reflect tentative observations and possible connections. Profile observations stay in the tab. The saved world can still include ordinary facts such as names. In API mode, profiling starts off. Confirming the external detector for this chat sends the current English message and public axis descriptions to the provider. Ordinary API calls can carry the session state and incur charges.
+The selected policy predicts tool calls after the syntax reader processes the message. Complex diagrams and compound questions often fail. The current checkpoints can record some explicit facts and cannot score profile axes. The earlier interview and drawing shortcuts are disabled. See [measured limitations](benchmarks/webmeet/model-only/).
 
 ## Build and verify
 
@@ -15,8 +11,8 @@ Use Node 22.15+ and place nlu-demo, sop-llm-dataset and wireVM-webmeet alongside
 ```sh
 git clone https://github.com/ml-circuits-research/sop-llm-dataset.git
 git clone https://github.com/ml-circuits-research/wireVM-webmeet.git
-git -C sop-llm-dataset switch --detach b0fc1cc7bf3337d9bcac661da8858eab7fb7277b
-git -C wireVM-webmeet switch --detach 4b14f1b7cafa67c2b3a5cb3f980b6dc0489ac294
+git -C sop-llm-dataset switch --detach bc0546808af25a306f782e6ff3718dfd7eaf33eb
+git -C wireVM-webmeet switch --detach 65b4f344b900479a494d35db403adef3eebe3c12
 ```
 
 From the nlu-demo directory, rebuild and verify the GitHub Pages distribution.
@@ -24,12 +20,12 @@ From the nlu-demo directory, rebuild and verify the GitHub Pages distribution.
 ```sh
 node scripts/build.mjs --webmeet
 node scripts/build.mjs
-node --test tests/*.test.mjs
+node benchmarks/webmeet/model-only/check.mjs
 ```
 
-The first command stages the WebMeet runtime, active weights and catalog. The second verifies the checked-in site without sibling checkouts. Pass an alternate source directory after --webmeet if needed. Edit the enabled list in wireVM-webmeet/wireVMTools/index.mjs and rebuild. Files under docs/model-comparison/wireVMTools and docs/model-comparison/models are generated. The historical model comparison and reader assets remain in this checkout.
+Run model tests and inference jobs through pworker. The unit test command inside the job is `node --test tests/*.test.mjs`. The first build command stages the WebMeet runtime, active weights and catalog. The second verifies the checked-in site without sibling checkouts. Pass an alternate source directory after --webmeet if needed. Edit the enabled list in wireVM-webmeet/wireVMTools/index.mjs and rebuild. Files under docs/model-comparison/wireVMTools and docs/model-comparison/models are generated. The historical model comparison and reader assets remain in this checkout.
 
-## Original checkpoint measurements
+## Historical checkpoint measurements
 
 The figures below predate the support configuration and do not measure the new module selection.
 

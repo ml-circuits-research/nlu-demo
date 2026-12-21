@@ -17,4 +17,4 @@ The current reader review uses meaning rather than matching one proposed circuit
 
 Reproduce the current diagnostic with `node benchmarks/diagnostics/replay-readers.mjs NEW_OUTPUT.json LOCAL_NLU_CONFIG.json`. The optional descriptor pins a local portable module and model ZIPs; omitting it measures the packaged reader. Record which one ran. New output reports actual readings, not a pass/fail comparison to stale strings.
 
-The supplied implementation handoff is preserved as received. New implementation documentation and evidence are written in English under the toolkit's `docs/` directory. [Latest public outcome controls](../benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md) remain separate from development examples.
+The supplied implementation handoff is preserved as received. New implementation documentation and evidence are written in English under the toolkit's `docs/` directory. [Latest public outcome controls](../legacy/benchmarks/mintaka/TYPED-OBLIGATIONS-RESULTS.md) remain separate from development examples.
