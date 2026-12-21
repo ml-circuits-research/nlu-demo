@@ -1,0 +1,117 @@
+{
+  "patternCode": "36983803a511b28edfcca157a9202ef15f71ad205cf7fd17d66bfdcce2640d86",
+  "training": {
+    "verified": 672557,
+    "context": 5657,
+    "weak": 10853
+  },
+  "distinct": 151187,
+  "patternSet": "f73853b8c8bb1c823cac94f890169a84d1386e2560c6393b372b1279e1f3aa4c",
+  "development": "f531ce26c79939f363e815ff8015cd4630a5ee0298138a6f4ee4a528669a7659",
+  "strategies": [
+    {
+      "mode": "toolVSS",
+      "results": [
+        {
+          "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+          "traceSha256": "689fe8b0e7864e5282537ffb4f8f16c06ac1084ebbdf8f9c23790ad70ed0287e",
+          "stats": {
+            "diagram": {
+              "unseen": {
+                "n": 2396,
+                "solved": 2246
+              },
+              "seen": {
+                "n": 9110,
+                "solved": 7620
+              }
+            },
+            "profiling": {
+              "unseen": {
+                "n": 2648,
+                "solved": 1491
+              },
+              "seen": {
+                "n": 4150,
+                "solved": 3125
+              }
+            },
+            "knowledge": {
+              "unseen": {
+                "n": 174,
+                "solved": 174
+              },
+              "seen": {
+                "n": 26,
+                "solved": 26
+              }
+            }
+          }
+        }
+      ],
+      "bestByModule": {
+        "diagram": [
+          "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
+        ],
+        "profiling": [
+          "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
+        ],
+        "knowledge": [
+          "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
+        ]
+      }
+    },
+    {
+      "mode": "wireVSS",
+      "results": [
+        {
+          "weights": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+          "traceSha256": "c7d050de7aec4a3a873ab15d622f15d0dc95c6d26d3d8e6004a98e54d2dcb9a2",
+          "stats": {
+            "diagram": {
+              "unseen": {
+                "n": 2396,
+                "solved": 2292
+              },
+              "seen": {
+                "n": 9110,
+                "solved": 8365
+              }
+            },
+            "profiling": {
+              "unseen": {
+                "n": 2648,
+                "solved": 1529
+              },
+              "seen": {
+                "n": 4150,
+                "solved": 3264
+              }
+            },
+            "knowledge": {
+              "unseen": {
+                "n": 174,
+                "solved": 164
+              },
+              "seen": {
+                "n": 26,
+                "solved": 26
+              }
+            }
+          }
+        }
+      ],
+      "bestByModule": {
+        "diagram": [
+          "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
+        ],
+        "profiling": [
+          "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
+        ],
+        "knowledge": [
+          "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
+        ]
+      }
+    }
+  ]
+}
