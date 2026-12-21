@@ -45,3 +45,15 @@ The 22 generic drawing questions are final turns. They provide no evidence of fo
 ## Tool boundary regression
 
 After wireVM-webmeet 0dcacfa, [gpu-77615f161525](logs/gpu-77615f161525.log) repeated the four panels on both models. All eight gzip traces matched the archived full-state files byte for byte. The logged checksums can be compared to summary.json. The test runs are gpu-0093af083cf2 and gpu-2d170b203e7c. The training adapter check initially failed on the default system interpreter (gpu-8ce481fa0b6e). The project's existing nlp-venv interpreter passed the CPU probe for both strategies (gpu-c9d4ae8fa88f). Probe losses come from untrained initial parameters and have no bearing on policy quality. The development loader probe is gpu-a935ae83bb95.
+
+## Development controls
+
+[toolVSS roles](development/toolVSS/selection.json) and [wireVSS steps](development/wireVSS/selection.json) were each evaluated with their original weights in gpu-d3e58f6a0b9b. These are inspected development sessions. The comparisons exclude the misc module, reserved concepts and grammar-derived WebMeet additions. The provider names correspond to reference actions. Personal fact management includes identity and correction. No personality estimation was measured. Verify every row and the selection totals from benchmarks/webmeet with `python3 -B scripts/continuity/verify-development.py`.
+
+| Reference provider | toolVSS | wireVSS |
+|---|---:|---:|
+| Diagram | 9,866 / 11,506 | 10,657 / 11,506 |
+| Profiling | 4,616 / 6,798 | 4,793 / 6,798 |
+| Knowledge | 200 / 200 | 190 / 200 |
+
+The release check in gpu-6cb8074e2f75 used an isolated copy of the tracked site. It did not deploy a new release.
