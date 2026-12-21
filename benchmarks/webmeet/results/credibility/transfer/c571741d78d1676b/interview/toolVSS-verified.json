@@ -1,0 +1,823 @@
+{
+  "model": {
+    "version": "interview-v2",
+    "file": "models/toolVSS/weights/interview-v2.zip",
+    "sha256": "c609239291b202de4ef7dc3de789ad10e74e9a5fab0c327f21823c827f530e61",
+    "bytes": 2463922,
+    "parent": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
+  },
+  "meta": {
+    "build": "c571741d78d1676b",
+    "reader": "vsa2k2hmm-d22seg-e1",
+    "mode": "toolVSS",
+    "policy": "twice-toolVSS-e62cf14521a4",
+    "site": "https://ml-circuits-research.github.io/nlu-demo/",
+    "strategy": "interview",
+    "consent": "explicit deletion requests only",
+    "preview": null,
+    "hash": "3eac8b6ac7ea048151ea1d3cd4e6516f9ab4b75ee6606a7d94aecf7fa2d83114"
+  },
+  "stats": {
+    "turns": 64,
+    "passedTurns": 13,
+    "stories": 16,
+    "passedStories": 0,
+    "lastPassed": 0
+  },
+  "strict": {
+    "turns": 64,
+    "passedTurns": 13,
+    "stories": 16,
+    "passedStories": 0
+  },
+  "stories": [
+    {
+      "id": "bakery",
+      "checks": [
+        {
+          "say": "Draw a box called Dough.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Add a box for the Oven.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Dough",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Draw an arrow from Dough to Oven.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Dough",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Make Oven orange.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Dough",
+            "edges ",
+            "wrong colour for Oven"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "submissions",
+      "checks": [
+        {
+          "say": "Draw this workflow: Draft -> Review -> Publish.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Review to Proofread.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add an arrow from Proofread back to Draft.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "How many boxes are there?",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "garden",
+      "checks": [
+        {
+          "say": "I need a blue circle labeled Pond.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Draw a green circle called Lawn.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Pond",
+            "expected 2 circle, received 1",
+            "wrong colour for Lawn",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Move Lawn below Pond.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Pond",
+            "expected 2 circle, received 1",
+            "wrong colour for Lawn",
+            "wrong relative position",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Lawn to Meadow.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Meadow",
+            "expected 2 circle, received 1",
+            "wrong colour for Pond",
+            "wrong colour for Meadow",
+            "wrong relative position"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "parcel-route",
+      "checks": [
+        {
+          "say": "Draw a diagram with three boxes: Depot, Van and Shop.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Connect Depot to Van.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Connect Van to Shop.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Remove the Van box.",
+          "status": "changed",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels "
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "school-trip",
+      "checks": [
+        {
+          "say": "Draw School -> Museum.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Reverse the arrow from School to Museum.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo that.",
+          "status": "changed",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Redo.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "podcast",
+      "checks": [
+        {
+          "say": "Start with a box named Studio.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Add a circle labeled Mic.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Studio",
+            "expected 1 circle, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Link Mic to Studio.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Studio",
+            "edges ",
+            "expected 1 circle, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Change the color of Mic to red.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Studio",
+            "edges ",
+            "expected 1 circle, received 0",
+            "wrong colour for Mic",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "refunds",
+      "checks": [
+        {
+          "say": "Draw a flowchart: Order -> Payment -> Receipt.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add a box called Refund.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 4 nodes, received 1",
+            "labels Refund",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Draw an arrow from Payment to Refund.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 1",
+            "labels Refund",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Delete the arrow from Payment to Receipt.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 1",
+            "labels Refund",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "bicycle",
+      "checks": [
+        {
+          "say": "Draw two circles named Front and Rear.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "expected 2 circle, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Color Front blue.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "expected 2 circle, received 0",
+            "wrong colour for Front",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Delete Rear.",
+          "status": "changed",
+          "changed": false,
+          "errors": [
+            "expected 1 nodes, received 0",
+            "labels ",
+            "expected 1 circle, received 0",
+            "wrong colour for Front"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo the deletion.",
+          "status": "changed",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "expected 2 circle, received 0",
+            "wrong colour for Front"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "library",
+      "checks": [
+        {
+          "say": "Create a box labeled Returns.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Add a box named Shelf.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Put Shelf below Returns.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "wrong relative position",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Draw an arrow from Returns to Shelf.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "wrong relative position"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "ticket-desk",
+      "checks": [
+        {
+          "say": "Draw this diagram: Desk -> Hall, Desk -> Cafe.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Desk to Entrance.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Make Cafe teal.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong colour for Cafe"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Remove Hall.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong colour for Cafe",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "heating",
+      "checks": [
+        {
+          "say": "Draw a red box named Heater.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Draw a blue box named Tank.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Heater",
+            "wrong colour for Tank",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Connect Tank to Heater.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Heater",
+            "edges ",
+            "wrong colour for Tank",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Tank to Reservoir.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Reservoir",
+            "edges ",
+            "wrong colour for Heater",
+            "wrong colour for Reservoir"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "rehearsal",
+      "checks": [
+        {
+          "say": "Draw a box called Stage.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Add a box called Lobby.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Clear the diagram.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Draw a circle labeled Spotlight.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 1 nodes, received 0",
+            "labels ",
+            "expected 1 circle, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "laundry",
+      "checks": [
+        {
+          "say": "Draw a process with these steps: Wash -> Dry -> Fold.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Make Dry orange.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong colour for Dry",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Fold to Pack.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong colour for Dry",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add an arrow from Wash to Pack.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong colour for Dry",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "camp-trail",
+      "checks": [
+        {
+          "say": "Draw a diagram where Camp points to Lake and Lake points to Peak.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Connect Peak to Camp.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "How many arrows are there?",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Camp to Base.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "reading-list",
+      "checks": [
+        {
+          "say": "Please draw a box labeled Books.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Add a second box called Notes.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Draw an arrow from Books to Notes labeled ideas.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "edges ",
+            "wrong arrow label",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Notes to Journal.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "labels Books, Notes",
+            "edges ",
+            "wrong arrow label",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "kitchen",
+      "checks": [
+        {
+          "say": "Draw a box named Pantry.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Add a box labeled Fridge.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Make Pantry green.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "wrong colour for Pantry"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Move Fridge below Pantry.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "wrong colour for Pantry"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    }
+  ]
+}

@@ -1,0 +1,1248 @@
+{
+  "model": {
+    "version": "interview-v1",
+    "file": "models/wireVSS/weights/interview-v1.zip",
+    "sha256": "924381aeb996599b208154cf22bdf840685f18d76f885d5377c480f95c7c7c61",
+    "bytes": 4313341,
+    "parent": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
+  },
+  "meta": {
+    "build": "c571741d78d1676b",
+    "reader": "vsa2k2hmm-d22seg-e1",
+    "mode": "wireVSS",
+    "policy": "twice-wireVSS-061e149f3e23",
+    "site": "https://ml-circuits-research.github.io/nlu-demo/",
+    "strategy": "interview",
+    "consent": "explicit deletion requests only",
+    "preview": null,
+    "hash": "12b21c982efdc68e58dbda8c012ab87ce70eda37cfdf3e2260119a4863c834b9"
+  },
+  "stats": {
+    "turns": 106,
+    "passedTurns": 35,
+    "stories": 32,
+    "passedStories": 2,
+    "lastPassed": 15
+  },
+  "strict": {
+    "turns": 106,
+    "passedTurns": 20,
+    "stories": 32,
+    "passedStories": 1
+  },
+  "stories": [
+    {
+      "id": "quick-circles",
+      "checks": [
+        {
+          "say": "Could you put four circles on the canvas?",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 0",
+            "expected 4 circle, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Actually I need two more circles.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 6 nodes, received 0",
+            "expected 6 circle, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo the last change.",
+          "status": "answer",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "box-numbers",
+      "checks": [
+        {
+          "say": "Add 3 rectangles, please.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "expected 3 rectangle, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Make that five rectangles altogether.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 5 nodes, received 0",
+            "expected 5 rectangle, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add one triangle.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 6 nodes, received 1",
+            "expected 5 rectangle, received 0"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "mixed-batch",
+      "checks": [
+        {
+          "say": "I need two circles and three squares.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 5 nodes, received 0",
+            "expected 2 circle, received 0",
+            "expected 3 square, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Also a triangle and a rectangle.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 7 nodes, received 0",
+            "expected 2 circle, received 0",
+            "expected 3 square, received 0",
+            "expected 1 triangle, received 0",
+            "expected 1 rectangle, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "undo",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "random-shapes",
+      "checks": [
+        {
+          "say": "Put a random assortment of seven shapes on the page.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 7 nodes, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add two stars.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 9 nodes, received 0",
+            "expected 2 star, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Layout grid",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 9 nodes, received 0",
+            "wrong layout",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "number-labels",
+      "checks": [
+        {
+          "say": "Create two circles called \"1\" and \"2\".",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "expected 2 circle, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Connect 1 to 2.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename 2 to \"Second station\".",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "room-map",
+      "checks": [
+        {
+          "say": "Add a rectangle named \"Front desk\".",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "labels Front"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add a circle named \"Waiting area\".",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "labels Front, Waiting",
+            "expected 1 circle, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Can you join Front desk to Waiting area with an arrow?",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "labels Front, Waiting",
+            "edges Front>Waiting"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "short-labels",
+      "checks": [
+        {
+          "say": "Draw three squares named Oak, Elm and Ash.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "expected 3 square, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Make Elm green.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "wrong colour for Elm",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Ash to Birch.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "expected 3 square, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "quoted-list",
+      "checks": [
+        {
+          "say": "Add rectangles called \"First draft\", \"Peer review\" and \"Release notes\".",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "expected 3 rectangle, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Connect \"First draft\" to \"Peer review\".",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Then connect \"Peer review\" to \"Release notes\".",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "order-stages",
+      "checks": [
+        {
+          "say": "Connect Packing to Dispatch.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Connect Dispatch to Tracking.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Link Tracking back to Packing.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "event-stream",
+      "checks": [
+        {
+          "say": "Draw a flow: Sensor -> Collector -> Monitor.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Make Collector red.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong colour for Collector",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Move Collector below Monitor.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong relative position",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo.",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "ticket-split",
+      "checks": [
+        {
+          "say": "Tickets go to Triage and then Triage routes to Urgent and Routine. Draw that.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Routine to Standard.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Make Triage orange.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 0",
+            "wrong colour for Triage",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "market-flow",
+      "checks": [
+        {
+          "say": "Draw the steps: Browse -> Basket -> Pay -> Confirm.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "What is on my board?",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        },
+        {
+          "say": "Move Pay below Basket.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 0",
+            "wrong relative position",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo the move.",
+          "status": "question",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "merge-branches",
+      "checks": [
+        {
+          "say": "Draw a diagram: North -> Hub; South -> Hub; Hub -> Exit.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Rename Exit to Main exit.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Layout ring.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 4 nodes, received 0",
+            "wrong layout"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "layout-first",
+      "checks": [
+        {
+          "say": "Layout grid.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "wrong layout",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Make six squares.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 6 nodes, received 0",
+            "expected 6 square, received 0",
+            "wrong layout",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Layout ring.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 6 nodes, received 0",
+            "wrong layout"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "typo-shape",
+      "checks": [
+        {
+          "say": "Add a cirlce named Moon.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 1 nodes, received 0",
+            "labels ",
+            "expected 1 circle, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Sorry, a circle named Moon.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Make Moon yellow.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "typo-label",
+      "checks": [
+        {
+          "say": "Add a triangle named Dock.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Rname Dock to Pier.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "labels Dock"
+          ],
+          "ok": false
+        },
+        {
+          "say": "I mean rename Dock to Pier.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "labels Dock"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "help-then-create",
+      "checks": [
+        {
+          "say": "What can I draw here?",
+          "status": "answer",
+          "changed": false,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "help arrows",
+          "status": "answer",
+          "changed": false,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Can you draw an arrow from Garden to Gate?",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "help layout",
+          "status": "answer",
+          "changed": false,
+          "errors": [],
+          "ok": true
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "help-editing",
+      "checks": [
+        {
+          "say": "help editing",
+          "status": "answer",
+          "changed": false,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Add a cloud named Network.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "help editing",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        },
+        {
+          "say": "Make Network blue.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "pending-destination",
+      "checks": [
+        {
+          "say": "Add a circle named Acorn.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Add a square named Leaf.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 1 square, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Draw an arrow from Acorn.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "control modified drawing"
+          ],
+          "ok": false
+        },
+        {
+          "say": "To Leaf.",
+          "status": "answer",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "cancel-arrow",
+      "checks": [
+        {
+          "say": "Add a rectangle named Airport.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Draw an arrow from Airport.",
+          "status": "question",
+          "changed": false,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Cancel.",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        },
+        {
+          "say": "Add a circle named Station.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Airport",
+            "expected 1 circle, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "invalid-edit",
+      "checks": [
+        {
+          "say": "Make a circle named Sunrise.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Move Sunrise below a node called Sunset.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "control modified drawing"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Make Sunrise purple.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 1 nodes, received 2",
+            "wrong colour for Sunrise"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "blank-questions",
+      "checks": [
+        {
+          "say": "How many circles are here?",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        },
+        {
+          "say": "Draw two circles.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "expected 2 circle, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "How many circles now?",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        },
+        {
+          "say": "Add another.",
+          "status": "changed",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 0",
+            "expected 3 circle, received 0"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "color-and-undo",
+      "checks": [
+        {
+          "say": "Add a square named Library.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Make Library green.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Make Library yellow.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Undo that.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        }
+      ],
+      "ok": true
+    },
+    {
+      "id": "line-label",
+      "checks": [
+        {
+          "say": "Create a flowchart: Inquiry -> Reply.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Label the arrow \"message\".",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "edges ",
+            "wrong arrow label",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo.",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "two-words",
+      "checks": [
+        {
+          "say": "Please add a star called \"Morning light\".",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "labels Morning"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Create a square called \"Evening sky\".",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "labels Morning, Evening sky"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Connect Morning light to Evening sky.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "labels Morning, Evening sky",
+            "edges Morning>Evening sky"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "shop-parts",
+      "checks": [
+        {
+          "say": "Draw a database named Stock and a cloud named Internet.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "labels ",
+            "expected 1 database, received 0",
+            "expected 1 cloud, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add a document named Invoice.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 3 nodes, received 1",
+            "labels Invoice",
+            "expected 1 database, received 0",
+            "expected 1 cloud, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Stock sends data to Invoice.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 1",
+            "labels Invoice",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "explicit-layout",
+      "checks": [
+        {
+          "say": "Draw five triangles.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 5 nodes, received 0",
+            "expected 5 triangle, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Layout ring.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 5 nodes, received 0",
+            "wrong layout"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Layout grid.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 5 nodes, received 0",
+            "wrong layout"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo layout.",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "redo-change",
+      "checks": [
+        {
+          "say": "Add two squares.",
+          "status": "question",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 0",
+            "expected 2 square, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add a circle.",
+          "status": "changed",
+          "changed": true,
+          "errors": [
+            "expected 3 nodes, received 1",
+            "expected 2 square, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Redo.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "dock-duplicate",
+      "checks": [
+        {
+          "say": "Add a rectangle named Port.",
+          "status": "changed",
+          "changed": true,
+          "errors": [],
+          "ok": true
+        },
+        {
+          "say": "Draw a flow from Port to Harbor.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 2 nodes, received 1",
+            "labels Port",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Draw a flow from Harbor to Lighthouse.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 3 nodes, received 1",
+            "labels Port",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "parallel-paths",
+      "checks": [
+        {
+          "say": "Draw a diagram: Intake -> Check -> Release. Intake -> Hold -> Review.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 5 nodes, received 0",
+            "labels ",
+            "edges "
+          ],
+          "ok": false
+        },
+        {
+          "say": "Review feeds Release.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 5 nodes, received 0",
+            "labels ",
+            "edges ",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo that.",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "count-words",
+      "checks": [
+        {
+          "say": "Put a dozen circles on the board.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 12 nodes, received 0",
+            "expected 12 circle, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add half a dozen squares too.",
+          "status": "answer",
+          "changed": false,
+          "errors": [
+            "expected 18 nodes, received 0",
+            "expected 12 circle, received 0",
+            "expected 6 square, received 0"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo.",
+          "status": "answer",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    },
+    {
+      "id": "spelled-counts",
+      "checks": [
+        {
+          "say": "Can we start with eight stars?",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 8 nodes, received 0",
+            "expected 8 star, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Add three more.",
+          "status": "refused",
+          "changed": false,
+          "errors": [
+            "expected 11 nodes, received 0",
+            "expected 11 star, received 0",
+            "edit refused"
+          ],
+          "ok": false
+        },
+        {
+          "say": "Undo.",
+          "status": "refused",
+          "changed": false,
+          "errors": [],
+          "ok": false
+        }
+      ],
+      "ok": false
+    }
+  ]
+}
