@@ -25,7 +25,7 @@ done
 The committed comparison can be verified offline without model execution.
 
 ```sh
-python3 -B scripts/continuity/check.py | diff -u results/continuity/summary.json -
+python3 -B scripts/continuity/provenance.py | diff -u results/continuity/summary.json -
 ```
 
 The input verification job requires Git history for the two pinned commits. Use a scratch copy of the results and run `python3 -B scripts/continuity/compare.py` through pworker with fresh diagnostic output paths. The main replay needs no checkout of the old project.

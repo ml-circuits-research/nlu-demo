@@ -57,3 +57,12 @@ After wireVM-webmeet 0dcacfa, [gpu-77615f161525](logs/gpu-77615f161525.log) repe
 | Knowledge | 200 / 200 | 190 / 200 |
 
 The release check in gpu-6cb8074e2f75 used an isolated copy of the tracked site. It did not deploy a new release.
+
+### Current runtime confirmation
+
+| Checkpoint | Drawing / 14,959 | Old dialogue / 14,013 | Sol own / 515 | Sol prepared / 515 | Complete / 240 |
+|---|---:|---:|---:|---:|---:|
+| toolVSS roles | 11,532 | 9,592 | 52 | 154 | 0 |
+| wireVSS steps | 12,615 | 8,575 | 53 | 140 | 0 |
+
+The runtime is wireVM-webmeet 0dcacfa. The [provenance check](../../scripts/continuity/provenance.py) binds all eight digests logged by the post-audit run to the complete [raw traces](full-state/). It calls the original recount without changing the grading code. Later plan and review commits contain no runtime changes.
