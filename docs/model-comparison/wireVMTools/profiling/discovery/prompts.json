@@ -44,5 +44,381 @@
     "What first got you into that?",
     "What’s one moment from that experience you still think about?",
     "What’s the part you’d most like me to understand?"
+  ],
+  "changes": [
+    "Of course. What’s something you’ve been looking forward to lately?",
+    "Let’s leave that there. What’s a place you’d happily go back to?",
+    "Sure. What’s the last thing that made you laugh?",
+    "Of course. What have you been listening to recently?",
+    "That’s fine. What’s a small thing that makes a day better for you?"
+  ],
+  "moments": [
+    "Which part of that do you still think about?",
+    "What happened next?",
+    "What was it like for you at the time?",
+    "What part of that story would someone else have missed?",
+    "What would have made that easier for you?"
+  ],
+  "situations": [
+    {
+      "key": "change",
+      "terms": [
+        "laid off",
+        "lost my job",
+        "got fired",
+        "made redundant",
+        "let go from",
+        "company closed"
+      ],
+      "question": "That’s a lot of change to take in. What part of your day changed the most?"
+    },
+    {
+      "key": "transition",
+      "terms": [
+        "retired",
+        "retirement",
+        "changed careers",
+        "switched careers",
+        "changing careers"
+      ],
+      "question": "What has been the biggest surprise about this new stage of your life?"
+    },
+    {
+      "key": "strain",
+      "terms": [
+        "exhausted",
+        "overwhelmed",
+        "burned out",
+        "burnt out",
+        "putting out fires",
+        "worn out",
+        "drained"
+      ],
+      "question": "That sounds tiring. What, if anything, gives you a little space to catch your breath?"
+    },
+    {
+      "key": "healthcare",
+      "terms": [
+        "night shift",
+        "night shifts",
+        "working nights",
+        "on call",
+        "rotating shifts"
+      ],
+      "question": "How does that schedule fit with the life you want outside work?"
+    },
+    {
+      "key": "uncertainty",
+      "terms": [
+        "on the fence",
+        "torn between",
+        "hard to decide",
+        "can't decide",
+        "not sure whether",
+        "thinking about quitting"
+      ],
+      "question": "It sounds like you’re weighing a few things. What would be hardest to give up?"
+    },
+    {
+      "key": "family",
+      "terms": [
+        "childcare",
+        "kindergarten",
+        "school pickup",
+        "pick up my kids",
+        "school run",
+        "after school"
+      ],
+      "question": "What part of the day would you most like to keep free for them?"
+    },
+    {
+      "key": "fear",
+      "terms": [
+        "terrified",
+        "scared",
+        "nervous",
+        "frightened",
+        "afraid"
+      ],
+      "question": "What helped you decide what to do next, even with that uncertainty?"
+    },
+    {
+      "key": "changes",
+      "terms": [
+        "moved to",
+        "relocated",
+        "new town",
+        "new city",
+        "new country"
+      ],
+      "question": "What’s the first thing that made the new place feel a bit more like home?"
+    },
+    {
+      "key": "project",
+      "terms": [
+        "side project",
+        "small business",
+        "own business",
+        "side hustle",
+        "after work",
+        "spare time"
+      ],
+      "question": "Which part of it do you look forward to even after a long day?"
+    },
+    {
+      "key": "quiet",
+      "terms": [
+        "time alone",
+        "by myself",
+        "alone in",
+        "alone with",
+        "quiet time",
+        "own company"
+      ],
+      "question": "What happens in that quiet time that you’d miss if it disappeared?"
+    },
+    {
+      "key": "commute",
+      "terms": [
+        "driving",
+        "commute",
+        "train ride",
+        "on the road"
+      ],
+      "question": "What do you find yourself thinking about along the way?"
+    },
+    {
+      "key": "animals",
+      "terms": [
+        "wildlife",
+        "forest",
+        "birds",
+        "river",
+        "creek",
+        "animals"
+      ],
+      "question": "What’s one sight you wish you could have shown someone else?"
+    },
+    {
+      "key": "book",
+      "terms": [
+        "novels",
+        "paperbacks",
+        "fiction",
+        "biographies",
+        "detective stories"
+      ],
+      "question": "Was there a character you found yourself thinking about after you’d finished reading?"
+    },
+    {
+      "key": "teamwork",
+      "terms": [
+        "teammates",
+        "small group",
+        "together",
+        "working in a team",
+        "group chat",
+        "collaborating"
+      ],
+      "question": "What do the others bring out in you that you might not notice on your own?"
+    },
+    {
+      "key": "study",
+      "terms": [
+        "course",
+        "certificate",
+        "certification",
+        "going back to school",
+        "night classes",
+        "degree"
+      ],
+      "question": "What would you like to be able to do with what you learn?"
+    },
+    {
+      "key": "models",
+      "terms": [
+        "algorithms",
+        "machine learning",
+        "data science",
+        "neural networks",
+        "large language models"
+      ],
+      "question": "What’s a result you’ve seen that made you want to dig deeper?"
+    },
+    {
+      "key": "prototype",
+      "terms": [
+        "beta",
+        "prototype",
+        "first version",
+        "trial run"
+      ],
+      "question": "What did people actually do with that first version?"
+    },
+    {
+      "key": "users",
+      "terms": [
+        "customers",
+        "clients",
+        "interviewed",
+        "feedback"
+      ],
+      "question": "What did you hear from them that changed your approach?"
+    },
+    {
+      "key": "making",
+      "terms": [
+        "painting",
+        "watercolor",
+        "portraits",
+        "sketchbook",
+        "illustrations"
+      ],
+      "question": "What’s a detail in your work you’d want someone to look at twice?"
+    },
+    {
+      "key": "music",
+      "terms": [
+        "band",
+        "guitar",
+        "piano",
+        "singing",
+        "drums",
+        "violin"
+      ],
+      "question": "What’s one piece of music that feels different now that you’ve tried playing it?"
+    },
+    {
+      "key": "learning",
+      "terms": [
+        "taught myself",
+        "teaching myself",
+        "learning to"
+      ],
+      "question": "What did it feel like the first time a tricky part came together?"
+    },
+    {
+      "key": "clients",
+      "terms": [
+        "contract",
+        "contracts",
+        "negotiated",
+        "closed a deal"
+      ],
+      "question": "Which part of the negotiation did you find most interesting?"
+    },
+    {
+      "key": "planning",
+      "terms": [
+        "checklist",
+        "schedule",
+        "calendar",
+        "spreadsheets",
+        "routine"
+      ],
+      "question": "Where do you still like to leave room for surprises?"
+    },
+    {
+      "key": "competition",
+      "terms": [
+        "competition",
+        "race",
+        "marathon",
+        "tournament"
+      ],
+      "question": "What mattered to you about taking part, apart from the result?"
+    },
+    {
+      "key": "travel",
+      "terms": [
+        "abroad",
+        "countries",
+        "travelling",
+        "traveling",
+        "journey"
+      ],
+      "question": "Which place turned out to be the least like what you had imagined?"
+    },
+    {
+      "key": "helping",
+      "terms": [
+        "volunteer",
+        "volunteering",
+        "shelter",
+        "charity"
+      ],
+      "question": "What was the moment that made you want to come back?"
+    },
+    {
+      "key": "accuracy",
+      "terms": [
+        "precision",
+        "details",
+        "perfect",
+        "exactly"
+      ],
+      "question": "How do you know when you’re happy enough with the result?"
+    },
+    {
+      "key": "teaching",
+      "terms": [
+        "mentoring",
+        "teaching",
+        "tutoring",
+        "coaching"
+      ],
+      "question": "Can you remember the first time you saw someone use what you’d shown them?"
+    },
+    {
+      "key": "progress",
+      "terms": [
+        "failed",
+        "failures",
+        "rejection",
+        "rejected",
+        "try again"
+      ],
+      "question": "What made you decide whether to give it another go?"
+    },
+    {
+      "key": "rules",
+      "terms": [
+        "fairness",
+        "equality",
+        "justice",
+        "unfair"
+      ],
+      "question": "What would have felt fair to you in that situation?"
+    },
+    {
+      "key": "community",
+      "terms": [
+        "community",
+        "neighborhood",
+        "neighbours",
+        "neighbors"
+      ],
+      "question": "What do you think made people willing to get involved?"
+    },
+    {
+      "key": "startup",
+      "terms": [
+        "startup",
+        "start-up",
+        "launching",
+        "launched",
+        "started a company"
+      ],
+      "question": "What was the moment when it started to feel real?"
+    },
+    {
+      "key": "job",
+      "terms": [
+        "at work",
+        "my job",
+        "career"
+      ],
+      "question": "What would you like to do more of in a typical working week?"
+    }
   ]
 }

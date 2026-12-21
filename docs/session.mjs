@@ -47,6 +47,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=092d555f8e78c065')
     spell=await createSpellChecker({assets:url('spell/spell-assets.zip'),strategy:'hybrid'})
   }
+  // Reuse downloaded weights across chats. A reset discards all observations.
   let activity,cached
   async function getActivity(){
     if(!cached){

@@ -42,3 +42,29 @@ for(const mode of ['toolVSS','wireVSS'])test(mode+' starts with free text, draws
   assert.equal(chat.undo().objects.length,0)
   assert.equal(chat.redo().objects.length,31)
 })
+
+test('named steps link across clauses, forks, joins and explicit edits',async t=>{
+  const previous=globalThis.fetch
+  globalThis.fetch=async url=>new Response(await readFile(new URL(url)))
+  t.after(()=>{globalThis.fetch=previous})
+  const chat=await createSession('rvss','browser')
+  t.after(()=>chat.close())
+  chat.reset([])
+  const ask=async text=>{
+    const result=await chat.respond(text)
+    assert.equal(result.status,'changed',result.text)
+    return result
+  }
+  const {board}=await ask('Draw an architecture diagram. Portal publishes to Topic, Topic feeds Jobs, and Jobs sends results to History.')
+  assert.deepEqual(board.objects.filter(o=>o.kind==='node').map(o=>o.label),['Portal','Topic','Jobs','History'])
+  await ask('Add a node named Monitor.')
+  await ask('Connect Jobs to Monitor.')
+  assert.match((await ask('Rename Monitor to Activity.')).text,/Renamed Monitor to Activity/)
+  await ask('Make Activity red.')
+  assert.equal(chat.snapshot().objects.find(o=>o.label==='Activity').colour,'red')
+  chat.reset([])
+  await ask('Draw A -> B -> C.')
+  await ask('Draw a diagram where B connects to D and E, and E connects to F.')
+  assert.equal(chat.snapshot().objects.filter(o=>o.kind==='node').length,6)
+  assert.equal(chat.snapshot().objects.filter(o=>o.kind==='edge').length,5)
+})

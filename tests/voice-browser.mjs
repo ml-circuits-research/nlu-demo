@@ -63,7 +63,7 @@ try{
   await ready()
   await page.locator('button[title=Like]').last().click()
   const saved=await transcript()
-  assert.match(saved,/You \(voice \+ text\): Move Cache below API\.[\s\S]*\[Dislike\]\nModel · [^\n]*\nCalls · [\s\S]*?Source · [^\n]*\nFeedback: Expect a vertical move\.\n  Keep the colour\.\n\nYou \(text\): What is my name\?[\s\S]*\[Like\]/)
+  assert.match(saved,/You \(voice \+ text\) · shortcut: Move Cache below API\.[\s\S]*\[Dislike\]\nModel · [^\n]*\nCalls · [\s\S]*?Source · [^\n]*\nFeedback: Expect a vertical move\.\n  Keep the colour\.\n\nYou \(text\): What is my name\?[\s\S]*\[Like\]/)
   if(process.env.DB)await page.screenshot({path:process.env.DB+'/dictate.png'})
   await page.locator('button[title=Like]').first().click()
   assert.doesNotMatch(await transcript(),/Feedback:|Expect a vertical move/)
@@ -116,7 +116,7 @@ try{
   await page.waitForFunction(()=>document.querySelectorAll('.reply').length===7)
   await ready()
   assert.match(await page.textContent('#layouts'),/Column/)
-  assert.deepEqual(await page.locator('.origin').allTextContents(),['You (voice + text)','You (text)',
+  assert.deepEqual(await page.locator('.origin').allTextContents(),['You (voice + text) · shortcut','You (text)',
     'You (voice)','You (voice)','You (voice)','You (voice) · shortcut','You (voice)'])
   assert.match(await transcript(),/You \(voice\) · shortcut: Layout column[\s\S]+You \(voice\): Add a star named Spark\./)
   const positions=await page.locator('#svg').evaluate(async a=>{

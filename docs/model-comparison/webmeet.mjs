@@ -41,14 +41,14 @@ export default {
     "build/kernels.wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
     "models/profiling/weights/encoder.zip": "a59bf12a2ca8edd20ef9a94c2a18f3232862b88090fc021d79e63bf0b113d6b0",
     "models/profiling/weights/ratings.json": "4ba42241926390ab06e58d8164eaedac0a1ac5082c0a39a91eb6872e11131ad0",
-    "models/profiling/weights/semantics.json": "da789f90bab48b55669187bbc0ceec667b8bc9ec5b55a3fced280cbcd20dd43f",
+    "models/profiling/weights/semantics.json": "489423eab2b9d41cbe6ddfc98676b2f6e3ac1de04a1585e8900c7d95a4a5d751",
     "wireVMTools/profiling/discovery/policy.json": "63fb0101855f07f4043227454eddd7be0272b39dac4098549ff3d9031c75093f",
-    "models/toolVSS/weights/discovery.zip": "81d340e06674d329b021b0d25a0d80cebe4fc01806786dc0d7789b09b859f0b1",
-    "models/wireVSS/weights/discovery.zip": "4b3f854cadc40c80f2bf2b234ed82bd6694d5a51898fafc99b4b789006f018c9",
-    "wireVMTools/profiling/discovery/axes.json": "e6ffcbd45663f7d9f3b1f346d58cfc042380c24cd8d12734e3b0d07963aee74c",
-    "wireVMTools/profiling/discovery/prompts.json": "4982b20e57af9315658650e9ec5fc50b225664299df3bbaac6ecbe930d05006b",
+    "models/toolVSS/weights/discovery.zip": "712dff14ea54483189fea7533f322cbf0220ff05ef91413003acb0500e4435f8",
+    "models/wireVSS/weights/discovery.zip": "af4cd3e881add7b622f9d28d3f43289da8a176780212f112b640857a1defd83b",
+    "wireVMTools/profiling/discovery/axes.json": "20b6e5db9979a7e79392c73a5f4403fe538db723d04fe0fe1e582a22ade3ab93",
+    "wireVMTools/profiling/discovery/prompts.json": "ad37abbdb2742a030740911211a07f2880520ab639586cd6c9c5b519412b6027",
     "wireVMTools/profiling/discovery/links.json": "f0a73b16b27dc8ce51b49ada447bdb941df975f1cc78f6b3464f768fcf3f016e",
-    "wireVMTools/profiling/discovery/reflections.json": "9114647d916e749856761b1f5879132460831e8c5cc3cbd08344e9dc4d53dda6",
+    "wireVMTools/profiling/discovery/reflections.json": "02cad8f1598223a3fd44a7ee1b135c822b51f1e7f962ced5d8cca2a20e12c227",
     "wireVMTools/profiling/discovery/frameworks.json": "5f11d6bf547e410319834357f98d475dca5841d97581283247b289f838076fe3"
   },
   "profileGroups": [
@@ -487,7 +487,7 @@ export default {
       ]
     }
   ],
-  "build": "56532ffc285a545f",
+  "build": "8bc3ac69643d330c",
   "modules": [
     "diagram",
     "profiling",
