@@ -1,0 +1,75 @@
+{
+  "purpose": "Visible development. Measure first-turn sensitivity to the order of object wires.",
+  "casesSha256": "4f9105a77bef38cef8deccaa5e941043ca6b1acdf0d465ff479f978e8e64a219",
+  "cases": 32,
+  "level": "short",
+  "nodes": 4,
+  "operations": 66,
+  "limit": 12,
+  "workingWires": 8192,
+  "reader": "rvss",
+  "readerSha256": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "readerVersion": "vsa2k2hmm-d22seg-e1",
+  "readingsPerPrompt": 1,
+  "orders": {
+    "original": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "reverse": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "rotate": [
+      1,
+      2,
+      3,
+      0
+    ]
+  },
+  "pairs": [
+    [
+      "original",
+      "reverse"
+    ],
+    [
+      "original",
+      "rotate"
+    ],
+    [
+      "reverse",
+      "rotate"
+    ]
+  ],
+  "policies": [
+    {
+      "mode": "toolVSS",
+      "positions": 256,
+      "archive": "twice-toolVSS-e62cf14521a4.zip",
+      "weightsSha256": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+      "dataset": "ded87fca344dc123b4145868c43e98650cbc40350ea87595a11cf0524f134368"
+    },
+    {
+      "mode": "wireVSS",
+      "positions": 256,
+      "archive": "twice-wireVSS-061e149f3e23.zip",
+      "weightsSha256": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+    },
+    {
+      "mode": "wireVSS",
+      "positions": 4096,
+      "archive": "wire-4096-fit.zip",
+      "weightsSha256": "6d46d1e0fef59d32b7941e9861cccb937c43bad7d6e37eb2f774c593b19b4a95",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+    }
+  ],
+  "orderSha256": "2acf6f6d732922a3f50d9a32e515d7f0c06acc7ea916a2cc259a60fa9f8dc4a9",
+  "boardsSha256": "d723299c61e30195e8c7d5f0e1d99b7e3d27895db521fa14a63c280e1e2a25c9",
+  "change": "Permute only four node handle and view pairs before encoding. Fixed revision, other wires, session and reading.",
+  "measures": "Exact final scene edit, identical calls with arguments, identical scene delta, paired losses and gains. Include rejections as failures."
+}
