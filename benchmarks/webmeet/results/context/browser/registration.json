@@ -1,0 +1,58 @@
+{
+  "study": "Single visible development prompt, one real Chromium prediction per size and policy in increasing size order.",
+  "case": "ctx-001",
+  "say": "Can you make Pontoon blue on the ferry map?",
+  "casesSha256": "4f9105a77bef38cef8deccaa5e941043ca6b1acdf0d465ff479f978e8e64a219",
+  "savedSyntaxFile": "paired/toolVSS-4096.jsonl",
+  "savedSyntaxFileSha256": "433afd1e98e1b89f407ece9317fb14a1b79217d3923dc039e7939401bdfcea8c",
+  "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"make\" modifier=\"blue\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal head=\"Pontoon\"\n@x3 syntax.relation marker=\"on\" from=$x0 to=$x4\n@x4 syntax.nominal dependent=\"the\" dependent=\"ferry\" head=\"map\"",
+  "syntaxSha256": "597041d72793c7cfcafb2d42be75e01fdf35d26e000c3d741964250dfa0a793a",
+  "reader": "rvss",
+  "readerSha256": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "liveReader": false,
+  "policies": [
+    {
+      "mode": "toolVSS",
+      "key": "twice-toolVSS-e62cf14521a4",
+      "archive": "twice-toolVSS-e62cf14521a4.zip",
+      "weightsSha256": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+      "dataset": "ded87fca344dc123b4145868c43e98650cbc40350ea87595a11cf0524f134368"
+    },
+    {
+      "mode": "wireVSS",
+      "key": "twice-wireVSS-061e149f3e23",
+      "archive": "wire-4096-fit.zip",
+      "weightsSha256": "6d46d1e0fef59d32b7941e9861cccb937c43bad7d6e37eb2f774c593b19b4a95",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5"
+    }
+  ],
+  "positions": 4096,
+  "workingWires": 8192,
+  "limit": 12,
+  "scenes": [
+    {
+      "level": "short",
+      "extra": 0,
+      "initialSceneSha256": "4f88958b469cd60ef70371fa1bd32c6b4c20fa219b9dca26c5cdf368d0dde951"
+    },
+    {
+      "level": "512",
+      "extra": 230,
+      "initialSceneSha256": "418a8bd63e43e108657e1d311ce7ab126afc4693de1c71cae5df938d0037bf86"
+    },
+    {
+      "level": "1024",
+      "extra": 480,
+      "initialSceneSha256": "df577328d0172b4d837ac69889466b03a6a8f8ade15a56d0ce34ecd688e157c5"
+    },
+    {
+      "level": "4096",
+      "extra": 2000,
+      "initialSceneSha256": "6bada81a6609e2e92ab0d7dc8fac75e33eb22d204efdf4404e9f4db206f2157f"
+    }
+  ],
+  "measurement": "performance.now around request and predict, excluding load, syntax decoding and fixture setup. CDP heap before/after and renderer RSS samples every 50 ms.",
+  "scriptSha256": "a068ae904617bb3b6a62cd7b59e97b26c4449692bb9f4d42ad15b15c87a105de",
+  "boardScriptSha256": "d723299c61e30195e8c7d5f0e1d99b7e3d27895db521fa14a63c280e1e2a25c9",
+  "manifestSha256": "ecb37e925e796abe75d60c74e4741f9420b6942c26080aeb43152f631c89c7cf"
+}
