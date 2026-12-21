@@ -8,8 +8,9 @@ import {policyConfig} from '../../../../../wireVM-webmeet/models/profiling/inter
 import {asset,manifest} from '../../../../../wireVM-webmeet/models/common/release.mjs'
 const [mode,choice,name,first]=process.argv.slice(2)
 const mixed=mode==='wireVSS'?['masked-copied','mixed-copied','mixed-relative','mixed-split']:['masked-sum','mixed-sum']
-const cohort=mixed.includes(choice)?'mixed-v1':'lexical-v1'
-const arm=cohort==='mixed-v1'?'frozen':choice
+const agreed=['agreed','complete'].map(k=>k+(mode==='wireVSS'?'-copied':'-sum'))
+const cohort=mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1'
+const arm=cohort==='lexical-v1'?choice:'frozen'
 assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories'].includes(arm))
 assert(/^[a-z0-9-]+$/.test(name))
 if(first)assert(policyConfig.bank.some(a=>a.id===first))
@@ -23,7 +24,7 @@ const hash=s=>createHash('sha256').update(s).digest('hex')
 assert.equal(hash(bytes),record.sha256)
 assert.equal(record.params.arm,arm)
 assert.equal(record.mode,mode)
-if(cohort==='mixed-v1')assert.equal(record.params.corpus+'-'+record.params.context,choice)
+if(cohort!=='lexical-v1')assert.equal(record.params.corpus+'-'+record.params.context,choice)
 const out=resolve(repo,'runs','review',name)
 await mkdir(dirname(out),{recursive:true})
 await mkdir(out)
