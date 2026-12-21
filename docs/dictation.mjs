@@ -2,19 +2,21 @@
 export function attachDictation({button,input,note,onChange,onSend,onDraft,recognizer=globalThis.SpeechRecognition??globalThis.webkitSpeechRecognition}){
   let session
   const privacy='Your browser may send speech to its recognition provider.'
-  const listening='Listening in English. Say “send” to submit and keep talking. Tap the mic to stop or Esc to cancel.'
+  const listening=()=>input.lang==='en'?'Listening in English. Say “send” to submit and keep talking. Tap the mic to stop or Esc to cancel.':
+    'Listening in '+language()+'. Tap the mic to finish, then press Send.'
   function label(text){
     button.title=text
     button.setAttribute('aria-label',text)
   }
   const supported=!!recognizer&&globalThis.isSecureContext!==false
-  const idle=supported?'Dictate in English':'Speech recognition is unavailable. Use your keyboard or a supported browser over HTTPS.'
-  label(idle)
-  note.textContent=supported?privacy:idle
+  const language=()=>new Intl.DisplayNames(['en'],{type:'language'}).of(input.lang||'en')
+  const idle=()=>supported?'Dictate in '+language():'Speech recognition is unavailable. Use your keyboard or a supported browser over HTTPS.'
+  label(idle())
+  note.textContent=supported?privacy:idle()
   button.setAttribute('aria-pressed','false')
   function update(){
     button.setAttribute('aria-pressed',String(!!session))
-    label(session?'Stop dictation':idle)
+    label(session?'Stop dictation':idle())
     input.readOnly=!!session
     onChange()
   }
@@ -62,7 +64,7 @@ export function attachDictation({button,input,note,onChange,onSend,onDraft,recog
     current.engine=engine
     let processed=0,finalText=''
     const active=()=>session===current&&current.engine===engine
-    engine.lang='en-US'
+    engine.lang=new Intl.Locale(input.lang||'en').maximize().baseName.replace(/-[A-Z][a-z]{3}-/,'-')
     engine.interimResults=true
     engine.continuous=true
     engine.maxAlternatives=1
@@ -73,7 +75,7 @@ export function attachDictation({button,input,note,onChange,onSend,onDraft,recog
       while(processed<results.length&&results[processed].isFinal){
         const part=results[processed++][0].transcript.trim()
         if(!part)continue
-        const send=/(?:^|[\s,.;:!?])send[.,;:!?]*$/i.exec(part)
+        const send=(input.lang||'en')==='en'&&/(?:^|[\s,.;:!?])send[.,;:!?]*$/i.exec(part)
         const words=send?part.slice(0,send.index).trim().replace(/[,;:]+$/,''):part
         finalText=[finalText,words].filter(Boolean).join(' ')
         if(send&&!current.stopping){
@@ -135,7 +137,7 @@ export function attachDictation({button,input,note,onChange,onSend,onDraft,recog
     session={saved:input.value,start,end:input.selectionEnd,caret:start,
       keptText:!!(input.value.slice(0,start)+input.value.slice(input.selectionEnd)).trim(),
       original:input.value,originalStart:start,originalEnd:input.selectionEnd}
-    note.textContent=listening
+    note.textContent=listening()
     update()
     listen(session)
   }
@@ -144,6 +146,7 @@ export function attachDictation({button,input,note,onChange,onSend,onDraft,recog
     if(event.key==='Escape'&&session){event.preventDefault();abort()}
   })
   return {get listening(){return !!session},abort,lock(busy){
+    if(!session)label(idle())
     button.disabled=!supported||busy&&!session
     if(busy)input.readOnly=true
   }}

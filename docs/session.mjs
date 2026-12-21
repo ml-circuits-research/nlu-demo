@@ -1,3 +1,6 @@
+import webmeet from './model-comparison/webmeet.mjs'
+import {support} from './model-comparison/wireVMTools/index.mjs'
+import {verified} from './model-comparison/wireVMTools/common/knowledge-context.mjs'
 import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
@@ -12,6 +15,16 @@ async function load(name) {
   if(hex!==spec.sha256)throw Error('Incomplete or outdated '+name+'. Reload the page.')
   return bytes
 }
+async function loadActivityAsset(name){
+  if(!Object.hasOwn(webmeet.profileAssets??{},name))throw Error('Unknown profile asset')
+  const hash=webmeet.profileAssets[name]
+  const file=new URL('./model-comparison/'+name,import.meta.url)
+  file.searchParams.set('v',hash.slice(0,12))
+  const response=await fetch(file)
+  if(!response.ok)throw Error('Could not load '+name)
+  return verified(await response.arrayBuffer(),hash)
+}
+
 export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',api) {
   const external=mode==='apiLLM'
   if(!['toolVSS','wireVSS'].includes(mode)&&!(external&&manifest.active))throw Error('Select a response mode.')
@@ -34,13 +47,31 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=092d555f8e78c065')
     spell=await createSpellChecker({assets:url('spell/spell-assets.zip'),strategy:'hybrid'})
   }
+  let activity
   return {
-    reset:chat.reset,saveWorld:chat.saveWorld,loadWorld:chat.loadWorld,
+    async profile(control){
+      if(external)throw Error('Choose a local model to use Profile.')
+      if(!activity){
+        stage('Loading the local profile model')
+        activity=await support.openActivity('profiling',loadActivityAsset)
+      }
+      return activity.control(control)
+    },
+    profileSnapshot:()=>activity?.snapshot(),
+    reset(...args){activity=undefined;return chat.reset(...args)},
+    saveWorld:chat.saveWorld,
+    loadWorld(sop){const scene=chat.loadWorld(sop);activity=undefined;return scene},
     snapshot:chat.snapshot,undo:chat.undo,redo:chat.redo,
-    close:async()=>{await chat.close?.();await engine.close()},
+    close:async()=>{activity=undefined;await chat.close?.();await engine.close()},
     async respond(message,command) {
       const start=performance.now()
-      if(!message.trim()||(!command&&message.length>420))throw Error('Use a short English message of up to 420 characters.')
+      const limit=activity?.active?1400:420
+      if(!message.trim()||(!command&&message.length>limit))throw Error('Use a message of up to '+limit+' characters.')
+      if(!command&&activity?.active){
+        const answer=activity.respond(message)
+        if(answer)return {...answer,status:'profile',input:[],output:[],valid:[],trace:[],clean:message,
+          mode,reader,spelling,readingMs:0,generationMs:Math.round(performance.now()-start)}
+      }
       const gesture=command?.via?command:null
       const assess=gesture?chat.evaluateGesture(gesture):null
       if(gesture?.via==='translated')command=undefined

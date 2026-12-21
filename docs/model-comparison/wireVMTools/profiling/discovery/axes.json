@@ -1,0 +1,978 @@
+[
+  {
+    "id": "work",
+    "name": "Work style",
+    "summary": "How you turn an idea into a result",
+    "axes": [
+      {
+        "id": "lead",
+        "name": "Leadership",
+        "low": "Individual craft",
+        "highExamples": [
+          "I take the lead, set a direction and help my team decide",
+          "I managed a team and delegated responsibilities to colleagues"
+        ],
+        "lowExamples": [
+          "I prefer being an individual contributor to managing anyone",
+          "I leave the lead to others and focus on my own craft"
+        ],
+        "question": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "topics": [
+          "taking the lead in a group",
+          "giving someone difficult feedback",
+          "deciding what a team should do next",
+          "being responsible for other people's work"
+        ]
+      },
+      {
+        "id": "team",
+        "name": "Teamwork",
+        "low": "Solo work",
+        "highExamples": [
+          "I enjoy collaborating and working closely with other people",
+          "I work with my friends as a team, sharing responsibility and building things together"
+        ],
+        "lowExamples": [
+          "I much prefer working alone without a team",
+          "I do my best work by myself without interruptions"
+        ],
+        "question": "Think of something you’re proud of. Which part worked better with someone else there?",
+        "topics": [
+          "sharing unfinished work",
+          "working in a team",
+          "solving a problem with a colleague",
+          "combining different people's ideas"
+        ]
+      },
+      {
+        "id": "craft",
+        "name": "Depth",
+        "low": "Breadth",
+        "highExamples": [
+          "I spend years mastering a specialty and obsess over details",
+          "I study a subject deeply until I understand how it really works"
+        ],
+        "lowExamples": [
+          "I move between many subjects instead of specializing",
+          "I enjoy knowing a little about a lot of different areas"
+        ],
+        "question": "What have you spent more time getting good at than most people would guess?",
+        "topics": [
+          "mastering a craft",
+          "getting the details right",
+          "becoming the person others ask for advice",
+          "going deeper into a familiar subject"
+        ]
+      },
+      {
+        "id": "execute",
+        "name": "Delivery",
+        "low": "Exploration",
+        "highExamples": [
+          "I like shipping finished products and meeting deadlines",
+          "I turn ideas into concrete results and finish projects"
+        ],
+        "lowExamples": [
+          "I enjoy the initial brainstorming much more than finishing",
+          "I prefer exploring possibilities and often leave projects unfinished"
+        ],
+        "question": "Where do you get the most energy in a project, from the first idea to the day it goes out?",
+        "topics": [
+          "shipping a first version",
+          "bringing a long project to an end",
+          "turning an idea into something real",
+          "deciding when something is good enough"
+        ]
+      },
+      {
+        "id": "mentor",
+        "name": "Mentoring",
+        "low": "Own practice",
+        "highExamples": [
+          "I coach people and teach junior colleagues what I know",
+          "I love mentoring younger colleagues and teaching children new skills"
+        ],
+        "lowExamples": [
+          "I would rather practice my own skills than teach",
+          "I leave teaching to others and learn independently"
+        ],
+        "question": "What’s something someone learned from you recently, even if you weren’t trying to teach?",
+        "topics": [
+          "teaching a beginner",
+          "helping a teammate grow",
+          "explaining an idea in simple words",
+          "giving advice to a colleague"
+        ]
+      },
+      {
+        "id": "adaptive",
+        "name": "Adaptability",
+        "low": "Continuity",
+        "highExamples": [
+          "I change plans easily and improvise when things go wrong",
+          "I thrive in changing environments and pick up new roles quickly"
+        ],
+        "lowExamples": [
+          "I prefer familiar routines and dislike sudden changes at work",
+          "I work best in a predictable environment with a stable routine"
+        ],
+        "question": "What happened the last time a plan fell apart halfway through?",
+        "topics": [
+          "switching roles at short notice",
+          "changing a plan halfway through",
+          "adapting to a new team",
+          "improvising under pressure"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "personality",
+    "name": "Personality",
+    "summary": "Patterns in how you relate, plan and explore",
+    "axes": [
+      {
+        "id": "social",
+        "name": "Social energy",
+        "low": "Solitude",
+        "highExamples": [
+          "I love meeting new people and talking at parties",
+          "I get energy from social events and starting conversations"
+        ],
+        "lowExamples": [
+          "I am introverted and recharge alone after social events",
+          "I am quiet around people and prefer time on my own"
+        ],
+        "question": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+        "topics": [
+          "meeting a room full of strangers",
+          "starting conversations",
+          "spending an evening with friends",
+          "taking time alone to recharge"
+        ]
+      },
+      {
+        "id": "warmth",
+        "name": "Cooperation",
+        "low": "Directness",
+        "highExamples": [
+          "I care how other people feel and try to find common ground",
+          "I listen patiently and compromise to protect relationships"
+        ],
+        "lowExamples": [
+          "I speak bluntly and challenge other people even if it causes conflict",
+          "I value a frank disagreement more than getting along"
+        ],
+        "question": "When you last disagreed with someone you care about, what did you want them to understand?",
+        "topics": [
+          "telling a hard truth",
+          "finding a compromise",
+          "listening to someone who disagrees",
+          "looking after a friend's feelings"
+        ]
+      },
+      {
+        "id": "order",
+        "name": "Structure",
+        "low": "Spontaneity",
+        "highExamples": [
+          "I make schedules, organize everything and plan well in advance",
+          "I stick to my plans, keep lists and follow a routine"
+        ],
+        "lowExamples": [
+          "I hate planning and prefer being spontaneous as I go",
+          "I rarely plan ahead and my desk is usually a mess"
+        ],
+        "question": "If I saw your plans for tomorrow, how much of the day would already be decided?",
+        "topics": [
+          "organizing a busy week",
+          "following a routine",
+          "leaving space for surprises",
+          "planning a trip"
+        ]
+      },
+      {
+        "id": "steady",
+        "name": "Composure",
+        "low": "Sensitivity",
+        "highExamples": [
+          "I stay calm when everything goes wrong",
+          "Under pressure I keep a cool head and recover quickly"
+        ],
+        "lowExamples": [
+          "I feel stress intensely and need time to recover",
+          "I tend to worry about things and feel overwhelmed by pressure"
+        ],
+        "question": "After something goes wrong, what helps you find your balance again?",
+        "topics": [
+          "handling a tense moment",
+          "starting again after a setback",
+          "dealing with unexpected pressure",
+          "taking a break before reacting"
+        ]
+      },
+      {
+        "id": "open",
+        "name": "Openness",
+        "low": "Familiarity",
+        "highExamples": [
+          "I love exploring unfamiliar ideas, creative experiences and new perspectives",
+          "Curiosity drives me to try new things and learn about different cultures"
+        ],
+        "lowExamples": [
+          "I prefer what I already know and enjoy familiar activities",
+          "I am drawn to tradition and familiar places rather than novelty"
+        ],
+        "question": "What did you try recently just because it was unfamiliar?",
+        "topics": [
+          "trying an unfamiliar activity",
+          "revisiting a favorite place",
+          "learning an unexpected skill",
+          "exploring an unconventional idea"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interests",
+    "name": "Interests",
+    "summary": "Activities you choose when nobody sets the agenda",
+    "axes": [
+      {
+        "id": "practical",
+        "name": "Hands-on",
+        "low": "Conceptual",
+        "highExamples": [
+          "I love building things with my hands, repairing machines and learning crafts",
+          "I enjoy cooking, woodworking, fixing bikes and practical projects"
+        ],
+        "lowExamples": [
+          "I avoid manual work and prefer mental tasks",
+          "I prefer thinking about ideas to building physical objects"
+        ],
+        "question": "What’s the last thing you made or fixed just for the pleasure of it?",
+        "topics": [
+          "repairing something broken",
+          "cooking something from scratch",
+          "building a physical object",
+          "learning to use a new tool"
+        ]
+      },
+      {
+        "id": "inquiry",
+        "name": "Research",
+        "low": "Application",
+        "highExamples": [
+          "I love investigating, analyzing data and running scientific experiments",
+          "I enjoy solving puzzles, programming and researching how things work"
+        ],
+        "lowExamples": [
+          "I prefer applying a known solution to researching new ones",
+          "I avoid analyzing data and doing research"
+        ],
+        "question": "What question sent you down a rabbit hole recently?",
+        "topics": [
+          "following a question for hours",
+          "finding a pattern in data",
+          "running a small experiment",
+          "figuring out how something works"
+        ]
+      },
+      {
+        "id": "creative",
+        "name": "Creative work",
+        "low": "Established forms",
+        "highExamples": [
+          "I write stories, make art, design things and compose music",
+          "I love drawing, painting and inventing original ideas"
+        ],
+        "lowExamples": [
+          "I prefer following a clear example to making something original",
+          "I have little interest in artistic or creative projects"
+        ],
+        "question": "If you had an uninterrupted afternoon to make something of your own, what would it be?",
+        "topics": [
+          "making art for yourself",
+          "writing something personal",
+          "playing with a new design",
+          "creating music"
+        ]
+      },
+      {
+        "id": "helping",
+        "name": "Helping",
+        "low": "Independent tasks",
+        "highExamples": [
+          "I spend my spare time volunteering, supporting people and teaching",
+          "I enjoy helping people through difficult situations"
+        ],
+        "lowExamples": [
+          "I prefer independent work over caring for or advising others",
+          "I avoid service and support roles"
+        ],
+        "question": "What kind of favor do friends tend to ask you for?",
+        "topics": [
+          "volunteering in your community",
+          "helping a friend through a challenge",
+          "making something easier for a stranger",
+          "sharing what you know"
+        ]
+      },
+      {
+        "id": "enterprise",
+        "name": "Persuasion",
+        "low": "Behind the scenes",
+        "highExamples": [
+          "I enjoy negotiating, selling ideas and persuading people",
+          "I like pitching projects, convincing clients to try an idea and bringing people on board"
+        ],
+        "lowExamples": [
+          "I hate selling and avoid persuading people",
+          "I prefer working behind the scenes and leave pitching to others"
+        ],
+        "question": "When did you last get someone excited about an idea that mattered to you?",
+        "topics": [
+          "pitching an idea",
+          "bringing people into a project",
+          "negotiating an agreement",
+          "convincing someone to try something"
+        ]
+      },
+      {
+        "id": "systems",
+        "name": "Organization",
+        "low": "Flexibility",
+        "highExamples": [
+          "I enjoy organizing records, tracking expenses and managing spreadsheets",
+          "I like sorting information, building processes and keeping accurate records"
+        ],
+        "lowExamples": [
+          "I dislike paperwork and prefer unstructured tasks",
+          "I avoid administrative work and detailed record keeping"
+        ],
+        "question": "What have you organized so well that other people now rely on it?",
+        "topics": [
+          "keeping track of information",
+          "organizing a shared resource",
+          "improving a routine",
+          "making a process easier to follow"
+        ]
+      },
+      {
+        "id": "movement",
+        "name": "Sport & movement",
+        "low": "Rest",
+        "highExamples": [
+          "I like playing football, cycling and swimming with friends",
+          "I enjoy running, exercising, sports, training and competing"
+        ],
+        "lowExamples": [
+          "I have little interest in sports or exercise",
+          "I prefer resting and quiet activities to physical challenges"
+        ],
+        "question": "What do you remember about a time you enjoyed pushing yourself physically?",
+        "topics": [
+          "joining a sports team",
+          "training for a personal goal",
+          "trying a physical challenge",
+          "going for a run"
+        ]
+      },
+      {
+        "id": "nature",
+        "name": "Outdoors",
+        "low": "Indoor pursuits",
+        "highExamples": [
+          "I love hiking in the forest, exploring the mountains and camping",
+          "I spend time outdoors gardening and watching wildlife"
+        ],
+        "lowExamples": [
+          "I prefer indoor activities and staying inside",
+          "I am not drawn to spending time in nature"
+        ],
+        "question": "If you could go back to one place outdoors tomorrow, where would you go?",
+        "topics": [
+          "looking after a garden",
+          "walking in the woods",
+          "going camping",
+          "watching wildlife"
+        ]
+      },
+      {
+        "id": "travel",
+        "name": "Travel",
+        "low": "Local life",
+        "highExamples": [
+          "I love traveling and visiting new places and countries",
+          "I enjoy exploring cities, taking trips and learning about other cultures"
+        ],
+        "lowExamples": [
+          "I prefer staying close to home instead of travelling",
+          "I rarely travel and enjoy exploring my own neighborhood"
+        ],
+        "question": "What’s a place that turned out to be very different from what you expected?",
+        "topics": [
+          "exploring another city",
+          "visiting a new country",
+          "planning a trip with someone",
+          "getting to know a neighborhood"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "venture",
+    "name": "Entrepreneurial style",
+    "summary": "How you test an idea and handle uncertainty",
+    "axes": [
+      {
+        "id": "initiative",
+        "name": "Initiative",
+        "low": "Taking a brief",
+        "highExamples": [
+          "I launched my own project from scratch without waiting for permission",
+          "I founded a company with my friends and built my own startup"
+        ],
+        "lowExamples": [
+          "I usually wait for a clear brief before starting",
+          "I prefer joining an existing project to starting my own"
+        ],
+        "question": "What did you start without anyone asking you to?",
+        "topics": [
+          "starting a side project",
+          "making the first move",
+          "creating something from scratch",
+          "spotting a problem worth fixing"
+        ]
+      },
+      {
+        "id": "risk",
+        "name": "Risk appetite",
+        "low": "Security",
+        "highExamples": [
+          "I took a calculated risk and left a stable job for a startup",
+          "I am comfortable betting my own time and money on an uncertain idea"
+        ],
+        "lowExamples": [
+          "I avoid financial risk and choose a steady income",
+          "I prefer a secure job and clear guarantees over uncertainty"
+        ],
+        "question": "When did you last have to choose between a safe option and an exciting one?",
+        "topics": [
+          "making a bet without certainty",
+          "turning down a safe option",
+          "setting a limit on what you might lose",
+          "taking a chance on a new idea"
+        ]
+      },
+      {
+        "id": "experiment",
+        "name": "Testing ideas",
+        "low": "Planning first",
+        "highExamples": [
+          "I build a prototype quickly, test it with users and iterate",
+          "I validate ideas by running experiments before committing"
+        ],
+        "lowExamples": [
+          "I prefer a detailed plan before showing an unfinished product",
+          "I keep developing privately until everything is polished"
+        ],
+        "question": "What’s the smallest thing you ever built to see whether an idea was worth pursuing?",
+        "topics": [
+          "testing a rough prototype",
+          "showing unfinished work to a customer",
+          "checking an assumption",
+          "learning from a failed experiment"
+        ]
+      },
+      {
+        "id": "opportunity",
+        "name": "Customer focus",
+        "low": "Personal vision",
+        "highExamples": [
+          "I search for unmet needs and ask customers about their problems before building",
+          "I interviewed customers and solved a problem they were willing to pay for"
+        ],
+        "lowExamples": [
+          "I build what interests me regardless of market demand",
+          "I start with my own vision rather than asking customers"
+        ],
+        "question": "How did you first notice a problem that other people had learned to live with?",
+        "topics": [
+          "watching a customer struggle",
+          "spotting an unmet need",
+          "listening to early users",
+          "choosing which problem to solve"
+        ]
+      },
+      {
+        "id": "persist",
+        "name": "Persistence",
+        "low": "Changing course",
+        "highExamples": [
+          "I kept going for years despite failures and rejection",
+          "I tried again and again until I found a way through"
+        ],
+        "lowExamples": [
+          "I readily drop an idea when it stops working",
+          "I prefer moving on quickly rather than investing more in a failing idea"
+        ],
+        "question": "What told you to keep going, or to let go, the last time something got hard?",
+        "topics": [
+          "trying again after a setback",
+          "knowing when to walk away",
+          "staying with a slow project",
+          "changing direction after a rejection"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "business",
+    "name": "Business experience",
+    "summary": "Responsibilities you have described taking on",
+    "axes": [
+      {
+        "id": "sales",
+        "name": "Sales",
+        "low": "New to sales",
+        "highExamples": [
+          "I have closed sales, negotiated deals and contracts and won paying clients",
+          "I have managed customers and grown revenue in my business"
+        ],
+        "lowExamples": [
+          "I have never sold anything or negotiated a contract",
+          "I have no experience dealing with customers"
+        ],
+        "question": "What do you remember about the first time someone paid for something you offered?",
+        "topics": [
+          "winning a first customer",
+          "pricing a service",
+          "negotiating with a client",
+          "closing a sale"
+        ]
+      },
+      {
+        "id": "money",
+        "name": "Finance",
+        "low": "New to finance",
+        "highExamples": [
+          "I have run budgets, managed cash flow and worked on profit margins",
+          "I raised investment and made financial decisions for a business"
+        ],
+        "lowExamples": [
+          "I have never been responsible for business finances",
+          "I have no experience managing budgets"
+        ],
+        "question": "Which money decision taught you something about running a project?",
+        "topics": [
+          "working with a limited budget",
+          "estimating costs",
+          "funding a new idea",
+          "managing cash flow"
+        ]
+      },
+      {
+        "id": "people",
+        "name": "People",
+        "low": "New to hiring",
+        "highExamples": [
+          "I hired people, supervised employees and led a team at work",
+          "I have built teams, managed performance and trained employees"
+        ],
+        "lowExamples": [
+          "I have never hired or managed anyone",
+          "I have only worked on my own without employees"
+        ],
+        "question": "What did working with someone new teach you about choosing a team?",
+        "topics": [
+          "hiring someone",
+          "sharing responsibility with a colleague",
+          "settling a conflict in a team",
+          "onboarding a new teammate"
+        ]
+      },
+      {
+        "id": "product",
+        "name": "Product",
+        "low": "New to product",
+        "highExamples": [
+          "I launched products, decided features and delivered updates to users",
+          "I built a product and changed it based on user feedback"
+        ],
+        "lowExamples": [
+          "I have never worked on a product or service launch",
+          "I have no experience developing products for customers"
+        ],
+        "question": "What’s a decision about a product or service you’d make differently now?",
+        "topics": [
+          "launching a product",
+          "choosing the first features",
+          "dropping a feature",
+          "using customer feedback"
+        ]
+      },
+      {
+        "id": "operations",
+        "name": "Operations",
+        "low": "New to operations",
+        "highExamples": [
+          "I ran day to day operations and managed logistics or suppliers",
+          "I organized production, delivery and processes for a growing business"
+        ],
+        "lowExamples": [
+          "I have never managed operations or suppliers",
+          "I am new to running a business day to day"
+        ],
+        "question": "What used to work on a small scale and broke as things grew?",
+        "topics": [
+          "managing deliveries",
+          "keeping operations running",
+          "handling a supplier",
+          "scaling a process"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "values",
+    "name": "Values",
+    "summary": "Priorities that surface when choices compete",
+    "axes": [
+      {
+        "id": "autonomy",
+        "name": "Autonomy",
+        "low": "Belonging",
+        "highExamples": [
+          "Freedom and independence matter more to me than status or money",
+          "I want control of my time and the freedom to make my own choices"
+        ],
+        "lowExamples": [
+          "I prefer belonging to a close group over personal independence",
+          "Shared decisions matter more to me than doing things my own way"
+        ],
+        "question": "What have you been willing to give up to keep a choice in your own hands?",
+        "topics": [
+          "choosing how to spend your time",
+          "following your own path",
+          "making a choice without approval",
+          "setting a personal boundary"
+        ]
+      },
+      {
+        "id": "care",
+        "name": "Care",
+        "low": "Self-reliance",
+        "highExamples": [
+          "I put my family, friends and the people I love first",
+          "Making time for my family and caring for my children matters most to me"
+        ],
+        "lowExamples": [
+          "I prioritize self reliance and expect others to look after themselves",
+          "I put my own needs first so I can stay independent"
+        ],
+        "question": "Who tends to come to mind when you have a big choice to make?",
+        "topics": [
+          "being there for someone",
+          "protecting time with family",
+          "making room for a friend's needs",
+          "putting your own needs first"
+        ]
+      },
+      {
+        "id": "fairness",
+        "name": "Fairness",
+        "low": "Merit",
+        "highExamples": [
+          "I care deeply about equality, justice and giving everyone a fair chance",
+          "I speak up when someone is treated unfairly"
+        ],
+        "lowExamples": [
+          "I prioritize individual merit over equal outcomes",
+          "I would distribute rewards based on results rather than equal shares"
+        ],
+        "question": "When did you last feel it was worth speaking up for someone?",
+        "topics": [
+          "sharing credit",
+          "giving someone a fair chance",
+          "dividing a reward",
+          "challenging an unfair rule"
+        ]
+      },
+      {
+        "id": "security",
+        "name": "Stability",
+        "low": "Change",
+        "highExamples": [
+          "Stability and financial security are very important to me",
+          "I protect familiar routines and want a safe predictable life"
+        ],
+        "lowExamples": [
+          "I would choose a life of adventure over security",
+          "I value change more than a steady predictable future"
+        ],
+        "question": "Which part of your life would you want to stay the same through a big change?",
+        "topics": [
+          "building a financial cushion",
+          "keeping a family tradition",
+          "protecting a steady routine",
+          "choosing a stable place to live"
+        ]
+      },
+      {
+        "id": "achievement",
+        "name": "Achievement",
+        "low": "Contentment",
+        "highExamples": [
+          "I am ambitious and motivated by achieving difficult goals",
+          "I care about excellence, recognition and making a mark"
+        ],
+        "lowExamples": [
+          "I prefer a simple quiet life to status or competition",
+          "I value having enough over always achieving more"
+        ],
+        "question": "Which accomplishment would still matter to you if nobody knew about it?",
+        "topics": [
+          "reaching a difficult goal",
+          "being recognized for your work",
+          "setting your own standards",
+          "letting go of a competition"
+        ]
+      },
+      {
+        "id": "purpose",
+        "name": "Contribution",
+        "low": "Personal goals",
+        "highExamples": [
+          "I want my work to have a positive impact on society and the environment",
+          "I care about leaving something useful for future generations"
+        ],
+        "lowExamples": [
+          "I prefer to focus on my personal goals rather than a wider cause",
+          "I see work mainly as a way to support my own life"
+        ],
+        "question": "What would you keep doing even if the reward disappeared?",
+        "topics": [
+          "doing something useful for your community",
+          "leaving something behind",
+          "supporting a cause",
+          "helping the next generation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "world",
+    "name": "Outlook",
+    "summary": "How you describe change and other people",
+    "axes": [
+      {
+        "id": "agency",
+        "name": "Agency",
+        "low": "Circumstance",
+        "highExamples": [
+          "I believe my choices shape my future and I can change my situation",
+          "I take action instead of waiting for circumstances to improve"
+        ],
+        "lowExamples": [
+          "I think luck and circumstances largely decide what happens",
+          "Some things are out of my hands and I prefer accepting them"
+        ],
+        "question": "Which part of a difficult situation turned out to be in your hands?",
+        "topics": [
+          "changing something that seemed fixed",
+          "accepting what you cannot control",
+          "making a fresh start",
+          "using an unexpected opportunity"
+        ]
+      },
+      {
+        "id": "trust",
+        "name": "Trust",
+        "low": "Caution",
+        "highExamples": [
+          "I usually trust people and assume good intentions",
+          "I give people the benefit of the doubt"
+        ],
+        "lowExamples": [
+          "People need to earn my trust and I am cautious with strangers",
+          "I check promises carefully before relying on anyone"
+        ],
+        "question": "What’s a small thing that makes you comfortable trusting someone?",
+        "topics": [
+          "relying on someone new",
+          "giving a second chance",
+          "checking a promise",
+          "sharing responsibility"
+        ]
+      },
+      {
+        "id": "optimism",
+        "name": "Optimism",
+        "low": "Caution",
+        "highExamples": [
+          "I am optimistic that the future will get better",
+          "I see new possibilities even when things go wrong"
+        ],
+        "lowExamples": [
+          "I tend to expect the worst and plan for failure",
+          "I am skeptical that things will improve on their own"
+        ],
+        "question": "What’s one change in the world you’re watching with particular interest?",
+        "topics": [
+          "looking ahead five years",
+          "dealing with uncertain news",
+          "spotting a reason for hope",
+          "preparing for a difficult outcome"
+        ]
+      },
+      {
+        "id": "perspective",
+        "name": "Perspectives",
+        "low": "Conviction",
+        "highExamples": [
+          "I change my mind when I encounter new evidence or different perspectives",
+          "I try to understand viewpoints very different from my own"
+        ],
+        "lowExamples": [
+          "I hold firm to my convictions even when others disagree",
+          "I rarely change my mind on things I care about"
+        ],
+        "question": "What’s something you see differently now than you did a few years ago?",
+        "topics": [
+          "changing your mind",
+          "considering an opposing view",
+          "questioning a long-held belief",
+          "standing by a conviction"
+        ]
+      },
+      {
+        "id": "community",
+        "name": "Community",
+        "low": "Individual effort",
+        "highExamples": [
+          "I believe cooperation and local communities can solve big problems",
+          "I organize neighbors and contribute to shared projects"
+        ],
+        "lowExamples": [
+          "I believe progress comes mostly from individual effort",
+          "I prefer solving problems independently of a community"
+        ],
+        "question": "Where have you seen ordinary people make a difference together?",
+        "topics": [
+          "organizing people around a shared need",
+          "getting involved locally",
+          "watching a community change",
+          "solving a problem on your own"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "culture",
+    "name": "Culture & ideas",
+    "summary": "What you explore and how you learn",
+    "axes": [
+      {
+        "id": "reading",
+        "name": "Reading",
+        "low": "Other media",
+        "highExamples": [
+          "I love reading books, novels, essays and literature",
+          "I spend hours in libraries and read widely for pleasure"
+        ],
+        "lowExamples": [
+          "I rarely read books and prefer listening or watching",
+          "I learn mostly by doing instead of reading"
+        ],
+        "question": "What’s something you read that stayed with you long after you put it down?",
+        "topics": [
+          "losing yourself in a book",
+          "reading an essay that challenged you",
+          "recommending a story",
+          "discovering a new author"
+        ]
+      },
+      {
+        "id": "arts",
+        "name": "The arts",
+        "low": "Other pursuits",
+        "highExamples": [
+          "Music, cinema, painting and theater are important parts of my life",
+          "I love visiting galleries, concerts and museums"
+        ],
+        "lowExamples": [
+          "I have little interest in art, music or theater",
+          "I rarely spend time on artistic experiences"
+        ],
+        "question": "Which song, film or painting has become tied to a memory for you?",
+        "topics": [
+          "being moved by music",
+          "seeing a film that lingered",
+          "visiting an exhibition",
+          "sharing a performance with someone"
+        ]
+      },
+      {
+        "id": "science",
+        "name": "Science",
+        "low": "Everyday practice",
+        "highExamples": [
+          "I enjoy science, mathematics, technology and understanding how nature works",
+          "I follow research and discoveries in physics, astronomy and biology"
+        ],
+        "lowExamples": [
+          "I rarely follow science and prefer practical experience",
+          "I am not interested in mathematics or scientific research"
+        ],
+        "question": "What discovery made you want to understand how something works?",
+        "topics": [
+          "following a scientific discovery",
+          "testing an explanation",
+          "learning a technical subject",
+          "making sense of a surprising result"
+        ]
+      },
+      {
+        "id": "humanities",
+        "name": "History & ideas",
+        "low": "The present",
+        "highExamples": [
+          "I am drawn to philosophy, history and the way societies change",
+          "I enjoy discussing ethics, literature and big questions about life"
+        ],
+        "lowExamples": [
+          "I focus on current practical issues rather than history or philosophy",
+          "I have little interest in abstract philosophical debates"
+        ],
+        "question": "What idea from another time or place still feels relevant to you?",
+        "topics": [
+          "exploring another culture",
+          "thinking about a historical event",
+          "discussing an ethical question",
+          "looking at a familiar place differently"
+        ]
+      },
+      {
+        "id": "learning",
+        "name": "Learning",
+        "low": "Existing skills",
+        "highExamples": [
+          "I constantly learn new subjects and teach myself unfamiliar skills",
+          "I take courses and spend my free time exploring new ideas"
+        ],
+        "lowExamples": [
+          "I prefer using what I already know to studying new subjects",
+          "I rarely seek out new learning projects"
+        ],
+        "question": "What have you taught yourself lately that nobody required you to learn?",
+        "topics": [
+          "teaching yourself a skill",
+          "learning from a mistake",
+          "exploring a subject outside work",
+          "finding a teacher you connect with"
+        ]
+      }
+    ]
+  }
+]

@@ -1,8 +1,10 @@
+import {attachProfile} from './profile.mjs?v=3f2b992145f7bfe9'
+import {attachLanguages,languageName} from './translation.mjs?v=e0d063ebee801480'
 import webmeet from './model-comparison/webmeet.mjs'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=785e5d22822b32d3'
-import {attachDictation} from './dictation.mjs?v=092d555f8e78c065'
+import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=092d555f8e78c065'
-import {origin,transcript} from './transcript.mjs?v=092d555f8e78c065'
+import {origin,transcript} from './transcript.mjs?v=cd3887f5f16d4ed5'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=785e5d22822b32d3'
 import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
 import {attachBoard} from './board.mjs?v=092d555f8e78c065'
@@ -36,6 +38,12 @@ const board=attachBoard((control,label)=>submit(control,label))
 const input=el('message'),log=el('log')
 const turns=[]
 let worker,busy=true,ready=false,waiting
+const languages=attachLanguages({select:el('chat-language'),note:el('language-note'),input,onChange:update})
+const game=!external&&webmeet.profileGroups?attachProfile(webmeet.profileGroups,control=>{
+  if(busy||voice.listening||languages.busy)return
+  state('Updating profile…',true)
+  worker.postMessage({type:'profile',control})
+}):null
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 el('active-reader').textContent=directNL?'NL Direct · '+readerName+' values':readerName+' · syntax'
 el('active-mode').textContent=prefs.mode
@@ -56,7 +64,7 @@ function voiceSource(keptText){
   return keptText&&draft!=='voice'?'mixed':'voice'
 }
 function useExample(text){
-  if(busy||voice.listening)return
+  if(busy||voice.listening||languages.busy)return
   input.value=text
   draft='example'
   update()
@@ -75,12 +83,17 @@ const voice=attachDictation({button:el('mic'),input,note:el('voice-note'),onChan
   }})
 
 function update(){
-  voice.lock(busy)
-  input.readOnly=busy||voice.listening
+  const locked=busy||voice.listening||languages.busy
+  game?.lock(locked)
+  el('chat-language').disabled=busy||voice.listening||spoken.length>0
+  voice.lock(busy||languages.busy)
+  input.readOnly=locked
+  input.maxLength=game?.active?1400:420
+  el('mode-title').textContent=prefs.mode+' · '+languageName(languages.code)
+  input.placeholder=(game?.active?'Share a story in ':'Message in ')+languageName(languages.code)+'…'
   el('queued').textContent=spoken.length?spoken.length+' queued':''
-  const locked=busy||voice.listening
   el('send').disabled=locked||!input.value.trim()
-  el('export').disabled=!turns.length
+  el('export').disabled=!turns.some(t=>!t.profile)
   board?.lock(locked)
   el('help').disabled=locked
   el('save-world').disabled=locked||!ready
@@ -102,7 +115,26 @@ function fail(message) {
   state(message,!ready,true)
   nextSpoken()
 }
+async function translateReply(text){
+  if(!text||languages.code==='en')return text
+  try{return await languages.outgoing(text)}
+  catch{
+    el('language-note').textContent='Reply translation failed. Showing the English response.'
+    return text
+  }
+}
+function profileReply(text){
+  if(!text)return
+  el('intro').hidden=true
+  const block=node('article','','reply profile-turn')
+  const paragraph=node('p',text)
+  paragraph.dir='auto'
+  block.append(node('div','Profile','who'),paragraph)
+  log.append(block)
+  scroll()
+}
 function show(turn) {
+  if(turn.profile){profileReply(turn.text);return}
   const block=node('article','','reply')
   const title=node('div',turn.apiLines?active.label:turn.failure?'No decoded reply':turn.lesson?'Drawing guide':turn.command?'Direct tool':prefs.mode,'who')
   block.append(title)
@@ -124,7 +156,11 @@ function show(turn) {
     }
     list.append(follow)
     block.append(list)
-  }else block.append(node('p',turn.failure||turn.text))
+  }else{
+    const message=node('p',turn.failure||turn.text)
+    message.dir='auto'
+    block.append(message)
+  }
   if(turn.comparison){
     const {lines,same}=turn.comparison
     const comparison=node('div','','delta'+(same===false?' different':''))
@@ -134,8 +170,9 @@ function show(turn) {
   if(!turn.failure&&(!turn.fromBoard||turn.comparison?.via==='translated'))addFeedback(block,turn)
   const details=node('details','')
   details.append(node('summary','Inspect steps · '+turn.status))
+  if(turn.english)details.append(node('h3','English translation'),node('p',turn.english),node('p',turn.originalReply))
   if(turn.input.length&&turn.spellChecked){
-    const changed=turn.clean!==turn.user
+    const changed=turn.clean!==(turn.english??turn.user)
     details.append(node('h3',changed?'Hybrid corrected the input':'Hybrid checked the input · unchanged'))
     if(changed)details.append(node('p',turn.clean))
   }else if(turn.input.length&&turn.spelling==='browser')details.append(node('p','Browser spelling · received the submitted text. Native edits are unavailable.'))
@@ -169,6 +206,7 @@ function resetLabel(label){
 function start(reload,empty=false) {
   restored=false
   blank=empty
+  game?.paint()
   el('profile').hidden=true
   el('examples').hidden=blank
   el('empty-examples').hidden=!blank
@@ -186,15 +224,18 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=ce85e76758bfaa5d',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=dc602b74053a2f41',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
-  worker.onmessage=({data})=>{
+  const current=worker
+  worker.onmessage=async ({data})=>{
+    if(current!==worker)return
     if(data.type==='confirmDiagramReset'){answerReset(data,prefs.mode);return}
     if(data.type==='error'){fail(data.message);return}
     if(data.type==='stage'){state(data.message+'…',true);return}
     if(data.type==='saved')download(new Blob([data.sop],{type:'text/plain;charset=utf-8'}),'world-'+Date.now()+'.sop')
     if(data.type==='loaded'){
       restored=true
+      game?.paint()
       turns.length=0
       log.replaceChildren(node('p','World restored. Previous messages stay in the saved chat.','correction'))
       el('intro').hidden=true
@@ -203,14 +244,43 @@ function start(reload,empty=false) {
       draft='typed'
     }
     if(data.board)paintSession(data.board,data.type==='ready'||data.type==='loaded')
+    if(data.type==='profile'){
+      const reply=await translateReply(data.text)
+      if(current!==worker)return
+      if(data.action==='clear'){
+        for(const n of log.querySelectorAll('.profile-turn'))n.remove()
+        for(let i=turns.length-1;i>=0;i--)if(turns[i].profile)turns.splice(i,1)
+        if(!log.childElementCount)el('intro').hidden=false
+        input.value=''
+        draft='typed'
+        el('timing').textContent=''
+      }
+      game.paint(data.profile,data.action)
+      profileReply(reply)
+    }
     if(data.type==='reply'){
       const {board:scene,...reply}=data.reply
       if(scene)paintSession(scene,false,reply)
+      if(languages.code!=='en'&&reply.lesson){
+        for(const part of reply.lesson.parts)if(!part.example)part.body=await translateReply(part.body)
+        if(current!==worker)return
+      }
+      if(languages.code!=='en'&&reply.text&&!reply.lesson){
+        reply.originalReply=reply.text
+        reply.text=await translateReply(reply.text)
+        if(current!==worker)return
+        reply.english=waiting.english
+      }
+      if(reply.profile){
+        game.paint(reply.profile)
+        waiting.container.classList.add('profile-turn')
+        reply.profile=true
+      }
       const {text:user,source,fromBoard,dictated}=waiting
       const turn={user,...reply,rating:null,fromBoard,source}
       waiting.tag.textContent=origin(turn)
       turns.push(turn)
-      if(turn.spellChecked&&turn.user!==turn.clean)log.append(node('p','Hybrid → '+turn.clean,'correction'))
+      if(turn.spellChecked&&(turn.english??turn.user)!==turn.clean)log.append(node('p','Hybrid → '+turn.clean,'correction'))
       waiting=null
       show(turn)
       el('timing').textContent=turn.readingMs+turn.generationMs+' ms'
@@ -219,7 +289,7 @@ function start(reload,empty=false) {
       if(turn.lesson)log.lastElementChild.scrollIntoView({block:'start'})
     }
     ready=true
-    state(prefs.mode+' ready')
+    state((game?.active?'Profile':prefs.mode)+' ready')
     nextSpoken()
     if(!busy&&!voice.listening&&matchMedia('(pointer:fine)').matches)input.focus()
   }
@@ -227,7 +297,7 @@ function start(reload,empty=false) {
 }
 function restart(empty){
   voice.abort()
-  if((restored||turns.length)&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
+  if((restored||turns.length||game?.started)&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
   if(settingsChanged||apiChanged){location.replace('./');return}
   spoken.length=0
   input.value=''
@@ -246,7 +316,7 @@ el('world-file').onchange=async e=>{
   const [file]=e.target.files
   e.target.value=''
   if(!file||busy||voice.listening)return
-  if((turns.length||restored)&&!confirm('Replace the board, facts and current chat with the selected world?'))return
+  if((turns.length||restored||game?.started)&&!confirm('Replace the board, facts and current chat with the selected world?'))return
   const active=worker
   state('Opening…',true)
   try{
@@ -257,7 +327,7 @@ el('world-file').onchange=async e=>{
 el('export').onclick=()=>{
   const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),external?api.apiMenu:(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
     external?(directNL?'NL Direct · values from ':'SOP syntax · ')+readerName:readerName,manifest.versions[prefs.reader]].join(' · ')
-  const history=turns.map(t=>{
+  const history=turns.filter(t=>!t.profile).map(t=>{
     if(t.control)return t
     const lines=[...(t.comparison?.lines??[]),'Model · '+(t.command?'Direct tool':model),'Calls · '+(t.program||'No valid calls'),
       ...(t.apiLines??[]),
@@ -283,21 +353,35 @@ input.onkeydown=e=>{
 }
 el('composer').onsubmit=e=>{e.preventDefault();submit()}
 el('help').onclick=()=>submit({kind:'help'},'Help & examples')
-function submit(command,label){
+async function submit(command,label){
   const dictated=!command&&!!label
   const text=command?label:dictated?label.text:input.value.trim()
   const source=command?(command.via||'help'):dictated?label.source:draft
-  if(busy||voice.listening&&!dictated||!text)return
+  if(busy||languages.busy||voice.listening&&!dictated||!text)return
   el('intro').hidden=true
   input.readOnly=true
   const container=node('div','','request')
   const tag=node('small',origin({source}),'origin')
   container.append(tag,node('p',text,command&&command.via!=='translated'?'correction':'user'))
+  container.lastElementChild.dir='auto'
   waiting={text,source,fromBoard:!!command,dictated,container,tag}
   log.append(container)
   state('Reading…',true)
   scroll()
-  worker.postMessage({type:'ask',text,command})
+  const request=waiting
+  if(!command&&source!=='example'&&languages.code!=='en'){
+    state('Translating…',true)
+    try{request.english=await languages.incoming(text)}
+    catch{
+      if(request===waiting){
+        if(dictated&&!input.value)input.value=text
+        fail('Translation failed. Your message was not sent. Try again or choose English.')
+      }
+      return
+    }
+    if(request!==waiting)return
+  }
+  worker.postMessage({type:'ask',text:request.english??text,command})
 }
 for(const [id,examples] of [['examples',webmeet.examples],['empty-examples',webmeet.emptyExamples]]){
   for(const {name,label,text} of examples){

@@ -63,7 +63,7 @@ try{
   await ready()
   await page.locator('button[title=Like]').last().click()
   const saved=await transcript()
-  assert.match(saved,/You \(voice \+ text\): Move Cache below API\.[\s\S]*\[Dislike\]\nFeedback: Expect a vertical move\.\n  Keep the colour\.\n\nYou \(text\): Hello![\s\S]*\[Like\]/)
+  assert.match(saved,/You \(voice \+ text\): Move Cache below API\.[\s\S]*\[Dislike\]\nModel · [^\n]*\nCalls · [\s\S]*?Source · [^\n]*\nFeedback: Expect a vertical move\.\n  Keep the colour\.\n\nYou \(text\): Hello![\s\S]*\[Like\]/)
   if(process.env.DB)await page.screenshot({path:process.env.DB+'/dictate.png'})
   await page.locator('button[title=Like]').first().click()
   assert.doesNotMatch(await transcript(),/Feedback:|Expect a vertical move/)
