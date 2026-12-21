@@ -1,5 +1,5 @@
 import {reading} from './model-comparison/wireVMTools/common/wires.mjs'
-import webmeet from './model-comparison/webmeet.mjs'
+import webmeet from './model-comparison/webmeet.mjs?v=1b467c92ea5d42d6'
 import {support} from './model-comparison/wireVMTools/index.mjs'
 import {verified} from './model-comparison/wireVMTools/common/knowledge-context.mjs'
 import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
@@ -41,7 +41,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   const seed=[['Client','blue'],['API','teal'],['Cache','orange']]
   const active=external?{name:mode}:manifest.active[mode]
   if(!active)throw Error('This model is not in this release.')
-  const {createStudio}=await import('./model-comparison/studio.mjs')
+  const {createStudio}=await import('./model-comparison/studio.mjs?v=ab22188bae3ae526')
   const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api})
   let spell
   if(spelling==='symbolic') {

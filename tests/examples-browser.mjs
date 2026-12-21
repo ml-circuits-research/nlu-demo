@@ -11,6 +11,15 @@ try{
   await page.waitForFunction(()=>/ready$/.test(document.getElementById('state').textContent),null,{timeout:120000})
   assert.equal(await page.locator('#manual,#help,.starters').count(),0)
   assert.ok(await page.locator('#load-world + #examples').isVisible())
+  assert.ok(await page.getByRole('button',{name:'Examples',exact:true}).locator('svg').isVisible())
+  assert.equal(await page.locator('.configuration svg').count(),4)
+  assert.equal(await page.textContent('#runtime'),'Local')
+  await page.locator('.configuration div').first().focus()
+  assert.match(await page.locator('.configuration div').first().evaluate(d=>getComputedStyle(d,'::after').content),/Formalizer/)
+  for(const width of [320,390,1280,390]){
+    await page.setViewportSize({width,height:844})
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
+  }
   const draft='Keep my own draft.'
   await page.fill('#message',draft)
   await page.click('#examples')

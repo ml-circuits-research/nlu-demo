@@ -57,13 +57,13 @@ export async function createStudio({active,parse,stage,seed,api}){
     try{
       const syntax=input.map(sop=>reading(parse,sop))
       result=command?gesture(s,command,syntax):await model.run(runtime,s,syntax,text)
-      if(!command)result=await confirmModelReset(before,result)
+      if(!command||command.requiresConsent)result=await confirmModelReset(before,result)
       if(s!==before)throw Error("Session changed during this request.")
       calls=result.calls.map(({type,args},i)=>'@t'+(i+1)+' '+type+' '+Object.entries(args).map(([k,v])=>k+'=$'+v).join(' ')).join('\n')
       if(result.error)throw Error(result.error)
       const {text:answer,dialogue,sources,speech}=committedReplies(result,{get,activeMemory,evidence,catalog:c.public})
       if(!command)s=result.session
-      else if(result.changed||['select','cancel'].includes(command.kind)){
+      else if(result.changed||['select','cancel','ask-link'].includes(command.kind)){
         const next={...result.session,index:before.index}
         next.current=next.current.replace('clock',[clock(next)])
         s=reconcile(next,before)
@@ -84,7 +84,7 @@ export async function createStudio({active,parse,stage,seed,api}){
     }
   }
   reset()
-  return {reset,respond,snapshot,shortcut:text=>shortcut(text,{...s.scene,ink:c.ink}),evaluateGesture,saveWorld:()=>dump(c,s),
+  return {reset,respond,snapshot,shortcut:text=>shortcut(text,{...s.scene,ink:c.ink,pending:s.pending,focus:s.focus}),evaluateGesture,saveWorld:()=>dump(c,s),
     loadWorld:text=>{s=reconcile(restore(c,text));model.reset?.();return snapshot()},undo:()=>history('undo'),redo:()=>history('redo'),
     close:async()=>{await model.close?.();await runtime.lib?.close?.()}}
 }

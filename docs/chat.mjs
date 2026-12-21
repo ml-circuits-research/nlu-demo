@@ -1,7 +1,7 @@
 import {attachExamples} from './examples.mjs?v=8785b0b89003dc1b'
 import {attachProfile} from './profile.mjs?v=1b7ccebc26334833'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs'
+import webmeet from './model-comparison/webmeet.mjs?v=1b467c92ea5d42d6'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=785e5d22822b32d3'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
@@ -48,19 +48,23 @@ const linkedProfile=params.get('profile')
 let detector=external?'off':localProfiles.includes(linkedProfile)?linkedProfile:prefs.profile
 const detectorLabel=()=>detector==='off'?'Off':detector==='mini'?'MiniLM':detector==='apiLLM'?'apiLLM':readerName+' → '+detector
 function showStrategy(){
-  el('active-profile').textContent=detectorLabel()
+  el('active-profile').textContent=detector==='mini'?'MiniLM':detector==='off'?'Off':detector
+  el('active-profile').parentNode.dataset.tip='Profile detector · '+detectorLabel()
   el('profile-notice').hidden=!game||detector==='off'
   el('profile-provider').hidden=detector!=='apiLLM'
   el('profile-provider').textContent='API profiling sends each new message in English to your provider. Prior profile answers and charts stay here.'
 }
 showStrategy()
-el('active-reader').textContent=directNL?'NL Direct · '+readerName+' values':readerName+' · syntax'
+el('active-reader').textContent=directNL?'Direct':readerName
+if(directNL)el('active-reader').parentNode.dataset.tip='Direct text · '+readerName+' supplies values'
 el('active-mode').textContent=prefs.mode
-el('active-mode').title=active?.label??prefs.mode
-el('active-build').textContent=external?api.apiMenu:webmeet.build.slice(0,10)
+el('active-mode').parentNode.dataset.tip='Tool executor · '+(active?.label??prefs.mode)
+el('active-build').textContent=webmeet.build.slice(0,8)
+el('active-build').parentNode.dataset.tip=(external?api.label(apiConfig):'Runs in your browser')+' · Build '+webmeet.build
 input.spellcheck=prefs.spelling==='browser'
 input.setAttribute('autocorrect',input.spellcheck?'on':'off')
-el('spelling').textContent=({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
+el('spelling').textContent=({browser:'Native',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
+el('spelling').parentNode.dataset.tip='Spelling · '+({browser:'browser suggestions',symbolic:'hybrid correction',off:'disabled'})[prefs.spelling]
 function node(tag,content,cls='') {
   const n=document.createElement(tag)
   n.className=cls
@@ -235,7 +239,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=0c81664b9c106c99',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=6912f50d6ec358ab',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{

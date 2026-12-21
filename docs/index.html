@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WebMeet Support · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=f90f6dec78da3695">
-  <script type="module" src="./chat.mjs?v=0f085648ac8c42f6"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=947131a6c472c8b9">
+  <script type="module" src="./chat.mjs?v=29c689e10c93a037"></script>
   <link rel="stylesheet" href="./profile.css?v=490d93f686b04dc0">
 </head>
 <body class="drawing">
@@ -27,19 +27,32 @@
       <button id="load-world" type="button" disabled aria-label="Open world" title="Open world · load a saved SOP file">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h6a2 2 0 0 1 2 2v2M3 18l2.5-7H22l-2.5 7.5A2 2 0 0 1 17.6 20H5a2 2 0 0 1-2-2Z"/></svg>
       </button>
-      <button type="button" id="examples" disabled aria-haspopup="dialog" aria-controls="examples-panel">Examples</button>
+      <button type="button" id="examples" disabled aria-haspopup="dialog" aria-controls="examples-panel" aria-label="Examples" title="Examples · insert a message into your draft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h-4A2.5 2.5 0 0 1 3 15.5v-10A2.5 2.5 0 0 1 5.5 3H16a2.5 2.5 0 0 1 2.5 2.5V8M7 8h7M7 12h3M17 11c.7 3.8 1.4 4.5 5 5.3-3.6.7-4.3 1.6-5 5.2-.8-3.6-1.5-4.5-5-5.2 3.5-.8 4.2-1.5 5-5.3Z"/></svg></button>
       <input type="file" id="world-file" hidden accept=".sop">
     </div>
-    <section class="about" aria-labelledby="runtime">
-      <h2 class="eyebrow" id="runtime">Running in browser</h2>
+    <section class="about" aria-label="Current chat settings">
+      <div class="version" tabindex="0" data-tip="Local execution · WebMeet build" aria-label="Execution and build">
+        <span id="runtime">Local</span><span id="active-build"></span>
+      </div>
       <dl class="configuration">
-        <div><dt>Response</dt><dd id="active-mode"></dd></div>
-        <div><dt>Build</dt><dd id="active-build"></dd></div>
-        <div><dt>Input format</dt><dd id="active-reader"></dd></div>
-        <div><dt>Profile</dt><dd id="active-profile"></dd></div>
-        <div><dt>Spelling</dt><dd id="spelling"></dd></div>
+        <div tabindex="0" data-tip="Formalizer · reads your message as SOP syntax">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-5 6 5 6m10-12 5 6-5 6m-3-15L10 21"/></svg><span>Formalizer</span></dt>
+          <dd id="active-reader"></dd>
+        </div>
+        <div tabindex="0" data-tip="Tool executor · runs the actions in this chat">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h7.5V10m-11-1v8.5H10"/></svg><span>Tool executor</span></dt>
+          <dd id="active-mode"></dd>
+        </div>
+        <div tabindex="0" data-tip="Profile · finds clues in the stories you share">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 7-4 12H6L2 9Zm0 5 5 4-1 6-8-2-1-5Z"/></svg><span>Profile detector</span></dt>
+          <dd id="active-profile"></dd>
+        </div>
+        <div tabindex="0" data-tip="Spelling · checks words as you type">
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 17 6-14 6 14M4 12h8m0 6 3 3 7-8"/></svg><span>Spelling</span></dt>
+          <dd id="spelling"></dd>
+        </div>
       </dl>
-      <p>Messages stay in this tab. The model can miss context or misunderstand tone.</p>
+      <p hidden>Messages stay in this tab.</p>
     </section>
   </aside>
   <section class="thread" aria-label="Chat">
@@ -49,7 +62,7 @@
           <div class="eyebrow" id="mode-title"></div>
           <h1>What are you working on?</h1>
           <p id="terms" hidden>Modified FunctionGemma 270M · <span id="bytes"></span>. <a href="./build/gemma/Terms.txt">Gemma Terms</a> and <a href="./build/gemma/Prohibited-Use.txt">use restrictions</a> apply.</p>
-          <p>Open <strong>Examples</strong> to try a profile conversation, draw a diagram or ask a factual question.</p>
+          <p>Tell me a story, describe a diagram or ask a factual question. Need an idea? Try <strong class="examples-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h-4A2.5 2.5 0 0 1 3 15.5v-10A2.5 2.5 0 0 1 5.5 3H16a2.5 2.5 0 0 1 2.5 2.5V8M7 8h7M7 12h3M17 11c.7 3.8 1.4 4.5 5 5.3-3.6.7-4.3 1.6-5 5.2-.8-3.6-1.5-4.5-5-5.2 3.5-.8 4.2-1.5 5-5.3Z"/></svg> Examples</strong> above.</p>
           <p id="profile-notice" hidden>Profile estimates stay in this tab. You can ask to stop personal questions.</p>
         </div>
       </div>

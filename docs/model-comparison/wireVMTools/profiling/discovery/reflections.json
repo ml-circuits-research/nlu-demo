@@ -15,7 +15,7 @@
       "negative": [
         "contributor"
       ],
-      "follow": "What did the people around you need from you then?",
+      "follow": "What did you do the last time everyone looked to you for a plan?",
       "actions": [
         "led",
         "lead",
@@ -25,7 +25,10 @@
         "managed a team",
         "coordinated a team",
         "run a team"
-      ]
+      ],
+      "question": "Everyone’s ready to start, but nobody knows who’s doing what. Where do you come in?",
+      "deepen": "What’s a decision you handed over to someone else that turned out well?",
+      "contrast": "With someone else running the meeting, what would you be glad to get on with?"
     },
     "team": {
       "high": "you’ve worked alongside other people",
@@ -52,16 +55,18 @@
         "interruptions",
         "independently"
       ],
-      "follow": "What’s something you enjoy doing together that would feel different on your own?",
+      "follow": "What’s something a teammate spotted that you’d missed?",
       "reply": "It sounds like there’s a shared side to that work.",
-      "again": "What would your teammates say you bring to the group?",
-      "contrast": "When you have that space to yourself, what comes more easily?",
+      "again": "If I sat in on a good day with your team, what would I hear?",
+      "contrast": "What do you like to tackle when you can close the door and work alone?",
       "actions": [
         "collaborate",
         "pair up",
         "work together",
         "work alongside"
-      ]
+      ],
+      "question": "Think of the last thing you made with someone. Who did what?",
+      "deepen": "What’s a little habit you’ve picked up from working together?"
     },
     "craft": {
       "high": "you like to stay with a subject long enough to know its finer points",
@@ -83,7 +88,10 @@
         "subjects",
         "variety"
       ],
-      "follow": "Which part still has you curious?"
+      "follow": "If I watched you do it, what tiny detail should I look out for?",
+      "question": "What have you spent ages getting right that most people barely notice?",
+      "deepen": "What once took you all afternoon that you can do almost without thinking now?",
+      "contrast": "Which two very different interests of yours turned out to go well together?"
     },
     "execute": {
       "high": "getting something finished gives you a sense of momentum",
@@ -101,12 +109,15 @@
         "brainstorming",
         "unfinished"
       ],
-      "follow": "What changed between your first idea and what you ended up doing?",
+      "follow": "Think of the last thing you finished. Who got to see it first?",
       "actions": [
         "shipped",
         "delivered",
         "finished a project"
-      ]
+      ],
+      "question": "Think of a project you remember fondly. Which bit would you happily do all over again?",
+      "deepen": "What nearly missed the deadline but made it in after all?",
+      "contrast": "What idea, even a half-finished one, do you still like to play with?"
     },
     "mentor": {
       "high": "you make time to help someone else learn",
@@ -126,9 +137,9 @@
         "practice",
         "independently"
       ],
-      "follow": "Was there a moment when you saw something click for them?",
+      "follow": "What’s a moment when you could tell someone was getting the hang of it?",
       "reply": "What stands out to me is the time you give to helping someone learn.",
-      "again": "How did that change the way you explain it now?",
+      "again": "What’s the little tip you wish someone had given you when you started?",
       "actions": [
         "mentor",
         "teach",
@@ -136,7 +147,10 @@
         "coach",
         "train new",
         "showed them"
-      ]
+      ],
+      "question": "What’s the last thing you showed someone how to do, even if it only took two minutes?",
+      "deepen": "What’s a trick you picked up from someone you were teaching?",
+      "contrast": "If you had a free hour to practice something just for yourself, what would you pick?"
     },
     "adaptive": {
       "high": "you find ways to adjust when circumstances change",
@@ -155,12 +169,15 @@
         "familiar",
         "stable"
       ],
-      "follow": "What was the first thing you did when you saw how things were going?",
+      "follow": "What’s a last-minute change that worked out surprisingly well for you?",
       "actions": [
         "improvise",
         "changed course",
         "adjusted my plans"
-      ]
+      ],
+      "question": "The train’s canceled and the next one’s in two hours. What do you do with the time?",
+      "deepen": "Which part of your backup plan was good enough to keep?",
+      "contrast": "When plans change at the last minute, what makes the day a bit easier?"
     },
     "social": {
       "high": "time with other people can leave you energized",
@@ -186,13 +203,15 @@
         "solitary",
         "recharge"
       ],
-      "follow": "What’s a conversation you found yourself thinking about afterwards?",
-      "contrast": "What do you enjoy most about that time to yourself?",
+      "follow": "Who did you get chatting to recently in a place you didn’t expect?",
+      "contrast": "When the door closes and you’ve got the place to yourself, what’s the first thing you do?",
       "actions": [
         "meet new people",
         "talk to strangers",
         "make friends"
-      ]
+      ],
+      "question": "It’s Friday and you’ve got the evening free. Who, if anyone, would you like to spend it with?",
+      "deepen": "When did you mean to stay for ten minutes and end up staying for hours?"
     },
     "warmth": {
       "high": "you look for common ground even when you disagree",
@@ -210,7 +229,10 @@
         "blunt",
         "straightforward"
       ],
-      "follow": "What were you hoping the other person would take away from it?"
+      "follow": "When someone’s had a rough day, what’s your way of letting them know you’re there?",
+      "question": "A friend shows you a first draft they’re excited about. How do you tell them what you think?",
+      "deepen": "What’s something a friend once said that made a tricky conversation easier?",
+      "contrast": "When did saying exactly what you meant save you both a lot of time?"
     },
     "order": {
       "high": "you like having a plan you can count on",
@@ -244,14 +266,16 @@
         "unplanned",
         "unexpectedly"
       ],
-      "follow": "How does having that routine affect the rest of your day?",
-      "contrast": "What happened the last time you left the day open and followed your instincts?",
+      "follow": "What’s one thing you do the night before that makes the morning go better?",
+      "contrast": "What did you end up doing the last time you left a whole day open?",
       "actions": [
         "make lists",
         "plan ahead",
         "keep a checklist",
         "make a schedule"
-      ]
+      ],
+      "question": "If I peeked at tomorrow’s calendar, what would already be on it?",
+      "deepen": "What’s the funniest thing you’ve ever had to put on a reminder?"
     },
     "steady": {
       "high": "you can find a way to stay calm under pressure",
@@ -270,7 +294,10 @@
         "sensitive",
         "anxious"
       ],
-      "follow": "What helped you through that part?"
+      "follow": "When things get hectic, what’s the first thing you do to slow them down?",
+      "question": "When a day goes sideways, what helps you get a little breathing room?",
+      "deepen": "When did you surprise yourself by staying calm?",
+      "contrast": "After a long day, what helps you switch off, even for a few minutes?"
     },
     "open": {
       "high": "you’re drawn to experiences that change the way you see things",
@@ -288,7 +315,10 @@
         "traditions",
         "tradition"
       ],
-      "follow": "What did you notice that someone else might have missed?"
+      "follow": "What made you think, “Oh, I’ll give that a go”?",
+      "question": "What’s something you tried on a whim and ended up liking?",
+      "deepen": "What’s something you tried once that you’d take a friend along to now?",
+      "contrast": "What’s an old favorite you’re always happy to come back to?"
     },
     "practical": {
       "high": "you get satisfaction from making things with your hands",
@@ -322,14 +352,17 @@
         "theoretical",
         "conceptual"
       ],
-      "follow": "Which part would you happily spend another hour on?",
+      "follow": "Which bit had you so absorbed you lost track of time?",
       "actions": [
         "repair",
         "fix up",
         "build furniture",
         "make things by hand",
         "restore old"
-      ]
+      ],
+      "question": "What’s the last thing you made or fixed yourself, even a wobbly chair?",
+      "deepen": "What’s a little trick you learned the messy way?",
+      "contrast": "What sort of puzzle could keep you busy for a whole afternoon?"
     },
     "inquiry": {
       "high": "you like following a question until the pieces fit",
@@ -361,9 +394,9 @@
       "negative": [
         "applying"
       ],
-      "follow": "What question are you most curious about right now?",
+      "follow": "What are you trying to figure out these days, even away from your desk?",
       "reply": "It sounds like the open questions are part of the appeal.",
-      "again": "Was there a result you didn’t expect?",
+      "again": "When has an answer made you stop and check you’d read it right?",
       "actions": [
         "analyze",
         "analyse",
@@ -374,7 +407,10 @@
         "collect samples",
         "run experiments",
         "run a study"
-      ]
+      ],
+      "question": "What did you start looking up for five minutes and end up spending an hour on?",
+      "deepen": "What’s one thing you’ve found out that would surprise someone new to the subject?",
+      "contrast": "What’s a tip you tried straight away because it looked useful?"
     },
     "creative": {
       "high": "you like giving your own ideas a form other people can experience",
@@ -410,9 +446,9 @@
         "copying",
         "templates"
       ],
-      "follow": "How would I recognize your own touch in what you made?",
+      "follow": "What’s one little detail in your work that a friend would know was yours?",
       "reply": "I’d love to know more about what you make.",
-      "again": "What part of the process keeps pulling you back?",
+      "again": "If you could share one unfinished thing with a friend, which would you pick?",
       "actions": [
         "write stories",
         "write songs",
@@ -424,7 +460,10 @@
         "make music",
         "play guitar",
         "sculpt"
-      ]
+      ],
+      "question": "If you had a free afternoon to make something of your own, what would you start with?",
+      "deepen": "Where were you when the idea for your last piece came to you?",
+      "contrast": "What’s something you enjoyed learning to do by following someone else’s example?"
     },
     "helping": {
       "high": "you find reasons to show up when someone needs a hand",
@@ -445,11 +484,14 @@
         "independent",
         "independently"
       ],
-      "follow": "What made that feel worth giving your time to?",
+      "follow": "What’s a small favor you still remember doing for someone?",
       "actions": [
         "volunteer",
         "help out"
-      ]
+      ],
+      "question": "When friends ask you for a hand, what do they usually need?",
+      "deepen": "Who helped you out once in a way you’ve since passed on?",
+      "contrast": "What’s the sort of job you’d happily take home and do at your own pace?"
     },
     "enterprise": {
       "high": "you like finding a way to get someone interested in an idea",
@@ -469,7 +511,10 @@
         "behind",
         "backstage"
       ],
-      "follow": "How did you know what mattered to the other person?"
+      "follow": "What did you say that made them lean in a little?",
+      "question": "When did you last get someone excited about an idea, even just where to go for lunch?",
+      "deepen": "Which question from the other person caught you off guard?",
+      "contrast": "If someone else is doing the talking, what part would you like to take care of?"
     },
     "systems": {
       "high": "you like putting scattered information into a useful order",
@@ -494,7 +539,10 @@
         "unstructured",
         "paperwork"
       ],
-      "follow": "What’s a little habit that made the whole thing easier?"
+      "follow": "What’s the most unusual thing you’ve ever kept a list of?",
+      "question": "How would you find a receipt you needed from three months ago?",
+      "deepen": "When did a note you’d almost forgotten about save you some trouble?",
+      "contrast": "If someone took the paperwork off your hands, what would you get on with first?"
     },
     "initiative": {
       "high": "you’re willing to get something moving yourself",
@@ -513,12 +561,15 @@
         "joining",
         "instructions"
       ],
-      "follow": "Take me back to the beginning. What made you decide to take that first step?",
+      "follow": "What was the first thing you actually did to get it going?",
       "actions": [
         "founded",
         "launched my",
         "started my own"
-      ]
+      ],
+      "question": "What’s something you got started on your own, even a group chat that’s still going?",
+      "deepen": "Who was the first person you told, and how did they react?",
+      "contrast": "Think of something you joined halfway through. How did you find your place in it?"
     },
     "risk": {
       "high": "you’re willing to consider an uncertain outcome",
@@ -542,12 +593,14 @@
         "steady",
         "predictable"
       ],
-      "follow": "What was at stake for you when you made that choice?",
-      "contrast": "What mattered most to you to protect?",
+      "follow": "What tipped you into thinking, “I’m going to try it”?",
+      "contrast": "What made the safer choice worth it for you?",
       "actions": [
         "took a risk",
         "risked"
-      ]
+      ],
+      "question": "When did you last take a chance on something you weren’t sure would work?",
+      "deepen": "What did you have in mind in case it went wrong?"
     },
     "experiment": {
       "high": "you’re trying things out and seeing what works",
@@ -572,13 +625,16 @@
         "privately",
         "planning"
       ],
-      "follow": "What surprised you once you saw how it worked in practice?",
+      "follow": "What happened on the first try that you hadn’t planned for?",
       "actions": [
         "built a prototype",
         "tested a prototype",
         "tried out a prototype",
         "piloted"
-      ]
+      ],
+      "question": "What have you tried out on a tiny scale first, like making just one sample?",
+      "deepen": "If I saw the first version next to today’s, what would jump out at me?",
+      "contrast": "What do you like to get right before you show someone a first version?"
     },
     "opportunity": {
       "high": "you pay attention to the trouble people run into",
@@ -595,12 +651,15 @@
       "negative": [
         "vision"
       ],
-      "follow": "What did you see that made the problem feel real to you?",
+      "follow": "What’s a little annoyance you’ve seen people work around over and over?",
       "actions": [
         "interviewed customers",
         "interviewed users",
         "interviewed clients"
-      ]
+      ],
+      "question": "What’s something people put up with that you’d love to make easier?",
+      "deepen": "Who would you want to try it first, and why them?",
+      "contrast": "What’s something you’d make just because you’ve always wanted one yourself?"
     },
     "persist": {
       "high": "you’re willing to keep going through setbacks",
@@ -630,7 +689,10 @@
         "drop",
         "moving"
       ],
-      "follow": "How did you decide how much more to put into it?"
+      "follow": "What got you to give it one more go that day?",
+      "question": "What’s something that took a few tries before you got the hang of it?",
+      "deepen": "Which early attempt would make a good story now?",
+      "contrast": "What opened up for you once you decided to move on?"
     },
     "sales": {
       "high": "you’ve been involved in turning interest into a sale",
@@ -653,12 +715,15 @@
       "negative": [
         "unsold"
       ],
-      "follow": "What was the moment you learned most about the other side of a deal?",
+      "follow": "What’s a question a buyer asked that took you by surprise?",
       "actions": [
         "sold",
         "negotiated a contract",
         "closed a deal"
-      ]
+      ],
+      "question": "What’s the first thing you remember selling, even if it was just a slice of cake?",
+      "deepen": "What do you remember about the first price you had to name out loud?",
+      "contrast": "What have you made or done that someone else was glad to have, even as a favor?"
     },
     "money": {
       "high": "you’ve had to make choices about where the money goes",
@@ -686,14 +751,17 @@
       "negative": [
         "inexperienced"
       ],
-      "follow": "What did you want to protect when money entered the picture?",
+      "follow": "Which cost turned out to be worth every penny?",
       "actions": [
         "managed the budget",
         "managed our budget",
         "handled payroll",
         "kept the books",
         "manage cash flow"
-      ]
+      ],
+      "question": "When you had a little money to spend on a project, what came first?",
+      "deepen": "What’s the expense that caught you by surprise when you added it all up?",
+      "contrast": "If someone else takes care of the budget, what part do you like to handle?"
     },
     "people": {
       "high": "you’ve had a hand in putting a team together",
@@ -710,12 +778,15 @@
       "negative": [
         "inexperienced"
       ],
-      "follow": "What have you learned about the kind of person you work well with?",
+      "follow": "What helped you spot someone who’d be good to work with?",
       "actions": [
         "hired",
         "recruited",
         "interviewed candidates"
-      ]
+      ],
+      "question": "Think of someone you enjoyed working with. What did you notice about them on day one?",
+      "deepen": "What’s one thing you do for a new person that you wish someone had done for you?",
+      "contrast": "When you were the new person, who helped you feel at home?"
     },
     "product": {
       "high": "you’ve helped shape a product that people use",
@@ -732,7 +803,10 @@
       "negative": [
         "inexperienced"
       ],
-      "follow": "How did you decide what deserved to be included and what could wait?"
+      "follow": "What’s something people used in a completely different way than you expected?",
+      "question": "What’s a change you’ve suggested to something you use, even a tiny one?",
+      "deepen": "Which little change got a bigger reaction than you expected?",
+      "contrast": "What’s something you use all the time that you’d change in a heartbeat?"
     },
     "operations": {
       "high": "you’ve looked after the day-to-day running of a business",
@@ -748,11 +822,14 @@
       "negative": [
         "inexperienced"
       ],
-      "follow": "What went on behind the scenes that others rarely saw?",
+      "follow": "What’s the part of the day that takes the most juggling?",
       "actions": [
         "scheduled deliveries",
         "managed inventory"
-      ]
+      ],
+      "question": "Think of a busy day at work. What needs to be ready before everyone arrives?",
+      "deepen": "When does a five-minute delay turn into an hour of catching up?",
+      "contrast": "What part of a normal workday do people usually come to you about?"
     },
     "autonomy": {
       "high": "having a choice in how you spend your time matters to you",
@@ -769,7 +846,10 @@
         "belonging",
         "shared"
       ],
-      "follow": "What did you want to keep in your own hands?"
+      "follow": "When you get to pick your own hours, what gets a spot on the calendar first?",
+      "question": "Which bit of your week would you really miss getting to plan for yourself?",
+      "deepen": "When did you last turn something down to keep that bit of freedom?",
+      "contrast": "Who do you like to talk things over with before making a big decision?"
     },
     "care": {
       "high": "your choices leave room for the people you care about",
@@ -796,7 +876,10 @@
         "self-reliance",
         "myself"
       ],
-      "follow": "What’s one small moment with them that you’re glad you didn’t miss?"
+      "follow": "What’s a small moment with someone you care about that’s worth rearranging your day for?",
+      "question": "Whose plans do you usually think about when you’re arranging your week?",
+      "deepen": "What’s a little routine you share that you’d miss if it stopped?",
+      "contrast": "What’s something you’re glad you can now do for yourself?"
     },
     "fairness": {
       "high": "you notice when someone isn’t getting a fair chance",
@@ -815,7 +898,10 @@
         "results",
         "performance"
       ],
-      "follow": "What would a good outcome have looked like for everyone involved?"
+      "follow": "When did you notice someone getting left out of the conversation?",
+      "question": "Three people did very different jobs on one project. How would you share the credit?",
+      "deepen": "What’s a small change you’ve seen that gave someone a fairer chance?",
+      "contrast": "What’s a piece of hard work you wish more people had noticed?"
     },
     "security": {
       "high": "you value having something steady to come back to",
@@ -833,7 +919,10 @@
         "unpredictable",
         "change"
       ],
-      "follow": "What was the one thing you hoped would stay the same?"
+      "follow": "What’s the most ordinary part of your day you’re glad you can count on?",
+      "question": "If you moved tomorrow, what piece of your daily routine would come with you?",
+      "deepen": "When did having that settled give you the nerve to try something new?",
+      "contrast": "What’s a change you made, big or small, that gave you a fresh start?"
     },
     "achievement": {
       "high": "having a difficult goal gives you something to reach for",
@@ -851,7 +940,10 @@
         "enough",
         "simple"
       ],
-      "follow": "What felt like success to you, even if no one else noticed?"
+      "follow": "What’s the small victory you remember best on the way there?",
+      "question": "What’s a win you still smile about, even if nobody else knew it was a big deal?",
+      "deepen": "When you finally hit a goal, who gets the first message?",
+      "contrast": "What does a day you’re perfectly happy with look like?"
     },
     "purpose": {
       "high": "you hope what you do will make a difference beyond your own life",
@@ -868,7 +960,10 @@
       "negative": [
         "personal"
       ],
-      "follow": "Who would you most like to benefit from what you do?"
+      "follow": "When did you get to see the difference it made to someone?",
+      "question": "Whose day would you most like to make a little easier through what you do?",
+      "deepen": "What would you love to hear someone say a year after you helped them?",
+      "contrast": "What does your work make possible for you outside working hours?"
     },
     "agency": {
       "high": "you look for the part of a situation you can change",
@@ -885,7 +980,10 @@
         "accepting",
         "chance"
       ],
-      "follow": "What part of the outcome do you think was down to you?"
+      "follow": "What’s one small move you made that changed what happened next?",
+      "question": "Think of a day that started badly and got better. What turned it around?",
+      "deepen": "Where would you be now if you hadn’t taken that first step?",
+      "contrast": "When did a lucky break change your plans for the day?"
     },
     "trust": {
       "high": "you’re willing to give someone the benefit of the doubt",
@@ -902,8 +1000,10 @@
         "check",
         "careful"
       ],
-      "follow": "What small gesture made the biggest difference to how you saw them?",
-      "contrast": "What helps you feel comfortable relying on someone?"
+      "follow": "When did taking someone at their word work out particularly well?",
+      "contrast": "What does someone do, little by little, that helps you start counting on them?",
+      "question": "What would put you at ease about lending a new neighbor your favorite tool?",
+      "deepen": "What’s a tiny promise someone kept that you still remember?"
     },
     "optimism": {
       "high": "you can see a possibility even when things are difficult",
@@ -920,7 +1020,10 @@
         "worst",
         "failure"
       ],
-      "follow": "What are you watching for as things unfold?"
+      "follow": "What’s one small thing you’ve seen lately that gives you hope?",
+      "question": "When plans fall through, what do you usually tell yourself on the way home?",
+      "deepen": "When did something that looked like bad news turn out surprisingly well?",
+      "contrast": "When has thinking ahead about what might go wrong saved you a headache?"
     },
     "perspective": {
       "high": "you make room for a different point of view",
@@ -936,7 +1039,10 @@
         "convictions",
         "firm"
       ],
-      "follow": "Was there a moment that changed how you saw it?"
+      "follow": "What did someone say that made you look at it a second time?",
+      "question": "What’s something you’d happily disagree with your younger self about?",
+      "deepen": "What would have surprised the old you most about how you see it now?",
+      "contrast": "Which opinion of yours has survived plenty of dinner table debates?"
     },
     "community": {
       "high": "you see what people can do when they join forces",
@@ -953,7 +1059,10 @@
         "independently",
         "individual"
       ],
-      "follow": "How did you decide which part was yours to take on?"
+      "follow": "How did the first few people get involved?",
+      "question": "What’s something people on your street could do together to make it a nicer place to live?",
+      "deepen": "What brought people back after the first get-together?",
+      "contrast": "What’s one thing you’ve seen a single person change just by getting started?"
     },
     "reading": {
       "high": "you like getting absorbed in what you read",
@@ -973,14 +1082,16 @@
         "nonfiction"
       ],
       "negative": [],
-      "follow": "What was it about the writing that drew you in?",
-      "contrast": "How do you prefer to get into a story or an idea?",
+      "follow": "Which scene or line from something you’ve read would you love to show me?",
+      "contrast": "What’s a story you got hooked on through a screen or a pair of headphones?",
       "reply": "I’d love to hear about something you’ve read that stayed with you.",
       "actions": [
         "read novels",
         "read fiction",
         "read books"
-      ]
+      ],
+      "question": "What’s the last thing you read that made you want to tell someone about it?",
+      "deepen": "How did you find the last book you couldn’t put down?"
     },
     "arts": {
       "high": "art has a place in how you experience the world",
@@ -1009,7 +1120,10 @@
       "negative": [
         "elsewhere"
       ],
-      "follow": "What’s the last thing you saw or heard that caught you by surprise?"
+      "follow": "What’s the last thing you saw or heard that made you want to share it with someone?",
+      "question": "What’s a song or a scene that takes you straight back to a particular day?",
+      "deepen": "Which scene, song or painting would you go back to for a second look or listen?",
+      "contrast": "You’ve got a whole evening to yourself. How would you spend it?"
     },
     "science": {
       "high": "you like finding out how the world works",
@@ -1030,7 +1144,10 @@
       "negative": [
         "everyday"
       ],
-      "follow": "What have you come across lately that you wanted someone to explain?"
+      "follow": "What’s a little fact you learned recently that made you want to tell someone?",
+      "question": "What’s something ordinary, like a soap bubble, that’s made you wonder how it works?",
+      "deepen": "What’s one thing you see differently now that you know how it works?",
+      "contrast": "What’s something you figured out just by trying it for yourself?"
     },
     "humanities": {
       "high": "you enjoy ideas that put our own time in perspective",
@@ -1048,7 +1165,10 @@
         "present",
         "current"
       ],
-      "follow": "What connection to your own life did you find there?"
+      "follow": "Which idea or story from the past do you still bring up with friends?",
+      "question": "If you could drop in on an ordinary day in another century, where would you go?",
+      "deepen": "What’s an old argument you still hear people having today?",
+      "contrast": "What’s happening around you right now that you’d like to know more about?"
     },
     "learning": {
       "high": "you make time to pick up new skills on your own",
@@ -1071,7 +1191,7 @@
         "existing",
         "already"
       ],
-      "follow": "What would you love to be able to do a year from now?",
+      "follow": "What could you finally do on your own that first felt impossible?",
       "reply": "I’m curious about how you picked that up.",
       "actions": [
         "learn",
@@ -1081,7 +1201,10 @@
         "take courses",
         "taught myself",
         "teach myself"
-      ]
+      ],
+      "question": "What have you taught yourself lately, even something as small as a new way to fold a shirt?",
+      "deepen": "What helped you get past the awkward first few tries?",
+      "contrast": "What’s a skill you’ve had for ages that still comes in handy?"
     },
     "movement": {
       "high": "you enjoy being physically active",
@@ -1107,7 +1230,7 @@
         "rest",
         "resting"
       ],
-      "follow": "What keeps you coming back to that activity?",
+      "follow": "What’s the part you look forward to most once you get going?",
       "actions": [
         "play football",
         "play soccer",
@@ -1117,7 +1240,10 @@
         "exercise",
         "jog",
         "run marathons"
-      ]
+      ],
+      "question": "What gets you moving on a day off, even if it’s just a walk to get coffee?",
+      "deepen": "When did you last finish feeling better than when you started?",
+      "contrast": "What’s your favorite way to put your feet up for an hour?"
     },
     "nature": {
       "high": "being outdoors means something to you",
@@ -1146,14 +1272,17 @@
         "indoors",
         "inside"
       ],
-      "follow": "What do you find yourself noticing when you’re out there?",
+      "follow": "What’s the first sound you notice when you’re out there?",
       "reply": "You seem to find a lot to notice outdoors.",
       "actions": [
         "watch wildlife",
         "watch birds",
         "hike",
         "camp outdoors"
-      ]
+      ],
+      "question": "If you could step outside and be anywhere for a while, where would you go?",
+      "deepen": "If you took a friend along, what would you want to show them first?",
+      "contrast": "It’s raining and you’ve got the afternoon indoors. What would make it a good one?"
     },
     "travel": {
       "high": "you enjoy discovering new places",
@@ -1179,13 +1308,16 @@
         "neighborhood",
         "local"
       ],
-      "follow": "What’s a little detail you still remember from a place you visited?",
+      "follow": "What’s one detail from a trip you can still picture, even a snack at a station?",
       "actions": [
         "travel",
         "explore new",
         "visit new",
         "backpack"
-      ]
+      ],
+      "question": "What’s a place you visited that felt quite different from the photos?",
+      "deepen": "Where did a wrong turn or a change of plans take you?",
+      "contrast": "If I had a day in your neighborhood, where would you send me first?"
     },
     "mediate": {
       "high": "you look for a way through disagreements that both sides can live with",
@@ -1202,7 +1334,10 @@
         "debate",
         "argue"
       ],
-      "follow": "What helped the other person feel heard, if anything?"
+      "follow": "What got people talking to each other again?",
+      "question": "Two friends have gone quiet after an argument. What do you usually do next, if anything?",
+      "deepen": "What was the first small thing both sides could agree on?",
+      "contrast": "When was it a relief to say out loud what you disagreed about?"
     },
     "resource": {
       "high": "you find ways to work with what you already have",
@@ -1219,7 +1354,10 @@
         "funding",
         "resources"
       ],
-      "follow": "What was the first thing you decided you could do without?"
+      "follow": "What’s the most unlikely thing you found a use for?",
+      "question": "When did you last use something in a pinch, like a bottle for a rolling pin?",
+      "deepen": "If you had twice the budget, which little workaround would you still keep?",
+      "contrast": "What’s the one thing you’d want in place before starting?"
     },
     "marketing": {
       "high": "you have some experience in marketing",
@@ -1235,11 +1373,14 @@
       "negative": [
         "unfamiliar"
       ],
-      "follow": "What part of that work did you enjoy, if any?",
+      "follow": "Which message got a reply from someone you weren’t expecting?",
       "actions": [
         "ran ads",
         "ran a campaign"
-      ]
+      ],
+      "question": "How did someone you didn’t know first hear about what you do?",
+      "deepen": "What did you try once that you’d skip next time?",
+      "contrast": "What’s the last thing a friend recommended that you actually tried?"
     },
     "retention": {
       "high": "you’ve had to take care of customers after the sale",
@@ -1253,11 +1394,14 @@
       "negative": [
         "unfamiliar"
       ],
-      "follow": "What did you hear from them after that?",
+      "follow": "What’s a conversation with a customer you still remember after closing time?",
       "actions": [
         "handled refunds",
         "resolved complaints"
-      ]
+      ],
+      "question": "When someone comes back with a problem after buying something, what part do you play, if any?",
+      "deepen": "When did a small fix make a big difference to someone who was about to leave?",
+      "contrast": "As a customer, what’s a little thing someone did that brought you back?"
     },
     "horizon": {
       "high": "you look at how choices might play out years from now",
@@ -1272,7 +1416,10 @@
         "immediate",
         "today"
       ],
-      "follow": "Who else did you picture being affected down the line?"
+      "follow": "What do you hope someone will still be enjoying years from now?",
+      "question": "What are you doing this week that you hope you’ll be glad of next year?",
+      "deepen": "Which choice from years ago are you especially grateful for today?",
+      "contrast": "What would you be relieved to have sorted out by the end of today?"
     },
     "languages": {
       "high": "you enjoy moving between languages",
@@ -1292,12 +1439,15 @@
       "negative": [
         "translations"
       ],
-      "follow": "Was there a phrase that clicked only after you heard someone use it?",
+      "follow": "What’s a phrase that only made sense once you heard someone use it?",
       "actions": [
         "translate",
         "interpret between",
         "practice speaking"
-      ]
+      ],
+      "question": "What’s a word you love saying, in any language, just for the sound of it?",
+      "deepen": "What would you love to be able to say without stopping to translate in your head?",
+      "contrast": "What’s a saying you grew up with that you still use all the time?"
     },
     "media": {
       "high": "you like hearing a story unfold through interviews or documentaries",
@@ -1312,7 +1462,10 @@
       "negative": [
         "written"
       ],
-      "follow": "Which detail stayed with you after it ended?"
+      "follow": "What did someone say that stayed with you after it ended?",
+      "question": "What’s the last interview or documentary you ended up telling a friend about?",
+      "deepen": "What did you find yourself looking up afterwards?",
+      "contrast": "What’s your favorite way to pass the time on a long journey?"
     },
     "reasoning": {
       "high": "you like to check what a claim rests on",
@@ -1330,7 +1483,10 @@
         "instinct",
         "gut"
       ],
-      "follow": "What made one account more convincing to you?"
+      "follow": "What did you check first the last time a story sounded a little too good to be true?",
+      "question": "Two friends tell very different versions of the same story. How do you make sense of it?",
+      "deepen": "When did checking a detail send you in a completely different direction?",
+      "contrast": "What’s a time you went with your gut and were glad you did?"
     }
   },
   "patterns": {
@@ -1355,40 +1511,40 @@
       "I’m wondering about two sides of this. Sometimes it seems that {a}, yet here it sounds like {b}. How much depends on the situation?"
     ],
     "bridge": [
-      "How do those two things fit together for you?",
-      "What would that look like on an ordinary day?",
-      "Which part of that feels most like you?",
-      "When do you find yourself doing things differently?",
-      "How did you discover that about yourself?",
-      "Where else have you noticed that combination?"
+      "When have those two gone together, even just for an afternoon?",
+      "If I’d been there, what would I have seen you doing?",
+      "Which of those came up most recently?",
+      "When did you last have to choose between the two?",
+      "What’s a moment that comes to mind when you hear that?",
+      "Which one would a friend be more likely to notice?"
     ],
     "review": [
-      "Where does that fit, and where am I off?",
-      "Which part feels closest to you right now?",
-      "If you could add one detail to that picture, what would it be?",
-      "Which of those would you like to talk about a bit more?",
-      "What would you put differently, if anything?"
+      "What did I get right, if anything?",
+      "Which one would a close friend spot straight away?",
+      "What’s one thing you’d add that I’ve missed?",
+      "Which of those has the best story behind it?",
+      "Which bit would you change if you were telling the story?"
     ]
   },
   "context": {
     "inquiry": {
-      "team": "When you and your team are exploring a question, what part do you usually take on?",
-      "science": "What are you trying to figure out at the moment?"
+      "team": "When your team gets curious about something, what do you usually dig into first?",
+      "science": "What’s a question you’ve been chasing lately, even when you’re away from your desk?"
     },
     "mentor": {
-      "team": "What did you learn from the last person you helped on the team?"
+      "team": "What’s the last thing a teammate you were helping ended up teaching you?"
     },
     "experiment": {
-      "opportunity": "What did someone do with the first version that you hadn’t expected?"
+      "opportunity": "What did someone do with the first version that you’d never thought to try?"
     },
     "creative": {
-      "arts": "What was the last thing you made that felt completely yours?"
+      "arts": "What’s something you saw or heard that made you want to make your own version?"
     },
     "risk": {
-      "initiative": "What made it feel worth taking that chance at the time?"
+      "initiative": "What happened the day you thought, “All right, I’ll take the chance”?"
     },
     "reading": {
-      "humanities": "What’s one idea from your reading that has changed how you see things?"
+      "humanities": "What’s an idea you read about that you ended up bringing up over dinner?"
     }
   },
   "vocabulary": {
