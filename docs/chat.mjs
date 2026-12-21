@@ -1,3 +1,4 @@
+import {attachProfile} from './profile.mjs?v=b05e13f9a373b5fb'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
@@ -45,6 +46,7 @@ let openTours=params.has("demos")
 const languages=attachLanguages({note:el('language-note'),input,onChange:update})
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 el('active-profile').parentNode.hidden=true
+attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:true})
 el('active-reader').textContent=directNL?'Direct':readerName
 if(directNL)el('active-reader').parentNode.dataset.tip='Direct text · '+readerName+' supplies values'
 el('active-mode').textContent=prefs.mode

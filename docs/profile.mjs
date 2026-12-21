@@ -64,7 +64,7 @@ function radar(group,large=false,selected){
   return svg
 }
 
-export function attachProfile(groups,frameworks){
+export function attachProfile(groups,frameworks,{preview=false}={}){
   const view=el('profile-view'),tabs=el('view-tabs')
   const empty=()=>({turn:0,asked:0,active:false,groups})
   let data=empty(),groupId=groups[0].id,axisId
@@ -91,7 +91,8 @@ export function attachProfile(groups,frameworks){
     choose(e.key==='Home'?'diagram':e.key==='End'?'profile':view.hidden?'profile':'diagram')
     tabs.querySelector('[aria-selected=true]').focus()
   }
-  tabs.hidden=el('profile-notice').hidden=false
+  tabs.hidden=false
+  view.classList.toggle('preview',preview)
   function draw(){
     const g=data.groups.find(g=>g.id===groupId)
     const axes=data.groups.flatMap(g=>g.axes)
@@ -100,9 +101,9 @@ export function attachProfile(groups,frameworks){
     const hero=tag('div','','profile-head')
     const copy=tag('div')
     copy.append(tag('div',data.asked?'Your stories · '+data.turn+(data.turn===1?' answer':' answers'):'Profile · 8 charts','eyebrow'),
-      tag('h2',data.asked?'Your profile':'What will show up here?'))
+      tag('h2',preview?'Explore your profile':data.asked?'Your profile':'What will show up here?'))
     hero.append(copy)
-    const line=tag('p',data.asked?
+    const line=tag('p',preview?'Chart preview · The current chat cannot score these dimensions yet. Choose a chart to explore its axes.':data.asked?
       found+' from your words · '+guesses+' possible links. Choose a dimension to see what led to it.':
       'Your first story is enough to begin. Pick a chart to see what it means. Unexplored areas stay blank.','profile-note')
     if(data.asked&&data.turn){
@@ -112,7 +113,15 @@ export function attachProfile(groups,frameworks){
     const privacy=tag('p','Rough estimates for reflection. Both ends of each scale are valid. Profile replies stay in memory and are excluded from chat and world downloads. Reload to start over.','profile-privacy')
     const cards=tag('div','','profile-grid')
     for(const [i,item] of data.groups.entries()){
-      const tile=button('',()=>{focus(item);view.scrollTop=data.asked?0:view.querySelector('.profile-panel').offsetTop},'profile-tile')
+      const tile=button('',()=>{
+        const offset=cards.scrollLeft
+        focus(item)
+        const next=view.querySelector('.profile-grid')
+        next.scrollLeft=offset
+        next.children[i].focus({preventScroll:true})
+        if(preview)next.children[i].scrollIntoView({block:'nearest',inline:'nearest'})
+        else view.scrollTop=data.asked?0:view.querySelector('.profile-panel').offsetTop
+      },'profile-tile')
       tile.style.setProperty('--tone',palette[i%palette.length])
       tile.setAttribute('aria-pressed',String(item===g))
       const info=tag('span')
@@ -154,11 +163,11 @@ export function attachProfile(groups,frameworks){
       legend.append(b)
     }
     body.append(radar(g,true,selected?.id),legend)
-    panel.append(top,body,tag('div','● From your words     ○ Possible link     — Still open','radar-key'))
+    panel.append(top,body,tag('div',preview?'Select a dimension to see both ends of the scale.':'● From your words     ○ Possible link     — Still open','radar-key'))
     if(selected){
       const a=selected
       const detail=tag('div','','profile-detail')
-      detail.append(tag('strong',a.low+'  0  →  100  '+a.name))
+      detail.append(tag('strong',a.low+(preview?'  1  →  5  ':'  0  →  100  ')+a.name))
       if(a.hint){
         const sources=a.hint.sources.map(id=>axes.find(x=>x.id===id))
         detail.append(tag('p',(a.hint.kind==='model'?'Model estimate':'Possible link')+' from '+sources.map(x=>x.name).join(' + ')+'. '+a.hint.reason))
@@ -199,7 +208,8 @@ export function attachProfile(groups,frameworks){
       }
       view.append(list)
     }
-    if(!data.asked)view.append(privacy,cards,panel)
+    if(preview)view.append(cards,panel)
+    else if(!data.asked)view.append(privacy,cards,panel)
     else{
       view.append(cards,panel,privacy)
       const chosen=cards.querySelector('[aria-pressed=true]')

@@ -99,3 +99,29 @@
 .profile-trace pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .profile-goals{display:grid;gap:.2rem;background:#edf7f3;color:#124a40;padding:.5rem .75rem;border-left:3px solid #126a61;border-radius:6px;margin:0 0 9px;overflow-wrap:anywhere;font-size:.9rem}
 .profile-goals strong{font-size:.76rem;letter-spacing:.02em}
+
+#profile-view.preview{overscroll-behavior:contain}
+.preview .profile-note{margin:4px 0 12px}
+.preview .radar-line span:nth-child(2){overflow-wrap:anywhere}
+#view-tabs button:focus-visible,#profile-view button:focus-visible{outline:2px solid var(--deep);outline-offset:-2px}
+@container (max-width:720px){
+ .preview .profile-head{display:none}
+ .preview .profile-grid{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-block:2px 6px;margin:0 0 4px}
+ #profile-view.preview .profile-tile{scroll-snap-align:start;flex:0 0 132px;flex-direction:row;gap:4px;padding:5px;font-size:.73rem}
+ .preview .profile-tile svg{width:36px}
+ .preview .profile-tile small{display:none}
+ .preview .profile-note{margin:0 0 5px;font-size:.76rem}
+ .preview .radar-body svg{max-height:170px}
+ .preview .radar-body{grid-template-columns:40% minmax(0,1fr)}
+ .preview .profile-panel-title p{font-size:.76rem}
+ .preview .profile-basis{margin-top:3px}
+ .preview .profile-panel{padding:8px}
+ .preview .radar-list{gap:1px}
+ #profile-view.preview .radar-line{grid-template-columns:20px minmax(0,1fr) 12px;padding:2px 0}
+}
+@media(max-width:760px){
+ #view-tabs{flex:none;gap:10px;padding-inline:9px}
+ #view-tabs button{min-height:35px;padding:6px 12px;font-size:.83rem}
+ .drawing .workspace:has(#board[data-view=profile]){grid-template-rows:52% auto minmax(0,1fr)}
+ #profile-view{scrollbar-gutter:auto}
+}
