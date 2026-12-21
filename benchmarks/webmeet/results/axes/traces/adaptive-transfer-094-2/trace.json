@@ -1,0 +1,1145 @@
+{
+  "job": "job-c26e88e55545",
+  "id": "adaptive-transfer-094",
+  "turn": 2,
+  "question": "What did you start without anyone asking you to?",
+  "reply": "The lifts, really. I pinned a note up in the chipper offering seats to Croke Park, nobody asked me to. Now four lads pile in every Sunday. Trouble is they've the radio drowned out, so I bring an earpiece and a spare tyre.",
+  "syntax": "@w1 syntax.nominal dependent=\"The\" head=\"lifts\"\n@w2 syntax.clause form=fragment modifier=\"really\" complement=$w1\n@w3 syntax.nominal head=\"I\"\n@w4 syntax.clause form=declarative verb=\"pinned\" modifier=\"up\" subject=$w3 complement=$w5\n@w5 syntax.nominal dependent=\"a\" head=\"note\"\n@w6 syntax.relation marker=\"in\" from=$w4 to=$w7\n@w7 syntax.nominal dependent=\"the\" head=\"chipper\"\n@w8 syntax.clause form=nonfinite verb=\"offering\" complement=$w9\n@w9 syntax.nominal head=\"seats\"\n@w10 syntax.relation marker=\"to\" from=$w8 to=$w11\n@w11 syntax.nominal dependent=\"Croke\" head=\"Park\"\n@w12 syntax.nominal head=\"nobody\"\n@w13 syntax.clause form=declarative verb=\"asked\" modifier=\"to\" subject=$w12 complement=$w14\n@w14 syntax.nominal head=\"me\"\n@w15 syntax.relation from=$w4 to=$w8\n@w16 syntax.clause form=fragment modifier=\"Now\" complement=$w17\n@w17 syntax.nominal dependent=\"four\" dependent=\"lads\" head=\"pile\"\n@w18 syntax.relation marker=\"in\" from=$w17 to=$w19\n@w19 syntax.nominal dependent=\"every\" head=\"Sunday\"\n@w20 syntax.nominal head=\"Trouble\"\n@w21 syntax.clause form=declarative verb=\"is\" subject=$w20\n@w22 syntax.nominal head=\"they\"\n@w23 syntax.clause form=declarative verb=\"'ve\" subject=$w22 complement=$w24\n@w24 syntax.nominal dependent=\"the\" head=\"radio\"\n@w25 syntax.clause form=nonfinite verb=\"drowned\" modifier=\"out\"\n@w26 syntax.relation marker=\"so\" from=$w21 to=$w28\n@w27 syntax.nominal head=\"I\"\n@w28 syntax.clause form=declarative verb=\"bring\" subject=$w27 complement=$w30\n@w29 syntax.nominal dependent=\"an\" head=\"earpiece\"\n@w30 syntax.coordination conjunction=\"and\" conjunct=$w29 conjunct=$w31\n@w31 syntax.nominal dependent=\"a\" dependent=\"spare\" head=\"tyre\"\n@w32 syntax.relation from=$w21 to=$w23\n@w33 syntax.relation from=$w24 to=$w25",
+  "previousProfile": {
+    "observations": [
+      {
+        "id": "profile.observation.1.2",
+        "axis": "persist",
+        "score": 5,
+        "turn": 1,
+        "basis": "stated",
+        "source": "u0.w37",
+        "answer": "profile.answer.1.0"
+      }
+    ],
+    "axes": {
+      "persist": 5
+    },
+    "questions": [
+      {
+        "id": "profile.question.0.0",
+        "turn": 0,
+        "axis": "persist",
+        "prompt": "What told you to keep going, or to let go, the last time something got hard?",
+        "status": "answered"
+      },
+      {
+        "id": "profile.question.1.3",
+        "turn": 1,
+        "axis": "initiative",
+        "prompt": "What did you start without anyone asking you to?",
+        "status": null
+      }
+    ]
+  },
+  "availableSources": [
+    "@source.2.u0.w1 profile.source turn=2 wire=\"u0.w1\"",
+    "@source.2.u0.w2 profile.source turn=2 wire=\"u0.w2\"",
+    "@source.2.u0.w3 profile.source turn=2 wire=\"u0.w3\"",
+    "@source.2.u0.w4 profile.source turn=2 wire=\"u0.w4\"",
+    "@source.2.u0.w5 profile.source turn=2 wire=\"u0.w5\"",
+    "@source.2.u0.w6 profile.source turn=2 wire=\"u0.w6\"",
+    "@source.2.u0.w7 profile.source turn=2 wire=\"u0.w7\"",
+    "@source.2.u0.w8 profile.source turn=2 wire=\"u0.w8\"",
+    "@source.2.u0.w9 profile.source turn=2 wire=\"u0.w9\"",
+    "@source.2.u0.w10 profile.source turn=2 wire=\"u0.w10\"",
+    "@source.2.u0.w11 profile.source turn=2 wire=\"u0.w11\"",
+    "@source.2.u0.w12 profile.source turn=2 wire=\"u0.w12\"",
+    "@source.2.u0.w13 profile.source turn=2 wire=\"u0.w13\"",
+    "@source.2.u0.w14 profile.source turn=2 wire=\"u0.w14\"",
+    "@source.2.u0.w15 profile.source turn=2 wire=\"u0.w15\"",
+    "@source.2.u0.w16 profile.source turn=2 wire=\"u0.w16\"",
+    "@source.2.u0.w17 profile.source turn=2 wire=\"u0.w17\"",
+    "@source.2.u0.w18 profile.source turn=2 wire=\"u0.w18\"",
+    "@source.2.u0.w19 profile.source turn=2 wire=\"u0.w19\"",
+    "@source.2.u0.w20 profile.source turn=2 wire=\"u0.w20\"",
+    "@source.2.u0.w21 profile.source turn=2 wire=\"u0.w21\"",
+    "@source.2.u0.w22 profile.source turn=2 wire=\"u0.w22\"",
+    "@source.2.u0.w23 profile.source turn=2 wire=\"u0.w23\"",
+    "@source.2.u0.w24 profile.source turn=2 wire=\"u0.w24\"",
+    "@source.2.u0.w25 profile.source turn=2 wire=\"u0.w25\"",
+    "@source.2.u0.w26 profile.source turn=2 wire=\"u0.w26\"",
+    "@source.2.u0.w27 profile.source turn=2 wire=\"u0.w27\"",
+    "@source.2.u0.w28 profile.source turn=2 wire=\"u0.w28\"",
+    "@source.2.u0.w29 profile.source turn=2 wire=\"u0.w29\"",
+    "@source.2.u0.w30 profile.source turn=2 wire=\"u0.w30\"",
+    "@source.2.u0.w31 profile.source turn=2 wire=\"u0.w31\"",
+    "@source.2.u0.w32 profile.source turn=2 wire=\"u0.w32\"",
+    "@source.2.u0.w33 profile.source turn=2 wire=\"u0.w33\""
+  ],
+  "annotation": {
+    "rater": "job-b43a1f45ff7c",
+    "raw": {
+      "observations": [
+        {
+          "dimension": "initiative",
+          "choice": "A",
+          "word": "pinned",
+          "strong": false,
+          "stated": true
+        },
+        {
+          "dimension": "helping",
+          "choice": "B",
+          "word": "offering",
+          "strong": false,
+          "stated": false
+        },
+        {
+          "dimension": "community",
+          "choice": "A",
+          "word": "lifts",
+          "strong": false,
+          "stated": false
+        }
+      ]
+    },
+    "rejected": [
+      {
+        "id": "helping",
+        "score": 4,
+        "reason": "noReference"
+      },
+      {
+        "id": "community",
+        "score": 4,
+        "reason": "noReference"
+      }
+    ],
+    "targets": "@t1 tool.profile-close question=$profile.question.1.3 status=$status.answered @t2 tool.profile-observe axis=$axis.initiative score=$score.4 source=$source.2.u0.w4 @t3 tool.profile-ask action=$action.continue"
+  },
+  "results": {
+    "wireVSS": {
+      "weights": "924381aeb996599b208154cf22bdf840685f18d76f885d5377c480f95c7c7c61",
+      "decisions": 1,
+      "calls": [
+        {
+          "type": "tool.profile-close",
+          "args": {
+            "question": "profile.question.1.3",
+            "status": "status.answered"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.lead",
+            "score": "score.1",
+            "source": "source.2.u0.w28"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.team",
+            "score": "score.5",
+            "source": "source.2.u0.w25"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.craft",
+            "score": "score.5",
+            "source": "source.2.u0.w17"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.execute",
+            "score": "score.2",
+            "source": "source.2.u0.w25"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.mentor",
+            "score": "score.3",
+            "source": "source.2.u0.w4"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.adaptive",
+            "score": "score.4",
+            "source": "source.2.u0.w4"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.social",
+            "score": "score.4",
+            "source": "source.2.u0.w19"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.warmth",
+            "score": "score.4",
+            "source": "source.2.u0.w13"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.order",
+            "score": "score.1",
+            "source": "source.2.u0.w5"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.steady",
+            "score": "score.3",
+            "source": "source.2.u0.w17"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.practical",
+            "score": "score.4",
+            "source": "source.2.u0.w17"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.inquiry",
+            "score": "score.4",
+            "source": "source.2.u0.w1"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.creative",
+            "score": "score.5",
+            "source": "source.2.u0.w1"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.systems",
+            "score": "score.4",
+            "source": "source.2.u0.w5"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.movement",
+            "score": "score.5",
+            "source": "source.2.u0.w5"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.nature",
+            "score": "score.5",
+            "source": "source.2.u0.w19"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.travel",
+            "score": "score.5",
+            "source": "source.2.u0.w25"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.initiative",
+            "score": "score.5",
+            "source": "source.2.u0.w4"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.risk",
+            "score": "score.5",
+            "source": "source.2.u0.w17"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.persist",
+            "score": "score.5",
+            "source": "source.2.u0.w28"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.security",
+            "score": "score.5",
+            "source": "source.2.u0.w19"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.achievement",
+            "score": "score.2",
+            "source": "source.2.u0.w17"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.agency",
+            "score": "score.5",
+            "source": "source.2.u0.w23"
+          }
+        },
+        {
+          "type": "tool.profile-infer",
+          "args": {
+            "axis": "axis.optimism",
+            "score": "score.4"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.community",
+            "score": "score.3",
+            "source": "source.2.u0.w1"
+          }
+        },
+        {
+          "type": "tool.profile-infer",
+          "args": {
+            "axis": "axis.horizon",
+            "score": "score.3"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.arts",
+            "score": "score.5",
+            "source": "source.2.u0.w1"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.reasoning",
+            "score": "score.2",
+            "source": "source.2.u0.w7"
+          }
+        },
+        {
+          "type": "tool.profile-ask",
+          "args": {
+            "action": "action.continue"
+          }
+        }
+      ],
+      "publishedWires": [
+        "@interview.call.2.0 tool.profile-close question=$profile.question.1.3 status=$status.answered",
+        "@interview.call.2.1 tool.profile-observe axis=$axis.lead score=$score.1 source=$source.2.u0.w28",
+        "@interview.call.2.2 tool.profile-observe axis=$axis.team score=$score.5 source=$source.2.u0.w25",
+        "@interview.call.2.3 tool.profile-observe axis=$axis.craft score=$score.5 source=$source.2.u0.w17",
+        "@interview.call.2.4 tool.profile-observe axis=$axis.execute score=$score.2 source=$source.2.u0.w25",
+        "@interview.call.2.5 tool.profile-observe axis=$axis.mentor score=$score.3 source=$source.2.u0.w4",
+        "@interview.call.2.6 tool.profile-observe axis=$axis.adaptive score=$score.4 source=$source.2.u0.w4",
+        "@interview.call.2.7 tool.profile-observe axis=$axis.social score=$score.4 source=$source.2.u0.w19",
+        "@interview.call.2.8 tool.profile-observe axis=$axis.warmth score=$score.4 source=$source.2.u0.w13",
+        "@interview.call.2.9 tool.profile-observe axis=$axis.order score=$score.1 source=$source.2.u0.w5",
+        "@interview.call.2.10 tool.profile-observe axis=$axis.steady score=$score.3 source=$source.2.u0.w17",
+        "@interview.call.2.11 tool.profile-observe axis=$axis.practical score=$score.4 source=$source.2.u0.w17",
+        "@interview.call.2.12 tool.profile-observe axis=$axis.inquiry score=$score.4 source=$source.2.u0.w1",
+        "@interview.call.2.13 tool.profile-observe axis=$axis.creative score=$score.5 source=$source.2.u0.w1",
+        "@interview.call.2.14 tool.profile-observe axis=$axis.systems score=$score.4 source=$source.2.u0.w5",
+        "@interview.call.2.15 tool.profile-observe axis=$axis.movement score=$score.5 source=$source.2.u0.w5",
+        "@interview.call.2.16 tool.profile-observe axis=$axis.nature score=$score.5 source=$source.2.u0.w19",
+        "@interview.call.2.17 tool.profile-observe axis=$axis.travel score=$score.5 source=$source.2.u0.w25",
+        "@interview.call.2.18 tool.profile-observe axis=$axis.initiative score=$score.5 source=$source.2.u0.w4",
+        "@interview.call.2.19 tool.profile-observe axis=$axis.risk score=$score.5 source=$source.2.u0.w17",
+        "@interview.call.2.20 tool.profile-observe axis=$axis.persist score=$score.5 source=$source.2.u0.w28",
+        "@interview.call.2.21 tool.profile-observe axis=$axis.security score=$score.5 source=$source.2.u0.w19",
+        "@interview.call.2.22 tool.profile-observe axis=$axis.achievement score=$score.2 source=$source.2.u0.w17",
+        "@interview.call.2.23 tool.profile-observe axis=$axis.agency score=$score.5 source=$source.2.u0.w23",
+        "@interview.call.2.24 tool.profile-infer axis=$axis.optimism score=$score.4",
+        "@interview.call.2.25 tool.profile-observe axis=$axis.community score=$score.3 source=$source.2.u0.w1",
+        "@interview.call.2.26 tool.profile-infer axis=$axis.horizon score=$score.3",
+        "@interview.call.2.27 tool.profile-observe axis=$axis.arts score=$score.5 source=$source.2.u0.w1",
+        "@interview.call.2.28 tool.profile-observe axis=$axis.reasoning score=$score.2 source=$source.2.u0.w7",
+        "@interview.call.2.29 tool.profile-ask action=$action.continue"
+      ],
+      "profile": {
+        "observations": [
+          {
+            "id": "profile.observation.1.2",
+            "axis": "persist",
+            "score": 5,
+            "turn": 1,
+            "basis": "stated",
+            "source": "u0.w37",
+            "answer": "profile.answer.1.0"
+          },
+          {
+            "id": "profile.observation.2.2",
+            "axis": "lead",
+            "score": 1,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w28",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.4",
+            "axis": "team",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w25",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.6",
+            "axis": "craft",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w17",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.7",
+            "axis": "execute",
+            "score": 2,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w25",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.9",
+            "axis": "mentor",
+            "score": 3,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w4",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.10",
+            "axis": "adaptive",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w4",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.12",
+            "axis": "social",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w19",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.14",
+            "axis": "warmth",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w13",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.16",
+            "axis": "order",
+            "score": 1,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w5",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.17",
+            "axis": "steady",
+            "score": 3,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w17",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.18",
+            "axis": "practical",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w17",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.20",
+            "axis": "inquiry",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w1",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.21",
+            "axis": "creative",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w1",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.22",
+            "axis": "systems",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w5",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.23",
+            "axis": "movement",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w5",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.24",
+            "axis": "nature",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w19",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.25",
+            "axis": "travel",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w25",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.26",
+            "axis": "initiative",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w4",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.27",
+            "axis": "risk",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w17",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.28",
+            "axis": "persist",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w28",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.29",
+            "axis": "security",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w19",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.30",
+            "axis": "achievement",
+            "score": 2,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w17",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.32",
+            "axis": "agency",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w23",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.33",
+            "axis": "optimism",
+            "score": 4,
+            "turn": 2,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.34",
+            "axis": "community",
+            "score": 3,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w1",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.35",
+            "axis": "horizon",
+            "score": 3,
+            "turn": 2,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.36",
+            "axis": "arts",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w1",
+            "answer": "profile.answer.2.0"
+          },
+          {
+            "id": "profile.observation.2.38",
+            "axis": "reasoning",
+            "score": 2,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w7",
+            "answer": "profile.answer.2.0"
+          }
+        ],
+        "axes": {
+          "lead": 1,
+          "team": 5,
+          "craft": 5,
+          "execute": 2,
+          "mentor": 3,
+          "adaptive": 4,
+          "social": 4,
+          "warmth": 4,
+          "order": 1,
+          "steady": 3,
+          "practical": 4,
+          "inquiry": 4,
+          "creative": 5,
+          "systems": 4,
+          "movement": 5,
+          "nature": 5,
+          "travel": 5,
+          "initiative": 5,
+          "risk": 5,
+          "persist": 5,
+          "security": 5,
+          "achievement": 2,
+          "agency": 5,
+          "optimism": 4,
+          "community": 3,
+          "horizon": 3,
+          "arts": 5,
+          "reasoning": 2
+        },
+        "questions": [
+          {
+            "id": "profile.question.0.0",
+            "turn": 0,
+            "axis": "persist",
+            "prompt": "What told you to keep going, or to let go, the last time something got hard?",
+            "status": "answered"
+          },
+          {
+            "id": "profile.question.1.3",
+            "turn": 1,
+            "axis": "initiative",
+            "prompt": "What did you start without anyone asking you to?",
+            "status": "answered"
+          },
+          {
+            "id": "profile.question.2.39",
+            "turn": 2,
+            "axis": "reading",
+            "prompt": "What’s something you read that stayed with you long after you put it down?",
+            "status": null
+          }
+        ]
+      },
+      "answer": "What’s something you read that stayed with you long after you put it down?"
+    },
+    "toolVSS": {
+      "weights": "c609239291b202de4ef7dc3de789ad10e74e9a5fab0c327f21823c827f530e61",
+      "decisions": 1,
+      "calls": [
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.team",
+            "score": "score.4",
+            "source": "source.2.u0.w25"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.craft",
+            "score": "score.5",
+            "source": "source.2.u0.w11"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.execute",
+            "score": "score.1",
+            "source": "source.2.u0.w7"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.social",
+            "score": "score.5",
+            "source": "source.2.u0.w17"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.warmth",
+            "score": "score.4",
+            "source": "source.2.u0.w21"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.order",
+            "score": "score.1",
+            "source": "source.2.u0.w31"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.steady",
+            "score": "score.3",
+            "source": "source.2.u0.w24"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.practical",
+            "score": "score.4",
+            "source": "source.2.u0.w8"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.inquiry",
+            "score": "score.4",
+            "source": "source.2.u0.w11"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.creative",
+            "score": "score.4",
+            "source": "source.2.u0.w31"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.systems",
+            "score": "score.5",
+            "source": "source.2.u0.w5"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.movement",
+            "score": "score.2",
+            "source": "source.2.u0.w31"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.nature",
+            "score": "score.5",
+            "source": "source.2.u0.w11"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.risk",
+            "score": "score.5",
+            "source": "source.2.u0.w28"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.fairness",
+            "score": "score.1",
+            "source": "source.2.u0.w8"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.security",
+            "score": "score.4",
+            "source": "source.2.u0.w5"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.community",
+            "score": "score.4",
+            "source": "source.2.u0.w22"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.reading",
+            "score": "score.4",
+            "source": "source.2.u0.w5"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.arts",
+            "score": "score.4",
+            "source": "source.2.u0.w9"
+          }
+        },
+        {
+          "type": "tool.profile-observe",
+          "args": {
+            "axis": "axis.reasoning",
+            "score": "score.2",
+            "source": "source.2.u0.w24"
+          }
+        },
+        {
+          "type": "tool.profile-ask",
+          "args": {
+            "action": "action.continue"
+          }
+        }
+      ],
+      "publishedWires": [
+        "@interview.call.2.0 tool.profile-observe axis=$axis.team score=$score.4 source=$source.2.u0.w25",
+        "@interview.call.2.1 tool.profile-observe axis=$axis.craft score=$score.5 source=$source.2.u0.w11",
+        "@interview.call.2.2 tool.profile-observe axis=$axis.execute score=$score.1 source=$source.2.u0.w7",
+        "@interview.call.2.3 tool.profile-observe axis=$axis.social score=$score.5 source=$source.2.u0.w17",
+        "@interview.call.2.4 tool.profile-observe axis=$axis.warmth score=$score.4 source=$source.2.u0.w21",
+        "@interview.call.2.5 tool.profile-observe axis=$axis.order score=$score.1 source=$source.2.u0.w31",
+        "@interview.call.2.6 tool.profile-observe axis=$axis.steady score=$score.3 source=$source.2.u0.w24",
+        "@interview.call.2.7 tool.profile-observe axis=$axis.practical score=$score.4 source=$source.2.u0.w8",
+        "@interview.call.2.8 tool.profile-observe axis=$axis.inquiry score=$score.4 source=$source.2.u0.w11",
+        "@interview.call.2.9 tool.profile-observe axis=$axis.creative score=$score.4 source=$source.2.u0.w31",
+        "@interview.call.2.10 tool.profile-observe axis=$axis.systems score=$score.5 source=$source.2.u0.w5",
+        "@interview.call.2.11 tool.profile-observe axis=$axis.movement score=$score.2 source=$source.2.u0.w31",
+        "@interview.call.2.12 tool.profile-observe axis=$axis.nature score=$score.5 source=$source.2.u0.w11",
+        "@interview.call.2.13 tool.profile-observe axis=$axis.risk score=$score.5 source=$source.2.u0.w28",
+        "@interview.call.2.14 tool.profile-observe axis=$axis.fairness score=$score.1 source=$source.2.u0.w8",
+        "@interview.call.2.15 tool.profile-observe axis=$axis.security score=$score.4 source=$source.2.u0.w5",
+        "@interview.call.2.16 tool.profile-observe axis=$axis.community score=$score.4 source=$source.2.u0.w22",
+        "@interview.call.2.17 tool.profile-observe axis=$axis.reading score=$score.4 source=$source.2.u0.w5",
+        "@interview.call.2.18 tool.profile-observe axis=$axis.arts score=$score.4 source=$source.2.u0.w9",
+        "@interview.call.2.19 tool.profile-observe axis=$axis.reasoning score=$score.2 source=$source.2.u0.w24",
+        "@interview.call.2.20 tool.profile-ask action=$action.continue"
+      ],
+      "profile": {
+        "observations": [
+          {
+            "id": "profile.observation.1.2",
+            "axis": "persist",
+            "score": 5,
+            "turn": 1,
+            "basis": "stated",
+            "source": "u0.w37",
+            "answer": "profile.answer.1.0"
+          },
+          {
+            "id": "profile.observation.2.1",
+            "axis": "team",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w25",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.3",
+            "axis": "craft",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w11",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.5",
+            "axis": "execute",
+            "score": 1,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w7",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.7",
+            "axis": "social",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w17",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.9",
+            "axis": "warmth",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w21",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.11",
+            "axis": "order",
+            "score": 1,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w31",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.13",
+            "axis": "steady",
+            "score": 3,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w24",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.15",
+            "axis": "practical",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w8",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.16",
+            "axis": "inquiry",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w11",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.17",
+            "axis": "creative",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w31",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.19",
+            "axis": "systems",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w5",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.20",
+            "axis": "movement",
+            "score": 2,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w31",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.21",
+            "axis": "nature",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w11",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.23",
+            "axis": "risk",
+            "score": 5,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w28",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.24",
+            "axis": "fairness",
+            "score": 1,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w8",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.25",
+            "axis": "security",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w5",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.27",
+            "axis": "community",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w22",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.28",
+            "axis": "reading",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w5",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.30",
+            "axis": "arts",
+            "score": 4,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w9",
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.2.31",
+            "axis": "reasoning",
+            "score": 2,
+            "turn": 2,
+            "basis": "stated",
+            "source": "u0.w24",
+            "answer": ""
+          }
+        ],
+        "axes": {
+          "team": 4,
+          "craft": 5,
+          "execute": 1,
+          "social": 5,
+          "warmth": 4,
+          "order": 1,
+          "steady": 3,
+          "practical": 4,
+          "inquiry": 4,
+          "creative": 4,
+          "systems": 5,
+          "movement": 2,
+          "nature": 5,
+          "risk": 5,
+          "persist": 5,
+          "fairness": 1,
+          "security": 4,
+          "community": 4,
+          "reading": 4,
+          "arts": 4,
+          "reasoning": 2
+        },
+        "questions": [
+          {
+            "id": "profile.question.0.0",
+            "turn": 0,
+            "axis": "persist",
+            "prompt": "What told you to keep going, or to let go, the last time something got hard?",
+            "status": "answered"
+          },
+          {
+            "id": "profile.question.1.3",
+            "turn": 1,
+            "axis": "initiative",
+            "prompt": "What did you start without anyone asking you to?",
+            "status": null
+          },
+          {
+            "id": "profile.question.2.32",
+            "turn": 2,
+            "axis": "science",
+            "prompt": "What discovery made you want to understand how something works?",
+            "status": null
+          }
+        ]
+      },
+      "answer": "What discovery made you want to understand how something works?"
+    }
+  }
+}
