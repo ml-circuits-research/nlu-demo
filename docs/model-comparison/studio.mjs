@@ -32,7 +32,7 @@ export async function createStudio({active,parse,stage,seed,api}){
     let result,calls='',modelInvoked=false
     try{
       const syntax=input.map(sop=>reading(parse,sop))
-      result=await model.run(runtime,s,syntax,text)
+      result=model.mode==='apiLLM'?await model.run(runtime,s,syntax,text):await model.run(runtime,s,syntax)
       modelInvoked=!!result.decisions||model.mode==='apiLLM'&&!!result.apiLines?.length
       if(!modelInvoked)throw Error(result.error||'No model decision was made.')
       if(!result.error&&expected)validateGesture(before,result,expected)

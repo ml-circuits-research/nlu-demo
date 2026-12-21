@@ -1,0 +1,230 @@
+TAP version 13
+# Subtest: text completion stays on the pinned registered worker and stops after finish
+ok 1 - text completion stays on the pinned registered worker and stops after finish
+  ---
+  duration_ms: 23.291911
+  type: 'test'
+  ...
+# Subtest: reject other tiers, unregistered purposes, fallback, cache hits and truncated output
+ok 2 - reject other tiers, unregistered purposes, fallback, cache hits and truncated output
+  ---
+  duration_ms: 2.319091
+  type: 'test'
+  ...
+# Subtest: the deployed profile validator admits supported quotes only and sends no labels or history
+ok 3 - the deployed profile validator admits supported quotes only and sends no labels or history
+  ---
+  duration_ms: 19.634097
+  type: 'test'
+  ...
+# Subtest: concurrent replays preserve input order and isolate state and signed evidence
+ok 4 - concurrent replays preserve input order and isolate state and signed evidence
+  ---
+  duration_ms: 9.989584
+  type: 'test'
+  ...
+# Subtest: signed profile scores penalize the opposite direction and do not count duplicates
+ok 5 - signed profile scores penalize the opposite direction and do not count duplicates
+  ---
+  duration_ms: 0.536545
+  type: 'test'
+  ...
+# Subtest: story scores use five turns and count both directions when the speaker changes position
+ok 6 - story scores use five turns and count both directions when the speaker changes position
+  ---
+  duration_ms: 0.71989
+  type: 'test'
+  ...
+# Subtest: anonymous dialogue scores have complete paired coverage
+ok 7 - anonymous dialogue scores have complete paired coverage
+  ---
+  duration_ms: 7.864685
+  type: 'test'
+  ...
+# Subtest: browser settings persist allowed values and reject stale or unavailable storage
+ok 8 - browser settings persist allowed values and reject stale or unavailable storage
+  ---
+  duration_ms: 0.762993
+  type: 'test'
+  ...
+# Subtest: wireVSS sends free text and board instructions to the same learned policy
+ok 9 - wireVSS sends free text and board instructions to the same learned policy
+  ---
+  duration_ms: 2559.50905
+  type: 'test'
+  ...
+# Subtest: toolVSS sends free text and board instructions to the same learned policy
+ok 10 - toolVSS sends free text and board instructions to the same learned policy
+  ---
+  duration_ms: 1892.891352
+  type: 'test'
+  ...
+# Subtest: the generation callback receives one string with the visible state and current request
+ok 11 - the generation callback receives one string with the visible state and current request
+  ---
+  duration_ms: 23.744519
+  type: 'test'
+  ...
+# Subtest: previous turns, stale evidence and uncommitted fields cannot enter either view
+ok 12 - previous turns, stale evidence and uncommitted fields cannot enter either view
+  ---
+  duration_ms: 0.634417
+  type: 'test'
+  ...
+# Subtest: a proposed single-node deletion followed by a successful dialogue answer requires consent
+ok 13 - a proposed single-node deletion followed by a successful dialogue answer requires consent
+  ---
+  duration_ms: 1.871299
+  type: 'test'
+  ...
+# Subtest: rvss uses real weights, keeps evidence across switches and skips the text encoder
+ok 14 - rvss uses real weights, keeps evidence across switches and skips the text encoder
+  ---
+  duration_ms: 629.712897
+  type: 'test'
+  ...
+# Subtest: brainvss uses real weights, keeps evidence across switches and skips the text encoder
+ok 15 - brainvss uses real weights, keeps evidence across switches and skips the text encoder
+  ---
+  duration_ms: 609.79344
+  type: 'test'
+  ...
+# Subtest: unknown axes, invalid quotes, invalid directions and low confidence produce no evidence
+ok 16 - unknown axes, invalid quotes, invalid directions and low confidence produce no evidence
+  ---
+  duration_ms: 0.380561
+  type: 'test'
+  ...
+# Subtest: toolVSS never substitutes a profile interview for a failed tool prediction
+ok 17 - toolVSS never substitutes a profile interview for a failed tool prediction
+  ---
+  duration_ms: 1910.580296
+  type: 'test'
+  ...
+# Subtest: wireVSS never substitutes a profile interview for a failed tool prediction
+ok 18 - wireVSS never substitutes a profile interview for a failed tool prediction
+  ---
+  duration_ms: 1486.179135
+  type: 'test'
+  ...
+# Subtest: English requires no API and each other language checks both browser directions
+ok 19 - English requires no API and each other language checks both browser directions
+  ---
+  duration_ms: 2.848645
+  type: 'test'
+  ...
+# Subtest: only a successful reset with existing work needs consent
+ok 20 - only a successful reset with existing work needs consent
+  ---
+  duration_ms: 0.471425
+  type: 'test'
+  ...
+# Subtest: cancel, malformed approval and UI failures leave the original session intact
+ok 21 - cancel, malformed approval and UI failures leave the original session intact
+  ---
+  duration_ms: 0.483553
+  type: 'test'
+  ...
+# Subtest: each worker request receives only its own answer
+ok 22 - each worker request receives only its own answer
+  ---
+  duration_ms: 13.457318
+  type: 'test'
+  ...
+# Subtest: clear and clear-chart require consent whenever they could discard data
+ok 23 - clear and clear-chart require consent whenever they could discard data
+  ---
+  duration_ms: 0.329473
+  type: 'test'
+  ...
+# Subtest: model removal discloses incident edges and discards the full request on refusal
+ok 24 - model removal discloses incident edges and discards the full request on refusal
+  ---
+  duration_ms: 0.234544
+  type: 'test'
+  ...
+# Subtest: expanded controls require exact IDs and all collateral and transient losses
+ok 25 - expanded controls require exact IDs and all collateral and transient losses
+  ---
+  duration_ms: 0.159713
+  type: 'test'
+  ...
+# Subtest: approval of the first page cannot commit when the last page was declined
+ok 26 - approval of the first page cannot commit when the last page was declined
+  ---
+  duration_ms: 0.192048
+  type: 'test'
+  ...
+# Subtest: The player reveals whole words, keeping punctuation and the original spacing
+ok 27 - The player reveals whole words, keeping punctuation and the original spacing
+  ---
+  duration_ms: 11.765844
+  type: 'test'
+  ...
+# Subtest: Blank drawings, duplicate labels and reversed links cannot inflate partial scores
+ok 28 - Blank drawings, duplicate labels and reversed links cannot inflate partial scores
+  ---
+  duration_ms: 0.394033
+  type: 'test'
+  ...
+# Subtest: A changed but wrong target, collateral edit, reversed edge or sign must fail
+ok 29 - A changed but wrong target, collateral edit, reversed edge or sign must fail
+  ---
+  duration_ms: 1.057698
+  type: 'test'
+  ...
+# Subtest: Only user text and chapter headings reach the demo player
+ok 30 - Only user text and chapter headings reach the demo player
+  ---
+  duration_ms: 7.884653
+  type: 'test'
+  ...
+# Subtest: toolVSS uses only local assets, remembers facts and keeps public answers separate
+ok 31 - toolVSS uses only local assets, remembers facts and keeps public answers separate
+  ---
+  duration_ms: 1944.523442
+  type: 'test'
+  ...
+# Subtest: wireVSS uses only local assets, remembers facts and keeps public answers separate
+ok 32 - wireVSS uses only local assets, remembers facts and keeps public answers separate
+  ---
+  duration_ms: 1760.196074
+  type: 'test'
+  ...
+# Subtest: save original and changed readings once and preserve compact ratings
+ok 33 - save original and changed readings once and preserve compact ratings
+  ---
+  duration_ms: 1.295762
+  type: 'test'
+  ...
+# Subtest: native and disabled spelling make no claim about Hybrid corrections
+ok 34 - native and disabled spelling make no claim about Hybrid corrections
+  ---
+  duration_ms: 0.339488
+  type: 'test'
+  ...
+# Subtest: a failed decode stays visible without attributing a reply to the model
+ok 35 - a failed decode stays visible without attributing a reply to the model
+  ---
+  duration_ms: 0.291185
+  type: 'test'
+  ...
+# Subtest: keep feedback with its reply and omit cleared notes
+ok 36 - keep feedback with its reply and omit cleared notes
+  ---
+  duration_ms: 0.224048
+  type: 'test'
+  ...
+1..36
+# tests 36
+# suites 0
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4546.398912
+undefined rvss toolVSS 54 matching programs, outcomes and board objects
+undefined rvss wireVSS 54 matching programs, outcomes and board objects
+undefined brainvss toolVSS 54 matching programs, outcomes and board objects
+undefined brainvss wireVSS 54 matching programs, outcomes and board objects

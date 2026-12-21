@@ -27,7 +27,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   const seed=[['Client','blue'],['API','teal'],['Cache','orange']]
   const active=external?{name:mode}:manifest.active[mode]
   if(!active)throw Error('This model is not in this release.')
-  const {createStudio}=await import('./model-comparison/studio.mjs?v=71c5be85b0a354f7')
+  const {createStudio}=await import('./model-comparison/studio.mjs?v=16754f24abc0b93d')
   const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api})
   let spell
   if(spelling==='symbolic') {

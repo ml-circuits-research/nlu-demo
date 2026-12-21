@@ -493,7 +493,7 @@ export default {
       ]
     }
   ],
-  "build": "5a10a668d5c46618",
+  "build": "2acefdd27a04625a",
   "modules": [
     "diagram",
     "profiling",

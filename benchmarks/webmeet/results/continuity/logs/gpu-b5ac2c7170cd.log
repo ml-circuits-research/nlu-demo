@@ -1,0 +1,10 @@
+npm notice run test
+npm notice run npm run audit && node --test "tests/**/*.test.mjs" && node scripts/catalog.mjs --check
+npm notice run audit
+npm notice run python3 tools/check-collections.py && node --expose-internals tools/check-tool-inputs.mjs && node tools/check-schemas.mjs && python3 tools/check-world-boundaries.py
+models/common/training/batches.py line 50 requires review ['train', 'dev']
+models/common/training/batches.py line 55 requires review ['node', '--v8-pool-size=1']
+models/train.py line 105 requires review ['verified', 'withWeak']
+models/train.py line 98 requires review ['dataset', 'roles', 'sources', 'experiment']
+models/train.py line 40 requires review ['.mjs', '.py']
+Remove stale entry ('models/train.py', '["dataset","roles","sources"]')

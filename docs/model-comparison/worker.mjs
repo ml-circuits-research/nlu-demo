@@ -33,7 +33,7 @@ async function run(text){
   if(!syntax.candidates?.length)throw Error(syntax.error||'No valid syntax reading.')
   const inputs=[reading(nlu.parseCircuit,syntax.candidates[0].sop)]
   const before=state
-  const proposal=await model.run(runtime,state,inputs,text)
+  const proposal=model.mode==='apiLLM'?await model.run(runtime,state,inputs,text):await model.run(runtime,state,inputs)
   const result=await confirmModelReset(before,proposal)
   if(before!==state)return
   const presented=committedReplies(result,{get,activeMemory,evidence,catalog:runtime.host.public})

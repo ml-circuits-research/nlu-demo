@@ -1,0 +1,189 @@
+Built WebMeet 2acefdd27a04625a diagram, profiling, knowledge 128 files
+Verified WebMeet 2acefdd27a04625a 128 files
+Verified ce85e76758bfaa5d 61 assets
+Verified WebMeet 2acefdd27a04625a 128 files
+Verified ce85e76758bfaa5d 61 assets
+TAP version 13
+# Subtest: browser settings persist allowed values and reject stale or unavailable storage
+ok 1 - browser settings persist allowed values and reject stale or unavailable storage
+  ---
+  duration_ms: 0.692113
+  type: 'test'
+  ...
+# Subtest: wireVSS sends free text and board instructions to the same learned policy
+ok 2 - wireVSS sends free text and board instructions to the same learned policy
+  ---
+  duration_ms: 2381.679173
+  type: 'test'
+  ...
+# Subtest: toolVSS sends free text and board instructions to the same learned policy
+ok 3 - toolVSS sends free text and board instructions to the same learned policy
+  ---
+  duration_ms: 1735.592883
+  type: 'test'
+  ...
+# Subtest: the generation callback receives one string with the visible state and current request
+ok 4 - the generation callback receives one string with the visible state and current request
+  ---
+  duration_ms: 33.531145
+  type: 'test'
+  ...
+# Subtest: previous turns, stale evidence and uncommitted fields cannot enter either view
+ok 5 - previous turns, stale evidence and uncommitted fields cannot enter either view
+  ---
+  duration_ms: 0.612657
+  type: 'test'
+  ...
+# Subtest: a proposed single-node deletion followed by a successful dialogue answer requires consent
+ok 6 - a proposed single-node deletion followed by a successful dialogue answer requires consent
+  ---
+  duration_ms: 0.853089
+  type: 'test'
+  ...
+# Subtest: rvss uses real weights, keeps evidence across switches and skips the text encoder
+ok 7 - rvss uses real weights, keeps evidence across switches and skips the text encoder
+  ---
+  duration_ms: 597.797902
+  type: 'test'
+  ...
+# Subtest: brainvss uses real weights, keeps evidence across switches and skips the text encoder
+ok 8 - brainvss uses real weights, keeps evidence across switches and skips the text encoder
+  ---
+  duration_ms: 535.932068
+  type: 'test'
+  ...
+# Subtest: unknown axes, invalid quotes, invalid directions and low confidence produce no evidence
+ok 9 - unknown axes, invalid quotes, invalid directions and low confidence produce no evidence
+  ---
+  duration_ms: 0.493745
+  type: 'test'
+  ...
+# Subtest: toolVSS never substitutes a profile interview for a failed tool prediction
+ok 10 - toolVSS never substitutes a profile interview for a failed tool prediction
+  ---
+  duration_ms: 1839.373687
+  type: 'test'
+  ...
+# Subtest: wireVSS never substitutes a profile interview for a failed tool prediction
+ok 11 - wireVSS never substitutes a profile interview for a failed tool prediction
+  ---
+  duration_ms: 1367.619456
+  type: 'test'
+  ...
+# Subtest: English requires no API and each other language checks both browser directions
+ok 12 - English requires no API and each other language checks both browser directions
+  ---
+  duration_ms: 2.802853
+  type: 'test'
+  ...
+# Subtest: only a successful reset with existing work needs consent
+ok 13 - only a successful reset with existing work needs consent
+  ---
+  duration_ms: 0.492352
+  type: 'test'
+  ...
+# Subtest: cancel, malformed approval and UI failures leave the original session intact
+ok 14 - cancel, malformed approval and UI failures leave the original session intact
+  ---
+  duration_ms: 0.476065
+  type: 'test'
+  ...
+# Subtest: each worker request receives only its own answer
+ok 15 - each worker request receives only its own answer
+  ---
+  duration_ms: 14.634121
+  type: 'test'
+  ...
+# Subtest: clear and clear-chart require consent whenever they could discard data
+ok 16 - clear and clear-chart require consent whenever they could discard data
+  ---
+  duration_ms: 0.294384
+  type: 'test'
+  ...
+# Subtest: model removal discloses incident edges and discards the full request on refusal
+ok 17 - model removal discloses incident edges and discards the full request on refusal
+  ---
+  duration_ms: 0.238065
+  type: 'test'
+  ...
+# Subtest: expanded controls require exact IDs and all collateral and transient losses
+ok 18 - expanded controls require exact IDs and all collateral and transient losses
+  ---
+  duration_ms: 0.158352
+  type: 'test'
+  ...
+# Subtest: approval of the first page cannot commit when the last page was declined
+ok 19 - approval of the first page cannot commit when the last page was declined
+  ---
+  duration_ms: 0.206352
+  type: 'test'
+  ...
+# Subtest: The player reveals whole words, keeping punctuation and the original spacing
+ok 20 - The player reveals whole words, keeping punctuation and the original spacing
+  ---
+  duration_ms: 10.825331
+  type: 'test'
+  ...
+# Subtest: Blank drawings, duplicate labels and reversed links cannot inflate partial scores
+ok 21 - Blank drawings, duplicate labels and reversed links cannot inflate partial scores
+  ---
+  duration_ms: 0.397905
+  type: 'test'
+  ...
+# Subtest: A changed but wrong target, collateral edit, reversed edge or sign must fail
+ok 22 - A changed but wrong target, collateral edit, reversed edge or sign must fail
+  ---
+  duration_ms: 1.064354
+  type: 'test'
+  ...
+# Subtest: Only user text and chapter headings reach the demo player
+ok 23 - Only user text and chapter headings reach the demo player
+  ---
+  duration_ms: 5.753226
+  type: 'test'
+  ...
+# Subtest: toolVSS uses only local assets, remembers facts and keeps public answers separate
+ok 24 - toolVSS uses only local assets, remembers facts and keeps public answers separate
+  ---
+  duration_ms: 1937.009582
+  type: 'test'
+  ...
+# Subtest: wireVSS uses only local assets, remembers facts and keeps public answers separate
+ok 25 - wireVSS uses only local assets, remembers facts and keeps public answers separate
+  ---
+  duration_ms: 1663.898714
+  type: 'test'
+  ...
+# Subtest: save original and changed readings once and preserve compact ratings
+ok 26 - save original and changed readings once and preserve compact ratings
+  ---
+  duration_ms: 1.317091
+  type: 'test'
+  ...
+# Subtest: native and disabled spelling make no claim about Hybrid corrections
+ok 27 - native and disabled spelling make no claim about Hybrid corrections
+  ---
+  duration_ms: 0.369312
+  type: 'test'
+  ...
+# Subtest: a failed decode stays visible without attributing a reply to the model
+ok 28 - a failed decode stays visible without attributing a reply to the model
+  ---
+  duration_ms: 0.312177
+  type: 'test'
+  ...
+# Subtest: keep feedback with its reply and omit cleared notes
+ok 29 - keep feedback with its reply and omit cleared notes
+  ---
+  duration_ms: 0.241216
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4193.009162
