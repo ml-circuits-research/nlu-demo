@@ -28,7 +28,13 @@ async function published(){
   const menu=new TextDecoder().decode((await unpack(await asset('runtime.zip'))).get('menu'))
   const base=await restoreMenu(menu,item.arm,s=>parse(s,{ordered:true}),lemmatiseWord,
     await sql({wasmBinary:await asset('sql/sql.wasm')}),f=>asset('knowledge/'+f))
-  const policy=await referencePolicy(base,{...item.roleOptions,pack:await asset('role-observations.json')})
+  // The public roles checkpoint attaches a provider. Steps uses the typed menu directly.
+  const {referenceNetwork}=await load('experiments/references-3561b46fe21cd9b8/network')
+  if(!item.roleOptions)base.lib.config.dataset=item.dataset
+  const policy=item.roleOptions?
+    await referencePolicy(base,{...item.roleOptions,pack:await asset('role-observations.json')}):
+    {runtime:base,load:(zip,kernel)=>referenceNetwork(zip,kernel,base.lib.config)}
+  assert.equal(policy.runtime.lib.config.dataset,item.dataset)
   const model=await policy.load(await asset(bundle),await asset('kernels.wasm'))
   return {model,runtime:policy.runtime,...await load('browser/editor-state'),...await load('browser/editor-scene'),
     ...await load('browser/editor-vm'),...await load('experiments/compare/inference')}
