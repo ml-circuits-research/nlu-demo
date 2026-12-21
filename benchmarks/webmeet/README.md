@@ -59,14 +59,14 @@ node scope.mjs
 node axes/effects.mjs --site
 ```
 
-To collect new responses, use the published GitHub Pages deployment. No local server is required. For a fresh judge run, point llama-cli at the first Qwen model shard and use a fresh result directory. Existing judgments with the same request hash are reused. Re-run judge-report and grade after collecting responses.
+To collect new responses, use the published GitHub Pages deployment. No local server is required. For a fresh judge run, use the registered pworker Qwen tier and a separate checkout. The historical judgments predate worker registration. The runner reuses matching worker judgments only. Re-run judge-report and grade after collecting responses.
 
 ```sh
 npm install --no-save --prefix /tmp/webmeet-browser playwright-core
 export PLAYWRIGHT_PATH=/tmp/webmeet-browser/node_modules/playwright-core/index.mjs
 export CHROMIUM=/usr/bin/chromium
 node run.mjs
-LLAMA_CLI=/path/to/llama-cli JUDGE_GGUF=/path/to/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf node judge.mjs "$b"
+node judge.mjs "$b"
 node ../../tests/profile-strategy-browser.mjs
 node ../../tests/benchmark-browser.mjs
 ```

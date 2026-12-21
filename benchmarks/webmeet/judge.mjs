@@ -1,12 +1,12 @@
-// Standalone offline judge. Never load browser state, real chat logs or training data.
+// Only the registered pworker job may call a judge. Never load browser state, real chat logs or training data.
 import {readFile,writeFile,mkdir} from 'node:fs/promises'
-import {spawnSync} from 'node:child_process'
-import {join,basename} from 'node:path'
+import {openProvider} from './credibility/provider.mjs'
+import {join} from 'node:path'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
-const build=process.argv[2],file=process.env.JUDGE_GGUF,cli=process.env.LLAMA_CLI??'llama-cli'
+const build=process.argv[2]
 assert.match(build,/^[a-f0-9]{16}$/)
-assert.ok(file,'Set JUDGE_GGUF to the first model shard')
+
 const read=key=>readFile(join(import.meta.dirname,key),'utf8')
 const lines=async key=>(await read(key)).trim().split('\n').map(JSON.parse)
 const prompt=await read('judge.txt'),root='results/'+build
@@ -33,19 +33,21 @@ for(const suite of suites){
 }
 const folder=join(import.meta.dirname,root,'judge')
 await mkdir(folder,{recursive:true})
-const flags=['--no-display-prompt','--no-show-timings','--log-disable','--simple-io','--single-turn','--reasoning','off','-c','8192','-ngl','99','--temp','0','--seed','47','-n','1800']
-const meta={model:basename(file),flags,promptSHA:sha(prompt),inputSHA:sha(JSON.stringify(examples))}
+const job=await openProvider({purpose:'review:webmeet-judge',name:'webmeet-dialogue'})
+const meta={job:job.id,model:job.model,upstream:job.upstream,temperature:0,seed:47,promptSHA:sha(prompt),inputSHA:sha(JSON.stringify(examples))}
 const axes=['natural','listens','grounded','inviting']
 async function grade(start,batch,round){
   const key=batch.map((c,i)=>(start+i+round)%2?['wireVSS','toolVSS']:['toolVSS','wireVSS'])
   const input=batch.map((c,i)=>({id:i+1,turns:c.turns.map((t,j)=>({turn:j+1,user:t.user,A:t[key[i][0]],B:t[key[i][1]]}))}))
   const request=prompt+'\n'+JSON.stringify(input)
   const out=join(folder,'order-'+round+'-'+String(start).padStart(2,'0')+'.json')
-  try{if(JSON.parse(await readFile(out,'utf8')).requestSHA===sha(request))return}catch{}
-  const child=spawnSync(cli,['-m',file,...flags,'-p',request],{encoding:'utf8',timeout:240000,maxBuffer:1e7})
-  if(child.status!==0)throw Error(child.error?.message??child.stderr)
-  const response=child.stdout.trim().replace(/Exiting\.\.\.\s*$/,'').trim()
   try{
+    const saved=JSON.parse(await readFile(out,'utf8'))
+    if(saved.requestSHA===sha(request)&&saved.job&&saved.model===job.model)return
+  }catch{}
+  let response=''
+  try{
+    response=await job.complete({text:request,maxTokens:2400})
     const last=[...response.matchAll(/\[\s*\{\s*"id"\s*:\s*1\s*,\s*"A"\s*:/g)].at(-1)
     assert.ok(last,'Incomplete judge output')
     const verdict=JSON.parse(response.slice(last.index,response.lastIndexOf(']')+1))
@@ -67,4 +69,10 @@ async function grade(start,batch,round){
     await grade(start+mid,batch.slice(mid),round)
   }
 }
-for(const round of process.argv[3]?[Number(process.argv[3])]:[0,1])for(let i=0;i<examples.length;i+=4)await grade(i,examples.slice(i,i+4),round)
+try{
+  for(const round of process.argv[3]?[Number(process.argv[3])]:[0,1])for(let i=0;i<examples.length;i+=4)await grade(i,examples.slice(i,i+4),round)
+  await job.finish()
+}catch(error){
+  await job.finish('failed')
+  throw error
+}
