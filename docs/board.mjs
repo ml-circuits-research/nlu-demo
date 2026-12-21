@@ -30,33 +30,12 @@ function layoutIcon(name){
 export function attachBoard(submit) {
   const preview=el('preview'),link=el('svg'),sheet=el('sheet'),hits=el('hit-map'),panel=el('inspector')
   const menu=el('layout-list'),select=el('objects')
-  let current,zoom=1,busy=true,via='direct',selected='',frame
+  let current,zoom=1,busy=true,selected='',frame
   const place=floating(panel,el('surface'))
   const edit=handles(hits,(id,fields,gesture)=>{
     selected=id
     send({kind:'properties',target:id,fields,...gesture})
   },choose)
-  function mode(next){
-    via=next
-    for(const id of ['direct','translated']){
-      el(id).setAttribute('aria-selected',String(id===via))
-      el(id).tabIndex=id===via?0:-1
-    }
-    el('surface').setAttribute('aria-labelledby',via)
-    el('mode-note').textContent=via==='direct'?'Board actions run tools directly. Chat and voice use the model or a shortcut.':
-      'The model reads your edit in English. It may ignore distances. Use Direct for precision.'
-    el('board').dataset.mode=via
-  }
-  for(const id of ['direct','translated']){
-    el(id).onclick=()=>mode(id)
-    el(id).onkeydown=e=>{
-      if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
-        e.preventDefault()
-        mode(e.key==='Home'?'direct':e.key==='End'?'translated':via==='direct'?'translated':'direct')
-        el(via).focus()
-      }
-    }
-  }
   function scale(value) {
     zoom=Math.max(.5,Math.min(4,value))
     sheet.style.width=sheet.style.height=zoom*100+'%'
@@ -70,7 +49,7 @@ export function attachBoard(submit) {
   el('fit').onclick=()=>{scale(1);frame=null;if(current)paint(current)}
   function send(action){
     if(!current||busy)return
-    submit({...action,via},intent(current,action))
+    submit({...action,via:'direct'},intent(current,action))
   }
   el('undo').onclick=()=>send({kind:current.pending?'cancel':'undo'})
   el('redo').onclick=()=>send({kind:'redo'})

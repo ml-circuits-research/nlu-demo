@@ -1,10 +1,11 @@
-import {createSession} from './session.mjs?v=6d0465cd19a6ecae'
+import {createSession} from './session.mjs?v=9f0e1193b7c3333b'
 let session
 const stage=message=>postMessage({type:'stage',message})
 self.onmessage=async ({data})=>{
   try {
     if(data.type==='open') {
       session=await createSession(data.reader,data.spelling,stage,data.mode,data.api)
+      if(data.blank)session.reset([])
       postMessage({type:'ready',board:session.snapshot?.()})
     } else if(data.type==='saveWorld') {
       postMessage({type:'saved',sop:session.saveWorld()})

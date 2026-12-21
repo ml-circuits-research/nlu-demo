@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "input": ["story", "task", "skip", "pause", "other", "relevance", "polarity", "turn", "observed", "different", "related", "mixed", "followed", "covered", "review", "result"],
+  "message": {
+    "tool.profile-assess": "Read an answer for evidence without adding facts to the editor.",
+    "tool.profile-defer": "Leave the message to the active ordinary VSS strategy.",
+    "tool.profile-skip": "Set aside the current topic and ask a new question.",
+    "tool.profile-pause": "Suspend the game and stop collecting observations.",
+    "tool.profile-redirect": "Explain the scope and invite a story."
+  },
+  "observation": {
+    "tool.profile-bridge": "Ask for an example when no evidence was found.",
+    "tool.profile-follow": "Follow a specific dimension with a question.",
+    "tool.profile-connect": "Reflect on a pair of independent observations.",
+    "tool.profile-clarify": "Ask about a contrast with a previous response.",
+    "tool.profile-review": "Summarize supported preferences at a review point.",
+    "tool.profile-explore": "Ask about an underexplored dimension."
+  }
+}

@@ -8,13 +8,9 @@
 .profile-head,.profile-panel-title{justify-content:space-between}
 .profile-head h2,.profile-panel h3,.profile-head .eyebrow,.profile-panel p{margin:0}
 .profile-head h2{font-size:1.7rem;font-weight:670;letter-spacing:-.04em}
-#profile-view .primary,#explore-profile{background:var(--deep);color:white;padding:10px 16px;border-color:transparent}
-#explore-profile{margin-bottom:18px}
-#explore-profile:hover,#profile-view .primary:hover{background:#22665b}
 .profile-note,.profile-privacy,.profile-panel p,.profile-detail small,.radar-key{font-size:.85rem;color:#46625c}
 .profile-note{margin:6px 0 17px}
 .profile-privacy{font-size:.75rem;margin:12px 0 16px}
-.profile-actions button,#profile-view .profile-panel button:not(.radar-line){padding:6px 10px;font-size:.78rem}
 .profile-panel,.profile-tile{background:white;border:1px solid #d6e4dd;box-shadow:0 3px 12px #173c3905}
 .profile-panel{border-radius:20px;padding:18px 22px}
 .profile-panel-title h3{color:var(--tone);font-size:1.17rem;letter-spacing:-.02em}
@@ -37,7 +33,6 @@
 .profile-tile svg{width:82px}
 .profile-tile small{display:block;font-size:.72rem;color:var(--muted);margin-top:4px}
 #language-control{margin-bottom:6px}
-#chat-language,#profile-return{font:550 .75rem/1.3 system-ui;padding:3px 7px;border-radius:7px;width:auto;max-width:min(47%,180px)}
 #language-note{color:var(--muted);font-size:.75rem;clear:both}
 #language-note:not(:empty){margin-bottom:6px}
 .profile-turn.reply>p{white-space:pre-wrap}
@@ -85,7 +80,6 @@
  .in-play .profile-head h2,.in-play .profile-note,.in-play .profile-panel-title p{display:none}
  .in-play .profile-head>div:first-of-type{display:none}
  .in-play .compact-count{display:block;color:#477065;font-size:.72rem;font-weight:650}
- #profile-view.in-play .profile-actions button,#profile-view.in-play .profile-panel button:not(.radar-line){padding:4px 7px;font-size:.72rem}
  #profile-view.in-play .profile-tile{flex-basis:132px;font-size:.68rem;gap:4px;padding:4px}
  .in-play .profile-tile svg{width:37px}
  .in-play .profile-grid{padding-bottom:3px;margin-block:4px}
@@ -94,3 +88,9 @@
  .in-play .radar-body svg{max-height:148px}
  .in-play .radar-list{max-height:150px;overflow:auto}
 }
+.profile-basis{margin-top:6px;font-size:.8rem;color:var(--tone)}
+.profile-basis summary{cursor:pointer}
+.profile-basis p{padding:6px 0}
+.profile-basis a{color:inherit}
+.profile-updates{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;margin:0 0 9px;color:#49635c}
+#profile-view .profile-updates button{color:var(--tone);padding:3px 8px;font-size:.79rem;border:1px solid color-mix(in srgb,var(--tone) 25%,white);border-radius:16px}

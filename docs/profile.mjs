@@ -64,23 +64,14 @@ function radar(group,large=false,selected){
   return svg
 }
 
-export function attachProfile(groups,send){
-  const view=el('profile-view'),tabs=el('view-tabs'),back=el('profile-return')
+export function attachProfile(groups,frameworks){
+  const view=el('profile-view'),tabs=el('view-tabs')
   const empty=()=>({turn:0,asked:0,active:false,groups})
-  let data=empty(),groupId=groups[0].id,axisId,locked=true
+  let data=empty(),groupId=groups[0].id,axisId
   const focus=(group,axis)=>{
     groupId=group.id
     axisId=axis?.id
     draw()
-  }
-  const control=(action,label,fields={},cls='')=>{
-    const b=button(label,()=>{
-      if(action==='clear'&&!confirm('Remove your profile, its questions and answers from this tab?'))return
-      send({action,...fields})
-    },cls)
-    b.dataset.profileAction=action
-    b.disabled=locked
-    return b
   }
   function choose(name){
     el('board').dataset.view=name
@@ -90,7 +81,6 @@ export function attachProfile(groups,send){
       t.setAttribute('aria-selected',String(selected))
       t.tabIndex=selected?0:-1
     }
-    back.hidden=!data.active||!view.hidden
   }
   for(const name of ['profile','diagram']){
     el(name+'-tab').onclick=()=>choose(name)
@@ -101,8 +91,7 @@ export function attachProfile(groups,send){
     choose(e.key==='Home'?'diagram':e.key==='End'?'profile':view.hidden?'profile':'diagram')
     tabs.querySelector('[aria-selected=true]').focus()
   }
-  tabs.hidden=el('explore-profile').hidden=false
-  back.onclick=el('explore-profile').onclick=()=>choose('profile')
+  tabs.hidden=el('profile-notice').hidden=false
   function draw(){
     const g=data.groups.find(g=>g.id===groupId)
     const axes=data.groups.flatMap(g=>g.axes)
@@ -110,22 +99,17 @@ export function attachProfile(groups,send){
     view.classList.toggle('in-play',!!data.asked)
     const hero=tag('div','','profile-head')
     const copy=tag('div')
-    copy.append(tag('div',data.asked?'Your stories · '+data.turn+(data.turn===1?' answer':' answers'):'A game of self-discovery','eyebrow'),
-      tag('h2',data.asked?'Your profile':'What makes you tick?'))
-    const actions=tag('div','','profile-actions')
-    if(data.active)actions.append(control('skip','Skip'),control('pause','Pause'))
-    else actions.append(control('start',data.asked?'Resume':'Start with a story',{},'primary'))
-    if(data.turn)actions.append(control('review','Reflect'))
-    if(data.asked)actions.append(control('clear','Clear'))
-    hero.append(copy,actions)
+    copy.append(tag('div',data.asked?'Your stories · '+data.turn+(data.turn===1?' answer':' answers'):'Profile · 8 charts','eyebrow'),
+      tag('h2',data.asked?'Your profile':'What will show up here?'))
+    hero.append(copy)
     const line=tag('p',data.asked?
-      found+' of '+axes.length+' dimensions from your words · '+guesses+' possible connections. Select a dimension to see why.':
-      'Tell a few stories in your own words. See what connects across eight charts, then decide what fits. Try five to ten answers, skip anything or stop whenever you like.','profile-note')
+      found+' from your words · '+guesses+' possible links. Choose a dimension to see what led to it.':
+      'Your first story is enough to begin. Pick a chart to see what it means. Unexplored areas stay blank.','profile-note')
     if(data.asked){
       const count=tag('span',String(data.turn)+(data.turn===1?' answer':' answers'),'compact-count')
       hero.prepend(count)
     }
-    const privacy=tag('p','Rough estimates for reflection. Both ends of each scale are valid. Profile replies stay in memory and are excluded from chat and world downloads. Clear them here or reload.','profile-privacy')
+    const privacy=tag('p','Rough estimates for reflection. Both ends of each scale are valid. Profile replies stay in memory and are excluded from chat and world downloads. Reload to start over.','profile-privacy')
     const cards=tag('div','','profile-grid')
     for(const [i,item] of data.groups.entries()){
       const tile=button('',()=>{focus(item);view.scrollTop=data.asked?0:view.querySelector('.profile-panel').offsetTop},'profile-tile')
@@ -133,7 +117,7 @@ export function attachProfile(groups,send){
       tile.setAttribute('aria-pressed',String(item===g))
       const info=tag('span')
       const count=signals(item).length,hints=item.axes.filter(a=>a.hint).length
-      info.append(tag('strong',item.name),tag('small',count+' / '+item.axes.length+(hints?' · '+hints+' hinted':'')))
+      info.append(tag('strong',item.name),tag('small',(count?count+(count===1?' observation':' observations'):hints?'':'Unexplored')+(hints?(count?' · ':'')+hints+(hints===1?' link':' links'):'')))
       if(data.turn&&signals(item).some(a=>a.history.at(-1).turn===data.turn))tile.classList.add('updated')
       tile.append(radar(item),info)
       cards.append(tile)
@@ -144,7 +128,17 @@ export function attachProfile(groups,send){
     const intro=tag('div')
     intro.append(tag('h3',g.name),tag('p',g.summary))
     top.append(intro)
-    if(data.asked)top.append(control('focus','Explore this area',{group:g.id}))
+    const basis=frameworks[g.id]
+    const source=tag('details','','profile-basis')
+    source.append(tag('summary',basis.basis),tag('p',basis.note))
+    if(basis.url){
+      const link=tag('a','Read about this framework ↗')
+      link.href=basis.url
+      link.target='_blank'
+      link.rel='noopener'
+      source.append(link)
+    }
+    intro.append(source)
     const body=tag('div','','radar-body')
     const legend=tag('div','','radar-list')
     const selected=g.axes.find(a=>a.id===axisId)??signals(g).sort((a,b)=>b.history.at(-1).turn-a.history.at(-1).turn)[0]??g.axes.find(a=>a.hint)
@@ -172,28 +166,32 @@ export function attachProfile(groups,send){
           const entry=source.history.at(-1)
           detail.append(tag('blockquote',source.name+' · “'+entry.quote+'”'))
         }
-        const buttons=tag('div','','profile-actions')
-        buttons.append(control('explore','Ask me about this',{axis:a.id}),control('rejectHint','Doesn’t fit',{axis:a.id}))
-        detail.append(buttons)
       }else if(a.history.length){
         if(a.mixed)detail.append(tag('p','Your examples point both ways. The context may matter.'))
         if(a.adjustment)detail.append(tag('p','The questionnaire model adjusted this estimate by '+(a.adjustment>0?'+':'')+a.adjustment+' points.'))
         for(const h of [...a.history].reverse()){
           detail.append(tag('blockquote','“'+h.quote+'”'))
-          const row=tag('div','','profile-actions')
-          const args={axis:a.id,turn:h.turn}
-          row.append(tag('small','Answer '+h.turn+' · '+(h.value>=0?a.name:a.low)+(h.confirmed?' · confirmed':'')))
-          if(!h.confirmed)row.append(control('confirm','Fits',args))
-          row.append(control('reverse','Opposite',args),control('dismiss','Remove',args))
-          detail.append(row)
+          detail.append(tag('small','Answer '+h.turn+' · '+(h.value>=0?a.name:a.low)))
         }
       }else{
         detail.append(tag('p','There is no estimate for this dimension yet.'))
-        if(data.asked)detail.append(control('explore','Ask me about this',{axis:a.id}))
       }
       panel.append(detail)
     }
     view.replaceChildren(hero,line)
+    if(data.turn){
+      const latest=axes.filter(a=>a.history.at(-1)?.turn===data.turn)
+      const list=tag('div','','profile-updates')
+      list.append(tag('span','From your last answer'))
+      for(const a of latest){
+        const g=data.groups.find(item=>item.axes.includes(a))
+        const link=button(a.mixed?a.name+' · mixed':a.score<50?a.low:a.name,()=>focus(g,a))
+        link.title=a.history.at(-1).quote
+        link.style.setProperty('--tone',palette[data.groups.indexOf(g)%palette.length])
+        list.append(link)
+      }
+      view.append(list)
+    }
     if(!data.asked)view.append(privacy,cards,panel)
     else{
       view.append(cards,panel,privacy)
@@ -201,20 +199,16 @@ export function attachProfile(groups,send){
       cards.scrollLeft=chosen.offsetLeft-(cards.clientWidth-chosen.offsetWidth)/2
     }
   }
-  function paint(snapshot,action){
+  function paint(snapshot){
     const previous=data
     data=snapshot??empty()
-    if(!snapshot||action==='clear'){groupId=groups[0].id;axisId=undefined}
+    if(!snapshot){groupId=groups[0].id;axisId=undefined}
     if(data.turn>previous.turn){groupId=data.group;axisId=data.recent;view.scrollTop=0}
-    if(action==='start'||action==='clear')view.scrollTop=0
-    back.hidden=!data.active||!view.hidden
+    if(!snapshot)view.scrollTop=0
+    if(data.turn>previous.turn)choose('profile')
     draw()
   }
   draw()
   choose(new URL(location.href).searchParams.get('view')==='profile'?'profile':'diagram')
-  return {paint,get active(){return data.active},get started(){return data.asked>0},
-    lock(value){
-      locked=value
-      for(const b of view.querySelectorAll('[data-profile-action]'))b.disabled=value
-    }}
+  return {paint,choose,get started(){return data.asked>0}}
 }

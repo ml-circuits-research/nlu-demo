@@ -27,6 +27,6 @@ for(const mode of ['toolVSS','wireVSS'])test(mode+' uses only local assets, reme
   assert.match(answer.text,/^2 \[hand-core 1\]/)
   assert.deepEqual(facts().map(x=>x.value),['Alex'])
   const before=chat.saveWorld()
-  assert.equal((await chat.respond('Hello!')).status,'refused')
+  assert.equal((await chat.respond('Hello!')).status,'profile')
   assert.equal(chat.saveWorld(),before)
 })

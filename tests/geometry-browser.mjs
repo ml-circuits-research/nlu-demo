@@ -2,7 +2,7 @@ import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.env.PLAYWRIGHT_PATH):'playwright-core')
-const root=process.argv[2]??'http://127.0.0.1:8789/'
+const root=process.argv[2]??'https://ml-circuits-research.github.io/nlu-demo/'
 const mode=process.argv[3]??'toolVSS'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/usr/bin/chromium',headless:true})
 try{
@@ -26,7 +26,7 @@ try{
     await page.mouse.up()
     await ready()
   }
-  await page.goto(root+'?mode='+mode)
+  await page.goto(root+'?sample=1&mode='+mode)
   await ready()
   const before=await box(node('obj2'))
   await go(node('obj1'))
@@ -96,13 +96,11 @@ try{
   await go('#properties .primary')
   assert.match(await svg(),/data-shape="database"/)
   await page.click('[aria-label="Close properties"]')
-  await page.click('#translated')
+  assert.equal(await page.locator('#translated,#direct').count(),0)
   await drag(node('obj2'),0,48)
-  assert.match(await last(),/Direct · [\s\S]*Actual · /)
+  assert.match(await last(),/tool\.draw-at/)
   await drag('[data-handle=se]',22,16)
-  assert.match(await last(),/Direct · [\s\S]*Actual · /)
-  assert.doesNotMatch(await last(),/form.value/)
-  console.log('translated resize',await last())
+  assert.match(await last(),/tool\.draw-dimensions/)
   const download=page.waitForEvent('download')
   await page.click('#export')
   const transcript=await readFile(await (await download).path(),'utf8')

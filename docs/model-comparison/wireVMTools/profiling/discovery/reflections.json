@@ -18,7 +18,7 @@
       "follow": "What did the people around you need from you then?"
     },
     "team": {
-      "high": "you get something out of building things with others",
+      "high": "working with others is part of your story",
       "low": "you do some of your best work with room to think alone",
       "positive": [
         "together",
@@ -27,7 +27,10 @@
         "teamwork",
         "colleagues",
         "paired",
-        "jointly"
+        "jointly",
+        "team",
+        "teammates",
+        "collaborating"
       ],
       "negative": [
         "solo",
@@ -36,7 +39,10 @@
         "independent",
         "interruptions"
       ],
-      "follow": "How did having other people around, or having space to yourself, change the outcome?"
+      "follow": "How did having other people around, or having space to yourself, change the outcome?",
+      "reply": "I’m curious about the people you work with.",
+      "again": "What would your teammates say you bring to the group?",
+      "contrast": "When you have that space to yourself, what comes more easily?"
     },
     "craft": {
       "high": "you like to stay with a subject long enough to know its finer points",
@@ -94,7 +100,9 @@
         "practice",
         "independently"
       ],
-      "follow": "What was the moment you could tell something had clicked for them?"
+      "follow": "What was the moment you could tell something had clicked for them?",
+      "reply": "You seem to enjoy helping someone else get past a difficult part.",
+      "again": "How did that change the way you explain it now?"
     },
     "adaptive": {
       "high": "you find ways to adjust when circumstances change",
@@ -131,7 +139,8 @@
         "quiet",
         "myself"
       ],
-      "follow": "What would a really good evening look like after a day like that?"
+      "follow": "What would a really good evening look like after a day like that?",
+      "contrast": "What does a good evening to yourself look like?"
     },
     "warmth": {
       "high": "you look for common ground even when you disagree",
@@ -171,7 +180,8 @@
         "spontaneity",
         "messy"
       ],
-      "follow": "What do you like to leave undecided until the last moment?"
+      "follow": "What do you like to leave undecided until the last moment?",
+      "contrast": "What happened the last time you left the day open and followed your instincts?"
     },
     "steady": {
       "high": "you can find a way to stay calm under pressure",
@@ -249,12 +259,19 @@
         "experiments",
         "coding",
         "programmer",
-        "puzzle"
+        "puzzle",
+        "algorithms",
+        "analysis",
+        "analyzing",
+        "investigation",
+        "scientific"
       ],
       "negative": [
         "applying"
       ],
-      "follow": "What was the little detail that made you look twice?"
+      "follow": "What question are you most curious about right now?",
+      "reply": "It sounds like the open questions are part of the appeal.",
+      "again": "Was there a result you didn’t expect?"
     },
     "creative": {
       "high": "you like giving your own ideas a form other people can experience",
@@ -274,7 +291,9 @@
         "copying",
         "templates"
       ],
-      "follow": "How would I recognize your own touch in what you made?"
+      "follow": "How would I recognize your own touch in what you made?",
+      "reply": "I’d love to know more about what you make.",
+      "again": "What part of the process keeps pulling you back?"
     },
     "helping": {
       "high": "you find reasons to show up when someone needs a hand",
@@ -372,7 +391,8 @@
         "steady",
         "predictable"
       ],
-      "follow": "What was at stake for you when you made that choice?"
+      "follow": "What was at stake for you when you made that choice?",
+      "contrast": "What mattered most to you to protect?"
     },
     "experiment": {
       "high": "you use small trials to find out what will work",
@@ -422,7 +442,12 @@
         "rejection",
         "persisted",
         "again",
-        "perseverance"
+        "perseverance",
+        "refused",
+        "persevered",
+        "setbacks",
+        "rejected",
+        "kept"
       ],
       "negative": [
         "abandon",
@@ -667,7 +692,8 @@
         "check",
         "careful"
       ],
-      "follow": "What small gesture made the biggest difference to how you saw them?"
+      "follow": "What small gesture made the biggest difference to how you saw them?",
+      "contrast": "What helps you feel comfortable relying on someone?"
     },
     "optimism": {
       "high": "you can see a possibility even when things are difficult",
@@ -731,10 +757,10 @@
         "literature"
       ],
       "negative": [
-        "watching",
-        "listening"
+        "audiobooks"
       ],
-      "follow": "What’s a story you’ve found yourself telling someone else about?"
+      "follow": "What’s a story you’ve found yourself telling someone else about?",
+      "contrast": "How do you prefer to get into a story or an idea?"
     },
     "arts": {
       "high": "art has a place in how you experience the world",
@@ -812,7 +838,8 @@
         "existing",
         "already"
       ],
-      "follow": "What would you love to be able to do a year from now?"
+      "follow": "What would you love to be able to do a year from now?",
+      "reply": "You’re making space to learn something new."
     },
     "movement": {
       "high": "you enjoy being physically active",
@@ -856,7 +883,8 @@
         "indoors",
         "inside"
       ],
-      "follow": "What do you find yourself noticing when you’re out there?"
+      "follow": "What do you find yourself noticing when you’re out there?",
+      "reply": "It sounds like you notice things outdoors that are easy to walk past."
     },
     "travel": {
       "high": "you enjoy discovering new places",
@@ -877,18 +905,144 @@
         "local"
       ],
       "follow": "What’s a little detail you still remember from a place you visited?"
+    },
+    "mediate": {
+      "high": "you look for a way through disagreements that both sides can live with",
+      "low": "you’d rather get the disagreement out in the open",
+      "positive": [
+        "mediate",
+        "mediation",
+        "compromise",
+        "disputes",
+        "conflict",
+        "resolve"
+      ],
+      "negative": [
+        "debate",
+        "argue"
+      ],
+      "follow": "What helped the other person feel heard, if anything?"
+    },
+    "resource": {
+      "high": "you find ways to work with what you already have",
+      "low": "you like to secure what you need before starting",
+      "positive": [
+        "borrowed",
+        "reused",
+        "repurposed",
+        "shoestring",
+        "budget"
+      ],
+      "negative": [
+        "funded",
+        "funding",
+        "resources"
+      ],
+      "follow": "What was the first thing you decided you could do without?"
+    },
+    "marketing": {
+      "high": "you’ve done some of the work of getting a product noticed",
+      "low": "marketing is still fairly new territory for you",
+      "positive": [
+        "marketing",
+        "advertising",
+        "campaigns",
+        "branding",
+        "conversions",
+        "promotion"
+      ],
+      "negative": [
+        "unfamiliar"
+      ],
+      "follow": "What did you change once you saw who was actually paying attention?"
+    },
+    "retention": {
+      "high": "you’ve had to take care of customers after the sale",
+      "low": "handling customer support is new territory for you",
+      "positive": [
+        "refunds",
+        "complaints",
+        "renewals",
+        "retention",
+        "support"
+      ],
+      "negative": [
+        "unfamiliar"
+      ],
+      "follow": "What did you hear from them after that?"
+    },
+    "horizon": {
+      "high": "you look at how choices might play out years from now",
+      "low": "you focus on what’s right in front of you",
+      "positive": [
+        "decades",
+        "generations",
+        "distant",
+        "future"
+      ],
+      "negative": [
+        "immediate",
+        "today"
+      ],
+      "follow": "Who else did you picture being affected down the line?"
+    },
+    "languages": {
+      "high": "you enjoy moving between languages",
+      "low": "you feel more at home in a familiar language",
+      "positive": [
+        "languages",
+        "translating",
+        "dialects",
+        "bilingual",
+        "vocabulary"
+      ],
+      "negative": [
+        "translations"
+      ],
+      "follow": "Was there a phrase that clicked only after you heard someone use it?"
+    },
+    "media": {
+      "high": "you like hearing a story unfold through interviews or documentaries",
+      "low": "you prefer other ways of getting into a subject",
+      "positive": [
+        "podcasts",
+        "podcast",
+        "documentaries",
+        "documentary",
+        "interviews"
+      ],
+      "negative": [
+        "written"
+      ],
+      "follow": "Which detail stayed with you after it ended?"
+    },
+    "reasoning": {
+      "high": "you like to check what a claim rests on",
+      "low": "you tend to start with a gut feeling",
+      "positive": [
+        "sources",
+        "evidence",
+        "argument",
+        "conflicting",
+        "claims",
+        "reasoning"
+      ],
+      "negative": [
+        "intuition",
+        "instinct",
+        "gut"
+      ],
+      "follow": "What made one account more convincing to you?"
     }
   },
   "patterns": {
     "single": [
       "It sounds like {a}.",
       "I get the sense that {a}.",
-      "One thing that comes through is that {a}.",
-      "I’m getting the impression that {a}.",
-      "I could be reading this wrong, but it sounds like {a}.",
-      "What strikes me is that {a}.",
-      "It seems to me that {a}.",
-      "My first impression is that {a}."
+      "Maybe {a}.",
+      "I wonder if {a}.",
+      "One thing I hear is that {a}.",
+      "It seems {a}."
     ],
     "pair": [
       "It sounds like {a}. I also get the sense that {b}.",
@@ -920,5 +1074,32 @@
       "What part of you hasn’t come through yet?",
       "If I could understand one thing better, what would it be?"
     ]
+  },
+  "context": {
+    "inquiry": {
+      "team": "When you and your team are exploring a question, what part do you usually take on?",
+      "science": "What are you trying to figure out at the moment?"
+    },
+    "mentor": {
+      "team": "What did you learn from the last person you helped on the team?"
+    },
+    "experiment": {
+      "opportunity": "What did someone do with the first version that you hadn’t expected?"
+    },
+    "creative": {
+      "arts": "What was the last thing you made that felt completely yours?"
+    },
+    "risk": {
+      "initiative": "What made it feel worth taking that chance at the time?"
+    },
+    "reading": {
+      "humanities": "What’s one idea from your reading that has changed how you see things?"
+    }
+  },
+  "vocabulary": {
+    "ml": "machine learning",
+    "ai": "artificial intelligence",
+    "ux": "user experience",
+    "nlp": "natural language processing"
   }
 }

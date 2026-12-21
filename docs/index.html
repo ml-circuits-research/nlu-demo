@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WebMeet Support · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=785e5d22822b32d3">
-  <script type="module" src="./chat.mjs?v=f7ce8107fa90849b"></script>
-  <link rel="stylesheet" href="./profile.css?v=72c6c21885a8b697">
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=400440ed832a26fa">
+  <script type="module" src="./chat.mjs?v=b41b0e8da785a548"></script>
+  <link rel="stylesheet" href="./profile.css?v=a66ba95726755c7c">
 </head>
 <body class="drawing">
 <header>
@@ -45,10 +45,10 @@
       <div id="intro">
         <div id="drawing-intro">
           <div class="eyebrow" id="mode-title"></div>
-          <h1>How can I help?</h1>
+          <h1>What are you working on?</h1>
           <p id="terms" hidden>Modified FunctionGemma 270M · <span id="bytes"></span>. <a href="./build/gemma/Terms.txt">Gemma Terms</a> and <a href="./build/gemma/Prohibited-Use.txt">use restrictions</a> apply.</p>
-          <p>Tell me about your project. I can draw the steps, remember details you share and look up facts with sources.</p>
-          <button id="explore-profile" hidden>Explore my profile</button>
+          <p>Tell me about something you enjoy or describe a diagram. I can also look up facts with sources.</p>
+          <p id="profile-notice" hidden>Your stories update Profile as we chat. Estimates stay in this tab. You can tell me to stop asking personal questions.</p>
           <div class="starters" id="examples"></div>
           <div class="starters" id="empty-examples" hidden></div>
         </div>
@@ -63,7 +63,7 @@
       <div id="changed-settings" hidden role="status">Settings changed. <button id="apply-settings" type="button">Start a new chat</button></div>
       <div id="external-notice" role="status" hidden></div>
       <div id="manual"><button id="help" disabled>Help &amp; examples</button></div>
-      <div id="language-control"><select id="chat-language" aria-label="Chat language" title="Translate your messages and replies with the browser"></select><button type="button" id="profile-return" hidden>Profile</button></div>
+      <div id="language-control"><select id="chat-language" aria-label="Chat language" title="Translate your messages and replies with the browser"></select></div>
       <div id="language-note" role="status"></div>
       <div class="status"><span id="state" role="status"></span><span id="queued" role="status"></span><span id="timing"></span></div>
       <form id="composer">
@@ -84,10 +84,6 @@
     <section id="profile-view" role="tabpanel" aria-labelledby="profile-tab" hidden></section>
     <div class="board-tools">
       <h2>Diagram</h2>
-      <div role="tablist" aria-label="Editor mode" id="board-mode">
-        <button role="tab" id="direct" aria-controls="surface" aria-selected="true">Direct</button>
-        <button role="tab" id="translated" aria-controls="surface" aria-selected="false" tabindex="-1">Translated</button>
-      </div>
       <button id="add-object" disabled>＋ Add</button>
       <div class="layout-picker">
         <button id="layouts" aria-expanded="false" aria-controls="layout-list" disabled>Layout ▾</button>
@@ -99,7 +95,7 @@
       <a id="svg" download="diagram.svg" hidden>↓ SVG</a>
     </div>
     <div id="mode-note">Drag nodes to move. Select to resize or reshape an arrow.</div>
-    <div class="board-body" role="tabpanel" aria-labelledby="direct" id="surface">
+    <div class="board-body" role="region" aria-label="Drawing canvas" id="surface">
     <div id="canvas" tabindex="0" aria-label="Diagram preview">
       <div id="sheet">
         <img id="preview" alt="" hidden>

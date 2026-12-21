@@ -1,4 +1,4 @@
-import {attachProfile} from './profile.mjs?v=3f2b992145f7bfe9'
+import {attachProfile} from './profile.mjs?v=475406f049cf931b'
 import {attachLanguages,languageName} from './translation.mjs?v=e0d063ebee801480'
 import webmeet from './model-comparison/webmeet.mjs'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=785e5d22822b32d3'
@@ -7,7 +7,7 @@ import {addFeedback} from './feedback.mjs?v=092d555f8e78c065'
 import {origin,transcript} from './transcript.mjs?v=cd3887f5f16d4ed5'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=785e5d22822b32d3'
 import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
-import {attachBoard} from './board.mjs?v=092d555f8e78c065'
+import {attachBoard} from './board.mjs?v=7ee11d2c457d64e7'
 const el=id=>document.getElementById(id)
 const initialPrefs=readChatPreferences()
 const prefs={...initialPrefs}
@@ -39,11 +39,7 @@ const input=el('message'),log=el('log')
 const turns=[]
 let worker,busy=true,ready=false,waiting
 const languages=attachLanguages({select:el('chat-language'),note:el('language-note'),input,onChange:update})
-const game=!external&&webmeet.profileGroups?attachProfile(webmeet.profileGroups,control=>{
-  if(busy||voice.listening||languages.busy)return
-  state('Updating profile…',true)
-  worker.postMessage({type:'profile',control})
-}):null
+const game=!external&&webmeet.profileGroups?attachProfile(webmeet.profileGroups,webmeet.frameworks):null
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 el('active-reader').textContent=directNL?'NL Direct · '+readerName+' values':readerName+' · syntax'
 el('active-mode').textContent=prefs.mode
@@ -84,13 +80,12 @@ const voice=attachDictation({button:el('mic'),input,note:el('voice-note'),onChan
 
 function update(){
   const locked=busy||voice.listening||languages.busy
-  game?.lock(locked)
   el('chat-language').disabled=busy||voice.listening||spoken.length>0
   voice.lock(busy||languages.busy)
   input.readOnly=locked
-  input.maxLength=game?.active?1400:420
+  input.maxLength=game?1400:420
   el('mode-title').textContent=prefs.mode+' · '+languageName(languages.code)
-  input.placeholder=(game?.active?'Share a story in ':'Message in ')+languageName(languages.code)+'…'
+  input.placeholder='Message in '+languageName(languages.code)+'…'
   el('queued').textContent=spoken.length?spoken.length+' queued':''
   el('send').disabled=locked||!input.value.trim()
   el('export').disabled=!turns.some(t=>!t.profile)
@@ -129,14 +124,14 @@ function profileReply(text){
   const block=node('article','','reply profile-turn')
   const paragraph=node('p',text)
   paragraph.dir='auto'
-  block.append(node('div','Profile','who'),paragraph)
+  block.append(node('div','Profile · '+prefs.mode,'who'),paragraph)
   log.append(block)
   scroll()
 }
 function show(turn) {
   if(turn.profile){profileReply(turn.text);return}
   const block=node('article','','reply')
-  const title=node('div',turn.apiLines?active.label:turn.failure?'No decoded reply':turn.lesson?'Drawing guide':turn.command?'Direct tool':prefs.mode,'who')
+  const title=node('div',turn.apiLines?active.label:turn.failure?'No decoded reply':turn.lesson?'Drawing guide':turn.command?'Diagram tool':prefs.mode,'who')
   block.append(title)
   if(turn.lesson){
     const list=node('div','','lesson')
@@ -179,7 +174,7 @@ function show(turn) {
   for(const text of turn.sources??[])details.append(node('p',text))
   if(turn.input.length)details.append(node('h3',(language||directNL?'Executor evidence · ':'Input · ')+readerName),node('pre',turn.input.join('\n\n')))
   if(turn.bindings?.length)details.append(node('h3','Values from the controls'),node('pre',turn.bindings.join('\n')))
-  details.append(node('h3',turn.command?'Direct tool':'Proposed calls'),node('pre',turn.program||'No complete program.'))
+  details.append(node('h3',turn.command?'Diagram tool':'Proposed calls'),node('pre',turn.program||'No complete program.'))
   details.append(node('h3','Execution'),node('pre',turn.trace.map(t=>t.action+(t.result?' → '+t.result:'')).join('\n')))
   if(turn.apiLines)details.append(node('h3','API steps'),node('pre',turn.apiLines.join('\n')))
   if(turn.status==='refused')details.append(node('p','The entire turn was rolled back.'))
@@ -203,7 +198,7 @@ function resetLabel(label){
   el('reset').title=label
   el('reset').setAttribute('aria-label',label)
 }
-function start(reload,empty=false) {
+function start(reload,empty=!external&&new URL(location.href).searchParams.get('sample')!=='1') {
   restored=false
   blank=empty
   game?.paint()
@@ -224,7 +219,7 @@ function start(reload,empty=false) {
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=dc602b74053a2f41',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=1582289b519c9378',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -247,20 +242,13 @@ function start(reload,empty=false) {
     if(data.type==='profile'){
       const reply=await translateReply(data.text)
       if(current!==worker)return
-      if(data.action==='clear'){
-        for(const n of log.querySelectorAll('.profile-turn'))n.remove()
-        for(let i=turns.length-1;i>=0;i--)if(turns[i].profile)turns.splice(i,1)
-        if(!log.childElementCount)el('intro').hidden=false
-        input.value=''
-        draft='typed'
-        el('timing').textContent=''
-      }
       game.paint(data.profile,data.action)
       profileReply(reply)
     }
     if(data.type==='reply'){
       const {board:scene,...reply}=data.reply
       if(scene)paintSession(scene,false,reply)
+      if(reply.status==='changed'&&reply.program?.includes('tool.draw-'))game?.choose('diagram')
       if(languages.code!=='en'&&reply.lesson){
         for(const part of reply.lesson.parts)if(!part.example)part.body=await translateReply(part.body)
         if(current!==worker)return
@@ -289,11 +277,11 @@ function start(reload,empty=false) {
       if(turn.lesson)log.lastElementChild.scrollIntoView({block:'start'})
     }
     ready=true
-    state((game?.active?'Profile':prefs.mode)+' ready')
+    state(prefs.mode+' ready')
     nextSpoken()
     if(!busy&&!voice.listening&&matchMedia('(pointer:fine)').matches)input.focus()
   }
-  worker.postMessage({type:'open',...prefs,api:apiConfig?{...apiConfig,syntax:!!prefs.apiSyntax}:undefined})
+  worker.postMessage({type:'open',blank,...prefs,api:apiConfig?{...apiConfig,syntax:!!prefs.apiSyntax}:undefined})
 }
 function restart(empty){
   voice.abort()
@@ -305,7 +293,7 @@ function restart(empty){
   input.readOnly=false
   start(busy,empty)
 }
-el('reset').onclick=()=>restart(false)
+el('reset').onclick=()=>restart()
 el('blank').onclick=()=>restart(true)
 el('save-world').onclick=()=>{
   state('Saving…',true)
@@ -329,7 +317,7 @@ el('export').onclick=()=>{
     external?(directNL?'NL Direct · values from ':'SOP syntax · ')+readerName:readerName,manifest.versions[prefs.reader]].join(' · ')
   const history=turns.filter(t=>!t.profile).map(t=>{
     if(t.control)return t
-    const lines=[...(t.comparison?.lines??[]),'Model · '+(t.command?'Direct tool':model),'Calls · '+(t.program||'No valid calls'),
+    const lines=[...(t.comparison?.lines??[]),'Model · '+(t.command?'Diagram tool':model),'Calls · '+(t.program||'No valid calls'),
       ...(t.apiLines??[]),
       ...(t.sources??[]).map(value=>'Source · '+value)]
     return {...t,comparison:{...t.comparison,lines}}
@@ -408,7 +396,7 @@ function revokeApi(){
   fail('API settings changed. Save chat, then start a new chat.')
   checkPreferences()
 }
-el('apply-settings').onclick=()=>restart(false)
+el('apply-settings').onclick=()=>restart()
 addEventListener('storage',e=>{if(e.key===chatPreferencesKey||e.key===null)checkPreferences()})
 addEventListener('pageshow',e=>{if(e.persisted)checkPreferences()})
 if(external){

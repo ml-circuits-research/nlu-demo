@@ -47,28 +47,36 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=092d555f8e78c065')
     spell=await createSpellChecker({assets:url('spell/spell-assets.zip'),strategy:'hybrid'})
   }
-  let activity
+  let activity,cached
+  async function getActivity(){
+    if(!cached){
+      stage('Loading the local profile model')
+      cached=await support.openActivity('profiling',loadActivityAsset,mode)
+    }
+    return activity=cached
+  }
+  function clearActivity(){
+    activity?.control({action:'clear'})
+    activity=undefined
+  }
   return {
     async profile(control){
       if(external)throw Error('Choose a local model to use Profile.')
-      if(!activity){
-        stage('Loading the local profile model')
-        activity=await support.openActivity('profiling',loadActivityAsset)
-      }
-      return activity.control(control)
+      return (await getActivity()).control(control)
     },
     profileSnapshot:()=>activity?.snapshot(),
-    reset(...args){activity=undefined;return chat.reset(...args)},
+    reset(...args){clearActivity();return chat.reset(...args)},
     saveWorld:chat.saveWorld,
-    loadWorld(sop){const scene=chat.loadWorld(sop);activity=undefined;return scene},
+    loadWorld(sop){const scene=chat.loadWorld(sop);clearActivity();return scene},
     snapshot:chat.snapshot,undo:chat.undo,redo:chat.redo,
     close:async()=>{activity=undefined;await chat.close?.();await engine.close()},
     async respond(message,command) {
       const start=performance.now()
-      const limit=activity?.active?1400:420
+      const limit=!external&&webmeet.profileAssets?1400:420
       if(!message.trim()||(!command&&message.length>limit))throw Error('Use a message of up to '+limit+' characters.')
-      if(!command&&activity?.active){
-        const answer=activity.respond(message)
+      if(!command&&!external)command=chat.shortcut(message)
+      if(!command&&!external&&webmeet.profileAssets){
+        const answer=(await getActivity()).respond(message)
         if(answer)return {...answer,status:'profile',input:[],output:[],valid:[],trace:[],clean:message,
           mode,reader,spelling,readingMs:0,generationMs:Math.round(performance.now()-start)}
       }
@@ -76,7 +84,6 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
       const assess=gesture?chat.evaluateGesture(gesture):null
       if(gesture?.via==='translated')command=undefined
       const direct=!!command
-      if(!external&&!gesture&&!command)command=chat.shortcut(message)
       if(spell&&!command)stage('Checking spelling with Hybrid')
       const correction=spell&&!command?await spell.check(message):null
       const clean=correction?correction.cleanText:message

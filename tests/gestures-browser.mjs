@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import {pathToFileURL} from 'node:url'
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.env.PLAYWRIGHT_PATH):'playwright-core')
-const root=process.argv[2]??'http://127.0.0.1:8789/'
+const root=process.argv[2]??'https://ml-circuits-research.github.io/nlu-demo/'
 const mode=process.argv[3]??'wireVSS'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/usr/bin/chromium',headless:true})
 try{
@@ -32,7 +32,7 @@ try{
     assert.equal(await page.locator('.reply').count(),n+1)
     console.log('drag',await last().innerText())
   }
-  await page.goto(root+'?mode='+mode)
+  await page.goto(root+'?sample=1&mode='+mode)
   await ready()
   const original=await image()
   await go('#hit-map [data-id=obj2]')
@@ -85,22 +85,18 @@ try{
       await shot('guide')
     }
   }
-  await page.click('#translated')
+  assert.equal(await page.locator('#translated,#direct').count(),0)
   const target=await image()
   await drag('obj1',0,45)
-  assert.match(await last().textContent(),/Direct · [\s\S]*Actual · /)
-  assert.match(await last().textContent(),/Proposed calls/)
-  await shot('comparison')
+  assert.notEqual(await image(),target)
   await page.click('#layouts')
   await go('[data-layout=hub]')
-  assert.match(await last().textContent(),/Proposed calls/)
-  assert.doesNotMatch(await last().textContent(),/form\.nodes/)
+  assert.match(await last().textContent(),/tool\.draw-layout/)
   const download=page.waitForEvent('download')
   await page.click('#export')
   const txt=await readFile(await (await download).path(),'utf8')
   assert.match(txt,/Board \(Direct\): Make API purple\. Set the text in API to 24 pixels\. Rename API/)
-  assert.match(txt,/Board \(Translated\): Move Client \d+ pixels down\.[\s\S]*Δx [\S]+, Δy [\S]+/)
-  assert.match(txt,/Direct · [\s\S]*Actual · [\s\S]*(Matches direct result|Difference · |refused)/)
+  assert.match(txt,/Board \(Direct\): Move Client \d+ pixels down\./)
   assert.ok(original!==target)
   assert.deepEqual(errors,[])
   console.log(mode,'gesture tests passed')

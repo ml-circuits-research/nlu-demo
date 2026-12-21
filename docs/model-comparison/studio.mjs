@@ -6,7 +6,7 @@ import {loadPolicy} from './loader.mjs'
 import {evidence} from './wireVMTools/common/inference.mjs'
 import {initial,start,dimensions,layouts} from './wireVMTools/diagram/scene.mjs'
 import {render,verifyImage} from './wireVMTools/diagram/svg.mjs'
-import {direct} from './wireVMTools/diagram/controls.mjs'
+import {executeControl} from './wireVMTools/diagram/controls.mjs'
 import {compareGesture} from './wireVMTools/diagram/intent.mjs'
 import {guide,shortcut} from './wireVMTools/diagram/guide.mjs'
 import {begin,control} from './wireVMTools/common/vm.mjs'
@@ -41,11 +41,7 @@ export async function createStudio({active,parse,stage,seed,api}){
     return snapshot()
   }
   function gesture(before,command,syntax){
-    const {provided,steps}=direct(before,command)
-    const vm=begin(c,parse,before,syntax,provided)
-    for(const call of steps)vm.step(call)
-    const result=vm.finish()
-    return {...result,bindings:provided.map(serialize),observations:result.events,calls:steps}
+    return executeControl(c,parse,before,syntax,command,begin,serialize)
   }
   function evaluateGesture(command){
     const before=s
@@ -88,7 +84,7 @@ export async function createStudio({active,parse,stage,seed,api}){
     }
   }
   reset()
-  return {reset,respond,snapshot,shortcut,evaluateGesture,saveWorld:()=>dump(c,s),
+  return {reset,respond,snapshot,shortcut:text=>shortcut(text,{...s.scene,ink:c.ink}),evaluateGesture,saveWorld:()=>dump(c,s),
     loadWorld:text=>{s=reconcile(restore(c,text));model.reset?.();return snapshot()},undo:()=>history('undo'),redo:()=>history('redo'),
     close:async()=>{await model.close?.();await runtime.lib?.close?.()}}
 }

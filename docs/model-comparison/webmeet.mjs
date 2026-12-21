@@ -1,13 +1,55 @@
 export default {
+  "frameworks": {
+    "work": {
+      "basis": "Work habits · seven project dimensions",
+      "note": "These are our own categories for how you describe a project, from leading and collaborating to mentoring, adapting and handling disagreement. They do not measure professional ability."
+    },
+    "personality": {
+      "basis": "Big Five · five broad traits",
+      "url": "https://ipip.ori.org/newBigFive5broadKey.htm",
+      "note": "Social energy, cooperation, structure, composure and openness loosely correspond to extraversion, agreeableness, conscientiousness, emotional stability and openness. We use stories instead of administering the IPIP questionnaire."
+    },
+    "interests": {
+      "basis": "Holland’s RIASEC · six interests and three leisure topics",
+      "url": "https://www.onetcenter.org/IP.html",
+      "note": "Hands-on, research, creative work, helping, persuasion and organization follow the six RIASEC themes. We added sport, nature and travel. Only the first six take part in the trained questionnaire model."
+    },
+    "venture": {
+      "basis": "EntreComp · selected themes and our own examples",
+      "url": "https://joint-research-centre.ec.europa.eu/scientific-activities/key-competences-lifelong-learning/entrecomp-entrepreneurship-competence-framework_en",
+      "note": "We selected initiative, risk, experimentation, customer needs persistence and resourcefulness for the demo. This is a partial interpretation of entrepreneurship, not a full EntreComp assessment or a prediction of success."
+    },
+    "business": {
+      "basis": "Business responsibilities · seven project categories",
+      "note": "We distinguish sales, finance, people management, product, operations, marketing and customer support. This chart tracks reported responsibilities. It cannot establish years of experience."
+    },
+    "values": {
+      "basis": "Schwartz’s values · selected priorities",
+      "url": "https://doi.org/10.9707/2307-0919.1116",
+      "note": "Autonomy, care, fairness, stability and achievement draw on self-direction, benevolence, universalism, security and achievement. We added contribution. These six preferences do not cover the complete theory."
+    },
+    "world": {
+      "basis": "Outlook · six themes from everyday choices",
+      "note": "These are our own prompts about influence, trust, expectations, changing your mind community and time horizon. They do not identify political or religious beliefs."
+    },
+    "culture": {
+      "basis": "Cultural interests and learning · eight project categories",
+      "note": "We look at reading, arts, science, history, learning, languages, documentaries and comparing evidence. Vocabulary and spelling do not measure intelligence or cultural worth."
+    }
+  },
   "profileAssets": {
     "build/kernels.wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
     "models/profiling/weights/encoder.zip": "a59bf12a2ca8edd20ef9a94c2a18f3232862b88090fc021d79e63bf0b113d6b0",
     "models/profiling/weights/ratings.json": "4ba42241926390ab06e58d8164eaedac0a1ac5082c0a39a91eb6872e11131ad0",
-    "models/profiling/weights/semantics.json": "c06645e65b31739c7d452fb9a4afd511e812aad778347649363368db01e129b1",
-    "wireVMTools/profiling/discovery/axes.json": "bac5e68b7753e939a4c87777add59deb4b4320421aa35ab5cd51635b3888370c",
-    "wireVMTools/profiling/discovery/prompts.json": "2b9ec22e640b25914920501e4e4b17856d0419284ba8427f4187ed692dc9fd04",
-    "wireVMTools/profiling/discovery/links.json": "e31f18d80c81d89e71a84a41ddc40bb50024a5ad88535ce0b9a257ed853a1855",
-    "wireVMTools/profiling/discovery/reflections.json": "533fae8f078ea7d522ee54a4bfcac661fd83ffe74c3860b763283a6f29821eec"
+    "models/profiling/weights/semantics.json": "da789f90bab48b55669187bbc0ceec667b8bc9ec5b55a3fced280cbcd20dd43f",
+    "wireVMTools/profiling/discovery/policy.json": "63fb0101855f07f4043227454eddd7be0272b39dac4098549ff3d9031c75093f",
+    "models/toolVSS/weights/discovery.zip": "81d340e06674d329b021b0d25a0d80cebe4fc01806786dc0d7789b09b859f0b1",
+    "models/wireVSS/weights/discovery.zip": "4b3f854cadc40c80f2bf2b234ed82bd6694d5a51898fafc99b4b789006f018c9",
+    "wireVMTools/profiling/discovery/axes.json": "e6ffcbd45663f7d9f3b1f346d58cfc042380c24cd8d12734e3b0d07963aee74c",
+    "wireVMTools/profiling/discovery/prompts.json": "4982b20e57af9315658650e9ec5fc50b225664299df3bbaac6ecbe930d05006b",
+    "wireVMTools/profiling/discovery/links.json": "f0a73b16b27dc8ce51b49ada447bdb941df975f1cc78f6b3464f768fcf3f016e",
+    "wireVMTools/profiling/discovery/reflections.json": "9114647d916e749856761b1f5879132460831e8c5cc3cbd08344e9dc4d53dda6",
+    "wireVMTools/profiling/discovery/frameworks.json": "5f11d6bf547e410319834357f98d475dca5841d97581283247b289f838076fe3"
   },
   "profileGroups": [
     {
@@ -54,6 +96,13 @@ export default {
           "id": "adaptive",
           "name": "Adaptability",
           "low": "Continuity",
+          "score": null,
+          "history": []
+        },
+        {
+          "id": "mediate",
+          "name": "Mediation",
+          "low": "Direct debate",
           "score": null,
           "history": []
         }
@@ -210,6 +259,13 @@ export default {
           "low": "Changing course",
           "score": null,
           "history": []
+        },
+        {
+          "id": "resource",
+          "name": "Resourcefulness",
+          "low": "Securing resources",
+          "score": null,
+          "history": []
         }
       ]
     },
@@ -250,6 +306,20 @@ export default {
           "id": "operations",
           "name": "Operations",
           "low": "New to operations",
+          "score": null,
+          "history": []
+        },
+        {
+          "id": "marketing",
+          "name": "Marketing",
+          "low": "New to marketing",
+          "score": null,
+          "history": []
+        },
+        {
+          "id": "retention",
+          "name": "Customer support",
+          "low": "New to support",
           "score": null,
           "history": []
         }
@@ -343,6 +413,13 @@ export default {
           "low": "Individual effort",
           "score": null,
           "history": []
+        },
+        {
+          "id": "horizon",
+          "name": "Long view",
+          "low": "Near term",
+          "score": null,
+          "history": []
         }
       ]
     },
@@ -385,11 +462,32 @@ export default {
           "low": "Existing skills",
           "score": null,
           "history": []
+        },
+        {
+          "id": "languages",
+          "name": "Languages",
+          "low": "One language",
+          "score": null,
+          "history": []
+        },
+        {
+          "id": "media",
+          "name": "Documentaries",
+          "low": "Other formats",
+          "score": null,
+          "history": []
+        },
+        {
+          "id": "reasoning",
+          "name": "Comparing evidence",
+          "low": "Intuition",
+          "score": null,
+          "history": []
         }
       ]
     }
   ],
-  "build": "6dcddadb60b9d57e",
+  "build": "56532ffc285a545f",
   "modules": [
     "diagram",
     "profiling",
@@ -426,22 +524,17 @@ export default {
     {
       "name": "diagram",
       "label": "Diagram",
-      "text": "Add a node named API."
+      "text": "Draw a diagram where Web sends requests to API. API connects to Search and Storage."
     },
     {
       "name": "diagram",
       "label": "Diagram",
-      "text": "Add a node named Cache."
+      "text": "Draw a flow from Draft to Review to Publish."
     },
     {
       "name": "profiling",
       "label": "Profile",
-      "text": "My name is Alex."
-    },
-    {
-      "name": "profiling",
-      "label": "Profile",
-      "text": "What is my name?"
+      "text": "I enjoy building prototypes with friends, but I need quiet time to think."
     },
     {
       "name": "knowledge",

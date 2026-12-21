@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {pathToFileURL} from 'node:url'
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.env.PLAYWRIGHT_PATH):'playwright-core')
-const root=process.argv[2]??'http://127.0.0.1:8789/'
+const root=process.argv[2]??'https://ml-circuits-research.github.io/nlu-demo/'
 const mode=process.argv[3]??'wireVSS'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/usr/bin/chromium',headless:true})
 try{
@@ -27,7 +27,7 @@ try{
     await page.click('#export')
     return readFile(await (await downloading).path(),'utf8')
   }
-  await page.goto(root+'?mode='+mode)
+  await page.goto(root+'?sample=1&mode='+mode)
   await ready()
   const msg=page.locator('#message'),mic=page.locator('#mic')
   assert.equal(await page.evaluate(()=>window.speech===undefined),true)
@@ -58,12 +58,12 @@ try{
   await ready()
   await page.click('button[title=Dislike]')
   await page.fill('.feedback textarea','Expect a vertical move.\nKeep the colour.')
-  await msg.fill('Hello!')
+  await msg.fill('What is my name?')
   await msg.press('Enter')
   await ready()
   await page.locator('button[title=Like]').last().click()
   const saved=await transcript()
-  assert.match(saved,/You \(voice \+ text\): Move Cache below API\.[\s\S]*\[Dislike\]\nModel · [^\n]*\nCalls · [\s\S]*?Source · [^\n]*\nFeedback: Expect a vertical move\.\n  Keep the colour\.\n\nYou \(text\): Hello![\s\S]*\[Like\]/)
+  assert.match(saved,/You \(voice \+ text\): Move Cache below API\.[\s\S]*\[Dislike\]\nModel · [^\n]*\nCalls · [\s\S]*?Source · [^\n]*\nFeedback: Expect a vertical move\.\n  Keep the colour\.\n\nYou \(text\): What is my name\?[\s\S]*\[Like\]/)
   if(process.env.DB)await page.screenshot({path:process.env.DB+'/dictate.png'})
   await page.locator('button[title=Like]').first().click()
   assert.doesNotMatch(await transcript(),/Feedback:|Expect a vertical move/)
@@ -74,7 +74,7 @@ try{
   await page.evaluate(()=>{
     speech.final('Send an arrow from Client to API.')
     speech.final('SEND!')
-    speech.final('Hello, send.')
+    speech.final('How many legs does a hen have, send.')
     speech.final('My name is Mia.')
     speech.say('send')
   })
@@ -87,7 +87,7 @@ try{
   assert.ok(await msg.evaluate(e=>e.readOnly))
   const log=await transcript()
   assert.match(log,/You \(voice\): Send an arrow from Client to API\./)
-  assert.match(log,/You \(voice\): Hello\n/)
+  assert.match(log,/You \(voice\): How many legs does a hen have\n/)
   assert.doesNotMatch(log,/You \(voice\): My name is Mia/)
   await page.evaluate(()=>{window.old=speech;speech.onend()})
   await page.waitForFunction(()=>window.old!==speech)
