@@ -4,6 +4,22 @@ import {readFile} from 'node:fs/promises'
 import {checkEdit,checkGraph,profile,knowledge,graphScore} from '../benchmarks/webmeet/stories/grade.mjs'
 import {tours,examples} from '../benchmarks/webmeet/stories/sources.mjs'
 import {createSession} from '../docs/session.mjs'
+import {wordFrames} from '../docs/demos.mjs'
+
+test('The player reveals whole words, keeping punctuation and the original spacing',async()=>{
+  const line='  We’re ready.\nDraw  “Intake” → Review!  '
+  assert.deepEqual(wordFrames(line).map(({end})=>line.slice(0,end)),[
+    '  We’re','  We’re ready.','  We’re ready.\nDraw','  We’re ready.\nDraw  “Intake”',
+    '  We’re ready.\nDraw  “Intake” →',line
+  ])
+  for(const {say} of (await tours()).flatMap(story=>story.turns)){
+    const frames=wordFrames(say)
+    assert.equal(frames.length,say.trim().split(/\s+/u).length)
+    assert.equal(frames.at(-1).end,say.length)
+    assert.ok(frames.every(f=>f.ms>0))
+    assert.ok(frames.reduce((sum,f)=>sum+f.ms,0)<=5801)
+  }
+})
 
 test('Blank drawings, duplicate labels and reversed links cannot inflate partial scores',()=>{
   const expected={labels:['A','B'],edges:['A>B']}

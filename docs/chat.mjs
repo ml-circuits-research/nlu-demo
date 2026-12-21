@@ -1,4 +1,4 @@
-import {attachDemos} from './demos.mjs?v=f2cee7c484b5329f'
+import {attachDemos} from './demos.mjs?v=29a8003f775e667c'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachProfile} from './profile.mjs?v=1b7ccebc26334833'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'

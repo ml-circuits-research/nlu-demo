@@ -3,6 +3,19 @@
 const el=id=>document.getElementById(id)
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+// Reveal exact prefixes of the original message. A line break belongs to
+// the next word so the composer never scrolls to a blank line.
+export function wordFrames(text){
+  const words=[...text.matchAll(/\S+/gu)]
+  const frames=words.map(([word],i)=>{
+    const stop=/[.!?]$/.test(word)?65:/[,;:]$/.test(word)?35:0
+    const end=i===words.length-1?text.length:words[i].index+word.length
+    return {end,ms:85+Math.min(8,word.length)*9+stop}
+  })
+  const total=frames.reduce((sum,frame)=>sum+frame.ms,0)
+  if(total>5800)for(const frame of frames)frame.ms*=5800/total
+  return frames
+}
 const make=(name,text,cls)=>{
   const node=document.createElement(name)
   node.textContent=text
@@ -71,15 +84,14 @@ export function attachDemos({input,canStart,reset,send,update,external}){
     const tally=el('play-tally')
     tally.textContent=''
     update()
-    async function advance(duration,write){
+    async function advance(duration){
       let elapsed=0
       while(active===state){
         const t=performance.now()
-        await wait(28)
+        await wait(Math.max(4,Math.min(36,(duration-elapsed)/rate)))
         if(active!==state)return false
         if(state.paused||document.hidden)continue
         elapsed+=Math.min(100,performance.now()-t)*rate
-        write?.(Math.min(1,elapsed/duration))
         if(elapsed>=duration)return true
       }
       return false
@@ -88,14 +100,19 @@ export function attachDemos({input,canStart,reset,send,update,external}){
       for(const [i,turn] of story.turns.entries()){
         el('play-title').textContent=story.title+' · '+(i+1)+' / '+story.turns.length
         caption.textContent=turn.caption
-        if(!await advance(330))return
+        if(!await advance(80))return
         state.typing=true
-        const chars=Array.from(turn.say)
-        if(!await advance(Math.max(950,Math.min(6700,chars.length*25)),p=>{
-          input.value=chars.slice(0,reduced()?chars.length:Math.ceil(chars.length*p)).join('')
+        const frames=wordFrames(turn.say)
+        if(reduced()){
+          input.value=turn.say
           input.scrollTop=input.scrollHeight
-        }))return
-        if(!await advance(320))return
+          if(!await advance(frames.reduce((sum,frame)=>sum+frame.ms,0)))return
+        }else for(const {end,ms} of frames){
+          input.value=turn.say.slice(0,end)
+          input.scrollTop=input.scrollHeight
+          if(!await advance(ms))return
+        }
+        if(!await advance(150))return
         state.typing=false
         const result=await send(turn.say)
         if(active!==state)return
@@ -103,7 +120,7 @@ export function attachDemos({input,canStart,reset,send,update,external}){
         for(const record of result.records??[])observations.add(record.axis)
         if(observations.size)tally.textContent=observations.size+' profile '+(observations.size===1?'axis':'axes')+' with observations'
         progress.value=i+1
-        if(!await advance(Math.min(12000,Math.max(1700,(result.text?.length??0)*32))))return
+        if(!await advance(Math.min(9500,Math.max(1050,(result.text?.length??0)*28))))return
       }
       caption.textContent='End of the story · continue in the chat'
     }catch(error){

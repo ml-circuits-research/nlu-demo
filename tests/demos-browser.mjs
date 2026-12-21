@@ -30,6 +30,15 @@ try{
     await page.setViewportSize({width,height:890})
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth&&document.querySelector('#demo-panel').scrollWidth<=document.querySelector('#demo-panel').clientWidth))
   }
+  const first=(JSON.parse(await readFile(new URL('../docs/demos.json',import.meta.url))))[0].turns[0].say
+  await page.locator('#message').evaluate(input=>{
+    const descriptor=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')
+    window.drafts=[]
+    Object.defineProperty(input,'value',{get:descriptor.get,set(value){
+      if(value)window.drafts.push(value)
+      descriptor.set.call(this,value)
+    }})
+  })
   await page.click('#demo-list button')
   await page.waitForFunction(()=>document.querySelector('#message').value.length>6)
   await page.click('#play-pause')
@@ -45,6 +54,11 @@ try{
     const n=await page.locator('.reply').count()
     console.log(i,n,(await page.locator('.reply').last().locator('p').first().textContent()).slice(0,68))
     assert.equal(n,i)
+    if(i===1){
+      const words=await page.evaluate(()=>window.drafts)
+      assert.deepEqual(words,[...first.matchAll(/\S+/gu)].map(m=>first.slice(0,m.index+m[0].length)))
+      console.log('Whole-word playback verified for',words.length,'words.')
+    }
     if([1,6,steps].includes(i))await capture('step'+i)
   }
   await page.waitForFunction(()=>!document.body.classList.contains('presenting'))
