@@ -204,6 +204,8 @@ aside{flex-wrap:wrap}
 .rating button[aria-pressed=true]{color:var(--deep)}
 .rating button,.drawing .rating button{width:36px;height:32px;padding:0;border-radius:9px}
 .feedback{margin-top:10px}
+.feedback-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.feedback-actions button{background:var(--deep);color:white;border:0;border-radius:8px;padding:6px 16px;font-size:.86rem;font-weight:600}
 .feedback textarea{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:.93rem;resize:vertical;min-height:60px}
 .feedback textarea:focus{border-color:var(--deep);box-shadow:0 0 0 2px var(--mint)}
 .feedback small{display:block;font-size:.75rem;color:var(--muted);margin-top:5px}

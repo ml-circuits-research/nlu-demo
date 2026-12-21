@@ -3,7 +3,7 @@ import {attachLanguages,languageName} from './translation.mjs?v=e0d063ebee801480
 import webmeet from './model-comparison/webmeet.mjs'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=785e5d22822b32d3'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
-import {addFeedback} from './feedback.mjs?v=092d555f8e78c065'
+import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=cd3887f5f16d4ed5'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=785e5d22822b32d3'
 import manifest from './build/manifest.mjs?v=ce85e76758bfaa5d'
