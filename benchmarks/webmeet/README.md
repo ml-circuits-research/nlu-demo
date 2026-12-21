@@ -2,6 +2,8 @@
 
 [Current method and results](protocols/model-only/) · [Report in English](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Raport în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro)
 
+[Proposed independent evaluation](protocols/sealed/) · The owner has yet to choose the custodian and scoring unit.
+
 - [cases](cases/) contains the questions, starting conditions and expected outcomes.
 - [scripts](scripts/) contains the replay, grading and reporting code.
 - [results](results/) contains the recorded predictions, traces and grades.
