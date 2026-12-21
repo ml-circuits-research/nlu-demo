@@ -1,0 +1,252 @@
+{
+  "wireVMWebmeetCommit": "6c8463090d6b198fa9a74a7b9136bd86989b7fa2",
+  "original": "0dcacfa038641d6f820ffdaa967ee043d0e66a7d",
+  "log": "logs/gpu-f91614fcae8a.log",
+  "logSha256": "21077d692a9f8b9c9753e08969394246a058fa4d5158bd543c0d21bfbbe673d4",
+  "toolVSS": {
+    "generated": {
+      "file": "full-state/generated-toolVSS.jsonl.gz",
+      "sha256": "7f2a8687a38663802dc5823ffbca3d5c7c6fc669951de1038110687396a403d6",
+      "results": {
+        "dialog": [
+          9592,
+          14013
+        ],
+        "draw": [
+          11532,
+          14959
+        ]
+      }
+    },
+    "sol": {
+      "file": "full-state/sol-toolVSS.jsonl.gz",
+      "sha256": "24dc04524bbfb5065a551d09eeada594cba95062edf4773c279fc41a309a1cbf",
+      "results": {
+        "sol": [
+          52,
+          515
+        ],
+        "prepared": [
+          154,
+          515
+        ]
+      }
+    },
+    "paired": {
+      "bindingAfterCorrectPrefix": {
+        "tool.draw-arrow": {
+          "wrongObject": 30,
+          "correct": 4
+        },
+        "tool.draw-delete": {
+          "wrongObject": 4
+        }
+      },
+      "file": "full-state/paired-toolVSS.jsonl.gz",
+      "sha256": "3f9e09d9527cb9373ffa4894e398b88f99bb3786eeb124fc1e5da007641ec5c6",
+      "results": {
+        "turns": [
+          463,
+          2880
+        ],
+        "correctThrough1": [
+          163,
+          240
+        ],
+        "correctThrough2": [
+          48,
+          240
+        ],
+        "correctThrough3": [
+          34,
+          240
+        ],
+        "correctThrough4": [
+          34,
+          240
+        ],
+        "correctThrough5": [
+          34,
+          240
+        ],
+        "correctThrough6": [
+          34,
+          240
+        ],
+        "correctThrough7": [
+          4,
+          240
+        ],
+        "correctThrough8": [
+          0,
+          240
+        ],
+        "correctThrough9": [
+          0,
+          240
+        ],
+        "correctThrough10": [
+          0,
+          240
+        ],
+        "correctThrough11": [
+          0,
+          240
+        ],
+        "correctThrough12": [
+          0,
+          240
+        ],
+        "complete": [
+          0,
+          240
+        ]
+      }
+    },
+    "supplements": {
+      "file": "full-state/supplements-toolVSS.jsonl.gz",
+      "sha256": "6b186f210a7f97ed478f7d6d23043bf07a9480b12c02150adb08464394ebf95e",
+      "results": {
+        "identity": [
+          624,
+          780
+        ],
+        "implicit": [
+          138,
+          180
+        ],
+        "knowledge": [
+          338,
+          339
+        ],
+        "paired": [
+          92,
+          93
+        ]
+      }
+    }
+  },
+  "wireVSS": {
+    "generated": {
+      "file": "full-state/generated-wireVSS.jsonl.gz",
+      "sha256": "a7f1bd1af5630112ac92de55b5d6830e69b574a1702b46743d8838b12c2b8a07",
+      "results": {
+        "dialog": [
+          8575,
+          14013
+        ],
+        "draw": [
+          12615,
+          14959
+        ]
+      }
+    },
+    "sol": {
+      "file": "full-state/sol-wireVSS.jsonl.gz",
+      "sha256": "c7e0fa1e919c3cef68577abee9d8f7ce2864a01d765f8324604fd6caf3a5242e",
+      "results": {
+        "sol": [
+          53,
+          515
+        ],
+        "prepared": [
+          140,
+          515
+        ]
+      }
+    },
+    "paired": {
+      "bindingAfterCorrectPrefix": {
+        "tool.draw-arrow": {
+          "wrongObject": 82,
+          "correct": 5
+        },
+        "tool.draw-delete": {
+          "wrongObject": 5
+        }
+      },
+      "file": "full-state/paired-wireVSS.jsonl.gz",
+      "sha256": "708394c49ad3385426c28bc113149ed4a49e770a7a4e026e31c495175e9285b1",
+      "results": {
+        "turns": [
+          807,
+          2880
+        ],
+        "correctThrough1": [
+          193,
+          240
+        ],
+        "correctThrough2": [
+          124,
+          240
+        ],
+        "correctThrough3": [
+          87,
+          240
+        ],
+        "correctThrough4": [
+          87,
+          240
+        ],
+        "correctThrough5": [
+          87,
+          240
+        ],
+        "correctThrough6": [
+          87,
+          240
+        ],
+        "correctThrough7": [
+          5,
+          240
+        ],
+        "correctThrough8": [
+          0,
+          240
+        ],
+        "correctThrough9": [
+          0,
+          240
+        ],
+        "correctThrough10": [
+          0,
+          240
+        ],
+        "correctThrough11": [
+          0,
+          240
+        ],
+        "correctThrough12": [
+          0,
+          240
+        ],
+        "complete": [
+          0,
+          240
+        ]
+      }
+    },
+    "supplements": {
+      "file": "full-state/supplements-wireVSS.jsonl.gz",
+      "sha256": "95ac1ead0b920735244f640a40d3c7bcd2c0e637c111158955a37300e9696c67",
+      "results": {
+        "identity": [
+          742,
+          780
+        ],
+        "implicit": [
+          149,
+          180
+        ],
+        "knowledge": [
+          319,
+          339
+        ],
+        "paired": [
+          87,
+          93
+        ]
+      }
+    }
+  }
+}

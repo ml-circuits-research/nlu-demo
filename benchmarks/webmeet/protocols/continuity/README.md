@@ -45,3 +45,13 @@ python3 -B scripts/continuity/development.py "$MODE" "$FRESH_OUTPUT_DIR" "$EXPOR
 ```
 
 The trace files contain session and turn addresses, predicted programs, replies, errors and effect grades. A module label describes the reference call providers, so a lookup in a sequence about a person can still be a knowledge operation. These old development examples do not measure spontaneous questions or axis scores.
+
+## Later compatibility runs
+
+For each repeat, record the runtime commit before starting pworker. Compare each new gzip trace with the frozen evidence in results/continuity/full-state. Save the eight SHA-256 lines in the worker log with the temporary output path replaced by `<replay>/`. Run the following verification. Give every run a fresh destination. A mismatch requires a separate report with both traces.
+
+```sh
+python3 -B scripts/continuity/confirm.py "$OUTPUT" "$LOG" "$RUNTIME_COMMIT" > "$FRESH_DIR/summary.json"
+```
+
+[Run at 6c84630](../../results/continuity/confirmations/6c84630/summary.json) checks pworker gpu-f91614fcae8a against the original eight files. Paths in its report are relative to results/continuity. The two data pipeline probes gpu-da345fdacb7b and gpu-c72f9dff091c use a small sample, no fitting and the original seed. Their matching outputs confirm the probe path only. They do not test weak-label examples or constitute a trained model.
