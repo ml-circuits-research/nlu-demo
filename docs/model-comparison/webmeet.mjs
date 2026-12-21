@@ -493,7 +493,7 @@ export default {
       ]
     }
   ],
-  "build": "2acefdd27a04625a",
+  "build": "eb5ae52a05f2abba",
   "modules": [
     "diagram",
     "profiling",
@@ -512,12 +512,12 @@ export default {
     },
     {
       "name": "profiling",
-      "label": "Profile",
+      "label": "Stored facts",
       "text": "My name is Alex."
     },
     {
       "name": "profiling",
-      "label": "Profile",
+      "label": "Stored facts",
       "text": "What is my name?"
     },
     {
@@ -539,7 +539,7 @@ export default {
     },
     {
       "name": "profiling",
-      "label": "Profile",
+      "label": "Stored facts",
       "text": "I enjoy building prototypes with friends, but I need quiet time to think."
     },
     {
