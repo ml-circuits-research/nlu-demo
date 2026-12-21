@@ -33,3 +33,15 @@ The input verification job requires Git history for the two pinned commits. Use 
 ## Interpretation
 
 The former generated examples reuse training families. Only one turned-in diagram state or one successful lookup does not establish that someone can build a diagram and discuss their profile for twelve turns. The Sol set is a reviewed selection of committed synthetic requests, with no unparseable attempts counted as visitor failures. The prepared condition cancels the impact of prior model mistakes. Neither condition evaluates a real person's assessment of their profile.
+
+## Checkpoint choice on development data
+
+For new exports, use the product modules and eligible development histories. The historical replay above keeps its original module set. The selection job loads only dev rows, with whole sessions and an independent history for the model. Every candidate must match the mode, observation contract and menu. The original strict grader evaluates the actual effects. The report retains the best exports for each module, including ties. There is no weighted average or automatic promotion. The probe option tests the interface only and produces no selection. The two archived base models are controls.
+
+Run this command in pworker from benchmarks/webmeet for each architecture, passing explicit paths to the model exports.
+
+```sh
+python3 -B scripts/continuity/development.py "$MODE" "$FRESH_OUTPUT_DIR" "$EXPORT_1" "$EXPORT_2"
+```
+
+The trace files contain session and turn addresses, predicted programs, replies, errors and effect grades. A module label describes the reference call providers, so a lookup in a sequence about a person can still be a knowledge operation. These old development examples do not measure spontaneous questions or axis scores.
