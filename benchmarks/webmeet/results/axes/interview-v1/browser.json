@@ -1,0 +1,110 @@
+{
+  "toolVSS": {
+    "model": {
+      "file": "models/toolVSS/weights/interview-v1.zip",
+      "sha256": "809cd1170e57c66d18dc3da106d28d1d72d5b324c8284d8d442bbc6fceaee4a5",
+      "parent": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
+    },
+    "browser": "154.0.8037.92",
+    "visitors": 7,
+    "turns": 35,
+    "invoked": 35,
+    "rejected": 0,
+    "aligned": 2,
+    "overflow": 0,
+    "medianMs": 15,
+    "maxMs": 58,
+    "total": {
+      "1": {
+        "questions": 7,
+        "dimensions": 378,
+        "scored": 185,
+        "sameDirection": 85,
+        "opposite": 58,
+        "neutralMismatch": 42,
+        "absoluteErrorSum": 271
+      },
+      "2": {
+        "questions": 14,
+        "dimensions": 378,
+        "scored": 226,
+        "sameDirection": 118,
+        "opposite": 58,
+        "neutralMismatch": 50,
+        "absoluteErrorSum": 296
+      },
+      "3": {
+        "questions": 21,
+        "dimensions": 378,
+        "scored": 247,
+        "sameDirection": 131,
+        "opposite": 65,
+        "neutralMismatch": 51,
+        "absoluteErrorSum": 316
+      },
+      "5": {
+        "questions": 35,
+        "dimensions": 378,
+        "scored": 277,
+        "sameDirection": 142,
+        "opposite": 77,
+        "neutralMismatch": 58,
+        "absoluteErrorSum": 363.1833333333334
+      }
+    }
+  },
+  "wireVSS": {
+    "model": {
+      "file": "models/wireVSS/weights/interview-v1.zip",
+      "sha256": "924381aeb996599b208154cf22bdf840685f18d76f885d5377c480f95c7c7c61",
+      "parent": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
+    },
+    "browser": "154.0.8037.92",
+    "visitors": 7,
+    "turns": 35,
+    "invoked": 35,
+    "rejected": 0,
+    "aligned": 0,
+    "overflow": 0,
+    "medianMs": 19,
+    "maxMs": 32,
+    "total": {
+      "1": {
+        "questions": 7,
+        "dimensions": 378,
+        "scored": 197,
+        "sameDirection": 89,
+        "opposite": 63,
+        "neutralMismatch": 45,
+        "absoluteErrorSum": 281
+      },
+      "2": {
+        "questions": 14,
+        "dimensions": 378,
+        "scored": 271,
+        "sameDirection": 135,
+        "opposite": 71,
+        "neutralMismatch": 65,
+        "absoluteErrorSum": 351.5
+      },
+      "3": {
+        "questions": 21,
+        "dimensions": 378,
+        "scored": 283,
+        "sameDirection": 143,
+        "opposite": 73,
+        "neutralMismatch": 67,
+        "absoluteErrorSum": 355.83333333333337
+      },
+      "5": {
+        "questions": 35,
+        "dimensions": 378,
+        "scored": 296,
+        "sameDirection": 157,
+        "opposite": 79,
+        "neutralMismatch": 60,
+        "absoluteErrorSum": 362.3166666666667
+      }
+    }
+  }
+}

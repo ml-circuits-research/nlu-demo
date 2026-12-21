@@ -1,0 +1,43 @@
+Built WebMeet 55671b9073150f18 diagram, profiling, knowledge 132 files
+Verified WebMeet 55671b9073150f18 132 files
+Verified ce85e76758bfaa5d 61 assets
+TAP version 13
+# Subtest: toolVSS uses only local assets, remembers facts and keeps public answers separate
+not ok 1 - toolVSS uses only local assets, remembers facts and keeps public answers separate
+  ---
+  duration_ms: 1943.844995
+  type: 'test'
+  location: '/home/salboaie/work/sopworlds/nlu-demo/tests/support.test.mjs:6:41'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'answer'
+    - 'changed'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'changed'
+  actual: 'answer'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/salboaie/work/sopworlds/nlu-demo/tests/support.test.mjs:18:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: wireVSS uses only local assets, remembers facts and keeps public answers separate
+ok 2 - wireVSS uses only local assets, remembers facts and keeps public answers separate
+  ---
+  duration_ms: 1462.049457
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3481.404005

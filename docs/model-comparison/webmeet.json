@@ -1,10 +1,10 @@
 {
-  "release": "eb5ae52a05f2abba",
+  "release": "55671b9073150f18",
   "files": {
     "models/index.mjs": "2043fc00d3994774e301fe0487e1b937ed117c3eea37f0475be0a150c117ca1b",
     "models/common/archive.mjs": "de272f042879a649bd90637f02c6dd020f92cc402f7d05cea1e918d9ebdc18d1",
     "models/common/encoder.mjs": "65936e01c29a3bddb87cbd520ba8701407739d60bd492065c668f02d2b04c243",
-    "models/common/network.mjs": "df40db78475371b3f064d0e42f78dee1ff000bd29553a185076e3779511a706f",
+    "models/common/network.mjs": "5d0d0ffbed76b3ecd1eab7e531b63279ccc8acdf974ebec74002fe54da30ad82",
     "models/common/propagation.mjs": "bbb4f7515c9bca33638e8941df16b3880007dc96ba3744ca2b31b96b1feda319",
     "models/common/reference-policy.mjs": "0273670c15245421d159143343296158744549314f22aad200ffca2296754b46",
     "models/common/runtime.mjs": "e877e74c949ecc982c1e8c6d53920e3bed43bc636a7e8655eb36b1ff22a16aa2",
@@ -68,7 +68,8 @@
     "wireVMTools/profiling/facts.mjs": "6c5603c2a7c90e5174bb96a8d778d059afe1cb8f178b9a5a96e819761d23f417",
     "wireVMTools/profiling/frames.mjs": "4553e6a5033cfe0488a45dc21cbdbf8f5a0ec2d18ffb134d54e2e5af7e0104a1",
     "wireVMTools/profiling/identity.mjs": "8c82af81b002113949fe0010d8c2c2d80cee5b8b741d60e4bf8ad5df4847d181",
-    "wireVMTools/profiling/index.mjs": "03e5c35c2fb3e8fee4cf527d439daec5de958d23ed4caeb256e222f8d3e93465",
+    "wireVMTools/profiling/index.mjs": "90f317784fcfb63676fb93b7930feb30e05ed847a80cb8208f3cafc618e609af",
+    "wireVMTools/profiling/interview.mjs": "e7f40b1f22a301c64f8b32aa8ee2cc5a109b214b02537727aa054644727c2208",
     "wireVMTools/profiling/questions/contract.mjs": "125a94ac1854bc50fd15a89dd63c47b7e55a97b36c38d19b4aff0d166aa997e7",
     "wireVMTools/profiling/questions/provider.mjs": "30a3467c30c5a84b589bcd6c7399a6fe3f9a198d73ae99828ea8e03916a9b10b",
     "wireVMTools/profiling/questions/state.mjs": "43485c5988ae5b2d392ada8d0585fd9d5c7c5449bec7f581fa0873858bcb3a3d",
@@ -104,6 +105,7 @@
     "build/sql/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
     "build/sql/sql.mjs": "afe154c4541a1787bdd67ac29a3c25de4465d1f21f396b6dbefffc43022b83a5",
     "build/sql/sql.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
+    "models/profiling/interview.mjs": "19d1e3dd7f4cade3e19aaaa5af0ca93c2c791830286b25813059925d6194bf97",
     "models/profiling/encoder.mjs": "dc8e68dca81805ff991d40793cb44ffce961851e144506d67a44ed5c264270e7",
     "models/profiling/axes.mjs": "1ab2de33551fe7fa1845b6978f763f5de44c2723df1e2f4bb7ec12f022d4f989",
     "models/profiling/terms.mjs": "359f25d521207342e617de12ffb64148c9f0178cdb3f9810d95ae1ac286f90d1",
@@ -117,9 +119,11 @@
     "models/profiling/weights/terms-rvss.json": "a9b72589c7185095e5c037ea0242481b9a2d81b8e3179833bab3493f3a6ed35d",
     "models/profiling/weights/terms-brainvss.json": "c924d833c878cbbf46683926f19b2d81c042fb8722aa13839b65f594430ddbd8",
     "wireVMTools/profiling/discovery/policy.json": "63fb0101855f07f4043227454eddd7be0272b39dac4098549ff3d9031c75093f",
+    "models/toolVSS/weights/interview-v1.zip": "809cd1170e57c66d18dc3da106d28d1d72d5b324c8284d8d442bbc6fceaee4a5",
     "models/toolVSS/weights/axes-rvss.zip": "4a7a9656aa903db07ea9f2892f3e10125f7ae6fbfcbcdf73182c81ce37d90f56",
     "models/toolVSS/weights/axes-brainvss.zip": "43e51738dc5c488587b1980c39f33f95ff25910f5a3476173a476b5ac7af0bb5",
     "models/toolVSS/weights/discovery.zip": "712dff14ea54483189fea7533f322cbf0220ff05ef91413003acb0500e4435f8",
+    "models/wireVSS/weights/interview-v1.zip": "924381aeb996599b208154cf22bdf840685f18d76f885d5377c480f95c7c7c61",
     "models/wireVSS/weights/axes-rvss.zip": "2d8439d3c9289ffe5c9678dbc59529744188ff46c48f20eb8b32326361a5806d",
     "models/wireVSS/weights/axes-brainvss.zip": "bf9b2fdeca02165387d2cd14aae34818a6ff8fa8996691b85dc66ffc5152e2fd",
     "models/wireVSS/weights/discovery.zip": "af4cd3e881add7b622f9d28d3f43289da8a176780212f112b640857a1defd83b",
@@ -128,7 +132,7 @@
     "wireVMTools/profiling/discovery/links.json": "f0a73b16b27dc8ce51b49ada447bdb941df975f1cc78f6b3464f768fcf3f016e",
     "wireVMTools/profiling/discovery/reflections.json": "6a7b47c4a1b19436532291bbd0c2d8ef2fd10a510dd4d8d613d6461fcf045cb6",
     "wireVMTools/profiling/discovery/frameworks.json": "5f11d6bf547e410319834357f98d475dca5841d97581283247b289f838076fe3",
-    "webmeet.mjs": "919bc1a8015ec8ae9457a265b975fce315dbd789bf2c3d7fc7809db378a5f5ad"
+    "webmeet.mjs": "23c6df7e93a12f24a2a2a88fe3c02a2180de40b325f25fbf676c182645829702"
   },
   "active": {
     "toolVSS": {

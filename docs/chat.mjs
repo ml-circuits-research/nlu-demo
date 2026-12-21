@@ -1,8 +1,8 @@
-import {attachProfile} from './profile.mjs?v=b05e13f9a373b5fb'
+import {attachProfile} from './profile.mjs?v=3c7e71f5eaeb858e'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=919bc1a8015ec8ae'
+import webmeet from './model-comparison/webmeet.mjs?v=23c6df7e93a12f24'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
@@ -33,7 +33,8 @@ if(external){
 }
 if(active)el('comparison').hidden=false
 el('mode-title').textContent=prefs.mode+' · English'
-const model=active?.name??manifest.drawing
+const interview=webmeet.interview?.[prefs.mode]
+const model=interview?prefs.mode+' · interview '+interview.sha256.slice(0,12):active?.name??manifest.drawing
 const language=prefs.mode==='toolLLM'
 el('terms').hidden=!language
 if(language)el('bytes').textContent=Math.ceil(manifest.gemma.parts.reduce((s,f)=>s+f.bytes,0)/1e6)+' MB'
@@ -45,12 +46,18 @@ let worker,busy=true,ready=false,waiting,demos,playback
 let openTours=params.has("demos")
 const languages=attachLanguages({note:el('language-note'),input,onChange:update})
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
-el('active-profile').parentNode.hidden=true
-attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:true})
+const profile=attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:!interview})
+el('active-profile').parentNode.hidden=!interview
+if(interview){
+  el('active-profile').textContent=interview.sha256.slice(0,8)
+  el('active-profile').parentNode.dataset.tip='Interview · '+interview.sha256
+  el('story-intro').hidden=false
+  el('intro-title').textContent='Tell me a story'
+}
 el('active-reader').textContent=directNL?'Direct':readerName
 if(directNL)el('active-reader').parentNode.dataset.tip='Direct text · '+readerName+' supplies values'
 el('active-mode').textContent=prefs.mode
-el('active-mode').parentNode.dataset.tip='Tool executor · '+(active?.label??prefs.mode)
+el('active-mode').parentNode.dataset.tip='Tool executor · '+(active?.label??prefs.mode)+(interview?' · Interview '+interview.sha256.slice(0,12):'')
 el('active-build').textContent=webmeet.build.slice(0,8)
 el('active-build').parentNode.dataset.tip=(external?api.label(apiConfig):'Runs in your browser')+' · Build '+webmeet.build
 input.spellcheck=prefs.spelling==='browser'
@@ -176,9 +183,14 @@ function show(turn) {
   block.append(details)
   log.append(block)
 }
+let lastDrawing
 function paintSession(scene,reset,reply){
+  const snapshot=scene.modules?.profiling
+  profile.paint(snapshot,reset)
+  if(!reset&&reply&&lastDrawing!==undefined&&scene.svg!==lastDrawing)profile.choose('diagram')
+  lastDrawing=scene.svg
   board.paint(scene,reset,reply)
-  const facts=scene.modules?.profiling??[]
+  const facts=Array.isArray(snapshot)?snapshot:snapshot?.facts??[]
   el('profile').hidden=!facts.length
   const rows=facts.map(({field,value,turn})=>{
     const row=node('div','')
@@ -195,6 +207,8 @@ function resetLabel(label){
 function start(reload,empty=!external&&new URL(location.href).searchParams.get('sample')!=='1') {
   restored=false
   blank=empty
+  lastDrawing=undefined
+  profile.paint(null,true)
   el('profile').hidden=true
   turns.length=0
   log.replaceChildren()
@@ -210,7 +224,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=64485d7fccf10b10',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=b498ebfffea95d2f',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -267,7 +281,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
 function restart(empty){
   if(demos.running&&busy)return
   voice.abort()
-  if((restored||turns.length)&&!confirm('Reset this chat and diagram? Download your SVG first if you want to keep it.'))return
+  if((restored||turns.length)&&!confirm('Reset the chat, profile and diagram? Download your SVG first if you want to keep it.'))return
   demos?.end()
   if(settingsChanged||apiChanged){location.replace('./');return}
   spoken.length=0
@@ -287,7 +301,7 @@ el('world-file').onchange=async e=>{
   const [file]=e.target.files
   e.target.value=''
   if(!file||busy||voice.listening)return
-  if((turns.length||restored)&&!confirm('Replace the board, facts and current chat with the selected world?'))return
+  if((turns.length||restored)&&!confirm('Replace the board, profile, facts and current chat with the selected world?'))return
   const active=worker
   state('Opening…',true)
   try{
@@ -296,7 +310,7 @@ el('world-file').onchange=async e=>{
   }catch(error){if(active===worker)fail(error.message)}
 }
 el('export').onclick=()=>{
-  const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),external?api.apiMenu:(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
+  const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),external?api.apiMenu:interview?interview.sha256.slice(0,12):(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
     external?(directNL?'NL Direct · values from ':'SOP syntax · ')+readerName:readerName,manifest.versions[prefs.reader]].join(' · ')
   const history=turns.map(t=>{
     if(t.control)return t
@@ -393,7 +407,7 @@ if(external){
     if(e.persisted&&JSON.stringify(apiConfig)!==JSON.stringify(api.apiSettings()))revokeApi()
   })
 }
-// The settings page also works on its own. Only a live chat can enable external profiling.
+// The settings page can also open independently of this chat.
 const settings=el('settings-panel'),frame=el('settings-frame')
 el('open-settings').onclick=event=>{
   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
@@ -418,7 +432,7 @@ settings.onclose=()=>{
 demos=attachDemos({input,update,external,
   canStart:()=>!busy&&ready&&!waiting&&!voice.listening&&!languages.busy&&!spoken.length,
   reset(){
-    if((restored||turns.length||input.value.trim())&&!confirm('Start this test in a fresh chat? This replaces the current chat, facts, drawing and draft.'))return false
+    if((restored||turns.length||input.value.trim())&&!confirm('Start this test in a fresh chat? This replaces the current chat, profile, facts, drawing and draft.'))return false
     draft='typed'
     input.value=''
     start(false,true)

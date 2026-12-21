@@ -1,3 +1,4 @@
+import webmeet from './model-comparison/webmeet.mjs?v=23c6df7e93a12f24'
 import manifest from './build/manifest.mjs?v=fcc85a0d47b4a7cb'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
@@ -27,8 +28,8 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   const seed=[['Client','blue'],['API','teal'],['Cache','orange']]
   const active=external?{name:mode}:manifest.active[mode]
   if(!active)throw Error('This model is not in this release.')
-  const {createStudio}=await import('./model-comparison/studio.mjs?v=16754f24abc0b93d')
-  const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api})
+  const {createStudio}=await import('./model-comparison/studio.mjs?v=53d723e20d542d1e')
+  const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api,interview:webmeet.interview?.[mode]})
   let spell
   if(spelling==='symbolic') {
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=c07a6a411e0e8305')

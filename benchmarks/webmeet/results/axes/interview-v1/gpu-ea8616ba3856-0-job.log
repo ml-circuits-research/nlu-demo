@@ -1,0 +1,16 @@
+toolVSS My name is Alex. answer Your name is Alex. 1 @t1 tool.frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Alex
+toolVSS Connect Client to API. answer What’s something you read that stayed with you long after you put it down? 10 @t1 tool.profile-observe axis=$axis.team score=$score.5 source=$source.2.u0.x3
+toolVSS What is my name? answer Alex. 2 @t1 tool.frame-lookup subject=$party.user field=$field.name
+toolVSS How many legs does a hen have? answer 2 2 @t1 tool.knowledge-find query=$literal.hen source=$knowledge.general
+toolVSS Hello! answer What discovery made you want to understand how something works? 22 @t1 tool.profile-close question=$profile.question.2.11 status=$status.answered
+toolVSS I like do do ML rseaerch, i'm wroning with a small team answer What idea from another time or place still feels relevant to you? 21 @t1 tool.profile-close question=$profile.question.5.22 status=$status.answered
+toolVSS Make Client red. changed set Client. 1 @t1 tool.draw-set target=$obj1 property=$p.colour value=$literal.red
+toolVSS I like taking things apart to figure out why they failed. Last week I repaired our old coffee machine. answer What’s one change in the world you’re watching with particular interest? 14 @t1 tool.profile-close question=$profile.question.6.26 status=$status.answered
+wireVSS My name is Alex. answer Your name is Alex. 1 @t1 tool.frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Alex
+wireVSS Connect Client to API. changed arrow. 1 @t1 tool.draw-arrow from=$obj1 to=$obj2
+wireVSS What is my name? answer Alex. 2 @t1 tool.frame-lookup subject=$party.user field=$field.name
+wireVSS How many legs does a hen have? answer 2 2 @t1 tool.knowledge-find query=$literal.hen source=$knowledge.general
+wireVSS Hello! refused No change. This action is outside the enabled modules (diagram, profiling, knowledge). 0 @t1 tool.dialog-reply choice=$speech.greet source=$user
+wireVSS I like do do ML rseaerch, i'm wroning with a small team answer What have you been willing to give up to keep a choice in your own hands? 4 @t1 tool.profile-observe axis=$axis.order score=$score.1 source=$source.5.u0.x8
+wireVSS Make Client red. changed set Client. 1 @t1 tool.draw-set target=$obj1 property=$p.colour value=$literal.red
+wireVSS I like taking things apart to figure out why they failed. Last week I repaired our old coffee machine. answer What’s something you read that stayed with you long after you put it down? 11 @t1 tool.profile-observe axis=$axis.lead score=$score.1 source=$source.7.u0.w4

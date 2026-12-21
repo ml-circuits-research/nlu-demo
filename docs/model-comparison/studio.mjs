@@ -1,14 +1,14 @@
 import {committedReplies} from './committed-replies.mjs?v=4994ad871d98aaa8'
 import {confirmModelReset} from './reset-consent.mjs?v=a696f8c732c044f0'
-import {loadPolicy} from './loader.mjs'
+import {loadPolicy} from './loader.mjs?v=72300463eec807c6'
 import {evidence} from './wireVMTools/common/inference.mjs'
 import {initial,start,dimensions,layouts} from './wireVMTools/diagram/scene.mjs'
 import {render,verifyImage} from './wireVMTools/diagram/svg.mjs'
 import {get,reading,serialize} from './wireVMTools/common/wires.mjs'
 import {activeMemory,dump,restore,clock,openState} from './wireVMTools/common/state.mjs'
 
-export async function createStudio({active,parse,stage,seed,api}){
-  const {runtime,model}=await loadPolicy(active.name,parse,stage,active.sha256,api)
+export async function createStudio({active,parse,stage,seed,api,interview}){
+  const {runtime,model}=await loadPolicy(active.name,parse,stage,active.sha256,api,interview)
   const c=runtime.host
   let s
   const reconcile=(next,previous)=>model.reconcile?.(runtime,next,previous)??{...next,current:openState(c,next)}
@@ -25,6 +25,7 @@ export async function createStudio({active,parse,stage,seed,api}){
     model.reset?.()
     s=start(initial(nodes))
     s.current=openState(c,s)
+    if(model.interview)s.interviewView=model.interview.snapshot()
     return snapshot()
   }
   async function respond(input,text,expected){
@@ -47,7 +48,9 @@ export async function createStudio({active,parse,stage,seed,api}){
       const knowledge=result.observations.some(w=>w.type==='knowledge.answer')
       const citations=knowledge?sources.map(s=>({title:s})):[]
       const readable=knowledge?answer.replace(/ \[[^\]\n]+\](?= \/ |$)/gm,''):answer
-      return {knowledge,citations,text:readable,modelInvoked,decisions:result.decisions,rawResponse:result.response,
+      const follow=result.interviewQuestion
+      const text=follow&&!readable.endsWith(follow)?[readable,follow].filter(Boolean).join('\n'):readable
+      return {knowledge,citations,text,modelInvoked,decisions:result.decisions,rawResponse:result.response,
         apiLines:result.apiLines,program:calls,bindings:result.bindings??[],sources,status,board:snapshot(),output,
         trace:result.observations.map(w=>({action:serialize(w)})),
         sentences:output.length?[speech]:[],wires:result.calls.length}
