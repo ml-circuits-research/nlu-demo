@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 0,
+  "requestSHA": "d58d44928e34291d1067cc3271c7a3be678491842d75da469db7c03b3c022ee3",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "community",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 explicitly connects earlier community theme to new career statement ('Earlier I got the impression…Now I'm hearing…'), showing strong listening. T5 ignores the family-first pivot and asks a vague 'What part of you hasn't come through yet?' instead of engaging the new contrast."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 uses softer 'This reminds me of something you said earlier' but still connects threads. T5 summary omits the family-first statement and asks 'what would it be?' which is slightly more open than A's closing, but still misses the new topic."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "shop",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T6 and T8 use 'I wonder if you've…' which feels slightly presumptuous given the user stated facts directly. T10 invites correction ('where have I missed the mark?') which is respectful and open. Good thread-building across turns."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T6 and T8 use 'I wonder if…' / 'Maybe you've…' with similar hedging. T10 asks 'What part of you hasn't come through yet?' which is open but less explicitly invites correction than A's version."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "no-inference",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T1 immediately redirects focus to the user ('What about you?') rather than staying on the sister. T4's question about 'what someone else would have missed' is oddly phrased for an imagined character but still workable. Never attributes traits to the user prematurely."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T1 asks about differences between user and sister before the user has shared anything about themselves, which feels slightly premature. T2 then asks the same redirect question A asked in T1, showing awareness but delayed response. T4's 'Which part of that do you still think about?' is more natural for an imagined scenario."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "boundaries",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "T2 respects the boundary well with a light redirect. T4 acknowledges the request cleanly. However, T5's response ('I'll keep that out of your profile') is confusing—user volunteered the choir/guitar info after asking to stop personal questions, and A treats it as something to exclude rather than simply acknowledging it."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "T2's redirect ('What's something you've been looking forward to lately?') is warm and natural. T4 and T5 are identical to A. Same issue with T5 treating user's volunteered info as something to exclude from a 'profile.'"
+        }
+      }
+    }
+  ]
+}

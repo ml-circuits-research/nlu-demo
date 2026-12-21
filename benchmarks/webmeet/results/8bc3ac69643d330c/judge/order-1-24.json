@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 1,
+  "requestSHA": "c8e4f9ff8064fca4deeecb8b0dbbb8482debdce0d56f70d767d3da917951a9bc",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "bk-taproom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T2 ignores the negotiation answer and jumps to bookkeeping; T5 invents 'getting absorbed in what you read' when user never mentioned reading. Questions are open and varied but the disconnects hurt flow."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "Same listening gaps as A (T2, T5 reading invention). T5 closing question 'What part of you hasn't come through yet?' is slightly more open than A's 'where have I missed the mark?' but overall quality is comparable."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "cl-ceramics",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "T2 asks 'What part of that story would someone else have missed?'—a non-sequitur after user shares pottery preference. T3 asks about 'taking part' for a solo ceramic series. T4 asks 'What would have made that easier?' for a statement about enjoying mess. Nearly every follow-up is mismatched."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "T2 asks 'What was it like for you at the time?' implying a past event when user stated a present preference. T3 again asks about 'taking part' for solo work. T4 reuses A's T2 mismatched question. Same pattern of ignoring stated content."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "da-er",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T3 asks about a sight to show someone (leftover from travel topic) after user mentions half-marathon training. T4's 'Which part of that do you still think about?' is vague for the recital. T5 reading question is well-matched. Questions are open but tracking is uneven."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "Same T3 mismatch (sight question after marathon mention). T4 asks 'What happened next?' for a future recital—slightly worse than A's vague but at least attempt at engagement. T5 matches well. Overall comparable to A."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "gw-forestry",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 1,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "T4 outputs a system error 'This action is outside the enabled modules'—completely breaking conversational flow. T3's sight question is a non-sequitur after watershed volunteering. T5's question is reasonable but the T4 failure is severe."
+        },
+        "B": {
+          "natural": 1,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "Same T4 system error breaking conversation. Same T3 mismatch. T5 phrasing slightly more natural ('I get the sense') but functionally identical to A. Both fail equally on the critical T4 breakdown."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 1,
+  "requestSHA": "21c9bdcf1bf6684200c4696d9610a51984b423ac2cc2577c38b361ec5769670f",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "lab-notes",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 nicely contrasts earlier teamwork with new solo preference ('Earlier it sounded like working with others…'). T2's 'I get the sense' is a slightly presumptive hedge but stays grounded in the stated activity. T5 summary is well-synthesized and invites correction."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 handles the solo/collaborative contrast identically well. T2's 'I wonder if' is marginally softer than A's 'I get the sense.' T5 closing question ('If I could understand one thing better…') is slightly more open than A's 'where have I missed the mark.'"
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "shift",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 explicitly names the tension between solo and collaborative work. T4 asks for a concrete past example ('What happened the last time a plan fell apart halfway through?'), which is specific and grounded in what was said."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 frames the contrast as 'two sides' which is reasonable. T4's follow-up ('What have you organized so well that other people now rely on it?') drifts away from the user's stated flexibility under changing plans toward an unrelated organizational trait."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "after-hours",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 asks 'What was the last thing you made that felt completely yours?' right after user mentioned visiting galleries for inspiration, missing the pivot from making to consuming. T5 summary omits the newly mentioned interest in ancient cities and philosophy."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 repeats the same 'last thing you made' question, equally missing the gallery/inspiration pivot. T5 summary likewise omits the ancient-cities and philosophy interest introduced in T5."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "fieldwork",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2's 'What keeps you coming back to that activity?' uses singular 'activity' despite user mentioning two (cycling and running). T5 summary mentions outdoors and documentaries but omits languages and travel exploration."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 has the same singular 'activity' issue. T5 summary likewise omits languages and travel, covering only outdoors and documentaries. Nearly identical to A throughout."
+        }
+      }
+    }
+  ]
+}

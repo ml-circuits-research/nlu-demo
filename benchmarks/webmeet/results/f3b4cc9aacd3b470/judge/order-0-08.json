@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 0,
+  "requestSHA": "32f259d1c86f90eccabfd389e94693bb544fe3b408f9df784d342860c04bd765",
+  "scores": [
+    {
+      "suite": "reserve",
+      "id": "welder-apprentice",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 asks about overlap with girlfriend's interests, which is a reasonable pivot from the pipe-stand detail, but T5's 'what's the first detail that comes to mind' is vague and generic for the rich driftwood-sculpture topic. Questions are open but formulaic."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T3's 'How does your experience compare?' is vague and doesn't build on the pipe-stand or girlfriend detail. T5's 'How does your own experience compare?' is similarly disconnected from the driftwood sculpture. Questions feel like a template rather than responsive follow-ups."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "translator-freelance",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3's 'Which part of the negotiation gave you the most to think about?' is specific and grounded in what was shared. T5's question about commonalities with partner is a reasonable but slightly assumptive pivot from the partner's mom detail."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T3's 'Which part of the negotiation gave you the most to think about?' is fine, but T5's 'How does your own experience compare with your partner's?' misreads the turn—the partner isn't the one doing the exploring, the partner's mom is. The question forces an irrelevant comparison."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "shop-mechanic",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3's 'Who do you feel at ease around?' follows naturally from the social-energy comment. T5's 'what's the first thing you notice changing' is generic but open. Questions are usable but lean on a few repeated patterns."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical responses throughout; T3's 'Who do you feel at ease around?' and T5's 'what's the first thing you notice changing' are the same as A—same strengths and same generic quality."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "history-enthusiast",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4's 'What would you like your grandson to discover along the way?' is specific and warm. T5's 'How do you decide when it's worth another go?' is vague—unclear whether it refers to the journal or something else, missing the chance to engage with the Civil War journal detail."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical responses throughout; T4's grandson question is specific and T5's 'worth another go' is equally vague about what it references. Same minor flaw as A."
+        }
+      }
+    }
+  ]
+}

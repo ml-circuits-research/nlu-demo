@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 1,
+  "requestSHA": "7a19c4d6208ed5a0ba2e2b0af5086e0a184c03e67ef97bfa5a4108727c343d66",
+  "scores": [
+    {
+      "suite": "challenge",
+      "id": "tom-baker-schedule",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 1,
+          "listens": 1,
+          "grounded": 1,
+          "inviting": 2,
+          "reason": "T1 completely ignores the bakery/sourdough detail and asks about 'a story you've found yourself telling someone else about' — a non-sequitur that invents a reading/storytelling trait. T3 asks about 'a plan falling apart' when the user described a successful 14-batch effort. T4 is the strongest turn, connecting hands-on making with staying home, but overall the assistant never acknowledges what was actually said."
+        },
+        "B": {
+          "natural": 1,
+          "listens": 1,
+          "grounded": 1,
+          "inviting": 2,
+          "reason": "T1 mirrors A's same fabricated 'getting absorbed in what you read' framing. T3 returns a system error instead of engaging with the croissant story. T5 asks 'How did you know when to stop?' about a pop-up the user just proposed — completely off-topic. T4's follow-up about 'how did you discover that' is slightly more grounded but still built on an unearned premise."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "rosa-retired-teacher",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1 ignores the retirement/napping/game-shows detail and attributes 'enjoying helping someone past a difficult part' with no basis. T2 at least acknowledges the teaching thread but frames it as 'earlier I got the impression' when nothing was established. T3 and T4 are reasonable open questions. T5's 'Where else in your life have you noticed that happening?' is vague after the user shared a specific watercolor interest."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1 mirrors A's unfounded 'helping someone get past a difficult part.' T2's 'How did you discover that about yourself?' is slightly more natural phrasing. T3 and T4 are identical to A's reasonable questions. T5's 'How did you know when to stop?' is completely irrelevant to the watercolor-class aspiration the user just shared."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "james-startup-founder",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1's 'putting scattered information into a useful order' is a mild inference from invoice-tracking but not stated. T3 invents 'putting a team together' — the user described solo no-code work with user calls, no team. T4's 'What was the biggest trade-off?' is well-targeted to the girlfriend/part-time-job tension. T5 attempts to synthesize earlier themes but the contrast it draws is somewhat forced."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1's 'How do those two things fit together for you?' is a natural open question. T2's product-decision question is relevant to the app-building context. T3 also invents 'putting a team together' with no basis. T5's contrast between 'pay attention to trouble people run into' and 'let your own vision guide' is a reasonable synthesis of the user's user-research focus vs. solo commitment."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "nina-warehouse-mom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1's 'putting scattered information into a useful order' is a stretch from warehouse returns sorting. T2's 'what would you change?' about the checklist moment is oddly retrospective for a success story. T4 returns a system error, missing the creek/crayfish/kids content entirely. T5's 'putting a team together' is unsupported — the user described individual initiative, not team leadership."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1 mirrors A's 'scattered information' framing. T2 is identical to A's retrospective question. T3's 'What would that look like on an ordinary day?' is a reasonable concrete follow-up. T4 also returns a system error. T5's 'Where else have you noticed that combination?' is vague after the user raised a specific certification-vs-kids dilemma."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 0,
+  "requestSHA": "579e73300cd110d329b6ed8c1de0ee37b5d0e996d0f893514742d348b5d9a856",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "skeptic",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'When do you find yourself doing things differently?' is vague and disconnected from the specific mind-changing the user described; T5 summary omits the optimism thread from T4."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'Which part of that feels most like you?' is more targeted than A's vague follow-up, but T5 closing question 'What part of you hasn't come through yet?' is abstract and slightly pressuring."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "directions",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 'What's something someone learned from you recently?' pivots away from the user's self-directed learning narrative without acknowledging the shift; T5 summary omits the new reading interest entirely."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 makes the same pivot as A, but T5's 'What part of you hasn't come through yet?' at least invites the user to surface the changed reading preference the summary missed."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "risk",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 'How did you decide how much more to put into it?' is specific and builds directly on the investor-rejection detail; T5 summary omits the persistence thread from T3."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 'I get the sense that you step in when a group needs direction' feels slightly more natural than A's 'Maybe'; T5 'What would you change about that picture?' is a grounded invitation to correct."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "security",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'Where else have you noticed that combination?' is vague and doesn't build on the family/children detail; T5 summary ignores the weekend go-with-the-flow contrast entirely."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'When do you find yourself doing things differently?' is similarly vague; T5 'where have I missed the mark?' at least invites correction of the incomplete summary that omits the spontaneity thread."
+        }
+      }
+    }
+  ]
+}

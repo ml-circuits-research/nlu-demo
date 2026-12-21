@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 0,
+  "requestSHA": "564dbfbf99bfc798db09edaf31bc40886e7c6c062074515c768288d99dad7ed2",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "bk-taproom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T5 invents 'you like getting absorbed in what you read' when user never mentioned reading; closing question 'What part of you hasn't come through yet?' is abstract and slightly pressuring."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T5 also invents 'getting absorbed in what you read' but closes with 'where have I missed the mark?' which is more open and invites correction."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "cl-ceramics",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 'What was it like for you at the time?' is vague and disconnected from the stated pot-shooting preference; T3 'taking part' mischaracterizes solo ceramic work as participation."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 'What part of that story would someone else have missed?' is oddly framed for a simple preference statement; T3 repeats the same 'taking part' mischaracterization."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "da-er",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 asks about 'one sight you wish you could have shown someone' after user mentioned half-marathon training—completely off-topic; T4 'What happened next?' ignores the daughter's recital context."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 also asks about showing someone a sight, ignoring the half-marathon topic; T4 'Which part of that do you still think about?' is slightly better but still generic for the recital."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "gw-forestry",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 1,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T4 outputs a system error 'This action is outside the enabled modules' breaking all conversational flow; T5's spreadsheet question is reasonable but arrives after the breakdown."
+        },
+        "B": {
+          "natural": 1,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T4 produces the identical system error message, equally breaking conversation; T5 is comparable to A's recovery attempt."
+        }
+      }
+    }
+  ]
+}

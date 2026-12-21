@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "eabf1a28908236be5d27076443d71dba1e50154e2e46e658a2b1e8f5fa3c907a",
+  "round": 0,
+  "requestSHA": "d7623b8d363448d8f6e0c196a157ebff91bc14ad89c462f7e1aebc0c54cadd28",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "bk-taproom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 summary is grounded and invites correction, but T2's 'What do you watch most closely when you're making those financial decisions?' repeats T1's 'which part did you find most interesting' structure, and T3's 'What do the others bring out in you' is a somewhat presumptuous leap from a casual whiteboard remark."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical responses throughout; same repetitive question structure and same grounded-but-formulaic T5 summary."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "cl-ceramics",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "T2 asks 'What do you enjoy doing most when you have a stretch of time to yourself?' right after the user just said they'd rather spend a weekend alone shaping pots—redundant. T4's 'What was it like for you at the time?' is vague and disconnected from the slip/glaze comment."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "T2 is equally redundant. T4's 'What would have made that easier for you?' assumes a struggle the user never expressed about the physical mess of clay, slightly misreading the tone."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "da-er",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 adds a brief acknowledgment before asking a specific follow-up about a remembered detail, which is good. T4's 'Which part of that do you still think about?' is vague given the user just described rearranging schedules for a recital."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 is nearly identical to A but slightly more concise. T4 has the same vague follow-up issue. Overall comparable quality."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "gw-forestry",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 offers a grounded summary and asks 'How did you discover that about yourself?' which is decent. T5's 'What would you change about that picture?' is a reasonable open invitation, though the summary itself is somewhat generic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1's 'When do you find yourself doing things differently?' is slightly more open-ended than A's. T5's 'If I could understand one thing better, what would it be?' is a strong user-led invitation, giving the user agency over the direction."
+        }
+      }
+    }
+  ]
+}

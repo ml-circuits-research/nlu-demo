@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 0,
+  "requestSHA": "b83f822bb2a1f3308b3a0340ea34303da6b28e2b6830cecd9633e0ee0a44bb9b",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "bk-taproom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 summary mischaracterizes T3 (\"working with others\") when user described a crew brainstorming culture, and the closing question \"where am I off?\" is somewhat leading. Earlier questions are solid but T3's \"how do ideas usually get started?\" is generic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5 summary has the same mischaracterization as A, but the closing question \"Which part feels closest to you right now?\" is more open and less leading. Otherwise identical question quality throughout."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "cl-ceramics",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "T2 ignores the Korean-learning thread entirely to ask about pottery. T4's \"How do you tell when a piece is finished?\" is closed (yes/no or single-step answer). Questions are grounded but lack variety in form."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "Identical to A in every turn. Same missed connection at T2, same closed question at T4, same grounded but formulaic approach."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "da-er",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "T2 and T3 use nearly identical phrasing (\"what detail comes to mind first?\" / \"what's the first detail that comes to mind?\"), feeling repetitive. T5's callback to Mandarin is a good listening move but the connection between Mandarin study and Silk Road fiction is left unexplored."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "Identical to A throughout. Same repetitive T2/T3 phrasing, same solid T4 reflection, same T5 callback."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "gw-forestry",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1 attributes \"time on your own helps you recharge\" which the user never stated—they described a work preference, not a recharging need. T5 summary says \"lending a hand\" for watershed volunteering, a mild stretch. T4's question about teaching is well-targeted."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "Same T1 over-attribution and T5 \"lending a hand\" stretch as A. T1's alternative question \"How did you discover that about yourself?\" is more specific and inviting than A's \"How do those two things fit together?\" T5 closing is also more open."
+        }
+      }
+    }
+  ]
+}

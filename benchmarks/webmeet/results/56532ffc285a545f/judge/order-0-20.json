@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 0,
+  "requestSHA": "bdcf45f58e24adcb750b2fa3f0e5ffa5a92c6f8ddc3413108ed1aae25864894b",
+  "scores": [
+    {
+      "suite": "challenge",
+      "id": "tom-baker-schedule",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 1,
+          "listens": 1,
+          "grounded": 1,
+          "inviting": 2,
+          "reason": "T1 completely ignores the bakery/sourdough detail and asks about 'getting absorbed in what you read' — a fabricated trait. T3 returns a system error instead of engaging with the croissant story. T5 asks 'How did you know when to stop?' about a pop-up the user just described as a new idea, not a completed decision."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 1,
+          "inviting": 2,
+          "reason": "T1 mirrors A's fabricated 'absorbed in what you read' line, ignoring the bakery context entirely. T3 asks about 'a plan falling apart halfway through' which loosely connects to the croissant story but still misses the user's pride in precision. T5 again asks 'What made that choice feel right at the time?' about a pop-up that hasn't happened yet."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "rosa-retired-teacher",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1 assumes 'you seem to enjoy helping someone else get past a difficult part' before the user has mentioned any helping. T2 builds a connection to volunteering but the phrasing 'you've just given me a sense that you find reasons to show up' is stiff. T5 asks 'How did you know when to stop?' about a watercolor class the user is merely considering, not something completed."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1 mirrors A's unfounded assumption about enjoying helping others. T2's 'Where else have you noticed that combination?' is a reasonable follow-up to the volunteering detail. T5 asks 'Where else in your life have you noticed that happening?' about a class the user hasn't started yet, misreading the turn."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "james-startup-founder",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1's observation about uncertainty fits the user's situation well. T3 fabricates 'putting a team together' when the user described solo no-code building. T4's 'Which part of that experience would you want to repeat?' is vague about which experience. T5 attempts to contrast two traits but the framing is slightly forced."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1's 'When do you find yourself doing things differently?' is a decent open question tied to the career change. T3 again invents 'putting a team together' not supported by the user's account. T4's 'What was the biggest trade-off for you?' is well-targeted to the girlfriend/part-time-job tension. T5's contrast question is slightly more natural than A's."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "nina-warehouse-mom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1's 'putting scattered information into a useful order' loosely fits warehouse returns but feels templated. T2's 'what would you change?' about the checklist moment is premature and vague. T4 returns a system error, dropping the creek/crayfish story entirely. T5's 'putting a team together' is a stretch from the user's solo checklist initiative."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1 mirrors A's templated observation. T2 asks the same premature 'what would you change?' question. T4 also returns a system error, failing to engage with the weekend/crayfish content. T5's 'When do you find yourself doing things differently?' is slightly more open but still built on the unsupported 'team' framing."
+        }
+      }
+    }
+  ]
+}

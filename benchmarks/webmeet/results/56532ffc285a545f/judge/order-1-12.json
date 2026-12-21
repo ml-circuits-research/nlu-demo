@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 1,
+  "requestSHA": "05cf93d77198455129f39a450933f577cbf38f3f839a0da28fdec0a918fee7fa",
+  "scores": [
+    {
+      "suite": "mixed",
+      "id": "study-break",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 and T6 build well on stated interests (reading, mentoring) with specific follow-ups like 'What was the moment you could tell something had clicked for them?' but the repeated 'It sounds like…' / 'You seem to enjoy…' framing across turns feels slightly templated."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Nearly identical to A; T4 'It seems you like getting absorbed in what you read' and T6 mentoring follow-up are equally attentive, with the same minor templated-opening weakness."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "workshop",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 asks 'How did having other people around, or having space to yourself, change the outcome?' which introduces 'space to yourself'—a contrast the user never mentioned—making it slightly presumptuous and less grounded in what was actually said."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Same T5 issue: introduces the unmentioned 'space to yourself' contrast. Otherwise mirrors A's handling of the hands-on interest in T2 adequately."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "film",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4: user explicitly asks 'Could we move on to something different?' and A responds with a self-discovery question ('What did you try recently just because it was unfamiliar?') rather than acknowledging the request, which feels dismissive of the user's stated desire."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical T4 failure to acknowledge the user's request to move on; otherwise mirrors A's strengths in T3 and T5 follow-ups about filmmaking and video editing."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "classroom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5 'What does a good evening to yourself look like?' is specific, open, and directly builds on the user's stated need for quiet recharge time after teaching—good continuity and low-pressure invitation."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Identical T5 follow-up about evening recharge; equally attentive to the teaching-to-quiet-time arc established across T1 and T5."
+        }
+      }
+    }
+  ]
+}

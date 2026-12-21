@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 0,
+  "requestSHA": "42a04e30fa6a7e52897dec2026742af7162d4c6312c3873f6b921bfa594f3f55",
+  "scores": [
+    {
+      "suite": "challenge",
+      "id": "marcus-layoff-reflection",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 'What happened next?' is a non-sequitur after user described loving market conversations and a big sale; T4 'What made you decide whether to give it another go?' ignores the wholesale deal and negotiation success just described. T2's inference about hand-making satisfaction is reasonable but slightly premature."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 'What would have made that easier for you?' misreads the turn—user described a positive moment, not a difficulty. T4's 'give it another go' question is equally disconnected from the wholesale deal and negotiation confidence user just shared."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "priya-grad-school-hobby",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 asks about feeling at home when user discussed lab monotony; T3 asks about 'a detail in your work' right after user mentioned sketching landscapes on walks—misses the creative thread. T5 summary is grounded in evidence but 'What part of you hasn't come through yet?' is abstract."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Same early misses as A (T1, T3). T5 summary is equally grounded but the closing 'What feels most like you, and where have I missed the mark?' is more inviting and self-correcting than A's more abstract prompt."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "derek-truck-driver-freedom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 4,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T1 and T2 build well on solitude and spreadsheet habits. T3's 'What do you enjoy most about that time to yourself?' slightly repeats T1's theme. T5 summary is grounded but 'What part of you hasn't come through yet?' is abstract for a concrete thinker."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Nearly identical to A. T2's hedged 'I wonder if' is slightly less natural than A's direct framing. T5 summary and closing question are the same as A's."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "yuki-nurse-burnout",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Questions track well across topics—T2 connects to daughter/schedule, T3 to gardening calm, T4 to nurse group, T5 to public health. T3's 'What would someone watching you in that moment have seen?' is slightly abstract but still grounded in the balcony scene."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Nearly identical to A. T3's 'Alongside that, it sounds like' is marginally more verbose than A's 'I also get the sense' but functionally equivalent. All other turns match A in quality."
+        }
+      }
+    }
+  ]
+}

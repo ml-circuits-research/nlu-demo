@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 1,
+  "requestSHA": "151672b652ebbec8cd66796663b79dbdbad39a65f64397744548115b27430e0f",
+  "scores": [
+    {
+      "suite": "mixed",
+      "id": "study-break",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T6 builds well on mentoring ('someone use what you'd shown them') linking to T1 experiments, but T1's 'sight you wish you could have shown someone else' feels slightly contrived for a first opener."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T6 mirrors A's strong connection to mentoring; T2's 'It seems you get satisfaction' is marginally softer than A's 'Maybe you get' but functionally equivalent."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "workshop",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5's 'shared side to that work' nicely reflects the collaboration comment; T2's 'Maybe you get satisfaction' is a slightly tentative but acceptable hedge."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5 mirrors A's strong follow-up on collaboration; T2's 'It seems you get satisfaction' is a mild inference but not a major overreach."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "film",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1 attributes 'art has a place in how you experience the world' beyond what user said about cinema; T4's 'What's a place you'd happily go back to?' is vague and doesn't clearly honor the topic-switch request."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T1's 'I wonder if art has a place' is appropriately tentative; T4's 'What's something you've been looking forward to lately?' cleanly pivots and respects the switch request."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "classroom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5's 'What happens in that quiet time that you'd miss if it disappeared?' is specific and builds naturally on the recharge comment after T1's teaching context."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5 is identical to A and equally effective at building on the quiet-time comment following the teaching context."
+        }
+      }
+    }
+  ]
+}

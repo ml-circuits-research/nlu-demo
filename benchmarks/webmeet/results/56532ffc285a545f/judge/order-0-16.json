@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 0,
+  "requestSHA": "639793380e790c553afd7be6bf7cc030e76b4e17dbfb71d554985c9fd234dd03",
+  "scores": [
+    {
+      "suite": "challenge",
+      "id": "marcus-layoff-reflection",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1: User describes 7-year marketing job loss and lost structure; A responds with 'getting a product noticed' — an unrelated trait never mentioned. T2: User shares candle-making and family life; A asks 'Who did you find yourself thinking about?' — vague and disconnected from the concrete details offered. T5: 'Perhaps you're willing to keep going through setbacks' attributes resilience not explicitly stated."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "Identical responses to A across all five turns, including the same unfounded 'product noticed' framing at T1 and the same disconnect from the user's actual content about layoffs, candles, and wholesale deals."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "priya-grad-school-hobby",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T2: Good connection to user's creek discovery with 'you notice things outdoors that are easy to walk past.' T4: 'open questions are part of the appeal' is a stretch from a user describing enjoying a conference presentation. T5 summary is reasonable given accumulated evidence. Questions are varied and open."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "Identical responses to A across all turns, including the same T4 stretch about 'open questions' and the same T5 summary. No differentiation in quality."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "derek-truck-driver-freedom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 1,
+          "listens": 1,
+          "grounded": 1,
+          "inviting": 2,
+          "reason": "T1: User says he loves solitude and driving; A responds with 'you prefer other ways of getting into a subject' and 'giving your own ideas a form other people can experience' — completely contradicts what was said. T4: User describes reading paperbacks and a cookbook; A says 'books may not be your favorite way into a subject' — user literally just described a reading habit. T5 summary repeats these false attributions."
+        },
+        "B": {
+          "natural": 1,
+          "listens": 1,
+          "grounded": 1,
+          "inviting": 2,
+          "reason": "Identical responses to A across all turns, including the same contradictory T1 and T4 attributions that misread the user's love of solitude and reading habits."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "yuki-nurse-burnout",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T1: 'enjoy helping someone else get past a difficult part' is a reasonable inference from ER work. T3: Good connection to gardening as calm under pressure. T4: Open question 'What part would someone watching from outside have missed?' is varied and inviting. T5 summary is grounded in demonstrated behaviors."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "T4: Responds with 'No change. This action is outside the enabled modules (diagram, profiling, knowledge)' — a system-level error that breaks conversation entirely and ignores the user's meaningful disclosure about coordinating a patient safety report. This severely damages naturalness and inviting quality."
+        }
+      }
+    }
+  ]
+}

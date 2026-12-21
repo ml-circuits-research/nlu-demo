@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "eabf1a28908236be5d27076443d71dba1e50154e2e46e658a2b1e8f5fa3c907a",
+  "round": 1,
+  "requestSHA": "f5ba3379e7db894772e85ebf06db1016e0da2d98e9ab7a6a549fb4fc9647898e",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "bk-taproom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 asks about financial decisions right after user mentions 'spreadsheet mess' but doesn't acknowledge the frustration; T5 summary is grounded but 'What part of you hasn't come through yet?' is abstract and slightly pressuring."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical responses throughout; same strengths and weaknesses as A."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "cl-ceramics",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T2 asks 'What do you enjoy doing most when you have a stretch of time to yourself?' immediately after user explicitly said they'd rather shape pots alone than party—redundant. T4 'What would have made that easier for you?' misreads the context entirely (user described ongoing joy, not a past difficulty)."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 still redundant but T4 'What was it like for you at the time?' is vague yet less jarring than A's misread; avoids attributing problems where user described enjoyment."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "da-er",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 'It sounds like you enjoy discovering new places' is a reasonable inference from travel; T4 'Which part of that do you still think about?' is vague about what 'that' refers to (recital? rearranging?). Questions are open but formulaic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 'One thing I hear is that you enjoy discovering new places' is slightly more hedged; otherwise identical to A with same vagueness at T4."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "gw-forestry",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 'When do you find yourself doing things differently?' is open but generic; T5 closing 'If I could understand one thing better, what would it be?' is inviting and user-centered."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 'How did you discover that about yourself?' is slightly more personal; T5 'What would you change about that picture?' is open but assumes user wants to change something rather than just explore it."
+        }
+      }
+    }
+  ]
+}

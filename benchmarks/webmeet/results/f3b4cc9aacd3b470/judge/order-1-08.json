@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 1,
+  "requestSHA": "aa8063bff83d4da76cae392818c0c7788e00c9450d9a5a9d529a0a7129daee2c",
+  "scores": [
+    {
+      "suite": "reserve",
+      "id": "welder-apprentice",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 'How does your experience compare?' is vague and doesn't reference the girlfriend or her garden specifically; T2 and T5 questions are well-tailored but the T3 miss drags down consistency."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 'Where do your own interests overlap with theirs, if at all?' at least names the relational angle but still feels like a template; T2 and T5 are strong, T3 is the weak link."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "translator-freelance",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 'gave you the most to think about' is awkward phrasing for a negotiation; T5 'How does your own experience compare with your partner's?' is vague and doesn't engage the birdwatching or Scandinavia detail."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 has the same awkward phrasing; T5 'What do you and your partner have in common there, if anything?' is slightly more relational but still generic and misses the Scandinavia/birdwatching specifics."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "shop-mechanic",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 'Some kinds of company take a lot of energy. Who do you feel at ease around?' directly mirrors the user's social-exhaustion comment and opens a natural follow-up; T5 ties back to 'clear my head' well."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Identical responses throughout; T3 mirrors the social-energy comment effectively and T5 connects to the unwinding theme the user introduced."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "history-enthusiast",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 'What would you like to see happen where you live?' is too broad for a user who just described a specific 12-person group; T5 'How do you decide when it's worth another go?' is vague about what 'another go' refers to."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Same responses; T2 is similarly broad and T5's 'worth another go' lacks specificity about the journal or the research effort."
+        }
+      }
+    }
+  ]
+}

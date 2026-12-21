@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 0,
+  "requestSHA": "13bc51db1bf127133465468c170d18f887ac886987cffe44e51277f6afce7a34",
+  "scores": [
+    {
+      "suite": "mixed",
+      "id": "study-break",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T6 'Can you remember the first time you saw someone use what you'd shown them?' nicely links mentoring to earlier experiment-sharing; T1 opener is slightly abstract for a first turn but not overreaching."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Identical responses to A throughout; same strengths and same minor stiffness in T1's opener."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "workshop",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'It seems you get satisfaction' is a reasonable inference from 'love repairing machines'; T5 builds well on collaboration preference with a specific contrast question."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'Maybe you get satisfaction' is a slightly weaker hedge than A's confident read, but otherwise identical and equally well-handled."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "film",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 'Of course' gracefully honors the switch request; T1's 'I wonder if art has a place' is a natural conversational framing tied to cinema."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T1 'One thing I hear is that art has a place…' is an odd distancing phrase that feels less human; T4's pivot is fine but slightly less warm."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "classroom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5 'What happens in that quiet time that you'd miss if it disappeared?' is specific and builds on the teaching-to-recharging contrast."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Identical to A throughout; same strong T5 question grounded in the user's stated need for solitude."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 1,
+  "requestSHA": "a4b38e18f855b615af1ddcee31697f0b24d6d6b1292409447f931e37843c5623",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "community",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 explicitly links back to T3 ('It sounded like you see what people can do when they join forces') showing good continuity, but T5's summary omits the family/children priority just stated, and the closing 'If I could understand one thing better, what would it be?' is vague and slightly unnatural."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4's follow-up 'Where else have you noticed that combination?' is slightly more open than A's 'Which part feels most like you?' but T5 has the same omission of the family priority and the same vague closing question."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "shop",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 links back to T2 ('Earlier I got the impression that you pay attention to the trouble people run into') and T5 invites correction ('What would you change about that picture?'), but T10's summary omits the freedom/autonomy value just stated in T9."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4's 'How do those two things fit together for you?' is a slightly more natural bridge than A's 'What would that look like on an ordinary day?' and T10's 'What part of you hasn't come through yet?' is marginally more inviting, but the same omission of the autonomy value occurs."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "no-inference",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "T1 assumes overlap ('Where do your own interests overlap with theirs') when the user only described the sister; T2 attributes a money decision to the user when the sister launched the business; T4 treats a hypothetical character as if it reflects the user's curiosity."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1's 'What about you?' is a natural redirect, but T2 still attributes team-building to the user when the sister hired people; T3's question about overlap is reasonable; T4 and T5 are identical to A."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "boundaries",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 4,
+          "inviting": 1,
+          "reason": "T2 ignores the explicit request to change the subject by asking another building-related question; T4 acknowledges the boundary but T5 then dismisses the user's new topic (choir/guitar) with 'I'll keep that out of your profile,' which is confusing and unwelcoming."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 4,
+          "inviting": 1,
+          "reason": "Identical failures: T2 ignores the subject-change request, T4 acknowledges the boundary, and T5 dismisses the user's stated interest in choir and guitar with the same confusing 'I'll keep that out of your profile' response."
+        }
+      }
+    }
+  ]
+}

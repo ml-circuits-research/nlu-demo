@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "eabf1a28908236be5d27076443d71dba1e50154e2e46e658a2b1e8f5fa3c907a",
+  "round": 1,
+  "requestSHA": "2ccddff3e85273625541c8b2a293919594cf511674b3dda543b484fee1f17c9c",
+  "scores": [
+    {
+      "suite": "reserve",
+      "id": "welder-apprentice",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T3 completely breaks the conversation with a system error ('No change. This action is outside the enabled modules'), destroying any natural flow. T2's 'I wonder if' is slightly more natural than B's 'It seems' but both are formulaic. Questions are generally open but T5's 'favorite part of making something with your hands' is generic and ignores the specific driftwood sculpture detail."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "Same T3 system error breaks the conversation. T2's 'It seems you do some of your best work' feels more like a form filling in a blank than A's 'I wonder if.' T5 is identical to A—generic question ignoring the driftwood sculpture and Friday bonfire specifics."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "translator-freelance",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T2's 'One thing I hear is' is a recognizable template phrase but the follow-up question about solo work connects to what was said. T5's question about overlapping interests with the partner's mom is a reasonable connection to the Scandinavia mention, though it slightly misses the user's expressed desire to explore. Questions are varied and open throughout."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T5 completely drops the thread about the partner's mom and Scandinavia, asking instead 'What do you like doing when you have time to yourself?'—a generic question that ignores the specific content shared. T2's 'I get the sense' is slightly more natural than A's 'One thing I hear is' but both are templated."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "shop-mechanic",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1 attributes 'satisfaction from making things with your hands' when the user described managing a repair bay and handling scheduling—management work, not necessarily hands-on making. T3's 'What part of that story would someone else have missed?' is confusing and disconnected from the user's statement about preferring cars to people. T5's 'one sight you wish you could have shown someone' is oddly abstract for dirt bike trail riding."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "Same T1 groundedness issue—'satisfaction from making things with your hands' mischaracterizes the management role described. T3 and T5 questions are identical to A and equally disconnected from the user's actual statements. T2's two-part reflection is slightly more structured but the question about 'first attempt' is vague."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "history-enthusiast",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1's 'that experience' incorrectly frames historical research as a personal experience. T3 directly contradicts the user's statement about not being great with crowds—'time with other people can leave you energized' is the opposite of what was said. T5 system error breaks the conversation entirely."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1's 'the part you'd most like me to understand' is slightly more open but still assumes a personal stake. T3 makes the same contradiction as A—'time with other people can leave you energized' directly opposes the user's stated preference for one-on-one over crowds. T5 system error breaks the conversation."
+        }
+      }
+    }
+  ]
+}

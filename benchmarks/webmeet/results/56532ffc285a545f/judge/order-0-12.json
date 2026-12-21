@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 0,
+  "requestSHA": "6de1798402d004bbeaebca026e92e0a35ef19f154faef8d513497a3b5f73a12d",
+  "scores": [
+    {
+      "suite": "mixed",
+      "id": "study-break",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4 'It seems you like getting absorbed in what you read' is a slightly generic hedge, but T6 builds well on the mentoring topic with a specific follow-up about a moment of clarity."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4 'It sounds like you like getting absorbed in what you read' mirrors A's phrasing; T6 is equally specific and builds on the mentoring thread."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "workshop",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 asks 'How did having other people around, or having space to yourself, change the outcome?' which introduces 'space to yourself' not mentioned by the user, slightly presumptuous but still open-ended."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 is identical to A, including the minor leap about 'space to yourself' that the user never mentioned."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "film",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4 ignores the user's request to 'move on to something different' and asks an unrelated question, failing to honor the topic-switch request."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4 likewise ignores the explicit request to move on, asking 'What did you try recently just because it was unfamiliar?' without acknowledging the switch."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "classroom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 'What does a good evening to yourself look like?' is a reasonable open follow-up building on the recharge theme, though the opening hedge is generic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 is identical to A, equally building on the quiet-time theme with a concrete open question."
+        }
+      }
+    }
+  ]
+}

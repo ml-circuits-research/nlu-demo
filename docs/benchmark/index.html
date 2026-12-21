@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebMeet · Conversation benchmark</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./report.css">
+<script type="module" src="./report.mjs"></script>
+</head>
+<body>
+<header><a href="../"><img src="../mark.svg" alt="" width="27" height="27"> WebMeet</a><nav><a id="repo" href="https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet">GitHub</a><button id="language">Română</button></nav></header>
+<main>
+<div class="kicker" id="release"></div>
+<h1>toolVSS <span> / </span> wireVSS</h1>
+<p id="lead"></p>
+<section id="axes"><h2 id="axisTitle"></h2>
+<p id="axisInfo"></p>
+<div class="filters"><select id="axisSuite" aria-label="Profile test"></select><a id="axisSource" href="#"></a></div>
+<div id="axisTable" class="scroll"></div>
+<p id="axisNote"></p>
+<details id="breakdown"><summary id="types"></summary><div id="byType" class="scroll"></div><p id="typeNote"></p></details>
+<p><a id="replication"></a></p>
+<details id="changes"><summary id="compareTitle"></summary>
+<div class="filters"><select id="axisModel" aria-label="Strategy"></select><select id="axisStory" aria-label="Story"></select><a id="effectSource"></a></div>
+<p id="changeInfo"></p><div id="comparison"></div></details>
+<details><summary id="controlTitle"></summary><div id="controlTable" class="scroll"></div><p id="controlNote"></p></details>
+</section>
+<section><h2 id="headline"></h2><div id="table"></div><p id="notes"></p></section>
+<section><h2 id="after"></h2><div id="retest"></div><p id="after-note"></p></section>
+<section><h2 id="quality"></h2><div id="grades"></div><p id="limits"></p></section>
+<section id="transcripts"><h2 id="inspect"></h2>
+<div class="filters"><select id="suite" aria-label="Suite"></select><select id="filter" aria-label="Outcome"></select>
+<select id="example" aria-label="Conversation"></select><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+<div id="turns" aria-live="polite"></div>
+</section>
+</main>
+</body>
+</html>

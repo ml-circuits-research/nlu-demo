@@ -1,0 +1,527 @@
+[
+  {
+    "kind": "contrast",
+    "text": "I like reading books but I don't like writing stories.",
+    "target": {
+      "reading": 1,
+      "creative": -1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": 1,
+        "creative": -1
+      },
+      "ok": true,
+      "text": "Two things stand out to me. It sounds like you like getting absorbed in what you read, and I’m also hearing that you enjoy building on a good example. What made you pick up the last one?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": 1,
+        "creative": -1
+      },
+      "ok": true,
+      "text": "Two things stand out to me. It sounds like you like getting absorbed in what you read, and I’m also hearing that you enjoy building on a good example. What made you pick up the last one?"
+    }
+  },
+  {
+    "kind": "contrast",
+    "text": "I don't enjoy reading novels but I love painting.",
+    "target": {
+      "reading": -1,
+      "creative": 1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": -1,
+        "creative": 1
+      },
+      "ok": true,
+      "text": "Two things stand out to me. It sounds like you like giving your own ideas a form other people can experience, and I’m also hearing that books may not be your favorite way into a subject. Where did the idea for the last thing you made come from?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": -1,
+        "creative": 1
+      },
+      "ok": true,
+      "text": "Two things stand out to me. It sounds like you like giving your own ideas a form other people can experience, and I’m also hearing that books may not be your favorite way into a subject. Where did the idea for the last thing you made come from?"
+    }
+  },
+  {
+    "kind": "contrast",
+    "text": "I enjoy reading, not writing stories.",
+    "target": {
+      "reading": 1,
+      "creative": -1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": -1,
+        "creative": -1
+      },
+      "ok": false,
+      "text": "I get the sense that books may not be your favorite way into a subject. How do you prefer to get into a story or an idea?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": -1,
+        "creative": -1
+      },
+      "ok": false,
+      "text": "I get the sense that books may not be your favorite way into a subject. How do you prefer to get into a story or an idea?"
+    }
+  },
+  {
+    "kind": "contrast",
+    "text": "I love playing football and hate running a team.",
+    "target": {
+      "movement": 1,
+      "lead": -1
+    },
+    "toolVSS": {
+      "values": {
+        "movement": 1,
+        "lead": 0
+      },
+      "ok": false,
+      "text": "I get the sense that you enjoy being physically active. What keeps you coming back to that activity?"
+    },
+    "wireVSS": {
+      "values": {
+        "movement": 1,
+        "lead": 0
+      },
+      "ok": false,
+      "text": "I get the sense that you enjoy being physically active. What keeps you coming back to that activity?"
+    }
+  },
+  {
+    "kind": "contrast",
+    "text": "I don't enjoy mentoring or working in a team.",
+    "target": {
+      "mentor": -1,
+      "team": -1
+    },
+    "toolVSS": {
+      "values": {
+        "mentor": -1,
+        "team": -1
+      },
+      "ok": true,
+      "text": "What’s something you used to find hard that you can now help someone else with?"
+    },
+    "wireVSS": {
+      "values": {
+        "mentor": -1,
+        "team": -1
+      },
+      "ok": true,
+      "text": "What’s something you used to find hard that you can now help someone else with?"
+    }
+  },
+  {
+    "kind": "contrast",
+    "text": "I enjoy teaching beginners, though not playing sports.",
+    "target": {
+      "mentor": 1,
+      "movement": -1
+    },
+    "toolVSS": {
+      "values": {
+        "mentor": 1,
+        "movement": 0
+      },
+      "ok": false,
+      "text": "Can you remember the first time you saw someone use what you’d shown them?"
+    },
+    "wireVSS": {
+      "values": {
+        "mentor": 1,
+        "movement": 0
+      },
+      "ok": false,
+      "text": "Can you remember the first time you saw someone use what you’d shown them?"
+    }
+  },
+  {
+    "kind": "focus",
+    "text": "I don't just like reading novels, I love it.",
+    "target": {
+      "reading": 1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": -1
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": -1
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    }
+  },
+  {
+    "kind": "focus",
+    "text": "I not only read books, I also write stories.",
+    "target": {
+      "reading": 1,
+      "creative": 1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": 1,
+        "creative": 1
+      },
+      "ok": true,
+      "text": "Two things stand out to me. It sounds like you like giving your own ideas a form other people can experience, and I’m also hearing that you like getting absorbed in what you read. Where did the idea for the last thing you made come from?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": 1,
+        "creative": 1
+      },
+      "ok": true,
+      "text": "Two things stand out to me. It sounds like you like giving your own ideas a form other people can experience, and I’m also hearing that you like getting absorbed in what you read. Where did the idea for the last thing you made come from?"
+    }
+  },
+  {
+    "kind": "focus",
+    "text": "I never miss a chance to read a novel.",
+    "target": {
+      "reading": 1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": -1
+      },
+      "ok": false,
+      "text": "I get the sense that books may not be your favorite way into a subject. How do you prefer to get into a story or an idea?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": -1
+      },
+      "ok": false,
+      "text": "I get the sense that books may not be your favorite way into a subject. How do you prefer to get into a story or an idea?"
+    }
+  },
+  {
+    "kind": "focus",
+    "text": "I can't stop reading novels.",
+    "target": {
+      "reading": 1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": 0
+      },
+      "ok": false,
+      "text": "Of course. I’ll leave the personal questions here."
+    },
+    "wireVSS": {
+      "values": {
+        "reading": 0
+      },
+      "ok": false,
+      "text": "Of course. I’ll leave the personal questions here."
+    }
+  },
+  {
+    "kind": "focus",
+    "text": "I wouldn't give up painting for anything.",
+    "target": {
+      "creative": 1
+    },
+    "toolVSS": {
+      "values": {
+        "creative": -1
+      },
+      "ok": false,
+      "text": "What’s a detail in your work you’d want someone to look at twice?"
+    },
+    "wireVSS": {
+      "values": {
+        "creative": -1
+      },
+      "ok": false,
+      "text": "What’s a detail in your work you’d want someone to look at twice?"
+    }
+  },
+  {
+    "kind": "focus",
+    "text": "I love reading novels that don't have happy endings.",
+    "target": {
+      "reading": 1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": 1
+      },
+      "ok": true,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": 1
+      },
+      "ok": true,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    }
+  },
+  {
+    "kind": "uncertain",
+    "text": "I don't hate reading novels.",
+    "target": {
+      "reading": 0
+    },
+    "toolVSS": {
+      "values": {
+        "reading": -1
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": -1
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    }
+  },
+  {
+    "kind": "uncertain",
+    "text": "I'm not sure whether I enjoy teaching.",
+    "target": {
+      "mentor": 0
+    },
+    "toolVSS": {
+      "values": {
+        "mentor": 1
+      },
+      "ok": false,
+      "text": "It sounds like you’re weighing a few things. What would be hardest to give up?"
+    },
+    "wireVSS": {
+      "values": {
+        "mentor": 1
+      },
+      "ok": false,
+      "text": "It sounds like you’re weighing a few things. What would be hardest to give up?"
+    }
+  },
+  {
+    "kind": "uncertain",
+    "text": "If I loved reading novels, I'd join a book club.",
+    "target": {
+      "reading": 0
+    },
+    "toolVSS": {
+      "values": {
+        "reading": 1
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": 1
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    }
+  },
+  {
+    "kind": "uncertain",
+    "text": "I haven't decided if I like working in teams.",
+    "target": {
+      "team": 0
+    },
+    "toolVSS": {
+      "values": {
+        "team": 1
+      },
+      "ok": false,
+      "text": "It sounds like there’s a shared side to that work. What’s something you enjoy doing together that would feel different on your own?"
+    },
+    "wireVSS": {
+      "values": {
+        "team": 1
+      },
+      "ok": false,
+      "text": "It sounds like there’s a shared side to that work. What’s something you enjoy doing together that would feel different on your own?"
+    }
+  },
+  {
+    "kind": "uncertain",
+    "text": "I wouldn't say I dislike playing football.",
+    "target": {
+      "movement": 0
+    },
+    "toolVSS": {
+      "values": {
+        "movement": -1
+      },
+      "ok": false,
+      "text": "I get the sense that you like a gentler way to unwind. When you last disagreed with someone you care about, what did you want them to understand?"
+    },
+    "wireVSS": {
+      "values": {
+        "movement": -1
+      },
+      "ok": false,
+      "text": "I get the sense that you like a gentler way to unwind. When you last disagreed with someone you care about, what did you want them to understand?"
+    }
+  },
+  {
+    "kind": "uncertain",
+    "text": "I don't know if I would enjoy managing people.",
+    "target": {
+      "lead": 0
+    },
+    "toolVSS": {
+      "values": {
+        "lead": -1
+      },
+      "ok": false,
+      "text": "I get the sense that you’d rather do the work yourself than direct others. What did working with someone new teach you about choosing a team?"
+    },
+    "wireVSS": {
+      "values": {
+        "lead": -1
+      },
+      "ok": false,
+      "text": "I get the sense that you’d rather do the work yourself than direct others. What did working with someone new teach you about choosing a team?"
+    }
+  },
+  {
+    "kind": "attribution",
+    "text": "My brother doesn't like reading novels. I do.",
+    "target": {
+      "reading": 1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": 0
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": 0
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    }
+  },
+  {
+    "kind": "attribution",
+    "text": "I don't know why my brother loves reading novels.",
+    "target": {
+      "reading": 0
+    },
+    "toolVSS": {
+      "values": {
+        "reading": 1
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": 1
+      },
+      "ok": false,
+      "text": "Was there a character you found yourself thinking about after you’d finished reading?"
+    }
+  },
+  {
+    "kind": "attribution",
+    "text": "She loves painting portraits, whereas I don't.",
+    "target": {
+      "creative": -1
+    },
+    "toolVSS": {
+      "values": {
+        "creative": 0
+      },
+      "ok": false,
+      "text": "What’s a detail in your work you’d want someone to look at twice?"
+    },
+    "wireVSS": {
+      "values": {
+        "creative": 0
+      },
+      "ok": false,
+      "text": "What’s a detail in your work you’d want someone to look at twice?"
+    }
+  },
+  {
+    "kind": "attribution",
+    "text": "My sister thinks I hate teaching. I actually love teaching.",
+    "target": {
+      "mentor": 1
+    },
+    "toolVSS": {
+      "values": {
+        "mentor": 1
+      },
+      "ok": true,
+      "text": "Can you remember the first time you saw someone use what you’d shown them?"
+    },
+    "wireVSS": {
+      "values": {
+        "mentor": 1
+      },
+      "ok": true,
+      "text": "Can you remember the first time you saw someone use what you’d shown them?"
+    }
+  },
+  {
+    "kind": "attribution",
+    "text": "I never said I enjoyed negotiating contracts.",
+    "target": {
+      "sales": 0
+    },
+    "toolVSS": {
+      "values": {
+        "sales": -1
+      },
+      "ok": false,
+      "text": "Which part of the negotiation did you find most interesting?"
+    },
+    "wireVSS": {
+      "values": {
+        "sales": -1
+      },
+      "ok": false,
+      "text": "Which part of the negotiation did you find most interesting?"
+    }
+  },
+  {
+    "kind": "attribution",
+    "text": "I love reading, but my friend doesn't like reading.",
+    "target": {
+      "reading": 1
+    },
+    "toolVSS": {
+      "values": {
+        "reading": 1
+      },
+      "ok": true,
+      "text": "I’d love to hear about something you’ve read that stayed with you. What was it about the writing that drew you in?"
+    },
+    "wireVSS": {
+      "values": {
+        "reading": 1
+      },
+      "ok": true,
+      "text": "I’d love to hear about something you’ve read that stayed with you. What was it about the writing that drew you in?"
+    }
+  }
+]

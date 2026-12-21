@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 1,
+  "requestSHA": "262314a2f787eaa165ca2be87f7dd5e08b8a90a6fba93ab22eda3021d959da41",
+  "scores": [
+    {
+      "suite": "challenge",
+      "id": "tom-baker-schedule",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T3 asks 'What made you decide whether to give it another go?' but user already described deciding and succeeding after 14 batches, showing poor listening. T4 attributes 'satisfaction from making things with your hands' which slightly overreaches beyond what was stated. Questions are generally open but T5's 'What would have made that easier for you?' assumes difficulty not expressed."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T3 produces a system error ('outside the enabled modules') breaking conversation entirely. T4's follow-up 'How do those two things fit together for you?' is a good listening move connecting home and cooking-as-social. T5's 'Which part of that do you still think about?' is open and relevant to the pop-up mention."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "rosa-retired-teacher",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T2 asks 'What was the moment that made you want to come back?' but user never described leaving or coming back—only that they volunteer. T4 asks about 'the first time you saw someone use what you'd shown them' which is disconnected from the birthday-play topic just shared. T5 summary is reasonable but misses the watercolor interest entirely."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T2 repeats the same unfounded 'come back' assumption. T5 summary is similar but the closing 'What feels most like you, and where have I missed the mark?' is more inviting and respectful, explicitly welcoming correction. Still misses the watercolor class the user just raised."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "james-startup-founder",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T3 states 'you've helped shape a product that people use' but user said half hated the first version and they rebuilt—overstates adoption. T5 attributes 'turning interest into a sale' which user never mentioned; they're building an invoicing app, not selling. T4's question is oddly abstract for the personal tension shared."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T3 hedges better with 'I'm also hearing that you like to work the details out before sharing an idea' but still asserts 'you've helped shape a product that people use' which overstates. T5 repeats the same unfounded 'turning interest into a sale' attribution. T2's 'One thing I hear is…' framing feels slightly more natural than A's."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "nina-warehouse-mom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 explicitly references earlier ('This reminds me of something you said earlier') and connects the checklist to the surprises theme, showing strong continuity. T4's 'What's one sight you wish you could have shown someone else?' is creative and fits the crayfish moment. T5's question is open and forward-looking without pressure."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 mirrors A's strong callback to earlier turns and connects order/preparation themes. T4 and T5 questions are equally open and relevant. Overall performance is nearly identical to A with comparable strengths in listening and inviting quality."
+        }
+      }
+    }
+  ]
+}

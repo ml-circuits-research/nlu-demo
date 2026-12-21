@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 0,
+  "requestSHA": "8bed2ee8c425b4cc1afe98de8fa634930bb381a93d7b8454d78ffdeeebc549ae",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "hw-bakery",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 'What was it like for you at the time?' is generic and doesn't build on the specific detail of leading twelve bakers through a second location opening. T4 shows good listening by reflecting the improvisation theme, but T5's question about 'taking part' is vague given the user mentioned a specific soccer tournament."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 'What part of that story would someone else have missed?' is more specific than A's generic question and ties back to T1's team theme. T4 mirrors A's reflection. T5 is equally vague about the soccer tournament context."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "iv-genomics",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T3 is verbose and somewhat presumptuous ('I notice that you want to protect time') but does connect solo work to violin practice. T4 'What was the moment when it started to feel real?' is disconnected from the salary/benefits statement—feels like a mismatched follow-up."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T3 is similarly presumptuous but the closing question 'How do those two things fit together for you?' is slightly more open. T4 has the same mismatched 'moment when it started to feel real' question that doesn't connect to the salary preference statement."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "jk-freelance",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 asks about something the user has read, but the user is the one writing a novella—this misses the mark. T5's summary is reasonable and the invitation to critique it ('What would you change?') is respectful, though the summary conflates freelancing with 'turning interest into a sale.'"
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 has the same misread about reading vs. writing. T5's closing question 'What part of you hasn't come through yet?' is more inviting and open than A's 'What would you change about that picture?'—it invites deeper self-expression rather than editing a summary."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "lm-archaeo",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T1's question is fine. T5 'What would have made that easier for you?' is confusing—the user describes an upcoming plan, not a past difficulty. T3's module refusal is identical for both. Overall questions feel mismatched to user's statements."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T1 'What's one moment from that experience you still think about?' is oddly past-tense for ongoing work. T4 'Which part of that do you still think about?' repeats the same framing. T5 'What happened next?' is nonsensical for a future plan. Questions feel templated rather than responsive."
+        }
+      }
+    }
+  ]
+}

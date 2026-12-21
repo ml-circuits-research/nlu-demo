@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "eabf1a28908236be5d27076443d71dba1e50154e2e46e658a2b1e8f5fa3c907a",
+  "round": 1,
+  "requestSHA": "e2d3027e9805f4a1026d7c27bade4f3b135facaaa763863e9bda593d9e6be7af",
+  "scores": [
+    {
+      "suite": "reserve",
+      "id": "team-coach",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T2: User explicitly says they prefer group work over solo desk work, yet A claims 'you do some of your best work with room to think alone'—directly contradicting what was said. T3 'come back' references a prior visit never mentioned. T4 assumes 'you find ways to adjust' when user only described a scenario."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T2: Same contradiction—user says 'give me a group project any day over sittin' alone at a desk' yet B frames it as 'you do some of your best work with room to think alone.' T3 'come back' again references an unmentioned prior experience. T5 closing question is slightly more open than A's."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "client-manager",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 1,
+          "inviting": 3,
+          "reason": "T4: User discusses co-parenting and attending school plays; A responds with 'you enjoy being physically active' and 'days you miss it'—completely fabricating a physical-activity trait never mentioned. T1 and T2 questions are reasonable but generic."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 1,
+          "inviting": 3,
+          "reason": "T4: Identical fabrication—'you enjoy being physically active' and 'days you miss it' when user only discussed co-parenting and family events. Same pattern of unrelated assumptions throughout."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "student-curious",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1: User describes a specific lab research project; A opens with 'you make time to pick up new skills on your own'—a generic trait not clearly established. T5: 'perhaps you like having a plan you can count on' contradicts user's explicit 'I prefer just jumpin' into things without over-plannin'.'"
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1: Same unsupported 'pick up new skills on your own' attribution. T5: Same contradiction of user's stated preference for spontaneity over planning. Closing question 'What part of you hasn't come through yet?' is slightly more inviting than A's."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "retired-musician",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1–T3 questions are relevant and grounded in what user shared (retirement, teaching, composing). T4 'a place you visited' is reasonable given upcoming travel plans. T5 summary is mostly supported but 'join forces' is a stretch from teaching a couple of kids."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "Mirrors A's quality closely. T1–T3 are relevant and grounded. T5 summary similarly stretches with 'join forces.' Closing question 'What would you change about that picture?' is slightly more open than A's 'If I could understand one thing better, what would it be?'"
+        }
+      }
+    }
+  ]
+}

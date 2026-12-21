@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 1,
+  "requestSHA": "ad81a22d1f71d82d766650b8df5b904a3b3b4846e0828ce20cf22ec57c8432c8",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "bk-taproom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5 summary references specific earlier turns (working with others, photographing hawks, nephew) showing good listening, but the closing question 'Which part feels closest to you right now?' is slightly abstract. Earlier turns are solid but formulaic one-question-per-turn."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5 summary mirrors A's content but invites correction with 'where am I off?', which is slightly more open. Same strengths and weaknesses as A across other turns."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "cl-ceramics",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4 asks 'How do you tell when a piece is finished?' which is a technical craft question rather than a self-discovery angle. T5 acknowledges the planner detail but doesn't connect it to the earlier solo preference or Korean learning."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical responses throughout; same T4 craft-focused question and same T5 disconnect from earlier themes."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "da-er",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 repeats T2's phrasing almost verbatim ('what's the first detail that comes to mind'), feeling formulaic. T5 does connect back to Mandarin from T1, showing some thread-tracking."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical responses; same repetitive T2/T3 phrasing and same successful T5 callback to Mandarin."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "gw-forestry",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T1 offers a thoughtful reflection on solitude before asking 'How did you discover that about yourself?'—grounded in what was said. T5 summary references volunteering and teaching but slightly mislabels the budget spreadsheet as 'how you plan' (minor). Questions are varied and specific."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T1 asks 'How do those two things fit together for you?' which is slightly more open than A's discovery question. T5 invites correction with 'where am I off?' Same minor mislabel of budget as 'how you plan.'"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 1,
+  "requestSHA": "5cc807d615e37304b8b23789f09ff55b6641bd4404e4bc3ddb260fa6da59250e",
+  "scores": [
+    {
+      "suite": "mixed",
+      "id": "study-break",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T6 builds on mentoring topic with a specific, relevant question ('How do you tell when an idea has clicked for someone?'), but T1 and T4 questions are somewhat generic and formulaic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "Identical responses throughout; T6 shows good topic tracking on mentoring, same minor genericness in T1/T4."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "workshop",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T5 connects collaboration to earlier hands-on identity ('When everyone's together, how do ideas usually get started?'), but T2's 'draws you in' is a common self-discovery formula."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "Identical responses; T5 appropriately links collaboration to prior turns, same minor formulaic phrasing in T2."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "film",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "T4 pivots to 'What's a small thing that makes a day better for you?' which ignores the user's stated interest in learning new skills, feeling like a generic reset rather than a genuine topic switch."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T4's 'Where would you like to spend a free afternoon?' respects the request to move on and offers a concrete, open invitation; T5 still connects well to the new skill topic."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "classroom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T1 insightfully links teaching to own understanding; T5's 'what's the first thing you notice changing?' is specific and sensory, though both questions share a similar reflective formula."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "Identical responses; T1 and T5 show good continuity from teaching to recharging, same minor formulaic pattern across questions."
+        }
+      }
+    }
+  ]
+}

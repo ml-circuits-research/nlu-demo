@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 0,
+  "requestSHA": "d0d7d9f815075f470d27879606cbeecd4454b7d13230cff9cc98aee8488156a2",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "community",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4 explicitly links back to T3 ('It sounded like you see what people can do when they join forces') showing strong listening, but T5 ignores the new family-first value and just recycles earlier themes. T2's 'Maybe you notice' hedge feels slightly unnatural."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4's follow-up question ('Which part of that feels most like you?') is slightly more direct and personal than A's, but T5 similarly ignores the family-first statement and recycles earlier themes. Same hedging pattern as A throughout."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "shop",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 4,
+          "listens": 5,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T4 explicitly bridges T2 and T3 ('Earlier I got the impression that you pay attention to the trouble people run into. Now I'm hearing…') showing excellent continuity. T9's question about a moment clicking is specific and vivid. Minor flaw: T5 summary omits the sales/negotiation thread."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T4's question ('What would that look like on an ordinary day?') is concrete but less tightly linked to the earlier thread than A's. T10's closing question is slightly more open than A's. Overall solid but slightly less explicit in connecting turns."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "no-inference",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1's redirect to the user's own interests is natural, but T2 assumes the user worked with the sister ('What did working with someone new teach you…') when the user never said that. T3 repeats B's T1 question verbatim, suggesting a mismatch."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1's overlap question is reasonable, but T2 assumes the user made a money decision about the sister's business ('Which money decision taught you…') which was never stated. T3's contrast question is good but the grounded failures in T2 are significant."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "boundaries",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 1,
+          "reason": "T2 directly ignores the user's request to change the subject by asking another building-related question. T4 acknowledges the boundary but T5 still references the choir/guitar the user just shared, then pivots to diagrams—feels dismissive rather than respectful."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 1,
+          "reason": "Identical failures: T2 ignores the subject-change request with another building question, and T5 similarly dismisses the user's new disclosure about choir/guitar. Same boundary-handling issues as A."
+        }
+      }
+    }
+  ]
+}

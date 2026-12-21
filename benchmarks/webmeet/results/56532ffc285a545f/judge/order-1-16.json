@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 1,
+  "requestSHA": "6fb2b7e0a5916d2ae7218d0c24e6c34a3c5007d6a9e9221c93fc0e47360cf167",
+  "scores": [
+    {
+      "suite": "challenge",
+      "id": "marcus-layoff-reflection",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1: User describes 7 years of marketing and sudden loss of structure; A ignores this entirely and asks about 'getting a product noticed' — a trait not yet stated. T5 closing asks 'what would it be?' which is vague and unnatural."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1: Same unfounded 'product noticed' assumption despite user discussing marketing employment and lost structure. T5 closing 'What would you change about that picture?' is slightly more actionable than A's but still generic."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "priya-grad-school-hobby",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1: User says lab work is 'fine' but repetitive; A assumes they 'hope what you do will make a difference beyond your own life' — an aspiration not expressed. T3: Sketching landscapes is reframed as 'putting scattered information into a useful order,' missing the creative/therapeutic quality."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1: Same unfounded assumption about making a difference. T5 closing 'Where would someone who knows you well disagree?' is a more creative invitation than A's, but earlier turns share the same listening and grounding failures."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "derek-truck-driver-freedom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 1,
+          "listens": 1,
+          "grounded": 1,
+          "inviting": 2,
+          "reason": "T1: User describes 12 years of solitary truck driving; A immediately claims 'you prefer other ways of getting into a subject' and 'giving your own ideas a form other people can experience' — both fabricated and contradicted by what was said. T4 repeats the false 'books may not be your favorite way' despite user clearly enjoying reading."
+        },
+        "B": {
+          "natural": 1,
+          "listens": 1,
+          "grounded": 1,
+          "inviting": 2,
+          "reason": "T1: Same fabricated traits about preferring other ways of getting into subjects and giving ideas form. T4: Same false claim about books. T5 closing 'What part of you hasn't come through yet?' is marginally more open but built on a foundation of invented attributes."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "yuki-nurse-burnout",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 1,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "T4: A outputs a system error — 'No change. This action is outside the enabled modules (diagram, profiling, knowledge).' — completely breaking conversational flow. T1: User describes feeling overwhelmed ('putting out fires'); A assumes they 'enjoy helping someone else get past a difficult part,' missing the stress signal."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 2,
+          "inviting": 4,
+          "reason": "T4: B handles the same scripted input gracefully with 'What part would someone watching from outside have missed?' — a relevant, open question. T2 closing 'Which part of that feels most like you?' is a strong self-discovery prompt. T1 still assumes enjoyment where user signals overwhelm, but overall conversation stays coherent and varied."
+        }
+      }
+    }
+  ]
+}

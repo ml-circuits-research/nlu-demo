@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 1,
+  "requestSHA": "677a2534eb6a59c1afe1861f7ab94111cacb4d77986bf978407a497eac14ea9b",
+  "scores": [
+    {
+      "suite": "challenge",
+      "id": "marcus-layoff-reflection",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 'What would have made that easier for you?' misreads the turn—user described a positive surprise (12-candle sale), not a difficulty. T2 'I wonder if you get satisfaction' is a slightly unnatural hedge. Questions are open but sometimes generic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 'What happened next?' follows the narrative arc naturally. T2 'One thing I hear is…' is a slightly stilted hedge. T4/T5 questions are usable but somewhat generic. Overall tracks the story thread a bit better than A."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "priya-grad-school-hobby",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 asks about the new city feeling like home when user discussed lab monotony—misses the actual topic. T3 'a detail in your work' is vague after user described sketching landscapes. T5 summary is grounded and invites correction ('where have I missed the mark?') but is somewhat long."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Same T1 miss as A. T3 question is equally vague. T5 closing 'What part of you hasn't come through yet?' is slightly more open-ended than A's correction framing, but both summaries are comparable in quality."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "derek-truck-driver-freedom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 question is specific and well-tailored to the solitude theme. T2 'I wonder if you like…' is a mild hedge. T3 'One thing I hear is…' is slightly stilted. T4 question about a character is specific and relevant. Overall tracks the conversation reasonably well."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 identical to A. T2 'It sounds like you like…' is a slightly more natural framing than A's hedge. T3 'I get the sense…' is natural. T4 identical to A. Comparable quality throughout with marginally smoother phrasing."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "yuki-nurse-burnout",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 and T2 are well-tailored to the user's situation. T3 'It seems that you can find a way to stay calm under pressure' is a reasonable inference from gardening-as-calm. T4 question about group dynamics is specific and builds on the turn. T5 is open and forward-looking."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 and T2 identical to A. T3 'I also get the sense' is slightly more natural phrasing than A's 'Alongside that.' T4 and T5 identical to A. Overall very comparable with a minor phrasing edge."
+        }
+      }
+    }
+  ]
+}

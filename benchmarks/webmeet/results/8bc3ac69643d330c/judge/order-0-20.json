@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 0,
+  "requestSHA": "d92a2b5e02c96100f5451a1b219afbbebda2d836fc8c8860c74a55d9b02197ae",
+  "scores": [
+    {
+      "suite": "challenge",
+      "id": "tom-baker-schedule",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T3 produces a system error ('This action is outside the enabled modules') breaking all rapport. T4 attributes 'satisfaction from making things with your hands' when the user discussed recipes and precision, not manual craft. T5's 'Which part of that do you still think about?' is vague and repetitive in phrasing."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T3's 'What made you decide whether to give it another go?' misreads the user who already succeeded after 14 batches. T4's 'What would that look like on an ordinary day?' is a solid concrete prompt. T5's 'What would have made that easier for you?' uses past tense for a future pop-up plan, showing a slight listening miss."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "rosa-retired-teacher",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "T2's 'What was the moment that made you want to come back?' wrongly implies she left and returned. T4 asks about 'the first time you saw someone use what you'd shown them'—a teaching-era question that ignores the user's stated pivot to theater and new activities. T5's summary is reasonable but the closing 'where have I missed the mark?' is slightly clinical."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T2 shares the same 'come back' misread as A. T4 similarly asks about teaching-era observation. However, T5's 'Where would someone who knows you well disagree?' is a more inviting and varied closing prompt that invites self-correction without clinical framing."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "james-startup-founder",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "T3 claims 'you like to work the details out before sharing an idea' directly contradicting the user's rapid no-code weekend launch. T4's 'What part of that story would someone else have missed?' is oddly abstract for a personal conflict about focus. T5 introduces 'turning interest into a sale'—a trait never mentioned by the user."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T3 hedges the contradiction ('I wonder if you like to work the details out') rather than asserting it, showing better calibration. T4's question is still abstract but less jarring. T5 mirrors A's sales assumption but the follow-up 'How much depends on the situation?' is at least open-ended and grounded in the tension the user expressed."
+        }
+      }
+    },
+    {
+      "suite": "challenge",
+      "id": "nina-warehouse-mom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 explicitly connects earlier themes ('This reminds me of something you said earlier') showing strong continuity. T4's 'What's one sight you wish you could have shown someone else?' is creative and specific to the crayfish/creek moment. T5's question is slightly generic but still relevant to the certification dilemma."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 mirrors A's strong callback to earlier turns. T4's 'What's one sight you wish you could have shown someone else?' is equally creative and contextually apt. T5's 'What would you like to be able to do with what you learn?' is forward-looking and respects the tension between career growth and family time."
+        }
+      }
+    }
+  ]
+}

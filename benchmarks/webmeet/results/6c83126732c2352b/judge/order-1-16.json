@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "eabf1a28908236be5d27076443d71dba1e50154e2e46e658a2b1e8f5fa3c907a",
+  "round": 1,
+  "requestSHA": "de40e91184cc443a634e8a4a698306d5fd7be256ca3a10d142e2f8b88c08c914",
+  "scores": [
+    {
+      "suite": "mixed",
+      "id": "study-break",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 opens with a vivid question but T4's 'I'd love to hear' is a generic hedge; T6 builds well on mentoring but T1's 'sight' question is oddly disconnected from the user's stated love of experiments."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2's 'I get the sense' is slightly more natural than A's phrasing; otherwise identical structure and content to A across all turns."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "workshop",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'One thing I hear is' is a natural reflective opener; T5 builds on collaboration theme with a specific contrast question ('different on your own'). Minor flaw: T2's framing is slightly presumptive."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'I get the sense' is marginally less natural than A's 'One thing I hear is' but otherwise mirrors A's strong listening and inviting follow-ups at T5."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "film",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 2,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1 'Maybe art has a place' is a presumptive leap from cinema; T4 'That's fine' is abrupt; T5's question about helping someone else doesn't connect to learning video editing."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T1 'I get the sense' is slightly softer; T4 'Let's leave that there' gracefully acknowledges the topic switch; T5 question is equally off-target but overall tone is more respectful of the user's request."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "classroom",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T1 asks for a specific memory tied to teaching; T5 'What happens in that quiet time that you'd miss if it disappeared?' is a well-crafted, low-pressure question building on the recharge theme."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Identical responses to A across all turns; same strengths in specific memory invitation (T1) and thoughtful recharge follow-up (T5)."
+        }
+      }
+    }
+  ]
+}

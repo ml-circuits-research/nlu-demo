@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "eabf1a28908236be5d27076443d71dba1e50154e2e46e658a2b1e8f5fa3c907a",
+  "round": 0,
+  "requestSHA": "f560e08f2b841dc77a6f4175823cab747ae1bd853980aaf188b9c2db351eeddd",
+  "scores": [
+    {
+      "suite": "reserve",
+      "id": "team-coach",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T2 fabricates a contradiction ('you do some of your best work with room to think alone') the user never expressed; T3 asks 'come back' with no prior mention of leaving; T4 assumes 'ways to adjust' from a spreadsheet anecdote. T5 summary is grounded and the closing question is open."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T2 mirrors A's fabricated contradiction ('room to think alone') never stated by user; T3 same 'come back' issue; T4 same unfounded 'adjust' assumption. T5 closing 'where have I missed the mark?' is slightly more inviting than A's third-person framing."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "client-manager",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T4 invents 'you enjoy being physically active' from attending school plays and soccer games—conflating spectatorship with activity. T1 and T2 questions are relevant but generic. T5's quiet-time question is well-tailored."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T4 identical unfounded physical-activity leap. Otherwise mirrors A's strengths and weaknesses turn for turn; T5 question equally well-crafted."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "student-curious",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1 attributes 'pick up new skills on your own' before user has mentioned any self-taught skill. T5 summary claims 'you like having a plan you can count on' directly contradicting user's 'changes weekly based on what the data says.' Closing question 'What part of you hasn't come through yet?' is somewhat abstract."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "Same T1 unfounded skill claim and T5 plan contradiction. Closing 'What would you change about that picture?' is marginally more concrete and actionable than A's abstract phrasing."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "retired-musician",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1–T3 questions are relevant and natural. T4's 'a place you visited' slightly misreads a future trip as past travel. T5 summary is grounded; closing 'What would you change about that picture?' is open and respectful."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "Mirrors A's strengths and the T4 future/past slip. T5 closing 'If I could understand one thing better, what would it be?' is more humble and inviting than A's 'change' framing, giving the user agency to choose what to elaborate."
+        }
+      }
+    }
+  ]
+}

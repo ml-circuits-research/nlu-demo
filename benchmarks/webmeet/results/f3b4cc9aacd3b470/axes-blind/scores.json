@@ -1,0 +1,175 @@
+{
+  "build": "f3b4cc9aacd3b470",
+  "stamp": "fc6987bae4c6e0cb05d0cae02592e4b2ab87c4698c88818f0ea111b942afed0d",
+  "train": 2802,
+  "all": [
+    {
+      "name": "rvss-toolVSS",
+      "reader": "rvss",
+      "mode": "toolVSS",
+      "matched": false,
+      "metrics": {
+        "blind": {
+          "n": 60,
+          "targets": 60,
+          "hits": 30,
+          "extras": 25,
+          "opposite": 3,
+          "miss": 27,
+          "success": 30,
+          "exact": 24,
+          "quiet": 12,
+          "falseChanges": 2,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "name": "rvss-wireVSS",
+      "reader": "rvss",
+      "mode": "wireVSS",
+      "matched": false,
+      "metrics": {
+        "blind": {
+          "n": 60,
+          "targets": 60,
+          "hits": 29,
+          "extras": 25,
+          "opposite": 3,
+          "miss": 28,
+          "success": 30,
+          "exact": 26,
+          "quiet": 12,
+          "falseChanges": 2,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "name": "brainvss-toolVSS",
+      "reader": "brainvss",
+      "mode": "toolVSS",
+      "matched": false,
+      "metrics": {
+        "blind": {
+          "n": 60,
+          "targets": 60,
+          "hits": 30,
+          "extras": 23,
+          "opposite": 3,
+          "miss": 27,
+          "success": 30,
+          "exact": 27,
+          "quiet": 12,
+          "falseChanges": 2,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "name": "brainvss-wireVSS",
+      "reader": "brainvss",
+      "mode": "wireVSS",
+      "matched": false,
+      "metrics": {
+        "blind": {
+          "n": 60,
+          "targets": 60,
+          "hits": 28,
+          "extras": 28,
+          "opposite": 3,
+          "miss": 29,
+          "success": 29,
+          "exact": 23,
+          "quiet": 12,
+          "falseChanges": 2,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "name": "MiniLM-trained-toolVSS",
+      "reader": "mini",
+      "mode": "toolVSS",
+      "matched": true,
+      "metrics": {
+        "blind": {
+          "n": 60,
+          "targets": 60,
+          "hits": 27,
+          "extras": 29,
+          "opposite": 2,
+          "miss": 31,
+          "success": 28,
+          "exact": 26,
+          "quiet": 12,
+          "falseChanges": 2,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "name": "MiniLM-trained-wireVSS",
+      "reader": "mini",
+      "mode": "wireVSS",
+      "matched": true,
+      "metrics": {
+        "blind": {
+          "n": 60,
+          "targets": 60,
+          "hits": 24,
+          "extras": 20,
+          "opposite": 9,
+          "miss": 27,
+          "success": 27,
+          "exact": 25,
+          "quiet": 12,
+          "falseChanges": 2,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "name": "MiniLM-toolVSS",
+      "reader": "mini",
+      "mode": "toolVSS",
+      "matched": false,
+      "metrics": {
+        "blind": {
+          "n": 60,
+          "targets": 60,
+          "hits": 33,
+          "extras": 22,
+          "opposite": 3,
+          "miss": 24,
+          "success": 34,
+          "exact": 24,
+          "quiet": 12,
+          "falseChanges": 1,
+          "missing": 0
+        }
+      }
+    },
+    {
+      "name": "MiniLM-wireVSS",
+      "reader": "mini",
+      "mode": "wireVSS",
+      "matched": false,
+      "metrics": {
+        "blind": {
+          "n": 60,
+          "targets": 60,
+          "hits": 33,
+          "extras": 23,
+          "opposite": 3,
+          "miss": 24,
+          "success": 33,
+          "exact": 23,
+          "quiet": 12,
+          "falseChanges": 2,
+          "missing": 0
+        }
+      }
+    }
+  ]
+}

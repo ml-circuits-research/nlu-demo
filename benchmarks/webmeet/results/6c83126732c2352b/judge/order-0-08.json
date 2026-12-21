@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "eabf1a28908236be5d27076443d71dba1e50154e2e46e658a2b1e8f5fa3c907a",
+  "round": 0,
+  "requestSHA": "31669898f7b12efebce222978130fa0218807b6c8331eae3b458fec7c8d4619d",
+  "scores": [
+    {
+      "suite": "reserve",
+      "id": "welder-apprentice",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T3 hard module error breaks all rapport; T5 generic 'favorite part of making something with your hands' ignores the specific driftwood sculpture and Friday bonfire entirely."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "Same T3 module error; T5 equally generic question ignores driftwood sculpture and Friday bonfire. T2 hedge 'I wonder if' slightly less natural than A's direct reflection."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "translator-freelance",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T5 'What do you like doing when you have time to yourself?' completely ignores the partner's mom, Scandinavia, and birdwatching—feels like a reset rather than a conversation. T2 'I get the sense' hedge is mildly unnatural."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T5 'Where do your own interests overlap with theirs' directly builds on the partner's mom and Scandinavia mention, showing genuine listening. T1 'Maybe you enjoy' hedge is slightly awkward but overall more engaged."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "shop-mechanic",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "T1 assumes 'satisfaction from making things with your hands' when user described management/scheduling. T3 'What part of that story would someone else have missed?' is confusing and off-topic. T5 'one sight you wish you could have shown someone' ignores dirt bike and clearing head."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 2,
+          "reason": "Same T1 assumption about hands-on satisfaction despite management focus. T3 and T5 questions equally disconnected from user's actual content about engine blocks and dirt bike therapy."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "history-enthusiast",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T3 directly contradicts user's statement 'not great at big crowds' by saying 'time with other people can leave you energized'—a grounded failure. T5 module error. T1 and T4 questions are relevant and open."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "Same T3 contradiction of user's crowd discomfort. T5 module error. T1 'one moment from that experience you still think about' is slightly more specific to the flu epidemic research."
+        }
+      }
+    }
+  ]
+}

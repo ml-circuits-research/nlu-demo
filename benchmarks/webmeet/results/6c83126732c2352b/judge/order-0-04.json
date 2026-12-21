@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "eabf1a28908236be5d27076443d71dba1e50154e2e46e658a2b1e8f5fa3c907a",
+  "round": 0,
+  "requestSHA": "cb8d5ca1be0ea78d657711ea687c7102816412378edb06da93873339769ce352",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "hw-bakery",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T4 reflection 'It sounds like you like leaving room for a surprise' is natural and well-grounded, but T5 'What's a moment with them' uses ambiguous 'them' after user said 'my son.' Questions are open and varied but somewhat formulaic across turns."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "Nearly identical to A; T4 adds 'I get the sense' which feels slightly more conversational, but T5 shares the same ambiguous 'them' pronoun issue. Overall quality mirrors A closely."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "iv-genomics",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T1 'What's one moment from that experience you still think about?' treats a Thursday deadline as a past experience. T4 'What was the moment when it started to feel real?' is disconnected from the salary-vs-equity statement. T3 is solid but T1 and T4 are clear listening failures."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "Same T1 and T4 failures as A. T3 is slightly softer with 'I wonder if you want to protect time' but still assumes a motive not stated. Overall mirrors A's uneven quality."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "jk-freelance",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T3 'How would I recognize your own touch in what you made?' is a strong, specific question for the novella. T5 summary is reasonable and invites correction with 'What would you change about that picture?' though it skips the mutual-aid group."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T5 closing 'What part of you hasn't come through yet?' is slightly more open and inviting than A's version, encouraging deeper self-reflection. Otherwise nearly identical to A across all turns."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "lm-archaeo",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 1,
+          "inviting": 3,
+          "reason": "T2 invents 'you've had to make choices about where the money goes'—nothing about finances was mentioned. T5 'What was it like for you at the time?' is vague and disconnected from the forward-looking travel plan. Two significant grounding and listening failures."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 1,
+          "inviting": 3,
+          "reason": "T2 shares the same invented money reference. T5 'Which part of that do you still think about?' is slightly better than A's vague question but still assumes a past experience rather than engaging with the future plan. Grounding failure is the main issue."
+        }
+      }
+    }
+  ]
+}

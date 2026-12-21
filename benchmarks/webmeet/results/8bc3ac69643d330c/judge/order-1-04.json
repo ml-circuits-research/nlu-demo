@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 1,
+  "requestSHA": "71acb933687bd25ffcb47d4b48dfcf2f6c5722b08d131ce5d0546d9c52f64b07",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "community",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 explicitly links earlier community theme to new career statement ('This reminds me of something you said earlier'), showing strong listening. However, T5 ignores the new family/children disclosure entirely and ends with an oddly formal 'If I could understand one thing better, what would it be?' which feels scripted rather than conversational."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 uses 'Earlier I got the impression… Now I'm hearing…' to connect turns, showing good listening. T5 also ignores the family/children turn but closes with 'What part of you hasn't come through yet?' which is slightly more open and inviting than A's phrasing, though still formulaic."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "shop",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T6's 'I wonder if you've had to make choices about where the money goes' gently probes without assuming. T10 summary is reasonable but ends with 'What part of you hasn't come through yet?' which is generic and slightly unnatural compared to the specific work context built over nine turns."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T6 uses 'It seems you've had to make choices' which is slightly more assumptive than A's hedged version. T10 closes with 'What feels most like you, and where have I missed the mark?' which is more inviting and self-correcting than A's closing, giving the user room to redirect."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "no-inference",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1 asks about differences between the user and sister before knowing anything about the user, then T2 pivots to 'What about you?' — the swap feels like a tracking error rather than a natural follow. T4's 'Which part of that do you still think about?' is vague when the user introduced a hypothetical character."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1 immediately asks 'What about you?' which is a natural pivot when the user talks about someone else. T2 then asks about differences between user and sister, which is slightly late but still relevant. T4's 'What part of that story would someone else have missed?' is more specific to the creative context than A's version."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "boundaries",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T2 respects the boundary well ('Of course. What's something you've been looking forward to lately?'). However, T4's 'I'll leave the personal questions here' is abrupt, and T5's 'I'll keep that out of your profile. I can still draw a diagram or look up a fact' feels dismissive and robotic rather than warmly acknowledging the user's disclosure."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T2's 'That's fine. What's a small thing that makes a day better for you?' is slightly warmer than A's pivot. But T4 and T5 are identical to A — 'I'll keep that out of your profile' is equally abrupt and fails to acknowledge the user's willingness to share (choir, guitar) after setting a boundary."
+        }
+      }
+    }
+  ]
+}

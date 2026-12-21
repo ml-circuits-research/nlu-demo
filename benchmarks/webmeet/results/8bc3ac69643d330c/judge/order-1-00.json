@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 1,
+  "requestSHA": "379b63b8e99958fd9d52d47052dac4ee596f66f4fd0535c71ba5c1d3dcd7ce4a",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "lab-notes",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 repeats the 'unexpected result' thread from T2 without acknowledging the new teaching detail; T5 summary is grounded but the closing question 'Where would someone who knows you well disagree?' is slightly leading."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 likewise misses the teaching pivot; T5 closing 'What feels most like you, and where have I missed the mark?' is marginally more open and less leading than A's version."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "shift",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 explicitly names the tension ('Earlier it sounded like… This time I'm hearing…') which shows attentive listening; T4's 'first thing you did' question is slightly narrow but still grounded."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 frames the contrast as an open inquiry ('How much depends on the situation?') which is slightly more inviting than A's 'What makes the difference'; otherwise nearly identical quality."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "after-hours",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 acknowledges the recharge need and asks a thoughtful follow-up about company; T5 summary is grounded but the closing 'What feels most like you, and where have I missed the mark?' is a standard formula."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 uses softer hedge 'I wonder if' which feels slightly less natural; T5 closing 'If I could understand one thing better, what would it be?' is a fresh, inviting prompt that avoids formula."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "fieldwork",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 adds 'One thing I hear is…' as a light acknowledgment before the specific question; T5 summary omits the travel/podcast thread but stays grounded; closing question is functional."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T4 similarly acknowledges before asking; T5 closing 'What feels most like you, and where have I missed the mark?' is slightly more open than A's 'What would you change about that picture?' though both are acceptable."
+        }
+      }
+    }
+  ]
+}

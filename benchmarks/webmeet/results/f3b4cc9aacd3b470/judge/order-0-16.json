@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 0,
+  "requestSHA": "4a3e92e4a5810d1c2c10952978300e2f278dcf8c46aec3d4e7ab05eed57e9608",
+  "scores": [
+    {
+      "suite": "mixed",
+      "id": "study-break",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T6 builds on mentoring topic with a specific, relevant follow-up ('How do you tell when an idea has clicked for someone?'), but T1 and T4 questions are somewhat generic and formulaic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "Identical to A across all turns; T6 mentoring follow-up is specific and relevant, T1/T4 questions are generic."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "workshop",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T5 follow-up ('how do ideas usually get started?') connects well to collaboration topic, but T2 question is a common formulaic opener."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "Identical to A; T5 collaboration follow-up is relevant and specific, T2 opener is generic."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "film",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T4 respects the topic switch request but immediately imposes a new direction ('Where would you like to spend a free afternoon?') rather than letting the user lead; T5 question is good."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T4 acknowledges the switch ('Let's switch subjects') and asks a lighter question, slightly less prescriptive than A's afternoon scenario, but still directs the conversation."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "classroom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T1 question ('What's something you understand better now that you've tried explaining it?') is insightful and specific to teaching; T5 follow-up on recharging is relevant."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "Identical to A; T1 teaching-related question is thoughtful and T5 unwinding follow-up connects well to the stated need for quiet."
+        }
+      }
+    }
+  ]
+}

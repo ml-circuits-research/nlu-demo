@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 0,
+  "requestSHA": "b68477b57db5482173cf51316926afd6e4255359b226046519c84c11e2c2ec90",
+  "scores": [
+    {
+      "suite": "reserve",
+      "id": "team-coach",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T2: User said they thrive on group work and prefer it over solo desk work, yet A fabricated a contrast ('you do some of your best work with room to think alone') that was never stated. T5 summary also omits the sign-language detail entirely."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T2: Same fabrication as A—user never mentioned working alone or needing solo thinking time. T5 invites correction ('where am I off?') which is slightly more open, but the core listening failure remains."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "client-manager",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "Questions are grounded and never invent traits. T2 ('Which part of the negotiation gave you the most to think about?') connects to the user's mention of the close, but T3 and T5 feel like generic follow-ups that don't build on prior answers."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "Identical responses to A throughout; same strengths (grounded, no fabrication) and same weaknesses (questions don't reference earlier user details to build continuity)."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "student-curious",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "T1 question is relevant and open. T3 ('How would you recognize a result worth looking at twice?') is vague and doesn't connect to the reef-survey trip just described. T5 summary is accurate but generic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 5,
+          "inviting": 3,
+          "reason": "Identical responses to A throughout; same grounded approach and same missed opportunities to build on specific details like the Queensland trip or ukulele discovery."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "retired-musician",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "T2 ('What was the last thing you made that felt completely yours?') directly builds on the user's shift from conductor to composing for themselves. T3 connects to teaching. Questions are varied and low-pressure."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 5,
+          "inviting": 4,
+          "reason": "Identical responses to A throughout; T2 question is well-tailored to the user's described transition, and T5's closing invitation ('Which part feels closest to you right now?') is slightly more personal than A's."
+        }
+      }
+    }
+  ]
+}

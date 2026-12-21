@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 1,
+  "requestSHA": "dbb4a093c5e7da6233f0ef2842ddb33e90ebe848da04c3eeedffbba5132aceb1",
+  "scores": [
+    {
+      "suite": "reserve",
+      "id": "team-coach",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T2: User never mentioned working alone or room to think alone; A fabricates a contrast ('you do some of your best work with room to think alone') that was never stated, a serious grounding failure. T1–T5 questions are otherwise open and varied."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T2: Same fabricated contrast as A, but phrased more tentatively ('Earlier it sounded like…'). T5's 'add one detail to that picture' is slightly more open than A's 'where am I off?' which invites correction. Otherwise comparable quality."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "client-manager",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2: User says 'I love the thrill of the close' but A asks 'which part gave you the most to think about,' missing the stated emotion. T5 question ('what's the first thing you notice changing') is a good follow-up to bushwalking. No grounding errors."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical to A across all turns; same missed emotional cue at T2 and same strengths at T5. No distinguishing difference in quality."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "student-curious",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3: User describes a completed, rewarding reef trip but A asks 'how would you recognize a result worth looking at twice,' which is abstract and disconnected from the concrete experience shared. T5 synthesis is reasonable but 'where am I off?' is slightly leading."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical to A across all turns; same mismatched T3 question and same T5 synthesis. No distinguishing difference."
+        }
+      }
+    },
+    {
+      "suite": "reserve",
+      "id": "retired-musician",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2: 'What was the last thing you made that felt completely yours?' directly builds on the user's shift from conductor to composing for himself. T5 synthesis is slightly redundant ('you've told me about making music… now you've brought up music') but the follow-up question is open."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical to A across all turns; same strong T2 question and same slightly redundant T5 synthesis. No distinguishing difference."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 0,
+  "requestSHA": "56177a8b611f3bfed4bc4a8e6c121f10914e47764e70be24302f2d21a0bc5bee",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "skeptic",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'Maybe you make room for a different point of view' feels like a form response to a clear statement about changing minds; T5 summary is solid but 'What part of you hasn't come through yet?' is abstract."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Repetitive 'It sounds like / One thing I hear is / I wonder if' framing across T1–T4 feels mechanical; T5 closing question 'where have I missed the mark?' is slightly more inviting than A's."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "directions",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "T1 asks about 'a character you found yourself thinking about after you'd finished reading' when the user just said they dislike reading books—a clear listening and grounding failure."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "Identical T1 failure asking about a character from reading despite the user stating they dislike books; otherwise mirrors A's responses."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "risk",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'What did people actually do with that first version?' is specific and grounded in what the user said; T5 'Where would someone who knows you well disagree?' is a fresh, inviting angle."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 'I wonder if you're willing to keep going through setbacks' is slightly hedged but still builds well; T5 closing question is abstract but acceptable."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "security",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "T1 'What was the moment when it started to feel real?' is irrelevant to turning down a startup offer due to financial caution; T2 references 'Earlier I got the impression' that was never expressed."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "Same irrelevant T1 question; T2 'This reminds me of something you said earlier' references an impression never actually stated, a grounding failure."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 1,
+  "requestSHA": "7930d361801c33c865914fadd711e40e75fe046c6cbc4eaa0d7f99ef53921748",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "hw-bakery",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 acknowledges the son detail ('You're making room for your son') but T3's 'What's something you can do now that seemed out of reach when you started?' is a generic self-discovery prompt that ignores the specific sourdough context. Questions are functional but formulaic throughout."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical responses to A across all turns, including the T5 acknowledgment of the son. Same strengths and same generic-question weaknesses."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "iv-genomics",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 synthesizes two threads ('you make time to pick up new skills on your own… you want to protect time for your own practice') showing active listening, though 'I'm also hearing that' is slightly clinical. Questions remain open and varied across turns."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3 uses softer framing ('I wonder if you want to protect time') which feels slightly more natural than A's 'I'm also hearing that,' but the substance and all other turns are identical."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "jk-freelance",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 synthesizes novella, mutual-aid, and alone-time into a pattern ('Here's how I'm starting to see it'), showing strong listening. However, 'Which part feels closest to you right now?' is abstract and could confuse rather than invite."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5 offers a concrete, low-pressure choice ('Which of those would you like to talk about a bit more?') that respects the user's autonomy more clearly than A's more abstract closing question."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "lm-archaeo",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "T4 asks 'What first made that period feel real to you?' — the user never mentioned a 'period' or anything feeling unreal, so this invents context and fails to follow the actual topic (meticulous journaling habits). Questions are otherwise open but the disconnect is a significant flaw."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 2,
+          "inviting": 3,
+          "reason": "Identical T4 response inventing a 'period' the user never referenced. Same failure to build on the field-journal detail, same otherwise-open questions."
+        }
+      }
+    }
+  ]
+}

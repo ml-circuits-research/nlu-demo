@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 1,
+  "requestSHA": "654d885ac920dc2bcb12d10d1f2d00f1d4a2f41be5085084847ea4b97768e1b7",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "skeptic",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2: User says 'I've changed my mind more than once after seeing better evidence' — A responds with the identical opener 'One thing I hear is…' used in T1 and T3, creating a formulaic pattern. Questions themselves are specific and grounded."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "B varies hedging language across turns ('One thing I hear' → 'Maybe' → 'I wonder if' → 'It sounds like'), feeling slightly more human. Same listening quality and grounded summaries as A."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "directions",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "T1: User explicitly says 'I really dislike reading novels or books of any kind' yet A asks 'Was there a character you found yourself thinking about after you'd finished reading?' — directly contradicting stated preference and inventing a reading experience."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "B produces the identical T1 misstep, asking about a character from a book the user just said they dislike. Same grounded failure and unnatural disregard for user's stated preference."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "risk",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2: 'What did people actually do with that first version?' is a concrete, grounded follow-up to the prototype-testing detail. T3 builds naturally on the investor rejections. Questions stay specific and varied."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "B mirrors A's strong listening and grounded questions. T5 closing 'Where would someone who knows you well disagree?' is slightly more provocative and inviting than A's 'What part of you hasn't come through yet?'"
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "security",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "T1: User describes turning down a startup offer due to financial caution, yet A asks 'What was the moment when it started to feel real?' — a question that makes no sense for a decision the user already made and rejected. T2 then falsely claims 'This reminds me of something you said earlier,' misrepresenting the prior exchange."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 1,
+          "grounded": 2,
+          "inviting": 2,
+          "reason": "B has the same T1 mismatched question and the same T2 false reference ('Earlier I got the impression…') to something never actually said. Identical grounded failure and unnatural disregard for context."
+        }
+      }
+    }
+  ]
+}

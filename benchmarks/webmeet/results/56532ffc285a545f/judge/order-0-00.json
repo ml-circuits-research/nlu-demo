@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "e4ac05c1229ad98b95a419f44e35a0ece718c8eda6f01afbafd94913150cf743",
+  "round": 0,
+  "requestSHA": "8996bccf37a18d821e83364e2c295e2fc6625170692ba2e7839592b062c71fda",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "lab-notes",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T4 acknowledges the solo-vs-team contrast well ('Earlier it sounded like working with others…'), but T2's 'I wonder if you use small trials' is an odd hedge given the user never mentioned that. T5 summary omits the detective novels entirely."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T4 handles the contrast similarly well. T5's closing 'where have I missed the mark?' is slightly more inviting than A's. Same grounded issue with 'small trials' in T2. Also omits the novel detail in T5."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "shift",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T2 nicely names the solo/collab tension. T4's 'What have you organized so well that other people now rely on it?' jumps to an unrelated topic and ignores the improvisation the user just described. T5 summary drops the planning/deadline thread."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T2 handles the contrast well. T4's 'What happened the last time a plan fell apart halfway through?' stays on the improvisation thread the user just raised. T5's 'What part of you hasn't come through yet?' is open and inviting."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "after-hours",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 4,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T1's 'How would I recognize your own touch?' is a vivid, natural question. T3's 'what sort of company, if any, leaves you feeling recharged?' is well-tailored. T5 summary misses the newly mentioned interest in ancient cities and philosophy."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Nearly identical to A throughout. T5 summary likewise misses the ancient-cities/philosophy thread. Minor wording differences ('One thing I hear' vs 'I get the sense') do not meaningfully change quality."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "fieldwork",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T3's 'What's a little detail you still remember from a place you visited?' is specific and grounded in what the user said. T5's 'Where would someone who knows you well disagree?' is a fresh, inviting close. Summary omits the language-learning thread."
+        },
+        "B": {
+          "natural": 4,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Nearly identical to A. T4's 'Maybe you enjoy…' is slightly softer but not worse. T5 closing question is the same. Same omission of the language thread in the summary."
+        }
+      }
+    }
+  ]
+}

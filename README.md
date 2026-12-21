@@ -1,8 +1,12 @@
 # WebMeet Support
 
+[Open chat](https://ml-circuits-research.github.io/nlu-demo/?view=profile) · [Compare training runs and read conversations](https://ml-circuits-research.github.io/nlu-demo/benchmark/) · [Test cases and methods](benchmarks/webmeet/)
+
 Use English to edit a diagram, share details about yourself or ask a question about the bundled knowledge catalog. The active tools come from the adjacent wireVM-webmeet checkout. Small talk is disabled.
 
 Try “My name is Alex.”, “Connect Client to API.” and “What is my name?” The profile panel reads active facts about the speaker from the committed session. New chat clears them. Saved worlds may include past corrections and other people. Treat them as private. A public question such as “How many legs does a hen have?” should return a source. Models can choose an incorrect tool. Inspect steps shows the actual calls.
+
+Choose a detector above the input. The default MiniLM detector reads English text. For toolVSS and wireVSS the reader in Settings produces SOP Lang wires. The eight charts reflect tentative observations and possible connections. Profile observations stay in the tab. The saved world can still include ordinary facts such as names. In API mode, profiling starts off. Choosing the external detector sends the current English message and public axis descriptions to the provider. Ordinary API calls can carry the session state and incur charges.
 
 ## Build and verify
 
@@ -11,17 +15,16 @@ Use Node 22.15+ and place nlu-demo, sop-llm-dataset and wireVM-webmeet alongside
 ```sh
 git clone https://github.com/ml-circuits-research/sop-llm-dataset.git
 git clone https://github.com/ml-circuits-research/wireVM-webmeet.git
-git -C sop-llm-dataset switch --detach f0ba27adaeabbb9523aa86800b39ebf30d500d37
-git -C wireVM-webmeet switch --detach d461ba8413eca491a4f68f182b5d2e7426e6e06c
+git -C sop-llm-dataset switch --detach d56f6256e679829e9b985cd152f2475db87ee372
+git -C wireVM-webmeet switch --detach c6e6d8a80579a03c87cc8c0f12bc7ab7971bcdb5
 ```
 
-From the nlu-demo directory, rebuild, verify and serve the site.
+From the nlu-demo directory, rebuild and verify the GitHub Pages distribution.
 
 ```sh
 node scripts/build.mjs --webmeet
 node scripts/build.mjs
 node --test tests/*.test.mjs
-python3 -m http.server 8789 --bind 127.0.0.1 --directory docs
 ```
 
 The first command stages the WebMeet runtime, active weights and catalog. The second verifies the checked-in site without sibling checkouts. Pass an alternate source directory after --webmeet if needed. Edit the enabled list in wireVM-webmeet/wireVMTools/index.mjs and rebuild. Files under docs/model-comparison/wireVMTools and docs/model-comparison/models are generated. The historical model comparison and reader assets remain in this checkout.
@@ -34,7 +37,7 @@ Try [toolVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=toolVSS) or 
 The [comparison page](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) includes 16 local checkpoints and shows their actual calls. The older toolVSS is available as `linked-toolVSS`.
 Release `ce85e76758bfaa5d` uses `twice-toolVSS-e62cf14521a4` and `twice-wireVSS-061e149f3e23`. Both use 66 operations and run locally. The new toolVSS gets candidate categories for roles from a local knowledge pack. The comparison page retains `twice-toolVSS-2714a7cfac61` and includes the experimental role-aware wireVSS. We select on all 20,604 development requests. See [coverage and paired results](https://github.com/ml-circuits-research/sop-wireVM/blob/2beb4602/experiments/world_context/results/review-roles.csv). On the common test, toolVSS solved 77.09% of drawing requests and 68.45% of dialogue requests. In a separate panel of 515 freely worded simulated requests, it solved only 52. The previous toolLLM remains hidden.
 
-The models receive the current request and structured session state. Both active models can query the SQLite catalog. The comparison page also retains the earlier 60-operation variants. Use Like or Dislike, then Save chat to keep local feedback, model identity and calls. Direct gestures execute commands immediately. Translated gestures send English requests through the selected model.
+The models receive the current request and structured session state. Both active models can query the SQLite catalog. The comparison page also retains the earlier 60-operation variants. Use Like or Dislike, then Save chat to keep local feedback, model identity and calls.
 
 ## Optional external policy
 

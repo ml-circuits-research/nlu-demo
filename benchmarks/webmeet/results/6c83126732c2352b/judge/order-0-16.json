@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "eabf1a28908236be5d27076443d71dba1e50154e2e46e658a2b1e8f5fa3c907a",
+  "round": 0,
+  "requestSHA": "9f748dcb8682c5d624ea69b042c94a608169a604d9a099c0ee795ed443cf7aa0",
+  "scores": [
+    {
+      "suite": "mixed",
+      "id": "study-break",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4 follow-up on reading is relevant but T1 and T6 questions feel like a fixed template ('What's one sight…', 'What's something you used to find hard…') rather than building on the bird-migration thread."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Nearly identical to A; T4 and T6 questions are the same template-driven prompts, with no extra warmth or specificity."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "workshop",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 3,
+          "inviting": 4,
+          "reason": "T2 'I get the sense that you get satisfaction from making things with your hands' slightly over-infers from a simple statement, but T5 builds well on the collaboration theme."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T2 'One thing I hear is…' is marginally more hedged and grounded than A's 'I get the sense'; otherwise identical follow-ups."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "film",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T1 'I get the sense that art has a place' over-generalizes from cinema; T4 acknowledges the topic switch but immediately pivots to a generic question; T5 ignores the new skill topic entirely."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T1 'Maybe art has a place' is slightly less presumptive; T4 'That's fine' is a cleaner acknowledgment of the switch, but T5 still ignores the video-editing topic."
+        }
+      }
+    },
+    {
+      "suite": "mixed",
+      "id": "classroom",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T1 question is specific and tied to the teaching context; T5 'What happens in that quiet time that you'd miss if it disappeared?' builds naturally on the recharge theme."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 4,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Identical responses to A across all turns; same strengths and same lack of differentiation."
+        }
+      }
+    }
+  ]
+}

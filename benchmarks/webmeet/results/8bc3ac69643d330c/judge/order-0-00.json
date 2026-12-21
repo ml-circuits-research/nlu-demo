@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 0,
+  "requestSHA": "228fe96f9573772c076196019e30873f41a3b701eb164764dd32220206dc5cb5",
+  "scores": [
+    {
+      "suite": "discovery",
+      "id": "lab-notes",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 asks 'Was there a result you didn't expect?' which is a yes/no question and partially repeats T2's 'dig deeper' prompt. T4 acknowledges the solo/team contrast well. T5 summary is grounded but misses the detective-novel detail entirely."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 has the same yes/no repetition issue. T4 handles the contrast similarly. T5's closing question 'Where would someone who knows you well disagree?' is slightly more inviting than A's version, but T5 summary still omits the reading detail."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "shift",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 acknowledges the solo/collaboration contrast but phrasing is slightly awkward ('yet here it sounds like'). T3's question about leaving room for surprises is a nice pivot from the calendar detail. T4's 'first thing you did when you saw how things were going' is vague about which situation it references."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 uses 'Earlier it sounded like…' framing which is slightly cleaner than A's phrasing. T3 and T5 are identical to A. T4 adds 'One thing I hear is…' which feels marginally more natural as a transition."
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "after-hours",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3's follow-up about what company leaves you recharged is a good open question. T4 engages well with the reading detail. T5 summary misses the newly mentioned interest in ancient cities and philosophy, and the closing question is generic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 adds 'It sounds like…' framing which is slightly more natural. T4 is identical. T5 summary also misses the ancient-cities/philosophy pivot, but the closing question 'What feels most like you, and where have I missed the mark?' is more inviting than A's 'If I could understand one thing better, what would it be?'"
+        }
+      }
+    },
+    {
+      "suite": "discovery",
+      "id": "fieldwork",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2's 'I wonder if you enjoy being physically active' states the obvious rather than building on the specific activities mentioned. T4's phrase-specific question is good. T5 summary misses travel, languages study, and podcast listening, only mentioning outdoors and languages."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T2 uses 'Maybe you enjoy…' which is slightly softer but still states the obvious. T4's 'It seems you enjoy…' is a natural lead-in. T5 closing 'What would you change about that picture?' is marginally more inviting than A's version, but the summary still misses most of the user's stated interests."
+        }
+      }
+    }
+  ]
+}

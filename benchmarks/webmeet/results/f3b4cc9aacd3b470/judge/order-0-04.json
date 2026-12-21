@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "938286195c9cc53f5c459b7c7f8967eb117eaa0c4ae2ca244f06522fe284a15f",
+  "round": 0,
+  "requestSHA": "6545d03a998c3143cc747a73fbc3333f062f31aabcc85f16b7d8dd6a36211f62",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "hw-bakery",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 acknowledges the son detail ('You're making room for your son') showing some listening, but T3's 'What's something you can do now that seemed out of reach' is a generic self-discovery template that ignores the specific sourdough context. Questions are mostly open but formulaic."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "Identical responses to A across all turns, including the T5 acknowledgment of the son detail. Same strengths and same generic-template weaknesses."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "iv-genomics",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 offers a brief observation ('you make time to pick up new skills on your own') and frames a follow-up as curiosity ('I wonder if you want to protect time for your own practice too'), which feels slightly more human, though still generic."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3's 'Two things stand out to me' followed by a summary reads like a form-filling exercise rather than natural conversation. The phrasing is clinical and less conversational than A's approach."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "jk-freelance",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "T5 synthesizes earlier turns ('writing a novella and lending a hand') and offers a clear choice ('Which of those would you like to talk about a bit more?'), giving the user agency and low-pressure direction."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T5 also synthesizes earlier topics but asks 'Which part feels closest to you right now?' which is vaguer and slightly more pressure-laden than A's explicit offer to choose."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "lm-archaeo",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "T4 asks 'What first made that period feel real to you?' but the user never mentioned a specific period or anything feeling unreal—this invents context and misreads the field-journal detail as a reflection on a historical era."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 2,
+          "grounded": 3,
+          "inviting": 3,
+          "reason": "Identical to A; T4's question about 'that period' has no antecedent in the conversation, inventing a reference point the user never provided."
+        }
+      }
+    }
+  ]
+}

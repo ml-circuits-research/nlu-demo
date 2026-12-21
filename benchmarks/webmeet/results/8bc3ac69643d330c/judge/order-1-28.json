@@ -1,0 +1,120 @@
+{
+  "model": "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf",
+  "flags": [
+    "--no-display-prompt",
+    "--no-show-timings",
+    "--log-disable",
+    "--simple-io",
+    "--single-turn",
+    "--reasoning",
+    "off",
+    "-c",
+    "8192",
+    "-ngl",
+    "99",
+    "--temp",
+    "0",
+    "--seed",
+    "47",
+    "-n",
+    "1800"
+  ],
+  "promptSHA": "0744aa0c0a37f5fe93684a2fb5418d49f3dc514d88d63859f19590bab01da3d3",
+  "inputSHA": "272211d2954c60cfdb8594e3ad4b9681f555bdb180bd195ecf2f8566aa9b0f63",
+  "round": 1,
+  "requestSHA": "9dd9a7a77e09ba41f6b3da9819cc5b7b995df8a813f8a3324a31c5bc1cbad83e",
+  "scores": [
+    {
+      "suite": "unseen",
+      "id": "hw-bakery",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 1,
+        "A": {
+          "natural": 2,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 asks 'What did it feel like the first time a tricky part came together?' when the user just described a sourdough starter bubbling—no tricky part was mentioned, so the question feels templated rather than responsive. T4 and T5 are well-tailored, but the repetitive question format and T3 mismatch drag natural down."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 mirrors A's mismatched question about a 'tricky part' that was never described. T2's 'What was it like for you at the time?' is a solid follow-up to the second-location story. Otherwise nearly identical to A with same strengths and weaknesses."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "iv-genomics",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 2,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4 asks 'What was the moment when it started to feel real?' after the user stated a clear preference for steady salary over startup equity—there is no narrative event to ask about, making the question feel copy-pasted. T3 is overlong and slightly presumptuous ('you want to protect time for your own practice')."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T4 has the identical mismatched 'What was the moment when it started to feel real?' question. T3's 'When do you find yourself doing things differently?' is slightly more open but still loosely connected to the violin/solo-work contrast."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "jk-freelance",
+      "A": "wireVSS",
+      "B": "toolVSS",
+      "verdict": {
+        "id": 3,
+        "A": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 3,
+          "reason": "T3 asks about 'something you've read that stayed with you' when the user just said they are writing a novella on Substack—confuses reading with writing. T5's synthesis is thoughtful but 'What part of you hasn't come through yet?' is somewhat abstract and leading."
+        },
+        "B": {
+          "natural": 3,
+          "listens": 3,
+          "grounded": 4,
+          "inviting": 4,
+          "reason": "Same T3 read/write mismatch. T5's closing 'What would you change about that picture?' is more open and less leading than A's version, giving the user clearer room to redirect."
+        }
+      }
+    },
+    {
+      "suite": "unseen",
+      "id": "lm-archaeo",
+      "A": "toolVSS",
+      "B": "wireVSS",
+      "verdict": {
+        "id": 4,
+        "A": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T4 asks 'Which part of that do you still think about?'—nearly identical to T1's 'What's one moment from that experience you still think about?'—showing no progression. T5's 'What happened next?' is nonsensical for a future plan. T3's module error is ignored per instructions."
+        },
+        "B": {
+          "natural": 2,
+          "listens": 2,
+          "grounded": 4,
+          "inviting": 2,
+          "reason": "T4's 'What happened next?' is vague and doesn't build on the field-journal detail. T5 repeats 'What happened next?' for a future travel plan, which is equally nonsensical. T1's 'What's the part you'd most like me to understand?' is a decent opener but the rest falls flat."
+        }
+      }
+    }
+  ]
+}
