@@ -1,0 +1,64 @@
+// Generate a separate static tree. Never rewrite files in the public demo.
+import {readFile,writeFile,mkdir,cp,copyFile} from 'node:fs/promises'
+import {resolve,join,dirname} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+import {policyConfig} from '../../../../../wireVM-webmeet/models/profiling/interview/policy-config.mjs'
+import {asset,manifest} from '../../../../../wireVM-webmeet/models/common/release.mjs'
+const [mode,arm,name,first]=process.argv.slice(2)
+assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories'].includes(arm))
+assert(/^[a-z0-9-]+$/.test(name))
+if(first)assert(policyConfig.bank.some(a=>a.id===first))
+const root=fileURLToPath(new URL('../../../../../',import.meta.url))
+const app=join(root,'nlu-demo/docs')
+const repo=join(root,'wireVM-webmeet')
+const candidate=join(repo,'models',mode,'weights/candidates/lexical-v1',mode+'-'+arm)
+const record=JSON.parse(await readFile(candidate+'.json'))
+const bytes=await readFile(candidate+'.zip')
+const hash=s=>createHash('sha256').update(s).digest('hex')
+assert.equal(hash(bytes),record.sha256)
+assert.equal(record.params.arm,arm)
+assert.equal(record.mode,mode)
+const out=resolve(repo,'runs','review',name)
+await mkdir(dirname(out),{recursive:true})
+await mkdir(out)
+const target=join(out,'docs'),studio=join(target,'model-comparison')
+await mkdir(join(studio,'build'),{recursive:true})
+for(const f of ['session.mjs','build/manifest.mjs','build/nlu','build/spell',
+                 'model-comparison/studio.mjs','model-comparison/committed-replies.mjs','model-comparison/reset-consent.mjs'])
+  await cp(join(app,f),join(target,f),{recursive:true})
+for(const f of ['wireVMTools','models']){
+  await cp(join(repo,f),join(studio,f),{recursive:true,filter:p=>
+    !/\/(?:assets|training|weights|archive|__pycache__)$/.test(p)&&(!/\.[^/]+$/.test(p)||p.endsWith('.mjs'))})
+}
+const item={...manifest.active[mode]}
+const roles=Object.values(manifest.active).find(x=>x.roleOptions)
+if(arm==='categories'){
+  item.roleOptions=roles.roleOptions
+  item.dataset=roles.dataset
+}else{
+  delete item.roleOptions
+  item.dataset=roles.roleOptions.sourceMenu
+}
+const files={}
+async function put(k,v){
+  const path=join(studio,'build',k)
+  await mkdir(dirname(path),{recursive:true})
+  await writeFile(path,v,{flag:'wx'})
+  files[k]=hash(v)
+}
+for(const k of Object.keys(manifest.files)){
+  if(k.endsWith('.zip')&&k!=='runtime.zip')continue
+  await put(k,new Uint8Array(await asset(k)))
+}
+await put('policy.json',JSON.stringify(policyConfig))
+await put('candidate.zip',bytes)
+files[item.name+'.zip']=manifest.files[item.name+'.zip']
+const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files}
+await writeFile(join(studio,'review.mjs'),'export default '+JSON.stringify(spec)+'\n')
+await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
+await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))
+const session=await readFile(join(target,'session.mjs'))
+assert.equal(hash(session),hash(await readFile(join(app,'session.mjs'))))
+console.log(JSON.stringify({target,mode,arm,first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))

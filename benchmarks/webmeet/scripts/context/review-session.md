@@ -1,0 +1,14 @@
+# Independent review of the 71-operation candidates
+
+Run from the nlu-demo repository alongside wireVM-webmeet at 68eb7ab or later and the matching dataset. This builds a fresh static tree below the sibling repository's ignored runs directory. It copies the public session and studio modules byte for byte. The isolated loader uses the selected 71-operation model, its matching observation schema and its actual weights. The published Pages manifest and UI are unchanged.
+
+```sh
+node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS copy review-a
+node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS copy review-b optimism
+```
+
+Use either toolVSS or wireVSS, then frozen, copy or categories. Use a fresh lowercase build ID. Omit the fourth argument for an ordinary start. Optionally supply one public axis ID to prepare a single initial question as a fixture. It is uncredited, comes from the real tool before any visitor text, and is visible in the initial snapshot. No later question is scheduled. The actual model must request every continuation. The loader has no access to a future message or expected action.
+
+Load the resulting `../wireVM-webmeet/runs/review/BUILD_ID/docs/session.mjs` with the same file transport as the other benchmarks. Run all model invocations through pworker. The [smoke program](smoke-review.mjs) shows how to set up file fetches and use `createSession('rvss','browser',stage,mode)`. Call `reset([])` for a blank board and `respond(message)` for each turn. Read the resulting board, committed observations and trace. Preserve all failed attempts. Score the initial fixture separately from a cold start. Do not send sealed material to the smoke program. Its requests are public and fixed.
+
+This is a review build for a single ongoing session. Export and restore of interview history across reloads are not tested. The optional fixture covers a single initial prompt. In the independent visitor benchmark, future questions are constrained by a public schedule. That benchmark and this autonomous session measure different things.
