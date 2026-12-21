@@ -2,6 +2,10 @@
 
 **Status**  No sealed cases have been created. The owner chooses the custodian and the unit for the requested target before any training. The public cases and the 18 December runs remain development evidence. Only the owner can approve a performance figure for the demo.
 
+## Owner target
+
+On 21 December 2026 the owner raised the target to **strictly above 95% accuracy** for at least one trained toolVSS or wireVSS model. Compare unrounded counts. Require a nonempty denominator and `20 * correct > 19 * total`. Exactly 95% fails. Neither apiLLM nor MiniLM predictions qualify. This decision concerns the future independent evaluation only. It does not change historical tests, weights or reported results.
+
 ## Decide and record before fitting
 
 The [split policy](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/models/splits.json) is the register for this decision. Pin the rubric, author and evaluator identities, operation contract, knowledge edition, readers, model selection criteria, learning-curve sizes, permitted submissions and content digest. Mark each capability as supported or unavailable from the menu and limits before seeing predictions. Include a count and the reason for every exclusion. Record any later expansion as a new edition. Never pool separate editions.
