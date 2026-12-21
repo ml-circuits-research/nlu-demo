@@ -2,7 +2,7 @@
 
 [Open chat](https://ml-circuits-research.github.io/nlu-demo/) · [Guide](https://ml-circuits-research.github.io/nlu-demo/guide.html) · [VSS results](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Rezultate în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro) · [Benchmark inputs and traces](benchmarks/) · [Training plan](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/PLAN.md)
 
-The selected policy predicts tool calls after the syntax reader processes the message. Complex diagrams and compound questions often fail. The current checkpoints can record some explicit facts and cannot score profile axes. The earlier interview and drawing shortcuts are disabled. See [measured limitations](benchmarks/webmeet/model-only/).
+The selected policy predicts tool calls after the syntax reader processes the message. Complex diagrams and compound questions often fail. The current checkpoints can record some explicit facts and cannot score profile axes. The earlier interview and drawing shortcuts are disabled. See [measured limitations](benchmarks/webmeet/protocols/model-only/).
 
 ## Build and verify
 
@@ -20,7 +20,7 @@ From the nlu-demo directory, rebuild and verify the GitHub Pages distribution.
 ```sh
 node scripts/build.mjs --webmeet
 node scripts/build.mjs
-node benchmarks/webmeet/model-only/check.mjs
+node benchmarks/webmeet/scripts/model-only/check.mjs
 ```
 
 Run model tests and inference jobs through pworker. The unit test command inside the job is `node --test tests/*.test.mjs`. The first build command stages the WebMeet runtime, active weights and catalog. The second verifies the checked-in site without sibling checkouts. Pass an alternate source directory after --webmeet if needed. Edit the enabled list in wireVM-webmeet/wireVMTools/index.mjs and rebuild. Files under docs/model-comparison/wireVMTools and docs/model-comparison/models are generated. The historical model comparison and reader assets remain in this checkout.

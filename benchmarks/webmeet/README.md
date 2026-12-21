@@ -1,16 +1,22 @@
 # WebMeet benchmarks
 
-Start with [model-only](model-only/README.md) for the current results, raw messages, predicted calls, actual graphs and failures. [Public report](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro) · [Training plan](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/PLAN.md)
+[Current method and results](protocols/model-only/) · [Report in English](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Raport în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro)
 
-| Folder | Contents |
-|---|---|
-| [model-only](model-only/) | Frozen VSS checkpoints after removing the separate response paths. Start here. |
-| [stories](stories/) | Original presentation scripts, complex prompts, expected worlds, grader and historical application results |
-| [credibility](credibility/) | Original composite, dialogue ratings and the 32 drawing conversations with separate versioned results |
-| [axes](axes/) | Separate experiments on profile axes |
-| [cases](cases/) and [results](results/) | 459 earlier scripted conversations in 12 sets and their archived responses |
-| [syntax](syntax/) | Saved inputs for the rVSS and brainVSS readers |
+- [cases](cases/) contains the questions, starting conditions and expected outcomes.
+- [scripts](scripts/) contains the replay, grading and reporting code.
+- [results](results/) contains the recorded predictions, traces and grades.
+- [protocols](protocols/) explains how to reproduce and interpret the measurements.
 
-For the current run use [model-only/replay.mjs](model-only/replay.mjs) and [model-only/check.mjs](model-only/check.mjs). The top-level [run.mjs](run.mjs), [grade.mjs](grade.mjs) and [judge.mjs](judge.mjs) belong to the earlier conversation comparison. The old prompts, contrast tests and reader captures document that experiment.
+| Evaluation | Input | Code | Observations |
+|---|---|---|---|
+| VSS attribution | [Visitors and controls](cases/model-only/) | [Replay and checks](scripts/model-only/) | [Policy traces](results/model-only/) |
+| Long descriptions and edit sequences | [Drawing, Knowledge and profiling](cases/stories/) | [State checks](scripts/stories/) | [Historical application](results/stories/) |
+| Earlier credibility experiment | [Drawing and profile conversations](cases/credibility/) | [Scorers and jobs](scripts/credibility/) | [Dialogue, drawings and ratings](results/credibility/) |
+| Earlier conversation comparison | [12 suites](cases/conversations/) | [Runner and judge](scripts/conversations/) | [Results by build](results/conversations/) |
+| Separate profile experiments | [Axis probes](cases/axes/) | [Reader and axis scripts](scripts/axes/) | [Axis results](results/axes/) and [saved readings](results/syntax/) |
 
-Historical application results include additional rules and separate detectors. The selected model name alone does not establish which component produced the result.
+The VSS replay also reads the original story inputs. Its browser comparison uses the original 32 drawing conversations. Keep one copy of each input. Never send targets to the model. Tests that have been inspected are development material.
+
+The earlier [identity set](cases/conversations/identity.jsonl) shares 300 individual messages with training. No complete identity transcript matched. See [the split check](scripts/conversations/check-splits.py). The earlier application also used handwritten shortcuts and separate profile detectors. Do not attribute its scores to a tool policy alone.
+
+[Earlier workbench archive](../../legacy/benchmarks/)

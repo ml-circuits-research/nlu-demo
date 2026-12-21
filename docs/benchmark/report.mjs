@@ -52,7 +52,7 @@ function cell(row,mode,n,d,value){
   meter.append(fill)
   td.append(tag('strong',value??n+'/'+d+' · '+(100*ratio).toFixed(1)+'%'),meter)
 }
-const source='https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/'
+const source='https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/'
 const model=el('axisModel'),story=el('axisStory')
 function compareStories(){
   const group=effects[el('axisSuite').value]
@@ -236,10 +236,10 @@ function current(){
   model.onchange=speaker.onchange=show
   show()
   if(latest===updated)el('fullInfo').textContent+=tr(' The revised wording was tested on the same conversations after error analysis. The API replies were reused and graded again in the new comparisons.',' Am verificat noile formulări pe aceleași povești, după analiza greșelilor. Am refolosit replicile API și le-am evaluat din nou în această comparație.')
-  const link='https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/credibility/'
+  const link='https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/'
   for(const [id,path,en,local] of [['protocol','','Method and raw results','Metodă și rezultate'],['drawCases','drawing.jsonl','32 drawing stories','32 de desene'],['drawNew','transfer.jsonl','16 additional stories','16 povești noi']]){
     t(id,en,local)
-    el(id).href=link+path
+    el(id).href=path?link.replace('/tree/','/blob/')+'cases/credibility/'+path:link+'protocols/credibility/'
   }
   t('drawingNow','The drawing tools are shared by both strategies. The first run passed only 5/32 stories with toolVSS and 6/32 with wireVSS. Both passed 7/16 on another set where the test denied deletions. After corrections both passed 32/32 and 16/16. These are development retests. Only the first set contributes to the score. The later build bb026b5d also fixes whole-board deletion. Its local profile replays produced identical replies and observations.',
     'Ambele strategii folosesc aceleași tooluri de desen. La prima rulare, toolVSS a trecut 5 din 32 de povești și wireVSS 6. Ambele au trecut 7 din alte 16 când testul a refuzat ștergerile. După corecții ambele au trecut 32/32 și 16/16. Sunt retestări pe desene deja văzute. Doar primul set intră în calcul. Versiunea bb026b5d corectează și ștergerea întregii diagrame. La retestarea profilului, variantele locale au dat aceleași replici și observații.')

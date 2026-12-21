@@ -1,20 +1,20 @@
 # WebMeet evaluation
 
-**[Current benchmark and scores](webmeet/model-only/README.md)** · [Public report](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro) · [Training plan](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/PLAN.md)
+**[Current benchmark and scores](webmeet/protocols/model-only/README.md)** · [Public report](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro) · [Training plan](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/PLAN.md)
 
 ## What did the models receive?
 
 | Task | Inputs and checks |
 |---|---|
-| Diagram | [72 gallery drawings](webmeet/stories/diagram.jsonl), [20 separate descriptions](webmeet/stories/transfer.jsonl), [10 earlier stories](webmeet/stories/tours.json) and [76 edits](webmeet/stories/edits.json) |
-| Profiling | [132 messages with expected signed axes](webmeet/stories/profiling.jsonl). This action is unavailable in the frozen policy. |
-| Knowledge | [118 questions with required fact fragments](webmeet/stories/knowledge.jsonl) |
-| Mixed | [10 scripted visitors](webmeet/model-only/visitors.json) with 98 messages, including 30 that combine two tasks |
-| Drawing in the browser | [32 conversations](webmeet/credibility/drawing.jsonl), [raw runs](webmeet/credibility/drawing-results/5a10a668d5c46618/off/) and [stricter scoring](webmeet/model-only/check.mjs) |
+| Diagram | [72 gallery drawings](webmeet/cases/stories/diagram.jsonl), [20 separate descriptions](webmeet/cases/stories/transfer.jsonl), [10 earlier stories](webmeet/cases/stories/tours.json) and [76 edits](webmeet/cases/stories/edits.json) |
+| Profiling | [132 messages with expected signed axes](webmeet/cases/stories/profiling.jsonl). This action is unavailable in the frozen policy. |
+| Knowledge | [118 questions with required fact fragments](webmeet/cases/stories/knowledge.jsonl) |
+| Mixed | [10 scripted visitors](webmeet/cases/model-only/visitors.json) with 98 messages, including 30 that combine two tasks |
+| Drawing in the browser | [32 conversations](webmeet/cases/credibility/drawing.jsonl), [raw runs](webmeet/results/credibility/drawing/5a10a668d5c46618/off/) and [stricter scoring](webmeet/scripts/model-only/check.mjs) |
 
 ## What happened?
 
-[wireVSS predictions and failures](webmeet/model-only/verified-wireVSS.json) · [toolVSS predictions and failures](webmeet/model-only/verified-toolVSS.json) · [Session replay](webmeet/model-only/replay.mjs) · [State checks](webmeet/stories/grade.mjs)
+[wireVSS predictions and failures](webmeet/results/model-only/verified-wireVSS.json) · [toolVSS predictions and failures](webmeet/results/model-only/verified-toolVSS.json) · [Session replay](webmeet/scripts/model-only/replay.mjs) · [State checks](webmeet/scripts/stories/grade.mjs)
 
 ## Previous work
 

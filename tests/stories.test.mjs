@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {checkEdit,checkGraph,profile,knowledge,graphScore} from '../benchmarks/webmeet/stories/grade.mjs'
-import {tours,examples} from '../benchmarks/webmeet/stories/sources.mjs'
+import {checkEdit,checkGraph,profile,knowledge,graphScore} from '../benchmarks/webmeet/scripts/stories/grade.mjs'
+import {tours,examples} from '../benchmarks/webmeet/scripts/stories/sources.mjs'
 import {wordFrames} from '../docs/demos.mjs'
 
 test('The player reveals whole words, keeping punctuation and the original spacing',async()=>{
@@ -46,7 +46,7 @@ test('A changed but wrong target, collateral edit, reversed edge or sign must fa
 })
 test('Only user text and chapter headings reach the demo player',async()=>{
   const file=JSON.parse(await readFile(new URL('../docs/demos.json',import.meta.url)))
-  const original=JSON.parse(await readFile(new URL('../benchmarks/webmeet/model-only/visitors.json',import.meta.url)))
+  const original=JSON.parse(await readFile(new URL('../benchmarks/webmeet/cases/model-only/visitors.json',import.meta.url)))
   assert.equal(file.length,10)
   for(const [i,story] of file.entries()){
     assert.deepEqual(Object.keys(story).sort(),['id','summary','title','turns'])
