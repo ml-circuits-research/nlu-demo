@@ -1,4 +1,6 @@
-# VSS evaluation without handwritten solutions
+# Historical VSS evaluation without handwritten solutions
+
+**Outside the current contract.** This archived table preserves what the previous build recorded. The ten opening drawing requests exceed the operation limit. The edits that follow depend on missing objects. Profile axes and compound questions lacked the required operations. Treat those capabilities as unsupported. The [continuity evaluation](../continuity/) uses the original supported tasks.
 
 [Report](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro) · [Training plan](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/PLAN.md)
 
