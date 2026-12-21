@@ -123,6 +123,7 @@ export function attachProfile(groups,frameworks,{preview=false,version='intervie
       found?'Choose a dimension to see its scores and sources.':'Share a story in the chat. Dimensions stay blank until the model records an observation.','profile-note')
     view.replaceChildren(hero,note)
     if(!preview){
+      note.append(' These scores are experimental and are not yet reliable.')
       const results=tag('a','Experimental · See the development results','profile-basis')
       results.href='https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/'+version
       results.target='_blank'
