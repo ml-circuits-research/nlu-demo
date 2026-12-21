@@ -1,0 +1,46 @@
+{
+  "build": "ae403a6865cd9a4c",
+  "job": "job-d559e9ddb97b",
+  "model": "qwen4-35b-a3b",
+  "upstream": "qwen",
+  "startedAt": "2026-12-21T14:07:47.055Z",
+  "elapsedMs": 154366,
+  "slots": 7,
+  "sourceSHA": "5010eee1a77dc95cd0f64b695ba7c81a5747e6219c392b1791cb0034423b7374",
+  "outputSHA": "45224f98a8edcb531993fb482aad3ae9d4ff2f09d7c5e317b2e89074b97f5f58",
+  "done": 120,
+  "failed": 2,
+  "deferred": 4,
+  "errors": [
+    {
+      "id": "persona-507",
+      "turn": 1,
+      "kind": "Error"
+    },
+    {
+      "id": "persona-327",
+      "turn": 1,
+      "kind": "Error"
+    }
+  ],
+  "stats": {
+    "requests": 120,
+    "ok": 120,
+    "errors": 0,
+    "cacheHits": 0,
+    "inTokens": 188977,
+    "outTokens": 16074,
+    "usd": 0,
+    "lastError": null,
+    "lastErrorAt": null,
+    "byUpstream": {
+      "qwen": {
+        "requests": 120,
+        "ok": 120,
+        "errors": 0,
+        "usd": 0,
+        "credits": 0
+      }
+    }
+  }
+}

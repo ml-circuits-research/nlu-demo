@@ -1,0 +1,46 @@
+{
+  "build": "ae403a6865cd9a4c",
+  "job": "job-ccbc8fdd683b",
+  "model": "qwen4-35b-a3b",
+  "upstream": "qwen",
+  "startedAt": "2026-12-21T14:11:57.149Z",
+  "elapsedMs": 288090,
+  "slots": 12,
+  "sourceSHA": "61dd85f84d362b1e5544928e4e71c285e24ea02b50e1e05503c106b3e2a102d5",
+  "outputSHA": "e0c5d4d8548518b8d74b0450481cc80b9150eb8cbc844e89e2d14797519263e5",
+  "done": 120,
+  "failed": 2,
+  "deferred": 6,
+  "errors": [
+    {
+      "id": "theo-the-shop-assistant",
+      "turn": 2,
+      "kind": "incomplete response"
+    },
+    {
+      "id": "lydia-the-museum-guide",
+      "turn": 2,
+      "kind": "incomplete response"
+    }
+  ],
+  "stats": {
+    "requests": 121,
+    "ok": 120,
+    "errors": 0,
+    "cacheHits": 0,
+    "inTokens": 189953,
+    "outTokens": 23802,
+    "usd": 0,
+    "lastError": "upstream unreachable: ECONNRESET",
+    "lastErrorAt": "2026-12-21T14:11:57.548Z",
+    "byUpstream": {
+      "qwen": {
+        "requests": 121,
+        "ok": 120,
+        "errors": 0,
+        "usd": 0,
+        "credits": 0
+      }
+    }
+  }
+}

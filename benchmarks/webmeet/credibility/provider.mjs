@@ -52,9 +52,10 @@ export async function openProvider({purpose='review:webmeet-profile',name='webme
     exchange:({max_completion_tokens,...body})=>send({...body,max_tokens:max_completion_tokens})})
   return {
     id,model,upstream,client,
-    async complete({text,system='',maxTokens=2048,temperature=0,seed=47,signal}){
+    async complete({text,system='',maxTokens=2048,temperature=0,seed=47,signal,schema}){
       const messages=[...(system?[{role:'system',content:system}]:[]),{role:'user',content:text}]
-      const raw=await send({messages,max_tokens:maxTokens,temperature,seed},signal)
+      const format=schema?{response_format:{type:'json_schema',json_schema:{name:'evaluation',strict:true,schema}}}:{}
+      const raw=await send({messages,max_tokens:maxTokens,temperature,seed,...format},signal)
       const result=raw.choices[0].message.content
       if(typeof result!=='string'||!result.trim())throw Error('Empty text from Pworker')
       return result.trim()

@@ -7,7 +7,7 @@ const tag=(name,text='',cls='')=>{
   return item
 }
 const load=async name=>(await fetch('./'+name+'.json',{cache:'no-cache'})).json()
-const [{build,totals,examples,judge},drawing]=await Promise.all([load('report'),load('drawing')])
+const [{build,totals,examples,judge},drawing,experiment]=await Promise.all([load('report'),load('drawing'),load('credibility')])
 const [before,after,blindBefore,blindAfter,effects]=await Promise.all(['axes-v1','axes','axes-v1-blind','axes-blind','effects'].map(load))
 if([before,after,blindBefore,blindAfter,effects].some(v=>v.build!==build))throw Error('Mixed benchmark releases. Reload the page.')
 const modes=['toolVSS','wireVSS']
@@ -149,6 +149,103 @@ function axisTable(){
   el('controlNote').textContent=tr('These controls use the trained VSS models with MiniLM input instead of syntax wires. They lack the chat’s extra language rules and learned word counts. They are only for evaluation.','Aceste două modele primesc vectorii MiniLM în locul firelor sintactice. Le-am evaluat fără regulile suplimentare ale chatului și fără frecvențele cuvintelor. Sunt doar pentru comparație.')
 }
 el('axisSuite').onchange=axisTable
+function current(){
+  const [old,first,updated]=experiment.runs
+  const chooser=el('releaseSelect')
+  const selected=chooser.value||updated.version
+  chooser.setAttribute('aria-label',tr('Build','Versiune'))
+  chooser.replaceChildren(new Option(tr('Follow-up retest','Retestare după schimbarea întrebărilor')+' · '+updated.build,updated.version),new Option(tr('First v3 evaluation','Prima evaluare v3')+' · '+first.build,first.version))
+  chooser.value=selected
+  chooser.onchange=current
+  const latest=selected===updated.version?updated:first
+  el('release').textContent='GitHub Pages · '+latest.build+' · WebMeet'
+  const fmt=n=>n.toFixed(1)
+  const pct=n=>fmt(100*n)+'%'
+  const number=n=>n.toFixed(2)
+  const name=k=>k.replace('rvss','rVSS').replace('brainvss','brainVSS').replace('mini','MiniLM').replace('-',' → ').replace('apiLLM','apiLLM · Qwen4')
+  const t=(id,en,local)=>el(id).textContent=tr(en,local)
+  t('currentTitle','What did the assistant learn in five replies?','Ce a aflat asistentul din cinci replici?')
+  t('intro','We replayed 24 fictional conversations with 144 expected observations. The profile score (F1) rewards matching the right end of an axis and penalizes both omissions and additional guesses. Earlier and current builds use the same messages.',
+    'Am repetat 24 de discuții fictive cu 144 de indicii. Scorul profilului (F1) ține cont de sensul fiecărei axe, de ce a omis modelul și de ce a presupus în plus. Am folosit aceleași replici înainte și după antrenare.')
+  const body=table('overall',[tr('Strategy','Strategie'),tr('Profile F1 · before → now','Profil F1 · înainte → acum'),tr('Dialogue /4','Dialog /4'),tr('Controls','Controale'),tr('Drawing','Desen'),tr('Subtotal /90','Subtotal /90'),tr('Total /100','Total /100'),tr('95% interval','Interval 95%')])
+  const extra=table('observations',[tr('Strategy','Strategie'),tr('Matched','Găsite'),tr('Extra','În plus'),tr('Reversed','Invers'),tr('Exact turns','Replici exacte'),tr('Missing','Lipsă'),tr('Δ F1 · 95% (pp)','Δ F1 · 95% (pp)'),tr('Naturalness /4','Naturalețe /4'),'PersonaChat','EmpatheticDialogues'])
+  for(const [i,m] of latest.models.entries()){
+    const {summary:s,metrics,quality,naturalness,passed,ci}=m
+    const prev=old.models[i]
+    const row=body.insertRow()
+    row.insertCell().append(tag('strong',name(m.name)))
+    row.insertCell().textContent=pct(prev.metrics.profile)+' → '+pct(metrics.profile)
+    for(const v of [number(quality),s.silent+'/'+s.quiet,passed===null?'—':passed+'/32',fmt(metrics.partial)])row.insertCell().textContent=v
+    if(metrics.total===null)row.insertCell().textContent='—'
+    else cell(row,m.name.includes('wireVSS')?'wireVSS':'toolVSS',metrics.total,100,fmt(metrics.total))
+    row.insertCell().textContent=ci.score.map(fmt).join(' – ')+(passed===null?' /90':'')
+    const details=extra.insertRow()
+    for(const v of [name(m.name),s.hits+'/'+s.targets,s.extra,s.wrong,s.exact+'/'+s.count,s.missing,ci.change.map(x=>fmt(x*100)).join(' … '),number(naturalness),...m.groupScores.map(number)])details.insertCell().textContent=v
+  }
+  t('method','40 points for the profile, 40 for dialogue relative to human replies, 10 for leaving unrelated statements unscored and 10 for completing every step of a drawing. The goal is above 90. apiLLM has no drawing run. Its comparison stops at 90 possible points.',
+    'Profilul aduce până la 40 de puncte, dialogul comparat cu răspunsuri umane 40, evitarea concluziilor fără temei 10 și desenul 10. Ținta este peste 90. Pentru apiLLM am măsurat doar primele trei părți, din 90 de puncte posibile.')
+  const gap=latest.comparison.map(({reader,change,interval})=>name(reader)+' '+(change>0?'+':'')+fmt(change)+' ['+interval.map(fmt).join(' … ')+']').join(' · ')
+  t('difference','wireVSS minus toolVSS, in points with paired 95% intervals. '+gap+'. These intervals describe this sample only.',
+    'Diferența dintre wireVSS și toolVSS în puncte, cu intervale de 95% pe aceleași conversații. '+gap+'. Intervalele descriu doar acest set.')
+  const human=number(latest.human)
+  t('limitsNow','Human replies averaged '+human+'/4. Qwen4-35B-A3B via pworker rated the first responses to 120 human openings twice, reversing their order. It also supplied apiLLM replies and may favor its own style. There was no human jury. These points do not measure psychological accuracy.',
+    'Răspunsurile oamenilor au avut media '+human+'/4. Qwen4-35B-A3B prin pworker a evaluat de două ori, în ordine inversă, răspunsurile la 120 de mesaje inițiale scrise de oameni. Tot el a răspuns pentru apiLLM și poate favoriza stilul propriu. Nu am avut juriu uman. Punctajul nu măsoară precizia psihologică.')
+  t('fullTitle','How did all five replies sound?','Cum sună discuția după cinci replici?')
+  const grades=table('fullGrades',[tr('Strategy','Strategie'),tr('Naturalness','Naturalețe'),tr('Listening','Atenție'),tr('Grounding','Fidelitate'),tr('Encouragement','Încurajare')])
+  for(const [strategy,scores] of Object.entries(latest.stories)){
+    const row=grades.insertRow()
+    for(const v of [name(strategy),...scores.map(number)])row.insertCell().textContent=v
+  }
+  t('fullInfo','Qwen rated the 24 five-turn profile conversations twice in opposite orders. Scores range from 0 to 4. Each assistant received the same scripted messages. An empty reply means the profile module deferred or failed. These grades are separate from the total.',
+    'Qwen a evaluat toate cele 24 de conversații de câte cinci replici, de două ori în ordine inversă. Scorurile merg de la 0 la 4. Toate variantele au primit aceleași mesaje prestabilite. O replică goală înseamnă că modulul de profil a cedat mesajul altui modul sau a eșuat. Aceste note nu intră în punctajul total.')
+  t('detailTitle','Inspect false signals, omissions and the two dialogue samples','Vezi ce s-a pierdut, ce s-a presupus și cum au fost evaluate replicile')
+  const refs=latest.humanGroups.map(number).join(' / ')
+  t('uncertainty','The two human reference scores are '+refs+'. Each sample contributes up to 20 points, capped at the human mean. Intervals use 2,000 resamples of entire stories and first messages. The paired change includes training, word cues and runtime updates. Extra observations include reversed directions.',
+    'Mediile umane pe cele două seturi sunt '+refs+'. Fiecare set aduce cel mult 20 de puncte la atingerea mediei umane. Intervalele folosesc 2.000 de reeșantionări de povești întregi și mesaje inițiale. Diferența include antrenarea, expresiile adăugate și schimbările de cod. Axele inversate sunt incluse și în cele suplimentare.')
+  t('casetitle','Read each story and compare the two builds','Citește fiecare poveste și compară cele două versiuni')
+  const model=el('candidate'),speaker=el('speaker')
+  if(!model.length){
+    model.replaceChildren(...latest.models.map(m=>new Option(name(m.name),m.name)))
+    speaker.replaceChildren(...experiment.cases.map(c=>new Option(c.id,c.id)))
+  }
+  model.setAttribute('aria-label',tr('Strategy','Strategie'))
+  speaker.setAttribute('aria-label',tr('Speaker','Interlocutor'))
+  function show(){
+    const index=speaker.selectedIndex
+    const story=experiment.cases[index]
+    const output=el('paired')
+    output.replaceChildren()
+    const describe=ids=>ids.join(' · ')||tr('no observation','fără observații')
+    for(const [j,turn] of story.turns.entries()){
+      const a=tag('article')
+      a.append(tag('h3',(j+1)+' · '+turn.say),tag('div',tr('Expected · ','Așteptat · ')+describe(turn.signals??[]),'meta'))
+      const pair=tag('div','','pair')
+      for(const run of [old,latest]){
+        const result=run.models[model.selectedIndex].predictions[index].turns[j]
+        const observed=Object.entries(result.actual).map(([key,val])=>(val<0?'-':'')+key)
+        const side=tag('div','','side')
+        side.append(tag('h4',(run===old?tr('Before','Înainte'):tr('Now','Acum'))+' · '+describe(observed)))
+        side.append(tag('p',result.reply||tr('No reply from the profile module','Modulul de profil nu a răspuns.')))
+        if(result.missing)side.append(tag('div',tr('Missing reading or provider failure','Lipsește formalizarea sau a eșuat apelul API'),'bad'))
+        pair.append(side)
+      }
+      a.append(pair)
+      output.append(a)
+    }
+  }
+  model.onchange=speaker.onchange=show
+  show()
+  if(latest===updated)el('fullInfo').textContent+=tr(' The revised wording was tested on the same conversations after error analysis. The API replies were reused and graded again in the new comparisons.',' Am verificat noile formulări pe aceleași povești, după analiza greșelilor. Am refolosit replicile API și le-am evaluat din nou în această comparație.')
+  const link='https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/credibility/'
+  for(const [id,path,en,local] of [['protocol','','Method and raw results','Metodă și rezultate'],['drawCases','drawing.jsonl','32 drawing stories','32 de desene'],['drawNew','transfer.jsonl','16 additional stories','16 povești noi']]){
+    t(id,en,local)
+    el(id).href=link+path
+  }
+  t('drawingNow','The drawing tools are shared by both strategies. The first run passed only 5/32 stories with toolVSS and 6/32 with wireVSS. Both passed 7/16 on another set where the test denied deletions. After corrections both passed 32/32 and 16/16. These are development retests. Only the first set contributes to the score. The later build bb026b5d also fixes whole-board deletion. Its local profile replays produced identical replies and observations.',
+    'Ambele strategii folosesc aceleași tooluri de desen. La prima rulare, toolVSS a trecut 5 din 32 de povești și wireVSS 6. Ambele au trecut 7 din alte 16 când testul a refuzat ștergerile. După corecții ambele au trecut 32/32 și 16/16. Sunt retestări pe desene deja văzute. Doar primul set intră în calcul. Versiunea bb026b5d corectează și ștergerea întregii diagrame. La retestarea profilului, variantele locale au dat aceleași replici și observații.')
+  el('archived').textContent=tr('Earlier benchmark','Benchmark anterior')+' · '+build
+}
+
 function summary(){
   axisTable()
   const sums=names.map(name=>totals.toolVSS[name])
@@ -158,7 +255,7 @@ function summary(){
   document.title='WebMeet · '+tr('Conversation benchmark','Comparația discuțiilor')
   for(const [id,en,local] of [['suite','Suite','Set'],['filter','Outcome','Rezultat'],['example','Conversation','Discuție'],['prev','Previous','Anterior'],['next','Next','Următor']])el(id).setAttribute('aria-label',tr(en,local))
   el('language').textContent=ro?'English':'Română'
-  el('release').textContent='GitHub Pages · '+build+' · WebMeet'
+  current()
   el('lead').textContent=tr(sessions+' discussions and '+turns+' messages per model. Replay the same cases through the public chat worker and inspect where each answer came from.',sessions+' de discuții și '+turns+' de mesaje pentru fiecare model. Vezi ce replici a primit fiecare model pe pagina publică și unde a greșit.')
   el('headline').textContent=tr('Complete chat · rVSS · default MiniLM profile','Chat complet · rVSS · profil implicit MiniLM')
   const labels2=[tr('Suite','Set'),...modes.flatMap(m=>[m+' · '+tr('turns','replici'),m+' · '+tr('complete','integral')])]

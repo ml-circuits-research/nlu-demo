@@ -29,16 +29,17 @@ try{
   }))
   const {meta}=pages[0]
   for(const p of pages)assert.deepEqual(p.meta,meta)
-  const target=join(dir,'syntax',meta.reader)
+  const external=process.env.WEBMEET_INPUTS
+  const target=join(external??dir,'syntax',meta.reader)
   await mkdir(target,{recursive:true})
   const requested=process.argv.slice(2)
   for(const name of requested.length?requested:['discovery','challenge','unseen','reserve','mixed','scope','contrasts','training','sentiment','controls','holdout']){
     assert.match(name,/^[a-z]+$/)
-    const raw=name==='stories'?await readFile(join(dir,'../../../sop-llm-dataset/datasets/profiling/discovery/axes/v2/stories.jsonl'),'utf8'):['blind','fresh'].includes(name)?await readFile(join(dir,'axes/'+name+'.jsonl'),'utf8'):name==='holdout'?await readFile(join(dir,'axes/holdout.json'),'utf8'):['training','sentiment','controls'].includes(name)?({training:samples,sentiment,controls}[name]).map(c=>JSON.stringify(c)).join('\n'):name==='scope'||name==='contrasts'?await readFile(join(dir,name+'.json'),'utf8'):await readFile(join(dir,'cases',name+'.jsonl'),'utf8')
-    const cases=name==='stories'?raw.trim().split('\n').map((r,id)=>({id,turns:[{say:JSON.parse(r).text}]})):['scope','contrasts','holdout'].includes(name)?JSON.parse(raw).map((r,id)=>({id,turns:r.slice(1,name==='contrasts'?3:2).map(say=>({say}))})):raw.trim().split('\n').map(JSON.parse)
+    const raw=external?await readFile(join(external,name+'.jsonl'),'utf8'):name==='stories'?await readFile(join(dir,'../../../sop-llm-dataset/datasets/profiling/discovery/axes/v2/stories.jsonl'),'utf8'):['blind','fresh'].includes(name)?await readFile(join(dir,'axes/'+name+'.jsonl'),'utf8'):name==='holdout'?await readFile(join(dir,'axes/holdout.json'),'utf8'):['training','sentiment','controls'].includes(name)?({training:samples,sentiment,controls}[name]).map(c=>JSON.stringify(c)).join('\n'):name==='scope'||name==='contrasts'?await readFile(join(dir,name+'.json'),'utf8'):await readFile(join(dir,'cases',name+'.jsonl'),'utf8')
+    const cases=external?raw.trim().split('\n').map(JSON.parse):name==='stories'?raw.trim().split('\n').map((r,id)=>({id,turns:[{say:JSON.parse(r).text}]})):['scope','contrasts','holdout'].includes(name)?JSON.parse(raw).map((r,id)=>({id,turns:r.slice(1,name==='contrasts'?3:2).map(say=>({say}))})):raw.trim().split('\n').map(JSON.parse)
     const results=[{...meta,suite:name,caseSHA:createHash('sha256').update(raw).digest('hex')}]
     let prior=[]
-    if(name==='stories'){
+    if(name==='stories'||external){
       try{
         const [stored,...rows]=(await readFile(join(target,name+'.jsonl'),'utf8')).trim().split('\n').map(JSON.parse)
         const prefix=raw.split('\n').slice(0,rows.length).join('\n')+'\n'

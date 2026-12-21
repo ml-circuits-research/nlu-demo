@@ -1,5 +1,6 @@
 import {readFile,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
+import {gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 const here=import.meta.dirname
@@ -58,7 +59,12 @@ function grade(expected,board,history,reply){
 }
 const stats={}
 for(const mode of ['toolVSS','wireVSS']){
-  const [meta,...results]=rows(await readFile(join(dir,mode+'.jsonl'),'utf8'))
+  const path=join(dir,mode+'.jsonl')
+  const source=await readFile(path,'utf8').catch(async error=>{
+    if(error.code!=='ENOENT')throw error
+    return gunzipSync(await readFile(path+'.gz')).toString('utf8')
+  })
+  const [meta,...results]=rows(source)
   assert.equal(meta.hash,hash)
   assert.equal(meta.build,build)
   assert.equal(meta.mode,mode)

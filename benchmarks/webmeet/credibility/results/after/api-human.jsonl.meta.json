@@ -1,0 +1,41 @@
+{
+  "build": "9eb906e405b8fe77",
+  "job": "job-b7d7069f2717",
+  "model": "qwen4-35b-a3b",
+  "upstream": "qwen",
+  "startedAt": "2026-12-21T14:33:43.132Z",
+  "elapsedMs": 119003,
+  "slots": 12,
+  "sourceSHA": "5010eee1a77dc95cd0f64b695ba7c81a5747e6219c392b1791cb0034423b7374",
+  "outputSHA": "0b7a06f9c26c2ae3cedf11633a932d4e73edfff2f91b81cfc60b4ef2d7d28d1f",
+  "done": 120,
+  "failed": 1,
+  "deferred": 4,
+  "errors": [
+    {
+      "id": "empathetic-hit:1861_conv:3723",
+      "turn": 1,
+      "kind": "invalid proposal"
+    }
+  ],
+  "stats": {
+    "requests": 120,
+    "ok": 120,
+    "errors": 0,
+    "cacheHits": 0,
+    "inTokens": 191737,
+    "outTokens": 12003,
+    "usd": 0,
+    "lastError": null,
+    "lastErrorAt": null,
+    "byUpstream": {
+      "qwen": {
+        "requests": 120,
+        "ok": 120,
+        "errors": 0,
+        "usd": 0,
+        "credits": 0
+      }
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import {attachExamples} from './examples.mjs?v=8785b0b89003dc1b'
 import {attachProfile} from './profile.mjs?v=1b7ccebc26334833'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=e3ad2632f8bdd047'
+import webmeet from './model-comparison/webmeet.mjs?v=7cb5793b0c83ab5f'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=785e5d22822b32d3'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
@@ -239,7 +239,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=1c01f4f4fb4fa4de',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=df728cb940729314',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{

@@ -2,6 +2,7 @@ import {readFile,mkdir,writeFile,stat} from 'node:fs/promises'
 import {resolve,join,extname} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
+import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.env.PLAYWRIGHT_PATH):'playwright-core')
 const here=import.meta.dirname
@@ -39,7 +40,9 @@ async function lane(mode,index){
         worker.onerror=e=>{clearTimeout(timer);reject(Error(e.message))}
         worker.onmessage=({data:d})=>{
           if(d.type==='stage')return
-          if(d.type==='confirmDiagramReset'){d.port.postMessage(false);return}
+          if(d.type==='confirmDiagramReset'){// Simulate approval only in the isolated test world, on explicit removal turns.
+            d.port.postMessage(data.type==='ask'&&/^(?:remove|delete|clear)\b/i.test(data.text))
+            return}
           clearTimeout(timer);resolve(d)
         }
         worker.postMessage(data)
@@ -76,12 +79,13 @@ async function lane(mode,index){
 try{
   await Promise.all(modes.map(async mode=>{
     const batches=await Promise.all(Array.from({length:chunks},(_,index)=>lane(mode,index)))
-    const meta={...batches[0].meta,site,strategy,preview:preview?'local overlay':null,hash}
+    const meta={...batches[0].meta,site,strategy,consent:'explicit deletion requests only',preview:preview?'local overlay':null,hash}
     assert.ok(batches.every(b=>b.meta.build===meta.build))
     const all=batches.flatMap(b=>b.results)
     const byId=new Map(all.map(r=>[r.id,r]))
     const dir=join(here,suite+'-results',meta.build,reader==='rvss'?strategy:reader+'-'+strategy)
     await mkdir(dir,{recursive:true})
-    await writeFile(join(dir,mode+'.jsonl'),[meta,...cases.map(c=>byId.get(c.id))].map(r=>JSON.stringify(r)).join('\n')+'\n')
+    const log=[meta,...cases.map(c=>byId.get(c.id))].map(r=>JSON.stringify(r)).join('\n')+'\n'
+    await writeFile(join(dir,mode+'.jsonl.gz'),gzipSync(log,{level:9}))
   }))
 }finally{await browser.close()}

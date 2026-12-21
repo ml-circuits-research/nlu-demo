@@ -2,7 +2,13 @@
 
 [Interactive results](https://ml-circuits-research.github.io/nlu-demo/benchmark/) · [Rezultate în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/?lang=ro) · [Chat](https://ml-circuits-research.github.io/nlu-demo/?view=profile)
 
-The published build is `f3b4cc9aacd3b470`. Three tests answer different questions.
+## Current comparison
+
+See [credibility](credibility/) for the current scoring rules, the 24 five-turn profiles, 120 human openings, independent drawing trials, anonymous ratings, model versions and pworker runs. This covers both VSS readers, both strategies, MiniLM and apiLLM with Qwen. The chat runs independently on GitHub Pages.
+
+## Archived comparison · f3b4cc9aacd3b470
+
+The following results and commands refer to the older v2 release. Use the historical checkout when reproducing its training or inference.
 
 | Question | Evidence |
 |---|---|

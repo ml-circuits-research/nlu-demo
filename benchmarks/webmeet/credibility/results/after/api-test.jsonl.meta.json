@@ -1,0 +1,41 @@
+{
+  "build": "9eb906e405b8fe77",
+  "job": "job-a4f94e933700",
+  "model": "qwen4-35b-a3b",
+  "upstream": "qwen",
+  "startedAt": "2026-12-21T14:35:42.192Z",
+  "elapsedMs": 227727,
+  "slots": 10,
+  "sourceSHA": "61dd85f84d362b1e5544928e4e71c285e24ea02b50e1e05503c106b3e2a102d5",
+  "outputSHA": "075a7704dbdf92a95445573440aaf176e232de5947a819b90cbdb2568e4d35a0",
+  "done": 120,
+  "failed": 1,
+  "deferred": 9,
+  "errors": [
+    {
+      "id": "eli-the-repairer",
+      "turn": 3,
+      "kind": "incomplete response"
+    }
+  ],
+  "stats": {
+    "requests": 120,
+    "ok": 120,
+    "errors": 0,
+    "cacheHits": 0,
+    "inTokens": 192713,
+    "outTokens": 19682,
+    "usd": 0,
+    "lastError": null,
+    "lastErrorAt": null,
+    "byUpstream": {
+      "qwen": {
+        "requests": 120,
+        "ok": 120,
+        "errors": 0,
+        "usd": 0,
+        "credits": 0
+      }
+    }
+  }
+}

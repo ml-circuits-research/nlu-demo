@@ -5,15 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WebMeet · Conversation benchmark</title>
 <link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="./report.css">
-<script type="module" src="./report.mjs"></script>
+<link rel="stylesheet" href="./report.css?v=bba223b831335ed5">
+<script type="module" src="./report.mjs?v=2cf50bea0c8fae7d"></script>
 </head>
 <body>
 <header><a href="../"><img src="../mark.svg" alt="" width="27" height="27"> WebMeet</a><nav><a id="repo" href="https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet">GitHub</a><button id="language">Română</button></nav></header>
 <main>
 <div class="kicker" id="release"></div>
 <h1>toolVSS <span> / </span> wireVSS</h1>
-<p id="lead"></p>
+<section id="current">
+<h2 id="currentTitle"></h2>
+<div class="filters"><select id="releaseSelect"></select></div>
+<p id="intro"></p>
+<div id="overall" class="scroll"></div>
+<p id="difference"></p>
+<p class="meta" id="method"></p>
+<p class="meta" id="limitsNow"></p>
+<h2 id="fullTitle"></h2><div class="scroll" id="fullGrades"></div>
+<p id="fullInfo" class="meta"></p>
+<details><summary id="detailTitle"></summary>
+<div id="observations" class="scroll"></div><p id="uncertainty" class="meta"></p></details>
+<details><summary id="casetitle"></summary>
+<div class="filters"><select id="candidate"></select><select id="speaker"></select></div>
+<div id="paired"></div>
+</details>
+<p id="drawingNow"></p>
+<p class="filters"><a id="protocol"></a> · <a id="drawCases"></a> · <a id="drawNew"></a></p>
+</section>
+<h2 id="archived"></h2><p id="lead"></p>
 <section id="axes"><h2 id="axisTitle"></h2>
 <p id="axisInfo"></p>
 <div class="filters"><select id="axisSuite" aria-label="Profile test"></select><a id="axisSource" href="#"></a></div>

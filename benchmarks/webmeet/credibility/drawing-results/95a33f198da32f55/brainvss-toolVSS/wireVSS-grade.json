@@ -1,0 +1,6510 @@
+{
+  "meta": {
+    "build": "95a33f198da32f55",
+    "reader": "v24-ka-c24-slim",
+    "mode": "wireVSS",
+    "policy": "twice-wireVSS-061e149f3e23",
+    "site": "https://ml-circuits-research.github.io/nlu-demo/",
+    "strategy": "toolVSS",
+    "consent": "explicit deletion requests only",
+    "preview": null,
+    "hash": "12b21c982efdc68e58dbda8c012ab87ce70eda37cfdf3e2260119a4863c834b9"
+  },
+  "stats": {
+    "turns": 106,
+    "passedTurns": 106,
+    "stories": 32,
+    "passedStories": 32,
+    "lastPassed": 32
+  },
+  "review": [
+    {
+      "id": "quick-circles",
+      "turns": [
+        {
+          "say": "Could you put four circles on the canvas?",
+          "expect": {
+            "count": 4,
+            "shapes": {
+              "circle": 4
+            }
+          },
+          "reply": "Added 4 nodes. Circle 1 · Circle 2 · Circle 3 · Circle 4",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Circle 3",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Circle 4",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 960,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Actually I need two more circles.",
+          "expect": {
+            "count": 6,
+            "shapes": {
+              "circle": 6
+            }
+          },
+          "reply": "Added 2 nodes. Circle 5 · Circle 6",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Circle 3",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Circle 4",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 960,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "Circle 5",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1280,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "Circle 6",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1600,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo the last change.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Circle 3",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Circle 4",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 960,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "box-numbers",
+      "turns": [
+        {
+          "say": "Add 3 rectangles, please.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "rectangle": 3
+            }
+          },
+          "reply": "Added 3 nodes. Rectangle 1 · Rectangle 2 · Rectangle 3",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Rectangle 1",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Rectangle 2",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Rectangle 3",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make that five rectangles altogether.",
+          "expect": {
+            "count": 5,
+            "shapes": {
+              "rectangle": 5
+            }
+          },
+          "reply": "Added 2 nodes. Rectangle 4 · Rectangle 5",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Rectangle 1",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Rectangle 2",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Rectangle 3",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Rectangle 4",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 960,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "Rectangle 5",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1280,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add one triangle.",
+          "expect": {
+            "count": 6,
+            "shapes": {
+              "rectangle": 5,
+              "triangle": 1
+            }
+          },
+          "reply": "Added Triangle.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Rectangle 1",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Rectangle 2",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Rectangle 3",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Rectangle 4",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 960,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "Rectangle 5",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1280,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "Triangle",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "mixed-batch",
+      "turns": [
+        {
+          "say": "I need two circles and three squares.",
+          "expect": {
+            "count": 5,
+            "shapes": {
+              "circle": 2,
+              "square": 3
+            }
+          },
+          "reply": "Added 5 nodes. Circle 1 · Circle 2 · Square 1 · Square 2 · Square 3",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 244
+            },
+            {
+              "id": "obj5",
+              "label": "Square 3",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 244
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Also a triangle and a rectangle.",
+          "expect": {
+            "count": 7,
+            "shapes": {
+              "circle": 2,
+              "square": 3,
+              "triangle": 1,
+              "rectangle": 1
+            }
+          },
+          "reply": "Added 2 nodes. Triangle · Rectangle",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 400
+            },
+            {
+              "id": "obj5",
+              "label": "Square 3",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 400
+            },
+            {
+              "id": "obj6",
+              "label": "Triangle",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 400
+            },
+            {
+              "id": "obj7",
+              "label": "Rectangle",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 800
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "undo",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 244
+            },
+            {
+              "id": "obj5",
+              "label": "Square 3",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 244
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "random-shapes",
+      "turns": [
+        {
+          "say": "Put a random assortment of seven shapes on the page.",
+          "expect": {
+            "count": 7,
+            "shapes": {}
+          },
+          "reply": "Added 7 nodes. Node 1 · Node 2 · Node 3 · Node 4 · Node 5 · Node 6 · Node 7",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Node 1",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "red",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Node 2",
+              "kind": "node",
+              "shape": "ellipse",
+              "start": "",
+              "end": "",
+              "colour": "blue",
+              "x": 408,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Node 3",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "purple",
+              "x": 816,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Node 4",
+              "kind": "node",
+              "shape": "ellipse",
+              "start": "",
+              "end": "",
+              "colour": "red",
+              "x": 0,
+              "y": 244
+            },
+            {
+              "id": "obj5",
+              "label": "Node 5",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "teal",
+              "x": 408,
+              "y": 244
+            },
+            {
+              "id": "obj6",
+              "label": "Node 6",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 816,
+              "y": 244
+            },
+            {
+              "id": "obj7",
+              "label": "Node 7",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 0,
+              "y": 488
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add two stars.",
+          "expect": {
+            "count": 9,
+            "shapes": {
+              "star": 2
+            }
+          },
+          "reply": "Added 2 nodes. Star 1 · Star 2",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Node 1",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "red",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Node 2",
+              "kind": "node",
+              "shape": "ellipse",
+              "start": "",
+              "end": "",
+              "colour": "blue",
+              "x": 408,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Node 3",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "purple",
+              "x": 816,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Node 4",
+              "kind": "node",
+              "shape": "ellipse",
+              "start": "",
+              "end": "",
+              "colour": "red",
+              "x": 0,
+              "y": 400
+            },
+            {
+              "id": "obj5",
+              "label": "Node 5",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "teal",
+              "x": 408,
+              "y": 400
+            },
+            {
+              "id": "obj6",
+              "label": "Node 6",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 816,
+              "y": 400
+            },
+            {
+              "id": "obj7",
+              "label": "Node 7",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 0,
+              "y": 800
+            },
+            {
+              "id": "obj8",
+              "label": "Star 1",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 800
+            },
+            {
+              "id": "obj9",
+              "label": "Star 2",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 800
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Layout grid",
+          "expect": {
+            "count": 9,
+            "layout": "grid",
+            "preserve": true
+          },
+          "reply": "Applied the grid layout.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Node 1",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "red",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Node 2",
+              "kind": "node",
+              "shape": "ellipse",
+              "start": "",
+              "end": "",
+              "colour": "blue",
+              "x": 408,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Node 3",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "purple",
+              "x": 816,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Node 4",
+              "kind": "node",
+              "shape": "ellipse",
+              "start": "",
+              "end": "",
+              "colour": "red",
+              "x": 0,
+              "y": 400
+            },
+            {
+              "id": "obj5",
+              "label": "Node 5",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "teal",
+              "x": 408,
+              "y": 400
+            },
+            {
+              "id": "obj6",
+              "label": "Node 6",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 816,
+              "y": 400
+            },
+            {
+              "id": "obj7",
+              "label": "Node 7",
+              "kind": "node",
+              "shape": "diamond",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 0,
+              "y": 800
+            },
+            {
+              "id": "obj8",
+              "label": "Star 1",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 800
+            },
+            {
+              "id": "obj9",
+              "label": "Star 2",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 800
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "number-labels",
+      "turns": [
+        {
+          "say": "Create two circles called \"1\" and \"2\".",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "circle": 2
+            },
+            "labels": [
+              "1",
+              "2"
+            ]
+          },
+          "reply": "Added 2 nodes. 1 · 2",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Connect 1 to 2.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "1",
+              "2"
+            ],
+            "edges": [
+              "1>2"
+            ]
+          },
+          "reply": "Connected 1 to 2.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Rename 2 to \"Second station\".",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "1",
+              "Second station"
+            ],
+            "edges": [
+              "1>Second station"
+            ]
+          },
+          "reply": "Renamed 2 to Second station.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Second station",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "room-map",
+      "turns": [
+        {
+          "say": "Add a rectangle named \"Front desk\".",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "rectangle": 1
+            },
+            "labels": [
+              "Front desk"
+            ]
+          },
+          "reply": "Added Front desk.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Front desk",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add a circle named \"Waiting area\".",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "rectangle": 1,
+              "circle": 1
+            },
+            "labels": [
+              "Front desk",
+              "Waiting area"
+            ]
+          },
+          "reply": "Added Waiting area.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Front desk",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Waiting area",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Can you join Front desk to Waiting area with an arrow?",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Front desk",
+              "Waiting area"
+            ],
+            "edges": [
+              "Front desk>Waiting area"
+            ]
+          },
+          "reply": "Connected Front desk to Waiting area.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Front desk",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Waiting area",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "short-labels",
+      "turns": [
+        {
+          "say": "Draw three squares named Oak, Elm and Ash.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "square": 3
+            },
+            "labels": [
+              "Oak",
+              "Elm",
+              "Ash"
+            ]
+          },
+          "reply": "Added 3 nodes. Oak · Elm · Ash",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Oak",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Elm",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Ash",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Elm green.",
+          "expect": {
+            "count": 3,
+            "colours": {
+              "Elm": "green"
+            }
+          },
+          "reply": "Elm is now green.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Oak",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Elm",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Ash",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Rename Ash to Birch.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "square": 3
+            },
+            "labels": [
+              "Oak",
+              "Elm",
+              "Birch"
+            ]
+          },
+          "reply": "Renamed Ash to Birch.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Oak",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Elm",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Birch",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "quoted-list",
+      "turns": [
+        {
+          "say": "Add rectangles called \"First draft\", \"Peer review\" and \"Release notes\".",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "rectangle": 3
+            },
+            "labels": [
+              "First draft",
+              "Peer review",
+              "Release notes"
+            ]
+          },
+          "reply": "Added 3 nodes. First draft · Peer review · Release notes",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "First draft",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Peer review",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Release notes",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Connect \"First draft\" to \"Peer review\".",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "First draft",
+              "Peer review",
+              "Release notes"
+            ],
+            "edges": [
+              "First draft>Peer review"
+            ]
+          },
+          "reply": "Connected First draft to Peer review.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "First draft",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Peer review",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Release notes",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Then connect \"Peer review\" to \"Release notes\".",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "First draft",
+              "Peer review",
+              "Release notes"
+            ],
+            "edges": [
+              "First draft>Peer review",
+              "Peer review>Release notes"
+            ]
+          },
+          "reply": "Connected Peer review to Release notes.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "First draft",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Peer review",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Release notes",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "order-stages",
+      "turns": [
+        {
+          "say": "Connect Packing to Dispatch.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Packing",
+              "Dispatch"
+            ],
+            "edges": [
+              "Packing>Dispatch"
+            ]
+          },
+          "reply": "Added 2 nodes and 1 arrow. Packing → Dispatch",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Packing",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Dispatch",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Connect Dispatch to Tracking.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Packing",
+              "Dispatch",
+              "Tracking"
+            ],
+            "edges": [
+              "Packing>Dispatch",
+              "Dispatch>Tracking"
+            ]
+          },
+          "reply": "Added 1 node and 1 arrow. Dispatch → Tracking",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Packing",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Dispatch",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Tracking",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Link Tracking back to Packing.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Packing",
+              "Dispatch",
+              "Tracking"
+            ],
+            "edges": [
+              "Packing>Dispatch",
+              "Dispatch>Tracking",
+              "Tracking>Packing"
+            ]
+          },
+          "reply": "Connected Tracking to Packing.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Packing",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Dispatch",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Tracking",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj4",
+              "end": "obj1",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "event-stream",
+      "turns": [
+        {
+          "say": "Draw a flow: Sensor -> Collector -> Monitor.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Sensor",
+              "Collector",
+              "Monitor"
+            ],
+            "edges": [
+              "Sensor>Collector",
+              "Collector>Monitor"
+            ]
+          },
+          "reply": "Added 3 nodes and 2 arrows. Sensor → Collector · Collector → Monitor",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sensor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Collector",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Monitor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Collector red.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Sensor",
+              "Collector",
+              "Monitor"
+            ],
+            "edges": [
+              "Sensor>Collector",
+              "Collector>Monitor"
+            ],
+            "colours": {
+              "Collector": "red"
+            }
+          },
+          "reply": "Collector is now red.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sensor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Collector",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "red",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Monitor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Move Collector below Monitor.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Sensor",
+              "Collector",
+              "Monitor"
+            ],
+            "edges": [
+              "Sensor>Collector",
+              "Collector>Monitor"
+            ],
+            "below": [
+              "Collector",
+              "Monitor"
+            ]
+          },
+          "reply": "Moved Collector below Monitor.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sensor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Collector",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "red",
+              "x": 568,
+              "y": 320
+            },
+            {
+              "id": "obj3",
+              "label": "Monitor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sensor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Collector",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "red",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Monitor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "ticket-split",
+      "turns": [
+        {
+          "say": "Tickets go to Triage and then Triage routes to Urgent and Routine. Draw that.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "Tickets",
+              "Triage",
+              "Urgent",
+              "Routine"
+            ],
+            "edges": [
+              "Tickets>Triage",
+              "Triage>Urgent",
+              "Triage>Routine"
+            ]
+          },
+          "reply": "Added 4 nodes and 3 arrows. Tickets → Triage · Triage → Urgent · Triage → Routine",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Tickets",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Triage",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Urgent",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": -81
+            },
+            {
+              "id": "obj4",
+              "label": "Routine",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 81
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Rename Routine to Standard.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "Tickets",
+              "Triage",
+              "Urgent",
+              "Standard"
+            ],
+            "edges": [
+              "Tickets>Triage",
+              "Triage>Urgent",
+              "Triage>Standard"
+            ]
+          },
+          "reply": "Renamed Routine to Standard.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Tickets",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Triage",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Urgent",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": -81
+            },
+            {
+              "id": "obj4",
+              "label": "Standard",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 81
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Triage orange.",
+          "expect": {
+            "count": 4,
+            "colours": {
+              "Triage": "orange"
+            }
+          },
+          "reply": "Triage is now orange.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Tickets",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Triage",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "orange",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Urgent",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": -81
+            },
+            {
+              "id": "obj4",
+              "label": "Standard",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 81
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "market-flow",
+      "turns": [
+        {
+          "say": "Draw the steps: Browse -> Basket -> Pay -> Confirm.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "Browse",
+              "Basket",
+              "Pay",
+              "Confirm"
+            ],
+            "edges": [
+              "Browse>Basket",
+              "Basket>Pay",
+              "Pay>Confirm"
+            ]
+          },
+          "reply": "Added 4 nodes and 3 arrows. Browse → Basket · Basket → Pay · Pay → Confirm",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Browse",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Basket",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Pay",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Confirm",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 852,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj3",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "What is on my board?",
+          "expect": {
+            "same": true
+          },
+          "reply": "Browse (rounded, grey, medium, x=0, y=0) → Basket / Basket (rounded, grey, medium, x=284, y=0) → Pay ← Browse / Pay (rounded, grey, medium, x=568, y=0) → Confirm ← Basket / Confirm (rounded, grey, medium, x=852, y=0) ← Pay / edge obj5 Browse → Basket / edge obj6 Basket → Pay / edge obj7 Pay → Confirm",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Browse",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Basket",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Pay",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Confirm",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 852,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj3",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Move Pay below Basket.",
+          "expect": {
+            "count": 4,
+            "below": [
+              "Pay",
+              "Basket"
+            ],
+            "preserve": true
+          },
+          "reply": "Moved Pay below Basket.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Browse",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Basket",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Pay",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 320
+            },
+            {
+              "id": "obj4",
+              "label": "Confirm",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 852,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj3",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo the move.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Browse",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Basket",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Pay",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Confirm",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 852,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj3",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "merge-branches",
+      "turns": [
+        {
+          "say": "Draw a diagram: North -> Hub; South -> Hub; Hub -> Exit.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "North",
+              "South",
+              "Hub",
+              "Exit"
+            ],
+            "edges": [
+              "North>Hub",
+              "South>Hub",
+              "Hub>Exit"
+            ]
+          },
+          "reply": "Added 4 nodes and 3 arrows. North → Hub · South → Hub · Hub → Exit",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "North",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Hub",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 81
+            },
+            {
+              "id": "obj3",
+              "label": "South",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 162
+            },
+            {
+              "id": "obj4",
+              "label": "Exit",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 81
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj3",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Rename Exit to Main exit.",
+          "expect": {
+            "count": 4,
+            "labels": [
+              "North",
+              "South",
+              "Hub",
+              "Main exit"
+            ],
+            "edges": [
+              "North>Hub",
+              "South>Hub",
+              "Hub>Main exit"
+            ]
+          },
+          "reply": "Renamed Exit to Main exit.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "North",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Hub",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 81
+            },
+            {
+              "id": "obj3",
+              "label": "South",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 162
+            },
+            {
+              "id": "obj4",
+              "label": "Main exit",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 81
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj3",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Layout ring.",
+          "expect": {
+            "count": 4,
+            "layout": "ring",
+            "preserve": true
+          },
+          "reply": "Applied the ring layout.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "North",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Hub",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 175,
+              "y": 175
+            },
+            {
+              "id": "obj3",
+              "label": "South",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 350
+            },
+            {
+              "id": "obj4",
+              "label": "Main exit",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": -175,
+              "y": 175
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj3",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "layout-first",
+      "turns": [
+        {
+          "say": "Layout grid.",
+          "expect": {
+            "count": 0,
+            "layout": "grid"
+          },
+          "reply": "Applied the grid layout.",
+          "status": "changed",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Make six squares.",
+          "expect": {
+            "count": 6,
+            "shapes": {
+              "square": 6
+            },
+            "layout": "grid"
+          },
+          "reply": "Added 6 nodes. Square 1 · Square 2 · Square 3 · Square 4 · Square 5 · Square 6",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Square 3",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Square 4",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 244
+            },
+            {
+              "id": "obj5",
+              "label": "Square 5",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 244
+            },
+            {
+              "id": "obj6",
+              "label": "Square 6",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 244
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Layout ring.",
+          "expect": {
+            "count": 6,
+            "layout": "ring",
+            "preserve": true
+          },
+          "reply": "Applied the ring layout.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 250,
+              "y": 144
+            },
+            {
+              "id": "obj3",
+              "label": "Square 3",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 250,
+              "y": 433
+            },
+            {
+              "id": "obj4",
+              "label": "Square 4",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 578
+            },
+            {
+              "id": "obj5",
+              "label": "Square 5",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": -250,
+              "y": 434
+            },
+            {
+              "id": "obj6",
+              "label": "Square 6",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": -250,
+              "y": 144
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "typo-shape",
+      "turns": [
+        {
+          "say": "Add a cirlce named Moon.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "circle": 1
+            },
+            "labels": [
+              "Moon"
+            ]
+          },
+          "reply": "Added Moon.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Moon",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Sorry, a circle named Moon.",
+          "expect": {
+            "any": [
+              {
+                "count": 1,
+                "shapes": {
+                  "circle": 1
+                },
+                "labels": [
+                  "Moon"
+                ]
+              },
+              {
+                "count": 2,
+                "shapes": {
+                  "circle": 2
+                },
+                "labels": [
+                  "Moon",
+                  "Moon"
+                ]
+              }
+            ]
+          },
+          "reply": "Moon is already in the drawing.",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Moon",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Moon yellow.",
+          "expect": {
+            "colours": {
+              "Moon": "yellow"
+            }
+          },
+          "reply": "Moon is now yellow.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Moon",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "yellow",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "typo-label",
+      "turns": [
+        {
+          "say": "Add a triangle named Dock.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "triangle": 1
+            },
+            "labels": [
+              "Dock"
+            ]
+          },
+          "reply": "Added Dock.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Dock",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Rname Dock to Pier.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "triangle": 1
+            },
+            "labels": [
+              "Pier"
+            ]
+          },
+          "reply": "Renamed Dock to Pier.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Pier",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "I mean rename Dock to Pier.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "triangle": 1
+            },
+            "labels": [
+              "Pier"
+            ]
+          },
+          "reply": "Pier is already in the drawing.",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Pier",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "help-then-create",
+      "turns": [
+        {
+          "say": "What can I draw here?",
+          "expect": {
+            "same": true
+          },
+          "reply": "I can remember details while we draw. Introduce yourself, then check what I remember.\nMy name is Mia.\nWhat is my name?\nNames belong to this conversation. A new chat starts fresh. I can get a name or a command wrong, so check the result.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "help arrows",
+          "expect": {
+            "same": true
+          },
+          "reply": "An arrow has a start, an end and an optional label. Let’s connect Inbox to Review, then name the connection.\nAdd a node named Inbox.\nAdd a node named Review.\nConnect Inbox to Review.\nLabel the arrow Next.\nMake the arrow dotted.\nHave several arrows? Click the exact line or pick it in Objects. You can change either end, reverse it, or set a solid, dashed or dotted line. Drag the line to add a bend. Drag either end around a shape or onto another node. Auto route clears bends and attachments. Legend lists the connections.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Can you draw an arrow from Garden to Gate?",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Garden",
+              "Gate"
+            ],
+            "edges": [
+              "Garden>Gate"
+            ]
+          },
+          "reply": "Added 2 nodes and 1 arrow. Garden → Gate",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Garden",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Gate",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "help layout",
+          "expect": {
+            "same": true
+          },
+          "reply": "New nodes start in a row. Choose a layout before or after adding them. Drag a node to keep your own positions. Apply a layout again to rearrange the whole board. Ring places the nodes around a circle.\nLayout row\nLayout column\nLayout grid\nLayout ring\nChoose a node before using Hub to put it in the middle. Tree follows arrows down the page and Flow runs left to right. Undo brings back the previous arrangement.\nLayout hub\nLayout tree\nLayout flow",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Garden",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Gate",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "help-editing",
+      "turns": [
+        {
+          "say": "help editing",
+          "expect": {
+            "same": true
+          },
+          "reply": "Choose an object on the canvas to inspect its properties. Try adding a star, changing its colour and moving it.\nAdd a star named Spark.\nMake Spark bigger and red.\nMove Spark right.\nIn Properties you can set exact dimensions and text size independently. Drag a node to move it or pull a corner to resize it. Move Properties by its title. Try + Add for the full gallery. Apply commits the form as one undoable edit.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Add a cloud named Network.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "cloud": 1
+            },
+            "labels": [
+              "Network"
+            ]
+          },
+          "reply": "Added Network.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Network",
+              "kind": "node",
+              "shape": "cloud",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "help editing",
+          "expect": {
+            "same": true
+          },
+          "reply": "Choose an object on the canvas to inspect its properties. Try adding a star, changing its colour and moving it.\nAdd a star named Spark.\nMake Spark bigger and red.\nMove Spark below Network.\nIn Properties you can set exact dimensions and text size independently. Drag a node to move it or pull a corner to resize it. Move Properties by its title. Try + Add for the full gallery. Apply commits the form as one undoable edit.",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Network",
+              "kind": "node",
+              "shape": "cloud",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Network blue.",
+          "expect": {
+            "count": 1,
+            "colours": {
+              "Network": "blue"
+            }
+          },
+          "reply": "Network is now blue.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Network",
+              "kind": "node",
+              "shape": "cloud",
+              "start": "",
+              "end": "",
+              "colour": "blue",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "pending-destination",
+      "turns": [
+        {
+          "say": "Add a circle named Acorn.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "circle": 1
+            },
+            "labels": [
+              "Acorn"
+            ]
+          },
+          "reply": "Added Acorn.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Acorn",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add a square named Leaf.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "square": 1,
+              "circle": 1
+            },
+            "labels": [
+              "Acorn",
+              "Leaf"
+            ]
+          },
+          "reply": "Added Leaf.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Acorn",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Leaf",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Draw an arrow from Acorn.",
+          "expect": {
+            "same": true
+          },
+          "reply": "Which node should it point to?",
+          "status": "question",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Acorn",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Leaf",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "To Leaf.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Acorn",
+              "Leaf"
+            ],
+            "edges": [
+              "Acorn>Leaf"
+            ]
+          },
+          "reply": "Connected Acorn to Leaf.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Acorn",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Leaf",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "cancel-arrow",
+      "turns": [
+        {
+          "say": "Add a rectangle named Airport.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "rectangle": 1
+            },
+            "labels": [
+              "Airport"
+            ]
+          },
+          "reply": "Added Airport.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Airport",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Draw an arrow from Airport.",
+          "expect": {
+            "same": true
+          },
+          "reply": "Which node should it point to?",
+          "status": "question",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Airport",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Cancel.",
+          "expect": {
+            "same": true
+          },
+          "reply": "I left the drawing unchanged.",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Airport",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add a circle named Station.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "rectangle": 1,
+              "circle": 1
+            },
+            "labels": [
+              "Airport",
+              "Station"
+            ]
+          },
+          "reply": "Added Station.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Airport",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Station",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "invalid-edit",
+      "turns": [
+        {
+          "say": "Make a circle named Sunrise.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "circle": 1
+            },
+            "labels": [
+              "Sunrise"
+            ]
+          },
+          "reply": "Added Sunrise.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sunrise",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Move Sunrise below a node called Sunset.",
+          "expect": {
+            "same": true
+          },
+          "reply": "No change. Which node do you mean by “a node called Sunset”? Use its name, for example “Sunrise”.",
+          "status": "refused",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sunrise",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Sunrise purple.",
+          "expect": {
+            "count": 1,
+            "colours": {
+              "Sunrise": "purple"
+            }
+          },
+          "reply": "Sunrise is now purple.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Sunrise",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "purple",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "blank-questions",
+      "turns": [
+        {
+          "say": "How many circles are here?",
+          "expect": {
+            "same": true
+          },
+          "reply": "I count 0 circles.",
+          "status": "answer",
+          "actual": [],
+          "errors": []
+        },
+        {
+          "say": "Draw two circles.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "circle": 2
+            }
+          },
+          "reply": "Added 2 nodes. Circle 1 · Circle 2",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "How many circles now?",
+          "expect": {
+            "same": true
+          },
+          "reply": "I count 2 circles.",
+          "status": "answer",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add another.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "circle": 3
+            }
+          },
+          "reply": "Added Circle.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Circle",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "color-and-undo",
+      "turns": [
+        {
+          "say": "Add a square named Library.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "square": 1
+            },
+            "labels": [
+              "Library"
+            ]
+          },
+          "reply": "Added Library.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Library",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Library green.",
+          "expect": {
+            "count": 1,
+            "colours": {
+              "Library": "green"
+            }
+          },
+          "reply": "Library is now green.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Library",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Make Library yellow.",
+          "expect": {
+            "count": 1,
+            "colours": {
+              "Library": "yellow"
+            }
+          },
+          "reply": "Library is now yellow.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Library",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "yellow",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo that.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Library",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "green",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "line-label",
+      "turns": [
+        {
+          "say": "Create a flowchart: Inquiry -> Reply.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Inquiry",
+              "Reply"
+            ],
+            "edges": [
+              "Inquiry>Reply"
+            ]
+          },
+          "reply": "Added 2 nodes and 1 arrow. Inquiry → Reply",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Inquiry",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Reply",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Label the arrow \"message\".",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Inquiry",
+              "Reply"
+            ],
+            "edges": [
+              "Inquiry>Reply"
+            ],
+            "edgeLabels": {
+              "Inquiry>Reply": "message"
+            }
+          },
+          "reply": "Labeled Inquiry → Reply “message”.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Inquiry",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Reply",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "message",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Inquiry",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Reply",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "two-words",
+      "turns": [
+        {
+          "say": "Please add a star called \"Morning light\".",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "star": 1
+            },
+            "labels": [
+              "Morning light"
+            ]
+          },
+          "reply": "Added Morning light.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Morning light",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Create a square called \"Evening sky\".",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "star": 1,
+              "square": 1
+            },
+            "labels": [
+              "Morning light",
+              "Evening sky"
+            ]
+          },
+          "reply": "Added Evening sky.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Morning light",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Evening sky",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 360,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Connect Morning light to Evening sky.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Morning light",
+              "Evening sky"
+            ],
+            "edges": [
+              "Morning light>Evening sky"
+            ]
+          },
+          "reply": "Connected Morning light to Evening sky.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Morning light",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Evening sky",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 360,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "shop-parts",
+      "turns": [
+        {
+          "say": "Draw a database named Stock and a cloud named Internet.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "database": 1,
+              "cloud": 1
+            },
+            "labels": [
+              "Stock",
+              "Internet"
+            ]
+          },
+          "reply": "Added 2 nodes. Stock · Internet",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Stock",
+              "kind": "node",
+              "shape": "database",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Internet",
+              "kind": "node",
+              "shape": "cloud",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add a document named Invoice.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "database": 1,
+              "cloud": 1,
+              "document": 1
+            },
+            "labels": [
+              "Stock",
+              "Internet",
+              "Invoice"
+            ]
+          },
+          "reply": "Added Invoice.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Stock",
+              "kind": "node",
+              "shape": "database",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Internet",
+              "kind": "node",
+              "shape": "cloud",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Invoice",
+              "kind": "node",
+              "shape": "document",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Stock sends data to Invoice.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Stock",
+              "Internet",
+              "Invoice"
+            ],
+            "edges": [
+              "Stock>Invoice"
+            ]
+          },
+          "reply": "Added 1 arrow. Stock → Invoice",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Stock",
+              "kind": "node",
+              "shape": "database",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Internet",
+              "kind": "node",
+              "shape": "cloud",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Invoice",
+              "kind": "node",
+              "shape": "document",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "explicit-layout",
+      "turns": [
+        {
+          "say": "Draw five triangles.",
+          "expect": {
+            "count": 5,
+            "shapes": {
+              "triangle": 5
+            }
+          },
+          "reply": "Added 5 nodes. Triangle 1 · Triangle 2 · Triangle 3 · Triangle 4 · Triangle 5",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Triangle 1",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Triangle 2",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Triangle 3",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Triangle 4",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 400
+            },
+            {
+              "id": "obj5",
+              "label": "Triangle 5",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 400
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Layout ring.",
+          "expect": {
+            "count": 5,
+            "layout": "ring",
+            "preserve": true
+          },
+          "reply": "Applied the ring layout.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Triangle 1",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Triangle 2",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 413,
+              "y": 300
+            },
+            {
+              "id": "obj3",
+              "label": "Triangle 3",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 255,
+              "y": 785
+            },
+            {
+              "id": "obj4",
+              "label": "Triangle 4",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": -255,
+              "y": 785
+            },
+            {
+              "id": "obj5",
+              "label": "Triangle 5",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": -413,
+              "y": 300
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Layout grid.",
+          "expect": {
+            "count": 5,
+            "layout": "grid",
+            "preserve": true
+          },
+          "reply": "Applied the grid layout.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Triangle 1",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Triangle 2",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Triangle 3",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Triangle 4",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 400
+            },
+            {
+              "id": "obj5",
+              "label": "Triangle 5",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 400
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo layout.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Triangle 1",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Triangle 2",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 413,
+              "y": 300
+            },
+            {
+              "id": "obj3",
+              "label": "Triangle 3",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 255,
+              "y": 785
+            },
+            {
+              "id": "obj4",
+              "label": "Triangle 4",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": -255,
+              "y": 785
+            },
+            {
+              "id": "obj5",
+              "label": "Triangle 5",
+              "kind": "node",
+              "shape": "triangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": -413,
+              "y": 300
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "redo-change",
+      "turns": [
+        {
+          "say": "Add two squares.",
+          "expect": {
+            "count": 2,
+            "shapes": {
+              "square": 2
+            }
+          },
+          "reply": "Added 2 nodes. Square 1 · Square 2",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add a circle.",
+          "expect": {
+            "count": 3,
+            "shapes": {
+              "square": 2,
+              "circle": 1
+            }
+          },
+          "reply": "Added Circle.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Circle",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Redo.",
+          "expect": {
+            "restore": 1
+          },
+          "reply": "Restored the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Circle",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "dock-duplicate",
+      "turns": [
+        {
+          "say": "Add a rectangle named Port.",
+          "expect": {
+            "count": 1,
+            "shapes": {
+              "rectangle": 1
+            },
+            "labels": [
+              "Port"
+            ]
+          },
+          "reply": "Added Port.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Port",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Draw a flow from Port to Harbor.",
+          "expect": {
+            "count": 2,
+            "labels": [
+              "Port",
+              "Harbor"
+            ],
+            "edges": [
+              "Port>Harbor"
+            ]
+          },
+          "reply": "Added 1 node and 1 arrow. Port → Harbor",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Port",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Harbor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Draw a flow from Harbor to Lighthouse.",
+          "expect": {
+            "count": 3,
+            "labels": [
+              "Port",
+              "Harbor",
+              "Lighthouse"
+            ],
+            "edges": [
+              "Port>Harbor",
+              "Harbor>Lighthouse"
+            ]
+          },
+          "reply": "Added 1 node and 1 arrow. Harbor → Lighthouse",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Port",
+              "kind": "node",
+              "shape": "rectangle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Harbor",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 320,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Lighthouse",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 640,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "parallel-paths",
+      "turns": [
+        {
+          "say": "Draw a diagram: Intake -> Check -> Release. Intake -> Hold -> Review.",
+          "expect": {
+            "count": 5,
+            "labels": [
+              "Intake",
+              "Check",
+              "Release",
+              "Hold",
+              "Review"
+            ],
+            "edges": [
+              "Intake>Check",
+              "Check>Release",
+              "Intake>Hold",
+              "Hold>Review"
+            ]
+          },
+          "reply": "Added 5 nodes and 4 arrows. Intake → Check · Check → Release · Intake → Hold · Hold → Review",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Intake",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Check",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": -81
+            },
+            {
+              "id": "obj3",
+              "label": "Release",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": -81
+            },
+            {
+              "id": "obj4",
+              "label": "Hold",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 81
+            },
+            {
+              "id": "obj5",
+              "label": "Review",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 81
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj8",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj9",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj4",
+              "end": "obj5",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Review feeds Release.",
+          "expect": {
+            "count": 5,
+            "labels": [
+              "Intake",
+              "Check",
+              "Release",
+              "Hold",
+              "Review"
+            ],
+            "edges": [
+              "Intake>Check",
+              "Check>Release",
+              "Intake>Hold",
+              "Hold>Review",
+              "Review>Release"
+            ]
+          },
+          "reply": "Added 1 arrow. Review → Release",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Intake",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Check",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": -81
+            },
+            {
+              "id": "obj3",
+              "label": "Release",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": -81
+            },
+            {
+              "id": "obj4",
+              "label": "Hold",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 81
+            },
+            {
+              "id": "obj5",
+              "label": "Review",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 81
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj8",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj9",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj4",
+              "end": "obj5",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj10",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj5",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo that.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Intake",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Check",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": -81
+            },
+            {
+              "id": "obj3",
+              "label": "Release",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": -81
+            },
+            {
+              "id": "obj4",
+              "label": "Hold",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 284,
+              "y": 81
+            },
+            {
+              "id": "obj5",
+              "label": "Review",
+              "kind": "node",
+              "shape": "rounded",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 568,
+              "y": 81
+            },
+            {
+              "id": "obj6",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj2",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj7",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj2",
+              "end": "obj3",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj8",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj1",
+              "end": "obj4",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj9",
+              "label": "",
+              "kind": "edge",
+              "shape": "rounded",
+              "start": "obj4",
+              "end": "obj5",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "count-words",
+      "turns": [
+        {
+          "say": "Put a dozen circles on the board.",
+          "expect": {
+            "count": 12,
+            "shapes": {
+              "circle": 12
+            }
+          },
+          "reply": "Added 12 nodes. Circle 1 · Circle 2 · Circle 3 · Circle 4 · Circle 5 · Circle 6 · Circle 7 · Circle 8 · Circle 9 · Circle 10 · Circle 11 · Circle 12",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Circle 3",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Circle 4",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 756,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "Circle 5",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 244
+            },
+            {
+              "id": "obj6",
+              "label": "Circle 6",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 244
+            },
+            {
+              "id": "obj7",
+              "label": "Circle 7",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 244
+            },
+            {
+              "id": "obj8",
+              "label": "Circle 8",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 756,
+              "y": 244
+            },
+            {
+              "id": "obj9",
+              "label": "Circle 9",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 488
+            },
+            {
+              "id": "obj10",
+              "label": "Circle 10",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 488
+            },
+            {
+              "id": "obj11",
+              "label": "Circle 11",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 488
+            },
+            {
+              "id": "obj12",
+              "label": "Circle 12",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 756,
+              "y": 488
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add half a dozen squares too.",
+          "expect": {
+            "count": 18,
+            "shapes": {
+              "circle": 12,
+              "square": 6
+            }
+          },
+          "reply": "Added 6 nodes. Square 1 · Square 2 · Square 3 · Square 4 · Square 5 · Square 6",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Circle 3",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Circle 4",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 756,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "Circle 5",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1008,
+              "y": 0
+            },
+            {
+              "id": "obj6",
+              "label": "Circle 6",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 244
+            },
+            {
+              "id": "obj7",
+              "label": "Circle 7",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 244
+            },
+            {
+              "id": "obj8",
+              "label": "Circle 8",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 244
+            },
+            {
+              "id": "obj9",
+              "label": "Circle 9",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 756,
+              "y": 244
+            },
+            {
+              "id": "obj10",
+              "label": "Circle 10",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1008,
+              "y": 244
+            },
+            {
+              "id": "obj11",
+              "label": "Circle 11",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 488
+            },
+            {
+              "id": "obj12",
+              "label": "Circle 12",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 488
+            },
+            {
+              "id": "obj13",
+              "label": "Square 1",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 488
+            },
+            {
+              "id": "obj14",
+              "label": "Square 2",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 756,
+              "y": 488
+            },
+            {
+              "id": "obj15",
+              "label": "Square 3",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1008,
+              "y": 488
+            },
+            {
+              "id": "obj16",
+              "label": "Square 4",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 732
+            },
+            {
+              "id": "obj17",
+              "label": "Square 5",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 732
+            },
+            {
+              "id": "obj18",
+              "label": "Square 6",
+              "kind": "node",
+              "shape": "square",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 732
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Circle 1",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Circle 2",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Circle 3",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Circle 4",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 756,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "Circle 5",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 244
+            },
+            {
+              "id": "obj6",
+              "label": "Circle 6",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 244
+            },
+            {
+              "id": "obj7",
+              "label": "Circle 7",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 244
+            },
+            {
+              "id": "obj8",
+              "label": "Circle 8",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 756,
+              "y": 244
+            },
+            {
+              "id": "obj9",
+              "label": "Circle 9",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 488
+            },
+            {
+              "id": "obj10",
+              "label": "Circle 10",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 252,
+              "y": 488
+            },
+            {
+              "id": "obj11",
+              "label": "Circle 11",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 504,
+              "y": 488
+            },
+            {
+              "id": "obj12",
+              "label": "Circle 12",
+              "kind": "node",
+              "shape": "circle",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 756,
+              "y": 488
+            }
+          ],
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "spelled-counts",
+      "turns": [
+        {
+          "say": "Can we start with eight stars?",
+          "expect": {
+            "count": 8,
+            "shapes": {
+              "star": 8
+            }
+          },
+          "reply": "Added 8 nodes. Star 1 · Star 2 · Star 3 · Star 4 · Star 5 · Star 6 · Star 7 · Star 8",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Star 1",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Star 2",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Star 3",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Star 4",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 400
+            },
+            {
+              "id": "obj5",
+              "label": "Star 5",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 400
+            },
+            {
+              "id": "obj6",
+              "label": "Star 6",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 400
+            },
+            {
+              "id": "obj7",
+              "label": "Star 7",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 800
+            },
+            {
+              "id": "obj8",
+              "label": "Star 8",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 800
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Add three more.",
+          "expect": {
+            "count": 11,
+            "shapes": {
+              "star": 11
+            }
+          },
+          "reply": "Added 3 nodes. Star 9 · Star 10 · Star 11",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Star 1",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Star 2",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Star 3",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Star 4",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1224,
+              "y": 0
+            },
+            {
+              "id": "obj5",
+              "label": "Star 5",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 400
+            },
+            {
+              "id": "obj6",
+              "label": "Star 6",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 400
+            },
+            {
+              "id": "obj7",
+              "label": "Star 7",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 400
+            },
+            {
+              "id": "obj8",
+              "label": "Star 8",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 1224,
+              "y": 400
+            },
+            {
+              "id": "obj9",
+              "label": "Star 9",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 800
+            },
+            {
+              "id": "obj10",
+              "label": "Star 10",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 800
+            },
+            {
+              "id": "obj11",
+              "label": "Star 11",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 800
+            }
+          ],
+          "errors": []
+        },
+        {
+          "say": "Undo.",
+          "expect": {
+            "restore": 0
+          },
+          "reply": "Undid the last change to the diagram.",
+          "status": "changed",
+          "actual": [
+            {
+              "id": "obj1",
+              "label": "Star 1",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "obj2",
+              "label": "Star 2",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 0
+            },
+            {
+              "id": "obj3",
+              "label": "Star 3",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 0
+            },
+            {
+              "id": "obj4",
+              "label": "Star 4",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 400
+            },
+            {
+              "id": "obj5",
+              "label": "Star 5",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 400
+            },
+            {
+              "id": "obj6",
+              "label": "Star 6",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 816,
+              "y": 400
+            },
+            {
+              "id": "obj7",
+              "label": "Star 7",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 0,
+              "y": 800
+            },
+            {
+              "id": "obj8",
+              "label": "Star 8",
+              "kind": "node",
+              "shape": "star",
+              "start": "",
+              "end": "",
+              "colour": "grey",
+              "x": 408,
+              "y": 800
+            }
+          ],
+          "errors": []
+        }
+      ]
+    }
+  ]
+}

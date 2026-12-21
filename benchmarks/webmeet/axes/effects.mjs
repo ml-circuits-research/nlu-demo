@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {join} from 'node:path'
 import {readFile,writeFile} from 'node:fs/promises'
-import release from '../../../docs/model-comparison/webmeet.mjs'
+const release={build:process.argv.find(v=>/^[0-9a-f]{16}$/.test(v))??'f3b4cc9aacd3b470'}
 const base=join(import.meta.dirname,'../results',release.build)
 const site=join(import.meta.dirname,'../../../docs/benchmark')
 const read=async path=>readFile(join(base,path),'utf8')

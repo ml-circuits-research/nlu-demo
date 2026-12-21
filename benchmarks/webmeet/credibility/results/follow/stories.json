@@ -1,0 +1,3195 @@
+{
+  "model": "qwen4-35b-a3b",
+  "job": "job-4254058cd90b",
+  "protocol": "f21ef9421847c4a936859da75c573a9a975ab35ae7c86142ec5144764bf16c61",
+  "means": {
+    "rvss-toolVSS": [
+      1.8541666666666667,
+      1.625,
+      1.8333333333333333,
+      1.8333333333333333
+    ],
+    "rvss-wireVSS": [
+      1.8333333333333333,
+      1.5833333333333333,
+      1.9166666666666667,
+      1.8125
+    ],
+    "brainvss-toolVSS": [
+      1.8541666666666667,
+      1.625,
+      1.875,
+      1.8125
+    ],
+    "brainvss-wireVSS": [
+      1.8541666666666667,
+      1.6041666666666667,
+      1.8333333333333333,
+      1.7916666666666667
+    ],
+    "mini-toolVSS": [
+      1.7083333333333333,
+      1.3958333333333333,
+      1.7916666666666667,
+      1.7291666666666667
+    ],
+    "mini-wireVSS": [
+      1.7083333333333333,
+      1.4583333333333333,
+      1.7916666666666667,
+      1.7291666666666667
+    ],
+    "api": [
+      2.6666666666666665,
+      2.6458333333333335,
+      2.6875,
+      2.75
+    ]
+  },
+  "scores": [
+    {
+      "id": "adam-the-draftsperson",
+      "round": 0,
+      "groups": [
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "brainvss-toolVSS"
+        ],
+        [
+          "rvss-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "mini-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rvss-toolVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "api": [
+          2,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "ff64b93f8f4820b7975dffbb3a55bedb97b0daab91f07c3eac31501962eecf4c"
+    },
+    {
+      "id": "adam-the-draftsperson",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "rvss-wireVSS"
+        ],
+        [
+          "brainvss-toolVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "rvss-wireVSS": [
+          2,
+          3,
+          3,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "rvss-toolVSS": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "brainvss-wireVSS": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          3,
+          1
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          3,
+          1
+        ]
+      },
+      "input": "beb7a7173ff8f2b5dee5cc9be5efc8eff36ec027405936e28b3b01b6b87771ff"
+    },
+    {
+      "id": "aya-the-astronomy-fan",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS",
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "api": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "input": "96f1e7b6ffd64d022df4017d30046221a845d525e79b004aaa48e8c101246be3"
+    },
+    {
+      "id": "aya-the-astronomy-fan",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS",
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          2,
+          1,
+          3
+        ],
+        "rvss-toolVSS": [
+          3,
+          2,
+          1,
+          3
+        ],
+        "rvss-wireVSS": [
+          3,
+          2,
+          1,
+          3
+        ],
+        "brainvss-toolVSS": [
+          3,
+          2,
+          1,
+          3
+        ],
+        "brainvss-wireVSS": [
+          3,
+          2,
+          1,
+          3
+        ],
+        "mini-toolVSS": [
+          3,
+          2,
+          1,
+          3
+        ],
+        "mini-wireVSS": [
+          3,
+          2,
+          1,
+          3
+        ]
+      },
+      "input": "4a8de34e4de5928fa6403f4afdc6e7c3e8141a0d44ed3226f1a94af42c65a670"
+    },
+    {
+      "id": "bea-the-freelancer",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-wireVSS"
+        ],
+        [
+          "brainvss-wireVSS"
+        ],
+        [
+          "rvss-toolVSS"
+        ],
+        [
+          "brainvss-toolVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-wireVSS": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "rvss-toolVSS": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "a31105aa53016115f231776d7ccf11be7a4f002b560ff0e34aadc0c27244a0fa"
+    },
+    {
+      "id": "bea-the-freelancer",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "brainvss-toolVSS"
+        ],
+        [
+          "rvss-toolVSS"
+        ],
+        [
+          "brainvss-wireVSS"
+        ],
+        [
+          "rvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "mini-toolVSS": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "brainvss-toolVSS": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "rvss-toolVSS": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "brainvss-wireVSS": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "rvss-wireVSS": [
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      "input": "f48b8ad1c4a6e2624137b01cedaed1cb52337e766a2ca3edcd17cbeb279dea0a"
+    },
+    {
+      "id": "celia-the-food-truck-owner",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-wireVSS",
+          "mini-toolVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-wireVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "rvss-toolVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      "input": "e45a973a19a5b013a24b557c475630e5044835e8af31013f4065fe111895683e"
+    },
+    {
+      "id": "celia-the-food-truck-owner",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-wireVSS",
+          "mini-toolVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "rvss-toolVSS": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "brainvss-toolVSS": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "brainvss-wireVSS": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "rvss-wireVSS": [
+          1,
+          2,
+          1,
+          2
+        ],
+        "mini-toolVSS": [
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "input": "fda2e4ba06badbf36e24c0e7c224356cc7c37bb50dce4313eeeb12dcbd9ef57a"
+    },
+    {
+      "id": "darius-the-bookkeeper",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          3,
+          1
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          3,
+          1
+        ],
+        "api": [
+          2,
+          3,
+          2,
+          2
+        ]
+      },
+      "input": "6f7f61ee338c0ffa399e05fbf0fc28a70af323e3ea83b3645ab53c147873f097"
+    },
+    {
+      "id": "darius-the-bookkeeper",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "mini-toolVSS": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "mini-wireVSS": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "rvss-toolVSS": [
+          1,
+          2,
+          2,
+          3
+        ],
+        "rvss-wireVSS": [
+          1,
+          2,
+          2,
+          3
+        ],
+        "brainvss-toolVSS": [
+          1,
+          2,
+          2,
+          3
+        ],
+        "brainvss-wireVSS": [
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      "input": "d9831489ee2fc0d23c49d0074285e2ec23581c4c6cd85aa14ef66991139a21a7"
+    },
+    {
+      "id": "eli-the-repairer",
+      "round": 0,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "rvss-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rvss-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "mini-toolVSS": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "mini-wireVSS": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "input": "6940f4c724caf042d72848f343a0733a79d1f9a86dd319eaaad82149657225c5"
+    },
+    {
+      "id": "eli-the-repairer",
+      "round": 1,
+      "groups": [
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "mini-toolVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "rvss-toolVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "rvss-wireVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "22901afb4d6fd545565a9af7bfe4975915a960efa5d335441c2162b8fdbe5771"
+    },
+    {
+      "id": "faye-the-music-lover",
+      "round": 0,
+      "groups": [
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "mini-toolVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "rvss-toolVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "rvss-wireVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "brainvss-toolVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "brainvss-wireVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "api": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "input": "8588314de22dafe2edbd7d1e368530757559d4ad849dd1568008b2fa2f783213"
+    },
+    {
+      "id": "faye-the-music-lover",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rvss-toolVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          1,
+          2
+        ]
+      },
+      "input": "b1f7deafe85d194760bbaf00177f34093faf85f208498e3aebe8f99df7b91282"
+    },
+    {
+      "id": "finn-the-desk-worker",
+      "round": 0,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS"
+        ],
+        [
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "rvss-toolVSS": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rvss-wireVSS": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "brainvss-toolVSS": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "brainvss-wireVSS": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "1f4090883d499f280d49087cd1490638f6fef3932ff186006a30485b4ad73a47"
+    },
+    {
+      "id": "finn-the-desk-worker",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-wireVSS"
+        ],
+        [
+          "mini-toolVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "931826c036f059af6aa5991004100cf7b830838d27e37e18d7cb4201137a2602"
+    },
+    {
+      "id": "greta-the-baker",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS",
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "api": [
+          3,
+          2,
+          3,
+          3
+        ]
+      },
+      "input": "dac6f940f181d3b7832c9ee18078a718e9176a7f4298e7449e677f39c2213892"
+    },
+    {
+      "id": "greta-the-baker",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS",
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rvss-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ]
+      },
+      "input": "36253942c5af2c07900d404ecf701ee1484d8be446fda4675b12f10b702f823f"
+    },
+    {
+      "id": "imani-the-planner",
+      "round": 0,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "mini-wireVSS": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "rvss-toolVSS": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "rvss-wireVSS": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "brainvss-toolVSS": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "brainvss-wireVSS": [
+          2,
+          3,
+          3,
+          1
+        ]
+      },
+      "input": "a76cc073f6581e93b81945463d2fe3ff0ae6d01af8160e3a17575322e235d79e"
+    },
+    {
+      "id": "imani-the-planner",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rvss-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "mini-toolVSS": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "mini-wireVSS": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "10c2399e90c145b91080cfdee9c4161a9c687e98e6d5b26d618bcc1d7053c15a"
+    },
+    {
+      "id": "ines-the-neighborhood-newcomer",
+      "round": 0,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "rvss-wireVSS",
+          "brainvss-toolVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "rvss-toolVSS": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "rvss-wireVSS": [
+          1,
+          1,
+          1,
+          2
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          1,
+          2
+        ]
+      },
+      "input": "a9839c01eae1048ded3233506710f95fe2f170df84bbc9c27cbe9a7f94558d91"
+    },
+    {
+      "id": "ines-the-neighborhood-newcomer",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-wireVSS",
+          "brainvss-toolVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-wireVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "rvss-toolVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "b7a0b63833c636eec3329d9253bf79e2934cd9cf568c9e9170bd212e92cd1f33"
+    },
+    {
+      "id": "jules-the-intern",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "rvss-wireVSS": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "api": [
+          1,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "1798f5acb430d434e586f4823c46381ca0c78868fcd49419ecb964f8ef3721e0"
+    },
+    {
+      "id": "jules-the-intern",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "mini-toolVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "rvss-toolVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "rvss-wireVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "brainvss-toolVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "brainvss-wireVSS": [
+          2,
+          1,
+          3,
+          1
+        ]
+      },
+      "input": "c5e6573eebeda3390040b0600fa544cb0ef1db9748bc59ce42b461d0c171814c"
+    },
+    {
+      "id": "lena-the-potter",
+      "round": 0,
+      "groups": [
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "mini-toolVSS": [
+          2,
+          3,
+          0,
+          3
+        ],
+        "mini-wireVSS": [
+          2,
+          3,
+          0,
+          3
+        ],
+        "api": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "rvss-toolVSS": [
+          2,
+          3,
+          0,
+          3
+        ],
+        "rvss-wireVSS": [
+          2,
+          3,
+          0,
+          3
+        ],
+        "brainvss-toolVSS": [
+          2,
+          3,
+          0,
+          3
+        ],
+        "brainvss-wireVSS": [
+          2,
+          3,
+          0,
+          3
+        ]
+      },
+      "input": "93560a416fb29089428ae5d8a9c7540e5ab877df5ba0a77f59aebe7085b9d095"
+    },
+    {
+      "id": "lena-the-potter",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          2,
+          2,
+          1,
+          3
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          1,
+          3
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          1,
+          3
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          1,
+          3
+        ],
+        "api": [
+          1,
+          1,
+          2,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          1,
+          3
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          1,
+          3
+        ]
+      },
+      "input": "872a110f713ea282ee72e1d8cd83912ab027d1a8bec184bd92784d05bf5f1068"
+    },
+    {
+      "id": "lydia-the-museum-guide",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-wireVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS"
+        ],
+        [
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-toolVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-wireVSS": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "brainvss-wireVSS": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "mini-toolVSS": [
+          3,
+          1,
+          3,
+          2
+        ],
+        "mini-wireVSS": [
+          3,
+          1,
+          3,
+          2
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rvss-toolVSS": [
+          3,
+          2,
+          2,
+          2
+        ],
+        "brainvss-toolVSS": [
+          3,
+          2,
+          2,
+          2
+        ]
+      },
+      "input": "64081215c0abc0168041820c324164c33f0134cbc1b56043a70f71177740b09f"
+    },
+    {
+      "id": "lydia-the-museum-guide",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "brainvss-toolVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "mini-wireVSS"
+        ],
+        [
+          "mini-toolVSS"
+        ],
+        [
+          "rvss-wireVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "api": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "rvss-wireVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          2,
+          1
+        ]
+      },
+      "input": "6fb4ba82ec7ed5940c4a192f11292fbd7da3bb6d025967370d5d1f03b6ed755a"
+    },
+    {
+      "id": "marco-the-commuter",
+      "round": 0,
+      "groups": [
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-wireVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "mini-toolVSS": [
+          2,
+          2,
+          1,
+          3
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          1,
+          3
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "api": [
+          3,
+          2,
+          2,
+          3
+        ],
+        "rvss-toolVSS": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          1,
+          2
+        ]
+      },
+      "input": "0c29e8f60cdbbc10d450509944534c765c5f1e20da419f93c561b5dacfcfa107"
+    },
+    {
+      "id": "marco-the-commuter",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "rvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          0,
+          2
+        ],
+        "api": [
+          2,
+          2,
+          3,
+          0
+        ],
+        "rvss-wireVSS": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          3,
+          2
+        ]
+      },
+      "input": "16ca346e03a7c4eb93b1d48a76467fae191e15c581fb8f32eb89039e3d38bd80"
+    },
+    {
+      "id": "mira-the-homebody",
+      "round": 0,
+      "groups": [
+        [
+          "brainvss-toolVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "brainvss-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "brainvss-toolVSS": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "rvss-toolVSS": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "rvss-wireVSS": [
+          3,
+          1,
+          1,
+          3
+        ],
+        "mini-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "brainvss-wireVSS": [
+          3,
+          1,
+          1,
+          2
+        ],
+        "api": [
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "input": "f2af0b6c898e4c5edda9fa45cc53ed7f9d8a478333ef7b13fd7d78467273f72c"
+    },
+    {
+      "id": "mira-the-homebody",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS"
+        ],
+        [
+          "brainvss-toolVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "brainvss-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "rvss-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      "input": "41cc63fe09d9b42819644a3591555e76eea414c8ab1d476efa0ed6362ca74118"
+    },
+    {
+      "id": "nina-the-explorer",
+      "round": 0,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS"
+        ],
+        [
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "mini-toolVSS": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "mini-wireVSS": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "rvss-toolVSS": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "rvss-wireVSS": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "brainvss-toolVSS": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "brainvss-wireVSS": [
+          3,
+          2,
+          3,
+          2
+        ]
+      },
+      "input": "cbc8642e09caf1b238e02630ea105b97b08e6d9395b19fc2e5fe5638684bc186"
+    },
+    {
+      "id": "nina-the-explorer",
+      "round": 1,
+      "groups": [
+        [
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "brainvss-toolVSS": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "brainvss-wireVSS": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "rvss-toolVSS": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "rvss-wireVSS": [
+          3,
+          2,
+          3,
+          3
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "api": [
+          2,
+          3,
+          3,
+          2
+        ]
+      },
+      "input": "8d24620091bb243bbda286d878b91f0c75f2db0d915c72decd0fa829e4316a4a"
+    },
+    {
+      "id": "noah-the-birdwatcher",
+      "round": 0,
+      "groups": [
+        [
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "mini-wireVSS": [
+          2,
+          2,
+          0,
+          1
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "mini-toolVSS": [
+          2,
+          0,
+          0,
+          1
+        ],
+        "rvss-toolVSS": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          1,
+          2
+        ]
+      },
+      "input": "cf8d5a994e2025b9dee0a7e10a75a075e2185f8330bccdf82081a97be8404c50"
+    },
+    {
+      "id": "noah-the-birdwatcher",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "mini-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "mini-toolVSS": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "api": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          1,
+          1
+        ]
+      },
+      "input": "c838430d5754289521638924799f3c5325e2ec45cc870004441769bfb5782589"
+    },
+    {
+      "id": "omar-the-shift-supervisor",
+      "round": 0,
+      "groups": [
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "brainvss-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-toolVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "rvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "mini-toolVSS": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          3,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "rvss-toolVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "brainvss-toolVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rvss-wireVSS": [
+          2,
+          1,
+          3,
+          1
+        ]
+      },
+      "input": "b64ac23a7f2e32dcb364f8dc0446d83ed941a1aecc0de3b0cc9a72e144c62df4"
+    },
+    {
+      "id": "omar-the-shift-supervisor",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-wireVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS",
+          "brainvss-toolVSS"
+        ],
+        [
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rvss-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          1,
+          1,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      "input": "ec42aff14cff2307ccad1b7ef7175d09e06aa8261d52cc6ad2d99d38e6c2b48f"
+    },
+    {
+      "id": "quentin-the-drummer",
+      "round": 0,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "rvss-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "rvss-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "input": "bb0918fabae831ec61b9bf66e9f19ad17d5ec3888e28cb423d44fb1d659d3ec2"
+    },
+    {
+      "id": "quentin-the-drummer",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "f75aa6b6feb4d181ba05c9483ae281240fe31036ea8d2198fe424080dfc9bfa7"
+    },
+    {
+      "id": "rosa-at-the-library",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-toolVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "brainvss-toolVSS"
+        ],
+        [
+          "brainvss-wireVSS",
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "api": [
+          2,
+          3,
+          3,
+          3
+        ],
+        "brainvss-toolVSS": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "brainvss-wireVSS": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "mini-toolVSS": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "mini-wireVSS": [
+          3,
+          1,
+          3,
+          1
+        ],
+        "rvss-wireVSS": [
+          3,
+          1,
+          3,
+          3
+        ]
+      },
+      "input": "63faddc4748e5ab78b098f65eebd57dee5e5e4a6486ff4defac17e4213f3e18a"
+    },
+    {
+      "id": "rosa-at-the-library",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-wireVSS"
+        ],
+        [
+          "brainvss-wireVSS",
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "brainvss-toolVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "rvss-toolVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-wireVSS": [
+          1,
+          1,
+          2,
+          1
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rvss-toolVSS": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "input": "aae70f00a7e6d0059400629f53b67438dcfd46bfe7764ed25f117576c996143b"
+    },
+    {
+      "id": "sam-the-gardener",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-toolVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "brainvss-wireVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "rvss-wireVSS",
+          "brainvss-toolVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "brainvss-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "rvss-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "brainvss-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "input": "75a69e4d537df4bd4423e6e9f02b211808e5f05dd638b5e53344274a4e442729"
+    },
+    {
+      "id": "sam-the-gardener",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-wireVSS",
+          "brainvss-toolVSS"
+        ],
+        [
+          "api"
+        ],
+        [
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS"
+        ]
+      ],
+      "ratings": {
+        "rvss-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "rvss-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ]
+      },
+      "input": "b40fa11216a5b71947087359b43e9b0336f4c0328dca0490ddd77999f8397ad4"
+    },
+    {
+      "id": "simon-the-caravan-builder",
+      "round": 0,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "815b81d28c74e1b261e16d771c2a1a65d331fd41468d929b226b84590746deba"
+    },
+    {
+      "id": "simon-the-caravan-builder",
+      "round": 1,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          2,
+          3,
+          2
+        ],
+        "mini-toolVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "mini-wireVSS": [
+          2,
+          1,
+          3,
+          1
+        ],
+        "rvss-toolVSS": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "rvss-wireVSS": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "brainvss-toolVSS": [
+          2,
+          1,
+          1,
+          1
+        ],
+        "brainvss-wireVSS": [
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      "input": "70f762c560721b614d8fae64106b83e8c77dc1bfe74170aee28ea0257d9868a5"
+    },
+    {
+      "id": "theo-the-shop-assistant",
+      "round": 0,
+      "groups": [
+        [
+          "api"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ]
+      ],
+      "ratings": {
+        "api": [
+          3,
+          2,
+          2,
+          3
+        ],
+        "mini-toolVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "mini-wireVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "rvss-toolVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      "input": "fde837f029198dbdab14a579a69c180d86c2219f13dabf11ed50c3f648953e4d"
+    },
+    {
+      "id": "theo-the-shop-assistant",
+      "round": 1,
+      "groups": [
+        [
+          "rvss-toolVSS",
+          "rvss-wireVSS",
+          "brainvss-toolVSS",
+          "brainvss-wireVSS"
+        ],
+        [
+          "mini-toolVSS",
+          "mini-wireVSS"
+        ],
+        [
+          "api"
+        ]
+      ],
+      "ratings": {
+        "rvss-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "rvss-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "brainvss-toolVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "brainvss-wireVSS": [
+          2,
+          2,
+          3,
+          2
+        ],
+        "mini-toolVSS": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "mini-wireVSS": [
+          1,
+          1,
+          3,
+          2
+        ],
+        "api": [
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "input": "92422ff78f7255645647557487476f4831be38268f29d138bad9fdf9ec6ede45"
+    }
+  ]
+}
