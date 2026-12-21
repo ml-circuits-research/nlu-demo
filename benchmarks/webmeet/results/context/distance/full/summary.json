@@ -1,0 +1,127 @@
+{
+  "arm": "full",
+  "menu": "e7e3f1f10bf2f31db168765a870f31c349d1745926df618a2217adf34fa9b023",
+  "positions": 4096,
+  "plan": {
+    "split": "visible development",
+    "author": "OpenAI Codex agent, original fictional fixture text",
+    "source": "Independent paired drawing task for review 16.1",
+    "seed": null,
+    "deterministic": true,
+    "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "pairs": 160,
+    "cases": 320,
+    "lags": [
+      1,
+      5,
+      20,
+      50
+    ],
+    "historyOnly": 1280,
+    "repeated": 1280,
+    "immediate": 320,
+    "direct": 320,
+    "short": 320,
+    "uniqueInputs": 2130,
+    "files": {
+      "cases.jsonl": "fdc273814ed838626316862f03cc588c05e1cb2d5a5315462e8324eeafbe4f12",
+      "work.tsv": "53faa2fa9c01267183635253651642e9b13b952c997182bfa4d8c0dbc699d918",
+      "cards.json": "64f8daf6a783862ac6f7f62d61106db2837c20abd4cedab0d917e41dbaa8ad53",
+      "pairs.tsv": "77628fa4605659165fa0c09d519a155f3accefd2550b0e9ab866ce27289b2b45",
+      "README.md": "80fc778e2420982f36ea6f999cdb8ccb14d3f5cf5d4a10c8933a1ae28550a825"
+    }
+  },
+  "readings": "f61cdd50e9f6a6a0acc4912bc2fe5c3893d86325694ce3de2f7b5fe29328f461",
+  "readerFailures": [],
+  "total": 3520,
+  "counts": {
+    "direct-current": {
+      "total": 320,
+      "failed": 0,
+      "packed": 0,
+      "bothNamesInHistory": 0,
+      "paired": 160,
+      "identical": 0
+    },
+    "immediate-current": {
+      "total": 320,
+      "failed": 0,
+      "packed": 0,
+      "bothNamesInHistory": 0,
+      "paired": 160,
+      "identical": 0
+    },
+    "history-1": {
+      "total": 320,
+      "failed": 0,
+      "packed": 320,
+      "bothNamesInHistory": 320,
+      "paired": 160,
+      "identical": 0
+    },
+    "repeated-1": {
+      "total": 320,
+      "failed": 0,
+      "packed": 320,
+      "bothNamesInHistory": 320,
+      "paired": 160,
+      "identical": 0
+    },
+    "history-5": {
+      "total": 320,
+      "failed": 0,
+      "packed": 320,
+      "bothNamesInHistory": 320,
+      "paired": 160,
+      "identical": 0
+    },
+    "repeated-5": {
+      "total": 320,
+      "failed": 0,
+      "packed": 320,
+      "bothNamesInHistory": 320,
+      "paired": 160,
+      "identical": 0
+    },
+    "history-20": {
+      "total": 320,
+      "failed": 0,
+      "packed": 320,
+      "bothNamesInHistory": 320,
+      "paired": 160,
+      "identical": 0
+    },
+    "repeated-20": {
+      "total": 320,
+      "failed": 0,
+      "packed": 320,
+      "bothNamesInHistory": 320,
+      "paired": 160,
+      "identical": 0
+    },
+    "short-1": {
+      "total": 320,
+      "failed": 0,
+      "packed": 320,
+      "bothNamesInHistory": 320,
+      "paired": 160,
+      "identical": 0
+    },
+    "history-50": {
+      "total": 320,
+      "failed": 0,
+      "packed": 320,
+      "bothNamesInHistory": 320,
+      "paired": 160,
+      "identical": 0
+    },
+    "repeated-50": {
+      "total": 320,
+      "failed": 0,
+      "packed": 320,
+      "bothNamesInHistory": 320,
+      "paired": 160,
+      "identical": 0
+    }
+  }
+}
