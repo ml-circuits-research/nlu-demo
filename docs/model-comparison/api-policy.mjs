@@ -1,13 +1,13 @@
 // Loaded only when an API mode was explicitly selected. No API key belongs
 // to the world, the retained transcript, the model manifest or a diagnostic.
-import {apiRequest,browserClient} from './experiments/api/engine.mjs?v=785e5d22822b32d3'
-import {singleWireClient} from './experiments/api/single.mjs?v=785e5d22822b32d3'
+import {apiRequest,browserClient} from './models/apiLLM/engine.mjs'
+import {singleWireClient} from './models/apiLLM/single.mjs'
 import {label,apiMenu,apiProfile} from './api-settings.mjs?v=785e5d22822b32d3'
-import {applyProfile} from './experiments/expanded/profile.mjs?v=785e5d22822b32d3'
-import {questionState} from './experiments/questions/provider.mjs?v=785e5d22822b32d3'
-import {history} from './experiments/questions/state.mjs?v=785e5d22822b32d3'
-import {openState} from './browser/editor-state.mjs'
-import {turn,serialize} from './browser/editor-wires.mjs'
+import {applyProfile} from './wireVMTools/common/profile.mjs'
+import {questionState} from './wireVMTools/profiling/questions/provider.mjs'
+import {history} from './wireVMTools/profiling/questions/state.mjs'
+import {openState} from './wireVMTools/common/state.mjs'
+import {turn,serialize} from './wireVMTools/common/wires.mjs'
 
 // The executor always derives its available values from the same reading.
 // Only the request field sent to the external policy changes between modes.
@@ -19,19 +19,8 @@ export function visibleRequest(reading,text,syntax){
 }
 
 export async function loadApiPolicy(runtime,api,stage){
-  const url=new URL('./experiments/expanded/extensions.json',import.meta.url)
-  url.searchParams.set('v',apiProfile.slice(0,16))
   try{
-    const response=await fetch(url)
-    if(!response.ok)throw Error('The API tool profile is unavailable.')
-    const bytes=await response.arrayBuffer()
-    const hash=await crypto.subtle.digest('SHA-256',bytes)
-    const hex=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')
-    if(hex!==apiProfile)throw Error('The API tool profile changed. Reload to retry.')
-    const extensions=JSON.parse(new TextDecoder().decode(bytes))
-    const active=applyProfile(runtime,extensions)
-    if(active.extensions.join(',')!=='bulk,questions'||active.lib.config.ops.length!==96)
-      throw Error('Incompatible API tool profile.')
+    const active=applyProfile(runtime)
     return {runtime:active,model:apiPolicy(api,stage)}
   }catch(error){await runtime.lib.close?.();throw error}
 }
@@ -46,6 +35,7 @@ function apiPolicy(config,stage){
     // questions, then check all offered identities against the edited board.
     reconcile(runtime,next,before){
       let current=openState(runtime.host,next)
+      if(!runtime.extensions.includes('questions'))return {...next,current}
       if(before&&!next.current)current=current.replace('questions',history(before.current))
       return questionState(runtime,{...next,current})
     },

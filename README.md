@@ -1,4 +1,34 @@
-# Circuit Chat
+# WebMeet Support
+
+Use English to edit a diagram, share details about yourself or ask a question about the bundled knowledge catalog. The active tools come from the adjacent wireVM-webmeet checkout. Small talk is disabled.
+
+Try “My name is Alex.”, “Connect Client to API.” and “What is my name?” The profile panel reads active facts about the speaker from the committed session. New chat clears them. Saved worlds may include past corrections and other people. Treat them as private. A public question such as “How many legs does a hen have?” should return a source. Models can choose an incorrect tool. Inspect steps shows the actual calls.
+
+## Build and verify
+
+Use Node 22.15+ and place nlu-demo, sop-llm-dataset and wireVM-webmeet alongside each other. To reproduce this release from a fresh nlu-demo checkout, run these commands from its parent directory. They pin the two inputs to the revisions used for the checked-in site.
+
+```sh
+git clone https://github.com/ml-circuits-research/sop-llm-dataset.git
+git clone https://github.com/ml-circuits-research/wireVM-webmeet.git
+git -C sop-llm-dataset switch --detach 059a21c45bb696cd721c059b04fcd23704295daf
+git -C wireVM-webmeet switch --detach dcf68210c93dbeffbed7d6e152aa89556708b223
+```
+
+From the nlu-demo directory, rebuild, verify and serve the site.
+
+```sh
+node scripts/build.mjs --webmeet
+node scripts/build.mjs
+node --test tests/*.test.mjs
+python3 -m http.server 8789 --bind 127.0.0.1 --directory docs
+```
+
+The first command stages the WebMeet runtime, active weights and catalog. The second verifies the checked-in site without sibling checkouts. Pass an alternate source directory after --webmeet if needed. Edit the enabled list in wireVM-webmeet/wireVMTools/index.mjs and rebuild. Files under docs/model-comparison/wireVMTools and docs/model-comparison/models are generated. The historical model comparison and reader assets remain in this checkout.
+
+## Original checkpoint measurements
+
+The figures below predate the support configuration and do not measure the new module selection.
 
 Try [toolVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=toolVSS) or [wireVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=wireVSS) in the editor.
 The [comparison page](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) includes 16 local checkpoints and shows their actual calls. The older toolVSS is available as `linked-toolVSS`.
@@ -11,9 +41,3 @@ The models receive the current request and structured session state. Both active
 In [Settings](https://ml-circuits-research.github.io/nlu-demo/settings.html) open API settings, choose OpenAI (Terra, Sol, Luna) or Anthropic (Opus, Sonnet, Haiku), select a model or enter a custom ID and add a restricted key, then choose apiLLM and start a new chat. You can also compare apiLLM with a local model on the comparison page. Local models never consult the external API.
 
 Each external step sends your request, public world, tool definitions and transaction results to OpenAI or Anthropic. The model is asked to write exactly one SOP wire or STOP. Only the current request, its transaction and the public world are included. One turn may incur several charges. The provider selects calls and the same local executor supplies the answer. The key is stored in plain text in your browser and can be read by scripts on the same origin. Use a trusted browser, keep a budget limit with your provider and clear the saved key after testing. Chat exports include the model, proposals, actions, results and ratings. Keep these exports private.
-
-## Reproduce the site
-
-Use Node 22 or newer. Run `node scripts/build.mjs` from this checkout to verify the deployed reader and comparison assets against their SHA-256 manifests and check the active selections. Run `node --test tests/*.test.mjs` for unit checks. Serve `docs/` over HTTP with WebAssembly enabled.
-
-To install a newly tested WireVM site, use `node scripts/build.mjs /path/to/verification/docs`. The input comes from `experiments/compare/package_selected.py` in [sop-wireVM](https://github.com/ml-circuits-research/sop-wireVM). Both manifests are checked before and after copying. Earlier assets remain available for reproduction.

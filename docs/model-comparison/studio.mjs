@@ -3,15 +3,15 @@ import {confirmModelReset} from './reset-consent.mjs?v=785e5d22822b32d3'
 // UI adapter for the full editor. The same request() drives tests and the
 // side-by-side page. Direct gestures bypass prediction and still use the VM.
 import {loadPolicy} from './loader.mjs?v=ce85e76758bfaa5d'
-import {request,evidence} from './experiments/compare/inference.mjs'
-import {initial,start,dimensions,layouts} from './browser/editor-scene.mjs'
-import {render,verifyImage} from './browser/editor-svg.mjs'
-import {direct} from './browser/editor-controls.mjs'
-import {compareGesture} from './browser/editor-intent.mjs'
-import {guide,shortcut} from './browser/editor-guide.mjs'
-import {begin,control} from './browser/editor-vm.mjs'
-import {get,reading,serialize} from './browser/editor-wires.mjs'
-import {activeMemory,dump,restore,clock,openState} from './browser/editor-state.mjs'
+import {request,evidence} from './wireVMTools/common/inference.mjs'
+import {initial,start,dimensions,layouts} from './wireVMTools/diagram/scene.mjs'
+import {render,verifyImage} from './wireVMTools/diagram/svg.mjs'
+import {direct} from './wireVMTools/diagram/controls.mjs'
+import {compareGesture} from './wireVMTools/diagram/intent.mjs'
+import {guide,shortcut} from './wireVMTools/diagram/guide.mjs'
+import {begin,control} from './wireVMTools/common/vm.mjs'
+import {get,reading,serialize} from './wireVMTools/common/wires.mjs'
+import {activeMemory,dump,restore,clock,openState} from './wireVMTools/common/state.mjs'
 
 export async function createStudio({active,parse,stage,seed,api}){
   const {runtime,model}=await loadPolicy(active.name,parse,stage,active.sha256,api)
@@ -22,7 +22,7 @@ export async function createStudio({active,parse,stage,seed,api}){
     const svg=render(c,s.scene)
     verifyImage(c,s.scene,svg)
     const objects=s.scene.objects.map(o=>o.kind==='node'?{...o,extent:dimensions(c,o),primitive:c.book.primitives[o.shape]}:o)
-    return {svg,objects,focus:s.focus,layouts,layout:s.scene.layout?.axis,manualLayout:s.scene.layout?.manual,
+    return {modules:runtime.tools.snapshot(s),svg,objects,focus:s.focus,layouts,layout:s.scene.layout?.axis,manualLayout:s.scene.layout?.manual,
       ink:c.ink,outlines:c.book.outline,details:c.book.detail,shapes:Object.keys(c.book.primitives),
       styles:Object.keys(c.cat.style),bars:s.scene.bars,revision:s.scene.revision,canUndo:!!(s.back.length||s.pending),
       canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||''}

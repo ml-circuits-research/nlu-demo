@@ -1,13 +1,14 @@
 // Verify the exact self-contained distribution tested by WireVM. With no
 // argument a fresh checkout verifies itself, even without a training machine.
 import assert from 'node:assert/strict'
-import {cp,readFile} from 'node:fs/promises'
+import {cp,readFile,mkdtemp,rm} from 'node:fs/promises'
 import {resolve,join,relative,isAbsolute} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
 
 const dest=resolve(import.meta.dirname,'../docs')
-const src=resolve(process.argv[2]||process.env.WIREVM_SITE||dest)
+const webmeet=process.argv[2]==='--webmeet'
+const src=webmeet?dest:resolve(process.argv[2]||process.env.WIREVM_SITE||dest)
 async function checkFiles(root,files){
   for(const [name,asset] of Object.entries(files)){
     const path=resolve(root,name)
@@ -21,10 +22,17 @@ async function verify(site){
   const {default:manifest}=await import(pathToFileURL(join(site,'build/manifest.mjs')))
   const comparison=join(site,'model-comparison')
   const {files,items,main}=JSON.parse(await readFile(join(comparison,'manifest.json'),'utf8'))
+  const web=JSON.parse(await readFile(join(comparison,'webmeet.json'),'utf8'))
+  await checkFiles(comparison,web.files)
+  assert.equal(createHash('sha256').update(JSON.stringify(Object.fromEntries(Object.entries(web.files).filter(([key])=>key!=='webmeet.mjs')))).digest('hex').slice(0,16),web.release)
+  console.log('Verified WebMeet',web.release,Object.keys(web.files).length,'files')
   assert(manifest.release)
   for(const mode of ['toolVSS','wireVSS']){
     const active=manifest.active[mode]
     assert.equal(main[mode],active.name)
+    assert.equal(web.active[mode].name,active.name)
+    assert.equal(web.active[mode].dataset,active.dataset)
+    assert.equal(web.files['build/'+active.name+'.zip'],active.sha256)
     assert.equal(files[active.name+'.zip'],active.sha256)
     assert(items.some(item=>item.name===active.name&&item.mode===mode&&item.dataset===active.dataset&&item.epoch===active.epoch))
     for(const arm of ['baseline','plain','typed']){
@@ -35,6 +43,22 @@ async function verify(site){
   await checkFiles(join(site,'build'),manifest.files)
   await checkFiles(join(comparison,'build'),files)
   console.log('Verified',manifest.release,Object.keys(manifest.files).length+Object.keys(files).length,'assets')
+}
+if(webmeet){
+  const root=resolve(process.argv[3]??join(import.meta.dirname,'../../wireVM-webmeet'))
+  const {build}=await import(pathToFileURL(join(root,'build.mjs')))
+  const stage=await mkdtemp(join(import.meta.dirname,'webmeet-'))
+  try{
+    const result=await build(stage)
+    await checkFiles(stage,result.files)
+    const target=join(dest,'model-comparison')
+    const {main,files}=JSON.parse(await readFile(join(target,'manifest.json'),'utf8'))
+    for(const [mode,item] of Object.entries(result.active))assert.equal(main[mode],item.name)
+    for(const [key,sum] of Object.entries(result.files)){
+      if(key.startsWith('build/'))assert.equal(files[key.slice(6)],sum,key)
+    }
+    await cp(stage,target,{recursive:true})
+  }finally{await rm(stage,{recursive:true,force:true})}
 }
 await verify(src)
 if(src!==dest){

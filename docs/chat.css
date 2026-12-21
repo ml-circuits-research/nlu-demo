@@ -354,3 +354,14 @@ aside{flex-wrap:wrap}
 .model-choice label{display:block;font-weight:600;margin:0 0 6px}
 #reader-note{margin:10px 0 18px;font-size:.9rem;line-height:1.5}
 @media(max-width:540px){.model-choice{grid-template-columns:1fr}}
+
+/* Examples come from the active support modules. */
+.drawing .starters button::before{content:attr(data-label);font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#profile{margin:0 0 10px;padding:9px 12px;background:var(--ice);border:1px solid var(--line);border-radius:12px;font-size:.83rem;color:var(--deep)}
+#profile summary{cursor:pointer;font-weight:650}
+#profile summary span{float:right;font-size:.76rem;color:var(--muted);font-weight:400}
+#profile dl{max-height:12vh;overflow:auto;margin:6px 0 0}
+#profile dl div{display:flex;gap:12px;align-items:baseline}
+#profile dt{color:var(--muted);text-transform:capitalize;min-width:4em}
+#profile dd{margin:0;font-weight:600}
+@media(max-width:760px){#profile{padding:5px 9px;margin-bottom:4px}#profile dl{max-height:7vh}}

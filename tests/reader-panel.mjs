@@ -17,7 +17,8 @@ function parse(reading,parseCircuit) {
 }
 import {createEditor} from '../docs/build/wire/editor.mjs'
 import manifest from '../docs/build/manifest.mjs'
-const base=new URL('../../sop-wireVM/archive/experiments/e17_review/',import.meta.url)
+if(!process.env.READER_PANEL_URL)throw Error('Set READER_PANEL_URL to the archived input directory URL')
+const base=new URL(process.env.READER_PANEL_URL)
 const out=resolve(import.meta.dirname,'../../external-data/wirevm/diagram-dialogue/common/reader-panel')
 await mkdir(out,{recursive:true})
 globalThis.fetch=async url=>{

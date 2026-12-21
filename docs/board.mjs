@@ -1,7 +1,7 @@
 import {handles} from './handles.mjs?v=7833cc31e2e567f5'
 import {floating} from './floating.mjs?v=7833cc31e2e567f5'
 import {inspector,picker,legend} from './properties.mjs?v=7833cc31e2e567f5'
-import {intent} from './model-comparison/browser/editor-intent.mjs?v=7833cc31e2e567f5'
+import {intent} from './model-comparison/wireVMTools/diagram/intent.mjs?v=7833cc31e2e567f5'
 
 const el=id=>document.getElementById(id)
 const ns='http://www.w3.org/2000/svg'
@@ -182,7 +182,7 @@ export function attachBoard(submit) {
     link.hidden=preview.hidden=!objects.length&&!bars.length
     el('empty').hidden=!preview.hidden
     el('empty').textContent='Add your first node in the chat or use + Add.'
-    el('message').placeholder=pending?'Answer the question…':'Chat or describe a change…'
+    el('message').placeholder=pending?'Answer the question…':'Describe your project or ask a question…'
     if(!menu.children.length)layoutButtons()
     const preset=board.layout||'row'
     const name=preset[0].toUpperCase()+preset.slice(1)

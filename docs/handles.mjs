@@ -1,4 +1,4 @@
-import {bends,connector,polygon} from './model-comparison/browser/editor-geometry.mjs?v=7833cc31e2e567f5'
+import {bends,connector,polygon} from './model-comparison/wireVMTools/diagram/geometry.mjs?v=7833cc31e2e567f5'
 
 const ns='http://www.w3.org/2000/svg'
 function svg(parent,tag,attrs){

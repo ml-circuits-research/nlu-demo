@@ -1,0 +1,156 @@
+{
+  "release": "cda0a4b7efcc4509",
+  "files": {
+    "models/vss/base-network.mjs": "17668bbca4454c48db11da30f6207335b1c89f1849d9a2e0e088340bda13b035",
+    "models/vss/encoder.mjs": "65936e01c29a3bddb87cbd520ba8701407739d60bd492065c668f02d2b04c243",
+    "models/vss/network.mjs": "1edd3ddaf1d534de745abc3b98d3e2847ad82816a57ff8a61998c20f0c333e2d",
+    "models/vss/propagation.mjs": "bbb4f7515c9bca33638e8941df16b3880007dc96ba3744ca2b31b96b1feda319",
+    "models/vss/reference-policy.mjs": "c46a74c9aa6287fab462eefec37e93bf7cfdcdd632b61044f7ab21db090e0741",
+    "models/vss/space.mjs": "2e32141fd543ef0b5ec99e1935b51e4b9ee6f0249b7db0dc3262ded7bdad7c02",
+    "models/apiLLM/engine.mjs": "44e279ffbd23f4f7448d606fbf1c91804df29518e0425f6ead397f0c22d09443",
+    "models/apiLLM/single.mjs": "81ebeddca92c0723a9eae9222cc3183d5b0700b4ca3cd4cc77c726cc16ea8f4d",
+    "models/apiLLM/transport.mjs": "64eeb4405d4de235a54b0032406aeb692f430696066439992c3e12ad45f382e9",
+    "wireVMTools/common/effect-profile.mjs": "8c2e2add606f966e2d917503fd73240377a4e1e6381e3665b851736499cb95cd",
+    "wireVMTools/common/gesture-profile.mjs": "02fe926f59f56af6bd76e02a87122e8e6ec9d8ef3bcab9a1b3bc11af8430ca92",
+    "wireVMTools/common/inference.mjs": "c3dcd10c3382b51730ec81afa2dc30dbf52d12ae1220683df25a48fd62017814",
+    "wireVMTools/common/knowledge-context.mjs": "5dbc7392fd11ac33f77c10531ef1953992f4858cadb922a2c0ee9dbcd2d60655",
+    "wireVMTools/common/library-acts.mjs": "0c74e01575ba7f77e596a85b24c35d322daa4b49b6423d2310b9315555d0efc3",
+    "wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+    "wireVMTools/common/policy-contract.mjs": "4858d843da21964938ee0368eba2c545c23378c92f76b7d273d502f61f8c32d6",
+    "wireVMTools/common/profile.mjs": "37e9e95fa492d220634683827c19fc3256f49c0fbf7820c20890a9a55c6e0f16",
+    "wireVMTools/common/prompt.mjs": "b5e9694d49ccef1259d9b0e833d1d081d200bbefe45335cee4ed39792c297c13",
+    "wireVMTools/common/registry.mjs": "c1e3ea4998409acd694ce60486140b832bfc8e7852aa03d0a2a8a03f1745ac22",
+    "wireVMTools/common/request.mjs": "5a61602fd053dde3e28da9e2714726fe56e4a562d0753a16d7068af5242e9920",
+    "wireVMTools/common/restore-menu.mjs": "e6b7530e7d05ffdc4e90355ca66e1ead46c0b10e11f8039bbd365488245712a6",
+    "wireVMTools/common/sop-world-instance.mjs": "36e16f099d6e9fbce1f89f36a60dcb54beecd595f0a9857a6c124fdc205a93b9",
+    "wireVMTools/common/state-profile.mjs": "202ff98fb0b5b2b356cd8069103b1db1bb9ab42292806b1da41af5b1076a5fc9",
+    "wireVMTools/common/state.mjs": "c43264fb6f9ba212aa0b309534262955a192c0b3d64af895f66cf8dd1dc920f4",
+    "wireVMTools/common/tool-contract.mjs": "e5874a312da9f42e43f6e0188ddcdb4a83eee7450e5bdaa16876352f051d004d",
+    "wireVMTools/common/value-observations.mjs": "063064d33adcb6024bc2c81e40ab25df79a54325faf46d4a14c00b8ab49a3615",
+    "wireVMTools/common/vm.mjs": "dd6c80e606f6cd3cc5d1e9b086dc8e6368d77671e787f9422a9a7c121bbda756",
+    "wireVMTools/common/wires.mjs": "a631309fadf3032be65ad661670a89e0ce71dd805d9421ca519c7b20a81b68bc",
+    "wireVMTools/diagram/bulk/actions.mjs": "e5ac32a62e17c05c54a3b57789f7b6fab846cc731d617c301a8ee1f5401b895a",
+    "wireVMTools/diagram/bulk/contract.mjs": "6a83f7feaed1b3b5847f01ed37bec8ece414d4c0e82cae82132e7f8cba7311fa",
+    "wireVMTools/diagram/bulk/lists.mjs": "e6972de528a561346225084c3442b4642df285b8e13c089594744a4531dbc275",
+    "wireVMTools/diagram/bulk/native.mjs": "98f2c742d78f168b1d077515f6e7856d8d5949b4c7e7fe87deeeb785c3f3fae9",
+    "wireVMTools/diagram/bulk/provider.mjs": "8d813e08ce6273001d3f29e716cac6685e400a9b16a6e7bad4d6bc82c3176882",
+    "wireVMTools/diagram/controls.mjs": "f74a73e71a7d040eec1d8ceaaa4e9d8ab7bdb5b214fc50cb93c7239b1fd38cad",
+    "wireVMTools/diagram/draw.mjs": "7023d2c3ad48452753cb9e2610cdc7e11b98aae27f027690204d6d4a9a94e412",
+    "wireVMTools/diagram/drawing-hashes.LICENSE": "4f221aee6e072336700c408c68ab3b96a3fc09f6aebe6f48f1bd99e5ef13faec",
+    "wireVMTools/diagram/drawing-hashes.mjs": "1bc31e01518f163efa68da731579eba76f66b5091133425c0e1a083d47a2b892",
+    "wireVMTools/diagram/geometry.mjs": "8912a6f16bde26f24ed27e332f8b8db242029b282513e268b9f872440a12f173",
+    "wireVMTools/diagram/guide.mjs": "b00223cabcbe50ea67843d74eeb253ce48bd8d628b8f5c6c405a9daa00646602",
+    "wireVMTools/diagram/index.mjs": "cb46ad9a7c956899dc354d349ba59e53cf10166fc6a6e61285708428577adb83",
+    "wireVMTools/diagram/intent.mjs": "0c36e46bd6c52e2f57f81b3b5522ce0c5332b24584b30ecd6839d9c660114199",
+    "wireVMTools/diagram/scene.mjs": "d124a9bd2864153468cb799985ec5b52a80d9246d4198b49fc6fcccfaa357a5f",
+    "wireVMTools/diagram/svg.mjs": "bf9f3ae3ce8e05b0338f50c5759a088faa9d7fc1c60ad61706dee6470b3396e8",
+    "wireVMTools/index.mjs": "77710ef68ac7adb1bcd53e3d243c59052d6dd099f46faddd324b2519b8d2515b",
+    "wireVMTools/knowledge/index.mjs": "fe6e328a3e4b7212a8753dd833f7b9c5100db50607c17b2d941125c31db96f2e",
+    "wireVMTools/misc/index.mjs": "3c559858679c16cbb569f6866dd56d8171bc0f5cfea60d97eb9130b72b194aea",
+    "wireVMTools/misc/reply.mjs": "939012c097e848d918bba7fd7dddfc1e8e5aa74957d4540776038830023a286d",
+    "wireVMTools/profiling/facts.mjs": "6c5603c2a7c90e5174bb96a8d778d059afe1cb8f178b9a5a96e819761d23f417",
+    "wireVMTools/profiling/frames.mjs": "73b8838850e7d39bd5b7e51d6fa0363bf6d8697b93ea7027be82912bfb9e2673",
+    "wireVMTools/profiling/identity.mjs": "8c82af81b002113949fe0010d8c2c2d80cee5b8b741d60e4bf8ad5df4847d181",
+    "wireVMTools/profiling/index.mjs": "e1b6fd5e85d0a0d945828c5dc3199b6dd533e00e2980d1232f5c12b244e1d019",
+    "wireVMTools/profiling/questions/contract.mjs": "125a94ac1854bc50fd15a89dd63c47b7e55a97b36c38d19b4aff0d166aa997e7",
+    "wireVMTools/profiling/questions/provider.mjs": "47fff9b5f0586b5dbd05982b3081f60d604ae16c15e6462d65f367fddc29686a",
+    "wireVMTools/profiling/questions/state.mjs": "43485c5988ae5b2d392ada8d0585fd9d5c7c5449bec7f581fa0873858bcb3a3d",
+    "wireVMTools/profiling/roles.mjs": "f7888e5cb1cc3d00a22e0689b6d5abf97311e19524ead68e839b726824a17eaf",
+    "build/runtime.zip": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+    "build/kernels.wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+    "build/role-observations.json": "b8c376b65e52c1746203e2c53999e03152f01d1d3b411005b561dc274707abe8",
+    "build/knowledge/catalog.json": "937b9a1f840f65f4e2a4dfae0b89d199036add7f16bea8ef812650ba561390de",
+    "build/knowledge/types.json": "f64c7de1537cfabe75b494b0a0846b30dc1a17b15dbfd6ef87744ae893b5d1de",
+    "build/nlu/morph.mjs": "a9cf418ceee512f06a3224065d12fa895aff84e8934fab7372e9c1dad3cf42d0",
+    "build/nlu/LICENSE": "93611051303e500a0996a6103634772d604e520afb8909a3bddf11e2bad2d7eb",
+    "build/knowledge/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
+    "build/knowledge/LICENSES.md": "fd2a6e4efa251230f83d584847ec5c807efd860fede928f53c8f112ae6b4b264",
+    "build/twice-toolVSS-e62cf14521a4.zip": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+    "build/twice-wireVSS-061e149f3e23.zip": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+    "build/knowledge/art-0.sqlite.gz": "f2fac87c0f80e38eabd8212cd5d124c0e971e7420c62c12e1ceb60bd9e93c890",
+    "build/knowledge/basics-0.sqlite.gz": "d80f0026cb15f141d31a33d145347be45881cc76b800c1f9348b823f4bf7134b",
+    "build/knowledge/biography-0.sqlite.gz": "859b49693b3401c4fc66bd9cdcf289f61c921f7b9acfef73806ba6b32731133e",
+    "build/knowledge/design-0.sqlite.gz": "e9c0a68ee7b7503c8c908c5ef8c1f29782d3a19d277d0762d7e1ba8185e7ff11",
+    "build/knowledge/general-0.sqlite.gz": "0f025f14434e5abddb23b9469f06fc9cef0e70abd7aa970e942d55f052a90156",
+    "build/knowledge/geometry-0.sqlite.gz": "20fc685dfa7c230da62178a2ae885df342454f92da8f182ddd911bb1f994286a",
+    "build/knowledge/geometry-1.sqlite.gz": "3670229e08eebb8d1da039a9b1238324891149e32602e10dbc5273983e65cc87",
+    "build/knowledge/geometry-2.sqlite.gz": "b8bcec7eddd084c443f4fde308666e09c4652303f4d02d31de726a4e9068d1cf",
+    "build/knowledge/geometry-3.sqlite.gz": "8b6cd08969ceaed76e701d366ba4c0569b29363c9e7ad879d28c4b8678ab2edc",
+    "build/knowledge/language-0.sqlite.gz": "1aae710fc3b5d26079a53cb2a08b459e8aac3caa3229ded79eba6f94fc33b105",
+    "build/knowledge/metadata-0.sqlite.gz": "b15c69846bb14135a4185a01b13dc07afd9e1133f3b50fd9c9806e317240967c",
+    "build/knowledge/metadata-1.sqlite.gz": "f61ceb95678a636ae8938eb7422b0a823c3d21267a2cc83919521cf2832c7c20",
+    "build/knowledge/places-0.sqlite.gz": "7a6bc6856c60f2fa9cb409b55261a0388b7c9c8e8e18c88d02715e59cfedc14e",
+    "build/knowledge/places-1.sqlite.gz": "e204b8d56127e9b7e21881bd501462251f75e2ad14c67b45e9c1888e43c8b8c1",
+    "build/knowledge/places-2.sqlite.gz": "fb761f5c2a583db0c5ecc6ed304d10f57fe1d7f9c82b527dfc2aa101ba2843d7",
+    "build/knowledge/procedures-0.sqlite.gz": "4e5a5624028d9822ea220e6401e17e605bfbd96bfc460170ee2a3153b16e53af",
+    "build/knowledge/taxonomy-0.sqlite.gz": "e0424d4abce896cf823a0edd14de97e5de6b14e0842e74043190a70eb7de3971",
+    "build/sql/LICENSE": "60a3f6e4d7b29b4321359e683b36cf198d24f58e24582070f56e6fa89d5ee2be",
+    "build/sql/sql.mjs": "afe154c4541a1787bdd67ac29a3c25de4465d1f21f396b6dbefffc43022b83a5",
+    "build/sql/sql.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
+    "webmeet.mjs": "c56315f828990935e70d576ba74c4916b201b41fe57a00156bb887be7d6fb27a"
+  },
+  "active": {
+    "toolVSS": {
+      "name": "twice-toolVSS-e62cf14521a4",
+      "arm": "typed",
+      "variant": "twice",
+      "dataset": "ded87fca344dc123b4145868c43e98650cbc40350ea87595a11cf0524f134368",
+      "mode": "toolVSS",
+      "epoch": 5,
+      "development": {
+        "draw": [
+          9866,
+          11506
+        ],
+        "dialog": [
+          5313,
+          8197
+        ],
+        "supplement": [
+          807,
+          901
+        ],
+        "all": [
+          15986,
+          20604
+        ]
+      },
+      "seed": 731,
+      "roleOptions": {
+        "arm": "roles",
+        "implementation": "141ad4aebd6a691c29a1578d55828eaf91894c11dbe4d433ef8c8a10d09b997d",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "packDigest": "b8c376b65e52c1746203e2c53999e03152f01d1d3b411005b561dc274707abe8"
+      },
+      "label": "toolVSS · 66 · role evidence"
+    },
+    "wireVSS": {
+      "name": "twice-wireVSS-061e149f3e23",
+      "arm": "typed",
+      "mode": "wireVSS",
+      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+      "epoch": 5,
+      "variant": "twice",
+      "label": "wireVSS · 66 · long contexts + setup turns",
+      "seed": 731,
+      "development": {
+        "draw": [
+          10657,
+          11506
+        ],
+        "dialog": [
+          5536,
+          8197
+        ],
+        "supplement": [
+          760,
+          901
+        ],
+        "all": [
+          16953,
+          20604
+        ]
+      }
+    }
+  }
+}

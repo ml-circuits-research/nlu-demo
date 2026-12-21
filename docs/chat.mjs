@@ -1,3 +1,4 @@
+import webmeet from './model-comparison/webmeet.mjs'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=785e5d22822b32d3'
 import {attachDictation} from './dictation.mjs?v=092d555f8e78c065'
 import {addFeedback} from './feedback.mjs?v=092d555f8e78c065'
@@ -37,8 +38,9 @@ const turns=[]
 let worker,busy=true,ready=false,waiting
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 el('active-reader').textContent=directNL?'NL Direct · '+readerName+' values':readerName+' · syntax'
-el('active-mode').textContent=active?.label??prefs.mode
-el('active-build').textContent=external?api.apiMenu:manifest.release.slice(0,10)
+el('active-mode').textContent=prefs.mode
+el('active-mode').title=active?.label??prefs.mode
+el('active-build').textContent=external?api.apiMenu:webmeet.build.slice(0,10)
 input.spellcheck=prefs.spelling==='browser'
 input.setAttribute('autocorrect',input.spellcheck?'on':'off')
 el('spelling').textContent=({browser:'Browser',symbolic:'Hybrid',off:'Off'})[prefs.spelling]
@@ -148,6 +150,18 @@ function show(turn) {
   block.append(details)
   log.append(block)
 }
+function paintSession(scene,reset,reply){
+  board.paint(scene,reset,reply)
+  const facts=scene.modules?.profiling??[]
+  el('profile').hidden=!facts.length
+  const rows=facts.map(({field,value,turn})=>{
+    const row=node('div','')
+    row.append(node('dt',field),node('dd',value))
+    row.title='Recorded in turn '+(1+turn/2)
+    return row
+  })
+  el('profile-facts').replaceChildren(...rows)
+}
 function resetLabel(label){
   el('reset').title=label
   el('reset').setAttribute('aria-label',label)
@@ -155,6 +169,7 @@ function resetLabel(label){
 function start(reload,empty=false) {
   restored=false
   blank=empty
+  el('profile').hidden=true
   el('examples').hidden=blank
   el('empty-examples').hidden=!blank
   turns.length=0
@@ -187,10 +202,10 @@ function start(reload,empty=false) {
       input.value=''
       draft='typed'
     }
-    if(data.board)board.paint(data.board,data.type==='ready'||data.type==='loaded')
+    if(data.board)paintSession(data.board,data.type==='ready'||data.type==='loaded')
     if(data.type==='reply'){
       const {board:scene,...reply}=data.reply
-      if(scene)board.paint(scene,false,reply)
+      if(scene)paintSession(scene,false,reply)
       const {text:user,source,fromBoard,dictated}=waiting
       const turn={user,...reply,rating:null,fromBoard,source}
       waiting.tag.textContent=origin(turn)
@@ -284,7 +299,15 @@ function submit(command,label){
   scroll()
   worker.postMessage({type:'ask',text,command})
 }
-for(const b of document.querySelectorAll('.starters button'))b.onclick=()=>useExample(b.textContent)
+for(const [id,examples] of [['examples',webmeet.examples],['empty-examples',webmeet.emptyExamples]]){
+  for(const {name,label,text} of examples){
+    const button=node('button',text)
+    button.dataset.module=name
+    button.dataset.label=label
+    button.onclick=()=>useExample(text)
+    el(id).append(button)
+  }
+}
 let apiChanged=false,settingsChanged=false
 function checkPreferences(){
   const next=readChatPreferences()
