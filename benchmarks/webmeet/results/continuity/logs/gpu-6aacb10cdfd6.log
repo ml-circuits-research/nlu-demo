@@ -1,0 +1,49 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(owners.length===1)
+
+    at session (file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/diagnose.mjs:74:5)
+    at async file://<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/diagnose.mjs:88:32 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2
+Traceback (most recent call last):
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/diagnose.py", line 35, in <module>
+    for m in ('toolVSS','wireVSS'):replay(m,dest)
+                                   ^^^^^^^^^^^^^^
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/diagnose.py", line 25, in replay
+    shards=list(pool.map(shard,[groups[i::workers] for i in range(workers)]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/diagnose.py", line 11, in shard
+    response=subprocess.check_output(['node','--v8-pool-size=1',HERE/'diagnose.mjs',mode],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['node', '--v8-pool-size=1', PosixPath('<workspace>/nlu-demo/benchmarks/webmeet/scripts/continuity/diagnose.mjs'), 'toolVSS']' returned non-zero exit status 1.

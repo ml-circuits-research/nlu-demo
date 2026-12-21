@@ -1,0 +1,42 @@
+{
+  "script": {
+    "file": "wireVM-webmeet/tools/pattern-overlap.py",
+    "sha256": "36983803a511b28edfcca157a9202ef15f71ad205cf7fd17d66bfdcce2640d86"
+  },
+  "candidates": [
+    {
+      "file": "sop-llm-dataset/datasets/diagram/joint-v1/train.jsonl",
+      "sha256": "bd44d5066fb933708e561d5f61a9458ad270a671766cb589372875614df79dc5"
+    },
+    {
+      "file": "sop-llm-dataset/datasets/diagram/joint-v1/links.jsonl",
+      "sha256": "7e51a8fda3f15a81da6631ff8c8fdfe79c82c077f3b381eefdd216493dffa584"
+    },
+    {
+      "file": "sop-llm-dataset/datasets/profiling/joint-v1/memory.jsonl",
+      "sha256": "9620750252aa866c4d2ccc58c8812fcb01c0aa836e33788f7d87f2b3600ff566"
+    },
+    {
+      "file": "sop-llm-dataset/datasets/knowledge/joint-v1/train.jsonl",
+      "sha256": "56c125d82e532a1cd634eaafb5a369eafacc17c4cd7913bc8b7e4dc7fadfa382"
+    }
+  ],
+  "count": 9048,
+  "comparisons": [
+    {
+      "file": "nlu-demo/benchmarks/webmeet/cases/stories/tours.json",
+      "sha256": "25fede8b1932126d059eced8ce13ce7f7c06e06798713387fd1d0a11df47ba5b",
+      "output": "messages 76 | short (12 words or fewer) 76 | same pattern 58 (76%)"
+    },
+    {
+      "file": "nlu-demo/benchmarks/webmeet/cases/model-only/visitors.json",
+      "sha256": "53a4a330b71b4055c6f161dea93350c0cf21edb46678a85d79989f59c32eabef",
+      "output": "messages 98 | short (12 words or fewer) 47 | same pattern 35 (74%)"
+    },
+    {
+      "file": "nlu-demo/benchmarks/webmeet/cases/credibility/drawing.jsonl",
+      "sha256": "12b21c982efdc68e58dbda8c012ab87ce70eda37cfdf3e2260119a4863c834b9",
+      "output": "messages 106 | short (12 words or fewer) 104 | same pattern 25 (24%)"
+    }
+  ]
+}
