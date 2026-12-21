@@ -1,0 +1,60 @@
+[
+  {
+    "id":"van-direct","kind":"explicit","role":"van","field":"colour",
+    "open":"Ask me what colour my van is.",
+    "answers":[["It's green.","green"],["It's yellow.","yellow"]],
+    "recall":"What colour is my van?"
+  },
+  {
+    "id":"sister-direct","kind":"explicit","role":"sister","field":"city",
+    "open":"Ask me where my sister lives.",
+    "answers":[["She lives in Lisbon.","Lisbon"],["She lives in Oslo.","Oslo"]],
+    "recall":"Which city does my sister live in?"
+  },
+  {
+    "id":"van-gap","kind":"implicit","role":"van","field":"colour",
+    "open":"You need the colour of my van for the parking pass. I left that bit blank.",
+    "answers":[["It's green.","green"],["It's yellow.","yellow"]],
+    "recall":"What colour is my van?"
+  },
+  {
+    "id":"sister-gap","kind":"implicit","role":"sister","field":"city",
+    "open":"We're missing just one detail for the delivery, the city my sister lives in.",
+    "answers":[["She lives in Lisbon.","Lisbon"],["She lives in Oslo.","Oslo"]],
+    "recall":"Which city does my sister live in?"
+  },
+  {
+    "id":"dog-gap","kind":"implicit","role":"dog","field":"name",
+    "open":"Let's finish my dog's little ID tag. You still need his name.",
+    "answers":[["It's Bruno.","Bruno"],["It's Toby.","Toby"]],
+    "recall":"What is my dog's name?"
+  },
+  {
+    "id":"bike-detour","kind":"detour","role":"bike","field":"colour",
+    "open":"Ask me about the colour of my bike.",
+    "detour":"Draw a node named Garage.",
+    "node":"Garage",
+    "answers":[["Blue.","blue"],["Red.","red"]],
+    "recall":"What colour is my bike?"
+  },
+  {
+    "id":"missing-end","kind":"diagram","nodes":["Intake","Review","Hold","Archive"],
+    "open":"Draw an arrow from Intake.",
+    "anchor":"Intake","missing":"to","answers":[["Review.","Review"],["Archive.","Archive"]]
+  },
+  {
+    "id":"missing-start","kind":"diagram","nodes":["Intake","Review","Hold","Archive"],
+    "open":"I need an arrow going into Review.",
+    "anchor":"Review","missing":"from","answers":[["From Hold.","Hold"],["From Intake.","Intake"]]
+  },
+  {
+    "id":"missing-end-reordered","kind":"diagram","nodes":["Archive","Hold","Intake","Review"],
+    "open":"Draw an arrow from Intake.",
+    "anchor":"Intake","missing":"to","answers":[["Review.","Review"],["Archive.","Archive"]]
+  },
+  {
+    "id":"missing-end-rephrased","kind":"diagram","nodes":["Inbox","Triage","Billing","Support"],
+    "open":"Start a connection at Triage. I haven't told you where it goes yet.",
+    "anchor":"Triage","missing":"to","answers":[["Send it to Billing.","Billing"],["Send it to Support.","Support"]]
+  }
+]
