@@ -36,28 +36,28 @@
     "What was the biggest trade-off for you?"
   ],
   "others": [
-    "What about you? What do you like doing when you have time to yourself?",
     "Where do your own interests overlap with theirs, if at all?",
-    "What’s one way the two of you approach things differently?"
+    "Which part of their story caught your attention?",
+    "How does your experience compare?"
   ],
   "openings": [
-    "What first got you into that?",
-    "What’s one moment from that experience you still think about?",
-    "What’s the part you’d most like me to understand?"
+    "I’d like to understand that a bit better. Where would you start?",
+    "Which part of that matters most to you right now?",
+    "How does that fit into an ordinary day for you?"
   ],
   "changes": [
     "Of course. What’s something you’ve been looking forward to lately?",
-    "Let’s leave that there. What’s a place you’d happily go back to?",
+    "Let’s leave that there. Where would you like to spend a free afternoon?",
     "Sure. What’s the last thing that made you laugh?",
-    "Of course. What have you been listening to recently?",
-    "That’s fine. What’s a small thing that makes a day better for you?"
+    "We can talk about something else. What have you been listening to lately?",
+    "Let’s switch subjects. What’s a small thing that makes a day better for you?"
   ],
   "moments": [
-    "Which part of that do you still think about?",
-    "What happened next?",
-    "What was it like for you at the time?",
-    "What part of that story would someone else have missed?",
-    "What would have made that easier for you?"
+    "That’s a side of the story I hadn’t heard yet. Could you walk me through a little of it?",
+    "How does that feel from your side?",
+    "Which detail would you like to stay with for a bit?",
+    "Where do you find yourself going with that thought?",
+    "How would a close friend describe that part of your life?"
   ],
   "situations": [
     {
@@ -68,9 +68,23 @@
         "ceramics",
         "pottery",
         "sculpture",
-        "woodworking"
+        "woodworking",
+        "clay",
+        "glaze",
+        "sewing",
+        "knitting",
+        "carving",
+        "welding",
+        "sculpting",
+        "maker space",
+        "workshop",
+        "crafts",
+        "fabrication",
+        "metalwork"
       ],
-      "question": "What’s your favorite part of making something with your hands?"
+      "question": "If I could watch just one stage of the process, which would you show me?",
+      "anchor": "working with your hands",
+      "follow": "How do you tell when a piece is finished?"
     },
     {
       "key": "familytime",
@@ -78,9 +92,24 @@
         "my daughter",
         "my son",
         "my kids",
-        "my children"
+        "my children",
+        "my baby",
+        "my twins",
+        "my youngest",
+        "my oldest",
+        "my parents",
+        "my dad",
+        "my mom",
+        "my mum",
+        "my grandkids",
+        "my grandchildren",
+        "my nephew",
+        "my niece"
       ],
-      "question": "What’s a moment with them that you’d like to make more time for?"
+      "question": "When you make time for family, what do you most want to be there for?",
+      "anchor": "family time",
+      "follow": "What’s a little ritual you like to share?",
+      "priority": 2
     },
     {
       "key": "finance",
@@ -88,9 +117,17 @@
         "payroll",
         "cash flow",
         "budgets",
-        "invoices"
+        "invoices",
+        "profit margins",
+        "the books",
+        "the budget",
+        "finances",
+        "expenses",
+        "accounting"
       ],
-      "question": "What do you watch most closely when you’re making those financial decisions?"
+      "question": "That’s quite a bit to keep track of. Which number tells you the most about how things are going?",
+      "anchor": "looking after the finances",
+      "follow": "How do you decide when there’s room to spend a little more?"
     },
     {
       "key": "solitude",
@@ -99,19 +136,38 @@
         "weekend alone",
         "evening alone",
         "time to myself",
-        "staying home"
+        "staying home",
+        "on my own",
+        "time on my own",
+        "solo",
+        "weekends alone"
       ],
-      "question": "What do you enjoy doing most when you have a stretch of time to yourself?"
+      "question": "What’s different for you when you have that time to yourself?",
+      "anchor": "time to yourself",
+      "priority": 1
     },
     {
       "key": "road",
       "terms": [
-        "marathon",
         "training for",
         "race day",
-        "workout"
+        "workout",
+        "exercise",
+        "fitness",
+        "cycling",
+        "swimming",
+        "jogging",
+        "gym",
+        "run a marathon",
+        "running a marathon",
+        "half marathon",
+        "ran a marathon",
+        "i run",
+        "long run"
       ],
-      "question": "What’s a part of training that surprised you?"
+      "question": "How does the rest of your day feel after you’ve been active?",
+      "anchor": "exercise",
+      "follow": "Where do you like to go when you want to get moving?"
     },
     {
       "key": "research",
@@ -121,9 +177,28 @@
         "samples",
         "analyze",
         "analyse",
-        "measurements"
+        "measurements",
+        "research",
+        "investigating",
+        "experiments",
+        "tested",
+        "comparing",
+        "data analysis",
+        "researching",
+        "lab work",
+        "lab results",
+        "thesis",
+        "dissertation",
+        "fieldwork",
+        "study of",
+        "laboratory",
+        "experimentation",
+        "hypothesis"
       ],
-      "question": "What are you hoping to find out from those results?"
+      "question": "If you could settle one question with that research, which would it be?",
+      "anchor": "your research",
+      "follow": "How would you recognize a result worth looking at twice?",
+      "priority": 1
     },
     {
       "key": "tutor",
@@ -132,9 +207,25 @@
         "i'm teaching",
         "mentoring",
         "teaching a",
-        "teaching the"
+        "teaching the",
+        "i taught",
+        "i tutor",
+        "i coach",
+        "i mentor",
+        "tutoring",
+        "coaching",
+        "i train",
+        "taught a",
+        "teaching my",
+        "teaching beginners",
+        "training a",
+        "teaching people",
+        "mentored"
       ],
-      "question": "What’s something you used to find hard that you can now help someone else with?"
+      "question": "How do you tell when an idea has clicked for someone?",
+      "anchor": "teaching",
+      "follow": "Which part is hardest to put into words when you show someone how to do it?",
+      "priority": 2
     },
     {
       "key": "leader",
@@ -143,9 +234,22 @@
         "i led",
         "leading a",
         "managed a team",
-        "took charge"
+        "took charge",
+        "leading the",
+        "i manage a team",
+        "i supervise",
+        "reporting to me",
+        "i oversee",
+        "my staff",
+        "the manager",
+        "supervising",
+        "i delegate",
+        "i delegated"
       ],
-      "question": "How did you know what people needed from you as a leader?"
+      "question": "How do you decide what to handle yourself and what to leave to the others?",
+      "anchor": "coordinating people",
+      "follow": "Who do you turn to when you’re unsure how to handle something?",
+      "priority": 1
     },
     {
       "key": "studytime",
@@ -154,9 +258,16 @@
         "learning to",
         "studying",
         "online course",
-        "lessons"
+        "lessons",
+        "learning a",
+        "practicing",
+        "practising",
+        "taking a course",
+        "i study"
       ],
-      "question": "What made you decide to learn that in the first place?"
+      "question": "What was the first thing that made you curious about the subject?",
+      "anchor": "what you’re learning",
+      "follow": "How do you tell when you’re making progress?"
     },
     {
       "key": "house",
@@ -164,9 +275,15 @@
         "home life",
         "dinner",
         "with my family",
-        "school day"
+        "school day",
+        "at home",
+        "around the house",
+        "my family",
+        "my partner",
+        "my spouse"
       ],
-      "question": "What’s the part of your day at home you look forward to most?"
+      "question": "What does a good evening at home look like for you?",
+      "anchor": "your time at home"
     },
     {
       "key": "change",
@@ -178,7 +295,9 @@
         "let go from",
         "company closed"
       ],
-      "question": "That’s a lot of change to take in. What part of your day changed the most?"
+      "question": "That’s a lot to take in. How are you finding your way through the change?",
+      "anchor": "a change at work",
+      "priority": 4
     },
     {
       "key": "transition",
@@ -187,9 +306,16 @@
         "retirement",
         "changed careers",
         "switched careers",
-        "changing careers"
+        "changing careers",
+        "took a new job",
+        "quit my job",
+        "started a new job",
+        "left my job",
+        "graduated"
       ],
-      "question": "What has been the biggest surprise about this new stage of your life?"
+      "question": "How has the rhythm of your day changed?",
+      "anchor": "changing roles",
+      "priority": 2
     },
     {
       "key": "strain",
@@ -200,9 +326,17 @@
         "burnt out",
         "putting out fires",
         "worn out",
-        "drained"
+        "drained",
+        "stressed",
+        "no energy",
+        "running on empty",
+        "tiring",
+        "exhausting",
+        "draining"
       ],
-      "question": "That sounds tiring. What, if anything, gives you a little space to catch your breath?"
+      "question": "That sounds tiring. What, if anything, gives you a little space to catch your breath?",
+      "anchor": "feeling worn out",
+      "priority": 4
     },
     {
       "key": "healthcare",
@@ -211,9 +345,15 @@
         "night shifts",
         "working nights",
         "on call",
-        "rotating shifts"
+        "rotating shifts",
+        "late shifts",
+        "early shift",
+        "working weekends",
+        "swing shift",
+        "work nights"
       ],
-      "question": "How does that schedule fit with the life you want outside work?"
+      "question": "How does that schedule fit with the life you want outside work?",
+      "anchor": "your working hours"
     },
     {
       "key": "uncertainty",
@@ -223,9 +363,20 @@
         "hard to decide",
         "can't decide",
         "not sure whether",
-        "thinking about quitting"
+        "thinking about quitting",
+        "not sure if",
+        "have not decided",
+        "haven't decided",
+        "on the one hand",
+        "in two minds",
+        "i wonder if",
+        "undecided",
+        "i don't know if",
+        "i don't know whether"
       ],
-      "question": "It sounds like you’re weighing a few things. What would be hardest to give up?"
+      "question": "Which way are you leaning at the moment, if either?",
+      "anchor": "a choice you’re considering",
+      "priority": 4
     },
     {
       "key": "family",
@@ -235,9 +386,21 @@
         "school pickup",
         "pick up my kids",
         "school run",
-        "after school"
+        "after school",
+        "school plays",
+        "co-parenting",
+        "parenting",
+        "school events",
+        "raising kids",
+        "child care",
+        "nursery",
+        "co-parent",
+        "school play",
+        "school activities"
       ],
-      "question": "What part of the day would you most like to keep free for them?"
+      "question": "How would you like to divide up your time if the schedule were up to you?",
+      "anchor": "family logistics",
+      "priority": 2
     },
     {
       "key": "fear",
@@ -246,9 +409,16 @@
         "scared",
         "nervous",
         "frightened",
-        "afraid"
+        "afraid",
+        "i worry",
+        "i am worried",
+        "i'm worried",
+        "anxious",
+        "feeling uneasy"
       ],
-      "question": "What helped you decide what to do next, even with that uncertainty?"
+      "question": "If you feel like talking about it, what’s been on your mind most?",
+      "anchor": "a moment of uncertainty",
+      "priority": 4
     },
     {
       "key": "changes",
@@ -257,9 +427,13 @@
         "relocated",
         "new town",
         "new city",
-        "new country"
+        "new country",
+        "moved here",
+        "just moved",
+        "moving to"
       ],
-      "question": "What’s the first thing that made the new place feel a bit more like home?"
+      "question": "What’s the first thing you look for in a new place?",
+      "anchor": "moving somewhere new"
     },
     {
       "key": "project",
@@ -269,9 +443,14 @@
         "own business",
         "side hustle",
         "after work",
-        "spare time"
+        "spare time",
+        "project of my own",
+        "my own company",
+        "my own shop"
       ],
-      "question": "Which part of it do you look forward to even after a long day?"
+      "question": "How did you settle on spending your time on this?",
+      "anchor": "your own project",
+      "follow": "If you had a few more hours for it, where would they go?"
     },
     {
       "key": "quiet",
@@ -281,9 +460,20 @@
         "alone in",
         "alone with",
         "quiet time",
-        "own company"
+        "own company",
+        "work alone",
+        "working alone",
+        "alone at",
+        "alone on",
+        "need space",
+        "recharge alone",
+        "quiet evenings",
+        "my own space",
+        "work by myself"
       ],
-      "question": "What happens in that quiet time that you’d miss if it disappeared?"
+      "question": "When you get that space to yourself, what comes more easily?",
+      "anchor": "quiet time",
+      "priority": 1
     },
     {
       "key": "commute",
@@ -291,9 +481,15 @@
         "driving",
         "commute",
         "train ride",
-        "on the road"
+        "on the road",
+        "riding",
+        "cycling to",
+        "on my way",
+        "train journey",
+        "train to work"
       ],
-      "question": "What do you find yourself thinking about along the way?"
+      "question": "What do you find yourself thinking about along the way?",
+      "anchor": "time on the move"
     },
     {
       "key": "animals",
@@ -303,9 +499,27 @@
         "birds",
         "river",
         "creek",
-        "animals"
+        "animals",
+        "nature",
+        "mountains",
+        "outdoors",
+        "hiking",
+        "out in the woods",
+        "birdwatching",
+        "camping",
+        "fishing",
+        "trails",
+        "garden",
+        "photographing",
+        "backpacking",
+        "gardening",
+        "get outside",
+        "getting outside",
+        "woods"
       ],
-      "question": "What’s one sight you wish you could have shown someone else?"
+      "question": "What tends to catch your eye first when you’re outside?",
+      "anchor": "time outdoors",
+      "follow": "If I went along, what would you want to point out?"
     },
     {
       "key": "book",
@@ -314,21 +528,47 @@
         "paperbacks",
         "fiction",
         "biographies",
-        "detective stories"
+        "detective stories",
+        "novel",
+        "books",
+        "reading",
+        "i read",
+        "i've read",
+        "book club",
+        "library"
       ],
-      "question": "Was there a character you found yourself thinking about after you’d finished reading?"
+      "question": "Which bit of a story tends to stay with you long after you’ve put the book down?",
+      "anchor": "your reading",
+      "follow": "Where do you look for the next thing to read?"
     },
     {
       "key": "teamwork",
       "terms": [
         "teammates",
         "small group",
-        "together",
         "working in a team",
         "group chat",
-        "collaborating"
+        "collaborating",
+        "team",
+        "coworkers",
+        "co-workers",
+        "colleagues",
+        "teamwork",
+        "we work",
+        "group project",
+        "brainstorm",
+        "partnered with",
+        "working alongside",
+        "collaboration",
+        "working together",
+        "collaborative",
+        "working with a",
+        "brainstorming",
+        "group of"
       ],
-      "question": "What do the others bring out in you that you might not notice on your own?"
+      "question": "When everyone’s together, how do ideas usually get started?",
+      "anchor": "working with others",
+      "follow": "How does your part change depending on who you’re working with?"
     },
     {
       "key": "study",
@@ -338,9 +578,21 @@
         "certification",
         "going back to school",
         "night classes",
-        "degree"
+        "degree",
+        "training course",
+        "university",
+        "college",
+        "studying for",
+        "class on",
+        "enrolled",
+        "online classes",
+        "evening classes",
+        "night school",
+        "my studies",
+        "university degree"
       ],
-      "question": "What would you like to be able to do with what you learn?"
+      "question": "What would you like to be able to do with what you learn?",
+      "anchor": "your studies"
     },
     {
       "key": "models",
@@ -349,9 +601,23 @@
         "machine learning",
         "data science",
         "neural networks",
-        "large language models"
+        "large language models",
+        "ai research",
+        "ml research",
+        "training models",
+        "statistical models",
+        "deep learning",
+        "training data",
+        "machine learning algorithms",
+        "ml",
+        "nlp",
+        "neural network",
+        "ml models"
       ],
-      "question": "What’s a result you’ve seen that made you want to dig deeper?"
+      "question": "What’s a result you’ve seen that made you want to dig deeper?",
+      "anchor": "machine learning",
+      "follow": "If you could run one more experiment today, what would you try?",
+      "priority": 1
     },
     {
       "key": "prototype",
@@ -359,19 +625,38 @@
         "beta",
         "prototype",
         "first version",
-        "trial run"
+        "trial run",
+        "prototypes",
+        "test run",
+        "pilot project",
+        "pilot study",
+        "iteration"
       ],
-      "question": "What did people actually do with that first version?"
+      "question": "Once you had something to try out, what did you want to learn from it?",
+      "anchor": "trying out new ideas",
+      "priority": 1
     },
     {
       "key": "users",
       "terms": [
         "customers",
         "clients",
-        "interviewed",
-        "feedback"
+        "feedback",
+        "customer",
+        "client",
+        "users",
+        "complaints",
+        "refunds",
+        "customer service",
+        "managing accounts",
+        "manage accounts",
+        "customer relations",
+        "public relations"
       ],
-      "question": "What did you hear from them that changed your approach?"
+      "question": "What’s one thing you’d like customers to feel comfortable telling you?",
+      "anchor": "conversations with customers",
+      "follow": "How do you know when you’ve understood what someone needs?",
+      "priority": 1
     },
     {
       "key": "making",
@@ -380,9 +665,26 @@
         "watercolor",
         "portraits",
         "sketchbook",
-        "illustrations"
+        "illustrations",
+        "paint",
+        "drawing",
+        "landscapes",
+        "portrait",
+        "photography",
+        "sketching",
+        "sketches",
+        "illustration",
+        "printmaking",
+        "art galleries",
+        "museum",
+        "museums",
+        "galleries",
+        "art class",
+        "watercolor class"
       ],
-      "question": "What’s a detail in your work you’d want someone to look at twice?"
+      "question": "What’s a detail in your work you’d want someone to look at twice?",
+      "anchor": "your art",
+      "follow": "Which part of your process would surprise someone who only saw the finished work?"
     },
     {
       "key": "music",
@@ -392,18 +694,55 @@
         "piano",
         "singing",
         "drums",
-        "violin"
+        "violin",
+        "music",
+        "musician",
+        "choir",
+        "composing",
+        "songs",
+        "songwriting",
+        "rehearsals",
+        "flute",
+        "cello",
+        "percussion",
+        "ukulele",
+        "orchestra",
+        "bass",
+        "chords",
+        "concerts",
+        "harmonies",
+        "melodies",
+        "melody",
+        "theory of music",
+        "an instrument",
+        "music theory",
+        "solo performance",
+        "musical instruments"
       ],
-      "question": "What’s one piece of music that feels different now that you’ve tried playing it?"
+      "question": "Is there a piece of music you’d like me to hear to understand what draws you in?",
+      "anchor": "music",
+      "follow": "If you had some music on in the background right now, what would it be?",
+      "priority": 1
     },
     {
       "key": "learning",
       "terms": [
         "taught myself",
         "teaching myself",
-        "learning to"
+        "learning to",
+        "teach myself",
+        "self-taught",
+        "self taught",
+        "learnt to",
+        "learning how",
+        "i learned",
+        "mastering",
+        "taught myself to"
       ],
-      "question": "What did it feel like the first time a tricky part came together?"
+      "question": "How did you find a way to practice that works for you?",
+      "anchor": "learning something new",
+      "follow": "What would you like to try with that new skill?",
+      "priority": 1
     },
     {
       "key": "clients",
@@ -411,9 +750,19 @@
         "contract",
         "contracts",
         "negotiated",
-        "closed a deal"
+        "closed a deal",
+        "negotiation",
+        "negotiating",
+        "signed a deal",
+        "signed the deal",
+        "sales contract",
+        "closed the deal",
+        "a sale",
+        "selling"
       ],
-      "question": "Which part of the negotiation did you find most interesting?"
+      "question": "Which part of the negotiation gave you the most to think about?",
+      "anchor": "negotiating deals",
+      "follow": "Which part of the deal mattered most to you?"
     },
     {
       "key": "planning",
@@ -422,19 +771,41 @@
         "schedule",
         "calendar",
         "spreadsheets",
-        "routine"
+        "routine",
+        "spreadsheet",
+        "planning",
+        "organized",
+        "organised",
+        "keeping track",
+        "tracker",
+        "i plan",
+        "i keep track",
+        "color coded"
       ],
-      "question": "Where do you still like to leave room for surprises?"
+      "question": "How do you decide what needs a plan and what can wait?",
+      "anchor": "how you plan",
+      "follow": "Where, if anywhere, do you like to leave room for surprises?"
     },
     {
       "key": "competition",
       "terms": [
         "competition",
-        "race",
-        "marathon",
-        "tournament"
+        "tournament",
+        "race day",
+        "races",
+        "competing",
+        "compete",
+        "soccer",
+        "football",
+        "basketball",
+        "tennis",
+        "running a race",
+        "won a race",
+        "racing",
+        "coached"
       ],
-      "question": "What mattered to you about taking part, apart from the result?"
+      "question": "What catches your attention when the competition gets close?",
+      "anchor": "competition"
     },
     {
       "key": "travel",
@@ -443,9 +814,25 @@
         "countries",
         "travelling",
         "traveling",
-        "journey"
+        "journey",
+        "i travel",
+        "visited",
+        "travel",
+        "traveled",
+        "travelled",
+        "a trip",
+        "my trip",
+        "a vacation",
+        "explore",
+        "a flight",
+        "road trip",
+        "touring",
+        "travels",
+        "i went to"
       ],
-      "question": "Which place turned out to be the least like what you had imagined?"
+      "question": "When you think of those places, what detail comes to mind first?",
+      "anchor": "travel",
+      "follow": "How do you choose what to explore once you’re there?"
     },
     {
       "key": "helping",
@@ -453,9 +840,24 @@
         "volunteer",
         "volunteering",
         "shelter",
-        "charity"
+        "charity",
+        "volunteered",
+        "helping out",
+        "food bank",
+        "mutual aid",
+        "nonprofit",
+        "homeless",
+        "fundraiser",
+        "donating",
+        "unpaid",
+        "mutual-aid",
+        "volunteer work",
+        "helping others"
       ],
-      "question": "What was the moment that made you want to come back?"
+      "question": "How did this particular cause come onto your radar?",
+      "anchor": "lending a hand",
+      "follow": "What sort of help do you most like giving?",
+      "priority": 2
     },
     {
       "key": "accuracy",
@@ -463,9 +865,14 @@
         "precision",
         "details",
         "perfect",
-        "exactly"
+        "exactly",
+        "just right",
+        "meticulous",
+        "quality control",
+        "attention to detail"
       ],
-      "question": "How do you know when you’re happy enough with the result?"
+      "question": "How do you know when you’re happy enough with the result?",
+      "anchor": "attention to detail"
     },
     {
       "key": "teaching",
@@ -473,9 +880,24 @@
         "mentoring",
         "teaching",
         "tutoring",
-        "coaching"
+        "coaching",
+        "helping someone learn",
+        "training people",
+        "teaching others",
+        "young students",
+        "pupils",
+        "apprentices",
+        "my students",
+        "kids in my class",
+        "coached",
+        "teach him",
+        "teach her",
+        "i train",
+        "mentee",
+        "trainees"
       ],
-      "question": "Can you remember the first time you saw someone use what you’d shown them?"
+      "question": "What’s something you understand better now that you’ve tried explaining it?",
+      "anchor": "sharing what you know"
     },
     {
       "key": "progress",
@@ -484,9 +906,21 @@
         "failures",
         "rejection",
         "rejected",
-        "try again"
+        "try again",
+        "setbacks",
+        "failed attempts",
+        "retry",
+        "didn't work",
+        "kept trying",
+        "starting over",
+        "second attempt",
+        "refused to give up",
+        "kept going",
+        "still trying"
       ],
-      "question": "What made you decide whether to give it another go?"
+      "question": "How do you decide when it’s worth another go?",
+      "anchor": "trying again",
+      "priority": 1
     },
     {
       "key": "rules",
@@ -494,9 +928,15 @@
         "fairness",
         "equality",
         "justice",
-        "unfair"
+        "unfair",
+        "equal chance",
+        "treated differently",
+        "treated equally",
+        "fair treatment",
+        "equal opportunity"
       ],
-      "question": "What would have felt fair to you in that situation?"
+      "question": "How would you want people to handle that kind of situation?",
+      "anchor": "fairness"
     },
     {
       "key": "community",
@@ -504,9 +944,21 @@
         "community",
         "neighborhood",
         "neighbours",
-        "neighbors"
+        "neighbors",
+        "neighbourhood",
+        "local group",
+        "local council",
+        "around town",
+        "community center",
+        "our town",
+        "local club",
+        "communities",
+        "society",
+        "for others",
+        "give back"
       ],
-      "question": "What do you think made people willing to get involved?"
+      "question": "What would you like to see happen where you live?",
+      "anchor": "your community"
     },
     {
       "key": "startup",
@@ -515,18 +967,636 @@
         "start-up",
         "launching",
         "launched",
-        "started a company"
+        "started a company",
+        "starting a company",
+        "started my own",
+        "started a business",
+        "founded",
+        "co-founded",
+        "business owner"
       ],
-      "question": "What was the moment when it started to feel real?"
+      "question": "How did the idea for the business first take shape?",
+      "anchor": "starting a business",
+      "follow": "Which part of getting started has taken most of your attention?"
     },
     {
       "key": "job",
       "terms": [
         "at work",
         "my job",
-        "career"
+        "career",
+        "work life",
+        "workplace",
+        "i work",
+        "profession",
+        "new role",
+        "working as",
+        "independent",
+        "part time job",
+        "part-time job",
+        "freelancing"
       ],
-      "question": "What would you like to do more of in a typical working week?"
+      "question": "What would you like to do more of in a typical working week?",
+      "anchor": "work"
+    },
+    {
+      "key": "meeting",
+      "terms": [
+        "strangers",
+        "parties",
+        "meeting people",
+        "new people",
+        "met someone",
+        "talking to people",
+        "socializing",
+        "socialising",
+        "conversations",
+        "networking event"
+      ],
+      "anchor": "meeting people",
+      "question": "What kinds of conversations leave you wanting a little more time?"
+    },
+    {
+      "key": "socialspace",
+      "terms": [
+        "crowds",
+        "one-on-one",
+        "one on one",
+        "small gatherings",
+        "small groups",
+        "exhaust me",
+        "wear me out",
+        "drain me",
+        "crowded places",
+        "large crowds"
+      ],
+      "anchor": "time with people",
+      "question": "Who do you feel most at ease talking to?",
+      "priority": 2
+    },
+    {
+      "key": "tradeoff",
+      "terms": [
+        "turned down",
+        "passed up",
+        "gave up",
+        "opted for",
+        "instead of",
+        "had to choose",
+        "a choice between",
+        "traded",
+        "over a higher",
+        "took a pay cut",
+        "equity",
+        "weighed",
+        "trade-off",
+        "decided against"
+      ],
+      "anchor": "a trade-off",
+      "question": "What tipped the balance for you when you weighed those options?",
+      "priority": 1
+    },
+    {
+      "key": "autonomy",
+      "terms": [
+        "freedom",
+        "independence",
+        "flexibility",
+        "my own hours",
+        "my own decisions",
+        "autonomy",
+        "flexible hours",
+        "set my own"
+      ],
+      "anchor": "your independence",
+      "question": "If you could make just one part of the day entirely your own, which would it be?"
+    },
+    {
+      "key": "languages",
+      "terms": [
+        "language",
+        "languages",
+        "vocabulary",
+        "translating",
+        "translation",
+        "interpreter",
+        "translator",
+        "dialect",
+        "bilingual",
+        "grammar",
+        "fluently",
+        "linguistics",
+        "second language",
+        "sign language",
+        "language app",
+        "tutor",
+        "pronunciation",
+        "phrases",
+        "fluent",
+        "speak a language"
+      ],
+      "anchor": "languages",
+      "question": "When has it mattered to you to get a phrase just right?"
+    },
+    {
+      "key": "writing",
+      "terms": [
+        "writing",
+        "novella",
+        "short stories",
+        "screenplay",
+        "screenplays",
+        "i write",
+        "i wrote",
+        "i'm writing",
+        "poetry",
+        "poems",
+        "my book",
+        "my novel",
+        "my blog",
+        "a chapter",
+        "writing songs"
+      ],
+      "anchor": "writing",
+      "question": "How would I recognize your voice in something you’ve written?",
+      "follow": "Where do your ideas usually begin?"
+    },
+    {
+      "key": "film",
+      "terms": [
+        "cinema",
+        "movies",
+        "films",
+        "theater",
+        "theatre",
+        "at the movies",
+        "watching a movie",
+        "watching a film",
+        "documentaries"
+      ],
+      "anchor": "films",
+      "question": "Which scene would you show someone who wanted to get a sense of your taste?"
+    },
+    {
+      "key": "media",
+      "terms": [
+        "podcasts",
+        "podcast",
+        "audio books",
+        "audiobooks",
+        "radio shows",
+        "radio show"
+      ],
+      "anchor": "what you listen to",
+      "question": "Where does your mind go once you’ve finished listening?"
+    },
+    {
+      "key": "filmwork",
+      "terms": [
+        "editing",
+        "video editing",
+        "short films",
+        "filming",
+        "my film",
+        "my movie",
+        "making films",
+        "camera work"
+      ],
+      "anchor": "making films",
+      "question": "What would you want someone to notice about a scene you put together?",
+      "priority": 1
+    },
+    {
+      "key": "history",
+      "terms": [
+        "history",
+        "historical",
+        "archaeology",
+        "archive",
+        "archives",
+        "archaeological",
+        "historic",
+        "the past",
+        "philosophy",
+        "ancient",
+        "old records",
+        "old letters",
+        "journal",
+        "genealogy",
+        "family tree",
+        "antique",
+        "heritage"
+      ],
+      "anchor": "the past",
+      "question": "What first made that period feel real to you?",
+      "follow": "If you could ask someone from that time a question, what would it be?",
+      "priority": 1
+    },
+    {
+      "key": "repair",
+      "terms": [
+        "i fix",
+        "i repair",
+        "fixing",
+        "repairing",
+        "maintenance",
+        "restoring",
+        "building furniture",
+        "mechanical",
+        "working with my hands",
+        "hands-on work",
+        "repair work",
+        "repairs",
+        "i repaired",
+        "i fixed"
+      ],
+      "anchor": "fixing things",
+      "question": "How do you work out where to start when something needs fixing?",
+      "follow": "What do you notice about the way things are made now?"
+    },
+    {
+      "key": "choice",
+      "terms": [
+        "risk",
+        "risks",
+        "risky",
+        "taking a chance",
+        "without a backup plan",
+        "took a chance",
+        "uncertainty",
+        "mortgage",
+        "took a leap",
+        "gamble",
+        "took the chance"
+      ],
+      "anchor": "taking chances",
+      "question": "How did you decide how much uncertainty you could live with?",
+      "follow": "Which part felt most uncertain at the time?",
+      "priority": 2
+    },
+    {
+      "key": "confidence",
+      "terms": [
+        "trust",
+        "rely on",
+        "trusted",
+        "benefit of the doubt",
+        "wary",
+        "earn my trust"
+      ],
+      "anchor": "learning to trust",
+      "question": "What helps you decide how much to rely on someone?"
+    },
+    {
+      "key": "reason",
+      "terms": [
+        "sources",
+        "evidence",
+        "weighing",
+        "reliable",
+        "arguments",
+        "claims",
+        "points of view",
+        "different perspectives",
+        "perspective",
+        "convinced"
+      ],
+      "anchor": "weighing evidence",
+      "question": "How do you decide when you’ve heard enough to make up your mind?"
+    },
+    {
+      "key": "hands",
+      "terms": [
+        "building a",
+        "i made",
+        "i created",
+        "making a",
+        "i designed",
+        "designing",
+        "working on a",
+        "i'm making",
+        "working on my",
+        "i'm building",
+        "putting together"
+      ],
+      "anchor": "a project in progress",
+      "question": "What’s one detail you’d love to get just right?"
+    },
+    {
+      "key": "technical",
+      "terms": [
+        "programming",
+        "coding",
+        "software",
+        "debugging",
+        "writing code",
+        "hardware",
+        "developer",
+        "programmer",
+        "automation",
+        "coding projects"
+      ],
+      "anchor": "working with technology",
+      "question": "Which part of the problem is taking up the most room in your head?"
+    },
+    {
+      "key": "food",
+      "terms": [
+        "i cook",
+        "cooking",
+        "baking",
+        "recipe",
+        "recipes",
+        "kitchen",
+        "food",
+        "bread",
+        "bakery",
+        "chef",
+        "i bake"
+      ],
+      "anchor": "the kitchen",
+      "question": "What do you pay closest attention to as you’re making it?"
+    },
+    {
+      "key": "time",
+      "terms": [
+        "decades",
+        "years from now",
+        "next generation",
+        "future generations",
+        "long term",
+        "long-term plans",
+        "optimistic",
+        "my goals",
+        "i hope",
+        "in ten years",
+        "long term plans"
+      ],
+      "anchor": "looking ahead",
+      "question": "What’s something you hope to see happen?"
+    },
+    {
+      "key": "ease",
+      "terms": [
+        "unwind",
+        "clear my head",
+        "clears my head",
+        "decompress",
+        "relax",
+        "relaxing",
+        "calms me",
+        "recharge",
+        "switch off",
+        "reset",
+        "helps me breathe",
+        "clear my mind",
+        "calm me",
+        "to relax",
+        "settles me",
+        "escape",
+        "winding down"
+      ],
+      "anchor": "winding down",
+      "question": "How can you tell when you’re starting to unwind?",
+      "priority": 3
+    },
+    {
+      "key": "joy",
+      "terms": [
+        "the best part",
+        "favorite part",
+        "favourite part",
+        "look forward to",
+        "favorite thing",
+        "i love",
+        "couldn't stop",
+        "can't stop",
+        "can't put",
+        "lost track of time",
+        "felt so good",
+        "made my day"
+      ],
+      "anchor": "something you enjoy",
+      "question": "What’s the part you’d happily lose track of time doing?",
+      "priority": -1
+    },
+    {
+      "key": "stress",
+      "terms": [
+        "was stressful",
+        "hardest part",
+        "difficult time",
+        "was really hard",
+        "frustrating",
+        "frustrated",
+        "upsetting",
+        "angry",
+        "stressed out",
+        "was upset",
+        "upset me",
+        "uncomfortable"
+      ],
+      "anchor": "something difficult",
+      "question": "What would have helped most in that moment?",
+      "priority": 3
+    },
+    {
+      "key": "disagreement",
+      "terms": [
+        "argument",
+        "arguing",
+        "disagreement",
+        "conflict",
+        "mediation",
+        "dispute",
+        "disagreed",
+        "disagreements",
+        "resolve",
+        "compromise",
+        "bridge the gap"
+      ],
+      "anchor": "a disagreement",
+      "question": "Was there a point where you started to see the other person’s side?"
+    },
+    {
+      "key": "logistics",
+      "terms": [
+        "suppliers",
+        "deliveries",
+        "logistics",
+        "inventory",
+        "warehouse",
+        "orders",
+        "shipments",
+        "dispatch",
+        "coordinating",
+        "scheduling"
+      ],
+      "anchor": "keeping things running",
+      "question": "Which part needs your attention most when plans change?"
+    },
+    {
+      "key": "staff",
+      "terms": [
+        "interviewing candidates",
+        "hiring",
+        "hired",
+        "recruiting",
+        "onboarding",
+        "new hires",
+        "first employees",
+        "interview candidates"
+      ],
+      "anchor": "bringing people on board",
+      "question": "What do you hope someone new will notice in their first week?"
+    },
+    {
+      "key": "promotion",
+      "terms": [
+        "marketing",
+        "advertising",
+        "ads",
+        "branding",
+        "promotion",
+        "campaigns",
+        "campaign"
+      ],
+      "anchor": "getting the word out",
+      "question": "How do you know when a message has reached the right people?"
+    },
+    {
+      "key": "stability",
+      "terms": [
+        "stable",
+        "stability",
+        "reliable income",
+        "predictable",
+        "security",
+        "steady income",
+        "steady job",
+        "steady work"
+      ],
+      "anchor": "stability",
+      "question": "What would you most like to be able to count on?"
+    },
+    {
+      "key": "improvising",
+      "terms": [
+        "improvise",
+        "without a plan",
+        "without planning",
+        "go with the flow",
+        "on the fly",
+        "play it by ear",
+        "last minute",
+        "last-minute",
+        "jump right in",
+        "jumping into",
+        "i am spontaneous",
+        "i like being spontaneous",
+        "never plan"
+      ],
+      "anchor": "leaving room to improvise",
+      "question": "What do you like about figuring it out as you go?",
+      "priority": 1
+    },
+    {
+      "key": "studygroup",
+      "terms": [
+        "study group",
+        "study partner",
+        "classmates",
+        "school friends",
+        "we study"
+      ],
+      "anchor": "learning with others",
+      "question": "When you work through something together, who usually asks the first question?"
+    },
+    {
+      "key": "recovery",
+      "terms": [
+        "under pressure",
+        "stressful",
+        "stay calm",
+        "cool head",
+        "stayed calm",
+        "keep calm",
+        "i panic",
+        "when things go wrong"
+      ],
+      "anchor": "getting through a difficult moment",
+      "question": "When things start to get tense, what do you notice first?"
+    }
+  ],
+  "uncertain": [
+    "We can leave that open. Which part, if any, draws you in?",
+    "There’s no need to decide. What made you wonder about it?",
+    "If you tried it just once, what would you want to find out?",
+    "What would help you get a feel for it, if you wanted to?"
+  ],
+  "pairs": [
+    {
+      "themes": [
+        "research",
+        "teamwork"
+      ],
+      "question": "When you and your team are exploring a question, what part do you usually take on?"
+    },
+    {
+      "themes": [
+        "studytime",
+        "languages"
+      ],
+      "question": "Who would you most like to have a conversation with in that language?"
+    },
+    {
+      "themes": [
+        "crafts",
+        "competition"
+      ],
+      "question": "How do you decide when the piece is ready?"
+    },
+    {
+      "themes": [
+        "book",
+        "animals"
+      ],
+      "question": "Is there something you’ve read about that you’d love to see in the wild?"
+    },
+    {
+      "themes": [
+        "tutor",
+        "research"
+      ],
+      "question": "How do you give someone a feel for the kind of questions you’re investigating?"
+    },
+    {
+      "themes": [
+        "music",
+        "studytime"
+      ],
+      "question": "Is there a particular piece you’d love to be able to play?"
+    },
+    {
+      "themes": [
+        "teamwork",
+        "teaching"
+      ],
+      "question": "When you coach a group, what do you watch for first?"
+    },
+    {
+      "themes": [
+        "studytime",
+        "research"
+      ],
+      "question": "What are you hoping to discover as you dig into it?"
+    },
+    {
+      "themes": [
+        "teamwork",
+        "quiet"
+      ],
+      "question": "What goes better with other people around, and what works better on your own?"
     }
   ]
 }

@@ -15,6 +15,8 @@ const boardModes=['toolVSS','wireVSS','toolLLM']
 const override=new URL(location.href).searchParams.get('mode')
 // Respect explicit local links, even on reload. Start a fresh URL to apply new settings.
 if(boardModes.includes(override))prefs.mode=override
+const params=new URL(location.href).searchParams
+if(['rvss','brainvss'].includes(params.get('reader')))prefs.reader=params.get('reader')
 const external=!!manifest.active&&prefs.mode==='apiLLM'
 if(!external&&(prefs.mode==='apiLLM'||manifest.active&&!manifest.active[prefs.mode]))prefs.mode='toolVSS'
 const api=external?await import('./model-comparison/api-settings.mjs?v=ce85e76758bfaa5d'):null
@@ -39,8 +41,31 @@ const input=el('message'),log=el('log')
 const turns=[]
 let worker,busy=true,ready=false,waiting
 const languages=attachLanguages({select:el('chat-language'),note:el('language-note'),input,onChange:update})
-const game=!external&&webmeet.profileGroups?attachProfile(webmeet.profileGroups,webmeet.frameworks):null
+const game=webmeet.profileGroups?attachProfile(webmeet.profileGroups,webmeet.frameworks):null
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
+const detector=el('profile-strategy')
+el('detector-control').hidden=!game
+if(external){
+  detector.add(new Option('Off','off'),0)
+  detector.add(new Option('apiLLM · external','apiLLM'))
+  detector.value='off'
+  el('profile-notice').hidden=true
+}else if(['mini','toolVSS','wireVSS'].includes(params.get('profile')))detector.value=params.get('profile')
+const detectorLabel=()=>detector.value==='mini'?'MiniLM':detector.value==='apiLLM'?'apiLLM':readerName+' → '+detector.value
+let previousDetector=detector.value
+detector.onchange=()=>{
+  if(detector.value==='apiLLM'&&!confirm('Send each new message in English and the public axis descriptions to your configured API provider? This also sends translated text in syntax mode. API charges may apply.'))detector.value=previousDetector
+  previousDetector=detector.value
+  el('profile-notice').hidden=detector.value==='off'
+  el('profile-provider').hidden=detector.value!=='apiLLM'
+  el('profile-provider').textContent='API profiling sends each new message in English to your provider. Prior profile answers and charts stay here.'
+  if(!external){
+    const url=new URL(location.href)
+    url.searchParams.set('profile',detector.value)
+    history.replaceState(null,'',url)
+  }
+  update()
+}
 el('active-reader').textContent=directNL?'NL Direct · '+readerName+' values':readerName+' · syntax'
 el('active-mode').textContent=prefs.mode
 el('active-mode').title=active?.label??prefs.mode
@@ -80,10 +105,11 @@ const voice=attachDictation({button:el('mic'),input,note:el('voice-note'),onChan
 
 function update(){
   const locked=busy||voice.listening||languages.busy
+  detector.disabled=locked||spoken.length>0
   el('chat-language').disabled=busy||voice.listening||spoken.length>0
   voice.lock(busy||languages.busy)
   input.readOnly=locked
-  input.maxLength=game?1400:420
+  input.maxLength=game&&detector.value!=='off'?1400:420
   el('mode-title').textContent=prefs.mode+' · '+languageName(languages.code)
   input.placeholder='Message in '+languageName(languages.code)+'…'
   el('queued').textContent=spoken.length?spoken.length+' queued':''
@@ -118,18 +144,23 @@ async function translateReply(text){
     return text
   }
 }
-function profileReply(text){
+function profileReply(text,turn){
   if(!text)return
   el('intro').hidden=true
   const block=node('article','','reply profile-turn')
   const paragraph=node('p',text)
   paragraph.dir='auto'
-  block.append(node('div','Profile · '+prefs.mode,'who'),paragraph)
+  block.append(node('div','Profile · '+detectorLabel(),'who'),paragraph)
+  if(turn?.input?.length||turn?.trace?.length){
+    const details=node('details','','profile-trace')
+    details.append(node('summary','Inspect profile steps'),node('pre',[...turn.input,...turn.trace.map(t=>t.action)].join('\n')))
+    block.append(details)
+  }
   log.append(block)
   scroll()
 }
 function show(turn) {
-  if(turn.profile){profileReply(turn.text);return}
+  if(turn.profile){profileReply(turn.text,turn);return}
   const block=node('article','','reply')
   const title=node('div',turn.apiLines?active.label:turn.failure?'No decoded reply':turn.lesson?'Drawing guide':turn.command?'Diagram tool':prefs.mode,'who')
   block.append(title)
@@ -219,7 +250,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=c895c4d387842f10',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=0c81664b9c106c99',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -369,7 +400,7 @@ async function submit(command,label){
     }
     if(request!==waiting)return
   }
-  worker.postMessage({type:'ask',text:request.english??text,command})
+  worker.postMessage({type:'ask',text:request.english??text,command,profileStrategy:game?detector.value:'off'})
 }
 for(const [id,examples] of [['examples',webmeet.examples],['empty-examples',webmeet.emptyExamples]]){
   for(const {name,label,text} of examples){

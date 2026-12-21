@@ -42,13 +42,19 @@ export default {
     "models/profiling/weights/encoder.zip": "a59bf12a2ca8edd20ef9a94c2a18f3232862b88090fc021d79e63bf0b113d6b0",
     "models/profiling/weights/ratings.json": "4ba42241926390ab06e58d8164eaedac0a1ac5082c0a39a91eb6872e11131ad0",
     "models/profiling/weights/semantics.json": "489423eab2b9d41cbe6ddfc98676b2f6e3ac1de04a1585e8900c7d95a4a5d751",
+    "models/profiling/weights/terms-rvss.json": "366acaa99eb1ff71b33f09a7fb83a98f52b7939b3c9bb5c8ba44453e6aadfeeb",
+    "models/profiling/weights/terms-brainvss.json": "95a41ea8c38b4061a74ad75239fcbfd5961a007d39c191745c4b141534e42acd",
     "wireVMTools/profiling/discovery/policy.json": "63fb0101855f07f4043227454eddd7be0272b39dac4098549ff3d9031c75093f",
+    "models/toolVSS/weights/axes-rvss.zip": "d7df212686fb9312322653c0921eba386589909494e6685af5e5458955061952",
+    "models/toolVSS/weights/axes-brainvss.zip": "b10ee2534b93bd6a3074a06d9ddf9c47eb2605099c755a0eb122071efc535f7f",
     "models/toolVSS/weights/discovery.zip": "712dff14ea54483189fea7533f322cbf0220ff05ef91413003acb0500e4435f8",
+    "models/wireVSS/weights/axes-rvss.zip": "120677dc5f4de0e21514856c1685b6838c5703f29b016f28e3236aa156bc0617",
+    "models/wireVSS/weights/axes-brainvss.zip": "3c61c154386e78a949c4b2dc7fd9c0fac1ab26d374e749196a011d4ec5d0c6a9",
     "models/wireVSS/weights/discovery.zip": "af4cd3e881add7b622f9d28d3f43289da8a176780212f112b640857a1defd83b",
     "wireVMTools/profiling/discovery/axes.json": "20b6e5db9979a7e79392c73a5f4403fe538db723d04fe0fe1e582a22ade3ab93",
-    "wireVMTools/profiling/discovery/prompts.json": "7862b9ea2a7da75f4c2e859e0bd8d5b1bf820900f7e73a47a2ea57799d3cbe27",
+    "wireVMTools/profiling/discovery/prompts.json": "b9f0934065759754e8cee1b2fe476d69463ee37297a859973a7806c3dfdee69a",
     "wireVMTools/profiling/discovery/links.json": "f0a73b16b27dc8ce51b49ada447bdb941df975f1cc78f6b3464f768fcf3f016e",
-    "wireVMTools/profiling/discovery/reflections.json": "00236fdcd5f07ca80bc5145b54ff134cc873a5d080adfad8b0bacf3f0cff91c3",
+    "wireVMTools/profiling/discovery/reflections.json": "f27c0598a8b403b6d2d8b6c5742d8a169387e25402e52e744c3f88f61324a900",
     "wireVMTools/profiling/discovery/frameworks.json": "5f11d6bf547e410319834357f98d475dca5841d97581283247b289f838076fe3"
   },
   "profileGroups": [
@@ -487,7 +493,7 @@ export default {
       ]
     }
   ],
-  "build": "6c83126732c2352b",
+  "build": "f3b4cc9aacd3b470",
   "modules": [
     "diagram",
     "profiling",

@@ -94,3 +94,11 @@
 .profile-basis a{color:inherit}
 .profile-updates{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:.8rem;margin:0 0 9px;color:#49635c}
 #profile-view .profile-updates button{color:var(--tone);padding:3px 8px;font-size:.79rem;border:1px solid color-mix(in srgb,var(--tone) 25%,white);border-radius:16px}
+
+#detector-control{font-size:.8rem;font-weight:600;color:var(--muted)}
+#detector-control select{max-width:10em;margin-left:3px}
+#language-control select{font:inherit;font-size:.82rem;background:white;border:1px solid var(--line);border-radius:7px;padding:4px;color:var(--deep)}
+#profile-provider{font-size:.78rem;color:#774428;margin-bottom:6px}
+.profile-trace{margin-top:6px;font-size:.78rem;color:#515364}
+.profile-trace summary{cursor:pointer}
+.profile-trace pre{white-space:pre-wrap;overflow-wrap:anywhere}

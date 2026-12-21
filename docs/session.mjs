@@ -1,3 +1,4 @@
+import {reading} from './model-comparison/wireVMTools/common/wires.mjs'
 import webmeet from './model-comparison/webmeet.mjs'
 import {support} from './model-comparison/wireVMTools/index.mjs'
 import {verified} from './model-comparison/wireVMTools/common/knowledge-context.mjs'
@@ -51,8 +52,8 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   let activity,cached
   async function getActivity(){
     if(!cached){
-      stage('Loading the local profile model')
-      cached=await support.openActivity('profiling',loadActivityAsset,mode)
+      stage('Preparing Profile')
+      cached=await support.openActivity('profiling',loadActivityAsset,mode,{lazy:true,reader,version:manifest.versions[reader],api})
     }
     return activity=cached
   }
@@ -62,7 +63,6 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   }
   return {
     async profile(control){
-      if(external)throw Error('Choose a local model to use Profile.')
       return (await getActivity()).control(control)
     },
     profileSnapshot:()=>activity?.snapshot(),
@@ -71,15 +71,24 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
     loadWorld(sop){const scene=chat.loadWorld(sop);clearActivity();return scene},
     snapshot:chat.snapshot,undo:chat.undo,redo:chat.redo,
     close:async()=>{activity=undefined;await chat.close?.();await engine.close()},
-    async respond(message,command) {
+    async respond(message,command,profileStrategy=external?'off':'mini') {
       const start=performance.now()
-      const limit=!external&&webmeet.profileAssets?1400:420
+      const limit=profileStrategy!=='off'&&webmeet.profileAssets?1400:420
       if(!message.trim()||(!command&&message.length>limit))throw Error('Use a message of up to '+limit+' characters.')
-      if(!command&&!external)command=chat.shortcut(message)
-      if(!command&&!external&&webmeet.profileAssets){
-        const answer=(await getActivity()).respond(message)
-        if(answer)return {...answer,status:'profile',input:[],output:[],valid:[],trace:[],clean:message,
-          mode,reader,spelling,readingMs:0,generationMs:Math.round(performance.now()-start)}
+      if(!command&&(!external||profileStrategy!=='off'))command=chat.shortcut(message)
+      const profiling=!command&&profileStrategy!=='off'&&webmeet.profileAssets
+      const syntaxProfile=profiling&&['toolVSS','wireVSS'].includes(profileStrategy)
+      async function profileTurn(input=[],wires=[]){
+        const read=performance.now()
+        const answer=await (await getActivity()).message(message,profileStrategy,wires)
+        if(!answer)return null
+        const trace=(answer.records??[]).map(r=>({action:r.operation}))
+        return {...answer,status:'profile',input,output:[],valid:[],trace,clean:message,
+          mode,reader,spelling,readingMs:Math.round(read-start),generationMs:Math.round(performance.now()-read)}
+      }
+      if(profiling&&!syntaxProfile){
+        const answer=await profileTurn()
+        if(answer)return answer
       }
       const gesture=command?.via?command:null
       const assess=gesture?chat.evaluateGesture(gesture):null
@@ -94,14 +103,19 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
       if(!direct){
         const sentence=clean.trim()
         try{
-          if(sentence.length>420)throw Error('The translated request exceeds 420 characters.')
+          if(!syntaxProfile&&sentence.length>420)throw Error('The translated request exceeds 420 characters.')
           const result=await engine.propose(sentence)
           if(!result.candidates.length)throw Error(result.error||'No valid reading. Try a shorter message.')
           input.push(result.candidates[0].sop)
         }catch(error){
+          if(syntaxProfile)return profileTurn([],[])
           if(!gesture)throw error
           problem=error.message
         }
+      }
+      if(syntaxProfile){
+        const answer=await profileTurn(input,reading(nlu.parseCircuit,input[0]))
+        if(answer)return answer
       }
       const read=performance.now()
       stage(command?'Running direct tool':external?'Calling external API':'Choosing tools')

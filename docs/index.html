@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WebMeet Support · SOP Lang</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=400440ed832a26fa">
-  <script type="module" src="./chat.mjs?v=ae09e5bb3758196c"></script>
-  <link rel="stylesheet" href="./profile.css?v=a66ba95726755c7c">
+  <script type="module" src="./chat.mjs?v=5f32cfde02196e55"></script>
+  <link rel="stylesheet" href="./profile.css?v=9b9a99fbdccb131a">
 </head>
 <body class="drawing">
 <header>
@@ -63,7 +63,12 @@
       <div id="changed-settings" hidden role="status">Settings changed. <button id="apply-settings" type="button">Start a new chat</button></div>
       <div id="external-notice" role="status" hidden></div>
       <div id="manual"><button id="help" disabled>Help &amp; examples</button></div>
-      <div id="language-control"><select id="chat-language" aria-label="Chat language" title="Translate your messages and replies with the browser"></select></div>
+      <div id="language-control"><select id="chat-language" aria-label="Chat language" title="Translate your messages and replies with the browser"></select>
+        <label id="detector-control" hidden>Profile <select id="profile-strategy" aria-label="Profile strategy">
+          <option value="mini">MiniLM</option><option value="toolVSS">toolVSS</option><option value="wireVSS">wireVSS</option>
+        </select></label>
+      </div>
+      <div id="profile-provider" role="status" hidden></div>
       <div id="language-note" role="status"></div>
       <div class="status"><span id="state" role="status"></span><span id="queued" role="status"></span><span id="timing"></span></div>
       <form id="composer">
