@@ -1,0 +1,5 @@
+# Interruption while a question is open
+
+Diagnostic only. The first case was the wireVSS copy candidate with a prepared optimism question. It misread drawing requests as personal answers. After inspecting it, we extended the same test to the remaining candidates and to a blank starting interview. The [review procedure](../../../scripts/context/review-session.md) uses the public session module unchanged in an isolated tree. The initial question is a fixture, never credited. The three visitor turns are identical in every file. Each response changes the state for the next turn.
+
+Files record the candidate hash and initial question followed by every message, policy invocation, raw program, response, number of scores and names of remaining objects. A name alone does not prove an accurate colour change. The first run used pworker gpu-a67efa6a2ca4 and the remaining eleven used gpu-2449862f4c5b. These cases are visible development diagnostics. Do not train on their text or report them as sealed evaluation.
