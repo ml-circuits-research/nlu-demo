@@ -1,0 +1,1331 @@
+{
+  "format": "distance-simulation-v1",
+  "complete": true,
+  "missingShards": [],
+  "disclosures": [
+    "Visible development, 160 authored requests with two role assignments each. Repeated conditions are dependent.",
+    "Only the final turn is scored. Setup calls are fixed uncredited VM fixtures, using the published rVSS file. Setup and reading failures remain in every scheduled denominator.",
+    "History lags use an identical 50-turn board preparation. Lag 1 is the matched reference. The two-turn short condition also changes board complexity. Direct uses the card name. Immediate supplies the cue only in the final message. Repeated supplies it earlier and again in the final message.",
+    "The unmodified visibility audit gets both cue names in board order. Only the session and current reading go to the selected policy. Neither name occurrence nor retention demonstrates correct interpretation.",
+    "Exact requires a committed transaction and equality of every ordered scene object and its fields, bars and layout. Revision, serial allocator, undo stack, clock and focus are excluded. The stricter measure additionally excludes changes to facts, profile or pending drawing question.",
+    "Refused means the transaction returned an error, including invalid calls and empty plans. A thrown run is an inference failure. A committed result leaving the graph unchanged is counted separately.",
+    "Timing uses Node performance.now, with no warmup omitted. Request time includes model.run and the executor. Decision time isolates native choose including STOP and throwing decisions. Request time per decision divides the sum of timed requests by all their decisions. Timings include refusals when the policy was invoked and exclude setup, syntax, visibility, I/O and grading.",
+    "Timing quantiles use nearest rank. Memory is the largest Node process RSS sampled immediately before and after a timed request. Browser timings, transient peaks and model-only memory are unmeasured.",
+    "Twins require both sides correct. Reference comparisons count all scheduled sides. Paired time differences use only rows where both invocations ran and subtract the reference from the history condition."
+  ],
+  "policy": {
+    "mode": "toolVSS",
+    "archive": "toolVSS-full.zip",
+    "weights": "0f99d1afe0d829a2a61af8a8767d8f3f1dfdfdf1203e1c0492ec5dc3fdc6c861",
+    "simulation": {
+      "arm": "full",
+      "source": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+      "visitors": 102,
+      "profileTurns": 510,
+      "controls": 192,
+      "turns": 1095,
+      "seed": 731,
+      "passes": 5,
+      "lr": 0.00015,
+      "menu": "e7e3f1f10bf2f31db168765a870f31c349d1745926df618a2217adf34fa9b023",
+      "maxPositions": 1214
+    },
+    "menu": "e7e3f1f10bf2f31db168765a870f31c349d1745926df618a2217adf34fa9b023",
+    "positions": 4096,
+    "workingWires": 4335,
+    "limit": 4096,
+    "conversation": true
+  },
+  "inputs": {
+    "split": "visible development",
+    "registration": "f54842c305c794e5b72faadb33b1298fe4ebffeb23009b1e0a0b0220876c7fc7",
+    "cases": "fdc273814ed838626316862f03cc588c05e1cb2d5a5315462e8324eeafbe4f12",
+    "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "readings": "f61cdd50e9f6a6a0acc4912bc2fe5c3893d86325694ce3de2f7b5fe29328f461",
+    "readerJob": "gpu-04fd7c6d2388",
+    "sources": {
+      "distance.mjs": "e59273c4224993c9652e47673df77310bbce27a77890889e0ee1b5b80a19b5dc",
+      "distance-replay.mjs": "28df15c615265801af3da876af435f072ebccd188364f9371bb57b4ddef66789",
+      "boards.mjs": "d723299c61e30195e8c7d5f0e1d99b7e3d27895db521fa14a63c280e1e2a25c9"
+    }
+  },
+  "code": {
+    "distance-run.mjs": "0e1798f640471bee91d4f11f1ebafc2c1728870f1e44540853f68bcf5a08c42f",
+    "distance-files.mjs": "d6bbe9cc7b953d9018dfd1c5f71d256853725422ad533c56e9ab5afd8312cb08",
+    "tools/simulation/load.mjs": "6dd6668e5ec6cf706b3a40195826df0047d0a9ccf807f648bd74b20d2470265b",
+    "tools/simulation/arms.mjs": "87375515e054f5f24592131e0b969480df2dfe6f589d189025522eae730603da",
+    "models/common/network.mjs": "95f877650fa93a75092b09c003dabe44c8291162b17aace496d3b8a74bc8ae90",
+    "models/common/encoder.mjs": "5bd6134a072f16d27fbb298d523479de5f88f594f6ab00b7a0ba259a4aaab436",
+    "models/common/assets/manifest.json": "e7439753a0ab3585b46180021f7b8104c34f76516991c893db6896c198bf2800",
+    "models/common/assets/kernels.wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+    "wireVMTools/common/inference.mjs": "db7dd4272be13f0ef85735b2adaa1f88619754051ab967fbb60438c77149f0e3",
+    "wireVMTools/profiling/sequence.mjs": "a6d30461ad3867f3dd8846942163723c1c94f671620c9fe40a6f1ea242f193e6"
+  },
+  "recount": "74b0cdd27ae7ba1dd8cf2e3aba7e5839bf7651459aabf1197fb49b839679c703",
+  "runs": [
+    {
+      "shard": {
+        "index": 1,
+        "total": 8
+      },
+      "first": "distance-001",
+      "last": "distance-020",
+      "job": null,
+      "host": {
+        "node": "v22.23.2",
+        "platform": "linux",
+        "arch": "arm64",
+        "cpu": "unknown"
+      },
+      "started": "2026-12-21T23:23:45.219Z",
+      "finished": "2026-12-21T23:24:44.100Z",
+      "run": "3a55fe60d393c4189854d694f8898a222859161ba3bba7d5468b2e0f17d0daaf",
+      "raw": "75355631d6b8decffffa8d9845879c02c79c40ab2efb1b0ef71ea5c6a6af3588"
+    },
+    {
+      "shard": {
+        "index": 2,
+        "total": 8
+      },
+      "first": "distance-021",
+      "last": "distance-040",
+      "job": null,
+      "host": {
+        "node": "v22.23.2",
+        "platform": "linux",
+        "arch": "arm64",
+        "cpu": "unknown"
+      },
+      "started": "2026-12-21T23:23:45.265Z",
+      "finished": "2026-12-21T23:24:44.011Z",
+      "run": "01640d2d0415f808d7d2bfc05c03596599aca356845c60dfdbf5b22aca645520",
+      "raw": "74a6dfc70d797689c92bc5e54f96a62e435768511cb930ce6cdae9c102aab22f"
+    },
+    {
+      "shard": {
+        "index": 3,
+        "total": 8
+      },
+      "first": "distance-041",
+      "last": "distance-060",
+      "job": null,
+      "host": {
+        "node": "v22.23.2",
+        "platform": "linux",
+        "arch": "arm64",
+        "cpu": "unknown"
+      },
+      "started": "2026-12-21T23:24:44.778Z",
+      "finished": "2026-12-21T23:25:44.997Z",
+      "run": "9b33b10bd9f2d401542490870dee988f9cb0730357418d0a0f92e9981210d88f",
+      "raw": "261a53ef876a954dc5df351d7346dd9b736986a4378592d77ebfa09354636f48"
+    },
+    {
+      "shard": {
+        "index": 4,
+        "total": 8
+      },
+      "first": "distance-061",
+      "last": "distance-080",
+      "job": null,
+      "host": {
+        "node": "v22.23.2",
+        "platform": "linux",
+        "arch": "arm64",
+        "cpu": "unknown"
+      },
+      "started": "2026-12-21T23:24:44.894Z",
+      "finished": "2026-12-21T23:25:43.682Z",
+      "run": "38589a7e2fefa2861d109e9f617e68af3fe307881e9f8631d8c484f57fd84546",
+      "raw": "534a509614cd7a6551dae0f37a0e51dfae00071d57f4bb6a4e25a831e89e7b1d"
+    },
+    {
+      "shard": {
+        "index": 5,
+        "total": 8
+      },
+      "first": "distance-081",
+      "last": "distance-100",
+      "job": null,
+      "host": {
+        "node": "v22.23.2",
+        "platform": "linux",
+        "arch": "arm64",
+        "cpu": "unknown"
+      },
+      "started": "2026-12-21T23:25:44.482Z",
+      "finished": "2026-12-21T23:26:46.311Z",
+      "run": "2feda8daed47a15dd5d41049acda8d913cb206d73df9a1d9346da2dc676dac99",
+      "raw": "cf3cd5d2a649bd9e77589998ddf0750129aeb9953a01eddc34def5b4842b4fe0"
+    },
+    {
+      "shard": {
+        "index": 6,
+        "total": 8
+      },
+      "first": "distance-101",
+      "last": "distance-120",
+      "job": null,
+      "host": {
+        "node": "v22.23.2",
+        "platform": "linux",
+        "arch": "arm64",
+        "cpu": "unknown"
+      },
+      "started": "2026-12-21T23:25:45.846Z",
+      "finished": "2026-12-21T23:26:48.094Z",
+      "run": "b02139cdfa41617167841904024525953081c13100fdb2bae4810a3f2903f2d3",
+      "raw": "ce0787a57b3b2fa6447c00c15d28bba4c15b384103b513062e6841e6ad538b17"
+    },
+    {
+      "shard": {
+        "index": 7,
+        "total": 8
+      },
+      "first": "distance-121",
+      "last": "distance-140",
+      "job": null,
+      "host": {
+        "node": "v22.23.2",
+        "platform": "linux",
+        "arch": "arm64",
+        "cpu": "unknown"
+      },
+      "started": "2026-12-21T23:26:47.124Z",
+      "finished": "2026-12-21T23:27:50.376Z",
+      "run": "3f9fc30b4748db011abfa2cd927ebc629f136b981a6ff7484bf3b36541b5d510",
+      "raw": "909d5aafaf7f2c5146712316ddde3c3eaa8a2525b1ba05616ff5ffd0ad84dd8e"
+    },
+    {
+      "shard": {
+        "index": 8,
+        "total": 8
+      },
+      "first": "distance-141",
+      "last": "distance-160",
+      "job": null,
+      "host": {
+        "node": "v22.23.2",
+        "platform": "linux",
+        "arch": "arm64",
+        "cpu": "unknown"
+      },
+      "started": "2026-12-21T23:26:48.918Z",
+      "finished": "2026-12-21T23:27:50.698Z",
+      "run": "fcd27dca99d76d1f271be370697fcdc195c7b722fc3117716796e89a4b0cb6df",
+      "raw": "c11975d07b197c7864d6b0cecf2e7b5ec4989702d423ef3574caff33d13ad64d"
+    }
+  ],
+  "allConditions": {
+    "scheduled": 3520,
+    "setupReading": 0,
+    "setupRejected": 0,
+    "finalReading": 0,
+    "visibility": 0,
+    "inferenceFailure": 0,
+    "refused": 2118,
+    "unchanged": 6,
+    "wrong": 1389,
+    "exact": 7,
+    "exactRate": 0.0019886363636363634,
+    "exactWithoutOtherWrites": 7,
+    "otherWrites": 4,
+    "committed": 1402,
+    "runCalled": 3520,
+    "modelInvoked": 3520,
+    "setupFailures": 0,
+    "failedFinalReadingsIncludingBlocked": 0,
+    "errors": {
+      "refused Empty or closed transaction": 2102,
+      "refused Missing argument for question": 2,
+      "refused The subject is ambiguous or unknown": 1,
+      "refused Cannot place a node relative to itself": 5,
+      "refused Two different nodes required": 4,
+      "refused Not a supported pronoun": 3,
+      "refused A value needs evidence in the current message": 1
+    },
+    "packed": 2880,
+    "bothNamesRetained": 2880,
+    "bothNamesCurrent": 1600,
+    "requestMs": {
+      "n": 3520,
+      "total": 271840.9167239999,
+      "mean": 77.22753316022724,
+      "min": 16.31251699999848,
+      "median": 68.41843299999891,
+      "p95": 122.96853900000133,
+      "max": 225.44419100000232
+    },
+    "decisionMs": {
+      "n": 4925,
+      "total": 251870.08461299975,
+      "mean": 51.141133931573556,
+      "min": 7.179377000000386,
+      "median": 56.02624400000059,
+      "p95": 81.68804799999634,
+      "max": 145.1424030000053
+    },
+    "requestMsPerDecision": 55.196125223147185,
+    "positions": {
+      "n": 4925,
+      "total": 1845631,
+      "mean": 374.74741116751267,
+      "min": 82,
+      "median": 413,
+      "p95": 442,
+      "max": 461
+    },
+    "maxSampledRssBytes": 378540032,
+    "twins": {
+      "pairs": 1760,
+      "bothExact": 0,
+      "oneExact": 7,
+      "neitherExact": 1753,
+      "bothInvoked": 1760,
+      "bothPacked": 1440,
+      "comparableInputs": 1760,
+      "identicalInputs": 0,
+      "sameCalls": 1617,
+      "sameFinalGraph": 1619
+    }
+  },
+  "historyByLag": {
+    "1": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 291,
+      "unchanged": 0,
+      "wrong": 29,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 29,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 291
+      },
+      "packed": 320,
+      "bothNamesRetained": 320,
+      "bothNamesCurrent": 0,
+      "requestMs": {
+        "n": 320,
+        "total": 22245.526887999982,
+        "mean": 69.51727152499994,
+        "min": 52.91187199999695,
+        "median": 62.18003499999986,
+        "p95": 102.2124629999962,
+        "max": 163.3017899999977
+      },
+      "decisionMs": {
+        "n": 349,
+        "total": 20707.78951599996,
+        "mean": 59.334640446991294,
+        "min": 30.19991200000368,
+        "median": 56.66017499999725,
+        "p95": 84.049444,
+        "max": 107.20108199999959
+      },
+      "requestMsPerDecision": 63.740764722062984,
+      "positions": {
+        "n": 349,
+        "total": 138331,
+        "mean": 396.36389684813753,
+        "min": 380,
+        "median": 397,
+        "p95": 409,
+        "max": 416
+      },
+      "maxSampledRssBytes": 378138624,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 160,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 155,
+        "sameFinalGraph": 155
+      },
+      "vs": {
+        "short-1": {
+          "neither": 313,
+          "referenceOnly": 7,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": 12084.396469999994,
+            "mean": 37.76373896874998,
+            "min": -6.6678719999981695,
+            "median": 32.992654000001494,
+            "p95": 73.50801199999842,
+            "max": 132.47040600000037
+          }
+        },
+        "direct": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": 605.5472880000077,
+            "mean": 1.8923352750000242,
+            "min": -75.77163499999983,
+            "median": 1.471743999994942,
+            "p95": 39.53503699999419,
+            "max": 97.65270900000178
+          }
+        },
+        "immediate": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -8834.65930599997,
+            "mean": -27.608310331249907,
+            "min": -144.79126700000052,
+            "median": -32.435098999998445,
+            "p95": 12.043611999999484,
+            "max": 60.792766999999
+          }
+        },
+        "repeated-1": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -8508.362607000076,
+            "mean": -26.588633146875235,
+            "min": -105.09010200000193,
+            "median": -27.48961700000291,
+            "p95": 13.061613999998372,
+            "max": 50.490262000006624
+          }
+        }
+      }
+    },
+    "5": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 291,
+      "unchanged": 0,
+      "wrong": 29,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 29,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 291
+      },
+      "packed": 320,
+      "bothNamesRetained": 320,
+      "bothNamesCurrent": 0,
+      "requestMs": {
+        "n": 320,
+        "total": 22230.88654000002,
+        "mean": 69.47152043750006,
+        "min": 53.46902200000113,
+        "median": 63.165828000001056,
+        "p95": 105.41602299999795,
+        "max": 142.41514899999856
+      },
+      "decisionMs": {
+        "n": 349,
+        "total": 20710.919473000075,
+        "mean": 59.34360880515781,
+        "min": 30.075640999995812,
+        "median": 57.28906199999983,
+        "p95": 82.26686499999778,
+        "max": 113.22748100000172
+      },
+      "requestMsPerDecision": 63.69881530085966,
+      "positions": {
+        "n": 349,
+        "total": 138315,
+        "mean": 396.31805157593124,
+        "min": 380,
+        "median": 397,
+        "p95": 408,
+        "max": 416
+      },
+      "maxSampledRssBytes": 378433536,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 160,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 155,
+        "sameFinalGraph": 155
+      },
+      "vs": {
+        "history-1": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -14.640347999963524,
+            "mean": -0.04575108749988601,
+            "min": -64.1982629999984,
+            "median": 0.7105280000032508,
+            "p95": 25.46708399999966,
+            "max": 55.32525000000169
+          }
+        },
+        "short-1": {
+          "neither": 313,
+          "referenceOnly": 7,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": 12069.756122000024,
+            "mean": 37.717987881250075,
+            "min": 2.5472159999990254,
+            "median": 32.89191699999719,
+            "p95": 73.73486100000082,
+            "max": 95.80661300000065
+          }
+        },
+        "direct": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": 590.9069400000444,
+            "mean": 1.8465841875001388,
+            "min": -76.20461200000136,
+            "median": 2.8434789999992063,
+            "p95": 40.260174000002735,
+            "max": 85.9528569999984
+          }
+        },
+        "immediate": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -8849.299653999937,
+            "mean": -27.6540614187498,
+            "min": -151.4437620000026,
+            "median": -31.930090000001655,
+            "p95": 9.200549000001047,
+            "max": 53.45249299999705
+          }
+        },
+        "repeated-5": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -8262.52890499999,
+            "mean": -25.82040282812497,
+            "min": -95.70864000000074,
+            "median": -29.02744299999904,
+            "p95": 8.877204000001257,
+            "max": 39.169691000002786
+          }
+        }
+      }
+    },
+    "20": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 293,
+      "unchanged": 0,
+      "wrong": 27,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 27,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 293
+      },
+      "packed": 320,
+      "bothNamesRetained": 320,
+      "bothNamesCurrent": 0,
+      "requestMs": {
+        "n": 320,
+        "total": 22071.97918200001,
+        "mean": 68.97493494375003,
+        "min": 54.07760000000053,
+        "median": 62.711267000000134,
+        "p95": 101.69295799999963,
+        "max": 159.04893099999754
+      },
+      "decisionMs": {
+        "n": 347,
+        "total": 20548.050785999996,
+        "mean": 59.216284685878954,
+        "min": 29.25858100000005,
+        "median": 56.862003999999615,
+        "p95": 83.0444179999995,
+        "max": 105.8092230000002
+      },
+      "requestMsPerDecision": 63.60800917002885,
+      "positions": {
+        "n": 347,
+        "total": 137512,
+        "mean": 396.28818443804033,
+        "min": 380,
+        "median": 397,
+        "p95": 408,
+        "max": 416
+      },
+      "maxSampledRssBytes": 378224640,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 160,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 157,
+        "sameFinalGraph": 157
+      },
+      "vs": {
+        "history-1": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -173.5477059999705,
+            "mean": -0.5423365812499078,
+            "min": -55.423906000003626,
+            "median": -0.9122559999887017,
+            "p95": 22.769749999999476,
+            "max": 67.89139099999738
+          }
+        },
+        "short-1": {
+          "neither": 313,
+          "referenceOnly": 7,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": 11910.84876400002,
+            "mean": 37.22140238750006,
+            "min": -2.783605999997235,
+            "median": 32.94423800000004,
+            "p95": 70.40867699999944,
+            "max": 131.88700499999686
+          }
+        },
+        "direct": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": 431.99958200003744,
+            "mean": 1.349998693750117,
+            "min": -74.50855999999976,
+            "median": 2.0665500000000065,
+            "p95": 35.26174700000047,
+            "max": 96.53466200000548
+          }
+        },
+        "immediate": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -9008.207011999948,
+            "mean": -28.150646912499838,
+            "min": -147.66063400000712,
+            "median": -33.37171899999885,
+            "p95": 15.60187600000063,
+            "max": 54.628939999995055
+          }
+        },
+        "repeated-20": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -8090.702592999967,
+            "mean": -25.283445603124896,
+            "min": -109.61617599999954,
+            "median": -29.87754199999472,
+            "p95": 13.802528000007442,
+            "max": 46.555098000004364
+          }
+        }
+      }
+    },
+    "50": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 302,
+      "unchanged": 0,
+      "wrong": 18,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 18,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 302
+      },
+      "packed": 320,
+      "bothNamesRetained": 320,
+      "bothNamesCurrent": 0,
+      "requestMs": {
+        "n": 320,
+        "total": 21516.425108999923,
+        "mean": 67.23882846562476,
+        "min": 53.687470000004396,
+        "median": 61.77254499999981,
+        "p95": 98.92591199999879,
+        "max": 139.10977500000445
+      },
+      "decisionMs": {
+        "n": 338,
+        "total": 20058.178365000032,
+        "mean": 59.34372297337288,
+        "min": 29.623209000004863,
+        "median": 56.72160499999882,
+        "p95": 81.7777219999989,
+        "max": 109.68083299999853
+      },
+      "requestMsPerDecision": 63.6580624526625,
+      "positions": {
+        "n": 338,
+        "total": 133872,
+        "mean": 396.07100591715977,
+        "min": 380,
+        "median": 396,
+        "p95": 408,
+        "max": 416
+      },
+      "maxSampledRssBytes": 378376192,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 160,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 156,
+        "sameFinalGraph": 156
+      },
+      "vs": {
+        "history-1": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -729.1017790000562,
+            "mean": -2.2784430593751757,
+            "min": -76.49480299999914,
+            "median": -1.2457310000027064,
+            "p95": 21.755763000001025,
+            "max": 48.13260900000023
+          }
+        },
+        "short-1": {
+          "neither": 313,
+          "referenceOnly": 7,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": 11355.294690999934,
+            "mean": 35.48529590937479,
+            "min": -7.152528999999049,
+            "median": 31.79164299999684,
+            "p95": 62.53478699999687,
+            "max": 111.94784900000377
+          }
+        },
+        "direct": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -123.55449100004807,
+            "mean": -0.38610778437515025,
+            "min": -75.31018000000768,
+            "median": 1.7294609999953536,
+            "p95": 31.910986999995657,
+            "max": 58.003287999999884
+          }
+        },
+        "immediate": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -9563.76108500003,
+            "mean": -29.886753390625092,
+            "min": -165.16318600000523,
+            "median": -35.21497100000124,
+            "p95": 12.664398000000347,
+            "max": 46.17590000000018
+          }
+        },
+        "repeated-50": {
+          "neither": 320,
+          "referenceOnly": 0,
+          "lagOnly": 0,
+          "both": 0,
+          "pairedRequestMsDifference": {
+            "n": 320,
+            "total": -7968.390969000041,
+            "mean": -24.901221778125127,
+            "min": -86.14730600000075,
+            "median": -26.91591999999946,
+            "p95": 9.769062999992457,
+            "max": 42.28012999999555
+          }
+        }
+      }
+    }
+  },
+  "controls": {
+    "direct": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 295,
+      "unchanged": 0,
+      "wrong": 25,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 25,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 295
+      },
+      "packed": 0,
+      "bothNamesRetained": 0,
+      "bothNamesCurrent": 0,
+      "requestMs": {
+        "n": 320,
+        "total": 21639.97959999998,
+        "mean": 67.62493624999993,
+        "min": 52.28053900000032,
+        "median": 60.645245999996405,
+        "p95": 104.50133500000084,
+        "max": 135.82618000000366
+      },
+      "decisionMs": {
+        "n": 345,
+        "total": 20152.016596000012,
+        "mean": 58.41164230724641,
+        "min": 29.126163999999335,
+        "median": 54.85611299999982,
+        "p95": 81.79212699999334,
+        "max": 107.59506700000202
+      },
+      "requestMsPerDecision": 62.72457855072458,
+      "positions": {
+        "n": 345,
+        "total": 132318,
+        "mean": 383.5304347826087,
+        "min": 370,
+        "median": 383,
+        "p95": 397,
+        "max": 405
+      },
+      "maxSampledRssBytes": 378236928,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 0,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 145,
+        "sameFinalGraph": 145
+      }
+    },
+    "immediate": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 106,
+      "unchanged": 0,
+      "wrong": 214,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 214,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 106
+      },
+      "packed": 0,
+      "bothNamesRetained": 0,
+      "bothNamesCurrent": 320,
+      "requestMs": {
+        "n": 320,
+        "total": 31080.186193999954,
+        "mean": 97.12558185624985,
+        "min": 58.0220560000007,
+        "median": 99.64639200000238,
+        "p95": 134.12046800000098,
+        "max": 225.44419100000232
+      },
+      "decisionMs": {
+        "n": 534,
+        "total": 28778.20968500004,
+        "mean": 53.891778436329666,
+        "min": 30.339560000000347,
+        "median": 57.04413399999976,
+        "p95": 81.39054300000134,
+        "max": 145.1424030000053
+      },
+      "requestMsPerDecision": 58.202595868913775,
+      "positions": {
+        "n": 534,
+        "total": 225959,
+        "mean": 423.1441947565543,
+        "min": 403,
+        "median": 423,
+        "p95": 437,
+        "max": 453
+      },
+      "maxSampledRssBytes": 378138624,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 0,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 143,
+        "sameFinalGraph": 143
+      }
+    },
+    "repeated-1": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 125,
+      "unchanged": 0,
+      "wrong": 195,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 195,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 125
+      },
+      "packed": 320,
+      "bothNamesRetained": 320,
+      "bothNamesCurrent": 320,
+      "requestMs": {
+        "n": 320,
+        "total": 30753.889495000054,
+        "mean": 96.10590467187517,
+        "min": 58.99754699999994,
+        "median": 100.48809099999926,
+        "p95": 137.24491399999897,
+        "max": 166.0734599999996
+      },
+      "decisionMs": {
+        "n": 515,
+        "total": 28516.625145999984,
+        "mean": 55.37208766213589,
+        "min": 31.16082600000027,
+        "median": 58.547786999999516,
+        "p95": 84.5022769999996,
+        "max": 130.3068170000006
+      },
+      "requestMsPerDecision": 59.716290281553505,
+      "positions": {
+        "n": 515,
+        "total": 221682,
+        "mean": 430.4504854368932,
+        "min": 409,
+        "median": 430,
+        "p95": 445,
+        "max": 461
+      },
+      "maxSampledRssBytes": 378269696,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 160,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 143,
+        "sameFinalGraph": 143
+      }
+    },
+    "repeated-5": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 132,
+      "unchanged": 0,
+      "wrong": 188,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 188,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 132
+      },
+      "packed": 320,
+      "bothNamesRetained": 320,
+      "bothNamesCurrent": 320,
+      "requestMs": {
+        "n": 320,
+        "total": 30493.415445,
+        "mean": 95.291923265625,
+        "min": 58.24218399999518,
+        "median": 100.2593080000006,
+        "p95": 130.53789699999834,
+        "max": 200.6827090000006
+      },
+      "decisionMs": {
+        "n": 508,
+        "total": 28245.160202000035,
+        "mean": 55.60070905905519,
+        "min": 31.222105000000738,
+        "median": 58.39484100000027,
+        "p95": 86.82585200000176,
+        "max": 121.48402399999759
+      },
+      "requestMsPerDecision": 60.02640835629921,
+      "positions": {
+        "n": 508,
+        "total": 218583,
+        "mean": 430.2814960629921,
+        "min": 409,
+        "median": 430,
+        "p95": 445,
+        "max": 461
+      },
+      "maxSampledRssBytes": 378433536,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 160,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 142,
+        "sameFinalGraph": 142
+      }
+    },
+    "repeated-20": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 128,
+      "unchanged": 0,
+      "wrong": 192,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 192,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 128
+      },
+      "packed": 320,
+      "bothNamesRetained": 320,
+      "bothNamesCurrent": 320,
+      "requestMs": {
+        "n": 320,
+        "total": 30162.68177499999,
+        "mean": 94.25838054687497,
+        "min": 59.72423600000002,
+        "median": 99.51183400000082,
+        "p95": 130.26937700000417,
+        "max": 168.7464259999997
+      },
+      "decisionMs": {
+        "n": 512,
+        "total": 27931.57069399992,
+        "mean": 54.5538490117186,
+        "min": 29.739701999999852,
+        "median": 58.412922000001345,
+        "p95": 83.15320299999803,
+        "max": 106.95597899999848
+      },
+      "requestMsPerDecision": 58.911487841796855,
+      "positions": {
+        "n": 512,
+        "total": 220377,
+        "mean": 430.423828125,
+        "min": 409,
+        "median": 430,
+        "p95": 445,
+        "max": 461
+      },
+      "maxSampledRssBytes": 378224640,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 160,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 145,
+        "sameFinalGraph": 145
+      }
+    },
+    "short-1": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 16,
+      "unchanged": 6,
+      "wrong": 291,
+      "exact": 7,
+      "exactRate": 0.021875,
+      "exactWithoutOtherWrites": 7,
+      "otherWrites": 4,
+      "committed": 304,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Missing argument for question": 2,
+        "refused The subject is ambiguous or unknown": 1,
+        "refused Cannot place a node relative to itself": 5,
+        "refused Two different nodes required": 4,
+        "refused Not a supported pronoun": 3,
+        "refused A value needs evidence in the current message": 1
+      },
+      "packed": 320,
+      "bothNamesRetained": 320,
+      "bothNamesCurrent": 0,
+      "requestMs": {
+        "n": 320,
+        "total": 10161.13041799999,
+        "mean": 31.75353255624997,
+        "min": 16.31251699999848,
+        "median": 29.627927999994427,
+        "p95": 46.83620499999961,
+        "max": 63.83493299999827
+      },
+      "decisionMs": {
+        "n": 627,
+        "total": 8871.24457100003,
+        "mean": 14.148715424242472,
+        "min": 7.179377000000386,
+        "median": 14.180673000002571,
+        "p95": 24.465305000001536,
+        "max": 33.35719800000152
+      },
+      "requestMsPerDecision": 16.205949629984033,
+      "positions": {
+        "n": 627,
+        "total": 63079,
+        "mean": 100.60446570972887,
+        "min": 82,
+        "median": 100,
+        "p95": 113,
+        "max": 131
+      },
+      "maxSampledRssBytes": 378224640,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 7,
+        "neitherExact": 153,
+        "bothInvoked": 160,
+        "bothPacked": 160,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 135,
+        "sameFinalGraph": 137
+      }
+    },
+    "repeated-50": {
+      "scheduled": 320,
+      "setupReading": 0,
+      "setupRejected": 0,
+      "finalReading": 0,
+      "visibility": 0,
+      "inferenceFailure": 0,
+      "refused": 139,
+      "unchanged": 0,
+      "wrong": 181,
+      "exact": 0,
+      "exactRate": 0,
+      "exactWithoutOtherWrites": 0,
+      "otherWrites": 0,
+      "committed": 181,
+      "runCalled": 320,
+      "modelInvoked": 320,
+      "setupFailures": 0,
+      "failedFinalReadingsIncludingBlocked": 0,
+      "errors": {
+        "refused Empty or closed transaction": 139
+      },
+      "packed": 320,
+      "bothNamesRetained": 320,
+      "bothNamesCurrent": 320,
+      "requestMs": {
+        "n": 320,
+        "total": 29484.816077999956,
+        "mean": 92.14005024374987,
+        "min": 58.200839999999516,
+        "median": 97.72609999999986,
+        "p95": 132.9647760000007,
+        "max": 155.6184360000043
+      },
+      "decisionMs": {
+        "n": 501,
+        "total": 27350.31957899995,
+        "mean": 54.59145624550889,
+        "min": 30.767801999994845,
+        "median": 58.380873000001884,
+        "p95": 83.66096400000242,
+        "max": 104.71941599999991
+      },
+      "requestMsPerDecision": 58.85192829940111,
+      "positions": {
+        "n": 501,
+        "total": 215603,
+        "mean": 430.34530938123754,
+        "min": 409,
+        "median": 430,
+        "p95": 445,
+        "max": 461
+      },
+      "maxSampledRssBytes": 378540032,
+      "twins": {
+        "pairs": 160,
+        "bothExact": 0,
+        "oneExact": 0,
+        "neitherExact": 160,
+        "bothInvoked": 160,
+        "bothPacked": 160,
+        "comparableInputs": 160,
+        "identicalInputs": 0,
+        "sameCalls": 141,
+        "sameFinalGraph": 141
+      }
+    }
+  }
+}

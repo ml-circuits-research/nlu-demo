@@ -1,0 +1,846 @@
+{
+  "files": {
+    "toolVSS-256.jsonl": "fab0f39d97e00d9f660630fcc4fee3484247a6bfff051f89a0cd66963cae26ba",
+    "toolVSS-4096.jsonl": "433afd1e98e1b89f407ece9317fb14a1b79217d3923dc039e7939401bdfcea8c",
+    "wireVSS-256.jsonl": "3ba49c3aae64de6e668a5c2079521920fba9333b3380a9ac5eead1fadc988dcc",
+    "wireVSS-4096.jsonl": "1aeae3a946e0a90dfea45d69a8287d1a108020b7a5856351f8f58733ff9940a5",
+    "repeat/wireVSS-4096.jsonl": "1609fee631dc08dc140cc13cc183993298cd69df39573667fe23916a8eac9763",
+    "wireVSS-4096-fit.jsonl": "5d1f068bbf780e2563c8f1f78b17616fabc19e9ca443675a43972bf80bbdc07a",
+    "repeat/wireVSS-4096-fit.jsonl": "7e5935b4774533b1c5ef513996a0477b08c4ebc2cea6db98a30dba432b4de55f"
+  },
+  "results": {
+    "toolVSS-256": {
+      "short": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 7,
+        "stages": {
+          "predict": 4,
+          "mismatch": 21,
+          "pass": 7
+        },
+        "errors": {
+          "This action is outside the enabled modules (diagram, profiling, knowledge).": 2,
+          "Expected distinct nodes": 1,
+          "Two different nodes required": 1
+        },
+        "initialPositions": [
+          33,
+          58
+        ],
+        "maxPositions": [
+          39,
+          61
+        ],
+        "timed": 32,
+        "medianPredictMs": 11.8,
+        "medianElapsedMs": 13.3,
+        "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            0.0
+          ]
+        },
+        "vsParent": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "512": {
+        "requests": 32,
+        "comparable": 0,
+        "correct": 0,
+        "stages": {
+          "capacity": 32
+        },
+        "errors": {},
+        "initialPositions": [
+          493,
+          518
+        ],
+        "maxPositions": [
+          493,
+          518
+        ],
+        "timed": 0,
+        "medianPredictMs": null,
+        "medianElapsedMs": null,
+        "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+        "vsShort": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      },
+      "1024": {
+        "requests": 32,
+        "comparable": 0,
+        "correct": 0,
+        "stages": {
+          "capacity": 32
+        },
+        "errors": {},
+        "initialPositions": [
+          993,
+          1018
+        ],
+        "maxPositions": [
+          993,
+          1018
+        ],
+        "timed": 0,
+        "medianPredictMs": null,
+        "medianElapsedMs": null,
+        "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+        "vsShort": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      },
+      "4096": {
+        "requests": 32,
+        "comparable": 0,
+        "correct": 0,
+        "stages": {
+          "capacity": 32
+        },
+        "errors": {},
+        "initialPositions": [
+          4033,
+          4058
+        ],
+        "maxPositions": [
+          4033,
+          4058
+        ],
+        "timed": 0,
+        "medianPredictMs": null,
+        "medianElapsedMs": null,
+        "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+        "vsShort": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      }
+    },
+    "toolVSS-4096": {
+      "short": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 7,
+        "stages": {
+          "predict": 4,
+          "mismatch": 21,
+          "pass": 7
+        },
+        "errors": {
+          "This action is outside the enabled modules (diagram, profiling, knowledge).": 2,
+          "Expected distinct nodes": 1,
+          "Two different nodes required": 1
+        },
+        "initialPositions": [
+          33,
+          58
+        ],
+        "maxPositions": [
+          39,
+          61
+        ],
+        "timed": 32,
+        "medianPredictMs": 12.5,
+        "medianElapsedMs": 13.9,
+        "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            0.0
+          ]
+        },
+        "vsParent": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "512": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 0,
+        "stages": {
+          "predict": 32
+        },
+        "errors": {
+          "Missing argument for finding": 19,
+          "This action is outside the enabled modules (diagram, profiling, knowledge).": 13
+        },
+        "initialPositions": [
+          493,
+          518
+        ],
+        "maxPositions": [
+          493,
+          518
+        ],
+        "timed": 32,
+        "medianPredictMs": 70.7,
+        "medianElapsedMs": 82.4,
+        "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 7,
+          "intervalPP": [
+            -34.38,
+            -9.38
+          ]
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      },
+      "1024": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 0,
+        "stages": {
+          "predict": 32
+        },
+        "errors": {
+          "Missing argument for finding": 32
+        },
+        "initialPositions": [
+          993,
+          1018
+        ],
+        "maxPositions": [
+          993,
+          1018
+        ],
+        "timed": 32,
+        "medianPredictMs": 135.4,
+        "medianElapsedMs": 157.6,
+        "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 7,
+          "intervalPP": [
+            -34.38,
+            -9.38
+          ]
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      },
+      "4096": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 0,
+        "stages": {
+          "predict": 32
+        },
+        "errors": {
+          "Missing argument for finding": 32
+        },
+        "initialPositions": [
+          4033,
+          4058
+        ],
+        "maxPositions": [
+          4033,
+          4058
+        ],
+        "timed": 32,
+        "medianPredictMs": 545.4,
+        "medianElapsedMs": 644.9,
+        "weights": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 7,
+          "intervalPP": [
+            -34.38,
+            -9.38
+          ]
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      }
+    },
+    "wireVSS-256": {
+      "short": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 12,
+        "stages": {
+          "pass": 12,
+          "mismatch": 18,
+          "predict": 2
+        },
+        "errors": {
+          "This action is outside the enabled modules (diagram, profiling, knowledge).": 1,
+          "Duplicate name": 1
+        },
+        "initialPositions": [
+          28,
+          40
+        ],
+        "maxPositions": [
+          31,
+          46
+        ],
+        "timed": 32,
+        "medianPredictMs": 39.9,
+        "medianElapsedMs": 41.1,
+        "weights": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            0.0
+          ]
+        },
+        "vsParent": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "512": {
+        "requests": 32,
+        "comparable": 0,
+        "correct": 0,
+        "stages": {
+          "capacity": 32
+        },
+        "errors": {},
+        "initialPositions": [
+          488,
+          500
+        ],
+        "maxPositions": [
+          488,
+          500
+        ],
+        "timed": 0,
+        "medianPredictMs": null,
+        "medianElapsedMs": null,
+        "weights": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+        "vsShort": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      },
+      "1024": {
+        "requests": 32,
+        "comparable": 0,
+        "correct": 0,
+        "stages": {
+          "capacity": 32
+        },
+        "errors": {},
+        "initialPositions": [
+          988,
+          1000
+        ],
+        "maxPositions": [
+          988,
+          1000
+        ],
+        "timed": 0,
+        "medianPredictMs": null,
+        "medianElapsedMs": null,
+        "weights": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+        "vsShort": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      },
+      "4096": {
+        "requests": 32,
+        "comparable": 0,
+        "correct": 0,
+        "stages": {
+          "capacity": 32
+        },
+        "errors": {},
+        "initialPositions": [
+          4028,
+          4040
+        ],
+        "maxPositions": [
+          4028,
+          4040
+        ],
+        "timed": 0,
+        "medianPredictMs": null,
+        "medianElapsedMs": null,
+        "weights": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+        "vsShort": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      }
+    },
+    "wireVSS-4096": {
+      "short": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 12,
+        "stages": {
+          "pass": 12,
+          "mismatch": 18,
+          "predict": 2
+        },
+        "errors": {
+          "This action is outside the enabled modules (diagram, profiling, knowledge).": 1,
+          "Duplicate name": 1
+        },
+        "initialPositions": [
+          28,
+          40
+        ],
+        "maxPositions": [
+          31,
+          46
+        ],
+        "timed": 32,
+        "medianPredictMs": 38.0,
+        "medianElapsedMs": 39.1,
+        "weights": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            0.0
+          ]
+        },
+        "vsParent": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "512": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 4,
+        "stages": {
+          "pass": 4,
+          "mismatch": 21,
+          "predict": 7
+        },
+        "errors": {
+          "This action is outside the enabled modules (diagram, profiling, knowledge).": 6,
+          "Parcel 79 and Parcel 31 would overlap.": 1
+        },
+        "initialPositions": [
+          488,
+          500
+        ],
+        "maxPositions": [
+          491,
+          512
+        ],
+        "timed": 32,
+        "medianPredictMs": 1105.7,
+        "medianElapsedMs": 1125.4,
+        "weights": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 1,
+          "loss": 9,
+          "intervalPP": [
+            -43.75,
+            -9.38
+          ]
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      },
+      "1024": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 4,
+        "stages": {
+          "pass": 4,
+          "mismatch": 20,
+          "predict": 8
+        },
+        "errors": {
+          "This action is outside the enabled modules (diagram, profiling, knowledge).": 6,
+          "Parcel 343 and Parcel 295 would overlap.": 1,
+          "There is no open question": 1
+        },
+        "initialPositions": [
+          988,
+          1000
+        ],
+        "maxPositions": [
+          991,
+          1012
+        ],
+        "timed": 32,
+        "medianPredictMs": 4006.4,
+        "medianElapsedMs": 4034.6,
+        "weights": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 1,
+          "loss": 9,
+          "intervalPP": [
+            -43.75,
+            -9.38
+          ]
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      },
+      "4096": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 1,
+        "stages": {
+          "pass": 1,
+          "mismatch": 20,
+          "predict": 11
+        },
+        "errors": {
+          "This action is outside the enabled modules (diagram, profiling, knowledge).": 8,
+          "There is no open question": 3
+        },
+        "initialPositions": [
+          4028,
+          4040
+        ],
+        "maxPositions": [
+          4031,
+          4048
+        ],
+        "timed": 32,
+        "medianPredictMs": 111218.2,
+        "medianElapsedMs": 111333.5,
+        "weights": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 11,
+          "intervalPP": [
+            -50.0,
+            -15.62
+          ]
+        },
+        "vsParent": {
+          "pairs": 0,
+          "topics": 0,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": null
+        }
+      }
+    },
+    "wireVSS-4096-fit": {
+      "short": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 14,
+        "stages": {
+          "pass": 14,
+          "mismatch": 15,
+          "predict": 3
+        },
+        "errors": {
+          "Two different nodes required": 3
+        },
+        "initialPositions": [
+          28,
+          40
+        ],
+        "maxPositions": [
+          33,
+          46
+        ],
+        "timed": 32,
+        "medianPredictMs": 38.1,
+        "medianElapsedMs": 39.1,
+        "weights": "6d46d1e0fef59d32b7941e9861cccb937c43bad7d6e37eb2f774c593b19b4a95",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            0.0
+          ]
+        },
+        "vsParent": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 2,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            15.62
+          ]
+        }
+      },
+      "512": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 3,
+        "stages": {
+          "pass": 3,
+          "mismatch": 29
+        },
+        "errors": {},
+        "initialPositions": [
+          488,
+          500
+        ],
+        "maxPositions": [
+          494,
+          508
+        ],
+        "timed": 32,
+        "medianPredictMs": 1562.8,
+        "medianElapsedMs": 1584.8,
+        "weights": "6d46d1e0fef59d32b7941e9861cccb937c43bad7d6e37eb2f774c593b19b4a95",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 11,
+          "intervalPP": [
+            -53.12,
+            -15.62
+          ]
+        },
+        "vsParent": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 1,
+          "intervalPP": [
+            -9.38,
+            0.0
+          ]
+        }
+      },
+      "1024": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 5,
+        "stages": {
+          "pass": 5,
+          "mismatch": 27
+        },
+        "errors": {},
+        "initialPositions": [
+          988,
+          1000
+        ],
+        "maxPositions": [
+          994,
+          1008
+        ],
+        "timed": 32,
+        "medianPredictMs": 6083.9,
+        "medianElapsedMs": 6114.9,
+        "weights": "6d46d1e0fef59d32b7941e9861cccb937c43bad7d6e37eb2f774c593b19b4a95",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 9,
+          "intervalPP": [
+            -43.75,
+            -12.5
+          ]
+        },
+        "vsParent": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 1,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            9.38
+          ]
+        }
+      },
+      "4096": {
+        "requests": 32,
+        "comparable": 32,
+        "correct": 4,
+        "stages": {
+          "pass": 4,
+          "mismatch": 27,
+          "predict": 1
+        },
+        "errors": {
+          "This action is outside the enabled modules (diagram, profiling, knowledge).": 1
+        },
+        "initialPositions": [
+          4028,
+          4040
+        ],
+        "maxPositions": [
+          4034,
+          4046
+        ],
+        "timed": 32,
+        "medianPredictMs": 130689.3,
+        "medianElapsedMs": 130821.8,
+        "weights": "6d46d1e0fef59d32b7941e9861cccb937c43bad7d6e37eb2f774c593b19b4a95",
+        "vsShort": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 0,
+          "loss": 10,
+          "intervalPP": [
+            -50.0,
+            -12.5
+          ]
+        },
+        "vsParent": {
+          "pairs": 32,
+          "topics": 8,
+          "gain": 3,
+          "loss": 0,
+          "intervalPP": [
+            0.0,
+            21.88
+          ]
+        }
+      }
+    },
+    "toolVSS-short-action-changes": 0,
+    "wireVSS-short-action-changes": 0
+  }
+}

@@ -253,7 +253,8 @@ async function main(){
   const groups=Object.fromEntries(conditions.map(condition=>[condition,{
     ...summarize(byCondition[condition]),twins:summarizeTwins(twins.filter(t=>t.condition===condition))}]))
   const historyByLag={}
-  for(const lag of data.plan.lags){
+  const plan=await readJson(here('../../cases/context/distance/registration.json'))
+  for(const lag of plan.lags){
     const condition='history-'+lag
     const references=['history-1','short-1','direct','immediate','repeated-'+lag].filter(c=>c!==condition)
     historyByLag[lag]={...groups[condition],vs:Object.fromEntries(references.map(ref=>[ref,
