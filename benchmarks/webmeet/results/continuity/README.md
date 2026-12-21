@@ -23,3 +23,19 @@ The compressed files are UTF-8 JSON Lines. Each entry gives the checkpoint, sour
 | gpu-a7a961419202 | Verification loader initially assumed the steps checkpoint used the roles provider. It failed before comparing predictions. |
 | gpu-f8556608ec40 | Three-way wireVSS verification with the original steps loader |
 | gpu-4e362aa4aaf3 | Post-fix tests for both repositories |
+
+## Clarification follow-through
+
+[Recount](clarifications.json) · [Script](../../scripts/continuity/clarifications.py)
+
+This is a retrospective breakdown of the already inspected generated panel. The denominator comes from the original labels, including turns on which the model never asked or resumed. The training counts are eligible editor recipe labels, excluding weak additions and held concepts. They describe the available data, not the number of optimizer updates. The prediction counts use the existing strict grades. A chain passes only if every turn from the question through the answer passes, including any intervening turns. A subsequent report must use the same reference addressing prefix.
+
+| End of the measured chain | toolVSS | wireVSS |
+|---|---:|---:|
+| Ask for one missing fact, then use the answer | 143/150 | 118/150 |
+| Same, with one or two other turns in between | 33/33 | 22/33 |
+| Ask, store and answer the next lookup on the same field when present | 104/119 | 84/119 |
+| Ask for a missing endpoint, then connect the intended nodes | 43/66 | 47/66 |
+| Resolve a choice among people or entities, single response turn | 93/120 | 7/120 |
+
+The 22 generic drawing questions are final turns. They provide no evidence of follow-through. Many personal prompts explicitly request a question. Neither initiative in an open conversation nor personality estimation is measured. Recount from benchmarks/webmeet with `python3 -B scripts/continuity/clarifications.py | diff -u results/continuity/clarifications.json -`.
