@@ -1,0 +1,5517 @@
+{
+  "mode": "wireVSS",
+  "weights": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce",
+  "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "positions": 256,
+  "limit": 12,
+  "trials": [
+    {
+      "id": "d-fridge",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            122,
+            129,
+            135
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Community"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            122,
+            129,
+            135
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Community"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-press",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            126,
+            133,
+            139
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Desk"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            126,
+            133,
+            139
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Desk"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-mooring",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            113
+          ],
+          "calls": [
+            {
+              "type": "tool.dialog-reply",
+              "args": {
+                "choice": "speech.future",
+                "source": "user"
+              }
+            }
+          ],
+          "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "decisions": 1
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            113
+          ],
+          "calls": [
+            {
+              "type": "tool.dialog-reply",
+              "args": {
+                "choice": "speech.future",
+                "source": "user"
+              }
+            }
+          ],
+          "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "decisions": 1
+        }
+      ]
+    },
+    {
+      "id": "d-record",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            102,
+            109,
+            115,
+            121
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Approval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.gold"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            102,
+            109,
+            115,
+            121
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Approval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.gold"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-crew",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            106,
+            113,
+            119,
+            125
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Stage"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.hexagon"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            106,
+            113,
+            119,
+            125
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Stage"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.hexagon"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-nursery",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            118,
+            125,
+            131,
+            137
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Tank"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            118,
+            125,
+            131,
+            137
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Tank"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-microscope",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            115,
+            122,
+            128
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Inspect"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            115,
+            122,
+            128
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Inspect"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-shelter",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            106,
+            113,
+            119
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Check"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            106,
+            113,
+            119
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Check"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-wardrobe",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            114,
+            121,
+            127,
+            133
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Fitting"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.purple"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            114,
+            121,
+            127,
+            133
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Fitting"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.purple"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-apprentice",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            117,
+            124,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.More"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            117,
+            124,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.More"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-locker",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            118,
+            125,
+            131
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Log"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            118,
+            125,
+            131
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Log"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-weaving",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            95
+          ],
+          "calls": [
+            {
+              "type": "tool.dialog-reply",
+              "args": {
+                "choice": "speech.future",
+                "source": "user"
+              }
+            }
+          ],
+          "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "decisions": 1
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            95
+          ],
+          "calls": [
+            {
+              "type": "tool.dialog-reply",
+              "args": {
+                "choice": "speech.future",
+                "source": "user"
+              }
+            }
+          ],
+          "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "decisions": 1
+        }
+      ]
+    },
+    {
+      "id": "d-probes",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            121,
+            128,
+            134,
+            140
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Archive"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.hexagon"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            121,
+            128,
+            134,
+            140
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Archive"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.hexagon"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-binding",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            118,
+            125,
+            131
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Check"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            118,
+            125,
+            131
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Check"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-shore",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            119,
+            126,
+            132,
+            138
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Landfill"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.callout"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            119,
+            126,
+            132,
+            138
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Landfill"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.callout"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-biofilter",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            116,
+            123,
+            129,
+            135
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Pump"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            116,
+            123,
+            129,
+            135
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Pump"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-tent",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            123,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Breakfast"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.note"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            123,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Breakfast"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.note"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-subtitles",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            137,
+            144,
+            150
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Transcript"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            137,
+            144,
+            150
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Transcript"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-triathlon",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            126,
+            133,
+            139
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Bike"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            126,
+            133,
+            139
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Bike"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-studio",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            109,
+            116,
+            122,
+            128
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Speakers"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.square"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            109,
+            116,
+            122,
+            128
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Speakers"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.square"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-archive",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            108,
+            115
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Deposit"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diagram"
+              }
+            }
+          ],
+          "error": "Cannot set shape to diagram on Deposit.",
+          "decisions": 2
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            108,
+            115
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Deposit"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diagram"
+              }
+            }
+          ],
+          "error": "Cannot set shape to diagram on Deposit.",
+          "decisions": 2
+        }
+      ]
+    },
+    {
+      "id": "d-brass",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            137,
+            144,
+            150,
+            156
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Case"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            137,
+            144,
+            150,
+            156
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Case"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-maple",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            124,
+            131,
+            137,
+            143
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Collection"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.hexagon"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            124,
+            131,
+            137,
+            143
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Collection"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.hexagon"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-bikes",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            124,
+            131,
+            137,
+            143
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Return"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            124,
+            131,
+            137,
+            143
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Return"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-scout",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            143,
+            150,
+            156
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Ridge"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.triangle"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            143,
+            150,
+            156
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Ridge"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.triangle"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-pantry",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            127,
+            134,
+            140
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Order"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            127,
+            134,
+            140
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Order"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-museum",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            100,
+            107,
+            113,
+            119
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Textiles"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.violet"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            100,
+            107,
+            113,
+            119
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Textiles"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.violet"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-lathe",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            117,
+            124,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Check"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            117,
+            124,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Check"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-rumour",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            137,
+            144,
+            150
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Editor"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            137,
+            144,
+            150
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Editor"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-rain",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            106,
+            113,
+            119,
+            125
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Runoff"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            106,
+            113,
+            119,
+            125
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Runoff"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-remix",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            116
+          ],
+          "calls": [
+            {
+              "type": "tool.dialog-reply",
+              "args": {
+                "choice": "speech.ack",
+                "source": "user"
+              }
+            }
+          ],
+          "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "decisions": 1
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            116
+          ],
+          "calls": [
+            {
+              "type": "tool.dialog-reply",
+              "args": {
+                "choice": "speech.ack",
+                "source": "user"
+              }
+            }
+          ],
+          "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "decisions": 1
+        }
+      ]
+    },
+    {
+      "id": "d-garden",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            126,
+            133,
+            139,
+            145
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Donate"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            126,
+            133,
+            139,
+            145
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Donate"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-film",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            125,
+            132,
+            138,
+            144
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Vault"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.rectangle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.purple"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            125,
+            132,
+            138,
+            144
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Vault"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.rectangle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.purple"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-samples",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            123,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Desk"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            123,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Desk"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-night-shift",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            117,
+            124,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Key"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            117,
+            124,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Key"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-hotline",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            116,
+            123,
+            129,
+            135
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Desk"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.hexagon"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            116,
+            123,
+            129,
+            135
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Desk"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.hexagon"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-homegrid",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            126,
+            133,
+            139,
+            145
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Battery"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            126,
+            133,
+            139,
+            145
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Battery"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-swap",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            143,
+            150,
+            156
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Check"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            143,
+            150,
+            156
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Check"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-compost",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            123,
+            130,
+            136,
+            142
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Kitchen"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            123,
+            130,
+            136,
+            142
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Kitchen"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-camera",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            132
+          ],
+          "calls": [
+            {
+              "type": "tool.dialog-reply",
+              "args": {
+                "choice": "speech.understand",
+                "source": "user"
+              }
+            }
+          ],
+          "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "decisions": 1
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            132
+          ],
+          "calls": [
+            {
+              "type": "tool.dialog-reply",
+              "args": {
+                "choice": "speech.understand",
+                "source": "user"
+              }
+            }
+          ],
+          "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+          "decisions": 1
+        }
+      ]
+    },
+    {
+      "id": "d-laundry",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            141,
+            148,
+            154,
+            160
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Collection"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            141,
+            148,
+            154,
+            160
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Collection"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-stock",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            140,
+            147,
+            153
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Credit"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            140,
+            147,
+            153
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Credit"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-choir",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            126,
+            133,
+            139,
+            145
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Notes"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.yellow"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            126,
+            133,
+            139,
+            145
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Notes"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.yellow"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-referee",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            139,
+            146,
+            152,
+            158
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Decision"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            139,
+            146,
+            152,
+            158
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Decision"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-radio",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            113,
+            120,
+            126,
+            132
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Listener"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            113,
+            120,
+            126,
+            132
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Listener"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-packing",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            121,
+            128,
+            134,
+            140
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Kiln"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            121,
+            128,
+            134,
+            140
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Kiln"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-backstage",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            117,
+            124,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Lights"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            117,
+            124,
+            130,
+            136
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Lights"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-grove",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            125,
+            132,
+            138
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Pruning"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            125,
+            132,
+            138
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Pruning"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-fault",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            160,
+            167,
+            173
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Restart"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            160,
+            167,
+            173
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Restart"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-curtains",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            126,
+            133,
+            139,
+            145
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Fabric"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            126,
+            133,
+            139,
+            145
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Fabric"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-space",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            135,
+            142,
+            148
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Rover"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.square"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.grey"
+              }
+            }
+          ],
+          "error": "Rover already has that colour.",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            135,
+            142,
+            148
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Rover"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.square"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.grey"
+              }
+            }
+          ],
+          "error": "Rover already has that colour.",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-strings",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            121,
+            128,
+            134,
+            140
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Record"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            121,
+            128,
+            134,
+            140
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Record"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.circle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-survey",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            130,
+            137,
+            143
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Analysis"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            130,
+            137,
+            143
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Analysis"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-artfair",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            133,
+            140,
+            146,
+            152
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Ceramics"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.triangle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            133,
+            140,
+            146,
+            152
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Ceramics"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.triangle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-reheating",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            127,
+            134,
+            140,
+            146
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Return"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            127,
+            134,
+            140,
+            146
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Return"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-language",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            140,
+            147,
+            153
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Example"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            140,
+            147,
+            153
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Example"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-cue",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            148,
+            155,
+            161,
+            167
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Slow"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            148,
+            155,
+            161,
+            167
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Slow"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-board",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            117,
+            124,
+            130
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Proposal"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.above",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            117,
+            124,
+            130
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Proposal"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.above",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-cider",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            137,
+            144,
+            150
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Juice"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.triangle"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            137,
+            144,
+            150
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Juice"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.triangle"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-parking",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            125,
+            132,
+            138,
+            144
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Hall"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.ellipse"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            125,
+            132,
+            138,
+            144
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Hall"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.ellipse"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-conveyor",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            122,
+            129,
+            135
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Glass"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            122,
+            129,
+            135
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Glass"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-dance",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            113,
+            120,
+            126,
+            132
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Turn"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            113,
+            120,
+            126,
+            132
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Turn"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-share",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            135,
+            142,
+            148
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Public_20Link"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            135,
+            142,
+            148
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Public_20Link"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-report",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            110,
+            117
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Coordinator"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.a_20navy_20database"
+              }
+            }
+          ],
+          "error": "Cannot set shape to a navy database on Coordinator.",
+          "decisions": 2
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            110,
+            117
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Coordinator"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.a_20navy_20database"
+              }
+            }
+          ],
+          "error": "Cannot set shape to a navy database on Coordinator.",
+          "decisions": 2
+        }
+      ]
+    },
+    {
+      "id": "d-bread",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            109,
+            116,
+            122,
+            128
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Shape"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            }
+          ],
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            109,
+            116,
+            122,
+            128
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Shape"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            }
+          ],
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-despatch",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            129,
+            136,
+            142,
+            148
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.North"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            129,
+            136,
+            142,
+            148
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.North"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.diamond"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-workshop",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            112,
+            119,
+            125,
+            131
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Buff"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            112,
+            119,
+            125,
+            131
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Buff"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-gallery",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            128,
+            135,
+            141
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Contract"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            128,
+            135,
+            141
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Contract"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    },
+    {
+      "id": "d-stream",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            123,
+            130,
+            136,
+            142
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Creek"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            123,
+            130,
+            136,
+            142
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Creek"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.oval"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.teal"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-parade",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            132,
+            139,
+            145,
+            151
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Gate"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.square"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            132,
+            139,
+            145,
+            151
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Gate"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.square"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-satellite",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            132,
+            139,
+            145,
+            151
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Downlink"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.triangle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            132,
+            139,
+            145,
+            151
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Downlink"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.triangle"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.colour",
+                "value": "literal.orange"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj1",
+                "to": "obj1"
+              }
+            }
+          ],
+          "error": "Two different nodes required",
+          "decisions": 4
+        }
+      ]
+    },
+    {
+      "id": "d-theatre",
+      "runs": [
+        {
+          "budget": 12,
+          "sizes": [
+            153,
+            160,
+            166
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Opening_20Night"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        },
+        {
+          "budget": 100,
+          "sizes": [
+            153,
+            160,
+            166
+          ],
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.Opening_20Night"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj1",
+                "property": "p.shape",
+                "value": "literal.star"
+              }
+            },
+            {
+              "type": "tool.draw-place",
+              "args": {
+                "target": "obj1",
+                "relation": "p.left",
+                "anchor": "obj1"
+              }
+            }
+          ],
+          "error": "Cannot place a node relative to itself",
+          "decisions": 3
+        }
+      ]
+    }
+  ]
+}
