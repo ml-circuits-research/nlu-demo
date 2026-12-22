@@ -1,0 +1,4 @@
+{"mode":"toolVSS","arm":"frozen","weights":"60523eadbe36b6dbe823801d9488319e2208847062f605433910dc08d3bb519f","uncreditedQuestion":null}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"@t1 tool.knowledge-find query=$literal.spring source=$knowledge.places\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.habitat direction=$direction.in","text":"No change. No evidence for that field and direction","status":"refused","nodes":[]}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.knowledge-find query=$literal.Orchard source=$knowledge.general\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.habitat direction=$direction.value","text":"No change. No evidence for that field and direction","status":"refused","nodes":[]}
+{"say":"Make Orchard blue.","invoked":true,"calls":"","text":"No change. Missing argument for target","status":"refused","nodes":[]}

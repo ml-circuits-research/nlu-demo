@@ -1,0 +1,4 @@
+{"mode":"toolVSS","arm":"frozen","weights":"8405a568ef076c764372ce9bff1f9a674b00c6720873f0753b4062ff11a1125c","uncreditedQuestion":null}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"@t1 tool.frame-link parent=$party.user relation=$relation.role role=$literal.river kind=$fresh.person\n@t2 tool.frame-set subject=$d1 field=$field.name act=$act.write value=$literal.eye","text":"Your river’s name is eye.","status":"answer","nodes":[]}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.knowledge-find query=$literal.Orchard source=$knowledge.general\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.habitat direction=$direction.value","text":"No change. No evidence for that field and direction","status":"refused","nodes":[]}
+{"say":"Make Orchard blue.","invoked":true,"calls":"","text":"No change. Missing argument for target","status":"refused","nodes":[]}

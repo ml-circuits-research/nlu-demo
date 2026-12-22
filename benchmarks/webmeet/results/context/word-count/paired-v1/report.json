@@ -1,0 +1,367 @@
+{
+  "reference": {
+    "rows": 402,
+    "high": 201,
+    "vocabulary": 15390,
+    "loss": 38.71603860576466,
+    "iterations": 41,
+    "maxGradient": 2.606104778231713e-06,
+    "trainDigest": "7dc1b4ca0b5a87946c7dc1371dfd99c7d607b67d9b54ca52f52e1723e4510c01",
+    "secondaryTraining": {
+      "high": 816,
+      "low": 107
+    },
+    "predictions": "27e16c10d2e3850d1321a1a563a312870c7c171fb925453a429d5921d8510a04"
+  },
+  "policies": {
+    "wireVSS-repeated-copied": {
+      "raw": "63689616e38f09b31d16da95e24f1c4b67b7b938f0a0969d7121047632b1a353",
+      "panels": {
+        "1": {
+          "failures": {
+            "Repeated score for this turn": 29,
+            "Repeated interview question": 1,
+            "Missing argument for target": 1,
+            "The circuit failed the syntax check.": 1
+          },
+          "scheduled": 108,
+          "readerAll": 72,
+          "expectedHigh": 54,
+          "scored": 72,
+          "readerSame": 49,
+          "primaryHigh": 7,
+          "primaryLow": 65,
+          "correct": 38,
+          "opposite": 34,
+          "neutral": 0,
+          "extraHigh": 12,
+          "extraLow": 43,
+          "extraNeutral": 0,
+          "missed": 36,
+          "correctPerVisitor": 0.35185185185185186,
+          "oppositePerVisitor": 0.3148148148148148,
+          "scoredPerVisitor": 0.6666666666666666,
+          "extraHighPerVisitor": 0.1111111111111111,
+          "extraLowPerVisitor": 0.39814814814814814
+        },
+        "3": {
+          "failures": {
+            "Repeated score for this turn": 48,
+            "Repeated interview question": 1,
+            "Question already closed or not yet asked": 2,
+            "Missing argument for target": 1,
+            "The circuit failed the syntax check.": 1,
+            "No open reference": 1
+          },
+          "scheduled": 324,
+          "readerAll": 206,
+          "expectedHigh": 162,
+          "scored": 185,
+          "readerSame": 123,
+          "primaryHigh": 10,
+          "primaryLow": 175,
+          "correct": 101,
+          "opposite": 84,
+          "neutral": 0,
+          "extraHigh": 14,
+          "extraLow": 92,
+          "extraNeutral": 0,
+          "missed": 139,
+          "correctPerVisitor": 0.9351851851851852,
+          "oppositePerVisitor": 0.7777777777777778,
+          "scoredPerVisitor": 1.712962962962963,
+          "extraHighPerVisitor": 0.12962962962962962,
+          "extraLowPerVisitor": 0.8518518518518519
+        },
+        "5": {
+          "failures": {
+            "Repeated score for this turn": 63,
+            "Repeated interview question": 1,
+            "Question already closed or not yet asked": 4,
+            "Missing argument for target": 2,
+            "The circuit failed the syntax check.": 1,
+            "No open reference": 1
+          },
+          "scheduled": 540,
+          "readerAll": 336,
+          "expectedHigh": 270,
+          "scored": 260,
+          "readerSame": 165,
+          "primaryHigh": 14,
+          "primaryLow": 246,
+          "correct": 142,
+          "opposite": 118,
+          "neutral": 0,
+          "extraHigh": 14,
+          "extraLow": 136,
+          "extraNeutral": 0,
+          "missed": 280,
+          "correctPerVisitor": 1.3148148148148149,
+          "oppositePerVisitor": 1.0925925925925926,
+          "scoredPerVisitor": 2.4074074074074074,
+          "extraHighPerVisitor": 0.12962962962962962,
+          "extraLowPerVisitor": 1.2592592592592593
+        }
+      }
+    },
+    "wireVSS-pending-copied": {
+      "raw": "8f909231a68f7442d149ab4285806c8c89b54464c8caec7754fe5119c8e7ce2e",
+      "panels": {
+        "1": {
+          "failures": {
+            "Repeated score for this turn": 27,
+            "The circuit failed the syntax check.": 1
+          },
+          "scheduled": 108,
+          "readerAll": 72,
+          "expectedHigh": 54,
+          "scored": 75,
+          "readerSame": 50,
+          "primaryHigh": 12,
+          "primaryLow": 63,
+          "correct": 43,
+          "opposite": 32,
+          "neutral": 0,
+          "extraHigh": 11,
+          "extraLow": 54,
+          "extraNeutral": 0,
+          "missed": 33,
+          "correctPerVisitor": 0.39814814814814814,
+          "oppositePerVisitor": 0.2962962962962963,
+          "scoredPerVisitor": 0.6944444444444444,
+          "extraHighPerVisitor": 0.10185185185185185,
+          "extraLowPerVisitor": 0.5
+        },
+        "3": {
+          "failures": {
+            "Repeated score for this turn": 43,
+            "The circuit failed the syntax check.": 2,
+            "Question already closed or not yet asked": 1
+          },
+          "scheduled": 324,
+          "readerAll": 206,
+          "expectedHigh": 162,
+          "scored": 198,
+          "readerSame": 129,
+          "primaryHigh": 22,
+          "primaryLow": 176,
+          "correct": 112,
+          "opposite": 86,
+          "neutral": 0,
+          "extraHigh": 15,
+          "extraLow": 124,
+          "extraNeutral": 0,
+          "missed": 126,
+          "correctPerVisitor": 1.037037037037037,
+          "oppositePerVisitor": 0.7962962962962963,
+          "scoredPerVisitor": 1.8333333333333333,
+          "extraHighPerVisitor": 0.1388888888888889,
+          "extraLowPerVisitor": 1.1481481481481481
+        },
+        "5": {
+          "failures": {
+            "Repeated score for this turn": 60,
+            "The circuit failed the syntax check.": 2,
+            "Question already closed or not yet asked": 1
+          },
+          "scheduled": 540,
+          "readerAll": 336,
+          "expectedHigh": 270,
+          "scored": 281,
+          "readerSame": 178,
+          "primaryHigh": 25,
+          "primaryLow": 256,
+          "correct": 162,
+          "opposite": 119,
+          "neutral": 0,
+          "extraHigh": 17,
+          "extraLow": 185,
+          "extraNeutral": 0,
+          "missed": 259,
+          "correctPerVisitor": 1.5,
+          "oppositePerVisitor": 1.1018518518518519,
+          "scoredPerVisitor": 2.6018518518518516,
+          "extraHighPerVisitor": 0.1574074074074074,
+          "extraLowPerVisitor": 1.712962962962963
+        }
+      }
+    },
+    "toolVSS-repeated-sum": {
+      "raw": "3e8dad0fd2ec7b1133641bdc19db0f0757db31b444a85aec489fd45add79fa6e",
+      "panels": {
+        "1": {
+          "failures": {
+            "Missing argument for edge": 1,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 1,
+            "The circuit failed the syntax check.": 1,
+            "Missing argument for target": 1
+          },
+          "scheduled": 108,
+          "readerAll": 72,
+          "expectedHigh": 54,
+          "scored": 103,
+          "readerSame": 70,
+          "primaryHigh": 4,
+          "primaryLow": 99,
+          "correct": 51,
+          "opposite": 52,
+          "neutral": 0,
+          "extraHigh": 0,
+          "extraLow": 54,
+          "extraNeutral": 0,
+          "missed": 5,
+          "correctPerVisitor": 0.4722222222222222,
+          "oppositePerVisitor": 0.48148148148148145,
+          "scoredPerVisitor": 0.9537037037037037,
+          "extraHighPerVisitor": 0.0,
+          "extraLowPerVisitor": 0.5
+        },
+        "3": {
+          "failures": {
+            "Question already closed or not yet asked": 4,
+            "Missing argument for edge": 1,
+            "The circuit failed the syntax check.": 2,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 1,
+            "Missing argument for target": 1
+          },
+          "scheduled": 324,
+          "readerAll": 206,
+          "expectedHigh": 162,
+          "scored": 294,
+          "readerSame": 191,
+          "primaryHigh": 8,
+          "primaryLow": 286,
+          "correct": 145,
+          "opposite": 149,
+          "neutral": 0,
+          "extraHigh": 2,
+          "extraLow": 115,
+          "extraNeutral": 0,
+          "missed": 30,
+          "correctPerVisitor": 1.3425925925925926,
+          "oppositePerVisitor": 1.3796296296296295,
+          "scoredPerVisitor": 2.7222222222222223,
+          "extraHighPerVisitor": 0.018518518518518517,
+          "extraLowPerVisitor": 1.0648148148148149
+        },
+        "5": {
+          "failures": {
+            "Question already closed or not yet asked": 5,
+            "Missing argument for edge": 1,
+            "Repeated score for this turn": 1,
+            "The circuit failed the syntax check.": 2,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 1,
+            "Missing argument for target": 1
+          },
+          "scheduled": 540,
+          "readerAll": 336,
+          "expectedHigh": 270,
+          "scored": 448,
+          "readerSame": 283,
+          "primaryHigh": 15,
+          "primaryLow": 433,
+          "correct": 224,
+          "opposite": 224,
+          "neutral": 0,
+          "extraHigh": 3,
+          "extraLow": 161,
+          "extraNeutral": 0,
+          "missed": 92,
+          "correctPerVisitor": 2.074074074074074,
+          "oppositePerVisitor": 2.074074074074074,
+          "scoredPerVisitor": 4.148148148148148,
+          "extraHighPerVisitor": 0.027777777777777776,
+          "extraLowPerVisitor": 1.4907407407407407
+        }
+      }
+    },
+    "toolVSS-pending-sum": {
+      "raw": "094233307668e43d0a124cbd647ecd1a10081a055eda9d0bfd397e8722426991",
+      "panels": {
+        "1": {
+          "failures": {
+            "Missing argument for edge": 1,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 3,
+            "Missing argument for members": 1,
+            "The circuit failed the syntax check.": 1
+          },
+          "scheduled": 108,
+          "readerAll": 72,
+          "expectedHigh": 54,
+          "scored": 101,
+          "readerSame": 67,
+          "primaryHigh": 4,
+          "primaryLow": 97,
+          "correct": 52,
+          "opposite": 49,
+          "neutral": 0,
+          "extraHigh": 5,
+          "extraLow": 57,
+          "extraNeutral": 0,
+          "missed": 7,
+          "correctPerVisitor": 0.48148148148148145,
+          "oppositePerVisitor": 0.4537037037037037,
+          "scoredPerVisitor": 0.9351851851851852,
+          "extraHighPerVisitor": 0.046296296296296294,
+          "extraLowPerVisitor": 0.5277777777777778
+        },
+        "3": {
+          "failures": {
+            "Question already closed or not yet asked": 4,
+            "Missing argument for edge": 3,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 3,
+            "The circuit failed the syntax check.": 2,
+            "Missing argument for members": 1
+          },
+          "scheduled": 324,
+          "readerAll": 206,
+          "expectedHigh": 162,
+          "scored": 289,
+          "readerSame": 185,
+          "primaryHigh": 14,
+          "primaryLow": 275,
+          "correct": 146,
+          "opposite": 143,
+          "neutral": 0,
+          "extraHigh": 6,
+          "extraLow": 138,
+          "extraNeutral": 0,
+          "missed": 35,
+          "correctPerVisitor": 1.3518518518518519,
+          "oppositePerVisitor": 1.3240740740740742,
+          "scoredPerVisitor": 2.675925925925926,
+          "extraHighPerVisitor": 0.05555555555555555,
+          "extraLowPerVisitor": 1.2777777777777777
+        },
+        "5": {
+          "failures": {
+            "Question already closed or not yet asked": 6,
+            "Missing argument for edge": 3,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 3,
+            "The circuit failed the syntax check.": 2,
+            "Missing argument for members": 1
+          },
+          "scheduled": 540,
+          "readerAll": 336,
+          "expectedHigh": 270,
+          "scored": 463,
+          "readerSame": 285,
+          "primaryHigh": 35,
+          "primaryLow": 428,
+          "correct": 237,
+          "opposite": 226,
+          "neutral": 0,
+          "extraHigh": 17,
+          "extraLow": 207,
+          "extraNeutral": 0,
+          "missed": 77,
+          "correctPerVisitor": 2.1944444444444446,
+          "oppositePerVisitor": 2.0925925925925926,
+          "scoredPerVisitor": 4.287037037037037,
+          "extraHighPerVisitor": 0.1574074074074074,
+          "extraLowPerVisitor": 1.9166666666666667
+        }
+      }
+    }
+  }
+}

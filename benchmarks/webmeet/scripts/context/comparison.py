@@ -8,6 +8,8 @@ shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
 root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
 workspace = root.parents[4]
 families = {
+    "constant-v1": ("constant",),
+    "combined-v1": ("repeated8", "pending8"),
     "arguments-v1": ("previous",),
     "paired-v1": ("repeated", "pending"),
     "history-v1": ("uniform", "distinct"),
@@ -16,6 +18,10 @@ families = {
     "tables-v2": ("tables100",),
 }
 designs = {
+    "constant-v1": "Compare a preceding pointer with an all-ones input to the same projection. "
+                   "The control has the same parameters but can learn only a shared offset.",
+    "combined-v1": "Repeat the matched interruption experiment with the first four additional visitor pairs. "
+                   "The first pass is identical. In the second pass only pending8 keeps a live question.",
     "arguments-v1": "Compare independent pointers to the same target training with a learned projection "
                     "of the previous argument. The extra parameters and the use of a previous validated "
                     "argument in training are potential confounders. Inference only sees previous predictions.",
@@ -40,10 +46,14 @@ def candidates(family):
                 continue
             suffix = "split"
         controls = []
-        if family.startswith("tables") or family=="arguments-v1":
+        if family.startswith("tables") or family in ("arguments-v1","constant-v1"):
             controls.append(("consensus-v1", "target"))
             if family == "tables-v2":
                 controls.append(("tables-v1", "tables8"))
+        if family == "constant-v1":
+            controls.append(("arguments-v1", "previous"))
+        if family == "combined-v1":
+            controls.extend([("tables-v1", "tables8"), ("paired-v1", "repeated"), ("paired-v1", "pending")])
         yield mode, [(group, mode+"-"+name+"-"+suffix)
                      for group, name in controls+[(family, key) for key in families[family]]]
 

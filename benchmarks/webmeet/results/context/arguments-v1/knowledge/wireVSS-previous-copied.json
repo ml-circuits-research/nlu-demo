@@ -1,0 +1,68 @@
+{
+  "benchmarks/webmeet/results/context/arguments-v1/knowledge/wireVSS-previous-copied-blank.jsonl": {
+    "mode": "wireVSS",
+    "fixture": null,
+    "weights": "672d06648985dda00081b969501ce5f9de19114770d239a7d189747c11bc75fb",
+    "session": "0c8ff7f9805c02fbd7dd2d2e52e4e7e37a5e6b6bdc919346ca644405ba418e14",
+    "sha256": "8b460c5281c276bb2d82239cb4a7f7d8563ef80b499013e6df5d8de46978a3d2",
+    "groups": {
+      "single": {
+        "turns": 215,
+        "sourceChecked": 215,
+        "rawExact": 173,
+        "withEvidence": 173,
+        "refused": 42,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      },
+      "mixed": {
+        "turns": 124,
+        "sourceChecked": 31,
+        "rawExact": 100,
+        "withEvidence": 100,
+        "refused": 10,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      }
+    },
+    "complete": {
+      "single": 173,
+      "mixed": 14
+    }
+  },
+  "benchmarks/webmeet/results/context/arguments-v1/knowledge/wireVSS-previous-copied-optimism.jsonl": {
+    "mode": "wireVSS",
+    "fixture": "optimism",
+    "weights": "672d06648985dda00081b969501ce5f9de19114770d239a7d189747c11bc75fb",
+    "session": "0c8ff7f9805c02fbd7dd2d2e52e4e7e37a5e6b6bdc919346ca644405ba418e14",
+    "sha256": "601925df9f608456a61c2e0c6b4431b99bf7eab5762dd8f568bcdfe60b76f9e9",
+    "groups": {
+      "single": {
+        "turns": 215,
+        "sourceChecked": 215,
+        "rawExact": 154,
+        "withEvidence": 154,
+        "refused": 61,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      },
+      "mixed": {
+        "turns": 124,
+        "sourceChecked": 31,
+        "rawExact": 83,
+        "withEvidence": 83,
+        "refused": 12,
+        "readerError": 0,
+        "profileChanged": 8,
+        "boardChanged": 0
+      }
+    },
+    "complete": {
+      "single": 154,
+      "mixed": 12
+    }
+  }
+}

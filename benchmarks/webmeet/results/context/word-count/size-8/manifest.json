@@ -1,0 +1,45 @@
+{
+  "trainingVisitors": 8,
+  "inputs": {
+    "sop-llm-dataset/datasets/common/simulation/batches/consensus-v1/records.jsonl.gz": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "sop-llm-dataset/datasets/common/simulation/batches/consensus-v1/manifest.json": "7632bc15161c14053edb742fa6aebb47199cb9667c7cd950258217f0ac9baa59",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-008/records.jsonl.gz": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-008/manifest.json": "8f875b79c66a377cc7422a69ffa8d50adda7e1a881b00a75a56f3101ea6f656d",
+    "nlu-demo/benchmarks/webmeet/results/context/visitors/preregistration.md": "c296ad88baeb828e13e7e2a70b892e951f56364efed41ee387739a35c83e901f",
+    "wireVM-webmeet/tests/lineage/interview-cohort/counts.json": "2ee96b1ec83d9ec7eae180c70ecee1284ae341d4c63446ffb78416a43cdbb05e",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-a.jsonl": "f3067b4718aaf94453074ea13748c1e2a1e6656be5216eed19ec9e2754b64ca2",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-b.jsonl": "3ee5cc2f55e76ece56aecdac944e354cd1dc8f89674b4cd045b2d2e6b86419b5",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-c.jsonl": "fe28dca273d1eba1629f2725c45d1811cae40fdac6ec75fb5ef66533edeb9dfb",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/balanced.jsonl": "0bcce6eedd0b2c9804588daf4067870c4d0429fc52ee657b8102051ce3a38fe2",
+    "nlu-demo/benchmarks/webmeet/cases/context/lengths/paired.jsonl": "37c7dde241be134dbcab89533cdb42b803b9f229e84a49ffab743d94e3cb86e2",
+    "sop-llm-dataset/datasets/common/simulation/authors/tables-v1/roster.jsonl": "46d56076307dee36feb6984dd84e0dc43ba8e9da25e3ecb4daaad657c5de5e6d",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-008/verified.jsonl": "e1b228b4244fb454acfec4c1b17a073ce2be8040b2970e583cac2115e242a585"
+  },
+  "torch": "2.14.0+cu130",
+  "results": {
+    "visible": {
+      "rows": 674,
+      "high": 387,
+      "vocabulary": 24935,
+      "loss": 67.29879437508157,
+      "iterations": 47,
+      "maxGradient": 1.3271615949272952e-06,
+      "trainDigest": "1479903d01a0b8ecc8e4a2e11b057980dd4dc2eec3f3762a0044ff26a662462a",
+      "secondaryTraining": {
+        "high": 1160,
+        "low": 145
+      },
+      "predictions": "29eba015556b12bc716c38f5ed399f45f0367f7d5b67b67e2d3443e36d05b931"
+    },
+    "tables-4": {
+      "rows": 104,
+      "high": 52,
+      "vocabulary": 5130,
+      "loss": 13.25014260904609,
+      "iterations": 26,
+      "maxGradient": 7.153010821991934e-07,
+      "trainDigest": "d7e69c71c09e0d8b666d18cc565d9bed11142dd89db974b69325ed51d2444b13",
+      "predictions": "dd926ca496b4d42585622da331d87f4a4c3890e1672658181bfb0c73bb93c679"
+    }
+  }
+}

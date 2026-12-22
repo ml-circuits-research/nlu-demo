@@ -1,0 +1,31 @@
+{
+  "trainingVisitors": 0,
+  "inputs": {
+    "sop-llm-dataset/datasets/common/simulation/batches/consensus-v1/records.jsonl.gz": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "sop-llm-dataset/datasets/common/simulation/batches/consensus-v1/manifest.json": "7632bc15161c14053edb742fa6aebb47199cb9667c7cd950258217f0ac9baa59",
+    "nlu-demo/benchmarks/webmeet/results/context/visitors/preregistration.md": "c296ad88baeb828e13e7e2a70b892e951f56364efed41ee387739a35c83e901f",
+    "wireVM-webmeet/tests/lineage/interview-cohort/counts.json": "2ee96b1ec83d9ec7eae180c70ecee1284ae341d4c63446ffb78416a43cdbb05e",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-a.jsonl": "f3067b4718aaf94453074ea13748c1e2a1e6656be5216eed19ec9e2754b64ca2",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-b.jsonl": "3ee5cc2f55e76ece56aecdac944e354cd1dc8f89674b4cd045b2d2e6b86419b5",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-c.jsonl": "fe28dca273d1eba1629f2725c45d1811cae40fdac6ec75fb5ef66533edeb9dfb",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/balanced.jsonl": "0bcce6eedd0b2c9804588daf4067870c4d0429fc52ee657b8102051ce3a38fe2",
+    "nlu-demo/benchmarks/webmeet/cases/context/lengths/paired.jsonl": "37c7dde241be134dbcab89533cdb42b803b9f229e84a49ffab743d94e3cb86e2"
+  },
+  "torch": "2.14.0+cu130",
+  "results": {
+    "visible": {
+      "rows": 402,
+      "high": 201,
+      "vocabulary": 15390,
+      "loss": 38.71603860576466,
+      "iterations": 41,
+      "maxGradient": 2.606104778231713e-06,
+      "trainDigest": "7dc1b4ca0b5a87946c7dc1371dfd99c7d607b67d9b54ca52f52e1723e4510c01",
+      "secondaryTraining": {
+        "high": 816,
+        "low": 107
+      },
+      "predictions": "27e16c10d2e3850d1321a1a563a312870c7c171fb925453a429d5921d8510a04"
+    }
+  }
+}
