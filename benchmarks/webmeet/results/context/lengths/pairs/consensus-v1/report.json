@@ -1,0 +1,565 @@
+{
+  "split": "development",
+  "family": "consensus-v1",
+  "seed": 731,
+  "resamples": 10000,
+  "visitorPairs": 108,
+  "inputs": {
+    "nlu-demo/benchmarks/webmeet/cases/context/lengths/paired.jsonl": "37c7dde241be134dbcab89533cdb42b803b9f229e84a49ffab743d94e3cb86e2",
+    "nlu-demo/benchmarks/webmeet/results/context/visitors/preregistration.md": "c296ad88baeb828e13e7e2a70b892e951f56364efed41ee387739a35c83e901f",
+    "wireVM-webmeet/tests/lineage/interview-cohort/counts.json": "2ee96b1ec83d9ec7eae180c70ecee1284ae341d4c63446ffb78416a43cdbb05e",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-a.jsonl": "f3067b4718aaf94453074ea13748c1e2a1e6656be5216eed19ec9e2754b64ca2",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-b.jsonl": "3ee5cc2f55e76ece56aecdac944e354cd1dc8f89674b4cd045b2d2e6b86419b5",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-c.jsonl": "fe28dca273d1eba1629f2725c45d1811cae40fdac6ec75fb5ef66533edeb9dfb",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/balanced.jsonl": "0bcce6eedd0b2c9804588daf4067870c4d0429fc52ee657b8102051ce3a38fe2",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/readings.jsonl": "2621a8a86060ff02788b3e7d1a8fb2ca7c430311219665121c2ff536c90a4a3e",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/consensus-v1/wireVSS-agreed-copied.jsonl": "f7694fff80fc86c0d24aa3dc670d5cf10d95e2ef7851ebc7d4792625c53714de",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/consensus-v1/wireVSS-agreed-copied.json": "f2366203f46b4f7754bc625fa09a9ac2f086cdfee7a8ad7283db0fc9eab58a1b",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/consensus-v1/wireVSS-agreed-copied.zip": "cf6734299d08ee6470cd7b1ccd6d2598cc04249535a69b5d716274c810c61138",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/consensus-v1/wireVSS-target-copied.jsonl": "21e1078188df37f41300420b512920a2ae7cb76f72252e0759056aa62282ca69",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/consensus-v1/wireVSS-target-copied.json": "d5d8ef7ce3c8f6286c95510f9ca86f7b5e4ba1344485e95aa92e9fa801b4e980",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/consensus-v1/wireVSS-target-copied.zip": "a2059f09b66bc8dbc5eeb4ced48dd79dd0d71e663f7b17551d2b71ba8e5dc30f",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/consensus-v1/wireVSS-complete-copied.jsonl": "558268b32ca9b3e2a19ec0d051c4b8a67f53b469578a71f8438fc3e89fe1ec97",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/consensus-v1/wireVSS-complete-copied.json": "cf7bed5bc66ce3282c76b1db0bf6aa65208ef96185193175bb4856634eafd977",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/consensus-v1/wireVSS-complete-copied.zip": "bdc0aa5779f3aaf9f2c81feca4f930a2dd17792a5456a81f8fc44a02191de797",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/consensus-v1/toolVSS-agreed-sum.jsonl": "ab9c3e9d4d60aff22a6cedc2bf74b01c33ab19ff602fa6e43ab7e097021a74bd",
+    "wireVM-webmeet/models/toolVSS/weights/candidates/consensus-v1/toolVSS-agreed-sum.json": "bee0e2ded45af1f1149c318a049e86cb2f7b4a229bc1cd187d881656379a0c13",
+    "wireVM-webmeet/models/toolVSS/weights/candidates/consensus-v1/toolVSS-agreed-sum.zip": "1f5f894d0b8bb5d5ac068a09d87605659599df614130fc4b7b93b603ff9b76cf",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/consensus-v1/toolVSS-target-sum.jsonl": "fea361854ef27e6cd064ec55f3da849a232507cf1bdf4264339fea78dcc1a3a7",
+    "wireVM-webmeet/models/toolVSS/weights/candidates/consensus-v1/toolVSS-target-sum.json": "d903109db3a4bae91f1438486218486535666aeea0acce83749635c9dec21563",
+    "wireVM-webmeet/models/toolVSS/weights/candidates/consensus-v1/toolVSS-target-sum.zip": "faf719d55cdc7ce8bda73665a0521f3fcd280bf61ad1c9eabd5bad728172dfab",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/consensus-v1/toolVSS-complete-sum.jsonl": "3231c7ff27a6b42f141e7e707cfc6e45ac4db888ecbf55942c26c2aafc23d746",
+    "wireVM-webmeet/models/toolVSS/weights/candidates/consensus-v1/toolVSS-complete-sum.json": "cbae504f8e5fbde8f8cbaea087efaeb65895be43e56a4b72e263ee538d8fa71b",
+    "wireVM-webmeet/models/toolVSS/weights/candidates/consensus-v1/toolVSS-complete-sum.zip": "4b262c534c297ba3155f1f3bcd140caa3caf4e3b0f0b616a1cdce588b5ecc437"
+  },
+  "results": {
+    "wireVSS-agreed-copied": {
+      "weights": "cf6734299d08ee6470cd7b1ccd6d2598cc04249535a69b5d716274c810c61138",
+      "short": {
+        "correct": 30,
+        "opposite": 27,
+        "balanced": 0,
+        "noEstimate": 22,
+        "blocked": 29,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 25,
+        "scheduled": 108,
+        "scored": 57,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 33,
+          "high": 24,
+          "majority": "low",
+          "majorityRight": 33
+        },
+        "predictedLow": 22,
+        "predictedHigh": 35,
+        "paired": {
+          "deltaPP": 8.77,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -8.7,
+            26.42
+          ]
+        },
+        "readerErrors": 0,
+        "modelDecisionsMade": 108,
+        "followUp": 54,
+        "extraObservations": 26
+      },
+      "long": {
+        "correct": 50,
+        "opposite": 33,
+        "balanced": 0,
+        "noEstimate": 5,
+        "blocked": 20,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 39,
+        "scheduled": 108,
+        "scored": 83,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 44,
+          "high": 39,
+          "majority": "low",
+          "majorityRight": 44
+        },
+        "predictedLow": 23,
+        "predictedHigh": 60,
+        "paired": {
+          "deltaPP": 13.25,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -1.19,
+            27.85
+          ]
+        },
+        "readerErrors": 3,
+        "modelDecisionsMade": 105,
+        "followUp": 87,
+        "extraObservations": 199
+      },
+      "bothCorrect": 11,
+      "shortOnly": 19,
+      "longOnly": 39,
+      "longMinusShort": {
+        "deltaPP": 18.52,
+        "emptyDraws": 0,
+        "intervalPP": [
+          4.63,
+          31.48
+        ]
+      }
+    },
+    "wireVSS-target-copied": {
+      "weights": "a2059f09b66bc8dbc5eeb4ced48dd79dd0d71e663f7b17551d2b71ba8e5dc30f",
+      "short": {
+        "correct": 29,
+        "opposite": 29,
+        "balanced": 0,
+        "noEstimate": 19,
+        "blocked": 31,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 25,
+        "scheduled": 108,
+        "scored": 58,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 34,
+          "high": 24,
+          "majority": "low",
+          "majorityRight": 34
+        },
+        "predictedLow": 19,
+        "predictedHigh": 39,
+        "paired": {
+          "deltaPP": 6.9,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -10.34,
+            24.07
+          ]
+        },
+        "readerErrors": 0,
+        "modelDecisionsMade": 108,
+        "followUp": 58,
+        "extraObservations": 27
+      },
+      "long": {
+        "correct": 45,
+        "opposite": 42,
+        "balanced": 0,
+        "noEstimate": 2,
+        "blocked": 19,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 41,
+        "scheduled": 108,
+        "scored": 87,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 48,
+          "high": 39,
+          "majority": "low",
+          "majorityRight": 48
+        },
+        "predictedLow": 22,
+        "predictedHigh": 65,
+        "paired": {
+          "deltaPP": 4.6,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -9.64,
+            18.82
+          ]
+        },
+        "readerErrors": 3,
+        "modelDecisionsMade": 105,
+        "followUp": 88,
+        "extraObservations": 212
+      },
+      "bothCorrect": 11,
+      "shortOnly": 18,
+      "longOnly": 34,
+      "longMinusShort": {
+        "deltaPP": 14.81,
+        "emptyDraws": 0,
+        "intervalPP": [
+          1.85,
+          27.78
+        ]
+      }
+    },
+    "wireVSS-complete-copied": {
+      "weights": "bdc0aa5779f3aaf9f2c81feca4f930a2dd17792a5456a81f8fc44a02191de797",
+      "short": {
+        "correct": 28,
+        "opposite": 25,
+        "balanced": 0,
+        "noEstimate": 28,
+        "blocked": 27,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 24,
+        "scheduled": 108,
+        "scored": 53,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 28,
+          "high": 25,
+          "majority": "low",
+          "majorityRight": 28
+        },
+        "predictedLow": 29,
+        "predictedHigh": 24,
+        "paired": {
+          "deltaPP": 7.55,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -11.32,
+            26.32
+          ]
+        },
+        "readerErrors": 0,
+        "modelDecisionsMade": 108,
+        "followUp": 55,
+        "extraObservations": 36
+      },
+      "long": {
+        "correct": 40,
+        "opposite": 34,
+        "balanced": 0,
+        "noEstimate": 3,
+        "blocked": 31,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 44,
+        "scheduled": 108,
+        "scored": 74,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 35,
+          "high": 39,
+          "majority": "high",
+          "majorityRight": 39
+        },
+        "predictedLow": 13,
+        "predictedHigh": 61,
+        "paired": {
+          "deltaPP": -5.41,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -20.55,
+            9.59
+          ]
+        },
+        "readerErrors": 3,
+        "modelDecisionsMade": 105,
+        "followUp": 77,
+        "extraObservations": 228
+      },
+      "bothCorrect": 9,
+      "shortOnly": 19,
+      "longOnly": 31,
+      "longMinusShort": {
+        "deltaPP": 11.11,
+        "emptyDraws": 0,
+        "intervalPP": [
+          -1.85,
+          24.07
+        ]
+      }
+    },
+    "toolVSS-agreed-sum": {
+      "weights": "1f5f894d0b8bb5d5ac068a09d87605659599df614130fc4b7b93b603ff9b76cf",
+      "short": {
+        "correct": 4,
+        "opposite": 4,
+        "balanced": 0,
+        "noEstimate": 71,
+        "blocked": 29,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 4,
+        "scheduled": 108,
+        "scored": 8,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 5,
+          "high": 3,
+          "majority": "low",
+          "majorityRight": 5
+        },
+        "predictedLow": 3,
+        "predictedHigh": 5,
+        "paired": {
+          "deltaPP": 0.0,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -50.0,
+            50.0
+          ]
+        },
+        "readerErrors": 0,
+        "modelDecisionsMade": 108,
+        "followUp": 38,
+        "extraObservations": 0
+      },
+      "long": {
+        "correct": 47,
+        "opposite": 37,
+        "balanced": 0,
+        "noEstimate": 0,
+        "blocked": 24,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 42,
+        "scheduled": 108,
+        "scored": 84,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 48,
+          "high": 36,
+          "majority": "low",
+          "majorityRight": 48
+        },
+        "predictedLow": 23,
+        "predictedHigh": 61,
+        "paired": {
+          "deltaPP": 5.95,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -7.06,
+            18.89
+          ]
+        },
+        "readerErrors": 3,
+        "modelDecisionsMade": 105,
+        "followUp": 84,
+        "extraObservations": 254
+      },
+      "bothCorrect": 2,
+      "shortOnly": 2,
+      "longOnly": 45,
+      "longMinusShort": {
+        "deltaPP": 39.81,
+        "emptyDraws": 0,
+        "intervalPP": [
+          29.63,
+          50.0
+        ]
+      }
+    },
+    "toolVSS-target-sum": {
+      "weights": "faf719d55cdc7ce8bda73665a0521f3fcd280bf61ad1c9eabd5bad728172dfab",
+      "short": {
+        "correct": 6,
+        "opposite": 2,
+        "balanced": 0,
+        "noEstimate": 71,
+        "blocked": 29,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 4,
+        "scheduled": 108,
+        "scored": 8,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 5,
+          "high": 3,
+          "majority": "low",
+          "majorityRight": 5
+        },
+        "predictedLow": 5,
+        "predictedHigh": 3,
+        "paired": {
+          "deltaPP": 25.0,
+          "emptyDraws": 0,
+          "intervalPP": [
+            0.0,
+            60.0
+          ]
+        },
+        "readerErrors": 0,
+        "modelDecisionsMade": 108,
+        "followUp": 37,
+        "extraObservations": 0
+      },
+      "long": {
+        "correct": 46,
+        "opposite": 40,
+        "balanced": 0,
+        "noEstimate": 0,
+        "blocked": 22,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 43,
+        "scheduled": 108,
+        "scored": 86,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 49,
+          "high": 37,
+          "majority": "low",
+          "majorityRight": 49
+        },
+        "predictedLow": 25,
+        "predictedHigh": 61,
+        "paired": {
+          "deltaPP": 3.49,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -9.41,
+            16.47
+          ]
+        },
+        "readerErrors": 3,
+        "modelDecisionsMade": 105,
+        "followUp": 86,
+        "extraObservations": 260
+      },
+      "bothCorrect": 3,
+      "shortOnly": 3,
+      "longOnly": 43,
+      "longMinusShort": {
+        "deltaPP": 37.04,
+        "emptyDraws": 0,
+        "intervalPP": [
+          26.85,
+          47.22
+        ]
+      }
+    },
+    "toolVSS-complete-sum": {
+      "weights": "4b262c534c297ba3155f1f3bcd140caa3caf4e3b0f0b616a1cdce588b5ecc437",
+      "short": {
+        "correct": 2,
+        "opposite": 4,
+        "balanced": 0,
+        "noEstimate": 71,
+        "blocked": 31,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 3,
+        "scheduled": 108,
+        "scored": 6,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 5,
+          "high": 1,
+          "majority": "low",
+          "majorityRight": 5
+        },
+        "predictedLow": 3,
+        "predictedHigh": 3,
+        "paired": {
+          "deltaPP": -16.67,
+          "emptyDraws": 23,
+          "intervalPP": [
+            -75.0,
+            50.0
+          ]
+        },
+        "readerErrors": 0,
+        "modelDecisionsMade": 108,
+        "followUp": 38,
+        "extraObservations": 0
+      },
+      "long": {
+        "correct": 47,
+        "opposite": 40,
+        "balanced": 0,
+        "noEstimate": 0,
+        "blocked": 21,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 43,
+        "scheduled": 108,
+        "scored": 87,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 50,
+          "high": 37,
+          "majority": "low",
+          "majorityRight": 50
+        },
+        "predictedLow": 30,
+        "predictedHigh": 57,
+        "paired": {
+          "deltaPP": 4.6,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -8.43,
+            17.65
+          ]
+        },
+        "readerErrors": 3,
+        "modelDecisionsMade": 105,
+        "followUp": 87,
+        "extraObservations": 247
+      },
+      "bothCorrect": 1,
+      "shortOnly": 1,
+      "longOnly": 46,
+      "longMinusShort": {
+        "deltaPP": 41.67,
+        "emptyDraws": 0,
+        "intervalPP": [
+          32.41,
+          50.93
+        ]
+      }
+    }
+  }
+}
