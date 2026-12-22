@@ -1,0 +1,212 @@
+{
+  "stage": "blend86",
+  "baseline": "boundary92",
+  "name": "goal98",
+  "scope": "Seen development only. Existing exact and clean board grades. Repeats count matching operation and typed arguments in separate parts, regardless of intent. A changed receipt need not mean a visible difference.",
+  "script": "f88cb7181b065732ce6d6dad94989a64aa432ae5c7fa16ddd0b84dea4b2393c7",
+  "results": {
+    "controls": {
+      "source": "f1d195e9aadf5053c7b5ce033a99ecb8931d500965fb7bdc8d450b6818a41f80",
+      "trial": "caa40ffdbacd44746e9c6e754d4f4f2aca9b1fd455740aab88fc9d0bbc4ccf86",
+      "counts": {
+        "oldRepeatMessages": 0,
+        "oldBothChanged": 0,
+        "oldRepeatCount": 0,
+        "old_exact": 79,
+        "old_success": 76,
+        "old_unexpected": 13,
+        "old_invoked": 100,
+        "oldRequestedMet": 58,
+        "oldRequested": 70,
+        "newRepeatMessages": 0,
+        "newBothChanged": 0,
+        "newRepeatCount": 0,
+        "new_exact": 81,
+        "new_success": 78,
+        "new_unexpected": 12,
+        "new_invoked": 100,
+        "newRequestedMet": 59,
+        "newRequested": 70,
+        "success_gained": 2,
+        "exact_gained": 2,
+        "unexpected_lost": 1
+      },
+      "details": [
+        {
+          "id": "controls-035",
+          "success": "gained",
+          "exact": "gained",
+          "unexpected": "lost"
+        },
+        {
+          "id": "controls-057",
+          "success": "gained",
+          "exact": "gained",
+          "oldHits": [
+            false
+          ],
+          "newHits": [
+            true
+          ]
+        }
+      ]
+    },
+    "independent": {
+      "source": "d7b4c576989d6ef603bbb0c5de3d443701cb592f6e4daa775226172110d0085b",
+      "trial": "0400e8148217132de5f9f00be2c672f2bc8640b1d4d7983e653a9a040cae4bb3",
+      "counts": {
+        "oldRepeatMessages": 0,
+        "oldBothChanged": 0,
+        "oldRepeatCount": 0,
+        "old_exact": 44,
+        "old_success": 43,
+        "old_unexpected": 10,
+        "old_invoked": 100,
+        "oldRequestedMet": 203,
+        "oldRequested": 292,
+        "newRepeatMessages": 0,
+        "newBothChanged": 0,
+        "newRepeatCount": 0,
+        "new_exact": 44,
+        "new_success": 43,
+        "new_unexpected": 12,
+        "new_invoked": 100,
+        "newRequestedMet": 202,
+        "newRequested": 292,
+        "success_gained": 1,
+        "exact_gained": 1,
+        "unexpected_gained": 2,
+        "success_lost": 1,
+        "exact_lost": 1
+      },
+      "details": [
+        {
+          "id": "independent-012",
+          "success": "gained",
+          "exact": "gained",
+          "oldHits": [
+            true,
+            false,
+            true
+          ],
+          "newHits": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "independent-030",
+          "unexpected": "gained",
+          "oldHits": [
+            false,
+            true,
+            true,
+            false
+          ],
+          "newHits": [
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "independent-078",
+          "success": "lost",
+          "exact": "lost",
+          "unexpected": "gained",
+          "oldHits": [
+            true,
+            true
+          ],
+          "newHits": [
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    "dependent": {
+      "source": "28226112228387c9c9abc5c996660869c0c17e2319cfe36bee4d2e493bf8c416",
+      "trial": "0b3f9afeb39b183bf3a3c30a75725f578afb8bce81efbd99c6a6af8407e6a0ed",
+      "counts": {
+        "oldRepeatMessages": 0,
+        "oldBothChanged": 0,
+        "oldRepeatCount": 0,
+        "old_exact": 49,
+        "old_success": 48,
+        "old_unexpected": 14,
+        "old_invoked": 100,
+        "oldRequestedMet": 202,
+        "oldRequested": 282,
+        "newRepeatMessages": 0,
+        "newBothChanged": 0,
+        "newRepeatCount": 0,
+        "new_exact": 46,
+        "new_success": 45,
+        "new_unexpected": 15,
+        "new_invoked": 100,
+        "newRequestedMet": 197,
+        "newRequested": 282,
+        "success_lost": 3,
+        "exact_lost": 3,
+        "clean_lost": 1,
+        "unexpected_gained": 1
+      },
+      "details": [
+        {
+          "id": "dependent-009",
+          "success": "lost",
+          "exact": "lost",
+          "oldHits": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dependent-026",
+          "success": "lost",
+          "exact": "lost",
+          "clean": "lost",
+          "oldHits": [
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dependent-045",
+          "success": "lost",
+          "exact": "lost",
+          "unexpected": "gained",
+          "oldHits": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            false,
+            false,
+            true
+          ]
+        }
+      ]
+    }
+  }
+}
