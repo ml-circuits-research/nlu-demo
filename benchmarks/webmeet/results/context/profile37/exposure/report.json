@@ -1,0 +1,1031 @@
+{
+  "evidence": "81cc8042583765241d521bb6fd0220f84f63011dcd575214d746a557b5d3030f",
+  "exploratory": true,
+  "raw": "aaf9d9e21ec5d3fe8dc3965f0c648f236a4a895bba4797ae75f7ab6c67707c08",
+  "results": {
+    "toolVSS": {
+      "both": {
+        "byMatchedCount": {
+          "0": {
+            "attempted": 2,
+            "attempts": 3,
+            "baseline": 0,
+            "delta": 1,
+            "fixed": 1,
+            "lost": 0,
+            "missed": 1,
+            "pointer": 1,
+            "replies": 1
+          },
+          "1": {
+            "attempted": 46,
+            "attempts": 54,
+            "baseline": 23,
+            "delta": 1,
+            "fixed": 12,
+            "lost": 11,
+            "missed": 8,
+            "pointer": 24,
+            "replies": 18
+          },
+          "2": {
+            "attempted": 132,
+            "attempts": 180,
+            "baseline": 68,
+            "delta": 19,
+            "fixed": 35,
+            "lost": 16,
+            "missed": 48,
+            "pointer": 87,
+            "replies": 60
+          },
+          "3": {
+            "attempted": 30,
+            "attempts": 36,
+            "baseline": 14,
+            "delta": -4,
+            "fixed": 5,
+            "lost": 9,
+            "missed": 6,
+            "pointer": 10,
+            "replies": 12
+          }
+        },
+        "counts": {
+          "attempted": 210,
+          "attempts": 273,
+          "baseline": 105,
+          "delta": 17,
+          "fixed": 53,
+          "lost": 36,
+          "missed": 63,
+          "pointer": 122,
+          "replies": 91
+        },
+        "distinctCells": 89,
+        "equalCellPearson": {
+          "baseline": 0.002961,
+          "delta": -0.063128,
+          "pointer": -0.076278
+        },
+        "replyAssociation": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": -0.00126,
+              "p31-16": -0.096981,
+              "p31-17": 0.010236,
+              "p31-18": -0.014304,
+              "p31-19": -0.064061,
+              "p31-20": -0.029376
+            },
+            "pearson": -0.030708,
+            "spearman": 0.001145,
+            "withinVisitorAndPole": -0.066815
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": -0.009115,
+              "p31-16": -0.040447,
+              "p31-17": 0.016167,
+              "p31-18": 0.046277,
+              "p31-19": 0.022228,
+              "p31-20": -0.025735
+            },
+            "pearson": 0.003163,
+            "spearman": -0.015888,
+            "withinVisitorAndPole": -0.096551
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": -0.032337,
+              "p31-16": -0.091763,
+              "p31-17": -0.068233,
+              "p31-18": -0.116059,
+              "p31-19": -0.095798,
+              "p31-20": 0.037202
+            },
+            "pearson": -0.063491,
+            "spearman": -0.067131,
+            "withinVisitorAndPole": 0.014701
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": -0.050519,
+              "p31-16": -0.159554,
+              "p31-17": -0.062678,
+              "p31-18": -0.099455,
+              "p31-19": -0.096745,
+              "p31-20": 0.017938
+            },
+            "pearson": -0.075539,
+            "spearman": -0.082265,
+            "withinVisitorAndPole": -0.044058
+          }
+        }
+      },
+      "high": {
+        "byMatchedCount": {
+          "1": {
+            "attempted": 23,
+            "attempts": 27,
+            "baseline": 23,
+            "delta": -11,
+            "fixed": 0,
+            "lost": 11,
+            "missed": 4,
+            "pointer": 12,
+            "replies": 9
+          },
+          "2": {
+            "attempted": 64,
+            "attempts": 87,
+            "baseline": 64,
+            "delta": -16,
+            "fixed": 0,
+            "lost": 16,
+            "missed": 23,
+            "pointer": 48,
+            "replies": 29
+          },
+          "3": {
+            "attempted": 14,
+            "attempts": 18,
+            "baseline": 14,
+            "delta": -9,
+            "fixed": 0,
+            "lost": 9,
+            "missed": 4,
+            "pointer": 5,
+            "replies": 6
+          }
+        },
+        "counts": {
+          "attempted": 101,
+          "attempts": 132,
+          "baseline": 101,
+          "delta": -36,
+          "fixed": 0,
+          "lost": 36,
+          "missed": 31,
+          "pointer": 65,
+          "replies": 44
+        },
+        "distinctCells": 43,
+        "equalCellPearson": {
+          "baseline": -0.086818,
+          "delta": -0.015693,
+          "pointer": -0.080106
+        },
+        "replyAssociation": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": -0.078292,
+              "p31-16": -0.177755,
+              "p31-17": -0.018264,
+              "p31-18": -0.033593,
+              "p31-19": -0.154213,
+              "p31-20": -0.06065
+            },
+            "pearson": -0.085651,
+            "spearman": -0.053089,
+            "withinVisitorAndPole": -0.109118
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": -0.078292,
+              "p31-16": -0.177755,
+              "p31-17": -0.018264,
+              "p31-18": -0.033593,
+              "p31-19": -0.154213,
+              "p31-20": -0.06065
+            },
+            "pearson": -0.085651,
+            "spearman": -0.053089,
+            "withinVisitorAndPole": -0.109118
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": 0.038587,
+              "p31-16": -0.032305,
+              "p31-17": -0.096283,
+              "p31-18": -0.065081,
+              "p31-19": -0.042837,
+              "p31-20": 0.157812
+            },
+            "pearson": -0.013874,
+            "spearman": -5.3e-05,
+            "withinVisitorAndPole": 0.108818
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": -0.022436,
+              "p31-16": -0.160645,
+              "p31-17": -0.105615,
+              "p31-18": -0.087751,
+              "p31-19": -0.160226,
+              "p31-20": 0.103323
+            },
+            "pearson": -0.077108,
+            "spearman": -0.080764,
+            "withinVisitorAndPole": 0.024062
+          }
+        }
+      },
+      "low": {
+        "byMatchedCount": {
+          "0": {
+            "attempted": 2,
+            "attempts": 3,
+            "baseline": 0,
+            "delta": 1,
+            "fixed": 1,
+            "lost": 0,
+            "missed": 1,
+            "pointer": 1,
+            "replies": 1
+          },
+          "1": {
+            "attempted": 23,
+            "attempts": 27,
+            "baseline": 0,
+            "delta": 12,
+            "fixed": 12,
+            "lost": 0,
+            "missed": 4,
+            "pointer": 12,
+            "replies": 9
+          },
+          "2": {
+            "attempted": 68,
+            "attempts": 93,
+            "baseline": 4,
+            "delta": 35,
+            "fixed": 35,
+            "lost": 0,
+            "missed": 25,
+            "pointer": 39,
+            "replies": 31
+          },
+          "3": {
+            "attempted": 16,
+            "attempts": 18,
+            "baseline": 0,
+            "delta": 5,
+            "fixed": 5,
+            "lost": 0,
+            "missed": 2,
+            "pointer": 5,
+            "replies": 6
+          }
+        },
+        "counts": {
+          "attempted": 109,
+          "attempts": 141,
+          "baseline": 4,
+          "delta": 53,
+          "fixed": 53,
+          "lost": 0,
+          "missed": 32,
+          "pointer": 57,
+          "replies": 47
+        },
+        "distinctCells": 46,
+        "equalCellPearson": {
+          "baseline": 0.036585,
+          "delta": -0.092853,
+          "pointer": -0.078945
+        },
+        "replyAssociation": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": 0.096303,
+              "p31-16": -0.011863,
+              "p31-17": 0.0357,
+              "p31-18": 0.001158,
+              "p31-19": 0.021429,
+              "p31-20": -0.002337
+            },
+            "pearson": 0.0237,
+            "spearman": 0.051278,
+            "withinVisitorAndPole": -0.024941
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": 0.018674,
+              "p31-16": 0.019973,
+              "p31-17": 0.029062,
+              "p31-18": 0.037716,
+              "p31-19": 0.054841,
+              "p31-20": 0.036736
+            },
+            "pearson": 0.035778,
+            "spearman": 0.037039,
+            "withinVisitorAndPole": -0.102082
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": -0.085697,
+              "p31-16": -0.175655,
+              "p31-17": -0.043382,
+              "p31-18": -0.132818,
+              "p31-19": -0.075791,
+              "p31-20": -0.057961
+            },
+            "pearson": -0.095401,
+            "spearman": -0.111009,
+            "withinVisitorAndPole": -0.076988
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": -0.077653,
+              "p31-16": -0.16383,
+              "p31-17": -0.030563,
+              "p31-18": -0.117544,
+              "p31-19": -0.061801,
+              "p31-20": -0.047026
+            },
+            "pearson": -0.081737,
+            "spearman": -0.093707,
+            "withinVisitorAndPole": -0.110005
+          }
+        }
+      },
+      "perSeed": {
+        "731": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": 0.065741,
+              "p31-16": -0.059225,
+              "p31-17": 0.111766,
+              "p31-18": 0.064268,
+              "p31-19": 0.048844,
+              "p31-20": 0.006835
+            },
+            "pearson": 0.041147,
+            "spearman": 0.023456,
+            "withinVisitorAndPole": 0.030008
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": -0.010205,
+              "p31-16": -0.05754,
+              "p31-17": 0.067559,
+              "p31-18": 0.064012,
+              "p31-19": -0.006353,
+              "p31-20": -0.041378
+            },
+            "pearson": 0.00453,
+            "spearman": -0.006792,
+            "withinVisitorAndPole": -0.042986
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": -0.043858,
+              "p31-16": -0.049172,
+              "p31-17": -0.058576,
+              "p31-18": -0.082367,
+              "p31-19": -0.048954,
+              "p31-20": 0.062151
+            },
+            "pearson": -0.038751,
+            "spearman": -0.035111,
+            "withinVisitorAndPole": 0.021725
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": -0.058676,
+              "p31-16": -0.114708,
+              "p31-17": 0.011964,
+              "p31-18": -0.026104,
+              "p31-19": -0.059295,
+              "p31-20": 0.022599
+            },
+            "pearson": -0.036696,
+            "spearman": -0.044146,
+            "withinVisitorAndPole": -0.014623
+          }
+        },
+        "732": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": -0.021963,
+              "p31-16": -0.097999,
+              "p31-17": -0.040136,
+              "p31-18": -0.039258,
+              "p31-19": -0.100195,
+              "p31-20": -0.018554
+            },
+            "pearson": -0.051065,
+            "spearman": -0.051036,
+            "withinVisitorAndPole": -0.096935
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": 0.013032,
+              "p31-16": -0.028633,
+              "p31-17": 0.012085,
+              "p31-18": 0.053289,
+              "p31-19": 0.051202,
+              "p31-20": 0.002307
+            },
+            "pearson": 0.018904,
+            "spearman": 0.00804,
+            "withinVisitorAndPole": -0.072557
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": 0.00811,
+              "p31-16": -0.100868,
+              "p31-17": -0.028222,
+              "p31-18": -0.085555,
+              "p31-19": -0.07172,
+              "p31-20": 0.057656
+            },
+            "pearson": -0.038944,
+            "spearman": -0.040707,
+            "withinVisitorAndPole": 0.045769
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": 0.023037,
+              "p31-16": -0.153353,
+              "p31-17": -0.020634,
+              "p31-18": -0.053289,
+              "p31-19": -0.034396,
+              "p31-20": 0.071
+            },
+            "pearson": -0.028391,
+            "spearman": -0.038965,
+            "withinVisitorAndPole": 0.002298
+          }
+        },
+        "733": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": -0.094207,
+              "p31-16": -0.097999,
+              "p31-17": -0.109879,
+              "p31-18": -0.106544,
+              "p31-19": -0.167005,
+              "p31-20": -0.0827
+            },
+            "pearson": -0.109003,
+            "spearman": -0.112783,
+            "withinVisitorAndPole": -0.153604
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": -0.028242,
+              "p31-16": -0.028633,
+              "p31-17": -0.02929,
+              "p31-18": 0.013007,
+              "p31-19": 0.012754,
+              "p31-20": -0.034464
+            },
+            "pearson": -0.014445,
+            "spearman": -0.027569,
+            "withinVisitorAndPole": -0.135129
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": -0.058214,
+              "p31-16": -0.100868,
+              "p31-17": -0.100292,
+              "p31-18": -0.150462,
+              "p31-19": -0.139808,
+              "p31-20": -0.009482
+            },
+            "pearson": -0.095214,
+            "spearman": -0.07892,
+            "withinVisitorAndPole": -0.026966
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": -0.101985,
+              "p31-16": -0.153353,
+              "p31-17": -0.147601,
+              "p31-18": -0.178125,
+              "p31-19": -0.156244,
+              "p31-20": -0.04613
+            },
+            "pearson": -0.131606,
+            "spearman": -0.119801,
+            "withinVisitorAndPole": -0.100816
+          }
+        }
+      }
+    },
+    "wireVSS": {
+      "both": {
+        "byMatchedCount": {
+          "0": {
+            "attempted": 3,
+            "attempts": 3,
+            "baseline": 0,
+            "delta": 0,
+            "fixed": 0,
+            "lost": 0,
+            "missed": 0,
+            "pointer": 0,
+            "replies": 1
+          },
+          "1": {
+            "attempted": 42,
+            "attempts": 54,
+            "baseline": 18,
+            "delta": 4,
+            "fixed": 11,
+            "lost": 7,
+            "missed": 12,
+            "pointer": 22,
+            "replies": 18
+          },
+          "2": {
+            "attempted": 156,
+            "attempts": 180,
+            "baseline": 82,
+            "delta": 19,
+            "fixed": 30,
+            "lost": 11,
+            "missed": 24,
+            "pointer": 101,
+            "replies": 60
+          },
+          "3": {
+            "attempted": 29,
+            "attempts": 36,
+            "baseline": 16,
+            "delta": 0,
+            "fixed": 6,
+            "lost": 6,
+            "missed": 7,
+            "pointer": 16,
+            "replies": 12
+          }
+        },
+        "counts": {
+          "attempted": 230,
+          "attempts": 273,
+          "baseline": 116,
+          "delta": 23,
+          "fixed": 47,
+          "lost": 24,
+          "missed": 43,
+          "pointer": 139,
+          "replies": 91
+        },
+        "distinctCells": 89,
+        "equalCellPearson": {
+          "baseline": 0.106422,
+          "delta": -0.026782,
+          "pointer": 0.083873
+        },
+        "replyAssociation": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": 0.009766,
+              "p31-16": 0.050913,
+              "p31-17": 0.041185,
+              "p31-18": 0.015692,
+              "p31-19": -0.008721,
+              "p31-20": 0.045693
+            },
+            "pearson": 0.022705,
+            "spearman": -0.041395,
+            "withinVisitorAndPole": 0.130741
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": 0.071186,
+              "p31-16": 0.10433,
+              "p31-17": 0.088556,
+              "p31-18": 0.124848,
+              "p31-19": 0.141293,
+              "p31-20": 0.091299
+            },
+            "pearson": 0.103578,
+            "spearman": 0.086199,
+            "withinVisitorAndPole": 0.155266
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": 0.02496,
+              "p31-16": -0.100828,
+              "p31-17": -0.031351,
+              "p31-18": -0.039788,
+              "p31-19": -0.025784,
+              "p31-20": 0.019081
+            },
+            "pearson": -0.02519,
+            "spearman": -0.015734,
+            "withinVisitorAndPole": 0.013343
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": 0.099156,
+              "p31-16": 0.009041,
+              "p31-17": 0.061211,
+              "p31-18": 0.089015,
+              "p31-19": 0.116044,
+              "p31-20": 0.115876
+            },
+            "pearson": 0.081555,
+            "spearman": 0.072039,
+            "withinVisitorAndPole": 0.110945
+          }
+        }
+      },
+      "high": {
+        "byMatchedCount": {
+          "1": {
+            "attempted": 18,
+            "attempts": 27,
+            "baseline": 18,
+            "delta": -7,
+            "fixed": 0,
+            "lost": 7,
+            "missed": 9,
+            "pointer": 11,
+            "replies": 9
+          },
+          "2": {
+            "attempted": 73,
+            "attempts": 87,
+            "baseline": 73,
+            "delta": -11,
+            "fixed": 0,
+            "lost": 11,
+            "missed": 14,
+            "pointer": 62,
+            "replies": 29
+          },
+          "3": {
+            "attempted": 16,
+            "attempts": 18,
+            "baseline": 16,
+            "delta": -6,
+            "fixed": 0,
+            "lost": 6,
+            "missed": 2,
+            "pointer": 10,
+            "replies": 6
+          }
+        },
+        "counts": {
+          "attempted": 107,
+          "attempts": 132,
+          "baseline": 107,
+          "delta": -24,
+          "fixed": 0,
+          "lost": 24,
+          "missed": 25,
+          "pointer": 83,
+          "replies": 44
+        },
+        "distinctCells": 43,
+        "equalCellPearson": {
+          "baseline": 0.209837,
+          "delta": -0.025153,
+          "pointer": 0.145041
+        },
+        "replyAssociation": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": 0.148683,
+              "p31-16": 0.218741,
+              "p31-17": 0.197291,
+              "p31-18": 0.181814,
+              "p31-19": 0.183856,
+              "p31-20": 0.309277
+            },
+            "pearson": 0.197083,
+            "spearman": 0.143265,
+            "withinVisitorAndPole": 0.341587
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": 0.148683,
+              "p31-16": 0.218741,
+              "p31-17": 0.197291,
+              "p31-18": 0.181814,
+              "p31-19": 0.183856,
+              "p31-20": 0.309277
+            },
+            "pearson": 0.197083,
+            "spearman": 0.143265,
+            "withinVisitorAndPole": 0.341587
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": 0.018732,
+              "p31-16": -0.117327,
+              "p31-17": -0.137439,
+              "p31-18": 0.018732,
+              "p31-19": 0.040851,
+              "p31-20": 0.022536
+            },
+            "pearson": -0.023656,
+            "spearman": -0.044444,
+            "withinVisitorAndPole": -0.047234
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": 0.135921,
+              "p31-16": 0.100638,
+              "p31-17": 0.036824,
+              "p31-18": 0.167383,
+              "p31-19": 0.187619,
+              "p31-20": 0.241747
+            },
+            "pearson": 0.140397,
+            "spearman": 0.142027,
+            "withinVisitorAndPole": 0.222193
+          }
+        }
+      },
+      "low": {
+        "byMatchedCount": {
+          "0": {
+            "attempted": 3,
+            "attempts": 3,
+            "baseline": 0,
+            "delta": 0,
+            "fixed": 0,
+            "lost": 0,
+            "missed": 0,
+            "pointer": 0,
+            "replies": 1
+          },
+          "1": {
+            "attempted": 24,
+            "attempts": 27,
+            "baseline": 0,
+            "delta": 11,
+            "fixed": 11,
+            "lost": 0,
+            "missed": 3,
+            "pointer": 11,
+            "replies": 9
+          },
+          "2": {
+            "attempted": 83,
+            "attempts": 93,
+            "baseline": 9,
+            "delta": 30,
+            "fixed": 30,
+            "lost": 0,
+            "missed": 10,
+            "pointer": 39,
+            "replies": 31
+          },
+          "3": {
+            "attempted": 13,
+            "attempts": 18,
+            "baseline": 0,
+            "delta": 6,
+            "fixed": 6,
+            "lost": 0,
+            "missed": 5,
+            "pointer": 6,
+            "replies": 6
+          }
+        },
+        "counts": {
+          "attempted": 123,
+          "attempts": 141,
+          "baseline": 9,
+          "delta": 47,
+          "fixed": 47,
+          "lost": 0,
+          "missed": 18,
+          "pointer": 56,
+          "replies": 47
+        },
+        "distinctCells": 46,
+        "equalCellPearson": {
+          "baseline": 0.045325,
+          "delta": -0.001439,
+          "pointer": 0.02337
+        },
+        "replyAssociation": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": -0.122713,
+              "p31-16": -0.129129,
+              "p31-17": -0.097511,
+              "p31-18": -0.173244,
+              "p31-19": -0.186638,
+              "p31-20": -0.194161
+            },
+            "pearson": -0.149549,
+            "spearman": -0.233232,
+            "withinVisitorAndPole": -0.074641
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": 0.018674,
+              "p31-16": 0.024799,
+              "p31-17": 0.036084,
+              "p31-18": 0.046829,
+              "p31-19": 0.054841,
+              "p31-20": 0.065326
+            },
+            "pearson": 0.044314,
+            "spearman": 0.045876,
+            "withinVisitorAndPole": -0.063129
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": 0.058849,
+              "p31-16": -0.101542,
+              "p31-17": 0.057203,
+              "p31-18": -0.024432,
+              "p31-19": 0.006518,
+              "p31-20": 0.008439
+            },
+            "pearson": 0.0,
+            "spearman": 0.009558,
+            "withinVisitorAndPole": 0.055621
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": 0.065628,
+              "p31-16": -0.081666,
+              "p31-17": 0.074927,
+              "p31-18": 0.003777,
+              "p31-19": 0.025592,
+              "p31-20": 0.044618
+            },
+            "pearson": 0.02358,
+            "spearman": 0.026988,
+            "withinVisitorAndPole": 0.0223
+          }
+        }
+      },
+      "perSeed": {
+        "731": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": -0.086262,
+              "p31-16": -0.089696,
+              "p31-17": -0.002119,
+              "p31-18": -0.11006,
+              "p31-19": -0.106056,
+              "p31-20": -0.074391
+            },
+            "pearson": -0.079603,
+            "spearman": -0.069257,
+            "withinVisitorAndPole": -0.022975
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": 0.050298,
+              "p31-16": 0.053051,
+              "p31-17": 0.093033,
+              "p31-18": 0.084138,
+              "p31-19": 0.095929,
+              "p31-20": 0.083421
+            },
+            "pearson": 0.077555,
+            "spearman": 0.073307,
+            "withinVisitorAndPole": 0.078798
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": -0.037151,
+              "p31-16": -0.173263,
+              "p31-17": -0.07506,
+              "p31-18": -0.110108,
+              "p31-19": -0.085946,
+              "p31-20": -0.037408
+            },
+            "pearson": -0.087196,
+            "spearman": -0.090874,
+            "withinVisitorAndPole": -0.042505
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": 0.013032,
+              "p31-16": -0.116071,
+              "p31-17": 0.01778,
+              "p31-18": -0.029972,
+              "p31-19": 0.005486,
+              "p31-20": 0.043274
+            },
+            "pearson": -0.011213,
+            "spearman": -0.01801,
+            "withinVisitorAndPole": 0.016783
+          }
+        },
+        "732": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": 0.09499,
+              "p31-16": 0.153093,
+              "p31-17": 0.088653,
+              "p31-18": 0.093346,
+              "p31-19": 0.079252,
+              "p31-20": 0.141771
+            },
+            "pearson": 0.104435,
+            "spearman": 0.11499,
+            "withinVisitorAndPole": 0.237443
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": 0.099158,
+              "p31-16": 0.1477,
+              "p31-17": 0.103378,
+              "p31-18": 0.139458,
+              "p31-19": 0.175385,
+              "p31-20": 0.109667
+            },
+            "pearson": 0.12871,
+            "spearman": 0.122607,
+            "withinVisitorAndPole": 0.20346
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": 0.010527,
+              "p31-16": -0.12976,
+              "p31-17": -0.079434,
+              "p31-18": -0.067107,
+              "p31-19": -0.04023,
+              "p31-20": 0.011341
+            },
+            "pearson": -0.048695,
+            "spearman": -0.051447,
+            "withinVisitorAndPole": -0.006445
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": 0.108444,
+              "p31-16": 0.024964,
+              "p31-17": 0.02929,
+              "p31-18": 0.072952,
+              "p31-19": 0.132059,
+              "p31-20": 0.121771
+            },
+            "pearson": 0.080775,
+            "spearman": 0.071936,
+            "withinVisitorAndPole": 0.120404
+          }
+        },
+        "733": {
+          "attempted": {
+            "omitVisitor": {
+              "p31-15": 0.042591,
+              "p31-16": 0.104828,
+              "p31-17": 0.034748,
+              "p31-18": 0.10287,
+              "p31-19": 0.026606,
+              "p31-20": 0.105651
+            },
+            "pearson": 0.065108,
+            "spearman": 0.073364,
+            "withinVisitorAndPole": 0.185655
+          },
+          "baseline": {
+            "omitVisitor": {
+              "p31-15": 0.057613,
+              "p31-16": 0.104093,
+              "p31-17": 0.061943,
+              "p31-18": 0.139458,
+              "p31-19": 0.135913,
+              "p31-20": 0.072984
+            },
+            "pearson": 0.095093,
+            "spearman": 0.086718,
+            "withinVisitorAndPole": 0.162206
+          },
+          "delta": {
+            "omitVisitor": {
+              "p31-15": 0.089584,
+              "p31-16": 0.011973,
+              "p31-17": 0.060878,
+              "p31-18": 0.05769,
+              "p31-19": 0.04862,
+              "p31-20": 0.079172
+            },
+            "pearson": 0.058689,
+            "spearman": 0.061575,
+            "withinVisitorAndPole": 0.083004
+          },
+          "pointer": {
+            "omitVisitor": {
+              "p31-15": 0.154949,
+              "p31-16": 0.116071,
+              "p31-17": 0.124069,
+              "p31-18": 0.201889,
+              "p31-19": 0.18452,
+              "p31-20": 0.158032
+            },
+            "pearson": 0.156979,
+            "spearman": 0.150585,
+            "withinVisitorAndPole": 0.171781
+          }
+        }
+      }
+    }
+  }
+}
