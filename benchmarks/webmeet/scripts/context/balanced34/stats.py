@@ -21,7 +21,7 @@ for mode,ctx in [('toolVSS','sum'),('wireVSS','copied')]:
     schedule={}
     backbones={}
     projections={}
-    t+=['## '+mode,'']+common.table(['Model','Board / 300','Single / 250','Rename / 50','Two edits / 50','Arrow / 50','Unwanted creation / 300','Knowledge / 215','Mixed / 31','Return and board / 108'])
+    t+=['## '+mode,'']+common.table(['Model','Board / 300','Single / 250','Two edits / 50','Rename / 50','Arrow / 50','Unwanted creation / 300','Knowledge / 215','Mixed / 31','Return and board / 108'])
     for cell in ('repeat-existing','repeat-expanded','scene-existing','scene-expanded'):
         arm,pointer=cell.split('-')
         arms[cell]=[]
@@ -60,7 +60,7 @@ for mode,ctx in [('toolVSS','sum'),('wireVSS','copied')]:
                 report['controls']=c
                 other=[c['knowledge']['single'],c['knowledge']['mixed'],c['interruptions']['returnAndBoard']]
             output['runs'][name]=report
-            t.append(common.line([f'[{cell} {seed}]({name}/diagram.jsonl)',*counts.values(),*other]))
+            t.append(common.line([f'[{cell} {seed}]({name}/diagram.jsonl)',counts['all'],counts['single'],counts['pair'],counts['rename'],counts['connect'],counts['unwantedCreation'],*other]))
     assert len(set(projections.values()))==2
     t+=['','Differences in percentage points, paired bootstrap over commands and three matched training orders. Wins and losses count whole boards by seed.','']
     for a,b in [('scene-existing','repeat-existing'),('scene-expanded','repeat-existing'),

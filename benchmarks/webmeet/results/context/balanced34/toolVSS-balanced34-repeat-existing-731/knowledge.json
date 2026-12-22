@@ -1,0 +1,35 @@
+{
+  "nlu-demo/benchmarks/webmeet/results/context/balanced34/toolVSS-balanced34-repeat-existing-731/knowledge.jsonl": {
+    "mode": "toolVSS",
+    "fixture": null,
+    "weights": "8e28a0cba102fd1b8af9ee3b5464da3ea61e7fdb8e55d9e1aeba65aa97dbc851",
+    "session": "150a70e45a55e65540164fefa693653b0f8d21d7758bcfc3d2a22490e52b3e6e",
+    "sha256": "bfdb230ae789c4c5f98549fad02396c818654df6deffd39b638e9c3c181fcd1d",
+    "groups": {
+      "single": {
+        "turns": 215,
+        "sourceChecked": 215,
+        "rawExact": 158,
+        "withEvidence": 158,
+        "refused": 57,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      },
+      "mixed": {
+        "turns": 124,
+        "sourceChecked": 31,
+        "rawExact": 83,
+        "withEvidence": 83,
+        "refused": 14,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      }
+    },
+    "complete": {
+      "single": 158,
+      "mixed": 9
+    }
+  }
+}

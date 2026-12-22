@@ -1,0 +1,35 @@
+{
+  "nlu-demo/benchmarks/webmeet/results/context/balanced34/wireVSS-balanced34-repeat-existing-731/knowledge.jsonl": {
+    "mode": "wireVSS",
+    "fixture": null,
+    "weights": "10d48acb0524fc6753e1e95f4a8a7689dcc47e21f4b56c2e79377ebb06f3d494",
+    "session": "150a70e45a55e65540164fefa693653b0f8d21d7758bcfc3d2a22490e52b3e6e",
+    "sha256": "3f3a078c29c2b3d085d7822c8c76dbc0b0f006eab8aa6d4c5af9faa5511caed9",
+    "groups": {
+      "single": {
+        "turns": 215,
+        "sourceChecked": 215,
+        "rawExact": 200,
+        "withEvidence": 200,
+        "refused": 15,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      },
+      "mixed": {
+        "turns": 124,
+        "sourceChecked": 31,
+        "rawExact": 101,
+        "withEvidence": 101,
+        "refused": 6,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      }
+    },
+    "complete": {
+      "single": 200,
+      "mixed": 21
+    }
+  }
+}
