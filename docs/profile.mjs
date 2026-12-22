@@ -123,7 +123,7 @@ export function attachProfile(groups,frameworks,{preview=false,version='joint100
       found?'Choose a dimension to see its scores and sources.':'Share a story in the chat. Dimensions stay blank until the model records an observation.','profile-note')
     view.replaceChildren(hero,note)
     if(!preview){
-      note.append(' These scores are experimental and are not yet reliable.')
+      note.append(' These scores illustrate what the model guesses from our conversation. They can be wrong. Use them for reflection only.')
       const results=tag('a','Experimental · See the development results','profile-basis')
       results.href='https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/context/joint-100/same-weights.md'
       results.target='_blank'
