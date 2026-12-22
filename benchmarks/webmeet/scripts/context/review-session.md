@@ -22,3 +22,21 @@ node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS input4-copied s
 ```
 
 [Smoke log for all six parents](../../results/context/web31/review-loader/gpu-2d1b68c5f6b8.jsonl) records the three fixed public prompts and the weight hashes. Relative paths replace the local workspace prefix. A true invoked flag checks wiring only.
+
+## Reproduce a trained drawing candidate
+
+Use the logged name with its own seed, such as `fit31-input4-contrast-731`, `web31-input5-backward-731` or `blend31-input1-backward-731`. Rebuild only the needed archives from the tracked differences in a fresh checkout first. The builder verifies exact bytes against the repository metadata. These commands run inside the pworker job from the workspace root. PYTHON must point to the training environment.
+
+```sh
+cd wireVM-webmeet
+"$PYTHON" -B tools/simulation/fit31/assemble.py runs/fit31 models/{toolVSS,wireVSS}/weights/candidates/fit31/*.json
+"$PYTHON" -B tools/simulation/web31/archive.py --rebuild
+for mode in toolVSS wireVSS
+do
+    "$PYTHON" -B tools/simulation/blend31/assemble.py "$mode" backward
+done
+cd ../nlu-demo
+node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS blend31-input1-backward-731 new-review
+```
+
+For the matched replay control, run the blend assembler with replay in place of backward. Select the seed before reading sealed results. The [six public smoke tests](../../results/context/web31/review-loader/gpu-d4083364d730.jsonl) only demonstrate that the candidate loaded and was called.

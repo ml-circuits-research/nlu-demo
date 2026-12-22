@@ -25,7 +25,8 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ...['unused8','batch8','both8'].map(k=>[k+suffix,'boundary-v1']),
   ['constant'+suffix,'constant-v1'],['repeated8'+suffix,'combined-v1'],['pending8'+suffix,'combined-v1'],
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
-const inputCondition=['input1','input4','input5'].find(k=>choice===k+suffix)
+const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
+const inputCondition=experiment?.[2]??['input1','input4','input5'].find(k=>choice===k+suffix)
 const cohort=inputCondition?'exchanges-v1':newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
 const arm=cohort==='lexical-v1'?choice:cohort==='history-v1'?choice.split('-')[0]:'frozen'
 assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories','uniform','distinct'].includes(arm))
@@ -34,9 +35,12 @@ if(first)assert(policyConfig.bank.some(a=>a.id===first))
 const root=fileURLToPath(new URL('../../../../../',import.meta.url))
 const app=join(root,'nlu-demo/docs')
 const repo=join(root,'wireVM-webmeet')
-const candidate=join(repo,'models',mode,'weights/candidates',cohort,mode+'-'+choice)
+const study=experiment?.[1]??cohort
+const filename=mode+'-'+(study==='fit31'?choice.slice(6):choice)
+const candidate=study==='blend31'?join(repo,'tests/lineage/simulation',study,filename):
+  join(repo,'models',mode,'weights/candidates',study,filename)
 const record=JSON.parse(await readFile(candidate+'.json'))
-const bytes=await readFile(candidate+'.zip')
+const bytes=await readFile((experiment?join(repo,'runs',study,filename):candidate)+'.zip')
 const hash=s=>createHash('sha256').update(s).digest('hex')
 assert.equal(hash(bytes),record.sha256)
 assert.equal(record.params.arm,arm)
@@ -44,7 +48,11 @@ assert.equal(record.mode,mode)
 if(inputCondition){
   assert.equal(record.params.inputCondition,inputCondition)
   assert.equal(record.params.context,suffix.slice(1))
-  assert.equal(record.params.corpus,'interleaved')
+  if(experiment){
+    assert.equal(record.params.seed,Number(experiment[4]))
+    assert.equal(study==='fit31'?record.params.projection:record.params.corpus,experiment[3])
+    if(study==='blend31')assert.equal(record.params.projection,'contrast')
+  }else assert.equal(record.params.corpus,'interleaved')
   assert(!cache,'These exchange fits were evaluated without a prefix cache')
 }else if(cohort!=='lexical-v1')assert.equal(record.params.corpus+'-'+record.params.context,choice)
 const out=resolve(repo,'runs','review',name)
