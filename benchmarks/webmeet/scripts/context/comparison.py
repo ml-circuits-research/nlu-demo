@@ -8,6 +8,7 @@ shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
 root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
 workspace = root.parents[4]
 families = {
+    "return-v1": ("before", "after"),
     "input-v1": ("values", "pointer"),
     "boundary-v1": ("unused8", "batch8", "both8"),
     "constant-v1": ("constant",),
@@ -20,6 +21,9 @@ families = {
     "tables-v2": ("tables100",),
 }
 designs = {
+    "return-v1": "Pair every training reply with a different draw-only message on a prepared board. "
+                 "Both arms see the same extra drawing turns with their questions open. Only after "
+                 "sees the repeated answer in the state produced by that command.",
     "input-v1": "Sum learned vectors of typed string values from the current SOP reading. "
                 "Add to the joint decision state or to all argument queries. Same data as target. "
                 "Repeated values and message length can both affect the vector norm.",
