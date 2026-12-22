@@ -1,0 +1,658 @@
+{
+  "inputs": {
+    "cases/context/transfer26/a.jsonl": "c89d2ed08c7880cfcf8e1a522ad6075ff6a3b99b5aa79f7947bc07f292c5ae73",
+    "cases/context/transfer26/a.plan.jsonl": "88356c735f77391c836789e2a6fe1fd3b9056c4b847875ff070ca62801f35d8e",
+    "cases/context/transfer26/b.jsonl": "75507a0e0f8a3d0f17fa736783de12274906537edd03ef6be7c1e483cb34509f",
+    "cases/context/transfer26/b.plan.jsonl": "fce0aa2b5cd1d873147a8951a1be3c51381a25104b5aeafd1e3ced43e6acb25e",
+    "cases/context/transfer26/c.jsonl": "bfecfa08cc69b82a38282b96290bbbe3b00b5c2268c2b67318438a12a01858f6",
+    "cases/context/transfer26/c.plan.jsonl": "b4131ec58762a5eebdbf0ca2708b8755e23773604ec33932ecf8c6666fafa186",
+    "cases/context/transfer26/opus/results.jsonl": "cbd99b1cd6f72e23ba1b19c7e808a607900bcddc7b247b1c2935b2c90a45fab2",
+    "cases/context/transfer26/order.jsonl": "a24933dea7ee30024015e8904a6467fee196682eb9c01ee95c44613f44e21960",
+    "cases/context/transfer26/sol/scores.jsonl": "2594d61739135e57a3ea59ee306f9cdfd8612a39cecd317275c9e633658dd4db",
+    "cases/context/transfer26/syntax-0-of-2.jsonl": "f12c4ef4e00f02ebedb67afd30409faf3d43de2041a479cde65380228b8d282d",
+    "cases/context/transfer26/syntax-1-of-2.jsonl": "1e8ed3954be7b99d7d98feb94281d061d6715034689ee0808543226bcd0560b2",
+    "results/context/transfer26/probes.jsonl": "4b9716d3c08b04a037cd3c1c69c8025eca264195336b934ddf28a5c90d81268a",
+    "results/context/transfer26/toolVSS-refit100-sum.jsonl": "8396b5d775621178a8704ddad502943592039ff8cb3e35d062c1c4a65d73bef0",
+    "results/context/transfer26/wireVSS-refit100-copied.jsonl": "11c0e76077122a687fa8916f0231c96277c4a096b716fd1312cd084f3372af14"
+  },
+  "panels": {
+    "confirmed": {
+      "ids": {
+        "all": {
+          "correct": 72,
+          "directional": 107,
+          "empty": 89,
+          "opposite": 35,
+          "unsupported": 89
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 23,
+            "directional": 35,
+            "empty": 25,
+            "opposite": 12,
+            "unsupported": 25
+          },
+          "b": {
+            "correct": 23,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 13,
+            "unsupported": 32
+          },
+          "c": {
+            "correct": 26,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 10,
+            "unsupported": 32
+          }
+        }
+      },
+      "threeWay": {
+        "all": {
+          "correct": 49,
+          "directional": 107,
+          "empty": 89,
+          "miss": 36,
+          "opposite": 22,
+          "unsupported": 28
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 12,
+            "directional": 35,
+            "empty": 25,
+            "miss": 13,
+            "opposite": 10,
+            "unsupported": 5
+          },
+          "b": {
+            "correct": 18,
+            "directional": 36,
+            "empty": 32,
+            "miss": 11,
+            "opposite": 7,
+            "unsupported": 12
+          },
+          "c": {
+            "correct": 19,
+            "directional": 36,
+            "empty": 32,
+            "miss": 12,
+            "opposite": 5,
+            "unsupported": 11
+          }
+        }
+      },
+      "toolVSS-refit100-sum": {
+        "all": {
+          "correct": 72,
+          "directional": 107,
+          "empty": 89,
+          "error.missing": 29,
+          "error.transaction": 1,
+          "miss": 12,
+          "opposite": 23,
+          "unsupported": 71
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 20,
+            "directional": 35,
+            "empty": 25,
+            "error.missing": 8,
+            "error.transaction": 1,
+            "miss": 5,
+            "opposite": 10,
+            "unsupported": 21
+          },
+          "b": {
+            "correct": 25,
+            "directional": 36,
+            "empty": 32,
+            "error.missing": 7,
+            "miss": 3,
+            "opposite": 8,
+            "unsupported": 28
+          },
+          "c": {
+            "correct": 27,
+            "directional": 36,
+            "empty": 32,
+            "error.missing": 14,
+            "miss": 4,
+            "opposite": 5,
+            "unsupported": 22
+          }
+        }
+      },
+      "toolVSSPooled": {
+        "all": {
+          "correct": 71,
+          "directional": 107,
+          "empty": 89,
+          "opposite": 36,
+          "unsupported": 89
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 21,
+            "directional": 35,
+            "empty": 25,
+            "opposite": 14,
+            "unsupported": 25
+          },
+          "b": {
+            "correct": 22,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 14,
+            "unsupported": 32
+          },
+          "c": {
+            "correct": 28,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 8,
+            "unsupported": 32
+          }
+        }
+      },
+      "toolVSSStandardized": {
+        "all": {
+          "correct": 71,
+          "directional": 107,
+          "empty": 89,
+          "opposite": 36,
+          "unsupported": 89
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 21,
+            "directional": 35,
+            "empty": 25,
+            "opposite": 14,
+            "unsupported": 25
+          },
+          "b": {
+            "correct": 22,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 14,
+            "unsupported": 32
+          },
+          "c": {
+            "correct": 28,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 8,
+            "unsupported": 32
+          }
+        }
+      },
+      "wireVSS-refit100-copied": {
+        "all": {
+          "correct": 61,
+          "directional": 107,
+          "empty": 89,
+          "error.missing": 41,
+          "error.over20": 6,
+          "error.transaction": 2,
+          "miss": 18,
+          "opposite": 28,
+          "unsupported": 58
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 18,
+            "directional": 35,
+            "empty": 25,
+            "error.missing": 10,
+            "error.over20": 1,
+            "error.transaction": 1,
+            "miss": 5,
+            "opposite": 12,
+            "unsupported": 18
+          },
+          "b": {
+            "correct": 22,
+            "directional": 36,
+            "empty": 32,
+            "error.missing": 17,
+            "error.over20": 1,
+            "miss": 6,
+            "opposite": 8,
+            "unsupported": 20
+          },
+          "c": {
+            "correct": 21,
+            "directional": 36,
+            "empty": 32,
+            "error.missing": 14,
+            "error.over20": 4,
+            "error.transaction": 1,
+            "miss": 7,
+            "opposite": 8,
+            "unsupported": 20
+          }
+        }
+      },
+      "wireVSSPooled": {
+        "all": {
+          "correct": 77,
+          "directional": 107,
+          "empty": 89,
+          "opposite": 30,
+          "unsupported": 89
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 23,
+            "directional": 35,
+            "empty": 25,
+            "opposite": 12,
+            "unsupported": 25
+          },
+          "b": {
+            "correct": 24,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 12,
+            "unsupported": 32
+          },
+          "c": {
+            "correct": 30,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 6,
+            "unsupported": 32
+          }
+        }
+      },
+      "wireVSSStandardized": {
+        "all": {
+          "correct": 77,
+          "directional": 107,
+          "empty": 89,
+          "opposite": 30,
+          "unsupported": 89
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 23,
+            "directional": 35,
+            "empty": 25,
+            "opposite": 12,
+            "unsupported": 25
+          },
+          "b": {
+            "correct": 24,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 12,
+            "unsupported": 32
+          },
+          "c": {
+            "correct": 30,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 6,
+            "unsupported": 32
+          }
+        }
+      },
+      "words": {
+        "all": {
+          "correct": 71,
+          "directional": 107,
+          "empty": 89,
+          "opposite": 36,
+          "unsupported": 89
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 23,
+            "directional": 35,
+            "empty": 25,
+            "opposite": 12,
+            "unsupported": 25
+          },
+          "b": {
+            "correct": 22,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 14,
+            "unsupported": 32
+          },
+          "c": {
+            "correct": 26,
+            "directional": 36,
+            "empty": 32,
+            "opposite": 10,
+            "unsupported": 32
+          }
+        }
+      }
+    },
+    "intended": {
+      "ids": {
+        "all": {
+          "correct": 72,
+          "directional": 108,
+          "empty": 108,
+          "opposite": 36,
+          "unsupported": 108
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 23,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 13,
+            "unsupported": 36
+          },
+          "b": {
+            "correct": 23,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 13,
+            "unsupported": 36
+          },
+          "c": {
+            "correct": 26,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 10,
+            "unsupported": 36
+          }
+        }
+      },
+      "threeWay": {
+        "all": {
+          "correct": 49,
+          "directional": 108,
+          "empty": 108,
+          "miss": 36,
+          "opposite": 23,
+          "unsupported": 36
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 12,
+            "directional": 36,
+            "empty": 36,
+            "miss": 13,
+            "opposite": 11,
+            "unsupported": 8
+          },
+          "b": {
+            "correct": 18,
+            "directional": 36,
+            "empty": 36,
+            "miss": 11,
+            "opposite": 7,
+            "unsupported": 15
+          },
+          "c": {
+            "correct": 19,
+            "directional": 36,
+            "empty": 36,
+            "miss": 12,
+            "opposite": 5,
+            "unsupported": 13
+          }
+        }
+      },
+      "toolVSS-refit100-sum": {
+        "all": {
+          "correct": 73,
+          "directional": 108,
+          "empty": 108,
+          "error.missing": 31,
+          "error.transaction": 1,
+          "miss": 12,
+          "opposite": 23,
+          "unsupported": 88
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 21,
+            "directional": 36,
+            "empty": 36,
+            "error.missing": 9,
+            "error.transaction": 1,
+            "miss": 5,
+            "opposite": 10,
+            "unsupported": 31
+          },
+          "b": {
+            "correct": 25,
+            "directional": 36,
+            "empty": 36,
+            "error.missing": 7,
+            "miss": 3,
+            "opposite": 8,
+            "unsupported": 32
+          },
+          "c": {
+            "correct": 27,
+            "directional": 36,
+            "empty": 36,
+            "error.missing": 15,
+            "miss": 4,
+            "opposite": 5,
+            "unsupported": 25
+          }
+        }
+      },
+      "toolVSSPooled": {
+        "all": {
+          "correct": 71,
+          "directional": 108,
+          "empty": 108,
+          "opposite": 37,
+          "unsupported": 108
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 21,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 15,
+            "unsupported": 36
+          },
+          "b": {
+            "correct": 22,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 14,
+            "unsupported": 36
+          },
+          "c": {
+            "correct": 28,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 8,
+            "unsupported": 36
+          }
+        }
+      },
+      "toolVSSStandardized": {
+        "all": {
+          "correct": 71,
+          "directional": 108,
+          "empty": 108,
+          "opposite": 37,
+          "unsupported": 108
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 21,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 15,
+            "unsupported": 36
+          },
+          "b": {
+            "correct": 22,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 14,
+            "unsupported": 36
+          },
+          "c": {
+            "correct": 28,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 8,
+            "unsupported": 36
+          }
+        }
+      },
+      "wireVSS-refit100-copied": {
+        "all": {
+          "correct": 61,
+          "directional": 108,
+          "empty": 108,
+          "error.missing": 45,
+          "error.over20": 6,
+          "error.transaction": 3,
+          "miss": 18,
+          "opposite": 29,
+          "unsupported": 72
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 18,
+            "directional": 36,
+            "empty": 36,
+            "error.missing": 13,
+            "error.over20": 1,
+            "error.transaction": 2,
+            "miss": 5,
+            "opposite": 13,
+            "unsupported": 25
+          },
+          "b": {
+            "correct": 22,
+            "directional": 36,
+            "empty": 36,
+            "error.missing": 18,
+            "error.over20": 1,
+            "miss": 6,
+            "opposite": 8,
+            "unsupported": 23
+          },
+          "c": {
+            "correct": 21,
+            "directional": 36,
+            "empty": 36,
+            "error.missing": 14,
+            "error.over20": 4,
+            "error.transaction": 1,
+            "miss": 7,
+            "opposite": 8,
+            "unsupported": 24
+          }
+        }
+      },
+      "wireVSSPooled": {
+        "all": {
+          "correct": 77,
+          "directional": 108,
+          "empty": 108,
+          "opposite": 31,
+          "unsupported": 108
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 23,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 13,
+            "unsupported": 36
+          },
+          "b": {
+            "correct": 24,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 12,
+            "unsupported": 36
+          },
+          "c": {
+            "correct": 30,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 6,
+            "unsupported": 36
+          }
+        }
+      },
+      "wireVSSStandardized": {
+        "all": {
+          "correct": 77,
+          "directional": 108,
+          "empty": 108,
+          "opposite": 31,
+          "unsupported": 108
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 23,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 13,
+            "unsupported": 36
+          },
+          "b": {
+            "correct": 24,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 12,
+            "unsupported": 36
+          },
+          "c": {
+            "correct": 30,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 6,
+            "unsupported": 36
+          }
+        }
+      },
+      "words": {
+        "all": {
+          "correct": 72,
+          "directional": 108,
+          "empty": 108,
+          "opposite": 36,
+          "unsupported": 108
+        },
+        "byAuthor": {
+          "a": {
+            "correct": 24,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 12,
+            "unsupported": 36
+          },
+          "b": {
+            "correct": 22,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 14,
+            "unsupported": 36
+          },
+          "c": {
+            "correct": 26,
+            "directional": 36,
+            "empty": 36,
+            "opposite": 10,
+            "unsupported": 36
+          }
+        }
+      }
+    }
+  }
+}

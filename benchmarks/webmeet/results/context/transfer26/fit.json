@@ -1,0 +1,68 @@
+{
+  "order": "a24933dea7ee30024015e8904a6467fee196682eb9c01ee95c44613f44e21960",
+  "input": {
+    "encoder": "29e7158ac75d4e5e323791b3a5caac92c4e5a21fa4e9ac50f11a6fde6762f46f",
+    "ids": "4e082574cb0510e0f668102c31297e867c108a8c6232952e95e298de46d668b1",
+    "bins": 16384
+  },
+  "torch": "2.14.0+cu130",
+  "train": "424237039b74400111baff8b2a9db92245c2d0989fb24cc8439480b455ff8617",
+  "trainingRows": 3029,
+  "words": {
+    "rows": 3029,
+    "high": 1740,
+    "vocabulary": 81202,
+    "loss": 283.9930983676103,
+    "iterations": 74,
+    "maxGradient": 3.6144722644904093e-06,
+    "trainDigest": "424237039b74400111baff8b2a9db92245c2d0989fb24cc8439480b455ff8617"
+  },
+  "ids": {
+    "iterations": 102,
+    "loss": 532.0317024970834,
+    "gradient": 4.646944255212726e-06,
+    "trainingRows": 3029
+  },
+  "toolVSSArchive": "0c8a4bfc2385198e96f4efe1b64703cc8e22b897d52fc62ec8ea39aa2205dc85",
+  "toolVSSPooled": {
+    "iterations": 122,
+    "loss": 155.83612672878152,
+    "gradient": 8.588744282833627e-06,
+    "trainingRows": 3029
+  },
+  "toolVSSStandardized": {
+    "iterations": 86,
+    "loss": 157.62700660616878,
+    "gradient": 1.3150577959780696e-05,
+    "trainingRows": 3029
+  },
+  "wireVSSArchive": "215d9ffc0b2d4fde436f96ec4ea82a82c1188393d8f2b1383020adf98fe809bd",
+  "wireVSSPooled": {
+    "iterations": 107,
+    "loss": 381.0263319833429,
+    "gradient": 2.856651106072916e-05,
+    "trainingRows": 3029
+  },
+  "wireVSSStandardized": {
+    "iterations": 95,
+    "loss": 378.35594031196166,
+    "gradient": 2.161621196747343e-05,
+    "trainingRows": 3029
+  },
+  "threeWayInput": {
+    "encoder": "29e7158ac75d4e5e323791b3a5caac92c4e5a21fa4e9ac50f11a6fde6762f46f",
+    "ids": "5644d0f5288fbbec2f04ed51fa0e1f5ae892e4cf2b078849797e2c116a813460",
+    "bins": 16384
+  },
+  "threeWay": {
+    "iterations": 141,
+    "loss": 718.3258730468885,
+    "gradient": 9.108855988586295e-06,
+    "trainingRows": 4235
+  },
+  "classCounts": {
+    "1": 1203,
+    "0": 2002,
+    "-1": 1030
+  }
+}
