@@ -68,6 +68,8 @@ def collect():
                     weights=cfg['sha256'],invoked=sum(t['invoked'] for t in rows),
                     accepted=sum(t['accepted'] for t in rows),exact=sum(t['pass'] for t in rows),
                     profileChanged=sum(t.get('profileChanged',False) for t in rows),
+                    families={family:sum(q['pass'] for q in rows if q['group']==family)
+                              for family in ('colour','rename','connect','scale','shape','pair')},
                     files={f.name:common.sha(f) for f in sorted(folder.glob('*.json*'))})
                 if old or arm=='expanded-linked':
                     entry['interruptions']=common.interruptions(folder,cfg['sha256'],prior)
@@ -127,6 +129,13 @@ def render(data):
                 'style of editing and the reuse of the same six backbone fits limit what the comparisons can show. '
                 'The expanded training tranche also changes the mixture of tasks. It cannot isolate a pure data '
                 'volume effect. The three seeds are training runs, not new sets of commands.', ''])
+    families=table(['Archive','Colour','Rename','Connect','Scale','Shape','Two edits'])
+    for name,r in data['runs'].items():
+        assert sum(r['families'].values())==r['exact']
+        families.append(line([name,*r['families'].values()]))
+    txt.extend(['## Final effects by operation','',
+                'This additional breakdown of the existing board grades follows review 32. Each column covers 50 commands. No node creation requests occur in this panel.',
+                '',*families,''])
     return '\n'.join(txt)
 
 
