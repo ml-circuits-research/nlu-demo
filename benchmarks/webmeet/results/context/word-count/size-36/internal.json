@@ -1,0 +1,42 @@
+{
+  "trainingVisitors": 36,
+  "inputs": {
+    "sop-llm-dataset/datasets/common/simulation/authors/tables-v1/roster.jsonl": "46d56076307dee36feb6984dd84e0dc43ba8e9da25e3ecb4daaad657c5de5e6d",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-008/verified.jsonl": "e1b228b4244fb454acfec4c1b17a073ce2be8040b2970e583cac2115e242a585",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-016/verified.jsonl": "c60acce749390cd7e4e37a44fb82a2acffacf37e96b4465abaf043d701187a67",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-036/verified.jsonl": "1353c098f5cc05b59cc7b20a26f40410f7d8fbe63b43caee8f635c358f394295"
+  },
+  "torch": "2.14.0+cu130",
+  "results": {
+    "tables-4": {
+      "rows": 104,
+      "high": 52,
+      "vocabulary": 5130,
+      "loss": 13.25014260904609,
+      "iterations": 26,
+      "maxGradient": 7.153010821991934e-07,
+      "trainDigest": "d7e69c71c09e0d8b666d18cc565d9bed11142dd89db974b69325ed51d2444b13",
+      "predictions": "d74c64879335e4e5eb5f6e9cdc333daff15745097599ec968751abc68ceeff68"
+    },
+    "tables-8": {
+      "rows": 208,
+      "high": 104,
+      "vocabulary": 9299,
+      "loss": 26.126872549283384,
+      "iterations": 33,
+      "maxGradient": 6.324201801882756e-06,
+      "trainDigest": "ddcda9f8e78ea430b7c14edd94aa463fc7613d54d3f77ea1ff2cbd92d6d149fd",
+      "predictions": "27365f8c1a16f2fc66281ccff2e7812b1f82b79f35beb73e0bd9b5da2d0c69b2"
+    },
+    "tables-16": {
+      "rows": 424,
+      "high": 212,
+      "vocabulary": 16541,
+      "loss": 52.03991166674326,
+      "iterations": 42,
+      "maxGradient": 1.5697565966255045e-06,
+      "trainDigest": "b4f7f8daaff09278aa0ee2ca4808eacb91d890457364f1d57605af781003c49c",
+      "predictions": "b012f7d7172b6dc3181c9b62e9959294bb7521a4c827718bfc18e9a944a98222"
+    }
+  }
+}
