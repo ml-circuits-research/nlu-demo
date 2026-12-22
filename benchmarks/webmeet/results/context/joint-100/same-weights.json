@@ -1,0 +1,385 @@
+{
+  "reference": "c530727b07d531f31d8fc8b8274a16ab646be2018ac2c6419f70bf848d54a8be",
+  "policies": {
+    "toolVSS-interleaved-sum": {
+      "family": "interleaved-v1",
+      "weights": "9ae9ef0c95cffd0564fdc0ace23036f3c3c20f66587e2209d5c854a8581830e9",
+      "sources": {
+        "profile": "547a91117b1e6efa228c5137fcabd8ee73a5a3fb1d8e411042252a64f2aa56a2",
+        "diagram": "c5b656573866d5d89f45c21ddb6a1d0248ba6c643e700e1216c6240111653f4e",
+        "blank": "f2a404891cffcf0dc409dd77d169ca5d86254ee0de72ada679193d8a35faf281",
+        "optimism": "0ea76c193b65a2e48edac10df12ac777a9ed59787f74e39b7e3749511cbd11b8"
+      },
+      "counts": {
+        "right": 251,
+        "opposite": 216,
+        "final": 230,
+        "verified": 497,
+        "fiveVerified": 67,
+        "perfect": 3,
+        "board": 17,
+        "blank": 162,
+        "optimism": 161
+      },
+      "timing": null,
+      "jobs": {
+        "profile": "gpu-9986d7f67c91",
+        "knowledge": "gpu-bdf237e799fe",
+        "diagram": "gpu-55c13230add8"
+      }
+    },
+    "toolVSS-gain100-sum": {
+      "family": "gain-100",
+      "weights": "ff5991d05a5ec7d55d953ec6a1e7fd3375e4cfaab3e9642bfc3888efade064c3",
+      "sources": {
+        "profile": "3a7222ec055d64a57584761035adc1055a14cc032815c104685e0722b74601ec",
+        "diagram": "4644257488c1e972cd3315f8dc81785a0af481d89c3b25fff2018189aaa7a715",
+        "blank": "492d9bbfa6783cff7a8c0513f82a2196df3e50867871ce624cabb533cd27f902",
+        "optimism": "1fe8058956e10cec750e11669df288c93222ff6d7a91cf4d9a72702a6716e318"
+      },
+      "counts": {
+        "right": 312,
+        "opposite": 155,
+        "final": 294,
+        "verified": 497,
+        "fiveVerified": 67,
+        "perfect": 6,
+        "board": 17,
+        "blank": 162,
+        "optimism": 161
+      },
+      "timing": null,
+      "jobs": {
+        "profile": "gpu-c806f0825ed0",
+        "knowledge": "gpu-874c0211ebf8",
+        "diagram": "gpu-50a5e09a3a76"
+      }
+    },
+    "toolVSS-wide16-sum": {
+      "family": "role-fit-v1",
+      "weights": "6e409ece085a02191ed6d203583cdbcdd6121745862f493afd6e3fd84932f261",
+      "sources": {
+        "profile": "d8e97aaa11bb0e86dff36bc1ec57f35acfd4da07ec83cc98aa4afd6435838079",
+        "diagram": "2e6bb7d6d4f8fd9d5138b4e2b550c95cadbcaffa8017c693202f376e5dacbb22",
+        "blank": "4301166282a0546e60383d8decd2c4ac81a3c2da4b77b5929b341f47572c7252",
+        "optimism": "e1573f2dae5bcb2332e326a18d704c22a6c8f2cd5a60fbba6b7051b649504036"
+      },
+      "counts": {
+        "right": 251,
+        "opposite": 213,
+        "final": 236,
+        "verified": 497,
+        "fiveVerified": 67,
+        "perfect": 4,
+        "board": 45,
+        "blank": 184,
+        "optimism": 185
+      },
+      "timing": null,
+      "jobs": {
+        "profile": "gpu-81369a63718e",
+        "knowledge": "gpu-21b5b2cdc14e",
+        "diagram": "gpu-77fff9ae6f8d"
+      }
+    },
+    "toolVSS-joint100-sum": {
+      "family": "joint-100",
+      "weights": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189",
+      "sources": {
+        "profile": "a16ab6d5cda286eaa948dbbbfdff0a31895f79e963ac0f412c65c1e78fe09637",
+        "diagram": "1f2797abeefbbf1ce592d676529adfa0a229a944ff190cbafbfc3e5510bbdf6a",
+        "blank": "58557612a2a570ceeab0b1c49f15bbcb2c297c9c2befceee17a601b6dce3b787",
+        "optimism": "bd31d7d810197865da3c13ff05c18e7f0febfcf07f149c98d0cfa404af767a31"
+      },
+      "counts": {
+        "right": 295,
+        "opposite": 170,
+        "final": 285,
+        "verified": 497,
+        "fiveVerified": 67,
+        "perfect": 3,
+        "board": 45,
+        "blank": 184,
+        "optimism": 185
+      },
+      "timing": null,
+      "jobs": {
+        "profile": "gpu-b030f85dbfbf",
+        "knowledge": "gpu-eccda558b9d6",
+        "diagram": "gpu-99cdb3e6d462"
+      }
+    },
+    "wireVSS-interleaved-copied": {
+      "family": "interleaved-v1",
+      "weights": "75a19e927f92252d6966fff543ed2327153123ab5211d32a7e66052814c32626",
+      "sources": {
+        "profile": "043752b848417104d17ff3ab5bd98390b0880e94e74db426230128c965725e7a",
+        "diagram": "4ed95d22421f4ffc84bdd2fa542ab4a876247986a496194b9e088d6e0592168d",
+        "blank": "62f9e723d2f5a5a7c4fd63543898fd90b85fad1a37d934438b94ab507f11fdda",
+        "optimism": "4f47aa563267ebfde8f8738373bd66b3824e3ae9153092af35cea9fb36cb2719"
+      },
+      "counts": {
+        "right": 210,
+        "opposite": 155,
+        "final": 200,
+        "verified": 497,
+        "fiveVerified": 67,
+        "perfect": 4,
+        "board": 39,
+        "blank": 200,
+        "optimism": 205
+      },
+      "timing": {
+        "file": "wireVSS-interleaved-copied-reuse.json",
+        "job": "gpu-96b4e8dbe2e5",
+        "turns": [
+          {
+            "reply": 1,
+            "attempts": 20,
+            "committed": 16,
+            "medianMs": 1279.6369990000094,
+            "committedMedianMs": 1001.239128999965,
+            "maxMs": 28333.60401999997,
+            "decisions": 265,
+            "over20": 4,
+            "maxPositions": 423,
+            "reused": 5506
+          },
+          {
+            "reply": 5,
+            "attempts": 10,
+            "committed": 9,
+            "medianMs": 2771.0323135000363,
+            "committedMedianMs": 2668.484877000039,
+            "maxMs": 16429.425327999998,
+            "decisions": 58,
+            "over20": 0,
+            "maxPositions": 532,
+            "reused": 3800
+          },
+          {
+            "reply": 10,
+            "attempts": 8,
+            "committed": 8,
+            "medianMs": 4323.823707499992,
+            "committedMedianMs": 4323.823707499992,
+            "maxMs": 8121.379748999956,
+            "decisions": 34,
+            "over20": 0,
+            "maxPositions": 803,
+            "reused": 5116
+          }
+        ]
+      },
+      "jobs": {
+        "profile": "gpu-739742080329",
+        "knowledge": "gpu-bdf237e799fe",
+        "diagram": "gpu-db7af26f5d6a"
+      }
+    },
+    "wireVSS-gain100-copied": {
+      "family": "gain-100",
+      "weights": "d644ae14d8fd972347bc68e542fa1e373eaca03dbd0eb3e55891f98f13a27d1c",
+      "sources": {
+        "profile": "6a7fccc5879241f4c53e646edb67c45c58e61b6e13ee5ef16b94bcbcaef2a864",
+        "diagram": "3d74103ab0a6f607be408988d523fc1680556fdcf091f6ac44e3e2a5b7ba1393",
+        "blank": "cb2f90cee3c203bc5232c5c07f8758483f6c1572cfba1cd87588aadd57ce5424",
+        "optimism": "2b5c7c53009b98e99e746d17eafc945f454e30406585d8ae997d6cd7436883eb"
+      },
+      "counts": {
+        "right": 237,
+        "opposite": 126,
+        "final": 218,
+        "verified": 497,
+        "fiveVerified": 67,
+        "perfect": 3,
+        "board": 39,
+        "blank": 200,
+        "optimism": 205
+      },
+      "timing": {
+        "file": "wireVSS-gain100-copied-default.json",
+        "job": "gpu-7c8935c8b5d6",
+        "turns": [
+          {
+            "reply": 1,
+            "attempts": 20,
+            "committed": 16,
+            "medianMs": 1676.0529139999999,
+            "committedMedianMs": 1133.9913749999978,
+            "maxMs": 40040.29701,
+            "decisions": 261,
+            "over20": 4,
+            "maxPositions": 417,
+            "reused": 5453
+          },
+          {
+            "reply": 5,
+            "attempts": 11,
+            "committed": 10,
+            "medianMs": 2528.3495739999926,
+            "committedMedianMs": 2311.634354000009,
+            "maxMs": 25096.36470800001,
+            "decisions": 61,
+            "over20": 0,
+            "maxPositions": 529,
+            "reused": 4178
+          },
+          {
+            "reply": 10,
+            "attempts": 9,
+            "committed": 9,
+            "medianMs": 5866.991860999959,
+            "committedMedianMs": 5866.991860999959,
+            "maxMs": 8091.4338520000165,
+            "decisions": 40,
+            "over20": 0,
+            "maxPositions": 803,
+            "reused": 5857
+          }
+        ]
+      },
+      "jobs": {
+        "profile": "gpu-6f69f48c69d6",
+        "knowledge": "gpu-874c0211ebf8",
+        "diagram": "gpu-a43e4f446276"
+      }
+    },
+    "wireVSS-wide16-copied": {
+      "family": "role-fit-v1",
+      "weights": "3b337256b358f1bf1d604c0a596b6c8e6733f74e89d1625fb2a289272d1d4e37",
+      "sources": {
+        "profile": "a58ec91b7bb1f2c3c3cd684eadadc934d9071a5ed49a8f611def2742eb989800",
+        "diagram": "456b2f875c111cf0aac016d2e4b0658a10a228f15c9dad185b904805e275f8fa",
+        "blank": "a57e3c5b88a7981b2ba461a0446858f6bccbdd3c39808693323ffdee94faa207",
+        "optimism": "af9f47960ad859e4f77c79e3d3c8e524729d2bf7765eebbe374851eeb35a67e2"
+      },
+      "counts": {
+        "right": 207,
+        "opposite": 159,
+        "final": 200,
+        "verified": 497,
+        "fiveVerified": 67,
+        "perfect": 2,
+        "board": 60,
+        "blank": 212,
+        "optimism": 211
+      },
+      "timing": {
+        "file": "wireVSS-wide16-copied-default.json",
+        "job": "gpu-19ca903f0f31",
+        "turns": [
+          {
+            "reply": 1,
+            "attempts": 20,
+            "committed": 16,
+            "medianMs": 1754.4317155000172,
+            "committedMedianMs": 1589.997591499996,
+            "maxMs": 18659.423551999964,
+            "decisions": 162,
+            "over20": 2,
+            "maxPositions": 366,
+            "reused": 4316
+          },
+          {
+            "reply": 5,
+            "attempts": 11,
+            "committed": 11,
+            "medianMs": 2222.9300309999962,
+            "committedMedianMs": 2222.9300309999962,
+            "maxMs": 23333.925600000017,
+            "decisions": 55,
+            "over20": 0,
+            "maxPositions": 554,
+            "reused": 4330
+          },
+          {
+            "reply": 10,
+            "attempts": 7,
+            "committed": 6,
+            "medianMs": 7166.204889999994,
+            "committedMedianMs": 6094.4515749999955,
+            "maxMs": 41974.621594000026,
+            "decisions": 53,
+            "over20": 0,
+            "maxPositions": 775,
+            "reused": 4079
+          }
+        ]
+      },
+      "jobs": {
+        "profile": "gpu-ab9f75255f54",
+        "knowledge": "gpu-21b5b2cdc14e",
+        "diagram": "gpu-e573f5a7589e"
+      }
+    },
+    "wireVSS-joint100-copied": {
+      "family": "joint-100",
+      "weights": "f5691a0bbea6711449b616ac7cf7b76d93264b9cb1952477a46c35acba46c852",
+      "sources": {
+        "profile": "a98704dbcfd215da87a6337cae3072d46fb81659a6095fa1c9a9bfe9407e039c",
+        "diagram": "90e44be2f9d05e792e59aec77e9244c8b7625db20666e427f99298eb4a9641f2",
+        "blank": "1d3eb04b0577b1ba1517767022fcb1be9f791b29ce67a247d57c53c9c738537c",
+        "optimism": "0993230f80e25b3692a443d4864bb5cddadd1aa046c5af0ba95823d13cd3ddc9"
+      },
+      "counts": {
+        "right": 221,
+        "opposite": 146,
+        "final": 211,
+        "verified": 497,
+        "fiveVerified": 67,
+        "perfect": 2,
+        "board": 60,
+        "blank": 212,
+        "optimism": 211
+      },
+      "timing": {
+        "file": "wireVSS-joint100-copied-default.json",
+        "job": "gpu-e3e6f31803c4",
+        "turns": [
+          {
+            "reply": 1,
+            "attempts": 20,
+            "committed": 16,
+            "medianMs": 1534.1326249999984,
+            "committedMedianMs": 1114.979526499992,
+            "maxMs": 18954.475392,
+            "decisions": 163,
+            "over20": 2,
+            "maxPositions": 366,
+            "reused": 4329
+          },
+          {
+            "reply": 5,
+            "attempts": 11,
+            "committed": 11,
+            "medianMs": 2013.1067419999745,
+            "committedMedianMs": 2013.1067419999745,
+            "maxMs": 19251.867417,
+            "decisions": 55,
+            "over20": 0,
+            "maxPositions": 554,
+            "reused": 4378
+          },
+          {
+            "reply": 10,
+            "attempts": 8,
+            "committed": 7,
+            "medianMs": 4123.901664500008,
+            "committedMedianMs": 3170.449258000008,
+            "maxMs": 43171.985878999985,
+            "decisions": 54,
+            "over20": 0,
+            "maxPositions": 772,
+            "reused": 4697
+          }
+        ]
+      },
+      "jobs": {
+        "profile": "gpu-56f31a7787c6",
+        "knowledge": "gpu-eccda558b9d6",
+        "diagram": "gpu-f3f3ad64e180"
+      }
+    }
+  }
+}
