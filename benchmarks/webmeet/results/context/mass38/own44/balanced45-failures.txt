@@ -1,0 +1,167 @@
+b31-frozen45toolVSS gpu-3019187e314c
+nlu-demo/docs/build/nlu/soplang-nlu.mjs: OK
+toolVSS input4 diagram 57fbe06cb56e06ed700db52790f8ed212a9fb714de52bc188a993d13d1fafbd9
+toolVSS input4 knowledge 57fbe06cb56e06ed700db52790f8ed212a9fb714de52bc188a993d13d1fafbd9
+nlu-demo/benchmarks/webmeet/results/context/stories35/controls/toolVSS-mass38-balanced45-731/knowledge.jsonl { single: 150, mixed: 4 }
+toolVSS {
+  cases: 'ea1b2c42bdf965f1dbcdb5a0e622f1b2f5eaccc69cfa1bac98577cc78fdf300c',
+  assignment: 'eebd6cccf3c7787e28d6f9178076c42d8e107a0b640994e34d3bf62d545a2b7b',
+  visitorPlan: 'c296ad88baeb828e13e7e2a70b892e951f56364efed41ee387739a35c83e901f',
+  script: '8b58e7618b9f98899fd37b0a8940137a69a929b16946fd0b8d1272d6ece3c84f'
+} 57fbe06cb56e06ed700db52790f8ed212a9fb714de52bc188a993d13d1fafbd9
+toolVSS-mass38-balanced45-731 own painting 6
+toolVSS-mass38-balanced45-731 own compost 12
+toolVSS-mass38-balanced45-731 own stage 18
+toolVSS-mass38-balanced45-731 own cave 24
+toolVSS-mass38-balanced45-731 own toys 30
+toolVSS-mass38-balanced45-731 own gazette 36
+toolVSS-mass38-balanced45-731 own river 42
+toolVSS-mass38-balanced45-731 own bakery 48
+toolVSS-mass38-balanced45-731 own kiln 54
+toolVSS-mass38-balanced45-731 own nightbus 60
+toolVSS-mass38-balanced45-731 own rescue 66
+toolVSS-mass38-balanced45-731 own solar 72
+toolVSS-mass38-balanced45-731 own books 78
+toolVSS-mass38-balanced45-731 own cloth 84
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    context: {
+      condition: 'input4',
+      history: 0,
+      turns: [],
+      world: 3
+    },
++   positions: 91,
++   projection: 'f627c1eefbd66cd8e19696ae4c41f935c3918ff91c0785b38ebfb28e9799b99c',
++   reading: 'b005223dc14997eed660102750081071b11a6ca60c05cada30987304c80f51d2',
+-   positions: 81,
+-   projection: 'b2a9f065f92f84b5bb11039eea5a0c128a76b17b4a5df71db2993bf94a1babf5',
+-   reading: 'ce656cb1ab607c233af63d3656277492ff647ba69e1d808604a6b24a1167106b',
+    world: 'd1d611c72a0508e53b15181cff9071696f2e23333bbdb7aa791c98a594185b37'
+  }
+
+    at turn (file:///dev/shm/opus45/frozen-tool/nlu-demo/benchmarks/webmeet/scripts/context/stories35/record.mjs:60:20)
+    at file:///dev/shm/opus45/frozen-tool/nlu-demo/benchmarks/webmeet/scripts/context/stories35/record.mjs:107:13 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    world: 'd1d611c72a0508e53b15181cff9071696f2e23333bbdb7aa791c98a594185b37',
+    reading: 'b005223dc14997eed660102750081071b11a6ca60c05cada30987304c80f51d2',
+    context: { condition: 'input4', world: 3, history: 0, turns: [] },
+    positions: 91,
+    projection: 'f627c1eefbd66cd8e19696ae4c41f935c3918ff91c0785b38ebfb28e9799b99c'
+  },
+  expected: {
+    world: 'd1d611c72a0508e53b15181cff9071696f2e23333bbdb7aa791c98a594185b37',
+    reading: 'ce656cb1ab607c233af63d3656277492ff647ba69e1d808604a6b24a1167106b',
+    context: { condition: 'input4', world: 3, history: 0, turns: [] },
+    positions: 81,
+    projection: 'b2a9f065f92f84b5bb11039eea5a0c128a76b17b4a5df71db2993bf94a1babf5'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2
+
+b31-frozen45wireVSS gpu-313203c2534d
+nlu-demo/docs/build/nlu/soplang-nlu.mjs: OK
+wireVSS input4 diagram 1c745ed0e8a3384d9d97a3671a0b661465928b1c6e8b411f598bac35cda0c668
+wireVSS input4 knowledge 1c745ed0e8a3384d9d97a3671a0b661465928b1c6e8b411f598bac35cda0c668
+nlu-demo/benchmarks/webmeet/results/context/stories35/controls/wireVSS-mass38-balanced45-731/knowledge.jsonl { single: 194, mixed: 16 }
+wireVSS {
+  cases: 'ea1b2c42bdf965f1dbcdb5a0e622f1b2f5eaccc69cfa1bac98577cc78fdf300c',
+  assignment: 'eebd6cccf3c7787e28d6f9178076c42d8e107a0b640994e34d3bf62d545a2b7b',
+  visitorPlan: 'c296ad88baeb828e13e7e2a70b892e951f56364efed41ee387739a35c83e901f',
+  script: '8b58e7618b9f98899fd37b0a8940137a69a929b16946fd0b8d1272d6ece3c84f'
+} 1c745ed0e8a3384d9d97a3671a0b661465928b1c6e8b411f598bac35cda0c668
+wireVSS-mass38-balanced45-731 own painting 6
+wireVSS-mass38-balanced45-731 own compost 12
+wireVSS-mass38-balanced45-731 own stage 18
+wireVSS-mass38-balanced45-731 own cave 24
+wireVSS-mass38-balanced45-731 own toys 30
+wireVSS-mass38-balanced45-731 own gazette 36
+wireVSS-mass38-balanced45-731 own river 42
+wireVSS-mass38-balanced45-731 own bakery 48
+wireVSS-mass38-balanced45-731 own kiln 54
+wireVSS-mass38-balanced45-731 own nightbus 60
+wireVSS-mass38-balanced45-731 own rescue 66
+wireVSS-mass38-balanced45-731 own solar 72
+wireVSS-mass38-balanced45-731 own books 78
+wireVSS-mass38-balanced45-731 own cloth 84
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    context: {
+      condition: 'input4',
+      history: 0,
+      turns: [],
+      world: 3
+    },
++   positions: 91,
++   projection: 'f627c1eefbd66cd8e19696ae4c41f935c3918ff91c0785b38ebfb28e9799b99c',
++   reading: 'b005223dc14997eed660102750081071b11a6ca60c05cada30987304c80f51d2',
+-   positions: 81,
+-   projection: 'b2a9f065f92f84b5bb11039eea5a0c128a76b17b4a5df71db2993bf94a1babf5',
+-   reading: 'ce656cb1ab607c233af63d3656277492ff647ba69e1d808604a6b24a1167106b',
+    world: 'd1d611c72a0508e53b15181cff9071696f2e23333bbdb7aa791c98a594185b37'
+  }
+
+    at turn (file:///dev/shm/opus45/frozen-wire/nlu-demo/benchmarks/webmeet/scripts/context/stories35/record.mjs:60:20)
+    at file:///dev/shm/opus45/frozen-wire/nlu-demo/benchmarks/webmeet/scripts/context/stories35/record.mjs:107:13 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    world: 'd1d611c72a0508e53b15181cff9071696f2e23333bbdb7aa791c98a594185b37',
+    reading: 'b005223dc14997eed660102750081071b11a6ca60c05cada30987304c80f51d2',
+    context: { condition: 'input4', world: 3, history: 0, turns: [] },
+    positions: 91,
+    projection: 'f627c1eefbd66cd8e19696ae4c41f935c3918ff91c0785b38ebfb28e9799b99c'
+  },
+  expected: {
+    world: 'd1d611c72a0508e53b15181cff9071696f2e23333bbdb7aa791c98a594185b37',
+    reading: 'ce656cb1ab607c233af63d3656277492ff647ba69e1d808604a6b24a1167106b',
+    context: { condition: 'input4', world: 3, history: 0, turns: [] },
+    positions: 81,
+    projection: 'b2a9f065f92f84b5bb11039eea5a0c128a76b17b4a5df71db2993bf94a1babf5'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2
+
+b31-result45wireVSS gpu-d8300cbfaa5e
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Unexpected readerCodeSha256
++ actual - expected
+
++ 'fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399'
+- 'ddde3b428b091194184831e08c8bc114fccc3c7b48f0b3c2f07bbb3812999b77'
+
+    at checkFields (file://$WORKSPACE/nlu-demo/benchmarks/webmeet/scripts/context/clutter-meta.mjs:32:54)
+    at readCache (file://$WORKSPACE/nlu-demo/benchmarks/webmeet/scripts/context/clutter-meta.mjs:62:5)
+    at file://$WORKSPACE/nlu-demo/benchmarks/webmeet/scripts/context/exchanges/panel.mjs:23:13 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399',
+  expected: 'ddde3b428b091194184831e08c8bc114fccc3c7b48f0b3c2f07bbb3812999b77',
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

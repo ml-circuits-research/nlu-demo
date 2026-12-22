@@ -1,0 +1,789 @@
+{
+  "key": "wireVSS-mass38-balanced45-731",
+  "weights": "1c745ed0e8a3384d9d97a3671a0b661465928b1c6e8b411f598bac35cda0c668",
+  "files": {
+    "cases/context/stories35/check.json": "48ee3674fb2b066b790c4fe090a73d19e3a265879a037522f41b247dd158cf8a",
+    "cases/context/stories35/proof.jsonl": "fe79aefc2338ef6d616c4a8f75aabfa7f90d24399dd4dbda0441b1aeed84e2a5",
+    "cases/context/stories35/goals.jsonl": "9d6dc865463fbbf934d799b93ce5bd3e357340f302ce4e6e9c90884b9f94617e",
+    "scripts/context/stories35/effects.mjs": "48e1f9adf62b5ab3fce135d8637c3b5e448fca9678cff1bf9c5d8d3dabef94c8",
+    "scripts/context/stories35/record.mjs": "b90f01dcc1c722d61e4350244d78d4773c098da8004af7168209004338a6e414",
+    "results/context/stories35/runs/wireVSS-mass38-balanced45-731/observed.jsonl.gz": "ffc57c1eedb04d2924d30ab31473fe39319fa3207a1251b1090505c30c40d9f2",
+    "results/context/stories35/controls/wireVSS-mass38-balanced45-731/diagram.jsonl": "dc73820e4b46eed87dd67c55c0c9fead73ce25563a70dbf25b274773749f5a90",
+    "results/context/stories35/controls/wireVSS-mass38-balanced45-731/knowledge.jsonl": "17107293412dc1d36e604e93724932241e65d2fa74811c38da5930160faf039a",
+    "results/context/stories35/controls/wireVSS-mass38-balanced45-731/interruptions.jsonl": "7bc5c7cd1ecf5c5cacbc9b6278d9cf41b2b3e1fe8b4d164d39f3cf4b31d6d178",
+    "results/context/stories35/controls/wireVSS-mass38-balanced45-731/knowledge.json": "873a85bce9853dfe51ba350c5b66ff429d655b8ea806fb337528a24f7253799f"
+  },
+  "pairedCompletion": false,
+  "diagram": 91,
+  "groups": {
+    "colour": {
+      "right": 17,
+      "total": 50
+    },
+    "rename": {
+      "right": 6,
+      "total": 50
+    },
+    "connect": {
+      "right": 9,
+      "total": 50
+    },
+    "scale": {
+      "right": 26,
+      "total": 50
+    },
+    "shape": {
+      "right": 20,
+      "total": 50
+    },
+    "pair": {
+      "right": 13,
+      "total": 50
+    }
+  },
+  "knowledge": {
+    "single": 194,
+    "mixed": 16
+  },
+  "profile": {
+    "right": 63,
+    "wrongOrNeutral": 38,
+    "unscored": 7
+  },
+  "correctTurns": 0,
+  "correctStories": 0,
+  "effects": 10,
+  "expected": 299,
+  "turns": [
+    {
+      "id": "painting.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 5
+    },
+    {
+      "id": "painting.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "painting.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "painting.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "painting.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "painting.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "compost.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 7
+    },
+    {
+      "id": "compost.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "compost.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "compost.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "compost.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "compost.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "stage.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 8
+    },
+    {
+      "id": "stage.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "stage.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "stage.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "stage.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "stage.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "cave.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 7
+    },
+    {
+      "id": "cave.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "cave.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "cave.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "cave.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "cave.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "toys.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 6
+    },
+    {
+      "id": "toys.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "toys.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "toys.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "toys.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "toys.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "gazette.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 9
+    },
+    {
+      "id": "gazette.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "gazette.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "gazette.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "gazette.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "gazette.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "river.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 7
+    },
+    {
+      "id": "river.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "river.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "river.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "river.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "river.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "bakery.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 7
+    },
+    {
+      "id": "bakery.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "bakery.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "bakery.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "bakery.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "bakery.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "kiln.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 10
+    },
+    {
+      "id": "kiln.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "kiln.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 5
+    },
+    {
+      "id": "kiln.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "kiln.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "kiln.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "nightbus.1",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 3,
+      "expected": 8
+    },
+    {
+      "id": "nightbus.2",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "nightbus.3",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 1,
+      "expected": 3
+    },
+    {
+      "id": "nightbus.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "nightbus.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "nightbus.6",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 1,
+      "expected": 3
+    },
+    {
+      "id": "rescue.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 6
+    },
+    {
+      "id": "rescue.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "rescue.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "rescue.4",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 2,
+      "expected": 4
+    },
+    {
+      "id": "rescue.5",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "rescue.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "solar.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 7
+    },
+    {
+      "id": "solar.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "solar.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "solar.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "solar.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "solar.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 4
+    },
+    {
+      "id": "books.1",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 7
+    },
+    {
+      "id": "books.2",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "books.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "books.4",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "books.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "books.6",
+      "pass": false,
+      "edited": false,
+      "sideEffect": true,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "cloth.1",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 3,
+      "expected": 9
+    },
+    {
+      "id": "cloth.2",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "cloth.3",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "cloth.4",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 3
+    },
+    {
+      "id": "cloth.5",
+      "pass": false,
+      "edited": false,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 2
+    },
+    {
+      "id": "cloth.6",
+      "pass": false,
+      "edited": true,
+      "sideEffect": false,
+      "matched": 0,
+      "expected": 4
+    }
+  ],
+  "whole": [
+    {
+      "id": "painting",
+      "pass": false
+    },
+    {
+      "id": "compost",
+      "pass": false
+    },
+    {
+      "id": "stage",
+      "pass": false
+    },
+    {
+      "id": "cave",
+      "pass": false
+    },
+    {
+      "id": "toys",
+      "pass": false
+    },
+    {
+      "id": "gazette",
+      "pass": false
+    },
+    {
+      "id": "river",
+      "pass": false
+    },
+    {
+      "id": "bakery",
+      "pass": false
+    },
+    {
+      "id": "kiln",
+      "pass": false
+    },
+    {
+      "id": "nightbus",
+      "pass": false
+    },
+    {
+      "id": "rescue",
+      "pass": false
+    },
+    {
+      "id": "solar",
+      "pass": false
+    },
+    {
+      "id": "books",
+      "pass": false
+    },
+    {
+      "id": "cloth",
+      "pass": false
+    }
+  ]
+}

@@ -26,7 +26,7 @@ assert.equal(sha(read('scripts/context/stories35/effects.mjs')),info.effects)
 const script=sha(read('scripts/context/stories35/record.mjs'))
 const target=rows(proof),stories=rows(goals)
 const key=process.argv[2]
-assert(/^(wireVSS|toolVSS)-mass38-(authored|lookup|names)-731$/.test(key))
+assert(/^(wireVSS|toolVSS)-mass38-(authored|lookup|names|balanced45)-731$/.test(key))
 const [header,...observed]=rows(gunzipSync(read(results+'runs/'+key+'/observed.jsonl.gz')))
 assert.equal(header.script,script)
 assert.equal(header.messageHash,info.messageHash)
