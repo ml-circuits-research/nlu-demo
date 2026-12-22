@@ -12,6 +12,7 @@
 | Evaluation | Input | Code | Observations |
 |---|---|---|---|
 | Active profile interview | [Synthetic visitors](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/profiling/interview-v1) | [Browser replay](scripts/axes/browser-interview.mjs) · [Scoring](scripts/axes/interview.mjs) | [Release](results/axes/release-c571741d78d1676b/) · [v1](results/axes/interview-v1/) · [v2](results/axes/interview-v2/) · [v3](results/axes/interview-v3/) |
+| Current world, earlier requests and tool replies | [Profile](cases/context/verification/) · [Drawing pairs](cases/context/exchanges/) · [Knowledge](cases/conversations/knowledge.jsonl) | [Five inputs and two policies](scripts/context/exchanges/) | [Development traces and counts](results/context/exchanges/) |
 | 18 December continuity | [Original panels](cases/continuity/) | [Replay](scripts/continuity/) and [method](protocols/continuity/) | [Original weights, before and after migration fix](results/continuity/) |
 | Clarification and two possible answers | [Development branches](cases/clarifications/) | [Replay](scripts/clarifications/) and [method](protocols/clarifications/) | [Traces and known grading issue](results/clarifications/) |
 | VSS attribution | [Visitors and controls](cases/model-only/) | [Replay and checks](scripts/model-only/) | [Policy traces](results/model-only/) |
