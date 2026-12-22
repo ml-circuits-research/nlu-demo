@@ -237,6 +237,11 @@ await put('policy.json',JSON.stringify(settings))
 await put('candidate.zip',bytes)
 files[item.name+'.zip']=manifest.files[item.name+'.zip']
 const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files,...(cache?{reusePrefix:true}:{})}
+if(process.env.WEBMEET_REVIEW_CIRCUITS){
+  assert.equal(process.env.WEBMEET_REVIEW_CIRCUITS,'1')
+  assert(current&&record.params.sourceOrder&&inputCondition==='input4'&&orderedFiles)
+  spec.circuits='components'
+}
 if(inputCondition){
   for(const key of ['nominalSpans','sourceOrder','segmentValues','discussionFocus','partialResults']){
     if(record.params[key])spec[key]=true

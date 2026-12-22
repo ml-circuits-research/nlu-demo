@@ -1,0 +1,1191 @@
+{
+  "controls": {
+    "circuits": {
+      "byEffect": {
+        "arrow": {
+          "gained": 2,
+          "hit": 10,
+          "lost": 1,
+          "n": 14
+        },
+        "colour": {
+          "gained": 1,
+          "hit": 10,
+          "lost": 1,
+          "n": 14
+        },
+        "node": {
+          "gained": 2,
+          "hit": 13,
+          "lost": 0,
+          "n": 14
+        },
+        "rename": {
+          "gained": 0,
+          "hit": 8,
+          "lost": 4,
+          "n": 14
+        },
+        "size": {
+          "gained": 1,
+          "hit": 8,
+          "lost": 2,
+          "n": 14
+        }
+      },
+      "byGroup": {
+        "0": {
+          "achieved": 0,
+          "affected": 12,
+          "exact": 18,
+          "extra": 12,
+          "messages": 30,
+          "partial": 8,
+          "requested": 0,
+          "runs": 62,
+          "success": 12
+        },
+        "1": {
+          "achieved": 49,
+          "affected": 62,
+          "exact": 45,
+          "extra": 12,
+          "messages": 70,
+          "partial": 14,
+          "requested": 70,
+          "runs": 128,
+          "success": 37
+        },
+        "all": {
+          "achieved": 49,
+          "affected": 74,
+          "exact": 63,
+          "extra": 24,
+          "messages": 100,
+          "partial": 22,
+          "requested": 70,
+          "runs": 190,
+          "success": 49
+        },
+        "none": {
+          "achieved": 0,
+          "affected": 12,
+          "exact": 18,
+          "extra": 12,
+          "messages": 30,
+          "partial": 8,
+          "requested": 0,
+          "runs": 62,
+          "success": 12
+        },
+        "one": {
+          "achieved": 49,
+          "affected": 62,
+          "exact": 45,
+          "extra": 12,
+          "messages": 70,
+          "partial": 14,
+          "requested": 70,
+          "runs": 128,
+          "success": 37
+        }
+      },
+      "count": {
+        "many": 76,
+        "same": 24
+      },
+      "decisions": 499,
+      "errors": {},
+      "paired": {
+        "exact": {
+          "both": 56,
+          "gained": 7,
+          "lost": 13,
+          "neither": 24
+        },
+        "failed_or_partial": {
+          "both": 8,
+          "gained": 14,
+          "lost": 3,
+          "neither": 75
+        },
+        "success": {
+          "both": 44,
+          "gained": 5,
+          "lost": 22,
+          "neither": 29
+        },
+        "unexpected": {
+          "both": 12,
+          "gained": 12,
+          "lost": 7,
+          "neither": 69
+        }
+      },
+      "raw": "e8c518b96cd1f4d5e6fcadaac6d216c986c8aa1a1b86a2d04c36b123041a8a0f",
+      "timeMs": {
+        "median": 268.01,
+        "p90": 463.63
+      }
+    },
+    "oracle": {
+      "byEffect": {
+        "arrow": {
+          "gained": 0,
+          "hit": 9,
+          "lost": 0,
+          "n": 14
+        },
+        "colour": {
+          "gained": 0,
+          "hit": 10,
+          "lost": 0,
+          "n": 14
+        },
+        "node": {
+          "gained": 0,
+          "hit": 11,
+          "lost": 0,
+          "n": 14
+        },
+        "rename": {
+          "gained": 0,
+          "hit": 12,
+          "lost": 0,
+          "n": 14
+        },
+        "size": {
+          "gained": 0,
+          "hit": 9,
+          "lost": 0,
+          "n": 14
+        }
+      },
+      "byGroup": {
+        "0": {
+          "achieved": 0,
+          "affected": 9,
+          "exact": 21,
+          "extra": 9,
+          "messages": 30,
+          "partial": 4,
+          "requested": 0,
+          "runs": 30,
+          "success": 18
+        },
+        "1": {
+          "achieved": 51,
+          "affected": 60,
+          "exact": 48,
+          "extra": 10,
+          "messages": 70,
+          "partial": 7,
+          "requested": 70,
+          "runs": 70,
+          "success": 48
+        },
+        "all": {
+          "achieved": 51,
+          "affected": 69,
+          "exact": 69,
+          "extra": 19,
+          "messages": 100,
+          "partial": 11,
+          "requested": 70,
+          "runs": 100,
+          "success": 66
+        },
+        "none": {
+          "achieved": 0,
+          "affected": 9,
+          "exact": 21,
+          "extra": 9,
+          "messages": 30,
+          "partial": 4,
+          "requested": 0,
+          "runs": 30,
+          "success": 18
+        },
+        "one": {
+          "achieved": 51,
+          "affected": 60,
+          "exact": 48,
+          "extra": 10,
+          "messages": 70,
+          "partial": 7,
+          "requested": 70,
+          "runs": 70,
+          "success": 48
+        }
+      },
+      "count": {
+        "same": 100
+      },
+      "decisions": 296,
+      "errors": {},
+      "paired": {
+        "exact": {
+          "both": 69,
+          "gained": 0,
+          "lost": 0,
+          "neither": 31
+        },
+        "failed_or_partial": {
+          "both": 11,
+          "gained": 0,
+          "lost": 0,
+          "neither": 89
+        },
+        "success": {
+          "both": 66,
+          "gained": 0,
+          "lost": 0,
+          "neither": 34
+        },
+        "unexpected": {
+          "both": 19,
+          "gained": 0,
+          "lost": 0,
+          "neither": 81
+        }
+      },
+      "raw": "5092f95ee3cbc4e2ccd58af2ad47dc2c23e6c163a8577fd4c5d444b4424688eb",
+      "timeMs": {
+        "median": 343.09,
+        "p90": 602.24
+      }
+    },
+    "whole": {
+      "byEffect": {
+        "arrow": {
+          "gained": 0,
+          "hit": 9,
+          "lost": 0,
+          "n": 14
+        },
+        "colour": {
+          "gained": 0,
+          "hit": 10,
+          "lost": 0,
+          "n": 14
+        },
+        "node": {
+          "gained": 0,
+          "hit": 11,
+          "lost": 0,
+          "n": 14
+        },
+        "rename": {
+          "gained": 0,
+          "hit": 12,
+          "lost": 0,
+          "n": 14
+        },
+        "size": {
+          "gained": 0,
+          "hit": 9,
+          "lost": 0,
+          "n": 14
+        }
+      },
+      "byGroup": {
+        "0": {
+          "achieved": 0,
+          "affected": 9,
+          "exact": 21,
+          "extra": 9,
+          "messages": 30,
+          "partial": 4,
+          "requested": 0,
+          "runs": 30,
+          "success": 18
+        },
+        "1": {
+          "achieved": 51,
+          "affected": 60,
+          "exact": 48,
+          "extra": 10,
+          "messages": 70,
+          "partial": 7,
+          "requested": 70,
+          "runs": 70,
+          "success": 48
+        },
+        "all": {
+          "achieved": 51,
+          "affected": 69,
+          "exact": 69,
+          "extra": 19,
+          "messages": 100,
+          "partial": 11,
+          "requested": 70,
+          "runs": 100,
+          "success": 66
+        },
+        "none": {
+          "achieved": 0,
+          "affected": 9,
+          "exact": 21,
+          "extra": 9,
+          "messages": 30,
+          "partial": 4,
+          "requested": 0,
+          "runs": 30,
+          "success": 18
+        },
+        "one": {
+          "achieved": 51,
+          "affected": 60,
+          "exact": 48,
+          "extra": 10,
+          "messages": 70,
+          "partial": 7,
+          "requested": 70,
+          "runs": 70,
+          "success": 48
+        }
+      },
+      "count": {
+        "same": 100
+      },
+      "decisions": 296,
+      "errors": {},
+      "paired": {
+        "exact": {
+          "both": 69,
+          "gained": 0,
+          "lost": 0,
+          "neither": 31
+        },
+        "failed_or_partial": {
+          "both": 11,
+          "gained": 0,
+          "lost": 0,
+          "neither": 89
+        },
+        "success": {
+          "both": 66,
+          "gained": 0,
+          "lost": 0,
+          "neither": 34
+        },
+        "unexpected": {
+          "both": 19,
+          "gained": 0,
+          "lost": 0,
+          "neither": 81
+        }
+      },
+      "raw": "27b48e58feee9b23f11d17b116391155db454e73073a679806bfc186c3a3f86f",
+      "timeMs": {
+        "median": 345.89,
+        "p90": 632.74
+      }
+    }
+  },
+  "dependent": {
+    "circuits": {
+      "byEffect": {
+        "arrow": {
+          "gained": 29,
+          "hit": 43,
+          "lost": 6,
+          "n": 96
+        },
+        "colour": {
+          "gained": 12,
+          "hit": 30,
+          "lost": 3,
+          "n": 67
+        },
+        "node": {
+          "gained": 6,
+          "hit": 35,
+          "lost": 2,
+          "n": 40
+        },
+        "rename": {
+          "gained": 5,
+          "hit": 25,
+          "lost": 4,
+          "n": 35
+        },
+        "size": {
+          "gained": 8,
+          "hit": 15,
+          "lost": 5,
+          "n": 44
+        }
+      },
+      "byGroup": {
+        "2": {
+          "achieved": 45,
+          "affected": 37,
+          "exact": 11,
+          "extra": 8,
+          "messages": 40,
+          "partial": 10,
+          "requested": 80,
+          "runs": 81,
+          "success": 11
+        },
+        "3": {
+          "achieved": 60,
+          "affected": 36,
+          "exact": 10,
+          "extra": 7,
+          "messages": 38,
+          "partial": 13,
+          "requested": 114,
+          "runs": 103,
+          "success": 9
+        },
+        "4": {
+          "achieved": 43,
+          "affected": 21,
+          "exact": 2,
+          "extra": 9,
+          "messages": 22,
+          "partial": 5,
+          "requested": 88,
+          "runs": 86,
+          "success": 2
+        },
+        "all": {
+          "achieved": 148,
+          "affected": 94,
+          "exact": 23,
+          "extra": 24,
+          "messages": 100,
+          "partial": 28,
+          "requested": 282,
+          "runs": 270,
+          "success": 22
+        },
+        "explicit": {
+          "achieved": 85,
+          "affected": 38,
+          "exact": 19,
+          "extra": 7,
+          "messages": 41,
+          "partial": 8,
+          "requested": 122,
+          "runs": 131,
+          "success": 18
+        },
+        "pronoun": {
+          "achieved": 48,
+          "affected": 42,
+          "exact": 2,
+          "extra": 12,
+          "messages": 44,
+          "partial": 18,
+          "requested": 118,
+          "runs": 122,
+          "success": 2
+        },
+        "shared": {
+          "achieved": 15,
+          "affected": 14,
+          "exact": 2,
+          "extra": 5,
+          "messages": 15,
+          "partial": 2,
+          "requested": 42,
+          "runs": 17,
+          "success": 2
+        }
+      },
+      "count": {
+        "few": 21,
+        "many": 22,
+        "same": 57
+      },
+      "decisions": 846,
+      "errors": {},
+      "paired": {
+        "exact": {
+          "both": 10,
+          "gained": 13,
+          "lost": 4,
+          "neither": 73
+        },
+        "failed_or_partial": {
+          "both": 7,
+          "gained": 21,
+          "lost": 11,
+          "neither": 61
+        },
+        "success": {
+          "both": 10,
+          "gained": 12,
+          "lost": 4,
+          "neither": 74
+        },
+        "unexpected": {
+          "both": 19,
+          "gained": 5,
+          "lost": 13,
+          "neither": 63
+        }
+      },
+      "raw": "95d0c2e5e8009bc81c896e99e0943fc8ad546c17971008a45dd8c93c5a9588da",
+      "timeMs": {
+        "median": 471.11,
+        "p90": 1105.99
+      }
+    },
+    "oracle": {
+      "byEffect": {
+        "arrow": {
+          "gained": 28,
+          "hit": 43,
+          "lost": 5,
+          "n": 96
+        },
+        "colour": {
+          "gained": 12,
+          "hit": 26,
+          "lost": 7,
+          "n": 67
+        },
+        "node": {
+          "gained": 5,
+          "hit": 32,
+          "lost": 4,
+          "n": 40
+        },
+        "rename": {
+          "gained": 6,
+          "hit": 26,
+          "lost": 4,
+          "n": 35
+        },
+        "size": {
+          "gained": 9,
+          "hit": 13,
+          "lost": 8,
+          "n": 44
+        }
+      },
+      "byGroup": {
+        "2": {
+          "achieved": 40,
+          "affected": 36,
+          "exact": 10,
+          "extra": 7,
+          "messages": 40,
+          "partial": 11,
+          "requested": 80,
+          "runs": 80,
+          "success": 10
+        },
+        "3": {
+          "achieved": 57,
+          "affected": 32,
+          "exact": 9,
+          "extra": 4,
+          "messages": 38,
+          "partial": 18,
+          "requested": 114,
+          "runs": 111,
+          "success": 8
+        },
+        "4": {
+          "achieved": 43,
+          "affected": 20,
+          "exact": 3,
+          "extra": 6,
+          "messages": 22,
+          "partial": 7,
+          "requested": 88,
+          "runs": 88,
+          "success": 3
+        },
+        "all": {
+          "achieved": 140,
+          "affected": 88,
+          "exact": 22,
+          "extra": 17,
+          "messages": 100,
+          "partial": 36,
+          "requested": 282,
+          "runs": 279,
+          "success": 21
+        },
+        "explicit": {
+          "achieved": 82,
+          "affected": 37,
+          "exact": 20,
+          "extra": 8,
+          "messages": 41,
+          "partial": 10,
+          "requested": 122,
+          "runs": 122,
+          "success": 19
+        },
+        "pronoun": {
+          "achieved": 48,
+          "affected": 42,
+          "exact": 2,
+          "extra": 9,
+          "messages": 44,
+          "partial": 16,
+          "requested": 118,
+          "runs": 118,
+          "success": 2
+        },
+        "shared": {
+          "achieved": 10,
+          "affected": 9,
+          "exact": 0,
+          "extra": 0,
+          "messages": 15,
+          "partial": 10,
+          "requested": 42,
+          "runs": 39,
+          "success": 0
+        }
+      },
+      "count": {
+        "same": 99
+      },
+      "decisions": 838,
+      "errors": {
+        "Rejected reading": 1
+      },
+      "paired": {
+        "exact": {
+          "both": 7,
+          "gained": 15,
+          "lost": 7,
+          "neither": 71
+        },
+        "failed_or_partial": {
+          "both": 7,
+          "gained": 29,
+          "lost": 11,
+          "neither": 53
+        },
+        "success": {
+          "both": 7,
+          "gained": 14,
+          "lost": 7,
+          "neither": 72
+        },
+        "unexpected": {
+          "both": 11,
+          "gained": 6,
+          "lost": 21,
+          "neither": 62
+        }
+      },
+      "raw": "132aaab45e224fe2983000462286ef1427e889647694d069cc2602d19b772895",
+      "timeMs": {
+        "median": 734.67,
+        "p90": 1443.73
+      }
+    },
+    "whole": {
+      "byEffect": {
+        "arrow": {
+          "gained": 0,
+          "hit": 20,
+          "lost": 0,
+          "n": 96
+        },
+        "colour": {
+          "gained": 0,
+          "hit": 21,
+          "lost": 0,
+          "n": 67
+        },
+        "node": {
+          "gained": 0,
+          "hit": 31,
+          "lost": 0,
+          "n": 40
+        },
+        "rename": {
+          "gained": 0,
+          "hit": 24,
+          "lost": 0,
+          "n": 35
+        },
+        "size": {
+          "gained": 0,
+          "hit": 12,
+          "lost": 0,
+          "n": 44
+        }
+      },
+      "byGroup": {
+        "2": {
+          "achieved": 39,
+          "affected": 34,
+          "exact": 10,
+          "extra": 7,
+          "messages": 40,
+          "partial": 5,
+          "requested": 80,
+          "runs": 40,
+          "success": 10
+        },
+        "3": {
+          "achieved": 41,
+          "affected": 31,
+          "exact": 4,
+          "extra": 11,
+          "messages": 38,
+          "partial": 8,
+          "requested": 114,
+          "runs": 38,
+          "success": 4
+        },
+        "4": {
+          "achieved": 28,
+          "affected": 21,
+          "exact": 0,
+          "extra": 14,
+          "messages": 22,
+          "partial": 5,
+          "requested": 88,
+          "runs": 22,
+          "success": 0
+        },
+        "all": {
+          "achieved": 108,
+          "affected": 86,
+          "exact": 14,
+          "extra": 32,
+          "messages": 100,
+          "partial": 18,
+          "requested": 282,
+          "runs": 100,
+          "success": 14
+        },
+        "explicit": {
+          "achieved": 55,
+          "affected": 35,
+          "exact": 8,
+          "extra": 14,
+          "messages": 41,
+          "partial": 9,
+          "requested": 122,
+          "runs": 41,
+          "success": 8
+        },
+        "pronoun": {
+          "achieved": 39,
+          "affected": 38,
+          "exact": 4,
+          "extra": 13,
+          "messages": 44,
+          "partial": 8,
+          "requested": 118,
+          "runs": 44,
+          "success": 4
+        },
+        "shared": {
+          "achieved": 14,
+          "affected": 13,
+          "exact": 2,
+          "extra": 5,
+          "messages": 15,
+          "partial": 1,
+          "requested": 42,
+          "runs": 15,
+          "success": 2
+        }
+      },
+      "count": {
+        "few": 100
+      },
+      "decisions": 509,
+      "errors": {},
+      "paired": {
+        "exact": {
+          "both": 14,
+          "gained": 0,
+          "lost": 0,
+          "neither": 86
+        },
+        "failed_or_partial": {
+          "both": 18,
+          "gained": 0,
+          "lost": 0,
+          "neither": 82
+        },
+        "success": {
+          "both": 14,
+          "gained": 0,
+          "lost": 0,
+          "neither": 86
+        },
+        "unexpected": {
+          "both": 32,
+          "gained": 0,
+          "lost": 0,
+          "neither": 68
+        }
+      },
+      "raw": "f19592741fef5740b2323d699c60cabcd40e118ecd4c6ca4ae36eb21dff05d18",
+      "timeMs": {
+        "median": 889.42,
+        "p90": 2176.23
+      }
+    }
+  },
+  "independent": {
+    "circuits": {
+      "byEffect": {
+        "arrow": {
+          "gained": 14,
+          "hit": 44,
+          "lost": 6,
+          "n": 59
+        },
+        "colour": {
+          "gained": 18,
+          "hit": 45,
+          "lost": 4,
+          "n": 62
+        },
+        "node": {
+          "gained": 16,
+          "hit": 42,
+          "lost": 4,
+          "n": 53
+        },
+        "rename": {
+          "gained": 23,
+          "hit": 38,
+          "lost": 2,
+          "n": 59
+        },
+        "size": {
+          "gained": 16,
+          "hit": 35,
+          "lost": 5,
+          "n": 59
+        }
+      },
+      "byGroup": {
+        "2": {
+          "achieved": 46,
+          "affected": 32,
+          "exact": 15,
+          "extra": 5,
+          "messages": 33,
+          "partial": 5,
+          "requested": 66,
+          "runs": 63,
+          "success": 15
+        },
+        "3": {
+          "achieved": 90,
+          "affected": 40,
+          "exact": 16,
+          "extra": 7,
+          "messages": 42,
+          "partial": 9,
+          "requested": 126,
+          "runs": 118,
+          "success": 15
+        },
+        "4": {
+          "achieved": 68,
+          "affected": 24,
+          "exact": 8,
+          "extra": 6,
+          "messages": 25,
+          "partial": 8,
+          "requested": 100,
+          "runs": 94,
+          "success": 8
+        },
+        "all": {
+          "achieved": 204,
+          "affected": 96,
+          "exact": 39,
+          "extra": 18,
+          "messages": 100,
+          "partial": 22,
+          "requested": 292,
+          "runs": 275,
+          "success": 38
+        }
+      },
+      "count": {
+        "few": 20,
+        "many": 10,
+        "same": 70
+      },
+      "decisions": 841,
+      "errors": {},
+      "paired": {
+        "exact": {
+          "both": 13,
+          "gained": 26,
+          "lost": 10,
+          "neither": 51
+        },
+        "failed_or_partial": {
+          "both": 9,
+          "gained": 13,
+          "lost": 9,
+          "neither": 69
+        },
+        "success": {
+          "both": 12,
+          "gained": 26,
+          "lost": 10,
+          "neither": 52
+        },
+        "unexpected": {
+          "both": 9,
+          "gained": 9,
+          "lost": 20,
+          "neither": 62
+        }
+      },
+      "raw": "7f7ba7727d466d09e6ead6eb8c0812cf135bf52337dfe6cfa4baef9626a64dd8",
+      "timeMs": {
+        "median": 498.11,
+        "p90": 964.88
+      }
+    },
+    "oracle": {
+      "byEffect": {
+        "arrow": {
+          "gained": 18,
+          "hit": 49,
+          "lost": 5,
+          "n": 59
+        },
+        "colour": {
+          "gained": 20,
+          "hit": 47,
+          "lost": 4,
+          "n": 62
+        },
+        "node": {
+          "gained": 16,
+          "hit": 40,
+          "lost": 6,
+          "n": 53
+        },
+        "rename": {
+          "gained": 27,
+          "hit": 41,
+          "lost": 3,
+          "n": 59
+        },
+        "size": {
+          "gained": 16,
+          "hit": 34,
+          "lost": 6,
+          "n": 59
+        }
+      },
+      "byGroup": {
+        "2": {
+          "achieved": 48,
+          "affected": 32,
+          "exact": 17,
+          "extra": 4,
+          "messages": 33,
+          "partial": 6,
+          "requested": 66,
+          "runs": 66,
+          "success": 17
+        },
+        "3": {
+          "achieved": 89,
+          "affected": 42,
+          "exact": 12,
+          "extra": 4,
+          "messages": 42,
+          "partial": 12,
+          "requested": 126,
+          "runs": 126,
+          "success": 12
+        },
+        "4": {
+          "achieved": 74,
+          "affected": 25,
+          "exact": 9,
+          "extra": 7,
+          "messages": 25,
+          "partial": 10,
+          "requested": 100,
+          "runs": 100,
+          "success": 9
+        },
+        "all": {
+          "achieved": 211,
+          "affected": 99,
+          "exact": 38,
+          "extra": 15,
+          "messages": 100,
+          "partial": 28,
+          "requested": 292,
+          "runs": 292,
+          "success": 38
+        }
+      },
+      "count": {
+        "same": 100
+      },
+      "decisions": 860,
+      "errors": {},
+      "paired": {
+        "exact": {
+          "both": 12,
+          "gained": 26,
+          "lost": 11,
+          "neither": 51
+        },
+        "failed_or_partial": {
+          "both": 10,
+          "gained": 18,
+          "lost": 8,
+          "neither": 64
+        },
+        "success": {
+          "both": 11,
+          "gained": 27,
+          "lost": 11,
+          "neither": 51
+        },
+        "unexpected": {
+          "both": 7,
+          "gained": 8,
+          "lost": 22,
+          "neither": 63
+        }
+      },
+      "raw": "55d3222f24564103a2fe8f409d765d105c973a1b8a6a2d9485d2211c6e8d3af1",
+      "timeMs": {
+        "median": 812.79,
+        "p90": 1314.11
+      }
+    },
+    "whole": {
+      "byEffect": {
+        "arrow": {
+          "gained": 0,
+          "hit": 36,
+          "lost": 0,
+          "n": 59
+        },
+        "colour": {
+          "gained": 0,
+          "hit": 31,
+          "lost": 0,
+          "n": 62
+        },
+        "node": {
+          "gained": 0,
+          "hit": 30,
+          "lost": 0,
+          "n": 53
+        },
+        "rename": {
+          "gained": 0,
+          "hit": 17,
+          "lost": 0,
+          "n": 59
+        },
+        "size": {
+          "gained": 0,
+          "hit": 24,
+          "lost": 0,
+          "n": 59
+        }
+      },
+      "byGroup": {
+        "2": {
+          "achieved": 40,
+          "affected": 31,
+          "exact": 10,
+          "extra": 6,
+          "messages": 33,
+          "partial": 3,
+          "requested": 66,
+          "runs": 33,
+          "success": 10
+        },
+        "3": {
+          "achieved": 64,
+          "affected": 38,
+          "exact": 10,
+          "extra": 14,
+          "messages": 42,
+          "partial": 8,
+          "requested": 126,
+          "runs": 42,
+          "success": 9
+        },
+        "4": {
+          "achieved": 34,
+          "affected": 18,
+          "exact": 3,
+          "extra": 9,
+          "messages": 25,
+          "partial": 7,
+          "requested": 100,
+          "runs": 25,
+          "success": 3
+        },
+        "all": {
+          "achieved": 138,
+          "affected": 87,
+          "exact": 23,
+          "extra": 29,
+          "messages": 100,
+          "partial": 18,
+          "requested": 292,
+          "runs": 100,
+          "success": 22
+        }
+      },
+      "count": {
+        "few": 100
+      },
+      "decisions": 550,
+      "errors": {},
+      "paired": {
+        "exact": {
+          "both": 23,
+          "gained": 0,
+          "lost": 0,
+          "neither": 77
+        },
+        "failed_or_partial": {
+          "both": 18,
+          "gained": 0,
+          "lost": 0,
+          "neither": 82
+        },
+        "success": {
+          "both": 22,
+          "gained": 0,
+          "lost": 0,
+          "neither": 78
+        },
+        "unexpected": {
+          "both": 29,
+          "gained": 0,
+          "lost": 0,
+          "neither": 71
+        }
+      },
+      "raw": "eb9e975660a7d99e846f5db6122d74e7e671e620c5c45d7c6cef9f4524604882",
+      "timeMs": {
+        "median": 891.12,
+        "p90": 2599.85
+      }
+    }
+  }
+}

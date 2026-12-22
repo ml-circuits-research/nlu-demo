@@ -33,6 +33,14 @@ export async function orderedBuild({root,target,hash,release,params}){
     'receipts:result?.receipts,apiLines:result?.apiLines,trace:[]')
   user=replaceOne(user,"text:'No change. '+error.message",
     "text:result?.receipts?.some(r=>r.resolution?.decision==='ask')?result.response:'No change. '+error.message")
+  user=replaceOne(user,'=committedReplies(result,{get,activeMemory,evidence,catalog:c.public})',
+    '=result.circuits?result.presentation:committedReplies(result,{get,activeMemory,evidence,catalog:c.public})')
+  user=replaceOne(user,'const citations=knowledge?', 'const citations=result.circuits?result.presentation.citations:knowledge?')
+  user=replaceOne(user,'const readable=knowledge?', 'const readable=result.circuits?answer:knowledge?')
+  user=replaceOne(user,'knowledge,citations,text,modelInvoked,',
+    'knowledge,citations,text,modelInvoked,circuits:result.circuits,links:result.links,partial:result.partial,')
+  user=replaceOne(user,'receipts:result?.receipts,apiLines:result?.apiLines,trace:[]',
+    'circuits:result?.circuits,receipts:result?.receipts,apiLines:result?.apiLines,trace:[]')
   code=replaceOne(code,'studio.mjs?v='+hash(await readFile(studio)).slice(0,16),
     'studio.mjs?v='+hash(user).slice(0,16))
   await writeFile(session,code)

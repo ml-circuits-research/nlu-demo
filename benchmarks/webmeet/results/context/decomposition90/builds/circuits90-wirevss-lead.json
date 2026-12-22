@@ -1,0 +1,5135 @@
+{
+  "name": "circuits90-wirevss-lead",
+  "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+  "circuits": "components",
+  "log": [
+    {
+      "labels": [
+        "Mill",
+        "Brook",
+        "Grove"
+      ],
+      "say": "Make Grove green.",
+      "program": "@t1 tool.draw-find query=$literal.Grove\n@t2 tool.draw-set target=$obj3 property=$p.colour value=$literal.green",
+      "text": "set Grove.",
+      "status": "changed",
+      "modelInvoked": true,
+      "decisions": 3,
+      "parts": 1,
+      "partial": false,
+      "receipts": [
+        {
+          "position": 1,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t1",
+            "d1"
+          ],
+          "matches": [
+            "obj3"
+          ],
+          "basis": [
+            "label"
+          ]
+        },
+        {
+          "position": 2,
+          "type": "tool.draw-set",
+          "status": "changed",
+          "rows": [
+            "t2",
+            "d2",
+            "d3",
+            "d4",
+            "d5"
+          ],
+          "description": "set Grove.",
+          "resolution": {
+            "rule": "property",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "target": "obj3",
+              "property": "colour",
+              "value": "green"
+            },
+            "resolved": {
+              "property": "colour",
+              "value": "green"
+            },
+            "reason": "typed property and value",
+            "segment": "0.0",
+            "guessed": false,
+            "consumed": [
+              2
+            ],
+            "used": [
+              "green"
+            ],
+            "skipped": [
+              "Make"
+            ]
+          }
+        }
+      ],
+      "trace": [
+        {
+          "action": "@t1 tool.draw-find query=$literal.Grove"
+        },
+        {
+          "action": "@d1 draw.outcome by=$t1 revision=$rev status=found object=$obj3 basis=\"label\""
+        },
+        {
+          "action": "@t2 tool.draw-set target=$obj3 property=$p.colour value=$literal.green"
+        },
+        {
+          "action": "@d2 draw.revision number=1 by=$t2"
+        },
+        {
+          "action": "@d3 draw.view object=$obj3 revision=$d2 label=\"Grove\" colour=\"green\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=640 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d4 draw.focus object=$obj3"
+        },
+        {
+          "action": "@d5 draw.result by=$t2 revision=$d2 status=changed text=\"set Grove.\" object=$obj3"
+        }
+      ],
+      "sources": [
+        "Drawing · tool.draw-find",
+        "Drawing · tool.draw-set"
+      ],
+      "valid": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Mill",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "Brook",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj3",
+          "kind": "node",
+          "label": "Grove",
+          "colour": "green",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 640,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        }
+      ],
+      "revision": 1,
+      "undo": true,
+      "redo": false,
+      "initial": 0,
+      "scores": 0
+    },
+    {
+      "labels": [
+        "Mill",
+        "Brook",
+        "Grove"
+      ],
+      "say": "Make Brook blue. Make Mill bigger.",
+      "program": "@t1 tool.draw-find query=$literal.Brook\n@t2 tool.draw-set target=$obj2 property=$p.colour value=$literal.blue\n@t3 tool.draw-find query=$literal.Mill\n@t4 tool.draw-scale target=$obj1 direction=$p.grow",
+      "text": "set Brook.\nscale Mill.",
+      "status": "changed",
+      "modelInvoked": true,
+      "decisions": 6,
+      "parts": 2,
+      "circuits": [
+        {
+          "index": 1,
+          "calls": [
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.Brook"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            }
+          ],
+          "decisions": 3,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.Brook"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-set",
+              "slots": [
+                [
+                  "target",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "property",
+                  "ref",
+                  "p.colour"
+                ],
+                [
+                  "value",
+                  "ref",
+                  "literal.blue"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "2"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Brook"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "blue"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "320"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "156"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "86"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            },
+            {
+              "id": "d5",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "set Brook."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t1",
+                "d1"
+              ],
+              "matches": [
+                "obj2"
+              ],
+              "basis": [
+                "label"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d2",
+                "d3",
+                "d4",
+                "d5"
+              ],
+              "description": "set Brook.",
+              "resolution": {
+                "rule": "property",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "target": "obj2",
+                  "property": "colour",
+                  "value": "blue"
+                },
+                "resolved": {
+                  "property": "colour",
+                  "value": "blue"
+                },
+                "reason": "typed property and value",
+                "segment": "0.0",
+                "guessed": false,
+                "consumed": [
+                  2
+                ],
+                "used": [
+                  "blue"
+                ],
+                "skipped": [
+                  "Make"
+                ]
+              }
+            }
+          ],
+          "response": "set Brook.",
+          "partial": false,
+          "replySyntax": "@x0 syntax.clause form=imperative verb=\"set\" complement=$x1\n@x1 syntax.nominal head=\"Brook\"",
+          "turn": 2,
+          "presentation": {
+            "text": "set Brook.",
+            "body": "set Brook.",
+            "sources": [
+              "Drawing · tool.draw-find",
+              "Drawing · tool.draw-set"
+            ],
+            "citations": [],
+            "knowledge": false
+          }
+        },
+        {
+          "index": 2,
+          "calls": [
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.Mill"
+              }
+            },
+            {
+              "type": "tool.draw-scale",
+              "args": {
+                "target": "obj1",
+                "direction": "p.grow"
+              }
+            }
+          ],
+          "decisions": 3,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.Mill"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-scale",
+              "slots": [
+                [
+                  "target",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "direction",
+                  "ref",
+                  "p.grow"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "3"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Mill"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "grey"
+                ],
+                [
+                  "size",
+                  "str",
+                  "large"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "187"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "103"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            },
+            {
+              "id": "d5",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "scale Mill."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t1",
+                "d1"
+              ],
+              "matches": [
+                "obj1"
+              ],
+              "basis": [
+                "label"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-scale",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d2",
+                "d3",
+                "d4",
+                "d5"
+              ],
+              "description": "scale Mill.",
+              "resolution": {
+                "rule": "size",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "target": "obj1",
+                  "direction": "grow"
+                },
+                "resolved": {
+                  "direction": "grow"
+                },
+                "reason": "confirmed measurement",
+                "segment": "0.1",
+                "guessed": false,
+                "consumed": [
+                  2
+                ],
+                "used": [
+                  "bigger"
+                ],
+                "skipped": [
+                  "Make"
+                ]
+              }
+            }
+          ],
+          "response": "scale Mill.",
+          "partial": false,
+          "replySyntax": "@x0 syntax.clause form=imperative verb=\"scale\" complement=$x1\n@x1 syntax.nominal head=\"Mill\"",
+          "turn": 3,
+          "presentation": {
+            "text": "scale Mill.",
+            "body": "scale Mill.",
+            "sources": [
+              "Drawing · tool.draw-find",
+              "Drawing · tool.draw-scale"
+            ],
+            "citations": [],
+            "knowledge": false
+          }
+        }
+      ],
+      "links": [
+        []
+      ],
+      "partial": false,
+      "receipts": [
+        {
+          "position": 1,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t1",
+            "d1"
+          ],
+          "matches": [
+            "obj2"
+          ],
+          "basis": [
+            "label"
+          ],
+          "circuit": 1,
+          "local": 1
+        },
+        {
+          "position": 2,
+          "type": "tool.draw-set",
+          "status": "changed",
+          "rows": [
+            "t2",
+            "d2",
+            "d3",
+            "d4",
+            "d5"
+          ],
+          "description": "set Brook.",
+          "resolution": {
+            "rule": "property",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "target": "obj2",
+              "property": "colour",
+              "value": "blue"
+            },
+            "resolved": {
+              "property": "colour",
+              "value": "blue"
+            },
+            "reason": "typed property and value",
+            "segment": "0.0",
+            "guessed": false,
+            "consumed": [
+              2
+            ],
+            "used": [
+              "blue"
+            ],
+            "skipped": [
+              "Make"
+            ]
+          },
+          "circuit": 1,
+          "local": 2
+        },
+        {
+          "position": 3,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t3",
+            "d6"
+          ],
+          "matches": [
+            "obj1"
+          ],
+          "basis": [
+            "label"
+          ],
+          "circuit": 2,
+          "local": 1
+        },
+        {
+          "position": 4,
+          "type": "tool.draw-scale",
+          "status": "changed",
+          "rows": [
+            "t4",
+            "d7",
+            "d8",
+            "d9",
+            "d10"
+          ],
+          "description": "scale Mill.",
+          "resolution": {
+            "rule": "size",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "target": "obj1",
+              "direction": "grow"
+            },
+            "resolved": {
+              "direction": "grow"
+            },
+            "reason": "confirmed measurement",
+            "segment": "0.1",
+            "guessed": false,
+            "consumed": [
+              2
+            ],
+            "used": [
+              "bigger"
+            ],
+            "skipped": [
+              "Make"
+            ]
+          },
+          "circuit": 2,
+          "local": 2
+        }
+      ],
+      "trace": [
+        {
+          "action": "@t1 tool.draw-find query=$literal.Brook"
+        },
+        {
+          "action": "@d1 draw.outcome by=$t1 revision=$rev status=found object=$obj2 basis=\"label\""
+        },
+        {
+          "action": "@t2 tool.draw-set target=$obj2 property=$p.colour value=$literal.blue"
+        },
+        {
+          "action": "@d2 draw.revision number=2 by=$t2"
+        },
+        {
+          "action": "@d3 draw.view object=$obj2 revision=$d2 label=\"Brook\" colour=\"blue\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=320 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d4 draw.focus object=$obj2"
+        },
+        {
+          "action": "@d5 draw.result by=$t2 revision=$d2 status=changed text=\"set Brook.\" object=$obj2"
+        },
+        {
+          "action": "@t3 tool.draw-find query=$literal.Mill"
+        },
+        {
+          "action": "@d6 draw.outcome by=$t3 revision=$rev status=found object=$obj1 basis=\"label\""
+        },
+        {
+          "action": "@t4 tool.draw-scale target=$obj1 direction=$p.grow"
+        },
+        {
+          "action": "@d7 draw.revision number=3 by=$t4"
+        },
+        {
+          "action": "@d8 draw.view object=$obj1 revision=$d7 label=\"Mill\" colour=\"grey\" size=\"large\" fill=\"\" shape=\"rounded\" style=\"solid\" x=0 y=0 width=187 height=103"
+        },
+        {
+          "action": "@d9 draw.focus object=$obj1"
+        },
+        {
+          "action": "@d10 draw.result by=$t4 revision=$d7 status=changed text=\"scale Mill.\" object=$obj1"
+        }
+      ],
+      "sources": [
+        "Part 1 · Drawing · tool.draw-find",
+        "Part 1 · Drawing · tool.draw-set",
+        "Part 2 · Drawing · tool.draw-find",
+        "Part 2 · Drawing · tool.draw-scale"
+      ],
+      "valid": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Mill",
+          "colour": "grey",
+          "background": "",
+          "size": "large",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            187,
+            103,
+            20
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "Brook",
+          "colour": "blue",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj3",
+          "kind": "node",
+          "label": "Grove",
+          "colour": "green",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 640,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        }
+      ],
+      "revision": 3,
+      "undo": true,
+      "redo": false,
+      "initial": 0,
+      "scores": 0
+    },
+    {
+      "labels": [
+        "Mill",
+        "Brook",
+        "Grove"
+      ],
+      "say": "Undo.",
+      "program": "@t1 tool.draw-undo revision=$rev",
+      "text": "undo Grove.",
+      "status": "changed",
+      "modelInvoked": true,
+      "decisions": 2,
+      "parts": 1,
+      "partial": false,
+      "receipts": [
+        {
+          "position": 1,
+          "type": "tool.draw-undo",
+          "status": "changed",
+          "rows": [
+            "t1",
+            "d1",
+            "d2",
+            "d3",
+            "d4",
+            "d5"
+          ],
+          "description": "undo Grove."
+        }
+      ],
+      "trace": [
+        {
+          "action": "@t1 tool.draw-undo revision=$rev"
+        },
+        {
+          "action": "@d1 draw.revision number=4 by=$t1"
+        },
+        {
+          "action": "@d2 draw.view object=$obj1 revision=$d1 label=\"Mill\" colour=\"grey\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=0 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d3 draw.view object=$obj2 revision=$d1 label=\"Brook\" colour=\"grey\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=320 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d4 draw.focus object=$obj3"
+        },
+        {
+          "action": "@d5 draw.result by=$t1 revision=$d1 status=changed text=\"undo Grove.\" object=$obj3"
+        }
+      ],
+      "sources": [
+        "Drawing · tool.draw-undo"
+      ],
+      "valid": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Mill",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "Brook",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj3",
+          "kind": "node",
+          "label": "Grove",
+          "colour": "green",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 640,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        }
+      ],
+      "revision": 4,
+      "undo": true,
+      "redo": true,
+      "initial": 0,
+      "scores": 0
+    },
+    {
+      "labels": [
+        "North",
+        "South"
+      ],
+      "say": "Add a node named West and connect West to North.",
+      "program": "@t1 tool.draw-node name=$literal.West\n@t2 tool.draw-find query=$literal.West\n@t3 tool.draw-find query=$literal.North\n@t4 tool.draw-arrow from=$obj3 to=$obj1",
+      "text": "node West.\narrow.",
+      "status": "changed",
+      "modelInvoked": true,
+      "decisions": 6,
+      "parts": 2,
+      "circuits": [
+        {
+          "index": 1,
+          "calls": [
+            {
+              "type": "tool.draw-node",
+              "args": {
+                "name": "literal.West"
+              }
+            }
+          ],
+          "decisions": 2,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-node",
+              "slots": [
+                [
+                  "name",
+                  "ref",
+                  "literal.West"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "1"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ]
+              ]
+            },
+            {
+              "id": "obj3",
+              "type": "draw.node",
+              "slots": [
+                [
+                  "id",
+                  "str",
+                  "obj3"
+                ],
+                [
+                  "label",
+                  "str",
+                  "West"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d1"
+                ],
+                [
+                  "label",
+                  "str",
+                  "West"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "grey"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "640"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "156"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "86"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d1"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "node West."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-node",
+              "status": "changed",
+              "rows": [
+                "t1",
+                "d1",
+                "obj3",
+                "d2",
+                "d3",
+                "d4"
+              ],
+              "description": "node West.",
+              "resolution": {
+                "rule": "name",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "name": "West"
+                },
+                "resolved": {
+                  "name": "West"
+                },
+                "reason": "label after its opener",
+                "segment": "0.1",
+                "guessed": false,
+                "consumed": [
+                  4
+                ],
+                "used": [
+                  "West"
+                ],
+                "skipped": [
+                  "named"
+                ]
+              }
+            }
+          ],
+          "response": "node West.",
+          "partial": false,
+          "replySyntax": "@x0 syntax.nominal head=\"node\" dependent=\"West\"\n@x1 syntax.clause form=fragment complement=$x0",
+          "turn": 1,
+          "presentation": {
+            "text": "node West.",
+            "body": "node West.",
+            "sources": [
+              "Drawing · tool.draw-node"
+            ],
+            "citations": [],
+            "knowledge": false
+          }
+        },
+        {
+          "index": 2,
+          "calls": [
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.West"
+              }
+            },
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.North"
+              }
+            },
+            {
+              "type": "tool.draw-arrow",
+              "args": {
+                "from": "obj3",
+                "to": "obj1"
+              }
+            }
+          ],
+          "decisions": 4,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.West"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.North"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj1"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t3",
+              "type": "tool.draw-arrow",
+              "slots": [
+                [
+                  "from",
+                  "ref",
+                  "obj3"
+                ],
+                [
+                  "to",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "2"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t3"
+                ]
+              ]
+            },
+            {
+              "id": "obj4",
+              "type": "draw.edge",
+              "slots": [
+                [
+                  "id",
+                  "str",
+                  "obj4"
+                ],
+                [
+                  "label",
+                  "str",
+                  ""
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj4"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d3"
+                ],
+                [
+                  "label",
+                  "str",
+                  ""
+                ],
+                [
+                  "colour",
+                  "str",
+                  "grey"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "from",
+                  "ref",
+                  "obj3"
+                ],
+                [
+                  "to",
+                  "ref",
+                  "obj1"
+                ]
+              ]
+            },
+            {
+              "id": "d5",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj4"
+                ]
+              ]
+            },
+            {
+              "id": "d6",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t3"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d3"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "arrow."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj4"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t1",
+                "d1"
+              ],
+              "matches": [
+                "obj3"
+              ],
+              "basis": [
+                "label"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t2",
+                "d2"
+              ],
+              "matches": [
+                "obj1"
+              ],
+              "basis": [
+                "label"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-arrow",
+              "status": "changed",
+              "rows": [
+                "t3",
+                "d3",
+                "obj4",
+                "d4",
+                "d5",
+                "d6"
+              ],
+              "description": "arrow.",
+              "resolution": {
+                "rule": "arrow",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "from": "obj3",
+                  "to": "obj1"
+                },
+                "resolved": {
+                  "from": "obj3",
+                  "to": "obj1"
+                },
+                "reason": "confirmed orientation",
+                "segment": "0.0",
+                "guessed": false,
+                "consumed": [
+                  2
+                ],
+                "used": [
+                  "to"
+                ],
+                "skipped": [
+                  "connect"
+                ]
+              }
+            }
+          ],
+          "response": "arrow.",
+          "partial": false,
+          "replySyntax": "@x0 syntax.nominal head=\"arrow\"\n@x1 syntax.clause form=fragment complement=$x0",
+          "turn": 2,
+          "presentation": {
+            "text": "arrow.",
+            "body": "arrow.",
+            "sources": [
+              "Drawing · tool.draw-find",
+              "Drawing · tool.draw-arrow"
+            ],
+            "citations": [],
+            "knowledge": false
+          }
+        }
+      ],
+      "links": [
+        [
+          {
+            "wire": {
+              "id": "x5",
+              "type": "syntax.coordination",
+              "slots": [
+                [
+                  "conjunction",
+                  "str",
+                  "and"
+                ],
+                [
+                  "conjunct",
+                  "ref",
+                  "x0"
+                ],
+                [
+                  "conjunct",
+                  "ref",
+                  "x6"
+                ]
+              ]
+            },
+            "parts": [
+              {
+                "value": "and",
+                "first": 5,
+                "last": 5,
+                "wires": [
+                  "x5"
+                ]
+              }
+            ],
+            "units": [
+              0,
+              1
+            ]
+          }
+        ]
+      ],
+      "partial": false,
+      "receipts": [
+        {
+          "position": 1,
+          "type": "tool.draw-node",
+          "status": "changed",
+          "rows": [
+            "t1",
+            "d1",
+            "obj3",
+            "d2",
+            "d3",
+            "d4"
+          ],
+          "description": "node West.",
+          "resolution": {
+            "rule": "name",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "name": "West"
+            },
+            "resolved": {
+              "name": "West"
+            },
+            "reason": "label after its opener",
+            "segment": "0.1",
+            "guessed": false,
+            "consumed": [
+              4
+            ],
+            "used": [
+              "West"
+            ],
+            "skipped": [
+              "named"
+            ]
+          },
+          "circuit": 1,
+          "local": 1
+        },
+        {
+          "position": 2,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t2",
+            "d5"
+          ],
+          "matches": [
+            "obj3"
+          ],
+          "basis": [
+            "label"
+          ],
+          "circuit": 2,
+          "local": 1
+        },
+        {
+          "position": 3,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t3",
+            "d6"
+          ],
+          "matches": [
+            "obj1"
+          ],
+          "basis": [
+            "label"
+          ],
+          "circuit": 2,
+          "local": 2
+        },
+        {
+          "position": 4,
+          "type": "tool.draw-arrow",
+          "status": "changed",
+          "rows": [
+            "t4",
+            "d7",
+            "obj4",
+            "d8",
+            "d9",
+            "d10"
+          ],
+          "description": "arrow.",
+          "resolution": {
+            "rule": "arrow",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "from": "obj3",
+              "to": "obj1"
+            },
+            "resolved": {
+              "from": "obj3",
+              "to": "obj1"
+            },
+            "reason": "confirmed orientation",
+            "segment": "0.0",
+            "guessed": false,
+            "consumed": [
+              2
+            ],
+            "used": [
+              "to"
+            ],
+            "skipped": [
+              "connect"
+            ]
+          },
+          "circuit": 2,
+          "local": 3
+        }
+      ],
+      "trace": [
+        {
+          "action": "@t1 tool.draw-node name=$literal.West"
+        },
+        {
+          "action": "@d1 draw.revision number=1 by=$t1"
+        },
+        {
+          "action": "@obj3 draw.node id=\"obj3\" label=\"West\""
+        },
+        {
+          "action": "@d2 draw.view object=$obj3 revision=$d1 label=\"West\" colour=\"grey\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=640 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d3 draw.focus object=$obj3"
+        },
+        {
+          "action": "@d4 draw.result by=$t1 revision=$d1 status=changed text=\"node West.\" object=$obj3"
+        },
+        {
+          "action": "@t2 tool.draw-find query=$literal.West"
+        },
+        {
+          "action": "@d5 draw.outcome by=$t2 revision=$rev status=found object=$obj3 basis=\"label\""
+        },
+        {
+          "action": "@t3 tool.draw-find query=$literal.North"
+        },
+        {
+          "action": "@d6 draw.outcome by=$t3 revision=$rev status=found object=$obj1 basis=\"label\""
+        },
+        {
+          "action": "@t4 tool.draw-arrow from=$obj3 to=$obj1"
+        },
+        {
+          "action": "@d7 draw.revision number=2 by=$t4"
+        },
+        {
+          "action": "@obj4 draw.edge id=\"obj4\" label=\"\""
+        },
+        {
+          "action": "@d8 draw.view object=$obj4 revision=$d7 label=\"\" colour=\"grey\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=0 y=0 width=0 height=0 from=$obj3 to=$obj1"
+        },
+        {
+          "action": "@d9 draw.focus object=$obj4"
+        },
+        {
+          "action": "@d10 draw.result by=$t4 revision=$d7 status=changed text=\"arrow.\" object=$obj4"
+        }
+      ],
+      "sources": [
+        "Part 1 · Drawing · tool.draw-node",
+        "Part 2 · Drawing · tool.draw-find",
+        "Part 2 · Drawing · tool.draw-arrow"
+      ],
+      "valid": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "North",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "South",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj3",
+          "kind": "node",
+          "label": "West",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 640,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj4",
+          "kind": "edge",
+          "label": "",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "obj3",
+          "end": "obj1",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "startcap": "none",
+          "endcap": "arrow",
+          "routing": "auto"
+        }
+      ],
+      "revision": 2,
+      "undo": true,
+      "redo": false,
+      "initial": 0,
+      "scores": 0
+    },
+    {
+      "labels": [
+        "North",
+        "South"
+      ],
+      "say": "Make West red and make South blue.",
+      "program": "@t1 tool.draw-find query=$literal.West\n@t2 tool.draw-find query=$literal.West\n@t3 tool.draw-set target=$obj3 property=$p.colour value=$literal.red\n@t4 tool.draw-find query=$literal.South\n@t5 tool.draw-set target=$obj2 property=$p.colour value=$literal.blue",
+      "text": "set West.\nset South.",
+      "status": "changed",
+      "modelInvoked": true,
+      "decisions": 7,
+      "parts": 2,
+      "circuits": [
+        {
+          "index": 1,
+          "calls": [
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.West"
+              }
+            },
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.West"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj3",
+                "property": "p.colour",
+                "value": "literal.red"
+              }
+            }
+          ],
+          "decisions": 4,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.West"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.West"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t3",
+              "type": "tool.draw-set",
+              "slots": [
+                [
+                  "target",
+                  "ref",
+                  "obj3"
+                ],
+                [
+                  "property",
+                  "ref",
+                  "p.colour"
+                ],
+                [
+                  "value",
+                  "ref",
+                  "literal.red"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "3"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t3"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d3"
+                ],
+                [
+                  "label",
+                  "str",
+                  "West"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "red"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "640"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "156"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "86"
+                ]
+              ]
+            },
+            {
+              "id": "d5",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ]
+              ]
+            },
+            {
+              "id": "d6",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t3"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d3"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "set West."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj3"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t1",
+                "d1"
+              ],
+              "matches": [
+                "obj3"
+              ],
+              "basis": [
+                "label"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t2",
+                "d2"
+              ],
+              "matches": [
+                "obj3"
+              ],
+              "basis": [
+                "label"
+              ]
+            },
+            {
+              "position": 3,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t3",
+                "d3",
+                "d4",
+                "d5",
+                "d6"
+              ],
+              "description": "set West.",
+              "resolution": {
+                "rule": "property",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "target": "obj3",
+                  "property": "colour",
+                  "value": "red"
+                },
+                "resolved": {
+                  "property": "colour",
+                  "value": "red"
+                },
+                "reason": "typed property and value",
+                "segment": "0.0",
+                "guessed": false,
+                "consumed": [
+                  2
+                ],
+                "used": [
+                  "red"
+                ],
+                "skipped": [
+                  "Make"
+                ]
+              }
+            }
+          ],
+          "response": "set West.",
+          "partial": false,
+          "replySyntax": "@x0 syntax.clause form=imperative verb=\"set\" complement=$x1\n@x1 syntax.nominal head=\"West\"",
+          "turn": 3,
+          "presentation": {
+            "text": "set West.",
+            "body": "set West.",
+            "sources": [
+              "Drawing · tool.draw-find",
+              "Drawing · tool.draw-set"
+            ],
+            "citations": [],
+            "knowledge": false
+          }
+        },
+        {
+          "index": 2,
+          "calls": [
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.South"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.colour",
+                "value": "literal.blue"
+              }
+            }
+          ],
+          "decisions": 3,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.South"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-set",
+              "slots": [
+                [
+                  "target",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "property",
+                  "ref",
+                  "p.colour"
+                ],
+                [
+                  "value",
+                  "ref",
+                  "literal.blue"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "4"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "label",
+                  "str",
+                  "South"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "blue"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "320"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "156"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "86"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            },
+            {
+              "id": "d5",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "set South."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t1",
+                "d1"
+              ],
+              "matches": [
+                "obj2"
+              ],
+              "basis": [
+                "label"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d2",
+                "d3",
+                "d4",
+                "d5"
+              ],
+              "description": "set South.",
+              "resolution": {
+                "rule": "property",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "target": "obj2",
+                  "property": "colour",
+                  "value": "blue"
+                },
+                "resolved": {
+                  "property": "colour",
+                  "value": "blue"
+                },
+                "reason": "typed property and value",
+                "segment": "0.0",
+                "guessed": false,
+                "consumed": [
+                  2
+                ],
+                "used": [
+                  "blue"
+                ],
+                "skipped": [
+                  "make"
+                ]
+              }
+            }
+          ],
+          "response": "set South.",
+          "partial": false,
+          "replySyntax": "@x0 syntax.clause form=imperative verb=\"set\" complement=$x1\n@x1 syntax.nominal head=\"South\"",
+          "turn": 4,
+          "presentation": {
+            "text": "set South.",
+            "body": "set South.",
+            "sources": [
+              "Drawing · tool.draw-find",
+              "Drawing · tool.draw-set"
+            ],
+            "citations": [],
+            "knowledge": false
+          }
+        }
+      ],
+      "links": [
+        [
+          {
+            "wire": {
+              "id": "x2",
+              "type": "syntax.coordination",
+              "slots": [
+                [
+                  "conjunction",
+                  "str",
+                  "and"
+                ],
+                [
+                  "conjunct",
+                  "ref",
+                  "x0"
+                ],
+                [
+                  "conjunct",
+                  "ref",
+                  "x3"
+                ]
+              ]
+            },
+            "parts": [
+              {
+                "value": "and",
+                "first": 3,
+                "last": 3,
+                "wires": [
+                  "x2"
+                ]
+              }
+            ],
+            "units": [
+              0,
+              1
+            ]
+          }
+        ]
+      ],
+      "partial": false,
+      "receipts": [
+        {
+          "position": 1,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t1",
+            "d1"
+          ],
+          "matches": [
+            "obj3"
+          ],
+          "basis": [
+            "label"
+          ],
+          "circuit": 1,
+          "local": 1
+        },
+        {
+          "position": 2,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t2",
+            "d2"
+          ],
+          "matches": [
+            "obj3"
+          ],
+          "basis": [
+            "label"
+          ],
+          "circuit": 1,
+          "local": 2
+        },
+        {
+          "position": 3,
+          "type": "tool.draw-set",
+          "status": "changed",
+          "rows": [
+            "t3",
+            "d3",
+            "d4",
+            "d5",
+            "d6"
+          ],
+          "description": "set West.",
+          "resolution": {
+            "rule": "property",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "target": "obj3",
+              "property": "colour",
+              "value": "red"
+            },
+            "resolved": {
+              "property": "colour",
+              "value": "red"
+            },
+            "reason": "typed property and value",
+            "segment": "0.0",
+            "guessed": false,
+            "consumed": [
+              2
+            ],
+            "used": [
+              "red"
+            ],
+            "skipped": [
+              "Make"
+            ]
+          },
+          "circuit": 1,
+          "local": 3
+        },
+        {
+          "position": 4,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t4",
+            "d7"
+          ],
+          "matches": [
+            "obj2"
+          ],
+          "basis": [
+            "label"
+          ],
+          "circuit": 2,
+          "local": 1
+        },
+        {
+          "position": 5,
+          "type": "tool.draw-set",
+          "status": "changed",
+          "rows": [
+            "t5",
+            "d8",
+            "d9",
+            "d10",
+            "d11"
+          ],
+          "description": "set South.",
+          "resolution": {
+            "rule": "property",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "target": "obj2",
+              "property": "colour",
+              "value": "blue"
+            },
+            "resolved": {
+              "property": "colour",
+              "value": "blue"
+            },
+            "reason": "typed property and value",
+            "segment": "0.0",
+            "guessed": false,
+            "consumed": [
+              2
+            ],
+            "used": [
+              "blue"
+            ],
+            "skipped": [
+              "make"
+            ]
+          },
+          "circuit": 2,
+          "local": 2
+        }
+      ],
+      "trace": [
+        {
+          "action": "@t1 tool.draw-find query=$literal.West"
+        },
+        {
+          "action": "@d1 draw.outcome by=$t1 revision=$rev status=found object=$obj3 basis=\"label\""
+        },
+        {
+          "action": "@t2 tool.draw-find query=$literal.West"
+        },
+        {
+          "action": "@d2 draw.outcome by=$t2 revision=$rev status=found object=$obj3 basis=\"label\""
+        },
+        {
+          "action": "@t3 tool.draw-set target=$obj3 property=$p.colour value=$literal.red"
+        },
+        {
+          "action": "@d3 draw.revision number=3 by=$t3"
+        },
+        {
+          "action": "@d4 draw.view object=$obj3 revision=$d3 label=\"West\" colour=\"red\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=640 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d5 draw.focus object=$obj3"
+        },
+        {
+          "action": "@d6 draw.result by=$t3 revision=$d3 status=changed text=\"set West.\" object=$obj3"
+        },
+        {
+          "action": "@t4 tool.draw-find query=$literal.South"
+        },
+        {
+          "action": "@d7 draw.outcome by=$t4 revision=$rev status=found object=$obj2 basis=\"label\""
+        },
+        {
+          "action": "@t5 tool.draw-set target=$obj2 property=$p.colour value=$literal.blue"
+        },
+        {
+          "action": "@d8 draw.revision number=4 by=$t5"
+        },
+        {
+          "action": "@d9 draw.view object=$obj2 revision=$d8 label=\"South\" colour=\"blue\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=320 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d10 draw.focus object=$obj2"
+        },
+        {
+          "action": "@d11 draw.result by=$t5 revision=$d8 status=changed text=\"set South.\" object=$obj2"
+        }
+      ],
+      "sources": [
+        "Part 1 · Drawing · tool.draw-find",
+        "Part 1 · Drawing · tool.draw-set",
+        "Part 2 · Drawing · tool.draw-find",
+        "Part 2 · Drawing · tool.draw-set"
+      ],
+      "valid": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "North",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "South",
+          "colour": "blue",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj3",
+          "kind": "node",
+          "label": "West",
+          "colour": "red",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 640,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj4",
+          "kind": "edge",
+          "label": "",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "obj3",
+          "end": "obj1",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "startcap": "none",
+          "endcap": "arrow",
+          "routing": "auto"
+        }
+      ],
+      "revision": 4,
+      "undo": true,
+      "redo": false,
+      "initial": 0,
+      "scores": 0
+    },
+    {
+      "labels": [
+        "Lime",
+        "Maple"
+      ],
+      "say": "I teach my nieces to sail on weekends. Make Maple green. What is the capital of France?",
+      "program": "@t1 tool.dialog-reply choice=$speech.ack source=$user\n@t2 tool.draw-find query=$literal.Maple\n@t3 tool.draw-set target=$obj2 property=$p.colour value=$literal.green\n@t4 tool.knowledge-find query=$literal.France source=$knowledge.places\n@t5 tool.knowledge-get batch=$batch.t4 field=$kb.capital direction=$direction.out",
+      "text": "I see.\nset Maple.\nParis",
+      "status": "changed",
+      "modelInvoked": true,
+      "decisions": 8,
+      "parts": 3,
+      "circuits": [
+        {
+          "index": 1,
+          "calls": [
+            {
+              "type": "tool.dialog-reply",
+              "args": {
+                "choice": "speech.ack",
+                "source": "user"
+              }
+            }
+          ],
+          "decisions": 2,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.dialog-reply",
+              "slots": [
+                [
+                  "choice",
+                  "ref",
+                  "speech.ack"
+                ],
+                [
+                  "source",
+                  "ref",
+                  "user"
+                ]
+              ]
+            },
+            {
+              "id": "reply.u1",
+              "type": "channel.turn",
+              "slots": [
+                [
+                  "speaker",
+                  "atom",
+                  "assistant"
+                ],
+                [
+                  "listener",
+                  "atom",
+                  "user"
+                ],
+                [
+                  "index",
+                  "atom",
+                  "1"
+                ],
+                [
+                  "member",
+                  "ref",
+                  "reply.u1.x0"
+                ],
+                [
+                  "member",
+                  "ref",
+                  "reply.u1.x1"
+                ]
+              ]
+            },
+            {
+              "id": "reply.u1.x0",
+              "type": "syntax.nominal",
+              "slots": [
+                [
+                  "head",
+                  "str",
+                  "I"
+                ]
+              ]
+            },
+            {
+              "id": "reply.u1.x1",
+              "type": "syntax.clause",
+              "slots": [
+                [
+                  "form",
+                  "atom",
+                  "declarative"
+                ],
+                [
+                  "verb",
+                  "str",
+                  "see"
+                ],
+                [
+                  "subject",
+                  "ref",
+                  "reply.u1.x0"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "vm.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "answer"
+                ],
+                [
+                  "text",
+                  "str",
+                  "I see."
+                ],
+                [
+                  "utterance",
+                  "ref",
+                  "reply.u1"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.dialog-reply",
+              "status": "done",
+              "rows": [
+                "t1",
+                "reply.u1",
+                "reply.u1.x0",
+                "reply.u1.x1",
+                "d1"
+              ]
+            }
+          ],
+          "response": "I see.",
+          "partial": false,
+          "replySyntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"see\" subject=$x0",
+          "turn": 1,
+          "presentation": {
+            "text": "I see.",
+            "body": "I see.",
+            "sources": [
+              "@t1 tool.dialog-reply · @d1 · Reply catalogue · speech.ack"
+            ],
+            "speech": "I see.",
+            "citations": [],
+            "knowledge": false
+          }
+        },
+        {
+          "index": 2,
+          "calls": [
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.Maple"
+              }
+            },
+            {
+              "type": "tool.draw-set",
+              "args": {
+                "target": "obj2",
+                "property": "p.colour",
+                "value": "literal.green"
+              }
+            }
+          ],
+          "decisions": 3,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.Maple"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-set",
+              "slots": [
+                [
+                  "target",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "property",
+                  "ref",
+                  "p.colour"
+                ],
+                [
+                  "value",
+                  "ref",
+                  "literal.green"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "1"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Maple"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "green"
+                ],
+                [
+                  "size",
+                  "str",
+                  "medium"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "320"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "156"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "86"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            },
+            {
+              "id": "d5",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "set Maple."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t1",
+                "d1"
+              ],
+              "matches": [
+                "obj2"
+              ],
+              "basis": [
+                "label"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-set",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d2",
+                "d3",
+                "d4",
+                "d5"
+              ],
+              "description": "set Maple.",
+              "resolution": {
+                "rule": "property",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "target": "obj2",
+                  "property": "colour",
+                  "value": "green"
+                },
+                "resolved": {
+                  "property": "colour",
+                  "value": "green"
+                },
+                "reason": "typed property and value",
+                "segment": "0.1",
+                "guessed": false,
+                "consumed": [
+                  2
+                ],
+                "used": [
+                  "green"
+                ],
+                "skipped": [
+                  "Make"
+                ]
+              }
+            }
+          ],
+          "response": "set Maple.",
+          "partial": false,
+          "replySyntax": "@x0 syntax.clause form=imperative verb=\"set\" complement=$x1\n@x1 syntax.nominal head=\"Maple\"",
+          "turn": 2,
+          "presentation": {
+            "text": "set Maple.",
+            "body": "set Maple.",
+            "sources": [
+              "Drawing · tool.draw-find",
+              "Drawing · tool.draw-set"
+            ],
+            "citations": [],
+            "knowledge": false
+          }
+        },
+        {
+          "index": 3,
+          "calls": [
+            {
+              "type": "tool.knowledge-find",
+              "args": {
+                "query": "literal.France",
+                "source": "knowledge.places"
+              }
+            },
+            {
+              "type": "tool.knowledge-get",
+              "args": {
+                "batch": "batch.t1",
+                "field": "kb.capital",
+                "direction": "direction.out"
+              }
+            }
+          ],
+          "decisions": 3,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.knowledge-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.France"
+                ],
+                [
+                  "source",
+                  "ref",
+                  "knowledge.places"
+                ]
+              ]
+            },
+            {
+              "id": "batch.t1",
+              "type": "knowledge.batch",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "source",
+                  "ref",
+                  "knowledge.places"
+                ],
+                [
+                  "term",
+                  "str",
+                  "france"
+                ],
+                [
+                  "matched",
+                  "str",
+                  "france"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "literal"
+                ],
+                [
+                  "more",
+                  "atom",
+                  "false"
+                ],
+                [
+                  "total",
+                  "atom",
+                  "10"
+                ]
+              ]
+            },
+            {
+              "id": "fact.t1.1",
+              "type": "knowledge.fact",
+              "slots": [
+                [
+                  "batch",
+                  "ref",
+                  "batch.t1"
+                ],
+                [
+                  "record",
+                  "str",
+                  "k.geo.country.FRA"
+                ],
+                [
+                  "source",
+                  "str",
+                  "natural-earth 5.1.2"
+                ],
+                [
+                  "partial",
+                  "atom",
+                  "false"
+                ],
+                [
+                  "subject",
+                  "str",
+                  "France"
+                ],
+                [
+                  "field",
+                  "ref",
+                  "kb.population"
+                ],
+                [
+                  "value",
+                  "str",
+                  "67059887"
+                ]
+              ]
+            },
+            {
+              "id": "fact.t1.2",
+              "type": "knowledge.fact",
+              "slots": [
+                [
+                  "batch",
+                  "ref",
+                  "batch.t1"
+                ],
+                [
+                  "record",
+                  "str",
+                  "k.geo.country.FRA"
+                ],
+                [
+                  "source",
+                  "str",
+                  "natural-earth 5.1.2"
+                ],
+                [
+                  "partial",
+                  "atom",
+                  "false"
+                ],
+                [
+                  "subject",
+                  "str",
+                  "France"
+                ],
+                [
+                  "field",
+                  "ref",
+                  "kb.capital"
+                ],
+                [
+                  "value",
+                  "str",
+                  "Paris"
+                ]
+              ]
+            },
+            {
+              "id": "fact.t1.3",
+              "type": "knowledge.fact",
+              "slots": [
+                [
+                  "batch",
+                  "ref",
+                  "batch.t1"
+                ],
+                [
+                  "record",
+                  "str",
+                  "k.geo.derived.capital_of.Paris.France"
+                ],
+                [
+                  "source",
+                  "str",
+                  "rule k.geo.capital_of"
+                ],
+                [
+                  "partial",
+                  "atom",
+                  "false"
+                ],
+                [
+                  "subject",
+                  "str",
+                  "Paris"
+                ],
+                [
+                  "field",
+                  "ref",
+                  "kb.country"
+                ],
+                [
+                  "value",
+                  "str",
+                  "France"
+                ]
+              ]
+            },
+            {
+              "id": "fact.t1.4",
+              "type": "knowledge.fact",
+              "slots": [
+                [
+                  "batch",
+                  "ref",
+                  "batch.t1"
+                ],
+                [
+                  "record",
+                  "str",
+                  "k.geo.city.FRA.Lille"
+                ],
+                [
+                  "source",
+                  "str",
+                  "natural-earth 5.1.2"
+                ],
+                [
+                  "partial",
+                  "atom",
+                  "false"
+                ],
+                [
+                  "subject",
+                  "str",
+                  "Lille"
+                ],
+                [
+                  "field",
+                  "ref",
+                  "kb.country"
+                ],
+                [
+                  "value",
+                  "str",
+                  "France"
+                ]
+              ]
+            },
+            {
+              "id": "fact.t1.5",
+              "type": "knowledge.fact",
+              "slots": [
+                [
+                  "batch",
+                  "ref",
+                  "batch.t1"
+                ],
+                [
+                  "record",
+                  "str",
+                  "k.geo.city.FRA.Lyon"
+                ],
+                [
+                  "source",
+                  "str",
+                  "natural-earth 5.1.2"
+                ],
+                [
+                  "partial",
+                  "atom",
+                  "false"
+                ],
+                [
+                  "subject",
+                  "str",
+                  "Lyon"
+                ],
+                [
+                  "field",
+                  "ref",
+                  "kb.country"
+                ],
+                [
+                  "value",
+                  "str",
+                  "France"
+                ]
+              ]
+            },
+            {
+              "id": "fact.t1.6",
+              "type": "knowledge.fact",
+              "slots": [
+                [
+                  "batch",
+                  "ref",
+                  "batch.t1"
+                ],
+                [
+                  "record",
+                  "str",
+                  "k.geo.city.FRA.Marseille"
+                ],
+                [
+                  "source",
+                  "str",
+                  "natural-earth 5.1.2"
+                ],
+                [
+                  "partial",
+                  "atom",
+                  "false"
+                ],
+                [
+                  "subject",
+                  "str",
+                  "Marseille"
+                ],
+                [
+                  "field",
+                  "ref",
+                  "kb.country"
+                ],
+                [
+                  "value",
+                  "str",
+                  "France"
+                ]
+              ]
+            },
+            {
+              "id": "fact.t1.7",
+              "type": "knowledge.fact",
+              "slots": [
+                [
+                  "batch",
+                  "ref",
+                  "batch.t1"
+                ],
+                [
+                  "record",
+                  "str",
+                  "k.geo.city.FRA.Nice"
+                ],
+                [
+                  "source",
+                  "str",
+                  "natural-earth 5.1.2"
+                ],
+                [
+                  "partial",
+                  "atom",
+                  "false"
+                ],
+                [
+                  "subject",
+                  "str",
+                  "Nice"
+                ],
+                [
+                  "field",
+                  "ref",
+                  "kb.country"
+                ],
+                [
+                  "value",
+                  "str",
+                  "France"
+                ]
+              ]
+            },
+            {
+              "id": "fact.t1.8",
+              "type": "knowledge.fact",
+              "slots": [
+                [
+                  "batch",
+                  "ref",
+                  "batch.t1"
+                ],
+                [
+                  "record",
+                  "str",
+                  "k.geo.city.FRA.Paris"
+                ],
+                [
+                  "source",
+                  "str",
+                  "natural-earth 5.1.2"
+                ],
+                [
+                  "partial",
+                  "atom",
+                  "false"
+                ],
+                [
+                  "subject",
+                  "str",
+                  "Paris"
+                ],
+                [
+                  "field",
+                  "ref",
+                  "kb.country"
+                ],
+                [
+                  "value",
+                  "str",
+                  "France"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.knowledge-get",
+              "slots": [
+                [
+                  "batch",
+                  "ref",
+                  "batch.t1"
+                ],
+                [
+                  "field",
+                  "ref",
+                  "kb.capital"
+                ],
+                [
+                  "direction",
+                  "ref",
+                  "direction.out"
+                ]
+              ]
+            },
+            {
+              "id": "answer.t2",
+              "type": "knowledge.answer",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "text",
+                  "str",
+                  "Paris [natural-earth 5.1.2]"
+                ],
+                [
+                  "proof",
+                  "ref",
+                  "fact.t1.2"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.knowledge-find",
+              "status": "done",
+              "rows": [
+                "t1",
+                "batch.t1",
+                "fact.t1.1",
+                "fact.t1.2",
+                "fact.t1.3",
+                "fact.t1.4",
+                "fact.t1.5",
+                "fact.t1.6",
+                "fact.t1.7",
+                "fact.t1.8"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.knowledge-get",
+              "status": "done",
+              "rows": [
+                "t2",
+                "answer.t2"
+              ]
+            }
+          ],
+          "response": "Paris [natural-earth 5.1.2]",
+          "partial": false,
+          "replySyntax": "@x0 syntax.nominal head=\"Paris\"\n@x1 syntax.clause form=fragment complement=$x0",
+          "turn": 3,
+          "presentation": {
+            "text": "Paris",
+            "body": "Paris",
+            "sources": [
+              "k.geo.country.FRA · natural-earth 5.1.2"
+            ],
+            "citations": [
+              {
+                "title": "k.geo.country.FRA · natural-earth 5.1.2"
+              }
+            ],
+            "knowledge": true
+          }
+        }
+      ],
+      "links": [
+        []
+      ],
+      "partial": false,
+      "receipts": [
+        {
+          "position": 1,
+          "type": "tool.dialog-reply",
+          "status": "done",
+          "rows": [
+            "t1",
+            "reply.u1",
+            "reply.u1.x0",
+            "reply.u1.x1",
+            "d1"
+          ],
+          "circuit": 1,
+          "local": 1
+        },
+        {
+          "position": 2,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t2",
+            "d2"
+          ],
+          "matches": [
+            "obj2"
+          ],
+          "basis": [
+            "label"
+          ],
+          "circuit": 2,
+          "local": 1
+        },
+        {
+          "position": 3,
+          "type": "tool.draw-set",
+          "status": "changed",
+          "rows": [
+            "t3",
+            "d3",
+            "d4",
+            "d5",
+            "d6"
+          ],
+          "description": "set Maple.",
+          "resolution": {
+            "rule": "property",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "target": "obj2",
+              "property": "colour",
+              "value": "green"
+            },
+            "resolved": {
+              "property": "colour",
+              "value": "green"
+            },
+            "reason": "typed property and value",
+            "segment": "0.1",
+            "guessed": false,
+            "consumed": [
+              2
+            ],
+            "used": [
+              "green"
+            ],
+            "skipped": [
+              "Make"
+            ]
+          },
+          "circuit": 2,
+          "local": 2
+        },
+        {
+          "position": 4,
+          "type": "tool.knowledge-find",
+          "status": "done",
+          "rows": [
+            "t4",
+            "batch.t4",
+            "fact.t4.1",
+            "fact.t4.2",
+            "fact.t4.3",
+            "fact.t4.4",
+            "fact.t4.5",
+            "fact.t4.6",
+            "fact.t4.7",
+            "fact.t4.8"
+          ],
+          "circuit": 3,
+          "local": 1
+        },
+        {
+          "position": 5,
+          "type": "tool.knowledge-get",
+          "status": "done",
+          "rows": [
+            "t5",
+            "answer.t5"
+          ],
+          "circuit": 3,
+          "local": 2
+        }
+      ],
+      "trace": [
+        {
+          "action": "@t1 tool.dialog-reply choice=$speech.ack source=$user"
+        },
+        {
+          "action": "@reply.u1 channel.turn speaker=assistant listener=user index=1 member=$reply.u1.x0 member=$reply.u1.x1"
+        },
+        {
+          "action": "@reply.u1.x0 syntax.nominal head=\"I\""
+        },
+        {
+          "action": "@reply.u1.x1 syntax.clause form=declarative verb=\"see\" subject=$reply.u1.x0"
+        },
+        {
+          "action": "@d1 vm.result by=$t1 status=answer text=\"I see.\" utterance=$reply.u1"
+        },
+        {
+          "action": "@t2 tool.draw-find query=$literal.Maple"
+        },
+        {
+          "action": "@d2 draw.outcome by=$t2 revision=$rev status=found object=$obj2 basis=\"label\""
+        },
+        {
+          "action": "@t3 tool.draw-set target=$obj2 property=$p.colour value=$literal.green"
+        },
+        {
+          "action": "@d3 draw.revision number=1 by=$t3"
+        },
+        {
+          "action": "@d4 draw.view object=$obj2 revision=$d3 label=\"Maple\" colour=\"green\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=320 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d5 draw.focus object=$obj2"
+        },
+        {
+          "action": "@d6 draw.result by=$t3 revision=$d3 status=changed text=\"set Maple.\" object=$obj2"
+        },
+        {
+          "action": "@t4 tool.knowledge-find query=$literal.France source=$knowledge.places"
+        },
+        {
+          "action": "@batch.t4 knowledge.batch by=$t4 source=$knowledge.places term=\"france\" matched=\"france\" basis=\"literal\" more=false total=10"
+        },
+        {
+          "action": "@fact.t4.1 knowledge.fact batch=$batch.t4 record=\"k.geo.country.FRA\" source=\"natural-earth 5.1.2\" partial=false subject=\"France\" field=$kb.population value=\"67059887\""
+        },
+        {
+          "action": "@fact.t4.2 knowledge.fact batch=$batch.t4 record=\"k.geo.country.FRA\" source=\"natural-earth 5.1.2\" partial=false subject=\"France\" field=$kb.capital value=\"Paris\""
+        },
+        {
+          "action": "@fact.t4.3 knowledge.fact batch=$batch.t4 record=\"k.geo.derived.capital_of.Paris.France\" source=\"rule k.geo.capital_of\" partial=false subject=\"Paris\" field=$kb.country value=\"France\""
+        },
+        {
+          "action": "@fact.t4.4 knowledge.fact batch=$batch.t4 record=\"k.geo.city.FRA.Lille\" source=\"natural-earth 5.1.2\" partial=false subject=\"Lille\" field=$kb.country value=\"France\""
+        },
+        {
+          "action": "@fact.t4.5 knowledge.fact batch=$batch.t4 record=\"k.geo.city.FRA.Lyon\" source=\"natural-earth 5.1.2\" partial=false subject=\"Lyon\" field=$kb.country value=\"France\""
+        },
+        {
+          "action": "@fact.t4.6 knowledge.fact batch=$batch.t4 record=\"k.geo.city.FRA.Marseille\" source=\"natural-earth 5.1.2\" partial=false subject=\"Marseille\" field=$kb.country value=\"France\""
+        },
+        {
+          "action": "@fact.t4.7 knowledge.fact batch=$batch.t4 record=\"k.geo.city.FRA.Nice\" source=\"natural-earth 5.1.2\" partial=false subject=\"Nice\" field=$kb.country value=\"France\""
+        },
+        {
+          "action": "@fact.t4.8 knowledge.fact batch=$batch.t4 record=\"k.geo.city.FRA.Paris\" source=\"natural-earth 5.1.2\" partial=false subject=\"Paris\" field=$kb.country value=\"France\""
+        },
+        {
+          "action": "@t5 tool.knowledge-get batch=$batch.t4 field=$kb.capital direction=$direction.out"
+        },
+        {
+          "action": "@answer.t5 knowledge.answer by=$t5 text=\"Paris [natural-earth 5.1.2]\" proof=$fact.t4.2"
+        }
+      ],
+      "sources": [
+        "Part 1 · @t1 tool.dialog-reply · @d1 · Reply catalogue · speech.ack",
+        "Part 2 · Drawing · tool.draw-find",
+        "Part 2 · Drawing · tool.draw-set",
+        "Part 3 · k.geo.country.FRA · natural-earth 5.1.2"
+      ],
+      "valid": [
+        true
+      ],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Lime",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "Maple",
+          "colour": "green",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        }
+      ],
+      "revision": 1,
+      "undo": true,
+      "redo": false,
+      "initial": 0,
+      "scores": 0
+    },
+    {
+      "labels": [
+        "Station",
+        "Road"
+      ],
+      "say": "Make Missing blue. Make Road bigger.",
+      "program": "@t1 tool.draw-find query=$literal.Missing\n@t2 tool.draw-ask problem=$issue.target\n@t3 tool.draw-find query=$literal.Road\n@t4 tool.draw-scale target=$obj2 direction=$p.grow",
+      "text": "No matching object for lookup 1.\nWhich object do you mean?\nscale Road.",
+      "status": "changed",
+      "modelInvoked": true,
+      "decisions": 6,
+      "parts": 2,
+      "circuits": [
+        {
+          "index": 1,
+          "calls": [
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.Missing"
+              }
+            },
+            {
+              "type": "tool.draw-ask",
+              "args": {
+                "problem": "issue.target"
+              }
+            }
+          ],
+          "decisions": 3,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.Missing"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "missing"
+                ],
+                [
+                  "skipped",
+                  "str",
+                  "missing"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-ask",
+              "slots": [
+                [
+                  "problem",
+                  "ref",
+                  "issue.target"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.pending",
+              "slots": [
+                [
+                  "field",
+                  "str",
+                  "target"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "question"
+                ],
+                [
+                  "text",
+                  "str",
+                  "Which object do you mean?"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-find",
+              "status": "missing",
+              "rows": [
+                "t1",
+                "d1"
+              ],
+              "matches": [],
+              "basis": []
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-ask",
+              "status": "question",
+              "rows": [
+                "t2",
+                "d2",
+                "d3"
+              ],
+              "description": "Which object do you mean?"
+            }
+          ],
+          "response": "No matching object for lookup 1.\nWhich object do you mean?",
+          "partial": false,
+          "replySyntax": "@w1 syntax.nominal dependent=\"No\" dependent=\"matching\" head=\"object\"\n@w2 syntax.relation marker=\"for\" from=$w1 to=$w3\n@w3 syntax.nominal head=\"lookup\"\n@w4 syntax.nominal head=\"1\"\n@w5 syntax.relation from=$w3 to=$w4\n@w6 syntax.clause form=fragment complement=$w1\n@w7 syntax.nominal dependent=\"Which\" head=\"object\"\n@w8 syntax.clause form=interrogative auxiliary=\"do\" verb=\"mean\" complement=$w7 subject=$w9\n@w9 syntax.nominal head=\"you\"",
+          "turn": 1,
+          "presentation": {
+            "text": "No matching object for lookup 1.\nWhich object do you mean?",
+            "body": "No matching object for lookup 1.\nWhich object do you mean?",
+            "sources": [
+              "Drawing · tool.draw-find",
+              "Drawing · tool.draw-ask"
+            ],
+            "citations": [],
+            "knowledge": false
+          }
+        },
+        {
+          "index": 2,
+          "calls": [
+            {
+              "type": "tool.draw-find",
+              "args": {
+                "query": "literal.Road"
+              }
+            },
+            {
+              "type": "tool.draw-scale",
+              "args": {
+                "target": "obj2",
+                "direction": "p.grow"
+              }
+            }
+          ],
+          "decisions": 3,
+          "observations": [
+            {
+              "id": "t1",
+              "type": "tool.draw-find",
+              "slots": [
+                [
+                  "query",
+                  "ref",
+                  "literal.Road"
+                ]
+              ]
+            },
+            {
+              "id": "d1",
+              "type": "draw.outcome",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t1"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "rev"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "found"
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "basis",
+                  "str",
+                  "label"
+                ]
+              ]
+            },
+            {
+              "id": "t2",
+              "type": "tool.draw-scale",
+              "slots": [
+                [
+                  "target",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "direction",
+                  "ref",
+                  "p.grow"
+                ]
+              ]
+            },
+            {
+              "id": "d2",
+              "type": "draw.revision",
+              "slots": [
+                [
+                  "number",
+                  "atom",
+                  "1"
+                ],
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ]
+              ]
+            },
+            {
+              "id": "d3",
+              "type": "draw.view",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "label",
+                  "str",
+                  "Road"
+                ],
+                [
+                  "colour",
+                  "str",
+                  "grey"
+                ],
+                [
+                  "size",
+                  "str",
+                  "large"
+                ],
+                [
+                  "fill",
+                  "str",
+                  ""
+                ],
+                [
+                  "shape",
+                  "str",
+                  "rounded"
+                ],
+                [
+                  "style",
+                  "str",
+                  "solid"
+                ],
+                [
+                  "x",
+                  "atom",
+                  "320"
+                ],
+                [
+                  "y",
+                  "atom",
+                  "0"
+                ],
+                [
+                  "width",
+                  "atom",
+                  "187"
+                ],
+                [
+                  "height",
+                  "atom",
+                  "103"
+                ]
+              ]
+            },
+            {
+              "id": "d4",
+              "type": "draw.focus",
+              "slots": [
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            },
+            {
+              "id": "d5",
+              "type": "draw.result",
+              "slots": [
+                [
+                  "by",
+                  "ref",
+                  "t2"
+                ],
+                [
+                  "revision",
+                  "ref",
+                  "d2"
+                ],
+                [
+                  "status",
+                  "atom",
+                  "changed"
+                ],
+                [
+                  "text",
+                  "str",
+                  "scale Road."
+                ],
+                [
+                  "object",
+                  "ref",
+                  "obj2"
+                ]
+              ]
+            }
+          ],
+          "receipts": [
+            {
+              "position": 1,
+              "type": "tool.draw-find",
+              "status": "found",
+              "rows": [
+                "t1",
+                "d1"
+              ],
+              "matches": [
+                "obj2"
+              ],
+              "basis": [
+                "label"
+              ]
+            },
+            {
+              "position": 2,
+              "type": "tool.draw-scale",
+              "status": "changed",
+              "rows": [
+                "t2",
+                "d2",
+                "d3",
+                "d4",
+                "d5"
+              ],
+              "description": "scale Road.",
+              "resolution": {
+                "rule": "size",
+                "decision": "both",
+                "confidence": "strong",
+                "overrode": false,
+                "hint": {
+                  "target": "obj2",
+                  "direction": "grow"
+                },
+                "resolved": {
+                  "direction": "grow"
+                },
+                "reason": "confirmed measurement",
+                "segment": "0.1",
+                "guessed": false,
+                "consumed": [
+                  2
+                ],
+                "used": [
+                  "bigger"
+                ],
+                "skipped": [
+                  "Make"
+                ]
+              }
+            }
+          ],
+          "response": "scale Road.",
+          "partial": false,
+          "replySyntax": "@x0 syntax.clause form=imperative verb=\"scale\" complement=$x1\n@x1 syntax.nominal head=\"Road\"",
+          "turn": 2,
+          "presentation": {
+            "text": "scale Road.",
+            "body": "scale Road.",
+            "sources": [
+              "Drawing · tool.draw-find",
+              "Drawing · tool.draw-scale"
+            ],
+            "citations": [],
+            "knowledge": false
+          }
+        }
+      ],
+      "links": [
+        []
+      ],
+      "partial": false,
+      "receipts": [
+        {
+          "position": 1,
+          "type": "tool.draw-find",
+          "status": "missing",
+          "rows": [
+            "t1",
+            "d1"
+          ],
+          "matches": [],
+          "basis": [],
+          "circuit": 1,
+          "local": 1
+        },
+        {
+          "position": 2,
+          "type": "tool.draw-ask",
+          "status": "question",
+          "rows": [
+            "t2",
+            "d2",
+            "d3"
+          ],
+          "description": "Which object do you mean?",
+          "circuit": 1,
+          "local": 2
+        },
+        {
+          "position": 3,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t3",
+            "d4"
+          ],
+          "matches": [
+            "obj2"
+          ],
+          "basis": [
+            "label"
+          ],
+          "circuit": 2,
+          "local": 1
+        },
+        {
+          "position": 4,
+          "type": "tool.draw-scale",
+          "status": "changed",
+          "rows": [
+            "t4",
+            "d5",
+            "d6",
+            "d7",
+            "d8"
+          ],
+          "description": "scale Road.",
+          "resolution": {
+            "rule": "size",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "target": "obj2",
+              "direction": "grow"
+            },
+            "resolved": {
+              "direction": "grow"
+            },
+            "reason": "confirmed measurement",
+            "segment": "0.1",
+            "guessed": false,
+            "consumed": [
+              2
+            ],
+            "used": [
+              "bigger"
+            ],
+            "skipped": [
+              "Make"
+            ]
+          },
+          "circuit": 2,
+          "local": 2
+        }
+      ],
+      "trace": [
+        {
+          "action": "@t1 tool.draw-find query=$literal.Missing"
+        },
+        {
+          "action": "@d1 draw.outcome by=$t1 revision=$rev status=missing skipped=\"missing\""
+        },
+        {
+          "action": "@t2 tool.draw-ask problem=$issue.target"
+        },
+        {
+          "action": "@d2 draw.pending field=\"target\""
+        },
+        {
+          "action": "@d3 draw.result by=$t2 revision=$rev status=question text=\"Which object do you mean?\""
+        },
+        {
+          "action": "@t3 tool.draw-find query=$literal.Road"
+        },
+        {
+          "action": "@d4 draw.outcome by=$t3 revision=$rev status=found object=$obj2 basis=\"label\""
+        },
+        {
+          "action": "@t4 tool.draw-scale target=$obj2 direction=$p.grow"
+        },
+        {
+          "action": "@d5 draw.revision number=1 by=$t4"
+        },
+        {
+          "action": "@d6 draw.view object=$obj2 revision=$d5 label=\"Road\" colour=\"grey\" size=\"large\" fill=\"\" shape=\"rounded\" style=\"solid\" x=320 y=0 width=187 height=103"
+        },
+        {
+          "action": "@d7 draw.focus object=$obj2"
+        },
+        {
+          "action": "@d8 draw.result by=$t4 revision=$d5 status=changed text=\"scale Road.\" object=$obj2"
+        }
+      ],
+      "sources": [
+        "Part 1 · Drawing · tool.draw-find",
+        "Part 1 · Drawing · tool.draw-ask",
+        "Part 2 · Drawing · tool.draw-find",
+        "Part 2 · Drawing · tool.draw-scale"
+      ],
+      "valid": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Station",
+          "colour": "grey",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "Road",
+          "colour": "grey",
+          "background": "",
+          "size": "large",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            187,
+            103,
+            20
+          ],
+          "primitive": "box"
+        }
+      ],
+      "revision": 1,
+      "undo": true,
+      "redo": false,
+      "initial": 0,
+      "scores": 0
+    },
+    {
+      "labels": [
+        "Left",
+        "Right"
+      ],
+      "say": "Make Left red and Right blue.",
+      "program": "@t1 tool.draw-find query=$literal.Left\n@t2 tool.draw-set target=$obj1 property=$p.colour value=$literal.blue\n@t3 tool.draw-find query=$literal.Right\n@t4 tool.draw-set target=$obj2 property=$p.colour value=$literal.red",
+      "text": "set Left.\nset Right.",
+      "status": "changed",
+      "modelInvoked": true,
+      "decisions": 5,
+      "parts": 1,
+      "partial": false,
+      "receipts": [
+        {
+          "position": 1,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t1",
+            "d1"
+          ],
+          "matches": [
+            "obj1"
+          ],
+          "basis": [
+            "label"
+          ]
+        },
+        {
+          "position": 2,
+          "type": "tool.draw-set",
+          "status": "changed",
+          "rows": [
+            "t2",
+            "d2",
+            "d3",
+            "d4",
+            "d5"
+          ],
+          "description": "set Left.",
+          "resolution": {
+            "rule": "property",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "target": "obj1",
+              "property": "colour",
+              "value": "blue"
+            },
+            "resolved": {
+              "property": "colour",
+              "value": "blue"
+            },
+            "reason": "typed property and value",
+            "segment": "0.0",
+            "guessed": false,
+            "consumed": [
+              5
+            ],
+            "used": [
+              "blue"
+            ],
+            "skipped": [
+              "Make",
+              "red",
+              "and",
+              "Right"
+            ]
+          }
+        },
+        {
+          "position": 3,
+          "type": "tool.draw-find",
+          "status": "found",
+          "rows": [
+            "t3",
+            "d6"
+          ],
+          "matches": [
+            "obj2"
+          ],
+          "basis": [
+            "label"
+          ]
+        },
+        {
+          "position": 4,
+          "type": "tool.draw-set",
+          "status": "changed",
+          "rows": [
+            "t4",
+            "d7",
+            "d8",
+            "d9",
+            "d10"
+          ],
+          "description": "set Right.",
+          "resolution": {
+            "rule": "property",
+            "decision": "both",
+            "confidence": "strong",
+            "overrode": false,
+            "hint": {
+              "target": "obj2",
+              "property": "colour",
+              "value": "red"
+            },
+            "resolved": {
+              "property": "colour",
+              "value": "red"
+            },
+            "reason": "typed property and value",
+            "segment": "0.0",
+            "guessed": false,
+            "consumed": [
+              2
+            ],
+            "used": [
+              "red"
+            ],
+            "skipped": [
+              "Make",
+              "Left",
+              "and",
+              "blue"
+            ]
+          }
+        }
+      ],
+      "trace": [
+        {
+          "action": "@t1 tool.draw-find query=$literal.Left"
+        },
+        {
+          "action": "@d1 draw.outcome by=$t1 revision=$rev status=found object=$obj1 basis=\"label\""
+        },
+        {
+          "action": "@t2 tool.draw-set target=$obj1 property=$p.colour value=$literal.blue"
+        },
+        {
+          "action": "@d2 draw.revision number=1 by=$t2"
+        },
+        {
+          "action": "@d3 draw.view object=$obj1 revision=$d2 label=\"Left\" colour=\"blue\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=0 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d4 draw.focus object=$obj1"
+        },
+        {
+          "action": "@d5 draw.result by=$t2 revision=$d2 status=changed text=\"set Left.\" object=$obj1"
+        },
+        {
+          "action": "@t3 tool.draw-find query=$literal.Right"
+        },
+        {
+          "action": "@d6 draw.outcome by=$t3 revision=$d2 status=found object=$obj2 basis=\"label\""
+        },
+        {
+          "action": "@t4 tool.draw-set target=$obj2 property=$p.colour value=$literal.red"
+        },
+        {
+          "action": "@d7 draw.revision number=2 by=$t4"
+        },
+        {
+          "action": "@d8 draw.view object=$obj2 revision=$d7 label=\"Right\" colour=\"red\" size=\"medium\" fill=\"\" shape=\"rounded\" style=\"solid\" x=320 y=0 width=156 height=86"
+        },
+        {
+          "action": "@d9 draw.focus object=$obj2"
+        },
+        {
+          "action": "@d10 draw.result by=$t4 revision=$d7 status=changed text=\"set Right.\" object=$obj2"
+        }
+      ],
+      "sources": [
+        "Drawing · tool.draw-find",
+        "Drawing · tool.draw-set"
+      ],
+      "valid": [],
+      "objects": [
+        {
+          "id": "obj1",
+          "kind": "node",
+          "label": "Left",
+          "colour": "blue",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        },
+        {
+          "id": "obj2",
+          "kind": "node",
+          "label": "Right",
+          "colour": "red",
+          "background": "",
+          "size": "medium",
+          "shape": "rounded",
+          "style": "solid",
+          "members": [],
+          "start": "",
+          "end": "",
+          "route": "",
+          "x": 320,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "font": 0,
+          "tail": null,
+          "tip": null,
+          "extent": [
+            156,
+            86,
+            17
+          ],
+          "primitive": "box"
+        }
+      ],
+      "revision": 2,
+      "undo": true,
+      "redo": false,
+      "initial": 0,
+      "scores": 0
+    }
+  ]
+}
