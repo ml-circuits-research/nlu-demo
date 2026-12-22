@@ -1,9 +1,9 @@
 import {lemmatiseWord} from './build/nlu/morph.mjs'
 import {verified} from './wireVMTools/common/knowledge-context.mjs'
-import {openRuntime} from './models/common/runtime.mjs'
-import {openStrategy} from './models/index.mjs'
+import {openRuntime} from './models/common/runtime.mjs?v=8671a4ffeef43783'
+import {openStrategy} from './models/index.mjs?v=2043fc00d3994774'
 
-export async function loadPolicy(key,parse,stage,expected,api,interview){
+export async function loadPolicy(key,parse,stage,expected,api,limits){
   const manifest=await (await fetch(new URL('./manifest.json',import.meta.url),{cache:'no-cache'})).json()
   const files=manifest.files
   const load=async file=>{
@@ -21,21 +21,11 @@ export async function loadPolicy(key,parse,stage,expected,api,interview){
     const [sql,wasmBinary]=await Promise.all([import('./build/sql/sql.mjs'),load('sql/sql.wasm')])
     return sql.default({wasmBinary})
   }
-  const runtime=await openRuntime({item,files,load,parse,lemmatiseWord,openSQL})
+  const runtime=await openRuntime({item,files,load,parse,lemmatiseWord,openSQL,limits})
   stage('Preparing '+item.mode)
   if(external){
     const {label,apiMenu,apiProfile}=await import('./api-settings.mjs')
     api={...api,label:label(api),menu:apiMenu,profile:apiProfile}
   }
-  if(interview&&(external||files[item.name+'.zip']!==interview.parent))throw Error('Unexpected interview parent')
-  const loadModel=async file=>{
-    if(!interview||file!==item.name+'.zip')return load(file)
-    const url=new URL('./'+interview.file+'?v='+interview.sha256.slice(0,12),import.meta.url)
-    const r=await fetch(url)
-    if(!r.ok)throw Error('Could not load '+interview.file+' ('+r.status+')')
-    return verified(await r.arrayBuffer(),interview.sha256)
-  }
-  const policy=await openStrategy(item.mode,{runtime,item,load:loadModel,api,stage})
-  if(interview&&!policy.model.interview)throw Error('Incomplete interview model. Reload the page.')
-  return policy
+  return openStrategy(item.mode,{runtime,item,load,api,stage})
 }

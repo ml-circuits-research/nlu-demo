@@ -1,18 +1,16 @@
 export default {
-  "interview": {
+  "joint": {
     "toolVSS": {
-      "version": "interview-v2",
-      "file": "models/toolVSS/weights/interview-v2.zip",
-      "sha256": "c609239291b202de4ef7dc3de789ad10e74e9a5fab0c327f21823c827f530e61",
-      "bytes": 2463922,
-      "parent": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
+      "version": "joint100",
+      "sha256": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189",
+      "bytes": 3803671,
+      "positions": 4096
     },
     "wireVSS": {
-      "version": "interview-v1",
-      "file": "models/wireVSS/weights/interview-v1.zip",
-      "sha256": "924381aeb996599b208154cf22bdf840685f18d76f885d5377c480f95c7c7c61",
-      "bytes": 4313341,
-      "parent": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
+      "version": "joint100",
+      "sha256": "f5691a0bbea6711449b616ac7cf7b76d93264b9cb1952477a46c35acba46c852",
+      "bytes": 6362771,
+      "positions": 4096
     }
   },
   "frameworks": {
@@ -509,7 +507,7 @@ export default {
       ]
     }
   ],
-  "build": "c571741d78d1676b",
+  "build": "38457fc001ec3ad0",
   "modules": [
     "diagram",
     "profiling",

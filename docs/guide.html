@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Trying WebMeet Support · WebMeet Support</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=c49793249d2fa3b3">
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=b9b03e215194cff4">
 
 </head>
 <body>
@@ -16,6 +16,8 @@
 <h2>What is being tested?</h2>
 <p>Choose <a href="./?mode=toolVSS">toolVSS</a> or <a href="./?mode=wireVSS">wireVSS</a>. A syntax reader prepares your message. The selected policy predicts each operation and its arguments. Inspect steps shows the proposed calls, decision count and executor response. A valid operation can still affect the wrong object.</p>
 <p>The current models can store some explicit facts. Try “My name is Alex.” followed by “What is my name?” For the interview, open <a href="./?view=profile">Profile</a> and tell a short story about something you did. A point represents an estimate by your selected model. Select one to see the associated turns. Early models often make guesses based on very little evidence.</p>
+<h2>Context and tool calls</h2>
+<p>Both local models use joint100. In <a href="./settings.html">Settings</a>, set the context size and the maximum number of calls per message. Start a new chat to apply changes. Compare models uses the same limits when opened. The context holds the current world, earlier exchanges, the open question, your message and the model’s work. Older exchanges drop out first. If the current input or the model’s proposed changes exceed a limit, the transaction fails. Use full capacity restores the largest supported settings.</p>
 <h2>Try the same request on both models</h2>
 <p>Open the <a href="./?sample=1">sample board</a> and try “Connect Client to API.” Then try “Make Client red.” For a simple fact, ask “What is a baby whale called?” Turn on sources in Settings to see supporting records. Long descriptions and compound questions frequently fail. Save the current world before experimenting.</p>
 <p>Examples inserts text into the composer. <a href="./?demos=1">Replay tests</a> starts a new chat and types scripted visitor messages. Each waits for the model's response. Playback stops on rejection. The benchmark continues after a failure to test later requests.</p>

@@ -7,7 +7,13 @@ const readers = ['rvss', 'brainvss'];
 const spellingModes = ['off', 'browser', 'symbolic'];
 
 function checked(preferences) {
+  const budgets={}
+  for(const k of ['contextSize','planSize']){
+    const n=preferences?.[k]
+    if(Number.isSafeInteger(n)&&n>0&&n<=4096)budgets[k]=n
+  }
   return {
+    ...budgets,
     ...(preferences?.citations===true?{citations:true}:{}),
     ...(preferences?.apiSyntax===true?{apiSyntax:true}:{}),
     language: languages.includes(preferences?.language) ? preferences.language : defaults.language,

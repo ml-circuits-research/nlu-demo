@@ -303,6 +303,11 @@ aside{flex-wrap:wrap}
 }
 
 .model-choice{display:grid;grid-template-columns:1fr 1.2fr;gap:16px}
+#joint-limits{padding:14px;background:var(--ice);border-radius:12px;margin:12px 0}
+#joint-limits input{font:inherit;padding:9px 12px;background:white;border:1px solid #afc6b9;border-radius:8px;color:var(--ink);width:100%;box-sizing:border-box}
+#joint-limits input:invalid{border-color:#ab4416}
+#limits-note{font-size:.88rem;line-height:1.45;margin:10px 0}
+#full-window{font-size:.88rem}
 .model-choice select{width:100%;min-width:0}
 .model-choice div{min-width:0}
 .model-choice label{display:block;font-weight:600;margin:0 0 6px}

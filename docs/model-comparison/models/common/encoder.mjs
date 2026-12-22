@@ -111,10 +111,21 @@ export function encodeCircuit(config,state,inputs){
   m.reserve(config.public)
   for(const w of config.public)m.types.push(Math.max(0,config.classes.indexOf(w.type)))
   m.append(state,'state')
+  const worldCount=m.features.length
   m.append(inputs,'input')
   m.decision()
-  return {handles:m.handles,types:m.types,features:m.features,add(events){
+  return {worldCount,handles:m.handles,types:m.types,features:m.features,add(events){
     m.append(events,'execution')
     m.decision()
   }}
+}
+
+// An optional learned input projection can reuse the same literal IDs that
+// occur in the current syntax wires. No splitting, parsing or lookup by text.
+export function inputValues(sentences,bins){
+  const pair=hasher(bins),ids=[]
+  for(const sentence of sentences)for(const wire of sentence){
+    for(const [,kind,value] of wire.slots)if(kind==='str')ids.push(pair('value',value)[2])
+  }
+  return ids
 }

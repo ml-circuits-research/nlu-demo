@@ -2,7 +2,7 @@
 
 [Open chat](https://ml-circuits-research.github.io/nlu-demo/) · [Guide](https://ml-circuits-research.github.io/nlu-demo/guide.html) · [VSS results](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Rezultate în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro) · [Benchmark inputs and traces](benchmarks/) · [Training plan](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/PLAN.md)
 
-The selected policy predicts tool calls after the syntax reader processes the message. Complex diagrams and compound questions often fail. The current checkpoints can record some explicit facts and cannot score profile axes. The earlier interview and drawing shortcuts are disabled. See [measured limitations](benchmarks/webmeet/protocols/model-only/).
+Both local engines use the joint100 weights. The selected model reads SOP syntax and session state, then chooses tools, arguments and stopping across drawing, profile interviews and knowledge. [Compare the same request](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) or set the context and tool-call limits in [Settings](https://ml-circuits-research.github.io/nlu-demo/settings.html). A valid call may still change the wrong object. An unsolicited story can fail if no profile question is open. [Development results](benchmarks/webmeet/results/context/joint-100/same-weights.md) and [public build checks](benchmarks/webmeet/results/context/release-joint100/) use different starting conditions.
 
 ## Build and verify
 
@@ -11,29 +11,23 @@ Use Node 22.15+ and place nlu-demo, sop-llm-dataset and wireVM-webmeet alongside
 ```sh
 git clone https://github.com/ml-circuits-research/sop-llm-dataset.git
 git clone https://github.com/ml-circuits-research/wireVM-webmeet.git
-git -C sop-llm-dataset switch --detach bc0546808af25a306f782e6ff3718dfd7eaf33eb
-git -C wireVM-webmeet switch --detach 65b4f344b900479a494d35db403adef3eebe3c12
+git -C sop-llm-dataset switch --detach 8d82c9f7dbffb4c82d76afa7bb4e23c776e29010
+git -C wireVM-webmeet switch --detach 8193c27fccb221f0338dded4aeb70f537840c859
 ```
 
 From the nlu-demo directory, rebuild and verify the GitHub Pages distribution.
 
 ```sh
 node scripts/build.mjs --webmeet
+node scripts/refresh-ui.mjs
 node scripts/build.mjs
-node benchmarks/webmeet/scripts/model-only/check.mjs
 ```
 
 Run model tests and inference jobs through pworker. The unit test command inside the job is `node --test tests/*.test.mjs`. The first build command stages the WebMeet runtime, active weights and catalog. The second verifies the checked-in site without sibling checkouts. Pass an alternate source directory after --webmeet if needed. Edit the enabled list in wireVM-webmeet/wireVMTools/index.mjs and rebuild. Files under docs/model-comparison/wireVMTools and docs/model-comparison/models are generated. The historical model comparison and reader assets remain in this checkout.
 
-## Historical checkpoint measurements
+## Previous releases
 
-The figures below predate the support configuration and do not measure the new module selection.
-
-Try [toolVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=toolVSS) or [wireVSS](https://ml-circuits-research.github.io/nlu-demo/?mode=wireVSS) in the editor.
-The [comparison page](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) includes 16 local checkpoints and shows their actual calls. The older toolVSS is available as `linked-toolVSS`.
-Release `ce85e76758bfaa5d` uses `twice-toolVSS-e62cf14521a4` and `twice-wireVSS-061e149f3e23`. Both use 66 operations and run locally. The new toolVSS gets candidate categories for roles from a local knowledge pack. The comparison page retains `twice-toolVSS-2714a7cfac61` and includes the experimental role-aware wireVSS. We select on all 20,604 development requests. See [coverage and paired results](https://github.com/ml-circuits-research/sop-wireVM/blob/2beb4602/experiments/world_context/results/review-roles.csv). On the common test, toolVSS solved 77.09% of drawing requests and 68.45% of dialogue requests. In a separate panel of 515 freely worded simulated requests, it solved only 52. The previous toolLLM remains hidden.
-
-The models receive the current request and structured session state. Both active models can query the SQLite catalog. The comparison page also retains the earlier 60-operation variants. Use Like or Dislike, then Save chat to keep local feedback, model identity and calls.
+The old comparison archives and interview policies are available in [Git history](https://github.com/ml-circuits-research/nlu-demo/tree/6d9550c/docs/model-comparison). Their [measurements](benchmarks/webmeet/results/axes/release-c571741d78d1676b/) apply to that build only. Run historical checks at their recorded revisions.
 
 ## Optional external policy
 

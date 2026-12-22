@@ -1,7 +1,7 @@
 // Verify the exact self-contained distribution tested by WireVM. With no
 // argument a fresh checkout verifies itself, even without a training machine.
 import assert from 'node:assert/strict'
-import {cp,readFile,mkdtemp,rm} from 'node:fs/promises'
+import {cp,readFile,writeFile,mkdtemp,rm} from 'node:fs/promises'
 import {resolve,join,relative,isAbsolute} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
@@ -26,7 +26,10 @@ async function verify(site){
   await checkFiles(comparison,web.files)
   assert.equal(createHash('sha256').update(JSON.stringify(Object.fromEntries(Object.entries(web.files).filter(([key])=>key!=='webmeet.mjs')))).digest('hex').slice(0,16),web.release)
   console.log('Verified WebMeet',web.release,Object.keys(web.files).length,'files')
-  assert(manifest.release)
+  assert.equal(manifest.release,web.release)
+  assert.equal(items.length,2)
+  assert.deepEqual(items,Object.values(web.active))
+  assert.deepEqual(manifest.active,web.active)
   for(const mode of ['toolVSS','wireVSS']){
     const active=manifest.active[mode]
     assert.equal(main[mode],active.name)
@@ -34,11 +37,9 @@ async function verify(site){
     assert.equal(web.active[mode].dataset,active.dataset)
     assert.equal(web.files['build/'+active.name+'.zip'],active.sha256)
     assert.equal(files[active.name+'.zip'],active.sha256)
-    assert(items.some(item=>item.name===active.name&&item.mode===mode&&item.dataset===active.dataset&&item.epoch===active.epoch))
-    for(const arm of ['baseline','plain','typed']){
-      const entry=items.find(item=>item.mode===mode&&item.arm===arm)
-      assert(entry&&files[entry.name+'.zip'],mode+' '+arm)
-    }
+    assert.equal(active.joint.version,'joint100')
+    assert.equal(web.joint[mode].sha256,active.sha256)
+    assert.equal(files[active.joint.settings],web.files['build/'+active.joint.settings])
   }
   await checkFiles(join(site,'build'),manifest.files)
   await checkFiles(join(comparison,'build'),files)
@@ -52,11 +53,18 @@ if(webmeet){
     const result=await build(stage)
     await checkFiles(stage,result.files)
     const target=join(dest,'model-comparison')
-    const {main,files}=JSON.parse(await readFile(join(target,'manifest.json'),'utf8'))
-    for(const [mode,item] of Object.entries(result.active))assert.equal(main[mode],item.name)
+    const existing=JSON.parse(await readFile(join(target,'manifest.json'),'utf8'))
+    const items=Object.values(result.active)
+    const main=Object.fromEntries(items.map(m=>[m.mode,m.name]))
+    const files=Object.fromEntries(Object.entries(existing.files).filter(([p])=>p.startsWith('nlu/')||p.startsWith('gemma/')))
     for(const [key,sum] of Object.entries(result.files)){
-      if(key.startsWith('build/'))assert.equal(files[key.slice(6)],sum,key)
+      if(key.startsWith('build/'))files[key.slice(6)]=sum
     }
+    const host=join(dest,'build/manifest.mjs')
+    const {default:prior}=await import(pathToFileURL(host)+'?prior')
+    const manifest={...prior,release:result.release,active:result.active}
+    await writeFile(join(stage,'manifest.json'),JSON.stringify({items,files,main},null,2)+'\n')
+    await writeFile(host,'export default '+JSON.stringify(manifest,null,2)+'\n')
     // Drop retired generated modules as well as replacing current files.
     const old=JSON.parse(await readFile(join(target,'webmeet.json'),'utf8'))
     await cp(stage,target,{recursive:true})

@@ -3,6 +3,7 @@ import {readFile,writeFile,mkdir,cp,copyFile} from 'node:fs/promises'
 import {resolve,join,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
+import release from '../../../../docs/build/manifest.mjs'
 import assert from 'node:assert/strict'
 import {policyConfig} from '../../../../../wireVM-webmeet/models/profiling/interview/policy-config.mjs'
 import {asset,manifest} from '../../../../../wireVM-webmeet/models/common/release.mjs'
@@ -45,7 +46,7 @@ await mkdir(dirname(out),{recursive:true})
 await mkdir(out)
 const target=join(out,'docs'),studio=join(target,'model-comparison')
 await mkdir(join(studio,'build'),{recursive:true})
-for(const f of ['session.mjs','build/manifest.mjs','build/nlu','build/spell',
+for(const f of ['session.mjs','build/nlu','build/spell',
                  'model-comparison/studio.mjs','model-comparison/committed-replies.mjs','model-comparison/reset-consent.mjs'])
   await cp(join(app,f),join(target,f),{recursive:true})
 for(const f of ['wireVMTools','models']){
@@ -61,6 +62,9 @@ if(arm==='categories'){
   delete item.roleOptions
   item.dataset=roles.roleOptions.sourceMenu
 }
+// Identify the isolated model by its own catalog key even after a Pages upgrade.
+const active={[mode]:{...item,sha256:record.sha256}}
+await writeFile(join(target,'build/manifest.mjs'),'export default '+JSON.stringify({...release,active})+'\n',{flag:'wx'})
 const files={}
 async function put(k,v){
   const path=join(studio,'build',k)

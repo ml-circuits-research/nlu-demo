@@ -1,14 +1,14 @@
-import {attachProfile} from './profile.mjs?v=6c2d6cb9d8db2ab4'
+import {attachProfile} from './profile.mjs?v=cd2cba205cf38af0'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=d9490d25ec1be3eb'
+import webmeet from './model-comparison/webmeet.mjs?v=68f13a1d48bb41ab'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
-import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=7871eba161558e5a'
-import manifest from './build/manifest.mjs?v=fcc85a0d47b4a7cb'
+import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=134e33935046ffe3'
+import manifest from './build/manifest.mjs?v=5e1533a717022f83'
 import {attachBoard} from './board.mjs?v=4622f91a69298f56'
 const el=id=>document.getElementById(id)
 const initialPrefs=readChatPreferences()
@@ -33,8 +33,8 @@ if(external){
 }
 if(active)el('comparison').hidden=false
 el('mode-title').textContent=prefs.mode+' · English'
-const interview=webmeet.interview?.[prefs.mode]
-const model=interview?prefs.mode+' · interview '+interview.sha256.slice(0,12):active?.name??manifest.drawing
+const joint=webmeet.joint?.[prefs.mode]
+const model=joint?active.label+' · '+joint.sha256.slice(0,12)+' · context '+(prefs.contextSize??joint.positions)+' · calls '+(prefs.planSize??joint.positions):active?.name??manifest.drawing
 const language=prefs.mode==='toolLLM'
 el('terms').hidden=!language
 if(language)el('bytes').textContent=Math.ceil(manifest.gemma.parts.reduce((s,f)=>s+f.bytes,0)/1e6)+' MB'
@@ -46,18 +46,18 @@ let worker,busy=true,ready=false,waiting,demos,playback
 let openTours=params.has("demos")
 const languages=attachLanguages({note:el('language-note'),input,onChange:update})
 const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
-const profile=attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:!interview,version:interview?.version})
-el('active-profile').parentNode.hidden=!interview
-if(interview){
-  el('active-profile').textContent=interview.sha256.slice(0,8)
-  el('active-profile').parentNode.dataset.tip='Interview · '+interview.sha256
+const profile=attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:!joint,version:joint?.version})
+el('active-profile').parentNode.hidden=!joint
+if(joint){
+  el('active-profile').textContent=joint.version
+  el('active-profile').parentNode.dataset.tip=model
   el('story-intro').hidden=false
   el('intro-title').textContent='Tell me a story'
 }
 el('active-reader').textContent=directNL?'Direct':readerName
 if(directNL)el('active-reader').parentNode.dataset.tip='Direct text · '+readerName+' supplies values'
 el('active-mode').textContent=prefs.mode
-el('active-mode').parentNode.dataset.tip='Tool executor · '+(active?.label??prefs.mode)+(interview?' · Interview '+interview.sha256.slice(0,12):'')
+el('active-mode').parentNode.dataset.tip='Tool executor · '+(active?.label??prefs.mode)+(joint?' · '+joint.sha256.slice(0,12):'')
 el('active-build').textContent=webmeet.build.slice(0,8)
 el('active-build').parentNode.dataset.tip=(external?api.label(apiConfig):'Runs in your browser')+' · Build '+webmeet.build
 input.spellcheck=prefs.spelling==='browser'
@@ -224,7 +224,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=585479069f480fde',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=5b10fcd9e4ef61ad',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -310,7 +310,7 @@ el('world-file').onchange=async e=>{
   }catch(error){if(active===worker)fail(error.message)}
 }
 el('export').onclick=()=>{
-  const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),external?api.apiMenu:interview?interview.sha256.slice(0,12):(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
+  const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),external?api.apiMenu:joint?joint.sha256.slice(0,12):(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
     external?(directNL?'NL Direct · values from ':'SOP syntax · ')+readerName:readerName,manifest.versions[prefs.reader]].join(' · ')
   const history=turns.map(t=>{
     if(t.control)return t
@@ -385,7 +385,7 @@ function setCitations(enabled){
 function checkPreferences(){
   const next=readChatPreferences()
   setCitations(!!next.citations)
-  settingsChanged=['mode','reader','apiSyntax','spelling'].some(key=>initialPrefs[key]!==next[key])
+  settingsChanged=['mode','reader','apiSyntax','spelling','contextSize','planSize'].some(key=>initialPrefs[key]!==next[key])
   const panel=el('changed-settings')
   panel.hidden=!settingsChanged&&!apiChanged
   el('apply-settings').textContent='Start new chat with '+next.mode
@@ -420,7 +420,7 @@ el('open-settings').onclick=event=>{
       if(!await languages.set(code,report))throw Error(el('language-note').textContent)
     },
   }
-  frame.src=event.currentTarget.href+'?v=ddbf69db17eb93c7'
+  frame.src=event.currentTarget.href+'?v=de3899ecdfd1516f'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()

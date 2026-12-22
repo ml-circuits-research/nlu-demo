@@ -4,8 +4,8 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="./model-comparison/api-settings.css?v=e314c2b0fb2c9eda">
   <title>Settings · WebMeet Support</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=c49793249d2fa3b3">
-  <script type="module" src="./settings.mjs?v=367afd4d9e84ecec"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=b9b03e215194cff4">
+  <script type="module" src="./settings.mjs?v=59e3568f0098fa39"></script>
 </head>
 <body>
 <header>
@@ -31,6 +31,16 @@
 <select id="reader" aria-describedby="reader-note"><option value="direct">NL Direct</option><option value="rvss">rVSS · syntax wires</option><option value="brainvss">brainVSS · syntax wires</option></select></div>
 </div>
 <p id="reader-note"></p>
+<div id="joint-limits" hidden>
+  <div class="model-choice">
+    <div><label for="context-size">Context size · positions</label>
+      <input id="context-size" type="number" min="1" step="1" required aria-describedby="limits-note"></div>
+    <div><label for="plan-size">Max tool calls per message</label>
+      <input id="plan-size" type="number" min="1" step="1" required aria-describedby="limits-note"></div>
+  </div>
+  <p id="limits-note"></p>
+  <button id="full-window" type="button">Use full capacity</button>
+</div>
 <div id="api-section" hidden>
   <p id="api-description"></p>
   <button type="button" id="api-settings">API settings</button>

@@ -1,4 +1,5 @@
 // Same transaction boundaries and tool calls for the browser and the test panels.
+import {inputValues} from '../../models/common/encoder.mjs'
 import {begin,parseProgram} from './vm.mjs'
 import {represent,serialize,get,all} from './wires.mjs'
 import {checkAction} from './policy-contract.mjs'
@@ -6,9 +7,12 @@ import {open,modelInputs} from '../profiling/frames.mjs'
 
 export function request(runtime,state,reading,text){
   const {host,lib}=runtime
-  const tx=lib?open(host,lib,runtime.parse,state,reading):begin(host,runtime.parse,state,reading)
+  const base=lib?open(host,lib,runtime.parse,state,reading):begin(host,runtime.parse,state,reading)
+  const tx=runtime.decorate?runtime.decorate(base,state):base
   const menu=lib?.config??host
   const {enc,board}=runtime.projection?{enc:runtime.projection.encode(tx)}:lib?modelInputs(lib,state,text,tx):{enc:represent(host,tx.state,tx.inputs)}
+  // Lazily encode the current typed reading only for archives requesting this layer.
+  Object.defineProperty(enc,'currentValues',{get:()=>inputValues(reading,menu.bins)})
   const calls=[],observations=[]
   async function step(item){
     calls.push(item)
@@ -42,7 +46,7 @@ export function request(runtime,state,reading,text){
       return {session:state,decisions,error:err.message,response:'',raw,calls,observations}
     }
   }
-  return {board,enc,markers:tx.markers??[],step,predict,observations,finish:tx.finish}
+  return {board,enc,markers:tx.markers??[],stateWires:tx.state,inputWires:tx.inputs,step,predict,observations,finish:tx.finish}
 }
 
 export function evidence(result){

@@ -1,5 +1,4 @@
-import webmeet from './model-comparison/webmeet.mjs?v=d9490d25ec1be3eb'
-import manifest from './build/manifest.mjs?v=fcc85a0d47b4a7cb'
+import manifest from './build/manifest.mjs?v=5e1533a717022f83'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -13,7 +12,7 @@ async function load(name) {
   if(hex!==spec.sha256)throw Error('Incomplete or outdated '+name+'. Reload the page.')
   return bytes
 }
-export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',api) {
+export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',api,limits) {
   const external=mode==='apiLLM'
   if(!['toolVSS','wireVSS'].includes(mode)&&!(external&&manifest.active))throw Error('Select a response mode.')
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')
@@ -28,8 +27,8 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   const seed=[['Client','blue'],['API','teal'],['Cache','orange']]
   const active=external?{name:mode}:manifest.active[mode]
   if(!active)throw Error('This model is not in this release.')
-  const {createStudio}=await import('./model-comparison/studio.mjs?v=53d723e20d542d1e')
-  const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api,interview:webmeet.interview?.[mode]})
+  const {createStudio}=await import('./model-comparison/studio.mjs?v=a22f4dd27979659f')
+  const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api,limits})
   let spell
   if(spelling==='symbolic') {
     const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=c07a6a411e0e8305')

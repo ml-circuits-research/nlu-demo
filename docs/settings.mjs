@@ -1,8 +1,8 @@
-import webmeet from './model-comparison/webmeet.mjs?v=d9490d25ec1be3eb'
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=7871eba161558e5a';
+import webmeet from './model-comparison/webmeet.mjs?v=68f13a1d48bb41ab'
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=134e33935046ffe3';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=fcc85a0d47b4a7cb'
+import manifest from './build/manifest.mjs?v=5e1533a717022f83'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
@@ -111,10 +111,29 @@ if(manifest.active){
 }
 mode.value = preferences.mode;
 spelling.value = preferences.spelling;
+const contextSize=document.getElementById('context-size')
+const planSize=document.getElementById('plan-size')
+const limits=document.getElementById('joint-limits')
+const capacity=webmeet.joint.toolVSS.positions
+for(const field of [contextSize,planSize]){
+  field.max=String(capacity)
+  field.onchange=()=>{
+    if(!field.reportValidity())return
+    save()
+  }
+}
+contextSize.value=preferences.contextSize??capacity
+planSize.value=preferences.planSize??capacity
+document.getElementById('limits-note').textContent='Joint100 · Up to '+capacity+' positions. The board, profile, history, current message and tool results share this space. Each call can use several positions. If a request exceeds a limit, its changes are discarded. Larger contexts can be slow.'
+document.getElementById('full-window').onclick=()=>{
+  contextSize.value=planSize.value=capacity
+  save()
+}
 for(const name of ['toolVSS','wireVSS']){
-  document.getElementById(name+'-size').textContent=((webmeet.interview?.[name]??manifest.active?.[name]??manifest.files['wire/'+name+'.zip']).bytes/1e6).toFixed(2)+' MB'
+  document.getElementById(name+'-size').textContent=((webmeet.joint?.[name]??manifest.active?.[name]??manifest.files['wire/'+name+'.zip']).bytes/1e6).toFixed(2)+' MB'
 }
 function describe(){
+  limits.hidden=!webmeet.joint[mode.value]
   formats()
   apiSection.hidden=mode.value!=='apiLLM'
   showApi()
@@ -126,7 +145,9 @@ function describe(){
 describe()
 function save() {
   describe()
-  const saved=saveChatPreferences({...readChatPreferences(),mode:mode.value,reader:localReader,apiSyntax,spelling:spelling.value})
+  if(!limits.hidden&&(!contextSize.reportValidity()||!planSize.reportValidity()))return false
+  const budgets=limits.hidden?{}:{contextSize:contextSize.valueAsNumber,planSize:planSize.valueAsNumber}
+  const saved=saveChatPreferences({...readChatPreferences(),...budgets,mode:mode.value,reader:localReader,apiSyntax,spelling:spelling.value})
   status.textContent=saved?'Saved for new chats in this browser.':'This browser could not save your settings.'
   return saved
 }

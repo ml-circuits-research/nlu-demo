@@ -1,0 +1,23 @@
+Both tabs accessible at 390 844
+Both tabs accessible at 320 660
+Both tabs accessible at 768 1024
+Both tabs accessible at 1380 890
+All charts, 54 axes and keyboard navigation verified
+wireVSS joint100 0 of 54 dimensions 0 of 54 dimensions No change. Missing argument for question
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+
+'0 of 54 dimensions'
+    at file:///home/salboaie/work/sopworlds/nlu-demo/tests/profile-chat-browser.mjs:31:12 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '0 of 54 dimensions',
+  expected: '0 of 54 dimensions',
+  operator: 'notStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

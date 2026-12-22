@@ -1,7 +1,8 @@
-import {answerReset} from './reset-consent.mjs?v=785e5d22822b32d3'
-import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=ce85e76758bfaa5d'
+import {answerReset} from './reset-consent.mjs?v=a696f8c732c044f0'
+import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=556896a22c468de6'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
+import {readChatPreferences} from '../chat-preferences.mjs'
 const $=q=>document.querySelector(q)
 const {items,files}=await (await fetch('./manifest.json',{cache:'no-cache'})).json()
 const describe={baseline:'60 operations',plain:'66 · without value types',typed:'66 · with value types'}
@@ -100,7 +101,7 @@ function open(p){
   p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker('./worker.mjs?v=ce85e76758bfaa5d',{type:'module'})
+  const worker=p.worker=new Worker('./worker.mjs?v=a4be980853281172',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
@@ -115,7 +116,7 @@ function open(p){
   worker.onmessage=({data})=>{
     if(p.worker!==worker)return
     if(data.type==='confirmDiagramReset'){answerReset(data,p.select.selectedOptions[0].textContent);return}
-    if(data.booted){worker.postMessage({start:selected,api:config?{...config,syntax}:undefined});return}
+    if(data.booted){const {contextSize,planSize}=readChatPreferences();worker.postMessage({start:selected,limits:{contextSize,planSize},api:config?{...config,syntax}:undefined});return}
     if(data.stage){set(p.status,data.stage);return}
     if(data.error&&!p.initialized){fail(data.error);return}
     if(data.svg){

@@ -1,7 +1,7 @@
 import {activeMemory} from './wireVMTools/common/state.mjs'
-import {committedReplies} from './committed-replies.mjs?v=785e5d22822b32d3'
-import {confirmModelReset} from './reset-consent.mjs?v=785e5d22822b32d3'
-import {loadPolicy} from './loader.mjs'
+import {committedReplies} from './committed-replies.mjs?v=4994ad871d98aaa8'
+import {confirmModelReset} from './reset-consent.mjs?v=a696f8c732c044f0'
+import {loadPolicy} from './loader.mjs?v=3560554d8357fd3e'
 import * as nlu from './build/nlu/soplang-nlu.mjs'
 import {verified} from './wireVMTools/common/knowledge-context.mjs'
 import {initial,start} from './wireVMTools/diagram/scene.mjs'
@@ -17,12 +17,12 @@ async function reset(){
   state=start(initial([['Client','blue'],['API','teal'],['Cache','orange']]))
   postMessage({ready:true,svg:board()})
 }
-async function boot(key,api){
+async function boot(key,api,limits){
   const files=(await (await fetch('./manifest.json',{cache:'no-cache'})).json()).files
   const path='nlu/rvss.zip'
   const bytes=await (await fetch('./build/'+path+'?v='+files[path].slice(0,12))).arrayBuffer()
   engine=await nlu.createReader({strategy:nlu.rvss,readings:1,modelUrl:await verified(bytes,files[path])})
-  const loaded=await loadPolicy(key,nlu.parseCircuit,stage,undefined,api)
+  const loaded=await loadPolicy(key,nlu.parseCircuit,stage,undefined,api,limits)
   runtime=loaded.runtime
   model=loaded.model
   await reset()
@@ -46,7 +46,7 @@ async function run(text){
 }
 onmessage=async({data})=>{
   try{
-    if(data.start)await boot(data.start,data.api)
+    if(data.start)await boot(data.start,data.api,data.limits)
     else if(data.reset)await reset()
     else await run(data.text)
   }catch(e){postMessage({error:e.message})}

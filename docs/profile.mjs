@@ -66,7 +66,7 @@ function radar(group,large=false,selected){
   return svg
 }
 
-export function attachProfile(groups,frameworks,{preview=false,version='interview-v1'}={}){
+export function attachProfile(groups,frameworks,{preview=false,version='joint100'}={}){
   const view=el('profile-view'),tabs=el('view-tabs')
   const axes=groups.flatMap(g=>g.axes)
   const nameOf=id=>axes.find(a=>a.id===id)?.name??id
@@ -125,7 +125,7 @@ export function attachProfile(groups,frameworks,{preview=false,version='intervie
     if(!preview){
       note.append(' These scores are experimental and are not yet reliable.')
       const results=tag('a','Experimental · See the development results','profile-basis')
-      results.href='https://github.com/ml-circuits-research/nlu-demo/tree/main/benchmarks/webmeet/results/axes/'+version
+      results.href='https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/context/joint-100/same-weights.md'
       results.target='_blank'
       results.rel='noopener'
       view.append(results)

@@ -1,14 +1,14 @@
 import {committedReplies} from './committed-replies.mjs?v=4994ad871d98aaa8'
 import {confirmModelReset} from './reset-consent.mjs?v=a696f8c732c044f0'
-import {loadPolicy} from './loader.mjs?v=72300463eec807c6'
+import {loadPolicy} from './loader.mjs?v=3560554d8357fd3e'
 import {evidence} from './wireVMTools/common/inference.mjs'
 import {initial,start,dimensions,layouts} from './wireVMTools/diagram/scene.mjs'
 import {render,verifyImage} from './wireVMTools/diagram/svg.mjs'
 import {get,reading,serialize} from './wireVMTools/common/wires.mjs'
 import {activeMemory,dump,restore,clock,openState} from './wireVMTools/common/state.mjs'
 
-export async function createStudio({active,parse,stage,seed,api,interview}){
-  const {runtime,model}=await loadPolicy(active.name,parse,stage,active.sha256,api,interview)
+export async function createStudio({active,parse,stage,seed,api,limits}){
+  const {runtime,model}=await loadPolicy(active.name,parse,stage,active.sha256,api,limits)
   const c=runtime.host
   let s
   const reconcile=(next,previous)=>model.reconcile?.(runtime,next,previous)??{...next,current:openState(c,next)}
@@ -25,7 +25,8 @@ export async function createStudio({active,parse,stage,seed,api,interview}){
     model.reset?.()
     s=start(initial(nodes))
     s.current=openState(c,s)
-    if(model.interview)s.interviewView=model.interview.snapshot()
+    const interview=model.interview??runtime.interview
+    if(interview)s.interviewView=interview.snapshot()
     return snapshot()
   }
   async function respond(input,text,expected){

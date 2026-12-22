@@ -6,19 +6,35 @@ import {encodeCircuit,constantFeatures,bundle} from './encoder.mjs'
 import {unpack} from './archive.mjs'
 import {messages} from './propagation.mjs'
 import {space} from './space.mjs'
-import {vector,add,join,dot,tensorsFor} from './tensors.mjs'
+import {argumentProjection,inputRoles,valueRoles} from './binding.mjs'
+import {vector,add,addScaled,join,dot,tensorsFor} from './tensors.mjs'
+
+// An appended call can affect earlier wires through inverse edges. The
+// original embeddings are immutable for this transaction. Reuse only the
+// causal prefix whose final graph updates are exactly equal across decisions.
+function unchangedPrefix(previous,current,base,count){
+  if(!previous)return 0
+  for(let n=0;n<count;n++){
+    const i=base+n,a=previous.get(i),b=current.get(i)
+    if(a===b)continue
+    if(!a||!b||a.length!==b.length)return n
+    for(let j=0;j<a.length;j++)if(!Object.is(a[j],b[j]))return n
+  }
+  return count
+}
 
 const peak=x=>{let j=0;for(let i=1;i<x.length;i++)if(x[i]>x[j])j=i;return j}
 
 export function localStrategy(mode,architecture){
-  return async function createStrategy({runtime,item,load,trace,alpha=0}){
+  return async function createStrategy({runtime,item,load,trace,alpha=0,reusePrefix,profileCost}){
     const config=runtime.lib?.config??runtime.host
     const [zip,wasm]=await Promise.all([load(item.name+'.zip'),load('kernels.wasm')])
     const files=await unpack(zip)
     const info=files.get('manifest.json')
     if(item.mode!==mode||info.mode!==mode)throw Error('Unexpected model for '+mode)
     if(info.variant!==item.variant||item.variant&&!info.roles?.length)throw Error('Incorrect linked archive')
-    const model=await network(files,wasm,config,architecture,{trace,alpha})
+    const cache=reusePrefix??(info.keyCache==='exact-prefix')
+    const model=await network(files,wasm,config,architecture,{trace,alpha,reusePrefix:cache,profileCost})
     model.run=(runtime,state,reading)=>request(runtime,state,reading).predict(model)
     if(info.interview){
       const {extend}=await import('../profiling/interview.mjs')
@@ -28,41 +44,64 @@ export function localStrategy(mode,architecture){
   }
 }
 
-async function network(files,wasm,config,architecture,{trace,alpha}){
+async function network(files,wasm,config,architecture,{trace,alpha,reusePrefix,profileCost}){
   const body=files.get('weights')
   const {mode,tensors,dataset,variant='control',roles=[]}=files.get('manifest.json')
   const stride=argumentWidth(config)
   if(tensors['role.weight']?.shape[0]!==stride*config.ops.length||
      tensors['op.weight']?.shape[0]!==config.ops.length)throw Error('Action dimensions disagree with contracts')
-  if(tensors.pos&&tensors.pos.shape[0]!==config.positions)throw Error('Mismatched position table')
+  if(mode==='wireVSS'&&tensors['pos.weight']?.shape[0]!==config.positions)throw Error('Mismatched position table')
   if(files.has('order.json'))throw Error('External score adjustments are not supported')
   if(dataset!==config.dataset)throw Error('Incompatible editor catalog')
   const math=await tensorsFor(wasm,tensors,body)
   const {width,wordWidth,mat,row,norm,ff}=math
-  const beginSequence=architecture(math,{alpha})
+  const {context,argumentContext,inputProjection}=files.get('manifest.json')
+  if(argumentContext!==undefined&&argumentContext!=='previous'&&argumentContext!=='constant')throw Error('Unknown argument context')
+  if(!!argumentContext!==!!tensors['previous.weight'])throw Error('Missing argument context contract')
+  if(argumentContext&&tensors['previous.weight'].shape.join(',')!==[width,width].join(','))
+    throw Error('Wrong argument context dimensions')
+  if(inputProjection!==undefined&&inputProjection!=='values'&&inputProjection!=='pointer')
+    throw Error('Unknown input projection')
+  if(!!inputProjection!==!!tensors['current.weight']||
+     inputProjection&&tensors['current.weight'].shape.join(',')!==[config.bins,width].join(','))
+    throw Error('Inconsistent input projection')
+  const gain=tensors['gain.weight']
+  if(gain&&(inputProjection!=='pointer'||gain.shape.length!==1||gain.shape[0]!==stride*config.ops.length))
+    throw Error('Incorrect current input gain shape')
+  const gains=gain&&new Float32Array(body,gain.offset,gain.shape[0])
+  if(gains&&!gains.every(Number.isFinite))throw Error('Invalid current input gain')
+  const beginSequence=architecture(math,{alpha,context,reusePrefix})
   const cache=new Map()
-  function embed(pairs){
+  const alternate=!!tensors['profile_words.weight']
+  const questionClass=config.classes.indexOf('profile.open-reading')
+  if(alternate&&(!(questionClass>0)||!tensors['profile_lexical.weight']))throw Error('Missing question embedding contract')
+  function embed(pairs,prefix=''){
     if(cache.size>8192)cache.clear()
     const x=bundle(pairs,config.dim,cache),words=vector(wordWidth)
-    for(const [,,k] of pairs)add(words,row('words',k))
+    for(const [,,k] of pairs)add(words,row(prefix+'words',k))
     const scale=1/Math.sqrt(pairs.length)
-    return norm('start',add(mat('lexical',words.map(v=>v*scale)),mat('bundle',x.map(v=>v*scale))))
+    return norm('start',add(mat(prefix+'lexical',words.map(v=>v*scale)),mat('bundle',x.map(v=>v*scale))))
   }
   const rolesByCode=new Map(roles.map((k,i)=>[k,i+1]))
   const transform=space(config)
   const encoding=variant==='twice'?'linked':variant
-  const convert=f=>variant==='control'?{x:embed(f),edges:[]}:(()=>{
+  const convert=(f,prefix='')=>variant==='control'?{x:embed(f,prefix),edges:[]}:(()=>{
     const z=transform(f)
-    return {x:embed(z[encoding]),edges:encoding==='linked'?z.edges:[]}
+    return {x:embed(z[encoding],prefix),edges:encoding==='linked'?z.edges:[]}
   })()
-  const items=constantFeatures(config).map(convert)
+  const base=constantFeatures(config)
+  const project=argumentProjection(files,config)
+  const publicRoles=project&&base.map(valueRoles)
+  const items=base.map(f=>convert(f))
+  const questionItems=alternate?base.map(f=>convert(f,'profile_')):null
+  const questionKeys=questionItems?.map(r=>mat('keys',r.x))
   const constants=items.map(r=>mat('keys',r.x))
   // Additional output slots share this policy's weights, representation and wire graph.
   // The feature export is also the input to the frozen-backbone training job.
   function interviewFeatures(syntax){
     const encoded=encodeCircuit(config,[],syntax)
     if(encoded.features.length>config.positions)throw Error('Interview exceeds the position budget')
-    const inputs=items.concat(encoded.features.map(convert))
+    const inputs=items.concat(encoded.features.map(f=>convert(f)))
     const delta=messages(inputs,rolesByCode,k=>row('messages',k),2)
     const advance=beginSequence()
     const result=[]
@@ -75,46 +114,108 @@ async function network(files,wasm,config,architecture,{trace,alpha}){
     return result
   }
   return {mode,interviewFeatures,mat,begin(){
-    const keys=constants.slice(),input=items.slice()
+    let keys,input,prefix,fixed,pooled,projection
+    const values=publicRoles?.slice()
     let advance=beginSequence()
-    let step=0,state
+    let step=0,state,lastDelta,previousCount
     return rep=>{
+      const times=profileCost?{started:performance.now()}:null
+      if(!input){
+        // A public pending question changes only the lexical embedding
+        // table. Every operation, including editing, stays available.
+        const active=alternate&&rep.types.includes(questionClass)
+        prefix=active?'profile_':''
+        if(inputProjection){
+          pooled=vector(width)
+          for(const i of rep.currentValues)add(pooled,row('current',i))
+        }
+        fixed=active?questionKeys:constants
+        keys=fixed.slice()
+        input=(active?questionItems:items).slice()
+      }
       if(rep.features.length>config.positions)throw Error('This decision needs '+rep.features.length+' positions. Model limit '+config.positions+'.')
-      while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length]))
+      while(input.length<items.length+rep.features.length)input.push(convert(rep.features[input.length-items.length],prefix))
+      if(project){
+        while(values.length<input.length)values.push(valueRoles(rep.features[values.length-items.length]))
+        // The first decision fixes the input graph. Later calls add candidates only.
+        projection??=project(inputRoles(values,input,items.length+rep.worldCount,input.length-1))
+      }
       let delta
+      if(times)times.encoded=performance.now()
       if(encoding==='linked'){
         // The incoming neighbourhood may have changed. Recompute the prefix
         // with the currently visible wires only, just as in the training batch.
-        step=0
-        advance=beginSequence()
         delta=messages(input,rolesByCode,k=>row('messages',k),variant==='twice'?2:1)
-        keys.length=items.length
-        for(let i=0;i<items.length;i++)keys[i]=delta.has(i)?mat('keys',add(input[i].x.slice(),delta.get(i))):constants[i]
+        if(advance.truncate){
+          step=previousCount===rep.worldCount?unchangedPrefix(lastDelta,delta,items.length,
+            Math.min(step,rep.features.length-1)):0
+          advance.truncate(step)
+          lastDelta=delta
+          previousCount=rep.worldCount
+        }else{
+          step=0
+          advance=beginSequence()
+        }
+        keys.length=items.length+step
+        for(let i=0;i<items.length;i++)keys[i]=delta.has(i)?mat('keys',add(input[i].x.slice(),delta.get(i))):fixed[i]
       }
+      if(times){times.propagated=performance.now();times.reused=step}
       for(;step<rep.features.length;step++){
         const at=items.length+step
         let x=input[at].x.slice()
         if(delta?.has(at))add(x,delta.get(at))
-        state=advance(x,step)
+        state=advance(x,step,rep.worldCount)
         keys.push(mat('keys',x))
       }
-      const logits=mat('op',state)
+      if(times)times.layers=performance.now()
+      const decision=inputProjection==='values'?add(state.slice(),pooled):state
+      trace?.snapshot?.(decision.slice())
+      const logits=mat('op',decision)
       const op=peak(logits)
+      // Read-only diagnostic on a frozen state. Expose numbers, never internal arrays.
+      // A probe cannot submit a call or change the pointers used below.
+      if(trace?.inspect)trace.inspect((operation,slot,preceding)=>{
+        const k=config.ops.indexOf(operation)
+        const i=config.slots[k]?.indexOf(slot)
+        const j=rep.handles.indexOf(preceding)
+        if(!(i>0)||j<0||!config.domain[k][i-1][rep.types[j]])throw Error('Invalid pointer probe')
+        const role=row('role',stride*k+i)
+        const source=argumentContext==='constant'?vector(width).fill(1):keys[j]
+        const query=ff('query',join(decision,argumentContext?add(role.slice(),mat('previous',source)):role))
+        if(inputProjection==='pointer')addScaled(query,pooled,gains?.[stride*k+i])
+        const scores={}
+        for(let p=0;p<keys.length-1;p++)if(config.domain[k][i][rep.types[p]])
+          scores[rep.handles[p]]=dot(query,keys[p])/Math.sqrt(width)+(projection?.(k,i,values[p])??0)
+        return scores
+      })
       const args={},scores=[]
+      let previous
       config.slots[op].forEach((slot,i)=>{
-        const q=ff('query',join(state,row('role',stride*op+i)))
+        const role=row('role',stride*op+i)
+        // The control ignores the previous selection and feeds the same projection ones.
+        // Preserve the immutable role table across actions and sessions.
+        const conditioned=previous?add(role.slice(),mat('previous',previous)):role
+        const q=ff('query',join(decision,conditioned))
+        if(inputProjection==='pointer')addScaled(q,pooled,gains?.[stride*op+i])
         let at=-1,score=-Infinity
         const allowed={}
         for(let j=0;j<keys.length-1;j++){
           if(!config.domain[op][i][rep.types[j]])continue
-          const z=dot(q,keys[j])
+          let z=dot(q,keys[j])
+          if(projection)z+=Math.sqrt(width)*projection(op,i,values[j])
           if(trace)allowed[rep.handles[j]]=z/Math.sqrt(width)
           if(z>score){score=z;at=j}
         }
         scores.push(allowed)
-        if(at===-1){trace?.({logits:[...logits],scores});throw Error('Missing argument for '+slot)}
+        if(at===-1){
+          if(times)profileCost({...times,end:performance.now(),positions:step})
+          trace?.({logits:[...logits],scores})
+          throw Error('Missing argument for '+slot)
+        }
         args[slot]=rep.handles[at]
+        if(argumentContext)previous=argumentContext==='constant'?vector(width).fill(1):keys[at]
       })
+      if(times)profileCost({...times,end:performance.now(),positions:step})
       trace?.({logits:[...logits],scores})
       return op?{type:config.ops[op],args}:null
     }

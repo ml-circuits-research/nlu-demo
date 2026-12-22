@@ -1,5 +1,5 @@
 export default {
-  "release": "ce85e76758bfaa5d",
+  "release": "38457fc001ec3ad0",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -34,70 +34,38 @@ export default {
   },
   "active": {
     "toolVSS": {
-      "name": "twice-toolVSS-e62cf14521a4",
+      "name": "twice-toolVSS-60b32da11e7c",
+      "mode": "toolVSS",
       "arm": "typed",
       "variant": "twice",
-      "dataset": "ded87fca344dc123b4145868c43e98650cbc40350ea87595a11cf0524f134368",
-      "mode": "toolVSS",
-      "epoch": 5,
-      "development": {
-        "draw": [
-          9866,
-          11506
-        ],
-        "dialog": [
-          5313,
-          8197
-        ],
-        "supplement": [
-          807,
-          901
-        ],
-        "all": [
-          15986,
-          20604
-        ]
-      },
-      "seed": 731,
-      "roleOptions": {
-        "arm": "roles",
-        "implementation": "141ad4aebd6a691c29a1578d55828eaf91894c11dbe4d433ef8c8a10d09b997d",
+      "dataset": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+      "joint": {
+        "arm": "frozen",
+        "settings": "interview.json",
         "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-        "packDigest": "b8c376b65e52c1746203e2c53999e03152f01d1d3b411005b561dc274707abe8"
+        "positions": 4096,
+        "version": "joint100"
       },
-      "label": "toolVSS · 66 · role evidence",
-      "bytes": 2265027,
-      "sha256": "e62cf14521a42a2c04ff9a06da50b2d03d40441b13faa0ba2722d1963a1c3604"
+      "label": "toolVSS · joint100",
+      "bytes": 3803671,
+      "sha256": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189"
     },
     "wireVSS": {
-      "name": "twice-wireVSS-061e149f3e23",
-      "arm": "typed",
+      "name": "twice-wireVSS-f5691a0bbea6",
       "mode": "wireVSS",
-      "dataset": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-      "epoch": 5,
+      "arm": "typed",
       "variant": "twice",
-      "label": "wireVSS · 66 · long contexts + setup turns",
-      "seed": 731,
-      "development": {
-        "draw": [
-          10657,
-          11506
-        ],
-        "dialog": [
-          5536,
-          8197
-        ],
-        "supplement": [
-          760,
-          901
-        ],
-        "all": [
-          16953,
-          20604
-        ]
+      "dataset": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+      "joint": {
+        "arm": "frozen",
+        "settings": "interview.json",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "positions": 4096,
+        "version": "joint100"
       },
-      "bytes": 4110942,
-      "sha256": "061e149f3e238c63adaef2d977ab13ce08687f626fe65e91fbd8475ac71b06ce"
+      "label": "wireVSS · joint100",
+      "bytes": 6362771,
+      "sha256": "f5691a0bbea6711449b616ac7cf7b76d93264b9cb1952477a46c35acba46c852"
     }
   },
   "gemma": null,
