@@ -1,0 +1,14 @@
+[
+  {"id":"solo","say":"Add a node named Carbon.","names":["Carbon"]},
+  {"id":"two","say":"Please add separate nodes for Carbon and Oxygen.","names":["Carbon","Oxygen"]},
+  {"id":"three","say":"Draw three boxes and call them Draft, Review and Publish.","names":["Draft","Review","Publish"]},
+  {"id":"four","say":"I'm laying out a small clinic. Add four nodes named Reception, Triage, Pharmacy and Ward.","names":["Reception","Triage","Pharmacy","Ward"]},
+  {"id":"five","say":"Make a board with a node for each station: Dock, Sorting, Storage, Packing and Dispatch.","names":["Dock","Sorting","Storage","Packing","Dispatch"]},
+  {"id":"eight","say":"We need one node per planet. Put Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune on the canvas.","names":["Mercury","Venus","Earth","Mars","Jupiter","Saturn","Uranus","Neptune"]},
+  {"id":"twelve","say":"Add a separate node for each month: January, February, March, April, May, June, July, August, September, October, November, December.","names":["January","February","March","April","May","June","July","August","September","October","November","December"]},
+  {"id":"thirteen","say":"Draw thirteen nodes, one for each team. Their names are Alder, Birch, Cedar, Dogwood, Elm, Fir, Ginkgo, Hazel, Juniper, Lime, Maple, Oak and Pine.","names":["Alder","Birch","Cedar","Dogwood","Elm","Fir","Ginkgo","Hazel","Juniper","Lime","Maple","Oak","Pine"]},
+  {"id":"nineteen","say":"Put these nineteen stops on the map as individual nodes: Mill, Farm, Pond, Bridge, Arch, Church, Square, Station, Park, Garden, Market, School, Gate, Port, Marina, Coast, Dunes, Beach and Camp.","names":["Mill","Farm","Pond","Bridge","Arch","Church","Square","Station","Park","Garden","Market","School","Gate","Port","Marina","Coast","Dunes","Beach","Camp"]},
+  {"id":"desk","say":"Make Invoice blue, rename Queue to Backlog and connect Review to Delivery.","labels":["Invoice","Queue","Review","Delivery"],"edits":[["set","Invoice","blue"],["rename","Queue","Backlog"],["arrow","Review","Delivery"]]},
+  {"id":"port","say":"Connect Customs to Exit. Make Ferry green, change Pier to red and rename Port to Harbor.","labels":["Customs","Exit","Ferry","Pier","Port"],"edits":[["arrow","Customs","Exit"],["set","Ferry","green"],["set","Pier","red"],["rename","Port","Harbor"]]},
+  {"id":"theatre","say":"Rename Room to Stage, make Lights yellow, link Ticket to Door, colour Poster blue and draw an arrow from Band to Sound.","labels":["Room","Lights","Ticket","Door","Poster","Band","Sound"],"edits":[["rename","Room","Stage"],["set","Lights","yellow"],["arrow","Ticket","Door"],["set","Poster","blue"],["arrow","Band","Sound"]]}
+]
