@@ -1,0 +1,130 @@
+{
+  "labels": "dc961b8f2a995b3d8bd3e636a9d18959c2407d90bb334c1621c72eb95ebc3aa6",
+  "fixtures": {
+    "frames": "d773cd5813c87672db72bf8c8923a836ce6415464da33e245d95b05bc09d422e",
+    "prefix": "898bd6c64cde2d5dc29636e8801e966fddcf03f9f47a7ef13382350d71d8ae22"
+  },
+  "reference": "9beaf0968a5d59511381bdd01b25da93ff5e71f0d6771a3f2a08d2fb5636157b",
+  "driver": "b2855cc6a1a8278c3c276cbbbe2fa9fc4a5d406440d693da914ca82f967b4dc6",
+  "scorer": "b880337901033c1e3ed09ab60f604e1e503ffa5cc6fef6e236ba204f49c2e762",
+  "stages": {
+    "toolVSS-mass38-mixed51-731": {
+      "weights": "5eebb9259660ade5302b79da277337ced7945d4847bf1a4aad3ff230f9717825",
+      "manifest": "2d00b815671aba8b4a605dc5fece86857471a46ca2b7d992cd2b56a222e1f3a8",
+      "file": "toolVSS-mass38-mixed51-731.json",
+      "sha256": "816e42b4686af075f32af22eb480789271175b02e3869d4e20384b1ad731afdc",
+      "results": {
+        "question": {
+          "failed": 0,
+          "board": 0,
+          "directional": 91,
+          "high": 8,
+          "missing": 77,
+          "neutral": 1,
+          "wrong": 3,
+          "low": 2,
+          "disputed": 40,
+          "unknown": 13,
+          "spurious": 0,
+          "unknownFailed": 0,
+          "matched": 43,
+          "both": 0,
+          "right": 10
+        },
+        "exchange": {
+          "failed": 0,
+          "board": 0,
+          "directional": 91,
+          "high": 16,
+          "missing": 9,
+          "neutral": 1,
+          "wrong": 36,
+          "low": 29,
+          "disputed": 40,
+          "unknown": 13,
+          "spurious": 9,
+          "unknownFailed": 0,
+          "matched": 43,
+          "both": 8,
+          "right": 45
+        },
+        "interrupted": {
+          "failed": 0,
+          "board": 0,
+          "directional": 91,
+          "high": 9,
+          "missing": 48,
+          "neutral": 0,
+          "wrong": 20,
+          "low": 14,
+          "disputed": 40,
+          "unknown": 13,
+          "spurious": 0,
+          "unknownFailed": 0,
+          "matched": 43,
+          "both": 3,
+          "right": 23
+        }
+      }
+    },
+    "wireVSS-mass38-mixed51-731": {
+      "weights": "032f0466d0a4c20b2c693cbeb74397bb28d8a5059f85cbfa220d65d1a2b1b450",
+      "manifest": "31dba091dbf24fe82f29584260c6bdd4ec6732a76d4434192a41b1cfb6d85f30",
+      "file": "wireVSS-mass38-mixed51-731.json",
+      "sha256": "3d062fa5a77fe53cfc473df24083dde3dba64f50a07e92d2e932a203795d791d",
+      "results": {
+        "question": {
+          "failed": 0,
+          "board": 0,
+          "directional": 91,
+          "high": 23,
+          "missing": 24,
+          "neutral": 1,
+          "wrong": 31,
+          "low": 12,
+          "disputed": 40,
+          "unknown": 13,
+          "spurious": 6,
+          "unknownFailed": 0,
+          "matched": 43,
+          "both": 6,
+          "right": 35
+        },
+        "exchange": {
+          "failed": 0,
+          "board": 0,
+          "directional": 91,
+          "high": 26,
+          "missing": 6,
+          "neutral": 5,
+          "wrong": 34,
+          "low": 20,
+          "disputed": 40,
+          "unknown": 13,
+          "spurious": 11,
+          "unknownFailed": 0,
+          "matched": 43,
+          "both": 10,
+          "right": 46
+        },
+        "interrupted": {
+          "failed": 0,
+          "board": 0,
+          "directional": 91,
+          "high": 23,
+          "missing": 23,
+          "neutral": 7,
+          "wrong": 24,
+          "low": 14,
+          "disputed": 40,
+          "unknown": 13,
+          "spurious": 5,
+          "unknownFailed": 0,
+          "matched": 43,
+          "both": 5,
+          "right": 37
+        }
+      }
+    }
+  }
+}
