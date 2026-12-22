@@ -1,0 +1,307 @@
+{
+  "toolVSS-adjacent": {
+    "raw": "visitors/toolVSS-adjacent.jsonl",
+    "sha": "391b863d47ab077ea2ffa5cf4ba1e2368604f5d22c48ad650b7a0f04b6767aef",
+    "weights": "73af8f166b897920c71502bd2c8ea57841041b5a2ae80771be5d28b29576eebe",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 520,
+      "blocked": 18,
+      "verified": 497,
+      "right": 6,
+      "opposite": 3,
+      "maxDecisions": 4,
+      "failuresOnVerified": 491,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "3": 503,
+      "1": 7,
+      "0": 20,
+      "4": 10
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  },
+  "toolVSS-full": {
+    "raw": "visitors/toolVSS-full.jsonl",
+    "sha": "b8a251f7d81f661aa9cf7a8c4f1f2f301a4cbcfdfe6cf0c575cd98885aea4761",
+    "weights": "0f99d1afe0d829a2a61af8a8767d8f3f1dfdfdf1203e1c0492ec5dc3fdc6c861",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 520,
+      "blocked": 18,
+      "verified": 497,
+      "right": 6,
+      "opposite": 1,
+      "maxDecisions": 4,
+      "failuresOnVerified": 491,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "3": 505,
+      "1": 7,
+      "0": 20,
+      "4": 8
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  },
+  "toolVSS-lexical": {
+    "raw": "visitors/toolVSS-lexical.jsonl",
+    "sha": "3791b84c3e82e43cb452ccf7038f217ca99158f6c404d251eecdf0f6d86a17a4",
+    "weights": "9a63003e0c50dd324138bd62d5034159b0589561af74699394ae8d1d59e15fd0",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 520,
+      "blocked": 18,
+      "verified": 497,
+      "right": 5,
+      "opposite": 2,
+      "maxDecisions": 4,
+      "failuresOnVerified": 492,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "3": 506,
+      "1": 7,
+      "0": 20,
+      "4": 7
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  },
+  "toolVSS-state": {
+    "raw": "visitors/toolVSS-state.jsonl",
+    "sha": "07fbebe856c22607ab7d54f867d8af7eb6afd9d0567da649238cec31a6294ac0",
+    "weights": "5d680d9e76254c0e69f080e36af7d03425c1d651449bf505252dc5d9b56779ba",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 524,
+      "blocked": 14,
+      "verified": 497,
+      "right": 3,
+      "opposite": 8,
+      "maxDecisions": 4,
+      "failuresOnVerified": 494,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "3": 507,
+      "4": 14,
+      "1": 2,
+      "0": 16,
+      "2": 1
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  },
+  "toolVSS-withoutKinds": {
+    "raw": "visitors/toolVSS-withoutKinds.jsonl",
+    "sha": "6753e29acacfd58db89c6d6288fc055106724839c4a2383c598b5c7400886071",
+    "weights": "f3be712363296dbca506600e514f903eac18730d73ff6b8d739dc875e5a5517c",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 528,
+      "blocked": 10,
+      "verified": 497,
+      "right": 13,
+      "opposite": 6,
+      "maxDecisions": 4,
+      "failuresOnVerified": 484,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "3": 498,
+      "4": 27,
+      "1": 3,
+      "0": 12
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  },
+  "wireVSS-adjacent": {
+    "raw": "visitors/wireVSS-adjacent.jsonl",
+    "sha": "051c986f780a68cc569f1e775868fd180f0a3c0a404874527fcd03b0030591b0",
+    "weights": "9f0c31d72576ba404e0401a749be6b49aaca7138fcfa0c35bb490523dfc302e8",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 512,
+      "blocked": 26,
+      "verified": 497,
+      "opposite": 158,
+      "right": 193,
+      "maxDecisions": 4,
+      "failuresOnVerified": 304,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "4": 393,
+      "3": 114,
+      "2": 5,
+      "0": 28
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  },
+  "wireVSS-full": {
+    "raw": "visitors/wireVSS-full.jsonl",
+    "sha": "cc65369802440b0703489862364358ad1e5d04d146dfe1c45f963f553c716624",
+    "weights": "aa4b706257423838c4604bb1e8674588ff2eb72963012a2a4f79852112feb76a",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 501,
+      "blocked": 37,
+      "verified": 497,
+      "opposite": 168,
+      "right": 160,
+      "maxDecisions": 4,
+      "failuresOnVerified": 337,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "4": 368,
+      "3": 126,
+      "2": 4,
+      "0": 39,
+      "1": 3
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  },
+  "wireVSS-lexical": {
+    "raw": "visitors/wireVSS-lexical.jsonl",
+    "sha": "338a29f22df12af285dc3f47920e15fe3767c371dc9a152d61ac09c66e1567ef",
+    "weights": "bccbcdcf3405204f0f6cf9066268f60b36963a398c80f3fdfbbd8c487221b1e4",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 513,
+      "blocked": 25,
+      "verified": 497,
+      "opposite": 183,
+      "right": 203,
+      "maxDecisions": 4,
+      "failuresOnVerified": 294,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "4": 432,
+      "3": 77,
+      "2": 2,
+      "0": 27,
+      "1": 2
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  },
+  "wireVSS-state": {
+    "raw": "visitors/wireVSS-state.jsonl",
+    "sha": "5da35cea591162596904c6350e94b4b2099419994921f422e5b246e06afd7e9e",
+    "weights": "8951ef0ff65d5465b832923df1ef2050d5ed7a5a5334235a0d95732543189346",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 527,
+      "blocked": 11,
+      "verified": 497,
+      "opposite": 129,
+      "right": 125,
+      "maxDecisions": 4,
+      "failuresOnVerified": 372,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "4": 305,
+      "3": 218,
+      "0": 13,
+      "1": 3,
+      "2": 1
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  },
+  "wireVSS-withoutKinds": {
+    "raw": "visitors/wireVSS-withoutKinds.jsonl",
+    "sha": "201308cf311d6e59c9b2c0728f7b0a00fc96f97c51342a7154e980f3e3cbccb1",
+    "weights": "aa4590bf04eeda2b2e4a28d1dad6acb9cd0bec805797d1f195dc2180b3175a4e",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 516,
+      "blocked": 22,
+      "verified": 497,
+      "opposite": 93,
+      "right": 121,
+      "maxDecisions": 4,
+      "failuresOnVerified": 376,
+      "over20": 0,
+      "over20Committed": 0,
+      "pastTraining": 0,
+      "pastRepeated": 0,
+      "pastCommitted": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "4": 260,
+      "3": 251,
+      "2": 2,
+      "0": 24,
+      "1": 3
+    },
+    "callsAfterTrainingMaximum": {},
+    "errors": {},
+    "long": []
+  }
+}

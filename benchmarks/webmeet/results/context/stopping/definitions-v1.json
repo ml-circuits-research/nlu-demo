@@ -1,0 +1,212 @@
+{
+  "wireVSS-defall-split": {
+    "raw": "definitions-v1/visitors/wireVSS-defall-split.jsonl",
+    "sha": "4874a78d9ecb222ab5c2846c6276b3f4060f9d49ee32767b0814f429e59ce01c",
+    "weights": "8250dacfa5f378bb4dc36841f45777034c1686648ec809c1bdd24631a96f37d6",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 332,
+      "blocked": 207,
+      "verified": 497,
+      "right": 122,
+      "opposite": 102,
+      "pastTraining": 4,
+      "pastRepeated": 0,
+      "pastCommitted": 4,
+      "over20": 2,
+      "over20Committed": 2,
+      "slowVerified": 2,
+      "maxDecisions": 32,
+      "failuresOnVerified": 375
+    },
+    "histogram": {
+      "4": 147,
+      "0": 208,
+      "3": 35,
+      "5": 96,
+      "6": 26,
+      "8": 7,
+      "11": 2,
+      "7": 10,
+      "12": 1,
+      "9": 2,
+      "20": 1,
+      "21": 1,
+      "32": 1,
+      "15": 1,
+      "10": 2
+    },
+    "callsAfterTrainingMaximum": {
+      "tool.profile-infer": 40,
+      "tool.profile-ask": 4
+    },
+    "errors": {
+      "committed": 4
+    },
+    "long": [
+      {
+        "visitor": "dev-058",
+        "turn": 3,
+        "decisions": 20,
+        "observations": 17,
+        "distinct": 17,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-066",
+        "turn": 1,
+        "decisions": 21,
+        "observations": 18,
+        "distinct": 18,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-067",
+        "turn": 1,
+        "decisions": 32,
+        "observations": 29,
+        "distinct": 29,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-069",
+        "turn": 2,
+        "decisions": 15,
+        "observations": 12,
+        "distinct": 12,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      }
+    ]
+  },
+  "wireVSS-defasked-split": {
+    "raw": "definitions-v1/visitors/wireVSS-defasked-split.jsonl",
+    "sha": "5e591299a9b50d209bf5667c018efef5b1ea82761b6fc15c964d64318336d794",
+    "weights": "0fb6a6a1f7c276c9eee2872d25510f9827c44a2d156d099b82cabed35fbc266c",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 256,
+      "blocked": 282,
+      "verified": 497,
+      "opposite": 74,
+      "right": 71,
+      "pastTraining": 1,
+      "pastRepeated": 1,
+      "pastCommitted": 0,
+      "maxDecisions": 14,
+      "failuresOnVerified": 426,
+      "over20": 0,
+      "over20Committed": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "4": 136,
+      "3": 81,
+      "0": 284,
+      "9": 1,
+      "5": 24,
+      "14": 1,
+      "8": 2,
+      "6": 9,
+      "1": 1,
+      "7": 1
+    },
+    "callsAfterTrainingMaximum": {
+      "tool.profile-observe": 4
+    },
+    "errors": {
+      "Repeated score for this turn": 1
+    },
+    "long": [
+      {
+        "visitor": "dev-021",
+        "turn": 1,
+        "decisions": 14,
+        "observations": 13,
+        "distinct": 12,
+        "status": "rejected",
+        "error": "Repeated score for this turn",
+        "firstAfter": "tool.profile-observe",
+        "last": "tool.profile-observe"
+      }
+    ]
+  },
+  "wireVSS-defnone-split": {
+    "raw": "definitions-v1/visitors/wireVSS-defnone-split.jsonl",
+    "sha": "92c795ce8244021eabdf45acaf8fc91052a6db019288a0f91ba18a22390dc51e",
+    "weights": "e464e05a76c9a5c2848d402efdbf6011cb29cdb3cb06acae47c11819e84ebdb5",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 452,
+      "blocked": 86,
+      "verified": 497,
+      "right": 185,
+      "opposite": 191,
+      "pastTraining": 2,
+      "pastRepeated": 0,
+      "pastCommitted": 2,
+      "maxDecisions": 14,
+      "failuresOnVerified": 312,
+      "over20": 0,
+      "over20Committed": 0,
+      "slowVerified": 0
+    },
+    "histogram": {
+      "4": 272,
+      "5": 92,
+      "7": 23,
+      "6": 29,
+      "3": 17,
+      "0": 88,
+      "8": 9,
+      "11": 1,
+      "9": 3,
+      "10": 3,
+      "14": 1,
+      "1": 1,
+      "13": 1
+    },
+    "callsAfterTrainingMaximum": {
+      "tool.profile-infer": 3,
+      "tool.profile-ask": 2
+    },
+    "errors": {
+      "committed": 2
+    },
+    "long": [
+      {
+        "visitor": "dev-058",
+        "turn": 1,
+        "decisions": 14,
+        "observations": 11,
+        "distinct": 11,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-066",
+        "turn": 1,
+        "decisions": 13,
+        "observations": 10,
+        "distinct": 10,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      }
+    ]
+  }
+}
