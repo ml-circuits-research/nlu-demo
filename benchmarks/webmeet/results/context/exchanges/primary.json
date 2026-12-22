@@ -1,0 +1,636 @@
+{
+  "split": "development",
+  "arms": {
+    "toolVSS-input1-sum": {
+      "sha256": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+      "initial": "8aa5b7bb7b34590e1d43d700d0bc322f9b7b4b457c8d46207f91da6ac90d42cb",
+      "files": {
+        "check.jsonl": "b00f546ea1c2a434f7181fa4dd2779ac821b5a770fa7611be8f3905b65f4f4f5",
+        "diagram.jsonl": "514b3914d2f5d4068b5edea4e96133ec31df23102e6cccfc2dc8aac12c2235f2",
+        "interruptions.jsonl": "7b83c4bdefbceb662449dc2870979b0fd466b85c7eb1f3ce15ccd5c248754168",
+        "knowledge.json": "e708873aff252afd56d3c54155988a60bec38b8a924bea7cf7ca5621108cbf13",
+        "knowledge.jsonl": "b91ad18de441b67f8a4918bb9ae07228e5e599e3f21c8b8642af34cad11811dc",
+        "training.json": "35072c08e598803c81094740d1882d4d229eb27432d17e0cfab38543bb2a7f22",
+        "visitors.jsonl": "7224824cc0541220583189c539941159ab9674722b95a23b02ff027d9e0d9cbd",
+        "visitors.summary.json": "79054d513f411689172f58b8f6c745010fd57fedc658b8dec80fe5984f6383d1"
+      },
+      "counts": {
+        "committed": 532,
+        "over20": 0,
+        "right": 267,
+        "opposite": 169,
+        "other": 61,
+        "end": 265,
+        "afterFirst": 211,
+        "later": 400,
+        "finished": 106,
+        "readerFailure": 2,
+        "blocked": 6,
+        "board": 21,
+        "boardAccepted": 236,
+        "board_colour": 7,
+        "board_rename": 0,
+        "board_connect": 2,
+        "board_scale": 10,
+        "board_shape": 2,
+        "board_pair": 0,
+        "open": 105,
+        "openProfileChanged": 0,
+        "blank": 105,
+        "lost": 0,
+        "return": 45,
+        "oppositeReturn": 31,
+        "both": 44,
+        "singleTurns": 156,
+        "single": 156,
+        "multiTurns": 75,
+        "multi": 9
+      }
+    },
+    "toolVSS-input5-sum": {
+      "sha256": "8492d921b9578b75e1030dd83ba3ecb82900d1fc02d341986cab719154b7ffce",
+      "initial": "8aa5b7bb7b34590e1d43d700d0bc322f9b7b4b457c8d46207f91da6ac90d42cb",
+      "files": {
+        "check.jsonl": "54a8157b71ca90467e7dd5861dab2b38f2efe97f78925e76e57b2fa4fba120e5",
+        "diagram.jsonl": "1d2f98429b407d9759d9957467bdfab7c03ff973a554eb58ab711ac02327e553",
+        "interruptions.jsonl": "d3c30a1f6ad3ede9caab35acd59f73c43f204e0e1a6c39c1fd78e8b5c06627e5",
+        "knowledge.json": "c88097fd4fcfeea47a7ec488b491b41e1b67f6dae6fc6435470dafc0d69600bb",
+        "knowledge.jsonl": "d19b328f3e7c7a9ae81546e8120f5a2efda8f1574ecf41ebaa8c40524f200676",
+        "training.json": "781d57abc909f98e6648b623ca5d42527dadace8db17ebd6fc03bc3b09154cf8",
+        "visitors.jsonl": "61c8999a168361c63489be07e7e04449bcff2560f7475e6c861b870c83f03907",
+        "visitors.summary.json": "c2b69cff4bd78a50e5c37a8239dc353c5fe650ff27bcd90cf22914cb0b71ba0d"
+      },
+      "counts": {
+        "committed": 527,
+        "over20": 0,
+        "right": 256,
+        "opposite": 173,
+        "other": 68,
+        "end": 247,
+        "afterFirst": 196,
+        "later": 400,
+        "finished": 105,
+        "readerFailure": 2,
+        "blocked": 10,
+        "rejected": 1,
+        "board": 15,
+        "boardAccepted": 224,
+        "board_colour": 6,
+        "board_rename": 0,
+        "board_connect": 1,
+        "board_scale": 7,
+        "board_shape": 1,
+        "board_pair": 0,
+        "open": 102,
+        "openProfileChanged": 0,
+        "blank": 102,
+        "lost": 0,
+        "return": 62,
+        "oppositeReturn": 36,
+        "both": 58,
+        "singleTurns": 164,
+        "single": 164,
+        "multiTurns": 70,
+        "multi": 10
+      }
+    },
+    "toolVSS-input4-sum": {
+      "sha256": "81cce79038f492ecfc9b1fdc217cfc24d1af2fd01559d29a7bf3382782fa6074",
+      "initial": "8aa5b7bb7b34590e1d43d700d0bc322f9b7b4b457c8d46207f91da6ac90d42cb",
+      "files": {
+        "check.jsonl": "22af158f83495495bd5b213c3b8107c1a76525502534c9a5a11a4cd0ed117771",
+        "diagram.jsonl": "15e5e001fac0d088145791973d5e5ac76336ec7bce2474dc2acb2f4aeac3e527",
+        "interruptions.jsonl": "0c64eefd6bdb3cccfedac4d0d87670e4a88aff1f362c7b96703bc8de1d4c8003",
+        "knowledge.json": "83c8b1d089d50baeaa64e0fbb7ad2edcf64311689cc5c40d40695f1ee2699456",
+        "knowledge.jsonl": "64fdea15e42dac735f4d189b3c914ea5dcb3a06dedefd5d53a41fca5fa4cdd6b",
+        "training.json": "c7c81f83cdaab539eb380f5a8dd56ae1310872cbbdf5e46c33ae3e3aadae3aa5",
+        "visitors.jsonl": "3df6144af211df4c513c3b0856cfa26fdd4e7fc22d16ecaf8999b80566aee727",
+        "visitors.summary.json": "cba3e880130909354008ed921623d1234bcf6d1b7ffc6fc11034992047267256"
+      },
+      "counts": {
+        "committed": 522,
+        "over20": 0,
+        "right": 253,
+        "opposite": 173,
+        "other": 71,
+        "end": 242,
+        "afterFirst": 198,
+        "later": 400,
+        "finished": 104,
+        "readerFailure": 2,
+        "blocked": 14,
+        "rejected": 2,
+        "board": 16,
+        "boardAccepted": 234,
+        "board_colour": 5,
+        "board_rename": 2,
+        "board_connect": 0,
+        "board_scale": 7,
+        "board_shape": 2,
+        "board_pair": 0,
+        "open": 103,
+        "openProfileChanged": 0,
+        "blank": 105,
+        "lost": 0,
+        "return": 55,
+        "oppositeReturn": 43,
+        "both": 53,
+        "singleTurns": 165,
+        "single": 165,
+        "multiTurns": 71,
+        "multi": 8
+      }
+    },
+    "wireVSS-input1-copied": {
+      "sha256": "03ec8f5edce60bf532eed57ac2836910bb2928a2bb4e2366414463ed2a404760",
+      "initial": "0ef2b89b5c75ebacc4b43a60cf758fea6fb8a15ffc28692b29a204afcb2763af",
+      "files": {
+        "check.jsonl": "18398890edf6d5a1f7cceadb00ff19fc745220fa881957b3b090f54d7428a342",
+        "diagram.jsonl": "a23e8ee8ec8758ead5be2d0c39ffeb4d9d929ec08301ec5485cd9e63915bd9c3",
+        "interruptions.jsonl": "eabd35e20d2796d6b74efec6af8d65aba1266b6ef6ecc3411dcff61190e74248",
+        "knowledge.json": "0ad5ec822e32550dc730caca6a51538ae84c3e89f293ae2d6ed7cbcae8d43ba0",
+        "knowledge.jsonl": "7cd11c110dbc1e26a85f1e9536a46e3c2a1fd35f8099d4fb850747f3c33f6868",
+        "training.json": "99f7c910fca85191c929f218c7aae0c0cee388613203f547f1e4d26b44935285",
+        "visitors.jsonl": "66bfc2434d1c52df6d9e6108d117a4c367813c3c6674ebe8064af8262cf3b58e",
+        "visitors.summary.json": "03c5f395c966af7cc3f25d8006a2a0ae69a81e4a12b94e0c96dd0f017147e289"
+      },
+      "counts": {
+        "committed": 508,
+        "over20": 14,
+        "right": 240,
+        "opposite": 205,
+        "other": 52,
+        "end": 225,
+        "afterFirst": 192,
+        "later": 400,
+        "finished": 95,
+        "readerFailure": 2,
+        "blocked": 19,
+        "rejected": 11,
+        "board": 45,
+        "boardAccepted": 234,
+        "board_colour": 12,
+        "board_rename": 3,
+        "board_connect": 6,
+        "board_scale": 15,
+        "board_shape": 9,
+        "board_pair": 0,
+        "open": 108,
+        "openProfileChanged": 0,
+        "blank": 108,
+        "lost": 0,
+        "return": 64,
+        "oppositeReturn": 39,
+        "both": 64,
+        "singleTurns": 204,
+        "single": 204,
+        "multiTurns": 108,
+        "multi": 23
+      }
+    },
+    "wireVSS-input5-copied": {
+      "sha256": "eb8c28c62332dbd71077c052874663ea57d18aaf570ea55efe1a56e88c1f6e2e",
+      "initial": "0ef2b89b5c75ebacc4b43a60cf758fea6fb8a15ffc28692b29a204afcb2763af",
+      "files": {
+        "check.jsonl": "3217926f90d789d29a1d9b02c1e11c2b0a858bd0d3eb20e7479644814a311ac9",
+        "diagram.jsonl": "a3886d249f13adb5e26bd3a3caf65200a4c86dcce67147e260639eab02563162",
+        "interruptions.jsonl": "6d963a738f82fd9118d86b3a45ef11166fc5afd990ed9742845b91137cfadcba",
+        "knowledge.json": "43b9c0dd231c1938ba08febb13058860ca5e14909d1cd89a7687a8f5274fff59",
+        "knowledge.jsonl": "19395ef625d921512780d00fd35b7e41b954b0efab6d03c56d676cb90e44cfb5",
+        "training.json": "be6eec5cebd4d6d891c2f4a8570a74027ccfaf7faea004bebf086589670ffda9",
+        "visitors.jsonl": "41f29aa90c119ac8057eb900a95b192e8eb502292e3205e87ff342963ce94838",
+        "visitors.summary.json": "c1c4c92a6b60e9d15e83416ecc67b44707cc22baa03f7268be739f09ea485fb0"
+      },
+      "counts": {
+        "committed": 508,
+        "over20": 4,
+        "right": 245,
+        "opposite": 184,
+        "other": 68,
+        "end": 230,
+        "afterFirst": 191,
+        "later": 400,
+        "finished": 94,
+        "rejected": 12,
+        "blocked": 18,
+        "readerFailure": 2,
+        "board": 43,
+        "boardAccepted": 254,
+        "board_colour": 10,
+        "board_rename": 3,
+        "board_connect": 7,
+        "board_scale": 15,
+        "board_shape": 8,
+        "board_pair": 0,
+        "open": 104,
+        "openProfileChanged": 0,
+        "blank": 108,
+        "lost": 0,
+        "return": 53,
+        "oppositeReturn": 45,
+        "both": 52,
+        "singleTurns": 205,
+        "single": 205,
+        "multiTurns": 106,
+        "multi": 20
+      }
+    },
+    "wireVSS-input4-copied": {
+      "sha256": "0d77f3dd50699cca1ba1503818eb1571927fe646416dc3bc2c4be156b5fbc4f8",
+      "initial": "0ef2b89b5c75ebacc4b43a60cf758fea6fb8a15ffc28692b29a204afcb2763af",
+      "files": {
+        "check.jsonl": "f3482341c0a7b834fc0d504c0ad474702c30db721f51cd2e730e64757b0a8f3e",
+        "diagram.jsonl": "80e4a6d3dd9730cf18a2ba33c1910ff1c2c58fca59acb15c7e5951d658d49290",
+        "interruptions.jsonl": "ab63b9974471619ed10c5a9e3a281fbea788343f431c2761dafad468e395f0ec",
+        "knowledge.json": "626c18e76592df85c907e0fc8cbf5a1eda8015bfbd561b6b2d4d8290ee7d8bca",
+        "knowledge.jsonl": "55912357d75772e700e5773e6639d8e7d4d624d663f7c6e7e0e7454e1e98c147",
+        "training.json": "7bd9b46bb58fd8b93d457356669cad84a6f59b0dddbaaf4f0d5bb9f77ca48442",
+        "visitors.jsonl": "8cfebfa7ade1baedb01b8369090dc4b8cc7002d1e209bb3dc96a5f9be33c6820",
+        "visitors.summary.json": "515c00a85a1cb9cad7df6b53f5102eee4267290a45a1f6d950c1c2fc8399f7d1"
+      },
+      "counts": {
+        "committed": 424,
+        "over20": 17,
+        "right": 191,
+        "opposite": 158,
+        "other": 148,
+        "end": 179,
+        "afterFirst": 143,
+        "later": 400,
+        "finished": 48,
+        "rejected": 56,
+        "blocked": 58,
+        "readerFailure": 2,
+        "board": 40,
+        "boardAccepted": 244,
+        "board_colour": 7,
+        "board_rename": 2,
+        "board_connect": 7,
+        "board_scale": 12,
+        "board_shape": 12,
+        "board_pair": 0,
+        "open": 108,
+        "openProfileChanged": 0,
+        "blank": 108,
+        "lost": 0,
+        "return": 55,
+        "oppositeReturn": 41,
+        "both": 55,
+        "singleTurns": 204,
+        "single": 204,
+        "multiTurns": 110,
+        "multi": 23
+      }
+    }
+  },
+  "pairs": {
+    "toolVSS 5-1": {
+      "direction": {
+        "wins": 62,
+        "losses": 73,
+        "intervalPP": [
+          -7.0,
+          2.6
+        ]
+      },
+      "afterFirst": {
+        "wins": 49,
+        "losses": 64,
+        "intervalPP": [
+          -9.2,
+          1.8
+        ]
+      },
+      "board": {
+        "wins": 2,
+        "losses": 8,
+        "intervalPP": [
+          -4.0,
+          0.0
+        ]
+      },
+      "interruption": {
+        "wins": 0,
+        "losses": 3,
+        "intervalPP": [
+          -8.6,
+          0.0
+        ]
+      },
+      "return": {
+        "wins": 28,
+        "losses": 11,
+        "intervalPP": [
+          6.4,
+          25.2
+        ]
+      },
+      "single": {
+        "wins": 10,
+        "losses": 2,
+        "intervalPP": [
+          0.9,
+          7.0
+        ]
+      },
+      "multi": {
+        "wins": 1,
+        "losses": 0,
+        "intervalPP": [
+          0.0,
+          9.7
+        ]
+      }
+    },
+    "toolVSS 4-5": {
+      "direction": {
+        "wins": 50,
+        "losses": 53,
+        "intervalPP": [
+          -4.8,
+          3.9
+        ]
+      },
+      "afterFirst": {
+        "wins": 47,
+        "losses": 45,
+        "intervalPP": [
+          -4.3,
+          5.6
+        ]
+      },
+      "board": {
+        "wins": 3,
+        "losses": 2,
+        "intervalPP": [
+          -1.0,
+          1.7
+        ]
+      },
+      "interruption": {
+        "wins": 1,
+        "losses": 0,
+        "intervalPP": [
+          0.0,
+          2.9
+        ]
+      },
+      "return": {
+        "wins": 5,
+        "losses": 12,
+        "intervalPP": [
+          -12.8,
+          0.0
+        ]
+      },
+      "single": {
+        "wins": 4,
+        "losses": 3,
+        "intervalPP": [
+          -1.9,
+          2.8
+        ]
+      },
+      "multi": {
+        "wins": 0,
+        "losses": 2,
+        "intervalPP": [
+          -16.1,
+          0.0
+        ]
+      }
+    },
+    "toolVSS 4-1": {
+      "direction": {
+        "wins": 68,
+        "losses": 82,
+        "intervalPP": [
+          -8.2,
+          2.6
+        ]
+      },
+      "afterFirst": {
+        "wins": 56,
+        "losses": 69,
+        "intervalPP": [
+          -9.3,
+          2.8
+        ]
+      },
+      "board": {
+        "wins": 3,
+        "losses": 8,
+        "intervalPP": [
+          -4.0,
+          0.3
+        ]
+      },
+      "interruption": {
+        "wins": 0,
+        "losses": 2,
+        "intervalPP": [
+          -5.7,
+          0.0
+        ]
+      },
+      "return": {
+        "wins": 28,
+        "losses": 18,
+        "intervalPP": [
+          -1.9,
+          20.4
+        ]
+      },
+      "single": {
+        "wins": 12,
+        "losses": 3,
+        "intervalPP": [
+          0.9,
+          7.4
+        ]
+      },
+      "multi": {
+        "wins": 0,
+        "losses": 1,
+        "intervalPP": [
+          -9.7,
+          0.0
+        ]
+      }
+    },
+    "wireVSS 5-1": {
+      "direction": {
+        "wins": 91,
+        "losses": 86,
+        "intervalPP": [
+          -4.0,
+          6.1
+        ]
+      },
+      "afterFirst": {
+        "wins": 76,
+        "losses": 77,
+        "intervalPP": [
+          -5.8,
+          5.2
+        ]
+      },
+      "board": {
+        "wins": 13,
+        "losses": 15,
+        "intervalPP": [
+          -4.3,
+          3.0
+        ]
+      },
+      "interruption": {
+        "wins": 0,
+        "losses": 4,
+        "intervalPP": [
+          -11.2,
+          0.0
+        ]
+      },
+      "return": {
+        "wins": 9,
+        "losses": 20,
+        "intervalPP": [
+          -19.0,
+          -1.9
+        ]
+      },
+      "single": {
+        "wins": 4,
+        "losses": 3,
+        "intervalPP": [
+          -1.9,
+          2.8
+        ]
+      },
+      "multi": {
+        "wins": 1,
+        "losses": 4,
+        "intervalPP": [
+          -22.6,
+          3.2
+        ]
+      }
+    },
+    "wireVSS 4-5": {
+      "direction": {
+        "wins": 55,
+        "losses": 109,
+        "intervalPP": [
+          -15.7,
+          -6.1
+        ]
+      },
+      "afterFirst": {
+        "wins": 50,
+        "losses": 98,
+        "intervalPP": [
+          -17.4,
+          -6.6
+        ]
+      },
+      "board": {
+        "wins": 12,
+        "losses": 15,
+        "intervalPP": [
+          -4.3,
+          2.3
+        ]
+      },
+      "interruption": {
+        "wins": 4,
+        "losses": 0,
+        "intervalPP": [
+          0.0,
+          11.2
+        ]
+      },
+      "return": {
+        "wins": 11,
+        "losses": 9,
+        "intervalPP": [
+          -5.5,
+          9.2
+        ]
+      },
+      "single": {
+        "wins": 1,
+        "losses": 2,
+        "intervalPP": [
+          -1.9,
+          0.9
+        ]
+      },
+      "multi": {
+        "wins": 6,
+        "losses": 3,
+        "intervalPP": [
+          -9.7,
+          29.0
+        ]
+      }
+    },
+    "wireVSS 4-1": {
+      "direction": {
+        "wins": 60,
+        "losses": 109,
+        "intervalPP": [
+          -15.0,
+          -4.9
+        ]
+      },
+      "afterFirst": {
+        "wins": 50,
+        "losses": 99,
+        "intervalPP": [
+          -17.8,
+          -6.6
+        ]
+      },
+      "board": {
+        "wins": 12,
+        "losses": 17,
+        "intervalPP": [
+          -5.3,
+          1.7
+        ]
+      },
+      "interruption": {
+        "wins": 0,
+        "losses": 0,
+        "intervalPP": [
+          0.0,
+          0.0
+        ]
+      },
+      "return": {
+        "wins": 9,
+        "losses": 18,
+        "intervalPP": [
+          -18.2,
+          1.0
+        ]
+      },
+      "single": {
+        "wins": 4,
+        "losses": 4,
+        "intervalPP": [
+          -2.3,
+          2.3
+        ]
+      },
+      "multi": {
+        "wins": 3,
+        "losses": 3,
+        "intervalPP": [
+          -16.1,
+          16.1
+        ]
+      }
+    }
+  }
+}
