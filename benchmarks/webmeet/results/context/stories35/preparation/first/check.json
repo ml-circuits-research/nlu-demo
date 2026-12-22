@@ -1,0 +1,143 @@
+{
+  "readerHash": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "messageHash": "c4d62ee7fb017213d8d045f14d6ea3efe2280b2e7fdfd4b1d97051e1af87f4d9",
+  "goals": "aabd65d401f15f8bd5d5fa2ccc472fc38df250b5b3e79d1775d7e73e7481f398",
+  "prepare": "e5870c42992bed8df588226b49a17ecdcbc0edfff81e8cd564cbf14bfe42aac4",
+  "fixtures": "26a0c4a14e44b7fa4dfe51f6d8d8667ef4ec2d5267f55035b36a538a8a2a0e25",
+  "checks": {
+    "input4": {
+      "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+      "turns": 78,
+      "calls": 277,
+      "newReferences": 147,
+      "maxPositions": 212,
+      "prefixes": "4dffb7cbac08c4d02b69a366fc10df76f731348273a25ec67b610bd118d579bb"
+    },
+    "input1": {
+      "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+      "turns": 78,
+      "calls": 277,
+      "newReferences": 147,
+      "maxPositions": 165,
+      "prefixes": "e129a45b0e95a872505dc1156ba51da1073b12242aed4618da051fa8309f95f0"
+    }
+  },
+  "readings": "c964bd671e77190751238d18b3c088d70300546ba8ce2abc5afabaecaaaa8f31",
+  "proof": "0b7a1d4bcd5d5e6f9f132f2e184a47e6150068849956d660d127227b8feb6ec4",
+  "failures": [
+    {
+      "condition": "input4",
+      "id": "cave.6",
+      "step": 2,
+      "call": {
+        "type": "tool.draw-arrow",
+        "args": {
+          "from": "obj4",
+          "to": "obj9"
+        }
+      },
+      "error": "Unreachable pointer tool.draw-arrow.to",
+      "trace": [
+        "Error: Unreachable pointer tool.draw-arrow.to",
+        "    at wireTarget (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/policy-contract.mjs:43:13)",
+        "    at held (file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:59:26)",
+        "    at async file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:107:38"
+      ]
+    },
+    {
+      "condition": "input4",
+      "id": "kiln.3",
+      "step": 4,
+      "call": {
+        "type": "tool.draw-arrow",
+        "args": {
+          "from": "obj11",
+          "to": "obj12"
+        }
+      },
+      "error": "Unreachable pointer tool.draw-arrow.to",
+      "trace": [
+        "Error: Unreachable pointer tool.draw-arrow.to",
+        "    at wireTarget (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/policy-contract.mjs:43:13)",
+        "    at held (file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:59:26)",
+        "    at async file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:107:38"
+      ]
+    },
+    {
+      "condition": "input4",
+      "id": "rescue.6",
+      "step": 2,
+      "call": {
+        "type": "tool.draw-arrow",
+        "args": {
+          "from": "obj10",
+          "to": "obj2"
+        }
+      },
+      "error": "Unreachable pointer tool.draw-arrow.from",
+      "trace": [
+        "Error: Unreachable pointer tool.draw-arrow.from",
+        "    at wireTarget (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/policy-contract.mjs:43:13)",
+        "    at held (file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:59:26)",
+        "    at async file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:107:38"
+      ]
+    },
+    {
+      "condition": "input1",
+      "id": "cave.6",
+      "step": 2,
+      "call": {
+        "type": "tool.draw-arrow",
+        "args": {
+          "from": "obj4",
+          "to": "obj9"
+        }
+      },
+      "error": "Unreachable pointer tool.draw-arrow.to",
+      "trace": [
+        "Error: Unreachable pointer tool.draw-arrow.to",
+        "    at wireTarget (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/policy-contract.mjs:43:13)",
+        "    at held (file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:59:26)",
+        "    at async file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:107:38"
+      ]
+    },
+    {
+      "condition": "input1",
+      "id": "kiln.3",
+      "step": 4,
+      "call": {
+        "type": "tool.draw-arrow",
+        "args": {
+          "from": "obj11",
+          "to": "obj12"
+        }
+      },
+      "error": "Unreachable pointer tool.draw-arrow.to",
+      "trace": [
+        "Error: Unreachable pointer tool.draw-arrow.to",
+        "    at wireTarget (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/policy-contract.mjs:43:13)",
+        "    at held (file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:59:26)",
+        "    at async file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:107:38"
+      ]
+    },
+    {
+      "condition": "input1",
+      "id": "rescue.6",
+      "step": 2,
+      "call": {
+        "type": "tool.draw-arrow",
+        "args": {
+          "from": "obj10",
+          "to": "obj2"
+        }
+      },
+      "error": "Unreachable pointer tool.draw-arrow.from",
+      "trace": [
+        "Error: Unreachable pointer tool.draw-arrow.from",
+        "    at wireTarget (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/policy-contract.mjs:43:13)",
+        "    at held (file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:59:26)",
+        "    at async file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:107:38"
+      ]
+    }
+  ]
+}

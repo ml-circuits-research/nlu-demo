@@ -1,0 +1,67 @@
+{
+  "readerHash": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "messageHash": "c4d62ee7fb017213d8d045f14d6ea3efe2280b2e7fdfd4b1d97051e1af87f4d9",
+  "goals": "4b96abb661dcdf17914812c3d20c5234d1021bb0722788807278742e9964f21b",
+  "prepare": "e5870c42992bed8df588226b49a17ecdcbc0edfff81e8cd564cbf14bfe42aac4",
+  "fixtures": "26a0c4a14e44b7fa4dfe51f6d8d8667ef4ec2d5267f55035b36a538a8a2a0e25",
+  "checks": {
+    "input4": {
+      "menu": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+      "turns": 83,
+      "calls": 296,
+      "newReferences": 158,
+      "maxPositions": 221,
+      "prefixes": "7f4cb3cd4aa9eb9a08e0aef92e154b906b6089edafb8c5d8b536cf7e35c14f63"
+    },
+    "input1": {
+      "menu": "5918b9133db8b286962ed6fdee5557ee3858254fc746c74ecd124906d144f6a4",
+      "turns": 83,
+      "calls": 296,
+      "newReferences": 158,
+      "maxPositions": 165,
+      "prefixes": "a0e210aeb07b5a17938a268ecea42e3c69ea92c72a4c02be4579489058c17336"
+    }
+  },
+  "readings": "c964bd671e77190751238d18b3c088d70300546ba8ce2abc5afabaecaaaa8f31",
+  "proof": "68c989a14018b56f13a7963b999b43ed4d84f643089771ea3f773fe0cc858c86",
+  "failures": [
+    {
+      "condition": "input4",
+      "id": "kiln.6",
+      "step": 2,
+      "call": {
+        "type": "tool.draw-scale",
+        "args": {
+          "target": "obj16",
+          "direction": "p.shrink"
+        }
+      },
+      "error": "Unreachable pointer tool.draw-scale.target",
+      "trace": [
+        "Error: Unreachable pointer tool.draw-scale.target",
+        "    at wireTarget (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/policy-contract.mjs:43:13)",
+        "    at held (file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:59:26)",
+        "    at async file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:107:38"
+      ]
+    },
+    {
+      "condition": "input1",
+      "id": "kiln.6",
+      "step": 2,
+      "call": {
+        "type": "tool.draw-scale",
+        "args": {
+          "target": "obj16",
+          "direction": "p.shrink"
+        }
+      },
+      "error": "Unreachable pointer tool.draw-scale.target",
+      "trace": [
+        "Error: Unreachable pointer tool.draw-scale.target",
+        "    at wireTarget (file:///home/salboaie/work/sopworlds/wireVM-webmeet/wireVMTools/common/policy-contract.mjs:43:13)",
+        "    at held (file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:59:26)",
+        "    at async file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/stories35/prepare.mjs:107:38"
+      ]
+    }
+  ]
+}
