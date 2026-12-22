@@ -40,3 +40,15 @@ node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS blend31-input1-
 ```
 
 For the matched replay control, run the blend assembler with replay in place of backward. Select the seed before reading sealed results. The [six public smoke tests](../../results/context/web31/review-loader/gpu-d4083364d730.jsonl) only demonstrate that the candidate loaded and was called.
+
+## Prepared and self-produced histories
+
+Restore `references33-input4-full-contrast-731` from the workspace with the first command below. It needs only Python's standard library. The second command is the independent pworker build payload in nlu-demo. Use a fresh build ID and either mode. Pass the same seed, supervision and projection for both commands. The choices are full or follow, contrast or random, and 731 through 733.
+
+```sh
+python3 -I -S -B wireVM-webmeet/tools/simulation/references33/restore.py wireVSS full contrast 731
+cd nlu-demo
+node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS references33-input4-full-contrast-731 reference-review
+```
+
+For a board-only input with more training examples, reconstruct `order32-scene-731` using `python3 -I -S -B wireVM-webmeet/tools/simulation/order32/archive.py --rebuild` from the workspace. Use the same builder with the new choice. It also accepts `transfer33-order32-731` after assembling that candidate. [Public smoke cases](../../results/context/web31/review-loader/gpu-0f8aa835ba37.jsonl) use an uncredited initial interview question. Omit the axis argument in a blank-world evaluation.
