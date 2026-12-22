@@ -1,0 +1,246 @@
+{
+  "designHash": "072225c0f641f3f7f5481cf45c22583fe39ac53830ef51a8873efc327c2cd5c8",
+  "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "readings": [
+    {
+      "say": "Connect Intake to Audit.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"Intake\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Audit\"",
+      "error": null
+    },
+    {
+      "say": "Connect Audit to Intake.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"Audit\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Intake\"",
+      "error": null
+    },
+    {
+      "say": "Connect Intake to Inbox.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"Intake\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Inbox\"",
+      "error": null
+    },
+    {
+      "say": "Connect Zavika to Qenora.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Connect\" complement=$x1\n@x1 syntax.nominal head=\"Zavika\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Qenora\"",
+      "error": null
+    },
+    {
+      "say": "Draw an arrow from Bench to Case.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Draw\" complement=$x1\n@x1 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Bench\"\n@x4 syntax.relation marker=\"to\" from=$x1 to=$x5\n@x5 syntax.nominal head=\"Case\"",
+      "error": null
+    },
+    {
+      "say": "Draw an arrow from Case to Bench.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Draw\" complement=$x1\n@x1 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Case\"\n@x4 syntax.relation marker=\"to\" from=$x1 to=$x5\n@x5 syntax.nominal head=\"Bench\"",
+      "error": null
+    },
+    {
+      "say": "Draw an arrow from Bench to Sample.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Draw\" complement=$x1\n@x1 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Bench\"\n@x4 syntax.relation marker=\"to\" from=$x1 to=$x5\n@x5 syntax.nominal head=\"Sample\"",
+      "error": null
+    },
+    {
+      "say": "Draw an arrow from Mivekb to Zavikb.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Draw\" complement=$x1\n@x1 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Mivekb\"\n@x4 syntax.relation marker=\"to\" from=$x0 to=$x5\n@x5 syntax.nominal head=\"Zavikb\"",
+      "error": null
+    },
+    {
+      "say": "Could you link Order to Receipt, please?",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"link\" discourse=\"please\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal head=\"Order\"\n@x3 syntax.relation marker=\"to\" from=$x0 to=$x4\n@x4 syntax.nominal head=\"Receipt\"",
+      "error": null
+    },
+    {
+      "say": "Could you link Receipt to Order, please?",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"link\" discourse=\"please\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal head=\"Receipt\"\n@x3 syntax.relation marker=\"to\" from=$x0 to=$x4\n@x4 syntax.nominal head=\"Order\"",
+      "error": null
+    },
+    {
+      "say": "Could you link Order to Stock, please?",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"link\" discourse=\"please\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal head=\"Order\"\n@x3 syntax.relation marker=\"to\" from=$x0 to=$x4\n@x4 syntax.nominal head=\"Stock\"",
+      "error": null
+    },
+    {
+      "say": "Could you link Zavikc to Talunc, please?",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Could\" verb=\"link\" discourse=\"please\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal head=\"Zavikc\"\n@x3 syntax.relation marker=\"to\" from=$x0 to=$x4\n@x4 syntax.nominal head=\"Talunc\"",
+      "error": null
+    },
+    {
+      "say": "The arrow should start at Barn and end at Trail.",
+      "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"arrow\"\n@x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"start\" subject=$x0\n@x2 syntax.relation marker=\"at\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Barn\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x1 conjunct=$x5\n@x5 syntax.clause form=declarative verb=\"end\"\n@x6 syntax.relation marker=\"at\" from=$x5 to=$x7\n@x7 syntax.nominal head=\"Trail\"",
+      "error": null
+    },
+    {
+      "say": "The arrow should start at Trail and end at Barn.",
+      "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"arrow\"\n@x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"start\" subject=$x0\n@x2 syntax.relation marker=\"at\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Trail\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x1 conjunct=$x5\n@x5 syntax.clause form=declarative verb=\"end\"\n@x6 syntax.relation marker=\"at\" from=$x5 to=$x7\n@x7 syntax.nominal head=\"Barn\"",
+      "error": null
+    },
+    {
+      "say": "The arrow should start at Barn and end at Shed.",
+      "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"arrow\"\n@x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"start\" subject=$x0\n@x2 syntax.relation marker=\"at\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Barn\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x1 conjunct=$x5\n@x5 syntax.clause form=declarative verb=\"end\"\n@x6 syntax.relation marker=\"at\" from=$x5 to=$x7\n@x7 syntax.nominal head=\"Shed\"",
+      "error": null
+    },
+    {
+      "say": "The arrow should start at Talund and end at Zavikd.",
+      "syntax": "@x0 syntax.nominal dependent=\"The\" head=\"arrow\"\n@x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"start\" subject=$x0\n@x2 syntax.relation marker=\"at\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Talund\"\n@x4 syntax.coordination conjunction=\"and\" conjunct=$x1 conjunct=$x5\n@x5 syntax.clause form=declarative verb=\"end\"\n@x6 syntax.relation marker=\"at\" from=$x5 to=$x7\n@x7 syntax.nominal head=\"Zavikd\"",
+      "error": null
+    },
+    {
+      "say": "I need an arrow pointing from Tank towards Pump.",
+      "syntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"need\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x4 syntax.clause form=nonfinite verb=\"pointing\"\n@x5 syntax.relation marker=\"from\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"Tank\"\n@x7 syntax.relation marker=\"towards\" from=$x4 to=$x8\n@x8 syntax.nominal head=\"Pump\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "error": null
+    },
+    {
+      "say": "I need an arrow pointing from Pump towards Tank.",
+      "syntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"need\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x4 syntax.clause form=nonfinite verb=\"pointing\"\n@x5 syntax.relation marker=\"from\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"Pump\"\n@x7 syntax.relation marker=\"towards\" from=$x4 to=$x8\n@x8 syntax.nominal head=\"Tank\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "error": null
+    },
+    {
+      "say": "I need an arrow pointing from Tank towards Valve.",
+      "syntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"need\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x4 syntax.clause form=nonfinite verb=\"pointing\"\n@x5 syntax.relation marker=\"from\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"Tank\"\n@x7 syntax.relation marker=\"towards\" from=$x4 to=$x8\n@x8 syntax.nominal head=\"Valve\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "error": null
+    },
+    {
+      "say": "I need an arrow pointing from Miveke towards Talune.",
+      "syntax": "@x0 syntax.nominal head=\"I\"\n@x1 syntax.clause form=declarative verb=\"need\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x4 syntax.clause form=nonfinite verb=\"pointing\"\n@x5 syntax.relation marker=\"from\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"Miveke\"\n@x7 syntax.relation marker=\"towards\" from=$x4 to=$x8\n@x8 syntax.nominal head=\"Talune\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "error": null
+    },
+    {
+      "say": "Please show the flow from Preview to Export with a single arrow.",
+      "syntax": "@x0 syntax.clause form=imperative discourse=\"Please\" verb=\"show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"flow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Preview\"\n@x4 syntax.relation marker=\"to\" from=$x1 to=$x5\n@x5 syntax.nominal head=\"Export\"\n@x6 syntax.relation marker=\"with\" from=$x0 to=$x7\n@x7 syntax.nominal dependent=\"a\" dependent=\"single\" head=\"arrow\"",
+      "error": null
+    },
+    {
+      "say": "Please show the flow from Export to Preview with a single arrow.",
+      "syntax": "@x0 syntax.clause form=imperative discourse=\"Please\" verb=\"show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"flow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Export\"\n@x4 syntax.relation marker=\"to\" from=$x1 to=$x5\n@x5 syntax.nominal head=\"Preview\"\n@x6 syntax.relation marker=\"with\" from=$x0 to=$x7\n@x7 syntax.nominal dependent=\"a\" dependent=\"single\" head=\"arrow\"",
+      "error": null
+    },
+    {
+      "say": "Please show the flow from Preview to Draft with a single arrow.",
+      "syntax": "@x0 syntax.clause form=imperative discourse=\"Please\" verb=\"show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"flow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Preview\"\n@x4 syntax.relation marker=\"to\" from=$x1 to=$x5\n@x5 syntax.nominal head=\"Draft\"\n@x6 syntax.relation marker=\"with\" from=$x0 to=$x7\n@x7 syntax.nominal dependent=\"a\" dependent=\"single\" head=\"arrow\"",
+      "error": null
+    },
+    {
+      "say": "Please show the flow from Uldanf to Mivekf with a single arrow.",
+      "syntax": "@x0 syntax.clause form=imperative discourse=\"Please\" verb=\"show\" complement=$x1\n@x1 syntax.nominal dependent=\"the\" head=\"flow\"\n@x2 syntax.relation marker=\"from\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Uldanf\"\n@x4 syntax.relation marker=\"to\" from=$x1 to=$x5\n@x5 syntax.nominal head=\"Mivekf\"\n@x6 syntax.relation marker=\"with\" from=$x0 to=$x7\n@x7 syntax.nominal dependent=\"a\" dependent=\"single\" head=\"arrow\"",
+      "error": null
+    },
+    {
+      "say": "Link Music to Lights.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Link\" complement=$x1\n@x1 syntax.nominal head=\"Music\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Lights\"",
+      "error": null
+    },
+    {
+      "say": "Link Lights to Music.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Link\" complement=$x1\n@x1 syntax.nominal head=\"Lights\"\n@x2 syntax.relation marker=\"to\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Music\"",
+      "error": null
+    },
+    {
+      "say": "Link Music to Cast.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Link\" complement=$x1\n@x1 syntax.nominal head=\"Music\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Cast\"",
+      "error": null
+    },
+    {
+      "say": "Link Qenorg to Rovekg.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Link\" complement=$x1\n@x1 syntax.nominal head=\"Qenorg\"\n@x2 syntax.relation marker=\"to\" from=$x1 to=$x3\n@x3 syntax.nominal head=\"Rovekg\"",
+      "error": null
+    },
+    {
+      "say": "There should be an arrow from Archive to Review.",
+      "syntax": "@x0 syntax.nominal head=\"There\"\n@x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"be\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x3 syntax.relation marker=\"from\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Archive\"\n@x5 syntax.relation marker=\"to\" from=$x2 to=$x6\n@x6 syntax.nominal head=\"Review\"",
+      "error": null
+    },
+    {
+      "say": "There should be an arrow from Review to Archive.",
+      "syntax": "@x0 syntax.nominal head=\"There\"\n@x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"be\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x3 syntax.relation marker=\"from\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Review\"\n@x5 syntax.relation marker=\"to\" from=$x2 to=$x6\n@x6 syntax.nominal head=\"Archive\"",
+      "error": null
+    },
+    {
+      "say": "There should be an arrow from Archive to Report.",
+      "syntax": "@x0 syntax.nominal head=\"There\"\n@x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"be\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x3 syntax.relation marker=\"from\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Archive\"\n@x5 syntax.relation marker=\"to\" from=$x2 to=$x6\n@x6 syntax.nominal head=\"Report\"",
+      "error": null
+    },
+    {
+      "say": "There should be an arrow from Rovekh to Talunh.",
+      "syntax": "@x0 syntax.nominal head=\"There\"\n@x1 syntax.clause form=declarative auxiliary=\"should\" verb=\"be\" subject=$x0 complement=$x2\n@x2 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x3 syntax.relation marker=\"from\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Rovekh\"\n@x5 syntax.relation marker=\"to\" from=$x2 to=$x6\n@x6 syntax.nominal head=\"Talunh\"",
+      "error": null
+    },
+    {
+      "say": "From Doctor, draw an arrow to Desk.",
+      "syntax": "@x0 syntax.relation marker=\"From\" from=$x2 to=$x1\n@x1 syntax.nominal head=\"Doctor\"\n@x2 syntax.clause form=imperative verb=\"draw\" complement=$x3\n@x3 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x4 syntax.relation marker=\"to\" from=$x2 to=$x5\n@x5 syntax.nominal head=\"Desk\"",
+      "error": null
+    },
+    {
+      "say": "From Desk, draw an arrow to Doctor.",
+      "syntax": "@x0 syntax.relation marker=\"From\" from=$x2 to=$x1\n@x1 syntax.nominal head=\"Desk\"\n@x2 syntax.clause form=imperative verb=\"draw\" complement=$x3\n@x3 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x4 syntax.relation marker=\"to\" from=$x2 to=$x5\n@x5 syntax.nominal head=\"Doctor\"",
+      "error": null
+    },
+    {
+      "say": "From Doctor, draw an arrow to Nurse.",
+      "syntax": "@x0 syntax.relation marker=\"From\" from=$x2 to=$x1\n@x1 syntax.nominal head=\"Doctor\"\n@x2 syntax.clause form=imperative verb=\"draw\" complement=$x3\n@x3 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x4 syntax.relation marker=\"to\" from=$x2 to=$x5\n@x5 syntax.nominal head=\"Nurse\"",
+      "error": null
+    },
+    {
+      "say": "From Roveki, draw an arrow to Uldani.",
+      "syntax": "@x0 syntax.relation marker=\"From\" from=$x2 to=$x1\n@x1 syntax.nominal head=\"Roveki\"\n@x2 syntax.clause form=imperative verb=\"draw\" complement=$x3\n@x3 syntax.nominal dependent=\"an\" head=\"arrow\"\n@x4 syntax.relation marker=\"to\" from=$x2 to=$x5\n@x5 syntax.nominal head=\"Uldani\"",
+      "error": null
+    },
+    {
+      "say": "Can you draw a connection going from Dock to Deck?",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"draw\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" head=\"connection\"\n@x4 syntax.clause form=nonfinite verb=\"going\"\n@x5 syntax.relation marker=\"from\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"Dock\"\n@x7 syntax.relation marker=\"to\" from=$x4 to=$x8\n@x8 syntax.nominal head=\"Deck\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "error": null
+    },
+    {
+      "say": "Can you draw a connection going from Deck to Dock?",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"draw\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" head=\"connection\"\n@x4 syntax.clause form=nonfinite verb=\"going\"\n@x5 syntax.relation marker=\"from\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"Deck\"\n@x7 syntax.relation marker=\"to\" from=$x4 to=$x8\n@x8 syntax.nominal head=\"Dock\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "error": null
+    },
+    {
+      "say": "Can you draw a connection going from Dock to Warehouse?",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"draw\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" head=\"connection\"\n@x4 syntax.clause form=nonfinite verb=\"going\"\n@x5 syntax.relation marker=\"from\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"Dock\"\n@x7 syntax.relation marker=\"to\" from=$x4 to=$x8\n@x8 syntax.nominal head=\"Warehouse\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "error": null
+    },
+    {
+      "say": "Can you draw a connection going from Mivekj to Rovekj?",
+      "syntax": "@x0 syntax.clause form=interrogative auxiliary=\"Can\" verb=\"draw\" subject=$x1 complement=$x2\n@x1 syntax.nominal head=\"you\"\n@x2 syntax.nominal dependent=\"a\" head=\"connection\"\n@x4 syntax.clause form=nonfinite verb=\"going\"\n@x5 syntax.relation marker=\"from\" from=$x4 to=$x6\n@x6 syntax.nominal head=\"Mivekj\"\n@x7 syntax.relation marker=\"to\" from=$x4 to=$x8\n@x8 syntax.nominal head=\"Rovekj\"\n@x3 syntax.relation from=$x2 to=$x4",
+      "error": null
+    },
+    {
+      "say": "Give Editor an incoming arrow from Print.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Give\" complement=$x1 complement=$x2\n@x1 syntax.nominal head=\"Editor\"\n@x2 syntax.nominal dependent=\"an\" dependent=\"incoming\" head=\"arrow\"\n@x3 syntax.relation marker=\"from\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Print\"",
+      "error": null
+    },
+    {
+      "say": "Give Print an incoming arrow from Editor.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Give\" complement=$x1 complement=$x2\n@x1 syntax.nominal head=\"Print\"\n@x2 syntax.nominal dependent=\"an\" dependent=\"incoming\" head=\"arrow\"\n@x3 syntax.relation marker=\"from\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Editor\"",
+      "error": null
+    },
+    {
+      "say": "Give Caption an incoming arrow from Print.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Give\" complement=$x1 complement=$x2\n@x1 syntax.nominal head=\"Caption\"\n@x2 syntax.nominal dependent=\"an\" dependent=\"incoming\" head=\"arrow\"\n@x3 syntax.relation marker=\"from\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Print\"",
+      "error": null
+    },
+    {
+      "say": "Give Rovekk an incoming arrow from Mivekk.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Give\" complement=$x1 complement=$x2\n@x1 syntax.nominal head=\"Rovekk\"\n@x2 syntax.nominal dependent=\"an\" dependent=\"incoming\" head=\"arrow\"\n@x3 syntax.relation marker=\"from\" from=$x2 to=$x4\n@x4 syntax.nominal head=\"Mivekk\"",
+      "error": null
+    },
+    {
+      "say": "Put in a directed edge from Crossing to Tunnel.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Put\" modifier=\"in\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"directed\" head=\"edge\"\n@x2 syntax.relation marker=\"from\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Crossing\"\n@x4 syntax.relation marker=\"to\" from=$x0 to=$x5\n@x5 syntax.nominal head=\"Tunnel\"",
+      "error": null
+    },
+    {
+      "say": "Put in a directed edge from Tunnel to Crossing.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Put\" modifier=\"in\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"directed\" head=\"edge\"\n@x2 syntax.relation marker=\"from\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Tunnel\"\n@x4 syntax.relation marker=\"to\" from=$x0 to=$x5\n@x5 syntax.nominal head=\"Crossing\"",
+      "error": null
+    },
+    {
+      "say": "Put in a directed edge from Crossing to Platform.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Put\" modifier=\"in\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"directed\" head=\"edge\"\n@x2 syntax.relation marker=\"from\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Crossing\"\n@x4 syntax.relation marker=\"to\" from=$x0 to=$x5\n@x5 syntax.nominal head=\"Platform\"",
+      "error": null
+    },
+    {
+      "say": "Put in a directed edge from Qenorl to Mivekl.",
+      "syntax": "@x0 syntax.clause form=imperative verb=\"Put\" modifier=\"in\" complement=$x1\n@x1 syntax.nominal dependent=\"a\" dependent=\"directed\" head=\"edge\"\n@x2 syntax.relation marker=\"from\" from=$x0 to=$x3\n@x3 syntax.nominal head=\"Qenorl\"\n@x4 syntax.relation marker=\"to\" from=$x0 to=$x5\n@x5 syntax.nominal head=\"Mivekl\"",
+      "error": null
+    }
+  ]
+}
