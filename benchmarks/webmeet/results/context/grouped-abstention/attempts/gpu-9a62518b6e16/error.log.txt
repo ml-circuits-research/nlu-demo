@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "nlu-demo/benchmarks/webmeet/scripts/context/grouped-abstention.py", line 124, in <module>
+    result = {k:fit(k,values,train,test) for k in ("count","values")}
+                ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "nlu-demo/benchmarks/webmeet/scripts/context/grouped-abstention.py", line 71, in fit
+    features = [[len(a)] if mode=="count" else a for a in values]
+                 ^^^^^^
+TypeError: object of type 'NoneType' has no len()

@@ -68,7 +68,7 @@ def selected(f):
 
 def fit(mode, values, train, test):
     # Build the vocabulary from training rows alone. An unseen count gets only the fitted intercept.
-    features = [[len(a)] if mode=="count" else a for a in values]
+    features = [[len(a)] if a is not None and mode=="count" else a for a in values]
     vocab = {x:j for j,x in enumerate(sorted({x for i in train for x in features[i]}))}
     n = len(train)
     usable = [i for i in test if rows[i]["syntax"]]
@@ -107,7 +107,7 @@ if command=="fit":
     import torch
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
-    out.mkdir(exist_ok=False)
+    out.mkdir(exist_ok=True)
     encoder = Path(__file__).with_name("sop-values.mjs")
     stream = "".join(json.dumps(s)+"\n" for s in syntax)
     raw = subprocess.run(["node",encoder],input=stream,text=True,stdout=subprocess.PIPE,check=True).stdout
