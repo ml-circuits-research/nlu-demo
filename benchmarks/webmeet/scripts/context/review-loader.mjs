@@ -21,7 +21,8 @@ export async function loadPolicy(key,parse,stage){
     return verified(await response.arrayBuffer(),files[name])
   }
   const openSQL=async()=>initSQL({wasmBinary:await load('sql/sql.wasm')})
-  const base=await openRuntime({item,files,load,parse,lemmatiseWord,openSQL})
+  const tools=review.acknowledgement?(await import('./wireVMTools/misc/acknowledgement.mjs')).withAcknowledgement:undefined
+  const base=await openRuntime({item,files,load,parse,lemmatiseWord,openSQL,tools})
   const settings=JSON.parse(new TextDecoder().decode(await load('policy.json')))
   const active=await interviewPolicy(base,settings,{positions:4096})
   const runtime=arm==='uniform'||arm==='distinct'
