@@ -10,3 +10,7 @@ Run through pworker from the workspace using the scripts in this directory.
     node nlu-demo/benchmarks/webmeet/scripts/context/clutter-joint.mjs wireVSS binding-v1 wireVSS-binding16-copied
     node nlu-demo/benchmarks/webmeet/scripts/context/clutter-joint.mjs toolVSS interleaved-v1 toolVSS-interleaved-sum
     node nlu-demo/benchmarks/webmeet/scripts/context/clutter-joint.mjs toolVSS binding-v1 toolVSS-binding16-sum
+
+## Cross-check for the profile candidate
+
+After the visible profile results suggested gain100 as a better argument calibration for toolVSS, apply the same 300 fixtures, exact checks and first-call audit to both gain100 archives. This tests the same weights across capabilities. There is no switch to an editor policy, and these figures share the original development exposure.
