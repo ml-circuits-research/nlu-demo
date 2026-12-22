@@ -1,0 +1,697 @@
+{
+  "version": 1,
+  "split": "development",
+  "seed": 731,
+  "design": "433966b4dc4eda8309352c4268116f0fd87171f8f0a2139add94a17f501c7da5",
+  "bank": "dff77fa64fd66da83bd036a5ace466f6bb83dd9ac5e08c3b36a7a8ddf02b8b72",
+  "families": {
+    "qwen": [
+      "qwen",
+      "qwen4-35b-a3b"
+    ],
+    "opus": [
+      "anthropic-opus",
+      "claude-opus-5-5"
+    ],
+    "sol": [
+      "openai-sol",
+      "gpt-6.2-sol"
+    ]
+  },
+  "ownership": "Whole fictional visitor, all alternatives, openings and retries. SOL held out as a writer in this pilot.",
+  "unit": "One actual opening and three counterfactual reply branches. Independent across questions.",
+  "visitors": [
+    {
+      "id": "p31-15",
+      "writer": "sol",
+      "life": "school canteen cook writing for a local zine",
+      "voice": "relaxed and slightly distracted",
+      "questions": [
+        {
+          "group": "world",
+          "axis": "agency",
+          "question": "Which part of a difficult situation turned out to be in your hands?",
+          "state": "7f0ec3137778fa1e59cc2428695fc765ab0d36db1f0577020cf6b1424211bd0d",
+          "high": "Agency",
+          "low": "Circumstance",
+          "order": [
+            "unknown",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "group": "culture",
+          "axis": "languages",
+          "question": "What can you express in one language that you find hard to say in another?",
+          "state": "39e78b9e969a74adecc85a5562a78e0e38233b1981292526fa36c65021f0de1e",
+          "high": "Languages",
+          "low": "One language",
+          "order": [
+            "unknown",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "group": "work",
+          "axis": "execute",
+          "question": "Where do you get the most energy in a project, from the first idea to the day it goes out?",
+          "state": "28c081b0f6cdcfea71290bd67d3cbfda8860c0ab85a9abed177fe0b62b382540",
+          "high": "Delivery",
+          "low": "Exploration",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        },
+        {
+          "group": "personality",
+          "axis": "warmth",
+          "question": "When you last disagreed with someone you care about, what did you want them to understand?",
+          "state": "31af319363e69d852ac4cfee91cde2d857c04ad22b319200e1f703c64ac47093",
+          "high": "Cooperation",
+          "low": "Directness",
+          "order": [
+            "unknown",
+            "high",
+            "low"
+          ]
+        },
+        {
+          "group": "venture",
+          "axis": "initiative",
+          "question": "What did you start without anyone asking you to?",
+          "state": "4e427e6c3b1bd25dbc6af45c052d3c16e7d52e119d6c80b3221d452870dcd0bc",
+          "high": "Initiative",
+          "low": "Taking a brief",
+          "order": [
+            "low",
+            "unknown",
+            "high"
+          ]
+        },
+        {
+          "group": "interests",
+          "axis": "helping",
+          "question": "What kind of favor do friends tend to ask you for?",
+          "state": "f33207614c3ee4250fc090492e6b7a74d1a3fec1151c6e79ad580dc18535bf6d",
+          "high": "Helping",
+          "low": "Independent tasks",
+          "order": [
+            "unknown",
+            "high",
+            "low"
+          ]
+        },
+        {
+          "group": "values",
+          "axis": "achievement",
+          "question": "Which accomplishment would still matter to you if nobody knew about it?",
+          "state": "22ea74f53ec43c4a9339934c766aa2443a1a328da43c1f1533d525fa0c0eea1a",
+          "high": "Achievement",
+          "low": "Contentment",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        },
+        {
+          "group": "business",
+          "axis": "people",
+          "question": "What did working with someone new teach you about choosing a team?",
+          "state": "65731e74a068ecf5aefa72f84817796de2d7cb3fc118eab9480f1828bbe01fdf",
+          "high": "People",
+          "low": "New to hiring",
+          "order": [
+            "high",
+            "unknown",
+            "low"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p31-16",
+      "writer": "sol",
+      "life": "junior set builder sharing rides to a coastal studio",
+      "voice": "reflective, ordinary words",
+      "questions": [
+        {
+          "group": "work",
+          "axis": "adaptive",
+          "question": "What happened the last time a plan fell apart halfway through?",
+          "state": "3a055a7775886f0a92744c986c9de63bf2a798dc5c5beeef762da9dc9008a4cc",
+          "high": "Adaptability",
+          "low": "Continuity",
+          "order": [
+            "unknown",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "group": "business",
+          "axis": "money",
+          "question": "Which money decision taught you something about running a project?",
+          "state": "b1655bb08573adf52d105457a2a1d2efe51ce28ba448cbcbe4a47abd04903ebe",
+          "high": "Finance",
+          "low": "New to finance",
+          "order": [
+            "low",
+            "unknown",
+            "high"
+          ]
+        },
+        {
+          "group": "venture",
+          "axis": "experiment",
+          "question": "What’s the smallest thing you ever built to see whether an idea was worth pursuing?",
+          "state": "38f554056a3ce8fa4c814353dfd6fb309e105df7e9c1cacc4474fc36f1a6534e",
+          "high": "Testing ideas",
+          "low": "Planning first",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        },
+        {
+          "group": "world",
+          "axis": "optimism",
+          "question": "What’s one change in the world you’re watching with particular interest?",
+          "state": "5ac4302248b5c434454f8a8d8d45608e2813b9c77038a25f859ffcabca57c0b5",
+          "high": "Optimism",
+          "low": "Caution",
+          "order": [
+            "unknown",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "group": "values",
+          "axis": "purpose",
+          "question": "What would you keep doing even if the reward disappeared?",
+          "state": "483f00c12267bee61aaa94d0ba19aa6a67435188abdf3baf6872221b790c26ad",
+          "high": "Contribution",
+          "low": "Personal goals",
+          "order": [
+            "unknown",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "group": "culture",
+          "axis": "media",
+          "question": "Was there a documentary or interview you kept thinking about afterwards?",
+          "state": "d2bc0893880da71d4de8eacc84e151244d5135bf64e09f4b3be4b5f3a5def38e",
+          "high": "Documentaries",
+          "low": "Other formats",
+          "order": [
+            "high",
+            "low",
+            "unknown"
+          ]
+        },
+        {
+          "group": "interests",
+          "axis": "inquiry",
+          "question": "What question sent you down a rabbit hole recently?",
+          "state": "5715003db30a59d1f2ae55c63ec6573c5a4c87b2b5422c59eabe20f0e95421d3",
+          "high": "Research",
+          "low": "Application",
+          "order": [
+            "high",
+            "unknown",
+            "low"
+          ]
+        },
+        {
+          "group": "personality",
+          "axis": "order",
+          "question": "If I saw your plans for tomorrow, how much of the day would already be decided?",
+          "state": "3278acf9e52b8df88b01efc130c8d426e78b0a4ee570c0770c72b4768cfdef4e",
+          "high": "Structure",
+          "low": "Spontaneity",
+          "order": [
+            "low",
+            "unknown",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p31-17",
+      "writer": "sol",
+      "life": "town hall receptionist with a garage full of drums",
+      "voice": "rambles briefly before the point",
+      "questions": [
+        {
+          "group": "culture",
+          "axis": "arts",
+          "question": "Which song, film or painting has become tied to a memory for you?",
+          "state": "377367082fbee8a61a949e73bb4a147d43556fff9a660b869b154e6656d45463",
+          "high": "The arts",
+          "low": "Other pursuits",
+          "order": [
+            "unknown",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "group": "venture",
+          "axis": "opportunity",
+          "question": "How did you first notice a problem that other people had learned to live with?",
+          "state": "ad1aa59b15a813163db7132d2007614354af1bdfc12d08fd15faad824d49ffa1",
+          "high": "Customer focus",
+          "low": "Personal vision",
+          "order": [
+            "unknown",
+            "high",
+            "low"
+          ]
+        },
+        {
+          "group": "world",
+          "axis": "trust",
+          "question": "What’s a small thing that makes you comfortable trusting someone?",
+          "state": "945d5c1cfc68d8aeb51c11d5b325c6017018373dd026427ace32dbd38af13a26",
+          "high": "Trust",
+          "low": "Caution",
+          "order": [
+            "low",
+            "unknown",
+            "high"
+          ]
+        },
+        {
+          "group": "interests",
+          "axis": "movement",
+          "question": "What do you remember about a time you enjoyed pushing yourself physically?",
+          "state": "ff1a6972df44755bf3f376fdcb224454833a9589c4f6689c61d8db4f47c61181",
+          "high": "Sport & movement",
+          "low": "Rest",
+          "order": [
+            "high",
+            "low",
+            "unknown"
+          ]
+        },
+        {
+          "group": "business",
+          "axis": "product",
+          "question": "What’s a decision about a product or service you’d make differently now?",
+          "state": "8d8558b8efb8eb37dd3eb9a917597f4efcf04f5734c1786aa919c44073c1679f",
+          "high": "Product",
+          "low": "New to product",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        },
+        {
+          "group": "personality",
+          "axis": "open",
+          "question": "What did you try recently just because it was unfamiliar?",
+          "state": "98c69992a69d7e74ee5c740f0179421ed028a996075f7ebb6829e52e0d76f49f",
+          "high": "Openness",
+          "low": "Familiarity",
+          "order": [
+            "high",
+            "unknown",
+            "low"
+          ]
+        },
+        {
+          "group": "work",
+          "axis": "mentor",
+          "question": "What’s something someone learned from you recently, even if you weren’t trying to teach?",
+          "state": "383f63891987a3fbb2e36d27e46a7355d86dfa505ad105bdee602121da9b5b88",
+          "high": "Mentoring",
+          "low": "Own practice",
+          "order": [
+            "high",
+            "low",
+            "unknown"
+          ]
+        },
+        {
+          "group": "values",
+          "axis": "security",
+          "question": "Which part of your life would you want to stay the same through a big change?",
+          "state": "9b1b4132c98cafdd1fba5f2619ba441d35504c795cf7937b0de0ab906fe9852e",
+          "high": "Stability",
+          "low": "Change",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p31-18",
+      "writer": "sol",
+      "life": "market gardener learning to sail in the evenings",
+      "voice": "crisp and informal",
+      "questions": [
+        {
+          "group": "venture",
+          "axis": "persist",
+          "question": "What told you to keep going, or to let go, the last time something got hard?",
+          "state": "8f9776ddff7b234c9b6f32d2fadd5c95cd8ed8f09d4dac6676347f9e3d3c85d9",
+          "high": "Persistence",
+          "low": "Changing course",
+          "order": [
+            "high",
+            "unknown",
+            "low"
+          ]
+        },
+        {
+          "group": "world",
+          "axis": "horizon",
+          "question": "How far ahead were you looking when you made that choice?",
+          "state": "47eb71033d8e9a0bc324b76518cac3c0a23fc6a5dec45d5c543b031933416bda",
+          "high": "Long view",
+          "low": "Near term",
+          "order": [
+            "high",
+            "unknown",
+            "low"
+          ]
+        },
+        {
+          "group": "interests",
+          "axis": "systems",
+          "question": "What have you organized so well that other people now rely on it?",
+          "state": "9fd297e559afe74f703654941751782a07879ad5082317468cd04a45eea5c578",
+          "high": "Organization",
+          "low": "Flexibility",
+          "order": [
+            "unknown",
+            "high",
+            "low"
+          ]
+        },
+        {
+          "group": "personality",
+          "axis": "steady",
+          "question": "After something goes wrong, what helps you find your balance again?",
+          "state": "6faa6040d8bc91930ab9d404a417bc6002683a5ea83afe5b1652f33a851e6725",
+          "high": "Composure",
+          "low": "Sensitivity",
+          "order": [
+            "unknown",
+            "high",
+            "low"
+          ]
+        },
+        {
+          "group": "business",
+          "axis": "marketing",
+          "question": "How did the first people outside your circle hear about your work?",
+          "state": "e25d8a6f473c9bfce989784b910f53ae3925b5158b6f47cb1881d7b10fc01fc9",
+          "high": "Marketing",
+          "low": "New to marketing",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        },
+        {
+          "group": "values",
+          "axis": "autonomy",
+          "question": "What have you been willing to give up to keep a choice in your own hands?",
+          "state": "643178c28d137f34922ef23e638c0187276f1fe229c12cf55d39d95f3b0231a3",
+          "high": "Autonomy",
+          "low": "Belonging",
+          "order": [
+            "unknown",
+            "high",
+            "low"
+          ]
+        },
+        {
+          "group": "culture",
+          "axis": "reasoning",
+          "question": "How do you decide what to believe when two people give you different accounts?",
+          "state": "60135c9f9df6bbca7a8db103c39c889f2b7d34fc5f961c5b03f8fa989764fa0a",
+          "high": "Comparing evidence",
+          "low": "Intuition",
+          "order": [
+            "unknown",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "group": "work",
+          "axis": "mediate",
+          "question": "When two colleagues disagreed, what did you do?",
+          "state": "d074ca73a7cb5532fcc2646647caa3fad98fb97941c8277f5fb960a3450d6e47",
+          "high": "Mediation",
+          "low": "Direct debate",
+          "order": [
+            "low",
+            "unknown",
+            "high"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p31-19",
+      "writer": "sol",
+      "life": "sports photographer doing weekend house repairs",
+      "voice": "confiding, occasionally hesitant",
+      "questions": [
+        {
+          "group": "venture",
+          "axis": "risk",
+          "question": "When did you last have to choose between a safe option and an exciting one?",
+          "state": "d88a544c5cc244c326fb4e49cd300e0103d69954bbf0d27a885e68461ee1f636",
+          "high": "Risk appetite",
+          "low": "Security",
+          "order": [
+            "high",
+            "low",
+            "unknown"
+          ]
+        },
+        {
+          "group": "work",
+          "axis": "lead",
+          "question": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+          "state": "e4a6b30c20abb9a518812b55282fc2c197171d9cac2dd1b86ce5df3a9040a6d1",
+          "high": "Leadership",
+          "low": "Individual craft",
+          "order": [
+            "unknown",
+            "high",
+            "low"
+          ]
+        },
+        {
+          "group": "values",
+          "axis": "care",
+          "question": "Who tends to come to mind when you have a big choice to make?",
+          "state": "6b5bbaf7a6f4f690fb3ca6144c763aaf5361089da706586ac35152f595ac808b",
+          "high": "Care",
+          "low": "Self-reliance",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        },
+        {
+          "group": "culture",
+          "axis": "humanities",
+          "question": "What idea from another time or place still feels relevant to you?",
+          "state": "3401216d1c07b681b2cac205a7d6d0a4cd5f18ae223428438af4136b5a48f43a",
+          "high": "History & ideas",
+          "low": "The present",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        },
+        {
+          "group": "interests",
+          "axis": "nature",
+          "question": "If you could go back to one place outdoors tomorrow, where would you go?",
+          "state": "948197ee5dbbf7f68e73c602e35e340fe125f9cc9b0d34a9e66fd7f470954ec6",
+          "high": "Outdoors",
+          "low": "Indoor pursuits",
+          "order": [
+            "low",
+            "unknown",
+            "high"
+          ]
+        },
+        {
+          "group": "business",
+          "axis": "operations",
+          "question": "What used to work on a small scale and broke as things grew?",
+          "state": "844f317b7d6662d37a988b540d5325af58d6a46026e446001393717962d58371",
+          "high": "Operations",
+          "low": "New to operations",
+          "order": [
+            "high",
+            "low",
+            "unknown"
+          ]
+        },
+        {
+          "group": "world",
+          "axis": "community",
+          "question": "Where have you seen ordinary people make a difference together?",
+          "state": "f1135d5c7a3560b78f843cb66fd94bf2142197079e52e31e51026410d906479b",
+          "high": "Community",
+          "low": "Individual effort",
+          "order": [
+            "unknown",
+            "high",
+            "low"
+          ]
+        },
+        {
+          "group": "personality",
+          "axis": "social",
+          "question": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+          "state": "371b04c42eb3671fba8bba0ba829eef1efd50528a2f33ba289e2a908ee81e3db",
+          "high": "Social energy",
+          "low": "Solitude",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p31-20",
+      "writer": "sol",
+      "life": "museum guard studying accounting through distance learning",
+      "voice": "brief, with precise memories",
+      "questions": [
+        {
+          "group": "interests",
+          "axis": "enterprise",
+          "question": "When did you last get someone excited about an idea that mattered to you?",
+          "state": "b5b64f16fb7ce6ea9b9b027521a8245520dc5148d141a54d56ffbf359fa12dbb",
+          "high": "Persuasion",
+          "low": "Behind the scenes",
+          "order": [
+            "low",
+            "high",
+            "unknown"
+          ]
+        },
+        {
+          "group": "work",
+          "axis": "team",
+          "question": "Think of something you’re proud of. Which part worked better with someone else there?",
+          "state": "0020142f1cef765dfc4978e128011f7fa22e87ec9ded8f3dcf4385c2459cc1cb",
+          "high": "Teamwork",
+          "low": "Solo work",
+          "order": [
+            "unknown",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "group": "values",
+          "axis": "fairness",
+          "question": "When did you last feel it was worth speaking up for someone?",
+          "state": "ccc3fa6a74e6df069c63fa0196f8d9957949fb1ad8e80f16929247942109c120",
+          "high": "Fairness",
+          "low": "Merit",
+          "order": [
+            "low",
+            "unknown",
+            "high"
+          ]
+        },
+        {
+          "group": "venture",
+          "axis": "resource",
+          "question": "What did you do the last time you ran out of time or money for an idea?",
+          "state": "c4d2db99ff5273cbf922ef1b926c30c3525245f8409cc717aa7e986a610c5882",
+          "high": "Resourcefulness",
+          "low": "Securing resources",
+          "order": [
+            "unknown",
+            "high",
+            "low"
+          ]
+        },
+        {
+          "group": "business",
+          "axis": "retention",
+          "question": "What happened the last time someone was unhappy with what you delivered?",
+          "state": "18f3519dbc753ba745af76825b3aa6787cab10fa065a53f4490c7b50f939aded",
+          "high": "Customer support",
+          "low": "New to support",
+          "order": [
+            "high",
+            "low",
+            "unknown"
+          ]
+        },
+        {
+          "group": "world",
+          "axis": "perspective",
+          "question": "What’s something you see differently now than you did a few years ago?",
+          "state": "9c644becf65c812050d1bb944d53df8abd989f828db489b0e0c71c25a8127a1d",
+          "high": "Perspectives",
+          "low": "Conviction",
+          "order": [
+            "unknown",
+            "low",
+            "high"
+          ]
+        },
+        {
+          "group": "culture",
+          "axis": "learning",
+          "question": "What have you taught yourself lately that nobody required you to learn?",
+          "state": "1c9274760115e08be96b2bd0ab45e0638478385d33728209391601602e5273ec",
+          "high": "Learning",
+          "low": "Existing skills",
+          "order": [
+            "low",
+            "unknown",
+            "high"
+          ]
+        },
+        {
+          "group": "personality",
+          "axis": "warmth",
+          "question": "When you last disagreed with someone you care about, what did you want them to understand?",
+          "state": "31af319363e69d852ac4cfee91cde2d857c04ad22b319200e1f703c64ac47093",
+          "high": "Cooperation",
+          "low": "Directness",
+          "order": [
+            "high",
+            "unknown",
+            "low"
+          ]
+        }
+      ]
+    }
+  ]
+}
