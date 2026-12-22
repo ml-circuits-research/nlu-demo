@@ -19,6 +19,8 @@ if family == "refit-v1":
 visitors = {"refit-36":36, "refit-100":100}.get(family,16)
 if visitors != 16:
     members = {family: ["refit"+str(visitors)]}
+if family=="binding-v1":
+    members={"interleaved-v1":["interleaved"],family:["binding16"]}
 if family=="state-100":
     visitors = 100
     members = {"refit-100":["refit100"],family:["state100"]}
