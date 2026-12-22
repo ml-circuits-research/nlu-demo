@@ -21,6 +21,9 @@ if visitors != 16:
     members = {family: ["refit"+str(visitors)]}
 if family=="binding-v1":
     members={"interleaved-v1":["interleaved"],family:["binding16"]}
+if family=="gain-100":
+    visitors = 100
+    members={"refit-100":["refit100"],family:["gain100"]}
 if family=="state-100":
     visitors = 100
     members = {"refit-100":["refit100"],family:["state100"]}

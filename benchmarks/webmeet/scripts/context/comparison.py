@@ -9,6 +9,7 @@ root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"
 workspace = root.parents[4]
 families = {
     "binding-v1": ("binding16",),
+    "gain-100": ("gain100",),
     "state-100": ("state100",),
     "refit-36": ("refit36",), "refit-100": ("refit100",),
     "finish-v1": ("finish16",),
@@ -31,6 +32,7 @@ families = {
 }
 designs = {
     "binding-v1": "Train role projections inside each interleaved argument dot product on its original 9,822 turns. All operations and STOP remain model decisions.",
+    "gain-100": "Learn gains on all original arguments while freezing the full refit100 model.",
     "state-100": "Fit the shared state projection on 5,287 first actions and 3,029 scores. "
                  "The same state feeds operation, STOP and all argument queries at every step.",
     "refit-36": "Refit only the shared current-value projection through visitor 36. "
@@ -93,7 +95,7 @@ def candidates(family):
             controls.append(("consensus-v1", "target"))
             if family in ("tables-36", "tables-v2"):
                 controls.append(("tables-v1", "tables8"))
-        if family=="state-100":
+        if family in ("state-100","gain-100"):
             controls.extend([("interleaved-v1","interleaved"),("refit-100","refit100")])
         if family in ("refit-36","refit-100"):
             controls.extend([("interleaved-v1","interleaved"),("refit-v1","refit16")])
