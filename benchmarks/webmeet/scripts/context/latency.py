@@ -6,7 +6,7 @@ from statistics import median
 import sys
 
 root=Path(__file__).resolve().parents[2]/'results/context/latency'
-models=root.parents[4]/'wireVM-webmeet/models'
+models=root.parents[5]/'wireVM-webmeet/models'
 digest=lambda p:sha256(p.read_bytes()).hexdigest()
 name,job=sys.argv[1:3]
 assert job.startswith('gpu-')
