@@ -27,11 +27,12 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
+const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
 const reference=explicit??/^references33-input4-(full|follow)-(contrast|random)-(73[123])$/.exec(choice)
 const ordered=/^(order32|order33)-(repeat|scene|request)-(73[123])$/.exec(choice)
 const transfer=/^transfer33-(order32|order33)-(73[123])$/.exec(choice)
-const inputCondition=reference?'input4':ordered||transfer||balanced?'input1':experiment?.[2]??['input1','input4','input5'].find(k=>choice===k+suffix)
+const inputCondition=reference?'input4':ordered||transfer||balanced||pointer?'input1':experiment?.[2]??['input1','input4','input5'].find(k=>choice===k+suffix)
 const cohort=inputCondition?'exchanges-v1':newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
 const arm=cohort==='lexical-v1'?choice:cohort==='history-v1'?choice.split('-')[0]:'frozen'
 assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories','uniform','distinct'].includes(arm))
@@ -40,22 +41,27 @@ if(first)assert(policyConfig.bank.some(a=>a.id===first))
 const root=fileURLToPath(new URL('../../../../../',import.meta.url))
 const app=join(root,'nlu-demo/docs')
 const repo=join(root,'wireVM-webmeet')
-const study=balanced?'balanced34':explicit?'references34':reference?'references33':transfer?'transfer33':ordered?.[1]??experiment?.[1]??cohort
-const filename=reference?[mode,'input4',reference[2],reference[3]].join('-'):mode+'-'+(study==='fit31'?choice.slice(6):choice)
+const study=pointer?'profile37':balanced?'balanced34':explicit?'references34':reference?'references33':transfer?'transfer33':ordered?.[1]??experiment?.[1]??cohort
+const filename=pointer?mode+'-pointer-731':reference?[mode,'input4',reference[2],reference[3]].join('-'):mode+'-'+(study==='fit31'?choice.slice(6):choice)
 const suffixPath=reference?[study,reference[1],filename]:[study,filename]
-const registered=reference||balanced||ordered||transfer||study==='blend31'
+const registered=pointer||reference||balanced||ordered||transfer||study==='blend31'
 const candidate=registered?join(repo,'tests/lineage/simulation',...suffixPath):
   join(repo,'models',mode,'weights/candidates',...suffixPath)
 const record=JSON.parse(await readFile(candidate+'.json'))
-const bytes=await readFile((registered||experiment?join(repo,'runs',...suffixPath):candidate)+'.zip')
+const bytes=await readFile((pointer?join(repo,'models',mode,'weights/candidates',study,filename):registered||experiment?join(repo,'runs',...suffixPath):candidate)+'.zip')
 const hash=s=>createHash('sha256').update(s).digest('hex')
 assert.equal(hash(bytes),record.sha256)
 assert.equal(record.params.arm,arm)
-assert.equal(record.mode,mode)
+assert.equal(pointer?record.params.mode:record.mode,mode)
 if(inputCondition){
   assert.equal(record.params.inputCondition,inputCondition)
   assert.equal(record.params.context,suffix.slice(1))
-  if(reference){
+  if(pointer){
+    assert.equal(record.name,filename)
+    assert.equal(record.params.seed,731)
+    assert.equal(record.params.corpus,study)
+    assert.equal(record.params.fit,'pointer')
+  }else if(reference){
     assert.equal(record.params.study,study)
     assert.equal(record.params.supervision,explicit?'full':reference[1])
     if(explicit)assert.equal(record.params.allocation,explicit[1])

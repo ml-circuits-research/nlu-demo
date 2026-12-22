@@ -60,3 +60,14 @@ python3 -I -S -B wireVM-webmeet/tools/simulation/references34/restore.py wireVSS
 cd nlu-demo
 node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS references34-input4-explicit-contrast-731 reference34-review
 ```
+
+## Profile direction on independent triples
+
+The original seed 731 archives are bundled as measured. The loader verifies their byte hashes against the training receipts. No reconstruction or fit is required. Use a fresh build ID each time and the same public question fixture as the reference policy.
+
+```sh
+node benchmarks/webmeet/scripts/context/build-review.mjs toolVSS profile37-pointer-731 triple-t37 lead
+node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS profile37-pointer-731 triple-w37 lead
+```
+
+Omit the last argument for a blank session. Choose the actual fixture axis when running a particular independent case. The fixture is outside the measured prediction. Keep opposite scores, absent scores and unwanted scoring of uninformative answers separate.
