@@ -1,0 +1,182 @@
+{
+  "reference": {
+    "rows": 3029,
+    "high": 1740,
+    "vocabulary": 81202,
+    "loss": 283.9930983676103,
+    "iterations": 74,
+    "maxGradient": 3.6144722644904093e-06,
+    "trainDigest": "424237039b74400111baff8b2a9db92245c2d0989fb24cc8439480b455ff8617",
+    "secondaryTraining": {
+      "high": 4394,
+      "low": 584
+    },
+    "predictions": "e01c1f6d565d7094d7809afbcedbdaa2cbef37822e4e13e2ddccb728dcd932ce"
+  },
+  "policies": {
+    "wireVSS-gain100-copied": {
+      "raw": "6a7fccc5879241f4c53e646edb67c45c58e61b6e13ee5ef16b94bcbcaef2a864",
+      "panels": {
+        "1": {
+          "failures": {
+            "Repeated score for this turn": 7,
+            "The circuit failed the syntax check.": 1,
+            "Question already closed or not yet asked": 1
+          },
+          "scheduled": 108,
+          "readerAll": 72,
+          "expectedHigh": 54,
+          "scored": 86,
+          "readerSame": 58,
+          "primaryHigh": 56,
+          "primaryLow": 30,
+          "correct": 55,
+          "opposite": 31,
+          "neutral": 0,
+          "extraHigh": 149,
+          "extraLow": 18,
+          "extraNeutral": 0,
+          "missed": 22,
+          "correctPerVisitor": 0.5092592592592593,
+          "oppositePerVisitor": 0.28703703703703703,
+          "scoredPerVisitor": 0.7962962962962963,
+          "extraHighPerVisitor": 1.3796296296296295,
+          "extraLowPerVisitor": 0.16666666666666666
+        },
+        "3": {
+          "failures": {
+            "The circuit failed the syntax check.": 2,
+            "Missing argument for target": 1,
+            "Repeated score for this turn": 16,
+            "Question already closed or not yet asked": 2,
+            "Cannot place a node relative to itself": 1
+          },
+          "scheduled": 324,
+          "readerAll": 212,
+          "expectedHigh": 162,
+          "scored": 258,
+          "readerSame": 167,
+          "primaryHigh": 148,
+          "primaryLow": 110,
+          "correct": 172,
+          "opposite": 86,
+          "neutral": 0,
+          "extraHigh": 509,
+          "extraLow": 63,
+          "extraNeutral": 0,
+          "missed": 66,
+          "correctPerVisitor": 1.5925925925925926,
+          "oppositePerVisitor": 0.7962962962962963,
+          "scoredPerVisitor": 2.388888888888889,
+          "extraHighPerVisitor": 4.712962962962963,
+          "extraLowPerVisitor": 0.5833333333333334
+        },
+        "5": {
+          "failures": {
+            "Repeated score for this turn": 28,
+            "The circuit failed the syntax check.": 2,
+            "Missing argument for target": 1,
+            "Question already closed or not yet asked": 2,
+            "Cannot place a node relative to itself": 1
+          },
+          "scheduled": 540,
+          "readerAll": 346,
+          "expectedHigh": 270,
+          "scored": 401,
+          "readerSame": 250,
+          "primaryHigh": 243,
+          "primaryLow": 158,
+          "correct": 257,
+          "opposite": 144,
+          "neutral": 0,
+          "extraHigh": 796,
+          "extraLow": 120,
+          "extraNeutral": 0,
+          "missed": 139,
+          "correctPerVisitor": 2.3796296296296298,
+          "oppositePerVisitor": 1.3333333333333333,
+          "scoredPerVisitor": 3.712962962962963,
+          "extraHighPerVisitor": 7.37037037037037,
+          "extraLowPerVisitor": 1.1111111111111112
+        }
+      }
+    },
+    "toolVSS-gain100-sum": {
+      "raw": "3a7222ec055d64a57584761035adc1055a14cc032815c104685e0722b74601ec",
+      "panels": {
+        "1": {
+          "failures": {
+            "The circuit failed the syntax check.": 1
+          },
+          "scheduled": 108,
+          "readerAll": 72,
+          "expectedHigh": 54,
+          "scored": 105,
+          "readerSame": 70,
+          "primaryHigh": 59,
+          "primaryLow": 46,
+          "correct": 73,
+          "opposite": 32,
+          "neutral": 0,
+          "extraHigh": 40,
+          "extraLow": 3,
+          "extraNeutral": 0,
+          "missed": 3,
+          "correctPerVisitor": 0.6759259259259259,
+          "oppositePerVisitor": 0.2962962962962963,
+          "scoredPerVisitor": 0.9722222222222222,
+          "extraHighPerVisitor": 0.37037037037037035,
+          "extraLowPerVisitor": 0.027777777777777776
+        },
+        "3": {
+          "failures": {
+            "The circuit failed the syntax check.": 2
+          },
+          "scheduled": 324,
+          "readerAll": 212,
+          "expectedHigh": 162,
+          "scored": 312,
+          "readerSame": 206,
+          "primaryHigh": 183,
+          "primaryLow": 129,
+          "correct": 208,
+          "opposite": 104,
+          "neutral": 0,
+          "extraHigh": 119,
+          "extraLow": 6,
+          "extraNeutral": 0,
+          "missed": 12,
+          "correctPerVisitor": 1.9259259259259258,
+          "oppositePerVisitor": 0.9629629629629629,
+          "scoredPerVisitor": 2.888888888888889,
+          "extraHighPerVisitor": 1.1018518518518519,
+          "extraLowPerVisitor": 0.05555555555555555
+        },
+        "5": {
+          "failures": {
+            "The circuit failed the syntax check.": 2
+          },
+          "scheduled": 540,
+          "readerAll": 346,
+          "expectedHigh": 270,
+          "scored": 508,
+          "readerSame": 329,
+          "primaryHigh": 323,
+          "primaryLow": 185,
+          "correct": 337,
+          "opposite": 171,
+          "neutral": 0,
+          "extraHigh": 185,
+          "extraLow": 7,
+          "extraNeutral": 0,
+          "missed": 32,
+          "correctPerVisitor": 3.1203703703703702,
+          "oppositePerVisitor": 1.5833333333333333,
+          "scoredPerVisitor": 4.703703703703703,
+          "extraHighPerVisitor": 1.712962962962963,
+          "extraLowPerVisitor": 0.06481481481481481
+        }
+      }
+    }
+  }
+}
