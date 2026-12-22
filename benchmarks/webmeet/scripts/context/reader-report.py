@@ -12,7 +12,7 @@ sha = lambda f: sha256(f.read_bytes()).hexdigest()
 lines = lambda f: [json.loads(l) for l in f.read_bytes().splitlines()]
 TYPES = {"consensus-v1": ["target", "agreed", "complete"], "arguments-v1": ["previous"],
          "paired-v1": ["repeated", "pending"], "history-v1": ["uniform", "distinct"],
-         "tables-v1": ["tables8"], "tables-v2": ["tables100"], "definitions-v1": ["defnone", "defasked", "defall"],
+         "tables-v1": ["tables8"], "tables-36": ["tables36"], "tables-v2": ["tables100"], "definitions-v1": ["defnone", "defasked", "defall"],
          "abstain-v1": ["control16", "abstain16"],
          "balance-v1": ["allscore", "askedscore"],
          "interleaved-v1": ["separate", "interleaved"],
@@ -20,7 +20,7 @@ TYPES = {"consensus-v1": ["target", "agreed", "complete"], "arguments-v1": ["pre
          "input-v1": ["values", "pointer"],
          "boundary-v1": ["unused8", "batch8", "both8"],
          "constant-v1": ["constant"], "combined-v1": ["repeated8", "pending8"]}
-sizes = {"abstain-v1": 16, "interleaved-v1": 16, "tables-v1": 8, "tables-v2": 100, "boundary-v1": 8, "combined-v1": 8}
+sizes = {"abstain-v1": 16, "interleaved-v1": 16, "tables-v1": 8, "tables-36": 36, "tables-v2": 100, "boundary-v1": 8, "combined-v1": 8}
 
 
 def baseline(size, name):

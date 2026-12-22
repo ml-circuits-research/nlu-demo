@@ -18,7 +18,7 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['values'+suffix,'input-v1'],['pointer'+suffix,'input-v1'],
   ...['unused8','batch8','both8'].map(k=>[k+suffix,'boundary-v1']),
   ['constant'+suffix,'constant-v1'],['repeated8'+suffix,'combined-v1'],['pending8'+suffix,'combined-v1'],
-  ['tables8'+suffix,'tables-v1'],['tables100'+suffix,'tables-v2']])
+  ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const cohort=newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
 const arm=cohort==='lexical-v1'?choice:cohort==='history-v1'?choice.split('-')[0]:'frozen'
 assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories','uniform','distinct'].includes(arm))

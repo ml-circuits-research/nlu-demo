@@ -16,7 +16,7 @@ ARMS = {"lexical-v1": ["frozen"], "consensus-v1": ["agreed", "target", "complete
         "input-v1": ["values", "pointer"],
         "boundary-v1": ["unused8", "batch8", "both8"],
         "constant-v1": ["constant"], "combined-v1": ["repeated8", "pending8"],
-        "arguments-v1": ["previous"], "tables-v2": ["tables100"], "definitions-v1": ["defnone", "defasked", "defall"]}
+        "arguments-v1": ["previous"], "tables-36": ["tables36"], "tables-v2": ["tables100"], "definitions-v1": ["defnone", "defasked", "defall"]}
 
 
 def recount(folder, name, cases, syntax, readings):

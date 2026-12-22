@@ -12,8 +12,8 @@ folder = root/family/"visitors"
 out = root/"retention"/family
 out.mkdir(parents=True, exist_ok=True)
 check = "--check" in sys.argv
-assert family in {"abstain-v1","boundary-v1","combined-v1","input-v1","interleaved-v1","balance-v1","return-v1","consensus-v1","tables-v1","tables-v2"}
-expected = {"boundary-v1":6,"consensus-v1":6,"tables-v1":2,"tables-v2":2}.get(family,4)
+assert family in {"abstain-v1","boundary-v1","combined-v1","input-v1","interleaved-v1","balance-v1","return-v1","consensus-v1","tables-v1","tables-36","tables-v2"}
+expected = {"boundary-v1":6,"consensus-v1":6,"tables-v1":2,"tables-36":2,"tables-v2":2}.get(family,4)
 sources = sorted(folder.glob("*.summary.json"))
 assert len(sources) == expected
 report = {}

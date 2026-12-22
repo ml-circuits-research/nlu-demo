@@ -21,6 +21,7 @@ families = {
     "history-v1": ("uniform", "distinct"),
     "definitions-v1": ("defnone", "defasked", "defall"),
     "tables-v1": ("tables8",),
+    "tables-36": ("tables36",),
     "tables-v2": ("tables100",),
 }
 designs = {
@@ -58,6 +59,8 @@ designs = {
                       "No definition arm is eligible for the public demo.",
     "tables-v1": "Add verified branches from the first four pairs of fictional visitors. Additional turns "
                  "use one optimizer step each. A difference includes the effect of more updates.",
+    "tables-36": "Repeat the tables8 protocol on the first 18 pairs. Both reply distribution and "
+                 "number of parameter updates can change as visitors are added.",
     "tables-v2": "Compare the same pilot with all 50 visitor pairs. Questions use the same bank as training. "
                  "The author instructions changed between groups. More data also means more parameter updates.",
 }
@@ -72,7 +75,7 @@ def candidates(family):
         controls = []
         if family.startswith("tables") or family in ("arguments-v1","constant-v1","input-v1","balance-v1"):
             controls.append(("consensus-v1", "target"))
-            if family == "tables-v2":
+            if family in ("tables-36", "tables-v2"):
                 controls.append(("tables-v1", "tables8"))
         if family == "abstain-v1":
             controls.append(("interleaved-v1", "interleaved"))
