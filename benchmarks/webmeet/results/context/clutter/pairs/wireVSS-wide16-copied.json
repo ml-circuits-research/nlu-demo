@@ -1,0 +1,890 @@
+{
+  "job": "gpu-e573f5a7589e",
+  "source": {
+    "cacheSha256": "c07ae536d564995e7ea2d3d155fa6f271d511e70a4fb9b71026d63ee25ef4bcf",
+    "candidate": "wireVSS-wide16-copied",
+    "casesSha256": "9ca48d7ce1d48db94ae1842e7f5c8cf251303af142f4ee91dd75ec79e8b4be40",
+    "deltaSha256": "d723299c61e30195e8c7d5f0e1d99b7e3d27895db521fa14a63c280e1e2a25c9",
+    "fixtureSha256": "a638b919913f8b2b0d3ea95d4dd73fa2721cc72c9a5a21a1f239a1207c7c32ef",
+    "log": "wireVSS-wide16-copied.jsonl",
+    "script": "eb6e39e93e903ed79f957949ab6c4bc6a7cf6573fd13d3381430d63fa465bacf",
+    "sha256": "456b2f875c111cf0aac016d2e4b0658a10a228f15c9dad185b904805e275f8fa",
+    "weights": "3b337256b358f1bf1d604c0a596b6c8e6733f74e89d1625fb2a289272d1d4e37"
+  },
+  "turns": [
+    {
+      "id": "clutter-251",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "25f3c0c20da6d8ab998635c459f15c8a2de13cc6064ac6bf0c815e73ba93bbe0",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-252",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "e10ed54878d819fe55e75094ce6d7a9f4233f71d561c8b3d87d72208e9494a34",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-253",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "0cc783f396eeca75bb2e36dede27a51414ad441f35cfb9926d8550d3ab2a11ae",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-254",
+      "count": 2,
+      "accepted": false,
+      "decisions": 2,
+      "error": "Two different nodes required",
+      "first": {
+        "after": "8b8f99c1516b7f7c7ba13dd55df2dabb597ac24d601ad07a4357bfa86291f29a",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-255",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "971770befd94d922eae357d68fa5d4d0ac675150ebf8e28f80afb1831708b311",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-256",
+      "count": 1,
+      "accepted": false,
+      "decisions": 1,
+      "error": "Unknown shape",
+      "first": {
+        "error": "Unknown shape"
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-257",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "6c7a0466f97dae9620d85cde7b2930e5d920bc153bf59de474c496d2f4437bc8",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-258",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "dc8356b9610ce3f068cc79c4a89ce9fbcec4c15ca4e25d18086adc112165a0fc",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-259",
+      "count": 3,
+      "accepted": true,
+      "decisions": 4,
+      "error": null,
+      "first": {
+        "after": "385ffe23b30d14072a161773ae341f6400de3c7fffaf574b53fb85851873aa18",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-260",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "90ece3736456de51734f8b2a576a65e8d498f8362239eae1c0cb8754b16d4371",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-261",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "23e02436a333dc363995ccb48a2961e042fae218b759f99f9660a8cd62af0a7c",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-262",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "6932d1c2785a09041f21be118e43e7fa94357ac212b1f77091573237287180c9",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-263",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "error": "Unfinished program"
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-264",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "c12f4e1c042e5028a8770d920ac64e3bb9f2ee04e27ae4505616dbeae9291b98",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-265",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "7bb4824a0f846d7600b8503e969ba80c733aa7bf901c1604978edbb8dafb36da",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-266",
+      "count": 1,
+      "accepted": false,
+      "decisions": 1,
+      "error": "Unknown shape",
+      "first": {
+        "error": "Unknown shape"
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-267",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "80204040a3ed3e1b27752622c8e1083161da08587079b5e28184d1e6ab037f0f",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-268",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "93e9bc1eecbfb14c30ca7bb1f806855becd3121593a6a227881ff922cd7e8421",
+        "left": true,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": true,
+      "noCompleteFirst": false,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-269",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "a3a4c113cffed23801f3422f0e40ab80fc2fe0f90caceecf961e6b5ba0a3606e",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-270",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "a385163de5414bf5e64de49503afd41cf1a3b03a681dda7531002e646a0ea17f",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-271",
+      "count": 2,
+      "accepted": false,
+      "decisions": 2,
+      "error": "Service already has that colour.",
+      "first": {
+        "after": "efa5b087537016a781487449f26ace8bc8d10384b477af5a9f7229218995f6d8",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-272",
+      "count": 0,
+      "accepted": false,
+      "decisions": 1,
+      "error": "Missing argument for question",
+      "first": null,
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-273",
+      "count": 1,
+      "accepted": false,
+      "decisions": 1,
+      "error": "Duplicate name",
+      "first": {
+        "error": "Duplicate name"
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-274",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "4ea2495b8821534c2899775721abe4072ed2ffbf4828c91b1ff609cfbba7f03b",
+        "left": true,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": true,
+      "noCompleteFirst": false,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-275",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "44b7eec9f2e8d9af2255a56d3ea63cc02afdb57375306ac4980c5b76695bf236",
+        "left": true,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": true,
+      "partialThenFailure": false,
+      "noCompleteFirst": false,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-276",
+      "count": 1,
+      "accepted": false,
+      "decisions": 1,
+      "error": "Duplicate name",
+      "first": {
+        "error": "Duplicate name"
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-277",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "4003247e633da87f1373ed74953e1f7562695b26dfd0fb107ef9b67f3ab706b7",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-278",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "2c5eab5c306c71c058e08ee13287daf9081e1839257789daf71cda7b8f6a8753",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-279",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "c00527dc08402e82860e1cbf51534458901f15bb0259e1d13198189124feb664",
+        "left": true,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": true,
+      "partialThenFailure": false,
+      "noCompleteFirst": false,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-280",
+      "count": 3,
+      "accepted": true,
+      "decisions": 4,
+      "error": null,
+      "first": {
+        "after": "0e012fb27a5dd0c0f381de1a83900570a377782aaa9fbb95c3b1260a8a561739",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-281",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "fe948e172d1b070fcb473d850b9601d7d831a7fafe08d83e4128423958e6ff39",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-282",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "56c2b390ed3cd2eb4ac15edd2d6232924234db28437cb72decf943170cb17ad0",
+        "left": true,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": true,
+      "partialThenFailure": false,
+      "noCompleteFirst": false,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-283",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "265ffe7a690d566444b373813064a07895a7f898af4acb26bc6c0c60d5a42852",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-284",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "55218325dbf220dd0c46157a15553449b779cce4e1854c31ef8c7ddf611478d1",
+        "left": true,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": true,
+      "noCompleteFirst": false,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-285",
+      "count": 1,
+      "accepted": false,
+      "decisions": 1,
+      "error": "Duplicate name",
+      "first": {
+        "error": "Duplicate name"
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-286",
+      "count": 1,
+      "accepted": false,
+      "decisions": 1,
+      "error": "Duplicate name",
+      "first": {
+        "error": "Duplicate name"
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-287",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "084cec351425955041c74f48071825522f6108a800df040b915f395b6f55dde1",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-288",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "4efa4df513515a67ffc69fb2c332db27d1326dd0d592cbdb157372f4053621bf",
+        "left": true,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": true,
+      "partialThenFailure": false,
+      "noCompleteFirst": false,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-289",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "e6d5b9929d0be716a751b0401fd79024e8a9e817e14b65699a682cf8d8df9a62",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-290",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "b0268432ae8aba7c9fc37383a8e9553349de3527942461d6550ca156e2aef10d",
+        "left": true,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": true,
+      "partialThenFailure": false,
+      "noCompleteFirst": false,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-291",
+      "count": 0,
+      "accepted": false,
+      "decisions": 1,
+      "error": "Missing argument for question",
+      "first": null,
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-292",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "c4611f81b738624512e25cbac1d7c3e8142dd6c48520ecc6c4b20b2298b617e2",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-293",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "2ba5043a7ca9ace3514a2a9197532354b104eff5ee7061ae40e06a4eda4462f9",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-294",
+      "count": 3,
+      "accepted": true,
+      "decisions": 4,
+      "error": null,
+      "first": {
+        "after": "e0a661ff00fb598a38887462e462f8619e3b7995d38513e03ac18b299add338a",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-295",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "363ea6903fb91c79a4cb4b235cce6e803e3d4f7b7799132760ada3d31e879696",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-296",
+      "count": 2,
+      "accepted": true,
+      "decisions": 3,
+      "error": null,
+      "first": {
+        "after": "368a5f768711c1478ea507d3375fbab68ea2186a88007e847522836107e1766c",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-297",
+      "count": 1,
+      "accepted": false,
+      "decisions": 1,
+      "error": "Duplicate name",
+      "first": {
+        "error": "Duplicate name"
+      },
+      "early": false,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-298",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "c98dcf99acf6b4c65a386c5526ecd8861bfc09dbcb665437ea2a2dbe74e7a3de",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-299",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "ce1eb39ce5bdd5ab79913c632e6add67121cb114c1209b9168dee1b67a69d524",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    },
+    {
+      "id": "clutter-300",
+      "count": 1,
+      "accepted": true,
+      "decisions": 2,
+      "error": null,
+      "first": {
+        "after": "d3aaf0ddccdac83868592bf9ab77730f6a0e0e5f4651e7b7e669bcce091d655a",
+        "left": false,
+        "right": false,
+        "both": false
+      },
+      "early": true,
+      "partialThenStop": false,
+      "partialThenFailure": false,
+      "noCompleteFirst": true,
+      "originalSuccess": false
+    }
+  ],
+  "counts": {
+    "accepted": 39,
+    "early": 17,
+    "partialThenStop": 5,
+    "partialThenFailure": 3,
+    "noCompleteFirst": 42,
+    "originalSuccess": 0
+  }
+}

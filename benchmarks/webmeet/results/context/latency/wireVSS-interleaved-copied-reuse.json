@@ -1,0 +1,135 @@
+{
+  "job": "gpu-96b4e8dbe2e5",
+  "transcripts": "wireVSS-interleaved-copied-reuse.jsonl",
+  "sha256": "a8fcac14752bc95eb2589493fd9ffe5965169a3e1bce6398889532c3905e77d9",
+  "weights": "75a19e927f92252d6966fff543ed2327153123ab5211d32a7e66052814c32626",
+  "visitors": 20,
+  "reachedTen": 8,
+  "committedTen": 8,
+  "timings": [
+    {
+      "reply": 1,
+      "attempts": 20,
+      "committed": 16,
+      "medianMs": 1279.6369990000094,
+      "committedMedianMs": 1001.239128999965,
+      "maxMs": 28333.60401999997,
+      "decisions": 265,
+      "over20": 4,
+      "maxPositions": 423,
+      "reused": 5506
+    },
+    {
+      "reply": 2,
+      "attempts": 14,
+      "committed": 11,
+      "medianMs": 1473.217723499998,
+      "committedMedianMs": 1108.890717000002,
+      "maxMs": 36174.130069,
+      "decisions": 152,
+      "over20": 2,
+      "maxPositions": 444,
+      "reused": 4419
+    },
+    {
+      "reply": 3,
+      "attempts": 11,
+      "committed": 10,
+      "medianMs": 1590.389227000007,
+      "committedMedianMs": 1471.5194279999996,
+      "maxMs": 8130.4815009999875,
+      "decisions": 63,
+      "over20": 0,
+      "maxPositions": 470,
+      "reused": 3260
+    },
+    {
+      "reply": 4,
+      "attempts": 10,
+      "committed": 10,
+      "medianMs": 1989.2175554999994,
+      "committedMedianMs": 1989.2175554999994,
+      "maxMs": 8033.3734820000245,
+      "decisions": 52,
+      "over20": 0,
+      "maxPositions": 452,
+      "reused": 3728
+    },
+    {
+      "reply": 5,
+      "attempts": 10,
+      "committed": 9,
+      "medianMs": 2771.0323135000363,
+      "committedMedianMs": 2668.484877000039,
+      "maxMs": 16429.425327999998,
+      "decisions": 58,
+      "over20": 0,
+      "maxPositions": 532,
+      "reused": 3800
+    },
+    {
+      "reply": 6,
+      "attempts": 9,
+      "committed": 9,
+      "medianMs": 3581.570474999986,
+      "committedMedianMs": 3581.570474999986,
+      "maxMs": 6156.713249000022,
+      "decisions": 41,
+      "over20": 0,
+      "maxPositions": 557,
+      "reused": 4289
+    },
+    {
+      "reply": 7,
+      "attempts": 9,
+      "committed": 9,
+      "medianMs": 2649.1189940000186,
+      "committedMedianMs": 2649.1189940000186,
+      "maxMs": 11196.531425000052,
+      "decisions": 41,
+      "over20": 0,
+      "maxPositions": 716,
+      "reused": 4347
+    },
+    {
+      "reply": 8,
+      "attempts": 9,
+      "committed": 8,
+      "medianMs": 4792.685632000008,
+      "committedMedianMs": 4649.2803484999895,
+      "maxMs": 43797.426653,
+      "decisions": 64,
+      "over20": 1,
+      "maxPositions": 780,
+      "reused": 4738
+    },
+    {
+      "reply": 9,
+      "attempts": 8,
+      "committed": 8,
+      "medianMs": 7173.7038119999925,
+      "committedMedianMs": 7173.7038119999925,
+      "maxMs": 14743.289921000018,
+      "decisions": 48,
+      "over20": 0,
+      "maxPositions": 773,
+      "reused": 5131
+    },
+    {
+      "reply": 10,
+      "attempts": 8,
+      "committed": 8,
+      "medianMs": 4323.823707499992,
+      "committedMedianMs": 4323.823707499992,
+      "maxMs": 8121.379748999956,
+      "decisions": 34,
+      "over20": 0,
+      "maxPositions": 803,
+      "reused": 5116
+    }
+  ],
+  "parity": {
+    "reference": "58a851be899339a28660842984d473d946da4a857a353dd95430398a1d1e5533",
+    "changed": []
+  }
+}
