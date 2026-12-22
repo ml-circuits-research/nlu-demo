@@ -1,0 +1,128 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "diagram-existing-toolVSS-replay": {
+      "id": "gpu-5ae8c6872ff8",
+      "exit": 0,
+      "logSha256": "3ce825092d2bd7b0871a070fd624035a4803deb0d5be6b21e777435884cdeacf",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh toolVSS replay diagram-existing"
+      ]
+    },
+    "diagram-existing-wireVSS-backward": {
+      "id": "gpu-c00c29602811",
+      "exit": 0,
+      "logSha256": "5dde67a6c169909763a7615c4165a8ef90f9cd00f184541ed4c2c80ea1b38a3a",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh wireVSS backward diagram-existing"
+      ]
+    },
+    "diagram-existing-wireVSS-replay": {
+      "id": "gpu-b9301727e38d",
+      "exit": 0,
+      "logSha256": "f320a972ed6fd7a32692c38739e123e87adaf662317a8ed793b85064dd080f5d",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh wireVSS replay diagram-existing"
+      ]
+    },
+    "diagram-toolVSS-backward": {
+      "id": "gpu-3d82ea6d0e55",
+      "exit": 0,
+      "logSha256": "0cf8fc3b3f56679729256341ee08fe221158b35b93607356d91ba03060dca0ad",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh toolVSS backward diagram"
+      ]
+    },
+    "diagram-toolVSS-replay": {
+      "id": "gpu-91828f5ab975",
+      "exit": 1,
+      "logSha256": "5bcf5b90533f9049dd2ba3239efbccb2ddf0306747138c2293551d44582eb6b5",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh toolVSS replay diagram"
+      ],
+      "preparationFailure": "Completed assembly, missing adjacent JSON prevented model loading. Stored ledger was copied beside the original weights for the retry."
+    },
+    "diagram-wireVSS-backward": {
+      "id": "gpu-7f62b68c5ccb",
+      "exit": 1,
+      "logSha256": "04d43e6604f5e1f75bef6ef180ea044fde9042cccd77fbeea6f1318a5ebcd43d",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh wireVSS backward diagram"
+      ],
+      "preparationFailure": "Completed assembly, missing adjacent JSON prevented model loading. Stored ledger was copied beside the original weights for the retry."
+    },
+    "diagram-wireVSS-replay": {
+      "id": "gpu-6673074516cf",
+      "exit": 1,
+      "logSha256": "8f9a67882e2a93415522153679e6343317e491e9f45b6a1d7ec24701d82d5eeb",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh wireVSS replay diagram"
+      ],
+      "preparationFailure": "Completed assembly, missing adjacent JSON prevented model loading. Stored ledger was copied beside the original weights for the retry."
+    },
+    "interruptions-toolVSS-backward": {
+      "id": "gpu-94fa80dd1fed",
+      "exit": 0,
+      "logSha256": "7ce52454dbac30adf4718076761d689107edaa3fc47c99919165c63f7589d7d4",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh toolVSS backward interruptions"
+      ]
+    },
+    "interruptions-toolVSS-replay": {
+      "id": "gpu-6b0723369148",
+      "exit": 0,
+      "logSha256": "e507621fe9dddc0d4e0f7ceed8196729f0892393768dad4121ae4f847d738e81",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh toolVSS replay interruptions"
+      ]
+    },
+    "interruptions-wireVSS-backward": {
+      "id": "gpu-8ff60f79108b",
+      "exit": 0,
+      "logSha256": "55aed9f074f85dc042d509d85bee527c54cfc41e69cb5d2f66f2df6b8540816b",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh wireVSS backward interruptions"
+      ]
+    },
+    "interruptions-wireVSS-replay": {
+      "id": "gpu-d5d83490460c",
+      "exit": 0,
+      "logSha256": "57b08fdee0fc81a135bea0818e5c58da88b0ffac0bc815fc8fcb9d20a64dcfe6",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh wireVSS replay interruptions"
+      ]
+    },
+    "knowledge-toolVSS-backward": {
+      "id": "gpu-66caf101b3b0",
+      "exit": 0,
+      "logSha256": "236b80f856615ec4ee755d24554ea0a17f309057390a1913ebae3a3ac141d9f8",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh toolVSS backward knowledge"
+      ]
+    },
+    "knowledge-toolVSS-replay": {
+      "id": "gpu-1da40cbe612d",
+      "exit": 0,
+      "logSha256": "22f17643a21034ea035aaca4f35eefe2093faca57f82f729bfafec1f4d681a63",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh toolVSS replay knowledge"
+      ]
+    },
+    "knowledge-wireVSS-backward": {
+      "id": "gpu-8874af939110",
+      "exit": 0,
+      "logSha256": "44507a407f0eb9cac6f0281b41fa17bfe8c1243eb8517ba151d5c98dbc528ed5",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh wireVSS backward knowledge"
+      ]
+    },
+    "knowledge-wireVSS-replay": {
+      "id": "gpu-d23e0517af49",
+      "exit": 0,
+      "logSha256": "1b33fe7d668f82081f293cc97daaacb54666a5f556f869edb55031c9836ddd3f",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/blend31/run.sh wireVSS replay knowledge"
+      ]
+    }
+  }
+}

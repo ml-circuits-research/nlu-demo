@@ -1,0 +1,85 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "diagram-toolVSS-input1": {
+      "id": "gpu-417f284d61df",
+      "exit": 0,
+      "logSha256": "01fc45d57424ffacca2ed8c3e36e7ca74666874292a50bbda76e79999ca1b2e4",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh toolVSS input1 diagram"
+      ]
+    },
+    "diagram-toolVSS-input4": {
+      "id": "gpu-8a160998052d",
+      "exit": 0,
+      "logSha256": "83b6985787160a1db5c8b4a51b23f6e81d122f749e7b38e09f42de98d72ed9b3",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh toolVSS input4 diagram"
+      ]
+    },
+    "diagram-toolVSS-input5": {
+      "id": "gpu-a2469ea2193d",
+      "exit": 0,
+      "logSha256": "62dcc44347ba1c65aebf9185fac23b7a9d374cd7d4235edc31be8a6043987326",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh toolVSS input5 diagram"
+      ]
+    },
+    "diagram-wireVSS-input1": {
+      "id": "gpu-3ad46bbce524",
+      "exit": 0,
+      "logSha256": "68163bee51bb1a80f5f7265fa7dd430d610858bde46ecbd9d6d492ebdb395169",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh wireVSS input1 diagram"
+      ]
+    },
+    "diagram-wireVSS-input4": {
+      "id": "gpu-aaadebe3a88d",
+      "exit": 0,
+      "logSha256": "59101df9c98a360e7e5357027d9c1d2420acc8f3a0cd83c05a8588b1a60085c0",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh wireVSS input4 diagram"
+      ]
+    },
+    "diagram-wireVSS-input5": {
+      "id": "gpu-6b217ebf0c27",
+      "exit": 0,
+      "logSha256": "3cd86db2f8077c0f81ed86b238da84464981a9d6234ba0c57ac60d8eba2b8e81",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh wireVSS input5 diagram"
+      ]
+    },
+    "interruptions-toolVSS-input1": {
+      "id": "gpu-27b96463c950",
+      "exit": 0,
+      "logSha256": "edc19ffacda18808627e8b918d36dfed0869ccd1b7477439f44d6f73e738cd53",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh toolVSS input1 interruptions"
+      ]
+    },
+    "interruptions-wireVSS-input1": {
+      "id": "gpu-f379d17f4103",
+      "exit": 0,
+      "logSha256": "7501d953a5d1398a51c84e663b22ad8f4ac7f3dc8627a4a707e1e05810190027",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh wireVSS input1 interruptions"
+      ]
+    },
+    "knowledge-toolVSS-input1": {
+      "id": "gpu-6f6e274aa24b",
+      "exit": 0,
+      "logSha256": "67ce7e78fac6d8b8d9179268831a7c10bd6a00957742d10899fc0384f08782f9",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh toolVSS input1 knowledge"
+      ]
+    },
+    "knowledge-wireVSS-input1": {
+      "id": "gpu-f27740c58455",
+      "exit": 0,
+      "logSha256": "f4a138c59c9db94b7ea7c26f3b7251d49e9f8b9303d53adb652b9cfac835181a",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/fit31/run.sh wireVSS input1 knowledge"
+      ]
+    }
+  }
+}
