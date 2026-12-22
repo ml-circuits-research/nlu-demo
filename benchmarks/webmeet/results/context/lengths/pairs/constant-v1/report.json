@@ -1,0 +1,201 @@
+{
+  "split": "development",
+  "family": "constant-v1",
+  "seed": 731,
+  "resamples": 10000,
+  "visitorPairs": 108,
+  "inputs": {
+    "nlu-demo/benchmarks/webmeet/cases/context/lengths/paired.jsonl": "37c7dde241be134dbcab89533cdb42b803b9f229e84a49ffab743d94e3cb86e2",
+    "nlu-demo/benchmarks/webmeet/results/context/visitors/preregistration.md": "c296ad88baeb828e13e7e2a70b892e951f56364efed41ee387739a35c83e901f",
+    "wireVM-webmeet/tests/lineage/interview-cohort/counts.json": "2ee96b1ec83d9ec7eae180c70ecee1284ae341d4c63446ffb78416a43cdbb05e",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-a.jsonl": "f3067b4718aaf94453074ea13748c1e2a1e6656be5216eed19ec9e2754b64ca2",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-b.jsonl": "3ee5cc2f55e76ece56aecdac944e354cd1dc8f89674b4cd045b2d2e6b86419b5",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-c.jsonl": "fe28dca273d1eba1629f2725c45d1811cae40fdac6ec75fb5ef66533edeb9dfb",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/balanced.jsonl": "0bcce6eedd0b2c9804588daf4067870c4d0429fc52ee657b8102051ce3a38fe2",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/readings.jsonl": "2621a8a86060ff02788b3e7d1a8fb2ca7c430311219665121c2ff536c90a4a3e",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/constant-v1/wireVSS-constant-copied.jsonl": "e3ea98df275fd3ba1f1d0cd43eb5bb6d35b06f113492ad1e4588005cff0db8a6",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/constant-v1/wireVSS-constant-copied.json": "13fecdb0405864b00a8947e6aa49f99ccfd96368a03eecff96e2dea652cc99f3",
+    "wireVM-webmeet/models/wireVSS/weights/candidates/constant-v1/wireVSS-constant-copied.zip": "eff0b8818ab78c5a9fa88416071ad5c65b2c566529793b8dea3feb2c76d2b8d9",
+    "nlu-demo/benchmarks/webmeet/results/context/lengths/pairs/constant-v1/toolVSS-constant-sum.jsonl": "3ac91a76cc7865d1aa6cd058d2c5a19b1c5d43546278f13580fec16cb1756113",
+    "wireVM-webmeet/models/toolVSS/weights/candidates/constant-v1/toolVSS-constant-sum.json": "f580fc86250b74faa2fab37d7003ebface68e23e48acd85d98e4eca4d429d8a5",
+    "wireVM-webmeet/models/toolVSS/weights/candidates/constant-v1/toolVSS-constant-sum.zip": "a19ef949bd69092825ca1bed99803e657eaf5a8a4b5ab2bfb0826aa2c6408198"
+  },
+  "results": {
+    "wireVSS-constant-copied": {
+      "weights": "eff0b8818ab78c5a9fa88416071ad5c65b2c566529793b8dea3feb2c76d2b8d9",
+      "short": {
+        "correct": 24,
+        "opposite": 27,
+        "balanced": 0,
+        "noEstimate": 25,
+        "blocked": 32,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 22,
+        "scheduled": 108,
+        "scored": 51,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 29,
+          "high": 22,
+          "majority": "low",
+          "majorityRight": 29
+        },
+        "predictedLow": 12,
+        "predictedHigh": 39,
+        "paired": {
+          "deltaPP": 3.92,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -14.63,
+            23.08
+          ]
+        },
+        "readerErrors": 0,
+        "modelDecisionsMade": 108,
+        "followUp": 46,
+        "extraObservations": 31
+      },
+      "long": {
+        "correct": 48,
+        "opposite": 31,
+        "balanced": 0,
+        "noEstimate": 1,
+        "blocked": 28,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 40,
+        "scheduled": 108,
+        "scored": 79,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 44,
+          "high": 35,
+          "majority": "low",
+          "majorityRight": 44
+        },
+        "predictedLow": 19,
+        "predictedHigh": 60,
+        "paired": {
+          "deltaPP": 10.13,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -4.17,
+            24.36
+          ]
+        },
+        "readerErrors": 3,
+        "modelDecisionsMade": 105,
+        "followUp": 79,
+        "extraObservations": 238
+      },
+      "bothCorrect": 13,
+      "shortOnly": 11,
+      "longOnly": 35,
+      "longMinusShort": {
+        "deltaPP": 22.22,
+        "emptyDraws": 0,
+        "intervalPP": [
+          10.19,
+          34.26
+        ]
+      }
+    },
+    "toolVSS-constant-sum": {
+      "weights": "a19ef949bd69092825ca1bed99803e657eaf5a8a4b5ab2bfb0826aa2c6408198",
+      "short": {
+        "correct": 3,
+        "opposite": 4,
+        "balanced": 0,
+        "noEstimate": 68,
+        "blocked": 33,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 3,
+        "scheduled": 108,
+        "scored": 7,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 5,
+          "high": 2,
+          "majority": "low",
+          "majorityRight": 5
+        },
+        "predictedLow": 5,
+        "predictedHigh": 2,
+        "paired": {
+          "deltaPP": 0.0,
+          "emptyDraws": 4,
+          "intervalPP": [
+            -42.86,
+            42.86
+          ]
+        },
+        "readerErrors": 0,
+        "modelDecisionsMade": 108,
+        "followUp": 35,
+        "extraObservations": 1
+      },
+      "long": {
+        "correct": 50,
+        "opposite": 43,
+        "balanced": 0,
+        "noEstimate": 0,
+        "blocked": 15,
+        "majorityCorrectAll": 54,
+        "majorityCorrectScored": 46,
+        "scheduled": 108,
+        "scored": 93,
+        "expected": {
+          "low": 54,
+          "high": 54,
+          "majority": "tie",
+          "majorityRight": 54
+        },
+        "scoredExpected": {
+          "low": 51,
+          "high": 42,
+          "majority": "low",
+          "majorityRight": 51
+        },
+        "predictedLow": 36,
+        "predictedHigh": 57,
+        "paired": {
+          "deltaPP": 4.3,
+          "emptyDraws": 0,
+          "intervalPP": [
+            -8.99,
+            18.09
+          ]
+        },
+        "readerErrors": 3,
+        "modelDecisionsMade": 105,
+        "followUp": 93,
+        "extraObservations": 269
+      },
+      "bothCorrect": 2,
+      "shortOnly": 1,
+      "longOnly": 48,
+      "longMinusShort": {
+        "deltaPP": 43.52,
+        "emptyDraws": 0,
+        "intervalPP": [
+          34.26,
+          52.78
+        ]
+      }
+    }
+  }
+}

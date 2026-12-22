@@ -1,0 +1,51 @@
+{
+  "trainingVisitors": 16,
+  "inputs": {
+    "sop-llm-dataset/datasets/common/simulation/authors/tables-v1/roster.jsonl": "46d56076307dee36feb6984dd84e0dc43ba8e9da25e3ecb4daaad657c5de5e6d",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-008/verified.jsonl": "e1b228b4244fb454acfec4c1b17a073ce2be8040b2970e583cac2115e242a585",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-016/verified.jsonl": "c60acce749390cd7e4e37a44fb82a2acffacf37e96b4465abaf043d701187a67"
+  },
+  "torch": "2.14.0+cu130",
+  "results": {
+    "tables-4": {
+      "rows": 104,
+      "high": 52,
+      "vocabulary": 5130,
+      "loss": 13.25014260904609,
+      "iterations": 26,
+      "maxGradient": 7.153010821991934e-07,
+      "trainDigest": "d7e69c71c09e0d8b666d18cc565d9bed11142dd89db974b69325ed51d2444b13",
+      "predictions": "605665b6fadab46c370f5445eef03b37925a1af3d52c5a020f949f5c43017336"
+    },
+    "tables-8": {
+      "rows": 208,
+      "high": 104,
+      "vocabulary": 9299,
+      "loss": 26.126872549283384,
+      "iterations": 33,
+      "maxGradient": 6.324201801882756e-06,
+      "trainDigest": "ddcda9f8e78ea430b7c14edd94aa463fc7613d54d3f77ea1ff2cbd92d6d149fd",
+      "predictions": "e297b655308f7571997cf64ee3bb0a8a1ae4c1b4bc13e3e40d2cc4ad45dae20e"
+    },
+    "visible": {
+      "rows": 892,
+      "high": 515,
+      "vocabulary": 31237,
+      "loss": 90.69738326864244,
+      "iterations": 52,
+      "maxGradient": 2.0346145620337916e-06,
+      "trainDigest": "c74409e35f2b72ded0e50b816d70797d3ee62c2f5c5e95a48505aa8d8fbae841",
+      "secondaryTraining": {
+        "high": 1436,
+        "low": 180
+      },
+      "predictions": "09e05f425842bb3b01bdc3ba4ab16f7385d74e0ef7c659966f0f64640f07760f"
+    }
+  },
+  "supplement": {
+    "preserved": "internal.json",
+    "sha256": "9f39161ba53de33af0dad060d0bba6e9410afd9407bb656c698a7db111003aa6",
+    "runner": "visible-supplement.py",
+    "scope": "visible only"
+  }
+}
