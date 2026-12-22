@@ -1,0 +1,9 @@
+# Internal grouped curve · review 24
+
+Use all 100 fictional training visitors. This is a new internal diagnostic after detecting repeated replies in the previous two internal curves. The old runs and their failures stay intact. Grouping is fixed before fitting. Connect both members of every assigned pair and all visitors sharing the SHA-256 of a reply, including replies without a direction. Use entire connected groups in each partition.
+
+Hold each group out once. Shuffle the other groups with Python Random(731) in sorted test group order. In that order take whole groups that fit each cumulative target of 8, 16 and 36 visitors, retaining the smaller training sample at each step. The final point uses everyone except the test group. Fitting on all 100 while holding out part of that same group is impossible. Report training size ranges, the number of held-out visitors and replies, and correct and opposite counts. Each assigned direction is scored exactly once per stage. Use the intended direction on the original visitor sheet and the same binary word and bigram count reader as the original split. Exclude unassigned directions from fitting and scoring. Report the subset also confirmed by both blind readers separately, without selecting training data on it.
+
+All cases are from training. The author knew the sheet and shared prompts may make the task much easier than a real interview. Grouping prevents literal repeats across the split but cannot rule out common style or semantic paraphrases. The upper endpoint and visitor mix vary with the held-out group. No comparison here justifies changing or publishing a policy.
+
+Run `python scripts/context/grouped-curve.py plan` and commit the plan. Use pworker for `python scripts/context/grouped-curve.py fit`. Recount using `report` and `check`.
