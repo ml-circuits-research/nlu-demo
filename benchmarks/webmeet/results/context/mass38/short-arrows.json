@@ -1,0 +1,272 @@
+{
+  "stage": "arrows",
+  "sources": {
+    "cases/context/clutter/requests.jsonl": "9ca48d7ce1d48db94ae1842e7f5c8cf251303af142f4ee91dd75ec79e8b4be40",
+    "cases/context/invariance35/goals.jsonl.gz": "99efeb4d570faf96290f762bcb5bdd7fa15de45cc8d69e563a1047729eee761b",
+    "cases/context/invariance35/inputs.jsonl.gz": "2ff6634da6ce07fcdc6a6483fc3591f795dee0ade4c77da1867902bfe8da9339",
+    "scripts/context/clutter-check.mjs": "38f471d0ca131db4e45b3c03fba39d973afbbbd0a834241a07220556c158e0b2",
+    "results/context/stories35/controls/toolVSS-mass38-arrows-731/diagram.jsonl": "057a9cdb4ac90f1547e24583abceff004500a62d9e02996350a56ce5a00cb0c4",
+    "results/context/stories35/controls/wireVSS-mass38-arrows-731/diagram.jsonl": "fb3909993c236888dbd73d876e3a8f094f327a88b3bc5bde6d9180ab71b520fe"
+  },
+  "diagnosticSha256": "8923e5023d11dc4e76756a51ddbeca297fe3fc75178ef27887cc8b61e680663f",
+  "models": {
+    "toolVSS": {
+      "key": "toolVSS-mass38-arrows-731",
+      "weights": "23610f1f729369eb73f5d3e959c3337245334e5ef9b8acb99f9a8681bf460a4d",
+      "n": 300,
+      "invoked": 300,
+      "officialPass": 44,
+      "accepted": 260,
+      "rawAllExact": 42,
+      "lookupCalls": 48,
+      "leadingLookupRequests": 26,
+      "labelPresent": {
+        "n": 411,
+        "right": 93,
+        "multiword": {
+          "n": 148,
+          "right": 21,
+          "lookup": {
+            "full": 8,
+            "oneWord": 4,
+            "other": 3,
+            "noLookup": 133
+          }
+        },
+        "oneWordName": {
+          "n": 263,
+          "right": 72,
+          "lookup": {
+            "full": 27,
+            "oneWord": 0,
+            "other": 11,
+            "noLookup": 225
+          }
+        }
+      },
+      "byColour": null,
+      "byPosition": null,
+      "singleTarget": {
+        "n": 200,
+        "right": 45,
+        "multiword": {
+          "n": 98,
+          "right": 15,
+          "lookup": {
+            "full": 0,
+            "oneWord": 0,
+            "other": 3,
+            "noLookup": 95
+          }
+        },
+        "oneWordName": {
+          "n": 102,
+          "right": 30,
+          "lookup": {
+            "full": 0,
+            "oneWord": 0,
+            "other": 0,
+            "noLookup": 102
+          }
+        }
+      },
+      "singles": {
+        "n": 200,
+        "issued": 199,
+        "tool": 187,
+        "operation": 184,
+        "nodes": 45,
+        "operationAndNodes": 42,
+        "exact": 40,
+        "valueDenominator": 200,
+        "value": 178,
+        "operationAndValue": 176
+      },
+      "arrows": {
+        "n": 50,
+        "issued": 50,
+        "tool": 49,
+        "operation": 49,
+        "nodes": 4,
+        "operationAndNodes": 4,
+        "exact": 4,
+        "valueDenominator": 0,
+        "value": 0,
+        "operationAndValue": 0
+      },
+      "pairs": {
+        "n": 50,
+        "officialPass": 0,
+        "firstRawExact": 2,
+        "first": {
+          "n": 50,
+          "issued": 50,
+          "tool": 34,
+          "operation": 32,
+          "nodes": 6,
+          "operationAndNodes": 4,
+          "exact": 2,
+          "valueDenominator": 43,
+          "value": 24,
+          "operationAndValue": 23
+        },
+        "second": {
+          "n": 50,
+          "issued": 32,
+          "tool": 25,
+          "operation": 22,
+          "nodes": 4,
+          "operationAndNodes": 4,
+          "exact": 3,
+          "valueDenominator": 46,
+          "value": 18,
+          "operationAndValue": 17
+        },
+        "secondGivenFirstExact": {
+          "n": 2,
+          "issued": 1,
+          "tool": 1,
+          "operation": 1,
+          "nodes": 0,
+          "operationAndNodes": 0,
+          "exact": 0,
+          "valueDenominator": 1,
+          "value": 0,
+          "operationAndValue": 0
+        },
+        "reversedRawExact": 0,
+        "bothActionsExact": 0,
+        "extraCalls": 1
+      }
+    },
+    "wireVSS": {
+      "key": "wireVSS-mass38-arrows-731",
+      "weights": "0d9879ccdce30f0b78ec0a013abee6ea62b8aa15a1504c3cd6bb36d4c66cd4c8",
+      "n": 300,
+      "invoked": 300,
+      "officialPass": 67,
+      "accepted": 264,
+      "rawAllExact": 61,
+      "lookupCalls": 36,
+      "leadingLookupRequests": 20,
+      "labelPresent": {
+        "n": 411,
+        "right": 129,
+        "multiword": {
+          "n": 148,
+          "right": 15,
+          "lookup": {
+            "full": 1,
+            "oneWord": 5,
+            "other": 3,
+            "noLookup": 139
+          }
+        },
+        "oneWordName": {
+          "n": 263,
+          "right": 114,
+          "lookup": {
+            "full": 19,
+            "oneWord": 0,
+            "other": 9,
+            "noLookup": 235
+          }
+        }
+      },
+      "byColour": null,
+      "byPosition": null,
+      "singleTarget": {
+        "n": 200,
+        "right": 57,
+        "multiword": {
+          "n": 98,
+          "right": 13,
+          "lookup": {
+            "full": 0,
+            "oneWord": 0,
+            "other": 2,
+            "noLookup": 96
+          }
+        },
+        "oneWordName": {
+          "n": 102,
+          "right": 44,
+          "lookup": {
+            "full": 0,
+            "oneWord": 0,
+            "other": 2,
+            "noLookup": 100
+          }
+        }
+      },
+      "singles": {
+        "n": 200,
+        "issued": 195,
+        "tool": 177,
+        "operation": 174,
+        "nodes": 57,
+        "operationAndNodes": 55,
+        "exact": 53,
+        "valueDenominator": 200,
+        "value": 167,
+        "operationAndValue": 164
+      },
+      "arrows": {
+        "n": 50,
+        "issued": 49,
+        "tool": 37,
+        "operation": 37,
+        "nodes": 11,
+        "operationAndNodes": 11,
+        "exact": 11,
+        "valueDenominator": 0,
+        "value": 0,
+        "operationAndValue": 0
+      },
+      "pairs": {
+        "n": 50,
+        "officialPass": 5,
+        "firstRawExact": 13,
+        "first": {
+          "n": 50,
+          "issued": 50,
+          "tool": 39,
+          "operation": 36,
+          "nodes": 18,
+          "operationAndNodes": 14,
+          "exact": 13,
+          "valueDenominator": 43,
+          "value": 28,
+          "operationAndValue": 28
+        },
+        "second": {
+          "n": 50,
+          "issued": 34,
+          "tool": 32,
+          "operation": 30,
+          "nodes": 12,
+          "operationAndNodes": 11,
+          "exact": 11,
+          "valueDenominator": 46,
+          "value": 23,
+          "operationAndValue": 23
+        },
+        "secondGivenFirstExact": {
+          "n": 13,
+          "issued": 11,
+          "tool": 10,
+          "operation": 10,
+          "nodes": 5,
+          "operationAndNodes": 5,
+          "exact": 5,
+          "valueDenominator": 10,
+          "value": 7,
+          "operationAndValue": 7
+        },
+        "reversedRawExact": 0,
+        "bothActionsExact": 5,
+        "extraCalls": 0
+      }
+    }
+  }
+}
