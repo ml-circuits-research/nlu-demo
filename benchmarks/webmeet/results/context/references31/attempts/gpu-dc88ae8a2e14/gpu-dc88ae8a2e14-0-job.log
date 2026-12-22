@@ -1,0 +1,22 @@
+Reader bc1d6e5432b88d91d2ef26a278f4d3e00682d4d12ce007930de210ed33544d6f 144 readings 0 errors
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '58144b82776e0e0dad2d1f6270503f099f45af86c47912ea6543f6e9e9a75e29'
+- '485f5ebffafa61aaffaa014fbf70790214279c2a6e139689fce5157e3b37849a'
+
+    at prepare (file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/references31/fixtures.mjs:59:12)
+    at async file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/references31/prepare.mjs:41:35 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '58144b82776e0e0dad2d1f6270503f099f45af86c47912ea6543f6e9e9a75e29',
+  expected: '485f5ebffafa61aaffaa014fbf70790214279c2a6e139689fce5157e3b37849a',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2
