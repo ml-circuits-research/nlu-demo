@@ -28,12 +28,13 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
 const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup)-731$/.exec(choice)
+const scoreFit=choice==='profile43-lookup-731'
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
 const reference=explicit??/^references33-input4-(full|follow)-(contrast|random)-(73[123])$/.exec(choice)
 const ordered=/^(order32|order33)-(repeat|scene|request)-(73[123])$/.exec(choice)
 const transfer=/^transfer33-(order32|order33)-(73[123])$/.exec(choice)
-const inputCondition=reference||bulk?'input4':ordered||transfer||balanced||pointer?'input1':experiment?.[2]??['input1','input4','input5'].find(k=>choice===k+suffix)
+const inputCondition=reference||bulk||scoreFit?'input4':ordered||transfer||balanced||pointer?'input1':experiment?.[2]??['input1','input4','input5'].find(k=>choice===k+suffix)
 const cohort=inputCondition?'exchanges-v1':newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
 const arm=cohort==='lexical-v1'?choice:cohort==='history-v1'?choice.split('-')[0]:'frozen'
 assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories','uniform','distinct'].includes(arm))
@@ -42,7 +43,7 @@ if(first)assert(policyConfig.bank.some(a=>a.id===first))
 const root=fileURLToPath(new URL('../../../../../',import.meta.url))
 const app=join(root,'nlu-demo/docs')
 const repo=join(root,'wireVM-webmeet')
-const study=bulk?'mass38':pointer?'profile37':balanced?'balanced34':explicit?'references34':reference?'references33':transfer?'transfer33':ordered?.[1]??experiment?.[1]??cohort
+const study=scoreFit?'profile43':bulk?'mass38':pointer?'profile37':balanced?'balanced34':explicit?'references34':reference?'references33':transfer?'transfer33':ordered?.[1]??experiment?.[1]??cohort
 const filename=pointer?mode+'-pointer-731':reference?[mode,'input4',reference[2],reference[3]].join('-'):mode+'-'+(study==='fit31'?choice.slice(6):choice)
 const suffixPath=reference?[study,reference[1],filename]:[study,filename]
 const registered=pointer||reference||balanced||ordered||transfer||study==='blend31'
@@ -57,7 +58,16 @@ assert.equal(pointer?record.params.mode:record.mode,mode)
 if(inputCondition){
   assert.equal(record.params.inputCondition,inputCondition)
   assert.equal(record.params.context,suffix.slice(1))
-  if(bulk){
+  if(scoreFit){
+    assert.equal(record.name,filename)
+    assert.equal(record.params.corpus,study)
+    assert.equal(record.params.seed,731)
+    assert.equal(record.params.frozen,true)
+    assert.equal(record.params.inputProjection,'pointer')
+    assert.deepEqual(record.params.scoreSlots,[269,273])
+    const parent=join(repo,'models',mode,'weights/candidates/mass38',mode+'-mass38-lookup-731.zip')
+    assert.equal(record.params.source,hash(await readFile(parent)))
+  }else if(bulk){
     assert.equal(record.name,filename)
     assert.equal(record.params.seed,731)
     assert.equal(record.params.corpus,'mass38-'+bulk[1])
