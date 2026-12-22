@@ -1,0 +1,594 @@
+{
+  "controls": {
+    "counts": {
+      "reproduced": 100,
+      "exactGain": 0,
+      "exactLoss": 0,
+      "successGain": 0,
+      "successLoss": 0,
+      "unexpectedGain": 0,
+      "unexpectedLoss": 0
+    },
+    "effectsGained": {},
+    "effectsLost": {},
+    "changedOrLinked": []
+  },
+  "independent": {
+    "counts": {
+      "reproduced": 100,
+      "exactGain": 0,
+      "exactLoss": 0,
+      "successGain": 0,
+      "successLoss": 0,
+      "unexpectedGain": 0,
+      "unexpectedLoss": 0
+    },
+    "effectsGained": {},
+    "effectsLost": {},
+    "changedOrLinked": []
+  },
+  "dependent": {
+    "counts": {
+      "reproduced": 100,
+      "exactGain": 1,
+      "exactLoss": 0,
+      "successGain": 1,
+      "successLoss": 0,
+      "unexpectedGain": 1,
+      "unexpectedLoss": 0
+    },
+    "effectsGained": {
+      "colour": 7,
+      "size": 2
+    },
+    "effectsLost": {
+      "colour": 3,
+      "rename": 1,
+      "size": 1,
+      "arrow": 1
+    },
+    "changedOrLinked": [
+      {
+        "id": "dependent-001",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 2
+          },
+          {
+            "status": "bound",
+            "circuit": 3,
+            "position": 4
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            false,
+            true
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-003",
+        "reason": [
+          {
+            "status": "unresolved",
+            "circuit": 2,
+            "position": 4
+          }
+        ],
+        "hits": [
+          [
+            false,
+            true
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-005",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 3
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-013",
+        "reason": [
+          {
+            "status": "unresolved",
+            "circuit": 2,
+            "position": 4
+          },
+          {
+            "status": "unresolved",
+            "circuit": 3,
+            "position": 6
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-020",
+        "reason": [
+          {
+            "status": "unresolved",
+            "circuit": 3,
+            "position": 5
+          },
+          {
+            "status": "unresolved",
+            "circuit": 4,
+            "position": 7
+          }
+        ],
+        "hits": [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-025",
+        "reason": [
+          {
+            "status": "unresolved",
+            "circuit": 3,
+            "position": 5
+          },
+          {
+            "status": "unresolved",
+            "circuit": 4,
+            "position": 7
+          }
+        ],
+        "hits": [
+          [
+            false,
+            false,
+            true,
+            true
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-028",
+        "reason": [
+          {
+            "status": "unresolved",
+            "circuit": 3,
+            "position": 2
+          }
+        ],
+        "hits": [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj3.shape",
+            "obj5 added"
+          ],
+          [
+            "obj3.shape",
+            "obj5 added"
+          ]
+        ]
+      },
+      {
+        "id": "dependent-031",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 2
+          }
+        ],
+        "hits": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj4 added"
+          ],
+          [
+            "obj4 added"
+          ]
+        ]
+      },
+      {
+        "id": "dependent-035",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 3
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-048",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 3
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-051",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 2
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-060",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 2
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-061",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 3
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-068",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 2
+          }
+        ],
+        "hits": [
+          [
+            false,
+            false
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj4 added"
+          ],
+          [
+            "obj4 added"
+          ]
+        ]
+      },
+      {
+        "id": "dependent-075",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 3,
+            "position": 5
+          }
+        ],
+        "hits": [
+          [
+            true,
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-083",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 3
+          },
+          {
+            "status": "unresolved",
+            "circuit": 3,
+            "position": 6
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false,
+            true,
+            false
+          ],
+          [
+            true,
+            false,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-085",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 2,
+            "position": 2
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          [
+            "obj5 added"
+          ]
+        ]
+      },
+      {
+        "id": "dependent-091",
+        "reason": [
+          {
+            "status": "bound",
+            "circuit": 3,
+            "position": 3
+          }
+        ],
+        "hits": [
+          [
+            true,
+            false,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj4 added"
+          ],
+          [
+            "obj4 added"
+          ]
+        ]
+      },
+      {
+        "id": "dependent-099",
+        "reason": [
+          {
+            "status": "unresolved",
+            "circuit": 2,
+            "position": 3
+          }
+        ],
+        "hits": [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      }
+    ]
+  }
+}
