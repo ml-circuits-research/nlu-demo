@@ -8,6 +8,7 @@ shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
 root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
 workspace = root.parents[4]
 families = {
+    "balance-v1": ("allscore", "askedscore"),
     "interleaved-v1": ("separate", "interleaved"),
     "return-v1": ("before", "after"),
     "input-v1": ("values", "pointer"),
@@ -22,6 +23,9 @@ families = {
     "tables-v2": ("tables100",),
 }
 designs = {
+    "balance-v1": "Compare target with equal total training coefficients. Half of the interview "
+                  "coefficients move to all authorized scores or only scores on the open dimension. "
+                  "The original objective still supervises every other action.",
     "interleaved-v1": "Use 16 training visitors and 380 interruption turns. In separate the commands "
                       "run with the matching question open outside its interview. In interleaved the "
                       "identical commands run in that interview. Resume from the resulting state.",
@@ -62,7 +66,7 @@ def candidates(family):
                 continue
             suffix = "split"
         controls = []
-        if family.startswith("tables") or family in ("arguments-v1","constant-v1","input-v1"):
+        if family.startswith("tables") or family in ("arguments-v1","constant-v1","input-v1","balance-v1"):
             controls.append(("consensus-v1", "target"))
             if family == "tables-v2":
                 controls.append(("tables-v1", "tables8"))

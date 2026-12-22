@@ -13,6 +13,7 @@ lines = lambda f: [json.loads(l) for l in f.read_bytes().splitlines()]
 TYPES = {"consensus-v1": ["target", "agreed", "complete"], "arguments-v1": ["previous"],
          "paired-v1": ["repeated", "pending"], "history-v1": ["uniform", "distinct"],
          "tables-v1": ["tables8"], "tables-v2": ["tables100"], "definitions-v1": ["defnone", "defasked", "defall"],
+         "balance-v1": ["allscore", "askedscore"],
          "interleaved-v1": ["separate", "interleaved"],
          "return-v1": ["before", "after"],
          "input-v1": ["values", "pointer"],
