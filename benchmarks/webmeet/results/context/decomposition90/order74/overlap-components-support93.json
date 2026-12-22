@@ -1,0 +1,933 @@
+{
+  "stage": "order74",
+  "baseline": "components",
+  "name": "support93",
+  "scope": "Seen development only. Existing exact and clean board grades. Repeats count matching operation and typed arguments in separate parts, regardless of intent. A changed receipt need not mean a visible difference.",
+  "script": "f88cb7181b065732ce6d6dad94989a64aa432ae5c7fa16ddd0b84dea4b2393c7",
+  "results": {
+    "controls": {
+      "source": "8c19d8298ce562229ccb5c7eb9f5beb49b217b3f223d4469db99cd7bac582425",
+      "trial": "4243df42284b565f895675ccc202920fe9d7bd4b40f717e8e59e790f01978963",
+      "counts": {
+        "oldRepeatMessages": 1,
+        "oldBothChanged": 1,
+        "oldRepeatCount": 1,
+        "old_exact": 63,
+        "old_success": 49,
+        "old_unexpected": 24,
+        "old_invoked": 100,
+        "oldRequestedMet": 49,
+        "oldRequested": 70,
+        "newRepeatMessages": 2,
+        "newBothChanged": 1,
+        "newRepeatCount": 3,
+        "new_exact": 67,
+        "new_success": 41,
+        "new_unexpected": 20,
+        "new_invoked": 100,
+        "newRequestedMet": 49,
+        "newRequested": 70,
+        "clean_lost": 16,
+        "success_lost": 11,
+        "exact_lost": 4,
+        "unexpected_gained": 4,
+        "exact_gained": 8,
+        "unexpected_lost": 8,
+        "success_gained": 3
+      },
+      "details": [
+        {
+          "id": "controls-001",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-005",
+          "success": "lost",
+          "exact": "lost",
+          "unexpected": "gained"
+        },
+        {
+          "id": "controls-007",
+          "newRepeats": [
+            {
+              "call": {
+                "type": "tool.draw-set",
+                "args": {
+                  "target": "obj2",
+                  "property": "p.colour",
+                  "value": "literal.green"
+                }
+              },
+              "first": [
+                0,
+                1
+              ],
+              "again": [
+                1,
+                2
+              ],
+              "bothChanged": false
+            },
+            {
+              "call": {
+                "type": "tool.draw-set",
+                "args": {
+                  "target": "obj2",
+                  "property": "p.colour",
+                  "value": "literal.green"
+                }
+              },
+              "first": [
+                0,
+                1
+              ],
+              "again": [
+                1,
+                3
+              ],
+              "bothChanged": false
+            }
+          ],
+          "exact": "gained",
+          "unexpected": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-010",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-022",
+          "oldRepeats": [
+            {
+              "call": {
+                "type": "tool.draw-scale",
+                "args": {
+                  "target": "obj2",
+                  "direction": "p.grow"
+                }
+              },
+              "first": [
+                0,
+                2
+              ],
+              "again": [
+                2,
+                2
+              ],
+              "bothChanged": true
+            }
+          ],
+          "newRepeats": [
+            {
+              "call": {
+                "type": "tool.draw-scale",
+                "args": {
+                  "target": "obj2",
+                  "direction": "p.grow"
+                }
+              },
+              "first": [
+                0,
+                2
+              ],
+              "again": [
+                2,
+                2
+              ],
+              "bothChanged": true
+            }
+          ]
+        },
+        {
+          "id": "controls-023",
+          "success": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-036",
+          "unexpected": "gained",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-047",
+          "unexpected": "lost"
+        },
+        {
+          "id": "controls-052",
+          "success": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-053",
+          "success": "lost",
+          "exact": "lost",
+          "oldHits": [
+            true
+          ],
+          "newHits": [
+            false
+          ]
+        },
+        {
+          "id": "controls-056",
+          "success": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-058",
+          "success": "gained",
+          "exact": "gained",
+          "oldHits": [
+            false
+          ],
+          "newHits": [
+            true
+          ]
+        },
+        {
+          "id": "controls-060",
+          "success": "lost",
+          "exact": "lost",
+          "unexpected": "gained"
+        },
+        {
+          "id": "controls-062",
+          "exact": "gained",
+          "unexpected": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-070",
+          "success": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-071",
+          "success": "gained",
+          "exact": "gained",
+          "unexpected": "lost"
+        },
+        {
+          "id": "controls-074",
+          "success": "gained",
+          "exact": "gained",
+          "unexpected": "lost"
+        },
+        {
+          "id": "controls-075",
+          "exact": "gained",
+          "unexpected": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-081",
+          "success": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-090",
+          "success": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-092",
+          "success": "lost",
+          "exact": "lost",
+          "unexpected": "gained"
+        },
+        {
+          "id": "controls-096",
+          "exact": "gained",
+          "unexpected": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-097",
+          "exact": "gained",
+          "unexpected": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-098",
+          "success": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "controls-100",
+          "clean": "lost"
+        }
+      ]
+    },
+    "independent": {
+      "source": "239d8f3d17b69a88f5215416c2bf3431b43993c7ccaf8bf0cd137327d4d384ea",
+      "trial": "5c406cb60613244fccdae3da276316216c6f8df85aed24ac34279b569b5fa6c9",
+      "counts": {
+        "oldRepeatMessages": 0,
+        "oldBothChanged": 0,
+        "oldRepeatCount": 0,
+        "old_exact": 39,
+        "old_success": 38,
+        "old_unexpected": 18,
+        "old_invoked": 100,
+        "oldRequestedMet": 204,
+        "oldRequested": 292,
+        "newRepeatMessages": 0,
+        "newBothChanged": 0,
+        "newRepeatCount": 0,
+        "new_exact": 30,
+        "new_success": 30,
+        "new_unexpected": 14,
+        "new_invoked": 100,
+        "newRequestedMet": 196,
+        "newRequested": 292,
+        "success_lost": 10,
+        "exact_lost": 11,
+        "unexpected_lost": 6,
+        "clean_lost": 10,
+        "clean_gained": 2,
+        "unexpected_gained": 2,
+        "success_gained": 2,
+        "exact_gained": 2
+      },
+      "details": [
+        {
+          "id": "independent-003",
+          "success": "lost",
+          "exact": "lost",
+          "oldHits": [
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "independent-004",
+          "unexpected": "lost",
+          "clean": "lost",
+          "oldHits": [
+            false,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "independent-007",
+          "success": "lost",
+          "exact": "lost",
+          "oldHits": [
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "independent-008",
+          "success": "lost",
+          "exact": "lost",
+          "clean": "lost",
+          "oldHits": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "independent-010",
+          "success": "lost",
+          "exact": "lost",
+          "oldHits": [
+            true,
+            true
+          ],
+          "newHits": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "independent-011",
+          "clean": "lost",
+          "oldHits": [
+            false,
+            true,
+            false
+          ],
+          "newHits": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "independent-014",
+          "oldHits": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "independent-020",
+          "success": "lost",
+          "exact": "lost",
+          "oldHits": [
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "independent-022",
+          "success": "lost",
+          "exact": "lost",
+          "oldHits": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            false,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "independent-028",
+          "oldHits": [
+            true,
+            true,
+            false
+          ],
+          "newHits": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "independent-030",
+          "clean": "gained"
+        },
+        {
+          "id": "independent-033",
+          "unexpected": "gained",
+          "clean": "lost",
+          "oldHits": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "independent-036",
+          "success": "gained",
+          "exact": "gained",
+          "unexpected": "lost",
+          "oldHits": [
+            false,
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "independent-038",
+          "success": "gained",
+          "exact": "gained",
+          "clean": "gained",
+          "oldHits": [
+            true,
+            false
+          ],
+          "newHits": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "independent-043",
+          "unexpected": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "independent-047",
+          "unexpected": "lost"
+        },
+        {
+          "id": "independent-052",
+          "oldHits": [
+            true,
+            false
+          ],
+          "newHits": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "independent-073",
+          "oldHits": [
+            true,
+            false,
+            false,
+            false
+          ],
+          "newHits": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "independent-074",
+          "success": "lost",
+          "exact": "lost",
+          "clean": "lost",
+          "oldHits": [
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "independent-076",
+          "clean": "lost"
+        },
+        {
+          "id": "independent-078",
+          "success": "lost",
+          "exact": "lost",
+          "unexpected": "gained"
+        },
+        {
+          "id": "independent-080",
+          "unexpected": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "independent-083",
+          "success": "lost",
+          "exact": "lost",
+          "oldHits": [
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "independent-085",
+          "unexpected": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "independent-090",
+          "success": "lost",
+          "exact": "lost",
+          "clean": "lost",
+          "oldHits": [
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "independent-091",
+          "oldHits": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "newHits": [
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "independent-094",
+          "exact": "lost",
+          "oldHits": [
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            false,
+            false,
+            true
+          ]
+        }
+      ]
+    },
+    "dependent": {
+      "source": "06616d6d8947e828a07890fec9660a9da920433b849fc712b30c85cdc0ae25c5",
+      "trial": "95f8e988a4ee99e17e90c39695ae5ecbc2d268ac7cf9ae948fa69433fc36ca8a",
+      "counts": {
+        "oldRepeatMessages": 0,
+        "oldBothChanged": 0,
+        "oldRepeatCount": 0,
+        "old_exact": 23,
+        "old_success": 22,
+        "old_unexpected": 24,
+        "old_invoked": 100,
+        "oldRequestedMet": 148,
+        "oldRequested": 282,
+        "newRepeatMessages": 0,
+        "newBothChanged": 0,
+        "newRepeatCount": 0,
+        "new_exact": 21,
+        "new_success": 20,
+        "new_unexpected": 22,
+        "new_invoked": 100,
+        "newRequestedMet": 156,
+        "newRequested": 282,
+        "success_lost": 3,
+        "exact_lost": 3,
+        "clean_lost": 9,
+        "unexpected_lost": 6,
+        "unexpected_gained": 4,
+        "clean_gained": 4,
+        "success_gained": 1,
+        "exact_gained": 1
+      },
+      "details": [
+        {
+          "id": "dependent-002",
+          "success": "lost",
+          "exact": "lost",
+          "clean": "lost",
+          "oldHits": [
+            true,
+            true
+          ],
+          "newHits": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dependent-007",
+          "clean": "lost",
+          "oldHits": [
+            false,
+            false,
+            true
+          ],
+          "newHits": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dependent-009",
+          "unexpected": "lost",
+          "oldHits": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "newHits": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dependent-010",
+          "exact": "lost",
+          "unexpected": "gained",
+          "oldHits": [
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dependent-017",
+          "oldHits": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dependent-018",
+          "clean": "gained"
+        },
+        {
+          "id": "dependent-021",
+          "unexpected": "lost",
+          "clean": "lost",
+          "oldHits": [
+            false,
+            false,
+            false
+          ],
+          "newHits": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "dependent-022",
+          "unexpected": "lost"
+        },
+        {
+          "id": "dependent-024",
+          "success": "lost",
+          "exact": "lost",
+          "unexpected": "gained",
+          "clean": "lost",
+          "oldHits": [
+            true,
+            true,
+            true
+          ],
+          "newHits": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dependent-027",
+          "success": "lost",
+          "clean": "lost"
+        },
+        {
+          "id": "dependent-032",
+          "clean": "lost"
+        },
+        {
+          "id": "dependent-033",
+          "unexpected": "gained",
+          "oldHits": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "newHits": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dependent-037",
+          "clean": "lost",
+          "oldHits": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "newHits": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dependent-039",
+          "oldHits": [
+            false,
+            false,
+            true
+          ],
+          "newHits": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dependent-045",
+          "unexpected": "lost"
+        },
+        {
+          "id": "dependent-046",
+          "oldHits": [
+            false,
+            false
+          ],
+          "newHits": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "dependent-050",
+          "unexpected": "gained",
+          "oldHits": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "newHits": [
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "dependent-060",
+          "oldHits": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "newHits": [
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "dependent-064",
+          "clean": "gained"
+        },
+        {
+          "id": "dependent-068",
+          "unexpected": "lost",
+          "oldHits": [
+            false,
+            false
+          ],
+          "newHits": [
+            true,
+            false
+          ]
+        },
+        {
+          "id": "dependent-077",
+          "success": "gained",
+          "exact": "gained",
+          "oldHits": [
+            false,
+            false,
+            false
+          ],
+          "newHits": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dependent-081",
+          "clean": "gained"
+        },
+        {
+          "id": "dependent-083",
+          "clean": "gained",
+          "oldHits": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "newHits": [
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dependent-090",
+          "clean": "lost"
+        },
+        {
+          "id": "dependent-091",
+          "unexpected": "lost",
+          "clean": "lost"
+        }
+      ]
+    }
+  }
+}
