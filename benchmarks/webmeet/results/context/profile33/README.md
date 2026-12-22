@@ -1,6 +1,6 @@
 # Can an interview start without interrupting other work?
 
-This is an experiment on visible development cases. We chose the six fit31 parents after seeing their drawing results. The first order of each had performed better on these boards than the earlier profile policies. Both versions of each model use the same trained object scorer and all 71 operations including STOP. Each model decides the plan and the arguments on its own. No public version changes here.
+This is an experiment on visible development cases. We chose the six fit31 parents after seeing their drawing results. The first order of each had performed better on these boards than the earlier profile policies. Both versions of each model use the same trained object scorer and all 71 tools plus STOP. Each model decides the plan and the arguments on its own. No public version changes here.
 
 ## What each row measures
 
