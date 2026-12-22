@@ -25,8 +25,14 @@ export async function orderedBuild({root,target,hash,release,params}){
   code=replaceOne(code,'strategy:nlu[reader],readings:1','strategy:nlu[reader],readings:1,includeSourceOrder:true')
   code=replaceOne(code,'input.push(prediction.candidates[0].sop)',
     'input.push(prediction.candidates[0].sop)\n        input.coordinates=[prediction.candidates[0].sourceOrder]')
-  const user=replaceOne(await readFile(studio,'utf8'),'input.map(sop=>reading(parse,sop))',
+  let user=replaceOne(await readFile(studio,'utf8'),'input.map(sop=>reading(parse,sop))',
     'input.map((sop,i)=>reading(parse,sop,input.coordinates?.[i]))')
+  user=replaceOne(user,'apiLines:result.apiLines,program:calls',
+    'receipts:result.receipts,apiLines:result.apiLines,program:calls')
+  user=replaceOne(user,'apiLines:result?.apiLines,trace:[]',
+    'receipts:result?.receipts,apiLines:result?.apiLines,trace:[]')
+  user=replaceOne(user,"text:'No change. '+error.message",
+    "text:result?.receipts?.some(r=>r.resolution?.decision==='ask')?result.response:'No change. '+error.message")
   code=replaceOne(code,'studio.mjs?v='+hash(await readFile(studio)).slice(0,16),
     'studio.mjs?v='+hash(user).slice(0,16))
   await writeFile(session,code)

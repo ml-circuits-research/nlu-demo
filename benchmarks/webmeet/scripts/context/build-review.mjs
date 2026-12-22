@@ -198,7 +198,12 @@ if(arm==='categories'){
 }
 // Identify the isolated model by its own catalog key even after a Pages upgrade.
 const active={[mode]:{...item,sha256:record.sha256}}
-const orderedFiles=record.params.sourceOrder?await orderedBuild({root,target,hash,release,params:record.params}):null
+const providers=(process.env.WEBMEET_REVIEW_PARAMETERS??'').split(',').filter(Boolean)
+assert(providers.every(k=>['size','property','name','lookup','arrow'].includes(k)))
+if(providers.length)assert(mode==='wireVSS'&&bulk&&record.params.nominalSpans)
+const reader=record.params.reader??(providers.length?JSON.parse(await readFile(join(root,'soplang-nlu/tests/fixtures/webmeet/source-order.json'))):null)
+const orderedFiles=record.params.sourceOrder||providers.length?
+  await orderedBuild({root,target,hash,release,params:{reader}}):null
 const built=orderedFiles?.manifest??release
 await writeFile(join(target,'build/manifest.mjs'),'export default '+JSON.stringify({...built,active})+'\n',{flag:'wx'})
 const files={}
@@ -221,6 +226,11 @@ const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files,...(
 if(inputCondition){
   for(const key of ['nominalSpans','sourceOrder','discussionFocus','partialResults']){
     if(record.params[key])spec[key]=true
+  }
+  if(providers.length){
+    spec.parameterRules=Object.fromEntries(providers.map(k=>[k,true]))
+    spec.partialResults=true
+    spec.discussionFocus=true
   }
   if(orderedFiles)spec.coordinates={reader:built.files['nlu/soplang-nlu.mjs'].sha256,session:orderedFiles.session,studio:orderedFiles.studio}
   if(record.params.scoreSlots)spec.scoreSlots=record.params.scoreSlots

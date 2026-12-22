@@ -26,7 +26,8 @@ export async function loadPolicy(key,parse,stage){
   for(const key of ['nominalSpans','sourceOrder','discussionFocus','partialResults']){
     if(review[key])base.host[key]=true
   }
-  if(review.sourceOrder&&!review.coordinates)throw Error('Missing review reader coordinates')
+  if(review.parameterRules)base.host.parameterRules=review.parameterRules
+  if((review.sourceOrder||review.parameterRules)&&!review.coordinates)throw Error('Missing review reader coordinates')
   const settings=JSON.parse(new TextDecoder().decode(await load('policy.json')))
   const active=await interviewPolicy(base,settings,{positions:4096})
   const runtime=arm==='uniform'||arm==='distinct'
