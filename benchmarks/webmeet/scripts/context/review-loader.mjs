@@ -79,9 +79,9 @@ export async function loadPolicy(key,parse,stage){
     policy.model.close=async()=>{try{await reader?.close()}finally{await close?.()}}
   }
   if(review.circuits){
-    if(review.circuits!=='components'||!review.sourceOrder||!runtime.remember)throw Error('Wrong circuit input')
+    if(!['components','linked'].includes(review.circuits)||!review.sourceOrder||!runtime.remember)throw Error('Wrong circuit input')
     const {installCircuits}=await import('./models/common/circuit-policy.mjs')
-    installCircuits(policy.model)
+    installCircuits(policy.model,undefined,{link:review.circuits==='linked'})
   }
   return policy
 }
