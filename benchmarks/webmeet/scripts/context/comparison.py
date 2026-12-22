@@ -9,6 +9,7 @@ root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"
 workspace = root.parents[4]
 families = {
     "refit-36": ("refit36",), "refit-100": ("refit100",),
+    "finish-v1": ("finish16",),
     "refit-v1": ("refit16",),
     "abstain-v1": ("control16", "abstain16"),
     "balance-v1": ("allscore", "askedscore"),
@@ -31,6 +32,8 @@ designs = {
                 "Compare to the same frozen policy before refitting and with 16 additional visitors.",
     "refit-100": "Refit only the shared current-value projection through visitor 100. "
                  "Compare the same base with no projection and all smaller refits.",
+    "finish-v1": "Reweight verified next questions after observations relative to continuing with another "
+                 "observation. Compare the same one-pass CPU control on the interleaved checkpoint.",
     "refit-v1": "Freeze the original interleaved weights and fit the existing current-value projection "
                 "on 892 approved scores for the requested dimension. Every argument uses that projection.",
     "abstain-v1": "One identical continuation of the interleaved checkpoint per arm. The revised "
@@ -89,6 +92,8 @@ def candidates(family):
             controls.extend([("interleaved-v1","interleaved"),("refit-v1","refit16")])
             if family=="refit-100":
                 controls.append(("refit-36","refit36"))
+        if family == "finish-v1":
+            controls.append(("abstain-v1","control16"))
         if family in ("refit-v1","abstain-v1"):
             controls.append(("interleaved-v1", "interleaved"))
         if family == "boundary-v1":

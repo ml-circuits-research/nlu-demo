@@ -12,6 +12,8 @@ audit = runpy.run_path(str(Path(__file__).with_name("interruptions.py")))
 root = audit["out"].parent
 family = sys.argv[1]
 members = {"interleaved-v1":["separate","interleaved"], "abstain-v1":["control16","abstain16"]}
+if family == "finish-v1":
+    members = {"abstain-v1":["control16"],"finish-v1":["finish16"]}
 if family == "refit-v1":
     members = {"interleaved-v1": ["interleaved"], "refit-v1": ["refit16"]}
 visitors = {"refit-36":36, "refit-100":100}.get(family,16)

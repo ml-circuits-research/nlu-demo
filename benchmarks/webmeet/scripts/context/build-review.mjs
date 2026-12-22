@@ -12,7 +12,7 @@ const agreed=['agreed','target','complete'].map(k=>k+(mode==='wireVSS'?'-copied'
 const suffix=mode==='wireVSS'?'-copied':'-sum'
 const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'history-v1'],['distinct'+suffix,'history-v1'],['repeated'+suffix,'paired-v1'],['pending'+suffix,'paired-v1'],
   ...['36','100'].map(n=>['refit'+n+suffix,'refit-'+n]),
-  ['refit16'+suffix,'refit-v1'],['control16'+suffix,'abstain-v1'],['abstain16'+suffix,'abstain-v1'],
+  ['finish16'+suffix,'finish-v1'],['refit16'+suffix,'refit-v1'],['control16'+suffix,'abstain-v1'],['abstain16'+suffix,'abstain-v1'],
   ['allscore'+suffix,'balance-v1'],['askedscore'+suffix,'balance-v1'],
   ['separate'+suffix,'interleaved-v1'],['interleaved'+suffix,'interleaved-v1'],
   ['before'+suffix,'return-v1'],['after'+suffix,'return-v1'],
