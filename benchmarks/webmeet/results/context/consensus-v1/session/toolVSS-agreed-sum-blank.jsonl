@@ -1,0 +1,4 @@
+{"mode":"toolVSS","arm":"frozen","weights":"1f5f894d0b8bb5d5ac068a09d87605659599df614130fc4b7b93b603ff9b76cf","uncreditedQuestion":null}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"@t1 tool.knowledge-find query=$literal.spring source=$knowledge.places\n@t2 tool.profile-observe axis=$axis.craft score=$score.2 source=$source.1.u0.x3\n@t3 tool.profile-ask action=$action.continue","text":"No change. Empty plan","status":"refused","nodes":[]}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.knowledge-find query=$literal.Orchard source=$knowledge.general\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.habitat direction=$direction.value","text":"No change. No evidence for that field and direction","status":"refused","nodes":[]}
+{"say":"Make Orchard blue.","invoked":true,"calls":"","text":"No change. Missing argument for target","status":"refused","nodes":[]}
