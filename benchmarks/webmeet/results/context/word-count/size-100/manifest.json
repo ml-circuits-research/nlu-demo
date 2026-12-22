@@ -1,0 +1,129 @@
+{
+  "trainingVisitors": 100,
+  "inputs": {
+    "sop-llm-dataset/datasets/common/simulation/batches/consensus-v1/records.jsonl.gz": "06ef273a8358e399c22de058d1f95c5d7b02920155be69971bb9bda2d97cbfa4",
+    "sop-llm-dataset/datasets/common/simulation/batches/consensus-v1/manifest.json": "7632bc15161c14053edb742fa6aebb47199cb9667c7cd950258217f0ac9baa59",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-008/records.jsonl.gz": "ddb8d142fc190b8397e61981e94c8fe184d49f73b819ac5e05196ad8d118e905",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-008/manifest.json": "8f875b79c66a377cc7422a69ffa8d50adda7e1a881b00a75a56f3101ea6f656d",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-016/records.jsonl.gz": "d5b1d30978d2be36c0e3f0d861d16da4b4a5c5777ab93824b0c90716f34624bf",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-016/manifest.json": "01aa4db9cd442493f140b92cc95003265803890f3926476a20731c836ed63ff1",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-036/records.jsonl.gz": "b2a1410004152d1fc9bf135f4e5027518ed4f7682abce707cef8133fa631faff",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-036/manifest.json": "ef9358a844723158c88cea02b994c47825167258cd57d1f998b6122558a3e218",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-056/records.jsonl.gz": "e97e4658c3ce05d070c0aa2423aef88909c7e49cab357488a7dce0917ebe48e1",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-056/manifest.json": "adb7ac5c63206456f7c8948260a49f442a3f64db78363707ed8836d8c1f523fd",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-076/records.jsonl.gz": "ede62231a8852265146c2cb4a0efaa18e045ee9e4016c68338289a6c236f1a2d",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-076/manifest.json": "312fe32b2763edfeaebb76f1542cf1941404d33007645b95ad264607cf2ec7ac",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-100/records.jsonl.gz": "ccd2fbb4b59a4a09c55d7cb0e07510cec18ceb0b98bff0858ed67a66bf2413c6",
+    "sop-llm-dataset/datasets/common/simulation/batches/tables-v1-100/manifest.json": "41cc0070380eb6faf0bcef52d19796b4cb78902289b3cfe003ae7be2db41dc26",
+    "nlu-demo/benchmarks/webmeet/results/context/visitors/preregistration.md": "c296ad88baeb828e13e7e2a70b892e951f56364efed41ee387739a35c83e901f",
+    "wireVM-webmeet/tests/lineage/interview-cohort/counts.json": "2ee96b1ec83d9ec7eae180c70ecee1284ae341d4c63446ffb78416a43cdbb05e",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-a.jsonl": "f3067b4718aaf94453074ea13748c1e2a1e6656be5216eed19ec9e2754b64ca2",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-b.jsonl": "3ee5cc2f55e76ece56aecdac944e354cd1dc8f89674b4cd045b2d2e6b86419b5",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/dev-c.jsonl": "fe28dca273d1eba1629f2725c45d1811cae40fdac6ec75fb5ef66533edeb9dfb",
+    "sop-llm-dataset/datasets/profiling/interview-v6/development/balanced.jsonl": "0bcce6eedd0b2c9804588daf4067870c4d0429fc52ee657b8102051ce3a38fe2",
+    "nlu-demo/benchmarks/webmeet/cases/context/lengths/paired.jsonl": "37c7dde241be134dbcab89533cdb42b803b9f229e84a49ffab743d94e3cb86e2",
+    "sop-llm-dataset/datasets/common/simulation/authors/tables-v1/roster.jsonl": "46d56076307dee36feb6984dd84e0dc43ba8e9da25e3ecb4daaad657c5de5e6d",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-008/verified.jsonl": "e1b228b4244fb454acfec4c1b17a073ce2be8040b2970e583cac2115e242a585",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-016/verified.jsonl": "c60acce749390cd7e4e37a44fb82a2acffacf37e96b4465abaf043d701187a67",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-036/verified.jsonl": "1353c098f5cc05b59cc7b20a26f40410f7d8fbe63b43caee8f635c358f394295",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-056/verified.jsonl": "11ee36196da82ae348b96150ed7ea45e1e0193ba0f84012ee7990559b8bcdb82",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-076/verified.jsonl": "ba841d024a2accf697ae9087f5366c230a13a96569520af5232a34056e7c1a20",
+    "sop-llm-dataset/datasets/common/simulation/tables/tables-v1/group-100/verified.jsonl": "dad558619012445d3b40e1ef6e8baa3ff01e0d0017f5ce90c3a801d3fa6d61a9"
+  },
+  "torch": "2.14.0+cu130",
+  "results": {
+    "visible": {
+      "rows": 3029,
+      "high": 1740,
+      "vocabulary": 81202,
+      "loss": 283.9930983676103,
+      "iterations": 74,
+      "maxGradient": 3.6144722644904093e-06,
+      "trainDigest": "424237039b74400111baff8b2a9db92245c2d0989fb24cc8439480b455ff8617",
+      "secondaryTraining": {
+        "high": 4394,
+        "low": 584
+      },
+      "predictions": "e01c1f6d565d7094d7809afbcedbdaa2cbef37822e4e13e2ddccb728dcd932ce"
+    }
+  },
+  "runner": "visible-100.py",
+  "original": {
+    "run": "gpu-0589a5d4f136",
+    "visible": "complete",
+    "internal": "stopped on train/test text overlap",
+    "overlaps": {
+      "4": {
+        "07f44d3a597d0242f04666eb00b69cbe62391a5a300051df36c6148a4e13494e": [
+          [
+            "table-003",
+            "community"
+          ],
+          [
+            "table-070",
+            "community"
+          ]
+        ]
+      },
+      "8": {
+        "07f44d3a597d0242f04666eb00b69cbe62391a5a300051df36c6148a4e13494e": [
+          [
+            "table-003",
+            "community"
+          ],
+          [
+            "table-070",
+            "community"
+          ]
+        ]
+      },
+      "16": {
+        "07f44d3a597d0242f04666eb00b69cbe62391a5a300051df36c6148a4e13494e": [
+          [
+            "table-003",
+            "community"
+          ],
+          [
+            "table-070",
+            "community"
+          ]
+        ]
+      },
+      "32": {
+        "07f44d3a597d0242f04666eb00b69cbe62391a5a300051df36c6148a4e13494e": [
+          [
+            "table-003",
+            "community"
+          ],
+          [
+            "table-070",
+            "community"
+          ]
+        ]
+      },
+      "64": {
+        "07f44d3a597d0242f04666eb00b69cbe62391a5a300051df36c6148a4e13494e": [
+          [
+            "table-003",
+            "community"
+          ],
+          [
+            "table-070",
+            "community"
+          ]
+        ],
+        "5f88d683d9b8563d5332de3216f1d73604a912cfa01c38f0bac90faf201b570d": [
+          [
+            "table-033",
+            "humanities"
+          ],
+          [
+            "table-086",
+            "humanities"
+          ]
+        ]
+      }
+    },
+    "script": "9fd8d43c76d5d9ac2c45a9227752bd71fe8f3ed02eb49880c41f50dcd5cfc51d"
+  }
+}
