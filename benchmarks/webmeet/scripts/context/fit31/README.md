@@ -33,3 +33,7 @@ python3 -B scripts/context/fit31/report.py --check
 ```
 
 [Direct calls](../../../results/context/fit31/direct.json) describe the first point at which a single expected edit is missed. [Names](../../../results/context/fit31/names.json) is an extra post-hoc breakdown based on stored rVSS syntax. An intact name is a complete string literal exactly equal to the target label. A connection requires both endpoint names. The other group includes case differences, fragmentation and missing labels. This distinction is useful for diagnosing errors. It is never given to the model and has no effect on the grade. The paired-history evaluation has a [separate runner](../references31/).
+
+## Continued training
+
+Pass `--web31` to each of the three recount commands to apply the same checks to [web31](../../../results/context/web31/). It compares the replay arm with the backward training arm on each schedule and writes the interpretation tables in `tables.md`. The evaluation data and grading functions stay shared.

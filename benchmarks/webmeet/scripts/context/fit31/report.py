@@ -11,8 +11,11 @@ web = Path(__file__).resolve().parents[3]
 root = web.parents[2]
 repo = root/'wireVM-webmeet'
 base = web/'results/context/exchanges'
-dest = web/'results/context/fit31'
-arms = ('random','contrast')
+web31 = '--web31' in sys.argv
+study = 'web31' if web31 else 'fit31'
+dest = web/'results/context'/study
+arms = ('replay','backward') if web31 else ('random','contrast')
+control, treatment = arms
 seeds = (731,732,733)
 partial = '--partial' in sys.argv
 check = '--check' in sys.argv
@@ -166,6 +169,8 @@ def collect():
         for condition in ('input1','input5','input4'):
             name = mode+'-'+condition
             ref = name+'-'+ctx
+            if web31:
+                name = mode+'-web31-'+condition
             old = original[ref]
             for filename,checksum in old['files'].items():
                 assert sha(base/ref/filename)==checksum
@@ -182,16 +187,21 @@ def collect():
                 effects[arm] = []
                 for seed in seeds:
                     key = f'{name}-{arm}-{seed}'
-                    file = repo/'models'/mode/'weights/candidates/fit31'/(key+'.json')
+                    file = repo/'models'/mode/'weights/candidates'/study/(key+'.json')
                     if partial and not file.exists():
-                        file = repo/'runs/fit31'/(key+'.json')
+                        file = repo/'runs'/study/(key+'.json')
                         if not file.exists():
                             continue
                     candidate = read(file)
                     params = candidate['params']
-                    assert params['source']==weights and params['seed']==seed and params['projection']==arm
+                    assert params['source']==weights and params['seed']==seed
                     assert params['inputCondition']==condition and candidate['mode']==mode
-                    assert drawn.setdefault(seed,params['draw'])==params['draw']
+                    if web31:
+                        assert candidate['name']==key and params['corpus']==arm
+                        assert drawn.setdefault((name,seed),params['schedule'])==params['schedule']
+                    else:
+                        assert params['projection']==arm
+                        assert drawn.setdefault(seed,params['draw'])==params['draw']
                     result = score(dest/key,candidate['sha256'],cases,previous)
                     if result:
                         runs[key]=result
@@ -201,7 +211,7 @@ def collect():
                             print(key,result['counts']['exact'],result['againstParent'])
             if not partial:
                 paired_summary[name] = {a+'-'+b:intervals(effects[a],effects[b])
-                    for a,b in [('contrast','random'),('random','parent'),('contrast','parent')]}
+                    for a,b in [(treatment,control),(control,'parent'),(treatment,'parent')]}
     if not partial:
         assert len(runs)==42 and len(paired_summary)==6
     return dict(runs=runs,comparisons=paired_summary)
@@ -244,14 +254,21 @@ def report(data):
            'bootstrap resamples of the three training draws and 300 shared commands with seed 731. It excludes '
            'backbone initialization variability and does not account for families of similar requests. '
            'The first two columns show the range of exact successes across seeds, out of 300.','']
-    txt.extend(table(['Input','Random','Contrast','Contrast − random, pp','95% interval','Contrast − parent, pp','95% interval']))
+    if web31:
+        txt = ['# Continued training on backward diagrams', '',
+               '[Study](README.md) · [Matched outcomes](counts.json) · [Recount](../../../scripts/context/fit31/)', '',
+               'The two continued fits share the same parent and training schedule for each seed. '
+               'The same 300 inspected development commands and final-board checks are used throughout.', '',
+               *txt[6:]]
+    txt.extend(table(['Input',control.title(),treatment.title(),f'{treatment.title()} − {control}, pp',
+                      '95% interval',f'{treatment.title()} − parent, pp','95% interval']))
     for prefix,group in data['comparisons'].items():
         ranges = []
         for arm in arms:
             values = [runs[f'{prefix}-{arm}-{seed}']['counts']['exact'] for seed in seeds]
             ranges.append(f'{min(values)} to {max(values)}')
         row = [prefix,*ranges]
-        for k in ('contrast-random','contrast-parent'):
+        for k in (treatment+'-'+control,treatment+'-parent'):
             d=group[k]
             row.extend([d['differencePP'],' to '.join(map(str,d['intervalPP']))])
         txt.append(line(row))
@@ -275,7 +292,7 @@ def report(data):
     txt.extend(['','## What could flatter these results?','',
                 'The admitted examples come from synthetic writers and a second reader. Successful round trips may '
                 'select easier language. Repeated draws of one diagram do not add independent speakers. A gain in '
-                'selecting objects on these boards does not by itself establish better conversation or planning.',''])
+                'editing these boards does not by itself establish better conversation or planning.',''])
     return '\n'.join(txt)
 
 
@@ -283,4 +300,4 @@ if __name__=='__main__':
     counted = collect()
     if not partial:
         output(dest/'counts.json',json.dumps(counted,indent=2)+'\n')
-        output(dest/'README.md',report(counted))
+        output(dest/('tables.md' if web31 else 'README.md'),report(counted))

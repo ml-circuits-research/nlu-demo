@@ -5,7 +5,10 @@ import {cases, board} from '../clutter.mjs'
 import {digest, fixtures} from '../clutter-meta.mjs'
 
 const root = new URL('../../../results/context/', import.meta.url)
-const out = new URL('fit31/direct.json',root)
+const web31 = process.argv.includes('--web31')
+const study = web31 ? 'web31' : 'fit31'
+const arms = web31 ? ['replay','backward'] : ['random','contrast']
+const out = new URL(study+'/direct.json',root)
 const partial = process.argv.includes('--partial')
 const expected = JSON.parse(readFileSync(new URL('exchanges/drawing-arguments.json', root)))
 const types = {
@@ -38,10 +41,11 @@ for(const [mode,suffix] of [['toolVSS','sum'],['wireVSS','copied']]){
   for(const i of [1,5,4]){
     const parent = mode+'-input'+i+'-'+suffix
     const names = [parent]
-    for(const arm of ['random','contrast'])for(const seed of [731,732,733])
-      names.push([mode,'input'+i,arm,seed].join('-'))
+    const prefix = web31 ? mode+'-web31' : mode
+    for(const arm of arms)for(const seed of [731,732,733])
+      names.push([prefix,'input'+i,arm,seed].join('-'))
     for(const name of names){
-      const file = new URL((name===parent?'exchanges/':'fit31/')+name+'/diagram.jsonl',root)
+      const file = new URL((name===parent?'exchanges/':study+'/')+name+'/diagram.jsonl',root)
       if(partial && !existsSync(file)) continue
       const lines = readFileSync(file,'utf8').trimEnd().split('\n')
       if(partial && lines.length!==300) continue

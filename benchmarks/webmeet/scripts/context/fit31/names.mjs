@@ -24,11 +24,12 @@ for (const c of cases){
 assert.equal(groups.intact.length+groups.other.length,250)
 console.log('Single edits by name visibility',groups.intact.length,groups.other.length)
 if(!process.argv.includes('--partition')){
-  const file = path => new URL('fit31/'+path,directory)
+  const study = process.argv.includes('--web31') ? 'web31' : 'fit31'
+  const file = path => new URL(study+'/'+path,directory)
   const direct = readFileSync(file('direct.json'))
   const results = {}
   for(const [key,rows] of Object.entries(JSON.parse(direct))){
-    const calls = readFileSync(new URL((key.endsWith('-sum')||key.endsWith('-copied')?'exchanges/':'fit31/')+
+    const calls = readFileSync(new URL((key.endsWith('-sum')||key.endsWith('-copied')?'exchanges/':study+'/')+
       key+'/diagram.jsonl',directory),'utf8').trimEnd().split('\n').map(JSON.parse)
     assert.equal(calls.length,300)
     assert(calls.every(r=>r.cache===cache && r.syntax===readings.get(r.id).syntaxSha256))
