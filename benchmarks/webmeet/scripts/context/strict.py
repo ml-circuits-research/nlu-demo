@@ -56,7 +56,7 @@ def measure(rows):
     covered = c["right"]+c["opposite"]
     assert signed+c["neutral"]+c["missing"]+c["excluded"] == c["all"]
     assert c["directional"]+c["empty"]+c["excluded"] == c["all"]
-    for key in ["right","opposite","unsupported","missing","neutral","status.blocked","attemptOnEmpty",
+    for key in ["all","directional","right","opposite","unsupported","missing","neutral","status.blocked","attemptOnEmpty",
                 "empty","committedAbstention","neutralOnEmpty","excluded","wordCorrectSame","wordCorrectAll"]:
         c[key] += 0
     c.update(signed=signed, covered=covered)
