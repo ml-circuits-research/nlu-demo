@@ -9,7 +9,10 @@ import {asset,manifest} from '../../../../../wireVM-webmeet/models/common/releas
 const [mode,choice,name,first]=process.argv.slice(2)
 const mixed=mode==='wireVSS'?['masked-copied','mixed-copied','mixed-relative','mixed-split']:['masked-sum','mixed-sum']
 const agreed=['agreed','target','complete'].map(k=>k+(mode==='wireVSS'?'-copied':'-sum'))
-const cohort=mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1'
+const suffix=mode==='wireVSS'?'-copied':'-sum'
+const newer=new Map([['repeated'+suffix,'paired-v1'],['pending'+suffix,'paired-v1'],
+  ['tables8'+suffix,'tables-v1'],['tables100'+suffix,'tables-v2']])
+const cohort=newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
 const arm=cohort==='lexical-v1'?choice:'frozen'
 assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories'].includes(arm))
 assert(/^[a-z0-9-]+$/.test(name))
