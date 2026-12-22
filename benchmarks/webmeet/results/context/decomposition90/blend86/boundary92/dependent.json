@@ -1,0 +1,67 @@
+{
+  "stage": "blend86",
+  "suite": "dependent",
+  "variant": "boundary92",
+  "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+  "cases": "9990d828ac1e85f98533756362053b0687292fdf582637b91cf805abd2105f5d",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "readings": "4f8d3002adc509d5e8736a8dff5167a736e266f86c03690bc1e4caf98030c5e0",
+  "rules": [
+    "arrow",
+    "name",
+    "property",
+    "size"
+  ],
+  "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+  "runner": "c61bd1c67a2c4563ccc0049690e994f3f352f3b94e825845d53b59df088d49c8",
+  "assembly": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+  "sources": {
+    "models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "models/common/circuit-policy.mjs": "cf551369bca38eef5b6a6e8e394e1a0117f2d8e8850f98f1fe9a753e8cd64a4a",
+    "models/common/circuit-link.mjs": "fe577b8188206bde2c317456c8fd3dea00f470fa79cfc9db95eacba8b337f91c",
+    "models/common/editor-execution.mjs": "773b580f2b02b3e54761a9107ce3ce4877ea37d1753c1217c63495b3a6cc8b38",
+    "models/common/exchanges.mjs": "856fc11bbfa19a466b8773f024e70a2ef6805601e5b0b170db575e2d026c5435",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "wireVMTools/diagram/parameters/anaphora.mjs": "577522b0f10d4eec4243f582063bd57e98f9cd0ce55aa69ff4a2a9f273dc7e90",
+    "wireVMTools/diagram/parameters/references.mjs": "3f4b73ad95d70a9964ed41070d502b8f9008f7eb92ee6d64ec6d5a876e3f907f",
+    "wireVMTools/diagram/parameters/scope.mjs": "33ccb379ebe70def12d63e53cdcdbc1872886f09dbd5b980c5c23e205b0c345d",
+    "wireVMTools/diagram/parameters/book.mjs": "02d461cbd096569f884a544590c4521c989e0cb06d75a1346a2de0269bc0824c",
+    "wireVMTools/diagram/draw.mjs": "9d1daf5a21d73a1701b50d68540831edc2967ab2754247aec896de481aac4c81",
+    "wireVMTools/diagram/lookup.mjs": "69a8f10b652e46c04ab80b1844eed000e4bfc1abd31929221db13d8fdaf47518",
+    "tools/simulation/load.mjs": "f8f77078db49407ae99d9e9d4681650f31def280d7724f8ae37f27ffeb0f2509",
+    "tools/simulation/boundary92/project.mjs": "067952d9d4601c8bcaa3d17ffb006055ce854ba8d570e53e62934e93efeb4f22"
+  },
+  "projector": {
+    "source": "tools/simulation/boundary92/project.mjs",
+    "digest": "067952d9d4601c8bcaa3d17ffb006055ce854ba8d570e53e62934e93efeb4f22",
+    "extra": {
+      "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+      "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+      "tests/lineage/simulation/boundary92/inputs.json": "a78ada291ea89591693049d09127bb4a4b4eed39f077cd69588891eb8a9b55ca",
+      "tests/lineage/simulation/boundary92/fit.json": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
+      "tests/lineage/simulation/boundary92/weights.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde"
+    }
+  },
+  "mode": "wireVSS",
+  "condition": "input4",
+  "nominalSpans": true,
+  "segmentValues": false,
+  "endpointHints": false,
+  "connectHints": false,
+  "raw": "28226112228387c9c9abc5c996660869c0c17e2319cfe36bee4d2e493bf8c416",
+  "n": 100,
+  "exact": 49,
+  "success": 48,
+  "requested": 282,
+  "achieved": 202,
+  "unexpected": 14,
+  "newProfile": 0,
+  "readerOrRuntimeFailures": 0,
+  "uninvoked": 0,
+  "partial": 12,
+  "sameCount": 58,
+  "totalRuns": 230
+}
