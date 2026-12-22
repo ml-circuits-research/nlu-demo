@@ -1,5 +1,7 @@
 # Complex drawing results at seed 731
 
+[Later continuations](continuations.md) · [Object and value projections](attachments.md) · [Missing structures and correlations](support.md)
+
 All four policies scored **0 of 84 exact turns** on their own boards and **0 of 84** on correct prefixes. Every policy ended with **0 of 14** complete final boards and **0 of 14** conversations correct throughout. This is a visible development panel, frozen in nlu-demo `6470d83` before prediction. [Visitor sentences and definitions](../../../cases/context/stories35/README.md) and [reproduction instructions](../../../scripts/context/stories35/README.md) apply to every row. The author inspected all sentences and expected results during panel development. No visitor messages were generated with the training writer.
 
 ## Where the plans fall short

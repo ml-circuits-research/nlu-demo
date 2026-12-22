@@ -4,6 +4,17 @@
 
 [Case library](../../cases/context/) · [Recount scripts](../../scripts/context/) · [Training records](https://github.com/ml-circuits-research/wireVM-webmeet/tree/main/tests/lineage/simulation) · [Synthetic board requests with every rejection](https://github.com/ml-circuits-research/sop-llm-dataset/tree/main/datasets/common/simulation/batches/backward31)
 
+## Complete requests and coverage
+
+| Question | Evidence |
+|---|---|
+| Can either model construct a diagram and keep editing it? | [14 conversations and controls](stories35/continuations.md) · [Alternative argument scores](stories35/attachments.md) |
+| Which complete requests were absent in training? | [Complex requests](stories35/support.md) · [Short edits](boardSupport36/) · [Enumerated graph types](https://github.com/ml-circuits-research/wireVM-webmeet/tree/main/tests/lineage/simulation/topology36/) |
+| Does an irrelevant change affect the prediction? | [Paired changes to requests and boards](invariance35/) |
+| What happens to the two arguments when the target changes? | [Earlier target](transfer32/) · [Transferring a projection](transfer33/) · [Ordering paired edits](order33/) |
+| Can a name also be a property? | [Balanced examples](balanced34/) · [History contrasts](references34/) |
+| Does the number of examples predict correct profile direction? | [Profile direction](profile37/) · [Counts by answer](profile37/exposure/) |
+
 ## Drawing from a prepared board
 
 Every run starts each of [300 visible commands](../../cases/context/clutter/requests.jsonl) on a six-node board. There are 250 single changes and 50 double changes. These tests do not measure drawing a complex graph from scratch. All three numbers in a cell are correct final boards in the order of training seeds 731, 732 and 733. Input 1 is the current board and current request.
