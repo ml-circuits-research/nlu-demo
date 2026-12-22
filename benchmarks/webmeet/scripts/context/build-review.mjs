@@ -11,6 +11,7 @@ const mixed=mode==='wireVSS'?['masked-copied','mixed-copied','mixed-relative','m
 const agreed=['agreed','target','complete'].map(k=>k+(mode==='wireVSS'?'-copied':'-sum'))
 const suffix=mode==='wireVSS'?'-copied':'-sum'
 const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'history-v1'],['distinct'+suffix,'history-v1'],['repeated'+suffix,'paired-v1'],['pending'+suffix,'paired-v1'],
+  ...['unused8','batch8','both8'].map(k=>[k+suffix,'boundary-v1']),
   ['constant'+suffix,'constant-v1'],['repeated8'+suffix,'combined-v1'],['pending8'+suffix,'combined-v1'],
   ['tables8'+suffix,'tables-v1'],['tables100'+suffix,'tables-v2']])
 const cohort=newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')

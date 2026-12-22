@@ -13,8 +13,9 @@ lines = lambda f: [json.loads(l) for l in f.read_bytes().splitlines()]
 TYPES = {"consensus-v1": ["target", "agreed", "complete"], "arguments-v1": ["previous"],
          "paired-v1": ["repeated", "pending"], "history-v1": ["uniform", "distinct"],
          "tables-v1": ["tables8"], "tables-v2": ["tables100"], "definitions-v1": ["defnone", "defasked", "defall"],
+         "boundary-v1": ["unused8", "batch8", "both8"],
          "constant-v1": ["constant"], "combined-v1": ["repeated8", "pending8"]}
-sizes = {"tables-v1": 8, "tables-v2": 100, "combined-v1": 8}
+sizes = {"tables-v1": 8, "tables-v2": 100, "boundary-v1": 8, "combined-v1": 8}
 
 
 def baseline(size, name):

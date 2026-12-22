@@ -8,6 +8,7 @@ shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
 root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
 workspace = root.parents[4]
 families = {
+    "boundary-v1": ("unused8", "batch8", "both8"),
     "constant-v1": ("constant",),
     "combined-v1": ("repeated8", "pending8"),
     "arguments-v1": ("previous",),
@@ -18,6 +19,9 @@ families = {
     "tables-v2": ("tables100",),
 }
 designs = {
+    "boundary-v1": "Use the same eight additional interviews as tables8. In unused8 a possible extra "
+                   "observation contributes only its probability on as yet unscored axes of the same turn. "
+                   "In batch8 each four new replies share an optimizer update. Both8 combines these changes.",
     "constant-v1": "Compare a preceding pointer with an all-ones input to the same projection. "
                    "The control has the same parameters but can learn only a shared offset.",
     "combined-v1": "Repeat the matched interruption experiment with the first four additional visitor pairs. "
@@ -50,6 +54,8 @@ def candidates(family):
             controls.append(("consensus-v1", "target"))
             if family == "tables-v2":
                 controls.append(("tables-v1", "tables8"))
+        if family == "boundary-v1":
+            controls.append(("tables-v1", "tables8"))
         if family == "constant-v1":
             controls.append(("arguments-v1", "previous"))
         if family == "combined-v1":
