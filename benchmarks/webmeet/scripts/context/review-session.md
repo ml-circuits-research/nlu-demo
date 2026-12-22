@@ -12,3 +12,13 @@ Use either toolVSS or wireVSS, then frozen, copy or categories. Use a fresh lowe
 Load the resulting `../wireVM-webmeet/runs/review/BUILD_ID/docs/session.mjs` with the same file transport as the other benchmarks. Run all model invocations through pworker. The [smoke program](smoke-review.mjs) shows how to set up file fetches and use `createSession('rvss','browser',stage,mode)`. Call `reset([])` for a blank board and `respond(message)` for each turn. Read the resulting board, committed observations and trace. Preserve all failed attempts. Score the initial fixture separately from a cold start. Do not send sealed material to the smoke program. Its requests are public and fixed.
 
 This is a review build for a single ongoing session. Export and restore of interview history across reloads are not tested. The optional fixture covers a single initial prompt. In the independent visitor benchmark, future questions are constrained by a public schedule. That benchmark and this autonomous session measure different things.
+
+## Three inputs with the complete board
+
+For the exchanges-v1 parents use `input1-copied`, `input5-copied` or `input4-copied` with wireVSS. Use the same numbers with `-sum` for toolVSS. These refer to world and current input, world plus previous requests, and world plus previous requests and committed replies respectively. Each includes the current request. These models read syntax with the pinned rVSS archive, without prefix caching.
+
+```sh
+node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS input4-copied sample-exchanges optimism
+```
+
+[Smoke log for all six parents](../../results/context/web31/review-loader/gpu-2d1b68c5f6b8.jsonl) records the three fixed public prompts and the weight hashes. Relative paths replace the local workspace prefix. A true invoked flag checks wiring only.

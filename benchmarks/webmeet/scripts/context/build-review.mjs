@@ -25,7 +25,8 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ...['unused8','batch8','both8'].map(k=>[k+suffix,'boundary-v1']),
   ['constant'+suffix,'constant-v1'],['repeated8'+suffix,'combined-v1'],['pending8'+suffix,'combined-v1'],
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
-const cohort=newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
+const inputCondition=['input1','input4','input5'].find(k=>choice===k+suffix)
+const cohort=inputCondition?'exchanges-v1':newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
 const arm=cohort==='lexical-v1'?choice:cohort==='history-v1'?choice.split('-')[0]:'frozen'
 assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories','uniform','distinct'].includes(arm))
 assert(/^[a-z0-9-]+$/.test(name))
@@ -40,7 +41,12 @@ const hash=s=>createHash('sha256').update(s).digest('hex')
 assert.equal(hash(bytes),record.sha256)
 assert.equal(record.params.arm,arm)
 assert.equal(record.mode,mode)
-if(cohort!=='lexical-v1')assert.equal(record.params.corpus+'-'+record.params.context,choice)
+if(inputCondition){
+  assert.equal(record.params.inputCondition,inputCondition)
+  assert.equal(record.params.context,suffix.slice(1))
+  assert.equal(record.params.corpus,'interleaved')
+  assert(!cache,'These exchange fits were evaluated without a prefix cache')
+}else if(cohort!=='lexical-v1')assert.equal(record.params.corpus+'-'+record.params.context,choice)
 const out=resolve(repo,'runs','review',name)
 await mkdir(dirname(out),{recursive:true})
 await mkdir(out)
@@ -82,6 +88,12 @@ await put('policy.json',JSON.stringify(settings))
 await put('candidate.zip',bytes)
 files[item.name+'.zip']=manifest.files[item.name+'.zip']
 const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files,...(cache?{reusePrefix:true}:{})}
+if(inputCondition){
+  spec.inputCondition=inputCondition
+  spec.reusePrefix=false
+  spec.rvss=release.files['nlu/rvss.zip'].sha256
+  assert.equal(spec.rvss,'23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c')
+}
 await writeFile(join(studio,'review.mjs'),'export default '+JSON.stringify(spec)+'\n')
 await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
 await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))

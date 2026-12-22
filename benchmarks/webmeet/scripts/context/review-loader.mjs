@@ -28,6 +28,27 @@ export async function loadPolicy(key,parse,stage){
     ?(await import('./models/profiling/interview/history.mjs')).history(active,arm==='distinct'):adjacent(active)
   const menu=runtime.lib.config
   menu.dataset=await hash(menu.dataset+'-'+arm)
+  let reader
+  if(review.inputCondition){
+    if(!['input1','input4','input5'].includes(review.inputCondition))throw Error('Unknown exchange input')
+    const {exchangeProjection}=await import('./models/common/exchanges.mjs')
+    menu.dataset=await hash(menu.dataset+'-exchanges-v1-'+review.inputCondition)
+    exchangeProjection(runtime,review.inputCondition,async text=>{
+      if(!reader){
+        const nlu=await import('../build/nlu/soplang-nlu.mjs')
+        const r=await fetch(new URL('../build/nlu/rvss.zip',import.meta.url))
+        if(!r.ok)throw Error('Missing review rVSS reader')
+        const bytes=await r.arrayBuffer()
+        const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
+          x=>x.toString(16).padStart(2,'0')).join('')
+        if(digest!==review.rvss)throw Error('Mismatched review rVSS weights')
+        reader=await nlu.createReader({strategy:nlu.rvss,readings:1,modelUrl:bytes})
+      }
+      const reading=await reader.propose(text)
+      if(!reading.candidates?.[0]?.sop)throw Error('No syntax for a committed reply')
+      return reading.candidates[0].sop
+    })
+  }
   if(menu.dataset!==review.menu||menu.ops.length!==72)throw Error('Wrong review menu')
   stage('Review '+item.mode+' '+arm+' '+files['candidate.zip'].slice(0,12))
   const policy=await openStrategy(item.mode,{runtime,item,reusePrefix:review.reusePrefix,load:name=>load(name===item.name+'.zip'?'candidate.zip':name)})
@@ -44,6 +65,12 @@ export async function loadPolicy(key,parse,stage){
     const decorate=runtime.decorate
     runtime.decorate=(tx,state)=>decorate(tx,state.interview?state:{...state,interview:world,interviewView:view})
     policy.model.interview={snapshot:()=>view}
+  }
+  if(review.inputCondition){
+    const original=policy.model.run.bind(policy.model)
+    const close=policy.model.close?.bind(policy.model)
+    policy.model.run=async(...args)=>runtime.remember(await original(...args))
+    policy.model.close=async()=>{try{await reader?.close()}finally{await close?.()}}
   }
   return policy
 }
