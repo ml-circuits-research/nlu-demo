@@ -30,7 +30,7 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
-const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71|plain72|prefix73|base77|reading77|order74|segments81|intents85)-731$/.exec(choice)
+const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71|plain72|prefix73|base77|reading77|order74|segments81|intents85|opening86|blend86)-731$/.exec(choice)
 const scoreFit=choice==='profile43-lookup-731'
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
@@ -94,7 +94,7 @@ if(inputCondition){
       assert.deepEqual(manifest.simulation,record.params)
       assert.equal(manifest.inputProjection,undefined)
       assert(!manifest.tensors['current.weight']&&!manifest.tensors['gain.weight'])
-    }else if(['trunk59','align66','compose71','base77','reading77','order74','segments81','intents85'].includes(bulk[1])){
+    }else if(['trunk59','align66','compose71','base77','reading77','order74','segments81','intents85','opening86','blend86'].includes(bulk[1])){
       const p=record.params
       const schedule=await readFile(join(repo,'tests/lineage/simulation',bulk[1],'schedule.json'))
       const parent=JSON.parse(schedule).parents[mode]
@@ -116,7 +116,7 @@ if(inputCondition){
       assert.equal(info.mode,mode)
       assert.deepEqual(info.simulation,p)
       for(const tensor of ['current.weight','gain.weight'])assert(info.tensors[tensor])
-      if(['base77','reading77','order74','segments81','intents85'].includes(bulk[1])){
+      if(['base77','reading77','order74','segments81','intents85','opening86','blend86'].includes(bulk[1])){
         assert.equal(mode,'wireVSS')
         assert.equal(info.argumentContext,'prefix')
         assert.equal(p.sourceOrder,bulk[1]!=='base77')
