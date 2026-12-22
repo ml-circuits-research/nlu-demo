@@ -25,3 +25,7 @@ cd nlu-demo/benchmarks/webmeet
 node scripts/context/transfer32/direct.mjs --check
 python3 -B scripts/context/transfer32/report.py --check
 ```
+
+## Repeated targets in earlier calls
+
+A post-hoc [address reuse audit](../../../results/context/transfer32/reuse.json) checks the availability of earlier addresses in the training labels. It then compares interrupted board edits with the same labelled scene and continuation seed in roles32 and transfer32. The narrow count includes a lost board only when the two recorded calls differ solely in the second target and the previous successful prediction reused that address. The audit neither reruns the model nor alters any grade. Check it with `python3 -B scripts/context/transfer32/reuse.py --check` from nlu-demo/benchmarks/webmeet.

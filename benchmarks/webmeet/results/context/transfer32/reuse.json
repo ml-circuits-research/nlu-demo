@@ -1,0 +1,191 @@
+{
+  "scope": "Post-hoc diagnosis only. The locked grades are unchanged. No causal claim.",
+  "labels": {
+    "base": {
+      "sha256": "bd034638edee1356d43aad295f02a47355c378e786fbc408f0b478f3eb9bbec1",
+      "current": {
+        "available": 135,
+        "reused": 0
+      },
+      "prior": {
+        "available": 126,
+        "reused": 0
+      }
+    },
+    "expanded": {
+      "sha256": "29d21bdf446dfdbc4d52beeb28a8d6dc411dd1417506e75dcdbb309f97d49ab7",
+      "current": {
+        "available": 288,
+        "reused": 0
+      },
+      "prior": {
+        "available": 901,
+        "reused": 0
+      }
+    }
+  },
+  "coefficients": {
+    "toolVSS": {
+      "coordinate": [
+        -1,
+        -1,
+        0,
+        2
+      ],
+      "sharedPrior": -35.52393341064453,
+      "digest": "b6595079f852bc5b2b05ecc54c74a25fe871782ca4a9bf9897eb51e65097b97b"
+    },
+    "wireVSS": {
+      "coordinate": [
+        -1,
+        -1,
+        0,
+        2
+      ],
+      "sharedPrior": -32.82770538330078,
+      "digest": "b1a4a39cb98af93e70a0ceea5a239daf28475264893dcc81091791d95a14f9dd"
+    }
+  },
+  "interruptionLosses": {
+    "toolVSS-731": {
+      "boardLoss": [
+        "dev-073",
+        "dev-105",
+        "dev-040",
+        "dev-039",
+        "dev-070",
+        "dev-027",
+        "dev-064",
+        "dev-030",
+        "dev-012",
+        "dev-104"
+      ],
+      "onlyDifferenceSecondTargetNoLongerRepeated": [
+        "dev-073",
+        "dev-040",
+        "dev-039",
+        "dev-027",
+        "dev-064",
+        "dev-012",
+        "dev-104"
+      ]
+    },
+    "toolVSS-732": {
+      "boardLoss": [
+        "dev-073",
+        "dev-105",
+        "dev-040",
+        "dev-039",
+        "dev-070",
+        "dev-027",
+        "dev-064",
+        "dev-030",
+        "dev-012",
+        "dev-104"
+      ],
+      "onlyDifferenceSecondTargetNoLongerRepeated": [
+        "dev-073",
+        "dev-040",
+        "dev-039",
+        "dev-027",
+        "dev-064",
+        "dev-012",
+        "dev-104"
+      ]
+    },
+    "toolVSS-733": {
+      "boardLoss": [
+        "dev-073",
+        "dev-105",
+        "dev-040",
+        "dev-039",
+        "dev-070",
+        "dev-027",
+        "dev-064",
+        "dev-030",
+        "dev-012",
+        "dev-104"
+      ],
+      "onlyDifferenceSecondTargetNoLongerRepeated": [
+        "dev-073",
+        "dev-040",
+        "dev-039",
+        "dev-027",
+        "dev-064",
+        "dev-012",
+        "dev-104"
+      ]
+    },
+    "wireVSS-731": {
+      "boardLoss": [
+        "dev-073",
+        "dev-019",
+        "dev-087",
+        "dev-105",
+        "dev-039",
+        "dev-050",
+        "dev-048",
+        "dev-070",
+        "dev-064",
+        "dev-099",
+        "dev-016",
+        "dev-030",
+        "dev-104"
+      ],
+      "onlyDifferenceSecondTargetNoLongerRepeated": [
+        "dev-073",
+        "dev-087",
+        "dev-039",
+        "dev-048",
+        "dev-064",
+        "dev-016",
+        "dev-104"
+      ]
+    },
+    "wireVSS-732": {
+      "boardLoss": [
+        "dev-073",
+        "dev-019",
+        "dev-087",
+        "dev-105",
+        "dev-039",
+        "dev-048",
+        "dev-070",
+        "dev-064",
+        "dev-099",
+        "dev-016",
+        "dev-030",
+        "dev-104"
+      ],
+      "onlyDifferenceSecondTargetNoLongerRepeated": [
+        "dev-073",
+        "dev-087",
+        "dev-039",
+        "dev-048",
+        "dev-064",
+        "dev-016",
+        "dev-104"
+      ]
+    },
+    "wireVSS-733": {
+      "boardLoss": [
+        "dev-073",
+        "dev-019",
+        "dev-105",
+        "dev-039",
+        "dev-050",
+        "dev-070",
+        "dev-064",
+        "dev-099",
+        "dev-030",
+        "dev-104"
+      ],
+      "onlyDifferenceSecondTargetNoLongerRepeated": [
+        "dev-073",
+        "dev-039",
+        "dev-064",
+        "dev-104"
+      ]
+    }
+  }
+}
