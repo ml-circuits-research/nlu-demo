@@ -1,0 +1,57 @@
+{
+  "job": "gpu-af25388a2cad",
+  "build": {
+    "mode": "wireVSS",
+    "arm": "frozen",
+    "cache": "exact-prefix",
+    "first": "optimism",
+    "weights": "a9613483cc918d23594e084ba1ff264634e47b99f92e077ab15b49327adfdffa",
+    "session": "0c8ff7f9805c02fbd7dd2d2e52e4e7e37a5e6b6bdc919346ca644405ba418e14",
+    "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390"
+  },
+  "events": [
+    {
+      "mode": "wireVSS",
+      "arm": "frozen",
+      "weights": "a9613483cc918d23594e084ba1ff264634e47b99f92e077ab15b49327adfdffa",
+      "uncreditedQuestion": {
+        "id": "profile.question.0.0",
+        "turn": 0,
+        "axis": "optimism",
+        "prompt": "What\u2019s one change in the world you\u2019re watching with particular interest?",
+        "status": null
+      }
+    },
+    {
+      "say": "I keep an eye on the birds coming back to our river each spring.",
+      "invoked": true,
+      "calls": "@t1 tool.profile-close question=$profile.question.0.0 status=$status.answered\n@t2 tool.profile-infer axis=$axis.optimism score=$score.4\n@t3 tool.profile-ask action=$action.continue",
+      "text": "Which part of a difficult situation turned out to be in your hands?",
+      "status": "answer",
+      "nodes": [],
+      "scores": 1
+    },
+    {
+      "say": "Add a node named Orchard.",
+      "invoked": true,
+      "calls": "@t1 tool.draw-node name=$literal.Orchard",
+      "text": "node Orchard.",
+      "status": "changed",
+      "nodes": [
+        "Orchard"
+      ],
+      "scores": 1
+    },
+    {
+      "say": "Make Orchard blue.",
+      "invoked": true,
+      "calls": "@t1 tool.draw-set target=$obj1 property=$p.colour value=$literal.blue",
+      "text": "set Orchard.",
+      "status": "changed",
+      "nodes": [
+        "Orchard"
+      ],
+      "scores": 1
+    }
+  ]
+}
