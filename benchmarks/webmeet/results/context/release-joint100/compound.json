@@ -1,0 +1,1684 @@
+{
+  "toolVSS": {
+    "sha256": "0f42a32c7b87811110b00ee94b92134201bbe8d977643603b4ccb85acc29d5a0",
+    "sixControlMedianMs": 126.19999999552965,
+    "results": [
+      {
+        "id": "solo",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Carbon"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.knowledge-find",
+          "tool.knowledge-get"
+        ],
+        "status": "refused",
+        "ms": 153.79999999701977
+      },
+      {
+        "id": "two",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Carbon"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Oxygen"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.draw-cancel"
+        ],
+        "status": "answer",
+        "ms": 125.70000000298023
+      },
+      {
+        "id": "three",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Draft"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Review"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Publish"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 149.20000000298023
+      },
+      {
+        "id": "four",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Reception"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Triage"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Pharmacy"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Ward"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 248
+      },
+      {
+        "id": "five",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Dock"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Sorting"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Storage"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Packing"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Dispatch"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 119.70000000298023
+      },
+      {
+        "id": "eight",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Mercury"
+            },
+            "matched": true,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Venus"
+            },
+            "matched": false,
+            "exact": true,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Earth"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Mars"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Jupiter"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Saturn"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Uranus"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Neptune"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.draw-arrow"
+        ],
+        "status": "refused",
+        "ms": 220.6000000089407
+      },
+      {
+        "id": "twelve",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.January"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.February"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.March"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.April"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.May"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.June"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.July"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.August"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.September"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.October"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.November"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.December"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 414.09999999403954
+      },
+      {
+        "id": "thirteen",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Alder"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Birch"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Cedar"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Dogwood"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Elm"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Fir"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Ginkgo"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Hazel"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Juniper"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Lime"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Maple"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Oak"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Pine"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 474.90000000596046
+      },
+      {
+        "id": "nineteen",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Mill"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Farm"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Pond"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Bridge"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Arch"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Church"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Square"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Station"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Park"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Garden"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Market"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.School"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Gate"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Port"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Marina"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Coast"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Dunes"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Beach"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Camp"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 428.6000000089407
+      },
+      {
+        "id": "desk",
+        "goals": [
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj1",
+              "property": "p.colour",
+              "value": "literal.blue"
+            },
+            "matched": true,
+            "exact": true,
+            "visible": true
+          },
+          {
+            "type": "tool.draw-rename",
+            "args": {
+              "target": "obj2",
+              "name": "literal.Backlog"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj3",
+              "to": "obj4"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.draw-set"
+        ],
+        "status": "changed",
+        "ms": 300.29999999701977
+      },
+      {
+        "id": "port",
+        "goals": [
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj1",
+              "to": "obj2"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj3",
+              "property": "p.colour",
+              "value": "literal.green"
+            },
+            "matched": true,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj4",
+              "property": "p.colour",
+              "value": "literal.red"
+            },
+            "matched": true,
+            "exact": true,
+            "visible": true
+          },
+          {
+            "type": "tool.draw-rename",
+            "args": {
+              "target": "obj5",
+              "name": "literal.Harbor"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "changed",
+        "ms": 399.8999999910593
+      },
+      {
+        "id": "theatre",
+        "goals": [
+          {
+            "type": "tool.draw-rename",
+            "args": {
+              "target": "obj1",
+              "name": "literal.Stage"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj2",
+              "property": "p.colour",
+              "value": "literal.yellow"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj3",
+              "to": "obj4"
+            },
+            "matched": true,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj5",
+              "property": "p.colour",
+              "value": "literal.blue"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj6",
+              "to": "obj7"
+            },
+            "matched": true,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.draw-find"
+        ],
+        "status": "changed",
+        "ms": 598.2000000029802
+      }
+    ]
+  },
+  "wireVSS": {
+    "sha256": "1ee4dc23ae0ebe98e93f6e7fb822a02b7a2a7708022bd67203fecde43e2fe846",
+    "sixControlMedianMs": 282.25,
+    "results": [
+      {
+        "id": "solo",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Carbon"
+            },
+            "matched": true,
+            "exact": true,
+            "visible": true
+          }
+        ],
+        "extraTypes": [],
+        "status": "changed",
+        "ms": 196.29999999701977
+      },
+      {
+        "id": "two",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Carbon"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Oxygen"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 220.69999998807907
+      },
+      {
+        "id": "three",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Draft"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Review"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Publish"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 195.8999999910593
+      },
+      {
+        "id": "four",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Reception"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Triage"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Pharmacy"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Ward"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 337
+      },
+      {
+        "id": "five",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Dock"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Sorting"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Storage"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Packing"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Dispatch"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.draw-help"
+        ],
+        "status": "answer",
+        "ms": 435.20000000298023
+      },
+      {
+        "id": "eight",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Mercury"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Venus"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Earth"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Mars"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Jupiter"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Saturn"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Uranus"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Neptune"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 356.3999999910593
+      },
+      {
+        "id": "twelve",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.January"
+            },
+            "matched": true,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.February"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.March"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.April"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.May"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.June"
+            },
+            "matched": false,
+            "exact": true,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.July"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.August"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.September"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.October"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.November"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.December"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.draw-set"
+        ],
+        "status": "refused",
+        "ms": 576.5
+      },
+      {
+        "id": "thirteen",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Alder"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Birch"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Cedar"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Dogwood"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Elm"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Fir"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Ginkgo"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Hazel"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Juniper"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Lime"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Maple"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Oak"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Pine"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 514.7999999970198
+      },
+      {
+        "id": "nineteen",
+        "goals": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Mill"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Farm"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Pond"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Bridge"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Arch"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Church"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Square"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Station"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Park"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Garden"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Market"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.School"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Gate"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Port"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Marina"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Coast"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Dunes"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Beach"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Camp"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [],
+        "status": "refused",
+        "ms": 813.2999999970198
+      },
+      {
+        "id": "desk",
+        "goals": [
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj1",
+              "property": "p.colour",
+              "value": "literal.blue"
+            },
+            "matched": true,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-rename",
+            "args": {
+              "target": "obj2",
+              "name": "literal.Backlog"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj3",
+              "to": "obj4"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.draw-set"
+        ],
+        "status": "changed",
+        "ms": 447.09999999403954
+      },
+      {
+        "id": "port",
+        "goals": [
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj1",
+              "to": "obj2"
+            },
+            "matched": true,
+            "exact": true,
+            "visible": true
+          },
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj3",
+              "property": "p.colour",
+              "value": "literal.green"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj4",
+              "property": "p.colour",
+              "value": "literal.red"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-rename",
+            "args": {
+              "target": "obj5",
+              "name": "literal.Harbor"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.draw-arrow"
+        ],
+        "status": "changed",
+        "ms": 603.3999999910593
+      },
+      {
+        "id": "theatre",
+        "goals": [
+          {
+            "type": "tool.draw-rename",
+            "args": {
+              "target": "obj1",
+              "name": "literal.Stage"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj2",
+              "property": "p.colour",
+              "value": "literal.yellow"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj3",
+              "to": "obj4"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-set",
+            "args": {
+              "target": "obj5",
+              "property": "p.colour",
+              "value": "literal.blue"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          },
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj6",
+              "to": "obj7"
+            },
+            "matched": false,
+            "exact": false,
+            "visible": false
+          }
+        ],
+        "extraTypes": [
+          "tool.draw-find",
+          "tool.draw-ask-link"
+        ],
+        "status": "question",
+        "ms": 817
+      }
+    ]
+  }
+}
