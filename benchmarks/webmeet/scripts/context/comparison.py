@@ -10,6 +10,7 @@ workspace = root.parents[4]
 families = {
     "role-fit-v1": ("solo16","wide16"),
     "binding-v1": ("binding16",),
+    "joint-100": ("joint100",),
     "gain-100": ("gain100",),
     "state-100": ("state100",),
     "refit-36": ("refit36",), "refit-100": ("refit100",),
@@ -34,6 +35,7 @@ families = {
 designs = {
     "role-fit-v1": "Compare pretraining on the joint comparisons with adding one training shard of enlarged boards.",
     "binding-v1": "Train role projections inside each interleaved argument dot product on its original 9,822 turns. All operations and STOP remain model decisions.",
+    "joint-100": "Use both frozen learned contributions on the same interleaved policy. Compare against each alone.",
     "gain-100": "Learn gains on all original arguments while freezing the full refit100 model.",
     "state-100": "Fit the shared state projection on 5,287 first actions and 3,029 scores. "
                  "The same state feeds operation, STOP and all argument queries at every step.",
@@ -97,6 +99,8 @@ def candidates(family):
             controls.append(("consensus-v1", "target"))
             if family in ("tables-36", "tables-v2"):
                 controls.append(("tables-v1", "tables8"))
+        if family=="joint-100":
+            controls.extend([("interleaved-v1","interleaved"),("gain-100","gain100"),("role-fit-v1","wide16")])
         if family in ("state-100","gain-100"):
             controls.extend([("interleaved-v1","interleaved"),("refit-100","refit100")])
         if family in ("refit-36","refit-100"):

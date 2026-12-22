@@ -14,7 +14,7 @@ const suffix=mode==='wireVSS'?'-copied':'-sum'
 const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'history-v1'],['distinct'+suffix,'history-v1'],['repeated'+suffix,'paired-v1'],['pending'+suffix,'paired-v1'],
   ...['36','100'].map(n=>['refit'+n+suffix,'refit-'+n]),
   ...['solo16','wide16'].map(k=>[k+suffix,'role-fit-v1']),
-  ['binding16'+suffix,'binding-v1'],['gain100'+suffix,'gain-100'],['state100'+suffix,'state-100'],
+  ['joint100'+suffix,'joint-100'],['binding16'+suffix,'binding-v1'],['gain100'+suffix,'gain-100'],['state100'+suffix,'state-100'],
   ['interleaved-split','latency-v1'],['control16-split','split-control'],
   ['finish16'+suffix,'finish-v1'],['refit16'+suffix,'refit-v1'],['control16'+suffix,'abstain-v1'],['abstain16'+suffix,'abstain-v1'],
   ['allscore'+suffix,'balance-v1'],['askedscore'+suffix,'balance-v1'],

@@ -9,7 +9,7 @@ PAIRS = OUT / "pairs"
 CASES = "37c7dde241be134dbcab89533cdb42b803b9f229e84a49ffab743d94e3cb86e2"
 ARMS = {"lexical-v1": ["frozen"], "consensus-v1": ["agreed", "target", "complete"],
         "paired-v1": ["repeated", "pending"], "history-v1": ["uniform", "distinct"], "tables-v1": ["tables8"],
-        "role-fit-v1": ["solo16","wide16"], "binding-v1": ["binding16"], "gain-100": ["gain100"], "state-100": ["state100"], "refit-36": ["refit36"], "refit-100": ["refit100"], "finish-v1": ["finish16"], "refit-v1": ["refit16"], "abstain-v1": ["control16", "abstain16"],
+        "role-fit-v1": ["solo16","wide16"], "binding-v1": ["binding16"], "joint-100": ["joint100"], "gain-100": ["gain100"], "state-100": ["state100"], "refit-36": ["refit36"], "refit-100": ["refit100"], "finish-v1": ["finish16"], "refit-v1": ["refit16"], "abstain-v1": ["control16", "abstain16"],
         "balance-v1": ["allscore", "askedscore"],
         "interleaved-v1": ["separate", "interleaved"],
         "return-v1": ["before", "after"],

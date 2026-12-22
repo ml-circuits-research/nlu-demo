@@ -12,8 +12,8 @@ folder = root/family/"visitors"
 out = root/"retention"/family
 out.mkdir(parents=True, exist_ok=True)
 check = "--check" in sys.argv
-assert family in {"abstain-v1","boundary-v1","combined-v1","input-v1","interleaved-v1","balance-v1","return-v1","consensus-v1","tables-v1","finish-v1","split-control","latency-v1","role-fit-v1","binding-v1","gain-100","state-100","refit-36","refit-100","refit-v1","tables-36","tables-v2"}
-expected = {"boundary-v1":6,"consensus-v1":6,"tables-v1":2,"split-control":1,"latency-v1":1,"role-fit-v1":4,"binding-v1":2,"gain-100":2,"state-100":2,"refit-36":2,"refit-100":2,"finish-v1":2,"refit-v1":2,"tables-36":2,"tables-v2":2}.get(family,4)
+assert family in {"abstain-v1","boundary-v1","combined-v1","input-v1","interleaved-v1","balance-v1","return-v1","consensus-v1","tables-v1","finish-v1","split-control","latency-v1","role-fit-v1","binding-v1","joint-100","gain-100","state-100","refit-36","refit-100","refit-v1","tables-36","tables-v2"}
+expected = {"boundary-v1":6,"consensus-v1":6,"tables-v1":2,"split-control":1,"latency-v1":1,"role-fit-v1":4,"binding-v1":2,"joint-100":2,"gain-100":2,"state-100":2,"refit-36":2,"refit-100":2,"finish-v1":2,"refit-v1":2,"tables-36":2,"tables-v2":2}.get(family,4)
 sources = sorted(folder.glob("*.summary.json"))
 assert len(sources) == expected
 report = {}
