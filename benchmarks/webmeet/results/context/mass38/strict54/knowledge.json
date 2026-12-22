@@ -1,0 +1,2307 @@
+{
+  "files": {
+    "cases/conversations/knowledge.jsonl": "e7662eb9de179f42cbac5c23268837cb14693375b91e45d41553dc679d051f06",
+    "results/context/stories35/controls/toolVSS-mass38-names-731/knowledge.jsonl": "474d7250bd2250b0c322e767fe85a0aedf94449d98b25f4f8ba66201a60f0bcb",
+    "results/context/stories35/controls/toolVSS-mass38-authored-731/knowledge.jsonl": "706376c69a13a3af8127c540de14339f0315cc01c1ccdb4fb3075ee35d91b24b",
+    "results/context/stories35/controls/toolVSS-mass38-balanced45-731/knowledge.jsonl": "960e7b3367838cffcffcbb87d87b7f41db460c10ec25685d953b18663770c14a",
+    "results/context/stories35/controls/toolVSS-mass38-lookup-731/knowledge.jsonl": "d19d85d9ffe4e55a4b8e9092879ca595151cfa8fc1e4cfff5637c4fd7ea98043",
+    "results/context/stories35/controls/toolVSS-mass38-relabel54-731/knowledge.jsonl": "cdd06a15781abcd76772b2de2dbfeeb2256940608b063bfcdf37408ebb8219eb",
+    "results/context/stories35/controls/wireVSS-mass38-names-731/knowledge.jsonl": "6609f70580512123ce0f7847122ad0a2003c6e71d6c026c86afb864485097655",
+    "results/context/stories35/controls/wireVSS-mass38-authored-731/knowledge.jsonl": "a3687006262e1fc49cb3859f42816185f69959bc6f2c7608f7c40c1933649625",
+    "results/context/stories35/controls/wireVSS-mass38-balanced45-731/knowledge.jsonl": "17107293412dc1d36e604e93724932241e65d2fa74811c38da5930160faf039a",
+    "results/context/stories35/controls/wireVSS-mass38-lookup-731/knowledge.jsonl": "6c9fda91442ac498904f567ca5c7c9d2720f537dba4caa966e80532d0b487b07",
+    "results/context/stories35/controls/wireVSS-mass38-relabel54-731/knowledge.jsonl": "dbe13f275ec1787d00a979f50972785994d5dbe18468db676e1d5d2a7874d060"
+  },
+  "groups": {
+    "toolVSS-lookup": {
+      "counts": {
+        "different operations": 1,
+        "query only, extra prefix": 60,
+        "correct": 143,
+        "no prior success": 7,
+        "query only, other": 2,
+        "field": 2
+      },
+      "executorErrors": {
+        "No evidence for that field and direction": 71,
+        "Direction not available for field": 1
+      },
+      "failures": [
+        {
+          "id": "36",
+          "reason": "different operations",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "37",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "38",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "40",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "193",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "194",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "195",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "197",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "421",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "422",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "423",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "425",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "472",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "484",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "486",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "518",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "519",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "520",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "719",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "721",
+          "reason": "query only, other",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "732",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "733",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "734",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "736",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "782",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "783",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "882",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "883",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "884",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-balanced45",
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "886",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "887",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "902",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "903",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "905",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "977",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "978",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "979",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "981",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "982",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "984",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "985",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "986",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "988",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1004",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1005",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1007",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1008",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1191",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1192",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1195",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1196",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1197",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "1199",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1266",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1267",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1268",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1447",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1448",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1449",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "1451",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "1452",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1531",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1532",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "1533",
+          "reason": "query only, other",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1535",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1597",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1598",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1599",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1601",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1602",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1830",
+          "reason": "field",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1831",
+          "reason": "field",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        }
+      ]
+    },
+    "toolVSS-relabel54": {
+      "counts": {
+        "query only, extra prefix": 57,
+        "direction + query": 5,
+        "correct": 136,
+        "direction": 9,
+        "different operations": 1,
+        "no prior success": 5,
+        "source": 2
+      },
+      "executorErrors": {
+        "No evidence for that field and direction": 62,
+        "Direction not available for field": 16,
+        "unsupported answer": 1
+      },
+      "failures": [
+        {
+          "id": "36",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "37",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "38",
+          "reason": "direction + query",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "79",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "181",
+          "reason": "direction",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "191",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "198",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "421",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "422",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "423",
+          "reason": "direction + query",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "425",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "471",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "472",
+          "reason": "different operations",
+          "error": null,
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "484",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "486",
+          "reason": "direction + query",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "518",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "519",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "520",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "585",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "586",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "587",
+          "reason": "direction",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "719",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "721",
+          "reason": "direction + query",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "724",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "732",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "733",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "734",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "736",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "782",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "783",
+          "reason": "no prior success",
+          "error": "Direction not available for field",
+          "comparisonRuns": []
+        },
+        {
+          "id": "884",
+          "reason": "direction",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-balanced45",
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "887",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "902",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "903",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "905",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "906",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "977",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "978",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "979",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "981",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "982",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "984",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "985",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "986",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "988",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1004",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1007",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1008",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1191",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1192",
+          "reason": "direction + query",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1194",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1195",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1196",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1197",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "1199",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1203",
+          "reason": "direction",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1205",
+          "reason": "direction",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1266",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1267",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1268",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1270",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1447",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1448",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1449",
+          "reason": "no prior success",
+          "error": "Direction not available for field",
+          "comparisonRuns": []
+        },
+        {
+          "id": "1451",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "1452",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1531",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1535",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1597",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1598",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1599",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1601",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1602",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1688",
+          "reason": "source",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1849",
+          "reason": "direction",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1997",
+          "reason": "direction",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "2045",
+          "reason": "direction",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "2073",
+          "reason": "direction",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "2099",
+          "reason": "source",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        }
+      ]
+    },
+    "wireVSS-lookup": {
+      "counts": {
+        "correct": 191,
+        "query only, extra prefix": 14,
+        "no prior success": 6,
+        "query only, other": 1,
+        "field": 3
+      },
+      "executorErrors": {
+        "No evidence for that field and direction": 22,
+        "Direction not available for field": 2
+      },
+      "failures": [
+        {
+          "id": "188",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "195",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "472",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "484",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "486",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "520",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "732",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "733",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "734",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "736",
+          "reason": "query only, other",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "783",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "884",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-balanced45",
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "979",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "986",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "1005",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1197",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "1268",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1288",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1449",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "1532",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "1533",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1743",
+          "reason": "field",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1830",
+          "reason": "field",
+          "error": "Direction not available for field",
+          "comparisonRuns": [
+            [
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1831",
+          "reason": "field",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        }
+      ]
+    },
+    "wireVSS-relabel54": {
+      "counts": {
+        "correct": 197,
+        "no prior success": 5,
+        "query only, extra prefix": 9,
+        "query only, other": 1,
+        "different operations": 2,
+        "direction": 1
+      },
+      "executorErrors": {
+        "Empty plan": 5,
+        "No evidence for that field and direction": 13
+      },
+      "failures": [
+        {
+          "id": "195",
+          "reason": "no prior success",
+          "error": "Empty plan",
+          "comparisonRuns": []
+        },
+        {
+          "id": "472",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45",
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "484",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "486",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "520",
+          "reason": "no prior success",
+          "error": "Empty plan",
+          "comparisonRuns": []
+        },
+        {
+          "id": "721",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "732",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "733",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "734",
+          "reason": "no prior success",
+          "error": "Empty plan",
+          "comparisonRuns": []
+        },
+        {
+          "id": "736",
+          "reason": "query only, other",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "783",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "884",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-balanced45",
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "986",
+          "reason": "no prior success",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": []
+        },
+        {
+          "id": "1197",
+          "reason": "different operations",
+          "error": "Empty plan",
+          "comparisonRuns": [
+            [
+              "wireVSS-names"
+            ]
+          ]
+        },
+        {
+          "id": "1451",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "wireVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "1532",
+          "reason": "query only, extra prefix",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored"
+            ]
+          ]
+        },
+        {
+          "id": "1533",
+          "reason": "different operations",
+          "error": "Empty plan",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45"
+            ]
+          ]
+        },
+        {
+          "id": "1831",
+          "reason": "direction",
+          "error": "No evidence for that field and direction",
+          "comparisonRuns": [
+            [
+              "toolVSS-names",
+              "toolVSS-authored",
+              "toolVSS-balanced45",
+              "wireVSS-names",
+              "wireVSS-authored",
+              "wireVSS-balanced45"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

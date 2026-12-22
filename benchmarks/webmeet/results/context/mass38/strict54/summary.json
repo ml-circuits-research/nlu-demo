@@ -1,0 +1,1346 @@
+{
+  "toolVersions": {
+    "strict": "d5cc1654e9c12e030cd5a6cbd858eab6196125b0",
+    "tolerant": "e14cdb72eba535f0d08c5ef6b93f73cd3e8fd998"
+  },
+  "profiles": {
+    "toolVSS": {
+      "panels": {
+        "lookup-strict": {
+          "file": "mass38/strict54/toolVSS-lookup-strict.jsonl",
+          "weights": "c8c2aeb02bc4b9e69acc67305776d99f3b0816b81c148165f1e1634e293ae8a2",
+          "sha256": "f860931cb88960b32219e43e08b864ba600f439f7c872ef62a1f217de72cdbb8",
+          "total": {
+            "n": 300,
+            "exact": 68,
+            "invoked": 300,
+            "find": 183,
+            "changedWithoutPass": 196,
+            "profileChanged": 0,
+            "pending": 62
+          },
+          "lookupLabels": {
+            "one-singleWord": {
+              "n": 102,
+              "full": 49,
+              "fullExact": 43,
+              "otherExact": 7
+            },
+            "one-multiword": {
+              "n": 98,
+              "full": 11,
+              "fullExact": 6,
+              "otherExact": 5
+            },
+            "several-singleWord": {
+              "n": 50,
+              "full": 7,
+              "fullExact": 4,
+              "otherExact": 1
+            },
+            "several-multiword": {
+              "n": 50,
+              "full": 3,
+              "fullExact": 2,
+              "otherExact": 0
+            }
+          },
+          "groups": {
+            "colour": {
+              "n": 50,
+              "exact": 15,
+              "invoked": 50,
+              "find": 31,
+              "changedWithoutPass": 35,
+              "profileChanged": 0,
+              "pending": 13
+            },
+            "connect": {
+              "n": 50,
+              "exact": 2,
+              "invoked": 50,
+              "find": 26,
+              "changedWithoutPass": 29,
+              "profileChanged": 0,
+              "pending": 8
+            },
+            "pair": {
+              "n": 50,
+              "exact": 5,
+              "invoked": 50,
+              "find": 37,
+              "changedWithoutPass": 37,
+              "profileChanged": 0,
+              "pending": 9
+            },
+            "rename": {
+              "n": 50,
+              "exact": 10,
+              "invoked": 50,
+              "find": 29,
+              "changedWithoutPass": 35,
+              "profileChanged": 0,
+              "pending": 15
+            },
+            "scale": {
+              "n": 50,
+              "exact": 21,
+              "invoked": 50,
+              "find": 28,
+              "changedWithoutPass": 27,
+              "profileChanged": 0,
+              "pending": 5
+            },
+            "shape": {
+              "n": 50,
+              "exact": 15,
+              "invoked": 50,
+              "find": 32,
+              "changedWithoutPass": 33,
+              "profileChanged": 0,
+              "pending": 12
+            }
+          }
+        },
+        "lookup-tolerant": {
+          "file": "mass38/strict54/toolVSS-lookup-tolerant.jsonl",
+          "weights": "c8c2aeb02bc4b9e69acc67305776d99f3b0816b81c148165f1e1634e293ae8a2",
+          "sha256": "17312a3ce3c6fba12574751044556a2ff4aaa7daffd0baf40002006175ac9b7e",
+          "total": {
+            "n": 300,
+            "exact": 91,
+            "invoked": 300,
+            "find": 183,
+            "changedWithoutPass": 169,
+            "profileChanged": 1,
+            "pending": 32
+          },
+          "lookupLabels": {
+            "one-singleWord": {
+              "n": 102,
+              "full": 49,
+              "fullExact": 43,
+              "otherExact": 8
+            },
+            "one-multiword": {
+              "n": 98,
+              "full": 11,
+              "fullExact": 6,
+              "otherExact": 26
+            },
+            "several-singleWord": {
+              "n": 50,
+              "full": 7,
+              "fullExact": 4,
+              "otherExact": 1
+            },
+            "several-multiword": {
+              "n": 50,
+              "full": 3,
+              "fullExact": 2,
+              "otherExact": 1
+            }
+          },
+          "groups": {
+            "colour": {
+              "n": 50,
+              "exact": 21,
+              "invoked": 50,
+              "find": 31,
+              "changedWithoutPass": 29,
+              "profileChanged": 0,
+              "pending": 7
+            },
+            "connect": {
+              "n": 50,
+              "exact": 2,
+              "invoked": 50,
+              "find": 26,
+              "changedWithoutPass": 26,
+              "profileChanged": 0,
+              "pending": 4
+            },
+            "pair": {
+              "n": 50,
+              "exact": 6,
+              "invoked": 50,
+              "find": 37,
+              "changedWithoutPass": 35,
+              "profileChanged": 1,
+              "pending": 6
+            },
+            "rename": {
+              "n": 50,
+              "exact": 16,
+              "invoked": 50,
+              "find": 29,
+              "changedWithoutPass": 29,
+              "profileChanged": 0,
+              "pending": 9
+            },
+            "scale": {
+              "n": 50,
+              "exact": 23,
+              "invoked": 50,
+              "find": 28,
+              "changedWithoutPass": 25,
+              "profileChanged": 0,
+              "pending": 3
+            },
+            "shape": {
+              "n": 50,
+              "exact": 23,
+              "invoked": 50,
+              "find": 32,
+              "changedWithoutPass": 25,
+              "profileChanged": 0,
+              "pending": 3
+            }
+          }
+        },
+        "relabel54-strict": {
+          "file": "mass38/strict54/toolVSS-relabel54-strict.jsonl",
+          "weights": "e7f5276f72c90e214d928f2a0cd4be11b30c7305075de61faf921d669916649f",
+          "sha256": "f7575cbae2c4ed4cc1082a107facf76bbe82473efa030bf307c1eb1292c31930",
+          "total": {
+            "n": 300,
+            "exact": 121,
+            "invoked": 300,
+            "find": 295,
+            "changedWithoutPass": 158,
+            "profileChanged": 0,
+            "pending": 93
+          },
+          "lookupLabels": {
+            "one-singleWord": {
+              "n": 102,
+              "full": 82,
+              "fullExact": 74,
+              "otherExact": 2
+            },
+            "one-multiword": {
+              "n": 98,
+              "full": 24,
+              "fullExact": 19,
+              "otherExact": 1
+            },
+            "several-singleWord": {
+              "n": 50,
+              "full": 36,
+              "fullExact": 19,
+              "otherExact": 0
+            },
+            "several-multiword": {
+              "n": 50,
+              "full": 13,
+              "fullExact": 6,
+              "otherExact": 0
+            }
+          },
+          "groups": {
+            "colour": {
+              "n": 50,
+              "exact": 23,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 27,
+              "profileChanged": 0,
+              "pending": 20
+            },
+            "connect": {
+              "n": 50,
+              "exact": 12,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 27,
+              "profileChanged": 0,
+              "pending": 17
+            },
+            "pair": {
+              "n": 50,
+              "exact": 13,
+              "invoked": 50,
+              "find": 48,
+              "changedWithoutPass": 30,
+              "profileChanged": 0,
+              "pending": 11
+            },
+            "rename": {
+              "n": 50,
+              "exact": 18,
+              "invoked": 50,
+              "find": 49,
+              "changedWithoutPass": 31,
+              "profileChanged": 0,
+              "pending": 19
+            },
+            "scale": {
+              "n": 50,
+              "exact": 32,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 16,
+              "profileChanged": 0,
+              "pending": 9
+            },
+            "shape": {
+              "n": 50,
+              "exact": 23,
+              "invoked": 50,
+              "find": 48,
+              "changedWithoutPass": 27,
+              "profileChanged": 0,
+              "pending": 17
+            }
+          }
+        },
+        "relabel54-tolerant": {
+          "file": "stories35/controls/toolVSS-mass38-relabel54-731/diagram.jsonl",
+          "weights": "e7f5276f72c90e214d928f2a0cd4be11b30c7305075de61faf921d669916649f",
+          "sha256": "ff54c4cfd8cf412c33230d96ae1097fe677efe7a07f66cd4d749337344b9beb4",
+          "total": {
+            "n": 300,
+            "exact": 155,
+            "invoked": 300,
+            "find": 295,
+            "changedWithoutPass": 117,
+            "profileChanged": 0,
+            "pending": 47
+          },
+          "lookupLabels": {
+            "one-singleWord": {
+              "n": 102,
+              "full": 82,
+              "fullExact": 74,
+              "otherExact": 2
+            },
+            "one-multiword": {
+              "n": 98,
+              "full": 24,
+              "fullExact": 19,
+              "otherExact": 29
+            },
+            "several-singleWord": {
+              "n": 50,
+              "full": 36,
+              "fullExact": 19,
+              "otherExact": 0
+            },
+            "several-multiword": {
+              "n": 50,
+              "full": 13,
+              "fullExact": 6,
+              "otherExact": 6
+            }
+          },
+          "groups": {
+            "colour": {
+              "n": 50,
+              "exact": 31,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 19,
+              "profileChanged": 0,
+              "pending": 12
+            },
+            "connect": {
+              "n": 50,
+              "exact": 15,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 20,
+              "profileChanged": 0,
+              "pending": 7
+            },
+            "pair": {
+              "n": 50,
+              "exact": 16,
+              "invoked": 50,
+              "find": 48,
+              "changedWithoutPass": 26,
+              "profileChanged": 0,
+              "pending": 5
+            },
+            "rename": {
+              "n": 50,
+              "exact": 23,
+              "invoked": 50,
+              "find": 49,
+              "changedWithoutPass": 25,
+              "profileChanged": 0,
+              "pending": 12
+            },
+            "scale": {
+              "n": 50,
+              "exact": 37,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 11,
+              "profileChanged": 0,
+              "pending": 5
+            },
+            "shape": {
+              "n": 50,
+              "exact": 33,
+              "invoked": 50,
+              "find": 48,
+              "changedWithoutPass": 16,
+              "profileChanged": 0,
+              "pending": 6
+            }
+          }
+        }
+      },
+      "changes": {
+        "tools-lookup": {
+          "both": 68,
+          "gained": 23,
+          "lost": 0,
+          "gainedIds": [
+            "clutter-009",
+            "clutter-019",
+            "clutter-037",
+            "clutter-038",
+            "clutter-044",
+            "clutter-046",
+            "clutter-056",
+            "clutter-058",
+            "clutter-069",
+            "clutter-079",
+            "clutter-094",
+            "clutter-099",
+            "clutter-180",
+            "clutter-191",
+            "clutter-205",
+            "clutter-206",
+            "clutter-212",
+            "clutter-223",
+            "clutter-235",
+            "clutter-236",
+            "clutter-239",
+            "clutter-246",
+            "clutter-283"
+          ],
+          "lostIds": []
+        },
+        "tools-relabel54": {
+          "both": 121,
+          "gained": 34,
+          "lost": 0,
+          "gainedIds": [
+            "clutter-009",
+            "clutter-019",
+            "clutter-034",
+            "clutter-036",
+            "clutter-037",
+            "clutter-038",
+            "clutter-044",
+            "clutter-046",
+            "clutter-056",
+            "clutter-069",
+            "clutter-071",
+            "clutter-079",
+            "clutter-088",
+            "clutter-106",
+            "clutter-120",
+            "clutter-126",
+            "clutter-162",
+            "clutter-170",
+            "clutter-178",
+            "clutter-180",
+            "clutter-191",
+            "clutter-204",
+            "clutter-205",
+            "clutter-209",
+            "clutter-212",
+            "clutter-217",
+            "clutter-223",
+            "clutter-226",
+            "clutter-235",
+            "clutter-239",
+            "clutter-246",
+            "clutter-283",
+            "clutter-286",
+            "clutter-287"
+          ],
+          "lostIds": []
+        },
+        "weights-strict": {
+          "both": 58,
+          "gained": 63,
+          "lost": 10,
+          "gainedIds": [
+            "clutter-004",
+            "clutter-005",
+            "clutter-010",
+            "clutter-015",
+            "clutter-016",
+            "clutter-017",
+            "clutter-023",
+            "clutter-029",
+            "clutter-033",
+            "clutter-040",
+            "clutter-043",
+            "clutter-053",
+            "clutter-058",
+            "clutter-062",
+            "clutter-064",
+            "clutter-086",
+            "clutter-087",
+            "clutter-089",
+            "clutter-093",
+            "clutter-096",
+            "clutter-097",
+            "clutter-099",
+            "clutter-101",
+            "clutter-112",
+            "clutter-117",
+            "clutter-118",
+            "clutter-123",
+            "clutter-124",
+            "clutter-127",
+            "clutter-128",
+            "clutter-130",
+            "clutter-138",
+            "clutter-139",
+            "clutter-153",
+            "clutter-154",
+            "clutter-157",
+            "clutter-159",
+            "clutter-161",
+            "clutter-166",
+            "clutter-168",
+            "clutter-179",
+            "clutter-182",
+            "clutter-184",
+            "clutter-188",
+            "clutter-193",
+            "clutter-196",
+            "clutter-206",
+            "clutter-208",
+            "clutter-215",
+            "clutter-230",
+            "clutter-232",
+            "clutter-236",
+            "clutter-243",
+            "clutter-245",
+            "clutter-249",
+            "clutter-255",
+            "clutter-266",
+            "clutter-268",
+            "clutter-276",
+            "clutter-278",
+            "clutter-290",
+            "clutter-292",
+            "clutter-296"
+          ],
+          "lostIds": [
+            "clutter-002",
+            "clutter-007",
+            "clutter-047",
+            "clutter-070",
+            "clutter-072",
+            "clutter-074",
+            "clutter-129",
+            "clutter-175",
+            "clutter-194",
+            "clutter-204"
+          ]
+        },
+        "weights-tolerant": {
+          "both": 81,
+          "gained": 74,
+          "lost": 10,
+          "gainedIds": [
+            "clutter-004",
+            "clutter-005",
+            "clutter-010",
+            "clutter-015",
+            "clutter-016",
+            "clutter-017",
+            "clutter-023",
+            "clutter-029",
+            "clutter-033",
+            "clutter-034",
+            "clutter-036",
+            "clutter-040",
+            "clutter-043",
+            "clutter-053",
+            "clutter-062",
+            "clutter-064",
+            "clutter-071",
+            "clutter-086",
+            "clutter-087",
+            "clutter-088",
+            "clutter-089",
+            "clutter-093",
+            "clutter-096",
+            "clutter-097",
+            "clutter-101",
+            "clutter-106",
+            "clutter-112",
+            "clutter-117",
+            "clutter-118",
+            "clutter-120",
+            "clutter-123",
+            "clutter-124",
+            "clutter-126",
+            "clutter-127",
+            "clutter-128",
+            "clutter-130",
+            "clutter-138",
+            "clutter-139",
+            "clutter-153",
+            "clutter-154",
+            "clutter-157",
+            "clutter-159",
+            "clutter-161",
+            "clutter-162",
+            "clutter-166",
+            "clutter-168",
+            "clutter-170",
+            "clutter-178",
+            "clutter-179",
+            "clutter-182",
+            "clutter-184",
+            "clutter-188",
+            "clutter-193",
+            "clutter-196",
+            "clutter-208",
+            "clutter-209",
+            "clutter-215",
+            "clutter-217",
+            "clutter-226",
+            "clutter-230",
+            "clutter-232",
+            "clutter-243",
+            "clutter-245",
+            "clutter-249",
+            "clutter-255",
+            "clutter-266",
+            "clutter-268",
+            "clutter-276",
+            "clutter-278",
+            "clutter-286",
+            "clutter-287",
+            "clutter-290",
+            "clutter-292",
+            "clutter-296"
+          ],
+          "lostIds": [
+            "clutter-002",
+            "clutter-007",
+            "clutter-047",
+            "clutter-070",
+            "clutter-072",
+            "clutter-074",
+            "clutter-094",
+            "clutter-129",
+            "clutter-175",
+            "clutter-194"
+          ]
+        }
+      }
+    },
+    "wireVSS": {
+      "panels": {
+        "lookup-strict": {
+          "file": "mass38/strict54/wireVSS-lookup-strict.jsonl",
+          "weights": "89d59d02d3cba3cd7022f3a68f0083cf4a930d41cb99e0a451445d1e5e1a68a4",
+          "sha256": "4792046c421519714dd5c9450ec043602f494a211032f384b7b8b36546aa5cc8",
+          "total": {
+            "n": 300,
+            "exact": 91,
+            "invoked": 300,
+            "find": 105,
+            "changedWithoutPass": 170,
+            "profileChanged": 4,
+            "pending": 31
+          },
+          "lookupLabels": {
+            "one-singleWord": {
+              "n": 102,
+              "full": 27,
+              "fullExact": 21,
+              "otherExact": 20
+            },
+            "one-multiword": {
+              "n": 98,
+              "full": 26,
+              "fullExact": 23,
+              "otherExact": 4
+            },
+            "several-singleWord": {
+              "n": 50,
+              "full": 10,
+              "fullExact": 9,
+              "otherExact": 7
+            },
+            "several-multiword": {
+              "n": 50,
+              "full": 9,
+              "fullExact": 7,
+              "otherExact": 0
+            }
+          },
+          "groups": {
+            "colour": {
+              "n": 50,
+              "exact": 10,
+              "invoked": 50,
+              "find": 19,
+              "changedWithoutPass": 34,
+              "profileChanged": 0,
+              "pending": 5
+            },
+            "connect": {
+              "n": 50,
+              "exact": 9,
+              "invoked": 50,
+              "find": 14,
+              "changedWithoutPass": 34,
+              "profileChanged": 2,
+              "pending": 9
+            },
+            "pair": {
+              "n": 50,
+              "exact": 14,
+              "invoked": 50,
+              "find": 21,
+              "changedWithoutPass": 27,
+              "profileChanged": 0,
+              "pending": 6
+            },
+            "rename": {
+              "n": 50,
+              "exact": 10,
+              "invoked": 50,
+              "find": 10,
+              "changedWithoutPass": 34,
+              "profileChanged": 1,
+              "pending": 4
+            },
+            "scale": {
+              "n": 50,
+              "exact": 26,
+              "invoked": 50,
+              "find": 22,
+              "changedWithoutPass": 20,
+              "profileChanged": 1,
+              "pending": 6
+            },
+            "shape": {
+              "n": 50,
+              "exact": 22,
+              "invoked": 50,
+              "find": 19,
+              "changedWithoutPass": 21,
+              "profileChanged": 0,
+              "pending": 1
+            }
+          }
+        },
+        "lookup-tolerant": {
+          "file": "mass38/strict54/wireVSS-lookup-tolerant.jsonl",
+          "weights": "89d59d02d3cba3cd7022f3a68f0083cf4a930d41cb99e0a451445d1e5e1a68a4",
+          "sha256": "89ddf3ce8a9ee70603db57148ef2aa561b1aca4575f0c6ac66b4103947e68f83",
+          "total": {
+            "n": 300,
+            "exact": 96,
+            "invoked": 300,
+            "find": 105,
+            "changedWithoutPass": 161,
+            "profileChanged": 4,
+            "pending": 22
+          },
+          "lookupLabels": {
+            "one-singleWord": {
+              "n": 102,
+              "full": 27,
+              "fullExact": 21,
+              "otherExact": 21
+            },
+            "one-multiword": {
+              "n": 98,
+              "full": 26,
+              "fullExact": 23,
+              "otherExact": 6
+            },
+            "several-singleWord": {
+              "n": 50,
+              "full": 10,
+              "fullExact": 9,
+              "otherExact": 7
+            },
+            "several-multiword": {
+              "n": 50,
+              "full": 9,
+              "fullExact": 7,
+              "otherExact": 2
+            }
+          },
+          "groups": {
+            "colour": {
+              "n": 50,
+              "exact": 11,
+              "invoked": 50,
+              "find": 19,
+              "changedWithoutPass": 33,
+              "profileChanged": 0,
+              "pending": 4
+            },
+            "connect": {
+              "n": 50,
+              "exact": 9,
+              "invoked": 50,
+              "find": 14,
+              "changedWithoutPass": 31,
+              "profileChanged": 2,
+              "pending": 6
+            },
+            "pair": {
+              "n": 50,
+              "exact": 16,
+              "invoked": 50,
+              "find": 21,
+              "changedWithoutPass": 25,
+              "profileChanged": 0,
+              "pending": 4
+            },
+            "rename": {
+              "n": 50,
+              "exact": 10,
+              "invoked": 50,
+              "find": 10,
+              "changedWithoutPass": 33,
+              "profileChanged": 1,
+              "pending": 3
+            },
+            "scale": {
+              "n": 50,
+              "exact": 27,
+              "invoked": 50,
+              "find": 22,
+              "changedWithoutPass": 19,
+              "profileChanged": 1,
+              "pending": 5
+            },
+            "shape": {
+              "n": 50,
+              "exact": 23,
+              "invoked": 50,
+              "find": 19,
+              "changedWithoutPass": 20,
+              "profileChanged": 0,
+              "pending": 0
+            }
+          }
+        },
+        "relabel54-strict": {
+          "file": "mass38/strict54/wireVSS-relabel54-strict.jsonl",
+          "weights": "f74e8126ec9aa40914d212c234eed33c7b29cdf470b451b25c4d456e25db3190",
+          "sha256": "c913e952b2fadcb223e87a31977502ceaf413f6d25305cda20fcf50349d50a41",
+          "total": {
+            "n": 300,
+            "exact": 188,
+            "invoked": 300,
+            "find": 294,
+            "changedWithoutPass": 99,
+            "profileChanged": 1,
+            "pending": 60
+          },
+          "lookupLabels": {
+            "one-singleWord": {
+              "n": 102,
+              "full": 88,
+              "fullExact": 81,
+              "otherExact": 2
+            },
+            "one-multiword": {
+              "n": 98,
+              "full": 67,
+              "fullExact": 51,
+              "otherExact": 0
+            },
+            "several-singleWord": {
+              "n": 50,
+              "full": 38,
+              "fullExact": 33,
+              "otherExact": 0
+            },
+            "several-multiword": {
+              "n": 50,
+              "full": 27,
+              "fullExact": 21,
+              "otherExact": 0
+            }
+          },
+          "groups": {
+            "colour": {
+              "n": 50,
+              "exact": 34,
+              "invoked": 50,
+              "find": 49,
+              "changedWithoutPass": 15,
+              "profileChanged": 1,
+              "pending": 9
+            },
+            "connect": {
+              "n": 50,
+              "exact": 25,
+              "invoked": 50,
+              "find": 49,
+              "changedWithoutPass": 18,
+              "profileChanged": 0,
+              "pending": 14
+            },
+            "pair": {
+              "n": 50,
+              "exact": 29,
+              "invoked": 50,
+              "find": 49,
+              "changedWithoutPass": 18,
+              "profileChanged": 0,
+              "pending": 6
+            },
+            "rename": {
+              "n": 50,
+              "exact": 23,
+              "invoked": 50,
+              "find": 47,
+              "changedWithoutPass": 26,
+              "profileChanged": 0,
+              "pending": 19
+            },
+            "scale": {
+              "n": 50,
+              "exact": 39,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 10,
+              "profileChanged": 0,
+              "pending": 5
+            },
+            "shape": {
+              "n": 50,
+              "exact": 38,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 12,
+              "profileChanged": 0,
+              "pending": 7
+            }
+          }
+        },
+        "relabel54-tolerant": {
+          "file": "stories35/controls/wireVSS-mass38-relabel54-731/diagram.jsonl",
+          "weights": "f74e8126ec9aa40914d212c234eed33c7b29cdf470b451b25c4d456e25db3190",
+          "sha256": "c935b8a5afb61fcee4864cb95aca739cdf6ed42c488c1f20215ce1358728cc48",
+          "total": {
+            "n": 300,
+            "exact": 204,
+            "invoked": 300,
+            "find": 294,
+            "changedWithoutPass": 78,
+            "profileChanged": 1,
+            "pending": 34
+          },
+          "lookupLabels": {
+            "one-singleWord": {
+              "n": 102,
+              "full": 88,
+              "fullExact": 81,
+              "otherExact": 2
+            },
+            "one-multiword": {
+              "n": 98,
+              "full": 67,
+              "fullExact": 51,
+              "otherExact": 12
+            },
+            "several-singleWord": {
+              "n": 50,
+              "full": 38,
+              "fullExact": 33,
+              "otherExact": 0
+            },
+            "several-multiword": {
+              "n": 50,
+              "full": 27,
+              "fullExact": 21,
+              "otherExact": 4
+            }
+          },
+          "groups": {
+            "colour": {
+              "n": 50,
+              "exact": 37,
+              "invoked": 50,
+              "find": 49,
+              "changedWithoutPass": 12,
+              "profileChanged": 1,
+              "pending": 6
+            },
+            "connect": {
+              "n": 50,
+              "exact": 26,
+              "invoked": 50,
+              "find": 49,
+              "changedWithoutPass": 13,
+              "profileChanged": 0,
+              "pending": 7
+            },
+            "pair": {
+              "n": 50,
+              "exact": 32,
+              "invoked": 50,
+              "find": 49,
+              "changedWithoutPass": 15,
+              "profileChanged": 0,
+              "pending": 3
+            },
+            "rename": {
+              "n": 50,
+              "exact": 26,
+              "invoked": 50,
+              "find": 47,
+              "changedWithoutPass": 22,
+              "profileChanged": 0,
+              "pending": 13
+            },
+            "scale": {
+              "n": 50,
+              "exact": 41,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 8,
+              "profileChanged": 0,
+              "pending": 3
+            },
+            "shape": {
+              "n": 50,
+              "exact": 42,
+              "invoked": 50,
+              "find": 50,
+              "changedWithoutPass": 8,
+              "profileChanged": 0,
+              "pending": 2
+            }
+          }
+        }
+      },
+      "changes": {
+        "tools-lookup": {
+          "both": 91,
+          "gained": 5,
+          "lost": 0,
+          "gainedIds": [
+            "clutter-008",
+            "clutter-196",
+            "clutter-246",
+            "clutter-295",
+            "clutter-296"
+          ],
+          "lostIds": []
+        },
+        "tools-relabel54": {
+          "both": 188,
+          "gained": 16,
+          "lost": 0,
+          "gainedIds": [
+            "clutter-033",
+            "clutter-038",
+            "clutter-043",
+            "clutter-069",
+            "clutter-088",
+            "clutter-092",
+            "clutter-118",
+            "clutter-178",
+            "clutter-180",
+            "clutter-205",
+            "clutter-215",
+            "clutter-217",
+            "clutter-225",
+            "clutter-261",
+            "clutter-283",
+            "clutter-286"
+          ],
+          "lostIds": []
+        },
+        "weights-strict": {
+          "both": 78,
+          "gained": 110,
+          "lost": 13,
+          "gainedIds": [
+            "clutter-001",
+            "clutter-003",
+            "clutter-005",
+            "clutter-008",
+            "clutter-009",
+            "clutter-010",
+            "clutter-016",
+            "clutter-018",
+            "clutter-020",
+            "clutter-021",
+            "clutter-022",
+            "clutter-023",
+            "clutter-025",
+            "clutter-026",
+            "clutter-027",
+            "clutter-029",
+            "clutter-030",
+            "clutter-031",
+            "clutter-032",
+            "clutter-034",
+            "clutter-035",
+            "clutter-040",
+            "clutter-047",
+            "clutter-048",
+            "clutter-050",
+            "clutter-051",
+            "clutter-054",
+            "clutter-056",
+            "clutter-062",
+            "clutter-065",
+            "clutter-067",
+            "clutter-081",
+            "clutter-082",
+            "clutter-085",
+            "clutter-087",
+            "clutter-089",
+            "clutter-094",
+            "clutter-096",
+            "clutter-098",
+            "clutter-099",
+            "clutter-101",
+            "clutter-105",
+            "clutter-106",
+            "clutter-107",
+            "clutter-109",
+            "clutter-111",
+            "clutter-114",
+            "clutter-117",
+            "clutter-126",
+            "clutter-129",
+            "clutter-130",
+            "clutter-131",
+            "clutter-136",
+            "clutter-137",
+            "clutter-138",
+            "clutter-143",
+            "clutter-149",
+            "clutter-150",
+            "clutter-153",
+            "clutter-154",
+            "clutter-156",
+            "clutter-166",
+            "clutter-171",
+            "clutter-172",
+            "clutter-173",
+            "clutter-174",
+            "clutter-177",
+            "clutter-179",
+            "clutter-182",
+            "clutter-185",
+            "clutter-193",
+            "clutter-196",
+            "clutter-199",
+            "clutter-202",
+            "clutter-203",
+            "clutter-206",
+            "clutter-210",
+            "clutter-211",
+            "clutter-213",
+            "clutter-218",
+            "clutter-220",
+            "clutter-222",
+            "clutter-223",
+            "clutter-228",
+            "clutter-230",
+            "clutter-234",
+            "clutter-238",
+            "clutter-240",
+            "clutter-243",
+            "clutter-245",
+            "clutter-246",
+            "clutter-249",
+            "clutter-251",
+            "clutter-255",
+            "clutter-257",
+            "clutter-268",
+            "clutter-271",
+            "clutter-277",
+            "clutter-278",
+            "clutter-279",
+            "clutter-280",
+            "clutter-284",
+            "clutter-285",
+            "clutter-287",
+            "clutter-288",
+            "clutter-290",
+            "clutter-291",
+            "clutter-295",
+            "clutter-296",
+            "clutter-299"
+          ],
+          "lostIds": [
+            "clutter-037",
+            "clutter-058",
+            "clutter-083",
+            "clutter-108",
+            "clutter-145",
+            "clutter-175",
+            "clutter-198",
+            "clutter-219",
+            "clutter-221",
+            "clutter-250",
+            "clutter-272",
+            "clutter-283",
+            "clutter-293"
+          ]
+        },
+        "weights-tolerant": {
+          "both": 84,
+          "gained": 120,
+          "lost": 12,
+          "gainedIds": [
+            "clutter-001",
+            "clutter-003",
+            "clutter-005",
+            "clutter-009",
+            "clutter-010",
+            "clutter-016",
+            "clutter-018",
+            "clutter-020",
+            "clutter-021",
+            "clutter-022",
+            "clutter-023",
+            "clutter-025",
+            "clutter-026",
+            "clutter-027",
+            "clutter-029",
+            "clutter-030",
+            "clutter-031",
+            "clutter-032",
+            "clutter-033",
+            "clutter-034",
+            "clutter-035",
+            "clutter-038",
+            "clutter-040",
+            "clutter-043",
+            "clutter-047",
+            "clutter-048",
+            "clutter-050",
+            "clutter-051",
+            "clutter-054",
+            "clutter-056",
+            "clutter-062",
+            "clutter-065",
+            "clutter-067",
+            "clutter-069",
+            "clutter-081",
+            "clutter-082",
+            "clutter-085",
+            "clutter-087",
+            "clutter-088",
+            "clutter-089",
+            "clutter-092",
+            "clutter-094",
+            "clutter-096",
+            "clutter-098",
+            "clutter-099",
+            "clutter-101",
+            "clutter-105",
+            "clutter-106",
+            "clutter-107",
+            "clutter-109",
+            "clutter-111",
+            "clutter-114",
+            "clutter-117",
+            "clutter-118",
+            "clutter-126",
+            "clutter-129",
+            "clutter-130",
+            "clutter-131",
+            "clutter-136",
+            "clutter-137",
+            "clutter-138",
+            "clutter-143",
+            "clutter-149",
+            "clutter-150",
+            "clutter-153",
+            "clutter-154",
+            "clutter-156",
+            "clutter-166",
+            "clutter-171",
+            "clutter-172",
+            "clutter-173",
+            "clutter-174",
+            "clutter-177",
+            "clutter-178",
+            "clutter-179",
+            "clutter-180",
+            "clutter-182",
+            "clutter-185",
+            "clutter-193",
+            "clutter-199",
+            "clutter-202",
+            "clutter-203",
+            "clutter-205",
+            "clutter-206",
+            "clutter-210",
+            "clutter-211",
+            "clutter-213",
+            "clutter-215",
+            "clutter-217",
+            "clutter-218",
+            "clutter-220",
+            "clutter-222",
+            "clutter-223",
+            "clutter-225",
+            "clutter-228",
+            "clutter-230",
+            "clutter-234",
+            "clutter-238",
+            "clutter-240",
+            "clutter-243",
+            "clutter-245",
+            "clutter-249",
+            "clutter-251",
+            "clutter-255",
+            "clutter-257",
+            "clutter-261",
+            "clutter-268",
+            "clutter-271",
+            "clutter-277",
+            "clutter-278",
+            "clutter-279",
+            "clutter-280",
+            "clutter-284",
+            "clutter-285",
+            "clutter-286",
+            "clutter-287",
+            "clutter-288",
+            "clutter-290",
+            "clutter-291",
+            "clutter-299"
+          ],
+          "lostIds": [
+            "clutter-037",
+            "clutter-058",
+            "clutter-083",
+            "clutter-108",
+            "clutter-145",
+            "clutter-175",
+            "clutter-198",
+            "clutter-219",
+            "clutter-221",
+            "clutter-250",
+            "clutter-272",
+            "clutter-293"
+          ]
+        }
+      }
+    }
+  }
+}
