@@ -1,0 +1,4 @@
+{"mode":"toolVSS","arm":"uniform","weights":"992368735bfa0d7952b71df005da6f6d0d721dde0d8c1cd6fadcff8d8d891ee8","uncreditedQuestion":null}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"","text":"No change. Missing argument for choice","status":"refused","nodes":[]}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.draw-node name=$literal.Orchard","text":"node Orchard.","status":"changed","nodes":["Orchard"]}
+{"say":"Make Orchard blue.","invoked":true,"calls":"@t1 tool.draw-find query=$literal.blue\n@t2 tool.draw-arrow from=$obj1 to=$obj1","text":"No change. Two different nodes required","status":"refused","nodes":["Orchard"]}
