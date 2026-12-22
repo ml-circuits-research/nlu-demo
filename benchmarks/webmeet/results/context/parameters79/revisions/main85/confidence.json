@@ -1,0 +1,1570 @@
+{
+  "segments81/arrow-name-property-size/arrow.jsonl.gz": {
+    "raw": "02e0cdb4b4b6f727c070a668785fa2f6b958cde02f817759eb3b126d69311bf7",
+    "control": "33c2d4883a30b564a901914f2aeb6355e2290fcd1374836e4571ca1ad0472d29",
+    "counts": {
+      "askedBefore": 30,
+      "askedAfter": 30,
+      "extraBefore": 19,
+      "extraAfter": 16,
+      "lookup/none/hint": 44,
+      "lookup/strong/both": 83,
+      "name/weak/hint": 10,
+      "arrow/none/hint": 21,
+      "arrow/strong/both": 15,
+      "arrow/strong/rule": 7,
+      "arrow/overrides": 7,
+      "arrow/matchesRequestedArgument": 4,
+      "arrow/appliedMatch": 4,
+      "property/strong/rule": 7,
+      "property/overrides": 7,
+      "property/matchesRequestedArgument": 4,
+      "property/appliedMatch": 4,
+      "lookup/strong/rule": 3,
+      "lookup/overrides": 3,
+      "lookup/matchesRequestedArgument": 3,
+      "lookup/appliedMatch": 3,
+      "property/weak/hint": 3,
+      "arrow/weak/hint": 2,
+      "size/none/hint": 1
+    },
+    "overrides": [
+      {
+        "id": "arrow-019",
+        "position": 3,
+        "rule": "arrow",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": true,
+        "extraBefore": [
+          "obj2>obj3"
+        ],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-024",
+        "position": 3,
+        "rule": "arrow",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": true,
+        "extraBefore": [
+          "obj4>obj2"
+        ],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-025",
+        "position": 2,
+        "rule": "property",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3.shape"
+        ],
+        "extraAfter": [
+          "obj3.shape"
+        ]
+      },
+      {
+        "id": "arrow-055",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-063",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-065",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-066",
+        "position": 3,
+        "rule": "arrow",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3>obj1"
+        ],
+        "extraAfter": [
+          "obj1>obj3"
+        ]
+      },
+      {
+        "id": "arrow-069",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-074",
+        "position": 5,
+        "rule": "property",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj1.shape"
+        ],
+        "extraAfter": [
+          "obj1.shape"
+        ]
+      },
+      {
+        "id": "arrow-076",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj4.colour"
+        ],
+        "extraAfter": [
+          "obj4.colour"
+        ]
+      },
+      {
+        "id": "arrow-076",
+        "position": 6,
+        "rule": "arrow",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj4.colour"
+        ],
+        "extraAfter": [
+          "obj4.colour"
+        ]
+      },
+      {
+        "id": "arrow-078",
+        "position": 5,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3>obj2"
+        ],
+        "extraAfter": [
+          "obj3>obj2"
+        ]
+      },
+      {
+        "id": "arrow-082",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj4>obj1"
+        ],
+        "extraAfter": [
+          "obj1>obj4",
+          "obj1>obj4"
+        ]
+      },
+      {
+        "id": "arrow-082",
+        "position": 5,
+        "rule": "arrow",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj4>obj1"
+        ],
+        "extraAfter": [
+          "obj1>obj4",
+          "obj1>obj4"
+        ]
+      },
+      {
+        "id": "arrow-083",
+        "position": 5,
+        "rule": "property",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3.shape",
+          "obj2>obj4"
+        ],
+        "extraAfter": [
+          "obj3.shape",
+          "obj2>obj4"
+        ]
+      },
+      {
+        "id": "arrow-085",
+        "position": 3,
+        "rule": "arrow",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj1.colour",
+          "obj2>obj1"
+        ],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-093",
+        "position": 3,
+        "rule": "arrow",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3>obj1",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj1>obj3",
+          "extraRevision"
+        ]
+      }
+    ]
+  },
+  "segments81/arrow-name-property-size/properties.jsonl.gz": {
+    "raw": "fc83d110f73f8051519cb35bb9c79acb5ec1e04f34b41b26e87d3d5978bd80a5",
+    "control": "4e80109e6c982846335882672d9a38afb64ef68b60970fdfa7feb80a8d0e7a39",
+    "counts": {
+      "askedBefore": 24,
+      "askedAfter": 25,
+      "extraBefore": 9,
+      "extraAfter": 9,
+      "lookup/strong/both": 51,
+      "property/strong/rule": 48,
+      "property/overrides": 48,
+      "property/matchesRequestedArgument": 42,
+      "property/appliedMatch": 42,
+      "lookup/none/hint": 45,
+      "property/weak/hint": 15,
+      "property/strong/both": 4,
+      "property/none/hint": 3,
+      "lookup/strong/rule": 9,
+      "lookup/overrides": 9,
+      "lookup/matchesRequestedArgument": 9,
+      "lookup/appliedMatch": 9,
+      "arrow/none/hint": 1,
+      "name/strong/both": 12,
+      "name/weak/hint": 8
+    },
+    "overrides": [
+      {
+        "id": "properties-001",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-002",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-003",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-004",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-011",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-016",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-018",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-020",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-022",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-023",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-023",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-025",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-026",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-030",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-033",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-034",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-035",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-036",
+        "position": 2,
+        "rule": "property",
+        "related": [],
+        "status": "failed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-037",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-038",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-040",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-041",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-043",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-045",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-045",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-047",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-051",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-062",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-066",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-067",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0,
+          1
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-067",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-067",
+        "position": 3,
+        "rule": "lookup",
+        "related": [
+          0,
+          1
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-069",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-069",
+        "position": 4,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-069",
+        "position": 6,
+        "rule": "property",
+        "related": [
+          2
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-070",
+        "position": 2,
+        "rule": "property",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3.background",
+          "obj4.background",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj3.background",
+          "obj4.background",
+          "extraRevision"
+        ]
+      },
+      {
+        "id": "properties-070",
+        "position": 6,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3.background",
+          "obj4.background",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj3.background",
+          "obj4.background",
+          "extraRevision"
+        ]
+      },
+      {
+        "id": "properties-071",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0,
+          1
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-071",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-071",
+        "position": 4,
+        "rule": "property",
+        "related": [],
+        "status": "failed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-073",
+        "position": 4,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj1.shape",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj1.shape",
+          "extraRevision"
+        ]
+      },
+      {
+        "id": "properties-073",
+        "position": 6,
+        "rule": "property",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj1.shape",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj1.shape",
+          "extraRevision"
+        ]
+      },
+      {
+        "id": "properties-074",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj2.background",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj2.background",
+          "extraRevision"
+        ]
+      },
+      {
+        "id": "properties-074",
+        "position": 4,
+        "rule": "property",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj2.background",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj2.background",
+          "extraRevision"
+        ]
+      },
+      {
+        "id": "properties-075",
+        "position": 4,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-075",
+        "position": 6,
+        "rule": "property",
+        "related": [
+          2
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-076",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj1.colour"
+        ],
+        "extraAfter": [
+          "obj1.colour"
+        ]
+      },
+      {
+        "id": "properties-077",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0,
+          1,
+          2
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-077",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-079",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3.colour",
+          "obj4.background"
+        ],
+        "extraAfter": [
+          "obj3.colour",
+          "obj4.background"
+        ]
+      },
+      {
+        "id": "properties-079",
+        "position": 4,
+        "rule": "property",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3.colour",
+          "obj4.background"
+        ],
+        "extraAfter": [
+          "obj3.colour",
+          "obj4.background"
+        ]
+      },
+      {
+        "id": "properties-080",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-081",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-082",
+        "position": 4,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-082",
+        "position": 6,
+        "rule": "property",
+        "related": [
+          2
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-084",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-084",
+        "position": 4,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      }
+    ]
+  },
+  "segments81/arrow-name-property-size/size.jsonl.gz": {
+    "raw": "45bee8121127a96be8218462b656262a2fcf2620bff6e8ef8298b099efe5aa3c",
+    "control": "b07184d1179ed2985f86c5c520aaaf49228e6149a2beb5602f43b1b4af644c0d",
+    "counts": {
+      "askedBefore": 21,
+      "askedAfter": 21,
+      "extraBefore": 14,
+      "extraAfter": 14,
+      "lookup/strong/rule": 12,
+      "lookup/overrides": 12,
+      "lookup/matchesRequestedArgument": 10,
+      "lookup/appliedMatch": 10,
+      "size/none/hint": 12,
+      "lookup/none/hint": 25,
+      "size/strong/both": 25,
+      "lookup/strong/both": 50,
+      "size/weak/hint": 1,
+      "size/strong/rule": 13,
+      "size/overrides": 13,
+      "size/matchesRequestedArgument": 11,
+      "size/appliedMatch": 11,
+      "name/weak/hint": 4,
+      "property/strong/rule": 6,
+      "property/overrides": 6,
+      "property/matchesRequestedArgument": 5,
+      "property/appliedMatch": 5,
+      "name/strong/both": 4,
+      "arrow/none/hint": 1,
+      "size/strong/ask": 1,
+      "questionsByRules": 1,
+      "property/weak/hint": 3
+    },
+    "overrides": [
+      {
+        "id": "size-001",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-004",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-006",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-009",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-012",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-015",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-023",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-024",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-025",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-035",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-046",
+        "position": 2,
+        "rule": "size",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-047",
+        "position": 2,
+        "rule": "size",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-048",
+        "position": 2,
+        "rule": "size",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-050",
+        "position": 2,
+        "rule": "size",
+        "related": [],
+        "status": "failed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-052",
+        "position": 2,
+        "rule": "size",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-053",
+        "position": 2,
+        "rule": "size",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-058",
+        "position": 2,
+        "rule": "size",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-062",
+        "position": 2,
+        "rule": "property",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj1.shape"
+        ],
+        "extraAfter": [
+          "obj1.shape"
+        ]
+      },
+      {
+        "id": "size-069",
+        "position": 2,
+        "rule": "size",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-073",
+        "position": 6,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj2.width",
+          "obj2.height",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj2.width",
+          "obj2.height",
+          "extraRevision"
+        ]
+      },
+      {
+        "id": "size-074",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-075",
+        "position": 2,
+        "rule": "size",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-077",
+        "position": 4,
+        "rule": "property",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj1.size"
+        ],
+        "extraAfter": [
+          "obj1.size"
+        ]
+      },
+      {
+        "id": "size-078",
+        "position": 2,
+        "rule": "size",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-080",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-083",
+        "position": 4,
+        "rule": "size",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-083",
+        "position": 6,
+        "rule": "size",
+        "related": [
+          2
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-084",
+        "position": 2,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-084",
+        "position": 4,
+        "rule": "size",
+        "related": [
+          1
+        ],
+        "status": "changed",
+        "exactBefore": true,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "size-086",
+        "position": 1,
+        "rule": "lookup",
+        "related": [],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj2.size",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj2.size",
+          "extraRevision"
+        ]
+      },
+      {
+        "id": "size-092",
+        "position": 1,
+        "rule": "lookup",
+        "related": [],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj2.label",
+          "extraRevision"
+        ],
+        "extraAfter": [
+          "obj2.label",
+          "extraRevision"
+        ]
+      }
+    ]
+  }
+}

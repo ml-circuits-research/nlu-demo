@@ -1,0 +1,71 @@
+{
+  "labels": "dc961b8f2a995b3d8bd3e636a9d18959c2407d90bb334c1621c72eb95ebc3aa6",
+  "fixtures": {
+    "frames": "d773cd5813c87672db72bf8c8923a836ce6415464da33e245d95b05bc09d422e",
+    "prefix": "898bd6c64cde2d5dc29636e8801e966fddcf03f9f47a7ef13382350d71d8ae22"
+  },
+  "reference": "9beaf0968a5d59511381bdd01b25da93ff5e71f0d6771a3f2a08d2fb5636157b",
+  "driver": "8c02aa1ab124bba7484a9aff53e0ead346df2518f15a9c58231f36bb58cb3ace",
+  "scorer": "b880337901033c1e3ed09ab60f604e1e503ffa5cc6fef6e236ba204f49c2e762",
+  "stages": {
+    "wireVSS-mass38-segments81-731": {
+      "weights": "c15cbff8707baf2d053558f573d25223565ea037f356d20e206c20a6a2a720f5",
+      "manifest": "4d76adf12a677d1896e0b7ab909fd3010afae0deb230314245a31a132263b93f",
+      "file": "wireVSS-mass38-segments81-731.json",
+      "sha256": "1fd233ff4bd289cbe6c32ac6712c876e7010adca7f0a986458c67a589f8d2396",
+      "results": {
+        "question": {
+          "failed": 0,
+          "board": 1,
+          "directional": 91,
+          "high": 32,
+          "missing": 22,
+          "neutral": 0,
+          "wrong": 27,
+          "low": 10,
+          "disputed": 40,
+          "unknown": 13,
+          "spurious": 13,
+          "unknownFailed": 0,
+          "matched": 43,
+          "both": 5,
+          "right": 42
+        },
+        "exchange": {
+          "failed": 0,
+          "board": 3,
+          "directional": 91,
+          "high": 30,
+          "missing": 0,
+          "neutral": 2,
+          "wrong": 32,
+          "low": 27,
+          "disputed": 40,
+          "unknown": 13,
+          "spurious": 13,
+          "unknownFailed": 0,
+          "matched": 43,
+          "both": 16,
+          "right": 57
+        },
+        "interrupted": {
+          "failed": 0,
+          "board": 1,
+          "directional": 91,
+          "high": 32,
+          "missing": 1,
+          "neutral": 5,
+          "wrong": 30,
+          "low": 23,
+          "disputed": 40,
+          "unknown": 13,
+          "spurious": 13,
+          "unknownFailed": 0,
+          "matched": 43,
+          "both": 13,
+          "right": 55
+        }
+      }
+    }
+  }
+}

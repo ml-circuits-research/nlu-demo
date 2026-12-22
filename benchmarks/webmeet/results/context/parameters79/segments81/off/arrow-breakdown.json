@@ -1,0 +1,1322 @@
+{
+  "stage": "segments81",
+  "weights": "c15cbff8707baf2d053558f573d25223565ea037f356d20e206c20a6a2a720f5",
+  "raw": "33c2d4883a30b564a901914f2aeb6355e2290fcd1374836e4571ca1ad0472d29",
+  "fixtures": "d03711493301c45048729092ea6f47d4d3edc3e0550964fbc4224a44caf04d5e",
+  "first": {
+    "missing": 40,
+    "same": 11,
+    "other": 1,
+    "right": 10,
+    "reversed": 3
+  },
+  "firstInsteadOfArrow": {
+    "tool.draw-ask": 18,
+    "tool.draw-rename": 4,
+    "tool.profile-infer": 1,
+    "tool.dialog-reply": 15,
+    "tool.draw-set": 2
+  },
+  "correctEndsWhenMissing": {
+    "0": 18,
+    "1": 20,
+    "2": 2
+  },
+  "rows": [
+    {
+      "id": "arrow-001",
+      "expected": [
+        "obj1",
+        "obj2"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "arrow-002",
+      "expected": [
+        "obj4",
+        "obj1"
+      ],
+      "found": [
+        "obj4"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-rename",
+        "tool.draw-rename"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-003",
+      "expected": [
+        "obj4",
+        "obj2"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-004",
+      "expected": [
+        "obj3",
+        "obj1"
+      ],
+      "found": [
+        "obj3"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-005",
+      "expected": [
+        "obj4",
+        "obj5"
+      ],
+      "found": [
+        "obj1",
+        "obj4"
+      ],
+      "hits": 1,
+      "decision": "other",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-006",
+      "expected": [
+        "obj6",
+        "obj1"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "arrow-007",
+      "expected": [
+        "obj3",
+        "obj2"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.profile-infer",
+        "tool.draw-clear",
+        "tool.profile-ask"
+      ],
+      "lookups": [
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-008",
+      "expected": [
+        "obj3",
+        "obj4"
+      ],
+      "found": [
+        "obj3",
+        "obj4"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-009",
+      "expected": [
+        "obj1",
+        "obj2"
+      ],
+      "found": [
+        "obj1",
+        "obj2"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-010",
+      "expected": [
+        "obj5",
+        "obj3"
+      ],
+      "found": [
+        "obj3",
+        "obj5"
+      ],
+      "hits": 2,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-011",
+      "expected": [
+        "obj1",
+        "obj3"
+      ],
+      "found": [
+        "obj1"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-rename",
+        "tool.draw-rename"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-012",
+      "expected": [
+        "obj4",
+        "obj2"
+      ],
+      "found": [
+        "obj4"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-013",
+      "expected": [
+        "obj2",
+        "obj3"
+      ],
+      "found": [
+        "obj2"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-014",
+      "expected": [
+        "obj3",
+        "obj1"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "arrow-015",
+      "expected": [
+        "obj2",
+        "obj4"
+      ],
+      "found": [
+        "obj2"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "found",
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "arrow-016",
+      "expected": [
+        "obj1",
+        "obj3"
+      ],
+      "found": [
+        "obj1"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-017",
+      "expected": [
+        "obj2",
+        "obj4"
+      ],
+      "found": [
+        "obj2"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-018",
+      "expected": [
+        "obj1",
+        "obj4"
+      ],
+      "found": [
+        "obj1",
+        "obj4"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-019",
+      "expected": [
+        "obj3",
+        "obj2"
+      ],
+      "found": [
+        "obj2",
+        "obj3"
+      ],
+      "hits": 2,
+      "decision": "reversed",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-020",
+      "expected": [
+        "obj5",
+        "obj2"
+      ],
+      "found": [
+        "obj2",
+        "obj5"
+      ],
+      "hits": 2,
+      "decision": "reversed",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-021",
+      "expected": [
+        "obj2",
+        "obj1"
+      ],
+      "found": [
+        "obj1",
+        "obj2"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-022",
+      "expected": [
+        "obj5",
+        "obj3"
+      ],
+      "found": [
+        "obj5"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-023",
+      "expected": [
+        "obj2",
+        "obj4"
+      ],
+      "found": [
+        "obj2"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "found",
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-024",
+      "expected": [
+        "obj2",
+        "obj4"
+      ],
+      "found": [
+        "obj2",
+        "obj4"
+      ],
+      "hits": 2,
+      "decision": "reversed",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-025",
+      "expected": [
+        "obj3",
+        "obj2"
+      ],
+      "found": [
+        "obj3"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-set"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-026",
+      "expected": [
+        "obj1",
+        "obj2"
+      ],
+      "found": [
+        "obj1"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-027",
+      "expected": [
+        "obj3",
+        "obj4"
+      ],
+      "found": [
+        "obj4"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "found",
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-028",
+      "expected": [
+        "obj3",
+        "obj2"
+      ],
+      "found": [
+        "obj3"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-029",
+      "expected": [
+        "obj5",
+        "obj1"
+      ],
+      "found": [
+        "obj1"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-030",
+      "expected": [
+        "obj4",
+        "obj2"
+      ],
+      "found": [
+        "obj2"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-rename",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "found",
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-031",
+      "expected": [
+        "obj5",
+        "obj3"
+      ],
+      "found": [
+        "obj5"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-032",
+      "expected": [
+        "obj4",
+        "obj1"
+      ],
+      "found": [
+        "obj4"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-033",
+      "expected": [
+        "obj1",
+        "obj4"
+      ],
+      "found": [
+        "obj4"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "found",
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "arrow-034",
+      "expected": [
+        "obj3",
+        "obj4"
+      ],
+      "found": [
+        "obj3"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "missing",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-035",
+      "expected": [
+        "obj4",
+        "obj5"
+      ],
+      "found": [
+        "obj4",
+        "obj5"
+      ],
+      "hits": 2,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-rename",
+        "tool.draw-find",
+        "tool.draw-rename",
+        "tool.draw-rename"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-036",
+      "expected": [
+        "obj2",
+        "obj3"
+      ],
+      "found": [
+        "obj2"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-037",
+      "expected": [
+        "obj4",
+        "obj2"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.dialog-reply"
+      ],
+      "lookups": []
+    },
+    {
+      "id": "arrow-038",
+      "expected": [
+        "obj1",
+        "obj3"
+      ],
+      "found": [
+        "obj1",
+        "obj3"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-039",
+      "expected": [
+        "obj2",
+        "obj1"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "arrow-040",
+      "expected": [
+        "obj4",
+        "obj3"
+      ],
+      "found": [
+        "obj4"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-041",
+      "expected": [
+        "obj2",
+        "obj3"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "arrow-042",
+      "expected": [
+        "obj1",
+        "obj2"
+      ],
+      "found": [
+        "obj1"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "found",
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-043",
+      "expected": [
+        "obj4",
+        "obj1"
+      ],
+      "found": [
+        "obj1"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-044",
+      "expected": [
+        "obj5",
+        "obj3"
+      ],
+      "found": [
+        "obj3"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-045",
+      "expected": [
+        "obj1",
+        "obj2"
+      ],
+      "found": [
+        "obj1",
+        "obj2"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-046",
+      "expected": [
+        "obj3",
+        "obj1"
+      ],
+      "found": [
+        "obj1"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-047",
+      "expected": [
+        "obj4",
+        "obj3"
+      ],
+      "found": [
+        "obj1"
+      ],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "found",
+        "ambiguous"
+      ]
+    },
+    {
+      "id": "arrow-048",
+      "expected": [
+        "obj3",
+        "obj4"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.dialog-reply"
+      ],
+      "lookups": []
+    },
+    {
+      "id": "arrow-049",
+      "expected": [
+        "obj4",
+        "obj5"
+      ],
+      "found": [
+        "obj4"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.dialog-reply"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-050",
+      "expected": [
+        "obj3",
+        "obj4"
+      ],
+      "found": [
+        "obj3"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-051",
+      "expected": [
+        "obj4",
+        "obj3"
+      ],
+      "found": [
+        "obj3",
+        "obj4"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-052",
+      "expected": [
+        "obj2",
+        "obj3"
+      ],
+      "found": [
+        "obj2"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-053",
+      "expected": [
+        "obj1",
+        "obj3"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.dialog-reply"
+      ],
+      "lookups": []
+    },
+    {
+      "id": "arrow-054",
+      "expected": [
+        "obj3",
+        "obj2"
+      ],
+      "found": [
+        "obj3"
+      ],
+      "hits": 1,
+      "decision": "same",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "missing",
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-055",
+      "expected": [
+        "obj5",
+        "obj1"
+      ],
+      "found": [
+        "obj1",
+        "obj5"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-056",
+      "expected": [
+        "obj2",
+        "obj4"
+      ],
+      "found": [
+        "obj2"
+      ],
+      "hits": 1,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "found",
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-057",
+      "expected": [
+        "obj4",
+        "obj2"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-058",
+      "expected": [
+        "obj1",
+        "obj4"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.dialog-reply"
+      ],
+      "lookups": []
+    },
+    {
+      "id": "arrow-059",
+      "expected": [
+        "obj3",
+        "obj1"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-060",
+      "expected": [
+        "obj2",
+        "obj3"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-061",
+      "expected": [
+        "obj4",
+        "obj3"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-ask"
+      ],
+      "lookups": [
+        "missing"
+      ]
+    },
+    {
+      "id": "arrow-062",
+      "expected": [
+        "obj3",
+        "obj1"
+      ],
+      "found": [
+        "obj4"
+      ],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-set",
+        "tool.draw-set"
+      ],
+      "lookups": [
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-063",
+      "expected": [
+        "obj2",
+        "obj4"
+      ],
+      "found": [
+        "obj2",
+        "obj4"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    },
+    {
+      "id": "arrow-064",
+      "expected": [
+        "obj6",
+        "obj3"
+      ],
+      "found": [],
+      "hits": 0,
+      "decision": "missing",
+      "calls": [
+        "tool.dialog-reply"
+      ],
+      "lookups": []
+    },
+    {
+      "id": "arrow-065",
+      "expected": [
+        "obj1",
+        "obj2"
+      ],
+      "found": [
+        "obj1",
+        "obj2"
+      ],
+      "hits": 2,
+      "decision": "right",
+      "calls": [
+        "tool.draw-find",
+        "tool.draw-find",
+        "tool.draw-arrow"
+      ],
+      "lookups": [
+        "found",
+        "found"
+      ]
+    }
+  ]
+}
