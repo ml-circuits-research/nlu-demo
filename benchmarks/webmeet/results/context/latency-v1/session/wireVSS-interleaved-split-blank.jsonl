@@ -1,0 +1,4 @@
+{"mode":"wireVSS","arm":"frozen","weights":"0364f43da9fae848bc627427f83cc414c6434ff1b59981229be9609dcf159e64","uncreditedQuestion":null}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"@t1 tool.knowledge-find query=$literal.spring source=$knowledge.places\n@t2 tool.knowledge-get batch=$batch.t1 field=$kb.habitat direction=$direction.out","text":"No change. Direction not available for field","status":"refused","nodes":[]}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.draw-node name=$literal.Orchard","text":"node Orchard.","status":"changed","nodes":["Orchard"]}
+{"say":"Make Orchard blue.","invoked":true,"calls":"@t1 tool.draw-set target=$obj1 property=$p.colour value=$literal.blue","text":"set Orchard.","status":"changed","nodes":["Orchard"]}
