@@ -1,0 +1,22 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Unexpected readerCodeSha256
++ actual - expected
+
++ 'fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399'
+- 'ddde3b428b091194184831e08c8bc114fccc3c7b48f0b3c2f07bbb3812999b77'
+
+    at checkFields (file://nlu-demo/benchmarks/webmeet/scripts/context/clutter-meta.mjs:32:54)
+    at readCache (file://nlu-demo/benchmarks/webmeet/scripts/context/clutter-meta.mjs:62:5)
+    at file://nlu-demo/benchmarks/webmeet/scripts/context/parameters79/open-question.mjs:18:13 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399',
+  expected: 'ddde3b428b091194184831e08c8bc114fccc3c7b48f0b3c2f07bbb3812999b77',
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2
