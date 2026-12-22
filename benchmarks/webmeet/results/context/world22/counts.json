@@ -1,0 +1,89 @@
+{
+  "labels": "c530727b07d531f31d8fc8b8274a16ab646be2018ac2c6419f70bf848d54a8be",
+  "split": "development",
+  "arms": {
+    "toolVSS": {
+      "original": "a16ab6d5cda286eaa948dbbbfdff0a31895f79e963ac0f412c65c1e78fe09637",
+      "shards": {
+        "toolVSS-joint100-sum-0-of-2.jsonl": "7ec010e470939e04fad24d830ae27af3c5b1026870fd0287e7f6ad594ba079a7",
+        "toolVSS-joint100-sum-1-of-2.jsonl": "7db88cd3c6d2a412860e4fc084d71c525ab90d8888d88e68e1e1bbf81a187ebe"
+      },
+      "full": {
+        "committed": 532,
+        "over20": 0,
+        "right": 295,
+        "opposite": 170,
+        "end": 285,
+        "finished": 106,
+        "readerFailure": 2,
+        "blocked": 6
+      },
+      "reduced": {
+        "committed": 529,
+        "over20": 0,
+        "right": 285,
+        "opposite": 151,
+        "end": 282,
+        "finished": 105,
+        "rejected": 1,
+        "blocked": 8,
+        "readerFailure": 2
+      },
+      "paired": {
+        "won": 14,
+        "lost": 24,
+        "bothSigned": 429,
+        "fullRightOnBoth": 277,
+        "reducedRightOnBoth": 280,
+        "bootstrap95pp": [
+          -4.517453798767967,
+          0.40160642570281124
+        ]
+      }
+    },
+    "wireVSS": {
+      "original": "a98704dbcfd215da87a6337cae3072d46fb81659a6095fa1c9a9bfe9407e039c",
+      "shards": {
+        "wireVSS-joint100-copied-0-of-6.jsonl": "bf00a64c9369d7c27267f545da5338cb2897e13fbd0e9d3b482e36436c9db5f1",
+        "wireVSS-joint100-copied-1-of-6.jsonl": "3bdf5a18e59468cf75e7cda2e56e67951dfb2d697836248c6ac2ec5d3a9edd6e",
+        "wireVSS-joint100-copied-2-of-6.jsonl": "df156764d5c678bd1be46f4d192e476d1c058cb8d0975b705f26ba9b457723d7",
+        "wireVSS-joint100-copied-3-of-6.jsonl": "6c81761add89c1d76220df3eee82a9787b3e4ce836f81cc06e356b0126b9e70c",
+        "wireVSS-joint100-copied-4-of-6.jsonl": "4af10941df4b9f09b28a7cd37594c2dd7a861918c312c39324f8ec562136b7ab",
+        "wireVSS-joint100-copied-5-of-6.jsonl": "fc5cfaf9e8e5bcf45a6adb0cb272642ece6fc570624c24cfda465a474e9579a4"
+      },
+      "full": {
+        "committed": 443,
+        "over20": 16,
+        "right": 221,
+        "opposite": 146,
+        "end": 211,
+        "finished": 79,
+        "rejected": 27,
+        "blocked": 68,
+        "readerFailure": 2
+      },
+      "reduced": {
+        "committed": 436,
+        "over20": 19,
+        "right": 219,
+        "opposite": 155,
+        "end": 204,
+        "finished": 74,
+        "rejected": 30,
+        "blocked": 72,
+        "readerFailure": 2
+      },
+      "paired": {
+        "won": 33,
+        "lost": 35,
+        "bothSigned": 343,
+        "fullRightOnBoth": 204,
+        "reducedRightOnBoth": 199,
+        "bootstrap95pp": [
+          -4.646464646464646,
+          3.6659877800407332
+        ]
+      }
+    }
+  }
+}
