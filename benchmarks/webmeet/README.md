@@ -1,5 +1,7 @@
 # WebMeet benchmarks
 
+[Drawing, references and profile training experiments](results/context/README.md) · Start here for the December comparison, including regressions, training cohorts and raw calls.
+
 [Earlier editor method and results](protocols/model-only/) · [Report in English](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Raport în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro)
 
 [Proposed independent evaluation](protocols/sealed/) · The reviewer holds the sealed profile cases. Direction and coverage are reported separately.
