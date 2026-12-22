@@ -11,6 +11,7 @@ These are visible development cases. The same 32 prepared and 24 own-history pai
 - [Inspection supervision with a second argument-training stage](../references33/)
 - [First inspection failures and unintended board changes](../references33/inspections.md)
 - [Ranked summary and separate 300-board regression check](../references33/overview.md)
+- [Explicitly named last target versus repeating a pronoun](../references34/)
 
 On input4 wireVSS, argument training against high-scoring rivals gives 13, 12 and 11 prepared pairs out of 32. The same models complete 2, 2 and 1 own-history pairs out of 24. The complete web31 continuation scores zero on both panels for this condition. Input1 has identical decision inputs across every required pair and cannot choose two different targets.
 

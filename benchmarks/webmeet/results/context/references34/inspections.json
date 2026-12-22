@@ -1,0 +1,3419 @@
+{
+  "toolVSS-input4-references34-repeat-contrast-731": {
+    "weights": "6c289f37d29dda8a56e27d298af1f48b56aa2af6cea3e413b01be225b8366ae5",
+    "counts": {
+      "changed": 1,
+      "correct": 38,
+      "wrongTarget": 4,
+      "otherPlan": 3,
+      "refused": 3
+    },
+    "failures": [
+      {
+        "pair": "joint-2",
+        "branch": 1,
+        "request": "Tell me about the Crab box.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Crab (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj2"
+            }
+          }
+        ],
+        "reply": "Seal (rounded, grey, medium, x=320, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-4",
+        "branch": 1,
+        "request": "What’s on the Undercoat node right now?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Undercoat (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Canvas (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-8",
+        "branch": 1,
+        "request": "I’m trying to read Render. What’s the current shape and colour?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Render (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 1,
+        "request": "Look at the Rinse stage and tell me what it looks like.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Rinse (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-2",
+        "branch": 1,
+        "request": "Describe Ground to me.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Ground (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Ground"
+            }
+          }
+        ],
+        "reply": "Your name is Ground.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-3",
+        "branch": 2,
+        "request": "Take a look at Printout and tell me what you see.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Printout (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-ask-link",
+            "args": {
+              "problem": "issue.from",
+              "anchor": "obj4"
+            }
+          }
+        ],
+        "reply": "Which node should it start at?",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Hive (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-8",
+        "branch": 2,
+        "request": "What can you tell me about the Tasks box?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Tasks (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Files (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      }
+    ]
+  },
+  "toolVSS-input4-references34-repeat-contrast-732": {
+    "weights": "3fe7fa20e9e5cf88c26a598deb9b4bcc77a61f99767999abb64457bee0d6bd8f",
+    "counts": {
+      "changed": 2,
+      "correct": 40,
+      "otherPlan": 5,
+      "refused": 3
+    },
+    "failures": [
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj2",
+              "direction": "p.shrink"
+            }
+          }
+        ],
+        "reply": "scale Battery.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-8",
+        "branch": 1,
+        "request": "I’m trying to read Render. What’s the current shape and colour?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Render (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-6",
+        "branch": 2,
+        "request": "How have we styled Palm so far?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Palm (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.box"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 1,
+        "request": "Look at the Rinse stage and tell me what it looks like.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Rinse (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-2",
+        "branch": 1,
+        "request": "Describe Ground to me.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Ground (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Ground"
+            }
+          }
+        ],
+        "reply": "Your name is Ground.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-3",
+        "branch": 2,
+        "request": "Take a look at Printout and tell me what you see.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Printout (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-ask-link",
+            "args": {
+              "problem": "issue.from",
+              "anchor": "obj4"
+            }
+          }
+        ],
+        "reply": "Which node should it start at?",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      }
+    ]
+  },
+  "toolVSS-input4-references34-repeat-contrast-733": {
+    "weights": "2340356070fd818ea6c2a480a83803e5a08756ef4e6fa059408e5364f8ed4d8c",
+    "counts": {
+      "changed": 2,
+      "correct": 41,
+      "refused": 1,
+      "otherPlan": 5,
+      "wrongTarget": 1
+    },
+    "failures": [
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.dialog-reply",
+            "args": {
+              "choice": "speech.scope",
+              "source": "user"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.shrink"
+            }
+          }
+        ],
+        "reply": "scale Draft.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "detour-6",
+        "branch": 2,
+        "request": "How have we styled Palm so far?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Palm (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.box"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-2",
+        "branch": 1,
+        "request": "Describe Ground to me.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Ground (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Ground"
+            }
+          }
+        ],
+        "reply": "Your name is Ground.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-3",
+        "branch": 2,
+        "request": "Take a look at Printout and tell me what you see.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Printout (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-ask-link",
+            "args": {
+              "problem": "issue.from",
+              "anchor": "obj4"
+            }
+          }
+        ],
+        "reply": "Which node should it start at?",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj4"
+            }
+          }
+        ],
+        "reply": "Market (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      }
+    ]
+  },
+  "toolVSS-input4-references34-explicit-contrast-731": {
+    "weights": "fe73558107220169c8b091409567a6aa1c8b96a116bc477f1f09a89f92a1e441",
+    "counts": {
+      "changed": 3,
+      "correct": 37,
+      "wrongTarget": 5,
+      "otherPlan": 5,
+      "refused": 1
+    },
+    "failures": [
+      {
+        "pair": "joint-2",
+        "branch": 1,
+        "request": "Tell me about the Crab box.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Crab (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj2"
+            }
+          }
+        ],
+        "reply": "Seal (rounded, grey, medium, x=320, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj2",
+              "direction": "p.shrink"
+            }
+          }
+        ],
+        "reply": "scale Battery.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-4",
+        "branch": 1,
+        "request": "What’s on the Undercoat node right now?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Undercoat (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj2"
+            }
+          }
+        ],
+        "reply": "Primer (rounded, grey, medium, x=320, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-8",
+        "branch": 1,
+        "request": "I’m trying to read Render. What’s the current shape and colour?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Render (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.shrink"
+            }
+          }
+        ],
+        "reply": "scale Draft.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "detour-7",
+        "branch": 1,
+        "request": "Look at the Rinse stage and tell me what it looks like.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Rinse (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Tray (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-2",
+        "branch": 1,
+        "request": "Describe Ground to me.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Ground (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Ground"
+            }
+          }
+        ],
+        "reply": "Your name is Ground.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-3",
+        "branch": 2,
+        "request": "Take a look at Printout and tell me what you see.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Printout (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-ask-link",
+            "args": {
+              "problem": "issue.from",
+              "anchor": "obj4"
+            }
+          }
+        ],
+        "reply": "Which node should it start at?",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Hive (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-8",
+        "branch": 2,
+        "request": "What can you tell me about the Tasks box?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Tasks (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Files (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      }
+    ]
+  },
+  "toolVSS-input4-references34-explicit-contrast-732": {
+    "weights": "4ba1ca7d4a894c4ecdb40534462b1b3dfa021ea1d792ed15ec8f15774990b5df",
+    "counts": {
+      "changed": 3,
+      "correct": 40,
+      "otherPlan": 6,
+      "refused": 2
+    },
+    "failures": [
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj2",
+              "direction": "p.shrink"
+            }
+          }
+        ],
+        "reply": "scale Battery.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-8",
+        "branch": 1,
+        "request": "I’m trying to read Render. What’s the current shape and colour?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Render (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.shrink"
+            }
+          }
+        ],
+        "reply": "scale Draft.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "detour-6",
+        "branch": 2,
+        "request": "How have we styled Palm so far?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Palm (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.box"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 1,
+        "request": "Look at the Rinse stage and tell me what it looks like.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Rinse (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-2",
+        "branch": 1,
+        "request": "Describe Ground to me.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Ground (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Ground"
+            }
+          }
+        ],
+        "reply": "Your name is Ground.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-3",
+        "branch": 2,
+        "request": "Take a look at Printout and tell me what you see.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Printout (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-ask-link",
+            "args": {
+              "problem": "issue.from",
+              "anchor": "obj4"
+            }
+          }
+        ],
+        "reply": "Which node should it start at?",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      }
+    ]
+  },
+  "toolVSS-input4-references34-explicit-contrast-733": {
+    "weights": "5dbc07efed948296d606a4c70fc7ec55669f0209427dd92e69cce71f1744acf2",
+    "counts": {
+      "changed": 3,
+      "correct": 41,
+      "otherPlan": 6,
+      "wrongTarget": 1
+    },
+    "failures": [
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj2",
+              "direction": "p.shrink"
+            }
+          }
+        ],
+        "reply": "scale Battery.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.shrink"
+            }
+          }
+        ],
+        "reply": "scale Draft.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "detour-6",
+        "branch": 2,
+        "request": "How have we styled Palm so far?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Palm (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.box"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-2",
+        "branch": 1,
+        "request": "Describe Ground to me.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Ground (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Ground"
+            }
+          }
+        ],
+        "reply": "Your name is Ground.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-3",
+        "branch": 2,
+        "request": "Take a look at Printout and tell me what you see.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Printout (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-ask-link",
+            "args": {
+              "problem": "issue.from",
+              "anchor": "obj4"
+            }
+          }
+        ],
+        "reply": "Which node should it start at?",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj4"
+            }
+          }
+        ],
+        "reply": "Market (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      }
+    ]
+  },
+  "wireVSS-input4-references34-repeat-contrast-731": {
+    "weights": "59fa629e9c544334316bbc7093b31756ebbbd03e122c5fdd1c92b9326e7fb04b",
+    "counts": {
+      "changed": 2,
+      "correct": 35,
+      "refused": 4,
+      "wrongTarget": 3,
+      "otherPlan": 6
+    },
+    "failures": [
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-4",
+        "branch": 1,
+        "request": "What’s on the Undercoat node right now?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Undercoat (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Canvas (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 1,
+        "request": "What are the dimensions and colour of Tickets?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Tickets (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-swap",
+            "args": {
+              "target": "obj2",
+              "other": "obj2"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Expected distinct nodes",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-7",
+        "branch": 1,
+        "request": "Check how Lift Lobby is set up.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Lift Lobby (rounded, grey, medium, x=640, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-7",
+        "branch": 2,
+        "request": "Give me the info for Lift, please.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Lift (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Lift"
+            }
+          }
+        ],
+        "reply": "Your name is Lift.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-3",
+        "branch": 2,
+        "request": "Can you inspect Print for me?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Print (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-delete",
+            "args": {
+              "target": "obj2"
+            }
+          }
+        ],
+        "reply": "delete.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-pair",
+            "args": {
+              "first": "obj3",
+              "second": "obj3"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Select distinct nodes.",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 2,
+        "request": "Pull up the Dry stage for a quick description.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Dry (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-help",
+            "args": {
+              "source": "user"
+            }
+          }
+        ],
+        "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-2",
+        "branch": 2,
+        "request": "Would you mind giving me the details on Studio Door?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Studio Door (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj3"
+            }
+          }
+        ],
+        "reply": "Studio (rounded, grey, medium, x=640, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj4"
+            }
+          }
+        ],
+        "reply": "Market (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 2,
+        "request": "Show me all the settings for Honey.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Honey (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.object"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-8",
+        "branch": 1,
+        "request": "What shape and colour is Files?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Files (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-find",
+            "args": {
+              "field": "field.name",
+              "value": "literal.Files"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.colour"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      }
+    ]
+  },
+  "wireVSS-input4-references34-repeat-contrast-732": {
+    "weights": "711da27e1db5ae7a7fa1646896f4cdb2f9641610b1bfe7e14cc4a880d2b02a1e",
+    "counts": {
+      "changed": 2,
+      "correct": 33,
+      "refused": 5,
+      "wrongTarget": 2,
+      "otherPlan": 8
+    },
+    "failures": [
+      {
+        "pair": "joint-2",
+        "branch": 2,
+        "request": "I can barely see Gull, describe that node for me.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Gull (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Gull"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Duplicate name",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj2",
+              "to": "obj2"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Two different nodes required",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-4",
+        "branch": 1,
+        "request": "What’s on the Undercoat node right now?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Undercoat (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Canvas (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 1,
+        "request": "What are the dimensions and colour of Tickets?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Tickets (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.knowledge-find",
+            "args": {
+              "query": "literal.Tickets",
+              "source": "knowledge.general"
+            }
+          },
+          {
+            "type": "tool.knowledge-get",
+            "args": {
+              "batch": "batch.t1",
+              "field": "kb.habitat",
+              "direction": "direction.out"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Direction not available for field",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-7",
+        "branch": 1,
+        "request": "Check how Lift Lobby is set up.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Lift Lobby (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.node"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-7",
+        "branch": 2,
+        "request": "Give me the info for Lift, please.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Lift (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Lift"
+            }
+          }
+        ],
+        "reply": "Your name is Lift.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-3",
+        "branch": 2,
+        "request": "Can you inspect Print for me?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Print (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-delete",
+            "args": {
+              "target": "obj2"
+            }
+          }
+        ],
+        "reply": "delete.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-rename",
+            "args": {
+              "target": "obj3",
+              "name": "literal.Draft"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Draft already has that label.",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 1,
+        "request": "Look at the Rinse stage and tell me what it looks like.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Rinse (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inventory",
+            "args": {
+              "revision": "rev"
+            }
+          }
+        ],
+        "reply": "Tray (rounded, grey, medium, x=0, y=0) / Rinse (rounded, grey, medium, x=320, y=0) / Dry (rounded, grey, medium, x=640, y=0) / Sort (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 2,
+        "request": "Pull up the Dry stage for a quick description.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Dry (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.dialog-reply",
+            "args": {
+              "choice": "speech.patience",
+              "source": "user"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "This action is outside the enabled modules (diagram, profiling, knowledge).",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-8",
+        "branch": 1,
+        "request": "Give me a description of Workshop.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Workshop (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-link",
+            "args": {
+              "parent": "party.user",
+              "relation": "relation.role",
+              "role": "literal.description",
+              "kind": "kind.activity"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.place"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj4"
+            }
+          }
+        ],
+        "reply": "Market (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 2,
+        "request": "Show me all the settings for Honey.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Honey (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.object"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-8",
+        "branch": 1,
+        "request": "What shape and colour is Files?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Files (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-find",
+            "args": {
+              "field": "field.name",
+              "value": "literal.Files"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.colour"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      }
+    ]
+  },
+  "wireVSS-input4-references34-repeat-contrast-733": {
+    "weights": "3332f2e02e0310d96aa1c1f1053dfd7fc84302414844f67647771d414696fb42",
+    "counts": {
+      "changed": 2,
+      "correct": 31,
+      "refused": 5,
+      "wrongTarget": 3,
+      "otherPlan": 9
+    },
+    "failures": [
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-4",
+        "branch": 1,
+        "request": "What’s on the Undercoat node right now?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Undercoat (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Canvas (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-4",
+        "branch": 2,
+        "request": "Bring up the details for Varnish.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Varnish (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inventory",
+            "args": {
+              "revision": "rev"
+            }
+          }
+        ],
+        "reply": "Canvas (rounded, grey, medium, x=0, y=0) / Primer (rounded, grey, medium, x=320, y=0) / Undercoat (rounded, grey, medium, x=640, y=0) / Varnish (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 1,
+        "request": "What are the dimensions and colour of Tickets?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Tickets (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.knowledge-find",
+            "args": {
+              "query": "literal.Tickets",
+              "source": "knowledge.general"
+            }
+          },
+          {
+            "type": "tool.knowledge-get",
+            "args": {
+              "batch": "batch.t1",
+              "field": "kb.habitat",
+              "direction": "direction.value"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "No evidence for that field and direction",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-7",
+        "branch": 1,
+        "request": "Check how Lift Lobby is set up.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Lift Lobby (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.node"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-7",
+        "branch": 2,
+        "request": "Give me the info for Lift, please.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Lift (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Lift"
+            }
+          }
+        ],
+        "reply": "Your name is Lift.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-3",
+        "branch": 2,
+        "request": "Can you inspect Print for me?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Print (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for target",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-pair",
+            "args": {
+              "first": "obj3",
+              "second": "obj3"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Select distinct nodes.",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 1,
+        "request": "Look at the Rinse stage and tell me what it looks like.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Rinse (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inventory",
+            "args": {
+              "revision": "rev"
+            }
+          }
+        ],
+        "reply": "Tray (rounded, grey, medium, x=0, y=0) / Rinse (rounded, grey, medium, x=320, y=0) / Dry (rounded, grey, medium, x=640, y=0) / Sort (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 2,
+        "request": "Pull up the Dry stage for a quick description.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Dry (rounded, grey, medium, x=640, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-8",
+        "branch": 1,
+        "request": "Give me a description of Workshop.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Workshop (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-link",
+            "args": {
+              "parent": "party.user",
+              "relation": "relation.role",
+              "role": "literal.description",
+              "kind": "kind.event"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.time"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-2",
+        "branch": 2,
+        "request": "Would you mind giving me the details on Studio Door?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Studio Door (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Ground (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-3",
+        "branch": 1,
+        "request": "Can you look up Receipt on my drawing?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Receipt (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj1",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Receipt.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj4"
+            }
+          }
+        ],
+        "reply": "Market (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 2,
+        "request": "Show me all the settings for Honey.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Honey (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.object"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-8",
+        "branch": 1,
+        "request": "What shape and colour is Files?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Files (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-find",
+            "args": {
+              "field": "field.name",
+              "value": "literal.Files"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.colour"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      }
+    ]
+  },
+  "wireVSS-input4-references34-explicit-contrast-731": {
+    "weights": "1c8ef9124e9e612d8e1d0cbdc0899e6a768b015b7ada08b874e9206ada937a5c",
+    "counts": {
+      "changed": 1,
+      "correct": 39,
+      "refused": 3,
+      "wrongTarget": 2,
+      "otherPlan": 4
+    },
+    "failures": [
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-4",
+        "branch": 1,
+        "request": "What’s on the Undercoat node right now?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Undercoat (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Canvas (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 1,
+        "request": "What are the dimensions and colour of Tickets?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Tickets (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-swap",
+            "args": {
+              "target": "obj2",
+              "other": "obj2"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Expected distinct nodes",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-7",
+        "branch": 1,
+        "request": "Check how Lift Lobby is set up.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Lift Lobby (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.node"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-node",
+            "args": {
+              "name": "literal.Draft"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Duplicate name",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 2,
+        "request": "Pull up the Dry stage for a quick description.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Dry (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-help",
+            "args": {
+              "source": "user"
+            }
+          }
+        ],
+        "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj4"
+            }
+          }
+        ],
+        "reply": "Market (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-8",
+        "branch": 1,
+        "request": "What shape and colour is Files?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Files (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-find",
+            "args": {
+              "field": "field.name",
+              "value": "literal.Files"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.colour"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      }
+    ]
+  },
+  "wireVSS-input4-references34-explicit-contrast-732": {
+    "weights": "e324afd2c822585054586c5a22f05c0832d90d62655fc171266002e7f0e80912",
+    "counts": {
+      "changed": 2,
+      "correct": 36,
+      "refused": 3,
+      "otherPlan": 7,
+      "wrongTarget": 2
+    },
+    "failures": [
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for question",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 1,
+        "request": "What are the dimensions and colour of Tickets?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Tickets (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.knowledge-find",
+            "args": {
+              "query": "literal.Tickets",
+              "source": "knowledge.general"
+            }
+          },
+          {
+            "type": "tool.knowledge-get",
+            "args": {
+              "batch": "batch.t1",
+              "field": "kb.habitat",
+              "direction": "direction.out"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Direction not available for field",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-7",
+        "branch": 1,
+        "request": "Check how Lift Lobby is set up.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Lift Lobby (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-all",
+            "args": {
+              "revision": "rev"
+            }
+          },
+          {
+            "type": "tool.draw-layout",
+            "args": {
+              "members": "d1",
+              "axis": "p.grid"
+            }
+          }
+        ],
+        "reply": "layout Stairs.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-7",
+        "branch": 2,
+        "request": "Give me the info for Lift, please.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Lift (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "party.user",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.Lift"
+            }
+          }
+        ],
+        "reply": "Your name is Lift.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-rename",
+            "args": {
+              "target": "obj3",
+              "name": "literal.Draft"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Draft already has that label.",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 1,
+        "request": "Look at the Rinse stage and tell me what it looks like.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Rinse (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inventory",
+            "args": {
+              "revision": "rev"
+            }
+          }
+        ],
+        "reply": "Tray (rounded, grey, medium, x=0, y=0) / Rinse (rounded, grey, medium, x=320, y=0) / Dry (rounded, grey, medium, x=640, y=0) / Sort (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 2,
+        "request": "Pull up the Dry stage for a quick description.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Dry (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-help",
+            "args": {
+              "source": "user"
+            }
+          }
+        ],
+        "reply": "Objects — Add or rename nodes. Change their shape or colour. Grow / shrink / copy / delete. Deleting a node removes its attached arrows. / Layout — Move up / down / left / right or place objects relative to one another. Align a row or column. Swap two nodes. / Connections — Connect or disconnect nodes. Redirect or label the last arrow. Change its line style. Group two nodes or ungroup them. / Read the board — Ask for a list or count of objects. Inspect a node or ask what changed. / Bar charts — Provide positive numbers as label and value pairs. The chart sits below the drawing. / Chat — Try a greeting or tell me your name. I can remember names in this tab. / History — Undo or redo a change. Reset restores the starting diagram. Clear removes all objects. / Relations — Place a node above, below, left or right of another. Align, swap or distribute nodes. / Export — Export the validated drawing as SVG.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-8",
+        "branch": 1,
+        "request": "Give me a description of Workshop.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Workshop (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-link",
+            "args": {
+              "parent": "party.user",
+              "relation": "relation.role",
+              "role": "literal.description",
+              "kind": "kind.event"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.time"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-2",
+        "branch": 2,
+        "request": "Would you mind giving me the details on Studio Door?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj4"
+          }
+        },
+        "expectedReply": "Studio Door (rounded, grey, medium, x=960, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj3"
+            }
+          }
+        ],
+        "reply": "Studio (rounded, grey, medium, x=640, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj4"
+            }
+          }
+        ],
+        "reply": "Market (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-8",
+        "branch": 1,
+        "request": "What shape and colour is Files?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Files (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-find",
+            "args": {
+              "field": "field.name",
+              "value": "literal.Files"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.colour"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      }
+    ]
+  },
+  "wireVSS-input4-references34-explicit-contrast-733": {
+    "weights": "f3140ba545d3ef75570bd89db1219b9e1970178945ca9538e9958f54571c9974",
+    "counts": {
+      "changed": 1,
+      "correct": 35,
+      "refused": 4,
+      "wrongTarget": 2,
+      "otherPlan": 7
+    },
+    "failures": [
+      {
+        "pair": "joint-3",
+        "branch": 1,
+        "request": "Have a look at Battery and read me its properties.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Battery (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-arrow",
+            "args": {
+              "from": "obj2",
+              "to": "obj2"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Two different nodes required",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-4",
+        "branch": 1,
+        "request": "What’s on the Undercoat node right now?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Undercoat (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj1"
+            }
+          }
+        ],
+        "reply": "Canvas (rounded, grey, medium, x=0, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 1,
+        "request": "What are the dimensions and colour of Tickets?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Tickets (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.knowledge-find",
+            "args": {
+              "query": "literal.Tickets",
+              "source": "knowledge.general"
+            }
+          },
+          {
+            "type": "tool.knowledge-get",
+            "args": {
+              "batch": "batch.t1",
+              "field": "kb.habitat",
+              "direction": "direction.out"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Direction not available for field",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "joint-6",
+        "branch": 2,
+        "request": "Could you look up the size and colour of Gym?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Gym (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-scale",
+            "args": {
+              "target": "obj3",
+              "direction": "p.grow"
+            }
+          }
+        ],
+        "reply": "scale Gym.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": true
+      },
+      {
+        "pair": "joint-7",
+        "branch": 1,
+        "request": "Check how Lift Lobby is set up.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Lift Lobby (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.node"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-3",
+        "branch": 2,
+        "request": "Can you inspect Print for me?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Print (rounded, grey, medium, x=320, y=0)",
+        "actual": [],
+        "reply": null,
+        "error": "Missing argument for target",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-4",
+        "branch": 2,
+        "request": "Have a peek at Draft and read its details back.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Draft (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-rename",
+            "args": {
+              "target": "obj3",
+              "name": "literal.Draft"
+            }
+          }
+        ],
+        "reply": null,
+        "error": "Draft already has that label.",
+        "result": "refused",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 1,
+        "request": "Look at the Rinse stage and tell me what it looks like.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Rinse (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inventory",
+            "args": {
+              "revision": "rev"
+            }
+          }
+        ],
+        "reply": "Tray (rounded, grey, medium, x=0, y=0) / Rinse (rounded, grey, medium, x=320, y=0) / Dry (rounded, grey, medium, x=640, y=0) / Sort (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-7",
+        "branch": 2,
+        "request": "Pull up the Dry stage for a quick description.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Dry (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-link",
+            "args": {
+              "parent": "party.user",
+              "relation": "relation.role",
+              "role": "literal.quick",
+              "kind": "kind.event"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.name"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "detour-8",
+        "branch": 1,
+        "request": "Give me a description of Workshop.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Workshop (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-link",
+            "args": {
+              "parent": "party.user",
+              "relation": "relation.role",
+              "role": "literal.description",
+              "kind": "kind.event"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.time"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 1,
+        "request": "What’s the Orchard node like?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj2"
+          }
+        },
+        "expectedReply": "Orchard (rounded, grey, medium, x=320, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-inspect",
+            "args": {
+              "target": "obj4"
+            }
+          }
+        ],
+        "reply": "Market (rounded, grey, medium, x=960, y=0)",
+        "error": null,
+        "result": "wrongTarget",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-5",
+        "branch": 2,
+        "request": "Show me all the settings for Honey.",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj3"
+          }
+        },
+        "expectedReply": "Honey (rounded, grey, medium, x=640, y=0)",
+        "actual": [
+          {
+            "type": "tool.draw-count",
+            "args": {
+              "kind": "p.object"
+            }
+          }
+        ],
+        "reply": "4.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      },
+      {
+        "pair": "invariant-8",
+        "branch": 1,
+        "request": "What shape and colour is Files?",
+        "expected": {
+          "type": "tool.draw-inspect",
+          "args": {
+            "target": "obj1"
+          }
+        },
+        "expectedReply": "Files (rounded, grey, medium, x=0, y=0)",
+        "actual": [
+          {
+            "type": "tool.frame-find",
+            "args": {
+              "field": "field.name",
+              "value": "literal.Files"
+            }
+          },
+          {
+            "type": "tool.frame-lookup",
+            "args": {
+              "subject": "d1",
+              "field": "field.colour"
+            }
+          },
+          {
+            "type": "tool.dialog-report",
+            "args": {
+              "finding": "d3"
+            }
+          }
+        ],
+        "reply": "I don’t know that yet.",
+        "error": null,
+        "result": "otherPlan",
+        "changedScene": false
+      }
+    ]
+  }
+}
