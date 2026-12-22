@@ -6,8 +6,9 @@ import json,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'fit31'))
 import report as common
 
-dest=common.web/'results/context/order32'
-audit=common.repo/'tests/lineage/simulation/order32'
+study='order33' if '--paired' in sys.argv else 'order32'
+dest=common.web/'results/context'/study
+audit=common.repo/'tests/lineage/simulation'/study
 seeds=common.seeds
 conditions=['repeat','scene','request']
 def paired(arms,a,b,group):
@@ -41,7 +42,7 @@ def collect():
         schedule={}
         for arm in conditions:
             for seed in seeds:
-                id=f'{mode}-order32-{arm}-{seed}'
+                id=f'{mode}-{study}-{arm}-{seed}'
                 directory=dest/id
                 setup=common.read(audit/(id+'.json'))
                 params=setup['params']

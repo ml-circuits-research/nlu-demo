@@ -4,12 +4,14 @@ set -eu
 mode=$1
 seed=$2
 phase=$3
+study=order32
+if test "${4:-}" = --paired;then study=order33;fi
 base=nlu-demo/benchmarks/webmeet
 scripts=$base/scripts/context
 for arm in repeat scene request; do
-  id=$mode-order32-$arm-$seed
-  file=wireVM-webmeet/runs/order32/$id.zip
-  dst=$base/results/context/order32/$id
+  id=$mode-$study-$arm-$seed
+  file=wireVM-webmeet/runs/$study/$id.zip
+  dst=$base/results/context/$study/$id
   case $phase in
     board)
       node "$scripts/exchanges/panel.mjs" "$mode" "$file" check "$dst/check.jsonl"
