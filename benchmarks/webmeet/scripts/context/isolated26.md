@@ -1,0 +1,5 @@
+# Same answers, with and without previous turns
+
+Post-hoc development diagnostic following review 26. The previous independent and interview panels use different people. To isolate the cost of carrying state, keep the exact 540 visible answers and prior rVSS readings. Reuse the recorded full-session executions of refit100 and gain100 in both policies. Run each answer again in a fresh world with its actual bank question open and identical options for the next question. No earlier messages, answers, profile observations or failures survive the reset. Neither execution receives the planned answer or dimension to score. Require the same calls and status for every first turn. The second through fifth turns differ in the entire earlier world and turn index, so these comparisons cannot separate specific parts of memory.
+
+Report requested direction immediately on the same 497 confirmed items. Separate blocked, rejected and over-20 replies. Count right on both, only fresh and only carried. Also compare the directional choices in the subset signed by both. This subset is selected by the models. Fresh cases bypass earlier failures and cannot earn interview credit.
