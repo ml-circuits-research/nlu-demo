@@ -1,0 +1,41 @@
+{
+  "cohort": "gain100",
+  "counts": {
+    "allFiveCommitted": 106,
+    "answered": 532,
+    "blocked": 6,
+    "committed": 532,
+    "diverged": 304,
+    "divergedFirstCallChanged": 2,
+    "equalHistory": 228,
+    "firstCloseOnOtherQuestion": 0,
+    "readerFailure": 2
+  },
+  "errors": {},
+  "failures": [],
+  "firstDifference": {
+    "tool.profile-infer axis": 4,
+    "tool.profile-observe score": 95,
+    "tool.profile-observe score,source": 1,
+    "tool.profile-observe source": 1
+  },
+  "mode": "toolVSS",
+  "secondOperation": {
+    "diverged tool.profile-ask to tool.profile-ask": 16,
+    "diverged tool.profile-infer to tool.profile-infer": 63,
+    "diverged tool.profile-observe to tool.profile-observe": 225,
+    "equalHistory tool.profile-ask to tool.profile-ask": 3,
+    "equalHistory tool.profile-infer to tool.profile-infer": 29,
+    "equalHistory tool.profile-observe to tool.profile-observe": 196
+  },
+  "sources": {
+    "gain100": {
+      "sha256": "3a7222ec055d64a57584761035adc1055a14cc032815c104685e0722b74601ec",
+      "source": "gain-100/visitors/toolVSS-gain100-sum.jsonl"
+    },
+    "interleaved": {
+      "sha256": "547a91117b1e6efa228c5137fcabd8ee73a5a3fb1d8e411042252a64f2aa56a2",
+      "source": "interleaved-v1/visitors/toolVSS-interleaved-sum.jsonl"
+    }
+  }
+}
