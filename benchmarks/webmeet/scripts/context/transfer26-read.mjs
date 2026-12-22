@@ -21,7 +21,7 @@ globalThis.fetch=async url=>{
   assert(new URL(url).href.startsWith(docs.href))
   return new Response(await readFile(new URL(url)))
 }
-const {createReader,rvss}=await import('../../../../nlu-demo/docs/build/nlu/soplang-nlu.mjs')
+const {createReader,rvss}=await import('../../../../docs/build/nlu/soplang-nlu.mjs')
 const bytes=await readFile(new URL('build/nlu/rvss.zip',docs))
 const reader=digest(bytes)
 assert.equal(reader,release.files['nlu/rvss.zip'].sha256)
