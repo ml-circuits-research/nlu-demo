@@ -7,6 +7,9 @@ These are visible development cases. The same 32 prepared and 24 own-history pai
 - [Argument training with uniform or high-scoring rivals](fit31.md)
 - [Full continuation with replay or verified new rows](web31.md)
 - [Post-hoc inspection of paired training inputs and execution](training-audit/)
+- [Matched supervision of one turn or both turns](../references32/)
+- [Inspection supervision with a second argument-training stage](../references33/)
+- [First inspection failures and unintended board changes](../references33/inspections.md)
 
 On input4 wireVSS, argument training against high-scoring rivals gives 13, 12 and 11 prepared pairs out of 32. The same models complete 2, 2 and 1 own-history pairs out of 24. The complete web31 continuation scores zero on both panels for this condition. Input1 has identical decision inputs across every required pair and cannot choose two different targets.
 

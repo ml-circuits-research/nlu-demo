@@ -14,6 +14,7 @@ Recount from the workspace root using the recorded calls and immutable scorer. N
 s=nlu-demo/benchmarks/webmeet/scripts/context
 node "$s/references31/score.mjs" --check {toolVSS,wireVSS}-input4-references33-{follow,full}-{random,contrast}-{731,732,733}
 python3 -B "$s/references33/results.py" --check
+python3 -B "$s/references33/inspections.py" --check
 python3 -B "$s/references33/boards.py" --check
 ```
 
