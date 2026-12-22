@@ -8,6 +8,7 @@ shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
 root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
 workspace = root.parents[4]
 families = {
+    "abstain-v1": ("control16", "abstain16"),
     "balance-v1": ("allscore", "askedscore"),
     "interleaved-v1": ("separate", "interleaved"),
     "return-v1": ("before", "after"),
@@ -23,6 +24,9 @@ families = {
     "tables-v2": ("tables100",),
 }
 designs = {
+    "abstain-v1": "One identical continuation of the interleaved checkpoint per arm. The revised "
+                  "training coefficients emphasize verified empty answers and exclude only known "
+                  "unsupported axes from the unlabelled alternatives during training.",
     "balance-v1": "Compare target with equal total training coefficients. Half of the interview "
                   "coefficients move to all authorized scores or only scores on the open dimension. "
                   "The original objective still supervises every other action.",
@@ -70,6 +74,8 @@ def candidates(family):
             controls.append(("consensus-v1", "target"))
             if family == "tables-v2":
                 controls.append(("tables-v1", "tables8"))
+        if family == "abstain-v1":
+            controls.append(("interleaved-v1", "interleaved"))
         if family == "boundary-v1":
             controls.append(("tables-v1", "tables8"))
         if family == "constant-v1":
