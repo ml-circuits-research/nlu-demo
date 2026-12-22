@@ -15,3 +15,5 @@ Each run covers all 300 development commands, 50 per category. The policy is giv
 | [wireVSS solo16](wireVSS-solo16-copied.json) | 17 | 6 | 0 | 3 | 23 | 12 | 61 | 25 | 3 |
 | [toolVSS wide16](toolVSS-wide16-sum.json) | 13 | 6 | 0 | 4 | 19 | 3 | 45 | 29 | 1 |
 | [wireVSS wide16](wireVSS-wide16-copied.json) | 17 | 5 | 0 | 3 | 23 | 12 | 60 | 25 | 4 |
+| [toolVSS gain100](toolVSS-gain100-sum.json) | 6 | 2 | 0 | 1 | 5 | 3 | 17 | 0 | 0 |
+| [wireVSS gain100](wireVSS-gain100-copied.json) | 9 | 3 | 0 | 2 | 16 | 9 | 39 | 0 | 0 |

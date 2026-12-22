@@ -1,0 +1,136 @@
+{
+  "toolVSS-tables36-sum": {
+    "raw": "23118519cf46a1f5eb32b331d817a4eca1c5cabe0402631d7f3cd434f5e10706",
+    "weights": "9c9215a5d6570dc0449f4b5a133e5fff9b1152c61444e1da64bfc7cdeeb8afaa",
+    "changes": {
+      "missing-missing": 94,
+      "opposite-opposite": 175,
+      "opposite-neutral": 4,
+      "right-right": 261,
+      "missing-right": 2,
+      "opposite-right": 1,
+      "right-neutral": 2,
+      "missing-opposite": 1
+    },
+    "times": {
+      "earlier": 1,
+      "inferred": 2,
+      "later": 1
+    },
+    "exampleFields": [
+      "visitor",
+      "slot",
+      "dimension",
+      "reply",
+      "final",
+      "active (slot, score, basis)"
+    ],
+    "losses": [
+      [
+        "dev-061",
+        5,
+        "agency",
+        2,
+        3,
+        [
+          [
+            4,
+            4,
+            "inferred"
+          ],
+          [
+            5,
+            2,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-104",
+        2,
+        "adaptive",
+        2,
+        3,
+        [
+          [
+            2,
+            2,
+            "stated"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ]
+        ]
+      ]
+    ]
+  },
+  "wireVSS-tables36-copied": {
+    "raw": "8b94f8000a707d283cd80876fab0cbc65b6c4664fcdf69ad15b3d027feb042e6",
+    "weights": "25785c56f855de93272476f0ad79ec046249cd470ac56f705aaf5e486f35433d",
+    "changes": {
+      "opposite-opposite": 163,
+      "right-right": 258,
+      "missing-missing": 109,
+      "opposite-neutral": 3,
+      "opposite-right": 1,
+      "right-neutral": 2,
+      "missing-opposite": 2,
+      "missing-right": 2
+    },
+    "times": {
+      "earlier": 1,
+      "inferred": 0,
+      "later": 1
+    },
+    "exampleFields": [
+      "visitor",
+      "slot",
+      "dimension",
+      "reply",
+      "final",
+      "active (slot, score, basis)"
+    ],
+    "losses": [
+      [
+        "dev-037",
+        3,
+        "nature",
+        2,
+        3,
+        [
+          [
+            2,
+            4,
+            "stated"
+          ],
+          [
+            3,
+            2,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-092",
+        3,
+        "initiative",
+        2,
+        3,
+        [
+          [
+            3,
+            2,
+            "stated"
+          ],
+          [
+            4,
+            4,
+            "stated"
+          ]
+        ]
+      ]
+    ]
+  }
+}
