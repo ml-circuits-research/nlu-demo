@@ -1,0 +1,205 @@
+{
+  "system": "pworker",
+  "jobs": {
+    "compatibility": {
+      "id": "gpu-bdf161abbdbc",
+      "exit": 0,
+      "logSha256": "291bc8b42ac0946f67bbbec3d8c9a5434d29476585d621a5f47fbb6421801008",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/compatibility.sh"
+      ]
+    },
+    "diagram-toolVSS-base-731": {
+      "id": "gpu-97662bff3588",
+      "exit": 0,
+      "logSha256": "a861fb897e5c41b47bf664318fb415eb4bf06cfea86773902836eaf3eeb0e302",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS base 731 diagram"
+      ]
+    },
+    "diagram-toolVSS-base-732": {
+      "id": "gpu-6019b43d1ea5",
+      "exit": 0,
+      "logSha256": "c98597e16d223b3ebc12f8b2f705609ef9fcb1dfb0ef4dfb73af45a804bb92c0",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS base 732 diagram"
+      ]
+    },
+    "diagram-toolVSS-base-733": {
+      "id": "gpu-c2745872f628",
+      "exit": 0,
+      "logSha256": "8d45c80c4194b87d98d14d33ff5d3a8a29f894e97c168a07e9d6c5c55e49db56",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS base 733 diagram"
+      ]
+    },
+    "diagram-toolVSS-expanded-731": {
+      "id": "gpu-1034962cfef3",
+      "exit": 0,
+      "logSha256": "86849c2242ac92bbb3b7ff35d10bac8f3910bc22b44ee02aee10a10213f25583",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS expanded 731 diagram"
+      ]
+    },
+    "diagram-toolVSS-expanded-732": {
+      "id": "gpu-eae75710cfcf",
+      "exit": 0,
+      "logSha256": "da2092edd4b74320bdd909f795844be009a305d99bbbb088f65bcc5944b8973b",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS expanded 732 diagram"
+      ]
+    },
+    "diagram-toolVSS-expanded-733": {
+      "id": "gpu-381508814421",
+      "exit": 0,
+      "logSha256": "edebce7b9bbc4e1cbe9778cf5350a36ad8f696b72ad2090ff017de12b49d8168",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS expanded 733 diagram"
+      ]
+    },
+    "diagram-wireVSS-base-731": {
+      "id": "gpu-44ea06226586",
+      "exit": 0,
+      "logSha256": "e9aca04135d74f99ae9851d3698ab787a1515131e5dc8b02dddb317ab9d84d69",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS base 731 diagram"
+      ]
+    },
+    "diagram-wireVSS-base-732": {
+      "id": "gpu-82c94dd8070b",
+      "exit": 0,
+      "logSha256": "e174a33efd9f36d9c6a8fb5f4bb92eb9ebc2f29887e1ecd8a1dcc27e9f8d7797",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS base 732 diagram"
+      ]
+    },
+    "diagram-wireVSS-base-733": {
+      "id": "gpu-f0b9fceabf3a",
+      "exit": 0,
+      "logSha256": "2197704aed516ec913e2a86940b9db158d92db96f9b3c18fbc7cd6a87423a29f",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS base 733 diagram"
+      ]
+    },
+    "diagram-wireVSS-expanded-731": {
+      "id": "gpu-829d7ba20526",
+      "exit": 0,
+      "logSha256": "f5ea04cccafb87973b361479e6c65b4c886034acdc52d53c7efcda22be2584c9",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS expanded 731 diagram"
+      ]
+    },
+    "diagram-wireVSS-expanded-732": {
+      "id": "gpu-e92d3169750d",
+      "exit": 0,
+      "logSha256": "b39dc2b59ac6c7cf82b939bffc495a510c137ca027da91b51a4f32429e59c287",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS expanded 732 diagram"
+      ]
+    },
+    "diagram-wireVSS-expanded-733": {
+      "id": "gpu-b6bf1582288f",
+      "exit": 0,
+      "logSha256": "56f64949fbda100ad5d02806c96e7e9a89ecb5ce3e4ffe41794a55727429c02f",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS expanded 733 diagram"
+      ]
+    },
+    "interruptions-toolVSS-expanded-731": {
+      "id": "gpu-565a0aced43c",
+      "exit": 0,
+      "logSha256": "3571b8bf8373c1611ba7e9952554df9293adad99bc97bdc895ea20939e4126bc",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS expanded 731 interruptions"
+      ]
+    },
+    "interruptions-toolVSS-expanded-732": {
+      "id": "gpu-2ac61caa7531",
+      "exit": 0,
+      "logSha256": "8dfc2b912c67cc8a2d0ce16173596b7014c546d7fad88d8e4e6c048528e28e38",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS expanded 732 interruptions"
+      ]
+    },
+    "interruptions-toolVSS-expanded-733": {
+      "id": "gpu-cfd46d3dd85c",
+      "exit": 0,
+      "logSha256": "01f9c027251ffac8410c92122865726fe1cb327c4d3aad9172ad2c8157aede81",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS expanded 733 interruptions"
+      ]
+    },
+    "interruptions-wireVSS-expanded-731": {
+      "id": "gpu-2b5ea4940aec",
+      "exit": 0,
+      "logSha256": "878aa83cbb81fc2a00a589b0645ce30c62548a2fc5174712394a6a54759fff71",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS expanded 731 interruptions"
+      ]
+    },
+    "interruptions-wireVSS-expanded-732": {
+      "id": "gpu-9dc6cb86f12a",
+      "exit": 0,
+      "logSha256": "888c2bc946f03d3d1d04e2a47eb46c413225556bfd4dc0415575244231143465",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS expanded 732 interruptions"
+      ]
+    },
+    "interruptions-wireVSS-expanded-733": {
+      "id": "gpu-78b53fa05add",
+      "exit": 0,
+      "logSha256": "7089ef15bb77f16f9fa80e9ecb961c736c5e6dc3a8db8b9047d18c1e8eed3246",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS expanded 733 interruptions"
+      ]
+    },
+    "knowledge-toolVSS-expanded-731": {
+      "id": "gpu-83629aeef979",
+      "exit": 0,
+      "logSha256": "90cf798b25f0d9ff113a7b826f2db72972010f043995b5c21c9de3c227da5304",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS expanded 731 knowledge"
+      ]
+    },
+    "knowledge-toolVSS-expanded-732": {
+      "id": "gpu-7e3f8c063e02",
+      "exit": 0,
+      "logSha256": "403709e1304b9ca3a4febfbf71a2339676a4a573212f91023ce8e72977a243ca",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS expanded 732 knowledge"
+      ]
+    },
+    "knowledge-toolVSS-expanded-733": {
+      "id": "gpu-43a840dbd061",
+      "exit": 0,
+      "logSha256": "4c51511f89d493f8a2841d3a434faf5f9eb5fa81d37d901ffb703e692a78f50e",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh toolVSS expanded 733 knowledge"
+      ]
+    },
+    "knowledge-wireVSS-expanded-731": {
+      "id": "gpu-8254a6d32902",
+      "exit": 0,
+      "logSha256": "f8d8b7d133ef28107e234b600c22a495d7bc8de42f96656fee2048c6081c8e90",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS expanded 731 knowledge"
+      ]
+    },
+    "knowledge-wireVSS-expanded-732": {
+      "id": "gpu-14c523dca797",
+      "exit": 0,
+      "logSha256": "f8a54ae261c642fb4dbf3d5ea27bea7c88e355019b5f91e2edbcd00823dc04d8",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS expanded 732 knowledge"
+      ]
+    },
+    "knowledge-wireVSS-expanded-733": {
+      "id": "gpu-75e2fe884ad0",
+      "exit": 0,
+      "logSha256": "33018b4c5544cd1926fe1b1e2b3ad1092f9fb12eb2386d54eaae33062cda2168",
+      "payload": [
+        "bash nlu-demo/benchmarks/webmeet/scripts/context/roles32/run.sh wireVSS expanded 733 knowledge"
+      ]
+    }
+  }
+}

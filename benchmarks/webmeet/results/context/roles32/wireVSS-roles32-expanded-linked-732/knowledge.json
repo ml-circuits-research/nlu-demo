@@ -1,0 +1,35 @@
+{
+  "nlu-demo/benchmarks/webmeet/results/context/roles32/wireVSS-roles32-expanded-linked-732/knowledge.jsonl": {
+    "mode": "wireVSS",
+    "fixture": null,
+    "weights": "4b8d749d3ab33e0916e3c2881911b3f0e33cbc7a95a42da19ffa07dceaf6ee37",
+    "session": "150a70e45a55e65540164fefa693653b0f8d21d7758bcfc3d2a22490e52b3e6e",
+    "sha256": "1054783b46e6f60c25aac0fcf9223850d4aa3ce3f4ab6f486b25c77df3fe877b",
+    "groups": {
+      "single": {
+        "turns": 215,
+        "sourceChecked": 215,
+        "rawExact": 196,
+        "withEvidence": 196,
+        "refused": 19,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      },
+      "mixed": {
+        "turns": 124,
+        "sourceChecked": 31,
+        "rawExact": 100,
+        "withEvidence": 100,
+        "refused": 6,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      }
+    },
+    "complete": {
+      "single": 196,
+      "mixed": 18
+    }
+  }
+}
