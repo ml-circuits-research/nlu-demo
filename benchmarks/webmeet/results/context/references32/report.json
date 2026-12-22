@@ -1,0 +1,3354 @@
+{
+  "archives": {
+    "toolVSS-input4-references32-follow-731": {
+      "job": "gpu-da176a573602",
+      "weights": "ca1bcf4d8ae3d0e45c8aeb0f34a0640de7b8c18392d6a220fc9b21ddf045e08a",
+      "log": "7a9c171c39ab23ad873882778c90cd2cbfc0d80e922728655a237880480b74d5",
+      "ms": 24277,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 15,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 7,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 1,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 16,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 14,
+            "final": 1,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 15,
+            "final": 1,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 3,
+            "one": 0,
+            "neither": 5,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 14,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 7,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 14,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 1,
+            "neither": 2,
+            "branches": 16,
+            "passed": 11,
+            "accepted": 14,
+            "final": 11,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 15,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 6
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 0,
+            "one": 8,
+            "neither": 24,
+            "branches": 64,
+            "passed": 8,
+            "accepted": 61,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 24,
+            "sameCalls": 23,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 0,
+            "one": 1,
+            "neither": 23,
+            "branches": 48,
+            "passed": 1,
+            "accepted": 47,
+            "final": 7,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 7
+          }
+        }
+      }
+    },
+    "toolVSS-input4-references32-follow-732": {
+      "job": "gpu-c68c82bb78e3",
+      "weights": "a497640281d14072fa081179fec9a07ff99d3077beb6a3e25f2e9a09c9504ac3",
+      "log": "2895089bc201f39ebc68eef568a903eb4654944263d6a499d091bce6aec6502f",
+      "ms": 25397,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 14,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 15,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 16,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 16,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 14,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 13,
+            "final": 1,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 3,
+            "one": 0,
+            "neither": 5,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 14,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 14,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 1,
+            "neither": 2,
+            "branches": 16,
+            "passed": 11,
+            "accepted": 14,
+            "final": 11,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 15,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 5
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 0,
+            "one": 7,
+            "neither": 25,
+            "branches": 64,
+            "passed": 7,
+            "accepted": 60,
+            "final": 7,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 20,
+            "sameCalls": 17,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 0,
+            "one": 1,
+            "neither": 23,
+            "branches": 48,
+            "passed": 1,
+            "accepted": 44,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 7
+          }
+        }
+      }
+    },
+    "toolVSS-input4-references32-follow-733": {
+      "job": "gpu-d19bbe828069",
+      "weights": "b04b9b91e611a86e78c1557b94f4ea626a622532d1b1aa323b7512b9f3f1b6d0",
+      "log": "0d2e3f3f0729c88f7b265d0ff103cc8c26faa97bfe1ec1c49cd9cc2f51809a11",
+      "ms": 22999,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 2,
+            "neither": 5,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 14,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 1,
+            "one": 0,
+            "neither": 7,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 2
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 16,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 7,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 16,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 7,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 16,
+            "final": 1,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 14,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 14,
+            "final": 1,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 3,
+            "one": 0,
+            "neither": 5,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 14,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 14,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 1,
+            "neither": 2,
+            "branches": 16,
+            "passed": 11,
+            "accepted": 14,
+            "final": 11,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 15,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 6
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 1,
+            "one": 8,
+            "neither": 23,
+            "branches": 64,
+            "passed": 10,
+            "accepted": 60,
+            "final": 10,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 20,
+            "sameCalls": 18,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 1,
+            "one": 0,
+            "neither": 23,
+            "branches": 48,
+            "passed": 2,
+            "accepted": 46,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 6
+          }
+        }
+      }
+    },
+    "toolVSS-input4-references32-full-731": {
+      "job": "gpu-da176a573602",
+      "weights": "ee6cd4a482adf7a26ca1b06b75567969115c7ed9a040c0acf551d7985282c0b3",
+      "log": "8250084ddeb6209cf7dd71982ad662a072e8f8ac53cc3f53da1d754c5899db47",
+      "ms": 27486,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 3,
+            "neither": 4,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 1,
+            "one": 0,
+            "neither": 7,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 16,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 15,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 16,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 4,
+            "branches": 16,
+            "passed": 8,
+            "accepted": 14,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 2,
+            "one": 1,
+            "neither": 5,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 14,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 9
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 2,
+            "neither": 1,
+            "branches": 16,
+            "passed": 12,
+            "accepted": 15,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 2,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 5,
+            "neither": 3,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 16,
+            "final": 7,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 6
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 1,
+            "one": 10,
+            "neither": 21,
+            "branches": 64,
+            "passed": 12,
+            "accepted": 63,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 19,
+            "sameCalls": 16,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 1,
+            "one": 1,
+            "neither": 22,
+            "branches": 48,
+            "passed": 3,
+            "accepted": 48,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 6
+          }
+        }
+      }
+    },
+    "toolVSS-input4-references32-full-732": {
+      "job": "gpu-c68c82bb78e3",
+      "weights": "cc46a4b3d1808e23f66dcaad282be5b54da66fb90f67296419e19fd0b1272fad",
+      "log": "a3847dabc95f5a1bf11b155b5dea6fc72b8a0888cb955b11a8a3e3b3813373eb",
+      "ms": 28787,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 15,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 15,
+            "final": 1,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 2
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 15,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 14,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 3,
+            "one": 1,
+            "neither": 4,
+            "branches": 16,
+            "passed": 7,
+            "accepted": 14,
+            "final": 7,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 14,
+            "final": 7,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 8
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 6,
+            "one": 1,
+            "neither": 1,
+            "branches": 16,
+            "passed": 13,
+            "accepted": 16,
+            "final": 13,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 2,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 0,
+            "one": 10,
+            "neither": 22,
+            "branches": 64,
+            "passed": 10,
+            "accepted": 61,
+            "final": 10,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 18,
+            "sameCalls": 16,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 0,
+            "one": 2,
+            "neither": 22,
+            "branches": 48,
+            "passed": 2,
+            "accepted": 46,
+            "final": 9,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 5
+          }
+        }
+      }
+    },
+    "toolVSS-input4-references32-full-733": {
+      "job": "gpu-d19bbe828069",
+      "weights": "736b1f0b2e5e7c067f40e32331d3fafd4b8e13c14a4c5ec05530a67a0cf15b3d",
+      "log": "a3cc78c526bddaab760850430d46e2fa7cc477e3f13003cbc1d99cb4b7a42850",
+      "ms": 20125,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 14,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 15,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 16,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 2
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 15,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 15,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 4,
+            "one": 0,
+            "neither": 4,
+            "branches": 16,
+            "passed": 8,
+            "accepted": 14,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 7,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 1,
+            "one": 1,
+            "neither": 6,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 14,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 6
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 6,
+            "one": 1,
+            "neither": 1,
+            "branches": 16,
+            "passed": 13,
+            "accepted": 16,
+            "final": 13,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 2,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 5,
+            "neither": 3,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 6
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 0,
+            "one": 10,
+            "neither": 22,
+            "branches": 64,
+            "passed": 10,
+            "accepted": 61,
+            "final": 10,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 21,
+            "sameCalls": 19,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 0,
+            "one": 2,
+            "neither": 22,
+            "branches": 48,
+            "passed": 2,
+            "accepted": 46,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        }
+      }
+    },
+    "wireVSS-input4-references32-follow-731": {
+      "job": "gpu-e044854d0e61",
+      "weights": "9e474d44c57749e72f3fe9946ceee6b763cb34c5e38a7450740d894df618ef36",
+      "log": "412ef1e8481e76bb3cfe8301394fe8601e8c8aefb112ab7f545b1ea2e3ee1757",
+      "ms": 54523,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 2,
+            "neither": 5,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 15,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 11
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 5,
+            "neither": 3,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 15,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 3,
+            "one": 2,
+            "neither": 3,
+            "branches": 16,
+            "passed": 8,
+            "accepted": 14,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 15,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 3,
+            "one": 1,
+            "neither": 4,
+            "branches": 16,
+            "passed": 7,
+            "accepted": 16,
+            "final": 7,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 15,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 2,
+            "neither": 1,
+            "branches": 16,
+            "passed": 12,
+            "accepted": 16,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 2,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 15,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 4
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 4,
+            "one": 13,
+            "neither": 15,
+            "branches": 64,
+            "passed": 21,
+            "accepted": 60,
+            "final": 21,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 16,
+            "sameCalls": 15,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 0,
+            "one": 5,
+            "neither": 19,
+            "branches": 48,
+            "passed": 5,
+            "accepted": 47,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 13
+          }
+        }
+      }
+    },
+    "wireVSS-input4-references32-follow-732": {
+      "job": "gpu-d4048efeac99",
+      "weights": "322bac8667fb9a40ed8db95fb908dde028e7450376625eb1bd3bf2bf5b8bb1ab",
+      "log": "c5a6d1c8e031ed75324f62eec3e6e79fec7db79a4ab6611ca251bd69a33977c1",
+      "ms": 71746,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 3,
+            "neither": 4,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 1,
+            "one": 2,
+            "neither": 5,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 12
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 5,
+            "neither": 3,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 5,
+            "neither": 3,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 2,
+            "one": 2,
+            "neither": 4,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 15,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 4,
+            "one": 1,
+            "neither": 3,
+            "branches": 16,
+            "passed": 9,
+            "accepted": 16,
+            "final": 9,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 2
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 2,
+            "neither": 1,
+            "branches": 16,
+            "passed": 12,
+            "accepted": 16,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 2,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 15,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 3,
+            "one": 15,
+            "neither": 14,
+            "branches": 64,
+            "passed": 21,
+            "accepted": 64,
+            "final": 21,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 15,
+            "sameCalls": 14,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 1,
+            "one": 3,
+            "neither": 20,
+            "branches": 48,
+            "passed": 5,
+            "accepted": 47,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 13
+          }
+        }
+      }
+    },
+    "wireVSS-input4-references32-follow-733": {
+      "job": "gpu-7f167d1061bb",
+      "weights": "320b432b5de4b805664b30bc9e969bb5d5d0e59b2fe73d985db8212b8f735969",
+      "log": "e8d50421b483564dd7d485b60a712713717a607d438b0335e6b9a5b843557ca2",
+      "ms": 42030,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 11
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 5,
+            "neither": 3,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 0,
+            "neither": 8,
+            "branches": 16,
+            "passed": 0,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 3,
+            "neither": 4,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 0,
+            "neither": 3,
+            "branches": 16,
+            "passed": 10,
+            "accepted": 16,
+            "final": 10,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 7,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 1
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 2,
+            "neither": 1,
+            "branches": 16,
+            "passed": 12,
+            "accepted": 16,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 2,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 1,
+            "neither": 7,
+            "branches": 16,
+            "passed": 1,
+            "accepted": 15,
+            "final": 2,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 3
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 1,
+            "one": 16,
+            "neither": 15,
+            "branches": 64,
+            "passed": 18,
+            "accepted": 64,
+            "final": 18,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 19,
+            "sameCalls": 18,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 0,
+            "one": 5,
+            "neither": 19,
+            "branches": 48,
+            "passed": 5,
+            "accepted": 48,
+            "final": 10,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 12
+          }
+        }
+      }
+    },
+    "wireVSS-input4-references32-full-731": {
+      "job": "gpu-e044854d0e61",
+      "weights": "0b3406f46aaf0085ca2c3ab54c8a57e47b990abecf570ff8ff3f9906bfe7eb5e",
+      "log": "2704f12dd5e8dbda2d1e8ddd620d9d42004b86f246bcae01ad03041031803dc3",
+      "ms": 60137,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 2,
+            "one": 3,
+            "neither": 3,
+            "branches": 16,
+            "passed": 7,
+            "accepted": 15,
+            "final": 7,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 8
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 2,
+            "neither": 5,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 14,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 7,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 9
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 4,
+            "neither": 3,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 14,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 1,
+            "one": 2,
+            "neither": 5,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 6
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 3,
+            "one": 2,
+            "neither": 3,
+            "branches": 16,
+            "passed": 8,
+            "accepted": 16,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 2,
+            "one": 2,
+            "neither": 4,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 16,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 11
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 6,
+            "one": 1,
+            "neither": 1,
+            "branches": 16,
+            "passed": 13,
+            "accepted": 16,
+            "final": 13,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 1,
+            "sameCalls": 1,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 4
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 4,
+            "one": 13,
+            "neither": 15,
+            "branches": 64,
+            "passed": 21,
+            "accepted": 59,
+            "final": 21,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 18,
+            "sameCalls": 17,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 1,
+            "one": 9,
+            "neither": 14,
+            "branches": 48,
+            "passed": 11,
+            "accepted": 48,
+            "final": 16,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 23
+          }
+        }
+      }
+    },
+    "wireVSS-input4-references32-full-732": {
+      "job": "gpu-d4048efeac99",
+      "weights": "b1b663fa30128b508214c4edecd69278384aaf91c06bf450662cfaa164bce89a",
+      "log": "180b912cef23f5b764755edbbf658e11d58be52b92b6bec2d6de24caeecd6dc6",
+      "ms": 65059,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 2,
+            "one": 2,
+            "neither": 4,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 15,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 10
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 7,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 16,
+            "final": 3,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 8
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 3,
+            "neither": 4,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 14,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 6,
+            "sameCalls": 6,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 1,
+            "one": 2,
+            "neither": 5,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 15,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 5
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 3,
+            "one": 3,
+            "neither": 2,
+            "branches": 16,
+            "passed": 9,
+            "accepted": 16,
+            "final": 9,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 2,
+            "one": 2,
+            "neither": 4,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 16,
+            "final": 9,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 11
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 2,
+            "neither": 1,
+            "branches": 16,
+            "passed": 12,
+            "accepted": 16,
+            "final": 12,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 2,
+            "sameCalls": 2,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 16,
+            "final": 5,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 4
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 3,
+            "one": 11,
+            "neither": 18,
+            "branches": 64,
+            "passed": 17,
+            "accepted": 62,
+            "final": 17,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 22,
+            "sameCalls": 21,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 1,
+            "one": 8,
+            "neither": 15,
+            "branches": 48,
+            "passed": 10,
+            "accepted": 46,
+            "final": 13,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 23
+          }
+        }
+      }
+    },
+    "wireVSS-input4-references32-full-733": {
+      "job": "gpu-7f167d1061bb",
+      "weights": "a98104c38bbd44f5aef3bf78cab4b73a2c489f61f8e09d775ea180fb2d1da2f4",
+      "log": "16127f0f52daf56a2a8acb4b0763e3413c750d4c162c4bebb0a4a83f8ca9e701",
+      "ms": 33739,
+      "callsToPolicy": 272,
+      "counts": {
+        "mention": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 4,
+            "neither": 3,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 15,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 3,
+            "neither": 5,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 15,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 8
+          }
+        },
+        "answer": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 4,
+            "neither": 3,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 7,
+            "sameCalls": 7,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 0,
+            "both": 0,
+            "one": 0,
+            "neither": 0,
+            "branches": 0,
+            "passed": 0,
+            "accepted": 0,
+            "final": 0,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 0
+          }
+        },
+        "joint": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 4,
+            "neither": 3,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 1,
+            "one": 3,
+            "neither": 4,
+            "branches": 16,
+            "passed": 5,
+            "accepted": 16,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 12
+          }
+        },
+        "detour": {
+          "fixed": {
+            "pairs": 8,
+            "both": 1,
+            "one": 4,
+            "neither": 3,
+            "branches": 16,
+            "passed": 6,
+            "accepted": 14,
+            "final": 6,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 4,
+            "sameCalls": 4,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 1,
+            "one": 1,
+            "neither": 6,
+            "branches": 16,
+            "passed": 3,
+            "accepted": 15,
+            "final": 7,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 4
+          }
+        },
+        "invariant": {
+          "fixed": {
+            "pairs": 8,
+            "both": 3,
+            "one": 2,
+            "neither": 3,
+            "branches": 16,
+            "passed": 8,
+            "accepted": 16,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 5,
+            "sameCalls": 5,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 4,
+            "neither": 4,
+            "branches": 16,
+            "passed": 4,
+            "accepted": 15,
+            "final": 8,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 10
+          }
+        },
+        "selection": {
+          "fixed": {
+            "pairs": 8,
+            "both": 5,
+            "one": 1,
+            "neither": 2,
+            "branches": 16,
+            "passed": 11,
+            "accepted": 16,
+            "final": 11,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 3,
+            "sameCalls": 3,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 8,
+            "both": 0,
+            "one": 2,
+            "neither": 6,
+            "branches": 16,
+            "passed": 2,
+            "accepted": 16,
+            "final": 4,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 4
+          }
+        },
+        "history": {
+          "fixed": {
+            "pairs": 32,
+            "both": 4,
+            "one": 16,
+            "neither": 12,
+            "branches": 64,
+            "passed": 24,
+            "accepted": 61,
+            "final": 24,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "sameInput": 0,
+            "sameBoardAfter": 18,
+            "sameCalls": 17,
+            "unplannedCollapse": 0,
+            "sameInputDifferentCalls": 0
+          },
+          "own": {
+            "pairs": 24,
+            "both": 2,
+            "one": 7,
+            "neither": 15,
+            "branches": 48,
+            "passed": 11,
+            "accepted": 46,
+            "final": 17,
+            "overBudget": 0,
+            "profileChanged": 0,
+            "prefix": 24
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "toolVSS": {
+      "fixed": {
+        "full-follow": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "toolVSS-input4-references32-full-731",
+              "second": "toolVSS-input4-references32-follow-731",
+              "n": 32,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 31,
+              "difference": 1
+            },
+            {
+              "seed": 732,
+              "first": "toolVSS-input4-references32-full-732",
+              "second": "toolVSS-input4-references32-follow-732",
+              "n": 32,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 32,
+              "difference": 0
+            },
+            {
+              "seed": 733,
+              "first": "toolVSS-input4-references32-full-733",
+              "second": "toolVSS-input4-references32-follow-733",
+              "n": 32,
+              "firstExact": 0,
+              "secondExact": 1,
+              "won": 0,
+              "lost": 1,
+              "tied": 31,
+              "difference": -1
+            }
+          ],
+          "differencePP": 0.0,
+          "intervalPP": [
+            -4.17,
+            4.17
+          ]
+        },
+        "full-parent": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "toolVSS-input4-references32-full-731",
+              "second": "toolVSS-input4-sum",
+              "n": 32,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 31,
+              "difference": 1
+            },
+            {
+              "seed": 732,
+              "first": "toolVSS-input4-references32-full-732",
+              "second": "toolVSS-input4-sum",
+              "n": 32,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 32,
+              "difference": 0
+            },
+            {
+              "seed": 733,
+              "first": "toolVSS-input4-references32-full-733",
+              "second": "toolVSS-input4-sum",
+              "n": 32,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 32,
+              "difference": 0
+            }
+          ],
+          "differencePP": 1.04,
+          "intervalPP": [
+            0.0,
+            6.25
+          ]
+        },
+        "follow-parent": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "toolVSS-input4-references32-follow-731",
+              "second": "toolVSS-input4-sum",
+              "n": 32,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 32,
+              "difference": 0
+            },
+            {
+              "seed": 732,
+              "first": "toolVSS-input4-references32-follow-732",
+              "second": "toolVSS-input4-sum",
+              "n": 32,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 32,
+              "difference": 0
+            },
+            {
+              "seed": 733,
+              "first": "toolVSS-input4-references32-follow-733",
+              "second": "toolVSS-input4-sum",
+              "n": 32,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 31,
+              "difference": 1
+            }
+          ],
+          "differencePP": 1.04,
+          "intervalPP": [
+            0.0,
+            6.25
+          ]
+        }
+      },
+      "own": {
+        "full-follow": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "toolVSS-input4-references32-full-731",
+              "second": "toolVSS-input4-references32-follow-731",
+              "n": 24,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 23,
+              "difference": 1
+            },
+            {
+              "seed": 732,
+              "first": "toolVSS-input4-references32-full-732",
+              "second": "toolVSS-input4-references32-follow-732",
+              "n": 24,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 24,
+              "difference": 0
+            },
+            {
+              "seed": 733,
+              "first": "toolVSS-input4-references32-full-733",
+              "second": "toolVSS-input4-references32-follow-733",
+              "n": 24,
+              "firstExact": 0,
+              "secondExact": 1,
+              "won": 0,
+              "lost": 1,
+              "tied": 23,
+              "difference": -1
+            }
+          ],
+          "differencePP": 0.0,
+          "intervalPP": [
+            -5.56,
+            5.56
+          ]
+        },
+        "full-parent": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "toolVSS-input4-references32-full-731",
+              "second": "toolVSS-input4-sum",
+              "n": 24,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 23,
+              "difference": 1
+            },
+            {
+              "seed": 732,
+              "first": "toolVSS-input4-references32-full-732",
+              "second": "toolVSS-input4-sum",
+              "n": 24,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 24,
+              "difference": 0
+            },
+            {
+              "seed": 733,
+              "first": "toolVSS-input4-references32-full-733",
+              "second": "toolVSS-input4-sum",
+              "n": 24,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 24,
+              "difference": 0
+            }
+          ],
+          "differencePP": 1.39,
+          "intervalPP": [
+            0.0,
+            8.33
+          ]
+        },
+        "follow-parent": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "toolVSS-input4-references32-follow-731",
+              "second": "toolVSS-input4-sum",
+              "n": 24,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 24,
+              "difference": 0
+            },
+            {
+              "seed": 732,
+              "first": "toolVSS-input4-references32-follow-732",
+              "second": "toolVSS-input4-sum",
+              "n": 24,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 24,
+              "difference": 0
+            },
+            {
+              "seed": 733,
+              "first": "toolVSS-input4-references32-follow-733",
+              "second": "toolVSS-input4-sum",
+              "n": 24,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 23,
+              "difference": 1
+            }
+          ],
+          "differencePP": 1.39,
+          "intervalPP": [
+            0.0,
+            8.33
+          ]
+        }
+      }
+    },
+    "wireVSS": {
+      "fixed": {
+        "full-follow": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "wireVSS-input4-references32-full-731",
+              "second": "wireVSS-input4-references32-follow-731",
+              "n": 32,
+              "firstExact": 4,
+              "secondExact": 4,
+              "won": 2,
+              "lost": 2,
+              "tied": 28,
+              "difference": 0
+            },
+            {
+              "seed": 732,
+              "first": "wireVSS-input4-references32-full-732",
+              "second": "wireVSS-input4-references32-follow-732",
+              "n": 32,
+              "firstExact": 3,
+              "secondExact": 3,
+              "won": 1,
+              "lost": 1,
+              "tied": 30,
+              "difference": 0
+            },
+            {
+              "seed": 733,
+              "first": "wireVSS-input4-references32-full-733",
+              "second": "wireVSS-input4-references32-follow-733",
+              "n": 32,
+              "firstExact": 4,
+              "secondExact": 1,
+              "won": 4,
+              "lost": 1,
+              "tied": 27,
+              "difference": 3
+            }
+          ],
+          "differencePP": 3.12,
+          "intervalPP": [
+            -7.29,
+            14.58
+          ]
+        },
+        "full-parent": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "wireVSS-input4-references32-full-731",
+              "second": "wireVSS-input4-copied",
+              "n": 32,
+              "firstExact": 4,
+              "secondExact": 0,
+              "won": 4,
+              "lost": 0,
+              "tied": 28,
+              "difference": 4
+            },
+            {
+              "seed": 732,
+              "first": "wireVSS-input4-references32-full-732",
+              "second": "wireVSS-input4-copied",
+              "n": 32,
+              "firstExact": 3,
+              "secondExact": 0,
+              "won": 3,
+              "lost": 0,
+              "tied": 29,
+              "difference": 3
+            },
+            {
+              "seed": 733,
+              "first": "wireVSS-input4-references32-full-733",
+              "second": "wireVSS-input4-copied",
+              "n": 32,
+              "firstExact": 4,
+              "secondExact": 0,
+              "won": 4,
+              "lost": 0,
+              "tied": 28,
+              "difference": 4
+            }
+          ],
+          "differencePP": 11.46,
+          "intervalPP": [
+            3.12,
+            21.88
+          ]
+        },
+        "follow-parent": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "wireVSS-input4-references32-follow-731",
+              "second": "wireVSS-input4-copied",
+              "n": 32,
+              "firstExact": 4,
+              "secondExact": 0,
+              "won": 4,
+              "lost": 0,
+              "tied": 28,
+              "difference": 4
+            },
+            {
+              "seed": 732,
+              "first": "wireVSS-input4-references32-follow-732",
+              "second": "wireVSS-input4-copied",
+              "n": 32,
+              "firstExact": 3,
+              "secondExact": 0,
+              "won": 3,
+              "lost": 0,
+              "tied": 29,
+              "difference": 3
+            },
+            {
+              "seed": 733,
+              "first": "wireVSS-input4-references32-follow-733",
+              "second": "wireVSS-input4-copied",
+              "n": 32,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 31,
+              "difference": 1
+            }
+          ],
+          "differencePP": 8.33,
+          "intervalPP": [
+            0.0,
+            18.75
+          ]
+        }
+      },
+      "own": {
+        "full-follow": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "wireVSS-input4-references32-full-731",
+              "second": "wireVSS-input4-references32-follow-731",
+              "n": 24,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 23,
+              "difference": 1
+            },
+            {
+              "seed": 732,
+              "first": "wireVSS-input4-references32-full-732",
+              "second": "wireVSS-input4-references32-follow-732",
+              "n": 24,
+              "firstExact": 1,
+              "secondExact": 1,
+              "won": 1,
+              "lost": 1,
+              "tied": 22,
+              "difference": 0
+            },
+            {
+              "seed": 733,
+              "first": "wireVSS-input4-references32-full-733",
+              "second": "wireVSS-input4-references32-follow-733",
+              "n": 24,
+              "firstExact": 2,
+              "secondExact": 0,
+              "won": 2,
+              "lost": 0,
+              "tied": 22,
+              "difference": 2
+            }
+          ],
+          "differencePP": 4.17,
+          "intervalPP": [
+            -4.17,
+            15.28
+          ]
+        },
+        "full-parent": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "wireVSS-input4-references32-full-731",
+              "second": "wireVSS-input4-copied",
+              "n": 24,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 23,
+              "difference": 1
+            },
+            {
+              "seed": 732,
+              "first": "wireVSS-input4-references32-full-732",
+              "second": "wireVSS-input4-copied",
+              "n": 24,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 23,
+              "difference": 1
+            },
+            {
+              "seed": 733,
+              "first": "wireVSS-input4-references32-full-733",
+              "second": "wireVSS-input4-copied",
+              "n": 24,
+              "firstExact": 2,
+              "secondExact": 0,
+              "won": 2,
+              "lost": 0,
+              "tied": 22,
+              "difference": 2
+            }
+          ],
+          "differencePP": 5.56,
+          "intervalPP": [
+            0.0,
+            16.67
+          ]
+        },
+        "follow-parent": {
+          "seeds": [
+            {
+              "seed": 731,
+              "first": "wireVSS-input4-references32-follow-731",
+              "second": "wireVSS-input4-copied",
+              "n": 24,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 24,
+              "difference": 0
+            },
+            {
+              "seed": 732,
+              "first": "wireVSS-input4-references32-follow-732",
+              "second": "wireVSS-input4-copied",
+              "n": 24,
+              "firstExact": 1,
+              "secondExact": 0,
+              "won": 1,
+              "lost": 0,
+              "tied": 23,
+              "difference": 1
+            },
+            {
+              "seed": 733,
+              "first": "wireVSS-input4-references32-follow-733",
+              "second": "wireVSS-input4-copied",
+              "n": 24,
+              "firstExact": 0,
+              "secondExact": 0,
+              "won": 0,
+              "lost": 0,
+              "tied": 24,
+              "difference": 0
+            }
+          ],
+          "differencePP": 1.39,
+          "intervalPP": [
+            0.0,
+            5.56
+          ]
+        }
+      }
+    }
+  }
+}
