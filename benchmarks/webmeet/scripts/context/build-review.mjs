@@ -28,7 +28,7 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
-const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71|plain72)-731$/.exec(choice)
+const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71|plain72|prefix73)-731$/.exec(choice)
 const scoreFit=choice==='profile43-lookup-731'
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
@@ -73,7 +73,17 @@ if(inputCondition){
     assert.equal(record.params.seed,731)
     const jointOnly=bulk[1]==='plain72'
     assert.equal(record.params.corpus,'mass38-'+(jointOnly?'compose71':bulk[1]))
-    if(jointOnly){
+    if(bulk[1]==='prefix73'){
+      assert.equal(mode,'wireVSS')
+      const ref=JSON.parse(await readFile(join(repo,'models/wireVSS/weights/candidates/mass38/wireVSS-mass38-plain72-731.json')))
+      assert.deepEqual(record.params,{...ref.params,corpus:'mass38-prefix73',argumentContext:'prefix',matchedControl:ref.sha256})
+      assert.deepEqual(record.coverage,ref.coverage)
+      const manifest=(await unpack(Uint8Array.from(bytes).buffer)).get('manifest.json')
+      assert.deepEqual(manifest.simulation,record.params)
+      assert.equal(manifest.argumentContext,'prefix')
+      assert.equal(manifest.inputProjection,undefined)
+      for(const key of ['previous.weight','earlier.0.weight','earlier.1.weight'])assert(manifest.tensors[key])
+    }else if(jointOnly){
       assert.equal(mode,'wireVSS')
       const parent=JSON.parse(await readFile(join(repo,'models/wireVSS/weights/candidates/mass38/wireVSS-mass38-compose71-731.json')))
       assert.equal(parent.params.source,record.sha256)
