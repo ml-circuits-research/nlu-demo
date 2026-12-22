@@ -1,0 +1,11 @@
+# Read the frozen score state
+
+R22.6, visible development only. No probe predicts an operation at runtime. No weights or predictions from this check feed the joint models. Use pworker for all neural calls and classifier fits.
+
+* Freeze both quantized target policies. The feature is a copy of the 192 numbers shared by the operation and pointer queries, before the choice of any argument in this decision.
+* Use exactly the 402 approved primary directions in consensus-v1. For the standardized comparison, supply just the current bank question and its answered close. For the contextual comparison, take the state at the position of the approved primary observation in the training program. Earlier calls in that program are training labels.
+* On the same 540 scheduled replies, take a standardized snapshot after the supplied close, even if the policy would not take that action. Record both observe and infer pointer distributions. No predicted program is executed on this branch. Keep the two missing readings.
+* For the contextual comparison run the original interviews from scratch. Verify every chosen program and the committed profile against the published visible predictions. Use the state just before scoring the asked dimension, only where the policy actually commits that observation. Compare the policy, the independent word and SOP count readers and both linear fits on precisely these rows. Record failures and missing rows separately. There are no training labels in this run.
+* Fit a logistic regression with summed binary cross entropy, C = 1, unregularized intercept and raw activations. Check the training digest, each input digest, archived prediction hashes, and paired identities. Never select a classifier or policy on these outcomes. Describe coverage, correct and opposite directions separately.
+
+A weak fit can mean that a linear map does not recover the signal. It cannot establish that the features contain no signal. A successful fit would still have access to the correct score position and one specific supervised task. Conditional comparisons can select easier examples. The contextual training prefix can leak order or author preferences even when the score itself is withheld.
