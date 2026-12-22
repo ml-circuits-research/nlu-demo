@@ -18,3 +18,5 @@ All 50 two-edit requests from the [existing visible panel](../joint-v1). Each re
 | [wireVSS-solo16-copied](wireVSS-solo16-copied.json) | 38 | 16 | 4 | 3 | 43 | 0 |
 | [toolVSS-wide16-sum](toolVSS-wide16-sum.json) | 35 | 17 | 5 | 4 | 41 | 0 |
 | [wireVSS-wide16-copied](wireVSS-wide16-copied.json) | 39 | 17 | 5 | 3 | 42 | 0 |
+| [toolVSS-gain100-sum](toolVSS-gain100-sum.json) | 33 | 17 | 2 | 1 | 47 | 0 |
+| [wireVSS-gain100-copied](wireVSS-gain100-copied.json) | 36 | 16 | 3 | 1 | 46 | 0 |
