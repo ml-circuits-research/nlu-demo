@@ -2,7 +2,7 @@
 
 [Recorded runs](../../../results/context/exchanges/) · [Training protocol](https://github.com/ml-circuits-research/wireVM-webmeet/tree/570014d/tests/lineage/simulation/exchanges) · [Training ledger](https://github.com/ml-circuits-research/sop-llm-dataset/tree/a6efb455/datasets/common/simulation/batches/exchanges-v1)
 
-[Full-world comparison](../../../results/context/exchanges/primary.md) · [Repeated scores and blocked turns](../../../results/context/exchanges/stops.md) · [Drawing arguments](../../../results/context/exchanges/drawing-arguments.md)
+[Full-world comparison](../../../results/context/exchanges/primary.md) · [Axis choice and direction](../../../results/context/exchanges/axes.md) · [Repeated scores and blocked turns](../../../results/context/exchanges/stops.md) · [Drawing arguments](../../../results/context/exchanges/drawing-arguments.md)
 
 Start with 1, 5 and 4. The executor maintains the actual board, facts and profile in every condition. The question already stored in the world can also appear in the transcript. All ten policies were adapted separately with the same training decisions and the same initial weights within an architecture.
 
