@@ -254,9 +254,23 @@ await put('candidate.zip',bytes)
 files[item.name+'.zip']=manifest.files[item.name+'.zip']
 const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files,...(cache?{reusePrefix:true}:{})}
 if(process.env.WEBMEET_REVIEW_CIRCUITS){
-  assert(['1','linked'].includes(process.env.WEBMEET_REVIEW_CIRCUITS))
+  assert(['1','linked','boundary92'].includes(process.env.WEBMEET_REVIEW_CIRCUITS))
   assert(current&&record.params.sourceOrder&&inputCondition==='input4'&&orderedFiles)
-  spec.circuits=process.env.WEBMEET_REVIEW_CIRCUITS==='1'?'components':'linked'
+  spec.circuits=process.env.WEBMEET_REVIEW_CIRCUITS==='1'?'components':process.env.WEBMEET_REVIEW_CIRCUITS
+  if(spec.circuits==='boundary92'){
+    const {sources}=await import('../../../../../wireVM-webmeet/tools/simulation/boundary92/project.mjs')
+    const module='tools/simulation/boundary92/'
+    for(const name of ['scorer.mjs','features.mjs']){
+      const source=await readFile(join(repo,module,name))
+      assert.equal(hash(source),sources[module+name])
+      await mkdir(join(studio,module),{recursive:true})
+      await writeFile(join(studio,module,name),source,{flag:'wx'})
+    }
+    const weights='tests/lineage/simulation/boundary92/weights.json'
+    await put('boundary92.json',await readFile(join(repo,weights)))
+    assert.equal(files['boundary92.json'],sources[weights])
+    spec.partition={name:spec.circuits,sources}
+  }
 }
 if(inputCondition){
   for(const key of ['nominalSpans','sourceOrder','segmentValues','discussionFocus','partialResults','composeKnowledge','endpointHints']){
@@ -279,4 +293,4 @@ await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
 await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))
 const session=await readFile(join(target,'session.mjs'))
 assert.equal(hash(session),orderedFiles?.session??hash(await readFile(join(app,'session.mjs'))))
-console.log(JSON.stringify({target,mode,arm,cache,vocabulary,book:hash(JSON.stringify(book)),bookFile:hash(await readFile(bookPath)),first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))
+console.log(JSON.stringify({target,mode,arm,cache,circuits:spec.circuits,boundary:spec.partition?.name,vocabulary,book:hash(JSON.stringify(book)),bookFile:hash(await readFile(bookPath)),first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))

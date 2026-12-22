@@ -79,9 +79,17 @@ export async function loadPolicy(key,parse,stage){
     policy.model.close=async()=>{try{await reader?.close()}finally{await close?.()}}
   }
   if(review.circuits){
-    if(!['components','linked'].includes(review.circuits)||!review.sourceOrder||!runtime.remember)throw Error('Wrong circuit input')
+    if(!['components','linked','boundary92'].includes(review.circuits)||!review.sourceOrder||!runtime.remember)throw Error('Wrong circuit input')
     const {installCircuits}=await import('./models/common/circuit-policy.mjs')
-    installCircuits(policy.model,undefined,{link:review.circuits==='linked'})
+    let project
+    if(review.circuits==='boundary92'){
+      if(review.partition?.name!==review.circuits)throw Error('Missing boundary model declaration')
+      const {boundaryModel}=await import('./tools/simulation/boundary92/scorer.mjs')
+      const weights=JSON.parse(new TextDecoder().decode(await load('boundary92.json')))
+      project=boundaryModel(weights).project
+      stage('wireVSS with boundary92 partition '+files['boundary92.json'].slice(0,12))
+    }
+    installCircuits(policy.model,project,{link:review.circuits==='linked'})
   }
   return policy
 }
