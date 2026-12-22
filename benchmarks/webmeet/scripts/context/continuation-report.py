@@ -12,6 +12,8 @@ audit = runpy.run_path(str(Path(__file__).with_name("interruptions.py")))
 root = audit["out"].parent
 family = sys.argv[1]
 members = {"interleaved-v1":["separate","interleaved"], "abstain-v1":["control16","abstain16"]}
+if family == "refit-v1":
+    members = {"interleaved-v1": ["interleaved"], "refit-v1": ["refit16"]}
 out = root/family/"interruptions"
 table = ["# Returning to a question with the matched reader", "",
          "Visible development on 108 trials with 32 distinct board requests. The drawing, "
