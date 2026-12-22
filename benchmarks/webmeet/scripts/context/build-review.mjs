@@ -10,11 +10,11 @@ const [mode,choice,name,first]=process.argv.slice(2)
 const mixed=mode==='wireVSS'?['masked-copied','mixed-copied','mixed-relative','mixed-split']:['masked-sum','mixed-sum']
 const agreed=['agreed','target','complete'].map(k=>k+(mode==='wireVSS'?'-copied':'-sum'))
 const suffix=mode==='wireVSS'?'-copied':'-sum'
-const newer=new Map([['repeated'+suffix,'paired-v1'],['pending'+suffix,'paired-v1'],
+const newer=new Map([['uniform'+suffix,'history-v1'],['distinct'+suffix,'history-v1'],['repeated'+suffix,'paired-v1'],['pending'+suffix,'paired-v1'],
   ['tables8'+suffix,'tables-v1'],['tables100'+suffix,'tables-v2']])
 const cohort=newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
-const arm=cohort==='lexical-v1'?choice:'frozen'
-assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories'].includes(arm))
+const arm=cohort==='lexical-v1'?choice:cohort==='history-v1'?choice.split('-')[0]:'frozen'
+assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories','uniform','distinct'].includes(arm))
 assert(/^[a-z0-9-]+$/.test(name))
 if(first)assert(policyConfig.bank.some(a=>a.id===first))
 const root=fileURLToPath(new URL('../../../../../',import.meta.url))
@@ -60,7 +60,9 @@ for(const k of Object.keys(manifest.files)){
   if(k.endsWith('.zip')&&k!=='runtime.zip')continue
   await put(k,new Uint8Array(await asset(k)))
 }
-await put('policy.json',JSON.stringify(policyConfig))
+const settings=cohort==='history-v1'
+  ?(await import('../../../../../wireVM-webmeet/tools/simulation/history.mjs')).historySettings:policyConfig
+await put('policy.json',JSON.stringify(settings))
 await put('candidate.zip',bytes)
 files[item.name+'.zip']=manifest.files[item.name+'.zip']
 const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files}

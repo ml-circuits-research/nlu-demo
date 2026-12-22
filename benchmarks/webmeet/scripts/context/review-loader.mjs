@@ -23,7 +23,9 @@ export async function loadPolicy(key,parse,stage){
   const openSQL=async()=>initSQL({wasmBinary:await load('sql/sql.wasm')})
   const base=await openRuntime({item,files,load,parse,lemmatiseWord,openSQL})
   const settings=JSON.parse(new TextDecoder().decode(await load('policy.json')))
-  const runtime=adjacent(await interviewPolicy(base,settings,{positions:4096}))
+  const active=await interviewPolicy(base,settings,{positions:4096})
+  const runtime=arm==='uniform'||arm==='distinct'
+    ?(await import('./models/profiling/interview/history.mjs')).history(active,arm==='distinct'):adjacent(active)
   const menu=runtime.lib.config
   menu.dataset=await hash(menu.dataset+'-'+arm)
   if(menu.dataset!==review.menu||menu.ops.length!==72)throw Error('Wrong review menu')
