@@ -28,7 +28,7 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
-const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66)-731$/.exec(choice)
+const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71)-731$/.exec(choice)
 const scoreFit=choice==='profile43-lookup-731'
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
@@ -72,7 +72,7 @@ if(inputCondition){
     assert.equal(record.name,filename)
     assert.equal(record.params.seed,731)
     assert.equal(record.params.corpus,'mass38-'+bulk[1])
-    if(['trunk59','align66'].includes(bulk[1])){
+    if(['trunk59','align66','compose71'].includes(bulk[1])){
       const p=record.params
       const schedule=await readFile(join(repo,'tests/lineage/simulation',bulk[1],'schedule.json'))
       const parent=JSON.parse(schedule).parents[mode]
