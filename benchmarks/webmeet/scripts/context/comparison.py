@@ -1,0 +1,156 @@
+"""One report per declared development comparison. No prediction or aggregate score."""
+import argparse
+import json
+import runpy
+from pathlib import Path
+
+shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
+root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
+workspace = root.parents[4]
+families = {
+    "paired-v1": ("repeated", "pending"),
+    "history-v1": ("uniform", "distinct"),
+    "definitions-v1": ("defnone", "defasked", "defall"),
+    "tables-v1": ("tables8",),
+    "tables-v2": ("tables100",),
+}
+designs = {
+    "paired-v1": "Repeat 4,035 historical turns twice, either always without an interview or "
+                 "the second time with a real bank question open. Repeat assignments were locked before training.",
+    "history-v1": "Retain the original marker on closed questions or distinguish their historical readings. "
+                  "The control reserves identical role embeddings. Only the latter arm uses them.",
+    "definitions-v1": "Read-only experimental memory with zero, the pending, or all dimensions defined. "
+                      "The three policies share a split context, position budget, microbatch schedule and initialization. "
+                      "No definition arm is eligible for the public demo.",
+    "tables-v1": "Add verified branches from the first four pairs of fictional visitors. Additional turns "
+                 "use one optimizer step each. A difference includes the effect of more updates.",
+    "tables-v2": "Compare the same pilot with all 50 visitor pairs. Questions use the same bank as training. "
+                 "The author instructions changed between groups. More data also means more parameter updates.",
+}
+
+
+def candidates(family):
+    for mode, suffix in [("wireVSS", "copied"), ("toolVSS", "sum")]:
+        if family == "definitions-v1":
+            if mode == "toolVSS":
+                continue
+            suffix = "split"
+        controls = []
+        if family.startswith("tables"):
+            controls.append(("consensus-v1", "target"))
+            if family == "tables-v2":
+                controls.append(("tables-v1", "tables8"))
+        yield mode, [(group, mode+"-"+name+"-"+suffix)
+                     for group, name in controls+[(family, key) for key in families[family]]]
+
+
+def output(path, text, check):
+    if check:
+        assert path.read_text() == text
+    else:
+        with path.open("x") as f:
+            f.write(text)
+
+
+def compare(family, check):
+    reports = {}
+    lines = ["# Development comparison for "+family, "", designs[family], "",
+             "Same visible 108 visitor assignments. The first question is supplied. The policy has to "
+             "close each question, score the reply and ask again. The question tool is constrained to the "
+             "scheduled bank entry for coverage. A blocked reply remains in the denominator. "
+             "Each model decides its own operations, arguments and stopping point.", "",
+             "## Per-reply direction and state", "",
+             "Correct direction on the requested dimension, at the first reply and across all five replies. "
+             "Scored includes neutral estimates. Majority is a constant training majority per dimension "
+             "on the same scored subset. Final counts correct directions still present in the profile "
+             "at the fifth slot on committed turns. Unlabelled extra scores are not graded.", "",
+             "| Policy | First / 108 | Right / 540 | Scored | Majority | Missing | Blocked | Extra | Final / 540 |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    procedure = ["", "## Interaction and controls", "",
+                 "Finished counts interviews whose fifth reply committed. Asked counts follow-up questions, "
+                 "including any asked after the last reply. Draw and stored facts use a separate continuity "
+                 "test without a pending profile question. Stored facts do not measure knowledge.", "",
+                 "| Policy | Finished / 108 | Asked | Rejected | Paired questions / 32 | Draw / 32 | Stored / 141 |",
+                 "|---|---:|---:|---:|---:|---:|---:|"]
+    for mode, group in candidates(family):
+        ref = None
+        initial = set()
+        for folder, name in group:
+            r, ref = recount(folder, name, ref)
+            archive = workspace / "wireVM-webmeet/models" / mode / "weights/candidates" / folder / (name+".zip")
+            meta = read(archive.with_suffix(".json"))
+            assert sha(archive) == meta["sha256"] == r["weights"]
+            if family in ("history-v1", "definitions-v1"):
+                initial.add((meta["params"]["init"], meta["params"]["trainingRecords"]))
+                assert len(initial) == 1
+            reports[name] = r
+            first, final = r["profile"][0], r["profile"][-1]
+            reply, process = final["reply"], final["process"]
+            assert reply["scheduled"] == 540
+            relative = "../"+folder+"/"
+            lines.append(f"| [{name}]({relative}visitors/{name}.jsonl) | {first['reply']['correct']} | "
+                         f"{reply['correct']} | {reply['scored']} | {reply['majorityCorrectScored']} | "
+                         f"{reply['noEstimate']} | {reply['blocked']} | {reply['extraScores']} | "
+                         f"{final['snapshot']['correct']} |")
+            procedure.append(f"| [{name}]({relative}continuity/{name}.jsonl) | {final['completed']} | "
+                             f"{process['asked']} | {process['rejections']} | "
+                             f"[{r['shortAnswers']['directionCorrect']}]({relative}questions/{name}.json) | "
+                             f"{r['continuity'].get('draw', 0)} | {r['continuity'].get('facts', 0)} |")
+    lines += procedure + ["", "[Recount](report.json) includes paired differences relative to the first row "
+                          "of each model family on jointly scored and scheduled replies. Intervals use 10,000 "
+                          "resamples of whole visitors with seed 731. The same examples are reused in development. "
+                          "Neither choosing a smaller scored subset nor asking more questions alone establishes "
+                          "that profiles are more accurate."]
+    for file, content in [("README.md", "\n".join(lines)), ("report.json", json.dumps(reports, indent=2))]:
+        output(root / family / file, content+"\n", check)
+    print("\n".join(s for s in lines if s.startswith("| [")))
+
+
+def knowledge(family, check):
+    results = {}
+    lines = ["# Knowledge and interruptions", "",
+             "Visible cases. Each pair starts with a blank world or the same open optimism question. "
+             "Count exact raw responses with evidence where requested. Each session starts afresh. "
+             "The 124 mixed turns include non-knowledge dialogue. A profile change on a mixed turn "
+             "does not by itself establish an error.", "",
+             "| Policy | Start | Single / 215 | Mixed / 124 | Whole mixed sessions / 31 | Refusals | Profile changes |",
+             "|---|---|---:|---:|---:|---:|---:|"]
+    if family == "consensus-v1":
+        group = [(mode, [(family, f"{mode}-{arm}-{suffix}") for arm in ("agreed", "target", "complete")])
+                 for mode, suffix in [("wireVSS", "copied"), ("toolVSS", "sum")]]
+    else:
+        group = candidates(family)
+    for mode, names in group:
+        for folder, name in names:
+            path = root/folder/"knowledge"/(name+".json")
+            cases = read(path)
+            assert len(cases) == 2
+            for file, r in cases.items():
+                raw = path.parent / Path(file).name
+                assert r["sha256"] == sha(raw)
+                assert r["mode"] == mode
+                assert r["weights"] == read(root/folder/"visitors"/(name+".summary.json"))["weights"]
+                s, m = [r["groups"][k] for k in ("single", "mixed")]
+                assert (s["turns"], m["turns"]) == (215, 124)
+                key = (name, r["fixture"] or "blank")
+                assert key[1] in ("blank", "optimism") and key not in results
+                results[key] = r
+                lines.append(f"| [{name}](../../{folder}/knowledge/{raw.name}) | {key[1]} | "
+                             f"{s['withEvidence']} | {m['withEvidence']} | {r['complete']['mixed']} | "
+                             f"{s['refused']+m['refused']} | {s['profileChanged']+m['profileChanged']} |")
+    output(root/family/"knowledge/README.md", "\n".join(lines)+"\n", check)
+    print("\n".join(lines[7:]))
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("family", choices=[*families, "consensus-v1"])
+    p.add_argument("--knowledge", action="store_true")
+    p.add_argument("--check", action="store_true")
+    a = p.parse_args()
+    if a.knowledge:
+        assert a.family != "definitions-v1"
+        knowledge(a.family, a.check)
+    else:
+        assert a.family != "consensus-v1", "Use consensus-report.py"
+        compare(a.family, a.check)
