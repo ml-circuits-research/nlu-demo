@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import release from '../../../../docs/build/manifest.mjs'
 import assert from 'node:assert/strict'
+import {unpack} from '../../../../../wireVM-webmeet/models/common/archive.mjs'
 import {policyConfig} from '../../../../../wireVM-webmeet/models/profiling/interview/policy-config.mjs'
 import {asset,manifest} from '../../../../../wireVM-webmeet/models/common/release.mjs'
 const [mode,choice,name,first,cache]=process.argv.slice(2)
@@ -27,7 +28,7 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
-const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54)-731$/.exec(choice)
+const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59)-731$/.exec(choice)
 const scoreFit=choice==='profile43-lookup-731'
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
@@ -71,7 +72,29 @@ if(inputCondition){
     assert.equal(record.name,filename)
     assert.equal(record.params.seed,731)
     assert.equal(record.params.corpus,'mass38-'+bulk[1])
-    assert.equal(record.params.passes,['initial','pilot'].includes(bulk[1])?1:3)
+    if(bulk[1]==='trunk59'){
+      const p=record.params
+      const schedule=await readFile(join(repo,'tests/lineage/simulation',bulk[1],'schedule.json'))
+      const parent=JSON.parse(schedule).parents[mode]
+      assert.equal(p.relabel,hash(schedule))
+      assert.equal(p.parent,parent)
+      assert.equal(p.joint.source,parent)
+      assert.equal(p.joint.relabel,p.relabel)
+      assert.equal(p.joint.passes,3)
+      assert.equal(p.joint.corpus,p.corpus)
+      assert.equal(p.joint.inputCondition,inputCondition)
+      assert.equal(p.joint.nominalSpans,true)
+      assert.equal(p.nominalSpans,true)
+      assert.equal(p.acknowledgement,true)
+      assert.equal(p.profileTraining,'profile43')
+      assert.equal(p.frozen,true)
+      assert.equal(p.inputProjection,'pointer')
+      assert.deepEqual(p.scoreSlots,[269,273])
+      const info=(await unpack(Uint8Array.from(bytes).buffer)).get('manifest.json')
+      assert.equal(info.mode,mode)
+      assert.deepEqual(info.simulation,p)
+      for(const tensor of ['current.weight','gain.weight'])assert(info.tensors[tensor])
+    }else assert.equal(record.params.passes,['initial','pilot'].includes(bulk[1])?1:3)
   }else if(pointer){
     assert.equal(record.name,filename)
     assert.equal(record.params.seed,731)
@@ -164,6 +187,8 @@ await put('candidate.zip',bytes)
 files[item.name+'.zip']=manifest.files[item.name+'.zip']
 const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files,...(cache?{reusePrefix:true}:{})}
 if(inputCondition){
+  if(record.params.nominalSpans)spec.nominalSpans=true
+  if(record.params.scoreSlots)spec.scoreSlots=record.params.scoreSlots
   if(record.params.acknowledgement)spec.acknowledgement=true
   spec.inputCondition=inputCondition
   spec.reusePrefix=false
