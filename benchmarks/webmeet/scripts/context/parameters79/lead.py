@@ -1,6 +1,6 @@
 """Run the unmodified question control against its archived cache metadata."""
 from pathlib import Path
-import hashlib, shutil, subprocess, sys, tempfile
+import os, hashlib, shutil, subprocess, sys, tempfile
 workspace = Path(__file__).resolve().parents[6]
 demo = Path('nlu-demo')
 web = demo/'benchmarks/webmeet'
@@ -14,4 +14,5 @@ for path in (Path('wireVM-webmeet'),web/'cases',web/'results'):
     (tmp/path).symlink_to(workspace/path)
 archive = subprocess.check_output(['git','-C',workspace/demo,'archive',release,'docs/build/manifest.mjs'])
 subprocess.run(['tar','-x','-C',tmp/demo],input=archive,check=True)
-subprocess.run(['node',tmp/job,stage],cwd=workspace,check=True)
+subprocess.run(['node',tmp/job,stage],cwd=workspace,check=True,
+    env={**os.environ, 'WEBMEET_ARCHIVE_CONTROL':'1'})

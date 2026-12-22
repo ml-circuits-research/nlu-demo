@@ -3,6 +3,7 @@ import {readFile,writeFile,mkdir,cp,copyFile} from 'node:fs/promises'
 import {resolve,join,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
+import {editorExecution,editorParameters} from '../../../../../wireVM-webmeet/models/common/editor-execution.mjs'
 import {orderedBuild} from './ordered-build.mjs'
 import release from '../../../../docs/build/manifest.mjs'
 import assert from 'node:assert/strict'
@@ -199,7 +200,10 @@ if(arm==='categories'){
 }
 // Identify the isolated model by its own catalog key even after a Pages upgrade.
 const active={[mode]:{...item,sha256:record.sha256}}
-const providers=(process.env.WEBMEET_REVIEW_PARAMETERS??'').split(',').filter(Boolean)
+// An explicit empty string is the diagnostic run without parameter correction.
+const current=mode==='wireVSS'&&bulk&&record.params.nominalSpans
+const override=process.env.WEBMEET_REVIEW_PARAMETERS
+const providers=override===undefined?(current?editorParameters:[]):override.split(',').filter(Boolean)
 assert(providers.every(k=>['size','property','name','lookup','arrow'].includes(k)))
 if(providers.length)assert(mode==='wireVSS'&&bulk&&record.params.nominalSpans)
 const reader=record.params.reader??(providers.length?JSON.parse(await readFile(join(root,'soplang-nlu/tests/fixtures/webmeet/source-order.json'))):null)
@@ -228,10 +232,9 @@ if(inputCondition){
   for(const key of ['nominalSpans','sourceOrder','segmentValues','discussionFocus','partialResults']){
     if(record.params[key])spec[key]=true
   }
-  if(providers.length){
-    spec.parameterRules=Object.fromEntries(providers.map(k=>[k,true]))
-    spec.partialResults=true
-    spec.discussionFocus=true
+  if(current){
+    Object.assign(spec,editorExecution(providers))
+    if(!providers.length)delete spec.parameterRules
   }
   if(orderedFiles)spec.coordinates={reader:built.files['nlu/soplang-nlu.mjs'].sha256,session:orderedFiles.session,studio:orderedFiles.studio}
   if(record.params.scoreSlots)spec.scoreSlots=record.params.scoreSlots

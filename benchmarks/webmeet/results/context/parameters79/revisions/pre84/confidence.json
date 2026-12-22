@@ -1,0 +1,191 @@
+{
+  "order74/name-arrow-property/arrow.jsonl.gz": {
+    "raw": "295a8f43fec5a37bf685a2d988a05c3b78ccb1dbd2d64bfffd30550e9d0eee38",
+    "control": "5ebb103cf57bd1c7e33993fe9069b4408afa7933caf1d071e45fade04d853b9d",
+    "counts": {
+      "askedBefore": 32,
+      "askedAfter": 32,
+      "extraBefore": 21,
+      "extraAfter": 17,
+      "arrow/strong/both": 22,
+      "name/weak/hint": 11,
+      "property/none/hint": 6,
+      "arrow/none/hint": 12,
+      "property/weak/hint": 3,
+      "arrow/strong/rule": 5,
+      "arrow/overrides": 5,
+      "arrow/matchesRequestedArgument": 4,
+      "arrow/appliedMatch": 4,
+      "name/strong/rule": 1,
+      "name/overrides": 1,
+      "name/matchesRequestedArgument": 0,
+      "name/appliedMatch": 0,
+      "property/strong/both": 7,
+      "arrow/weak/hint": 1
+    },
+    "overrides": [
+      {
+        "id": "arrow-022",
+        "position": 3,
+        "rule": "arrow",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": true,
+        "extraBefore": [
+          "obj3>obj5"
+        ],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-024",
+        "position": 3,
+        "rule": "arrow",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": true,
+        "extraBefore": [
+          "obj4>obj2"
+        ],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-032",
+        "position": 2,
+        "rule": "name",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj1.label"
+        ],
+        "extraAfter": [
+          "obj1.label"
+        ]
+      },
+      {
+        "id": "arrow-040",
+        "position": 3,
+        "rule": "arrow",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": true,
+        "extraBefore": [
+          "obj3>obj4"
+        ],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-050",
+        "position": 3,
+        "rule": "arrow",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": true,
+        "extraBefore": [
+          "obj4>obj3"
+        ],
+        "extraAfter": []
+      },
+      {
+        "id": "arrow-066",
+        "position": 3,
+        "rule": "arrow",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj3>obj1"
+        ],
+        "extraAfter": [
+          "obj1>obj3"
+        ]
+      }
+    ]
+  },
+  "order74/name-arrow-property/properties.jsonl.gz": {
+    "raw": "4f0fc503f965c127dc36b787e63d71e6aa76643bba3812ff8e3ab3b26546ad17",
+    "control": "7329e52a70aebf95965afbafc256b8efee80e1204531045fe3d5cad1947b40f2",
+    "counts": {
+      "askedBefore": 27,
+      "askedAfter": 27,
+      "extraBefore": 7,
+      "extraAfter": 7,
+      "property/strong/both": 41,
+      "property/none/hint": 22,
+      "property/weak/hint": 3,
+      "name/strong/both": 13,
+      "name/strong/rule": 1,
+      "name/overrides": 1,
+      "name/matchesRequestedArgument": 0,
+      "name/appliedMatch": 0,
+      "name/weak/hint": 8,
+      "property/strong/rule": 1,
+      "property/overrides": 1,
+      "property/matchesRequestedArgument": 1,
+      "property/appliedMatch": 1
+    },
+    "overrides": [
+      {
+        "id": "properties-053",
+        "position": 2,
+        "rule": "name",
+        "related": [],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-084",
+        "position": 4,
+        "rule": "property",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [
+          "obj1.background",
+          "obj3.label",
+          "obj4.colour"
+        ],
+        "extraAfter": [
+          "obj1.background",
+          "obj3.label"
+        ]
+      }
+    ]
+  },
+  "order74/name-arrow-property/size.jsonl.gz": {
+    "raw": "2e5eba0643b1c1a79b751a8ae648965b4e5242aa9ab53508d220f25562e4a57d",
+    "control": "d0d193528beb7946204d535c9603c7d3566a0473c03dfd3df899d1cff3fe67c6",
+    "counts": {
+      "askedBefore": 30,
+      "askedAfter": 30,
+      "extraBefore": 10,
+      "extraAfter": 10,
+      "property/weak/hint": 7,
+      "property/strong/both": 13,
+      "name/weak/hint": 2,
+      "property/none/hint": 2,
+      "name/strong/both": 2
+    },
+    "overrides": []
+  }
+}
