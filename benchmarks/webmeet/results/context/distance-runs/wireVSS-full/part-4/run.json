@@ -1,0 +1,98 @@
+{
+  "format": "distance-simulation-v1",
+  "shard": {
+    "index": 4,
+    "total": 8
+  },
+  "inputs": {
+    "split": "visible development",
+    "registration": "f54842c305c794e5b72faadb33b1298fe4ebffeb23009b1e0a0b0220876c7fc7",
+    "cases": "fdc273814ed838626316862f03cc588c05e1cb2d5a5315462e8324eeafbe4f12",
+    "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "readings": "f61cdd50e9f6a6a0acc4912bc2fe5c3893d86325694ce3de2f7b5fe29328f461",
+    "readerJob": "gpu-04fd7c6d2388",
+    "sources": {
+      "distance.mjs": "e59273c4224993c9652e47673df77310bbce27a77890889e0ee1b5b80a19b5dc",
+      "distance-replay.mjs": "28df15c615265801af3da876af435f072ebccd188364f9371bb57b4ddef66789",
+      "boards.mjs": "d723299c61e30195e8c7d5f0e1d99b7e3d27895db521fa14a63c280e1e2a25c9"
+    }
+  },
+  "policy": {
+    "mode": "wireVSS",
+    "archive": "wireVSS-full.zip",
+    "weights": "aa4b706257423838c4604bb1e8674588ff2eb72963012a2a4f79852112feb76a",
+    "simulation": {
+      "arm": "full",
+      "source": "a1fe65968253c1482b673fd6d7dd79594d1131515f25265b4454f229381895a3",
+      "visitors": 102,
+      "profileTurns": 510,
+      "controls": 192,
+      "turns": 1095,
+      "seed": 731,
+      "passes": 5,
+      "lr": 0.00015,
+      "menu": "79199899c54f3e4ed25977e973feea50c2494946b0aa8a88c8c3befdca2877af",
+      "maxPositions": 1120
+    },
+    "menu": "79199899c54f3e4ed25977e973feea50c2494946b0aa8a88c8c3befdca2877af",
+    "positions": 4096,
+    "workingWires": 4335,
+    "limit": 4096,
+    "conversation": true
+  },
+  "code": {
+    "distance-run.mjs": "0e1798f640471bee91d4f11f1ebafc2c1728870f1e44540853f68bcf5a08c42f",
+    "distance-files.mjs": "d6bbe9cc7b953d9018dfd1c5f71d256853725422ad533c56e9ab5afd8312cb08",
+    "tools/simulation/load.mjs": "6dd6668e5ec6cf706b3a40195826df0047d0a9ccf807f648bd74b20d2470265b",
+    "tools/simulation/arms.mjs": "87375515e054f5f24592131e0b969480df2dfe6f589d189025522eae730603da",
+    "models/common/network.mjs": "95f877650fa93a75092b09c003dabe44c8291162b17aace496d3b8a74bc8ae90",
+    "models/common/encoder.mjs": "5bd6134a072f16d27fbb298d523479de5f88f594f6ab00b7a0ba259a4aaab436",
+    "models/common/assets/manifest.json": "e7439753a0ab3585b46180021f7b8104c34f76516991c893db6896c198bf2800",
+    "models/common/assets/kernels.wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+    "wireVMTools/common/inference.mjs": "db7dd4272be13f0ef85735b2adaa1f88619754051ab967fbb60438c77149f0e3",
+    "wireVMTools/profiling/sequence.mjs": "a6d30461ad3867f3dd8846942163723c1c94f671620c9fe40a6f1ea242f193e6"
+  },
+  "sceneConfig": {
+    "book": {
+      "scale": {
+        "tiny": "0.55",
+        "small": "0.78",
+        "medium": "1.0",
+        "large": "1.2",
+        "larger": "1.45",
+        "huge": "1.75"
+      }
+    },
+    "ink": {
+      "black": "#1f2937",
+      "blue": "#1759ab",
+      "green": "#117356",
+      "red": "#bd324e",
+      "orange": "#af490b",
+      "purple": "#7141b6",
+      "yellow": "#edbf22",
+      "white": "#ffffff",
+      "pink": "#d64b9a",
+      "grey": "#435675",
+      "gray": "#435675",
+      "teal": "#066a78",
+      "brown": "#96532c",
+      "cyan": "#079ab4",
+      "magenta": "#ba2885",
+      "navy": "#133467",
+      "gold": "#cf9400",
+      "violet": "#794bc1"
+    }
+  },
+  "first": "distance-061",
+  "last": "distance-080",
+  "probes": 440,
+  "started": "2026-12-21T23:59:00.593Z",
+  "job": null,
+  "host": {
+    "node": "v22.23.2",
+    "platform": "linux",
+    "arch": "arm64",
+    "cpu": "unknown"
+  }
+}
