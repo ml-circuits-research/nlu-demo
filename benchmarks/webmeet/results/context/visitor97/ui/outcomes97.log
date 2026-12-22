@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: empty, refused and profile-only changes do not add a drawing receipt
+ok 1 - empty, refused and profile-only changes do not add a drawing receipt
+  ---
+  duration_ms: 6.356633
+  type: 'test'
+  ...
+# Subtest: a small wrong-object change is named by actual ID and the old name survives rename
+ok 2 - a small wrong-object change is named by actual ID and the old name survives rename
+  ---
+  duration_ms: 4.861239
+  type: 'test'
+  ...
+# Subtest: lost objects, connected arrows, dissolved groups and chart bars are counted before additions
+ok 3 - lost objects, connected arrows, dissolved groups and chart bars are counted before additions
+  ---
+  duration_ms: 0.39344
+  type: 'test'
+  ...
+# Subtest: undo hint requires actual edit history, no open question and no redo path
+ok 4 - undo hint requires actual edit history, no open question and no redo path
+  ---
+  duration_ms: 0.132784
+  type: 'test'
+  ...
+# Subtest: studio and VM views yield the same English lines, including all zero-valued fields
+ok 5 - studio and VM views yield the same English lines, including all zero-valued fields
+  ---
+  duration_ms: 0.303041
+  type: 'test'
+  ...
+# Subtest: only the first two effects are previewed on a large board, with no omissions in the full list
+ok 6 - only the first two effects are previewed on a large board, with no omissions in the full list
+  ---
+  duration_ms: 0.168704
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150.005957

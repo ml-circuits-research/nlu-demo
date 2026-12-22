@@ -246,6 +246,13 @@ aside{flex-wrap:wrap}
 #log .delta.different{background:#fff5e2;color:#784816}
 .delta p{margin:3px 0}
 .delta p:first-child{font-weight:650}
+.drawing-outcome{margin:-5px 0 10px;font-size:.86rem;line-height:1.45;overflow-wrap:anywhere}
+.drawing-outcome ul{list-style:none;margin:0;padding:0}
+.drawing-outcome li{margin:3px 0;background:var(--ice);padding:6px 10px;border-left:3px solid #549487;border-radius:2px 8px 8px 2px}
+.drawing-outcome li.removed{background:#fff1ea;color:#8b321d;border-color:#be502b;font-weight:650}
+.drawing-undo{display:block;color:var(--deep);margin:4px 0}
+.drawing-outcome button{font-size:inherit;max-width:100%;padding:6px 8px;margin-top:2px}
+@media(max-width:760px){.drawing-outcome button{min-height:44px}}
 .lesson{margin:10px 0 18px}
 .lesson p{margin:12px 0}
 .lesson button{display:block;text-align:left;padding:7px 11px;margin:6px 0}

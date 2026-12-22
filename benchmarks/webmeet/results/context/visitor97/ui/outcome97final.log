@@ -1,0 +1,61 @@
+TAP version 13
+# Subtest: a new box distinguishes outline and fill in its single visible line
+ok 1 - a new box distinguishes outline and fill in its single visible line
+  ---
+  duration_ms: 1.31357
+  type: 'test'
+  ...
+# Subtest: the visitor and the offline observer see the same objects in the same order
+ok 2 - the visitor and the offline observer see the same objects in the same order
+  ---
+  duration_ms: 0.499409
+  type: 'test'
+  ...
+# Subtest: empty, refused and profile-only changes do not add a drawing receipt
+ok 3 - empty, refused and profile-only changes do not add a drawing receipt
+  ---
+  duration_ms: 4.192006
+  type: 'test'
+  ...
+# Subtest: a small wrong-object change is named by actual ID and the old name survives rename
+ok 4 - a small wrong-object change is named by actual ID and the old name survives rename
+  ---
+  duration_ms: 2.115939
+  type: 'test'
+  ...
+# Subtest: lost objects, connected arrows, dissolved groups and chart bars are counted before additions
+ok 5 - lost objects, connected arrows, dissolved groups and chart bars are counted before additions
+  ---
+  duration_ms: 1.034481
+  type: 'test'
+  ...
+# Subtest: undo hint requires actual edit history, no open question and no redo path
+ok 6 - undo hint requires actual edit history, no open question and no redo path
+  ---
+  duration_ms: 0.289633
+  type: 'test'
+  ...
+# Subtest: studio and VM views yield the same English lines, including all zero-valued fields
+ok 7 - studio and VM views yield the same English lines, including all zero-valued fields
+  ---
+  duration_ms: 0.394176
+  type: 'test'
+  ...
+# Subtest: only the first two effects are previewed on a large board, with no omissions in the full list
+ok 8 - only the first two effects are previewed on a large board, with no omissions in the full list
+  ---
+  duration_ms: 0.677969
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 189.696467
+Drawing receipts at 320px passed
+Drawing receipts at 390px passed
+Drawing receipts at 1366px passed

@@ -10,6 +10,7 @@ import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=134e33935046ffe3'
 import manifest from './build/manifest.mjs?v=f8f599c001cc1238'
 import {attachBoard} from './board.mjs?v=4622f91a69298f56'
+import {drawingOutcome} from './drawing-outcomes.mjs?v=07d33c742d0bf85f'
 const el=id=>document.getElementById(id)
 const initialPrefs=readChatPreferences()
 const prefs={...initialPrefs}
@@ -138,6 +139,36 @@ async function translateReply(text){
     return text
   }
 }
+function showDrawing(outcome){
+  const {lines,removed,visible,more,undo}=outcome
+  const panel=node('div','','drawing-outcome')
+  panel.lang='en'
+  panel.setAttribute('role','group')
+  panel.setAttribute('aria-label','Diagram changes')
+  const list=(start,end)=>{
+    const items=node('ul','')
+    for(let i=start;i<end;i++)items.append(node('li',lines[i],i<removed?'removed':''))
+    return items
+  }
+  panel.append(list(0,visible))
+  if(undo&&!demos?.running)panel.append(node('span',undo,'drawing-undo'))
+  if(more){
+    const button=node('button',more),extra=list(visible,lines.length)
+    extra.hidden=true
+    extra.id='drawing-changes-'+turns.length
+    button.type='button'
+    button.setAttribute('aria-controls',extra.id)
+    button.setAttribute('aria-expanded','false')
+    button.onclick=()=>{
+      const expand=button.getAttribute('aria-expanded')==='false'
+      button.setAttribute('aria-expanded',String(expand))
+      button.textContent=expand?'Show fewer changes':more
+      extra.hidden=!expand
+    }
+    panel.append(button,extra)
+  }
+  return panel
+}
 function show(turn) {
   const block=node('article','','reply')
   const title=node('div',turn.apiLines?active.label:turn.failure?'No decoded reply':prefs.mode,'who')
@@ -145,6 +176,7 @@ function show(turn) {
   const message=node('p',turn.failure||turn.text)
   message.dir='auto'
   block.append(message)
+  if(turn.drawing)block.append(showDrawing(turn.drawing))
   if(turn.citations?.length){
     const refs=node('div','','knowledge-sources')
     refs.hidden=!prefs.citations
@@ -183,12 +215,15 @@ function show(turn) {
   block.append(details)
   log.append(block)
 }
-let lastDrawing
+let lastBoard
 function paintSession(scene,reset,reply){
   const snapshot=scene.modules?.profiling
   profile.paint(snapshot,reset)
-  if(!reset&&reply&&lastDrawing!==undefined&&scene.svg!==lastDrawing)profile.choose('diagram')
-  lastDrawing=scene.svg
+  if(!reset&&reply&&lastBoard){
+    if(scene.svg!==lastBoard.svg)profile.choose('diagram')
+    if(!reply.comparison)reply.drawing=drawingOutcome(lastBoard,scene)
+  }
+  lastBoard=scene
   board.paint(scene,reset,reply)
   const facts=Array.isArray(snapshot)?snapshot:snapshot?.facts??[]
   el('profile').hidden=!facts.length
@@ -207,7 +242,7 @@ function resetLabel(label){
 function start(reload,empty=!external&&new URL(location.href).searchParams.get('sample')!=='1') {
   restored=false
   blank=empty
-  lastDrawing=undefined
+  lastBoard=undefined
   profile.paint(null,true)
   el('profile').hidden=true
   turns.length=0
@@ -342,6 +377,7 @@ async function submit(command,label){
   const text=command?label:dictated?label.text:input.value.trim()
   const source=command?(command.via||'help'):dictated?label.source:draft
   if(busy||languages.busy||voice.listening&&!dictated||!text||demos.running&&source!=='demo')return
+  log.querySelector('.drawing-undo')?.remove()
   el('intro').hidden=true
   input.readOnly=true
   const container=node('div','','request')
@@ -420,7 +456,7 @@ el('open-settings').onclick=event=>{
       if(!await languages.set(code,report))throw Error(el('language-note').textContent)
     },
   }
-  frame.src=event.currentTarget.href+'?v=87a3fd612d2550b8'
+  frame.src=event.currentTarget.href+'?v=a64503b200cb3edd'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()
