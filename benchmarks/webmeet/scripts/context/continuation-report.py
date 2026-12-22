@@ -19,6 +19,9 @@ if family == "refit-v1":
 visitors = {"refit-36":36, "refit-100":100}.get(family,16)
 if visitors != 16:
     members = {family: ["refit"+str(visitors)]}
+if family=="state-100":
+    visitors = 100
+    members = {"refit-100":["refit100"],family:["state100"]}
 out = root/family/"interruptions"
 table = ["# Returning to a question with the matched reader", "",
          "Visible development on 108 trials with 32 distinct board requests. The drawing, "

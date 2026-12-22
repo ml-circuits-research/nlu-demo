@@ -13,9 +13,9 @@ digest = lambda f: sha256(f.read_bytes()).hexdigest()
 cohorts = {
     "original":10, "lexical-v1":6, "mixed-v1":6, "consensus-v1":6, "constant-v1":2, "arguments-v1":2,
     "paired-v1":4, "history-v1":4, "history-seeds-v1":16, "definitions-v1":3, "tables-v1":2, "boundary-v1":6,
-    "combined-v1":4, "input-v1":4, "return-v1":4, "interleaved-v1":4, "balance-v1":4, "abstain-v1":4, "refit-36":2,"refit-100":2,"finish-v1":2,"refit-v1":2,"tables-36":2,"tables-v2":2
+    "combined-v1":4, "input-v1":4, "return-v1":4, "interleaved-v1":4, "balance-v1":4, "abstain-v1":4, "state-100":2,"refit-36":2,"refit-100":2,"finish-v1":2,"refit-v1":2,"tables-36":2,"tables-v2":2
 }
-sizes = {"interleaved-v1":16,"refit-36":36,"refit-100":100,"finish-v1":16,"refit-v1":16,"abstain-v1":16,"combined-v1":8,"boundary-v1":8,"tables-v1":8,"tables-36":36,"tables-v2":100}
+sizes = {"interleaved-v1":16,"state-100":100,"refit-36":36,"refit-100":100,"finish-v1":16,"refit-v1":16,"abstain-v1":16,"combined-v1":8,"boundary-v1":8,"tables-v1":8,"tables-36":36,"tables-v2":100}
 parser = argparse.ArgumentParser()
 parser.add_argument("families", nargs="+", choices=list(cohorts))
 parser.add_argument("--check",action="store_true")

@@ -8,6 +8,7 @@ shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
 root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
 workspace = root.parents[4]
 families = {
+    "state-100": ("state100",),
     "refit-36": ("refit36",), "refit-100": ("refit100",),
     "finish-v1": ("finish16",),
     "refit-v1": ("refit16",),
@@ -28,6 +29,8 @@ families = {
     "tables-v2": ("tables100",),
 }
 designs = {
+    "state-100": "Fit the shared state projection on 5,287 first actions and 3,029 scores. "
+                 "The same state feeds operation, STOP and all argument queries at every step.",
     "refit-36": "Refit only the shared current-value projection through visitor 36. "
                 "Compare to the same frozen policy before refitting and with 16 additional visitors.",
     "refit-100": "Refit only the shared current-value projection through visitor 100. "
@@ -88,6 +91,8 @@ def candidates(family):
             controls.append(("consensus-v1", "target"))
             if family in ("tables-36", "tables-v2"):
                 controls.append(("tables-v1", "tables8"))
+        if family=="state-100":
+            controls.extend([("interleaved-v1","interleaved"),("refit-100","refit100")])
         if family in ("refit-36","refit-100"):
             controls.extend([("interleaved-v1","interleaved"),("refit-v1","refit16")])
             if family=="refit-100":
