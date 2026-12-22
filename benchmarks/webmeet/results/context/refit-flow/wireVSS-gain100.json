@@ -1,0 +1,1079 @@
+{
+  "cohort": "gain100",
+  "counts": {
+    "allFiveCommitted": 74,
+    "answered": 432,
+    "blocked": 74,
+    "committed": 432,
+    "diverged": 150,
+    "divergedFirstCallChanged": 13,
+    "divergedSecondTypeChanged": 3,
+    "equalHistory": 314,
+    "firstCloseOnOtherQuestion": 0,
+    "over20": 16,
+    "readerFailure": 2,
+    "rejected": 32
+  },
+  "errors": {
+    "Cannot place a node relative to itself": 1,
+    "Missing argument for target": 1,
+    "Question already closed or not yet asked": 2,
+    "Repeated score for this turn": 28
+  },
+  "failures": [
+    {
+      "asked": {
+        "axis": "resource",
+        "id": "profile.question.4.1",
+        "prompt": "What did you do the last time you ran out of time or money for an idea?",
+        "status": null,
+        "turn": 4
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.4.1",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.4.1",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-003",
+      "turn": 5,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "community",
+        "id": "profile.question.3.7",
+        "prompt": "Where have you seen ordinary people make a difference together?",
+        "status": null,
+        "turn": 3
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.3.7",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.3.7",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-004",
+      "turn": 4,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "creative",
+        "id": "profile.question.4.6",
+        "prompt": "If you had an uninterrupted afternoon to make something of your own, what would it be?",
+        "status": null,
+        "turn": 4
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.4.6",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.4.6",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-014",
+      "turn": 5,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "community",
+        "id": "profile.question.3.7",
+        "prompt": "Where have you seen ordinary people make a difference together?",
+        "status": null,
+        "turn": 3
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.3.7",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.3.7",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-016",
+      "turn": 4,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "reading",
+        "id": "profile.question.3.3",
+        "prompt": "What\u2019s something you read that stayed with you long after you put it down?",
+        "status": null,
+        "turn": 3
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.3.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.3.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-022",
+      "turn": 4,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "open",
+        "id": "profile.question.1.3",
+        "prompt": "What did you try recently just because it was unfamiliar?",
+        "status": null,
+        "turn": 1
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.1.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Missing argument for target",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.1.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-026",
+      "turn": 2,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "operations",
+        "id": "profile.question.4.4",
+        "prompt": "What used to work on a small scale and broke as things grew?",
+        "status": null,
+        "turn": 4
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.4.4",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.4.4",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-030",
+      "turn": 5,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "product",
+        "id": "profile.question.4.7",
+        "prompt": "What\u2019s a decision about a product or service you\u2019d make differently now?",
+        "status": null,
+        "turn": 4
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.4.8",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.4.7",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-031",
+      "turn": 5,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "trust",
+        "id": "profile.question.2.3",
+        "prompt": "What\u2019s a small thing that makes you comfortable trusting someone?",
+        "status": null,
+        "turn": 2
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.2.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.2.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-032",
+      "turn": 3,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "warmth",
+        "id": "profile.question.3.4",
+        "prompt": "When you last disagreed with someone you care about, what did you want them to understand?",
+        "status": null,
+        "turn": 3
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.3.4",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.3.4",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-036",
+      "turn": 4,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "lead",
+        "id": "profile.question.0.0",
+        "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "status": null,
+        "turn": 0
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-038",
+      "turn": 1,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "warmth",
+        "id": "profile.question.0.0",
+        "prompt": "When you last disagreed with someone you care about, what did you want them to understand?",
+        "status": null,
+        "turn": 0
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-040",
+      "turn": 1,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "initiative",
+        "id": "profile.question.1.6",
+        "prompt": "What did you start without anyone asking you to?",
+        "status": null,
+        "turn": 1
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.1.6",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.1.6",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-042",
+      "turn": 2,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "operations",
+        "id": "profile.question.1.4",
+        "prompt": "What used to work on a small scale and broke as things grew?",
+        "status": null,
+        "turn": 1
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.1.4",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Question already closed or not yet asked",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.1.4",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-044",
+      "turn": 2,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "operations",
+        "id": "profile.question.0.0",
+        "prompt": "What used to work on a small scale and broke as things grew?",
+        "status": null,
+        "turn": 0
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-049",
+      "turn": 1,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "steady",
+        "id": "profile.question.3.4",
+        "prompt": "After something goes wrong, what helps you find your balance again?",
+        "status": null,
+        "turn": 3
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.3.4",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.3.4",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-058",
+      "turn": 4,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "risk",
+        "id": "profile.question.2.5",
+        "prompt": "When did you last have to choose between a safe option and an exciting one?",
+        "status": null,
+        "turn": 2
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.2.5",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.2.5",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-067",
+      "turn": 3,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "sales",
+        "id": "profile.question.0.0",
+        "prompt": "What do you remember about the first time someone paid for something you offered?",
+        "status": null,
+        "turn": 0
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-071",
+      "turn": 1,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "lead",
+        "id": "profile.question.2.6",
+        "prompt": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "status": null,
+        "turn": 2
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.2.6",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.2.6",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-072",
+      "turn": 3,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "mentor",
+        "id": "profile.question.3.2",
+        "prompt": "What\u2019s something someone learned from you recently, even if you weren\u2019t trying to teach?",
+        "status": null,
+        "turn": 3
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.3.2",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.3.2",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-076",
+      "turn": 4,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "purpose",
+        "id": "profile.question.0.0",
+        "prompt": "What would you keep doing even if the reward disappeared?",
+        "status": null,
+        "turn": 0
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Question already closed or not yet asked",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-077",
+      "turn": 1,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "money",
+        "id": "profile.question.2.3",
+        "prompt": "Which money decision taught you something about running a project?",
+        "status": null,
+        "turn": 2
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.2.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.2.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-080",
+      "turn": 3,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "arts",
+        "id": "profile.question.1.3",
+        "prompt": "Which song, film or painting has become tied to a memory for you?",
+        "status": null,
+        "turn": 1
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.1.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.1.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-081",
+      "turn": 2,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "open",
+        "id": "profile.question.2.3",
+        "prompt": "What did you try recently just because it was unfamiliar?",
+        "status": null,
+        "turn": 2
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.2.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.2.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-088",
+      "turn": 3,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "fairness",
+        "id": "profile.question.0.0",
+        "prompt": "When did you last feel it was worth speaking up for someone?",
+        "status": null,
+        "turn": 0
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-092",
+      "turn": 1,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "open",
+        "id": "profile.question.2.3",
+        "prompt": "What did you try recently just because it was unfamiliar?",
+        "status": null,
+        "turn": 2
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.2.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.2.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-095",
+      "turn": 3,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "execute",
+        "id": "profile.question.0.0",
+        "prompt": "Where do you get the most energy in a project, from the first idea to the day it goes out?",
+        "status": null,
+        "turn": 0
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-097",
+      "turn": 1,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "perspective",
+        "id": "profile.question.4.3",
+        "prompt": "What\u2019s something you see differently now than you did a few years ago?",
+        "status": null,
+        "turn": 4
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.4.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.4.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-098",
+      "turn": 5,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "science",
+        "id": "profile.question.1.3",
+        "prompt": "What discovery made you want to understand how something works?",
+        "status": null,
+        "turn": 1
+      },
+      "control": [
+        {
+          "args": {
+            "name": "literal.Moon"
+          },
+          "type": "tool.draw-node"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Cannot place a node relative to itself",
+      "first": [
+        {
+          "args": {
+            "name": "literal.Moon"
+          },
+          "type": "tool.draw-node"
+        }
+      ],
+      "id": "dev-101",
+      "turn": 2,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "order",
+        "id": "profile.question.0.0",
+        "prompt": "If I saw your plans for tomorrow, how much of the day would already be decided?",
+        "status": null,
+        "turn": 0
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.0.0",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-104",
+      "turn": 1,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "travel",
+        "id": "profile.question.1.5",
+        "prompt": "What\u2019s a place that turned out to be very different from what you expected?",
+        "status": null,
+        "turn": 1
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.1.5",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": false,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.1.5",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-105",
+      "turn": 2,
+      "wrongQuestion": false
+    },
+    {
+      "asked": {
+        "axis": "learning",
+        "id": "profile.question.4.3",
+        "prompt": "What have you taught yourself lately that nobody required you to learn?",
+        "status": null,
+        "turn": 4
+      },
+      "control": [
+        {
+          "args": {
+            "question": "profile.question.4.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "equalHistory": true,
+      "error": "Repeated score for this turn",
+      "first": [
+        {
+          "args": {
+            "question": "profile.question.4.3",
+            "status": "status.answered"
+          },
+          "type": "tool.profile-close"
+        }
+      ],
+      "id": "dev-108",
+      "turn": 5,
+      "wrongQuestion": false
+    }
+  ],
+  "firstDifference": {
+    "tool.profile-infer axis": 24,
+    "tool.profile-infer score": 21,
+    "tool.profile-observe axis": 1,
+    "tool.profile-observe score": 29,
+    "tool.profile-observe score,source": 1
+  },
+  "mode": "wireVSS",
+  "secondOperation": {
+    "diverged tool.profile-ask to tool.profile-ask": 4,
+    "diverged tool.profile-infer to tool.profile-infer": 101,
+    "diverged tool.profile-infer to tool.profile-observe": 1,
+    "diverged tool.profile-observe to tool.profile-ask": 1,
+    "diverged tool.profile-observe to tool.profile-infer": 1,
+    "diverged tool.profile-observe to tool.profile-observe": 42,
+    "equalHistory - to -": 1,
+    "equalHistory tool.draw-set to tool.draw-set": 1,
+    "equalHistory tool.profile-ask to tool.profile-ask": 17,
+    "equalHistory tool.profile-close to tool.profile-close": 2,
+    "equalHistory tool.profile-infer to tool.profile-infer": 194,
+    "equalHistory tool.profile-observe to tool.profile-observe": 99
+  },
+  "sources": {
+    "gain100": {
+      "sha256": "6a7fccc5879241f4c53e646edb67c45c58e61b6e13ee5ef16b94bcbcaef2a864",
+      "source": "gain-100/visitors/wireVSS-gain100-copied.jsonl"
+    },
+    "interleaved": {
+      "sha256": "043752b848417104d17ff3ab5bd98390b0880e94e74db426230128c965725e7a",
+      "source": "interleaved-v1/visitors/wireVSS-interleaved-copied.jsonl"
+    }
+  }
+}
