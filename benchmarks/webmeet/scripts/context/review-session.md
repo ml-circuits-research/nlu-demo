@@ -71,3 +71,7 @@ node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS profile37-point
 ```
 
 Omit the last argument for a blank session. Choose the actual fixture axis when running a particular independent case. The fixture is outside the measured prediction. Keep opposite scores, absent scores and unwanted scoring of uninformative answers separate.
+
+## Joint bulk runs
+
+Use `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-initial-731 bulk-wire lead` or replace the mode with toolVSS and choose a fresh directory. The joint continuation has the selector `mass38-joint-731` when its archive appears. Both use the original input4 world, current request and previous exchanges. The weight and run JSON are under models/<mode>/weights/candidates/mass38 in wireVM-webmeet. No separate restore step is needed.
