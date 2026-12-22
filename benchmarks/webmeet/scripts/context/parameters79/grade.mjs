@@ -1,7 +1,7 @@
 // Development-only board grader. No inference code imports this module.
 import assert from 'node:assert/strict'
 import {isDeepStrictEqual as same} from 'node:util'
-import {initial,edit} from '../../../../../../../wireVM-webmeet/wireVMTools/diagram/scene.mjs'
+import {initial,edit} from '../../../../../../wireVM-webmeet/wireVMTools/diagram/scene.mjs'
 export function board(objects){
   const scene=initial(objects.map(o=>[o.label,o.colour]))
   scene.layout.manual=true

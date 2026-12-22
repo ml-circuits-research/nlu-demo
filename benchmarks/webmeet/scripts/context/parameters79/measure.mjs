@@ -4,12 +4,12 @@ import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {gzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 import {board,rubric,grade} from './grade.mjs'
-import {loadCandidate} from '../../../../../../../wireVM-webmeet/tools/simulation/load.mjs'
-import {sentences} from '../../../../../../../wireVM-webmeet/models/common/training/translate.mjs'
-import {request} from '../../../../../../../wireVM-webmeet/wireVMTools/common/inference.mjs'
-import {start} from '../../../../../../../wireVM-webmeet/wireVMTools/diagram/scene.mjs'
-import {get} from '../../../../../../../wireVM-webmeet/wireVMTools/common/wires.mjs'
-import {aligned,close,readerId} from '../../../../../../../wireVM-webmeet/tools/simulation/contrasts74/reader.mjs'
+import {loadCandidate} from '../../../../../../wireVM-webmeet/tools/simulation/load.mjs'
+import {sentences} from '../../../../../../wireVM-webmeet/models/common/training/translate.mjs'
+import {request} from '../../../../../../wireVM-webmeet/wireVMTools/common/inference.mjs'
+import {start} from '../../../../../../wireVM-webmeet/wireVMTools/diagram/scene.mjs'
+import {get} from '../../../../../../wireVM-webmeet/wireVMTools/common/wires.mjs'
+import {aligned,close,readerId} from '../../../../../../wireVM-webmeet/tools/simulation/contrasts74/reader.mjs'
 const [stage,suite,setting='off']=process.argv.slice(2)
 const fixtures={size:'d92139c48da34677ff263e18ea76965389f75c734b6700c7692315e3ac1f8a11',
   arrow:'d03711493301c45048729092ea6f47d4d3edc3e0550964fbc4224a44caf04d5e',
@@ -26,7 +26,7 @@ assert.equal(new Set(items.map(r=>r.id)).size,100)
 const out=new URL('results/context/parameters79/'+stage+'/'+setting+'/',base)
 const target=ext=>new URL(suite+ext,out)
 assert(!existsSync(target('.jsonl.gz')))
-const archive=new URL('../../../../../../../wireVM-webmeet/models/wireVSS/weights/candidates/mass38/wireVSS-mass38-'+stage+'-731.zip',import.meta.url)
+const archive=new URL('../../../../../../wireVM-webmeet/models/wireVSS/weights/candidates/mass38/wireVSS-mass38-'+stage+'-731.zip',import.meta.url)
 const weights=hash(readFileSync(archive))
 const meta=JSON.parse(readFileSync(new URL(archive.href.slice(0,-4)+'.json')))
 assert.equal(meta.sha256,weights)
