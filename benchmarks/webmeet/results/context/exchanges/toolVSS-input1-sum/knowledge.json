@@ -1,0 +1,35 @@
+{
+  "nlu-demo/benchmarks/webmeet/results/context/exchanges/toolVSS-input1-sum/knowledge.jsonl": {
+    "mode": "toolVSS",
+    "fixture": null,
+    "weights": "9dc32102c1003278735c417d709c2157e4b605a6dead59039c870b6071edcc94",
+    "session": "150a70e45a55e65540164fefa693653b0f8d21d7758bcfc3d2a22490e52b3e6e",
+    "sha256": "b91ad18de441b67f8a4918bb9ae07228e5e599e3f21c8b8642af34cad11811dc",
+    "groups": {
+      "single": {
+        "turns": 215,
+        "sourceChecked": 215,
+        "rawExact": 156,
+        "withEvidence": 156,
+        "refused": 59,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      },
+      "mixed": {
+        "turns": 124,
+        "sourceChecked": 31,
+        "rawExact": 75,
+        "withEvidence": 75,
+        "refused": 14,
+        "readerError": 0,
+        "profileChanged": 0,
+        "boardChanged": 0
+      }
+    },
+    "complete": {
+      "single": 156,
+      "mixed": 9
+    }
+  }
+}
