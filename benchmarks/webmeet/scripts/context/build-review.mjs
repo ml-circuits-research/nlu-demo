@@ -118,6 +118,21 @@ for(const f of ['wireVMTools','models']){
   await cp(join(repo,f),join(studio,f),{recursive:true,filter:p=>
     !/\/(?:assets|training|weights|archive|__pycache__)$/.test(p)&&(!/\.[^/]+$/.test(p)||p.endsWith('.mjs'))})
 }
+// Opt-in tool comparison. Both builds use the same policy, schema and reader.
+// The reserved terms belong only to the isolated review directory.
+const vocabulary=process.env.WEBMEET_REVIEW_BOOK??'base'
+assert(['base','extended'].includes(vocabulary))
+const bookPath=join(studio,'wireVMTools/diagram/lookup-book.mjs')
+const book=structuredClone((await import('../../../../../wireVM-webmeet/wireVMTools/diagram/lookup-book.mjs')).default)
+if(vocabulary==='extended'){
+  const more=JSON.parse(await readFile(join(root,'sop-llm-dataset/worlds/diagram/editor/lookup-extension.json')))
+  for(const [field,entries] of Object.entries(more))if(entries&&typeof entries==='object'){
+    for(const key of Object.keys(entries))assert(!Object.hasOwn(book[field],key))
+    Object.assign(book[field],entries)
+  }
+  assert.equal(hash(JSON.stringify(book)),'e66e06c8ccb724846b5c9fd9d8750bc1770197711bc41ec3e9fe420724bd7faa')
+  await writeFile(bookPath,'export default '+JSON.stringify(book,null,2)+'\n')
+}
 const item={...manifest.active[mode]}
 const roles=Object.values(manifest.active).find(x=>x.roleOptions)
 if(arm==='categories'){
@@ -159,4 +174,4 @@ await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
 await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))
 const session=await readFile(join(target,'session.mjs'))
 assert.equal(hash(session),hash(await readFile(join(app,'session.mjs'))))
-console.log(JSON.stringify({target,mode,arm,cache,first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))
+console.log(JSON.stringify({target,mode,arm,cache,vocabulary,book:hash(JSON.stringify(book)),first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))
