@@ -1,0 +1,61 @@
+{
+  "stage": "order74",
+  "suite": "dependent",
+  "variant": "lookup92",
+  "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+  "cases": "9990d828ac1e85f98533756362053b0687292fdf582637b91cf805abd2105f5d",
+  "reader": {
+    "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+    "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+  },
+  "readings": "4f8d3002adc509d5e8736a8dff5167a736e266f86c03690bc1e4caf98030c5e0",
+  "rules": [
+    "arrow",
+    "lookup",
+    "name",
+    "property",
+    "size"
+  ],
+  "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+  "runner": "c61bd1c67a2c4563ccc0049690e994f3f352f3b94e825845d53b59df088d49c8",
+  "assembly": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+  "sources": {
+    "models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "models/common/circuit-policy.mjs": "cf551369bca38eef5b6a6e8e394e1a0117f2d8e8850f98f1fe9a753e8cd64a4a",
+    "models/common/circuit-link.mjs": "fe577b8188206bde2c317456c8fd3dea00f470fa79cfc9db95eacba8b337f91c",
+    "models/common/editor-execution.mjs": "773b580f2b02b3e54761a9107ce3ce4877ea37d1753c1217c63495b3a6cc8b38",
+    "models/common/exchanges.mjs": "2ce28f83eb4073048927ff6c0408a1b9698feb00d2cffd0122c7c02bdac42cef",
+    "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+    "wireVMTools/diagram/parameters/anaphora.mjs": "577522b0f10d4eec4243f582063bd57e98f9cd0ce55aa69ff4a2a9f273dc7e90",
+    "wireVMTools/diagram/parameters/references.mjs": "3f4b73ad95d70a9964ed41070d502b8f9008f7eb92ee6d64ec6d5a876e3f907f",
+    "wireVMTools/diagram/parameters/scope.mjs": "33ccb379ebe70def12d63e53cdcdbc1872886f09dbd5b980c5c23e205b0c345d",
+    "wireVMTools/diagram/parameters/book.mjs": "02d461cbd096569f884a544590c4521c989e0cb06d75a1346a2de0269bc0824c",
+    "wireVMTools/diagram/draw.mjs": "9d1daf5a21d73a1701b50d68540831edc2967ab2754247aec896de481aac4c81",
+    "wireVMTools/diagram/lookup.mjs": "69a8f10b652e46c04ab80b1844eed000e4bfc1abd31929221db13d8fdaf47518",
+    "tools/simulation/load.mjs": "7aac8a1f1109c0ed7f564b3a66e995ba81048b637694154b9967c42a162e422b"
+  },
+  "projector": {
+    "source": "models/common/circuits.mjs",
+    "digest": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "extra": {}
+  },
+  "mode": "wireVSS",
+  "condition": "input4",
+  "nominalSpans": true,
+  "segmentValues": false,
+  "endpointHints": false,
+  "connectHints": false,
+  "raw": "d09caaaf1673b1878d2ca09aed512458fb0fdfda755ad6a53882016c190a5ca7",
+  "n": 100,
+  "exact": 27,
+  "success": 25,
+  "requested": 282,
+  "achieved": 163,
+  "unexpected": 25,
+  "newProfile": 0,
+  "readerOrRuntimeFailures": 0,
+  "uninvoked": 0,
+  "partial": 28,
+  "sameCount": 57,
+  "totalRuns": 270
+}

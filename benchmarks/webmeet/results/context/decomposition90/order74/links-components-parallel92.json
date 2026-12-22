@@ -1,0 +1,521 @@
+{
+  "controls": {
+    "counts": {
+      "reproduced": 100,
+      "exactGain": 0,
+      "exactLoss": 0,
+      "successGain": 0,
+      "successLoss": 1,
+      "unexpectedGain": 0,
+      "unexpectedLoss": 0
+    },
+    "effectsGained": {},
+    "effectsLost": {},
+    "changedOrLinked": [
+      {
+        "id": "controls-099",
+        "reason": [],
+        "hits": [
+          [],
+          []
+        ],
+        "unexpected": [
+          [
+            "obj3.colour",
+            "obj4 added",
+            "extra mutations"
+          ],
+          [
+            "obj1.size",
+            "extra mutations"
+          ]
+        ]
+      }
+    ]
+  },
+  "independent": {
+    "counts": {
+      "reproduced": 100,
+      "exactGain": 1,
+      "exactLoss": 2,
+      "successGain": 1,
+      "successLoss": 2,
+      "unexpectedGain": 2,
+      "unexpectedLoss": 2
+    },
+    "effectsGained": {
+      "arrow": 1,
+      "node": 1,
+      "colour": 1
+    },
+    "effectsLost": {
+      "arrow": 2,
+      "rename": 2,
+      "colour": 1,
+      "size": 1
+    },
+    "changedOrLinked": [
+      {
+        "id": "independent-020",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            true
+          ],
+          [
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          [
+            "obj4.shape"
+          ]
+        ]
+      },
+      {
+        "id": "independent-042",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            false,
+            false,
+            true
+          ],
+          [
+            true,
+            false,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj5>obj1"
+          ],
+          [
+            "obj5>obj1"
+          ]
+        ]
+      },
+      {
+        "id": "independent-062",
+        "reason": [],
+        "hits": [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            true,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "independent-064",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            false,
+            false,
+            true
+          ]
+        ],
+        "unexpected": [
+          [],
+          [
+            "obj3.label"
+          ]
+        ]
+      },
+      {
+        "id": "independent-069",
+        "reason": [],
+        "hits": [
+          [
+            false,
+            true
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj5 added"
+          ],
+          []
+        ]
+      },
+      {
+        "id": "independent-080",
+        "reason": [],
+        "hits": [
+          [
+            false,
+            true,
+            false,
+            true
+          ],
+          [
+            false,
+            true,
+            false,
+            true
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj2.size",
+            "obj6 added"
+          ],
+          [
+            "obj6 added"
+          ]
+        ]
+      },
+      {
+        "id": "independent-081",
+        "reason": [],
+        "hits": [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "independent-087",
+        "reason": [],
+        "hits": [
+          [
+            false,
+            false,
+            true
+          ],
+          [
+            false,
+            false,
+            true
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj6 added"
+          ],
+          [
+            "obj6 added"
+          ]
+        ]
+      },
+      {
+        "id": "independent-096",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj7 added",
+            "extra mutations"
+          ],
+          [
+            "obj6 added"
+          ]
+        ]
+      },
+      {
+        "id": "independent-100",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj4.colour"
+          ],
+          []
+        ]
+      }
+    ]
+  },
+  "dependent": {
+    "counts": {
+      "reproduced": 100,
+      "exactGain": 2,
+      "exactLoss": 2,
+      "successGain": 2,
+      "successLoss": 2,
+      "unexpectedGain": 0,
+      "unexpectedLoss": 4
+    },
+    "effectsGained": {
+      "arrow": 2,
+      "colour": 1,
+      "size": 1
+    },
+    "effectsLost": {
+      "arrow": 2,
+      "size": 1,
+      "rename": 1,
+      "colour": 1
+    },
+    "changedOrLinked": [
+      {
+        "id": "dependent-054",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj3.colour"
+          ],
+          []
+        ]
+      },
+      {
+        "id": "dependent-055",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            true,
+            true,
+            false
+          ],
+          [
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-059",
+        "reason": [],
+        "hits": [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj4 added",
+            "obj4>obj2"
+          ],
+          []
+        ]
+      },
+      {
+        "id": "dependent-062",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-070",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-079",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            false
+          ],
+          [
+            true,
+            true
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-086",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            true
+          ],
+          [
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-088",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        "unexpected": [
+          [],
+          []
+        ]
+      },
+      {
+        "id": "dependent-095",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            false,
+            false,
+            false
+          ],
+          [
+            true,
+            false,
+            false,
+            false
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj1.colour"
+          ],
+          []
+        ]
+      },
+      {
+        "id": "dependent-100",
+        "reason": [],
+        "hits": [
+          [
+            true,
+            false,
+            false,
+            true
+          ],
+          [
+            true,
+            false,
+            false,
+            true
+          ]
+        ],
+        "unexpected": [
+          [
+            "obj2.colour"
+          ],
+          []
+        ]
+      }
+    ]
+  }
+}
