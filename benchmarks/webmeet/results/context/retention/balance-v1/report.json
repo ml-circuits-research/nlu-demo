@@ -1,0 +1,735 @@
+{
+  "toolVSS-allscore-sum": {
+    "raw": "0c6970117fbfb45fec50278aeafd72558ea24c45d9e65cc75f0270f78d3a76cd",
+    "weights": "5c8eef8ccb9ed27889b98b5be112e1268786ae6f8d0b520c378f836d049206cc",
+    "changes": {
+      "right-right": 47,
+      "missing-missing": 438,
+      "opposite-opposite": 43,
+      "missing-opposite": 3,
+      "right-neutral": 3,
+      "opposite-neutral": 2,
+      "right-opposite": 2,
+      "missing-right": 1,
+      "opposite-right": 1
+    },
+    "times": {
+      "later": 5,
+      "inferred": 3
+    },
+    "exampleFields": [
+      "visitor",
+      "slot",
+      "dimension",
+      "reply",
+      "final",
+      "active (slot, score, basis)"
+    ],
+    "losses": [
+      [
+        "dev-042",
+        1,
+        "money",
+        2,
+        3,
+        [
+          [
+            1,
+            2,
+            "stated"
+          ],
+          [
+            2,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-079",
+        1,
+        "autonomy",
+        2,
+        3.3333333333333335,
+        [
+          [
+            1,
+            2,
+            "stated"
+          ],
+          [
+            2,
+            4,
+            "inferred"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-096",
+        1,
+        "enterprise",
+        2,
+        3.3333333333333335,
+        [
+          [
+            1,
+            2,
+            "stated"
+          ],
+          [
+            2,
+            4,
+            "stated"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-096",
+        4,
+        "media",
+        4,
+        3,
+        [
+          [
+            4,
+            4,
+            "stated"
+          ],
+          [
+            5,
+            2,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-098",
+        4,
+        "marketing",
+        2,
+        3,
+        [
+          [
+            4,
+            2,
+            "stated"
+          ],
+          [
+            5,
+            4,
+            "stated"
+          ]
+        ]
+      ]
+    ]
+  },
+  "toolVSS-askedscore-sum": {
+    "raw": "f3967127a22bc1bc9647b12a0d351f66d42a53786a995d867e064a32f135aac1",
+    "weights": "6982ac2ddfb22bff68ebcde10fc89a4b98a6bb19c4fbe1fc8bc3a9d0be2416a0",
+    "changes": {
+      "right-right": 55,
+      "missing-missing": 415,
+      "opposite-opposite": 36,
+      "right-neutral": 13,
+      "missing-opposite": 5,
+      "right-opposite": 5,
+      "opposite-neutral": 6,
+      "opposite-right": 2,
+      "missing-right": 3
+    },
+    "times": {
+      "later": 17,
+      "inferred": 16,
+      "earlier": 1
+    },
+    "exampleFields": [
+      "visitor",
+      "slot",
+      "dimension",
+      "reply",
+      "final",
+      "active (slot, score, basis)"
+    ],
+    "losses": [
+      [
+        "dev-011",
+        1,
+        "sales",
+        2,
+        3,
+        [
+          [
+            1,
+            2,
+            "inferred"
+          ],
+          [
+            2,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-017",
+        1,
+        "purpose",
+        2,
+        3,
+        [
+          [
+            1,
+            2,
+            "stated"
+          ],
+          [
+            2,
+            4,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-018",
+        1,
+        "horizon",
+        2,
+        3,
+        [
+          [
+            1,
+            2,
+            "inferred"
+          ],
+          [
+            2,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-029",
+        2,
+        "resource",
+        4,
+        3,
+        [
+          [
+            1,
+            2,
+            "inferred"
+          ],
+          [
+            2,
+            4,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-032",
+        2,
+        "warmth",
+        4,
+        2.6666666666666665,
+        [
+          [
+            2,
+            4,
+            "inferred"
+          ],
+          [
+            3,
+            2,
+            "inferred"
+          ],
+          [
+            4,
+            2,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-036",
+        1,
+        "people",
+        2,
+        3,
+        [
+          [
+            1,
+            2,
+            "inferred"
+          ],
+          [
+            2,
+            4,
+            "inferred"
+          ],
+          [
+            3,
+            2,
+            "inferred"
+          ],
+          [
+            5,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-036",
+        3,
+        "marketing",
+        2,
+        3.3333333333333335,
+        [
+          [
+            3,
+            2,
+            "inferred"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ],
+          [
+            5,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-042",
+        3,
+        "helping",
+        2,
+        3.3333333333333335,
+        [
+          [
+            3,
+            2,
+            "inferred"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ],
+          [
+            5,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-045",
+        1,
+        "reading",
+        2,
+        3,
+        [
+          [
+            1,
+            2,
+            "inferred"
+          ],
+          [
+            2,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-046",
+        1,
+        "reasoning",
+        2,
+        3,
+        [
+          [
+            1,
+            2,
+            "stated"
+          ],
+          [
+            3,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-062",
+        1,
+        "steady",
+        2,
+        3.2,
+        [
+          [
+            1,
+            2,
+            "inferred"
+          ],
+          [
+            2,
+            4,
+            "inferred"
+          ],
+          [
+            3,
+            4,
+            "inferred"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ],
+          [
+            5,
+            2,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-062",
+        4,
+        "craft",
+        4,
+        3,
+        [
+          [
+            4,
+            4,
+            "inferred"
+          ],
+          [
+            5,
+            2,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-095",
+        3,
+        "open",
+        2,
+        3,
+        [
+          [
+            3,
+            2,
+            "inferred"
+          ],
+          [
+            5,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-098",
+        1,
+        "agency",
+        4,
+        3,
+        [
+          [
+            1,
+            4,
+            "stated"
+          ],
+          [
+            2,
+            2,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-105",
+        2,
+        "travel",
+        4,
+        3,
+        [
+          [
+            2,
+            4,
+            "inferred"
+          ],
+          [
+            3,
+            2,
+            "inferred"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ],
+          [
+            5,
+            2,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-105",
+        3,
+        "community",
+        2,
+        3,
+        [
+          [
+            3,
+            2,
+            "inferred"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-105",
+        4,
+        "mediate",
+        4,
+        3,
+        [
+          [
+            4,
+            4,
+            "inferred"
+          ],
+          [
+            5,
+            2,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-106",
+        3,
+        "mediate",
+        2,
+        3.3333333333333335,
+        [
+          [
+            3,
+            2,
+            "inferred"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ],
+          [
+            5,
+            4,
+            "inferred"
+          ]
+        ]
+      ]
+    ]
+  },
+  "wireVSS-allscore-copied": {
+    "raw": "1085415a4ad4be7fd90183ed40ef6566b79aca591bd7231a1bd5160b3d64fa48",
+    "weights": "e1243676fd4d53593ef0a4d706642c86c932fee3f4c3e1cd968bbd6a2ed614d2",
+    "changes": {
+      "opposite-opposite": 17,
+      "missing-missing": 499,
+      "right-right": 21,
+      "opposite-neutral": 2,
+      "right-neutral": 1
+    },
+    "times": {
+      "later": 1,
+      "inferred": 1
+    },
+    "exampleFields": [
+      "visitor",
+      "slot",
+      "dimension",
+      "reply",
+      "final",
+      "active (slot, score, basis)"
+    ],
+    "losses": [
+      [
+        "dev-060",
+        1,
+        "order",
+        2,
+        3,
+        [
+          [
+            1,
+            2,
+            "stated"
+          ],
+          [
+            2,
+            4,
+            "inferred"
+          ]
+        ]
+      ]
+    ]
+  },
+  "wireVSS-askedscore-copied": {
+    "raw": "c04f037228470afeb9bc59beca8ac14f6d1ba5de4e42b8da30ae5a6ca9254bd8",
+    "weights": "7a708cbdd557a7bcf0e6e79b0979ab0abb885e7403a6a17091a8f04708f9823c",
+    "changes": {
+      "right-neutral": 3,
+      "opposite-opposite": 51,
+      "missing-missing": 407,
+      "right-right": 74,
+      "opposite-neutral": 2,
+      "missing-opposite": 1,
+      "right-opposite": 2
+    },
+    "times": {
+      "later": 4,
+      "inferred": 3,
+      "both": 1
+    },
+    "exampleFields": [
+      "visitor",
+      "slot",
+      "dimension",
+      "reply",
+      "final",
+      "active (slot, score, basis)"
+    ],
+    "losses": [
+      [
+        "dev-001",
+        1,
+        "optimism",
+        2,
+        3,
+        [
+          [
+            1,
+            2,
+            "stated"
+          ],
+          [
+            2,
+            4,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-015",
+        2,
+        "community",
+        4,
+        3,
+        [
+          [
+            2,
+            4,
+            "inferred"
+          ],
+          [
+            3,
+            2,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-062",
+        1,
+        "steady",
+        2,
+        3.5,
+        [
+          [
+            1,
+            2,
+            "stated"
+          ],
+          [
+            2,
+            5,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-088",
+        3,
+        "open",
+        5,
+        3,
+        [
+          [
+            1,
+            2,
+            "inferred"
+          ],
+          [
+            3,
+            5,
+            "stated"
+          ],
+          [
+            4,
+            2,
+            "inferred"
+          ]
+        ]
+      ],
+      [
+        "dev-096",
+        2,
+        "marketing",
+        2,
+        3.5,
+        [
+          [
+            2,
+            2,
+            "stated"
+          ],
+          [
+            5,
+            5,
+            "stated"
+          ]
+        ]
+      ]
+    ]
+  }
+}
