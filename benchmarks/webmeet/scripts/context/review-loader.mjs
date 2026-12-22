@@ -30,7 +30,7 @@ export async function loadPolicy(key,parse,stage){
   menu.dataset=await hash(menu.dataset+'-'+arm)
   if(menu.dataset!==review.menu||menu.ops.length!==72)throw Error('Wrong review menu')
   stage('Review '+item.mode+' '+arm+' '+files['candidate.zip'].slice(0,12))
-  const policy=await openStrategy(item.mode,{runtime,item,load:name=>load(name===item.name+'.zip'?'candidate.zip':name)})
+  const policy=await openStrategy(item.mode,{runtime,item,reusePrefix:review.reusePrefix,load:name=>load(name===item.name+'.zip'?'candidate.zip':name)})
   if(fixture!==null){
     // Explicit initial world for controlled interviews only. No visitor text
     // exists here. The initial question is uncredited and never repeated.

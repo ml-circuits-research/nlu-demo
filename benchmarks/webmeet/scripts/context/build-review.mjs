@@ -6,7 +6,8 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {policyConfig} from '../../../../../wireVM-webmeet/models/profiling/interview/policy-config.mjs'
 import {asset,manifest} from '../../../../../wireVM-webmeet/models/common/release.mjs'
-const [mode,choice,name,first]=process.argv.slice(2)
+const [mode,choice,name,first,cache]=process.argv.slice(2)
+if(cache!==undefined)assert(mode==='wireVSS'&&cache==='exact-prefix','Expected wireVSS with exact-prefix')
 const mixed=mode==='wireVSS'?['masked-copied','mixed-copied','mixed-relative','mixed-split']:['masked-sum','mixed-sum']
 const agreed=['agreed','target','complete'].map(k=>k+(mode==='wireVSS'?'-copied':'-sum'))
 const suffix=mode==='wireVSS'?'-copied':'-sum'
@@ -76,10 +77,10 @@ const settings=cohort==='history-v1'
 await put('policy.json',JSON.stringify(settings))
 await put('candidate.zip',bytes)
 files[item.name+'.zip']=manifest.files[item.name+'.zip']
-const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files}
+const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files,...(cache?{reusePrefix:true}:{})}
 await writeFile(join(studio,'review.mjs'),'export default '+JSON.stringify(spec)+'\n')
 await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
 await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))
 const session=await readFile(join(target,'session.mjs'))
 assert.equal(hash(session),hash(await readFile(join(app,'session.mjs'))))
-console.log(JSON.stringify({target,mode,arm,first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))
+console.log(JSON.stringify({target,mode,arm,cache,first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))
