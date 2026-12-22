@@ -1,0 +1,89 @@
+{
+  "mode": "toolVSS",
+  "weights": "5027c4f61ff6c45b2d9d18e69a96e01e4a98d85dbc79cda31dc16ef7b69354df",
+  "code": "f62231ca3d58f3ec2ba461e4fc1b953ffc8a6d98ca3e83f707014fd4d29e4b55",
+  "counts": {
+    "1-intact": {
+      "open": 100,
+      "other": 7,
+      "readerFailure": 1
+    },
+    "5-intact": {
+      "open": 107,
+      "readerFailure": 1
+    },
+    "6-intact": {
+      "open": 93,
+      "old": 14,
+      "readerFailure": 1
+    },
+    "6-reversed": {
+      "open": 93,
+      "old": 14,
+      "readerFailure": 1
+    },
+    "6-withoutHistory": {
+      "old": 61,
+      "open": 38,
+      "failed": 6,
+      "other": 2,
+      "readerFailure": 1
+    },
+    "10-intact": {
+      "old": 90,
+      "open": 16,
+      "readerFailure": 1,
+      "other": 1
+    },
+    "15-intact": {
+      "old": 76,
+      "open": 30,
+      "readerFailure": 1,
+      "other": 1
+    }
+  },
+  "differences": {
+    "1-intact": {
+      "reference": "1-intact",
+      "gains": 0,
+      "losses": 0,
+      "firstChoiceChanges": null
+    },
+    "5-intact": {
+      "reference": "1-intact",
+      "gains": 7,
+      "losses": 0,
+      "firstChoiceChanges": null
+    },
+    "6-intact": {
+      "reference": "1-intact",
+      "gains": 6,
+      "losses": 13,
+      "firstChoiceChanges": null
+    },
+    "6-reversed": {
+      "reference": "6-intact",
+      "gains": 0,
+      "losses": 0,
+      "firstChoiceChanges": 0
+    },
+    "6-withoutHistory": {
+      "reference": "6-intact",
+      "gains": 2,
+      "losses": 57,
+      "firstChoiceChanges": 62
+    },
+    "10-intact": {
+      "reference": "1-intact",
+      "gains": 1,
+      "losses": 85,
+      "firstChoiceChanges": null
+    },
+    "15-intact": {
+      "reference": "1-intact",
+      "gains": 1,
+      "losses": 71,
+      "firstChoiceChanges": null
+    }
+  }
+}
