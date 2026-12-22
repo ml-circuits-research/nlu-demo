@@ -30,7 +30,9 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
-const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71|plain72|prefix73|base77|reading77|order74|segments81|intents85|opening86|blend86|endpoints91|units91)-731$/.exec(choice)
+const studies=JSON.parse(await readFile(new URL('../../../../../wireVM-webmeet/tools/simulation/mass38/drawing-studies.json',import.meta.url)))
+const studyKeys=Object.keys(studies)
+const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71|plain72|prefix73|base77|reading77|order74|segments81|intents85|opening86|blend86|endpoints91|units91|targets94|pairs96|position98)-731$/.exec(choice)
 const scoreFit=choice==='profile43-lookup-731'
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
@@ -94,7 +96,7 @@ if(inputCondition){
       assert.deepEqual(manifest.simulation,record.params)
       assert.equal(manifest.inputProjection,undefined)
       assert(!manifest.tensors['current.weight']&&!manifest.tensors['gain.weight'])
-    }else if(['trunk59','align66','compose71','base77','reading77','order74','segments81','intents85','opening86','blend86','endpoints91','units91'].includes(bulk[1])){
+    }else if(['trunk59','align66','compose71','base77','reading77','order74','segments81','intents85','opening86','blend86',...studyKeys].includes(bulk[1])){
       const p=record.params
       const schedule=await readFile(join(repo,'tests/lineage/simulation',bulk[1],'schedule.json'))
       const parent=JSON.parse(schedule).parents[mode]
@@ -116,20 +118,30 @@ if(inputCondition){
       assert.equal(info.mode,mode)
       assert.deepEqual(info.simulation,p)
       for(const tensor of ['current.weight','gain.weight'])assert(info.tensors[tensor])
-      if(['base77','reading77','order74','segments81','intents85','opening86','blend86','endpoints91','units91'].includes(bulk[1])){
+      if(['base77','reading77','order74','segments81','intents85','opening86','blend86',...studyKeys].includes(bulk[1])){
         assert.equal(mode,'wireVSS')
         assert.equal(info.argumentContext,'prefix')
         assert.equal(p.sourceOrder,bulk[1]!=='base77')
         assert.equal(!!p.segmentValues,['segments81','intents85'].includes(bulk[1]))
         assert.equal(!!info.intentTable,bulk[1]==='intents85')
-        assert.equal(!!p.composeKnowledge,['blend86','endpoints91','units91'].includes(bulk[1]))
+        assert.equal(!!p.composeKnowledge,['blend86',...studyKeys].includes(bulk[1]))
         assert.equal(!!p.endpointHints,bulk[1]==='endpoints91')
-        if(p.endpointHints){
+        assert.equal(!!p.targetHints,bulk[1]==='targets94')
+        if(p.endpointHints||p.targetHints){
+          const role=p.endpointHints?'endpoint':'target'
+          const key=role+'Menu'
           const menu=await readFile(join(repo,'tests/lineage/simulation',bulk[1],'menu.json'))
-          assert.equal(hash(menu),p.endpointMenu)
-          assert.equal(p.joint.endpointMenu,p.endpointMenu)
+          assert.equal(hash(menu),p[key])
+          assert.equal(p.joint[key],p[key])
           assert.equal(p.menu,JSON.parse(menu).menu.dataset)
-          assert(p.joint.endpointHints)
+          assert(p.joint[role+'Hints'])
+        }
+        const study=studies[bulk[1]]
+        if(study){
+          const log=join(repo,'tests/lineage/simulation')
+          assert.equal(JSON.parse(schedule).control,hash(await readFile(join(log,study.control,'schedule.json'))))
+          if(study.kind==='contrast'||study.kind==='position')
+            assert.equal(JSON.parse(schedule)[study.kind].selection,hash(await readFile(join(log,bulk[1],'packs.json'))))
         }
         if(bulk[1]==='units91')assert.equal(p.unitCases,JSON.parse(schedule).units.manifest)
         if(p.composeKnowledge){
@@ -273,7 +285,7 @@ if(process.env.WEBMEET_REVIEW_CIRCUITS){
   }
 }
 if(inputCondition){
-  for(const key of ['nominalSpans','sourceOrder','segmentValues','discussionFocus','partialResults','composeKnowledge','endpointHints']){
+  for(const key of ['nominalSpans','sourceOrder','segmentValues','discussionFocus','partialResults','composeKnowledge','endpointHints','targetHints']){
     if(record.params[key])spec[key]=true
   }
   if(current){
