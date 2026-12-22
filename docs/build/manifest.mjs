@@ -20,8 +20,8 @@ export default {
       "sha256": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3"
     },
     "nlu/soplang-nlu.mjs": {
-      "bytes": 596211,
-      "sha256": "fc79a9eda629c34bbd497400a213bc8040f6e8be6b82ff4a6b9e87a91fe06399"
+      "bytes": 602008,
+      "sha256": "ddde3b428b091194184831e08c8bc114fccc3c7b48f0b3c2f07bbb3812999b77"
     },
     "spell/spell-assets.zip": {
       "bytes": 4281072,

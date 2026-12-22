@@ -543,34 +543,51 @@ function validateSyntax(text, sop) {
     } else findings.push(finding);
   }
   if (!wires.some((wire) => wire.type === "syntax.clause")) findings.push({ code: "no-clause" });
-  const taken = new Array(words.length).fill(false);
+  const lexical = [];
   for (const wire of wires) for (const [key, raw] of wire.slots) {
-    if (!raw.startsWith('"') || schema[wire.type]?.[key]?.kind !== "string") continue;
-    let surface;
-    try {
-      surface = JSON.parse(raw);
-    } catch {
-      findings.push({ code: "bad-quote", wire: wire.id, key });
-      continue;
-    }
-    const wanted = wordsOfValue(surface);
-    if (!wanted.length) {
-      findings.push({ code: "value-without-words", wire: wire.id, key, value: surface });
-      continue;
-    }
-    let at2 = -1;
-    for (let start2 = 0; start2 + wanted.length <= words.length && at2 < 0; start2++) {
-      if (wanted.every((word, k) => !taken[start2 + k] && words[start2 + k].text === word)) at2 = start2;
-    }
-    if (at2 < 0) {
-      findings.push({ code: "words-not-in-message", wire: wire.id, key, value: surface });
-      continue;
-    }
-    for (let k = 0; k < wanted.length; k++) taken[at2 + k] = true;
-    placements.push({ wire: wire.id, key, first: at2, last: at2 + wanted.length - 1 });
+    if (raw.startsWith('"') && schema[wire.type]?.[key]?.kind === "string")
+      lexical.push({ wire, key, raw, order: lexical.length });
   }
-  const uncovered = words.filter((_, index) => !taken[index]).map((word) => word.text);
-  if (uncovered.length) findings.push({ code: "uncovered-words", words: uncovered });
+  function align(slots, reserve) {
+    const findings2 = [], placements2 = [];
+    const taken = new Array(words.length).fill(false);
+    for (const { wire, key, raw, order: order2 } of slots) {
+      let surface;
+      try {
+        surface = JSON.parse(raw);
+      } catch {
+        findings2.push({ code: "bad-quote", wire: wire.id, key });
+        continue;
+      }
+      const wanted = wordsOfValue(surface);
+      if (!wanted.length) {
+        findings2.push({ code: "value-without-words", wire: wire.id, key, value: surface });
+        continue;
+      }
+      let at2 = -1;
+      for (let start2 = 0; start2 + wanted.length <= words.length && at2 < 0; start2++) {
+        if (reserve && /[-‐‑]/u.test(surface) && text.slice(words[start2].start, words[start2 + wanted.length - 1].end) !== surface) continue;
+        if (wanted.every((word, k) => !taken[start2 + k] && words[start2 + k].text === word)) at2 = start2;
+      }
+      if (at2 < 0) {
+        findings2.push({ code: "words-not-in-message", wire: wire.id, key, value: surface });
+        continue;
+      }
+      for (let k = 0; k < wanted.length; k++) taken[at2 + k] = true;
+      placements2[order2] = { wire: wire.id, key, first: at2, last: at2 + wanted.length - 1 };
+    }
+    const uncovered = words.filter((_, index) => !taken[index]).map((word) => word.text);
+    if (uncovered.length) findings2.push({ code: "uncovered-words", words: uncovered });
+    return { findings: findings2, placements: placements2.filter(Boolean) };
+  }
+  let match = align(lexical, false);
+  if (!findings.length && match.findings.some((f) => f.code === "words-not-in-message" && /[-‐‑]/u.test(f.value))) {
+    const priority = (s) => Number(/[-‐‑]/u.test(s.raw));
+    const next = align([...lexical].sort((a, b) => priority(b) - priority(a)), true);
+    if (!next.findings.length) match = next;
+  }
+  findings.push(...match.findings);
+  placements.push(...match.placements);
   return { valid: findings.length === 0, findings, placements, words: words.length };
 }
 function writeCircuit(text, wires) {
@@ -610,7 +627,22 @@ function writeCircuit(text, wires) {
     }
     ordered.push(...pending.splice(next, 1));
   }
-  const quote = (slot) => JSON.stringify(text.slice(words[slot.span[0]].start, words[slot.span[1]].end));
+  const quote = (slot) => {
+    const start2 = words[slot.span[0]].start, end = words[slot.span[1]].end;
+    const surface = text.slice(start2, end);
+    if (!/[)\]}]/u.test(text[end] ?? "")) return JSON.stringify(surface);
+    const close = { '"': '"', "'": "'", "\u201C": "\u201D", "\u2018": "\u2019", "\xAB": "\xBB" }[text[start2 - 1]];
+    if (!close || surface.includes(close)) return JSON.stringify(surface);
+    const pairs = { "(": ")", "[": "]", "{": "}" }, pending2 = [];
+    for (const c of surface) {
+      if (pairs[c]) pending2.push(pairs[c]);
+      else if (/[)\]}]/u.test(c) && pending2.pop() !== c) return JSON.stringify(surface);
+    }
+    const tail = pending2.reverse().join("");
+    if (!tail || !text.startsWith(tail, end)) return JSON.stringify(surface);
+    const rest = text.slice(end + tail.length).match(/^[,.!?…]?[ \t]*/u)[0];
+    return JSON.stringify(surface + (text[end + tail.length + rest.length] === close ? tail : ""));
+  };
   const sop = ordered.map((wire) => {
     const atoms = wire.slots.filter((slot) => slot.value !== void 0).map((slot) => `${slot.key}=${slot.value}`);
     const quoted = wire.slots.filter((slot) => slot.span).sort((a, b) => a.span[0] - b.span[0]).map((slot) => `${slot.key}=${quote(slot)}`);
@@ -2972,10 +3004,10 @@ async function analyseLong(engine, text, options = {}) {
     if (!sop) return null;
     const part = wiresOf(r.reading, sop, r.map, `h${k}_`);
     if (!part) return null;
-    const quotes = host.holes.filter((h) => parts2.passages[h.passage].kind === "quote");
-    if (part.placeholders.length !== quotes.length) return null;
+    const quotes2 = host.holes.filter((h) => parts2.passages[h.passage].kind === "quote");
+    if (part.placeholders.length !== quotes2.length) return null;
     let wires = part.wires;
-    for (const [j, hole] of quotes.entries()) {
+    for (const [j, hole] of quotes2.entries()) {
       const { wire } = part.placeholders[j], top = passageTops[hole.passage];
       if (complete(wire)) {
         if (wire.type === "syntax.relation") return null;
@@ -3107,6 +3139,85 @@ async function analyseSegments(engine, text, budget) {
   return analyses.length ? { analyses, ...longCut ? { longCut } : {} } : engine.analyse(text);
 }
 
+// ../lib/literal-spans.mjs
+init_define_process_env();
+await init_syntax();
+var quotes = /“[^”\n]+”|«[^»\n]+»|"(?:\\.|[^"\\\n])+"|‘(?:[^’\n]|’(?=[\p{L}\p{N}]))+’|(?<![\p{L}\p{N}])'(?:[^'\n]|'(?=[\p{L}\p{N}]))+'(?![\p{L}\p{N}])/gu;
+var compound = /[\p{L}\p{M}\p{N}_]+(?:[-‐‑][\p{L}\p{M}\p{N}_]+)+/gu;
+function literalSpans(text, words = wordsOf(text)) {
+  const spans = [];
+  function add2(kind, start2, end) {
+    const first2 = words.findIndex((w) => w.start >= start2);
+    if (first2 < 0 || words[first2].end > end || first2 && words[first2 - 1].end > start2) return;
+    let last = first2;
+    while (last + 1 < words.length && words[last + 1].end <= end) last++;
+    if (words[last + 1]?.start < end) return;
+    if (kind === "compound" && (words[first2].start !== start2 || words[last].end !== end)) return;
+    spans.push({ kind, start: start2, end, first: first2, last, text: text.slice(start2, end) });
+  }
+  for (const match of text.matchAll(quotes)) add2("quote", match.index + 1, match.index + match[0].length - 1);
+  const quoted = spans.slice();
+  for (const match of text.matchAll(compound)) {
+    const start2 = match.index, end = start2 + match[0].length;
+    if (!quoted.some((q) => q.start < end && start2 < q.end)) add2("compound", start2, end);
+  }
+  return spans.sort((a, b) => a.start - b.start);
+}
+function preserveLiterals(text, candidate) {
+  if (!candidate.check.valid) return candidate;
+  const words = wordsOf(text);
+  const spans = literalSpans(text, words);
+  if (!spans.length) return candidate;
+  const wires = parseCircuit(candidate.sop);
+  const owners = [];
+  let i = 0;
+  for (const wire of wires) for (const slot of wire.slots) {
+    if (!slot[1].startsWith('"')) continue;
+    const placement = candidate.check.placements[i++];
+    const owner = { wire, slot, first: placement.first, last: placement.last };
+    for (let p = owner.first; p <= owner.last; p++) owners[p] = owner;
+  }
+  for (const { first: first2, last } of spans) {
+    const wire = owners[first2].wire;
+    if (wire.type !== "syntax.nominal" || owners[last].wire !== wire) continue;
+    for (let j = first2 + 1; j < last; j++) {
+      const a = owners[j];
+      if (a.wire === wire || a.first !== a.last) continue;
+      const matches = owners.filter((b2, k) => (k < first2 || k > last) && b2.wire === wire && b2.first === b2.last && b2.slot[1] === a.slot[1] && words[k].text === words[j].text && !spans.some((s) => s.first <= k && k <= s.last));
+      if (matches.length !== 1) continue;
+      const b = matches[0];
+      owners[b.first] = { ...a, first: b.first, last: b.last };
+      owners[j] = { ...b, first: j, last: j };
+    }
+  }
+  const literals = [];
+  let changed = false;
+  for (const span of spans) {
+    const pieces = [...new Set(owners.slice(span.first, span.last + 1))];
+    const ids = [...new Set(pieces.map((p) => p.wire.id))];
+    literals.push({ ...span, wires: ids });
+    if (ids.length !== 1 || pieces[0].first !== span.first || pieces.at(-1).last !== span.last) continue;
+    const { wire } = pieces[0];
+    if (wire.type !== "syntax.nominal") continue;
+    const keep = pieces.find((p) => p.slot[0] === "head") ?? pieces[0];
+    if (pieces.length === 1 && JSON.parse(keep.slot[1]) === span.text) continue;
+    const remove = new Set(pieces.filter((p) => p !== keep).map((p) => p.slot));
+    wire.slots = wire.slots.filter((s) => !remove.has(s));
+    keep.slot[1] = JSON.stringify(span.text);
+    changed = true;
+  }
+  if (changed) {
+    const sop = wires.map((w) => ["@" + w.id, w.type, ...w.slots.map(([k, v]) => k + "=" + v)].join(" ")).join("\n");
+    const check = validateSyntax(text, sop);
+    const aligned = check.valid && check.placements.every((p) => {
+      for (let j = p.first; j <= p.last; j++) if (owners[j].wire.id !== p.wire) return false;
+      return true;
+    });
+    if (aligned) return { ...candidate, sop, check, literals };
+  }
+  return { ...candidate, literals };
+}
+
 // ../lib/reader.mjs
 await init_syntax();
 async function openReader({ strategy, schemaPaths, ...configuration }, budget) {
@@ -3118,7 +3229,7 @@ async function openReader({ strategy, schemaPaths, ...configuration }, budget) {
         const result = await analyseSegments(engine2, text, Math.min(engine2.maxReadings ?? 1, budget));
         const hints = engine2.takeHints?.() ?? [];
         const checked = (result.analyses ?? []).slice(0, engine2.maxReadings ?? 1).map((candidate) => ({ ...candidate, check: validateSyntax(text, candidate.sop) }));
-        const candidates = checked.filter((candidate) => candidate.check.valid).slice(0, budget);
+        const candidates = checked.filter((candidate) => candidate.check.valid).slice(0, budget).map((candidate) => preserveLiterals(text, candidate));
         return {
           engine: strategy.name,
           schema: "syntax",

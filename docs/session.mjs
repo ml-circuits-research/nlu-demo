@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=5e1533a717022f83'
+import manifest from './build/manifest.mjs?v=f8f599c001cc1238'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -19,7 +19,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)
   const [nlu,readerBytes]=await Promise.all([
-    import('./build/nlu/soplang-nlu.mjs?v=fc79a9eda629c34b'),load('nlu/'+reader+'.zip')
+    import('./build/nlu/soplang-nlu.mjs?v=ddde3b428b091194'),load('nlu/'+reader+'.zip')
   ])
   stage('Preparing local models')
   const engine=await nlu.createReader({strategy:nlu[reader],readings:1,

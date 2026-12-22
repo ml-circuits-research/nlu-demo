@@ -2,7 +2,7 @@ import webmeet from './model-comparison/webmeet.mjs?v=68f13a1d48bb41ab'
 import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=134e33935046ffe3';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=5e1533a717022f83'
+import manifest from './build/manifest.mjs?v=f8f599c001cc1238'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');

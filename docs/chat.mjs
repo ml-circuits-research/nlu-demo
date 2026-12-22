@@ -8,7 +8,7 @@ import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=134e33935046ffe3'
-import manifest from './build/manifest.mjs?v=5e1533a717022f83'
+import manifest from './build/manifest.mjs?v=f8f599c001cc1238'
 import {attachBoard} from './board.mjs?v=4622f91a69298f56'
 const el=id=>document.getElementById(id)
 const initialPrefs=readChatPreferences()
@@ -224,7 +224,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=5b10fcd9e4ef61ad',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=a9adc48e59aa6131',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -420,7 +420,7 @@ el('open-settings').onclick=event=>{
       if(!await languages.set(code,report))throw Error(el('language-note').textContent)
     },
   }
-  frame.src=event.currentTarget.href+'?v=de3899ecdfd1516f'
+  frame.src=event.currentTarget.href+'?v=87a3fd612d2550b8'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()
