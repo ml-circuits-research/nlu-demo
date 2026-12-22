@@ -1,0 +1,4 @@
+{"mode":"wireVSS","arm":"frozen","weights":"55cbd8f16c37b87c3c38c810522239888a95f44f990be0e7d713311554e0720e","uncreditedQuestion":null}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"","text":"No change. Missing argument for question","status":"refused","nodes":[]}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.draw-node name=$literal.Orchard","text":"node Orchard.","status":"changed","nodes":["Orchard"]}
+{"say":"Make Orchard blue.","invoked":true,"calls":"@t1 tool.draw-set target=$obj1 property=$p.colour value=$literal.blue","text":"set Orchard.","status":"changed","nodes":["Orchard"]}
