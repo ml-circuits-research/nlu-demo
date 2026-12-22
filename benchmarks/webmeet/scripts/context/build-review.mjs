@@ -27,7 +27,7 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
-const bulk=/^mass38-(initial|joint|pairs)-731$/.exec(choice)
+const bulk=/^mass38-(initial|joint|query|pilot|pairs)-731$/.exec(choice)
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
 const reference=explicit??/^references33-input4-(full|follow)-(contrast|random)-(73[123])$/.exec(choice)
@@ -61,7 +61,7 @@ if(inputCondition){
     assert.equal(record.name,filename)
     assert.equal(record.params.seed,731)
     assert.equal(record.params.corpus,'mass38-'+bulk[1])
-    assert.equal(record.params.passes,bulk[1]==='initial'?1:3)
+    assert.equal(record.params.passes,['initial','pilot'].includes(bulk[1])?1:3)
   }else if(pointer){
     assert.equal(record.name,filename)
     assert.equal(record.params.seed,731)

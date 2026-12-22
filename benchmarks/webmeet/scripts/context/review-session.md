@@ -75,3 +75,5 @@ Omit the last argument for a blank session. Choose the actual fixture axis when 
 ## Joint bulk runs
 
 Use `node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS mass38-initial-731 bulk-wire lead` or replace the mode with toolVSS and choose a fresh directory. The joint continuation has the selector `mass38-joint-731` when its archive appears. Both use the original input4 world, current request and previous exchanges. The weight and run JSON are under models/<mode>/weights/candidates/mass38 in wireVM-webmeet. No separate restore step is needed.
+
+The separate `mass38-query-731` uses the same first and second-stage schedules with a draw-find prefix on 354 colour-based edits in both stages. Its comparison is `mass38-joint-731`. A model carrying the intermediate name find saw direct labels in the first stage. Keep it out of the matched comparison.
