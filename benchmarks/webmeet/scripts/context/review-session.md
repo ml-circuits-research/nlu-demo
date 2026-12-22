@@ -52,3 +52,11 @@ node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS references33-in
 ```
 
 For a board-only input with more training examples, reconstruct `order32-scene-731` using `python3 -I -S -B wireVM-webmeet/tools/simulation/order32/archive.py --rebuild` from the workspace. Use the same builder with the new choice. It also accepts `transfer33-order32-731` after assembling that candidate. [Public smoke cases](../../results/context/web31/review-loader/gpu-0f8aa835ba37.jsonl) use an uncredited initial interview question. Omit the axis argument in a blank-world evaluation.
+
+For the new named control pairs, run the reference restoration first and prepare a single candidate in a new folder. Repeat with the other mode or with allocation repeat for the control.
+
+```sh
+python3 -I -S -B wireVM-webmeet/tools/simulation/references34/restore.py wireVSS explicit 731
+cd nlu-demo
+node benchmarks/webmeet/scripts/context/build-review.mjs wireVSS references34-input4-explicit-contrast-731 reference34-review
+```

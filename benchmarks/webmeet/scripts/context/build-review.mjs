@@ -26,10 +26,12 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['constant'+suffix,'constant-v1'],['repeated8'+suffix,'combined-v1'],['pending8'+suffix,'combined-v1'],
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
-const reference=/^references33-input4-(full|follow)-(contrast|random)-(73[123])$/.exec(choice)
+const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
+const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
+const reference=explicit??/^references33-input4-(full|follow)-(contrast|random)-(73[123])$/.exec(choice)
 const ordered=/^(order32|order33)-(repeat|scene|request)-(73[123])$/.exec(choice)
 const transfer=/^transfer33-(order32|order33)-(73[123])$/.exec(choice)
-const inputCondition=reference?'input4':ordered||transfer?'input1':experiment?.[2]??['input1','input4','input5'].find(k=>choice===k+suffix)
+const inputCondition=reference?'input4':ordered||transfer||balanced?'input1':experiment?.[2]??['input1','input4','input5'].find(k=>choice===k+suffix)
 const cohort=inputCondition?'exchanges-v1':newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
 const arm=cohort==='lexical-v1'?choice:cohort==='history-v1'?choice.split('-')[0]:'frozen'
 assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories','uniform','distinct'].includes(arm))
@@ -38,10 +40,10 @@ if(first)assert(policyConfig.bank.some(a=>a.id===first))
 const root=fileURLToPath(new URL('../../../../../',import.meta.url))
 const app=join(root,'nlu-demo/docs')
 const repo=join(root,'wireVM-webmeet')
-const study=reference?'references33':transfer?'transfer33':ordered?.[1]??experiment?.[1]??cohort
+const study=balanced?'balanced34':explicit?'references34':reference?'references33':transfer?'transfer33':ordered?.[1]??experiment?.[1]??cohort
 const filename=reference?[mode,'input4',reference[2],reference[3]].join('-'):mode+'-'+(study==='fit31'?choice.slice(6):choice)
 const suffixPath=reference?[study,reference[1],filename]:[study,filename]
-const registered=reference||ordered||transfer||study==='blend31'
+const registered=reference||balanced||ordered||transfer||study==='blend31'
 const candidate=registered?join(repo,'tests/lineage/simulation',...suffixPath):
   join(repo,'models',mode,'weights/candidates',...suffixPath)
 const record=JSON.parse(await readFile(candidate+'.json'))
@@ -55,10 +57,18 @@ if(inputCondition){
   assert.equal(record.params.context,suffix.slice(1))
   if(reference){
     assert.equal(record.params.study,study)
-    assert.equal(record.params.supervision,reference[1])
+    assert.equal(record.params.supervision,explicit?'full':reference[1])
+    if(explicit)assert.equal(record.params.allocation,explicit[1])
     assert.equal(record.params.projection,reference[2])
     assert.equal(record.params.seed,Number(reference[3]))
     assert.equal(record.params.corpus,'fit31')
+  }else if(balanced){
+    assert.equal(record.name,filename)
+    assert.equal(record.params.study,study)
+    assert.equal(record.params.corpus,balanced[1])
+    assert.equal(record.params.pointer,balanced[2])
+    assert.equal(record.params.seed,Number(balanced[3]))
+    assert.equal(record.params.projection,'linked')
   }else if(ordered){
     assert.equal(record.name,filename)
     assert.equal(record.params.corpus,ordered[2])
