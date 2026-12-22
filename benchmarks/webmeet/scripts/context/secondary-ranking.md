@@ -1,0 +1,11 @@
+# Can the reply identify a second axis?
+
+The secondary recount suggested little overlap with the two readers. This follow-up is an offline representation diagnostic. No predicted labels enter a policy, a demo or an executor. The training split has been inspected. The evaluation side is the 20 people in group 036, all 1,080 answers. Use the agreed complete secondary axes in the existing evidence ledger. Their directions are heavily biased upwards, so test just the choice of dimension here. A missing label is not evidence against the visitor having a trait.
+
+Compare using the first 16 training visitors and using all 76 outside the connected components of the evaluation people. Respect all existing pair and repeated-reply links across the train and evaluation boundary. Verify the earlier grouped-curve source hashes and that no answer crosses. The protocol intentionally tests one fixed group. Authors and questions recur. It cannot establish performance on new real visitors.
+
+Compare three independent rankings at each size. Use a constant prior, the asked axis alone, and counts of SOP literal IDs from the saved rVSS reply alone. Fit a multinomial linear model over the 54 axes with summed cross entropy per approved secondary claim and a half squared weight penalty. Mask only the asked axis when choosing an additional dimension, including for the prior. Use the existing CPU L-BFGS settings with the same penalty on the constant. The model has to choose one dimension. No free-form language processing, threshold, or model selection. Retain unreadable inputs as failures. Use alphabetical order for exact ties.
+
+Count replies having any verified secondary axis, replies where the first choice belongs to that set and reciprocal rank of its first member. Log first predictions and ranks for all replies including ones without such a label. Also count hits separately by reply length. Comparison is between the three rankings. This conditional task supplies the question axis and asks for an extra observation. It says nothing about whether or when to issue an observation, its direction or the quality of the whole profile.
+
+Run through pworker with the training interpreter and one CPU thread from the benchmark folder, `python -Bu scripts/context/secondary-ranking.py fit`. Recount without fitting using `report` and `check`.
