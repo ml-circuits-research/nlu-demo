@@ -1,0 +1,157 @@
+{
+  "prefix73/lookup-size-property-name-arrow/properties.jsonl.gz": {
+    "raw": "0e0272425a48b485cf2a343e6acb5eaba0a5121eaad111502d762a5dcfb38949",
+    "control": "3b332c816426d5ce4a8af972710e65c5d593c643c67413feaab768be273afd6e",
+    "counts": {
+      "askedBefore": 38,
+      "askedAfter": 34,
+      "extraBefore": 11,
+      "extraAfter": 13,
+      "lookup/strong/both": 69,
+      "property/strong/both": 34,
+      "lookup/strong/rule": 5,
+      "lookup/overrides": 5,
+      "lookup/matchesRequestedArgument": 5,
+      "lookup/appliedMatch": 5,
+      "lookup/none/hint": 53,
+      "property/none/hint": 22,
+      "name/weak/hint": 16,
+      "property/weak/hint": 4,
+      "arrow/none/hint": 1,
+      "name/strong/both": 12,
+      "name/strong/rule": 1,
+      "name/overrides": 1,
+      "name/matchesRequestedArgument": 1,
+      "name/appliedMatch": 1
+    },
+    "overrides": [
+      {
+        "id": "properties-002",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-019",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": [
+          "obj1.label"
+        ]
+      },
+      {
+        "id": "properties-052",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-056",
+        "position": 2,
+        "rule": "name",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-064",
+        "position": 1,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": []
+      },
+      {
+        "id": "properties-085",
+        "position": 3,
+        "rule": "lookup",
+        "related": [
+          0
+        ],
+        "status": "found",
+        "exactBefore": false,
+        "exactAfter": false,
+        "extraBefore": [],
+        "extraAfter": [
+          "obj1.colour"
+        ]
+      }
+    ]
+  },
+  "prefix73/name/properties.jsonl.gz": {
+    "raw": "aab6f3f97d74f64740a7936e9d5f7568a8c37343e5adca16021881613d1b5956",
+    "control": "3b332c816426d5ce4a8af972710e65c5d593c643c67413feaab768be273afd6e",
+    "counts": {
+      "askedBefore": 38,
+      "askedAfter": 38,
+      "extraBefore": 11,
+      "extraAfter": 11,
+      "name/weak/hint": 13,
+      "name/strong/both": 12,
+      "name/strong/rule": 1,
+      "name/overrides": 1,
+      "name/matchesRequestedArgument": 1,
+      "name/appliedMatch": 1
+    },
+    "overrides": [
+      {
+        "id": "properties-056",
+        "position": 2,
+        "rule": "name",
+        "related": [
+          0
+        ],
+        "status": "changed",
+        "exactBefore": false,
+        "exactAfter": true,
+        "extraBefore": [],
+        "extraAfter": []
+      }
+    ]
+  },
+  "prefix73/property/properties.jsonl.gz": {
+    "raw": "26d66557f0340696878c1b3ee596f15f5c3ef810af11d9cf2732b72fcde9d42b",
+    "control": "3b332c816426d5ce4a8af972710e65c5d593c643c67413feaab768be273afd6e",
+    "counts": {
+      "askedBefore": 38,
+      "askedAfter": 38,
+      "extraBefore": 11,
+      "extraAfter": 11,
+      "property/strong/both": 32,
+      "property/none/hint": 21,
+      "property/weak/hint": 4
+    },
+    "overrides": []
+  }
+}
