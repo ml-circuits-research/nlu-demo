@@ -8,6 +8,7 @@ shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
 root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
 workspace = root.parents[4]
 families = {
+    "role-fit-v1": ("solo16","wide16"),
     "binding-v1": ("binding16",),
     "gain-100": ("gain100",),
     "state-100": ("state100",),
@@ -31,6 +32,7 @@ families = {
     "tables-v2": ("tables100",),
 }
 designs = {
+    "role-fit-v1": "Compare pretraining on the joint comparisons with adding one training shard of enlarged boards.",
     "binding-v1": "Train role projections inside each interleaved argument dot product on its original 9,822 turns. All operations and STOP remain model decisions.",
     "gain-100": "Learn gains on all original arguments while freezing the full refit100 model.",
     "state-100": "Fit the shared state projection on 5,287 first actions and 3,029 scores. "
@@ -103,6 +105,8 @@ def candidates(family):
                 controls.append(("refit-36","refit36"))
         if family == "finish-v1":
             controls.append(("abstain-v1","control16"))
+        if family=="role-fit-v1":
+            controls.extend([("interleaved-v1","interleaved"),("binding-v1","binding16")])
         if family in ("refit-v1","abstain-v1","binding-v1"):
             controls.append(("interleaved-v1", "interleaved"))
         if family == "boundary-v1":
