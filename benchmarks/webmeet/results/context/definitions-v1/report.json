@@ -1,0 +1,863 @@
+{
+  "wireVSS-defnone-split": {
+    "folder": "definitions-v1",
+    "weights": "e464e05a76c9a5c2848d402efdbf6011cb29cdb3cb06acae47c11819e84ebdb5",
+    "cases": "92c795ce8244021eabdf45acaf8fc91052a6db019288a0f91ba18a22390dc51e",
+    "profile": [
+      {
+        "k": 1,
+        "visitors": 108,
+        "reached": 108,
+        "completed": 92,
+        "reply": {
+          "correct": 45,
+          "opposite": 45,
+          "balanced": 0,
+          "noEstimate": 18,
+          "blocked": 0,
+          "scored": 90,
+          "majorityCorrectAll": 54,
+          "majorityCorrectScored": 45,
+          "scheduled": 108,
+          "accuracy": 0.5,
+          "majorityAccuracyScored": 0.5,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.8333333333333334,
+          "extraScores": 107
+        },
+        "snapshot": {
+          "correct": 45,
+          "opposite": 45,
+          "balanced": 0,
+          "noEstimate": 18,
+          "blocked": 0,
+          "scored": 90,
+          "majorityCorrectAll": 54,
+          "majorityCorrectScored": 45,
+          "scheduled": 108,
+          "accuracy": 0.5,
+          "majorityAccuracyScored": 0.5,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.8333333333333334,
+          "active": 197,
+          "possible": 5832,
+          "activePerVisitor": 1.8240740740740742,
+          "unlabelledActive": 107
+        },
+        "process": {
+          "committed": 92,
+          "readerFailures": 1,
+          "rejections": 15,
+          "inferenceFailures": 0,
+          "answered": 92,
+          "declined": 0,
+          "open": 16,
+          "asked": 92,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 521,
+          "maxPositions": 187,
+          "meanPositions": 127.22264875239924
+        }
+      },
+      {
+        "k": 2,
+        "visitors": 108,
+        "reached": 92,
+        "completed": 90,
+        "reply": {
+          "correct": 90,
+          "opposite": 90,
+          "balanced": 0,
+          "noEstimate": 20,
+          "blocked": 16,
+          "scored": 180,
+          "majorityCorrectAll": 108,
+          "majorityCorrectScored": 90,
+          "scheduled": 216,
+          "accuracy": 0.5,
+          "majorityAccuracyScored": 0.5,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.8333333333333334,
+          "extraScores": 147
+        },
+        "snapshot": {
+          "correct": 86,
+          "opposite": 87,
+          "balanced": 8,
+          "noEstimate": 19,
+          "blocked": 16,
+          "scored": 181,
+          "majorityCorrectAll": 108,
+          "majorityCorrectScored": 91,
+          "scheduled": 216,
+          "accuracy": 0.47513812154696133,
+          "majorityAccuracyScored": 0.5027624309392266,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.8379629629629629,
+          "active": 307,
+          "possible": 5832,
+          "activePerVisitor": 2.8425925925925926,
+          "unlabelledActive": 126
+        },
+        "process": {
+          "committed": 182,
+          "readerFailures": 1,
+          "rejections": 17,
+          "inferenceFailures": 0,
+          "answered": 182,
+          "declined": 0,
+          "open": 18,
+          "asked": 182,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 928,
+          "maxPositions": 220,
+          "meanPositions": 145.0894396551724
+        }
+      },
+      {
+        "k": 3,
+        "visitors": 108,
+        "reached": 90,
+        "completed": 84,
+        "reply": {
+          "correct": 130,
+          "opposite": 132,
+          "balanced": 0,
+          "noEstimate": 28,
+          "blocked": 34,
+          "scored": 262,
+          "majorityCorrectAll": 162,
+          "majorityCorrectScored": 132,
+          "scheduled": 324,
+          "accuracy": 0.4961832061068702,
+          "majorityAccuracyScored": 0.5038167938931297,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.808641975308642,
+          "extraScores": 216
+        },
+        "snapshot": {
+          "correct": 115,
+          "opposite": 120,
+          "balanced": 28,
+          "noEstimate": 27,
+          "blocked": 34,
+          "scored": 263,
+          "majorityCorrectAll": 162,
+          "majorityCorrectScored": 133,
+          "scheduled": 324,
+          "accuracy": 0.4372623574144487,
+          "majorityAccuracyScored": 0.5057034220532319,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.8117283950617284,
+          "active": 417,
+          "possible": 5832,
+          "activePerVisitor": 3.861111111111111,
+          "unlabelledActive": 154
+        },
+        "process": {
+          "committed": 266,
+          "readerFailures": 2,
+          "rejections": 22,
+          "inferenceFailures": 0,
+          "answered": 266,
+          "declined": 0,
+          "open": 24,
+          "asked": 266,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 1347,
+          "maxPositions": 267,
+          "meanPositions": 165.21083890126206
+        }
+      },
+      {
+        "k": 5,
+        "visitors": 108,
+        "reached": 80,
+        "completed": 75,
+        "reply": {
+          "correct": 207,
+          "opposite": 206,
+          "balanced": 0,
+          "noEstimate": 41,
+          "blocked": 86,
+          "scored": 413,
+          "majorityCorrectAll": 270,
+          "majorityCorrectScored": 208,
+          "scheduled": 540,
+          "accuracy": 0.5012106537530266,
+          "majorityAccuracyScored": 0.5036319612590799,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.7648148148148148,
+          "extraScores": 316
+        },
+        "snapshot": {
+          "correct": 179,
+          "opposite": 178,
+          "balanced": 59,
+          "noEstimate": 38,
+          "blocked": 86,
+          "scored": 416,
+          "majorityCorrectAll": 270,
+          "majorityCorrectScored": 211,
+          "scheduled": 540,
+          "accuracy": 0.43028846153846156,
+          "majorityAccuracyScored": 0.5072115384615384,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.7703703703703704,
+          "active": 587,
+          "possible": 5832,
+          "activePerVisitor": 5.435185185185185,
+          "unlabelledActive": 171
+        },
+        "process": {
+          "committed": 421,
+          "readerFailures": 2,
+          "rejections": 31,
+          "inferenceFailures": 0,
+          "answered": 421,
+          "declined": 0,
+          "open": 33,
+          "asked": 421,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 2102,
+          "maxPositions": 368,
+          "meanPositions": 204.1417697431018
+        }
+      }
+    ],
+    "pairs": {
+      "majorityOnSame": {
+        "differencePP": -0.24213075060532688,
+        "missing": 0,
+        "interval": [
+          -7.211538461538462,
+          6.6350710900473935
+        ]
+      },
+      "differenceOnShared": {
+        "differencePP": 0.0,
+        "missing": 0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "differenceOnScheduled": {
+        "differencePP": 0.0,
+        "missing": 0,
+        "interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "shared": 413
+    },
+    "shortAnswers": {
+      "pairs": 16,
+      "turns": 32,
+      "modelInvoked": 32,
+      "axisObserved": 12,
+      "omitted": 20,
+      "balanced": 0,
+      "opposite": 3,
+      "directionCorrect": 9,
+      "extraScores": 3,
+      "closeStatus": {
+        "open": 19,
+        "answered": 13
+      },
+      "unanswered": 19,
+      "failures": 13,
+      "readerFailures": 0,
+      "bothAxes": 5,
+      "bothDirections": 3,
+      "bothAnsweredAndCorrect": 3
+    },
+    "continuity": {
+      "draw": 32,
+      "facts": 41
+    }
+  },
+  "wireVSS-defasked-split": {
+    "folder": "definitions-v1",
+    "weights": "0fb6a6a1f7c276c9eee2872d25510f9827c44a2d156d099b82cabed35fbc266c",
+    "cases": "5e591299a9b50d209bf5667c018efef5b1ea82761b6fc15c964d64318336d794",
+    "profile": [
+      {
+        "k": 1,
+        "visitors": 108,
+        "reached": 108,
+        "completed": 60,
+        "reply": {
+          "correct": 25,
+          "opposite": 34,
+          "balanced": 0,
+          "noEstimate": 49,
+          "blocked": 0,
+          "scored": 59,
+          "majorityCorrectAll": 54,
+          "majorityCorrectScored": 26,
+          "scheduled": 108,
+          "accuracy": 0.423728813559322,
+          "majorityAccuracyScored": 0.4406779661016949,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.5462962962962963,
+          "extraScores": 22
+        },
+        "snapshot": {
+          "correct": 25,
+          "opposite": 34,
+          "balanced": 0,
+          "noEstimate": 49,
+          "blocked": 0,
+          "scored": 59,
+          "majorityCorrectAll": 54,
+          "majorityCorrectScored": 26,
+          "scheduled": 108,
+          "accuracy": 0.423728813559322,
+          "majorityAccuracyScored": 0.4406779661016949,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.5462962962962963,
+          "active": 81,
+          "possible": 5832,
+          "activePerVisitor": 0.75,
+          "unlabelledActive": 22
+        },
+        "process": {
+          "committed": 60,
+          "readerFailures": 1,
+          "rejections": 47,
+          "inferenceFailures": 0,
+          "answered": 60,
+          "declined": 0,
+          "open": 48,
+          "asked": 60,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 424,
+          "maxPositions": 208,
+          "meanPositions": 161.52830188679246
+        }
+      },
+      {
+        "k": 2,
+        "visitors": 108,
+        "reached": 60,
+        "completed": 49,
+        "reply": {
+          "correct": 47,
+          "opposite": 61,
+          "balanced": 0,
+          "noEstimate": 60,
+          "blocked": 48,
+          "scored": 108,
+          "majorityCorrectAll": 108,
+          "majorityCorrectScored": 56,
+          "scheduled": 216,
+          "accuracy": 0.4351851851851852,
+          "majorityAccuracyScored": 0.5185185185185185,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.5,
+          "extraScores": 30
+        },
+        "snapshot": {
+          "correct": 47,
+          "opposite": 60,
+          "balanced": 1,
+          "noEstimate": 60,
+          "blocked": 48,
+          "scored": 108,
+          "majorityCorrectAll": 108,
+          "majorityCorrectScored": 56,
+          "scheduled": 216,
+          "accuracy": 0.4351851851851852,
+          "majorityAccuracyScored": 0.5185185185185185,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.5,
+          "active": 137,
+          "possible": 5832,
+          "activePerVisitor": 1.2685185185185186,
+          "unlabelledActive": 29
+        },
+        "process": {
+          "committed": 109,
+          "readerFailures": 1,
+          "rejections": 58,
+          "inferenceFailures": 0,
+          "answered": 109,
+          "declined": 0,
+          "open": 59,
+          "asked": 109,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 661,
+          "maxPositions": 257,
+          "meanPositions": 176.34190620272315
+        }
+      },
+      {
+        "k": 3,
+        "visitors": 108,
+        "reached": 49,
+        "completed": 24,
+        "reply": {
+          "correct": 60,
+          "opposite": 72,
+          "balanced": 0,
+          "noEstimate": 85,
+          "blocked": 107,
+          "scored": 132,
+          "majorityCorrectAll": 162,
+          "majorityCorrectScored": 68,
+          "scheduled": 324,
+          "accuracy": 0.45454545454545453,
+          "majorityAccuracyScored": 0.5151515151515151,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.4074074074074074,
+          "extraScores": 46
+        },
+        "snapshot": {
+          "correct": 57,
+          "opposite": 69,
+          "balanced": 6,
+          "noEstimate": 85,
+          "blocked": 107,
+          "scored": 132,
+          "majorityCorrectAll": 162,
+          "majorityCorrectScored": 68,
+          "scheduled": 324,
+          "accuracy": 0.4318181818181818,
+          "majorityAccuracyScored": 0.5151515151515151,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.4074074074074074,
+          "active": 169,
+          "possible": 5832,
+          "activePerVisitor": 1.5648148148148149,
+          "unlabelledActive": 37
+        },
+        "process": {
+          "committed": 133,
+          "readerFailures": 2,
+          "rejections": 82,
+          "inferenceFailures": 0,
+          "answered": 133,
+          "declined": 0,
+          "open": 84,
+          "asked": 133,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 847,
+          "maxPositions": 290,
+          "meanPositions": 190.67768595041323
+        }
+      },
+      {
+        "k": 5,
+        "visitors": 108,
+        "reached": 17,
+        "completed": 15,
+        "reply": {
+          "correct": 80,
+          "opposite": 84,
+          "balanced": 0,
+          "noEstimate": 94,
+          "blocked": 282,
+          "scored": 164,
+          "majorityCorrectAll": 270,
+          "majorityCorrectScored": 86,
+          "scheduled": 540,
+          "accuracy": 0.4878048780487805,
+          "majorityAccuracyScored": 0.524390243902439,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.3037037037037037,
+          "extraScores": 50
+        },
+        "snapshot": {
+          "correct": 77,
+          "opposite": 81,
+          "balanced": 6,
+          "noEstimate": 94,
+          "blocked": 282,
+          "scored": 164,
+          "majorityCorrectAll": 270,
+          "majorityCorrectScored": 86,
+          "scheduled": 540,
+          "accuracy": 0.4695121951219512,
+          "majorityAccuracyScored": 0.524390243902439,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.3037037037037037,
+          "active": 203,
+          "possible": 5832,
+          "activePerVisitor": 1.8796296296296295,
+          "unlabelledActive": 39
+        },
+        "process": {
+          "committed": 165,
+          "readerFailures": 2,
+          "rejections": 91,
+          "inferenceFailures": 0,
+          "answered": 165,
+          "declined": 0,
+          "open": 93,
+          "asked": 165,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 1008,
+          "maxPositions": 373,
+          "meanPositions": 209.05357142857142
+        }
+      }
+    ],
+    "pairs": {
+      "majorityOnSame": {
+        "differencePP": -3.658536585365854,
+        "missing": 0,
+        "interval": [
+          -15.131578947368421,
+          7.643312101910828
+        ]
+      },
+      "differenceOnShared": {
+        "differencePP": -0.7142857142857143,
+        "missing": 0,
+        "interval": [
+          -11.594202898550725,
+          9.655172413793103
+        ]
+      },
+      "differenceOnScheduled": {
+        "differencePP": -23.51851851851852,
+        "missing": 0,
+        "interval": [
+          -29.25925925925926,
+          -17.77777777777778
+        ]
+      },
+      "shared": 140
+    },
+    "shortAnswers": {
+      "pairs": 16,
+      "turns": 32,
+      "modelInvoked": 32,
+      "axisObserved": 27,
+      "omitted": 5,
+      "balanced": 0,
+      "opposite": 16,
+      "directionCorrect": 11,
+      "extraScores": 3,
+      "closeStatus": {
+        "open": 5,
+        "answered": 27
+      },
+      "unanswered": 5,
+      "failures": 5,
+      "readerFailures": 0,
+      "bothAxes": 13,
+      "bothDirections": 2,
+      "bothAnsweredAndCorrect": 2
+    },
+    "continuity": {
+      "draw": 32,
+      "facts": 65
+    }
+  },
+  "wireVSS-defall-split": {
+    "folder": "definitions-v1",
+    "weights": "8250dacfa5f378bb4dc36841f45777034c1686648ec809c1bdd24631a96f37d6",
+    "cases": "4874a78d9ecb222ab5c2846c6276b3f4060f9d49ee32767b0814f429e59ce01c",
+    "profile": [
+      {
+        "k": 1,
+        "visitors": 108,
+        "reached": 108,
+        "completed": 76,
+        "reply": {
+          "correct": 41,
+          "opposite": 35,
+          "balanced": 0,
+          "noEstimate": 32,
+          "blocked": 0,
+          "scored": 76,
+          "majorityCorrectAll": 54,
+          "majorityCorrectScored": 35,
+          "scheduled": 108,
+          "accuracy": 0.5394736842105263,
+          "majorityAccuracyScored": 0.4605263157894737,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.7037037037037037,
+          "extraScores": 127
+        },
+        "snapshot": {
+          "correct": 41,
+          "opposite": 35,
+          "balanced": 0,
+          "noEstimate": 32,
+          "blocked": 0,
+          "scored": 76,
+          "majorityCorrectAll": 54,
+          "majorityCorrectScored": 35,
+          "scheduled": 108,
+          "accuracy": 0.5394736842105263,
+          "majorityAccuracyScored": 0.4605263157894737,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.7037037037037037,
+          "active": 203,
+          "possible": 5832,
+          "activePerVisitor": 1.8796296296296295,
+          "unlabelledActive": 127
+        },
+        "process": {
+          "committed": 76,
+          "readerFailures": 1,
+          "rejections": 31,
+          "inferenceFailures": 0,
+          "answered": 76,
+          "declined": 0,
+          "open": 32,
+          "asked": 76,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 534,
+          "maxPositions": 2258,
+          "meanPositions": 2136.2191011235955
+        }
+      },
+      {
+        "k": 2,
+        "visitors": 108,
+        "reached": 76,
+        "completed": 66,
+        "reply": {
+          "correct": 77,
+          "opposite": 65,
+          "balanced": 0,
+          "noEstimate": 42,
+          "blocked": 32,
+          "scored": 142,
+          "majorityCorrectAll": 108,
+          "majorityCorrectScored": 65,
+          "scheduled": 216,
+          "accuracy": 0.5422535211267606,
+          "majorityAccuracyScored": 0.45774647887323944,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.6574074074074074,
+          "extraScores": 181
+        },
+        "snapshot": {
+          "correct": 75,
+          "opposite": 65,
+          "balanced": 2,
+          "noEstimate": 42,
+          "blocked": 32,
+          "scored": 142,
+          "majorityCorrectAll": 108,
+          "majorityCorrectScored": 65,
+          "scheduled": 216,
+          "accuracy": 0.528169014084507,
+          "majorityAccuracyScored": 0.45774647887323944,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.6574074074074074,
+          "active": 301,
+          "possible": 5832,
+          "activePerVisitor": 2.787037037037037,
+          "unlabelledActive": 159
+        },
+        "process": {
+          "committed": 142,
+          "readerFailures": 1,
+          "rejections": 41,
+          "inferenceFailures": 0,
+          "answered": 142,
+          "declined": 0,
+          "open": 42,
+          "asked": 142,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 900,
+          "maxPositions": 2258,
+          "meanPositions": 2151.56
+        }
+      },
+      {
+        "k": 3,
+        "visitors": 108,
+        "reached": 66,
+        "completed": 47,
+        "reply": {
+          "correct": 98,
+          "opposite": 90,
+          "balanced": 0,
+          "noEstimate": 62,
+          "blocked": 74,
+          "scored": 188,
+          "majorityCorrectAll": 162,
+          "majorityCorrectScored": 92,
+          "scheduled": 324,
+          "accuracy": 0.5212765957446809,
+          "majorityAccuracyScored": 0.48936170212765956,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.5802469135802469,
+          "extraScores": 245
+        },
+        "snapshot": {
+          "correct": 93,
+          "opposite": 80,
+          "balanced": 16,
+          "noEstimate": 61,
+          "blocked": 74,
+          "scored": 189,
+          "majorityCorrectAll": 162,
+          "majorityCorrectScored": 93,
+          "scheduled": 324,
+          "accuracy": 0.49206349206349204,
+          "majorityAccuracyScored": 0.49206349206349204,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.5833333333333334,
+          "active": 369,
+          "possible": 5832,
+          "activePerVisitor": 3.4166666666666665,
+          "unlabelledActive": 180
+        },
+        "process": {
+          "committed": 189,
+          "readerFailures": 1,
+          "rejections": 60,
+          "inferenceFailures": 0,
+          "answered": 189,
+          "declined": 0,
+          "open": 61,
+          "asked": 189,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 1225,
+          "maxPositions": 2294,
+          "meanPositions": 2168.634285714286
+        }
+      },
+      {
+        "k": 5,
+        "visitors": 108,
+        "reached": 36,
+        "completed": 25,
+        "reply": {
+          "correct": 131,
+          "opposite": 117,
+          "balanced": 0,
+          "noEstimate": 85,
+          "blocked": 207,
+          "scored": 248,
+          "majorityCorrectAll": 270,
+          "majorityCorrectScored": 120,
+          "scheduled": 540,
+          "accuracy": 0.5282258064516129,
+          "majorityAccuracyScored": 0.4838709677419355,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.45925925925925926,
+          "extraScores": 293
+        },
+        "snapshot": {
+          "correct": 117,
+          "opposite": 102,
+          "balanced": 30,
+          "noEstimate": 84,
+          "blocked": 207,
+          "scored": 249,
+          "majorityCorrectAll": 270,
+          "majorityCorrectScored": 121,
+          "scheduled": 540,
+          "accuracy": 0.46987951807228917,
+          "majorityAccuracyScored": 0.4859437751004016,
+          "majorityAccuracyAll": 0.5,
+          "coverage": 0.46111111111111114,
+          "active": 430,
+          "possible": 5832,
+          "activePerVisitor": 3.9814814814814814,
+          "unlabelledActive": 181
+        },
+        "process": {
+          "committed": 250,
+          "readerFailures": 1,
+          "rejections": 82,
+          "inferenceFailures": 0,
+          "answered": 250,
+          "declined": 0,
+          "open": 83,
+          "asked": 250,
+          "missingFollowUp": 0,
+          "askedWithoutClosing": 0,
+          "blockedByMismatch": 0,
+          "decisions": 1615,
+          "maxPositions": 2356,
+          "meanPositions": 2194.868111455108
+        }
+      }
+    ],
+    "pairs": {
+      "majorityOnSame": {
+        "differencePP": 4.435483870967742,
+        "missing": 0,
+        "interval": [
+          -2.8225806451612905,
+          12.145748987854251
+        ]
+      },
+      "differenceOnShared": {
+        "differencePP": 2.4271844660194173,
+        "missing": 0,
+        "interval": [
+          -6.153846153846154,
+          11.44578313253012
+        ]
+      },
+      "differenceOnScheduled": {
+        "differencePP": -14.074074074074074,
+        "missing": 0,
+        "interval": [
+          -20.555555555555557,
+          -7.407407407407407
+        ]
+      },
+      "shared": 206
+    },
+    "shortAnswers": {
+      "pairs": 16,
+      "turns": 32,
+      "modelInvoked": 32,
+      "axisObserved": 16,
+      "omitted": 16,
+      "balanced": 0,
+      "opposite": 7,
+      "directionCorrect": 9,
+      "extraScores": 20,
+      "closeStatus": {
+        "open": 16,
+        "answered": 16
+      },
+      "unanswered": 16,
+      "failures": 16,
+      "readerFailures": 0,
+      "bothAxes": 5,
+      "bothDirections": 2,
+      "bothAnsweredAndCorrect": 2
+    },
+    "continuity": {
+      "draw": 32,
+      "facts": 81
+    }
+  }
+}
