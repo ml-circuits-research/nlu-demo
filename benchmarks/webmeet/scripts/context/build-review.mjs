@@ -122,6 +122,11 @@ if(inputCondition){
         assert.equal(p.sourceOrder,bulk[1]!=='base77')
         assert.equal(!!p.segmentValues,['segments81','intents85'].includes(bulk[1]))
         assert.equal(!!info.intentTable,bulk[1]==='intents85')
+        assert.equal(!!p.composeKnowledge,bulk[1]==='blend86')
+        if(p.composeKnowledge){
+          assert(p.inheritedPrefix&&p.joint.inheritedPrefix&&p.joint.composeKnowledge)
+          assert.equal(parent,hash(await readFile(join(repo,'models/wireVSS/weights/candidates/mass38/wireVSS-mass38-order74-731.zip'))))
+        }
         if(info.intentTable){
           const folder=join(repo,'tests/lineage/simulation',bulk[1])
           const table=await readFile(join(folder,'menu.json'))
@@ -243,7 +248,7 @@ if(process.env.WEBMEET_REVIEW_CIRCUITS){
   spec.circuits='components'
 }
 if(inputCondition){
-  for(const key of ['nominalSpans','sourceOrder','segmentValues','discussionFocus','partialResults']){
+  for(const key of ['nominalSpans','sourceOrder','segmentValues','discussionFocus','partialResults','composeKnowledge']){
     if(record.params[key])spec[key]=true
   }
   if(current){
