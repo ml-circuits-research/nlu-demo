@@ -8,6 +8,7 @@ shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
 root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
 workspace = root.parents[4]
 families = {
+    "input-v1": ("values", "pointer"),
     "boundary-v1": ("unused8", "batch8", "both8"),
     "constant-v1": ("constant",),
     "combined-v1": ("repeated8", "pending8"),
@@ -19,6 +20,9 @@ families = {
     "tables-v2": ("tables100",),
 }
 designs = {
+    "input-v1": "Sum learned vectors of typed string values from the current SOP reading. "
+                "Add to the joint decision state or to all argument queries. Same data as target. "
+                "Repeated values and message length can both affect the vector norm.",
     "boundary-v1": "Use the same eight additional interviews as tables8. In unused8 a possible extra "
                    "observation contributes only its probability on as yet unscored axes of the same turn. "
                    "In batch8 each four new replies share an optimizer update. Both8 combines these changes.",
@@ -50,7 +54,7 @@ def candidates(family):
                 continue
             suffix = "split"
         controls = []
-        if family.startswith("tables") or family in ("arguments-v1","constant-v1"):
+        if family.startswith("tables") or family in ("arguments-v1","constant-v1","input-v1"):
             controls.append(("consensus-v1", "target"))
             if family == "tables-v2":
                 controls.append(("tables-v1", "tables8"))
