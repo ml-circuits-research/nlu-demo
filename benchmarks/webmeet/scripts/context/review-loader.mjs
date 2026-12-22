@@ -23,7 +23,10 @@ export async function loadPolicy(key,parse,stage){
   const openSQL=async()=>initSQL({wasmBinary:await load('sql/sql.wasm')})
   const tools=review.acknowledgement?(await import('./wireVMTools/misc/acknowledgement.mjs')).withAcknowledgement:undefined
   const base=await openRuntime({item,files,load,parse,lemmatiseWord,openSQL,tools})
-  if(review.nominalSpans)base.host.nominalSpans=true
+  for(const key of ['nominalSpans','sourceOrder','discussionFocus','partialResults']){
+    if(review[key])base.host[key]=true
+  }
+  if(review.sourceOrder&&!review.coordinates)throw Error('Missing review reader coordinates')
   const settings=JSON.parse(new TextDecoder().decode(await load('policy.json')))
   const active=await interviewPolicy(base,settings,{positions:4096})
   const runtime=arm==='uniform'||arm==='distinct'

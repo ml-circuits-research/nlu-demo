@@ -3,6 +3,7 @@ import {readFile,writeFile,mkdir,cp,copyFile} from 'node:fs/promises'
 import {resolve,join,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
+import {orderedBuild} from './ordered-build.mjs'
 import release from '../../../../docs/build/manifest.mjs'
 import assert from 'node:assert/strict'
 import {unpack} from '../../../../../wireVM-webmeet/models/common/archive.mjs'
@@ -28,7 +29,7 @@ const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'histo
   ['tables8'+suffix,'tables-v1'],['tables36'+suffix,'tables-36'],['tables100'+suffix,'tables-v2']])
 const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|replay)-(73[123])$/.exec(choice)
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
-const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71|plain72|prefix73)-731$/.exec(choice)
+const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71|plain72|prefix73|base77|reading77|order74)-731$/.exec(choice)
 const scoreFit=choice==='profile43-lookup-731'
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
@@ -92,7 +93,7 @@ if(inputCondition){
       assert.deepEqual(manifest.simulation,record.params)
       assert.equal(manifest.inputProjection,undefined)
       assert(!manifest.tensors['current.weight']&&!manifest.tensors['gain.weight'])
-    }else if(['trunk59','align66','compose71'].includes(bulk[1])){
+    }else if(['trunk59','align66','compose71','base77','reading77','order74'].includes(bulk[1])){
       const p=record.params
       const schedule=await readFile(join(repo,'tests/lineage/simulation',bulk[1],'schedule.json'))
       const parent=JSON.parse(schedule).parents[mode]
@@ -114,6 +115,15 @@ if(inputCondition){
       assert.equal(info.mode,mode)
       assert.deepEqual(info.simulation,p)
       for(const tensor of ['current.weight','gain.weight'])assert(info.tensors[tensor])
+      if(['base77','reading77','order74'].includes(bulk[1])){
+        assert.equal(mode,'wireVSS')
+        assert.equal(info.argumentContext,'prefix')
+        assert.equal(p.sourceOrder,bulk[1]!=='base77')
+        assert.equal(p.partialResults,true)
+        assert.equal(p.discussionFocus,true)
+        assert.deepEqual(p.reader,JSON.parse(schedule).reader)
+        for(const key of ['previous.weight','earlier.0.weight','earlier.1.weight'])assert(info.tensors[key])
+      }
     }else assert.equal(record.params.passes,['initial','pilot'].includes(bulk[1])?1:3)
   }else if(pointer){
     assert.equal(record.name,filename)
@@ -188,7 +198,9 @@ if(arm==='categories'){
 }
 // Identify the isolated model by its own catalog key even after a Pages upgrade.
 const active={[mode]:{...item,sha256:record.sha256}}
-await writeFile(join(target,'build/manifest.mjs'),'export default '+JSON.stringify({...release,active})+'\n',{flag:'wx'})
+const orderedFiles=record.params.sourceOrder?await orderedBuild({root,target,hash,release,params:record.params}):null
+const built=orderedFiles?.manifest??release
+await writeFile(join(target,'build/manifest.mjs'),'export default '+JSON.stringify({...built,active})+'\n',{flag:'wx'})
 const files={}
 async function put(k,v){
   const path=join(studio,'build',k)
@@ -207,7 +219,10 @@ await put('candidate.zip',bytes)
 files[item.name+'.zip']=manifest.files[item.name+'.zip']
 const spec={mode,arm,item,menu:record.params.menu,fixture:first??null,files,...(cache?{reusePrefix:true}:{})}
 if(inputCondition){
-  if(record.params.nominalSpans)spec.nominalSpans=true
+  for(const key of ['nominalSpans','sourceOrder','discussionFocus','partialResults']){
+    if(record.params[key])spec[key]=true
+  }
+  if(orderedFiles)spec.coordinates={reader:built.files['nlu/soplang-nlu.mjs'].sha256,session:orderedFiles.session,studio:orderedFiles.studio}
   if(record.params.scoreSlots)spec.scoreSlots=record.params.scoreSlots
   if(record.params.acknowledgement)spec.acknowledgement=true
   spec.inputCondition=inputCondition
@@ -219,5 +234,5 @@ await writeFile(join(studio,'review.mjs'),'export default '+JSON.stringify(spec)
 await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
 await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))
 const session=await readFile(join(target,'session.mjs'))
-assert.equal(hash(session),hash(await readFile(join(app,'session.mjs'))))
+assert.equal(hash(session),orderedFiles?.session??hash(await readFile(join(app,'session.mjs'))))
 console.log(JSON.stringify({target,mode,arm,cache,vocabulary,book:hash(JSON.stringify(book)),bookFile:hash(await readFile(bookPath)),first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))
