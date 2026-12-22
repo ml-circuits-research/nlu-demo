@@ -8,6 +8,7 @@ shared = runpy.run_path(str(Path(__file__).with_name("consensus-report.py")))
 root, recount, sha, read = (shared[k] for k in ["root", "recount", "sha", "read"])
 workspace = root.parents[4]
 families = {
+    "arguments-v1": ("previous",),
     "paired-v1": ("repeated", "pending"),
     "history-v1": ("uniform", "distinct"),
     "definitions-v1": ("defnone", "defasked", "defall"),
@@ -15,6 +16,9 @@ families = {
     "tables-v2": ("tables100",),
 }
 designs = {
+    "arguments-v1": "Compare independent pointers to the same target training with a learned projection "
+                    "of the previous argument. The extra parameters and the use of a previous validated "
+                    "argument in training are potential confounders. Inference only sees previous predictions.",
     "paired-v1": "Repeat 4,035 historical turns twice, either always without an interview or "
                  "the second time with a real bank question open. Repeat assignments were locked before training.",
     "history-v1": "Retain the original marker on closed questions or distinguish their historical readings. "
@@ -36,7 +40,7 @@ def candidates(family):
                 continue
             suffix = "split"
         controls = []
-        if family.startswith("tables"):
+        if family.startswith("tables") or family=="arguments-v1":
             controls.append(("consensus-v1", "target"))
             if family == "tables-v2":
                 controls.append(("tables-v1", "tables8"))

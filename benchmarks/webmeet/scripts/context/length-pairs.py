@@ -9,7 +9,7 @@ PAIRS = OUT / "pairs"
 CASES = "37c7dde241be134dbcab89533cdb42b803b9f229e84a49ffab743d94e3cb86e2"
 ARMS = {"lexical-v1": ["frozen"], "consensus-v1": ["agreed", "target", "complete"],
         "paired-v1": ["repeated", "pending"], "history-v1": ["uniform", "distinct"], "tables-v1": ["tables8"],
-        "tables-v2": ["tables100"], "definitions-v1": ["defnone", "defasked", "defall"]}
+        "arguments-v1": ["previous"], "tables-v2": ["tables100"], "definitions-v1": ["defnone", "defasked", "defall"]}
 
 
 def recount(folder, name, cases, syntax, readings):

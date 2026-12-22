@@ -10,7 +10,7 @@ const [mode,choice,name,first]=process.argv.slice(2)
 const mixed=mode==='wireVSS'?['masked-copied','mixed-copied','mixed-relative','mixed-split']:['masked-sum','mixed-sum']
 const agreed=['agreed','target','complete'].map(k=>k+(mode==='wireVSS'?'-copied':'-sum'))
 const suffix=mode==='wireVSS'?'-copied':'-sum'
-const newer=new Map([['uniform'+suffix,'history-v1'],['distinct'+suffix,'history-v1'],['repeated'+suffix,'paired-v1'],['pending'+suffix,'paired-v1'],
+const newer=new Map([['previous'+suffix,'arguments-v1'],['uniform'+suffix,'history-v1'],['distinct'+suffix,'history-v1'],['repeated'+suffix,'paired-v1'],['pending'+suffix,'paired-v1'],
   ['tables8'+suffix,'tables-v1'],['tables100'+suffix,'tables-v2']])
 const cohort=newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
 const arm=cohort==='lexical-v1'?choice:cohort==='history-v1'?choice.split('-')[0]:'frozen'
