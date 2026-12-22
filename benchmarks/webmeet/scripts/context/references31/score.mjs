@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import {readFile,writeFile} from 'node:fs/promises'
 import {gunzipSync} from 'node:zlib'
-import {sha,digest} from '../clutter-meta.mjs'
+import {sha,digest,fixtures as original} from '../clutter-meta.mjs'
 import {grade} from '../clutter.mjs'
 import {pairs,pairHash,fileHash,cases,results,board} from './fixtures.mjs'
 
@@ -18,7 +18,7 @@ const reader=sha(await read('reader.json'))
 const scoring=sha(await readFile(import.meta.filename))
 const script=sha(await readFile(new URL('record.mjs',import.meta.url)))
 const effect=sha(await readFile(new URL('../clutter.mjs',import.meta.url)))
-assert.equal(effect,'a638b919913f8b2b0d3ea95d4dd73fa2721cc9a5a21a1f239a1207c7c32ef')
+assert.equal(effect,original.fixtureSha256)
 const valid=t=>Boolean(t.invoked&&!t.error&&t.decisions<=20)
 
 function setupMatches(t,fixture){

@@ -1,0 +1,26 @@
+toolVSS-input1-sum mention 48
+toolVSS-input1-sum answer 64
+toolVSS-input1-sum joint 112
+toolVSS-input1-sum detour 176
+toolVSS-input1-sum invariant 224
+toolVSS-input1-sum selection 272
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'a638b919913f8b2b0d3ea95d4dd73fa2721cc72c9a5a21a1f239a1207c7c32ef'
+- 'a638b919913f8b2b0d3ea95d4dd73fa2721cc9a5a21a1f239a1207c7c32ef'
+
+    at file:///home/salboaie/work/sopworlds/nlu-demo/benchmarks/webmeet/scripts/context/references31/score.mjs:21:8 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'a638b919913f8b2b0d3ea95d4dd73fa2721cc72c9a5a21a1f239a1207c7c32ef',
+  expected: 'a638b919913f8b2b0d3ea95d4dd73fa2721cc9a5a21a1f239a1207c7c32ef',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2
