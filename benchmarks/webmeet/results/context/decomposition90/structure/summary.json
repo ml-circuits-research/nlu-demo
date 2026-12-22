@@ -1,0 +1,1350 @@
+{
+  "scope": "Development only. This analysis and all suites are seen. The analyst wrote the controls. No independent accuracy or policy estimate.",
+  "stage": "wireVSS order74 with frozen rVSS readings. All three variants share weights, rules and grader per suite.",
+  "method": [
+    "Use source coordinates only. Match an author cut anywhere in the gap between units, including omitted coordination. No cut falls inside a coordinate.",
+    "Two dependent readings regroup coordinates internally. Width totals agree and both are retained.",
+    "A witness is one shortest connected path between opposing sides after excluding separable links. Multiple causes may coexist.",
+    "Finite follows circuits.mjs and includes fragments. A directive unit contains an imperative or interrogative. These forms alone do not establish intent.",
+    "Gain and loss count paired clean success flips from whole to circuits. Deltas count requested effects and messages with unexpected changes.",
+    "Subsets describe observed split messages satisfying each structural condition. No variant was selected at runtime or rescored.",
+    "Only aligned circuits and completed oracle runs are compared with dependent effects by position. Relation is a message label, not a per-step pronoun annotation.",
+    "Misses condition on earlier effects holding in the final scene. This does not prove step order or that the previously focused node was intended.",
+    "Address overlap counts an ID in one expected edge or a unique expected property change. Newly allocated IDs can diverge. Overlap alone does not establish intent.",
+    "Unresolved means at least one missing or ambiguous lookup. Status and basis bins count individual lookup receipts on misses."
+  ],
+  "projection": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+  "translate": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+  "sources": {
+    "controls": {
+      "cases": "3714be080332a739b653b17823539f03568a69f93d1b9336278632a134531921",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "readings": "b44daf0da67cf4b335e1e5ae383a8a8d116d0c3d01ba3e9d585a009843b27073",
+      "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+      "runner": "5b614477660445164a94b4aabfbf9cbe0250760972cafcf96883ce3f760c6dfb",
+      "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+      "rules": [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      "raw": {
+        "whole": "27b48e58feee9b23f11d17b116391155db454e73073a679806bfc186c3a3f86f",
+        "circuits": "e8c518b96cd1f4d5e6fcadaac6d216c986c8aa1a1b86a2d04c36b123041a8a0f",
+        "oracle": "5092f95ee3cbc4e2ccd58af2ad47dc2c23e6c163a8577fd4c5d444b4424688eb"
+      }
+    },
+    "independent": {
+      "cases": "90e51e95f730c98a01740dc5de6f724fc1e048c6fb05db4f436dac3b373eadf5",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "readings": "6cee1650f96de98b85a580c5be3efbcc37c143b9d40f3d9047793ad627f5da01",
+      "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+      "runner": "5b614477660445164a94b4aabfbf9cbe0250760972cafcf96883ce3f760c6dfb",
+      "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+      "rules": [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      "raw": {
+        "whole": "eb9e975660a7d99e846f5db6122d74e7e671e620c5c45d7c6cef9f4524604882",
+        "circuits": "7f7ba7727d466d09e6ead6eb8c0812cf135bf52337dfe6cfa4baef9626a64dd8",
+        "oracle": "55d3222f24564103a2fe8f409d765d105c973a1b8a6a2d9485d2211c6e8d3af1"
+      }
+    },
+    "dependent": {
+      "cases": "9990d828ac1e85f98533756362053b0687292fdf582637b91cf805abd2105f5d",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "readings": "4f8d3002adc509d5e8736a8dff5167a736e266f86c03690bc1e4caf98030c5e0",
+      "weights": "8220e1b6ab3a43d53ee602a001b4609b36d30a99a1806f6cdaef1dc7b6671048",
+      "runner": "5b614477660445164a94b4aabfbf9cbe0250760972cafcf96883ce3f760c6dfb",
+      "grader": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+      "rules": [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      "raw": {
+        "whole": "f19592741fef5740b2323d699c60cabcd40e118ecd4c6ca4ae36eb21dff05d18",
+        "circuits": "95d0c2e5e8009bc81c896e99e0943fc8ad546c17971008a45dd8c93c5a9588da",
+        "oracle": "132aaab45e224fe2983000462286ef1427e889647694d069cc2602d19b772895"
+      }
+    }
+  },
+  "raw": "701174e357ad9420c5c09e4db985c53894c768aa5bf43169319e4f5c4ab05320",
+  "suites": {
+    "controls": {
+      "all": {
+        "messages": 100,
+        "gain": 5,
+        "loss": 22,
+        "lossesByOutcome": {
+          "unexpected": 9,
+          "exactButUnclean": 10,
+          "otherMismatch": 3
+        },
+        "success": {
+          "whole": 66,
+          "circuits": 49,
+          "oracle": 66
+        },
+        "requestedDelta": -2,
+        "unexpectedDelta": 5
+      },
+      "splits": {
+        "messages": 76,
+        "gain": 5,
+        "loss": 22,
+        "lossesByOutcome": {
+          "unexpected": 9,
+          "exactButUnclean": 10,
+          "otherMismatch": 3
+        },
+        "success": {
+          "whole": 50,
+          "circuits": 33,
+          "oracle": 50
+        },
+        "requestedDelta": -2,
+        "unexpectedDelta": 5
+      },
+      "failures": [],
+      "byAlignment": {
+        "extra": {
+          "messages": 76,
+          "gain": 5,
+          "loss": 22,
+          "lossesByOutcome": {
+            "unexpected": 9,
+            "exactButUnclean": 10,
+            "otherMismatch": 3
+          },
+          "success": {
+            "whole": 50,
+            "circuits": 33,
+            "oracle": 50
+          },
+          "requestedDelta": -2,
+          "unexpectedDelta": 5
+        },
+        "aligned": {
+          "messages": 24,
+          "gain": 0,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 16,
+            "circuits": 16,
+            "oracle": 16
+          },
+          "requestedDelta": 0,
+          "unexpectedDelta": 0
+        }
+      },
+      "directiveUnitsInSplits": {
+        "0": {
+          "messages": 33,
+          "gain": 2,
+          "loss": 10,
+          "lossesByOutcome": {
+            "exactButUnclean": 5,
+            "otherMismatch": 1,
+            "unexpected": 4
+          },
+          "success": {
+            "whole": 22,
+            "circuits": 14,
+            "oracle": 22
+          },
+          "requestedDelta": 0,
+          "unexpectedDelta": 3
+        },
+        "1": {
+          "messages": 41,
+          "gain": 2,
+          "loss": 11,
+          "lossesByOutcome": {
+            "exactButUnclean": 5,
+            "unexpected": 4,
+            "otherMismatch": 2
+          },
+          "success": {
+            "whole": 27,
+            "circuits": 18,
+            "oracle": 27
+          },
+          "requestedDelta": -1,
+          "unexpectedDelta": 2
+        },
+        "2": {
+          "messages": 2,
+          "gain": 1,
+          "loss": 1,
+          "lossesByOutcome": {
+            "unexpected": 1
+          },
+          "success": {
+            "whole": 1,
+            "circuits": 1,
+            "oracle": 1
+          },
+          "requestedDelta": -1,
+          "unexpectedDelta": 0
+        }
+      },
+      "forms": {
+        "declarative": 172,
+        "nonfinite": 46,
+        "imperative": 48,
+        "interrogative": 14,
+        "fragment": 8
+      },
+      "joins": {
+        "coordination": 20
+      },
+      "widthMismatches": [],
+      "boundaries": {
+        "gold": 0,
+        "projected": 90,
+        "missed": 0,
+        "extra": 90,
+        "matched": 0,
+        "support": {
+          "extra": {
+            "boundary": 69,
+            "link": 20,
+            "neither": 1
+          }
+        },
+        "witnesses": {},
+        "paths": {},
+        "noFiniteAnchorAtOneSide": 0
+      },
+      "subsets": {
+        "twoDirectiveUnits": {
+          "messages": 2,
+          "gain": 1,
+          "loss": 1,
+          "lossesByOutcome": {
+            "unexpected": 1
+          },
+          "success": {
+            "whole": 1,
+            "circuits": 1,
+            "oracle": 1
+          },
+          "requestedDelta": -1,
+          "unexpectedDelta": 0,
+          "gainsForfeited": 4,
+          "lossesAvoided": 21
+        },
+        "twoImperativeUnits": {
+          "messages": 1,
+          "gain": 1,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 0,
+            "circuits": 1,
+            "oracle": 0
+          },
+          "requestedDelta": 0,
+          "unexpectedDelta": -1,
+          "gainsForfeited": 4,
+          "lossesAvoided": 22
+        },
+        "everyUnitDirective": {
+          "messages": 0,
+          "gain": 0,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 0,
+            "circuits": 0,
+            "oracle": 0
+          },
+          "requestedDelta": 0,
+          "unexpectedDelta": 0,
+          "gainsForfeited": 5,
+          "lossesAvoided": 22
+        },
+        "anyCoordinationOrEllipsis": {
+          "messages": 20,
+          "gain": 0,
+          "loss": 9,
+          "lossesByOutcome": {
+            "unexpected": 4,
+            "otherMismatch": 1,
+            "exactButUnclean": 4
+          },
+          "success": {
+            "whole": 15,
+            "circuits": 6,
+            "oracle": 15
+          },
+          "requestedDelta": -4,
+          "unexpectedDelta": 4,
+          "gainsForfeited": 5,
+          "lossesAvoided": 13
+        },
+        "allCutsMarked": {
+          "messages": 75,
+          "gain": 4,
+          "loss": 22,
+          "lossesByOutcome": {
+            "unexpected": 9,
+            "exactButUnclean": 10,
+            "otherMismatch": 3
+          },
+          "success": {
+            "whole": 50,
+            "circuits": 32,
+            "oracle": 50
+          },
+          "requestedDelta": -2,
+          "unexpectedDelta": 6,
+          "gainsForfeited": 1,
+          "lossesAvoided": 0
+        },
+        "singleFiniteInEachUnit": {
+          "messages": 47,
+          "gain": 5,
+          "loss": 16,
+          "lossesByOutcome": {
+            "unexpected": 6,
+            "exactButUnclean": 8,
+            "otherMismatch": 2
+          },
+          "success": {
+            "whole": 31,
+            "circuits": 20,
+            "oracle": 31
+          },
+          "requestedDelta": 1,
+          "unexpectedDelta": 3,
+          "gainsForfeited": 0,
+          "lossesAvoided": 6
+        }
+      },
+      "byRelation": {
+        "one": {
+          "all": {
+            "messages": 70,
+            "gain": 4,
+            "loss": 15,
+            "lossesByOutcome": {
+              "unexpected": 5,
+              "exactButUnclean": 7,
+              "otherMismatch": 3
+            },
+            "success": {
+              "whole": 48,
+              "circuits": 37,
+              "oracle": 48
+            },
+            "requestedDelta": -2,
+            "unexpectedDelta": 2
+          },
+          "aligned": {
+            "messages": 21,
+            "gain": 0,
+            "loss": 0,
+            "lossesByOutcome": {},
+            "success": {
+              "whole": 15,
+              "circuits": 15,
+              "oracle": 15
+            },
+            "requestedDelta": 0,
+            "unexpectedDelta": 0
+          }
+        },
+        "none": {
+          "all": {
+            "messages": 30,
+            "gain": 1,
+            "loss": 7,
+            "lossesByOutcome": {
+              "unexpected": 4,
+              "exactButUnclean": 3
+            },
+            "success": {
+              "whole": 18,
+              "circuits": 12,
+              "oracle": 18
+            },
+            "requestedDelta": 0,
+            "unexpectedDelta": 3
+          },
+          "aligned": {
+            "messages": 3,
+            "gain": 0,
+            "loss": 0,
+            "lossesByOutcome": {},
+            "success": {
+              "whole": 1,
+              "circuits": 1,
+              "oracle": 1
+            },
+            "requestedDelta": 0,
+            "unexpectedDelta": 0
+          }
+        }
+      }
+    },
+    "independent": {
+      "all": {
+        "messages": 100,
+        "gain": 26,
+        "loss": 10,
+        "lossesByOutcome": {
+          "otherMismatch": 7,
+          "unexpected": 3
+        },
+        "success": {
+          "whole": 22,
+          "circuits": 38,
+          "oracle": 38
+        },
+        "requestedDelta": 66,
+        "unexpectedDelta": -11
+      },
+      "splits": {
+        "messages": 88,
+        "gain": 26,
+        "loss": 10,
+        "lossesByOutcome": {
+          "otherMismatch": 7,
+          "unexpected": 3
+        },
+        "success": {
+          "whole": 19,
+          "circuits": 35,
+          "oracle": 33
+        },
+        "requestedDelta": 66,
+        "unexpectedDelta": -11
+      },
+      "failures": [],
+      "byAlignment": {
+        "aligned": {
+          "messages": 69,
+          "gain": 20,
+          "loss": 8,
+          "lossesByOutcome": {
+            "otherMismatch": 7,
+            "unexpected": 1
+          },
+          "success": {
+            "whole": 16,
+            "circuits": 28,
+            "oracle": 26
+          },
+          "requestedDelta": 54,
+          "unexpectedDelta": -11
+        },
+        "extra": {
+          "messages": 10,
+          "gain": 5,
+          "loss": 1,
+          "lossesByOutcome": {
+            "unexpected": 1
+          },
+          "success": {
+            "whole": 2,
+            "circuits": 6,
+            "oracle": 4
+          },
+          "requestedDelta": 8,
+          "unexpectedDelta": -2
+        },
+        "missed": {
+          "messages": 17,
+          "gain": 0,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 3,
+            "circuits": 3,
+            "oracle": 7
+          },
+          "requestedDelta": 4,
+          "unexpectedDelta": 1
+        },
+        "extraAndMissed": {
+          "messages": 4,
+          "gain": 1,
+          "loss": 1,
+          "lossesByOutcome": {
+            "unexpected": 1
+          },
+          "success": {
+            "whole": 1,
+            "circuits": 1,
+            "oracle": 1
+          },
+          "requestedDelta": 0,
+          "unexpectedDelta": 1
+        }
+      },
+      "directiveUnitsInSplits": {
+        "0": {
+          "messages": 6,
+          "gain": 2,
+          "loss": 1,
+          "lossesByOutcome": {
+            "unexpected": 1
+          },
+          "success": {
+            "whole": 1,
+            "circuits": 2,
+            "oracle": 2
+          },
+          "requestedDelta": 1,
+          "unexpectedDelta": 2
+        },
+        "1": {
+          "messages": 12,
+          "gain": 3,
+          "loss": 3,
+          "lossesByOutcome": {
+            "otherMismatch": 3
+          },
+          "success": {
+            "whole": 4,
+            "circuits": 4,
+            "oracle": 4
+          },
+          "requestedDelta": 3,
+          "unexpectedDelta": 0
+        },
+        "2": {
+          "messages": 36,
+          "gain": 5,
+          "loss": 2,
+          "lossesByOutcome": {
+            "otherMismatch": 2
+          },
+          "success": {
+            "whole": 8,
+            "circuits": 11,
+            "oracle": 11
+          },
+          "requestedDelta": 16,
+          "unexpectedDelta": -4
+        },
+        "3": {
+          "messages": 26,
+          "gain": 12,
+          "loss": 3,
+          "lossesByOutcome": {
+            "unexpected": 2,
+            "otherMismatch": 1
+          },
+          "success": {
+            "whole": 5,
+            "circuits": 14,
+            "oracle": 11
+          },
+          "requestedDelta": 29,
+          "unexpectedDelta": -5
+        },
+        "4": {
+          "messages": 7,
+          "gain": 4,
+          "loss": 1,
+          "lossesByOutcome": {
+            "otherMismatch": 1
+          },
+          "success": {
+            "whole": 1,
+            "circuits": 4,
+            "oracle": 4
+          },
+          "requestedDelta": 15,
+          "unexpectedDelta": -3
+        },
+        "5": {
+          "messages": 1,
+          "gain": 0,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 0,
+            "circuits": 0,
+            "oracle": 1
+          },
+          "requestedDelta": 2,
+          "unexpectedDelta": -1
+        }
+      },
+      "forms": {
+        "imperative": 170,
+        "declarative": 61,
+        "interrogative": 28,
+        "nonfinite": 75,
+        "fragment": 19
+      },
+      "joins": {
+        "coordination": 36,
+        "ellipsis": 2
+      },
+      "widthMismatches": [],
+      "boundaries": {
+        "gold": 192,
+        "projected": 175,
+        "missed": 31,
+        "extra": 14,
+        "matched": 161,
+        "support": {
+          "matched": {
+            "boundary": 105,
+            "linkAndBoundary": 23,
+            "link": 33
+          },
+          "extra": {
+            "link": 4,
+            "boundary": 9,
+            "neither": 1
+          }
+        },
+        "witnesses": {
+          "joinedWires": 10,
+          "fewerThanTwoFinite": 18,
+          "straddlingWire": 3
+        },
+        "paths": {
+          "fragment / complement / syntax.nominal": 1,
+          "syntax.relation / to / syntax.coordination": 4,
+          "declarative / complement / syntax.coordination": 6,
+          "declarative / from / syntax.relation": 2,
+          "fragment": 1,
+          "syntax.nominal / conjunct / syntax.coordination": 4,
+          "declarative": 1,
+          "imperative / from / syntax.relation": 1,
+          "imperative / complement / syntax.coordination": 2,
+          "syntax.nominal": 2,
+          "interrogative / complement / syntax.coordination": 2,
+          "nonfinite / from / syntax.relation / to / syntax.coordination": 1,
+          "nonfinite / conjunct / syntax.coordination": 1,
+          "interrogative / from / syntax.relation": 1,
+          "imperative / complement / syntax.coordination / conjunct / syntax.nominal": 1,
+          "syntax.relation / from / imperative": 1
+        },
+        "noFiniteAnchorAtOneSide": 28
+      },
+      "subsets": {
+        "twoDirectiveUnits": {
+          "messages": 70,
+          "gain": 21,
+          "loss": 6,
+          "lossesByOutcome": {
+            "otherMismatch": 4,
+            "unexpected": 2
+          },
+          "success": {
+            "whole": 14,
+            "circuits": 29,
+            "oracle": 27
+          },
+          "requestedDelta": 62,
+          "unexpectedDelta": -13,
+          "gainsForfeited": 5,
+          "lossesAvoided": 4
+        },
+        "twoImperativeUnits": {
+          "messages": 61,
+          "gain": 20,
+          "loss": 6,
+          "lossesByOutcome": {
+            "otherMismatch": 4,
+            "unexpected": 2
+          },
+          "success": {
+            "whole": 13,
+            "circuits": 27,
+            "oracle": 26
+          },
+          "requestedDelta": 59,
+          "unexpectedDelta": -11,
+          "gainsForfeited": 6,
+          "lossesAvoided": 4
+        },
+        "everyUnitDirective": {
+          "messages": 35,
+          "gain": 12,
+          "loss": 2,
+          "lossesByOutcome": {
+            "otherMismatch": 2
+          },
+          "success": {
+            "whole": 7,
+            "circuits": 17,
+            "oracle": 18
+          },
+          "requestedDelta": 32,
+          "unexpectedDelta": -10,
+          "gainsForfeited": 14,
+          "lossesAvoided": 8
+        },
+        "anyCoordinationOrEllipsis": {
+          "messages": 35,
+          "gain": 16,
+          "loss": 2,
+          "lossesByOutcome": {
+            "otherMismatch": 2
+          },
+          "success": {
+            "whole": 6,
+            "circuits": 20,
+            "oracle": 18
+          },
+          "requestedDelta": 41,
+          "unexpectedDelta": -12,
+          "gainsForfeited": 10,
+          "lossesAvoided": 8
+        },
+        "allCutsMarked": {
+          "messages": 87,
+          "gain": 26,
+          "loss": 10,
+          "lossesByOutcome": {
+            "otherMismatch": 7,
+            "unexpected": 3
+          },
+          "success": {
+            "whole": 19,
+            "circuits": 35,
+            "oracle": 32
+          },
+          "requestedDelta": 67,
+          "unexpectedDelta": -11,
+          "gainsForfeited": 0,
+          "lossesAvoided": 0
+        },
+        "singleFiniteInEachUnit": {
+          "messages": 86,
+          "gain": 24,
+          "loss": 10,
+          "lossesByOutcome": {
+            "otherMismatch": 7,
+            "unexpected": 3
+          },
+          "success": {
+            "whole": 19,
+            "circuits": 33,
+            "oracle": 31
+          },
+          "requestedDelta": 64,
+          "unexpectedDelta": -10,
+          "gainsForfeited": 2,
+          "lossesAvoided": 0
+        }
+      },
+      "byRelation": {
+        "independent": {
+          "all": {
+            "messages": 100,
+            "gain": 26,
+            "loss": 10,
+            "lossesByOutcome": {
+              "otherMismatch": 7,
+              "unexpected": 3
+            },
+            "success": {
+              "whole": 22,
+              "circuits": 38,
+              "oracle": 38
+            },
+            "requestedDelta": 66,
+            "unexpectedDelta": -11
+          },
+          "aligned": {
+            "messages": 69,
+            "gain": 20,
+            "loss": 8,
+            "lossesByOutcome": {
+              "otherMismatch": 7,
+              "unexpected": 1
+            },
+            "success": {
+              "whole": 16,
+              "circuits": 28,
+              "oracle": 26
+            },
+            "requestedDelta": 54,
+            "unexpectedDelta": -11
+          }
+        }
+      }
+    },
+    "dependent": {
+      "all": {
+        "messages": 100,
+        "gain": 12,
+        "loss": 4,
+        "lossesByOutcome": {
+          "otherMismatch": 4
+        },
+        "success": {
+          "whole": 14,
+          "circuits": 22,
+          "oracle": 21
+        },
+        "requestedDelta": 40,
+        "unexpectedDelta": -8
+      },
+      "splits": {
+        "messages": 82,
+        "gain": 12,
+        "loss": 4,
+        "lossesByOutcome": {
+          "otherMismatch": 4
+        },
+        "success": {
+          "whole": 10,
+          "circuits": 18,
+          "oracle": 19
+        },
+        "requestedDelta": 40,
+        "unexpectedDelta": -8
+      },
+      "failures": [
+        [
+          "dependent-059",
+          "oracle",
+          "Rejected reading"
+        ]
+      ],
+      "byAlignment": {
+        "aligned": {
+          "messages": 56,
+          "gain": 8,
+          "loss": 4,
+          "lossesByOutcome": {
+            "otherMismatch": 4
+          },
+          "success": {
+            "whole": 9,
+            "circuits": 13,
+            "oracle": 13
+          },
+          "requestedDelta": 19,
+          "unexpectedDelta": -3
+        },
+        "extra": {
+          "messages": 22,
+          "gain": 4,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 1,
+            "circuits": 5,
+            "oracle": 5
+          },
+          "requestedDelta": 21,
+          "unexpectedDelta": -2
+        },
+        "missed": {
+          "messages": 21,
+          "gain": 0,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 4,
+            "circuits": 4,
+            "oracle": 3
+          },
+          "requestedDelta": -1,
+          "unexpectedDelta": -2
+        },
+        "extraAndMissed": {
+          "messages": 1,
+          "gain": 0,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 0,
+            "circuits": 0,
+            "oracle": 0
+          },
+          "requestedDelta": 1,
+          "unexpectedDelta": -1
+        }
+      },
+      "directiveUnitsInSplits": {
+        "0": {
+          "messages": 1,
+          "gain": 1,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 0,
+            "circuits": 1,
+            "oracle": 1
+          },
+          "requestedDelta": 1,
+          "unexpectedDelta": 0
+        },
+        "1": {
+          "messages": 7,
+          "gain": 1,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 0,
+            "circuits": 1,
+            "oracle": 1
+          },
+          "requestedDelta": 0,
+          "unexpectedDelta": -1
+        },
+        "2": {
+          "messages": 35,
+          "gain": 4,
+          "loss": 3,
+          "lossesByOutcome": {
+            "otherMismatch": 3
+          },
+          "success": {
+            "whole": 8,
+            "circuits": 9,
+            "oracle": 9
+          },
+          "requestedDelta": 10,
+          "unexpectedDelta": 0
+        },
+        "3": {
+          "messages": 29,
+          "gain": 4,
+          "loss": 1,
+          "lossesByOutcome": {
+            "otherMismatch": 1
+          },
+          "success": {
+            "whole": 2,
+            "circuits": 5,
+            "oracle": 6
+          },
+          "requestedDelta": 17,
+          "unexpectedDelta": -5
+        },
+        "4": {
+          "messages": 10,
+          "gain": 2,
+          "loss": 0,
+          "lossesByOutcome": {},
+          "success": {
+            "whole": 0,
+            "circuits": 2,
+            "oracle": 2
+          },
+          "requestedDelta": 12,
+          "unexpectedDelta": -2
+        }
+      },
+      "forms": {
+        "declarative": 66,
+        "imperative": 193,
+        "nonfinite": 73,
+        "interrogative": 23,
+        "fragment": 4
+      },
+      "joins": {
+        "coordination": 38
+      },
+      "widthMismatches": [
+        "dependent-007",
+        "dependent-027"
+      ],
+      "boundaries": {
+        "gold": 182,
+        "projected": 170,
+        "missed": 36,
+        "extra": 24,
+        "matched": 146,
+        "support": {
+          "matched": {
+            "boundary": 94,
+            "linkAndBoundary": 21,
+            "neither": 1,
+            "link": 30
+          },
+          "extra": {
+            "link": 9,
+            "boundary": 15
+          }
+        },
+        "witnesses": {
+          "straddlingWire": 2,
+          "fewerThanTwoFinite": 32,
+          "joinedWires": 2
+        },
+        "paths": {
+          "syntax.nominal": 1,
+          "imperative": 5,
+          "imperative / complement / syntax.coordination": 4,
+          "nonfinite / from / syntax.relation": 1,
+          "syntax.nominal / from / syntax.relation": 6,
+          "syntax.relation / to / syntax.coordination": 8,
+          "imperative / from / syntax.relation": 4,
+          "declarative": 3,
+          "declarative / conjunct / syntax.coordination": 1,
+          "nonfinite": 1,
+          "interrogative": 1,
+          "nonfinite / conjunct / syntax.coordination": 1
+        },
+        "noFiniteAnchorAtOneSide": 27
+      },
+      "subsets": {
+        "twoDirectiveUnits": {
+          "messages": 74,
+          "gain": 10,
+          "loss": 4,
+          "lossesByOutcome": {
+            "otherMismatch": 4
+          },
+          "success": {
+            "whole": 10,
+            "circuits": 16,
+            "oracle": 17
+          },
+          "requestedDelta": 39,
+          "unexpectedDelta": -7,
+          "gainsForfeited": 2,
+          "lossesAvoided": 0
+        },
+        "twoImperativeUnits": {
+          "messages": 66,
+          "gain": 9,
+          "loss": 3,
+          "lossesByOutcome": {
+            "otherMismatch": 3
+          },
+          "success": {
+            "whole": 8,
+            "circuits": 14,
+            "oracle": 15
+          },
+          "requestedDelta": 39,
+          "unexpectedDelta": -8,
+          "gainsForfeited": 3,
+          "lossesAvoided": 1
+        },
+        "everyUnitDirective": {
+          "messages": 44,
+          "gain": 5,
+          "loss": 4,
+          "lossesByOutcome": {
+            "otherMismatch": 4
+          },
+          "success": {
+            "whole": 8,
+            "circuits": 9,
+            "oracle": 10
+          },
+          "requestedDelta": 11,
+          "unexpectedDelta": -3,
+          "gainsForfeited": 7,
+          "lossesAvoided": 0
+        },
+        "anyCoordinationOrEllipsis": {
+          "messages": 38,
+          "gain": 7,
+          "loss": 3,
+          "lossesByOutcome": {
+            "otherMismatch": 3
+          },
+          "success": {
+            "whole": 7,
+            "circuits": 11,
+            "oracle": 11
+          },
+          "requestedDelta": 21,
+          "unexpectedDelta": -4,
+          "gainsForfeited": 5,
+          "lossesAvoided": 1
+        },
+        "allCutsMarked": {
+          "messages": 81,
+          "gain": 12,
+          "loss": 4,
+          "lossesByOutcome": {
+            "otherMismatch": 4
+          },
+          "success": {
+            "whole": 9,
+            "circuits": 17,
+            "oracle": 18
+          },
+          "requestedDelta": 40,
+          "unexpectedDelta": -8,
+          "gainsForfeited": 0,
+          "lossesAvoided": 0
+        },
+        "singleFiniteInEachUnit": {
+          "messages": 69,
+          "gain": 12,
+          "loss": 3,
+          "lossesByOutcome": {
+            "otherMismatch": 3
+          },
+          "success": {
+            "whole": 8,
+            "circuits": 17,
+            "oracle": 18
+          },
+          "requestedDelta": 40,
+          "unexpectedDelta": -7,
+          "gainsForfeited": 0,
+          "lossesAvoided": 1
+        }
+      },
+      "byRelation": {
+        "pronoun": {
+          "all": {
+            "messages": 44,
+            "gain": 2,
+            "loss": 4,
+            "lossesByOutcome": {
+              "otherMismatch": 4
+            },
+            "success": {
+              "whole": 4,
+              "circuits": 2,
+              "oracle": 2
+            },
+            "requestedDelta": 9,
+            "unexpectedDelta": -1
+          },
+          "aligned": {
+            "messages": 34,
+            "gain": 2,
+            "loss": 4,
+            "lossesByOutcome": {
+              "otherMismatch": 4
+            },
+            "success": {
+              "whole": 4,
+              "circuits": 2,
+              "oracle": 2
+            },
+            "requestedDelta": 3,
+            "unexpectedDelta": 0
+          },
+          "circuits": {
+            "messages": 34,
+            "followups": 57,
+            "allMisses": 44,
+            "earlierEffectsPresent": 26,
+            "misses": 21,
+            "unresolved": 15,
+            "unresolvedWithPriorNode": 15,
+            "unresolvedWithPriorCleanNode": 15,
+            "unresolvedUniqueAddress": 15,
+            "unresolvedWithFocusInExpectedSlots": 15,
+            "missKinds": {
+              "colour": 8,
+              "arrow": 9,
+              "size": 4
+            },
+            "lookupStatusesOnMiss": {
+              "missing": 13,
+              "ambiguous": 2,
+              "found": 7
+            },
+            "lookupBasisOnMiss": {
+              "shape": 6,
+              "label": 6,
+              "focus": 1
+            }
+          },
+          "oracle": {
+            "messages": 44,
+            "followups": 74,
+            "allMisses": 56,
+            "earlierEffectsPresent": 35,
+            "misses": 28,
+            "unresolved": 19,
+            "unresolvedWithPriorNode": 19,
+            "unresolvedWithPriorCleanNode": 19,
+            "unresolvedUniqueAddress": 19,
+            "unresolvedWithFocusInExpectedSlots": 19,
+            "missKinds": {
+              "colour": 11,
+              "arrow": 13,
+              "size": 4
+            },
+            "lookupStatusesOnMiss": {
+              "missing": 17,
+              "ambiguous": 2,
+              "found": 9
+            },
+            "lookupBasisOnMiss": {
+              "shape": 6,
+              "label": 7,
+              "focus": 2
+            }
+          }
+        },
+        "explicit": {
+          "all": {
+            "messages": 41,
+            "gain": 10,
+            "loss": 0,
+            "lossesByOutcome": {},
+            "success": {
+              "whole": 8,
+              "circuits": 18,
+              "oracle": 19
+            },
+            "requestedDelta": 30,
+            "unexpectedDelta": -7
+          },
+          "aligned": {
+            "messages": 21,
+            "gain": 6,
+            "loss": 0,
+            "lossesByOutcome": {},
+            "success": {
+              "whole": 5,
+              "circuits": 11,
+              "oracle": 11
+            },
+            "requestedDelta": 15,
+            "unexpectedDelta": -3
+          },
+          "circuits": {
+            "messages": 21,
+            "followups": 40,
+            "allMisses": 13,
+            "earlierEffectsPresent": 25,
+            "misses": 5,
+            "unresolved": 0,
+            "unresolvedWithPriorNode": 0,
+            "unresolvedWithPriorCleanNode": 0,
+            "unresolvedUniqueAddress": 0,
+            "unresolvedWithFocusInExpectedSlots": 0,
+            "missKinds": {
+              "size": 2,
+              "arrow": 2,
+              "colour": 1
+            },
+            "lookupStatusesOnMiss": {
+              "found": 6
+            },
+            "lookupBasisOnMiss": {
+              "label": 6
+            }
+          },
+          "oracle": {
+            "messages": 41,
+            "followups": 81,
+            "allMisses": 31,
+            "earlierEffectsPresent": 49,
+            "misses": 12,
+            "unresolved": 2,
+            "unresolvedWithPriorNode": 2,
+            "unresolvedWithPriorCleanNode": 2,
+            "unresolvedUniqueAddress": 2,
+            "unresolvedWithFocusInExpectedSlots": 2,
+            "missKinds": {
+              "colour": 4,
+              "arrow": 4,
+              "size": 4
+            },
+            "lookupStatusesOnMiss": {
+              "found": 8,
+              "missing": 2
+            },
+            "lookupBasisOnMiss": {
+              "label": 8
+            }
+          }
+        },
+        "shared": {
+          "all": {
+            "messages": 15,
+            "gain": 0,
+            "loss": 0,
+            "lossesByOutcome": {},
+            "success": {
+              "whole": 2,
+              "circuits": 2,
+              "oracle": 0
+            },
+            "requestedDelta": 1,
+            "unexpectedDelta": 0
+          },
+          "aligned": {
+            "messages": 1,
+            "gain": 0,
+            "loss": 0,
+            "lossesByOutcome": {},
+            "success": {
+              "whole": 0,
+              "circuits": 0,
+              "oracle": 0
+            },
+            "requestedDelta": 1,
+            "unexpectedDelta": 0
+          },
+          "circuits": {
+            "messages": 1,
+            "followups": 1,
+            "allMisses": 1,
+            "earlierEffectsPresent": 1,
+            "misses": 1,
+            "unresolved": 1,
+            "unresolvedWithPriorNode": 1,
+            "unresolvedWithPriorCleanNode": 1,
+            "unresolvedUniqueAddress": 1,
+            "unresolvedWithFocusInExpectedSlots": 1,
+            "missKinds": {
+              "size": 1
+            },
+            "lookupStatusesOnMiss": {
+              "missing": 1
+            },
+            "lookupBasisOnMiss": {}
+          },
+          "oracle": {
+            "messages": 14,
+            "followups": 25,
+            "allMisses": 24,
+            "earlierEffectsPresent": 9,
+            "misses": 9,
+            "unresolved": 7,
+            "unresolvedWithPriorNode": 7,
+            "unresolvedWithPriorCleanNode": 7,
+            "unresolvedUniqueAddress": 7,
+            "unresolvedWithFocusInExpectedSlots": 7,
+            "missKinds": {
+              "colour": 3,
+              "size": 6
+            },
+            "lookupStatusesOnMiss": {
+              "missing": 6,
+              "ambiguous": 1
+            },
+            "lookupBasisOnMiss": {
+              "shape": 3
+            }
+          }
+        }
+      }
+    }
+  }
+}
