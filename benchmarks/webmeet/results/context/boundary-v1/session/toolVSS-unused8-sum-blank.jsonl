@@ -1,0 +1,4 @@
+{"mode":"toolVSS","arm":"frozen","weights":"48440f4c5a10c3914b62def3e27f67c02f9d07accdcfdcaad6cdb9caa5fb8ead","uncreditedQuestion":null}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"","text":"No change. Missing argument for question","status":"refused","nodes":[]}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.draw-node name=$literal.Orchard","text":"node Orchard.","status":"changed","nodes":["Orchard"]}
+{"say":"Make Orchard blue.","invoked":true,"calls":"@t1 tool.draw-set target=$obj1 property=$p.colour value=$literal.blue\n@t2 tool.profile-ask action=$action.continue","text":"set Orchard.\nWhen a group is stuck and nobody is in charge, what do you usually find yourself doing?","status":"changed","nodes":["Orchard"],"scores":0}

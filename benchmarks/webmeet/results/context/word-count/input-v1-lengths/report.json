@@ -1,0 +1,270 @@
+{
+  "reference": {
+    "rows": 402,
+    "high": 201,
+    "vocabulary": 15390,
+    "loss": 38.71603860576466,
+    "iterations": 41,
+    "maxGradient": 2.606104778231713e-06,
+    "trainDigest": "7dc1b4ca0b5a87946c7dc1371dfd99c7d607b67d9b54ca52f52e1723e4510c01",
+    "secondaryTraining": {
+      "high": 816,
+      "low": 107
+    },
+    "predictions": "27e16c10d2e3850d1321a1a563a312870c7c171fb925453a429d5921d8510a04"
+  },
+  "policies": {
+    "wireVSS-values-copied": {
+      "raw": "ef24855271129252da5ea6d1c5941c91d24a44f4f991c23f325d83b4dd792bfa",
+      "panels": {
+        "short": {
+          "failures": {
+            "Direction not available for field": 1,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 10,
+            "Empty plan": 5,
+            "Missing argument for target": 6,
+            "Missing argument for anchor": 1,
+            "Repeated score for this turn": 1,
+            "No evidence for that field and direction": 2,
+            "Missing argument for edge": 1
+          },
+          "scheduled": 108,
+          "readerAll": 79,
+          "expectedHigh": 54,
+          "scored": 45,
+          "readerSame": 35,
+          "primaryHigh": 33,
+          "primaryLow": 12,
+          "correct": 27,
+          "opposite": 18,
+          "neutral": 0,
+          "extraHigh": 32,
+          "extraLow": 8,
+          "extraNeutral": 0,
+          "missed": 63,
+          "correctPerVisitor": 0.25,
+          "oppositePerVisitor": 0.16666666666666666,
+          "scoredPerVisitor": 0.4166666666666667,
+          "extraHighPerVisitor": 0.2962962962962963,
+          "extraLowPerVisitor": 0.07407407407407407
+        },
+        "long": {
+          "failures": {
+            "Repeated score for this turn": 24,
+            "The circuit failed the syntax check.": 2,
+            "no circuit: no legal move": 1
+          },
+          "scheduled": 108,
+          "readerAll": 66,
+          "expectedHigh": 54,
+          "scored": 77,
+          "readerSame": 45,
+          "primaryHigh": 64,
+          "primaryLow": 13,
+          "correct": 43,
+          "opposite": 34,
+          "neutral": 0,
+          "extraHigh": 219,
+          "extraLow": 36,
+          "extraNeutral": 0,
+          "missed": 31,
+          "correctPerVisitor": 0.39814814814814814,
+          "oppositePerVisitor": 0.3148148148148148,
+          "scoredPerVisitor": 0.7129629629629629,
+          "extraHighPerVisitor": 2.0277777777777777,
+          "extraLowPerVisitor": 0.3333333333333333
+        }
+      }
+    },
+    "wireVSS-pointer-copied": {
+      "raw": "a7122cd3814f38f78bb3acb67e1f28210a84312f729c9ac18e2a82806506100a",
+      "panels": {
+        "short": {
+          "failures": {
+            "Empty plan": 5,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 2,
+            "Repeated score for this turn": 4,
+            "No evidence for that field and direction": 2,
+            "Missing argument for target": 3,
+            "Direction not available for field": 1,
+            "Identity must be unique": 1
+          },
+          "scheduled": 108,
+          "readerAll": 79,
+          "expectedHigh": 54,
+          "scored": 70,
+          "readerSame": 55,
+          "primaryHigh": 40,
+          "primaryLow": 30,
+          "correct": 46,
+          "opposite": 24,
+          "neutral": 0,
+          "extraHigh": 69,
+          "extraLow": 7,
+          "extraNeutral": 0,
+          "missed": 38,
+          "correctPerVisitor": 0.42592592592592593,
+          "oppositePerVisitor": 0.2222222222222222,
+          "scoredPerVisitor": 0.6481481481481481,
+          "extraHighPerVisitor": 0.6388888888888888,
+          "extraLowPerVisitor": 0.06481481481481481
+        },
+        "long": {
+          "failures": {
+            "Repeated score for this turn": 13,
+            "The circuit failed the syntax check.": 2,
+            "no circuit: no legal move": 1
+          },
+          "scheduled": 108,
+          "readerAll": 66,
+          "expectedHigh": 54,
+          "extraHigh": 384,
+          "extraLow": 5,
+          "extraNeutral": 0,
+          "scored": 85,
+          "readerSame": 54,
+          "primaryHigh": 84,
+          "primaryLow": 1,
+          "correct": 45,
+          "opposite": 40,
+          "neutral": 0,
+          "missed": 23,
+          "correctPerVisitor": 0.4166666666666667,
+          "oppositePerVisitor": 0.37037037037037035,
+          "scoredPerVisitor": 0.7870370370370371,
+          "extraHighPerVisitor": 3.5555555555555554,
+          "extraLowPerVisitor": 0.046296296296296294
+        }
+      }
+    },
+    "toolVSS-values-sum": {
+      "raw": "778579a13f07f1da5ecbc45568711996f13a27552cfb4a51fc721688ef56166c",
+      "panels": {
+        "short": {
+          "failures": {
+            "No evidence for that field and direction": 11,
+            "Missing argument for choice": 16,
+            "Missing argument for anchor": 16,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 6,
+            "Direction not available for field": 2,
+            "Bad reference source=$profile.question.0.0.0.u0 (missing)": 2,
+            "Missing argument for members": 3,
+            "Missing argument for finding": 2,
+            "Missing argument for from": 1,
+            "Empty history": 2,
+            "Missing argument for target": 1
+          },
+          "scheduled": 108,
+          "readerAll": 79,
+          "expectedHigh": 54,
+          "scored": 1,
+          "readerSame": 1,
+          "primaryHigh": 0,
+          "primaryLow": 1,
+          "correct": 1,
+          "opposite": 0,
+          "neutral": 0,
+          "missed": 107,
+          "correctPerVisitor": 0.009259259259259259,
+          "oppositePerVisitor": 0.0,
+          "scoredPerVisitor": 0.009259259259259259,
+          "extraHighPerVisitor": 0.0,
+          "extraLowPerVisitor": 0.0
+        },
+        "long": {
+          "failures": {
+            "Repeated interview question": 4,
+            "Question already closed or not yet asked": 9,
+            "Repeated score for this turn": 2,
+            "The circuit failed the syntax check.": 2,
+            "no circuit: no legal move": 1
+          },
+          "scheduled": 108,
+          "readerAll": 66,
+          "expectedHigh": 54,
+          "scored": 88,
+          "readerSame": 52,
+          "primaryHigh": 72,
+          "primaryLow": 16,
+          "correct": 48,
+          "opposite": 40,
+          "neutral": 0,
+          "extraHigh": 236,
+          "extraLow": 43,
+          "extraNeutral": 0,
+          "missed": 20,
+          "correctPerVisitor": 0.4444444444444444,
+          "oppositePerVisitor": 0.37037037037037035,
+          "scoredPerVisitor": 0.8148148148148148,
+          "extraHighPerVisitor": 2.185185185185185,
+          "extraLowPerVisitor": 0.39814814814814814
+        }
+      }
+    },
+    "toolVSS-pointer-sum": {
+      "raw": "8b76b311af71cd4252e2c85af1bff06c3ca93bb9eaac962d4e4eccc75c11ee35",
+      "panels": {
+        "short": {
+          "failures": {
+            "No evidence for that field and direction": 7,
+            "Missing argument for edge": 1,
+            "Bad reference source=$profile.question.0.0.0.u0 (missing)": 3,
+            "Missing argument for from": 3,
+            "Missing argument for anchor": 13,
+            "Missing argument for choice": 2,
+            "This action is outside the enabled modules (diagram, profiling, knowledge).": 1,
+            "Direction not available for field": 1,
+            "Missing argument for members": 1,
+            "Missing argument for target": 1
+          },
+          "scheduled": 108,
+          "readerAll": 79,
+          "expectedHigh": 54,
+          "scored": 10,
+          "readerSame": 7,
+          "primaryHigh": 0,
+          "primaryLow": 10,
+          "correct": 7,
+          "opposite": 3,
+          "neutral": 0,
+          "extraHigh": 1,
+          "extraLow": 1,
+          "extraNeutral": 0,
+          "missed": 98,
+          "correctPerVisitor": 0.06481481481481481,
+          "oppositePerVisitor": 0.027777777777777776,
+          "scoredPerVisitor": 0.09259259259259259,
+          "extraHighPerVisitor": 0.009259259259259259,
+          "extraLowPerVisitor": 0.009259259259259259
+        },
+        "long": {
+          "failures": {
+            "Question already closed or not yet asked": 29,
+            "The circuit failed the syntax check.": 2,
+            "Repeated score for this turn": 1,
+            "no circuit: no legal move": 1
+          },
+          "scheduled": 108,
+          "readerAll": 66,
+          "expectedHigh": 54,
+          "scored": 75,
+          "readerSame": 41,
+          "primaryHigh": 62,
+          "primaryLow": 13,
+          "correct": 42,
+          "opposite": 33,
+          "neutral": 0,
+          "extraHigh": 148,
+          "extraLow": 79,
+          "extraNeutral": 0,
+          "missed": 33,
+          "correctPerVisitor": 0.3888888888888889,
+          "oppositePerVisitor": 0.3055555555555556,
+          "scoredPerVisitor": 0.6944444444444444,
+          "extraHighPerVisitor": 1.3703703703703705,
+          "extraLowPerVisitor": 0.7314814814814815
+        }
+      }
+    }
+  }
+}

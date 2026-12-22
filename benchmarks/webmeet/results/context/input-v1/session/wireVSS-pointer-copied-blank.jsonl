@@ -1,0 +1,4 @@
+{"mode":"wireVSS","arm":"frozen","weights":"a8c8c7a031d3b610bca8c7ef05072c23cec7cc569f112de14f8a00ec11a3d0a3","uncreditedQuestion":null}
+{"say":"I keep an eye on the birds coming back to our river each spring.","invoked":true,"calls":"@t1 tool.knowledge-find query=$literal.spring source=$knowledge.places\n@t2 tool.profile-infer axis=$axis.nature score=$score.4\n@t3 tool.profile-ask action=$action.continue","text":"No change. Empty plan","status":"refused","nodes":[]}
+{"say":"Add a node named Orchard.","invoked":true,"calls":"@t1 tool.draw-node name=$literal.Orchard","text":"node Orchard.","status":"changed","nodes":["Orchard"]}
+{"say":"Make Orchard blue.","invoked":true,"calls":"@t1 tool.draw-set target=$obj1 property=$p.colour value=$literal.blue","text":"set Orchard.","status":"changed","nodes":["Orchard"]}
