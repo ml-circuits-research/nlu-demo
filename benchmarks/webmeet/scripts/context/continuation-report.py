@@ -14,17 +14,20 @@ family = sys.argv[1]
 members = {"interleaved-v1":["separate","interleaved"], "abstain-v1":["control16","abstain16"]}
 if family == "refit-v1":
     members = {"interleaved-v1": ["interleaved"], "refit-v1": ["refit16"]}
+visitors = {"refit-36":36, "refit-100":100}.get(family,16)
+if visitors != 16:
+    members = {family: ["refit"+str(visitors)]}
 out = root/family/"interruptions"
 table = ["# Returning to a question with the matched reader", "",
          "Visible development on 108 trials with 32 distinct board requests. The drawing, "
          "a new question after the reply and the reply direction are separate counts. "
-         "One unreadable reply is kept. The [independent reader](../../word-count/size-16) "
-         "uses only the reply and trains on the approved primary directions from the same 16 additional "
+         f"One unreadable reply is kept. The [independent reader](../../word-count/size-{visitors}) "
+         f"uses only the reply and trains on the approved primary directions from the same {visitors} additional "
          "visitors and the original interviews. Both readers always choose a sign. "
          "The original interruption summaries use the earlier 402-label reader for continuity.",
          "", "| Policy | Board | Follow-up | Right | Opposite | Reply changed board | Words same | Words all |",
          "|---|---:|---:|---:|---:|---:|---:|---:|"]
-path = root/"word-count/size-16/visible.jsonl"
+path = root/f"word-count/size-{visitors}/visible.jsonl"
 assert sha256(path.read_bytes()).hexdigest() == json.loads(path.with_name("manifest.json").read_bytes())["results"]["visible"]["predictions"]
 words = {r["input"]:r for r in map(json.loads,path.read_bytes().splitlines())
          if r["panel"] == "scheduled" and r["key"].endswith("/1")}
