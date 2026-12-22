@@ -1,0 +1,27 @@
+{
+  "cohort": "interleaved",
+  "counts": {
+    "allFiveCommitted": 106,
+    "answered": 532,
+    "blocked": 6,
+    "committed": 532,
+    "equalHistory": 532,
+    "firstCloseOnOtherQuestion": 0,
+    "readerFailure": 2
+  },
+  "errors": {},
+  "failures": [],
+  "firstDifference": {},
+  "mode": "toolVSS",
+  "secondOperation": {
+    "equalHistory tool.profile-ask to tool.profile-ask": 19,
+    "equalHistory tool.profile-infer to tool.profile-infer": 92,
+    "equalHistory tool.profile-observe to tool.profile-observe": 421
+  },
+  "sources": {
+    "interleaved": {
+      "sha256": "547a91117b1e6efa228c5137fcabd8ee73a5a3fb1d8e411042252a64f2aa56a2",
+      "source": "interleaved-v1/visitors/toolVSS-interleaved-sum.jsonl"
+    }
+  }
+}
