@@ -44,6 +44,10 @@ All pworker jobs finished successfully on 2026-12-22 and independently regenerat
 | toolVSS input 4 | gpu-84bae708b6f9 | 10:22:10.810 | 6.894 | [log](runs/toolVSS-references34-explicit-731/observed.jsonl.gz) |
 | wireVSS input 4 | gpu-af87d619af5f | 10:22:25.821 | 25.880 | [log](runs/wireVSS-references34-explicit-731/observed.jsonl.gz) |
 
+## Training exclusion check
+
+The training owner checked [all 85 exclusion hashes](../../../cases/context/stories35/exclude.json), including the withdrawn draft, against every accepted backward31 cohort and confirmed no normalized exact matches. Both this panel and the R33.4 panel were included in screening the next 1,412 sibling candidates. This is an exact text check reported by the training owner. The development writer did not inspect the training conversations.
+
 ## What could flatter this result
 
 The prepared trials supply an ideal prefix. Partial effects can coexist with unwanted edits. Typed call counts compare to one acceptable ordering and can also understate alternatives. The writer knew the supported tools. Only one seed was run per policy. The input 1 and input 4 archives also differ in training, so this comparison cannot isolate the effect of history. Each story contributes six dependent turns.
