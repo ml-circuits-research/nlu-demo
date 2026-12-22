@@ -7,7 +7,7 @@ from pathlib import Path
 
 base = Path(__file__).resolve().parents[3] / 'results/context'
 root = base / 'mass38'
-stages = sys.argv[1:] or ['parent', 'initial', 'joint', 'query', 'pilot', 'pairs']
+stages = sys.argv[1:] or ['parent', 'initial', 'joint', 'query', 'pilot', 'pairs', 'arrows', 'names']
 reports = {stage: json.loads((root / f'{stage}.json').read_bytes()) for stage in stages}
 
 def raw(report, panel):
@@ -100,6 +100,8 @@ table(['Candidate', 'Own effects /299', 'Own turns /84', 'Own stories /14', 'Pre
 print('''## How to interpret the comparisons
 
 The input4 parent uses world state, committed exchanges when present and the current request. Initial and joint are successive fits. Joint and query have matching schedules with different training plans for 354 colour references. Query trains the model to look up a node before editing it. Pilot branches from joint and adds only an early subset of the new data. Pairs branches from query, includes the full set of admitted paired drawing operations and additional profile control, scoring and rename examples. It does not count the pilot subset twice.
+
+Arrows supervises both endpoints. Names also teaches lookup by whole label. The two stages have the same visitors and scheduled steps as pairs. Length grouping can alter their order. See [name and argument traces](short.md) and [profile replies across histories](replies/README.md).
 
 The longer training time, data mix and supervision all change between query and pairs. A gain on these panels cannot establish the effect of data volume alone. The same cases were examined during development. Seed 731 is exploratory. A single paraphrase per profile combination in training does not establish generalization.
 
