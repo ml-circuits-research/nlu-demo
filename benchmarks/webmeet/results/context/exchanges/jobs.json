@@ -1,0 +1,42 @@
+{
+  "phases": {
+    "failedPreparation": [
+      "gpu-bcfe011cfdf7",
+      "gpu-400f2eba59db"
+    ],
+    "inventory": "gpu-17939e608945",
+    "reader": "gpu-fcaa22bdfd77",
+    "mixedTest": "gpu-e480dabc109a",
+    "failedAudit": "gpu-7561ea3f0713",
+    "tests": "gpu-e947b4f58eda"
+  },
+  "preparation": {
+    "input1": "gpu-1be25b61dfcf",
+    "input2": "gpu-af222b62794c",
+    "input3": "gpu-d845563427dd",
+    "input4": "gpu-8b1e46aae134",
+    "input5": "gpu-2322863ce9d1"
+  },
+  "training": {
+    "toolVSS input4": "gpu-dd365fcc494d",
+    "wireVSS input4": "gpu-1e3a324baf01",
+    "toolVSS input5": "gpu-2f23a5baf3de",
+    "wireVSS input5": "gpu-2db1c402ad5d"
+  },
+  "development": {
+    "toolVSS input4": {
+      "check": "gpu-27b095221f5f",
+      "visitors": "gpu-2732f292799b",
+      "knowledge": "gpu-a180cf8ae1a0",
+      "diagram": "gpu-4be3a5795c44",
+      "interruptions": "gpu-db0a4b34f3b0"
+    },
+    "wireVSS input4": {
+      "check": "gpu-e13ee98bcb98",
+      "visitors": "gpu-10bbfde0bfda",
+      "knowledge": "gpu-3081dce4b1ba",
+      "diagram": "gpu-272e36290cd5",
+      "interruptions": "gpu-25f659ca9a31"
+    }
+  }
+}
