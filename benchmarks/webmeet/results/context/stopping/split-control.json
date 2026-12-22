@@ -1,0 +1,153 @@
+{
+  "wireVSS-control16-split": {
+    "raw": "split-control/visitors/wireVSS-control16-split.jsonl",
+    "sha": "fb0ec6688c1b429e97629341871d1b1f0944780e1581459f21e3a98b0d0116f3",
+    "weights": "b0cf36bb49d5ee1b18cbaac9724ea751cac8f746bad498d5cd523a0e2296270e",
+    "counts": {
+      "scheduled": 540,
+      "attempted": 529,
+      "blocked": 9,
+      "verified": 497,
+      "opposite": 193,
+      "right": 250,
+      "pastTraining": 9,
+      "pastRepeated": 0,
+      "pastCommitted": 9,
+      "over20": 3,
+      "over20Committed": 3,
+      "slowVerified": 3,
+      "maxDecisions": 39,
+      "failuresOnVerified": 247
+    },
+    "histogram": {
+      "3": 37,
+      "4": 258,
+      "5": 136,
+      "6": 48,
+      "12": 2,
+      "20": 1,
+      "8": 11,
+      "7": 20,
+      "10": 3,
+      "14": 3,
+      "9": 3,
+      "0": 11,
+      "15": 1,
+      "35": 1,
+      "17": 1,
+      "22": 1,
+      "39": 1,
+      "11": 1,
+      "2": 1
+    },
+    "callsAfterTrainingMaximum": {
+      "tool.profile-infer": 80,
+      "tool.profile-ask": 9,
+      "tool.profile-observe": 2
+    },
+    "errors": {
+      "committed": 9
+    },
+    "long": [
+      {
+        "visitor": "dev-008",
+        "turn": 1,
+        "decisions": 20,
+        "observations": 17,
+        "distinct": 17,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-020",
+        "turn": 5,
+        "decisions": 14,
+        "observations": 11,
+        "distinct": 11,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-observe",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-041",
+        "turn": 1,
+        "decisions": 15,
+        "observations": 12,
+        "distinct": 12,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-045",
+        "turn": 1,
+        "decisions": 14,
+        "observations": 11,
+        "distinct": 11,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-045",
+        "turn": 2,
+        "decisions": 35,
+        "observations": 32,
+        "distinct": 32,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-050",
+        "turn": 5,
+        "decisions": 14,
+        "observations": 11,
+        "distinct": 11,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-058",
+        "turn": 4,
+        "decisions": 17,
+        "observations": 14,
+        "distinct": 14,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-062",
+        "turn": 5,
+        "decisions": 22,
+        "observations": 19,
+        "distinct": 19,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      },
+      {
+        "visitor": "dev-080",
+        "turn": 3,
+        "decisions": 39,
+        "observations": 36,
+        "distinct": 36,
+        "status": "committed",
+        "error": null,
+        "firstAfter": "tool.profile-infer",
+        "last": "tool.profile-ask"
+      }
+    ]
+  }
+}
