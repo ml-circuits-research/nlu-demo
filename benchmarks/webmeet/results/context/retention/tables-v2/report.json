@@ -1,0 +1,126 @@
+{
+  "toolVSS-tables100-sum": {
+    "raw": "f40f3bdbf581a9191f2d00798baa03736f086fc3e81ec7cc657d653aaf2840d9",
+    "weights": "5c91fd4d2dc969cdc2ba85b6f96abe6fa93af36d07858e0fa7549b7fffb51a33",
+    "changes": {
+      "missing-missing": 108,
+      "opposite-opposite": 173,
+      "right-right": 256,
+      "missing-opposite": 2,
+      "opposite-neutral": 1
+    },
+    "times": {},
+    "exampleFields": [
+      "visitor",
+      "slot",
+      "dimension",
+      "reply",
+      "final",
+      "active (slot, score, basis)"
+    ],
+    "losses": []
+  },
+  "wireVSS-tables100-copied": {
+    "raw": "5fc22aacce30106d7e93ed0b675b9a764a2ea598d192faefd07cf8e020a9602c",
+    "weights": "7fb577a19d9ce2344b6833d41daba436e3d48146e636039db5a7ce92803dd671",
+    "changes": {
+      "opposite-opposite": 192,
+      "right-right": 265,
+      "missing-missing": 77,
+      "right-neutral": 4,
+      "missing-opposite": 1,
+      "opposite-neutral": 1
+    },
+    "times": {
+      "later": 2,
+      "inferred": 1,
+      "earlier": 2
+    },
+    "exampleFields": [
+      "visitor",
+      "slot",
+      "dimension",
+      "reply",
+      "final",
+      "active (slot, score, basis)"
+    ],
+    "losses": [
+      [
+        "dev-034",
+        3,
+        "experiment",
+        2,
+        3,
+        [
+          [
+            3,
+            2,
+            "stated"
+          ],
+          [
+            5,
+            4,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-064",
+        5,
+        "security",
+        2,
+        3,
+        [
+          [
+            2,
+            4,
+            "stated"
+          ],
+          [
+            5,
+            2,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-071",
+        3,
+        "lead",
+        2,
+        3,
+        [
+          [
+            1,
+            4,
+            "stated"
+          ],
+          [
+            3,
+            2,
+            "stated"
+          ]
+        ]
+      ],
+      [
+        "dev-105",
+        3,
+        "community",
+        2,
+        3,
+        [
+          [
+            3,
+            2,
+            "stated"
+          ],
+          [
+            4,
+            4,
+            "inferred"
+          ]
+        ]
+      ]
+    ]
+  }
+}
