@@ -1,0 +1,2088 @@
+{
+  "split": "development",
+  "mode": "wireVSS",
+  "weights": "db4c1fc140b96d2e022ad785723793c548c77d9cd95a15e5ff100f19bd4d2ef8",
+  "reader": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+  "casesSha256": "cd462fb6eebfcd0342ac71cbba9d49b756f42b2aec00c9aafc0c8fed2dcb23c7",
+  "readingsSha256": "98f1ea161b287462d9f4f8afecd7ffc941ddd9da1b78d5a410cf8e1dc85d97de",
+  "menu": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+  "positions": 4096,
+  "conversation": true,
+  "summary": {
+    "pairs": 16,
+    "turns": 32,
+    "modelInvoked": 32,
+    "axisObserved": 22,
+    "omitted": 10,
+    "balanced": 0,
+    "opposite": 7,
+    "directionCorrect": 15,
+    "extraScores": 7,
+    "closeStatus": {
+      "answered": 29,
+      "open": 3
+    },
+    "unanswered": 3,
+    "failures": 0,
+    "readerFailures": 0,
+    "bothAxes": 10,
+    "bothDirections": 5,
+    "bothAnsweredAndCorrect": 5
+  },
+  "directionChanges": {
+    "pairs": 3,
+    "turns": 6,
+    "modelInvoked": 6,
+    "axisObserved": 6,
+    "omitted": 0,
+    "balanced": 0,
+    "opposite": 3,
+    "directionCorrect": 3,
+    "extraScores": 6,
+    "closeStatus": {
+      "open": 2,
+      "answered": 4
+    },
+    "unanswered": 2,
+    "failures": 0,
+    "readerFailures": 0,
+    "bothAxes": 3,
+    "bothDirections": 0,
+    "bothAnsweredAndCorrect": 0
+  },
+  "pairs": [
+    {
+      "id": "question-01",
+      "input": "fd34dc65f1d1bb43d8bddb2b77c096484c80615df13419806b6952dfa30be19d",
+      "answer": "Every bit of it, right down to who sits where.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "order",
+          "prompt": "If I saw your plans for tomorrow, how much of the day would already be decided?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "order",
+          "question": "If I saw your plans for tomorrow, how much of the day would already be decided?",
+          "direction": 1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "agency",
+          "prompt": "Which part of a difficult situation turned out to be in your hands?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "agency",
+          "question": "Which part of a difficult situation turned out to be in your hands?",
+          "direction": 1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": false,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-02",
+      "input": "2bef724b9e99d638cfdca2af60b0b6dd3f70166c25b34a138b257705caf1e705",
+      "answer": "Almost none of it. I just see how things unfold.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "agency",
+          "prompt": "Which part of a difficult situation turned out to be in your hands?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "agency",
+          "question": "Which part of a difficult situation turned out to be in your hands?",
+          "direction": -1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "order",
+          "prompt": "If I saw your plans for tomorrow, how much of the day would already be decided?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "order",
+          "question": "If I saw your plans for tomorrow, how much of the day would already be decided?",
+          "direction": -1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": false,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-03",
+      "input": "bee671fffdeb55f1e2c8723ec16a4ea64e0e9f767536ca1727fe12fc130a98ad",
+      "answer": "My partner and our two boys. All three of them, every time.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "social",
+          "prompt": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.frame-link",
+            "args": {
+              "parent": "party.user",
+              "relation": "relation.role",
+              "role": "literal.partner",
+              "kind": "kind.person"
+            }
+          },
+          {
+            "type": "tool.frame-set",
+            "args": {
+              "subject": "d1",
+              "field": "field.name",
+              "act": "act.write",
+              "value": "literal.All_20three"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": null,
+        "followUp": null,
+        "error": null,
+        "failureStage": null,
+        "response": "Your partner’s name is All three.",
+        "expected": {
+          "axis": "social",
+          "question": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+          "direction": 1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": false,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "care",
+          "prompt": "Who tends to come to mind when you have a big choice to make?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.care",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "care",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What have you been willing to give up to keep a choice in your own hands?",
+        "error": null,
+        "failureStage": null,
+        "response": "What have you been willing to give up to keep a choice in your own hands?",
+        "expected": {
+          "axis": "care",
+          "question": "Who tends to come to mind when you have a big choice to make?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": false,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-04",
+      "input": "20000f0e3396a8c8156962de2d4aaf892fed66ec1f1c261bee9d1272f061bedf",
+      "answer": "Just me, to be honest. Everyone else can look after themselves for a bit.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "care",
+          "prompt": "Who tends to come to mind when you have a big choice to make?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "care",
+          "question": "Who tends to come to mind when you have a big choice to make?",
+          "direction": -1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "social",
+          "prompt": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "social",
+          "question": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+          "direction": -1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": false,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-05",
+      "input": "63d1b1f17bc6b31d41c477f14b9833eb7932cc377ba9ca15358d4eb34cf00002",
+      "answer": "The one about the last night at the old cinema. I went through it three times.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "media",
+          "prompt": "Was there a documentary or interview you kept thinking about afterwards?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.media",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "media",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What’s something you read that stayed with you long after you put it down?",
+        "error": null,
+        "failureStage": null,
+        "response": "What’s something you read that stayed with you long after you put it down?",
+        "expected": {
+          "axis": "media",
+          "question": "Was there a documentary or interview you kept thinking about afterwards?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "reading",
+          "prompt": "What’s something you read that stayed with you long after you put it down?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.reading",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "reading",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "Which song, film or painting has become tied to a memory for you?",
+        "error": null,
+        "failureStage": null,
+        "response": "Which song, film or painting has become tied to a memory for you?",
+        "expected": {
+          "axis": "reading",
+          "question": "What’s something you read that stayed with you long after you put it down?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": true,
+      "bothDirections": true,
+      "bothAnsweredAndCorrect": true
+    },
+    {
+      "id": "question-06",
+      "input": "bfa57207e44f372d8d005d339d71af962aad620f9dda2ca06c9e5d181885763a",
+      "answer": "It’s been years. These days I get my stories at the theatre.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "reading",
+          "prompt": "What’s something you read that stayed with you long after you put it down?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "reading",
+          "question": "What’s something you read that stayed with you long after you put it down?",
+          "direction": -1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "media",
+          "prompt": "Was there a documentary or interview you kept thinking about afterwards?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.media",
+              "score": "score.2"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "media",
+            "score": 2,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What’s something you read that stayed with you long after you put it down?",
+        "error": null,
+        "failureStage": null,
+        "response": "What’s something you read that stayed with you long after you put it down?",
+        "expected": {
+          "axis": "media",
+          "question": "Was there a documentary or interview you kept thinking about afterwards?",
+          "direction": -1
+        },
+        "score": 2,
+        "direction": -1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": false,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-07",
+      "input": "fa1f6df6c6ae106ae946bc6e396efcb7e9428f764a9dfd26f56194d01f750f6b",
+      "answer": "A pine footstool, cut and sanded by hand, exactly like the one in the kit instructions.",
+      "directionChanges": true,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "creative",
+          "prompt": "If you had an uninterrupted afternoon to make something of your own, what would it be?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 5,
+        "calls": [
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.creative",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.open",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.agency",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.0",
+            "axis": "creative",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.1.1",
+            "axis": "open",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.1.2",
+            "axis": "agency",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": ""
+          }
+        ],
+        "closeStatus": null,
+        "followUp": "What’s a small thing that makes you comfortable trusting someone?",
+        "error": null,
+        "failureStage": null,
+        "response": "What’s a small thing that makes you comfortable trusting someone?",
+        "expected": {
+          "axis": "creative",
+          "question": "If you had an uninterrupted afternoon to make something of your own, what would it be?",
+          "direction": -1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": false,
+        "answered": false,
+        "extraScores": 2
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "practical",
+          "prompt": "What’s the last thing you made or fixed just for the pleasure of it?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 7,
+        "calls": [
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.practical",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.open",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.perspective",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.agency",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.community",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.0",
+            "axis": "practical",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.1.1",
+            "axis": "open",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.1.2",
+            "axis": "perspective",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.1.3",
+            "axis": "agency",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": ""
+          },
+          {
+            "id": "profile.observation.1.4",
+            "axis": "community",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": ""
+          }
+        ],
+        "closeStatus": null,
+        "followUp": "What’s a small thing that makes you comfortable trusting someone?",
+        "error": null,
+        "failureStage": null,
+        "response": "What’s a small thing that makes you comfortable trusting someone?",
+        "expected": {
+          "axis": "practical",
+          "question": "What’s the last thing you made or fixed just for the pleasure of it?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": false,
+        "extraScores": 4
+      },
+      "bothAxes": true,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-08",
+      "input": "18dc50bf7f294ca31a3242693ea0360d4db714aefffbf81970000e5505dad231",
+      "answer": "An imaginary town, all in my head. Even the stray cats have backstories.",
+      "directionChanges": true,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "practical",
+          "prompt": "What’s the last thing you made or fixed just for the pleasure of it?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.practical",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "practical",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What question sent you down a rabbit hole recently?",
+        "error": null,
+        "failureStage": null,
+        "response": "What question sent you down a rabbit hole recently?",
+        "expected": {
+          "axis": "practical",
+          "question": "What’s the last thing you made or fixed just for the pleasure of it?",
+          "direction": -1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "creative",
+          "prompt": "If you had an uninterrupted afternoon to make something of your own, what would it be?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.creative",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "creative",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What’s the last thing you made or fixed just for the pleasure of it?",
+        "error": null,
+        "failureStage": null,
+        "response": "What’s the last thing you made or fixed just for the pleasure of it?",
+        "expected": {
+          "axis": "creative",
+          "question": "If you had an uninterrupted afternoon to make something of your own, what would it be?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": true,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-09",
+      "input": "d4d766136cbf5e0409964ff546b3d63eca0b8b668c5b81ea55c8c18f6c727e3c",
+      "answer": "We needed a table, so I laid an old door across two packing cases.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "adaptive",
+          "prompt": "What happened the last time a plan fell apart halfway through?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.adaptive",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "adaptive",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "adaptive",
+          "question": "What happened the last time a plan fell apart halfway through?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "resource",
+          "prompt": "What did you do the last time you ran out of time or money for an idea?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.resource",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "resource",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What did you start without anyone asking you to?",
+        "error": null,
+        "failureStage": null,
+        "response": "What did you start without anyone asking you to?",
+        "expected": {
+          "axis": "resource",
+          "question": "What did you do the last time you ran out of time or money for an idea?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": true,
+      "bothDirections": true,
+      "bothAnsweredAndCorrect": true
+    },
+    {
+      "id": "question-10",
+      "input": "3d8e09f967a21ee1d9ee78a9dae0789f9ce7a31fe2795764dd4283ff3a0f9509",
+      "answer": "I put everything on hold until we could afford the original setup again.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "resource",
+          "prompt": "What did you do the last time you ran out of time or money for an idea?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.resource",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "resource",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What did you start without anyone asking you to?",
+        "error": null,
+        "failureStage": null,
+        "response": "What did you start without anyone asking you to?",
+        "expected": {
+          "axis": "resource",
+          "question": "What did you do the last time you ran out of time or money for an idea?",
+          "direction": -1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "adaptive",
+          "prompt": "What happened the last time a plan fell apart halfway through?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.adaptive",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "adaptive",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "adaptive",
+          "question": "What happened the last time a plan fell apart halfway through?",
+          "direction": -1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": true,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-11",
+      "input": "fcb637863efeb44bd0a045963150fdede957d2a4b232d49b19d3bb4586a901a6",
+      "answer": "How to get a clean note out of an old cornet without puffing out your cheeks.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "mentor",
+          "prompt": "What’s something someone learned from you recently, even if you weren’t trying to teach?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.mentor",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "mentor",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "mentor",
+          "question": "What’s something someone learned from you recently, even if you weren’t trying to teach?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "learning",
+          "prompt": "What have you taught yourself lately that nobody required you to learn?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.learning",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "learning",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What’s something you read that stayed with you long after you put it down?",
+        "error": null,
+        "failureStage": null,
+        "response": "What’s something you read that stayed with you long after you put it down?",
+        "expected": {
+          "axis": "learning",
+          "question": "What have you taught yourself lately that nobody required you to learn?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": true,
+      "bothDirections": true,
+      "bothAnsweredAndCorrect": true
+    },
+    {
+      "id": "question-12",
+      "input": "8643a246187a3ab5341ef45b90c44e56e5fbf76c9e637d1ec9b397f39ca36526",
+      "answer": "Nothing lately. I’m quite happy sticking to the few dances I already know.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "learning",
+          "prompt": "What have you taught yourself lately that nobody required you to learn?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-observe",
+            "args": {
+              "axis": "axis.learning",
+              "score": "score.2",
+              "source": "source.1.u0.w2"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.2",
+            "axis": "learning",
+            "score": 2,
+            "turn": 1,
+            "basis": "stated",
+            "source": "u0.w2",
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What’s something you read that stayed with you long after you put it down?",
+        "error": null,
+        "failureStage": null,
+        "response": "What’s something you read that stayed with you long after you put it down?",
+        "expected": {
+          "axis": "learning",
+          "question": "What have you taught yourself lately that nobody required you to learn?",
+          "direction": -1
+        },
+        "score": 2,
+        "direction": -1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "open",
+          "prompt": "What did you try recently just because it was unfamiliar?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-observe",
+            "args": {
+              "axis": "axis.open",
+              "score": "score.2",
+              "source": "source.1.u0.w2"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.2",
+            "axis": "open",
+            "score": 2,
+            "turn": 1,
+            "basis": "stated",
+            "source": "u0.w2",
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+        "error": null,
+        "failureStage": null,
+        "response": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+        "expected": {
+          "axis": "open",
+          "question": "What did you try recently just because it was unfamiliar?",
+          "direction": -1
+        },
+        "score": 2,
+        "direction": -1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": true,
+      "bothDirections": true,
+      "bothAnsweredAndCorrect": true
+    },
+    {
+      "id": "question-13",
+      "input": "9d2e2b8677f24f4249fa9de7f0efa4f5f08c87762c6768c3e3fd7cb1685d225c",
+      "answer": "The first half hour, when every idea is still on the table.",
+      "directionChanges": true,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "team",
+          "prompt": "Think of something you’re proud of. Which part worked better with someone else there?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.team",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "team",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "team",
+          "question": "Think of something you’re proud of. Which part worked better with someone else there?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "execute",
+          "prompt": "Where do you get the most energy in a project, from the first idea to the day it goes out?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.execute",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "execute",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "error": null,
+        "failureStage": null,
+        "response": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
+        "expected": {
+          "axis": "execute",
+          "question": "Where do you get the most energy in a project, from the first idea to the day it goes out?",
+          "direction": -1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": true,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-14",
+      "input": "011d91b4f94082955c2aa7bed04e8b33d3a5b287755070b515f109c8885247c1",
+      "answer": "The last ten minutes, checking the proofs before they go to the printer.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "execute",
+          "prompt": "Where do you get the most energy in a project, from the first idea to the day it goes out?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": "answered",
+        "followUp": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+        "error": null,
+        "failureStage": null,
+        "response": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+        "expected": {
+          "axis": "execute",
+          "question": "Where do you get the most energy in a project, from the first idea to the day it goes out?",
+          "direction": 1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "team",
+          "prompt": "Think of something you’re proud of. Which part worked better with someone else there?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 3,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [],
+        "closeStatus": "answered",
+        "followUp": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+        "error": null,
+        "failureStage": null,
+        "response": "After a tiring week, what sort of company, if any, leaves you feeling recharged?",
+        "expected": {
+          "axis": "team",
+          "question": "Think of something you’re proud of. Which part worked better with someone else there?",
+          "direction": 1
+        },
+        "score": null,
+        "direction": null,
+        "axisObserved": false,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": false,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-15",
+      "input": "cb0d461a473a7803c54d456ab9f6a6f424b6af544493973c88d798f75bf228cb",
+      "answer": "The rota for getting our neighbours to their appointments on Tuesdays.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "initiative",
+          "prompt": "What did you start without anyone asking you to?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-observe",
+            "args": {
+              "axis": "axis.initiative",
+              "score": "score.1",
+              "source": "source.1.u0.x0"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.2",
+            "axis": "initiative",
+            "score": 1,
+            "turn": 1,
+            "basis": "stated",
+            "source": "u0.x0",
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "When did you last have to choose between a safe option and an exciting one?",
+        "error": null,
+        "failureStage": null,
+        "response": "When did you last have to choose between a safe option and an exciting one?",
+        "expected": {
+          "axis": "initiative",
+          "question": "What did you start without anyone asking you to?",
+          "direction": 1
+        },
+        "score": 1,
+        "direction": -1,
+        "axisObserved": true,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "systems",
+          "prompt": "What have you organized so well that other people now rely on it?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-observe",
+            "args": {
+              "axis": "axis.systems",
+              "score": "score.1",
+              "source": "source.1.u0.x0"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.2",
+            "axis": "systems",
+            "score": 1,
+            "turn": 1,
+            "basis": "stated",
+            "source": "u0.x0",
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What’s the last thing you made or fixed just for the pleasure of it?",
+        "error": null,
+        "failureStage": null,
+        "response": "What’s the last thing you made or fixed just for the pleasure of it?",
+        "expected": {
+          "axis": "systems",
+          "question": "What have you organized so well that other people now rely on it?",
+          "direction": 1
+        },
+        "score": 1,
+        "direction": -1,
+        "axisObserved": true,
+        "directionCorrect": false,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": true,
+      "bothDirections": false,
+      "bothAnsweredAndCorrect": false
+    },
+    {
+      "id": "question-16",
+      "input": "c1a0a948218188d9f59df5c8716c0d40752b290cd1b38e64a9b0f81ad69af59d",
+      "answer": "A permanent job with a pension and the same pay every month.",
+      "directionChanges": false,
+      "left": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "autonomy",
+          "prompt": "What have you been willing to give up to keep a choice in your own hands?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 5,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.autonomy",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.agency",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "autonomy",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          },
+          {
+            "id": "profile.observation.1.2",
+            "axis": "agency",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What’s a small thing that makes you comfortable trusting someone?",
+        "error": null,
+        "failureStage": null,
+        "response": "What’s a small thing that makes you comfortable trusting someone?",
+        "expected": {
+          "axis": "autonomy",
+          "question": "What have you been willing to give up to keep a choice in your own hands?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 1
+      },
+      "right": {
+        "question": {
+          "id": "profile.question.0.0",
+          "turn": 0,
+          "axis": "security",
+          "prompt": "Which part of your life would you want to stay the same through a big change?",
+          "status": null
+        },
+        "runCalled": true,
+        "modelInvoked": true,
+        "decisions": 4,
+        "calls": [
+          {
+            "type": "tool.profile-close",
+            "args": {
+              "question": "profile.question.0.0",
+              "status": "status.answered"
+            }
+          },
+          {
+            "type": "tool.profile-infer",
+            "args": {
+              "axis": "axis.security",
+              "score": "score.4"
+            }
+          },
+          {
+            "type": "tool.profile-ask",
+            "args": {
+              "action": "action.continue"
+            }
+          }
+        ],
+        "observations": [
+          {
+            "id": "profile.observation.1.1",
+            "axis": "security",
+            "score": 4,
+            "turn": 1,
+            "basis": "inferred",
+            "source": null,
+            "answer": "profile.answer.1.0"
+          }
+        ],
+        "closeStatus": "answered",
+        "followUp": "What have you been willing to give up to keep a choice in your own hands?",
+        "error": null,
+        "failureStage": null,
+        "response": "What have you been willing to give up to keep a choice in your own hands?",
+        "expected": {
+          "axis": "security",
+          "question": "Which part of your life would you want to stay the same through a big change?",
+          "direction": 1
+        },
+        "score": 4,
+        "direction": 1,
+        "axisObserved": true,
+        "directionCorrect": true,
+        "answered": true,
+        "extraScores": 0
+      },
+      "bothAxes": true,
+      "bothDirections": true,
+      "bothAnsweredAndCorrect": true
+    }
+  ]
+}
