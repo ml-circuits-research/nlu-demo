@@ -38,6 +38,8 @@ const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authore
   ??(extension&&Object.hasOwn(studies,extension[1])?extension:null)
 const counted=bulk?.[1]==='count104'
 let quantityBuild,quantityAssets
+const related=bulk?.[1]==='relation107'
+let relationBuild,relationAssets
 const scoreFit=choice==='profile43-lookup-731'
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
@@ -65,6 +67,7 @@ const hash=s=>createHash('sha256').update(s).digest('hex')
 assert.equal(hash(bytes),record.sha256)
 assert.equal(record.params.arm,arm)
 for(const key of ['quantityMenu','quantityOverlay'])assert.equal(Object.hasOwn(record.params,key),counted)
+for(const key of ['relationMenu','relationOverlay'])assert.equal(Object.hasOwn(record.params,key),related)
 assert.equal(pointer?record.params.mode:record.mode,mode)
 if(inputCondition){
   assert.equal(record.params.inputCondition,inputCondition)
@@ -148,6 +151,10 @@ if(inputCondition){
           assert.equal(JSON.parse(schedule).control,hash(await readFile(join(log,study.control,'schedule.json'))))
           if(['contrast','position','history'].includes(study.kind))
             assert.equal(JSON.parse(schedule)[study.kind].selection,hash(await readFile(join(log,bulk[1],'packs.json'))))
+          if(related){
+            relationBuild=await import('./relation107/build.mjs')
+            relationAssets=await relationBuild.registerRelation({info,schedule:JSON.parse(schedule),study})
+          }
           if(counted){
             quantityBuild=await import('./quantity104/build.mjs')
             quantityAssets=await quantityBuild.registerCount({info,schedule:JSON.parse(schedule),study})
@@ -209,6 +216,7 @@ if(inputCondition){
   assert(!cache,'These exchange fits were evaluated without a prefix cache')
 }else if(cohort!=='lexical-v1')assert.equal(record.params.corpus+'-'+record.params.context,choice)
 assert.equal(!!quantityAssets,counted,'Unregistered quantity contract')
+assert.equal(!!relationAssets,related,'Unregistered relation contract')
 const out=resolve(process.env.WEBMEET_REVIEW_DIR||resolve(repo,'runs','review'),name)
 await mkdir(dirname(out),{recursive:true})
 await mkdir(out)
@@ -322,6 +330,7 @@ if(inputCondition){
   assert.equal(spec.rvss,'23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c')
 }
 if(counted)await quantityBuild.putCount(studio,spec,quantityAssets,put)
+if(related)await relationBuild.putRelation(studio,spec,relationAssets,put)
 await writeFile(join(studio,'review.mjs'),'export default '+JSON.stringify(spec)+'\n')
 await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
 await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))
@@ -329,4 +338,5 @@ const session=await readFile(join(target,'session.mjs'))
 assert.equal(hash(session),orderedFiles?.session??controlSession)
 const route=await checkReview(target,mode,record.sha256)
 if(counted)await quantityBuild.verifyCount(studio,spec,quantityAssets)
+if(related)await relationBuild.verifyRelation(studio,spec,relationAssets)
 console.log(JSON.stringify({target,mode,arm,route,cache,circuits:spec.circuits,boundary:spec.partition?.name,vocabulary,book:hash(JSON.stringify(book)),bookFile:hash(await readFile(bookPath)),first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))

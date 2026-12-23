@@ -55,6 +55,11 @@ export async function loadPolicy(key,parse,stage){
       return reading.candidates[0].sop
     })
   }
+  if(review.relation){
+    const {activate}=await import('./tools/simulation/relation107/portable.mjs')
+    const adapter=await import('./tools/simulation/relation107/runtime.mjs')
+    await activate(runtime,review,load,adapter)
+  }
   if(review.quantity){
     const {installQuantity}=await import('./tools/simulation/quantity100/browser.mjs')
     await installQuantity(runtime,review,load)
