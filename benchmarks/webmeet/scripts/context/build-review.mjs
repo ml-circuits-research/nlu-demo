@@ -33,7 +33,11 @@ const experiment=/^(fit31|web31|blend31)-(input[145])-(contrast|random|backward|
 const explicit=/^references34-input4-(repeat|explicit)-(contrast)-(73[123])$/.exec(choice)
 const studies=JSON.parse(await readFile(new URL('../../../../../wireVM-webmeet/tools/simulation/mass38/drawing-studies.json',import.meta.url)))
 const studyKeys=Object.keys(studies)
+const extension=/^mass38-([a-z0-9]+)-731$/.exec(choice)
 const bulk=/^mass38-(initial|joint|query|pilot|pairs|arrows|names|lookup|authored|balanced45|mixed51|named51|relabel54|trunk59|align66|compose71|plain72|prefix73|base77|reading77|order74|segments81|intents85|opening86|blend86|endpoints91|units91|targets94|pairs96|position98)-731$/.exec(choice)
+  ??(extension&&Object.hasOwn(studies,extension[1])?extension:null)
+const counted=bulk?.[1]==='count104'
+let quantityBuild,quantityAssets
 const scoreFit=choice==='profile43-lookup-731'
 const pointer=choice==='profile37-pointer-731'
 const balanced=/^balanced34-(repeat|scene)-(existing|expanded)-(73[123])$/.exec(choice)
@@ -60,6 +64,7 @@ const bytes=await readFile((pointer?join(repo,'models',mode,'weights/candidates'
 const hash=s=>createHash('sha256').update(s).digest('hex')
 assert.equal(hash(bytes),record.sha256)
 assert.equal(record.params.arm,arm)
+for(const key of ['quantityMenu','quantityOverlay'])assert.equal(Object.hasOwn(record.params,key),counted)
 assert.equal(pointer?record.params.mode:record.mode,mode)
 if(inputCondition){
   assert.equal(record.params.inputCondition,inputCondition)
@@ -141,8 +146,12 @@ if(inputCondition){
         if(study){
           const log=join(repo,'tests/lineage/simulation')
           assert.equal(JSON.parse(schedule).control,hash(await readFile(join(log,study.control,'schedule.json'))))
-          if(study.kind==='contrast'||study.kind==='position')
+          if(['contrast','position','history'].includes(study.kind))
             assert.equal(JSON.parse(schedule)[study.kind].selection,hash(await readFile(join(log,bulk[1],'packs.json'))))
+          if(counted){
+            quantityBuild=await import('./quantity104/build.mjs')
+            quantityAssets=await quantityBuild.registerCount({info,schedule:JSON.parse(schedule),study})
+          }
         }
         if(bulk[1]==='units91')assert.equal(p.unitCases,JSON.parse(schedule).units.manifest)
         if(p.composeKnowledge){
@@ -199,6 +208,7 @@ if(inputCondition){
   }else assert.equal(record.params.corpus,'interleaved')
   assert(!cache,'These exchange fits were evaluated without a prefix cache')
 }else if(cohort!=='lexical-v1')assert.equal(record.params.corpus+'-'+record.params.context,choice)
+assert.equal(!!quantityAssets,counted,'Unregistered quantity contract')
 const out=resolve(process.env.WEBMEET_REVIEW_DIR||resolve(repo,'runs','review'),name)
 await mkdir(dirname(out),{recursive:true})
 await mkdir(out)
@@ -311,10 +321,12 @@ if(inputCondition){
   spec.rvss=release.files['nlu/rvss.zip'].sha256
   assert.equal(spec.rvss,'23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c')
 }
+if(counted)await quantityBuild.putCount(studio,spec,quantityAssets,put)
 await writeFile(join(studio,'review.mjs'),'export default '+JSON.stringify(spec)+'\n')
 await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
 await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))
 const session=await readFile(join(target,'session.mjs'))
 assert.equal(hash(session),orderedFiles?.session??controlSession)
 const route=await checkReview(target,mode,record.sha256)
+if(counted)await quantityBuild.verifyCount(studio,spec,quantityAssets)
 console.log(JSON.stringify({target,mode,arm,route,cache,circuits:spec.circuits,boundary:spec.partition?.name,vocabulary,book:hash(JSON.stringify(book)),bookFile:hash(await readFile(bookPath)),first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))

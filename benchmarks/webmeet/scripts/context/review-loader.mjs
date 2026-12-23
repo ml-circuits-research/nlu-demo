@@ -55,6 +55,10 @@ export async function loadPolicy(key,parse,stage){
       return reading.candidates[0].sop
     })
   }
+  if(review.quantity){
+    const {installQuantity}=await import('./tools/simulation/quantity100/browser.mjs')
+    await installQuantity(runtime,review,load)
+  }
   if(menu.dataset!==review.menu||menu.ops.length!==72)throw Error('Wrong review menu')
   stage('Review '+item.mode+' '+arm+' '+files['candidate.zip'].slice(0,12))
   const policy=await openStrategy(item.mode,{runtime,item,reusePrefix:review.reusePrefix,load:name=>load(name===item.name+'.zip'?'candidate.zip':name)})
