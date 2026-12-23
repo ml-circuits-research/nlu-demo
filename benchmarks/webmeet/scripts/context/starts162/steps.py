@@ -1,7 +1,8 @@
 """A drawing judged by its steps, not as all or nothing.
 usage: steps.py CASES.jsonl NAME=RESULT.json [NAME=RESULT.json ...]      CASES is - for the test of changes to a prepared drawing
 RESULT.json is the table written by evaluate.sh. A step is one node or one arrow that the expected drawing adds to
-the starting one or takes away from it. In the test of changes it is also a colour, a shape, a size or a name.
+the starting one or takes away from it. Where a case states colours and shapes, and in the test of changes, it is
+also a colour, a shape, a size or a name.
   succeeded  the requested step is on the drawing
   ignored    the requested step is missing and nothing stands in its place
   wrong      something else was done: a node or an arrow that was not asked for (a wrong name and a reversed
@@ -20,6 +21,16 @@ def steps(case, row):
         done += made; wrong += unasked+lost
         # A wrong name or a reversed arrow stands in the place of a requested step: that step is wrong, not ignored.
         ignored += missing-min(len(add-now), unasked)
+    # Colour and shape, where the case states them: a requested change is a step; any other change of look is wrong.
+    for name, (colour, shape) in (row.get('wanted') or {}).items():
+        have = row['look'].get(name)
+        if have is None: continue
+        for value, got_value, start_value in ((colour, have[0], 'grey'), (shape, have[1], 'rounded')):
+            if value != start_value:
+                if got_value == value: done += 1
+                elif got_value == start_value: ignored += 1
+                else: wrong += 1
+            elif got_value != start_value: wrong += 1
     return done, ignored, wrong
 def table(cases, results):
     yield '| Model | steps | succeeded | ignored | wrong | score | whole drawings |'
