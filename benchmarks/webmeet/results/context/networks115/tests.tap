@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: permuting insertion order leaves semantic hits intact and strict equality false
+ok 1 - permuting insertion order leaves semantic hits intact and strict equality false
+  ---
+  duration_ms: 5.49852
+  type: 'test'
+  ...
+# Subtest: direction, absent endpoints and extra arrows are distinct
+ok 2 - direction, absent endpoints and extra arrows are distinct
+  ---
+  duration_ms: 4.240438
+  type: 'test'
+  ...
+# Subtest: unrequested or missing new-object properties invalidate content independently
+ok 3 - unrequested or missing new-object properties invalidate content independently
+  ---
+  duration_ms: 2.703091
+  type: 'test'
+  ...
+# Subtest: strict board, exact focus and clean completion are separate
+ok 4 - strict board, exact focus and clean completion are separate
+  ---
+  duration_ms: 3.967061
+  type: 'test'
+  ...
+# Subtest: no-edit acknowledgement and losses after proposed deletion
+ok 5 - no-edit acknowledgement and losses after proposed deletion
+  ---
+  duration_ms: 0.793185
+  type: 'test'
+  ...
+# Subtest: missing and excluded observations retain assigned effects
+ok 6 - missing and excluded observations retain assigned effects
+  ---
+  duration_ms: 0.621168
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 201.231226
