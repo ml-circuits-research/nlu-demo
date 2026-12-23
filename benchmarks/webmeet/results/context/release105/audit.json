@@ -1,0 +1,457 @@
+{
+  "scope": "Visible evidence only. Static check on actual review builds and completed Page recordings.",
+  "direct": {
+    "decomposition90/assembly": "4362c9731ec3d9cedd8304a1a635b3f1b385ebd077f2e8e1dcc22cf36fe4e066",
+    "decomposition90/study92": "c61bd1c67a2c4563ccc0049690e994f3f352f3b94e825845d53b59df088d49c8",
+    "decomposition90/study93": "450c5b06d904b8e359ec61fbcdd11c86c95f72243f3ce71033463f510f945ae2",
+    "decomposition90/study102": "975e8843e4fb36bf5e23f1cfae920b20713cdc0522d6301253e3287af94d5547",
+    "exchanges/panel": "150a70e45a55e65540164fefa693653b0f8d21d7758bcfc3d2a22490e52b3e6e",
+    "parameters79/measure": "114f40131ff48f0d9bea8953268032061d6b0aa31908ffe9761ce14777e06837",
+    "lookup41/evaluate": "5481fd4c73adfdc4a3875f558c42e820b6bc77c6f8e0dfb9592632fb8c1784e5"
+  },
+  "sessions": [
+    {
+      "name": "pairs96-wirevss-lead",
+      "expected": "debc8ec233996e9bf281fabec1898ee6e1a35b2aa449d187ceaa617f1d07c124",
+      "rejected": "17ea65d912e383bcb9cf94f2b84b1ebc72d1352c7b1c66137e901dba0732c88d",
+      "error": "df6787448404fba9c061657cac7532e37eacd7be540c834a45f3a2c7382d1442"
+    },
+    {
+      "name": "pairs96-wirevss-reference",
+      "expected": "debc8ec233996e9bf281fabec1898ee6e1a35b2aa449d187ceaa617f1d07c124",
+      "final": {
+        "mode": "wireVSS",
+        "weights": "debc8ec233996e9bf281fabec1898ee6e1a35b2aa449d187ceaa617f1d07c124",
+        "session": "da88e35f1f39afbd8e9345565726424ecbd830cc78b96a6ca0580fd101b5c1d3",
+        "studio": "8243b2770999bd0dc1b4f8c71d7bb003f22d2f43915c00d66bea93020270405f",
+        "loader": "1cda116825384467ec4f0ec15a86c5d6afc01a6ec075fe4d452a4a0571c74884",
+        "review": "8aa6c9a2fed429107dd4fceb87358fa58fdd80f1af894088d5d3a75d81054c8f"
+      },
+      "smoke": "c7c21db1037cf2e6c4b05b3fed6fa99a4e80fca90d25b86362d8b37f14ad5644"
+    },
+    {
+      "name": "pairs96-joint105",
+      "expected": "debc8ec233996e9bf281fabec1898ee6e1a35b2aa449d187ceaa617f1d07c124",
+      "final": {
+        "mode": "wireVSS",
+        "weights": "debc8ec233996e9bf281fabec1898ee6e1a35b2aa449d187ceaa617f1d07c124",
+        "session": "da88e35f1f39afbd8e9345565726424ecbd830cc78b96a6ca0580fd101b5c1d3",
+        "studio": "8243b2770999bd0dc1b4f8c71d7bb003f22d2f43915c00d66bea93020270405f",
+        "loader": "1cda116825384467ec4f0ec15a86c5d6afc01a6ec075fe4d452a4a0571c74884",
+        "review": "f010590051e53ba73c88917ed35f09c07ef07842b299cb6857d167724e26601a"
+      },
+      "actual": {
+        "stories": {
+          "weights": "debc8ec233996e9bf281fabec1898ee6e1a35b2aa449d187ceaa617f1d07c124",
+          "raw": "a3b2035eddd6f936eb3d4a9d1c24337bd129d02f20866c12678e330ac1bc7b08"
+        },
+        "owner": {
+          "weights": "debc8ec233996e9bf281fabec1898ee6e1a35b2aa449d187ceaa617f1d07c124",
+          "raw": "982c39674894931ed17a502913226186c9945d40f399eb9ea3c7d037a4541104"
+        }
+      }
+    },
+    {
+      "name": "targets94-joint105",
+      "expected": "819e72cda1ea87ccbc2b24a70ab184a242b12583b113ce33933d9217464900a1",
+      "final": {
+        "mode": "wireVSS",
+        "weights": "819e72cda1ea87ccbc2b24a70ab184a242b12583b113ce33933d9217464900a1",
+        "session": "da88e35f1f39afbd8e9345565726424ecbd830cc78b96a6ca0580fd101b5c1d3",
+        "studio": "8243b2770999bd0dc1b4f8c71d7bb003f22d2f43915c00d66bea93020270405f",
+        "loader": "1cda116825384467ec4f0ec15a86c5d6afc01a6ec075fe4d452a4a0571c74884",
+        "review": "ee3a3c172dc52892ddc52a5e19c5c53bc6c702d3ae6a49497182320ddddea005"
+      },
+      "actual": {
+        "stories": {
+          "weights": "819e72cda1ea87ccbc2b24a70ab184a242b12583b113ce33933d9217464900a1",
+          "raw": "d45d6a9d59a0a9e7f990f359a837fde6ff614ba1d22b06d8ed6f2ad973eedc62"
+        },
+        "owner": {
+          "weights": "819e72cda1ea87ccbc2b24a70ab184a242b12583b113ce33933d9217464900a1",
+          "raw": "e4f30b1c9f2b20d08dc8934c2870b8b989efbcbb6bb07c93f0b591527e7c7d44"
+        }
+      }
+    }
+  ],
+  "lookup": [
+    {
+      "id": "independent-010",
+      "say": "The Steps label is wrong. It should read Stairs. Make the Quiet Car node large.",
+      "changes": [
+        {
+          "position": 1,
+          "circuit": 1,
+          "query": "The Steps",
+          "effective": "Steps",
+          "origin": null,
+          "basis": "complete label",
+          "matchesBefore": [
+            "obj1",
+            "obj2",
+            "obj3",
+            "obj4",
+            "obj5"
+          ],
+          "matchesAfter": [
+            "obj5"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.The_20Steps\n@t2 tool.draw-ask problem=$issue.which\n@t3 tool.draw-find query=$literal.the_20Quiet_20Car_20node\n@t4 tool.draw-set target=$obj1 property=$p.size value=$literal.large",
+      "after": "@t1 tool.draw-find query=$literal.The_20Steps\n@t2 tool.draw-rename target=$obj5 name=$literal.Stairs\n@t3 tool.draw-find query=$literal.the_20Quiet_20Car_20node\n@t4 tool.draw-set target=$obj1 property=$p.size value=$literal.large",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": true
+    },
+    {
+      "id": "independent-015",
+      "say": "I'd like Pump feeding Sink via an arrow. Draw the arrow to Tub from Hose. Add a third arrow running from Wellhead to Filter.",
+      "changes": [
+        {
+          "position": 4,
+          "circuit": 1,
+          "query": "Tub from Hose",
+          "effective": "Tub",
+          "origin": null,
+          "basis": "complete label",
+          "matchesBefore": [
+            "obj3",
+            "obj7"
+          ],
+          "matchesAfter": [
+            "obj7"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.Sink\n@t2 tool.draw-set target=$obj4 property=$p.shape value=$literal.arrow\n@t3 tool.draw-find query=$literal.Hose\n@t4 tool.draw-find query=$literal.Tub_20from_20Hose\n@t5 tool.draw-ask problem=$issue.target\n@t6 tool.draw-find query=$literal.Wellhead\n@t7 tool.draw-find query=$literal.Filter\n@t8 tool.draw-arrow from=$obj5 to=$obj6",
+      "after": "@t1 tool.draw-find query=$literal.Sink\n@t2 tool.draw-set target=$obj4 property=$p.shape value=$literal.arrow\n@t3 tool.draw-find query=$literal.Hose\n@t4 tool.draw-find query=$literal.Tub_20from_20Hose\n@t5 tool.draw-arrow from=$obj3 to=$obj7\n@t6 tool.draw-find query=$literal.Wellhead\n@t7 tool.draw-find query=$literal.Filter\n@t8 tool.draw-arrow from=$obj5 to=$obj6",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": false
+    },
+    {
+      "id": "independent-023",
+      "say": "Can you put an arrow pointing to Forge from Bellows? Tongs should point to Ember.",
+      "changes": [
+        {
+          "position": 2,
+          "query": "Forge from Bellows",
+          "effective": "Forge",
+          "origin": null,
+          "basis": "complete label",
+          "matchesBefore": [
+            "obj2",
+            "obj3"
+          ],
+          "matchesAfter": [
+            "obj2"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.Bellows\n@t2 tool.draw-find query=$literal.Forge_20from_20Bellows\n@t3 tool.draw-ask problem=$issue.target",
+      "after": "@t1 tool.draw-find query=$literal.Bellows\n@t2 tool.draw-find query=$literal.Forge_20from_20Bellows\n@t3 tool.draw-arrow from=$obj3 to=$obj2\n@t4 tool.draw-find query=$literal.Tongs\n@t5 tool.draw-find query=$literal.Ember\n@t6 tool.draw-arrow from=$obj4 to=$obj1",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": true
+    },
+    {
+      "id": "independent-024",
+      "say": "Use a cyan border for Rings. For Vows I'd go with a large node. Call Aisle \"Rose Walk\" instead.",
+      "changes": [
+        {
+          "position": 3,
+          "circuit": 2,
+          "query": "Rose Walk",
+          "effective": "Aisle",
+          "origin": null,
+          "basis": "complete label",
+          "matchesBefore": [],
+          "matchesAfter": [
+            "obj2"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.Rings\n@t2 tool.draw-set target=$obj3 property=$p.colour value=$literal.cyan\n@t3 tool.draw-find query=$literal.Rose_20Walk\n@t4 tool.draw-ask problem=$issue.target",
+      "after": "@t1 tool.draw-find query=$literal.Rings\n@t2 tool.draw-set target=$obj3 property=$p.colour value=$literal.cyan\n@t3 tool.draw-find query=$literal.Rose_20Walk\n@t4 tool.draw-rename target=$obj2 name=$literal.Aisle\n@t5 tool.draw-rename target=$obj2 name=$literal.Aisle",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": false
+    },
+    {
+      "id": "independent-076",
+      "say": "Please point Cable towards Motor with an arrow, label Bulb \"Test Lamp\" and give Plug a gold outline.",
+      "changes": [
+        {
+          "position": 4,
+          "circuit": 2,
+          "query": "Test Lamp",
+          "effective": "Bulb",
+          "origin": null,
+          "basis": "complete label",
+          "matchesBefore": [],
+          "matchesAfter": [
+            "obj2"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.Cable\n@t2 tool.draw-find query=$literal.Motor\n@t3 tool.draw-arrow from=$obj6 to=$obj5\n@t4 tool.draw-find query=$literal.Test_20Lamp\n@t5 tool.draw-ask problem=$issue.target\n@t6 tool.draw-find query=$literal.Plug\n@t7 tool.draw-set target=$obj3 property=$p.colour value=$literal.gold",
+      "after": "@t1 tool.draw-find query=$literal.Cable\n@t2 tool.draw-find query=$literal.Motor\n@t3 tool.draw-arrow from=$obj6 to=$obj5\n@t4 tool.draw-find query=$literal.Test_20Lamp\n@t5 tool.draw-rename target=$obj2 name=$literal.Bulb\n@t6 tool.draw-rename target=$obj2 name=$literal.Bulb\n@t7 tool.draw-find query=$literal.Plug\n@t8 tool.draw-set target=$obj3 property=$p.colour value=$literal.gold",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": false
+    },
+    {
+      "id": "independent-096",
+      "say": "Can we have an arrow to Sail from Mast and a large node for Hull?",
+      "changes": [
+        {
+          "position": 2,
+          "query": "Sail from Mast",
+          "effective": "Sail",
+          "origin": null,
+          "basis": "complete label",
+          "matchesBefore": [
+            "obj4",
+            "obj5"
+          ],
+          "matchesAfter": [
+            "obj4"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.Mast\n@t2 tool.draw-find query=$literal.Sail_20from_20Mast\n@t3 tool.draw-ask problem=$issue.target",
+      "after": "@t1 tool.draw-find query=$literal.Mast\n@t2 tool.draw-find query=$literal.Sail_20from_20Mast\n@t3 tool.draw-arrow from=$obj5 to=$obj4\n@t4 tool.draw-node name=$literal.Sail\n@t5 tool.draw-node name=$literal.Hull\n@t6 tool.draw-node name=$literal.Hull",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": false
+    },
+    {
+      "id": "dependent-002",
+      "say": "That Van box is actually our mobile repair shop, so rename it \"Bike Clinic\". Link Requests to Bike Clinic.",
+      "changes": [
+        {
+          "position": 1,
+          "circuit": 1,
+          "query": "That Van box",
+          "effective": "Van",
+          "origin": null,
+          "basis": "complete label",
+          "matchesBefore": [
+            "obj1",
+            "obj2",
+            "obj3"
+          ],
+          "matchesAfter": [
+            "obj2"
+          ]
+        },
+        {
+          "position": 4,
+          "circuit": 2,
+          "query": "Bike Clinic",
+          "effective": "Bike Clinic",
+          "origin": null,
+          "basis": "existing lookup",
+          "matchesBefore": [
+            "obj1"
+          ],
+          "matchesAfter": [
+            "obj2"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.That_20Van_20box\n@t2 tool.draw-ask problem=$issue.target\n@t3 tool.draw-find query=$literal.Requests\n@t4 tool.draw-find query=$literal.Link_20Requests\n@t5 tool.draw-arrow from=$obj1 to=$obj1\n@t6 tool.draw-arrow from=$obj1 to=$obj1",
+      "after": "@t1 tool.draw-find query=$literal.That_20Van_20box\n@t2 tool.draw-rename target=$obj2 name=$literal.Bike_20Clinic\n@t3 tool.draw-find query=$literal.Requests\n@t4 tool.draw-find query=$literal.Bike_20Clinic\n@t5 tool.draw-arrow from=$obj2 to=$obj1",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": true
+    },
+    {
+      "id": "dependent-028",
+      "say": "Add a box for a \"Vote\". Color it blue like our ballot papers. Size it up to large. It should receive an arrow from Panel.",
+      "changes": [
+        {
+          "position": 4,
+          "circuit": 3,
+          "query": "Size it",
+          "effective": "it",
+          "origin": null,
+          "basis": "focused reference",
+          "matchesBefore": [],
+          "matchesAfter": [
+            "obj5"
+          ]
+        },
+        {
+          "position": 7,
+          "circuit": 4,
+          "query": "Panel",
+          "effective": "Panel",
+          "origin": null,
+          "basis": "existing lookup",
+          "matchesBefore": [
+            "obj5"
+          ],
+          "matchesAfter": [
+            "obj3"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-node name=$literal.Vote\n@t2 tool.draw-find query=$literal.it\n@t3 tool.draw-set target=$obj5 property=$p.colour value=$literal.blue\n@t4 tool.draw-find query=$literal.Size_20it\n@t5 tool.draw-ask problem=$issue.target\n@t6 tool.draw-find query=$literal.Panel\n@t7 tool.draw-find query=$literal.It\n@t8 tool.draw-arrow from=$obj3 to=$obj5",
+      "after": "@t1 tool.draw-node name=$literal.Vote\n@t2 tool.draw-find query=$literal.it\n@t3 tool.draw-set target=$obj5 property=$p.colour value=$literal.blue\n@t4 tool.draw-find query=$literal.Size_20it\n@t5 tool.draw-set target=$obj5 property=$p.size value=$literal.large\n@t6 tool.draw-set target=$obj5 property=$p.size value=$literal.large\n@t7 tool.draw-find query=$literal.Panel\n@t8 tool.draw-find query=$literal.It\n@t9 tool.draw-arrow from=$obj3 to=$obj5",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": false
+    },
+    {
+      "id": "dependent-047",
+      "say": "Add \"Pump House\" as a box on this water supply map. Show Reservoir feeding Pump House with an arrow. Draw the line out of Pump House toward Farm. Another arrow goes from Pump House to Homes.",
+      "changes": [
+        {
+          "position": 3,
+          "circuit": 2,
+          "query": "Reservoir feeding Pump",
+          "effective": "Reservoir",
+          "origin": null,
+          "basis": "complete label",
+          "matchesBefore": [
+            "obj1",
+            "obj4"
+          ],
+          "matchesAfter": [
+            "obj1"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-node name=$literal.Pump_20House\n@t2 tool.draw-find query=$literal.Reservoir_20feeding_20Pump_20House\n@t3 tool.draw-find query=$literal.Reservoir_20feeding_20Pump\n@t4 tool.draw-ask problem=$issue.target\n@t5 tool.draw-find query=$literal.Pump_20House\n@t6 tool.draw-find query=$literal.Farm\n@t7 tool.draw-arrow from=$obj4 to=$obj3\n@t8 tool.draw-find query=$literal.Pump_20House\n@t9 tool.draw-find query=$literal.Homes\n@t10 tool.draw-arrow from=$obj4 to=$obj2",
+      "after": "@t1 tool.draw-node name=$literal.Pump_20House\n@t2 tool.draw-find query=$literal.Reservoir_20feeding_20Pump_20House\n@t3 tool.draw-find query=$literal.Reservoir_20feeding_20Pump\n@t4 tool.draw-arrow from=$obj4 to=$obj1\n@t5 tool.draw-find query=$literal.Pump_20House\n@t6 tool.draw-find query=$literal.Farm\n@t7 tool.draw-arrow from=$obj4 to=$obj3\n@t8 tool.draw-find query=$literal.Pump_20House\n@t9 tool.draw-find query=$literal.Homes\n@t10 tool.draw-arrow from=$obj4 to=$obj2",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": false
+    },
+    {
+      "id": "dependent-048",
+      "say": "Could you highlight Booking in teal? Give that box a larger size. Let it point to Invoice to remind us about billing.",
+      "changes": [
+        {
+          "position": 3,
+          "circuit": 2,
+          "query": "that box",
+          "effective": "that",
+          "origin": null,
+          "basis": "focused reference",
+          "matchesBefore": [
+            "obj1",
+            "obj2",
+            "obj3"
+          ],
+          "matchesAfter": [
+            "obj2"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.Booking\n@t2 tool.draw-set target=$obj2 property=$p.colour value=$literal.teal\n@t3 tool.draw-find query=$literal.that_20box\n@t4 tool.draw-ask problem=$issue.which\n@t5 tool.draw-find query=$literal.it\n@t6 tool.draw-find query=$literal.Invoice\n@t7 tool.draw-arrow from=$obj2 to=$obj3",
+      "after": "@t1 tool.draw-find query=$literal.Booking\n@t2 tool.draw-set target=$obj2 property=$p.colour value=$literal.teal\n@t3 tool.draw-find query=$literal.that_20box\n@t4 tool.draw-scale target=$obj2 direction=$p.grow\n@t5 tool.draw-find query=$literal.it\n@t6 tool.draw-find query=$literal.Invoice\n@t7 tool.draw-arrow from=$obj2 to=$obj3",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": true
+    },
+    {
+      "id": "dependent-077",
+      "say": "Call News \"City Desk\" now, draw a line pointing from City Desk to Radio and branch from City Desk to Web with a second arrow",
+      "changes": [
+        {
+          "position": 1,
+          "circuit": 1,
+          "query": "City Desk",
+          "effective": "News",
+          "origin": null,
+          "basis": "complete label",
+          "matchesBefore": [],
+          "matchesAfter": [
+            "obj1"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.City_20Desk\n@t2 tool.draw-ask problem=$issue.target\n@t3 tool.draw-find query=$literal.City_20Desk\n@t4 tool.draw-ask problem=$issue.target\n@t5 tool.draw-find query=$literal.City_20Desk\n@t6 tool.draw-ask problem=$issue.target",
+      "after": "@t1 tool.draw-find query=$literal.City_20Desk\n@t2 tool.draw-rename target=$obj1 name=$literal.News\n@t3 tool.draw-rename target=$obj1 name=$literal.News\n@t4 tool.draw-find query=$literal.City_20Desk\n@t5 tool.draw-ask problem=$issue.target\n@t6 tool.draw-find query=$literal.City_20Desk\n@t7 tool.draw-ask problem=$issue.target",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": false
+    },
+    {
+      "id": "dependent-096",
+      "say": "Could Advert become \"Bus Wrap\" on this version and could you turn that same box navy?",
+      "changes": [
+        {
+          "position": 3,
+          "circuit": 2,
+          "query": "same box",
+          "effective": "that",
+          "origin": null,
+          "basis": "focused reference",
+          "matchesBefore": [
+            "obj1",
+            "obj2",
+            "obj3"
+          ],
+          "matchesAfter": [
+            "obj3"
+          ]
+        }
+      ],
+      "before": "@t1 tool.draw-find query=$literal.Advert\n@t2 tool.draw-rename target=$obj3 name=$literal.Bus_20Wrap\n@t3 tool.draw-find query=$literal.same_20box\n@t4 tool.draw-ask problem=$issue.which",
+      "after": "@t1 tool.draw-find query=$literal.Advert\n@t2 tool.draw-rename target=$obj3 name=$literal.Bus_20Wrap\n@t3 tool.draw-find query=$literal.same_20box\n@t4 tool.draw-set target=$obj3 property=$p.colour value=$literal.navy",
+      "invoked": true,
+      "completeBefore": false,
+      "completeAfter": true
+    }
+  ],
+  "variables": {
+    "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+    "segmentValues": false,
+    "pins": {
+      "controls": {
+        "on": "2654b7e73cdda7cef75f6e618b93d362bf3789d09c28abb6c0cb714a098f32f1",
+        "off": "75a5247a6e2a78d7dfbaee1bd13911a0fc349cba9cb39ebb7e7825961a7843f9",
+        "n": 100,
+        "different": 0,
+        "allLookups": 100,
+        "selectedSpans": 0
+      },
+      "independent": {
+        "on": "3832209429f7e5717c08fa38107341491dabdcfd5581c1a8ecba81f43da53cd5",
+        "off": "ecc115ca176c933afd402907fb7c199ab20a139d915490995d49292bf7b3e3af",
+        "n": 100,
+        "different": 6,
+        "allLookups": 265,
+        "selectedSpans": 0
+      },
+      "dependent": {
+        "on": "e4c053764e12ab028ff0abb4b04bb93d420dcb237023f5d3e0f0a6dac2f8fd74",
+        "off": "a527f1cbdacecf11a60d8766e05c0637c68df401a756dfc2ba0fbb8e6ed59491",
+        "n": 100,
+        "different": 6,
+        "allLookups": 289,
+        "selectedSpans": 0
+      },
+      "stories": {
+        "on": "d814b081e7840c602fc71dc469d213a889b9d4cf47f6896ea227f6a4fa659799",
+        "off": "b791f2de194b990949cf9b12155c051d7dfac2ee65d31f44327080f88519e16d",
+        "n": 84,
+        "different": 0,
+        "allLookups": 177,
+        "selectedSpans": 0
+      },
+      "owner": {
+        "on": "9a8740c1fbfbcad275c7452371649b98e3fa6c595e5f90cdd9ee83d61e6e6f18",
+        "off": "3223bfad7f1bc0563713e87d7b4c12d77c6f49841d2922c5edcc7f07122432b4",
+        "n": 10,
+        "different": 0,
+        "allLookups": 6,
+        "selectedSpans": 0
+      }
+    }
+  }
+}

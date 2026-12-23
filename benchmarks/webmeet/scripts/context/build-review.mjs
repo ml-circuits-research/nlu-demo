@@ -1,3 +1,4 @@
+import {checkReview} from './review-route.mjs'
 // Generate a separate static tree. Never rewrite files in the public demo.
 import {readFile,writeFile,mkdir,cp,copyFile} from 'node:fs/promises'
 import {resolve,join,dirname} from 'node:path'
@@ -315,4 +316,5 @@ await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
 await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))
 const session=await readFile(join(target,'session.mjs'))
 assert.equal(hash(session),orderedFiles?.session??controlSession)
-console.log(JSON.stringify({target,mode,arm,cache,circuits:spec.circuits,boundary:spec.partition?.name,vocabulary,book:hash(JSON.stringify(book)),bookFile:hash(await readFile(bookPath)),first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))
+const route=await checkReview(target,mode,record.sha256)
+console.log(JSON.stringify({target,mode,arm,route,cache,circuits:spec.circuits,boundary:spec.partition?.name,vocabulary,book:hash(JSON.stringify(book)),bookFile:hash(await readFile(bookPath)),first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))
