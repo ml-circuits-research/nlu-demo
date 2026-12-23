@@ -170,6 +170,15 @@ for(const file of ['guide.html','specifications.html']){
     return replace(updated,'<p>'+anchor,'<p>'+hint+'</p>\n<p>'+anchor)
   })
 }
+// Install the settings listeners before users can change an engine.
+// A top-level dynamic import can otherwise resume after the first selection.
+await update(join(docs,'settings.html'),s=>replace(s,'<select id="mode">','<select id="mode" disabled>'))
+await update(join(docs,'settings.mjs'),s=>{
+  const names='{configureApi,apiSettings,notice,label,watchApi}'
+  const api="'./model-comparison/api-settings.mjs?v=556896a22c468de6'"
+  const body=replace(s,'  const '+names+'=await import('+api+')\n','')
+  return 'import '+names+' from '+api+'\n'+body+"\nmode.disabled=false\n"
+})
 await refresh(docs,['model-comparison/app.mjs','model-comparison/index.html','settings.mjs','settings.html',
   'session.mjs','worker.mjs','chat.mjs','index.html','guide.html'])
 const files=await inventory(docs)

@@ -1,0 +1,44 @@
+{
+  "release": "d94b2b7307a67fc3",
+  "names": {
+    "wireVSS": "twice-wireVSS-850429283a01",
+    "toolVSS": "twice-toolVSS-60b32da11e7c"
+  },
+  "preview": false,
+  "receipts": [
+    {
+      "width": 390,
+      "errors": [
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/wireVMTools/diagram/parameters/connect.mjs",
+          503
+        ]
+      ],
+      "failures": [
+        [
+          "https://ml-circuits-research.github.io/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/wireVMTools/diagram/parameters/connect.mjs",
+          "net::ERR_ABORTED"
+        ]
+      ],
+      "fetches": [
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/build/nlu/soplang-nlu-assets.zip",
+          200
+        ],
+        [
+          "/nlu-demo/build/nlu/rvss.zip",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/tools/simulation/boundary92/scorer.mjs",
+          200
+        ],
+        [
+          "/nlu-demo/model-comparison/wire-9a341ada715113d7/model-comparison/tools/simulation/boundary92/features.mjs",
+          200
+        ]
+      ],
+      "messages": []
+    }
+  ]
+}

@@ -459,7 +459,7 @@ el('open-settings').onclick=event=>{
       if(!await languages.set(code,report))throw Error(el('language-note').textContent)
     },
   }
-  frame.src=event.currentTarget.href+'?v=116199c54cb5b145'
+  frame.src=event.currentTarget.href+'?v=e48138362d467362'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()

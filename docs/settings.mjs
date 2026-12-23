@@ -1,3 +1,4 @@
+import {configureApi,apiSettings,notice,label,watchApi} from './model-comparison/api-settings.mjs?v=556896a22c468de6'
 import webmeet from './model-comparison/webmeet.mjs?v=376c6df685365484'
 import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=5fc0acd4d3f71597';
 
@@ -79,7 +80,6 @@ const apiOption=mode.querySelector('[value="apiLLM"]')
 const apiSection=document.getElementById('api-section')
 let showApi=()=>{}
 if(manifest.active){
-  const {configureApi,apiSettings,notice,label,watchApi}=await import('./model-comparison/api-settings.mjs?v=556896a22c468de6')
   apiOption.hidden=false
   apiSection.hidden=mode.value!=='apiLLM'
   const start=document.getElementById('use-api')
@@ -163,3 +163,5 @@ reader.addEventListener('change',()=>{
   save()
 })
 spelling.addEventListener('change', save);
+
+mode.disabled=false

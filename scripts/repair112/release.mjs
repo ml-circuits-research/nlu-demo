@@ -8,7 +8,8 @@ import {inventory} from '../staging99/release.mjs'
 
 const pages=resolve(import.meta.dirname,'../../docs')
 const version='d94b2b7307a67fc3'
-const site='8052d30b974edd3dc443bae9848a7f24781905d4ba67c5c89d49651120c74348'
+const first='8052d30b974edd3dc443bae9848a7f24781905d4ba67c5c89d49651120c74348'
+const site='94608b948cf3e5d07108ebece7b260914f837072088e364cbff0c3f3c4031082'
 const baseline='529700372d342dea0ba0165da799064e1dbc9a6956783f77a95585aee8cf7067'
 const sources='f2f884498cf314dd526eb8ecf27949888e0f7172267581c58c43b2d94c4cfc16'
 const hash=value=>createHash('sha256').update(value).digest('hex')
@@ -40,8 +41,9 @@ export async function activate(stage,preview){
     console.log('Release already active',version)
     return
   }
-  assert.equal(digest(current),baseline,'Refusing to replace a modified Pages checkout')
-  const retired=['model-comparison/wire-c4307b3d014008e0','model-comparison/worker-c4307b3d014008e0.mjs',
+  const settingsOnly=digest(current)===first
+  assert(settingsOnly||digest(current)===baseline,'Refusing to replace a modified Pages checkout')
+  const retired=settingsOnly?[]:['model-comparison/wire-c4307b3d014008e0','model-comparison/worker-c4307b3d014008e0.mjs',
     'model-comparison/build/twice-wireVSS-acdc41676d8a.zip']
   const touched=Object.keys(report.files).filter(k=>report.files[k]!==current[k])
   for(const k of Object.keys(current))if(!Object.hasOwn(report.files,k))
@@ -52,7 +54,7 @@ export async function activate(stage,preview){
   // Back up by renaming on the same filesystem, even with a tmpfs build.
   const {execFileSync}=await import('node:child_process')
   const gitDir=execFileSync('git',['-C',dirname(pages),'rev-parse','--absolute-git-dir'],{encoding:'utf8'}).trim()
-  const saved=join(gitDir,'retired-'+version)
+  const saved=join(gitDir,'retired-'+site.slice(0,16))
   await mkdir(saved)
   for(const k of touched){
     const to=join(pages,k),from=join(src,k)
