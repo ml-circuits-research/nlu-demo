@@ -1,0 +1,358 @@
+{
+ "weights": "more-pass4.zip",
+ "weightsSha256": "cd2d2f14e584ba361b952886be0e761cd2636602f191d7419c5e103bc1e1d5c2",
+ "settings": "Trial weights of the light model, version 2 of execution, seven passes on 200,335 drawing rows. Not a candidate: no Knowledge or profile rows in the fit. Run as the archive's version says: retrained splitter, tool rules of version 2.",
+ "sets": {
+  "graph-requests": {
+   "rows": "5c53c1c0b9ea02aeb2cac24bc70c49a6128ee3346bf10c7f516998d7a922fdce",
+   "split": "split",
+   "totals": {
+    "blank-pair": {
+     "requests": 25,
+     "exact": 20,
+     "missingNode": 4,
+     "extraNode": 2,
+     "edges": 25,
+     "right": 20,
+     "reversed": 1,
+     "extraEdge": 2,
+     "lostNode": 0
+    },
+    "ALL": {
+     "requests": 200,
+     "exact": 123,
+     "missingNode": 48,
+     "extraNode": 23,
+     "edges": 397,
+     "right": 288,
+     "reversed": 7,
+     "extraEdge": 38,
+     "lostNode": 4
+    },
+    "blank-graph": {
+     "requests": 75,
+     "exact": 27,
+     "missingNode": 32,
+     "extraNode": 14,
+     "edges": 214,
+     "right": 126,
+     "reversed": 3,
+     "extraEdge": 27,
+     "lostNode": 0
+    },
+    "blank-nodes": {
+     "requests": 20,
+     "exact": 14,
+     "missingNode": 6,
+     "extraNode": 4,
+     "edges": 0,
+     "right": 0,
+     "reversed": 0,
+     "extraEdge": 0,
+     "lostNode": 0
+    },
+    "extend": {
+     "requests": 40,
+     "exact": 34,
+     "missingNode": 2,
+     "extraNode": 0,
+     "edges": 95,
+     "right": 86,
+     "reversed": 0,
+     "extraEdge": 1,
+     "lostNode": 0
+    },
+    "edit": {
+     "requests": 25,
+     "exact": 14,
+     "missingNode": 4,
+     "extraNode": 2,
+     "edges": 36,
+     "right": 29,
+     "reversed": 3,
+     "extraEdge": 8,
+     "lostNode": 4
+    },
+    "remark": {
+     "requests": 15,
+     "exact": 14,
+     "missingNode": 0,
+     "extraNode": 1,
+     "edges": 27,
+     "right": 27,
+     "reversed": 0,
+     "extraEdge": 0,
+     "lostNode": 0
+    }
+   }
+  },
+  "modifying": {
+   "rows": "6ae47aa078d46dca5d3344569023e35e11435040d0d8faee49de1000c3265993",
+   "split": "split",
+   "totals": {
+    "colour": {
+     "requests": 50,
+     "exact": 48,
+     "extraObject": 0,
+     "lostObject": 0,
+     "done": 48,
+     "ignored": 2,
+     "wrong": 1
+    },
+    "ALL": {
+     "requests": 300,
+     "exact": 262,
+     "extraObject": 16,
+     "lostObject": 0,
+     "done": 313,
+     "ignored": 29,
+     "wrong": 24
+    },
+    "rename": {
+     "requests": 50,
+     "exact": 36,
+     "extraObject": 1,
+     "lostObject": 0,
+     "done": 36,
+     "ignored": 9,
+     "wrong": 8
+    },
+    "connect": {
+     "requests": 50,
+     "exact": 47,
+     "extraObject": 1,
+     "lostObject": 0,
+     "done": 47,
+     "ignored": 3,
+     "wrong": 4
+    },
+    "scale": {
+     "requests": 50,
+     "exact": 43,
+     "extraObject": 2,
+     "lostObject": 0,
+     "done": 43,
+     "ignored": 5,
+     "wrong": 4
+    },
+    "shape": {
+     "requests": 50,
+     "exact": 48,
+     "extraObject": 0,
+     "lostObject": 0,
+     "done": 48,
+     "ignored": 2,
+     "wrong": 1
+    },
+    "pair": {
+     "requests": 50,
+     "exact": 40,
+     "extraObject": 12,
+     "lostObject": 0,
+     "done": 91,
+     "ignored": 8,
+     "wrong": 6
+    }
+   }
+  },
+  "taught-phrasings": {
+   "rows": "e00423fdec44d278d24fa5bfefbb3270f5cdc4acecbb966888ff1a2b245c0580",
+   "split": "split",
+   "totals": {
+    "command": {
+     "requests": 67,
+     "exact": 48,
+     "missingNode": 11,
+     "extraNode": 9,
+     "edges": 159,
+     "right": 128,
+     "reversed": 2,
+     "extraEdge": 15,
+     "lostNode": 0
+    },
+    "ALL": {
+     "requests": 268,
+     "exact": 211,
+     "missingNode": 30,
+     "extraNode": 21,
+     "edges": 483,
+     "right": 404,
+     "reversed": 8,
+     "extraEdge": 39,
+     "lostNode": 0
+    },
+    "listed": {
+     "requests": 29,
+     "exact": 21,
+     "missingNode": 3,
+     "extraNode": 2,
+     "edges": 68,
+     "right": 57,
+     "reversed": 1,
+     "extraEdge": 4,
+     "lostNode": 0
+    },
+    "process": {
+     "requests": 19,
+     "exact": 12,
+     "missingNode": 6,
+     "extraNode": 3,
+     "edges": 46,
+     "right": 33,
+     "reversed": 2,
+     "extraEdge": 5,
+     "lostNode": 0
+    },
+    "steps": {
+     "requests": 26,
+     "exact": 23,
+     "missingNode": 1,
+     "extraNode": 0,
+     "edges": 63,
+     "right": 58,
+     "reversed": 0,
+     "extraEdge": 1,
+     "lostNode": 0
+    },
+    "symbols": {
+     "requests": 11,
+     "exact": 8,
+     "missingNode": 1,
+     "extraNode": 1,
+     "edges": 31,
+     "right": 27,
+     "reversed": 0,
+     "extraEdge": 1,
+     "lostNode": 0
+    },
+    "nodes": {
+     "requests": 47,
+     "exact": 41,
+     "missingNode": 3,
+     "extraNode": 4,
+     "edges": 0,
+     "right": 0,
+     "reversed": 0,
+     "extraEdge": 5,
+     "lostNode": 0
+    },
+    "extend": {
+     "requests": 69,
+     "exact": 58,
+     "missingNode": 5,
+     "extraNode": 2,
+     "edges": 116,
+     "right": 101,
+     "reversed": 3,
+     "extraEdge": 8,
+     "lostNode": 0
+    }
+   }
+  },
+  "references": {
+   "rows": "389bb5c517be386b5363e598349c68ebb9abd0d93532523a2010541d01423c65",
+   "split": "split",
+   "totals": {
+    "it": {
+     "requests": 20,
+     "exact": 14,
+     "missingNode": 4,
+     "extraNode": 1,
+     "edges": 43,
+     "right": 36,
+     "reversed": 1,
+     "extraEdge": 3,
+     "lostNode": 0
+    },
+    "ALL": {
+     "requests": 160,
+     "exact": 59,
+     "missingNode": 25,
+     "extraNode": 14,
+     "edges": 387,
+     "right": 256,
+     "reversed": 6,
+     "extraEdge": 65,
+     "lostNode": 0
+    },
+    "both": {
+     "requests": 20,
+     "exact": 6,
+     "missingNode": 2,
+     "extraNode": 5,
+     "edges": 57,
+     "right": 38,
+     "reversed": 1,
+     "extraEdge": 10,
+     "lostNode": 0
+    },
+    "ordinal": {
+     "requests": 20,
+     "exact": 2,
+     "missingNode": 4,
+     "extraNode": 3,
+     "edges": 40,
+     "right": 15,
+     "reversed": 1,
+     "extraEdge": 12,
+     "lostNode": 0
+    },
+    "other": {
+     "requests": 20,
+     "exact": 2,
+     "missingNode": 5,
+     "extraNode": 0,
+     "edges": 56,
+     "right": 29,
+     "reversed": 2,
+     "extraEdge": 9,
+     "lostNode": 0
+    },
+    "new": {
+     "requests": 20,
+     "exact": 6,
+     "missingNode": 5,
+     "extraNode": 3,
+     "edges": 39,
+     "right": 22,
+     "reversed": 0,
+     "extraEdge": 5,
+     "lostNode": 0
+    },
+    "link": {
+     "requests": 20,
+     "exact": 0,
+     "missingNode": 4,
+     "extraNode": 0,
+     "edges": 55,
+     "right": 33,
+     "reversed": 0,
+     "extraEdge": 16,
+     "lostNode": 0
+    },
+    "there": {
+     "requests": 20,
+     "exact": 11,
+     "missingNode": 1,
+     "extraNode": 2,
+     "edges": 49,
+     "right": 37,
+     "reversed": 0,
+     "extraEdge": 8,
+     "lostNode": 0
+    },
+    "control": {
+     "requests": 20,
+     "exact": 18,
+     "missingNode": 0,
+     "extraNode": 0,
+     "edges": 48,
+     "right": 46,
+     "reversed": 1,
+     "extraEdge": 2,
+     "lostNode": 0
+    }
+   }
+  }
+ }
+}
