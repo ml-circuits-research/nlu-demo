@@ -1,0 +1,712 @@
+{
+  "left": {
+    "name": "blend86-pages99/wireVSS",
+    "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+    "pins": {
+      "controls": "6ab483ab7df0090c674c41515a72a9b3d8a56c86ede5d9e0370ba80633a802d4",
+      "independent": "14a6f816db6b035102b012287d74484f1cae0fadabd9575f3492eae41676afec",
+      "dependent": "041a5b0bab84b2019a00c55296c4a74e906eab03542f5fc79426178502589ed1"
+    }
+  },
+  "right": {
+    "name": "staged99-default/wireVSS",
+    "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+    "pins": {
+      "controls": "a8441cbc4daa4e02244e0d196fe7a72fd51ab52c227613412e6bc86cf1ffdcf2",
+      "independent": "7e87b1e3f97fa157af2f141dfafee4cead90940ed4f7e49a33d5bda1ed3ddddd",
+      "dependent": "34a3818db5781dcb21805f5cc35b19a6660a1c48c87566d31c6a999bb96c7de3"
+    }
+  },
+  "scope": "Seen development cases. Node with local file transport. Concurrent pworker work. Not a browser or phone latency estimate.",
+  "groups": {
+    "all": {
+      "left": {
+        "n": 300,
+        "execution": 172,
+        "exactScene": 177,
+        "exact": 177,
+        "slip": 72,
+        "acceptable": 249,
+        "ignored": 21,
+        "unasked": 30,
+        "removed": 0,
+        "uncertainNewNames": 4,
+        "reversals": 4,
+        "slipsWithReversal": 4,
+        "slipsWithUncertainName": 4,
+        "slipsWithoutCompleteEffect": 9,
+        "slipsWithMostMissing": 16,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 300,
+        "effects": 644,
+        "hits": 472,
+        "timing": {
+          "count": 300,
+          "medianMs": 1095,
+          "p95Ms": 3011
+        }
+      },
+      "right": {
+        "n": 300,
+        "execution": 172,
+        "exactScene": 177,
+        "exact": 177,
+        "slip": 72,
+        "acceptable": 249,
+        "ignored": 21,
+        "unasked": 30,
+        "removed": 0,
+        "uncertainNewNames": 4,
+        "reversals": 4,
+        "slipsWithReversal": 4,
+        "slipsWithUncertainName": 4,
+        "slipsWithoutCompleteEffect": 9,
+        "slipsWithMostMissing": 16,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 300,
+        "effects": 644,
+        "hits": 472,
+        "timing": {
+          "count": 300,
+          "medianMs": 1750,
+          "p95Ms": 5193
+        }
+      },
+      "table": {
+        "unasked to unasked": 30,
+        "exact to exact": 177,
+        "ignored to ignored": 21,
+        "slip to slip": 72
+      },
+      "differences": []
+    },
+    "edits": {
+      "left": {
+        "n": 270,
+        "execution": 151,
+        "exactScene": 153,
+        "exact": 153,
+        "slip": 72,
+        "acceptable": 225,
+        "ignored": 21,
+        "unasked": 24,
+        "removed": 0,
+        "uncertainNewNames": 4,
+        "reversals": 4,
+        "slipsWithReversal": 4,
+        "slipsWithUncertainName": 4,
+        "slipsWithoutCompleteEffect": 9,
+        "slipsWithMostMissing": 16,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 270,
+        "effects": 644,
+        "hits": 472,
+        "timing": {
+          "count": 270,
+          "medianMs": 1119,
+          "p95Ms": 3053
+        }
+      },
+      "right": {
+        "n": 270,
+        "execution": 151,
+        "exactScene": 153,
+        "exact": 153,
+        "slip": 72,
+        "acceptable": 225,
+        "ignored": 21,
+        "unasked": 24,
+        "removed": 0,
+        "uncertainNewNames": 4,
+        "reversals": 4,
+        "slipsWithReversal": 4,
+        "slipsWithUncertainName": 4,
+        "slipsWithoutCompleteEffect": 9,
+        "slipsWithMostMissing": 16,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 270,
+        "effects": 644,
+        "hits": 472,
+        "timing": {
+          "count": 270,
+          "medianMs": 1890,
+          "p95Ms": 5289
+        }
+      },
+      "table": {
+        "unasked to unasked": 24,
+        "exact to exact": 153,
+        "ignored to ignored": 21,
+        "slip to slip": 72
+      },
+      "differences": []
+    },
+    "remarks": {
+      "left": {
+        "n": 30,
+        "execution": 21,
+        "exactScene": 24,
+        "exact": 24,
+        "slip": 0,
+        "acceptable": 24,
+        "ignored": 0,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 0,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 30,
+        "effects": 0,
+        "hits": 0,
+        "timing": {
+          "count": 30,
+          "medianMs": 843,
+          "p95Ms": 1733
+        }
+      },
+      "right": {
+        "n": 30,
+        "execution": 21,
+        "exactScene": 24,
+        "exact": 24,
+        "slip": 0,
+        "acceptable": 24,
+        "ignored": 0,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 0,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 30,
+        "effects": 0,
+        "hits": 0,
+        "timing": {
+          "count": 30,
+          "medianMs": 1350,
+          "p95Ms": 2408
+        }
+      },
+      "table": {
+        "unasked to unasked": 6,
+        "exact to exact": 24
+      },
+      "differences": []
+    },
+    "controls": {
+      "left": {
+        "n": 100,
+        "execution": 76,
+        "exactScene": 79,
+        "exact": 79,
+        "slip": 2,
+        "acceptable": 81,
+        "ignored": 7,
+        "unasked": 12,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 2,
+        "slipsWithMostMissing": 2,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 70,
+        "hits": 58,
+        "timing": {
+          "count": 100,
+          "medianMs": 761,
+          "p95Ms": 1675
+        }
+      },
+      "right": {
+        "n": 100,
+        "execution": 76,
+        "exactScene": 79,
+        "exact": 79,
+        "slip": 2,
+        "acceptable": 81,
+        "ignored": 7,
+        "unasked": 12,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 2,
+        "slipsWithMostMissing": 2,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 70,
+        "hits": 58,
+        "timing": {
+          "count": 100,
+          "medianMs": 1356,
+          "p95Ms": 2495
+        }
+      },
+      "table": {
+        "unasked to unasked": 12,
+        "exact to exact": 79,
+        "ignored to ignored": 7,
+        "slip to slip": 2
+      },
+      "differences": []
+    },
+    "independent": {
+      "left": {
+        "n": 100,
+        "execution": 45,
+        "exactScene": 46,
+        "exact": 46,
+        "slip": 40,
+        "acceptable": 86,
+        "ignored": 7,
+        "unasked": 7,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 4,
+        "slipsWithMostMissing": 8,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 292,
+        "hits": 208,
+        "timing": {
+          "count": 100,
+          "medianMs": 1397,
+          "p95Ms": 3064
+        }
+      },
+      "right": {
+        "n": 100,
+        "execution": 45,
+        "exactScene": 46,
+        "exact": 46,
+        "slip": 40,
+        "acceptable": 86,
+        "ignored": 7,
+        "unasked": 7,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 4,
+        "slipsWithMostMissing": 8,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 292,
+        "hits": 208,
+        "timing": {
+          "count": 100,
+          "medianMs": 2288,
+          "p95Ms": 5469
+        }
+      },
+      "table": {
+        "slip to slip": 40,
+        "exact to exact": 46,
+        "unasked to unasked": 7,
+        "ignored to ignored": 7
+      },
+      "differences": []
+    },
+    "dependent": {
+      "left": {
+        "n": 100,
+        "execution": 51,
+        "exactScene": 52,
+        "exact": 52,
+        "slip": 30,
+        "acceptable": 82,
+        "ignored": 7,
+        "unasked": 11,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 2,
+        "slipsWithReversal": 2,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 3,
+        "slipsWithMostMissing": 6,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 282,
+        "hits": 206,
+        "timing": {
+          "count": 100,
+          "medianMs": 1306,
+          "p95Ms": 3261
+        }
+      },
+      "right": {
+        "n": 100,
+        "execution": 51,
+        "exactScene": 52,
+        "exact": 52,
+        "slip": 30,
+        "acceptable": 82,
+        "ignored": 7,
+        "unasked": 11,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 2,
+        "slipsWithReversal": 2,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 3,
+        "slipsWithMostMissing": 6,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 282,
+        "hits": 206,
+        "timing": {
+          "count": 100,
+          "medianMs": 2049,
+          "p95Ms": 5226
+        }
+      },
+      "table": {
+        "slip to slip": 30,
+        "exact to exact": 52,
+        "unasked to unasked": 11,
+        "ignored to ignored": 7
+      },
+      "differences": []
+    },
+    "changes0": {
+      "left": {
+        "n": 30,
+        "execution": 21,
+        "exactScene": 24,
+        "exact": 24,
+        "slip": 0,
+        "acceptable": 24,
+        "ignored": 0,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 0,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 30,
+        "effects": 0,
+        "hits": 0,
+        "timing": {
+          "count": 30,
+          "medianMs": 843,
+          "p95Ms": 1733
+        }
+      },
+      "right": {
+        "n": 30,
+        "execution": 21,
+        "exactScene": 24,
+        "exact": 24,
+        "slip": 0,
+        "acceptable": 24,
+        "ignored": 0,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 0,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 30,
+        "effects": 0,
+        "hits": 0,
+        "timing": {
+          "count": 30,
+          "medianMs": 1350,
+          "p95Ms": 2408
+        }
+      },
+      "table": {
+        "unasked to unasked": 6,
+        "exact to exact": 24
+      },
+      "differences": []
+    },
+    "changes1": {
+      "left": {
+        "n": 70,
+        "execution": 55,
+        "exactScene": 55,
+        "exact": 55,
+        "slip": 2,
+        "acceptable": 57,
+        "ignored": 7,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 2,
+        "slipsWithMostMissing": 2,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 70,
+        "effects": 70,
+        "hits": 58,
+        "timing": {
+          "count": 70,
+          "medianMs": 752,
+          "p95Ms": 1615
+        }
+      },
+      "right": {
+        "n": 70,
+        "execution": 55,
+        "exactScene": 55,
+        "exact": 55,
+        "slip": 2,
+        "acceptable": 57,
+        "ignored": 7,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 2,
+        "slipsWithMostMissing": 2,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 70,
+        "effects": 70,
+        "hits": 58,
+        "timing": {
+          "count": 70,
+          "medianMs": 1372,
+          "p95Ms": 3179
+        }
+      },
+      "table": {
+        "unasked to unasked": 6,
+        "exact to exact": 55,
+        "ignored to ignored": 7,
+        "slip to slip": 2
+      },
+      "differences": []
+    },
+    "changes2": {
+      "left": {
+        "n": 73,
+        "execution": 37,
+        "exactScene": 37,
+        "exact": 37,
+        "slip": 28,
+        "acceptable": 65,
+        "ignored": 6,
+        "unasked": 2,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 4,
+        "slipsWithMostMissing": 4,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 73,
+        "effects": 146,
+        "hits": 101,
+        "timing": {
+          "count": 73,
+          "medianMs": 882,
+          "p95Ms": 1882
+        }
+      },
+      "right": {
+        "n": 73,
+        "execution": 37,
+        "exactScene": 37,
+        "exact": 37,
+        "slip": 28,
+        "acceptable": 65,
+        "ignored": 6,
+        "unasked": 2,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 4,
+        "slipsWithMostMissing": 4,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 73,
+        "effects": 146,
+        "hits": 101,
+        "timing": {
+          "count": 73,
+          "medianMs": 1321,
+          "p95Ms": 3563
+        }
+      },
+      "table": {
+        "slip to slip": 28,
+        "exact to exact": 37,
+        "unasked to unasked": 2,
+        "ignored to ignored": 6
+      },
+      "differences": []
+    },
+    "changes3": {
+      "left": {
+        "n": 80,
+        "execution": 39,
+        "exactScene": 40,
+        "exact": 40,
+        "slip": 24,
+        "acceptable": 64,
+        "ignored": 6,
+        "unasked": 10,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 3,
+        "slipsWithMostMissing": 8,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 80,
+        "effects": 240,
+        "hits": 171,
+        "timing": {
+          "count": 80,
+          "medianMs": 1471,
+          "p95Ms": 3053
+        }
+      },
+      "right": {
+        "n": 80,
+        "execution": 39,
+        "exactScene": 40,
+        "exact": 40,
+        "slip": 24,
+        "acceptable": 64,
+        "ignored": 6,
+        "unasked": 10,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 3,
+        "slipsWithMostMissing": 8,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 80,
+        "effects": 240,
+        "hits": 171,
+        "timing": {
+          "count": 80,
+          "medianMs": 2398,
+          "p95Ms": 5456
+        }
+      },
+      "table": {
+        "exact to exact": 40,
+        "slip to slip": 24,
+        "unasked to unasked": 10,
+        "ignored to ignored": 6
+      },
+      "differences": []
+    },
+    "changes4": {
+      "left": {
+        "n": 47,
+        "execution": 20,
+        "exactScene": 21,
+        "exact": 21,
+        "slip": 18,
+        "acceptable": 39,
+        "ignored": 2,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 2,
+        "slipsWithReversal": 2,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 2,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 47,
+        "effects": 188,
+        "hits": 142,
+        "timing": {
+          "count": 47,
+          "medianMs": 2035,
+          "p95Ms": 3637
+        }
+      },
+      "right": {
+        "n": 47,
+        "execution": 20,
+        "exactScene": 21,
+        "exact": 21,
+        "slip": 18,
+        "acceptable": 39,
+        "ignored": 2,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 2,
+        "slipsWithReversal": 2,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 2,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 47,
+        "effects": 188,
+        "hits": 142,
+        "timing": {
+          "count": 47,
+          "medianMs": 3117,
+          "p95Ms": 6035
+        }
+      },
+      "table": {
+        "slip to slip": 18,
+        "exact to exact": 21,
+        "unasked to unasked": 6,
+        "ignored to ignored": 2
+      },
+      "differences": []
+    }
+  }
+}
