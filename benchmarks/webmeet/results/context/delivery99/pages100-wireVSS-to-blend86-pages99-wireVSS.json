@@ -1,0 +1,5183 @@
+{
+  "left": {
+    "name": "pages100/wireVSS",
+    "weights": "f5691a0bbea6711449b616ac7cf7b76d93264b9cb1952477a46c35acba46c852",
+    "pins": {
+      "controls": "afca28a098c9d4c514187d49cbcd489195d0b9f0bf082e54235a49c6c9264cc2",
+      "independent": "897d4bddefd4863fef27bd7e54e21377d70ed99baa7eda01ac1ccfe5cb956d58",
+      "dependent": "284fa5549c750bcf4711d35ac11ad2f2bcda7cf852dc0979671816f0a9cf877f"
+    }
+  },
+  "right": {
+    "name": "blend86-pages99/wireVSS",
+    "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+    "pins": {
+      "controls": "6ab483ab7df0090c674c41515a72a9b3d8a56c86ede5d9e0370ba80633a802d4",
+      "independent": "14a6f816db6b035102b012287d74484f1cae0fadabd9575f3492eae41676afec",
+      "dependent": "041a5b0bab84b2019a00c55296c4a74e906eab03542f5fc79426178502589ed1"
+    }
+  },
+  "scope": "Seen development cases. Node with local file transport. Concurrent pworker work. Not a browser or phone latency estimate.",
+  "groups": {
+    "all": {
+      "left": {
+        "n": 300,
+        "execution": 23,
+        "exactScene": 43,
+        "exact": 43,
+        "slip": 67,
+        "acceptable": 110,
+        "ignored": 117,
+        "unasked": 73,
+        "removed": 0,
+        "uncertainNewNames": 22,
+        "reversals": 10,
+        "slipsWithReversal": 7,
+        "slipsWithUncertainName": 15,
+        "slipsWithoutCompleteEffect": 31,
+        "slipsWithMostMissing": 47,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 300,
+        "effects": 644,
+        "hits": 79,
+        "timing": {
+          "count": 300,
+          "medianMs": 467,
+          "p95Ms": 882
+        }
+      },
+      "right": {
+        "n": 300,
+        "execution": 172,
+        "exactScene": 177,
+        "exact": 177,
+        "slip": 72,
+        "acceptable": 249,
+        "ignored": 21,
+        "unasked": 30,
+        "removed": 0,
+        "uncertainNewNames": 4,
+        "reversals": 4,
+        "slipsWithReversal": 4,
+        "slipsWithUncertainName": 4,
+        "slipsWithoutCompleteEffect": 9,
+        "slipsWithMostMissing": 16,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 300,
+        "effects": 644,
+        "hits": 472,
+        "timing": {
+          "count": 300,
+          "medianMs": 1095,
+          "p95Ms": 3011
+        }
+      },
+      "table": {
+        "unasked to unasked": 12,
+        "unasked to exact": 41,
+        "ignored to exact": 64,
+        "slip to exact": 37,
+        "unasked to ignored": 4,
+        "exact to exact": 35,
+        "exact to ignored": 2,
+        "ignored to ignored": 11,
+        "unasked to slip": 16,
+        "ignored to unasked": 11,
+        "exact to unasked": 4,
+        "slip to slip": 23,
+        "ignored to slip": 31,
+        "slip to ignored": 4,
+        "exact to slip": 2,
+        "slip to unasked": 3
+      },
+      "differences": [
+        [
+          "controls-002",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-003",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-004",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-005",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-006",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "controls-007",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-009",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-012",
+          "exact",
+          "ignored"
+        ],
+        [
+          "controls-013",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-014",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-015",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-016",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-019",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-020",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-021",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-022",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-023",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-024",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-027",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-028",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-030",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-032",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-034",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-036",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-039",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-041",
+          "unasked",
+          "slip"
+        ],
+        [
+          "controls-042",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-043",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-045",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "controls-046",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-047",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-048",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-051",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-052",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-053",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-055",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-056",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-058",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-060",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-061",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-062",
+          "unasked",
+          "slip"
+        ],
+        [
+          "controls-063",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-064",
+          "exact",
+          "ignored"
+        ],
+        [
+          "controls-066",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-067",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-068",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "controls-069",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-071",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-072",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-075",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-077",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-078",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-080",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-083",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-090",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-095",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-002",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-003",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-004",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-006",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-007",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-009",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-012",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-013",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-014",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-016",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-017",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-018",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-022",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-023",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-024",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-025",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-026",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-028",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-029",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-030",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-032",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-033",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-034",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-035",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-036",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-037",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-041",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-042",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-043",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-044",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-045",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-046",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-047",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-048",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-049",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-050",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-051",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-052",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-053",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-054",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-056",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-058",
+          "slip",
+          "ignored"
+        ],
+        [
+          "independent-059",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-060",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-062",
+          "slip",
+          "ignored"
+        ],
+        [
+          "independent-063",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-064",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-065",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-066",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-067",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-068",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-069",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-070",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-071",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-072",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-073",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-074",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-076",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-077",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-078",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-079",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-080",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-081",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-083",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-084",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-085",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-086",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-087",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-088",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-089",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-092",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-093",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-094",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-095",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-096",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-097",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-098",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-099",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-100",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-002",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-003",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-004",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-007",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-009",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-011",
+          "exact",
+          "slip"
+        ],
+        [
+          "dependent-012",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-013",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-014",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-015",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-017",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-018",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-020",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-021",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-022",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-023",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-025",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-026",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-027",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-028",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-029",
+          "slip",
+          "ignored"
+        ],
+        [
+          "dependent-030",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-032",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-033",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-034",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-035",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-036",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-038",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-040",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-041",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-042",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-043",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-044",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-045",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-046",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-047",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-048",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-049",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-052",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-053",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-054",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-055",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-056",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-058",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-060",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-061",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-064",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-065",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-066",
+          "slip",
+          "ignored"
+        ],
+        [
+          "dependent-067",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-068",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-069",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-071",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-074",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-075",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-076",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-077",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-078",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-079",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-081",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-082",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-083",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-084",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-085",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-086",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-087",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-088",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-089",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-090",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-092",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-093",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-094",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-095",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-096",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-097",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-098",
+          "exact",
+          "slip"
+        ],
+        [
+          "dependent-099",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-100",
+          "ignored",
+          "unasked"
+        ]
+      ]
+    },
+    "edits": {
+      "left": {
+        "n": 270,
+        "execution": 20,
+        "exactScene": 20,
+        "exact": 20,
+        "slip": 67,
+        "acceptable": 87,
+        "ignored": 117,
+        "unasked": 66,
+        "removed": 0,
+        "uncertainNewNames": 22,
+        "reversals": 10,
+        "slipsWithReversal": 7,
+        "slipsWithUncertainName": 15,
+        "slipsWithoutCompleteEffect": 31,
+        "slipsWithMostMissing": 47,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 270,
+        "effects": 644,
+        "hits": 79,
+        "timing": {
+          "count": 270,
+          "medianMs": 480,
+          "p95Ms": 893
+        }
+      },
+      "right": {
+        "n": 270,
+        "execution": 151,
+        "exactScene": 153,
+        "exact": 153,
+        "slip": 72,
+        "acceptable": 225,
+        "ignored": 21,
+        "unasked": 24,
+        "removed": 0,
+        "uncertainNewNames": 4,
+        "reversals": 4,
+        "slipsWithReversal": 4,
+        "slipsWithUncertainName": 4,
+        "slipsWithoutCompleteEffect": 9,
+        "slipsWithMostMissing": 16,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 270,
+        "effects": 644,
+        "hits": 472,
+        "timing": {
+          "count": 270,
+          "medianMs": 1119,
+          "p95Ms": 3053
+        }
+      },
+      "table": {
+        "unasked to unasked": 10,
+        "unasked to exact": 36,
+        "ignored to exact": 64,
+        "slip to exact": 37,
+        "unasked to ignored": 4,
+        "exact to exact": 16,
+        "exact to ignored": 2,
+        "ignored to ignored": 11,
+        "unasked to slip": 16,
+        "ignored to unasked": 11,
+        "slip to slip": 23,
+        "ignored to slip": 31,
+        "slip to ignored": 4,
+        "exact to slip": 2,
+        "slip to unasked": 3
+      },
+      "differences": [
+        [
+          "controls-002",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-003",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-004",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-005",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-006",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "controls-007",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-009",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-012",
+          "exact",
+          "ignored"
+        ],
+        [
+          "controls-013",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-014",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-015",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-016",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-019",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-020",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-021",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-022",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-023",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-024",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-027",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-028",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-030",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-032",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-034",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-036",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-039",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-041",
+          "unasked",
+          "slip"
+        ],
+        [
+          "controls-042",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-043",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-045",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "controls-046",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-047",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-048",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-051",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-052",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-053",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-055",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-056",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-058",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-060",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-061",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-062",
+          "unasked",
+          "slip"
+        ],
+        [
+          "controls-063",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-064",
+          "exact",
+          "ignored"
+        ],
+        [
+          "controls-066",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-067",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-068",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "controls-069",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-002",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-003",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-004",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-006",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-007",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-009",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-012",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-013",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-014",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-016",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-017",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-018",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-022",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-023",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-024",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-025",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-026",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-028",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-029",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-030",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-032",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-033",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-034",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-035",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-036",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-037",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-041",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-042",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-043",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-044",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-045",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-046",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-047",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-048",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-049",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-050",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-051",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-052",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-053",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-054",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-056",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-058",
+          "slip",
+          "ignored"
+        ],
+        [
+          "independent-059",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-060",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-062",
+          "slip",
+          "ignored"
+        ],
+        [
+          "independent-063",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-064",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-065",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-066",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-067",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-068",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-069",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-070",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-071",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-072",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-073",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-074",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-076",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-077",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-078",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-079",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-080",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-081",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-083",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-084",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-085",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-086",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-087",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-088",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-089",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-092",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-093",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-094",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-095",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-096",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-097",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-098",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-099",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-100",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-002",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-003",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-004",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-007",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-009",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-011",
+          "exact",
+          "slip"
+        ],
+        [
+          "dependent-012",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-013",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-014",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-015",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-017",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-018",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-020",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-021",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-022",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-023",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-025",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-026",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-027",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-028",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-029",
+          "slip",
+          "ignored"
+        ],
+        [
+          "dependent-030",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-032",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-033",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-034",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-035",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-036",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-038",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-040",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-041",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-042",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-043",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-044",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-045",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-046",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-047",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-048",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-049",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-052",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-053",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-054",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-055",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-056",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-058",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-060",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-061",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-064",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-065",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-066",
+          "slip",
+          "ignored"
+        ],
+        [
+          "dependent-067",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-068",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-069",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-071",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-074",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-075",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-076",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-077",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-078",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-079",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-081",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-082",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-083",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-084",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-085",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-086",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-087",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-088",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-089",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-090",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-092",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-093",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-094",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-095",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-096",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-097",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-098",
+          "exact",
+          "slip"
+        ],
+        [
+          "dependent-099",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-100",
+          "ignored",
+          "unasked"
+        ]
+      ]
+    },
+    "remarks": {
+      "left": {
+        "n": 30,
+        "execution": 3,
+        "exactScene": 23,
+        "exact": 23,
+        "slip": 0,
+        "acceptable": 23,
+        "ignored": 0,
+        "unasked": 7,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 0,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 30,
+        "effects": 0,
+        "hits": 0,
+        "timing": {
+          "count": 30,
+          "medianMs": 404,
+          "p95Ms": 782
+        }
+      },
+      "right": {
+        "n": 30,
+        "execution": 21,
+        "exactScene": 24,
+        "exact": 24,
+        "slip": 0,
+        "acceptable": 24,
+        "ignored": 0,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 0,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 30,
+        "effects": 0,
+        "hits": 0,
+        "timing": {
+          "count": 30,
+          "medianMs": 843,
+          "p95Ms": 1733
+        }
+      },
+      "table": {
+        "exact to unasked": 4,
+        "unasked to exact": 5,
+        "exact to exact": 19,
+        "unasked to unasked": 2
+      },
+      "differences": [
+        [
+          "controls-071",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-072",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-075",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-077",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-078",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-080",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-083",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-090",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-095",
+          "unasked",
+          "exact"
+        ]
+      ]
+    },
+    "controls": {
+      "left": {
+        "n": 100,
+        "execution": 18,
+        "exactScene": 38,
+        "exact": 38,
+        "slip": 7,
+        "acceptable": 45,
+        "ignored": 30,
+        "unasked": 25,
+        "removed": 0,
+        "uncertainNewNames": 5,
+        "reversals": 2,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 4,
+        "slipsWithoutCompleteEffect": 7,
+        "slipsWithMostMissing": 7,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 70,
+        "hits": 18,
+        "timing": {
+          "count": 100,
+          "medianMs": 403,
+          "p95Ms": 731
+        }
+      },
+      "right": {
+        "n": 100,
+        "execution": 76,
+        "exactScene": 79,
+        "exact": 79,
+        "slip": 2,
+        "acceptable": 81,
+        "ignored": 7,
+        "unasked": 12,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 2,
+        "slipsWithMostMissing": 2,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 70,
+        "hits": 58,
+        "timing": {
+          "count": 100,
+          "medianMs": 761,
+          "p95Ms": 1675
+        }
+      },
+      "table": {
+        "unasked to unasked": 6,
+        "unasked to exact": 16,
+        "ignored to exact": 24,
+        "slip to exact": 7,
+        "unasked to ignored": 1,
+        "exact to exact": 32,
+        "exact to ignored": 2,
+        "ignored to ignored": 4,
+        "unasked to slip": 2,
+        "ignored to unasked": 2,
+        "exact to unasked": 4
+      },
+      "differences": [
+        [
+          "controls-002",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-003",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-004",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-005",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-006",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "controls-007",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-009",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-012",
+          "exact",
+          "ignored"
+        ],
+        [
+          "controls-013",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-014",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-015",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-016",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-019",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-020",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-021",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-022",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-023",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-024",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-027",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-028",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-030",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-032",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-034",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-036",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-039",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-041",
+          "unasked",
+          "slip"
+        ],
+        [
+          "controls-042",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-043",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-045",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "controls-046",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-047",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-048",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-051",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-052",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-053",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-055",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-056",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-058",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-060",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-061",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-062",
+          "unasked",
+          "slip"
+        ],
+        [
+          "controls-063",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-064",
+          "exact",
+          "ignored"
+        ],
+        [
+          "controls-066",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-067",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-068",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "controls-069",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-071",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-072",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-075",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-077",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-078",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-080",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-083",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-090",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-095",
+          "unasked",
+          "exact"
+        ]
+      ]
+    },
+    "independent": {
+      "left": {
+        "n": 100,
+        "execution": 0,
+        "exactScene": 0,
+        "exact": 0,
+        "slip": 26,
+        "acceptable": 26,
+        "ignored": 49,
+        "unasked": 25,
+        "removed": 0,
+        "uncertainNewNames": 6,
+        "reversals": 3,
+        "slipsWithReversal": 2,
+        "slipsWithUncertainName": 1,
+        "slipsWithoutCompleteEffect": 11,
+        "slipsWithMostMissing": 19,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 292,
+        "hits": 20,
+        "timing": {
+          "count": 100,
+          "medianMs": 520,
+          "p95Ms": 940
+        }
+      },
+      "right": {
+        "n": 100,
+        "execution": 45,
+        "exactScene": 46,
+        "exact": 46,
+        "slip": 40,
+        "acceptable": 86,
+        "ignored": 7,
+        "unasked": 7,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 4,
+        "slipsWithMostMissing": 8,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 292,
+        "hits": 208,
+        "timing": {
+          "count": 100,
+          "medianMs": 1397,
+          "p95Ms": 3064
+        }
+      },
+      "table": {
+        "slip to slip": 10,
+        "unasked to slip": 9,
+        "slip to exact": 14,
+        "ignored to exact": 20,
+        "ignored to slip": 21,
+        "unasked to exact": 12,
+        "ignored to unasked": 3,
+        "unasked to unasked": 4,
+        "ignored to ignored": 5,
+        "slip to ignored": 2
+      },
+      "differences": [
+        [
+          "independent-002",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-003",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-004",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-006",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-007",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-009",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-012",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-013",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-014",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-016",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-017",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-018",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-022",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-023",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-024",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-025",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-026",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-028",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-029",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-030",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-032",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-033",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-034",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-035",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-036",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-037",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-041",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-042",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-043",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-044",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-045",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-046",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-047",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-048",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-049",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-050",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-051",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-052",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-053",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-054",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-056",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-058",
+          "slip",
+          "ignored"
+        ],
+        [
+          "independent-059",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-060",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-062",
+          "slip",
+          "ignored"
+        ],
+        [
+          "independent-063",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-064",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-065",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-066",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-067",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-068",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-069",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-070",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-071",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-072",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-073",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-074",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-076",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-077",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-078",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-079",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-080",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-081",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-083",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-084",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-085",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-086",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-087",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-088",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-089",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-092",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-093",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-094",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-095",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-096",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-097",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-098",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-099",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-100",
+          "slip",
+          "exact"
+        ]
+      ]
+    },
+    "dependent": {
+      "left": {
+        "n": 100,
+        "execution": 5,
+        "exactScene": 5,
+        "exact": 5,
+        "slip": 34,
+        "acceptable": 39,
+        "ignored": 38,
+        "unasked": 23,
+        "removed": 0,
+        "uncertainNewNames": 11,
+        "reversals": 5,
+        "slipsWithReversal": 4,
+        "slipsWithUncertainName": 10,
+        "slipsWithoutCompleteEffect": 13,
+        "slipsWithMostMissing": 21,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 282,
+        "hits": 41,
+        "timing": {
+          "count": 100,
+          "medianMs": 535,
+          "p95Ms": 951
+        }
+      },
+      "right": {
+        "n": 100,
+        "execution": 51,
+        "exactScene": 52,
+        "exact": 52,
+        "slip": 30,
+        "acceptable": 82,
+        "ignored": 7,
+        "unasked": 11,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 2,
+        "slipsWithReversal": 2,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 3,
+        "slipsWithMostMissing": 6,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 100,
+        "effects": 282,
+        "hits": 206,
+        "timing": {
+          "count": 100,
+          "medianMs": 1306,
+          "p95Ms": 3261
+        }
+      },
+      "table": {
+        "slip to slip": 13,
+        "ignored to exact": 20,
+        "unasked to exact": 13,
+        "ignored to slip": 10,
+        "unasked to slip": 5,
+        "slip to exact": 16,
+        "exact to slip": 2,
+        "slip to unasked": 3,
+        "exact to exact": 3,
+        "ignored to ignored": 2,
+        "slip to ignored": 2,
+        "ignored to unasked": 6,
+        "unasked to ignored": 3,
+        "unasked to unasked": 2
+      },
+      "differences": [
+        [
+          "dependent-002",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-003",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-004",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-007",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-009",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-011",
+          "exact",
+          "slip"
+        ],
+        [
+          "dependent-012",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-013",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-014",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-015",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-017",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-018",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-020",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-021",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-022",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-023",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-025",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-026",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-027",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-028",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-029",
+          "slip",
+          "ignored"
+        ],
+        [
+          "dependent-030",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-032",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-033",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-034",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-035",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-036",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-038",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-040",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-041",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-042",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-043",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-044",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-045",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-046",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-047",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-048",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-049",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-052",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-053",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-054",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-055",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-056",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-058",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-060",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-061",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-064",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-065",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-066",
+          "slip",
+          "ignored"
+        ],
+        [
+          "dependent-067",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-068",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-069",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-071",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-074",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-075",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-076",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-077",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-078",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-079",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-081",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-082",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-083",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-084",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-085",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-086",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-087",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-088",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-089",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-090",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-092",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-093",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-094",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-095",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-096",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-097",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-098",
+          "exact",
+          "slip"
+        ],
+        [
+          "dependent-099",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-100",
+          "ignored",
+          "unasked"
+        ]
+      ]
+    },
+    "changes0": {
+      "left": {
+        "n": 30,
+        "execution": 3,
+        "exactScene": 23,
+        "exact": 23,
+        "slip": 0,
+        "acceptable": 23,
+        "ignored": 0,
+        "unasked": 7,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 0,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 30,
+        "effects": 0,
+        "hits": 0,
+        "timing": {
+          "count": 30,
+          "medianMs": 404,
+          "p95Ms": 782
+        }
+      },
+      "right": {
+        "n": 30,
+        "execution": 21,
+        "exactScene": 24,
+        "exact": 24,
+        "slip": 0,
+        "acceptable": 24,
+        "ignored": 0,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 0,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 30,
+        "effects": 0,
+        "hits": 0,
+        "timing": {
+          "count": 30,
+          "medianMs": 843,
+          "p95Ms": 1733
+        }
+      },
+      "table": {
+        "exact to unasked": 4,
+        "unasked to exact": 5,
+        "exact to exact": 19,
+        "unasked to unasked": 2
+      },
+      "differences": [
+        [
+          "controls-071",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-072",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-075",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-077",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-078",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-080",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-083",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-090",
+          "exact",
+          "unasked"
+        ],
+        [
+          "controls-095",
+          "unasked",
+          "exact"
+        ]
+      ]
+    },
+    "changes1": {
+      "left": {
+        "n": 70,
+        "execution": 15,
+        "exactScene": 15,
+        "exact": 15,
+        "slip": 7,
+        "acceptable": 22,
+        "ignored": 30,
+        "unasked": 18,
+        "removed": 0,
+        "uncertainNewNames": 5,
+        "reversals": 2,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 4,
+        "slipsWithoutCompleteEffect": 7,
+        "slipsWithMostMissing": 7,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 70,
+        "effects": 70,
+        "hits": 18,
+        "timing": {
+          "count": 70,
+          "medianMs": 403,
+          "p95Ms": 633
+        }
+      },
+      "right": {
+        "n": 70,
+        "execution": 55,
+        "exactScene": 55,
+        "exact": 55,
+        "slip": 2,
+        "acceptable": 57,
+        "ignored": 7,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 2,
+        "slipsWithMostMissing": 2,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 70,
+        "effects": 70,
+        "hits": 58,
+        "timing": {
+          "count": 70,
+          "medianMs": 752,
+          "p95Ms": 1615
+        }
+      },
+      "table": {
+        "unasked to unasked": 4,
+        "unasked to exact": 11,
+        "ignored to exact": 24,
+        "slip to exact": 7,
+        "unasked to ignored": 1,
+        "exact to exact": 13,
+        "exact to ignored": 2,
+        "ignored to ignored": 4,
+        "unasked to slip": 2,
+        "ignored to unasked": 2
+      },
+      "differences": [
+        [
+          "controls-002",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-003",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-004",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-005",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-006",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "controls-007",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-009",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-012",
+          "exact",
+          "ignored"
+        ],
+        [
+          "controls-013",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-014",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-015",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-016",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-019",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-020",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-021",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-022",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-023",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-024",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-027",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-028",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-030",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-032",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-034",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-036",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-039",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-041",
+          "unasked",
+          "slip"
+        ],
+        [
+          "controls-042",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-043",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-045",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "controls-046",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-047",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-048",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-051",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-052",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-053",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-055",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-056",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-058",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-060",
+          "slip",
+          "exact"
+        ],
+        [
+          "controls-061",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-062",
+          "unasked",
+          "slip"
+        ],
+        [
+          "controls-063",
+          "ignored",
+          "exact"
+        ],
+        [
+          "controls-064",
+          "exact",
+          "ignored"
+        ],
+        [
+          "controls-066",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-067",
+          "unasked",
+          "exact"
+        ],
+        [
+          "controls-068",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "controls-069",
+          "unasked",
+          "exact"
+        ]
+      ]
+    },
+    "changes2": {
+      "left": {
+        "n": 73,
+        "execution": 5,
+        "exactScene": 5,
+        "exact": 5,
+        "slip": 22,
+        "acceptable": 27,
+        "ignored": 26,
+        "unasked": 20,
+        "removed": 0,
+        "uncertainNewNames": 4,
+        "reversals": 4,
+        "slipsWithReversal": 4,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 7,
+        "slipsWithMostMissing": 7,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 73,
+        "effects": 146,
+        "hits": 30,
+        "timing": {
+          "count": 73,
+          "medianMs": 410,
+          "p95Ms": 685
+        }
+      },
+      "right": {
+        "n": 73,
+        "execution": 37,
+        "exactScene": 37,
+        "exact": 37,
+        "slip": 28,
+        "acceptable": 65,
+        "ignored": 6,
+        "unasked": 2,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 0,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 4,
+        "slipsWithMostMissing": 4,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 73,
+        "effects": 146,
+        "hits": 101,
+        "timing": {
+          "count": 73,
+          "medianMs": 882,
+          "p95Ms": 1882
+        }
+      },
+      "table": {
+        "slip to slip": 9,
+        "unasked to slip": 6,
+        "slip to exact": 11,
+        "unasked to exact": 12,
+        "ignored to exact": 11,
+        "ignored to slip": 11,
+        "unasked to unasked": 1,
+        "ignored to ignored": 3,
+        "slip to ignored": 2,
+        "exact to slip": 2,
+        "exact to exact": 3,
+        "ignored to unasked": 1,
+        "unasked to ignored": 1
+      },
+      "differences": [
+        [
+          "independent-002",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-007",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-009",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-013",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-016",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-023",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-026",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-034",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-044",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-045",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-052",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-058",
+          "slip",
+          "ignored"
+        ],
+        [
+          "independent-063",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-066",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-069",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-072",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-077",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-078",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-083",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-088",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-089",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-095",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-096",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-002",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-003",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-011",
+          "exact",
+          "slip"
+        ],
+        [
+          "dependent-013",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-015",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-018",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-023",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-027",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-029",
+          "slip",
+          "ignored"
+        ],
+        [
+          "dependent-034",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-036",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-038",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-041",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-043",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-046",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-049",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-052",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-053",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-056",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-058",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-061",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-067",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-068",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-076",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-079",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-082",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-084",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-086",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-090",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-093",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-096",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-098",
+          "exact",
+          "slip"
+        ]
+      ]
+    },
+    "changes3": {
+      "left": {
+        "n": 80,
+        "execution": 0,
+        "exactScene": 0,
+        "exact": 0,
+        "slip": 26,
+        "acceptable": 26,
+        "ignored": 34,
+        "unasked": 20,
+        "removed": 0,
+        "uncertainNewNames": 8,
+        "reversals": 3,
+        "slipsWithReversal": 2,
+        "slipsWithUncertainName": 6,
+        "slipsWithoutCompleteEffect": 11,
+        "slipsWithMostMissing": 23,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 80,
+        "effects": 240,
+        "hits": 23,
+        "timing": {
+          "count": 80,
+          "medianMs": 580,
+          "p95Ms": 891
+        }
+      },
+      "right": {
+        "n": 80,
+        "execution": 39,
+        "exactScene": 40,
+        "exact": 40,
+        "slip": 24,
+        "acceptable": 64,
+        "ignored": 6,
+        "unasked": 10,
+        "removed": 0,
+        "uncertainNewNames": 2,
+        "reversals": 1,
+        "slipsWithReversal": 1,
+        "slipsWithUncertainName": 2,
+        "slipsWithoutCompleteEffect": 3,
+        "slipsWithMostMissing": 8,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 80,
+        "effects": 240,
+        "hits": 171,
+        "timing": {
+          "count": 80,
+          "medianMs": 1471,
+          "p95Ms": 3053
+        }
+      },
+      "table": {
+        "slip to exact": 15,
+        "ignored to exact": 17,
+        "ignored to slip": 9,
+        "slip to slip": 9,
+        "unasked to slip": 6,
+        "unasked to unasked": 4,
+        "unasked to exact": 8,
+        "ignored to unasked": 5,
+        "ignored to ignored": 3,
+        "slip to ignored": 1,
+        "unasked to ignored": 2,
+        "slip to unasked": 1
+      },
+      "differences": [
+        [
+          "independent-003",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-004",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-006",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-012",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-017",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-018",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-024",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-028",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-032",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-035",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-037",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-041",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-043",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-046",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-048",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-049",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-051",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-053",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-054",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-060",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-064",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-065",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-068",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-071",
+          "slip",
+          "exact"
+        ],
+        [
+          "independent-074",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-076",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-079",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-081",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-084",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-085",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-087",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-093",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-094",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-097",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-099",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-100",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-007",
+          "unasked",
+          "slip"
+        ],
+        [
+          "dependent-010",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-012",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-020",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-021",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-022",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-026",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-030",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-032",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-035",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-042",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-044",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-048",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-054",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-064",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-066",
+          "slip",
+          "ignored"
+        ],
+        [
+          "dependent-069",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-071",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-074",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-077",
+          "unasked",
+          "ignored"
+        ],
+        [
+          "dependent-081",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-085",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-087",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-088",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-092",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-094",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-097",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-099",
+          "unasked",
+          "ignored"
+        ]
+      ]
+    },
+    "changes4": {
+      "left": {
+        "n": 47,
+        "execution": 0,
+        "exactScene": 0,
+        "exact": 0,
+        "slip": 12,
+        "acceptable": 12,
+        "ignored": 27,
+        "unasked": 8,
+        "removed": 0,
+        "uncertainNewNames": 5,
+        "reversals": 1,
+        "slipsWithReversal": 0,
+        "slipsWithUncertainName": 3,
+        "slipsWithoutCompleteEffect": 6,
+        "slipsWithMostMissing": 10,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 47,
+        "effects": 188,
+        "hits": 8,
+        "timing": {
+          "count": 47,
+          "medianMs": 686,
+          "p95Ms": 1122
+        }
+      },
+      "right": {
+        "n": 47,
+        "execution": 20,
+        "exactScene": 21,
+        "exact": 21,
+        "slip": 18,
+        "acceptable": 39,
+        "ignored": 2,
+        "unasked": 6,
+        "removed": 0,
+        "uncertainNewNames": 0,
+        "reversals": 2,
+        "slipsWithReversal": 2,
+        "slipsWithUncertainName": 0,
+        "slipsWithoutCompleteEffect": 0,
+        "slipsWithMostMissing": 2,
+        "incidentalOnly": 0,
+        "consent": 0,
+        "invoked": 47,
+        "effects": 188,
+        "hits": 142,
+        "timing": {
+          "count": 47,
+          "medianMs": 2035,
+          "p95Ms": 3637
+        }
+      },
+      "table": {
+        "slip to slip": 5,
+        "ignored to exact": 12,
+        "ignored to unasked": 3,
+        "ignored to slip": 11,
+        "unasked to exact": 5,
+        "unasked to slip": 2,
+        "slip to ignored": 1,
+        "ignored to ignored": 1,
+        "slip to exact": 4,
+        "slip to unasked": 2,
+        "unasked to unasked": 1
+      },
+      "differences": [
+        [
+          "independent-008",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-014",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "independent-022",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-025",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-029",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-030",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-033",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-036",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-042",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-047",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-050",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-056",
+          "unasked",
+          "slip"
+        ],
+        [
+          "independent-059",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-062",
+          "slip",
+          "ignored"
+        ],
+        [
+          "independent-067",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-070",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-073",
+          "unasked",
+          "exact"
+        ],
+        [
+          "independent-080",
+          "ignored",
+          "slip"
+        ],
+        [
+          "independent-086",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-092",
+          "ignored",
+          "exact"
+        ],
+        [
+          "independent-098",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-004",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-009",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-014",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-017",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-025",
+          "unasked",
+          "exact"
+        ],
+        [
+          "dependent-028",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-033",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-040",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-045",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-047",
+          "ignored",
+          "slip"
+        ],
+        [
+          "dependent-055",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-060",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-065",
+          "slip",
+          "exact"
+        ],
+        [
+          "dependent-075",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-078",
+          "ignored",
+          "unasked"
+        ],
+        [
+          "dependent-083",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-089",
+          "ignored",
+          "exact"
+        ],
+        [
+          "dependent-095",
+          "slip",
+          "unasked"
+        ],
+        [
+          "dependent-100",
+          "ignored",
+          "unasked"
+        ]
+      ]
+    }
+  }
+}
