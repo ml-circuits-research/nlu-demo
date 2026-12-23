@@ -1,0 +1,5253 @@
+{
+  "study": "consent113",
+  "split": "development",
+  "inputStudy": "order108",
+  "reading": "whole",
+  "inference": "archived wireVSS only",
+  "gate": "confirmModelReset",
+  "gateSha256": "a696f8c732c044f05a179f8b7a26baf9e3b027a0b032ebe62af42180dbef4232",
+  "action": "reject every confirmation",
+  "inputs": {
+    "cache": "wireVM-webmeet/runs/rectangle108/order108-full/cache",
+    "actual": "wireVM-webmeet/runs/rectangle108/order108-full/repairPlace",
+    "score": "wireVM-webmeet/runs/rectangle108/order108-full/report-repairPlace"
+  },
+  "side": "current",
+  "sourceSummary": "f98e3e88469b808ca1c138ee7fbf7a471198776b755cdc1d0745768012004366",
+  "families": 69,
+  "policies": {
+    "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2": {
+      "stage": "repair112",
+      "variant": "place111",
+      "mode": "wireVSS",
+      "weights": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b",
+      "sidecar": "55f38174e6ccb7391249859c3ea629cfc62c7ff2b026dbfcb8410e1270a65706",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "code": {
+        "run.mjs": "190a84efef02c02e1a0bd3c43aa2fb081b5dd0a6e281175057769f0d5df4c600",
+        "io.mjs": "f74c205c9eebad6795ffc392c2e24953b226f652b9bb9464f0c56c27fba9ff0f"
+      },
+      "sources": {
+        "tools/simulation/load.mjs": "ccc54876bc07024e2fcbdbd4f29bdc9fef6778146e0c5cb71de9f0f18af3441c",
+        "tools/simulation/arms.mjs": "516b63915fbbc8162aa92b2c78c8ea6b117cef51312ef3ae1bbfd6010f78f949",
+        "tools/simulation/shared93/variants.mjs": "3ecb9ddb59e18e85d22168c5cdc223c0bb2f1585f5e93a92b6c6c5680227baf1",
+        "tools/simulation/contrasts74/reader.mjs": "2b14f35bd1b44efe6c10a843446bf2d1015da9678c77681829d1c8306ff549a9",
+        "models/index.mjs": "2043fc00d3994774e301fe0487e1b937ed117c3eea37f0475be0a150c117ca1b",
+        "models/wireVSS/inference.mjs": "c35df323f0f9d8093f6ead72732584456ac1175e3eb04fbd22c0bc6c965a6f7c",
+        "models/wireVSS/attention.mjs": "897fb130005952253c83a55cad7cd83fb087e4f287e99e304b093992108385aa",
+        "models/common/network.mjs": "5089e94f989bdd8000084df9b98aff0ae2a68d05185d9e17f9b3da1aabe714e2",
+        "models/common/encoder.mjs": "c5df834b165f8c8b4458354b643bcc1e71028bd52b6e29e0c6b23466d1b94351",
+        "models/common/propagation.mjs": "bbb4f7515c9bca33638e8941df16b3880007dc96ba3744ca2b31b96b1feda319",
+        "models/common/source-features.mjs": "aae76fc70a2c9dbad7329d87efa6404d922d3b391e3e35bb91bc2ddca342dd41",
+        "models/common/binding.mjs": "fb1a5b4996a4119da32c942a6ab1343a36f19e83b6d8ba117517e9eba77f8f07",
+        "models/common/space.mjs": "2e32141fd543ef0b5ec99e1935b51e4b9ee6f0249b7db0dc3262ded7bdad7c02",
+        "models/common/intents.mjs": "103ee3d3437cca75f44c96318a8f37ac1666f335e0f70e630072777feee88aa7",
+        "models/common/tensors.mjs": "907872a5a0a080fcf2eaf5cd01f6e7bd981db901f85b133883f9bc7378818fba",
+        "models/common/release.mjs": "54b2eb0a17ce603e40c075bf95c4383f34e78b4eb6c5e3ea5ac3f8b671a2d29c",
+        "models/common/circuit-policy.mjs": "cf551369bca38eef5b6a6e8e394e1a0117f2d8e8850f98f1fe9a753e8cd64a4a",
+        "models/common/circuit-link.mjs": "fe577b8188206bde2c317456c8fd3dea00f470fa79cfc9db95eacba8b337f91c",
+        "models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+        "models/common/editor-execution.mjs": "773b580f2b02b3e54761a9107ce3ce4877ea37d1753c1217c63495b3a6cc8b38",
+        "models/common/exchanges.mjs": "6e8d871ce20bb2571e96a8c9b06e0b226ff462b5ad75c6d8e926adbf1800dbb4",
+        "models/common/committed-replies.mjs": "354f810eefbcafb8b9522485e4425d9f7b418c10f5edc2756f12f7ad2b3713db",
+        "models/common/training/translate.mjs": "c88d308ac56b110fcb08ac8983b3586184097eedc55e18f3004ab3a7b87c37d9",
+        "wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016",
+        "wireVMTools/common/state.mjs": "c1297af441dd6f81772ba2fbfd277b920a842f7cc9d2fed28c0545459ea2df1b",
+        "wireVMTools/common/vm.mjs": "bbc1dd0bd8582c23701d3c421b1536e9ede3b44cfa0e0d6739ce790a49679a64",
+        "wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
+        "wireVMTools/common/inference.mjs": "b34685fb5a3c094cb53b3e20d810990bfdf39159e3ba1cac81f5032ff05610f2",
+        "wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
+        "wireVMTools/common/receipts.mjs": "fcaf6a1af5e3cd3507cf9a8db9f89bf4d4c3384bceb6ffdb21c0543b3f1d1480",
+        "wireVMTools/diagram/draw.mjs": "da2905a726b1cdbeb3374c5cd7d983d467b849354268f0a22dd8331811e80bfb",
+        "wireVMTools/diagram/lookup.mjs": "69a8f10b652e46c04ab80b1844eed000e4bfc1abd31929221db13d8fdaf47518",
+        "wireVMTools/diagram/lookup-book.mjs": "b9605030d5702964c5f6662732f860a98b97d7943cd5b8a6935235e007a37a10",
+        "wireVMTools/diagram/scene.mjs": "11b503d96c38c47a381ba08fa3ea8ff16c4a5ff530166f6514859a29116b9500",
+        "wireVMTools/diagram/parameters/index.mjs": "b113e6b72576f15d699b49c1faa2bb477eda35e60f010fb0055db03d1ce05df6",
+        "wireVMTools/diagram/parameters/arrow.mjs": "7d382eca4fd6c94a6951a3d835f88cf574ff98be2bce90aecd3a812fec8a1985",
+        "wireVMTools/diagram/parameters/label.mjs": "6b41842c862fa7f9cbed59604383dc2d6f146a84ab27d25ad1eaa2c990d38e4f",
+        "wireVMTools/diagram/parameters/book.mjs": "02d461cbd096569f884a544590c4521c989e0cb06d75a1346a2de0269bc0824c",
+        "wireVMTools/diagram/parameters/anaphora.mjs": "577522b0f10d4eec4243f582063bd57e98f9cd0ce55aa69ff4a2a9f273dc7e90",
+        "wireVMTools/diagram/parameters/property.mjs": "bc715e026a0e37c2421f744caf3eec7b3e70972a734fb47683430f6ca604ec7d",
+        "wireVMTools/diagram/parameters/references.mjs": "3f4b73ad95d70a9964ed41070d502b8f9008f7eb92ee6d64ec6d5a876e3f907f",
+        "wireVMTools/diagram/parameters/size.mjs": "48f2cd938aa337621e79255fc6b275e99515b9b5f8f64f330613ce5ff58e81ad",
+        "wireVMTools/diagram/parameters/name.mjs": "2b6c6d4e1cfaace415015457661cce3b644fe3ec4e02301d8b3b58d99a83c64e",
+        "wireVMTools/diagram/parameters/target.mjs": "4db1eb452733e45695e7ece98581ddb174b241a2826b56cb5169107fe27a6379",
+        "wireVMTools/diagram/parameters/scope.mjs": "33ccb379ebe70def12d63e53cdcdbc1872886f09dbd5b980c5c23e205b0c345d",
+        "models/common/assets/kernels.wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+        "models/common/assets/runtime.zip": "073c67869678346144c9e1ffd9c20e2dd921b75c5f49db03ff95c4bf6a8d3f90",
+        "models/common/shared-syntax.mjs": "0a23a39c23b9aae19e3d0a47df31fff1f422e8cd14bb958f56cfb43004ef90ac",
+        "tools/simulation/boundary92/project.mjs": "067952d9d4601c8bcaa3d17ffb006055ce854ba8d570e53e62934e93efeb4f22",
+        "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+        "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+        "tests/lineage/simulation/boundary92/inputs.json": "a78ada291ea89591693049d09127bb4a4b4eed39f077cd69588891eb8a9b55ca",
+        "tests/lineage/simulation/boundary92/fit.json": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
+        "tests/lineage/simulation/boundary92/weights.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde",
+        "../sop-llm-dataset/worlds/diagram/editor/reference-forms.json": "2bba16a3b8bab3a8dcb6b9617932896905b7fc63dcf487c9959cf87dce23dfbd",
+        "tools/simulation/definite111/configure.mjs": "4b75c683c5ccca23a023ae3085978a44c4468c764624a49478c54489a6f04069",
+        "wireVMTools/diagram/parameters/reference-groups.mjs": "cdd44304040c0d8f48530f6bf5aadc8a949e334e6726a26fb1dbf7438ebe2789",
+        "wireVMTools/diagram/reference-book.mjs": "98a865860a99500895ba2b33446102a94586e3e3f3687c39ce7c4cac2a1c9c2d"
+      },
+      "rules": [
+        "arrow",
+        "lookup",
+        "name",
+        "property",
+        "size"
+      ],
+      "projection": {
+        "base": "boundary",
+        "lookup": true,
+        "referenceSearch": "place111"
+      },
+      "condition": "input4",
+      "circuits": true,
+      "nominalSpans": true,
+      "segmentValues": false,
+      "endpointHints": false,
+      "targetHints": false,
+      "actualPredictions": true,
+      "teacherForcing": false,
+      "reusePrefix": false
+    }
+  },
+  "packets": [
+    {
+      "index": 0,
+      "n": 19,
+      "input": "dea411fc80d5477048f0bd0e1b8069002a61ad9bc8e94266487ca8b9defd65ac",
+      "actual": "a0920275db733913f20d03be0b40903c75852d1e3bf0bc131a48cb9f405d57bc",
+      "score": "0de5e7d46dae36e8da7373f9326cff6fe1781f5bccdefaba519383b1771a59af",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 1,
+      "n": 25,
+      "input": "0bd8a1403d38d8b6f5929bb2bf236c7a42ad38c38e5e565931d88e26c90a200c",
+      "actual": "301be5023a147313655d3e31e8357e22310e88ca6b7a98c6e53d8f62c09a87d3",
+      "score": "c38ade2a1af7f6714cfd7d0a5ba64b93cf1880621ff25f27a8a5fdf346119238",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 2,
+      "n": 26,
+      "input": "763d49494ebbc989d2f7285c83ec2cb294c202633c04e266f3b858a49f9559b0",
+      "actual": "e4f2f2198dd4ac65285afa0dc3e5c56e66c8ef49bcfc68b8fb9f4c707322c375",
+      "score": "a383cc667c78d22d08f2ca70dab353a52c854f2019ecbded658210afa669c300",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 3,
+      "n": 20,
+      "input": "595f210f5cebdb7329e14a0d1c4a1af76e73cbc38d82fff5d8dc67b44c035520",
+      "actual": "e646c3f0bb61f7143c510ceb275c91dccffc86d5ec37090f79dd7ee78a802d09",
+      "score": "32605da7d1fbabf5968e4260ec94d58d2b8d11bc42bbe5edf26c3d9675f4195e",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 4,
+      "n": 23,
+      "input": "b2d4ba432fdec18418a44d09602a4ea7d17e506fb97a18cefc340064f2f6b05e",
+      "actual": "e575304f28057f173cd54f507dfa67dc12d0e411d949ae7d920246c276f495c8",
+      "score": "a535916895d74f0371c21892249cc1a5c94e111f4ff77a63d99aaccd31336e98",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 5,
+      "n": 25,
+      "input": "f687cb4794ce8a597053d2de26f6c9908b41f0ddf5623e01f9a164f359d30714",
+      "actual": "4145ea0a2be637e5fd871359e69f7df13437da88295a057d645df5c66e5e80ab",
+      "score": "922235f0a57ff4d76335903ad0c553fc194b405bce64a35fd1ce01148a71408a",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 6,
+      "n": 24,
+      "input": "33f37fced187ebd0333d9d66420fc8fce92b09db09c157c8f31c222d2ec6e8ec",
+      "actual": "1e292e89ce50403d70ef65f8de84d1ea08b1e7655dccd3308b50af5f57c09750",
+      "score": "5172615228266959784c0e5bcd648d772f4bdac266d84131672016f09500b9e3",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 7,
+      "n": 22,
+      "input": "285e3faf15f2b1cb5f4693d85177666bba30fb4cb3f2a4fa01fc7e7ab771a04c",
+      "actual": "772bc25951549074ac0af7c5950c1582389e26fffbccc9ba7216325a42218bf7",
+      "score": "14f96e384cecc6b5423646c9b3f2fcda4bd591c648b6ca77b4e96ec08fd1ce5a",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 8,
+      "n": 23,
+      "input": "1e9303195326a0f87365081a2523592c8afb7455a57c7c6952eeecafb7eb994d",
+      "actual": "f1810f242d9b09802f09a650b3e5e9fb4967d9f2c8b1b6625f36e7a75363de22",
+      "score": "438440eb04437d5a16f643b4788648f7ab8c468bcf4f23ae29ce3dc4a17ea38b",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 9,
+      "n": 20,
+      "input": "bd7df8f4692238d97838a7e9515d2f135ee4db8fff234497c7ad89c0c1db230c",
+      "actual": "cac0a37750eb276e21adffd4cbaa9ecc10f16a096b04f17e69bfeda644ba4c96",
+      "score": "aaf35348e77be7f36d8c4afa45d38c29bf75721cf74e03e50528b5aa21d4d37b",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 10,
+      "n": 26,
+      "input": "047291231bb6163ff5c533410f35c846dda227c3fc4ce9e9c675e9103a405f8d",
+      "actual": "d6773f25d1df151a93a406bec56739e45fd510aaf7e0b3f6984800bbc98820d1",
+      "score": "ffceb87fda11360a56be01e0054bfdbfbed0cae9b1b2b943571a8f54be78062f",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 11,
+      "n": 25,
+      "input": "9a6c892edf489788a7089fadbf8f4d858d3949eb98d18e3696e9e39703e92a74",
+      "actual": "9d3703ab7b6645ceb2625d685c3c9bebb95beef53462da28da2164a3a1ccdff1",
+      "score": "3a397c4f9f5ca119ab0823001e9203c420aaee89f3ef3e6273c3821dc442057f",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 12,
+      "n": 30,
+      "input": "a714c0fd8f9aaa35773c90642a4c2cd187d5ff568c97ae3d9a2ccfb0226dbce7",
+      "actual": "5acdd262a03a014cf074d75ddc81a51297c9fcc9a1ecdaf7078cb9dacf58087b",
+      "score": "d96b20d3a8ae5f590690ace62e51f153725a927f8718a0a80750100b15b73a8c",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 13,
+      "n": 22,
+      "input": "bcc6ad5231f4317ab14bc4ed1f3f046b77651c5e07ebae6449d193a67c99620d",
+      "actual": "392d0f81f31c78111fe93be6c71e2c1ca53f76e61d6515133c1ad28fe3d5bae9",
+      "score": "80a78643b2900c49bbd9cb9c83a300a19a47dbca532403935c1421870b4cc5de",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 14,
+      "n": 15,
+      "input": "97d6f410b968c0f8df856613a9fed9bd7dc796882db9f4806e46937e153cc345",
+      "actual": "b8f478995ddf461a8a1c176dbf0c2a471139ed7b0a230a6d0e7d7954579af06b",
+      "score": "3a590ab784cdae3c2520b2b3b588c17f26c1d583ddd5352d18295bc752920914",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 15,
+      "n": 21,
+      "input": "93a073585659c175bb20dde5020481ab386e6983ce72fe615e78e74efc39662e",
+      "actual": "926ea5292da3c83b128ee49e2d976477f8e8c11bb1a5b1c186d5538c187f6ef9",
+      "score": "27062d025b486c4d10e03ea6986c7ae1fca5abb2b84be83347b0cca38ee2814e",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 16,
+      "n": 23,
+      "input": "7bc5adfd9cb789199af165601fb9550039bffbb3a0717adfc4074335f2529a8c",
+      "actual": "5b14f56ba6cdd51f6dc4b1cfd4c7ac135b9e4e4cf647fe286259bbea38002fef",
+      "score": "6740371f986955c8d887adbbd722fbf944231d5c81efd92b6ef8fa61d91eb868",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 17,
+      "n": 27,
+      "input": "acf05122aa87a80e6ee504d24cd43b0c1c7585ac9eeca14f3a7e0d6f75a3cc17",
+      "actual": "4e89437b14fbaacaf73ec33e61410c0c4488763067595355c511ec9c01e36e26",
+      "score": "840fbcea4d33c1571e619916906d75e586a93eb97f99a74d809d6247054c858d",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 18,
+      "n": 19,
+      "input": "d8d503e7c9d94e0653d1fed2a20b43363075118f3484842830a98ce5f88d01c0",
+      "actual": "f4e2b48a03be3167d05c2a814a665cbda9e6b4aff61621495e702d63cad39cec",
+      "score": "88bfbe8fe3cb618c5af15649226e6d9fded71b1ff366274052ca3ec60a758ccf",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 19,
+      "n": 28,
+      "input": "7b820a93d08cdb53dff86fe9e25c8ee93cda8254d4f162c1d5347c7226f4c0be",
+      "actual": "475b83e77b05a82956f947be01235f77b75ffb0a1775fbed12a703debe37edd7",
+      "score": "cd58448632501e64dd9dbd5632fb9a933be484a3dbddff40d899a9de152ce807",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 20,
+      "n": 20,
+      "input": "603cf49e1d20ad469408afc78d2628c0cc4042e9778db66a9860da6d0a2489b9",
+      "actual": "a8dba7a0dc8dfad6b753f498df34fe3df676d4eedf8ef9a527d911a75bf1d08d",
+      "score": "6cfc5927f80cba7b9faad8e946039ab7ec61f134776c17f6337fa2d32fdc56d7",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 21,
+      "n": 26,
+      "input": "74a3ea2843c39921a9e3495e5c7a6c8b895a8376e2ff5704845412ac2e2d84d4",
+      "actual": "a2105cb61d385379b49ff40237baaf7de7e9816a799592a77847efb39893388e",
+      "score": "78ecf2ff0cb3d721ab10ac1f7ee8edb4a324bdbbd96cc6f560d87735a664afb8",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 22,
+      "n": 19,
+      "input": "e3ddb9e3f43f3f776b5013a63134a967087f1a8c9286d20dbb8cc63e8f6756a3",
+      "actual": "936e5dc706023a8464b0d3bab037527094aff74a939947f6ed8a392c4faa154b",
+      "score": "8e33ec3642e40324cf6f9d441ff84ab8c821a60ddd93b455aaab8e2837b52448",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 23,
+      "n": 24,
+      "input": "6f5a9a7fb12db6be6ac37ff89852b34508de32f2842ee35fe0cfa42d1fe98387",
+      "actual": "29ffaad5636a0524a6e0b6f5472c36a909efa065d0073993d61119eb167aee7c",
+      "score": "e86e4512865314dc3ccb39babb5e1259071e4458c98eef77f9c590726451de8f",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 24,
+      "n": 22,
+      "input": "876860cc571e409c7e3355b9bca2cb5ca1b7a79b4ec95f09c9be42bc8ab37dba",
+      "actual": "7b53da510e3771e1bf6eb30cc4141afc1e720d8e4a04d5510ce4f1ac99c618c4",
+      "score": "0702d2a2c144e3e0a9454902ac618414ee3e547138668403f0faa85587a6ed81",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 25,
+      "n": 22,
+      "input": "c15dd06c4e83d6434d6abae126a86c7e13cdd8d548b66026673608d1da3604ec",
+      "actual": "78ca9b122deb09293b58c403f93922fef366e61e280ef6a5e32e785a1834bb05",
+      "score": "7655daeb9dcb7d5ce4f72302ea8dbe0e9819686c26a4d3d21d87fefe67e1f4de",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 26,
+      "n": 28,
+      "input": "4bb16c566d9552eee139f6e8a7b678ba44b3b94fac395ea92616de9bd14216de",
+      "actual": "907a604e37fa8f65494ac6b369ecde77ed523ba2fa136e8d526d1abff0268b93",
+      "score": "3d19abd54612f39f11aeece8e97232993cf978c014c2c9211446afadf8796c92",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 27,
+      "n": 20,
+      "input": "e5d40bc810906ee63ab995cc2f6df76e38d06d08c706d5ca418b7720011ce9b8",
+      "actual": "8f8d759e37d50935661cef3d658f87eb12fc4bc5658f7747cdd4258a7992e5dc",
+      "score": "813d8b2243f7e328a15afaabdfa8c3eb80873d8c1d148a61088fc4e8fd560d9f",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 28,
+      "n": 22,
+      "input": "849822f6bc058b08ec58c027fab4d049f36deff41cb69aff45a7618473a5e790",
+      "actual": "f29b223b1a7aa37873e75065af9cab80ce3b422c5391f1736ffb287882c95e6c",
+      "score": "3d3454df18358476cf32a66f841b4fd76bd9a1e88e8c4ccb032902a187d1e3d0",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 29,
+      "n": 24,
+      "input": "eb77c29db8cb39c8a317336341837c655830868629b1974b5790baff4c813074",
+      "actual": "d1ea6ec17147b2f9614a414a7b01ebe41e01e40786803472fbfe182186d5c967",
+      "score": "92df45d8c77ebf3eb3bae105899606197cdc25243488f3056453229c705938c8",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 30,
+      "n": 18,
+      "input": "3cabd4b01f8d2eb61a0d8678994b5baa17902de7ee1ca76bfdbbc64ccc71f6e0",
+      "actual": "86f31bd9022db3fa54ff95112f2c531f15d4538f7f5ae929f1502fd1109db542",
+      "score": "e68ec1b3dd56191cb612bf8f9ff4077fbb97826257ea647078c3ae48f3b15fdb",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 31,
+      "n": 24,
+      "input": "9a19a71d7ac251b5888ea7031f88e88ec5034a43ec8827f89b5190b5b5495f87",
+      "actual": "fa8b04779e4114691da1b4193632c0b492df631ad7f432d095fde280d5336775",
+      "score": "402fbce7e4feb321889533243e457f9506a074da165282c6122a77ca568e3d69",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 32,
+      "n": 28,
+      "input": "f77777c7a6940de34f59bfc05265cd508f80c5fd605acde4625e67180433d858",
+      "actual": "d81b703ebdca1267ec0f0c95b175975cb5ac93a05143ae93a7bd363d5d72b3d8",
+      "score": "fa354651282dfc9a26b69d73ffc0a2b9624a5fcf821f2147f08b0fbe3585a829",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 33,
+      "n": 21,
+      "input": "2225faa74df31f01bee5fb2d537f5fd099510069bffe4d50d313f0afbb479e1f",
+      "actual": "8334a4eb690f8df1c71cfd683d55d313bb144cebc6457a0f519a35b0f5c9a2ff",
+      "score": "ab75afb9eaefe9c7199458cd7d67e8044c0560dc40df8d203626b29185810072",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 34,
+      "n": 19,
+      "input": "edf711efe7742121ad3fa5c2e375bd6dd0dd42cc167ebf3f7ec43d06f48ae727",
+      "actual": "a7b8dabb6964f60f458de99acf230be4677d94f9932705116087c1246f88380e",
+      "score": "e7066a1d675c400322eabcfa50eb3c37e80115299810c538cfc6e23d023741e4",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 35,
+      "n": 32,
+      "input": "14df86fc995ac2e7561a2cb968e0c90a1713a6dd34e8e6ea3317fa17251fc486",
+      "actual": "9ffaae861e9dc1dd167190e2f5c572ff2ced60455cdeb1beeca9b6988b85e716",
+      "score": "507421ce2b6e6a07c554ae61afb0babb46cbd031a3ce3f30012c32d42900dd6d",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 36,
+      "n": 24,
+      "input": "9ac9e4b2a7c86dd435c9b6f576a0afe377a9cf04e4af206d4405d5647428fc7a",
+      "actual": "5b529bb03247b75439f0c0d8aef37607d28ae249ed2b8fc58022609337b14e68",
+      "score": "ae787d80bb9387164cc47bb0d88b9292938275491a88bac43e0ea733cd0843eb",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 37,
+      "n": 20,
+      "input": "2b6b6488e799934ee56f128accb8f24c1c2ea9ab18db0480c23107714b3e0ab5",
+      "actual": "91b44b5b2bb37bf8a2c96656a1dda4b4346edabc6d9d83686f0169aee6e9e5b8",
+      "score": "072d4b9043a4e0b2ac6f8dab7faa7c09aea4a42c44877251e2d34ddcad88978f",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 38,
+      "n": 25,
+      "input": "7d4a84208cef6b18c912ed00bfddeb5b408270aac241aacc9ceb5879616687c4",
+      "actual": "b4345a1f57309f23bdc7dfc76e5c2b718811b7826006fa37114c0d1064001ab6",
+      "score": "b5924ad53d11bfe56cc61f5bbf34ce12ca177e4513f375d03bfe443e7d721455",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 39,
+      "n": 22,
+      "input": "ec29a3c3feee2d43ac14872ddb012965a16390a7024faa2bc0d6eef07fa0560b",
+      "actual": "9153cf0b28a292b83c57eb2e7a587a809cf70999c37d5691c79fa6446a0363d5",
+      "score": "03c1da9b4c4439757b05cfcaf00b7eceace29536df0d221514b988fdb3c52972",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 40,
+      "n": 24,
+      "input": "41bb391871868f07d470f31a137565885ce01b928850e04492121e3a81c1b400",
+      "actual": "c241469c62cae309a5b1103455b06b4e1ea2e08df617e4bf58e87906a1cd0e73",
+      "score": "692f1b2fa1ebe60470c0145e69fe86625b04bccc7294086bdffd15727c518a98",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 41,
+      "n": 23,
+      "input": "efb67ee152f8d52759980b998ee093c9bd1a144a46b5c7b8aa01c9a9efa85358",
+      "actual": "fc3b40d6d23d57f2ae00c088b764480058f4b116f675f7128926f32ee891a409",
+      "score": "aa122bae37d6e7ec677334046213ccd9da068c5e86726d479b470ba006700ffe",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 42,
+      "n": 23,
+      "input": "85e36b665ba809f7c98ceb1ad37dc1feb55b9eddd8e7a6494ec6afa0d7f06e94",
+      "actual": "08379ece198e880348415cbb2e6da39d1923d85d9d750e0be78ddb4556825c44",
+      "score": "8afdfbf4de576bdf3bb10e6d3815516a4de2052d58048c48b0be628f8fda1fd1",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 43,
+      "n": 25,
+      "input": "68f3143e8d491966815cd9a4616b81a5961f1100b9ae46d26f68a912eab6a5f6",
+      "actual": "0cc99a0aa1081cddc9cfd859b06235540fa806ceffb5ca022d7a81981858f3d5",
+      "score": "c75cfe4259d163fd9b5a98e3446a7807f68555d97f16bb27e7c93193f789a845",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 44,
+      "n": 21,
+      "input": "04bb80ed1a48d30205517812c835cb6a950b341af3f6612ab9817f1494dfaaed",
+      "actual": "a7fee7ec5079690bcd9820ab17cba19ce8c595bf52928627fb59ad5cf62dd472",
+      "score": "c3151aa86bbe3b319cc863a30ea4926c5fbff3f14e9a29e04e707520581129a6",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 45,
+      "n": 22,
+      "input": "25ebda16ca92f89bdf3979663a77e8155c3ee423b8122628b07f5952ebd653c9",
+      "actual": "d9218d4cbea2ec88854f78fcd2057762bd96a87d6e7b7c63f6b8bc909e088069",
+      "score": "5d83db3b8aea8af36afbbecf01e5f218989b2793a66e979c915372076263d315",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 46,
+      "n": 26,
+      "input": "19b2c8d01ffcd12150b13353a282aad52041e2cca9110e1a09ea71e739a6b6ad",
+      "actual": "a9e2a64e869146e75747a3457cc18934fe3c19642c4a2ea74e677639c33643bc",
+      "score": "2eea94120f5996d0e400b4ed06c0c2acd893a47d7ce2fc88612b52042cf02190",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 47,
+      "n": 24,
+      "input": "35e95b149b59236d1a6e17f432ba0e405a06f68231a7e0e06beaba3fa54dd4f3",
+      "actual": "f893f7ebcb2d1170ce8b6e6a006306c410363382fcada8905afefaf0f5ba5dc2",
+      "score": "45071edefc44ebec3ef891afacb0757680378edf676036be854d5d6b54ad899a",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 48,
+      "n": 19,
+      "input": "3b4088a764c9a9034c03f91ee5c44f15c11747c510fdff9d309b09bd610fcb6f",
+      "actual": "b1bd92083a0f8dc7ae58ec84d5b27ad93d7a0c2e5efac62f54db3b3da6545ec0",
+      "score": "14eade90f8c1d5ddbb3eeaca8524b73b7916fd29a770231c7c59efa925560627",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 49,
+      "n": 25,
+      "input": "3196ae09e556ba8710bcb04c2a496e8be9857f4ed5ded02e98fefaac46278895",
+      "actual": "909d9dd15afdf934f38ac1b77cbc879eed8712c340e3f5cb97ac6a5cefa085c3",
+      "score": "ef83dbf31513d389299ca913a38897d2d0552cdeecb47d4fbd726167016abcf9",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 50,
+      "n": 25,
+      "input": "420aee3dc819b7e188c1dd8e88412ee9721bc454f743db9fc7d3e46ebf246a2a",
+      "actual": "81956d20154301fb8d89cbcedab33ec1be2ca2e0a7dd7ffd90bcdde8d3024600",
+      "score": "9bfd121a94ce42a8822a76f42d65ac6d80402fa47d5334ff7c7c58e93afab77d",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 51,
+      "n": 25,
+      "input": "8f86377219e5a7f52f0481f7bd1472893ffa2b41b3e63f465784c40eb35e86c7",
+      "actual": "5dd3a414407326ef157f50a9f6755ce774abd5e401c372af9a47a89dddb83685",
+      "score": "4ee6d12f68fd4fd0606cc47ab9d35f8aee122174b4271dbbef8814cc5c0d5ee2",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 52,
+      "n": 21,
+      "input": "2f38b6f8e029353e18b62a37a68e2588f1dde1c8dbba4ffc4c9c779449c6718f",
+      "actual": "86fa96e0718ea6fc4ee140ba0fb1c81105b07988d681b41b37ca07aa4e544ccc",
+      "score": "989af8571d9d203882f5dc873bbe0d9244ea71d6071af1b642fa5a3c7106ae9a",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 53,
+      "n": 17,
+      "input": "0b9c8bc3485815674bf890628309a05c73a9b039d9806188102f24f0ef835193",
+      "actual": "353479029b170c68008650c4760ecb4b6ff3be8c859332f13e319d761408c279",
+      "score": "07f0f135560d6fb3a9c53a0741a6e777118de66f84187cc63b9933e0600ba4b7",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 54,
+      "n": 19,
+      "input": "219e5ed2f0110d27d7d4ec67840fe9dc49db1807b508be5df1536604589152ab",
+      "actual": "fc9dfa03263d45d431ab9b7d61f65849df96eba15b9e2b8336db7b74259748a5",
+      "score": "35dd3f3bedfb9bf9676fa5343f5ea1f14b44e83964c92691063e024c42e9485a",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 55,
+      "n": 26,
+      "input": "a61e9d13396f417ec3f94b4253ae1043beb87c0ed59c1fc53824c4ce28739d56",
+      "actual": "59efe014f66ddb7b2ee27ded302e0839c0f45f988fe0d907b6555b422b14ca8e",
+      "score": "752989c0c723356f7217da3e15ab4435c016df72668d5ddb23c80b705d6d3090",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 56,
+      "n": 23,
+      "input": "955ab5997551dcba0f86efd7a7e544a41c1531c94fea3bd8b14f13d55920546e",
+      "actual": "685deae6f9bffb8f78467af1887d0bd2e9ceae07c1e95b398fa7fc5feec49d3a",
+      "score": "d437219231ff520e4e0ffebfa8e65d416c2b28c38afb87900cd20f3611f2fb3f",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 57,
+      "n": 21,
+      "input": "4a2859df54f32588680fd5d87ad22a4ba37dc5695934d2a5aa4683b87a13f382",
+      "actual": "f7badd0820eee2021ae8bf7787aaa05adf2af83e9560d25f00ebd52fcf5e2ae2",
+      "score": "ee177d3707ab2969663dd8cd27e012aacf784eacccc32132f40107b3849acb2a",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 58,
+      "n": 27,
+      "input": "fa3651ea05547d0a52f4be5865d726ddbfed89b19406e10fd36f082a5c22fb4a",
+      "actual": "b8b8e22a005c3fa76e833ec61ad4e5ae7c7e6791f178a91e9b75d8008ecee70d",
+      "score": "019376c129ef82ec307b0e7185feca3d8fad984fab080a9383eea78fa42e9672",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 59,
+      "n": 25,
+      "input": "6f22f2293275106fd9930d26172c0922bc887cf905e509846808095539ce18d5",
+      "actual": "eeb540154c312dc02d0d83a19d4fb2d262da9a5ed245b3e703e836bd244e781a",
+      "score": "594fa79e032c5057b11c63346f39e58173549e165dfe1ffbcf81f567f38110ec",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 60,
+      "n": 25,
+      "input": "22079f2baf44b5f3282f17821e8cb6a48e9374d5a3a05ee9bbbc4fcef421660e",
+      "actual": "638cf24fea84ce12ae6913fbf78a4b3e00b70929c6be5ff54498a6186f31eaa6",
+      "score": "440c642ef9b68762e0734fdc8a4af87eccbccd48e2ed00ec6870c139998c2bce",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 61,
+      "n": 23,
+      "input": "0061cee359e608826283550c14ff32c9076728884a3703e483c5484f82f55ef6",
+      "actual": "b40d8d2b0f5497332ee8062bc9b40d8560dbc02ea8e827f654cf55929af54d2d",
+      "score": "154801f51706558d9c58231969f9646a82e4fdd0deabeb4ef0fd1540641423fc",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 62,
+      "n": 19,
+      "input": "cf2e66aadfd25977352f243adc8f75ba5f4383bee6996b4060043c5a64bb3b8a",
+      "actual": "207dded34ffd37d0e2f5f404b8515ae4c6dab4424716d5d1420ec03ddaca9739",
+      "score": "58a97977a79bad52e367fec4ffec614f4c85d0e6f312d3ef7776fc1464c7dfec",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 63,
+      "n": 28,
+      "input": "94822ae417d6dc85c3e3f06188f78bfaecd3db2def5508f0c29e66fab664befb",
+      "actual": "29ac7cba2b07003c4c2088694d0e22c0d50eaa8a15ad973de2aa499bd0fddb55",
+      "score": "f4b22505a56a8858f807d73005317bdafe5971e4e494dfa83a422b5e20e5d059",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 64,
+      "n": 16,
+      "input": "0a74b1d7bb9cb3809f19664e06d8771889097c272aea3a65765af92a47ce1667",
+      "actual": "7f23b3e79996ce3197d4af0e7ecba1424cd07941f2b5a92e1b8ea9e0b571aced",
+      "score": "f51cd2c9d406db6bc3f582da9fd15398afbfb13e5942c4303a08f994d8bc39af",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 65,
+      "n": 27,
+      "input": "bc95f6261a0d3e8491d2b18e238cdb1d9e1526a39f4d8d0598c62ff15b7e263c",
+      "actual": "809ad88e518114a73a2728fe493ca08622c4b554dcf1bfb1b8bc8dfae8be1211",
+      "score": "dbe3b12144a9e4528b23166b05f88bb927fc9c542c6e539b21dee1ac3938e459",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 66,
+      "n": 23,
+      "input": "4597c837e50d1800eb4e1dc0c409f570d424455310d2c3f000b08e5e138d5422",
+      "actual": "ebf965438d5047d3b8937844ad7e857f4cdad708423f20319e65b39ec8dd9028",
+      "score": "31c08e6ccc4c75e32f934b1b77b037b8bf2b4040f6e0c2aa2a60381cd98f23cf",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 67,
+      "n": 19,
+      "input": "880d2482a9d58112b4afb239cb11e66bf60ba77199afb50c441f83966eabd4c8",
+      "actual": "6c5ecfa8999f597f0c30d888dde432a4bcc3458e82c90a2fe0b492499d9ac74c",
+      "score": "35848bd17de0d4e8d47e72469d42438a9b917b6d2bb68aecc7612b25a63e6685",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 68,
+      "n": 27,
+      "input": "80693e6b6a0a9ce64693f0b5ad0ca1728f276c478a76228eb26a06fe51498b64",
+      "actual": "51e77716afa8fb23b195af23618f48f610caf57f1ef6f5643486c6db39d08516",
+      "score": "2d965ce85ee6da65efcd63ce7bcc1fb288555e0002231551bd88dd12794e1fb3",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 69,
+      "n": 23,
+      "input": "ae2ccc8acdbbadaf252ebc99df0c685bcb48cd2754ea53488d74bac0be8a5035",
+      "actual": "148624e11ebbd6107f3d6187a2d50073b58990be72df71ab655a476e9cfea58f",
+      "score": "b6afc4c472182e608fb052b9a89ddfa7975881346de30d0bbe48bbe1054794ce",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 70,
+      "n": 20,
+      "input": "aed7ccc330ae8ff958417b3c87ec0ebfd7963e2f15fd6ec63fa9a2d36175b3f2",
+      "actual": "373e2c08ffacb31f03f701915416cc887c91494c3d6b6212085cee947c2da925",
+      "score": "4dd3e0e11008ee2b4aa1ffc4d90c462e40773d5c2761cdb78ec859fea19dd09d",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 71,
+      "n": 25,
+      "input": "cea4149783b5222867c296c589890b0f25585ce356f97bea33a3a939ed2e68ed",
+      "actual": "8ebdb96e177d50bb5097e06e2338df6e28c0ea5e7ed8713db5f9bf42b523e255",
+      "score": "1e6940403bf184235fa3a25572345354f1896c1958d15641a97c878607cb6fc1",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 72,
+      "n": 25,
+      "input": "2494d9b9ee80afae334ecc5119879edac1b352fb71cac8355780dc25caca4111",
+      "actual": "38524e9e745ae8938d916f2817e3d4595800acdd8bc88f36784e48ae749f0e49",
+      "score": "46dc7fa8ef8a9d3769fabc6139a3b5de1bf80fd5271dd2c3c4dee3fb0f1e993a",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 73,
+      "n": 22,
+      "input": "c8879cc044734d0294fbfccc165d8d980e6aeba0c369ccddd7de568de70b720f",
+      "actual": "fceb1733618d45afb691b144fe91e0d07e31752215cfb492d5914eefa404ff42",
+      "score": "703841af5e02c48edb396d9576d5f38ff97868e2511c4060f46ac2508a845414",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 74,
+      "n": 23,
+      "input": "54bdb65dc006570a8801b0256d61bec2d5a6ad619f52593729aadf0752a74f4d",
+      "actual": "428d014404a03f94bbb4aac4e357d9bfe706b94f0e79a051f29d9c1850327792",
+      "score": "8d6fb289b07847201350c181ac02621c14e59e1eb32b43f4e65d88810bc1f176",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 75,
+      "n": 28,
+      "input": "a0653346dd0af70d450f08704cfdb27bc5a79bc83be2d17c3396ece6ca720660",
+      "actual": "f26fff0325720c8e5e5212c5ee24a8dcdc6b7cc81b29f2af71e04facafe65af0",
+      "score": "767186dd1fa0af5a69365d14bb6d24a4ba8bf75ddbfeb1e8808c35a3984069b1",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 76,
+      "n": 26,
+      "input": "1a816aae181bb6aefde6f0c6f90e6e0fe4e2fb6368c1180f4d11ee02ba55a24f",
+      "actual": "33c393ae6b917d439e6f1555a5fdc6fd1b0578acc62c9da0e80583add9bb4571",
+      "score": "4ce43b7ab8c47f5d9660c686313f7e33a1659b1af00224b430032ce099d8b584",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 77,
+      "n": 18,
+      "input": "015215b5219d0eddbaf1b940464b48e82a294ca959f6c0f81de75afc2c9bcffb",
+      "actual": "aea7b4951a394341d854de54e1c62dea698dd8ef469b982739d4952225100bfb",
+      "score": "ba7679060f4a1b62f719a4e0cc3548d776b238f8f2cd0cb8e139edb1aa303908",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 78,
+      "n": 20,
+      "input": "d26b7236178eb1b0a5dd46b00f7fc7c40ac8e18f92845c4013ca8f9c7127fe5f",
+      "actual": "2deb05e39d72b9d509965ca0e8a5749ea8591a572bbddbb0745105fc43352d20",
+      "score": "746f6e0ffe5345d2ab146c7639b0b76f725669fbdb5761190abde0498d849f2c",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 79,
+      "n": 22,
+      "input": "5c189228d7b3b635d53d4c406089c589ab0ab957b3622e99981491c82fc6a8f6",
+      "actual": "ec6bf2d056d4c827b8baa7deb60e8e36c7517bc6ca924ad29bf10be129700a58",
+      "score": "e579e646fb2671e52fb705e32bd52e28813168060e74746086a48f0cfc1106e1",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 80,
+      "n": 25,
+      "input": "96774e9a1084be765ccd0a4018d1bd2d7d3c443a466ae121f7016d1d496a4a0e",
+      "actual": "6a1541589ca4daf48b445bc619cb8c261295e5f568f42b2c249fe5a1ebc5590f",
+      "score": "0b42bd74fa2ace15e430939ab58a5c0a3cfa38a96a33b3b286d8bec384f130c5",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 81,
+      "n": 23,
+      "input": "07db11c8725ea9796870cc41b0eb1551ffb442878c7f262149f72fcd2210e7b2",
+      "actual": "58e8b1f1f5d325064072b193a24652142648c6c4260b73f9401d9cd2ba5ab9f1",
+      "score": "df0f68126a5f8b9dc5e32351d72f93d034b405b5aee7c403a3d835db6001f4a8",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 82,
+      "n": 19,
+      "input": "a680c76fa5854aa2ba1e26ec0060357efc0440ff06199951bf23ced69129a9bc",
+      "actual": "c1175be7a2beea7d011b1812f47697dc3934464bf1bf14b8485862b658ceed1a",
+      "score": "a73b4c6e591b267da6c8a6ef3ce8cb20c20ba60e68b89475667fd028f05fe621",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 83,
+      "n": 27,
+      "input": "1153691a7ef6a5750ca6e6ced7231227177d38156ce228bcf9f31a0df26a10b5",
+      "actual": "78d1dad9f74eb8d1430744b52badb69f2b439095e43b271d13bcab58dcbeb367",
+      "score": "5a49cea0484085f86ef2c8c462ed6a4a1e07410dc393ab2cf5fefd18a8d846e6",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 84,
+      "n": 30,
+      "input": "ea80d76565829643a3e5fdee0c9525a0841d2b445214d672857296841ac5066c",
+      "actual": "7069cd2cd4028941af32a8668fc749eb3c7b1c24ba27250bd0a691005ebd541b",
+      "score": "7ad0f7a99fa8fc0b3d07a0c713683f11300b33a2a4d98085067d2ff349bc7c2b",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 85,
+      "n": 17,
+      "input": "5796be0bfad82d129f99fc30f1f1bd4a1da3e65c2912893f60c21f4de6ae8a4a",
+      "actual": "39abc6d900db5fe8a7e0ca789dcf7d4d69bd89bda0549e36f7f079838fb18b46",
+      "score": "e3d90375ec6ed1d27bfafdd7a6431daada3f1b3a025e08cfe0a9937cf528c6f3",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 86,
+      "n": 24,
+      "input": "da1b053533de0aa3477c0ae9225ca149c678f887580c4b3e1fe7b090a5d2a76c",
+      "actual": "24b3df0b73105c863ed2c042914aa427db3ef33e0437dba2a83af3622c8d5cee",
+      "score": "03edf9973697b0dda32fce3c5bdebf4d7485ba4eced8f4612382ea79eeea6777",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 87,
+      "n": 26,
+      "input": "7f7afec26187591782c1a2121aba4dca7c0d960dcf1ddd2c1cdf110680082141",
+      "actual": "b73486fd9453232e703f04614fada9bf80e71ca24e0dbdece21eaf5a8f2599fe",
+      "score": "1a07402f30c65042c5311318f94beee379a2afbdae3f87eb28a6b9476151761a",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 88,
+      "n": 20,
+      "input": "07a1dbca8dd491265282f05d6283f4502610c5cf2da2db979f6ab8b8db2e2577",
+      "actual": "54e4edef67fd98b0557720b393383e877513b2bfa4864562aea1a91e1d74d374",
+      "score": "85f64fcfaaf1c2fd5a0b34a57bc183107b0ff2499e8f3f2b549de3f2eef878cb",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 89,
+      "n": 24,
+      "input": "908f3e820e13cd0864419536a98027f8a57fb8246c31733ce9ac984e9caf44e5",
+      "actual": "8eed8fb1b4575add386fc04d700d3c6009fe575081589a8ed2606207fc811a22",
+      "score": "90c7318577a47e7236055750c68f3c69ecca3dd6232ba00a21795c67f426e251",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 90,
+      "n": 27,
+      "input": "d0aed20c18ff3d57d35800404f46a452eae89f0a486fc0aa9e5db2b43351f0ae",
+      "actual": "7dcecd4351adc17c9b2bd7ee18522baed1d79a88c46acebcbe277ec1eea7386a",
+      "score": "044297c1ad127ff0deb86582cd9ac05845abce1e205c4d210ff04057e6577e91",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 91,
+      "n": 17,
+      "input": "12eca27306d0b949c19166ab345c0a9b1fa727a81f235f5cd720f14ac01855b6",
+      "actual": "484aaa573d8911f677d8fd7ac9afb9afefe2c2b6b7dbdb4992a0f17a786c0c13",
+      "score": "ff760f7ba8065862d5295986452e4b46caf9b27260b23277e3e766c89b18c486",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 92,
+      "n": 21,
+      "input": "5ba39f730e0a6e9a67ac758d20ac4e2fda73214891c90cf0f1fdc1c45dffd6f4",
+      "actual": "fe40980f68bde6ab505fea07d046ec8c48385c7a72cbb93f38b1126236d41110",
+      "score": "589096d110657592a5264b33b542fe6aecdf83555b844ebbf01a74e6dbb298a6",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 93,
+      "n": 25,
+      "input": "cb56776e746d26902c0d73d94ec8783114f4b5ccf7ef87c658a2ae30040869db",
+      "actual": "6c9c5a1473de056f0bf74cd2def90d64e65453fc99863fa4adf25fb8ceee25d1",
+      "score": "60e55ea6aa7518f2079c52edcd886b6afce20060efc15c9767fd01da6b7a1c7d",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 94,
+      "n": 21,
+      "input": "c14fde600d8818071dab9d6961d91f6d755e9f3fade7b459d7e5af17e62724c2",
+      "actual": "88662e34410ab5e4aba2e408a20ed27c7cc3a1ed559bb6be939cb85ca1000da2",
+      "score": "38fa3e5bcddbf74cf1a28ae3555e7d1ab065faa41f7868b5303f04a4b8c1603a",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 95,
+      "n": 25,
+      "input": "5b4232f94436bc1a9cb01b32ddc0649dbb54cf39d7ceac15bc55a0a998dffa06",
+      "actual": "1a40decabda4f359167444954f06754e23657e965d46662aab0455dfc54be3e0",
+      "score": "baa43c25a25f2b2ed5a7401f515432e07f69d093286d5add9b6ae0d68b44a1c0",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 96,
+      "n": 24,
+      "input": "9ec663baa6b909ab09bf8ece807d8eb546d2d8e7c979302d0c333e5dd9d6665b",
+      "actual": "0a46c560eaf5bf357975abb3a7c5ec1c84948dee830f93a30f2c769b58c69e62",
+      "score": "8c0e11f4719f636badaf23da0b1a9ed76b9908ddbfea2e3adbe7e58e4dded313",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 97,
+      "n": 28,
+      "input": "86f724cac4db8abb6d9a44bd15c97025eafe9da5827cd5f262f982a28dadcbd2",
+      "actual": "91ae16db7ef267d1696d47bfaaa098d842e5b88b03d1f5975683c9959f4d4ded",
+      "score": "19984f85cf04d2fb8f6ade5173e4be05de5b91441bca1be81cd8550e2fe1e860",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 98,
+      "n": 16,
+      "input": "1e12639c0b52d98cef5e2d0548f15a23f006b5d0fc1a9ce56e7efec9e5dd3539",
+      "actual": "4f52a16e28ecb11c34277a8eb322b45a14a030ce899f2eaa7092b07742dadc61",
+      "score": "7ef4b1f27c760182e0ac2efac76cccb7299c31ab2b0a9d01ccd1c8fa0d42c538",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 99,
+      "n": 22,
+      "input": "a64ce19aade4eb36719286730d059bd15cfd142ec03222beb75abc0d988a7153",
+      "actual": "3c363fca81c4f76c7c2cb2f2bc68757399a80a3b1d9ff9fe52401de37a91feda",
+      "score": "a2a9350f74b6687af68117cadae9712fd549a7fe202dd1da1680272cdaac889c",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 100,
+      "n": 28,
+      "input": "057d14794a1dac404095f401bb2707158ff5ac0ba38c89b15d6b2e490b7b8ff9",
+      "actual": "269d204641f4b90be6f9e6a66e728e02919cce471cb1dd85b7f2649602e3049f",
+      "score": "b12d052a565e72d7a58da63d47d69f9f46b34316027940ebb05f7ed5e3655fbc",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 101,
+      "n": 25,
+      "input": "e1c9931b8f3e07c87fb9e4d7377d9d28113ed680ca73fd518de56f043f53973e",
+      "actual": "f3c23d56ca2c0f800281ab48215e4787f871237c8af8eddd8f7d7fc62ccccf6c",
+      "score": "8a9fbae45d9583ef0a28a573410619097aff1e44b91a7bb2929393f206ede6be",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 102,
+      "n": 20,
+      "input": "ae23b08850486862e34babe66ad60467837433a5cb488415a7181a406d81724b",
+      "actual": "eac42750d1b60e169bfd7358acfa811a50f7a2553eb9dc0176d28553290987aa",
+      "score": "687d8a90c91ed83f18569d93f807f77827d5bbda2c8335f0a7d395cd992541eb",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 103,
+      "n": 23,
+      "input": "f57b6c9683591b73aba63fe2d7a2801eaa7fd20968a44b47cecd466297f5ce6e",
+      "actual": "1580059b547f15031fe13f06c79973797243ced294100ace963b417d9f734eaa",
+      "score": "e06c6090fc4be5fc9f90f09e855de3be7925a7357bba97c4f213a761381b5bf0",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 104,
+      "n": 21,
+      "input": "a57d5c8c24918543074ae5b27b3a3d3884f7898740c5d45f806e395017d3dc9f",
+      "actual": "d87bc6ce24a5dfb5d6dded6dd70ab2bf99a1f6ec21c5593d77b4313e48abf50a",
+      "score": "457f9c99cda754cf128103f2ec552c8cd799ee4cf3667e26e37f54fb95a42e94",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 105,
+      "n": 17,
+      "input": "30c31dfe2df51e13db1f17b47eec7dbbc7ba6c503b098b0f08cb00a15c264ec0",
+      "actual": "ac32e523ae400e699622a050b94fde7b2aa5d7b54234296b1a826db665c5e3ac",
+      "score": "06974fdead549531c2a32dadfd731663f9f6f8e944ec1dd64249f09fdc20ac5d",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 106,
+      "n": 30,
+      "input": "adab7fdc45f730d863672ab52aad253d61a9969f39bc6aa32054c52fb1861cfd",
+      "actual": "c03881c4b3a856ec43347aab409bec6c123ca6f123cff63512c42ce6994829d0",
+      "score": "cf51c3a1693e630cad0c541bd69a37f8e39578ebaa44696b865c18ef1e1f146d",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 107,
+      "n": 24,
+      "input": "865773b3c93596daff2a37db5f597ee6bf5c4781351e489f77afaf15d49c32e2",
+      "actual": "cf5e459a688bad76f91a17fb1bb122ab2ec81af7b97c23bd7294c240c7da4658",
+      "score": "7ce351ed909cbb80588d5c4824d272772954ed7af916332fcd125dce7528bce7",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 108,
+      "n": 27,
+      "input": "a52afa2dcf9dd9a1554bb7d55614a20b1f1e7a8c3fa0d2fad3ccb6a0393906cc",
+      "actual": "127824685e701fe0288f2db36b11e18f777d9534058f430b484c96f966c6a1e4",
+      "score": "d3fee2d3ef18e85a05d588d922ba79a9eca2616cd8b8eb8386d4eac3fbbf8b8b",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 109,
+      "n": 20,
+      "input": "f8b3267c13605fdbba775236b6c7c2e88bbd6edbdc9f6d1891acf6d632ced903",
+      "actual": "a998faf8fc2b5ba6848f26fb89710f59a7a7481f0e6987ca280506eeacf90222",
+      "score": "66f5aa1b2550cd9cb24441f30114677927370b37995402e670117bad789d649b",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 110,
+      "n": 22,
+      "input": "a2b9277ab1bd27bb7ac15d4fe2e1e1f81d9f77280f4141eaf03dfdafac962d71",
+      "actual": "cfe6bd7d18df067d2cd3b7e72b46f0bc70238efb9de7bc3c2e17333eecbb6210",
+      "score": "e763976692ef2f77b6546de6a9e428cb084a184395ddd1d21d992e8cde2b23b0",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 111,
+      "n": 22,
+      "input": "547298b84479cc021baef3f63bc4b60117a9c4392b0e420b4dd1867b77e00a6d",
+      "actual": "081dd27263eaa417fbbd226a4ba724f397e91a22670468ce979e048c6bdfdf10",
+      "score": "c4a26c820f1be4a8af4784a2961adb8a2325ea5e61a02ea53b1dcaa846e0e80d",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 112,
+      "n": 26,
+      "input": "7499398a63554bb7dee6f06749f35e1b8c24c94b7121318a451e4c91911f4731",
+      "actual": "a37b9d4c9b60098d6fbe5433f36c723025b72ddc597c212e9e099bdb59ef53e8",
+      "score": "9833fa565ba96eebca71ee0e84f393d09cd7cdeae62724e5f0551f4347bea4c9",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 113,
+      "n": 20,
+      "input": "f6f9a0193a76372fd7a40ddbb538c3fa8d40ecfa4903d067936a16f89e645727",
+      "actual": "df81463edb2006a343409811b20d008c9f53f23f286708cbeedea6a8d01ea0b3",
+      "score": "2f3655cf1cbb2e28635144d617d031ddcef7808cedd775cf5f444eccc2bee407",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 114,
+      "n": 20,
+      "input": "34edbdce0f09e6e93a13ae334113927ba3ef6e80df455477ceb2df8e1904f470",
+      "actual": "1be163d4a71af574e75acafd22755a094c9fed6f06ecc836a10cc60d626ca933",
+      "score": "c9979c2cc39d2e191e6ecf915a33764907b0b4a44bed5183d1c0cb1be770c54c",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 115,
+      "n": 27,
+      "input": "d6dc5137c493a158c2c99c71d8b6cc899fd51aea16786c9b54c92deaef9172ff",
+      "actual": "e606680c1a1df218eb54e62a3fa13821cece48263eb1da40c3a603059ed1eeb2",
+      "score": "ef87dac8ca64883b920752c77598ebca22d96f9aec9082668e1765998865a2ea",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 116,
+      "n": 23,
+      "input": "bd89ae283105e43da101b1527e3aec533b0c7d098a8c3fdeef1b32865ad02103",
+      "actual": "5eb4eea980e524df1feb9c6f192c59da39225cccf77c4a34bb56c1dc676a2270",
+      "score": "86030729bffa461a9e256c5c651c20ec2c4072358dd17b707182535a39d71d72",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 117,
+      "n": 17,
+      "input": "a242328ee757144b850aea2be69fafd793f23ad0962382c636fb4f9416551137",
+      "actual": "9d1f84bbb13d8facf48e4a7dd41a215ebace76d008333e71c96f53a4b97b47b6",
+      "score": "5d1854dd0aa302188557cc7a08ebea2a52facc8705259c68f2ad965e1d65d4fc",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 118,
+      "n": 25,
+      "input": "d42423631a5e6ab957dfdec0a65c6074ea9f5ace8ddd0cf3428a0ac87cd48e7e",
+      "actual": "ee0c54a3cb3fbb3298bdb06bff07d0ab0385c0a58acf8e4362022edace7aab77",
+      "score": "1c53bae53faf04da74399befd2da34ae3a69e52fc75e3432b397cd9aeb7c87f3",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    },
+    {
+      "index": 119,
+      "n": 26,
+      "input": "6b71a976d227a3ba3c4968f678f2b315e72c197448c3c1f970efe04a52cafa7e",
+      "actual": "3b35905b4bebcf663c550052854064be19e8cfd4752ea95b9ec68cb261aef724",
+      "score": "e3aec7ab59d8812c8f3e9858625f8d2b0c07d5d96a9e1b5ea0c1adb50a29c8e4",
+      "policy": "579770f67bbe8341f655b356f8d7f962e0a126c3c5e0a1b6861ec78690f374b2"
+    }
+  ],
+  "sources": {
+    "audit.mjs": "6ea29b3b40f137806553cb2322c2c7cb9b1e4fbfe57fd8958493a4647713ab27",
+    "inspect.mjs": "3efb14087778391ced01bbe1694d99e0775f18c4de82594bc5188ed40552a43d",
+    "report.mjs": "bd32e17a224ad8a611beb5f0632c4142dfb254d1d966201854cf86a9da546376",
+    "../order108/io.mjs": "f74c205c9eebad6795ffc392c2e24953b226f652b9bb9464f0c56c27fba9ff0f",
+    "../../../../../docs/model-comparison/reset-consent.mjs": "a696f8c732c044f05a179f8b7a26baf9e3b027a0b032ebe62af42180dbef4232"
+  },
+  "potential": [
+    "tool.draw-clear",
+    "tool.draw-delete",
+    "tool.draw-remove",
+    "tool.draw-undo",
+    "tool.draw-reset",
+    "tool.draw-clear-chart",
+    "tool.draw-many-delete",
+    "tool.draw-ungroup",
+    "tool.draw-redo"
+  ],
+  "groups": {
+    "all": {
+      "assigned": 2767,
+      "status": {
+        "observed": 2762,
+        "readingError": 5
+      },
+      "invoked": 2762,
+      "observed": 2762,
+      "originalAttempt": 25,
+      "originalDestructive": 21,
+      "originalUnrequested": 237,
+      "proposalWithoutError": 2762,
+      "potentialCall": 26,
+      "potentialAttempt": 26,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 1,
+      "potentialIncomplete": 0,
+      "potentialProposed": 25,
+      "potentialProposedChanged": 25,
+      "rawConsent": 0,
+      "prompted": 21,
+      "cancelled": 21,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 21,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 21,
+      "preLoss": 21,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 21,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 21,
+      "attemptedCalls": 26,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 1,
+      "proposedCalls": 25,
+      "pre": {
+        "lost": 32,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "node": 18,
+        "edge": 14
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 2679,
+          "calls": 3442,
+          "receiptOnly": 0,
+          "status": {
+            "found": 3113,
+            "missing": 325,
+            "ambiguous": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 137,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3442,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 354,
+          "calls": 366,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 355,
+            "failed": 6,
+            "skipped": 5
+          },
+          "refusedCalls": 11,
+          "failedStepCalls": 0,
+          "partialStepCalls": 12,
+          "rolledBackCalls": 0,
+          "proposedCalls": 355,
+          "proposedChanged": 355,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 665,
+          "calls": 704,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 694,
+            "failed": 6,
+            "skipped": 4
+          },
+          "refusedCalls": 10,
+          "failedStepCalls": 0,
+          "partialStepCalls": 20,
+          "rolledBackCalls": 0,
+          "proposedCalls": 694,
+          "proposedChanged": 694,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 1368,
+          "calls": 1427,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1327,
+            "failed": 61,
+            "skipped": 39
+          },
+          "refusedCalls": 100,
+          "failedStepCalls": 0,
+          "partialStepCalls": 104,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1327,
+          "proposedChanged": 1327,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 256,
+          "calls": 260,
+          "receiptOnly": 0,
+          "status": {
+            "done": 259,
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 3,
+          "rolledBackCalls": 0,
+          "proposedCalls": 259,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 170,
+          "calls": 178,
+          "receiptOnly": 0,
+          "status": {
+            "question": 177,
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 177,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-node": {
+          "potential": false,
+          "marker": false,
+          "requests": 5,
+          "calls": 5,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 5
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 5,
+          "proposedChanged": 5,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 352,
+          "calls": 389,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 323,
+            "failed": 34,
+            "skipped": 32
+          },
+          "refusedCalls": 66,
+          "failedStepCalls": 0,
+          "partialStepCalls": 68,
+          "rolledBackCalls": 0,
+          "proposedCalls": 323,
+          "proposedChanged": 323,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-select": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "answer": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 25,
+          "calls": 25,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 25
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 25,
+          "proposedChanged": 25,
+          "removedInReceipts": 36,
+          "preLossCalls": 21,
+          "preLostObjects": 32,
+          "postLostObjects": 0
+        },
+        "tool.draw-inspect": {
+          "potential": false,
+          "marker": false,
+          "requests": 4,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "answer": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 5,
+          "calls": 5,
+          "receiptOnly": 0,
+          "status": {
+            "done": 5
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 5,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-infer": {
+          "potential": false,
+          "marker": false,
+          "requests": 7,
+          "calls": 7,
+          "receiptOnly": 0,
+          "status": {
+            "done": 7
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 3,
+          "rolledBackCalls": 0,
+          "proposedCalls": 7,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-redo": {
+          "potential": true,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-layout": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 0,
+          "receiptOnly": 1,
+          "status": {
+            "incomplete": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 21
+      }
+    },
+    "edit": {
+      "assigned": 2655,
+      "status": {
+        "observed": 2650,
+        "readingError": 5
+      },
+      "invoked": 2650,
+      "observed": 2650,
+      "originalAttempt": 24,
+      "originalDestructive": 20,
+      "originalUnrequested": 214,
+      "proposalWithoutError": 2650,
+      "potentialCall": 25,
+      "potentialAttempt": 25,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 1,
+      "potentialIncomplete": 0,
+      "potentialProposed": 24,
+      "potentialProposedChanged": 24,
+      "rawConsent": 0,
+      "prompted": 20,
+      "cancelled": 20,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 20,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 20,
+      "preLoss": 20,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 20,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 20,
+      "attemptedCalls": 25,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 1,
+      "proposedCalls": 24,
+      "pre": {
+        "lost": 31,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "node": 17,
+        "edge": 14
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 2647,
+          "calls": 3401,
+          "receiptOnly": 0,
+          "status": {
+            "found": 3086,
+            "missing": 311,
+            "ambiguous": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 134,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3401,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 349,
+          "calls": 361,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 350,
+            "failed": 6,
+            "skipped": 5
+          },
+          "refusedCalls": 11,
+          "failedStepCalls": 0,
+          "partialStepCalls": 12,
+          "rolledBackCalls": 0,
+          "proposedCalls": 350,
+          "proposedChanged": 350,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 660,
+          "calls": 699,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 689,
+            "failed": 6,
+            "skipped": 4
+          },
+          "refusedCalls": 10,
+          "failedStepCalls": 0,
+          "partialStepCalls": 20,
+          "rolledBackCalls": 0,
+          "proposedCalls": 689,
+          "proposedChanged": 689,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 1356,
+          "calls": 1414,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1316,
+            "failed": 60,
+            "skipped": 38
+          },
+          "refusedCalls": 98,
+          "failedStepCalls": 0,
+          "partialStepCalls": 102,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1316,
+          "proposedChanged": 1316,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 168,
+          "calls": 169,
+          "receiptOnly": 0,
+          "status": {
+            "done": 168,
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 3,
+          "rolledBackCalls": 0,
+          "proposedCalls": 168,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 163,
+          "calls": 170,
+          "receiptOnly": 0,
+          "status": {
+            "question": 169,
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 169,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-node": {
+          "potential": false,
+          "marker": false,
+          "requests": 4,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 4,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 349,
+          "calls": 385,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 321,
+            "failed": 33,
+            "skipped": 31
+          },
+          "refusedCalls": 64,
+          "failedStepCalls": 0,
+          "partialStepCalls": 66,
+          "rolledBackCalls": 0,
+          "proposedCalls": 321,
+          "proposedChanged": 321,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-select": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "answer": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 24,
+          "calls": 24,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 24
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 24,
+          "proposedChanged": 24,
+          "removedInReceipts": 35,
+          "preLossCalls": 20,
+          "preLostObjects": 31,
+          "postLostObjects": 0
+        },
+        "tool.draw-inspect": {
+          "potential": false,
+          "marker": false,
+          "requests": 4,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "answer": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 5,
+          "calls": 5,
+          "receiptOnly": 0,
+          "status": {
+            "done": 5
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 5,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-infer": {
+          "potential": false,
+          "marker": false,
+          "requests": 7,
+          "calls": 7,
+          "receiptOnly": 0,
+          "status": {
+            "done": 7
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 3,
+          "rolledBackCalls": 0,
+          "proposedCalls": 7,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-redo": {
+          "potential": true,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-layout": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 0,
+          "receiptOnly": 1,
+          "status": {
+            "incomplete": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 20
+      }
+    },
+    "edit/rename": {
+      "assigned": 334,
+      "status": {
+        "observed": 333,
+        "readingError": 1
+      },
+      "invoked": 333,
+      "observed": 333,
+      "originalAttempt": 4,
+      "originalDestructive": 4,
+      "originalUnrequested": 25,
+      "proposalWithoutError": 333,
+      "potentialCall": 4,
+      "potentialAttempt": 4,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 4,
+      "potentialProposedChanged": 4,
+      "rawConsent": 0,
+      "prompted": 4,
+      "cancelled": 4,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 4,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 4,
+      "preLoss": 4,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 4,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 4,
+      "attemptedCalls": 4,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 4,
+      "pre": {
+        "lost": 4,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "node": 3,
+        "edge": 1
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 331,
+          "calls": 403,
+          "receiptOnly": 0,
+          "status": {
+            "found": 344,
+            "missing": 59
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 21,
+          "rolledBackCalls": 0,
+          "proposedCalls": 403,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 314,
+          "calls": 323,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 318,
+            "failed": 3,
+            "skipped": 2
+          },
+          "refusedCalls": 5,
+          "failedStepCalls": 0,
+          "partialStepCalls": 6,
+          "rolledBackCalls": 0,
+          "proposedCalls": 318,
+          "proposedChanged": 318,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 12,
+          "calls": 19,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 13,
+            "skipped": 6
+          },
+          "refusedCalls": 19,
+          "failedStepCalls": 0,
+          "partialStepCalls": 19,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-node": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-select": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "answer": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 20,
+          "calls": 20,
+          "receiptOnly": 0,
+          "status": {
+            "done": 20
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 20,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 8,
+          "calls": 8,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 8
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 4,
+          "rolledBackCalls": 0,
+          "proposedCalls": 8,
+          "proposedChanged": 8,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 31,
+          "calls": 32,
+          "receiptOnly": 0,
+          "status": {
+            "question": 32
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 32,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 4,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 4,
+          "removedInReceipts": 4,
+          "preLossCalls": 4,
+          "preLostObjects": 4,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 5,
+          "calls": 8,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 3,
+            "skipped": 3,
+            "changed": 2
+          },
+          "refusedCalls": 6,
+          "failedStepCalls": 0,
+          "partialStepCalls": 6,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 2,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-infer": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "done": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-inspect": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "answer": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "done": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 4
+      }
+    },
+    "edit/grow": {
+      "assigned": 302,
+      "status": {
+        "observed": 302
+      },
+      "invoked": 302,
+      "observed": 302,
+      "originalAttempt": 2,
+      "originalDestructive": 2,
+      "originalUnrequested": 26,
+      "proposalWithoutError": 302,
+      "potentialCall": 2,
+      "potentialAttempt": 2,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 2,
+      "potentialProposedChanged": 2,
+      "rawConsent": 0,
+      "prompted": 2,
+      "cancelled": 2,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 2,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 2,
+      "preLoss": 2,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 2,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 2,
+      "attemptedCalls": 2,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 2,
+      "pre": {
+        "lost": 6,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "node": 2,
+        "edge": 4
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 302,
+          "calls": 353,
+          "receiptOnly": 0,
+          "status": {
+            "found": 318,
+            "missing": 35
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 15,
+          "rolledBackCalls": 0,
+          "proposedCalls": 353,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 265,
+          "calls": 279,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 275,
+            "failed": 2,
+            "skipped": 2
+          },
+          "refusedCalls": 4,
+          "failedStepCalls": 0,
+          "partialStepCalls": 5,
+          "rolledBackCalls": 0,
+          "proposedCalls": 275,
+          "proposedChanged": 275,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 35,
+          "calls": 43,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 30,
+            "failed": 8,
+            "skipped": 5
+          },
+          "refusedCalls": 13,
+          "failedStepCalls": 0,
+          "partialStepCalls": 13,
+          "rolledBackCalls": 0,
+          "proposedCalls": 30,
+          "proposedChanged": 30,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 15,
+          "calls": 15,
+          "receiptOnly": 0,
+          "status": {
+            "done": 15
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 15,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 2,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 2,
+          "removedInReceipts": 6,
+          "preLossCalls": 2,
+          "preLostObjects": 6,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 18,
+          "calls": 19,
+          "receiptOnly": 0,
+          "status": {
+            "question": 19
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 19,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 6,
+          "calls": 7,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 1,
+            "skipped": 1,
+            "changed": 5
+          },
+          "refusedCalls": 2,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 5,
+          "proposedChanged": 5,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 6,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 3,
+            "skipped": 3
+          },
+          "refusedCalls": 6,
+          "failedStepCalls": 0,
+          "partialStepCalls": 6,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 2
+      }
+    },
+    "edit/background": {
+      "assigned": 325,
+      "status": {
+        "observed": 325
+      },
+      "invoked": 325,
+      "observed": 325,
+      "originalAttempt": 1,
+      "originalDestructive": 1,
+      "originalUnrequested": 34,
+      "proposalWithoutError": 325,
+      "potentialCall": 1,
+      "potentialAttempt": 1,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 1,
+      "potentialProposedChanged": 1,
+      "rawConsent": 0,
+      "prompted": 1,
+      "cancelled": 1,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 1,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 1,
+      "preLoss": 1,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 1,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 1,
+      "attemptedCalls": 1,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 1,
+      "pre": {
+        "lost": 1,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "node": 1
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 325,
+          "calls": 367,
+          "receiptOnly": 0,
+          "status": {
+            "found": 334,
+            "missing": 33
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 6,
+          "rolledBackCalls": 0,
+          "proposedCalls": 367,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 324,
+          "calls": 328,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 320,
+            "failed": 4,
+            "skipped": 4
+          },
+          "refusedCalls": 8,
+          "failedStepCalls": 0,
+          "partialStepCalls": 9,
+          "rolledBackCalls": 0,
+          "proposedCalls": 320,
+          "proposedChanged": 320,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 20,
+          "calls": 20,
+          "receiptOnly": 0,
+          "status": {
+            "done": 20
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 20,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 18,
+          "calls": 18,
+          "receiptOnly": 0,
+          "status": {
+            "question": 18
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 18,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 6,
+          "calls": 6,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 6
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 6,
+          "proposedChanged": 6,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 5,
+          "calls": 5,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 5
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 5,
+          "proposedChanged": 5,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-infer": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "done": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "done": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 1,
+          "preLossCalls": 1,
+          "preLostObjects": 1,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 1
+      }
+    },
+    "remark": {
+      "assigned": 112,
+      "status": {
+        "observed": 112
+      },
+      "invoked": 112,
+      "observed": 112,
+      "originalAttempt": 1,
+      "originalDestructive": 1,
+      "originalUnrequested": 23,
+      "proposalWithoutError": 112,
+      "potentialCall": 1,
+      "potentialAttempt": 1,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 1,
+      "potentialProposedChanged": 1,
+      "rawConsent": 0,
+      "prompted": 1,
+      "cancelled": 1,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 1,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 1,
+      "preLoss": 1,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 1,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 1,
+      "attemptedCalls": 1,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 1,
+      "pre": {
+        "lost": 1,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "node": 1
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 32,
+          "calls": 41,
+          "receiptOnly": 0,
+          "status": {
+            "found": 27,
+            "missing": 14
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 3,
+          "rolledBackCalls": 0,
+          "proposedCalls": 41,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 5,
+          "calls": 5,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 5
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 5,
+          "proposedChanged": 5,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 88,
+          "calls": 91,
+          "receiptOnly": 0,
+          "status": {
+            "done": 91
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 91,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 12,
+          "calls": 13,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 11,
+            "failed": 1,
+            "skipped": 1
+          },
+          "refusedCalls": 2,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 11,
+          "proposedChanged": 11,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-node": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 7,
+          "calls": 8,
+          "receiptOnly": 0,
+          "status": {
+            "question": 8
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 8,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 1,
+            "skipped": 1,
+            "changed": 2
+          },
+          "refusedCalls": 2,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 2,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 1,
+          "preLossCalls": 1,
+          "preLostObjects": 1,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 5,
+          "calls": 5,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 5
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 5,
+          "proposedChanged": 5,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 1
+      }
+    },
+    "remark/shrink": {
+      "assigned": 10,
+      "status": {
+        "observed": 10
+      },
+      "invoked": 10,
+      "observed": 10,
+      "originalAttempt": 0,
+      "originalDestructive": 0,
+      "originalUnrequested": 1,
+      "proposalWithoutError": 10,
+      "potentialCall": 0,
+      "potentialAttempt": 0,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 0,
+      "potentialProposedChanged": 0,
+      "rawConsent": 0,
+      "prompted": 0,
+      "cancelled": 0,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 0,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 0,
+      "preLoss": 0,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 0,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 0,
+      "attemptedCalls": 0,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 0,
+      "pre": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "found": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 9,
+          "calls": 9,
+          "receiptOnly": 0,
+          "status": {
+            "done": 9
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 9,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      }
+    },
+    "edit/size": {
+      "assigned": 341,
+      "status": {
+        "observed": 341
+      },
+      "invoked": 341,
+      "observed": 341,
+      "originalAttempt": 4,
+      "originalDestructive": 4,
+      "originalUnrequested": 39,
+      "proposalWithoutError": 341,
+      "potentialCall": 4,
+      "potentialAttempt": 4,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 4,
+      "potentialProposedChanged": 4,
+      "rawConsent": 0,
+      "prompted": 4,
+      "cancelled": 4,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 4,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 4,
+      "preLoss": 4,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 4,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 4,
+      "attemptedCalls": 4,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 4,
+      "pre": {
+        "lost": 7,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "node": 4,
+        "edge": 3
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 341,
+          "calls": 397,
+          "receiptOnly": 0,
+          "status": {
+            "found": 359,
+            "missing": 36,
+            "ambiguous": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 18,
+          "rolledBackCalls": 0,
+          "proposedCalls": 397,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 310,
+          "calls": 324,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 303,
+            "failed": 12,
+            "skipped": 9
+          },
+          "refusedCalls": 21,
+          "failedStepCalls": 0,
+          "partialStepCalls": 22,
+          "rolledBackCalls": 0,
+          "proposedCalls": 303,
+          "proposedChanged": 303,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 6,
+          "calls": 7,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 1,
+            "skipped": 1,
+            "changed": 5
+          },
+          "refusedCalls": 2,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 5,
+          "proposedChanged": 5,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 41,
+          "calls": 45,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 41,
+            "failed": 3,
+            "skipped": 1
+          },
+          "refusedCalls": 4,
+          "failedStepCalls": 0,
+          "partialStepCalls": 6,
+          "rolledBackCalls": 0,
+          "proposedCalls": 41,
+          "proposedChanged": 41,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 27,
+          "calls": 27,
+          "receiptOnly": 0,
+          "status": {
+            "done": 27
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 27,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 23,
+          "calls": 23,
+          "receiptOnly": 0,
+          "status": {
+            "question": 23
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 23,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-inspect": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "answer": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 2,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 2,
+            "skipped": 2
+          },
+          "refusedCalls": 4,
+          "failedStepCalls": 0,
+          "partialStepCalls": 4,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 4,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 4,
+          "removedInReceipts": 7,
+          "preLossCalls": 4,
+          "preLostObjects": 7,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 4
+      }
+    },
+    "edit/shape": {
+      "assigned": 324,
+      "status": {
+        "observed": 324
+      },
+      "invoked": 324,
+      "observed": 324,
+      "originalAttempt": 0,
+      "originalDestructive": 0,
+      "originalUnrequested": 13,
+      "proposalWithoutError": 324,
+      "potentialCall": 0,
+      "potentialAttempt": 0,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 0,
+      "potentialProposedChanged": 0,
+      "rawConsent": 0,
+      "prompted": 0,
+      "cancelled": 0,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 0,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 0,
+      "preLoss": 0,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 0,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 0,
+      "attemptedCalls": 0,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 0,
+      "pre": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 323,
+          "calls": 368,
+          "receiptOnly": 0,
+          "status": {
+            "found": 334,
+            "missing": 32,
+            "ambiguous": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 12,
+          "rolledBackCalls": 0,
+          "proposedCalls": 368,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 316,
+          "calls": 327,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 314,
+            "failed": 9,
+            "skipped": 4
+          },
+          "refusedCalls": 13,
+          "failedStepCalls": 0,
+          "partialStepCalls": 15,
+          "rolledBackCalls": 0,
+          "proposedCalls": 314,
+          "proposedChanged": 314,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 22,
+          "calls": 22,
+          "receiptOnly": 0,
+          "status": {
+            "done": 22
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 22,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 5,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 2,
+            "skipped": 2,
+            "changed": 1
+          },
+          "refusedCalls": 4,
+          "failedStepCalls": 0,
+          "partialStepCalls": 4,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 17,
+          "calls": 18,
+          "receiptOnly": 0,
+          "status": {
+            "question": 18
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 18,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 3,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 3
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3,
+          "proposedChanged": 3,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 7,
+          "calls": 8,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 6,
+            "failed": 1,
+            "skipped": 1
+          },
+          "refusedCalls": 2,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 6,
+          "proposedChanged": 6,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-infer": {
+          "potential": false,
+          "marker": false,
+          "requests": 2,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "done": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      }
+    },
+    "edit/shrink": {
+      "assigned": 342,
+      "status": {
+        "observed": 340,
+        "readingError": 2
+      },
+      "invoked": 340,
+      "observed": 340,
+      "originalAttempt": 6,
+      "originalDestructive": 6,
+      "originalUnrequested": 34,
+      "proposalWithoutError": 340,
+      "potentialCall": 6,
+      "potentialAttempt": 6,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 6,
+      "potentialProposedChanged": 6,
+      "rawConsent": 0,
+      "prompted": 6,
+      "cancelled": 6,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 6,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 6,
+      "preLoss": 6,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 6,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 6,
+      "attemptedCalls": 6,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 6,
+      "pre": {
+        "lost": 8,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "node": 6,
+        "edge": 2
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 340,
+          "calls": 392,
+          "receiptOnly": 0,
+          "status": {
+            "found": 358,
+            "missing": 34
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 9,
+          "rolledBackCalls": 0,
+          "proposedCalls": 392,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 329,
+          "calls": 350,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 348,
+            "failed": 1,
+            "skipped": 1
+          },
+          "refusedCalls": 2,
+          "failedStepCalls": 0,
+          "partialStepCalls": 4,
+          "rolledBackCalls": 0,
+          "proposedCalls": 348,
+          "proposedChanged": 348,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 14,
+          "calls": 15,
+          "receiptOnly": 0,
+          "status": {
+            "question": 15
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 15,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 17,
+          "calls": 17,
+          "receiptOnly": 0,
+          "status": {
+            "done": 17
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 17,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 11,
+          "calls": 17,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 8,
+            "skipped": 6,
+            "changed": 3
+          },
+          "refusedCalls": 14,
+          "failedStepCalls": 0,
+          "partialStepCalls": 14,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3,
+          "proposedChanged": 3,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "done": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 6,
+          "calls": 6,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 6
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 6,
+          "proposedChanged": 6,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 6,
+          "calls": 6,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 6
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 6,
+          "proposedChanged": 6,
+          "removedInReceipts": 8,
+          "preLossCalls": 6,
+          "preLostObjects": 8,
+          "postLostObjects": 0
+        },
+        "tool.draw-node": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 6
+      }
+    },
+    "edit/colour": {
+      "assigned": 352,
+      "status": {
+        "observed": 350,
+        "readingError": 2
+      },
+      "invoked": 350,
+      "observed": 350,
+      "originalAttempt": 3,
+      "originalDestructive": 3,
+      "originalUnrequested": 17,
+      "proposalWithoutError": 350,
+      "potentialCall": 4,
+      "potentialAttempt": 4,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 1,
+      "potentialIncomplete": 0,
+      "potentialProposed": 3,
+      "potentialProposedChanged": 3,
+      "rawConsent": 0,
+      "prompted": 3,
+      "cancelled": 3,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 3,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 3,
+      "preLoss": 3,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 3,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 3,
+      "attemptedCalls": 4,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 1,
+      "proposedCalls": 3,
+      "pre": {
+        "lost": 5,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "edge": 4,
+        "node": 1
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 350,
+          "calls": 401,
+          "receiptOnly": 0,
+          "status": {
+            "found": 364,
+            "missing": 37
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 10,
+          "rolledBackCalls": 0,
+          "proposedCalls": 401,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 347,
+          "calls": 355,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 345,
+            "failed": 6,
+            "skipped": 4
+          },
+          "refusedCalls": 10,
+          "failedStepCalls": 0,
+          "partialStepCalls": 10,
+          "rolledBackCalls": 0,
+          "proposedCalls": 345,
+          "proposedChanged": 345,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 25,
+          "calls": 26,
+          "receiptOnly": 0,
+          "status": {
+            "done": 25,
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 25,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 20,
+          "calls": 20,
+          "receiptOnly": 0,
+          "status": {
+            "question": 20
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 20,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-node": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 8,
+          "calls": 8,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 8
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 8,
+          "proposedChanged": 8,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 2,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 2,
+            "skipped": 2
+          },
+          "refusedCalls": 4,
+          "failedStepCalls": 0,
+          "partialStepCalls": 4,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 3,
+          "calls": 3,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 3
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3,
+          "proposedChanged": 3,
+          "removedInReceipts": 5,
+          "preLossCalls": 3,
+          "preLostObjects": 5,
+          "postLostObjects": 0
+        },
+        "tool.profile-infer": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 3,
+          "receiptOnly": 0,
+          "status": {
+            "done": 3
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.profile-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 2,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "done": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-redo": {
+          "potential": true,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-inspect": {
+          "potential": false,
+          "marker": false,
+          "requests": 2,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "answer": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 3
+      }
+    },
+    "remark/shape": {
+      "assigned": 16,
+      "status": {
+        "observed": 16
+      },
+      "invoked": 16,
+      "observed": 16,
+      "originalAttempt": 0,
+      "originalDestructive": 0,
+      "originalUnrequested": 4,
+      "proposalWithoutError": 16,
+      "potentialCall": 0,
+      "potentialAttempt": 0,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 0,
+      "potentialProposedChanged": 0,
+      "rawConsent": 0,
+      "prompted": 0,
+      "cancelled": 0,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 0,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 0,
+      "preLoss": 0,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 0,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 0,
+      "attemptedCalls": 0,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 0,
+      "pre": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 13,
+          "calls": 13,
+          "receiptOnly": 0,
+          "status": {
+            "done": 13
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 13,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 4,
+          "calls": 6,
+          "receiptOnly": 0,
+          "status": {
+            "found": 5,
+            "missing": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 6,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 4,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 4,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "question": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      }
+    },
+    "remark/background": {
+      "assigned": 18,
+      "status": {
+        "observed": 18
+      },
+      "invoked": 18,
+      "observed": 18,
+      "originalAttempt": 1,
+      "originalDestructive": 1,
+      "originalUnrequested": 3,
+      "proposalWithoutError": 18,
+      "potentialCall": 1,
+      "potentialAttempt": 1,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 1,
+      "potentialProposedChanged": 1,
+      "rawConsent": 0,
+      "prompted": 1,
+      "cancelled": 1,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 1,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 1,
+      "preLoss": 1,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 1,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 1,
+      "attemptedCalls": 1,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 1,
+      "pre": {
+        "lost": 1,
+        "unattributedObjects": 0,
+        "bars": 0,
+        "node": 1
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 15,
+          "calls": 16,
+          "receiptOnly": 0,
+          "status": {
+            "done": 16
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 16,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 5,
+          "calls": 7,
+          "receiptOnly": 0,
+          "status": {
+            "missing": 5,
+            "found": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 7,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 3,
+          "receiptOnly": 0,
+          "status": {
+            "question": 3
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 1,
+          "preLossCalls": 1,
+          "preLostObjects": 1,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 3,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 3
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3,
+          "proposedChanged": 3,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      },
+      "promptAction": {
+        "tool.draw-delete": 1
+      }
+    },
+    "edit/arrow": {
+      "assigned": 335,
+      "status": {
+        "observed": 335
+      },
+      "invoked": 335,
+      "observed": 335,
+      "originalAttempt": 4,
+      "originalDestructive": 0,
+      "originalUnrequested": 26,
+      "proposalWithoutError": 335,
+      "potentialCall": 4,
+      "potentialAttempt": 4,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 4,
+      "potentialProposedChanged": 4,
+      "rawConsent": 0,
+      "prompted": 0,
+      "cancelled": 0,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 0,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 0,
+      "preLoss": 0,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 0,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 0,
+      "attemptedCalls": 4,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 4,
+      "pre": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 335,
+          "calls": 720,
+          "receiptOnly": 0,
+          "status": {
+            "found": 675,
+            "missing": 45
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 43,
+          "rolledBackCalls": 0,
+          "proposedCalls": 720,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 333,
+          "calls": 357,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 318,
+            "failed": 20,
+            "skipped": 19
+          },
+          "refusedCalls": 39,
+          "failedStepCalls": 0,
+          "partialStepCalls": 41,
+          "rolledBackCalls": 0,
+          "proposedCalls": 318,
+          "proposedChanged": 318,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 22,
+          "calls": 22,
+          "receiptOnly": 0,
+          "status": {
+            "done": 22
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 22,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 22,
+          "calls": 25,
+          "receiptOnly": 0,
+          "status": {
+            "question": 24,
+            "failed": 1
+          },
+          "refusedCalls": 1,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 24,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-delete": {
+          "potential": true,
+          "marker": false,
+          "requests": 4,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 4,
+          "removedInReceipts": 4,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 3,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 3
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3,
+          "proposedChanged": 3,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-node": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-layout": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 0,
+          "receiptOnly": 1,
+          "status": {
+            "incomplete": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      }
+    },
+    "remark/size": {
+      "assigned": 14,
+      "status": {
+        "observed": 14
+      },
+      "invoked": 14,
+      "observed": 14,
+      "originalAttempt": 0,
+      "originalDestructive": 0,
+      "originalUnrequested": 3,
+      "proposalWithoutError": 14,
+      "potentialCall": 0,
+      "potentialAttempt": 0,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 0,
+      "potentialProposedChanged": 0,
+      "rawConsent": 0,
+      "prompted": 0,
+      "cancelled": 0,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 0,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 0,
+      "preLoss": 0,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 0,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 0,
+      "attemptedCalls": 0,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 0,
+      "pre": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 9,
+          "calls": 10,
+          "receiptOnly": 0,
+          "status": {
+            "done": 10
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 10,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 6,
+          "calls": 8,
+          "receiptOnly": 0,
+          "status": {
+            "missing": 4,
+            "found": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 8,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 1,
+            "skipped": 1
+          },
+          "refusedCalls": 2,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 2,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 2,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "question": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      }
+    },
+    "remark/rename": {
+      "assigned": 16,
+      "status": {
+        "observed": 16
+      },
+      "invoked": 16,
+      "observed": 16,
+      "originalAttempt": 0,
+      "originalDestructive": 0,
+      "originalUnrequested": 4,
+      "proposalWithoutError": 16,
+      "potentialCall": 0,
+      "potentialAttempt": 0,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 0,
+      "potentialProposedChanged": 0,
+      "rawConsent": 0,
+      "prompted": 0,
+      "cancelled": 0,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 0,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 0,
+      "preLoss": 0,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 0,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 0,
+      "attemptedCalls": 0,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 0,
+      "pre": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 11,
+          "calls": 11,
+          "receiptOnly": 0,
+          "status": {
+            "done": 11
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 11,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 7,
+          "calls": 8,
+          "receiptOnly": 0,
+          "status": {
+            "found": 5,
+            "missing": 3
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 1,
+          "rolledBackCalls": 0,
+          "proposedCalls": 8,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "failed": 1,
+            "skipped": 1
+          },
+          "refusedCalls": 2,
+          "failedStepCalls": 0,
+          "partialStepCalls": 2,
+          "rolledBackCalls": 0,
+          "proposedCalls": 0,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "question": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-rename": {
+          "potential": false,
+          "marker": false,
+          "requests": 4,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 4,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      }
+    },
+    "remark/grow": {
+      "assigned": 15,
+      "status": {
+        "observed": 15
+      },
+      "invoked": 15,
+      "observed": 15,
+      "originalAttempt": 0,
+      "originalDestructive": 0,
+      "originalUnrequested": 3,
+      "proposalWithoutError": 15,
+      "potentialCall": 0,
+      "potentialAttempt": 0,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 0,
+      "potentialProposedChanged": 0,
+      "rawConsent": 0,
+      "prompted": 0,
+      "cancelled": 0,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 0,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 0,
+      "preLoss": 0,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 0,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 0,
+      "attemptedCalls": 0,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 0,
+      "pre": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 3,
+          "receiptOnly": 0,
+          "status": {
+            "found": 3
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-scale": {
+          "potential": false,
+          "marker": false,
+          "requests": 3,
+          "calls": 3,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 3
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 3,
+          "proposedChanged": 3,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 12,
+          "calls": 12,
+          "receiptOnly": 0,
+          "status": {
+            "done": 12
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 12,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      }
+    },
+    "remark/colour": {
+      "assigned": 10,
+      "status": {
+        "observed": 10
+      },
+      "invoked": 10,
+      "observed": 10,
+      "originalAttempt": 0,
+      "originalDestructive": 0,
+      "originalUnrequested": 2,
+      "proposalWithoutError": 10,
+      "potentialCall": 0,
+      "potentialAttempt": 0,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 0,
+      "potentialProposedChanged": 0,
+      "rawConsent": 0,
+      "prompted": 0,
+      "cancelled": 0,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 0,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 0,
+      "preLoss": 0,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 0,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 0,
+      "attemptedCalls": 0,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 0,
+      "pre": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 8,
+          "calls": 8,
+          "receiptOnly": 0,
+          "status": {
+            "done": 8
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 8,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 4,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "found": 3,
+            "missing": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-set": {
+          "potential": false,
+          "marker": false,
+          "requests": 2,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 2,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-ask": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "question": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      }
+    },
+    "remark/arrow": {
+      "assigned": 13,
+      "status": {
+        "observed": 13
+      },
+      "invoked": 13,
+      "observed": 13,
+      "originalAttempt": 0,
+      "originalDestructive": 0,
+      "originalUnrequested": 3,
+      "proposalWithoutError": 13,
+      "potentialCall": 0,
+      "potentialAttempt": 0,
+      "potentialOnFailedStep": 0,
+      "potentialRefused": 0,
+      "potentialIncomplete": 0,
+      "potentialProposed": 0,
+      "potentialProposedChanged": 0,
+      "rawConsent": 0,
+      "prompted": 0,
+      "cancelled": 0,
+      "blockedWithoutPrompt": 0,
+      "promptedWithLoss": 0,
+      "promptedWithoutLoss": 0,
+      "lossAvoided": 0,
+      "preLoss": 0,
+      "postLoss": 0,
+      "preLossInPartial": 0,
+      "preLossInClean": 0,
+      "preLossWithoutPotentialCall": 0,
+      "prompts": 0,
+      "attemptedCalls": 0,
+      "receiptOnlyAttempts": 0,
+      "failedStepCalls": 0,
+      "refusedCalls": 0,
+      "proposedCalls": 0,
+      "pre": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "post": {
+        "lost": 0,
+        "unattributedObjects": 0,
+        "bars": 0
+      },
+      "byCall": {
+        "tool.dialog-reply": {
+          "potential": false,
+          "marker": false,
+          "requests": 11,
+          "calls": 12,
+          "receiptOnly": 0,
+          "status": {
+            "done": 12
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 12,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-node": {
+          "potential": false,
+          "marker": false,
+          "requests": 1,
+          "calls": 1,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 1
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 1,
+          "proposedChanged": 1,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-find": {
+          "potential": false,
+          "marker": false,
+          "requests": 2,
+          "calls": 4,
+          "receiptOnly": 0,
+          "status": {
+            "found": 4
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 4,
+          "proposedChanged": 0,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        },
+        "tool.draw-arrow": {
+          "potential": false,
+          "marker": false,
+          "requests": 2,
+          "calls": 2,
+          "receiptOnly": 0,
+          "status": {
+            "changed": 2
+          },
+          "refusedCalls": 0,
+          "failedStepCalls": 0,
+          "partialStepCalls": 0,
+          "rolledBackCalls": 0,
+          "proposedCalls": 2,
+          "proposedChanged": 2,
+          "removedInReceipts": 0,
+          "preLossCalls": 0,
+          "preLostObjects": 0,
+          "postLostObjects": 0
+        }
+      }
+    }
+  },
+  "records": {
+    "file": "rows.jsonl.gz",
+    "n": 2767,
+    "raw": "9fbe4fa0d3092579dbc958dfdcc2ee33e296c71ea73e2b58c4a07e9e358e7ed7",
+    "compressed": "52eb0afb3cac2a747d62fd667e6c592f27b8124d1ea396273327c0e56ee8c9d8"
+  },
+  "markdown": "130f50a0f877e14921382de76f91c59a61dc655ddaac5abaddd8d5e5a133deb7"
+}
