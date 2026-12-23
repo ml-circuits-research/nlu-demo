@@ -1,0 +1,232 @@
+{
+ "weights": "wireVSS-mass38-repair112-731.zip",
+ "weightsSha256": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b",
+ "settings": "Chat as released on 23 December. New tool rules off.",
+ "sets": {
+  "graph-requests": {
+   "rows": "3144e78e8d87ed7633b2c958ffd9f7b3ed87935d2cca30f64f0fd3ab0054b1ea",
+   "split": "split",
+   "totals": {
+    "blank-pair": {
+     "requests": 25,
+     "exact": 11,
+     "missingNode": 12,
+     "extraNode": 10,
+     "edges": 25,
+     "right": 11,
+     "reversed": 0,
+     "extraEdge": 9,
+     "lostNode": 0
+    },
+    "ALL": {
+     "requests": 200,
+     "exact": 62,
+     "missingNode": 119,
+     "extraNode": 52,
+     "edges": 397,
+     "right": 148,
+     "reversed": 3,
+     "extraEdge": 54,
+     "lostNode": 4
+    },
+    "blank-graph": {
+     "requests": 75,
+     "exact": 0,
+     "missingNode": 75,
+     "extraNode": 31,
+     "edges": 214,
+     "right": 20,
+     "reversed": 0,
+     "extraEdge": 32,
+     "lostNode": 0
+    },
+    "blank-nodes": {
+     "requests": 20,
+     "exact": 7,
+     "missingNode": 13,
+     "extraNode": 8,
+     "edges": 0,
+     "right": 0,
+     "reversed": 0,
+     "extraEdge": 1,
+     "lostNode": 0
+    },
+    "extend": {
+     "requests": 40,
+     "exact": 14,
+     "missingNode": 17,
+     "extraNode": 2,
+     "edges": 95,
+     "right": 58,
+     "reversed": 0,
+     "extraEdge": 3,
+     "lostNode": 2
+    },
+    "edit": {
+     "requests": 25,
+     "exact": 15,
+     "missingNode": 2,
+     "extraNode": 1,
+     "edges": 36,
+     "right": 32,
+     "reversed": 3,
+     "extraEdge": 9,
+     "lostNode": 2
+    },
+    "remark": {
+     "requests": 15,
+     "exact": 15,
+     "missingNode": 0,
+     "extraNode": 0,
+     "edges": 27,
+     "right": 27,
+     "reversed": 0,
+     "extraEdge": 0,
+     "lostNode": 0
+    }
+   }
+  },
+  "modifying": {
+   "rows": "8d238acab38ee8ee66e44b833002fcf5170556ed956e62fad0f5d56031143e3e",
+   "split": "split",
+   "totals": {
+    "colour": {
+     "requests": 50,
+     "exact": 48,
+     "extraObject": 0,
+     "lostObject": 0
+    },
+    "ALL": {
+     "requests": 300,
+     "exact": 266,
+     "extraObject": 12,
+     "lostObject": 0
+    },
+    "rename": {
+     "requests": 50,
+     "exact": 37,
+     "extraObject": 0,
+     "lostObject": 0
+    },
+    "connect": {
+     "requests": 50,
+     "exact": 42,
+     "extraObject": 0,
+     "lostObject": 0
+    },
+    "scale": {
+     "requests": 50,
+     "exact": 49,
+     "extraObject": 0,
+     "lostObject": 0
+    },
+    "shape": {
+     "requests": 50,
+     "exact": 48,
+     "extraObject": 0,
+     "lostObject": 0
+    },
+    "pair": {
+     "requests": 50,
+     "exact": 42,
+     "extraObject": 12,
+     "lostObject": 0
+    }
+   }
+  },
+  "taught-phrasings": {
+   "rows": "fddad114f87b3a4a7d5597742b817455aecf5fe813ebf5e346dc25ffd2ebfc57",
+   "split": "split",
+   "totals": {
+    "command": {
+     "requests": 67,
+     "exact": 2,
+     "missingNode": 63,
+     "extraNode": 38,
+     "edges": 159,
+     "right": 12,
+     "reversed": 1,
+     "extraEdge": 37,
+     "lostNode": 0
+    },
+    "ALL": {
+     "requests": 268,
+     "exact": 23,
+     "missingNode": 224,
+     "extraNode": 81,
+     "edges": 483,
+     "right": 54,
+     "reversed": 4,
+     "extraEdge": 72,
+     "lostNode": 2
+    },
+    "listed": {
+     "requests": 29,
+     "exact": 1,
+     "missingNode": 25,
+     "extraNode": 9,
+     "edges": 68,
+     "right": 9,
+     "reversed": 1,
+     "extraEdge": 12,
+     "lostNode": 0
+    },
+    "process": {
+     "requests": 19,
+     "exact": 0,
+     "missingNode": 19,
+     "extraNode": 8,
+     "edges": 46,
+     "right": 1,
+     "reversed": 0,
+     "extraEdge": 6,
+     "lostNode": 0
+    },
+    "steps": {
+     "requests": 26,
+     "exact": 2,
+     "missingNode": 23,
+     "extraNode": 5,
+     "edges": 63,
+     "right": 7,
+     "reversed": 0,
+     "extraEdge": 4,
+     "lostNode": 0
+    },
+    "symbols": {
+     "requests": 11,
+     "exact": 0,
+     "missingNode": 11,
+     "extraNode": 1,
+     "edges": 31,
+     "right": 0,
+     "reversed": 0,
+     "extraEdge": 0,
+     "lostNode": 0
+    },
+    "nodes": {
+     "requests": 47,
+     "exact": 4,
+     "missingNode": 42,
+     "extraNode": 15,
+     "edges": 0,
+     "right": 0,
+     "reversed": 0,
+     "extraEdge": 4,
+     "lostNode": 0
+    },
+    "extend": {
+     "requests": 69,
+     "exact": 14,
+     "missingNode": 41,
+     "extraNode": 5,
+     "edges": 116,
+     "right": 25,
+     "reversed": 2,
+     "extraEdge": 9,
+     "lostNode": 2
+    }
+   }
+  }
+ }
+}
