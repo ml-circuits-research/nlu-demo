@@ -1,8 +1,8 @@
-import webmeet from './model-comparison/webmeet.mjs?v=fd5977cf2459f844'
+import webmeet from './model-comparison/webmeet.mjs?v=376c6df685365484'
 import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=5fc0acd4d3f71597';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=135a8ed03fadf95a'
+import manifest from './build/manifest.mjs?v=1d51785120403850'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
@@ -134,7 +134,7 @@ for(const name of ['toolVSS','wireVSS']){
 }
 function describe(){
   if(mode.value==='wireVSS'){
-    document.getElementById('limits-note').textContent='blend86 uses the learned boundary92 model to split requests. wireVSS chooses the calls for each part. Diagram tools can refine name, property, arrow, size and lookup hints. The board, profile, conversation, input and results share up to '+capacity+' positions. Earlier parts can succeed even if a later part fails.'
+    document.getElementById('limits-note').textContent='repair112 uses the learned boundary92 model to split requests. wireVSS chooses the calls for each part. Diagram tools can refine name, property, arrow, size and lookup hints. If a lookup fails, place111 can use a position in the same instruction to identify a single existing object. The board, profile, conversation, input and results share up to '+capacity+' positions. Earlier parts can succeed even if a later part fails.'
   }else{
     document.getElementById('limits-note').textContent='Joint100 · Up to '+capacity+' positions. The board, profile, history, current message and tool results share this space. Each call can use several positions. If a request exceeds a limit, its changes are discarded. Larger contexts can be slow.'
   }

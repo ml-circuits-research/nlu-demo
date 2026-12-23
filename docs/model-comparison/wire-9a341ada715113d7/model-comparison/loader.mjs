@@ -1,3 +1,4 @@
+import {referenceGroups} from './wireVMTools/diagram/parameters/reference-groups.mjs'
 // Browser entry for the declared wireVSS strategy. The staging script installs
 // this file beside its isolated runtime. Absolute paths would break Pages.
 import initSQL from '../../build/sql/sql.mjs'
@@ -34,7 +35,7 @@ export async function loadPolicy(key,parse,stage,expected,_api,limits={}){
   const {joint}=item
   if(!joint||item.mode!=='wireVSS'||item.name!==key||files[key+'.zip']!==item.sha256||
     expected&&expected!==item.sha256)throw Error('Incorrect wireVSS selection. Reload the demo.')
-  if(joint.version!=='blend86'||joint.partition.name!=='boundary92'||joint.inputCondition!=='input4'||
+  if(joint.version!=='repair112'||joint.referenceSearch!=='place111'||joint.partition.name!=='boundary92'||joint.inputCondition!=='input4'||
     joint.arm!=='frozen'||joint.reader.model!==files['nlu/rvss.zip']||
     joint.reader.bundle!==manifest.files['nlu/soplang-nlu.mjs'].sha256)
     throw Error('Unexpected wireVSS input contract')
@@ -58,6 +59,9 @@ export async function loadPolicy(key,parse,stage,expected,_api,limits={}){
       throw Error('The wireVSS release requires all five parameter providers')
     const settings=await readJSON(joint.settings)
     const runtime=adjacent(await interviewPolicy(base,settings,{positions,windowSize:contextSize}))
+    runtime.host.referenceForms=await readJSON('reference-forms.json')
+    runtime.host.referenceSearch=joint.referenceSearch
+    runtime.host.resolveMissing=referenceGroups
     const menu=runtime.lib.config
     menu.dataset=await hash(menu.dataset+'-'+joint.arm)
     menu.dataset=await hash(menu.dataset+'-exchanges-v1-'+joint.inputCondition)

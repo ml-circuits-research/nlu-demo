@@ -1,14 +1,14 @@
-import {attachProfile} from './profile.mjs?v=ab491e90316078c8'
+import {attachProfile} from './profile.mjs?v=ab16920604ef6dc3'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=fd5977cf2459f844'
+import webmeet from './model-comparison/webmeet.mjs?v=376c6df685365484'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=5fc0acd4d3f71597'
-import manifest from './build/manifest.mjs?v=135a8ed03fadf95a'
+import manifest from './build/manifest.mjs?v=1d51785120403850'
 import {attachBoard} from './board.mjs?v=4622f91a69298f56'
 import {drawingOutcome} from './drawing-outcomes.mjs?v=07d33c742d0bf85f'
 const el=id=>document.getElementById(id)
@@ -261,7 +261,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=ce141819b24f7f7d',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=f9c3c3068c659993',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -459,7 +459,7 @@ el('open-settings').onclick=event=>{
       if(!await languages.set(code,report))throw Error(el('language-note').textContent)
     },
   }
-  frame.src=event.currentTarget.href+'?v=34f51e4e64f3eb02'
+  frame.src=event.currentTarget.href+'?v=116199c54cb5b145'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()

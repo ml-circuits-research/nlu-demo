@@ -1,5 +1,5 @@
 export default {
-  "release": "16d493a53016ae83",
+  "release": "d94b2b7307a67fc3",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -51,14 +51,14 @@ export default {
       "sha256": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189"
     },
     "wireVSS": {
-      "name": "twice-wireVSS-acdc41676d8a",
+      "name": "twice-wireVSS-850429283a01",
       "mode": "wireVSS",
       "arm": "typed",
       "variant": "twice",
       "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
       "joint": {
         "arm": "frozen",
-        "version": "blend86",
+        "version": "repair112",
         "positions": 4096,
         "settings": "interview.json",
         "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
@@ -90,11 +90,12 @@ export default {
             "tests/lineage/simulation/boundary92/fit.json": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
             "tests/lineage/simulation/boundary92/weights.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde"
           }
-        }
+        },
+        "referenceSearch": "place111"
       },
-      "label": "wireVSS · blend86 · boundary92",
-      "bytes": 6854789,
-      "sha256": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9"
+      "label": "wireVSS · repair112 · boundary92 · place111",
+      "bytes": 6859536,
+      "sha256": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b"
     }
   },
   "gemma": null,

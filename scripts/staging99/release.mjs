@@ -22,7 +22,7 @@ const digest=map=>sha(JSON.stringify(map))
 const json=async file=>JSON.parse(await readFile(file,'utf8'))
 const outside=(parent,child)=>relative(parent,child).split(sep)[0]==='..'
 
-async function inventory(root){
+export async function inventory(root){
   const entries={}
   async function visit(dir){
     for(const item of await readdir(join(root,dir),{withFileTypes:true})){
