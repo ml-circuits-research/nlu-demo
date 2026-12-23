@@ -1,0 +1,293 @@
+{
+  "stage": "sketch127",
+  "variant": "intact",
+  "script": "79602bd01cf325e908fa92fbc9c1ac3442ad881eb188767f1677ef0be41c4cc2",
+  "meaning": "Operation plus emitted argument references plus STOP per expected effect on fully correct messages. No boundary decisions counted. Failed messages stay in all.",
+  "sources": {
+    "independent": {
+      "grade": "74d02a56c43b3c82222496f92bb457b0be17d4a2d5fc4f63d7ed859779488833",
+      "raw": "d5c8f2f5073ca41f21fefcf5c171e996c3e0c789b712c7f80a37bb9b96f11e44",
+      "cases": "90e51e95f730c98a01740dc5de6f724fc1e048c6fb05db4f436dac3b373eadf5",
+      "weights": "03322cd3b0e11e3f9440052d2ac454914229269edccdb8f90f850bb758d1891b"
+    },
+    "dependent": {
+      "grade": "a9bcd294a7611321aabd51871a7e9690ffed215b4ba4404e1dca3ee2abc7b3ba",
+      "raw": "c5677b3840296c33d5ee87f3aa7d56d6cfb70b2780fcfe6ca687a5d231d2960f",
+      "cases": "9990d828ac1e85f98533756362053b0687292fdf582637b91cf805abd2105f5d",
+      "weights": "03322cd3b0e11e3f9440052d2ac454914229269edccdb8f90f850bb758d1891b"
+    },
+    "controls": {
+      "grade": "d717b1e6ccca8f238868c9f0cb81e70c42c069dc9b3a1820ca9db91856a16653",
+      "raw": "5ed460ee0171799ee8275f119ff9df9d2ca606952bf41d8019c4ea783db9ccaf",
+      "cases": "3714be080332a739b653b17823539f03568a69f93d1b9336278632a134531921",
+      "weights": "03322cd3b0e11e3f9440052d2ac454914229269edccdb8f90f850bb758d1891b"
+    }
+  },
+  "groups": {
+    "independent": {
+      "all": {
+        "messages": 100,
+        "goals": 292,
+        "runs": 100,
+        "completed": 21,
+        "achieved": 111,
+        "unwanted": 32,
+        "failures": 0,
+        "decoderSteps": 473,
+        "emittedCalls": 408,
+        "emittedArguments": 605
+      },
+      "solved": {
+        "goals": 57,
+        "operations": 117,
+        "arguments": 172,
+        "stops": 21,
+        "total": 310
+      },
+      "solvedPerGoal": 5.43859649122807,
+      "solvedOperations": {
+        "tool.draw-find": 60,
+        "tool.draw-arrow": 20,
+        "tool.draw-node": 17,
+        "tool.draw-rename": 5,
+        "tool.draw-set": 15
+      },
+      "solvedLengths": {
+        "5": 1,
+        "7": 2,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "12": 1,
+        "13": 1,
+        "14": 2,
+        "15": 3,
+        "16": 1,
+        "18": 2,
+        "19": 1,
+        "22": 3,
+        "29": 1
+      },
+      "solvedIds": [
+        "independent-012",
+        "independent-018",
+        "independent-023",
+        "independent-026",
+        "independent-036",
+        "independent-053",
+        "independent-054",
+        "independent-056",
+        "independent-064",
+        "independent-066",
+        "independent-069",
+        "independent-072",
+        "independent-073",
+        "independent-078",
+        "independent-079",
+        "independent-083",
+        "independent-088",
+        "independent-093",
+        "independent-096",
+        "independent-097",
+        "independent-099"
+      ]
+    },
+    "dependent": {
+      "all": {
+        "messages": 100,
+        "goals": 282,
+        "runs": 100,
+        "completed": 21,
+        "achieved": 112,
+        "unwanted": 30,
+        "failures": 0,
+        "decoderSteps": 491,
+        "emittedCalls": 424,
+        "emittedArguments": 637
+      },
+      "solved": {
+        "goals": 49,
+        "operations": 94,
+        "arguments": 145,
+        "stops": 21,
+        "total": 260
+      },
+      "solvedPerGoal": 5.3061224489795915,
+      "solvedOperations": {
+        "tool.draw-node": 11,
+        "tool.draw-find": 45,
+        "tool.draw-arrow": 17,
+        "tool.draw-set": 13,
+        "tool.draw-rename": 8
+      },
+      "solvedLengths": {
+        "7": 2,
+        "8": 4,
+        "9": 1,
+        "10": 1,
+        "12": 2,
+        "13": 7,
+        "16": 1,
+        "19": 2,
+        "26": 1
+      },
+      "solvedIds": [
+        "dependent-006",
+        "dependent-011",
+        "dependent-016",
+        "dependent-026",
+        "dependent-031",
+        "dependent-036",
+        "dependent-038",
+        "dependent-044",
+        "dependent-049",
+        "dependent-052",
+        "dependent-055",
+        "dependent-058",
+        "dependent-061",
+        "dependent-062",
+        "dependent-063",
+        "dependent-064",
+        "dependent-068",
+        "dependent-079",
+        "dependent-080",
+        "dependent-093",
+        "dependent-097"
+      ]
+    },
+    "one": {
+      "all": {
+        "messages": 70,
+        "goals": 70,
+        "runs": 70,
+        "completed": 42,
+        "achieved": 45,
+        "unwanted": 7,
+        "failures": 0,
+        "decoderSteps": 205,
+        "emittedCalls": 149,
+        "emittedArguments": 209
+      },
+      "solved": {
+        "goals": 42,
+        "operations": 84,
+        "arguments": 119,
+        "stops": 42,
+        "total": 245
+      },
+      "solvedPerGoal": 5.833333333333333,
+      "solvedOperations": {
+        "tool.draw-find": 42,
+        "tool.draw-rename": 8,
+        "tool.draw-scale": 5,
+        "tool.draw-node": 12,
+        "tool.draw-set": 5,
+        "tool.draw-arrow": 12
+      },
+      "solvedLengths": {
+        "3": 12,
+        "6": 13,
+        "7": 5,
+        "8": 12
+      },
+      "solvedIds": [
+        "controls-003",
+        "controls-004",
+        "controls-005",
+        "controls-008",
+        "controls-009",
+        "controls-011",
+        "controls-013",
+        "controls-014",
+        "controls-015",
+        "controls-016",
+        "controls-020",
+        "controls-023",
+        "controls-024",
+        "controls-025",
+        "controls-027",
+        "controls-029",
+        "controls-030",
+        "controls-032",
+        "controls-033",
+        "controls-035",
+        "controls-037",
+        "controls-038",
+        "controls-040",
+        "controls-042",
+        "controls-047",
+        "controls-050",
+        "controls-051",
+        "controls-052",
+        "controls-053",
+        "controls-055",
+        "controls-056",
+        "controls-057",
+        "controls-058",
+        "controls-060",
+        "controls-061",
+        "controls-062",
+        "controls-063",
+        "controls-066",
+        "controls-067",
+        "controls-068",
+        "controls-069",
+        "controls-070"
+      ]
+    },
+    "none": {
+      "all": {
+        "messages": 30,
+        "goals": 0,
+        "runs": 30,
+        "completed": 21,
+        "achieved": 0,
+        "unwanted": 3,
+        "failures": 0,
+        "decoderSteps": 68,
+        "emittedCalls": 44,
+        "emittedArguments": 69
+      },
+      "solved": {
+        "goals": 0,
+        "operations": 22,
+        "arguments": 42,
+        "stops": 21,
+        "total": 85
+      },
+      "solvedPerGoal": null,
+      "solvedOperations": {
+        "tool.dialog-reply": 20,
+        "tool.draw-find": 1,
+        "tool.draw-ask": 1
+      },
+      "solvedLengths": {
+        "4": 20,
+        "5": 1
+      },
+      "solvedIds": [
+        "controls-071",
+        "controls-073",
+        "controls-074",
+        "controls-075",
+        "controls-076",
+        "controls-077",
+        "controls-079",
+        "controls-081",
+        "controls-082",
+        "controls-085",
+        "controls-087",
+        "controls-088",
+        "controls-089",
+        "controls-090",
+        "controls-091",
+        "controls-092",
+        "controls-094",
+        "controls-095",
+        "controls-096",
+        "controls-097",
+        "controls-099"
+      ]
+    }
+  }
+}
