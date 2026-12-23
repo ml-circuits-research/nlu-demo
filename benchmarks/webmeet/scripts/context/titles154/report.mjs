@@ -45,7 +45,7 @@ export function report(doc){
       ' reached the board without an exact draw-node choice. A rejected request can concern a name that '+
       'was already created. Refusals alone do not count as a missing name.','',
       '### Distinct direct-copy opportunity bound','',
-      'This fixed-call calculation covers '+t.bounded+' turns. The last five columns partition requested '+
+      'This fixed-call calculation covers '+n(t,'bounded')+' turns. The last five columns partition requested '+
       'names in these turns. Each attempt can supply at most one distinct name. The first losses are '+
       'charged to too few attempts per turn, then missing candidates, then availability in different '+
       'parts. The remaining gap concerns which name was actually chosen. Tool corrections and other '+

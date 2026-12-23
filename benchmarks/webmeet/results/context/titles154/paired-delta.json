@@ -1,0 +1,1903 @@
+{
+  "study": "titles154-delta",
+  "visibility": "development",
+  "code": "4efa02fbf850747663561e0b958a0135c9663af8241ed28ee933628fe027b1d4",
+  "source": "be595d79345ba2369fe14fc67c3b83ea82242c5f245c8bc3eda040785cd93f28",
+  "pairs": [
+    {
+      "before": "paths100",
+      "after": "sketch127",
+      "difference": {
+        "settings": [
+          "schedule",
+          "sidecar",
+          "stage",
+          "weights"
+        ],
+        "sources": [],
+        "runner": [],
+        "config": [],
+        "scoring": true
+      },
+      "unobserved": {
+        "readingError -> readingError": 11,
+        "missingMessage -> missingMessage": 48,
+        "runtimeFailure -> observed": 1
+      },
+      "noBound": 0,
+      "paired": {
+        "all": {
+          "turns": 2155,
+          "titles": 8745,
+          "beforeHits": 2842,
+          "afterHits": 4923,
+          "beforeExtra": 2608,
+          "afterExtra": 2337,
+          "contributions": {
+            "tooFew": 1420,
+            "notAvailable": -49,
+            "misaligned": -68,
+            "notChosen": 778,
+            "nameLostAfterChoice": -2,
+            "nameHitWithoutChoice": 2
+          },
+          "turnShifts": {
+            "tooFew": {
+              "helped": 906,
+              "hurt": 139,
+              "zero": 1110
+            },
+            "notAvailable": {
+              "zero": 2097,
+              "hurt": 52,
+              "helped": 6
+            },
+            "misaligned": {
+              "zero": 1980,
+              "hurt": 113,
+              "helped": 62
+            },
+            "notChosen": {
+              "hurt": 313,
+              "zero": 993,
+              "helped": 849
+            },
+            "nameLostAfterChoice": {
+              "zero": 2145,
+              "helped": 4,
+              "hurt": 6
+            },
+            "nameHitWithoutChoice": {
+              "zero": 2023,
+              "helped": 68,
+              "hurt": 64
+            }
+          },
+          "changes": {
+            "hits": 2081,
+            "attempts": 1963,
+            "extra": -271,
+            "selected": 2081,
+            "missingEdges": -1615
+          },
+          "enoughAttempts": {
+            "neither": 799,
+            "lost": 41,
+            "both": 668,
+            "gained": 647
+          },
+          "enoughLocal": {
+            "neither": 951,
+            "both": 617,
+            "gained": 557,
+            "lost": 30
+          },
+          "allRaw": {
+            "neither": 1640,
+            "gained": 359,
+            "lost": 27,
+            "both": 129
+          },
+          "noAttempt": {
+            "neither": 1893,
+            "both": 114,
+            "gained": 49,
+            "lost": 99
+          },
+          "allNames": {
+            "neither": 1618,
+            "gained": 373,
+            "lost": 21,
+            "both": 143
+          },
+          "exactNames": {
+            "neither": 1847,
+            "gained": 212,
+            "lost": 29,
+            "both": 67
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 2112,
+            "lost": 37,
+            "gained": 2,
+            "both": 4
+          },
+          "complete": {
+            "neither": 2012,
+            "gained": 95,
+            "lost": 14,
+            "both": 34
+          },
+          "unasked": {
+            "both": 1339,
+            "neither": 299,
+            "lost": 290,
+            "gained": 227
+          },
+          "firstRawRequested": {
+            "gained": 589,
+            "neither": 568,
+            "both": 654,
+            "lost": 82
+          },
+          "hit": {
+            "both": 2484,
+            "lost": 358,
+            "gained": 2439,
+            "neither": 3464
+          },
+          "exactChoice": {
+            "both": 2375,
+            "lost": 381,
+            "gained": 2462,
+            "neither": 3527
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 276,
+            "callsElsewhere": 57,
+            "noCreateCall": 23,
+            "changedAway": 1,
+            "refused": 1
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 2143,
+            "callsElsewhere": 161,
+            "noCreateCall": 133,
+            "removedOrRenamed": 1,
+            "changedAway": 1
+          }
+        },
+        "nodes/6": {
+          "turns": 472,
+          "titles": 2832,
+          "beforeHits": 898,
+          "afterHits": 1489,
+          "beforeExtra": 576,
+          "afterExtra": 491,
+          "contributions": {
+            "tooFew": 521,
+            "notAvailable": -15,
+            "misaligned": -31,
+            "notChosen": 116,
+            "nameLostAfterChoice": -1,
+            "nameHitWithoutChoice": 1
+          },
+          "turnShifts": {
+            "tooFew": {
+              "helped": 284,
+              "hurt": 45,
+              "zero": 143
+            },
+            "notAvailable": {
+              "zero": 455,
+              "hurt": 16,
+              "helped": 1
+            },
+            "misaligned": {
+              "zero": 418,
+              "hurt": 40,
+              "helped": 14
+            },
+            "notChosen": {
+              "hurt": 113,
+              "zero": 176,
+              "helped": 183
+            },
+            "nameLostAfterChoice": {
+              "zero": 471,
+              "hurt": 1
+            },
+            "nameHitWithoutChoice": {
+              "zero": 432,
+              "helped": 21,
+              "hurt": 19
+            }
+          },
+          "changes": {
+            "hits": 591,
+            "attempts": 556,
+            "extra": -85,
+            "selected": 591,
+            "missingEdges": -544
+          },
+          "enoughAttempts": {
+            "neither": 278,
+            "gained": 147,
+            "both": 37,
+            "lost": 10
+          },
+          "enoughLocal": {
+            "neither": 311,
+            "gained": 120,
+            "both": 33,
+            "lost": 8
+          },
+          "allRaw": {
+            "neither": 433,
+            "gained": 36,
+            "both": 2,
+            "lost": 1
+          },
+          "noAttempt": {
+            "neither": 419,
+            "gained": 8,
+            "both": 25,
+            "lost": 20
+          },
+          "allNames": {
+            "neither": 429,
+            "gained": 40,
+            "both": 2,
+            "lost": 1
+          },
+          "exactNames": {
+            "neither": 437,
+            "gained": 32,
+            "both": 2,
+            "lost": 1
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 470,
+            "lost": 2
+          },
+          "complete": {
+            "neither": 470,
+            "gained": 2
+          },
+          "unasked": {
+            "both": 307,
+            "lost": 51,
+            "gained": 59,
+            "neither": 55
+          },
+          "firstRawRequested": {
+            "gained": 120,
+            "neither": 112,
+            "both": 166,
+            "lost": 21
+          },
+          "hit": {
+            "both": 748,
+            "lost": 150,
+            "gained": 741,
+            "neither": 1193
+          },
+          "exactChoice": {
+            "both": 714,
+            "lost": 153,
+            "gained": 744,
+            "neither": 1221
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 110,
+            "callsElsewhere": 31,
+            "noCreateCall": 7,
+            "changedAway": 1,
+            "refused": 1
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 642,
+            "callsElsewhere": 71,
+            "noCreateCall": 28
+          }
+        },
+        "view/sameProjected": {
+          "turns": 1094,
+          "titles": 4738,
+          "beforeHits": 1285,
+          "afterHits": 2003,
+          "beforeExtra": 1151,
+          "afterExtra": 1072,
+          "contributions": {
+            "tooFew": 552,
+            "notAvailable": -15,
+            "misaligned": -68,
+            "notChosen": 236,
+            "nameLostAfterChoice": 1,
+            "nameHitWithoutChoice": 12
+          },
+          "turnShifts": {
+            "tooFew": {
+              "helped": 398,
+              "hurt": 110,
+              "zero": 586
+            },
+            "notAvailable": {
+              "zero": 1071,
+              "hurt": 19,
+              "helped": 4
+            },
+            "misaligned": {
+              "zero": 919,
+              "hurt": 113,
+              "helped": 62
+            },
+            "notChosen": {
+              "hurt": 181,
+              "zero": 562,
+              "helped": 351
+            },
+            "nameLostAfterChoice": {
+              "zero": 1089,
+              "helped": 3,
+              "hurt": 2
+            },
+            "nameHitWithoutChoice": {
+              "zero": 1024,
+              "helped": 42,
+              "hurt": 28
+            }
+          },
+          "changes": {
+            "hits": 718,
+            "attempts": 778,
+            "extra": -79,
+            "selected": 705,
+            "missingEdges": -548
+          },
+          "enoughAttempts": {
+            "neither": 638,
+            "lost": 23,
+            "both": 221,
+            "gained": 212
+          },
+          "enoughLocal": {
+            "neither": 740,
+            "both": 185,
+            "gained": 155,
+            "lost": 14
+          },
+          "allRaw": {
+            "neither": 966,
+            "gained": 82,
+            "both": 31,
+            "lost": 15
+          },
+          "noAttempt": {
+            "neither": 881,
+            "both": 103,
+            "gained": 45,
+            "lost": 65
+          },
+          "allNames": {
+            "neither": 954,
+            "gained": 90,
+            "both": 39,
+            "lost": 11
+          },
+          "exactNames": {
+            "neither": 1016,
+            "gained": 49,
+            "both": 20,
+            "lost": 9
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 1093,
+            "gained": 1
+          },
+          "complete": {
+            "neither": 1069,
+            "lost": 8,
+            "both": 9,
+            "gained": 8
+          },
+          "unasked": {
+            "both": 601,
+            "neither": 224,
+            "lost": 158,
+            "gained": 111
+          },
+          "firstRawRequested": {
+            "gained": 241,
+            "neither": 309,
+            "both": 283,
+            "lost": 48
+          },
+          "hit": {
+            "both": 1063,
+            "lost": 222,
+            "gained": 940,
+            "neither": 2513
+          },
+          "exactChoice": {
+            "both": 1013,
+            "lost": 234,
+            "gained": 939,
+            "neither": 2552
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 144,
+            "callsElsewhere": 57,
+            "noCreateCall": 20,
+            "refused": 1
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 709,
+            "callsElsewhere": 161,
+            "noCreateCall": 69,
+            "removedOrRenamed": 1
+          }
+        },
+        "teacher/true": {
+          "turns": 1995,
+          "titles": 8003,
+          "beforeHits": 2677,
+          "afterHits": 4601,
+          "beforeExtra": 2358,
+          "afterExtra": 2072,
+          "contributions": {
+            "tooFew": 1285,
+            "notAvailable": 0,
+            "misaligned": -62,
+            "notChosen": 698,
+            "nameLostAfterChoice": -2,
+            "nameHitWithoutChoice": 5
+          },
+          "turnShifts": {
+            "tooFew": {
+              "helped": 819,
+              "hurt": 121,
+              "zero": 1055
+            },
+            "notAvailable": {
+              "zero": 1995
+            },
+            "misaligned": {
+              "zero": 1835,
+              "hurt": 102,
+              "helped": 58
+            },
+            "notChosen": {
+              "hurt": 296,
+              "zero": 924,
+              "helped": 775
+            },
+            "nameLostAfterChoice": {
+              "zero": 1987,
+              "hurt": 5,
+              "helped": 3
+            },
+            "nameHitWithoutChoice": {
+              "zero": 1866,
+              "helped": 68,
+              "hurt": 61
+            }
+          },
+          "changes": {
+            "hits": 1924,
+            "attempts": 1785,
+            "extra": -286,
+            "selected": 1921,
+            "missingEdges": -1500
+          },
+          "enoughAttempts": {
+            "neither": 724,
+            "lost": 35,
+            "both": 646,
+            "gained": 590
+          },
+          "enoughLocal": {
+            "neither": 799,
+            "both": 615,
+            "gained": 551,
+            "lost": 30
+          },
+          "allRaw": {
+            "neither": 1485,
+            "gained": 354,
+            "lost": 27,
+            "both": 129
+          },
+          "noAttempt": {
+            "neither": 1751,
+            "both": 105,
+            "gained": 45,
+            "lost": 94
+          },
+          "allNames": {
+            "neither": 1463,
+            "gained": 368,
+            "lost": 21,
+            "both": 143
+          },
+          "exactNames": {
+            "neither": 1687,
+            "gained": 212,
+            "lost": 29,
+            "both": 67
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 1958,
+            "lost": 33,
+            "gained": 2,
+            "both": 2
+          },
+          "complete": {
+            "neither": 1852,
+            "gained": 95,
+            "lost": 14,
+            "both": 34
+          },
+          "unasked": {
+            "both": 1209,
+            "neither": 288,
+            "lost": 280,
+            "gained": 218
+          },
+          "firstRawRequested": {
+            "gained": 555,
+            "neither": 505,
+            "both": 614,
+            "lost": 77
+          },
+          "hit": {
+            "both": 2338,
+            "lost": 339,
+            "gained": 2263,
+            "neither": 3063
+          },
+          "exactChoice": {
+            "both": 2232,
+            "lost": 361,
+            "gained": 2282,
+            "neither": 3128
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 265,
+            "callsElsewhere": 51,
+            "noCreateCall": 22,
+            "changedAway": 1
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 1980,
+            "callsElsewhere": 154,
+            "noCreateCall": 127,
+            "removedOrRenamed": 1,
+            "changedAway": 1
+          }
+        },
+        "offers/unchanged": {
+          "turns": 2155,
+          "titles": 8745,
+          "beforeHits": 2842,
+          "afterHits": 4923,
+          "beforeExtra": 2608,
+          "afterExtra": 2337,
+          "contributions": {
+            "tooFew": 1420,
+            "notAvailable": -49,
+            "misaligned": -68,
+            "notChosen": 778,
+            "nameLostAfterChoice": -2,
+            "nameHitWithoutChoice": 2
+          },
+          "turnShifts": {
+            "tooFew": {
+              "helped": 906,
+              "hurt": 139,
+              "zero": 1110
+            },
+            "notAvailable": {
+              "zero": 2097,
+              "hurt": 52,
+              "helped": 6
+            },
+            "misaligned": {
+              "zero": 1980,
+              "hurt": 113,
+              "helped": 62
+            },
+            "notChosen": {
+              "hurt": 313,
+              "zero": 993,
+              "helped": 849
+            },
+            "nameLostAfterChoice": {
+              "zero": 2145,
+              "helped": 4,
+              "hurt": 6
+            },
+            "nameHitWithoutChoice": {
+              "zero": 2023,
+              "helped": 68,
+              "hurt": 64
+            }
+          },
+          "changes": {
+            "hits": 2081,
+            "attempts": 1963,
+            "extra": -271,
+            "selected": 2081,
+            "missingEdges": -1615
+          },
+          "enoughAttempts": {
+            "neither": 799,
+            "lost": 41,
+            "both": 668,
+            "gained": 647
+          },
+          "enoughLocal": {
+            "neither": 951,
+            "both": 617,
+            "gained": 557,
+            "lost": 30
+          },
+          "allRaw": {
+            "neither": 1640,
+            "gained": 359,
+            "lost": 27,
+            "both": 129
+          },
+          "noAttempt": {
+            "neither": 1893,
+            "both": 114,
+            "gained": 49,
+            "lost": 99
+          },
+          "allNames": {
+            "neither": 1618,
+            "gained": 373,
+            "lost": 21,
+            "both": 143
+          },
+          "exactNames": {
+            "neither": 1847,
+            "gained": 212,
+            "lost": 29,
+            "both": 67
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 2112,
+            "lost": 37,
+            "gained": 2,
+            "both": 4
+          },
+          "complete": {
+            "neither": 2012,
+            "gained": 95,
+            "lost": 14,
+            "both": 34
+          },
+          "unasked": {
+            "both": 1339,
+            "neither": 299,
+            "lost": 290,
+            "gained": 227
+          },
+          "firstRawRequested": {
+            "gained": 589,
+            "neither": 568,
+            "both": 654,
+            "lost": 82
+          },
+          "hit": {
+            "both": 2484,
+            "lost": 358,
+            "gained": 2439,
+            "neither": 3464
+          },
+          "exactChoice": {
+            "both": 2375,
+            "lost": 381,
+            "gained": 2462,
+            "neither": 3527
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 276,
+            "callsElsewhere": 57,
+            "noCreateCall": 23,
+            "changedAway": 1,
+            "refused": 1
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 2143,
+            "callsElsewhere": 161,
+            "noCreateCall": 133,
+            "removedOrRenamed": 1,
+            "changedAway": 1
+          }
+        },
+        "attempts/more": {
+          "turns": 1100,
+          "titles": 4762,
+          "beforeHits": 1417,
+          "afterHits": 3190,
+          "beforeExtra": 1264,
+          "afterExtra": 1608,
+          "contributions": {
+            "tooFew": 1626,
+            "notAvailable": -55,
+            "misaligned": -99,
+            "notChosen": 307,
+            "nameLostAfterChoice": -4,
+            "nameHitWithoutChoice": -2
+          },
+          "turnShifts": {
+            "tooFew": {
+              "helped": 906,
+              "zero": 194
+            },
+            "notAvailable": {
+              "zero": 1048,
+              "hurt": 52
+            },
+            "misaligned": {
+              "zero": 981,
+              "hurt": 99,
+              "helped": 20
+            },
+            "notChosen": {
+              "hurt": 247,
+              "helped": 436,
+              "zero": 417
+            },
+            "nameLostAfterChoice": {
+              "zero": 1096,
+              "hurt": 4
+            },
+            "nameHitWithoutChoice": {
+              "zero": 1021,
+              "helped": 40,
+              "hurt": 39
+            }
+          },
+          "changes": {
+            "hits": 1773,
+            "attempts": 2252,
+            "extra": 344,
+            "selected": 1779,
+            "missingEdges": -1412
+          },
+          "enoughAttempts": {
+            "neither": 259,
+            "gained": 647,
+            "both": 194
+          },
+          "enoughLocal": {
+            "neither": 371,
+            "gained": 553,
+            "both": 175,
+            "lost": 1
+          },
+          "allRaw": {
+            "neither": 801,
+            "gained": 264,
+            "both": 33,
+            "lost": 2
+          },
+          "noAttempt": {
+            "neither": 1001,
+            "lost": 99
+          },
+          "allNames": {
+            "neither": 786,
+            "gained": 276,
+            "both": 36,
+            "lost": 2
+          },
+          "exactNames": {
+            "neither": 960,
+            "gained": 114,
+            "lost": 22,
+            "both": 4
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 1064,
+            "lost": 35,
+            "gained": 1
+          },
+          "complete": {
+            "neither": 1067,
+            "lost": 9,
+            "gained": 24
+          },
+          "unasked": {
+            "both": 763,
+            "gained": 206,
+            "lost": 69,
+            "neither": 62
+          },
+          "firstRawRequested": {
+            "gained": 350,
+            "both": 337,
+            "neither": 272,
+            "lost": 42
+          },
+          "hit": {
+            "both": 1303,
+            "lost": 114,
+            "gained": 1887,
+            "neither": 1458
+          },
+          "exactChoice": {
+            "both": 1244,
+            "lost": 122,
+            "gained": 1901,
+            "neither": 1495
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 109,
+            "callsElsewhere": 3,
+            "changedAway": 1,
+            "refused": 1
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 1602,
+            "callsElsewhere": 152,
+            "noCreateCall": 133
+          }
+        },
+        "nodes/3": {
+          "turns": 402,
+          "titles": 1206,
+          "beforeHits": 417,
+          "afterHits": 748,
+          "beforeExtra": 459,
+          "afterExtra": 440,
+          "contributions": {
+            "tooFew": 176,
+            "notAvailable": -3,
+            "misaligned": -7,
+            "notChosen": 165,
+            "nameLostAfterChoice": 0,
+            "nameHitWithoutChoice": 0
+          },
+          "turnShifts": {
+            "tooFew": {
+              "hurt": 17,
+              "helped": 158,
+              "zero": 227
+            },
+            "notAvailable": {
+              "zero": 395,
+              "hurt": 5,
+              "helped": 2
+            },
+            "misaligned": {
+              "zero": 373,
+              "helped": 12,
+              "hurt": 17
+            },
+            "notChosen": {
+              "zero": 197,
+              "hurt": 40,
+              "helped": 165
+            },
+            "nameLostAfterChoice": {
+              "zero": 400,
+              "helped": 1,
+              "hurt": 1
+            },
+            "nameHitWithoutChoice": {
+              "zero": 379,
+              "helped": 12,
+              "hurt": 11
+            }
+          },
+          "changes": {
+            "hits": 331,
+            "attempts": 342,
+            "extra": -19,
+            "selected": 331,
+            "missingEdges": -242
+          },
+          "enoughAttempts": {
+            "lost": 8,
+            "gained": 142,
+            "neither": 100,
+            "both": 152
+          },
+          "enoughLocal": {
+            "neither": 131,
+            "gained": 130,
+            "both": 136,
+            "lost": 5
+          },
+          "allRaw": {
+            "neither": 265,
+            "gained": 102,
+            "both": 25,
+            "lost": 10
+          },
+          "noAttempt": {
+            "neither": 349,
+            "both": 24,
+            "gained": 8,
+            "lost": 21
+          },
+          "allNames": {
+            "neither": 260,
+            "gained": 104,
+            "both": 31,
+            "lost": 7
+          },
+          "exactNames": {
+            "neither": 328,
+            "gained": 53,
+            "both": 13,
+            "lost": 8
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 398,
+            "lost": 4
+          },
+          "complete": {
+            "neither": 374,
+            "lost": 4,
+            "gained": 20,
+            "both": 4
+          },
+          "unasked": {
+            "both": 243,
+            "neither": 63,
+            "lost": 56,
+            "gained": 40
+          },
+          "firstRawRequested": {
+            "neither": 112,
+            "gained": 121,
+            "both": 101,
+            "lost": 15
+          },
+          "hit": {
+            "neither": 411,
+            "lost": 47,
+            "both": 370,
+            "gained": 378
+          },
+          "exactChoice": {
+            "neither": 416,
+            "lost": 55,
+            "both": 349,
+            "gained": 386
+          },
+          "lossByNewPath": {
+            "callsElsewhere": 4,
+            "noCreateCall": 6,
+            "otherNameSelected": 37
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 337,
+            "callsElsewhere": 14,
+            "noCreateCall": 27
+          }
+        },
+        "attempts/fewer": {
+          "turns": 202,
+          "titles": 848,
+          "beforeHits": 354,
+          "afterHits": 286,
+          "beforeExtra": 349,
+          "afterExtra": 126,
+          "contributions": {
+            "tooFew": -206,
+            "notAvailable": 6,
+            "misaligned": 34,
+            "notChosen": 97,
+            "nameLostAfterChoice": 1,
+            "nameHitWithoutChoice": 0
+          },
+          "turnShifts": {
+            "tooFew": {
+              "hurt": 139,
+              "zero": 63
+            },
+            "notAvailable": {
+              "zero": 196,
+              "helped": 6
+            },
+            "misaligned": {
+              "zero": 158,
+              "hurt": 7,
+              "helped": 37
+            },
+            "notChosen": {
+              "zero": 93,
+              "helped": 89,
+              "hurt": 20
+            },
+            "nameLostAfterChoice": {
+              "zero": 201,
+              "helped": 1
+            },
+            "nameHitWithoutChoice": {
+              "zero": 189,
+              "hurt": 7,
+              "helped": 6
+            }
+          },
+          "changes": {
+            "hits": -68,
+            "attempts": -289,
+            "extra": -223,
+            "selected": -69,
+            "missingEdges": 39
+          },
+          "enoughAttempts": {
+            "lost": 41,
+            "neither": 98,
+            "both": 63
+          },
+          "enoughLocal": {
+            "neither": 115,
+            "lost": 28,
+            "both": 58,
+            "gained": 1
+          },
+          "allRaw": {
+            "neither": 171,
+            "lost": 9,
+            "both": 16,
+            "gained": 6
+          },
+          "noAttempt": {
+            "neither": 153,
+            "gained": 49
+          },
+          "allNames": {
+            "neither": 171,
+            "lost": 10,
+            "both": 15,
+            "gained": 6
+          },
+          "exactNames": {
+            "neither": 187,
+            "lost": 2,
+            "gained": 12,
+            "both": 1
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 200,
+            "lost": 2
+          },
+          "complete": {
+            "neither": 192,
+            "gained": 9,
+            "lost": 1
+          },
+          "unasked": {
+            "both": 108,
+            "lost": 78,
+            "neither": 15,
+            "gained": 1
+          },
+          "firstRawRequested": {
+            "neither": 54,
+            "lost": 15,
+            "both": 54,
+            "gained": 30
+          },
+          "hit": {
+            "neither": 437,
+            "lost": 125,
+            "gained": 57,
+            "both": 229
+          },
+          "exactChoice": {
+            "neither": 446,
+            "lost": 128,
+            "gained": 59,
+            "both": 215
+          },
+          "lossByNewPath": {
+            "callsElsewhere": 45,
+            "noCreateCall": 23,
+            "otherNameSelected": 57
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 56,
+            "callsElsewhere": 1
+          }
+        },
+        "nodes/4": {
+          "turns": 432,
+          "titles": 1728,
+          "beforeHits": 559,
+          "afterHits": 1014,
+          "beforeExtra": 537,
+          "afterExtra": 527,
+          "contributions": {
+            "tooFew": 299,
+            "notAvailable": -14,
+            "misaligned": -14,
+            "notChosen": 183,
+            "nameLostAfterChoice": -3,
+            "nameHitWithoutChoice": 4
+          },
+          "turnShifts": {
+            "tooFew": {
+              "zero": 210,
+              "helped": 195,
+              "hurt": 27
+            },
+            "notAvailable": {
+              "zero": 416,
+              "hurt": 14,
+              "helped": 2
+            },
+            "misaligned": {
+              "zero": 393,
+              "helped": 14,
+              "hurt": 25
+            },
+            "notChosen": {
+              "zero": 202,
+              "helped": 174,
+              "hurt": 56
+            },
+            "nameLostAfterChoice": {
+              "zero": 429,
+              "hurt": 3
+            },
+            "nameHitWithoutChoice": {
+              "zero": 413,
+              "helped": 12,
+              "hurt": 7
+            }
+          },
+          "changes": {
+            "hits": 455,
+            "attempts": 460,
+            "extra": -10,
+            "selected": 454,
+            "missingEdges": -335
+          },
+          "enoughAttempts": {
+            "neither": 171,
+            "gained": 149,
+            "both": 103,
+            "lost": 9
+          },
+          "enoughLocal": {
+            "neither": 205,
+            "gained": 124,
+            "both": 96,
+            "lost": 7
+          },
+          "allRaw": {
+            "neither": 332,
+            "gained": 77,
+            "both": 19,
+            "lost": 4
+          },
+          "noAttempt": {
+            "both": 22,
+            "neither": 378,
+            "lost": 22,
+            "gained": 10
+          },
+          "allNames": {
+            "neither": 328,
+            "gained": 81,
+            "both": 20,
+            "lost": 3
+          },
+          "exactNames": {
+            "neither": 394,
+            "gained": 31,
+            "lost": 5,
+            "both": 2
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 426,
+            "gained": 1,
+            "lost": 5
+          },
+          "complete": {
+            "neither": 428,
+            "lost": 3,
+            "gained": 1
+          },
+          "unasked": {
+            "neither": 50,
+            "lost": 58,
+            "both": 266,
+            "gained": 58
+          },
+          "hit": {
+            "neither": 674,
+            "gained": 495,
+            "both": 519,
+            "lost": 40
+          },
+          "exactChoice": {
+            "neither": 679,
+            "gained": 500,
+            "both": 503,
+            "lost": 46
+          },
+          "firstRawRequested": {
+            "gained": 120,
+            "both": 138,
+            "neither": 107,
+            "lost": 13
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 424,
+            "callsElsewhere": 37,
+            "noCreateCall": 34
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 35,
+            "callsElsewhere": 5
+          }
+        },
+        "attempts/unchanged": {
+          "turns": 853,
+          "titles": 3135,
+          "beforeHits": 1071,
+          "afterHits": 1447,
+          "beforeExtra": 995,
+          "afterExtra": 603,
+          "contributions": {
+            "tooFew": 0,
+            "notAvailable": 0,
+            "misaligned": -3,
+            "notChosen": 374,
+            "nameLostAfterChoice": 1,
+            "nameHitWithoutChoice": 4
+          },
+          "turnShifts": {
+            "tooFew": {
+              "zero": 853
+            },
+            "notAvailable": {
+              "zero": 853
+            },
+            "misaligned": {
+              "zero": 841,
+              "helped": 5,
+              "hurt": 7
+            },
+            "notChosen": {
+              "zero": 483,
+              "helped": 324,
+              "hurt": 46
+            },
+            "nameLostAfterChoice": {
+              "zero": 848,
+              "hurt": 2,
+              "helped": 3
+            },
+            "nameHitWithoutChoice": {
+              "zero": 813,
+              "helped": 22,
+              "hurt": 18
+            }
+          },
+          "changes": {
+            "hits": 376,
+            "attempts": 0,
+            "extra": -392,
+            "selected": 371,
+            "missingEdges": -242
+          },
+          "enoughAttempts": {
+            "neither": 442,
+            "both": 411
+          },
+          "enoughLocal": {
+            "neither": 465,
+            "both": 384,
+            "gained": 3,
+            "lost": 1
+          },
+          "allRaw": {
+            "neither": 668,
+            "gained": 89,
+            "both": 80,
+            "lost": 16
+          },
+          "noAttempt": {
+            "both": 114,
+            "neither": 739
+          },
+          "allNames": {
+            "neither": 661,
+            "gained": 91,
+            "both": 92,
+            "lost": 9
+          },
+          "exactNames": {
+            "neither": 700,
+            "gained": 86,
+            "both": 62,
+            "lost": 5
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 848,
+            "gained": 1,
+            "both": 4
+          },
+          "complete": {
+            "neither": 753,
+            "gained": 62,
+            "lost": 4,
+            "both": 34
+          },
+          "unasked": {
+            "neither": 222,
+            "both": 468,
+            "lost": 143,
+            "gained": 20
+          },
+          "hit": {
+            "neither": 1569,
+            "gained": 495,
+            "both": 952,
+            "lost": 119
+          },
+          "exactChoice": {
+            "neither": 1586,
+            "gained": 502,
+            "both": 916,
+            "lost": 131
+          },
+          "firstRawRequested": {
+            "neither": 242,
+            "gained": 209,
+            "both": 263,
+            "lost": 25
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 485,
+            "callsElsewhere": 8,
+            "removedOrRenamed": 1,
+            "changedAway": 1
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 110,
+            "callsElsewhere": 9
+          }
+        },
+        "nodes/2": {
+          "turns": 422,
+          "titles": 844,
+          "beforeHits": 331,
+          "afterHits": 537,
+          "beforeExtra": 450,
+          "afterExtra": 365,
+          "contributions": {
+            "tooFew": 55,
+            "notAvailable": -2,
+            "misaligned": 6,
+            "notChosen": 147,
+            "nameLostAfterChoice": 0,
+            "nameHitWithoutChoice": 0
+          },
+          "turnShifts": {
+            "tooFew": {
+              "zero": 352,
+              "hurt": 14,
+              "helped": 56
+            },
+            "notAvailable": {
+              "zero": 420,
+              "hurt": 2
+            },
+            "misaligned": {
+              "zero": 410,
+              "helped": 9,
+              "hurt": 3
+            },
+            "notChosen": {
+              "helped": 157,
+              "zero": 229,
+              "hurt": 36
+            },
+            "nameLostAfterChoice": {
+              "zero": 422
+            },
+            "nameHitWithoutChoice": {
+              "zero": 402,
+              "hurt": 10,
+              "helped": 10
+            }
+          },
+          "changes": {
+            "hits": 206,
+            "attempts": 135,
+            "extra": -85,
+            "selected": 206,
+            "missingEdges": -102
+          },
+          "enoughAttempts": {
+            "both": 308,
+            "lost": 8,
+            "gained": 54,
+            "neither": 52
+          },
+          "enoughLocal": {
+            "both": 291,
+            "neither": 73,
+            "lost": 6,
+            "gained": 52
+          },
+          "allRaw": {
+            "gained": 107,
+            "neither": 226,
+            "lost": 10,
+            "both": 79
+          },
+          "noAttempt": {
+            "neither": 366,
+            "gained": 12,
+            "lost": 21,
+            "both": 23
+          },
+          "allNames": {
+            "gained": 110,
+            "neither": 218,
+            "lost": 8,
+            "both": 86
+          },
+          "exactNames": {
+            "neither": 273,
+            "lost": 12,
+            "gained": 87,
+            "both": 50
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 397,
+            "lost": 20,
+            "both": 4,
+            "gained": 1
+          },
+          "complete": {
+            "neither": 313,
+            "gained": 72,
+            "both": 30,
+            "lost": 7
+          },
+          "unasked": {
+            "both": 219,
+            "lost": 90,
+            "neither": 82,
+            "gained": 31
+          },
+          "firstRawRequested": {
+            "neither": 121,
+            "gained": 115,
+            "both": 115,
+            "lost": 15
+          },
+          "hit": {
+            "gained": 229,
+            "both": 308,
+            "neither": 284,
+            "lost": 23
+          },
+          "exactChoice": {
+            "gained": 233,
+            "both": 291,
+            "neither": 293,
+            "lost": 27
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 204,
+            "noCreateCall": 17,
+            "callsElsewhere": 8
+          },
+          "lossByNewPath": {
+            "noCreateCall": 6,
+            "otherNameSelected": 16,
+            "callsElsewhere": 1
+          }
+        },
+        "nodes/5": {
+          "turns": 427,
+          "titles": 2135,
+          "beforeHits": 637,
+          "afterHits": 1135,
+          "beforeExtra": 586,
+          "afterExtra": 514,
+          "contributions": {
+            "tooFew": 369,
+            "notAvailable": -15,
+            "misaligned": -22,
+            "notChosen": 167,
+            "nameLostAfterChoice": 2,
+            "nameHitWithoutChoice": -3
+          },
+          "turnShifts": {
+            "tooFew": {
+              "helped": 213,
+              "zero": 178,
+              "hurt": 36
+            },
+            "notAvailable": {
+              "zero": 411,
+              "hurt": 15,
+              "helped": 1
+            },
+            "misaligned": {
+              "zero": 386,
+              "hurt": 28,
+              "helped": 13
+            },
+            "notChosen": {
+              "helped": 170,
+              "zero": 189,
+              "hurt": 68
+            },
+            "nameLostAfterChoice": {
+              "zero": 423,
+              "helped": 3,
+              "hurt": 1
+            },
+            "nameHitWithoutChoice": {
+              "zero": 397,
+              "helped": 13,
+              "hurt": 17
+            }
+          },
+          "changes": {
+            "hits": 498,
+            "attempts": 470,
+            "extra": -72,
+            "selected": 499,
+            "missingEdges": -392
+          },
+          "enoughAttempts": {
+            "gained": 155,
+            "both": 68,
+            "neither": 198,
+            "lost": 6
+          },
+          "enoughLocal": {
+            "gained": 131,
+            "both": 61,
+            "neither": 231,
+            "lost": 4
+          },
+          "allRaw": {
+            "gained": 37,
+            "neither": 384,
+            "lost": 2,
+            "both": 4
+          },
+          "noAttempt": {
+            "neither": 381,
+            "both": 20,
+            "lost": 15,
+            "gained": 11
+          },
+          "allNames": {
+            "gained": 38,
+            "neither": 383,
+            "lost": 2,
+            "both": 4
+          },
+          "exactNames": {
+            "neither": 415,
+            "gained": 9,
+            "lost": 3
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 421,
+            "lost": 6
+          },
+          "complete": {
+            "neither": 427
+          },
+          "unasked": {
+            "both": 304,
+            "gained": 39,
+            "neither": 49,
+            "lost": 35
+          },
+          "firstRawRequested": {
+            "both": 134,
+            "neither": 116,
+            "gained": 113,
+            "lost": 18
+          },
+          "hit": {
+            "both": 539,
+            "gained": 596,
+            "lost": 98,
+            "neither": 902
+          },
+          "exactChoice": {
+            "both": 518,
+            "gained": 599,
+            "lost": 100,
+            "neither": 918
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 536,
+            "callsElsewhere": 31,
+            "noCreateCall": 27,
+            "removedOrRenamed": 1,
+            "changedAway": 1
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 78,
+            "callsElsewhere": 16,
+            "noCreateCall": 4
+          }
+        },
+        "view/sameIntact": {
+          "turns": 1061,
+          "titles": 4007,
+          "beforeHits": 1557,
+          "afterHits": 2920,
+          "beforeExtra": 1457,
+          "afterExtra": 1265,
+          "contributions": {
+            "tooFew": 868,
+            "notAvailable": -34,
+            "misaligned": 0,
+            "notChosen": 542,
+            "nameLostAfterChoice": -3,
+            "nameHitWithoutChoice": -10
+          },
+          "turnShifts": {
+            "tooFew": {
+              "helped": 508,
+              "zero": 524,
+              "hurt": 29
+            },
+            "notAvailable": {
+              "zero": 1026,
+              "hurt": 33,
+              "helped": 2
+            },
+            "misaligned": {
+              "zero": 1061
+            },
+            "notChosen": {
+              "helped": 498,
+              "zero": 431,
+              "hurt": 132
+            },
+            "nameLostAfterChoice": {
+              "zero": 1056,
+              "hurt": 4,
+              "helped": 1
+            },
+            "nameHitWithoutChoice": {
+              "zero": 999,
+              "hurt": 36,
+              "helped": 26
+            }
+          },
+          "changes": {
+            "hits": 1363,
+            "attempts": 1185,
+            "extra": -192,
+            "selected": 1376,
+            "missingEdges": -1067
+          },
+          "enoughAttempts": {
+            "gained": 435,
+            "neither": 161,
+            "both": 447,
+            "lost": 18
+          },
+          "enoughLocal": {
+            "gained": 402,
+            "neither": 211,
+            "both": 432,
+            "lost": 16
+          },
+          "allRaw": {
+            "gained": 277,
+            "neither": 674,
+            "lost": 12,
+            "both": 98
+          },
+          "noAttempt": {
+            "neither": 1012,
+            "gained": 4,
+            "lost": 34,
+            "both": 11
+          },
+          "allNames": {
+            "gained": 283,
+            "neither": 664,
+            "lost": 10,
+            "both": 104
+          },
+          "exactNames": {
+            "neither": 831,
+            "gained": 163,
+            "lost": 20,
+            "both": 47
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 1019,
+            "lost": 37,
+            "both": 4,
+            "gained": 1
+          },
+          "complete": {
+            "neither": 943,
+            "gained": 87,
+            "both": 25,
+            "lost": 6
+          },
+          "unasked": {
+            "both": 738,
+            "lost": 132,
+            "neither": 75,
+            "gained": 116
+          },
+          "firstRawRequested": {
+            "both": 371,
+            "neither": 259,
+            "gained": 348,
+            "lost": 34
+          },
+          "hit": {
+            "both": 1421,
+            "gained": 1499,
+            "neither": 951,
+            "lost": 136
+          },
+          "exactChoice": {
+            "both": 1362,
+            "gained": 1523,
+            "neither": 975,
+            "lost": 147
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 1434,
+            "noCreateCall": 64,
+            "changedAway": 1
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 132,
+            "noCreateCall": 3,
+            "changedAway": 1
+          }
+        },
+        "teacher/false": {
+          "turns": 160,
+          "titles": 742,
+          "beforeHits": 165,
+          "afterHits": 322,
+          "beforeExtra": 250,
+          "afterExtra": 265,
+          "contributions": {
+            "tooFew": 135,
+            "notAvailable": -49,
+            "misaligned": -6,
+            "notChosen": 80,
+            "nameLostAfterChoice": 0,
+            "nameHitWithoutChoice": -3
+          },
+          "turnShifts": {
+            "tooFew": {
+              "helped": 87,
+              "zero": 55,
+              "hurt": 18
+            },
+            "notAvailable": {
+              "zero": 102,
+              "hurt": 52,
+              "helped": 6
+            },
+            "misaligned": {
+              "zero": 145,
+              "helped": 4,
+              "hurt": 11
+            },
+            "notChosen": {
+              "zero": 69,
+              "helped": 74,
+              "hurt": 17
+            },
+            "nameLostAfterChoice": {
+              "zero": 158,
+              "helped": 1,
+              "hurt": 1
+            },
+            "nameHitWithoutChoice": {
+              "zero": 157,
+              "hurt": 3
+            }
+          },
+          "changes": {
+            "hits": 157,
+            "attempts": 178,
+            "extra": 15,
+            "selected": 160,
+            "missingEdges": -115
+          },
+          "enoughAttempts": {
+            "neither": 75,
+            "both": 22,
+            "gained": 57,
+            "lost": 6
+          },
+          "enoughLocal": {
+            "neither": 152,
+            "gained": 6,
+            "both": 2
+          },
+          "allRaw": {
+            "neither": 155,
+            "gained": 5
+          },
+          "noAttempt": {
+            "neither": 142,
+            "lost": 5,
+            "gained": 4,
+            "both": 9
+          },
+          "allNames": {
+            "neither": 155,
+            "gained": 5
+          },
+          "exactNames": {
+            "neither": 160
+          },
+          "oneCreatedImmediateStop": {
+            "neither": 154,
+            "lost": 4,
+            "both": 2
+          },
+          "complete": {
+            "neither": 160
+          },
+          "unasked": {
+            "both": 130,
+            "gained": 9,
+            "neither": 11,
+            "lost": 10
+          },
+          "firstRawRequested": {
+            "neither": 63,
+            "gained": 34,
+            "both": 40,
+            "lost": 5
+          },
+          "hit": {
+            "neither": 401,
+            "gained": 176,
+            "both": 146,
+            "lost": 19
+          },
+          "exactChoice": {
+            "neither": 399,
+            "gained": 180,
+            "both": 143,
+            "lost": 20
+          },
+          "gainByOldPath": {
+            "otherNameSelected": 163,
+            "noCreateCall": 6,
+            "callsElsewhere": 7
+          },
+          "lossByNewPath": {
+            "otherNameSelected": 11,
+            "callsElsewhere": 6,
+            "refused": 1,
+            "noCreateCall": 1
+          }
+        }
+      }
+    }
+  ]
+}

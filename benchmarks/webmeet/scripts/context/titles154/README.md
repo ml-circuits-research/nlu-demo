@@ -1,6 +1,6 @@
 # Where do the names of new nodes disappear?
 
-[Opening audit](../../../results/context/titles154/paths100/report.md) · [Findings](FINDINGS.md) · [Protocol](PROTOCOL.md) · [Supplement on case and literal flags](SHAPES.md) · [Original experiment](../sketch139/README.md)
+[Paired findings](COMPARISON.md) · [Paired tables](../../../results/context/titles154/paired/report.md) · [Opening audit](../../../results/context/titles154/paths100/report.md) · [First findings](FINDINGS.md) · [Protocol](PROTOCOL.md) · [Supplement on case and literal flags](SHAPES.md) · [Original experiment](../sketch139/README.md)
 
 This is a **post-hoc analysis of visible development data** on an initially empty board. It reads every archived assignment in sketch139. It uses the requested titles only for accounting after inference. It does not execute a reader, splitter, policy, editor, trainer or scoring benchmark. No code here runs in the demo.
 
@@ -14,11 +14,12 @@ To check the arithmetic from the committed evidence alone, run the following fro
 S=benchmarks/webmeet/scripts/context/titles154
 R=benchmarks/webmeet/results/context/titles154
 node "$S/receipt.mjs" "$R/paths100"
+node "$S/receipt.mjs" "$R/paired"
 ```
 
 Use Node 22 in nlu-demo alongside wireVM-webmeet. The first join used Node v22.23.2, nlu-demo dependencies at `1c0f31644a23174766c8b1efa08d25d6b711cdf4` and wireVM-webmeet at `2b4ec900c5b5617295b15df0324951add0c25631`. Each result records the actual SHA-256 values of the input packets, policy, runner files, archive support and projection dependencies. The later comparisons can have different runtime hashes. Bring the original archive directories separately if the local runs are absent. The checksums alone cannot recreate a missing run. Keep the raw benchmark run separate from the committed derived observations.
 
-From the root of nlu-demo, verify the original analysis using all 96 input, grade, actual and score packets. A replay of the audit needs the same receipt paths relative to the archive root. All writes use fresh output directories. To generate a separate copy, choose a new destination and omit `--verify`.
+For a byte-for-byte reproduction of the **first analysis only**, use nlu-demo at `406bcf6a7f10079726cefd5a01b8439a1d858813`. Later versions added handling for unavailable candidate projections in `evidence.mjs` and `report.mjs`. Both files are hashed by the audit. The original paths100 run has no such unsupported projection. Its arithmetic remains verifiable with `receipt.mjs` on the current version. From the root of nlu-demo at the pinned revision, verify using all 96 input, grade, actual and score packets. A replay of the audit needs the same receipt paths relative to the archive root. All writes use fresh output directories. To generate a separate copy, choose a new destination and omit `--verify`.
 
 ```sh
 S=benchmarks/webmeet/scripts/context/titles154
@@ -30,7 +31,7 @@ node "$S/signals.mjs" "$D" "$R/paths100" "$R/paths100-signals" paths100=before@p
 node "$S/queries.mjs" "$D" "$R/paths100" "$R/paths100-queries" paths100=before@paths100 --verify
 ```
 
-Use a matching score column explicitly for the complete comparison. The first analysis fixes `before@paths100` and the paired one fixes both arms of `report`. The same outputs can be verified by appending `--verify`. The commands below are for fresh output paths.
+Use the current revision for the paired comparison and the additional unavailable-projection tests. The first analysis fixes `before@paths100` and the paired one fixes both arms of `report`. The same outputs can be verified by appending `--verify` to the first four commands below. The commands below are for fresh output paths.
 
 ```sh
 node "$S/audit.mjs" "$D" "$R/paired" paths100=report@paths100 sketch127=report@sketch127

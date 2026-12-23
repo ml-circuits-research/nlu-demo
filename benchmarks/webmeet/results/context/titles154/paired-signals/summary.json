@@ -1,0 +1,473 @@
+{
+  "study": "titles154-signals",
+  "visibility": "development",
+  "protocol": "aeef654076c584e9bfacd1940137aecc6378f978ce1684988b97f7172ea658b5",
+  "code": {
+    "signals.mjs": "ee3b41c9000cf31e7b8827f0f852f8a21b2d409e7f412eb7da31479f81cce316",
+    "shape.mjs": "e89de33346ef2948ca3d33cab1911603b18227463a8822e59e0d649c794651bb",
+    "SHAPES.md": "aeef654076c584e9bfacd1940137aecc6378f978ce1684988b97f7172ea658b5"
+  },
+  "titles": {
+    "summary": "be595d79345ba2369fe14fc67c3b83ea82242c5f245c8bc3eda040785cd93f28",
+    "raw": "0b720d30f06de4914d00b2ec3cba61869e77b81217571bd2b00d13795e39a98b"
+  },
+  "source": {
+    "assignments": 2215,
+    "withOrder": 2156,
+    "entries": 66982,
+    "literal": {
+      "none": 66795,
+      "compound": 187
+    },
+    "letterCase": {
+      "mixedUpperStart": 12532,
+      "lower": 51835,
+      "upper": 540,
+      "uncased": 2052,
+      "mixedOtherStart": 23
+    },
+    "noOrder": 59
+  },
+  "results": {
+    "paths100": {
+      "assignments": 2215,
+      "observed": 2155,
+      "titles": {
+        "mixedUpperStart": {
+          "observed": 4325,
+          "current": 4263,
+          "local": 3422,
+          "chosen": 1961,
+          "corrected": 127,
+          "hit": 2033
+        },
+        "lower": {
+          "observed": 4420,
+          "current": 4319,
+          "local": 3200,
+          "chosen": 795,
+          "corrected": 24,
+          "hit": 809
+        }
+      },
+      "parts": 4302,
+      "publicOnly": 209764,
+      "requestedPublicOnly": 10,
+      "all": {
+        "candidates": 141832,
+        "requested": 10378,
+        "requestedCase": {
+          "mixedUpperStart": 5116,
+          "lower": 5262
+        },
+        "requestedFlag": {
+          "plain": 10260,
+          "compound": 91,
+          "containsLiteral": 27
+        },
+        "letterCase": {
+          "mixedWithOther": 10261,
+          "requestedOnly": 117,
+          "unique": 39,
+          "mixedWithRequested": 72550
+        },
+        "plusFlags": {
+          "mixedWithOther": 10156,
+          "requestedOnly": 222,
+          "unique": 147,
+          "mixedWithRequested": 72218
+        },
+        "plusGeometry": {
+          "mixedWithOther": 7598,
+          "requestedOnly": 2780,
+          "unique": 1403,
+          "mixedWithRequested": 31298
+        },
+        "others": 131454,
+        "otherCase": {
+          "mixedUpperStart": 21560,
+          "lower": 93107,
+          "mixedOtherStart": 15212,
+          "upper": 473,
+          "uncased": 1102
+        },
+        "otherFlag": {
+          "plain": 130773,
+          "containsLiteral": 603,
+          "compound": 78
+        }
+      },
+      "withCall": {
+        "candidates": 98711,
+        "requested": 7147,
+        "requestedCase": {
+          "mixedUpperStart": 3687,
+          "lower": 3460
+        },
+        "requestedFlag": {
+          "plain": 7077,
+          "compound": 53,
+          "containsLiteral": 17
+        },
+        "letterCase": {
+          "mixedWithOther": 7103,
+          "requestedOnly": 44,
+          "unique": 11,
+          "mixedWithRequested": 50064
+        },
+        "plusFlags": {
+          "mixedWithOther": 7040,
+          "requestedOnly": 107,
+          "unique": 75,
+          "mixedWithRequested": 49838
+        },
+        "plusGeometry": {
+          "mixedWithOther": 5373,
+          "requestedOnly": 1774,
+          "unique": 855,
+          "mixedWithRequested": 22891
+        },
+        "others": 91564,
+        "otherCase": {
+          "mixedUpperStart": 15366,
+          "lower": 64389,
+          "mixedOtherStart": 10606,
+          "uncased": 845,
+          "upper": 358
+        },
+        "otherFlag": {
+          "plain": 91072,
+          "containsLiteral": 433,
+          "compound": 59
+        }
+      },
+      "selected": {
+        "attempts": 5609,
+        "others": 2763,
+        "otherCase": {
+          "mixedUpperStart": 1690,
+          "lower": 1000,
+          "uncased": 49,
+          "upper": 8,
+          "mixedOtherStart": 16
+        },
+        "otherWithOffer": 2613,
+        "correctedToRequested": 151,
+        "letterCase": {
+          "otherSameClassAsRequested": 1651,
+          "otherDifferentFromAllRequested": 962
+        },
+        "plusFlags": {
+          "otherSameClassAsRequested": 1637,
+          "otherDifferentFromAllRequested": 976
+        },
+        "plusGeometry": {
+          "otherSameClassAsRequested": 768,
+          "otherDifferentFromAllRequested": 1845
+        },
+        "requested": 2846,
+        "requestedCase": {
+          "mixedUpperStart": 2028,
+          "lower": 818
+        },
+        "noRequestedInPart": 150
+      },
+      "first": {
+        "attempts": 1942,
+        "others": 1194,
+        "otherCase": {
+          "mixedUpperStart": 848,
+          "lower": 333,
+          "upper": 4,
+          "uncased": 4,
+          "mixedOtherStart": 5
+        },
+        "otherWithOffer": 1090,
+        "correctedToRequested": 56,
+        "letterCase": {
+          "otherSameClassAsRequested": 573,
+          "otherDifferentFromAllRequested": 517
+        },
+        "plusFlags": {
+          "otherSameClassAsRequested": 571,
+          "otherDifferentFromAllRequested": 519
+        },
+        "plusGeometry": {
+          "otherSameClassAsRequested": 205,
+          "otherDifferentFromAllRequested": 885
+        },
+        "noRequestedInPart": 104,
+        "requested": 748,
+        "requestedCase": {
+          "mixedUpperStart": 582,
+          "lower": 166
+        }
+      },
+      "withoutCall": {
+        "candidates": 43121,
+        "requested": 3231,
+        "requestedCase": {
+          "mixedUpperStart": 1429,
+          "lower": 1802
+        },
+        "requestedFlag": {
+          "plain": 3183,
+          "compound": 38,
+          "containsLiteral": 10
+        },
+        "letterCase": {
+          "mixedWithOther": 3158,
+          "requestedOnly": 73,
+          "unique": 28,
+          "mixedWithRequested": 22486
+        },
+        "plusFlags": {
+          "mixedWithOther": 3116,
+          "requestedOnly": 115,
+          "unique": 72,
+          "mixedWithRequested": 22380
+        },
+        "plusGeometry": {
+          "mixedWithOther": 2225,
+          "requestedOnly": 1006,
+          "unique": 548,
+          "mixedWithRequested": 8407
+        },
+        "others": 39890,
+        "otherCase": {
+          "mixedUpperStart": 6194,
+          "lower": 28718,
+          "mixedOtherStart": 4606,
+          "upper": 115,
+          "uncased": 257
+        },
+        "otherFlag": {
+          "plain": 39701,
+          "containsLiteral": 170,
+          "compound": 19
+        }
+      }
+    },
+    "sketch127": {
+      "assignments": 2215,
+      "observed": 2156,
+      "titles": {
+        "mixedUpperStart": {
+          "observed": 4325,
+          "current": 4263,
+          "local": 3603,
+          "chosen": 2776,
+          "corrected": 143,
+          "hit": 2848
+        },
+        "lower": {
+          "observed": 4422,
+          "current": 4321,
+          "local": 3470,
+          "chosen": 2063,
+          "corrected": 28,
+          "hit": 2077
+        }
+      },
+      "parts": 4303,
+      "publicOnly": 209812,
+      "requestedPublicOnly": 10,
+      "all": {
+        "candidates": 141914,
+        "requested": 10380,
+        "requestedCase": {
+          "mixedUpperStart": 5116,
+          "lower": 5264
+        },
+        "requestedFlag": {
+          "plain": 10262,
+          "compound": 91,
+          "containsLiteral": 27
+        },
+        "letterCase": {
+          "mixedWithOther": 10263,
+          "requestedOnly": 117,
+          "unique": 39,
+          "mixedWithRequested": 72626
+        },
+        "plusFlags": {
+          "mixedWithOther": 10158,
+          "requestedOnly": 222,
+          "unique": 147,
+          "mixedWithRequested": 72294
+        },
+        "plusGeometry": {
+          "mixedWithOther": 7600,
+          "requestedOnly": 2780,
+          "unique": 1403,
+          "mixedWithRequested": 31337
+        },
+        "others": 131534,
+        "otherCase": {
+          "mixedUpperStart": 21563,
+          "lower": 93183,
+          "mixedOtherStart": 15212,
+          "upper": 474,
+          "uncased": 1102
+        },
+        "otherFlag": {
+          "plain": 130853,
+          "containsLiteral": 603,
+          "compound": 78
+        }
+      },
+      "withCall": {
+        "candidates": 109224,
+        "requested": 7868,
+        "requestedCase": {
+          "mixedUpperStart": 4015,
+          "lower": 3853
+        },
+        "requestedFlag": {
+          "plain": 7789,
+          "compound": 59,
+          "containsLiteral": 20
+        },
+        "letterCase": {
+          "mixedWithOther": 7802,
+          "requestedOnly": 66,
+          "unique": 21,
+          "mixedWithRequested": 55701
+        },
+        "plusFlags": {
+          "mixedWithOther": 7730,
+          "requestedOnly": 138,
+          "unique": 94,
+          "mixedWithRequested": 55452
+        },
+        "plusGeometry": {
+          "mixedWithOther": 5864,
+          "requestedOnly": 2004,
+          "unique": 985,
+          "mixedWithRequested": 25097
+        },
+        "others": 101356,
+        "otherCase": {
+          "mixedUpperStart": 16800,
+          "lower": 71523,
+          "mixedOtherStart": 11722,
+          "uncased": 910,
+          "upper": 401
+        },
+        "otherFlag": {
+          "plain": 100833,
+          "containsLiteral": 458,
+          "compound": 65
+        }
+      },
+      "selected": {
+        "attempts": 7574,
+        "requested": 5047,
+        "requestedCase": {
+          "mixedUpperStart": 2903,
+          "lower": 2144
+        },
+        "others": 2527,
+        "otherCase": {
+          "mixedUpperStart": 1065,
+          "lower": 1383,
+          "uncased": 53,
+          "mixedOtherStart": 26
+        },
+        "otherWithOffer": 2332,
+        "correctedToRequested": 171,
+        "letterCase": {
+          "otherSameClassAsRequested": 1893,
+          "otherDifferentFromAllRequested": 439
+        },
+        "plusFlags": {
+          "otherSameClassAsRequested": 1879,
+          "otherDifferentFromAllRequested": 453
+        },
+        "plusGeometry": {
+          "otherSameClassAsRequested": 1129,
+          "otherDifferentFromAllRequested": 1203
+        },
+        "noRequestedInPart": 195
+      },
+      "first": {
+        "attempts": 1993,
+        "requested": 1288,
+        "requestedCase": {
+          "mixedUpperStart": 738,
+          "lower": 550
+        },
+        "others": 705,
+        "otherCase": {
+          "mixedUpperStart": 358,
+          "lower": 338,
+          "uncased": 4,
+          "mixedOtherStart": 5
+        },
+        "noRequestedInPart": 117,
+        "otherWithOffer": 588,
+        "correctedToRequested": 59,
+        "letterCase": {
+          "otherSameClassAsRequested": 434,
+          "otherDifferentFromAllRequested": 154
+        },
+        "plusFlags": {
+          "otherSameClassAsRequested": 431,
+          "otherDifferentFromAllRequested": 157
+        },
+        "plusGeometry": {
+          "otherSameClassAsRequested": 211,
+          "otherDifferentFromAllRequested": 377
+        }
+      },
+      "withoutCall": {
+        "candidates": 32690,
+        "others": 30178,
+        "otherCase": {
+          "mixedUpperStart": 4763,
+          "lower": 21660,
+          "mixedOtherStart": 3490,
+          "upper": 73,
+          "uncased": 192
+        },
+        "otherFlag": {
+          "plain": 30020,
+          "containsLiteral": 145,
+          "compound": 13
+        },
+        "letterCase": {
+          "mixedWithRequested": 16925,
+          "mixedWithOther": 2461,
+          "requestedOnly": 51,
+          "unique": 18
+        },
+        "plusFlags": {
+          "mixedWithRequested": 16842,
+          "mixedWithOther": 2428,
+          "requestedOnly": 84,
+          "unique": 53
+        },
+        "plusGeometry": {
+          "mixedWithRequested": 6240,
+          "mixedWithOther": 1736,
+          "requestedOnly": 776,
+          "unique": 418
+        },
+        "requested": 2512,
+        "requestedCase": {
+          "mixedUpperStart": 1101,
+          "lower": 1411
+        },
+        "requestedFlag": {
+          "plain": 2473,
+          "compound": 32,
+          "containsLiteral": 7
+        }
+      }
+    }
+  },
+  "raw": {
+    "sha256": "64f32c0b2708ad3d9ef9a3253252cf954aa8632e4b4d5e4984bc37e5c46c4e69",
+    "rows": 2215
+  }
+}

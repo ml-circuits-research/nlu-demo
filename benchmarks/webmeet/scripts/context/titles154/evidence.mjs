@@ -238,6 +238,7 @@ export function measure(q,p,a,r,grade,reader){
   const last=t.parts.at(-1)
   const capacity=bound(p.nodes,attempted,projection)
   const releases=t.parts.filter(step=>step.end==='stop'&&step.stoppedAfterOneCreated)
+  const resolved=attempted.map(x=>x.choice.raw).filter(name=>name!=null)
   const one=attempted.length===1
   const facts={requested:titles.length,finalNodes:final.size,hits:count,missing:absent.length,extra,
     wrong:wrong.length,duplicates,missingEdges:missingEdges.length,
@@ -247,7 +248,7 @@ export function measure(q,p,a,r,grade,reader){
     oneAttemptImmediateStop:one&&last.stoppedAfterOne,
     oneCreatedImmediateStop:one&&last.stoppedAfterOneCreated,
     oneCreatedImmediateStopMissing:one&&last.stoppedAfterOneCreated&&!!absent.length,
-    immediateStopWithLocalGap:releases.some(step=>step.remainingAtStop.length),
+    immediateStopWithLocalGap:releases.some(step=>step.remainingAtStop?.length),
     anyIncompleteName:t.missing.some(e=>e.type===add),uncertain:t.uncertain.length>0,
     failed:!!r.error,partial:!!r.partial,clean:!!r.clean,unknownProjection:!!projection.reason,
     split:t.parts.length>1,lastStop:last.end==='stop',allStop:t.parts.every(s=>s.end==='stop'),
@@ -255,7 +256,7 @@ export function measure(q,p,a,r,grade,reader){
     tooFew:attempted.length<titles.length,
     selected:tally(titles,e=>!!e.picked.length),selectedLost:tally(titles,e=>!!e.picked.length&&!e.hit),
     notSelectedHit:tally(titles,e=>!e.picked.length&&e.hit),
-    repeatedHint:attempted.length-distinct(attempted.map(x=>x.choice.raw)).length,
+    repeatedHint:resolved.length-distinct(resolved).length,
     ...(grade?{complete:grade.completeSemantic,unasked:grade.unasked,blocked:grade.blocked}:{})}
   return {disposition,observed,invoked:true,projection:projection.reason??null,signature:projection.signature,
     titles,final:[...final],wrong,absent,facts,capacity,...t}

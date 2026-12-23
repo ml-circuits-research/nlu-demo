@@ -1,0 +1,519 @@
+{
+  "study": "titles154-queries",
+  "visibility": "development",
+  "titles": "be595d79345ba2369fe14fc67c3b83ea82242c5f245c8bc3eda040785cd93f28",
+  "code": {
+    "queries.mjs": "83b4279ba3cd656b302e083515722d96926145d1c0a13509500c7c6c7dd79e0d",
+    "../endpoints150/archive.mjs": "423c2edf6034ebd80bc8c2e35422b18ac1d919023c839c58e3d9102ef931b18c",
+    "../order108/io.mjs": "f74c205c9eebad6795ffc392c2e24953b226f652b9bb9464f0c56c27fba9ff0f",
+    "../../../../../../wireVM-webmeet/wireVMTools/common/wires.mjs": "4f36b8fcf5adab58333347e9ec5e88c50cb831bbd86663e805eab7cb16f32016"
+  },
+  "raw": {
+    "sha256": "f50054dd74660216a3a833019b3939c793b0220131c294cdbddc5d50fe3ebc3c",
+    "rows": 2215
+  },
+  "tables": {
+    "paths100": {
+      "missing": {
+        "missing": {
+          "titles": 743,
+          "linked": 743,
+          "exactLiteral": 743,
+          "samePartCurrent": 743,
+          "samePartOffered": 743,
+          "traceComplete": 743,
+          "alreadyPresent": 0,
+          "linkedToNode": 0,
+          "overrode": 0,
+          "createdEarlier": 0,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 0,
+          "laterSameAddress": 0,
+          "unalteredUnresolved": 743,
+          "decision": {
+            "hint": 743
+          },
+          "hintSame": {
+            "true": 743
+          },
+          "resolvedSame": {
+            "true": 743
+          },
+          "hintStatus": {
+            "missing": 743
+          },
+          "resolvedStatus": {
+            "missing": 743
+          },
+          "outcome": {
+            "otherNameSelected": 265,
+            "callsElsewhere": 430,
+            "noCreateCall": 48
+          }
+        },
+        "ambiguous": {
+          "titles": 18,
+          "linked": 18,
+          "exactLiteral": 18,
+          "samePartCurrent": 18,
+          "samePartOffered": 18,
+          "traceComplete": 18,
+          "alreadyPresent": 0,
+          "linkedToNode": 18,
+          "overrode": 0,
+          "createdEarlier": 0,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 0,
+          "laterSameAddress": 0,
+          "unalteredUnresolved": 0,
+          "decision": {
+            "hint": 18
+          },
+          "hintSame": {
+            "true": 18
+          },
+          "resolvedSame": {
+            "true": 18
+          },
+          "hintStatus": {
+            "ambiguous": 18
+          },
+          "resolvedStatus": {
+            "ambiguous": 18
+          },
+          "outcome": {
+            "callsElsewhere": 9,
+            "otherNameSelected": 9
+          }
+        },
+        "found": {
+          "titles": 98,
+          "linked": 98,
+          "exactLiteral": 98,
+          "samePartCurrent": 98,
+          "samePartOffered": 98,
+          "traceComplete": 98,
+          "alreadyPresent": 0,
+          "linkedToNode": 93,
+          "overrode": 8,
+          "createdEarlier": 0,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 0,
+          "laterSameAddress": 0,
+          "unalteredUnresolved": 0,
+          "decision": {
+            "both": 38,
+            "hint": 52,
+            "rule": 8
+          },
+          "hintSame": {
+            "true": 98
+          },
+          "resolvedSame": {
+            "false": 45,
+            "true": 53
+          },
+          "hintStatus": {
+            "found": 90,
+            "missing": 7,
+            "ambiguous": 1
+          },
+          "resolvedStatus": {
+            "found": 98
+          },
+          "outcome": {
+            "otherNameSelected": 81,
+            "callsElsewhere": 17
+          }
+        }
+      },
+      "hit": {
+        "found": {
+          "titles": 542,
+          "linked": 542,
+          "exactLiteral": 542,
+          "samePartCurrent": 542,
+          "samePartOffered": 542,
+          "traceComplete": 542,
+          "alreadyPresent": 540,
+          "linkedToNode": 542,
+          "overrode": 1,
+          "createdEarlier": 540,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 2,
+          "laterSameAddress": 21,
+          "unalteredUnresolved": 0,
+          "decision": {
+            "both": 530,
+            "hint": 11,
+            "rule": 1
+          },
+          "hintSame": {
+            "true": 542
+          },
+          "resolvedSame": {
+            "true": 541,
+            "false": 1
+          },
+          "hintStatus": {
+            "found": 541,
+            "missing": 1
+          },
+          "resolvedStatus": {
+            "found": 542
+          },
+          "outcome": {
+            "direct": 527,
+            "correctedToName": 15
+          }
+        },
+        "missing": {
+          "titles": 5,
+          "linked": 5,
+          "exactLiteral": 5,
+          "samePartCurrent": 5,
+          "samePartOffered": 5,
+          "traceComplete": 5,
+          "alreadyPresent": 0,
+          "linkedToNode": 0,
+          "overrode": 0,
+          "createdEarlier": 0,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 5,
+          "laterSameAddress": 5,
+          "unalteredUnresolved": 5,
+          "decision": {
+            "hint": 5
+          },
+          "hintSame": {
+            "true": 5
+          },
+          "resolvedSame": {
+            "true": 5
+          },
+          "hintStatus": {
+            "missing": 5
+          },
+          "resolvedStatus": {
+            "missing": 5
+          },
+          "outcome": {
+            "direct": 5
+          }
+        }
+      }
+    },
+    "sketch127": {
+      "missing": {
+        "missing": {
+          "titles": 512,
+          "linked": 512,
+          "exactLiteral": 512,
+          "samePartCurrent": 512,
+          "samePartOffered": 512,
+          "traceComplete": 512,
+          "alreadyPresent": 0,
+          "linkedToNode": 0,
+          "overrode": 0,
+          "createdEarlier": 0,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 0,
+          "laterSameAddress": 0,
+          "unalteredUnresolved": 512,
+          "decision": {
+            "hint": 512
+          },
+          "hintSame": {
+            "true": 512
+          },
+          "resolvedSame": {
+            "true": 512
+          },
+          "hintStatus": {
+            "missing": 512
+          },
+          "resolvedStatus": {
+            "missing": 512
+          },
+          "outcome": {
+            "otherNameSelected": 190,
+            "callsElsewhere": 316,
+            "noCreateCall": 6
+          }
+        },
+        "ambiguous": {
+          "titles": 11,
+          "linked": 11,
+          "exactLiteral": 11,
+          "samePartCurrent": 11,
+          "samePartOffered": 11,
+          "traceComplete": 11,
+          "alreadyPresent": 0,
+          "linkedToNode": 9,
+          "overrode": 0,
+          "createdEarlier": 0,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 0,
+          "laterSameAddress": 0,
+          "unalteredUnresolved": 0,
+          "decision": {
+            "hint": 11
+          },
+          "hintSame": {
+            "true": 11
+          },
+          "resolvedSame": {
+            "true": 11
+          },
+          "hintStatus": {
+            "ambiguous": 11
+          },
+          "resolvedStatus": {
+            "ambiguous": 11
+          },
+          "outcome": {
+            "callsElsewhere": 2,
+            "otherNameSelected": 9
+          }
+        },
+        "found": {
+          "titles": 56,
+          "linked": 56,
+          "exactLiteral": 56,
+          "samePartCurrent": 56,
+          "samePartOffered": 56,
+          "traceComplete": 56,
+          "alreadyPresent": 1,
+          "linkedToNode": 53,
+          "overrode": 3,
+          "createdEarlier": 1,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 0,
+          "laterSameAddress": 0,
+          "unalteredUnresolved": 0,
+          "decision": {
+            "hint": 22,
+            "both": 31,
+            "rule": 3
+          },
+          "hintSame": {
+            "true": 56
+          },
+          "resolvedSame": {
+            "true": 26,
+            "false": 30
+          },
+          "hintStatus": {
+            "found": 53,
+            "missing": 2,
+            "ambiguous": 1
+          },
+          "resolvedStatus": {
+            "found": 56
+          },
+          "outcome": {
+            "otherNameSelected": 44,
+            "callsElsewhere": 11,
+            "removedOrRenamed": 1
+          }
+        }
+      },
+      "hit": {
+        "found": {
+          "titles": 381,
+          "linked": 381,
+          "exactLiteral": 381,
+          "samePartCurrent": 381,
+          "samePartOffered": 381,
+          "traceComplete": 381,
+          "alreadyPresent": 381,
+          "linkedToNode": 381,
+          "overrode": 0,
+          "createdEarlier": 381,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 0,
+          "laterSameAddress": 15,
+          "unalteredUnresolved": 0,
+          "decision": {
+            "both": 372,
+            "hint": 9
+          },
+          "hintSame": {
+            "true": 381
+          },
+          "resolvedSame": {
+            "true": 381
+          },
+          "hintStatus": {
+            "found": 381
+          },
+          "resolvedStatus": {
+            "found": 381
+          },
+          "outcome": {
+            "direct": 369,
+            "correctedToName": 12
+          }
+        },
+        "missing": {
+          "titles": 1,
+          "linked": 1,
+          "exactLiteral": 1,
+          "samePartCurrent": 1,
+          "samePartOffered": 1,
+          "traceComplete": 1,
+          "alreadyPresent": 0,
+          "linkedToNode": 0,
+          "overrode": 0,
+          "createdEarlier": 0,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 1,
+          "laterSameAddress": 1,
+          "unalteredUnresolved": 1,
+          "decision": {
+            "hint": 1
+          },
+          "hintSame": {
+            "true": 1
+          },
+          "resolvedSame": {
+            "true": 1
+          },
+          "hintStatus": {
+            "missing": 1
+          },
+          "resolvedStatus": {
+            "missing": 1
+          },
+          "outcome": {
+            "direct": 1
+          }
+        },
+        "ambiguous": {
+          "titles": 1,
+          "linked": 1,
+          "exactLiteral": 1,
+          "samePartCurrent": 1,
+          "samePartOffered": 1,
+          "traceComplete": 1,
+          "alreadyPresent": 0,
+          "linkedToNode": 1,
+          "overrode": 0,
+          "createdEarlier": 0,
+          "laterLocalSameAddress": 0,
+          "laterPublication": 1,
+          "laterSameAddress": 1,
+          "unalteredUnresolved": 0,
+          "decision": {
+            "hint": 1
+          },
+          "hintSame": {
+            "true": 1
+          },
+          "resolvedSame": {
+            "true": 1
+          },
+          "hintStatus": {
+            "ambiguous": 1
+          },
+          "resolvedStatus": {
+            "ambiguous": 1
+          },
+          "outcome": {
+            "direct": 1
+          }
+        }
+      }
+    }
+  },
+  "paired": [
+    {
+      "before": "paths100",
+      "after": "sketch127",
+      "status": {
+        "missing": {
+          "assigned": 743,
+          "observed": 743,
+          "hit": 230,
+          "picked": 226,
+          "after": {
+            "direct": 225,
+            "otherNameSelected": 171,
+            "callsElsewhere": 264,
+            "noCreateCall": 78,
+            "correctedToName": 4,
+            "renamedToName": 1
+          }
+        },
+        "ambiguous": {
+          "assigned": 18,
+          "observed": 18,
+          "hit": 6,
+          "picked": 6,
+          "after": {
+            "callsElsewhere": 2,
+            "direct": 5,
+            "correctedToName": 1,
+            "otherNameSelected": 10
+          }
+        },
+        "found": {
+          "assigned": 98,
+          "observed": 98,
+          "hit": 54,
+          "picked": 53,
+          "after": {
+            "direct": 52,
+            "callsElsewhere": 13,
+            "noCreateCall": 2,
+            "otherNameSelected": 29,
+            "correctedToName": 2
+          }
+        }
+      }
+    },
+    {
+      "before": "sketch127",
+      "after": "paths100",
+      "status": {
+        "missing": {
+          "assigned": 512,
+          "observed": 512,
+          "hit": 65,
+          "picked": 66,
+          "after": {
+            "callsElsewhere": 293,
+            "direct": 64,
+            "otherNameSelected": 103,
+            "noCreateCall": 50,
+            "correctedToName": 1,
+            "changedAway": 1
+          }
+        },
+        "ambiguous": {
+          "assigned": 11,
+          "observed": 11,
+          "hit": 0,
+          "picked": 0,
+          "after": {
+            "callsElsewhere": 3,
+            "otherNameSelected": 8
+          }
+        },
+        "found": {
+          "assigned": 56,
+          "observed": 56,
+          "hit": 7,
+          "picked": 8,
+          "after": {
+            "otherNameSelected": 28,
+            "callsElsewhere": 15,
+            "direct": 7,
+            "noCreateCall": 5,
+            "refused": 1
+          }
+        }
+      }
+    }
+  ]
+}
