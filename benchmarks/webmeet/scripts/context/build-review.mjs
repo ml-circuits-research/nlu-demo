@@ -203,7 +203,17 @@ await mkdir(dirname(out),{recursive:true})
 await mkdir(out)
 const target=join(out,'docs'),studio=join(target,'model-comparison')
 await mkdir(join(studio,'build'),{recursive:true})
-for(const f of ['session.mjs','build/nlu','build/spell',
+// The public host selects a versioned wireVSS subtree. A review build
+// has exactly one local candidate. Require the same generic host bytes
+// as the original pre-release control and never load the public policy.
+const controlSession='9d3ac5a2c75a8b8fc26dc27cfaa1d30dc6fbd5b75d597fb722033734405957b3'
+const host=await readFile(join(app,'session.mjs'),'utf8')
+const sessionSource=host
+  .replace(/^import manifest from '\.\/build\/manifest\.mjs\?v=[a-f0-9]{16}'/,"import manifest from './build/manifest.mjs?v=f8f599c001cc1238'")
+  .replace(/  if\(mode==='wireVSS'\)\{\n    const candidate=await import\('\.\/model-comparison\/wire-[a-f0-9]+\/session\.mjs\?v=[a-f0-9]+'\)\n    return candidate\.createSession\(reader,spelling,stage,mode,api,limits\)\n  \}\n/,'')
+assert.equal(hash(sessionSource),controlSession,'Unknown generic session. Review the host before loading a candidate.')
+await writeFile(join(target,'session.mjs'),sessionSource,{flag:'wx'})
+for(const f of ['build/nlu','build/spell',
                  'model-comparison/studio.mjs','model-comparison/committed-replies.mjs','model-comparison/reset-consent.mjs'])
   await cp(join(app,f),join(target,f),{recursive:true})
 for(const f of ['wireVMTools','models']){
@@ -304,5 +314,5 @@ await writeFile(join(studio,'review.mjs'),'export default '+JSON.stringify(spec)
 await writeFile(join(studio,'webmeet.mjs'),'export default {}\n')
 await copyFile(new URL('./review-loader.mjs',import.meta.url),join(studio,'loader.mjs'))
 const session=await readFile(join(target,'session.mjs'))
-assert.equal(hash(session),orderedFiles?.session??hash(await readFile(join(app,'session.mjs'))))
+assert.equal(hash(session),orderedFiles?.session??controlSession)
 console.log(JSON.stringify({target,mode,arm,cache,circuits:spec.circuits,boundary:spec.partition?.name,vocabulary,book:hash(JSON.stringify(book)),bookFile:hash(await readFile(bookPath)),first:spec.fixture,weights:record.sha256,session:hash(session),menu:spec.menu}))
