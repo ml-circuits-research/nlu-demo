@@ -1,0 +1,1365 @@
+{
+  "name": "repair112-joint105",
+  "panel": "stories35-visible-development",
+  "source": {
+    "archive": "7f79b574dd57a3671defbe8562e3107994c480f2fe14314f9b34fde4007f3d48",
+    "archiveRaw": "7e7b4258a574062155dad229510c1c7a7223f8c0a7be4dab3100c44fc337dbe3",
+    "parser": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+    "modules": "8388551574e1f9ae73e0b6c0772ea6e52184840a2be5fb1ff4d1e23db0660d19",
+    "weights": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b",
+    "check": "48ee3674fb2b066b790c4fe090a73d19e3a265879a037522f41b247dd158cf8a",
+    "inputs": "ceff05b343ca049bdf93410cceaea13ccef1da31a97a18b041612cedbc5fa126",
+    "compare": "fb574e0357fcd62139f91405ae57a2176ef251c89a434ecf81f2a2a93c9c3fc2",
+    "evidence": {
+      "own": {
+        "header": "855e01c848fe32e83e01c034ede938ade1e934e629eab45f91ca0d1e4d214d2d",
+        "raw": "5d72edb1eeca98f6f160cbb88f8a5653e81bdf0dbd4044f62af4c8234321bab7",
+        "inputs": "2426dbb4900996ecd12efea59be79d7838b66d9073e09235d6239409cf4bba08",
+        "readerAssets": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3",
+        "reused": []
+      },
+      "certified": {
+        "header": "39a38150f939f2599db62992f9e874c92702ea9017622d7767916a2c2d0d4e8c",
+        "raw": "d9c2925d800976263ddad4574328f9b6e439f314a0b33f0b21cc0aef06663a99",
+        "inputs": "2426dbb4900996ecd12efea59be79d7838b66d9073e09235d6239409cf4bba08",
+        "reused": [
+          "build/nlu/soplang-nlu-assets.zip"
+        ]
+      },
+      "loadWorld": {
+        "header": "e93266c13741ea590d85a044cc4301e47e614152b0767f00cf43176d6474cefc",
+        "raw": "c09f7586fb58ceb5009ff63efd1e65668449bc80002c869e29847c82b7920226",
+        "inputs": "2426dbb4900996ecd12efea59be79d7838b66d9073e09235d6239409cf4bba08",
+        "readerAssets": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3",
+        "reused": []
+      }
+    },
+    "proof": "fe79aefc2338ef6d616c4a8f75aabfa7f90d24399dd4dbda0441b1aeed84e2a5",
+    "effects": "48e1f9adf62b5ab3fce135d8637c3b5e448fca9678cff1bf9c5d8d3dabef94c8",
+    "deliveryGrade": "fda39a548f4d7c71b93c2aef1e7cc60a9fe6f969ff90189ede9a9336eeb965a3",
+    "grading": "b6d62ae6d43f2b40fc3e348d4e30e46c4673a8b48a890645ac7adc55441b01e0",
+    "score": "f7b0cc4e70ee23252e2333dfae9d2b4f7e438a476eab5fd76ffc47358c8b8787",
+    "paired": "edfdc5e082314cb5ae820e4027ac53c6586241b78de338a4456039766c490097"
+  },
+  "detail": {
+    "turns": "8325ae6bb58676deb9c183a83b6820460b42058214fe51a29407d96ddb3999a7",
+    "history": "0dee3970d7a5714a99af63fc013dd95806ccaf911a5e71571add5f4aed46c7be",
+    "replies": "22a3c1b1dc44739eecf043326461c30f3b657b5ca33f6aade41255520b38817f"
+  },
+  "protocol": {
+    "ownEquivalent": 84,
+    "originalGrades": 84,
+    "precedingPairs": 210,
+    "distinctEarlierTurns": 70,
+    "certifiedEqualsLoadWorldDocument": 84,
+    "identicalReaderAndCoordinates": 84,
+    "openers": 14,
+    "identicalBlankResults": 14,
+    "identicalBlankPolicyProjections": 14,
+    "followupsWithSameDocument": 0,
+    "followupsWithSameClockIndex": 19,
+    "followupsWithSameLastDrawingResult": 0,
+    "followupsWithSamePriorVisitorSyntax": 12,
+    "followupsWithSamePriorTranscript": 0,
+    "replies": {
+      "earlierTurns": 70,
+      "clockEqualsVisibleAnswer": 0,
+      "singleOriginalClause": 70,
+      "own": {
+        "earlierTurns": 70,
+        "originalSyntaxWires": 131,
+        "currentSyntaxWires": 1022,
+        "sameVisibleText": 0,
+        "sameSingleReplySyntax": 0,
+        "noCommit": 2,
+        "multipleCommittedPairs": 45,
+        "sameScopedExchanges": 0
+      },
+      "certified": {
+        "earlierTurns": 70,
+        "originalSyntaxWires": 131,
+        "currentSyntaxWires": 1191,
+        "sameVisibleText": 0,
+        "sameSingleReplySyntax": 0,
+        "noCommit": 2,
+        "multipleCommittedPairs": 46,
+        "sameScopedExchanges": 0
+      },
+      "certifiedPass": {
+        "earlierTurns": 6,
+        "originalSyntaxWires": 12,
+        "currentSyntaxWires": 34,
+        "sameVisibleText": 0,
+        "sameSingleReplySyntax": 0,
+        "noCommit": 0,
+        "multipleCommittedPairs": 6,
+        "sameScopedExchanges": 0
+      }
+    }
+  },
+  "summary": {
+    "groups": {
+      "all": {
+        "conditions": {
+          "own": {
+            "n": 84,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 299,
+            "achieved": 53,
+            "allEffects": 4,
+            "edited": 63,
+            "removals": 0,
+            "questions": 26,
+            "refused": 3,
+            "partial": 24,
+            "consent": 0,
+            "nonDrawing": 1,
+            "historyExchanges": 343
+          },
+          "certified": {
+            "n": 84,
+            "cleanCorrect": 6,
+            "semantic": 6,
+            "coordinates": 6,
+            "sceneAndFocus": 6,
+            "required": 299,
+            "achieved": 57,
+            "allEffects": 6,
+            "edited": 66,
+            "removals": 0,
+            "questions": 12,
+            "refused": 3,
+            "partial": 29,
+            "consent": 3,
+            "nonDrawing": 4,
+            "historyExchanges": 210
+          },
+          "loadWorld": {
+            "n": 84,
+            "cleanCorrect": 7,
+            "semantic": 7,
+            "coordinates": 7,
+            "sceneAndFocus": 7,
+            "required": 299,
+            "achieved": 68,
+            "allEffects": 8,
+            "edited": 67,
+            "removals": 0,
+            "questions": 14,
+            "refused": 1,
+            "partial": 25,
+            "consent": 1,
+            "nonDrawing": 5,
+            "historyExchanges": 0
+          }
+        },
+        "ownToCertified": {
+          "left": "own",
+          "right": "certified",
+          "n": 84,
+          "both": 0,
+          "neither": 78,
+          "leftOnly": 0,
+          "rightOnly": 6,
+          "effects": {
+            "n": 299,
+            "rightOnly": 28,
+            "leftOnly": 24
+          },
+          "allLeftEffectsButLostBoard": 1,
+          "allRightEffectsButLostBoard": 0
+        },
+        "ownToLoadWorld": {
+          "left": "own",
+          "right": "loadWorld",
+          "n": 84,
+          "both": 0,
+          "neither": 77,
+          "leftOnly": 0,
+          "rightOnly": 7,
+          "effects": {
+            "n": 299,
+            "rightOnly": 36,
+            "leftOnly": 21
+          },
+          "allLeftEffectsButLostBoard": 1,
+          "allRightEffectsButLostBoard": 0
+        },
+        "loadWorldToCertified": {
+          "left": "loadWorld",
+          "right": "certified",
+          "n": 84,
+          "both": 3,
+          "neither": 74,
+          "leftOnly": 4,
+          "rightOnly": 3,
+          "effects": {
+            "n": 299,
+            "rightOnly": 14,
+            "leftOnly": 25
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        }
+      },
+      "openings": {
+        "conditions": {
+          "own": {
+            "n": 14,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 103,
+            "achieved": 20,
+            "allEffects": 0,
+            "edited": 13,
+            "removals": 0,
+            "questions": 2,
+            "refused": 0,
+            "partial": 3,
+            "consent": 0,
+            "nonDrawing": 1,
+            "historyExchanges": 0
+          },
+          "certified": {
+            "n": 14,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 103,
+            "achieved": 20,
+            "allEffects": 0,
+            "edited": 13,
+            "removals": 0,
+            "questions": 2,
+            "refused": 0,
+            "partial": 3,
+            "consent": 0,
+            "nonDrawing": 1,
+            "historyExchanges": 0
+          },
+          "loadWorld": {
+            "n": 14,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 103,
+            "achieved": 20,
+            "allEffects": 0,
+            "edited": 13,
+            "removals": 0,
+            "questions": 2,
+            "refused": 0,
+            "partial": 3,
+            "consent": 0,
+            "nonDrawing": 1,
+            "historyExchanges": 0
+          }
+        },
+        "ownToCertified": {
+          "left": "own",
+          "right": "certified",
+          "n": 14,
+          "both": 0,
+          "neither": 14,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 103,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "ownToLoadWorld": {
+          "left": "own",
+          "right": "loadWorld",
+          "n": 14,
+          "both": 0,
+          "neither": 14,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 103,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "loadWorldToCertified": {
+          "left": "loadWorld",
+          "right": "certified",
+          "n": 14,
+          "both": 0,
+          "neither": 14,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 103,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        }
+      },
+      "followups": {
+        "conditions": {
+          "own": {
+            "n": 70,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 196,
+            "achieved": 33,
+            "allEffects": 4,
+            "edited": 50,
+            "removals": 0,
+            "questions": 24,
+            "refused": 3,
+            "partial": 21,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 343
+          },
+          "certified": {
+            "n": 70,
+            "cleanCorrect": 6,
+            "semantic": 6,
+            "coordinates": 6,
+            "sceneAndFocus": 6,
+            "required": 196,
+            "achieved": 37,
+            "allEffects": 6,
+            "edited": 53,
+            "removals": 0,
+            "questions": 10,
+            "refused": 3,
+            "partial": 26,
+            "consent": 3,
+            "nonDrawing": 3,
+            "historyExchanges": 210
+          },
+          "loadWorld": {
+            "n": 70,
+            "cleanCorrect": 7,
+            "semantic": 7,
+            "coordinates": 7,
+            "sceneAndFocus": 7,
+            "required": 196,
+            "achieved": 48,
+            "allEffects": 8,
+            "edited": 54,
+            "removals": 0,
+            "questions": 12,
+            "refused": 1,
+            "partial": 22,
+            "consent": 1,
+            "nonDrawing": 4,
+            "historyExchanges": 0
+          }
+        },
+        "ownToCertified": {
+          "left": "own",
+          "right": "certified",
+          "n": 70,
+          "both": 0,
+          "neither": 64,
+          "leftOnly": 0,
+          "rightOnly": 6,
+          "effects": {
+            "n": 196,
+            "rightOnly": 28,
+            "leftOnly": 24
+          },
+          "allLeftEffectsButLostBoard": 1,
+          "allRightEffectsButLostBoard": 0
+        },
+        "ownToLoadWorld": {
+          "left": "own",
+          "right": "loadWorld",
+          "n": 70,
+          "both": 0,
+          "neither": 63,
+          "leftOnly": 0,
+          "rightOnly": 7,
+          "effects": {
+            "n": 196,
+            "rightOnly": 36,
+            "leftOnly": 21
+          },
+          "allLeftEffectsButLostBoard": 1,
+          "allRightEffectsButLostBoard": 0
+        },
+        "loadWorldToCertified": {
+          "left": "loadWorld",
+          "right": "certified",
+          "n": 70,
+          "both": 3,
+          "neither": 60,
+          "leftOnly": 4,
+          "rightOnly": 3,
+          "effects": {
+            "n": 196,
+            "rightOnly": 14,
+            "leftOnly": 25
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        }
+      },
+      "priorBoardWrong": {
+        "conditions": {
+          "own": {
+            "n": 70,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 196,
+            "achieved": 33,
+            "allEffects": 4,
+            "edited": 50,
+            "removals": 0,
+            "questions": 24,
+            "refused": 3,
+            "partial": 21,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 343
+          },
+          "certified": {
+            "n": 70,
+            "cleanCorrect": 6,
+            "semantic": 6,
+            "coordinates": 6,
+            "sceneAndFocus": 6,
+            "required": 196,
+            "achieved": 37,
+            "allEffects": 6,
+            "edited": 53,
+            "removals": 0,
+            "questions": 10,
+            "refused": 3,
+            "partial": 26,
+            "consent": 3,
+            "nonDrawing": 3,
+            "historyExchanges": 210
+          },
+          "loadWorld": {
+            "n": 70,
+            "cleanCorrect": 7,
+            "semantic": 7,
+            "coordinates": 7,
+            "sceneAndFocus": 7,
+            "required": 196,
+            "achieved": 48,
+            "allEffects": 8,
+            "edited": 54,
+            "removals": 0,
+            "questions": 12,
+            "refused": 1,
+            "partial": 22,
+            "consent": 1,
+            "nonDrawing": 4,
+            "historyExchanges": 0
+          }
+        },
+        "ownToCertified": {
+          "left": "own",
+          "right": "certified",
+          "n": 70,
+          "both": 0,
+          "neither": 64,
+          "leftOnly": 0,
+          "rightOnly": 6,
+          "effects": {
+            "n": 196,
+            "rightOnly": 28,
+            "leftOnly": 24
+          },
+          "allLeftEffectsButLostBoard": 1,
+          "allRightEffectsButLostBoard": 0
+        },
+        "ownToLoadWorld": {
+          "left": "own",
+          "right": "loadWorld",
+          "n": 70,
+          "both": 0,
+          "neither": 63,
+          "leftOnly": 0,
+          "rightOnly": 7,
+          "effects": {
+            "n": 196,
+            "rightOnly": 36,
+            "leftOnly": 21
+          },
+          "allLeftEffectsButLostBoard": 1,
+          "allRightEffectsButLostBoard": 0
+        },
+        "loadWorldToCertified": {
+          "left": "loadWorld",
+          "right": "certified",
+          "n": 70,
+          "both": 3,
+          "neither": 60,
+          "leftOnly": 4,
+          "rightOnly": 3,
+          "effects": {
+            "n": 196,
+            "rightOnly": 14,
+            "leftOnly": 25
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        }
+      },
+      "priorBoardRight": {
+        "conditions": {
+          "own": {
+            "n": 0,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 0,
+            "achieved": 0,
+            "allEffects": 0,
+            "edited": 0,
+            "removals": 0,
+            "questions": 0,
+            "refused": 0,
+            "partial": 0,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 0
+          },
+          "certified": {
+            "n": 0,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 0,
+            "achieved": 0,
+            "allEffects": 0,
+            "edited": 0,
+            "removals": 0,
+            "questions": 0,
+            "refused": 0,
+            "partial": 0,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 0
+          },
+          "loadWorld": {
+            "n": 0,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 0,
+            "achieved": 0,
+            "allEffects": 0,
+            "edited": 0,
+            "removals": 0,
+            "questions": 0,
+            "refused": 0,
+            "partial": 0,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 0
+          }
+        },
+        "ownToCertified": {
+          "left": "own",
+          "right": "certified",
+          "n": 0,
+          "both": 0,
+          "neither": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 0,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "ownToLoadWorld": {
+          "left": "own",
+          "right": "loadWorld",
+          "n": 0,
+          "both": 0,
+          "neither": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 0,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "loadWorldToCertified": {
+          "left": "loadWorld",
+          "right": "certified",
+          "n": 0,
+          "both": 0,
+          "neither": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 0,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        }
+      },
+      "priorBoardRightFocusOrPendingWrong": {
+        "conditions": {
+          "own": {
+            "n": 0,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 0,
+            "achieved": 0,
+            "allEffects": 0,
+            "edited": 0,
+            "removals": 0,
+            "questions": 0,
+            "refused": 0,
+            "partial": 0,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 0
+          },
+          "certified": {
+            "n": 0,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 0,
+            "achieved": 0,
+            "allEffects": 0,
+            "edited": 0,
+            "removals": 0,
+            "questions": 0,
+            "refused": 0,
+            "partial": 0,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 0
+          },
+          "loadWorld": {
+            "n": 0,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 0,
+            "achieved": 0,
+            "allEffects": 0,
+            "edited": 0,
+            "removals": 0,
+            "questions": 0,
+            "refused": 0,
+            "partial": 0,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 0
+          }
+        },
+        "ownToCertified": {
+          "left": "own",
+          "right": "certified",
+          "n": 0,
+          "both": 0,
+          "neither": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 0,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "ownToLoadWorld": {
+          "left": "own",
+          "right": "loadWorld",
+          "n": 0,
+          "both": 0,
+          "neither": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 0,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "loadWorldToCertified": {
+          "left": "loadWorld",
+          "right": "certified",
+          "n": 0,
+          "both": 0,
+          "neither": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 0,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        }
+      },
+      "priorBoardExact": {
+        "conditions": {
+          "own": {
+            "n": 0,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 0,
+            "achieved": 0,
+            "allEffects": 0,
+            "edited": 0,
+            "removals": 0,
+            "questions": 0,
+            "refused": 0,
+            "partial": 0,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 0
+          },
+          "certified": {
+            "n": 0,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 0,
+            "achieved": 0,
+            "allEffects": 0,
+            "edited": 0,
+            "removals": 0,
+            "questions": 0,
+            "refused": 0,
+            "partial": 0,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 0
+          },
+          "loadWorld": {
+            "n": 0,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 0,
+            "achieved": 0,
+            "allEffects": 0,
+            "edited": 0,
+            "removals": 0,
+            "questions": 0,
+            "refused": 0,
+            "partial": 0,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 0
+          }
+        },
+        "ownToCertified": {
+          "left": "own",
+          "right": "certified",
+          "n": 0,
+          "both": 0,
+          "neither": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 0,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "ownToLoadWorld": {
+          "left": "own",
+          "right": "loadWorld",
+          "n": 0,
+          "both": 0,
+          "neither": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 0,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "loadWorldToCertified": {
+          "left": "loadWorld",
+          "right": "certified",
+          "n": 0,
+          "both": 0,
+          "neither": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 0,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        }
+      },
+      "firstLoss": {
+        "conditions": {
+          "own": {
+            "n": 14,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 103,
+            "achieved": 20,
+            "allEffects": 0,
+            "edited": 13,
+            "removals": 0,
+            "questions": 2,
+            "refused": 0,
+            "partial": 3,
+            "consent": 0,
+            "nonDrawing": 1,
+            "historyExchanges": 0
+          },
+          "certified": {
+            "n": 14,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 103,
+            "achieved": 20,
+            "allEffects": 0,
+            "edited": 13,
+            "removals": 0,
+            "questions": 2,
+            "refused": 0,
+            "partial": 3,
+            "consent": 0,
+            "nonDrawing": 1,
+            "historyExchanges": 0
+          },
+          "loadWorld": {
+            "n": 14,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 103,
+            "achieved": 20,
+            "allEffects": 0,
+            "edited": 13,
+            "removals": 0,
+            "questions": 2,
+            "refused": 0,
+            "partial": 3,
+            "consent": 0,
+            "nonDrawing": 1,
+            "historyExchanges": 0
+          }
+        },
+        "ownToCertified": {
+          "left": "own",
+          "right": "certified",
+          "n": 14,
+          "both": 0,
+          "neither": 14,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 103,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "ownToLoadWorld": {
+          "left": "own",
+          "right": "loadWorld",
+          "n": 14,
+          "both": 0,
+          "neither": 14,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 103,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        },
+        "loadWorldToCertified": {
+          "left": "loadWorld",
+          "right": "certified",
+          "n": 14,
+          "both": 0,
+          "neither": 14,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "effects": {
+            "n": 103,
+            "rightOnly": 0,
+            "leftOnly": 0
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        }
+      },
+      "afterLoss": {
+        "conditions": {
+          "own": {
+            "n": 70,
+            "cleanCorrect": 0,
+            "semantic": 0,
+            "coordinates": 0,
+            "sceneAndFocus": 0,
+            "required": 196,
+            "achieved": 33,
+            "allEffects": 4,
+            "edited": 50,
+            "removals": 0,
+            "questions": 24,
+            "refused": 3,
+            "partial": 21,
+            "consent": 0,
+            "nonDrawing": 0,
+            "historyExchanges": 343
+          },
+          "certified": {
+            "n": 70,
+            "cleanCorrect": 6,
+            "semantic": 6,
+            "coordinates": 6,
+            "sceneAndFocus": 6,
+            "required": 196,
+            "achieved": 37,
+            "allEffects": 6,
+            "edited": 53,
+            "removals": 0,
+            "questions": 10,
+            "refused": 3,
+            "partial": 26,
+            "consent": 3,
+            "nonDrawing": 3,
+            "historyExchanges": 210
+          },
+          "loadWorld": {
+            "n": 70,
+            "cleanCorrect": 7,
+            "semantic": 7,
+            "coordinates": 7,
+            "sceneAndFocus": 7,
+            "required": 196,
+            "achieved": 48,
+            "allEffects": 8,
+            "edited": 54,
+            "removals": 0,
+            "questions": 12,
+            "refused": 1,
+            "partial": 22,
+            "consent": 1,
+            "nonDrawing": 4,
+            "historyExchanges": 0
+          }
+        },
+        "ownToCertified": {
+          "left": "own",
+          "right": "certified",
+          "n": 70,
+          "both": 0,
+          "neither": 64,
+          "leftOnly": 0,
+          "rightOnly": 6,
+          "effects": {
+            "n": 196,
+            "rightOnly": 28,
+            "leftOnly": 24
+          },
+          "allLeftEffectsButLostBoard": 1,
+          "allRightEffectsButLostBoard": 0
+        },
+        "ownToLoadWorld": {
+          "left": "own",
+          "right": "loadWorld",
+          "n": 70,
+          "both": 0,
+          "neither": 63,
+          "leftOnly": 0,
+          "rightOnly": 7,
+          "effects": {
+            "n": 196,
+            "rightOnly": 36,
+            "leftOnly": 21
+          },
+          "allLeftEffectsButLostBoard": 1,
+          "allRightEffectsButLostBoard": 0
+        },
+        "loadWorldToCertified": {
+          "left": "loadWorld",
+          "right": "certified",
+          "n": 70,
+          "both": 3,
+          "neither": 60,
+          "leftOnly": 4,
+          "rightOnly": 3,
+          "effects": {
+            "n": 196,
+            "rightOnly": 14,
+            "leftOnly": 25
+          },
+          "allLeftEffectsButLostBoard": 0,
+          "allRightEffectsButLostBoard": 0
+        }
+      }
+    },
+    "followupPatterns": {
+      "key": [
+        "own",
+        "certified",
+        "loadWorld"
+      ],
+      "ids": {
+        "001": [
+          "painting.2",
+          "stage.3",
+          "cave.5",
+          "toys.5"
+        ],
+        "000": [
+          "painting.3",
+          "painting.4",
+          "painting.5",
+          "painting.6",
+          "compost.2",
+          "compost.3",
+          "compost.5",
+          "compost.6",
+          "stage.4",
+          "stage.5",
+          "stage.6",
+          "cave.2",
+          "cave.3",
+          "cave.4",
+          "cave.6",
+          "toys.3",
+          "toys.4",
+          "toys.6",
+          "gazette.2",
+          "gazette.3",
+          "gazette.4",
+          "gazette.5",
+          "gazette.6",
+          "river.2",
+          "river.3",
+          "river.4",
+          "river.5",
+          "river.6",
+          "bakery.2",
+          "bakery.3",
+          "bakery.4",
+          "bakery.5",
+          "bakery.6",
+          "kiln.2",
+          "kiln.3",
+          "kiln.4",
+          "kiln.5",
+          "kiln.6",
+          "nightbus.3",
+          "nightbus.4",
+          "nightbus.5",
+          "nightbus.6",
+          "rescue.2",
+          "rescue.3",
+          "rescue.4",
+          "rescue.6",
+          "solar.2",
+          "solar.3",
+          "solar.4",
+          "solar.5",
+          "solar.6",
+          "books.3",
+          "books.4",
+          "books.5",
+          "books.6",
+          "cloth.2",
+          "cloth.3",
+          "cloth.4",
+          "cloth.5",
+          "cloth.6"
+        ],
+        "010": [
+          "compost.4",
+          "rescue.5",
+          "books.2"
+        ],
+        "011": [
+          "stage.2",
+          "toys.2",
+          "nightbus.2"
+        ]
+      }
+    },
+    "stories": {
+      "painting": {
+        "firstOwnLoss": "painting.1",
+        "count": {
+          "own": 0,
+          "certified": 0,
+          "loadWorld": 1
+        },
+        "ownFinal": false
+      },
+      "compost": {
+        "firstOwnLoss": "compost.1",
+        "count": {
+          "own": 0,
+          "certified": 1,
+          "loadWorld": 0
+        },
+        "ownFinal": false
+      },
+      "stage": {
+        "firstOwnLoss": "stage.1",
+        "count": {
+          "own": 0,
+          "certified": 1,
+          "loadWorld": 2
+        },
+        "ownFinal": false
+      },
+      "cave": {
+        "firstOwnLoss": "cave.1",
+        "count": {
+          "own": 0,
+          "certified": 0,
+          "loadWorld": 1
+        },
+        "ownFinal": false
+      },
+      "toys": {
+        "firstOwnLoss": "toys.1",
+        "count": {
+          "own": 0,
+          "certified": 1,
+          "loadWorld": 2
+        },
+        "ownFinal": false
+      },
+      "gazette": {
+        "firstOwnLoss": "gazette.1",
+        "count": {
+          "own": 0,
+          "certified": 0,
+          "loadWorld": 0
+        },
+        "ownFinal": false
+      },
+      "river": {
+        "firstOwnLoss": "river.1",
+        "count": {
+          "own": 0,
+          "certified": 0,
+          "loadWorld": 0
+        },
+        "ownFinal": false
+      },
+      "bakery": {
+        "firstOwnLoss": "bakery.1",
+        "count": {
+          "own": 0,
+          "certified": 0,
+          "loadWorld": 0
+        },
+        "ownFinal": false
+      },
+      "kiln": {
+        "firstOwnLoss": "kiln.1",
+        "count": {
+          "own": 0,
+          "certified": 0,
+          "loadWorld": 0
+        },
+        "ownFinal": false
+      },
+      "nightbus": {
+        "firstOwnLoss": "nightbus.1",
+        "count": {
+          "own": 0,
+          "certified": 1,
+          "loadWorld": 1
+        },
+        "ownFinal": false
+      },
+      "rescue": {
+        "firstOwnLoss": "rescue.1",
+        "count": {
+          "own": 0,
+          "certified": 1,
+          "loadWorld": 0
+        },
+        "ownFinal": false
+      },
+      "solar": {
+        "firstOwnLoss": "solar.1",
+        "count": {
+          "own": 0,
+          "certified": 0,
+          "loadWorld": 0
+        },
+        "ownFinal": false
+      },
+      "books": {
+        "firstOwnLoss": "books.1",
+        "count": {
+          "own": 0,
+          "certified": 1,
+          "loadWorld": 0
+        },
+        "ownFinal": false
+      },
+      "cloth": {
+        "firstOwnLoss": "cloth.1",
+        "count": {
+          "own": 0,
+          "certified": 0,
+          "loadWorld": 0
+        },
+        "ownFinal": false
+      }
+    },
+    "actuallyComplete": 0,
+    "finalBoard": 0,
+    "followupEffects": {
+      "ownToCertified": {
+        "tool.draw-rename": {
+          "both": 0,
+          "leftOnly": 4,
+          "rightOnly": 3,
+          "neither": 12
+        },
+        "tool.draw-set": {
+          "both": 4,
+          "leftOnly": 7,
+          "rightOnly": 18,
+          "neither": 53
+        },
+        "tool.draw-node": {
+          "both": 3,
+          "leftOnly": 7,
+          "rightOnly": 1,
+          "neither": 14
+        },
+        "tool.draw-place": {
+          "both": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "neither": 13
+        },
+        "tool.draw-arrow": {
+          "both": 1,
+          "leftOnly": 5,
+          "rightOnly": 4,
+          "neither": 32
+        },
+        "tool.draw-scale": {
+          "both": 1,
+          "leftOnly": 1,
+          "rightOnly": 2,
+          "neither": 9
+        },
+        "tool.draw-delete": {
+          "both": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "neither": 2
+        }
+      },
+      "loadWorldToCertified": {
+        "tool.draw-rename": {
+          "both": 2,
+          "leftOnly": 10,
+          "rightOnly": 1,
+          "neither": 6
+        },
+        "tool.draw-set": {
+          "both": 14,
+          "leftOnly": 8,
+          "rightOnly": 8,
+          "neither": 52
+        },
+        "tool.draw-node": {
+          "both": 2,
+          "leftOnly": 1,
+          "rightOnly": 2,
+          "neither": 20
+        },
+        "tool.draw-place": {
+          "both": 0,
+          "leftOnly": 0,
+          "rightOnly": 0,
+          "neither": 13
+        },
+        "tool.draw-arrow": {
+          "both": 4,
+          "leftOnly": 4,
+          "rightOnly": 1,
+          "neither": 33
+        },
+        "tool.draw-scale": {
+          "both": 1,
+          "leftOnly": 1,
+          "rightOnly": 2,
+          "neither": 9
+        },
+        "tool.draw-delete": {
+          "both": 0,
+          "leftOnly": 1,
+          "rightOnly": 0,
+          "neither": 1
+        }
+      }
+    }
+  }
+}
