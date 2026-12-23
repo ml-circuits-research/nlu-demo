@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: a wrong name and a missing name slot are different deficits
+ok 1 - a wrong name and a missing name slot are different deficits
+  ---
+  duration_ms: 2.050707
+  type: 'test'
+  ...
+# Subtest: two explicit creation pointers are distinct from a lookup
+ok 2 - two explicit creation pointers are distinct from a lookup
+  ---
+  duration_ms: 0.840401
+  type: 'test'
+  ...
+# Subtest: a surviving reversed edge certifies a board swap only
+ok 3 - a surviving reversed edge certifies a board swap only
+  ---
+  duration_ms: 0.560081
+  type: 'test'
+  ...
+# Subtest: a proven successful slot cannot be spent again on a second request
+ok 4 - a proven successful slot cannot be spent again on a second request
+  ---
+  duration_ms: 0.331552
+  type: 'test'
+  ...
+# Subtest: inherited drift and a missing current endpoint can affect one requested link
+ok 5 - inherited drift and a missing current endpoint can affect one requested link
+  ---
+  duration_ms: 0.336784
+  type: 'test'
+  ...
+# Subtest: a wrong name on a retained ID differs from removal and the allowed deletion of an edge
+ok 6 - a wrong name on a retained ID differs from removal and the allowed deletion of an edge
+  ---
+  duration_ms: 0.331889
+  type: 'test'
+  ...
+# Subtest: missing receipts leave application unknown and a reversed witness uncertified
+ok 7 - missing receipts leave application unknown and a reversed witness uncertified
+  ---
+  duration_ms: 0.211184
+  type: 'test'
+  ...
+# Subtest: a rejected creation cannot add a new node in a fixed-node bound
+ok 8 - a rejected creation cannot add a new node in a fixed-node bound
+  ---
+  duration_ms: 0.234448
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.639997
