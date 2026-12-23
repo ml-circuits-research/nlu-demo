@@ -1,13 +1,13 @@
-import {activeMemory} from './wire-9a341ada715113d7/model-comparison/wireVMTools/common/state.mjs'
+import {activeMemory} from './wire-c5ceebd8220f44f1/model-comparison/wireVMTools/common/state.mjs'
 import {committedReplies} from './committed-replies.mjs?v=4994ad871d98aaa8'
 import {confirmModelReset} from './reset-consent.mjs?v=a696f8c732c044f0'
-import {loadPolicy} from './wire-9a341ada715113d7/model-comparison/loader.mjs?v=ab8511d1287a63df'
-import * as nlu from './wire-9a341ada715113d7/build/nlu/soplang-nlu.mjs?v=0ebcc5f74057f06b'
-import {verified} from './wire-9a341ada715113d7/model-comparison/wireVMTools/common/knowledge-context.mjs'
-import {initial,start} from './wire-9a341ada715113d7/model-comparison/wireVMTools/diagram/scene.mjs'
-import {render} from './wire-9a341ada715113d7/model-comparison/wireVMTools/diagram/svg.mjs'
-import {get,reading,serialize} from './wire-9a341ada715113d7/model-comparison/wireVMTools/common/wires.mjs'
-import {evidence} from './wire-9a341ada715113d7/model-comparison/wireVMTools/common/inference.mjs'
+import {loadPolicy} from './wire-c5ceebd8220f44f1/model-comparison/loader.mjs?v=ab8511d1287a63df'
+import * as nlu from './wire-c5ceebd8220f44f1/build/nlu/soplang-nlu.mjs?v=99f4299344f3ea0e'
+import {verified} from './wire-c5ceebd8220f44f1/model-comparison/wireVMTools/common/knowledge-context.mjs'
+import {initial,start} from './wire-c5ceebd8220f44f1/model-comparison/wireVMTools/diagram/scene.mjs'
+import {render} from './wire-c5ceebd8220f44f1/model-comparison/wireVMTools/diagram/svg.mjs'
+import {get,reading,serialize} from './wire-c5ceebd8220f44f1/model-comparison/wireVMTools/common/wires.mjs'
+import {evidence} from './wire-c5ceebd8220f44f1/model-comparison/wireVMTools/common/inference.mjs'
 
 const stage=message=>postMessage({stage:message})
 let runtime,model,engine,state

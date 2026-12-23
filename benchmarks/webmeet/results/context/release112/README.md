@@ -2,7 +2,28 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-The build ID is `d94b2b7307a67fc3`. The annotated tag is `webmeet-2026-12-23`.
+## Arrow direction and node names
+
+Build `ac1da401100a53bf` keeps both model archives unchanged. The wireVSS
+tool checks the direction between the two nodes selected by the policy.
+It can use a relation or a symbol from the same message across a split.
+The SOP reader keeps the full left arrow. Label completion avoids extending a
+name with an introductory relation or a lower-case group modifier.
+
+[Stage and exact source revisions](direction/stage.json) ·
+[Browser checks](direction/browser.json) · [Both builds on six messages](direction/comparison.json) ·
+[Worker jobs](direction/jobs.json) ·
+[Archived decision replay](https://github.com/ml-circuits-research/wireVM-webmeet/tree/6286d47/tools/simulation/continuation160)
+
+All six messages produced the same visible changes on both builds. In the
+sample diagram `Client <- API` still only selected Client. Starting empty,
+the four-node chain still created only Basin. The Science Quad request
+worked in both Pages builds. It had failed on a different experimental
+model. The browser checks are visible examples, not a general success rate.
+
+## Original deployment
+
+The build ID was `d94b2b7307a67fc3`. The annotated tag is `webmeet-2026-12-23`.
 New visitors start with wireVSS repair112. An explicit link or saved preference
 can still select toolVSS joint100 or apiLLM. Local models do not call an API.
 

@@ -2,7 +2,7 @@
 
 [Open chat](https://ml-circuits-research.github.io/nlu-demo/) · [Guide](https://ml-circuits-research.github.io/nlu-demo/guide.html) · [VSS results](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Rezultate în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro) · [Benchmark inputs and traces](benchmarks/) · [Training plan](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/PLAN.md)
 
-New visitors start with **wireVSS repair112**. The learned boundary92 model splits a message into parts. wireVSS reads the SOP syntax, the board, the profile and previous exchanges, then chooses each tool, its arguments and when to stop. If a drawing lookup misses, place111 can use a description in the same instruction to identify a single existing object. Inspect steps shows the hint and any correction. Check the resulting changes before continuing. The model can still edit the wrong object or treat a remark as an instruction.
+New visitors start with **wireVSS repair112**. The learned boundary92 model splits a message into parts. wireVSS reads the SOP syntax, the board, the profile and previous exchanges, then chooses each tool, its arguments and when to stop. If a drawing lookup misses, place111 can use a description in the same instruction to identify a single existing object. When wireVSS selects an arrow, its tool can verify the direction between those two nodes against the same message. Inspect steps shows the hint and any correction. Check the resulting changes before continuing. The model can still edit the wrong object or treat a remark as an instruction.
 
 [Compare with toolVSS joint100](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) or change models and limits in [Settings](https://ml-circuits-research.github.io/nlu-demo/settings.html). See the [release notes and browser traces](benchmarks/webmeet/results/context/release112/) for the exact build and known failures.
 
@@ -10,9 +10,11 @@ New visitors start with **wireVSS repair112**. The learned boundary92 model spli
 
 A full checkout of this repository contains the complete static site in `docs/`. To verify every file with Node 22, run `node scripts/build.mjs`. No sibling repository, model server or training directory is needed for this check.
 
-To rebuild the site, place full Git clones of nlu-demo, wireVM-webmeet and sop-llm-dataset next to each other. Run these commands from nlu-demo with Node 22, Git and tar. The generator reads the pinned commits directly from Git. The unchanged soplang-nlu bundle is included in the original Pages host and checked against the reader recorded during training.
+To rebuild the site, place full Git clones of nlu-demo, wireVM-webmeet, sop-llm-dataset and soplang-nlu next to each other. Run these commands from nlu-demo with Node 22, Git and tar. The generator reads the pinned commits directly from Git. Build the portable reader in a checkout of soplang-nlu at `34b42545`. The generator checks both the original training reader and the runtime bundle that preserves left arrows.
 
 ```sh
+npm ci --prefix ../soplang-nlu/portableLib
+node ../soplang-nlu/portableLib/build.mjs --bundle-only
 stage=$(mktemp -d)/release
 node scripts/build.mjs --repair112 "$stage"
 node scripts/build.mjs --verify "$stage/docs"

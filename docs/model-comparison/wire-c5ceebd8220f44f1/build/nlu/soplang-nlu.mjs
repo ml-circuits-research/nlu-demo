@@ -3260,6 +3260,14 @@ function preserveLiterals(text, candidate) {
 }
 
 // lib/source-order.mjs
+function operatorSpan(text, words, first2, last) {
+  let { start: start2 } = words[first2], { end } = words[last];
+  if (first2 === last) {
+    if (words[first2].text === ">" && text[start2 - 1] === "-" && start2 > (words[first2 - 1]?.end ?? 0)) start2--;
+    if (words[first2].text === "<" && text[end] === "-" && end < (words[last + 1]?.start ?? text.length)) end++;
+  }
+  return { start: start2, end };
+}
 function sourceOrder(text, candidate) {
   if (!candidate?.check?.valid) throw Error("Source order requires a validated reading");
   const words = wordsOf(text);
@@ -3282,8 +3290,8 @@ function sourceOrder(text, candidate) {
       while (last + 1 < words.length && !protectedAt.has(last + 1) && owners[last + 1] === owners[first2] && symbol(last + 1) === operator && (operator ? gap2(last + 1) === "" : !gap2(last + 1).trim())) last++;
     }
     const wires = [...new Set(owners.slice(first2, last + 1).map((o) => o.wire))];
-    const mark = operator && gap2(first2).endsWith("-") && words[first2].text === ">" ? 1 : 0;
-    const value = literal?.text ?? text.slice(words[first2].start - mark, words[last].end);
+    const { start: start2, end } = operator ? operatorSpan(text, words, first2, last) : { start: words[first2].start, end: words[last].end };
+    const value = literal?.text ?? text.slice(start2, end);
     const boundary = !!(parts2.length && (gap2(first2).trim() || operator || parts2.at(-1).symbol));
     parts2.push({
       value,

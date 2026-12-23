@@ -12,6 +12,11 @@ const base='b402913c9e3328bd29f9d19ec09a8d85acbe7943'
 const policy='3e33b17a46cccb7fc673f84d695d45ee95a89df8'
 const diagram='3d022f6e6429da2518af8678333d02750edb4f91'
 const dataset='b73f2cc69d3eb2c95de14d831044453f6cb43c99'
+const direction='6286d47ebca38cf5c6594c3a5c90ff47360f29f0'
+const vocabulary='943736f86a44dd6d112060e616f408e08276e29a'
+const coordinates='34b425454e186d4cfbbcbdfb04d2164c8fb0dd72'
+const parameters=new Set(['models/common/circuit-policy.mjs',
+  ...['arrow','book','direction','label','scope'].map(k=>'wireVMTools/diagram/parameters/'+k+'.mjs')])
 const sources={}
 function source(path,revision=policy,repo='wireVM-webmeet'){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:16*1024*1024})
@@ -72,7 +77,15 @@ assert.equal(p.inputCondition,prior.joint.inputCondition)
 assert.deepEqual(p.reader,prior.joint.reader)
 assert.deepEqual(p.scoreSlots,[269,273])
 for(const flag of ['nominalSpans','sourceOrder','inheritedPrefix','partialResults','discussionFocus','composeKnowledge'])assert.equal(p[flag],true)
-const joint={...prior.joint,version:'repair112',referenceSearch:'place111'}
+const readerFile='nlu/soplang-nlu.mjs'
+const bundle=await readFile(join(root,'soplang-nlu/portableLib/dist/soplang-nlu.mjs'))
+assert.equal(hash(bundle),'99f4299344f3ea0e0e6b2a2d0281fd89b3b63afa6a4c730821d89e3f30143a0e',
+  'Build the portable reader at the pinned soplang-nlu revision first')
+source('lib/source-order.mjs',coordinates,'soplang-nlu')
+source('lib/source-partitions.mjs',coordinates,'soplang-nlu')
+const roleBook=JSON.parse(source('worlds/diagram/editor/parameters.json',vocabulary,'sop-llm-dataset'))
+const joint={...prior.joint,version:'repair112',referenceSearch:'place111',
+  trainingReader:p.reader,reader:{...p.reader,bundle:hash(bundle)}}
 const item={...prior,name,sha256,bytes:weights.length,joint,label:'wireVSS · repair112 · boundary92 · place111'}
 const forms=source('worlds/diagram/editor/reference-forms.json',dataset,'sop-llm-dataset')
 const oldKey='c4307b3d014008e0',oldDir='wire-'+oldKey
@@ -81,6 +94,8 @@ const manifest=await readModule(join(isolated,'build/manifest.mjs'))
 assert.equal(manifest.release,oldKey)
 assert.deepEqual(manifest.active.wireVSS,prior)
 assert.equal(hash(await readFile(join(isolated,'build/nlu/soplang-nlu.mjs'))),p.reader.bundle)
+await writeFile(join(isolated,'build',readerFile),bundle)
+manifest.files[readerFile]={...manifest.files[readerFile],bytes:bundle.length,sha256:hash(bundle)}
 assert.equal(manifest.assets['nlu/rvss.zip'],p.reader.model)
 assert.equal(manifest.assets['boundary92.json'],joint.partition.sources['tests/lineage/simulation/boundary92/weights.json'])
 const original=prior.name+'.zip'
@@ -105,7 +120,9 @@ async function install(code,folder='.'){
     assert(/^(models|wireVMTools|tools\/simulation\/boundary92)\//.test(file),file)
     visited.add(file)
     const current=['wireVMTools/diagram/parameters/reference-groups.mjs','wireVMTools/diagram/lookup.mjs'].includes(file)
-    const data=source(file,current?diagram:policy)
+    const data=source(file,parameters.has(file)?direction:current?diagram:policy)
+    if(file==='wireVMTools/diagram/parameters/book.mjs')
+      assert.deepEqual(JSON.parse(data.toString().split('export default ')[1]),roleBook)
     assert(!/['"]node:/.test(data.toString()),file)
     await mkdir(dirname(join(lib,file)),{recursive:true})
     await writeFile(join(lib,file),data)
@@ -126,6 +143,7 @@ await install((await text(join(lib,'studio.mjs'))).split('\n').filter(s=>s.inclu
 const oldWorker='worker-'+oldKey+'.mjs'
 const workerSrc=await text(join(comp,oldWorker))
 await install(workerSrc.replaceAll('./'+oldDir+'/model-comparison/','./').split('\n').filter(s=>s.includes("from './wireVMTools/")).join('\n'))
+for(const file of parameters)assert(visited.has(file),file)
 for(const folder of ['models','wireVMTools','tools']){
   const paths=await readdir(join(lib,folder),{recursive:true,withFileTypes:true})
   for(const file of paths)if(file.isFile())assert(visited.has(join(file.parentPath,file.name).slice(lib.length+1)),file.name)
@@ -167,7 +185,8 @@ for(const file of ['guide.html','specifications.html']){
     const updated=replace(s,'blend86','repair112')
     const hint=file==='guide.html'?'Check the object name under the reply. If the first lookup fails, the tool may use a position such as “on the left” to identify an existing object.':'When a draw-find call misses, place111 can check a position in the same instruction against the board. A recovered match is marked as a guess. The tool cannot create an object or choose an action.'
     const anchor=file==='guide.html'?'wireVSS uses boundary92':'For wireVSS, soplang-nlu provides syntax'
-    return replace(updated,'<p>'+anchor,'<p>'+hint+'</p>\n<p>'+anchor)
+    const directionNote='Once wireVSS chooses a pair of nodes, the arrow tool checks the direction in their clause. It can use an explicit link elsewhere in the same message if the clause is incomplete. It cannot add another connection.'
+    return replace(updated,'<p>'+anchor,'<p>'+hint+'</p>\n<p>'+directionNote+'</p>\n<p>'+anchor)
   })
 }
 // Install the settings listeners before users can change an engine.

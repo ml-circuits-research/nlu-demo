@@ -1,9 +1,9 @@
 import {configureApi,apiSettings,notice,label,watchApi} from './model-comparison/api-settings.mjs?v=556896a22c468de6'
-import webmeet from './model-comparison/webmeet.mjs?v=376c6df685365484'
+import webmeet from './model-comparison/webmeet.mjs?v=1a7cd272b42a9b43'
 import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=5fc0acd4d3f71597';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=1d51785120403850'
+import manifest from './build/manifest.mjs?v=d52b789f9eb8fdee'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');

@@ -1,5 +1,5 @@
 export default {
-  "release": "9a341ada715113d7",
+  "release": "c5ceebd8220f44f1",
   "active": {
     "wireVSS": {
       "name": "twice-wireVSS-850429283a01",
@@ -15,7 +15,7 @@ export default {
         "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
         "reader": {
           "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
-          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+          "bundle": "99f4299344f3ea0e0e6b2a2d0281fd89b3b63afa6a4c730821d89e3f30143a0e"
         },
         "inputCondition": "input4",
         "sourceOrder": true,
@@ -42,7 +42,11 @@ export default {
             "tests/lineage/simulation/boundary92/weights.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde"
           }
         },
-        "referenceSearch": "place111"
+        "referenceSearch": "place111",
+        "trainingReader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        }
       },
       "label": "wireVSS · repair112 · boundary92 · place111",
       "bytes": 6859536,
@@ -63,8 +67,8 @@ export default {
       "sha256": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3"
     },
     "nlu/soplang-nlu.mjs": {
-      "bytes": 605686,
-      "sha256": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      "bytes": 606109,
+      "sha256": "99f4299344f3ea0e0e6b2a2d0281fd89b3b63afa6a4c730821d89e3f30143a0e"
     },
     "spell/spell-assets.zip": {
       "bytes": 4281072,
