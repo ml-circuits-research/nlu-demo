@@ -1,0 +1,2560 @@
+{
+  "stage": "blend86",
+  "variant": "span99",
+  "files": {
+    "audit.mjs": "5ea6f368a5db95fa759ee2ab1dabd500ea4e686ed7c72b6f78d00ffe0d2de086",
+    "align.mjs": "0107fb5fa6fcf0910980e8ed58874d78f36ee7ddb06f0ece9c8f250475df68c1",
+    "../decomposition90/grade.mjs": "a16ba44043a8a5b91d20756290090746ccd83d7127efbc6d1c5c23e96b3728b5",
+    "../visitor97/judgement.mjs": "5aae79eadb1e5d152b1e72d7e09ce7e5275018fe630fba2a2a76e015f2781b2a",
+    "../../../../../docs/drawing-outcomes.mjs": "07d33c742d0bf85f206c80791973a87628cd63eb2d91bbd257b6aa82fc283c64",
+    "../../../../../../wireVM-webmeet/wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648"
+  },
+  "sources": {
+    "independent": {
+      "meta": "c4f05c5966657a63a13a8536afd11b279eb67833bf1311fd9036b300bcbf3f05",
+      "raw": "8891906a92b58636682ab7c9b70774b6ab393ed96650414f2b8966ba2928c8c8",
+      "cases": "90e51e95f730c98a01740dc5de6f724fc1e048c6fb05db4f436dac3b373eadf5",
+      "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "runner": "450c5b06d904b8e359ec61fbcdd11c86c95f72243f3ce71033463f510f945ae2",
+      "readings": "6cee1650f96de98b85a580c5be3efbcc37c143b9d40f3d9047793ad627f5da01",
+      "mode": "wireVSS",
+      "rules": [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      "projector": {
+        "base": "span99",
+        "mode": "tight",
+        "features": "full"
+      }
+    },
+    "dependent": {
+      "meta": "25b66d1dff06a8f9e6af08153dd222e93f9ee92091852a8288ff06575f29e931",
+      "raw": "08ec00c5ad76f6b194099d34de01c4d4f52486f823d2444f734f97c80cee9055",
+      "cases": "9990d828ac1e85f98533756362053b0687292fdf582637b91cf805abd2105f5d",
+      "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "runner": "450c5b06d904b8e359ec61fbcdd11c86c95f72243f3ce71033463f510f945ae2",
+      "readings": "4f8d3002adc509d5e8736a8dff5167a736e266f86c03690bc1e4caf98030c5e0",
+      "mode": "wireVSS",
+      "rules": [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      "projector": {
+        "base": "span99",
+        "mode": "tight",
+        "features": "full"
+      }
+    },
+    "controls": {
+      "meta": "c4fd44edf24cf7daf87764d2a2a6979c0e81c6e1ab53b7154ce62494d9b9621d",
+      "raw": "488d7e9a31afb82a325902769f88c521d3724b9d5c3f6d4f3df5da955005dec3",
+      "cases": "3714be080332a739b653b17823539f03568a69f93d1b9336278632a134531921",
+      "weights": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+      "reader": {
+        "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+        "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+      },
+      "runner": "450c5b06d904b8e359ec61fbcdd11c86c95f72243f3ce71033463f510f945ae2",
+      "readings": "b44daf0da67cf4b335e1e5ae383a8a8d116d0c3d01ba3e9d585a009843b27073",
+      "mode": "wireVSS",
+      "rules": [
+        "arrow",
+        "name",
+        "property",
+        "size"
+      ],
+      "projector": {
+        "base": "span99",
+        "mode": "tight",
+        "features": "full"
+      }
+    }
+  },
+  "annotation": "7f389d86de12bedca7a520923af24545300ae89bc8463c980b8aab9412205058",
+  "raw": "bbb1e22c7658775ccae1ba9d996a39c885866fa0a260a4588a124a34ae6a1348",
+  "all": {
+    "messages": {
+      "n": 300,
+      "strict": 150,
+      "exactState": 155,
+      "unclean": 33,
+      "uninvoked": 0,
+      "failure": 0,
+      "changed": 254,
+      "visitorCompatible": 155,
+      "exactButUnclean": 5,
+      "allGoalsMetButNotStrict": 13,
+      "missedAny": 137,
+      "multipleMisses": 63,
+      "missedAll": 39,
+      "partialHits": 98,
+      "missedWithoutChange": 22,
+      "tiedAssignments": 40,
+      "uncertainMiss": 40,
+      "noEditAttempt": 16,
+      "fewerAttemptsThanGoals": 101,
+      "operationShortfall": 113,
+      "shortfallWithFailedLookup": 49,
+      "shortfallClean": 91,
+      "shortfallWithoutFailedLookup": 64,
+      "dependencyAndEarlierMiss": 28,
+      "unusableLookup": 65,
+      "unclaimedLookup": 68,
+      "clarification": 76,
+      "wrongValues": 14,
+      "unexpected": 40,
+      "material": 45,
+      "dataLoss": 2,
+      "missedAndUnexpected": 32,
+      "noEditRequestedChanged": 6,
+      "unassignedChange": 8
+    },
+    "goals": {
+      "requested": 644,
+      "hits": 424,
+      "missed": 220,
+      "annotatedAmbiguous": 2,
+      "dependent": 197,
+      "dependentMiss": 94,
+      "earlierFailure": 51,
+      "missAfterFailure": 38,
+      "missWithoutCreatedObject": 9,
+      "hitWithoutUniqueExactReceipt": 6
+    },
+    "capacity": {
+      "requested": 644,
+      "attempted": 504,
+      "operation": 488,
+      "committed": 469,
+      "field": 461,
+      "target": 444,
+      "receipt": 424,
+      "shortfallWithFailedLookup": 79,
+      "shortfallWithoutFailedLookup": 77
+    },
+    "reasons": {
+      "noEditAttempt": 48,
+      "wrongValue": 14,
+      "uncommittedEdit": 12,
+      "uncertainAlignment": 90,
+      "wrongEndpoints": 2,
+      "lookupFailedWithoutEdit": 21,
+      "differentOperationResidual": 10,
+      "differentOperationOnSubject": 3,
+      "wrongNewLabel": 6,
+      "lookupWithoutEdit": 2,
+      "wrongField": 6,
+      "uncommittedAfterLookupFailure": 1,
+      "missingCreatedObject": 1,
+      "reversedEndpoints": 2,
+      "wrongSubject": 2
+    },
+    "intervals": {
+      "noEditAttempt": {
+        "min": 84,
+        "max": 86
+      },
+      "wrongValue": {
+        "min": 14,
+        "max": 14
+      },
+      "uncommittedEdit": {
+        "min": 12,
+        "max": 16
+      },
+      "differentOperationOnSubject": {
+        "min": 3,
+        "max": 20
+      },
+      "wrongEndpoints": {
+        "min": 4,
+        "max": 4
+      },
+      "lookupFailedWithoutEdit": {
+        "min": 45,
+        "max": 51
+      },
+      "differentOperationResidual": {
+        "min": 13,
+        "max": 13
+      },
+      "wrongNewLabel": {
+        "min": 6,
+        "max": 6
+      },
+      "wrongSubject": {
+        "min": 3,
+        "max": 9
+      },
+      "lookupWithoutEdit": {
+        "min": 3,
+        "max": 4
+      },
+      "wrongField": {
+        "min": 6,
+        "max": 8
+      },
+      "uncommittedAfterLookupFailure": {
+        "min": 3,
+        "max": 3
+      },
+      "missingCreatedObject": {
+        "min": 2,
+        "max": 2
+      },
+      "reversedEndpoints": {
+        "min": 2,
+        "max": 2
+      }
+    },
+    "perKind": {
+      "colour": {
+        "requested": 143,
+        "hits": 97,
+        "misses": {
+          "noEditAttempt": 7,
+          "lookupFailedWithoutEdit": 8,
+          "uncertainAlignment": 17,
+          "differentOperationOnSubject": 2,
+          "wrongValue": 2,
+          "lookupWithoutEdit": 1,
+          "wrongField": 6,
+          "missingCreatedObject": 1,
+          "wrongSubject": 2
+        }
+      },
+      "arrow": {
+        "requested": 169,
+        "hits": 107,
+        "misses": {
+          "uncertainAlignment": 35,
+          "wrongEndpoints": 2,
+          "differentOperationOnSubject": 1,
+          "lookupFailedWithoutEdit": 6,
+          "uncommittedEdit": 1,
+          "uncommittedAfterLookupFailure": 1,
+          "noEditAttempt": 13,
+          "reversedEndpoints": 2,
+          "differentOperationResidual": 1
+        }
+      },
+      "size": {
+        "requested": 117,
+        "hits": 68,
+        "misses": {
+          "noEditAttempt": 9,
+          "uncommittedEdit": 11,
+          "differentOperationResidual": 8,
+          "uncertainAlignment": 17,
+          "lookupWithoutEdit": 1,
+          "wrongValue": 1,
+          "lookupFailedWithoutEdit": 2
+        }
+      },
+      "rename": {
+        "requested": 108,
+        "hits": 59,
+        "misses": {
+          "wrongValue": 11,
+          "noEditAttempt": 15,
+          "uncertainAlignment": 18,
+          "lookupFailedWithoutEdit": 4,
+          "differentOperationResidual": 1
+        }
+      },
+      "node": {
+        "requested": 107,
+        "hits": 93,
+        "misses": {
+          "lookupFailedWithoutEdit": 1,
+          "wrongNewLabel": 6,
+          "noEditAttempt": 4,
+          "uncertainAlignment": 3
+        }
+      }
+    },
+    "loss": {
+      "lost": 0,
+      "overwritten": 2,
+      "wrongLabels": 11,
+      "unrelated": 8,
+      "extraNodes": 16,
+      "extraArrows": 13,
+      "reversed": 2
+    },
+    "calls": {
+      "receipts": 1245,
+      "emitted": 1245,
+      "repeatedRejections": 29,
+      "resolutionOverride": 28,
+      "runs": 522,
+      "decoderDecisions": 1738
+    },
+    "receiptStatus": {
+      "found": 545,
+      "changed": 487,
+      "failed": 32,
+      "skipped": 29,
+      "missing": 64,
+      "question": 66,
+      "ambiguous": 7,
+      "answer": 3,
+      "done": 12
+    },
+    "lookup": {
+      "found": 545,
+      "usable": 545,
+      "missing": 64,
+      "ambiguous": 7
+    },
+    "hints": {
+      "all": {
+        "both": 386,
+        "compared": 439,
+        "neither": 27,
+        "appliedOnly": 22,
+        "override.appliedOnly": 21,
+        "hintOnly": 4,
+        "override.hintOnly": 4
+      },
+      "property": {
+        "both": 96,
+        "compared": 109,
+        "appliedOnly": 3,
+        "neither": 7,
+        "hintOnly": 3,
+        "override.hintOnly": 3,
+        "override.appliedOnly": 2
+      },
+      "arrow": {
+        "both": 93,
+        "compared": 111,
+        "neither": 4,
+        "appliedOnly": 14,
+        "override.appliedOnly": 14
+      },
+      "name": {
+        "neither": 16,
+        "compared": 163,
+        "both": 141,
+        "appliedOnly": 5,
+        "override.appliedOnly": 5,
+        "hintOnly": 1,
+        "override.hintOnly": 1
+      },
+      "size": {
+        "both": 56,
+        "compared": 56
+      }
+    },
+    "writes": {
+      "tool.draw-set": {
+        "changed": 174,
+        "committed": 174,
+        "failed": 2
+      },
+      "tool.draw-arrow": {
+        "changed": 120,
+        "committed": 120,
+        "failed": 11,
+        "unassigned": 6
+      },
+      "tool.draw-rename": {
+        "changed": 72,
+        "committed": 72
+      },
+      "tool.draw-node": {
+        "changed": 108,
+        "committed": 108,
+        "failed": 7,
+        "unassigned": 3
+      },
+      "tool.draw-scale": {
+        "failed": 12,
+        "changed": 12,
+        "committed": 12
+      },
+      "tool.draw-copy": {
+        "changed": 1,
+        "committed": 1
+      }
+    }
+  },
+  "groups": {
+    "independent": {
+      "messages": {
+        "n": 100,
+        "strict": 38,
+        "exactState": 39,
+        "unclean": 14,
+        "uninvoked": 0,
+        "failure": 0,
+        "changed": 93,
+        "visitorCompatible": 38,
+        "exactButUnclean": 1,
+        "allGoalsMetButNotStrict": 1,
+        "missedAny": 61,
+        "multipleMisses": 30,
+        "missedAll": 11,
+        "partialHits": 50,
+        "missedWithoutChange": 7,
+        "tiedAssignments": 16,
+        "uncertainMiss": 16,
+        "noEditAttempt": 6,
+        "fewerAttemptsThanGoals": 46,
+        "operationShortfall": 52,
+        "shortfallWithFailedLookup": 21,
+        "shortfallClean": 42,
+        "shortfallWithoutFailedLookup": 31,
+        "dependencyAndEarlierMiss": 3,
+        "unusableLookup": 22,
+        "unclaimedLookup": 25,
+        "clarification": 30,
+        "wrongValues": 11,
+        "unexpected": 10,
+        "material": 20,
+        "dataLoss": 2,
+        "missedAndUnexpected": 10,
+        "noEditRequestedChanged": 0,
+        "unassignedChange": 0
+      },
+      "goals": {
+        "requested": 292,
+        "hits": 193,
+        "missed": 99,
+        "annotatedAmbiguous": 1,
+        "dependent": 19,
+        "dependentMiss": 10,
+        "earlierFailure": 7,
+        "missAfterFailure": 4,
+        "missWithoutCreatedObject": 0,
+        "hitWithoutUniqueExactReceipt": 1
+      },
+      "capacity": {
+        "requested": 292,
+        "attempted": 230,
+        "operation": 221,
+        "committed": 211,
+        "field": 211,
+        "target": 205,
+        "receipt": 193,
+        "shortfallWithFailedLookup": 35,
+        "shortfallWithoutFailedLookup": 36
+      },
+      "reasons": {
+        "noEditAttempt": 20,
+        "wrongValue": 11,
+        "uncommittedEdit": 8,
+        "uncertainAlignment": 38,
+        "wrongEndpoints": 1,
+        "lookupFailedWithoutEdit": 11,
+        "differentOperationResidual": 5,
+        "differentOperationOnSubject": 2,
+        "wrongNewLabel": 1,
+        "lookupWithoutEdit": 2
+      },
+      "intervals": {
+        "noEditAttempt": {
+          "min": 38,
+          "max": 38
+        },
+        "wrongValue": {
+          "min": 11,
+          "max": 11
+        },
+        "uncommittedEdit": {
+          "min": 8,
+          "max": 10
+        },
+        "differentOperationOnSubject": {
+          "min": 2,
+          "max": 7
+        },
+        "wrongEndpoints": {
+          "min": 3,
+          "max": 3
+        },
+        "lookupFailedWithoutEdit": {
+          "min": 21,
+          "max": 21
+        },
+        "differentOperationResidual": {
+          "min": 7,
+          "max": 7
+        },
+        "wrongNewLabel": {
+          "min": 1,
+          "max": 1
+        },
+        "wrongSubject": {
+          "min": 0,
+          "max": 3
+        },
+        "lookupWithoutEdit": {
+          "min": 3,
+          "max": 3
+        }
+      },
+      "perKind": {
+        "colour": {
+          "requested": 62,
+          "hits": 48,
+          "misses": {
+            "noEditAttempt": 3,
+            "lookupFailedWithoutEdit": 4,
+            "uncertainAlignment": 4,
+            "differentOperationOnSubject": 1,
+            "wrongValue": 1,
+            "lookupWithoutEdit": 1
+          }
+        },
+        "arrow": {
+          "requested": 59,
+          "hits": 42,
+          "misses": {
+            "uncertainAlignment": 11,
+            "wrongEndpoints": 1,
+            "differentOperationOnSubject": 1,
+            "lookupFailedWithoutEdit": 3,
+            "uncommittedEdit": 1
+          }
+        },
+        "size": {
+          "requested": 59,
+          "hits": 35,
+          "misses": {
+            "noEditAttempt": 2,
+            "uncommittedEdit": 7,
+            "differentOperationResidual": 5,
+            "uncertainAlignment": 9,
+            "lookupWithoutEdit": 1
+          }
+        },
+        "rename": {
+          "requested": 59,
+          "hits": 23,
+          "misses": {
+            "wrongValue": 10,
+            "noEditAttempt": 11,
+            "uncertainAlignment": 12,
+            "lookupFailedWithoutEdit": 3
+          }
+        },
+        "node": {
+          "requested": 53,
+          "hits": 45,
+          "misses": {
+            "lookupFailedWithoutEdit": 1,
+            "wrongNewLabel": 1,
+            "noEditAttempt": 4,
+            "uncertainAlignment": 2
+          }
+        }
+      },
+      "loss": {
+        "lost": 0,
+        "overwritten": 2,
+        "wrongLabels": 10,
+        "unrelated": 1,
+        "extraNodes": 5,
+        "extraArrows": 3,
+        "reversed": 0
+      },
+      "calls": {
+        "receipts": 532,
+        "emitted": 532,
+        "repeatedRejections": 14,
+        "resolutionOverride": 5,
+        "runs": 221,
+        "decoderDecisions": 739
+      },
+      "receiptStatus": {
+        "found": 239,
+        "changed": 216,
+        "failed": 16,
+        "skipped": 14,
+        "missing": 19,
+        "question": 22,
+        "ambiguous": 3,
+        "answer": 3
+      },
+      "lookup": {
+        "found": 239,
+        "usable": 239,
+        "missing": 19,
+        "ambiguous": 3
+      },
+      "hints": {
+        "all": {
+          "both": 187,
+          "compared": 205,
+          "neither": 13,
+          "appliedOnly": 5,
+          "override.appliedOnly": 4
+        },
+        "property": {
+          "both": 47,
+          "compared": 49,
+          "appliedOnly": 1,
+          "neither": 1
+        },
+        "arrow": {
+          "both": 41,
+          "compared": 43,
+          "neither": 1,
+          "appliedOnly": 1,
+          "override.appliedOnly": 1
+        },
+        "name": {
+          "neither": 11,
+          "compared": 78,
+          "both": 64,
+          "appliedOnly": 3,
+          "override.appliedOnly": 3
+        },
+        "size": {
+          "both": 35,
+          "compared": 35
+        }
+      },
+      "writes": {
+        "tool.draw-set": {
+          "changed": 86,
+          "committed": 86,
+          "failed": 1
+        },
+        "tool.draw-arrow": {
+          "changed": 45,
+          "committed": 45,
+          "failed": 4
+        },
+        "tool.draw-rename": {
+          "changed": 35,
+          "committed": 35
+        },
+        "tool.draw-node": {
+          "changed": 49,
+          "committed": 49,
+          "failed": 3
+        },
+        "tool.draw-scale": {
+          "failed": 8
+        },
+        "tool.draw-copy": {
+          "changed": 1,
+          "committed": 1
+        }
+      }
+    },
+    "dependent": {
+      "messages": {
+        "n": 100,
+        "strict": 35,
+        "exactState": 36,
+        "unclean": 14,
+        "uninvoked": 0,
+        "failure": 0,
+        "changed": 92,
+        "visitorCompatible": 38,
+        "exactButUnclean": 1,
+        "allGoalsMetButNotStrict": 1,
+        "missedAny": 64,
+        "multipleMisses": 33,
+        "missedAll": 16,
+        "partialHits": 48,
+        "missedWithoutChange": 8,
+        "tiedAssignments": 24,
+        "uncertainMiss": 24,
+        "noEditAttempt": 5,
+        "fewerAttemptsThanGoals": 50,
+        "operationShortfall": 54,
+        "shortfallWithFailedLookup": 24,
+        "shortfallClean": 43,
+        "shortfallWithoutFailedLookup": 30,
+        "dependencyAndEarlierMiss": 25,
+        "unusableLookup": 24,
+        "unclaimedLookup": 23,
+        "clarification": 27,
+        "wrongValues": 2,
+        "unexpected": 18,
+        "material": 15,
+        "dataLoss": 0,
+        "missedAndUnexpected": 18,
+        "noEditRequestedChanged": 0,
+        "unassignedChange": 0
+      },
+      "goals": {
+        "requested": 282,
+        "hits": 173,
+        "missed": 109,
+        "annotatedAmbiguous": 1,
+        "dependent": 178,
+        "dependentMiss": 84,
+        "earlierFailure": 44,
+        "missAfterFailure": 34,
+        "missWithoutCreatedObject": 9,
+        "hitWithoutUniqueExactReceipt": 5
+      },
+      "capacity": {
+        "requested": 282,
+        "attempted": 209,
+        "operation": 204,
+        "committed": 196,
+        "field": 190,
+        "target": 180,
+        "receipt": 173,
+        "shortfallWithFailedLookup": 40,
+        "shortfallWithoutFailedLookup": 38
+      },
+      "reasons": {
+        "wrongField": 4,
+        "noEditAttempt": 27,
+        "uncommittedAfterLookupFailure": 1,
+        "differentOperationOnSubject": 1,
+        "wrongValue": 2,
+        "uncertainAlignment": 52,
+        "lookupFailedWithoutEdit": 6,
+        "uncommittedEdit": 3,
+        "wrongNewLabel": 5,
+        "differentOperationResidual": 3,
+        "wrongEndpoints": 1,
+        "missingCreatedObject": 1,
+        "reversedEndpoints": 1,
+        "wrongSubject": 2
+      },
+      "intervals": {
+        "wrongField": {
+          "min": 4,
+          "max": 6
+        },
+        "noEditAttempt": {
+          "min": 45,
+          "max": 47
+        },
+        "uncommittedAfterLookupFailure": {
+          "min": 3,
+          "max": 3
+        },
+        "differentOperationOnSubject": {
+          "min": 1,
+          "max": 13
+        },
+        "wrongValue": {
+          "min": 2,
+          "max": 2
+        },
+        "lookupFailedWithoutEdit": {
+          "min": 20,
+          "max": 26
+        },
+        "uncommittedEdit": {
+          "min": 3,
+          "max": 5
+        },
+        "wrongNewLabel": {
+          "min": 5,
+          "max": 5
+        },
+        "lookupWithoutEdit": {
+          "min": 0,
+          "max": 1
+        },
+        "differentOperationResidual": {
+          "min": 4,
+          "max": 4
+        },
+        "wrongEndpoints": {
+          "min": 1,
+          "max": 1
+        },
+        "missingCreatedObject": {
+          "min": 2,
+          "max": 2
+        },
+        "wrongSubject": {
+          "min": 3,
+          "max": 6
+        },
+        "reversedEndpoints": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "perKind": {
+        "node": {
+          "requested": 40,
+          "hits": 34,
+          "misses": {
+            "wrongNewLabel": 5,
+            "uncertainAlignment": 1
+          }
+        },
+        "colour": {
+          "requested": 67,
+          "hits": 38,
+          "misses": {
+            "wrongField": 4,
+            "noEditAttempt": 4,
+            "differentOperationOnSubject": 1,
+            "lookupFailedWithoutEdit": 4,
+            "uncertainAlignment": 13,
+            "missingCreatedObject": 1,
+            "wrongSubject": 2
+          }
+        },
+        "arrow": {
+          "requested": 96,
+          "hits": 54,
+          "misses": {
+            "uncommittedAfterLookupFailure": 1,
+            "noEditAttempt": 13,
+            "uncertainAlignment": 24,
+            "wrongEndpoints": 1,
+            "lookupFailedWithoutEdit": 1,
+            "reversedEndpoints": 1,
+            "differentOperationResidual": 1
+          }
+        },
+        "rename": {
+          "requested": 35,
+          "hits": 24,
+          "misses": {
+            "noEditAttempt": 4,
+            "wrongValue": 1,
+            "uncertainAlignment": 6
+          }
+        },
+        "size": {
+          "requested": 44,
+          "hits": 23,
+          "misses": {
+            "wrongValue": 1,
+            "uncertainAlignment": 8,
+            "uncommittedEdit": 3,
+            "noEditAttempt": 6,
+            "differentOperationResidual": 2,
+            "lookupFailedWithoutEdit": 1
+          }
+        }
+      },
+      "loss": {
+        "lost": 0,
+        "overwritten": 0,
+        "wrongLabels": 1,
+        "unrelated": 7,
+        "extraNodes": 7,
+        "extraArrows": 3,
+        "reversed": 1
+      },
+      "calls": {
+        "receipts": 506,
+        "emitted": 506,
+        "repeatedRejections": 10,
+        "resolutionOverride": 21,
+        "runs": 200,
+        "decoderDecisions": 696
+      },
+      "receiptStatus": {
+        "changed": 199,
+        "found": 227,
+        "missing": 26,
+        "failed": 11,
+        "skipped": 10,
+        "question": 26,
+        "done": 3,
+        "ambiguous": 4
+      },
+      "lookup": {
+        "found": 227,
+        "usable": 227,
+        "missing": 26,
+        "ambiguous": 4
+      },
+      "hints": {
+        "all": {
+          "both": 150,
+          "compared": 180,
+          "hintOnly": 3,
+          "override.hintOnly": 3,
+          "appliedOnly": 16,
+          "override.appliedOnly": 16,
+          "neither": 11
+        },
+        "name": {
+          "both": 51,
+          "compared": 59,
+          "appliedOnly": 2,
+          "override.appliedOnly": 2,
+          "hintOnly": 1,
+          "override.hintOnly": 1,
+          "neither": 5
+        },
+        "property": {
+          "hintOnly": 2,
+          "compared": 46,
+          "override.hintOnly": 2,
+          "both": 38,
+          "appliedOnly": 2,
+          "override.appliedOnly": 2,
+          "neither": 4
+        },
+        "arrow": {
+          "both": 42,
+          "compared": 56,
+          "appliedOnly": 12,
+          "override.appliedOnly": 12,
+          "neither": 2
+        },
+        "size": {
+          "both": 19,
+          "compared": 19
+        }
+      },
+      "writes": {
+        "tool.draw-node": {
+          "changed": 41,
+          "committed": 41,
+          "failed": 1
+        },
+        "tool.draw-set": {
+          "changed": 72,
+          "committed": 72,
+          "failed": 1
+        },
+        "tool.draw-arrow": {
+          "changed": 57,
+          "committed": 57,
+          "failed": 6
+        },
+        "tool.draw-scale": {
+          "changed": 4,
+          "committed": 4,
+          "failed": 3
+        },
+        "tool.draw-rename": {
+          "changed": 25,
+          "committed": 25
+        }
+      }
+    },
+    "controls": {
+      "messages": {
+        "n": 100,
+        "strict": 77,
+        "exactState": 80,
+        "unclean": 5,
+        "uninvoked": 0,
+        "failure": 0,
+        "changed": 69,
+        "visitorCompatible": 79,
+        "exactButUnclean": 3,
+        "allGoalsMetButNotStrict": 11,
+        "missedAny": 12,
+        "multipleMisses": 0,
+        "missedAll": 12,
+        "partialHits": 0,
+        "missedWithoutChange": 7,
+        "tiedAssignments": 0,
+        "uncertainMiss": 0,
+        "noEditAttempt": 5,
+        "fewerAttemptsThanGoals": 5,
+        "operationShortfall": 7,
+        "shortfallWithFailedLookup": 4,
+        "shortfallClean": 6,
+        "shortfallWithoutFailedLookup": 3,
+        "dependencyAndEarlierMiss": 0,
+        "unusableLookup": 19,
+        "unclaimedLookup": 20,
+        "clarification": 19,
+        "wrongValues": 1,
+        "unexpected": 12,
+        "material": 10,
+        "dataLoss": 0,
+        "missedAndUnexpected": 4,
+        "noEditRequestedChanged": 6,
+        "unassignedChange": 8
+      },
+      "goals": {
+        "requested": 70,
+        "hits": 58,
+        "missed": 12,
+        "annotatedAmbiguous": 0,
+        "dependent": 0,
+        "dependentMiss": 0,
+        "earlierFailure": 0,
+        "missAfterFailure": 0,
+        "missWithoutCreatedObject": 0,
+        "hitWithoutUniqueExactReceipt": 0
+      },
+      "capacity": {
+        "requested": 70,
+        "attempted": 65,
+        "operation": 63,
+        "committed": 62,
+        "field": 60,
+        "target": 59,
+        "receipt": 58,
+        "shortfallWithFailedLookup": 4,
+        "shortfallWithoutFailedLookup": 3
+      },
+      "reasons": {
+        "wrongField": 2,
+        "lookupFailedWithoutEdit": 4,
+        "wrongValue": 1,
+        "noEditAttempt": 1,
+        "uncommittedEdit": 1,
+        "reversedEndpoints": 1,
+        "differentOperationResidual": 2
+      },
+      "intervals": {
+        "wrongField": {
+          "min": 2,
+          "max": 2
+        },
+        "lookupFailedWithoutEdit": {
+          "min": 4,
+          "max": 4
+        },
+        "wrongValue": {
+          "min": 1,
+          "max": 1
+        },
+        "noEditAttempt": {
+          "min": 1,
+          "max": 1
+        },
+        "uncommittedEdit": {
+          "min": 1,
+          "max": 1
+        },
+        "reversedEndpoints": {
+          "min": 1,
+          "max": 1
+        },
+        "differentOperationResidual": {
+          "min": 2,
+          "max": 2
+        }
+      },
+      "perKind": {
+        "colour": {
+          "requested": 14,
+          "hits": 11,
+          "misses": {
+            "wrongField": 2,
+            "wrongValue": 1
+          }
+        },
+        "arrow": {
+          "requested": 14,
+          "hits": 11,
+          "misses": {
+            "lookupFailedWithoutEdit": 2,
+            "reversedEndpoints": 1
+          }
+        },
+        "rename": {
+          "requested": 14,
+          "hits": 12,
+          "misses": {
+            "lookupFailedWithoutEdit": 1,
+            "differentOperationResidual": 1
+          }
+        },
+        "size": {
+          "requested": 14,
+          "hits": 10,
+          "misses": {
+            "lookupFailedWithoutEdit": 1,
+            "noEditAttempt": 1,
+            "uncommittedEdit": 1,
+            "differentOperationResidual": 1
+          }
+        },
+        "node": {
+          "requested": 14,
+          "hits": 14,
+          "misses": {}
+        }
+      },
+      "loss": {
+        "lost": 0,
+        "overwritten": 0,
+        "wrongLabels": 0,
+        "unrelated": 0,
+        "extraNodes": 4,
+        "extraArrows": 7,
+        "reversed": 1
+      },
+      "calls": {
+        "receipts": 207,
+        "emitted": 207,
+        "repeatedRejections": 5,
+        "resolutionOverride": 2,
+        "runs": 101,
+        "decoderDecisions": 303
+      },
+      "receiptStatus": {
+        "found": 79,
+        "changed": 72,
+        "missing": 19,
+        "question": 18,
+        "done": 9,
+        "failed": 5,
+        "skipped": 5
+      },
+      "lookup": {
+        "found": 79,
+        "usable": 79,
+        "missing": 19
+      },
+      "hints": {
+        "all": {
+          "hintOnly": 1,
+          "compared": 54,
+          "override.hintOnly": 1,
+          "both": 49,
+          "neither": 3,
+          "appliedOnly": 1,
+          "override.appliedOnly": 1
+        },
+        "property": {
+          "hintOnly": 1,
+          "compared": 14,
+          "override.hintOnly": 1,
+          "both": 11,
+          "neither": 2
+        },
+        "arrow": {
+          "both": 10,
+          "compared": 12,
+          "appliedOnly": 1,
+          "override.appliedOnly": 1,
+          "neither": 1
+        },
+        "name": {
+          "both": 26,
+          "compared": 26
+        },
+        "size": {
+          "both": 2,
+          "compared": 2
+        }
+      },
+      "writes": {
+        "tool.draw-set": {
+          "changed": 16,
+          "committed": 16
+        },
+        "tool.draw-arrow": {
+          "changed": 18,
+          "committed": 18,
+          "unassigned": 6,
+          "failed": 1
+        },
+        "tool.draw-rename": {
+          "changed": 12,
+          "committed": 12
+        },
+        "tool.draw-scale": {
+          "changed": 8,
+          "committed": 8,
+          "failed": 1
+        },
+        "tool.draw-node": {
+          "changed": 18,
+          "committed": 18,
+          "unassigned": 3,
+          "failed": 3
+        }
+      }
+    }
+  },
+  "byNumberOfGoals": {
+    "none": {
+      "messages": {
+        "n": 30,
+        "strict": 21,
+        "exactState": 24,
+        "unclean": 3,
+        "uninvoked": 0,
+        "failure": 0,
+        "changed": 6,
+        "visitorCompatible": 21,
+        "exactButUnclean": 3,
+        "allGoalsMetButNotStrict": 9,
+        "missedAny": 0,
+        "multipleMisses": 0,
+        "missedAll": 0,
+        "partialHits": 0,
+        "missedWithoutChange": 0,
+        "tiedAssignments": 0,
+        "uncertainMiss": 0,
+        "noEditAttempt": 0,
+        "fewerAttemptsThanGoals": 0,
+        "operationShortfall": 0,
+        "shortfallWithFailedLookup": 0,
+        "shortfallClean": 0,
+        "shortfallWithoutFailedLookup": 0,
+        "dependencyAndEarlierMiss": 0,
+        "unusableLookup": 14,
+        "unclaimedLookup": 15,
+        "clarification": 13,
+        "wrongValues": 0,
+        "unexpected": 6,
+        "material": 6,
+        "dataLoss": 0,
+        "missedAndUnexpected": 0,
+        "noEditRequestedChanged": 6,
+        "unassignedChange": 6
+      },
+      "goals": {
+        "requested": 0,
+        "hits": 0,
+        "missed": 0
+      },
+      "capacity": {
+        "requested": 0,
+        "attempted": 0,
+        "operation": 0,
+        "committed": 0,
+        "field": 0,
+        "target": 0,
+        "receipt": 0,
+        "shortfallWithFailedLookup": 0,
+        "shortfallWithoutFailedLookup": 0
+      },
+      "reasons": {},
+      "intervals": {},
+      "perKind": {},
+      "loss": {
+        "lost": 0,
+        "overwritten": 0,
+        "wrongLabels": 0,
+        "unrelated": 0,
+        "extraNodes": 0,
+        "extraArrows": 6,
+        "reversed": 0
+      },
+      "calls": {
+        "receipts": 64,
+        "emitted": 64,
+        "repeatedRejections": 3,
+        "resolutionOverride": 0,
+        "runs": 30,
+        "decoderDecisions": 91
+      },
+      "receiptStatus": {
+        "found": 17,
+        "changed": 6,
+        "missing": 14,
+        "question": 13,
+        "done": 8,
+        "failed": 3,
+        "skipped": 3
+      },
+      "lookup": {
+        "found": 17,
+        "usable": 17,
+        "missing": 14
+      },
+      "hints": {},
+      "writes": {
+        "tool.draw-arrow": {
+          "changed": 6,
+          "committed": 6,
+          "unassigned": 6,
+          "failed": 1
+        },
+        "tool.draw-node": {
+          "failed": 2
+        }
+      }
+    },
+    "single": {
+      "messages": {
+        "n": 70,
+        "strict": 56,
+        "exactState": 56,
+        "unclean": 2,
+        "uninvoked": 0,
+        "failure": 0,
+        "changed": 63,
+        "visitorCompatible": 58,
+        "exactButUnclean": 0,
+        "allGoalsMetButNotStrict": 2,
+        "missedAny": 12,
+        "multipleMisses": 0,
+        "missedAll": 12,
+        "partialHits": 0,
+        "missedWithoutChange": 7,
+        "tiedAssignments": 0,
+        "uncertainMiss": 0,
+        "noEditAttempt": 5,
+        "fewerAttemptsThanGoals": 5,
+        "operationShortfall": 7,
+        "shortfallWithFailedLookup": 4,
+        "shortfallClean": 6,
+        "shortfallWithoutFailedLookup": 3,
+        "dependencyAndEarlierMiss": 0,
+        "unusableLookup": 5,
+        "unclaimedLookup": 5,
+        "clarification": 6,
+        "wrongValues": 1,
+        "unexpected": 6,
+        "material": 4,
+        "dataLoss": 0,
+        "missedAndUnexpected": 4,
+        "noEditRequestedChanged": 0,
+        "unassignedChange": 2
+      },
+      "goals": {
+        "requested": 70,
+        "hits": 58,
+        "missed": 12,
+        "annotatedAmbiguous": 0,
+        "dependent": 0,
+        "dependentMiss": 0,
+        "earlierFailure": 0,
+        "missAfterFailure": 0,
+        "missWithoutCreatedObject": 0,
+        "hitWithoutUniqueExactReceipt": 0
+      },
+      "capacity": {
+        "requested": 70,
+        "attempted": 65,
+        "operation": 63,
+        "committed": 62,
+        "field": 60,
+        "target": 59,
+        "receipt": 58,
+        "shortfallWithFailedLookup": 4,
+        "shortfallWithoutFailedLookup": 3
+      },
+      "reasons": {
+        "wrongField": 2,
+        "lookupFailedWithoutEdit": 4,
+        "wrongValue": 1,
+        "noEditAttempt": 1,
+        "uncommittedEdit": 1,
+        "reversedEndpoints": 1,
+        "differentOperationResidual": 2
+      },
+      "intervals": {
+        "wrongField": {
+          "min": 2,
+          "max": 2
+        },
+        "lookupFailedWithoutEdit": {
+          "min": 4,
+          "max": 4
+        },
+        "wrongValue": {
+          "min": 1,
+          "max": 1
+        },
+        "noEditAttempt": {
+          "min": 1,
+          "max": 1
+        },
+        "uncommittedEdit": {
+          "min": 1,
+          "max": 1
+        },
+        "reversedEndpoints": {
+          "min": 1,
+          "max": 1
+        },
+        "differentOperationResidual": {
+          "min": 2,
+          "max": 2
+        }
+      },
+      "perKind": {
+        "colour": {
+          "requested": 14,
+          "hits": 11,
+          "misses": {
+            "wrongField": 2,
+            "wrongValue": 1
+          }
+        },
+        "arrow": {
+          "requested": 14,
+          "hits": 11,
+          "misses": {
+            "lookupFailedWithoutEdit": 2,
+            "reversedEndpoints": 1
+          }
+        },
+        "rename": {
+          "requested": 14,
+          "hits": 12,
+          "misses": {
+            "lookupFailedWithoutEdit": 1,
+            "differentOperationResidual": 1
+          }
+        },
+        "size": {
+          "requested": 14,
+          "hits": 10,
+          "misses": {
+            "lookupFailedWithoutEdit": 1,
+            "noEditAttempt": 1,
+            "uncommittedEdit": 1,
+            "differentOperationResidual": 1
+          }
+        },
+        "node": {
+          "requested": 14,
+          "hits": 14,
+          "misses": {}
+        }
+      },
+      "loss": {
+        "lost": 0,
+        "overwritten": 0,
+        "wrongLabels": 0,
+        "unrelated": 0,
+        "extraNodes": 4,
+        "extraArrows": 1,
+        "reversed": 1
+      },
+      "calls": {
+        "receipts": 143,
+        "emitted": 143,
+        "repeatedRejections": 2,
+        "resolutionOverride": 2,
+        "runs": 71,
+        "decoderDecisions": 212
+      },
+      "receiptStatus": {
+        "found": 62,
+        "changed": 66,
+        "missing": 5,
+        "question": 5,
+        "done": 1,
+        "failed": 2,
+        "skipped": 2
+      },
+      "lookup": {
+        "found": 62,
+        "usable": 62,
+        "missing": 5
+      },
+      "hints": {
+        "all": {
+          "hintOnly": 1,
+          "compared": 54,
+          "override.hintOnly": 1,
+          "both": 49,
+          "neither": 3,
+          "appliedOnly": 1,
+          "override.appliedOnly": 1
+        },
+        "property": {
+          "hintOnly": 1,
+          "compared": 14,
+          "override.hintOnly": 1,
+          "both": 11,
+          "neither": 2
+        },
+        "arrow": {
+          "both": 10,
+          "compared": 12,
+          "appliedOnly": 1,
+          "override.appliedOnly": 1,
+          "neither": 1
+        },
+        "name": {
+          "both": 26,
+          "compared": 26
+        },
+        "size": {
+          "both": 2,
+          "compared": 2
+        }
+      },
+      "writes": {
+        "tool.draw-set": {
+          "changed": 16,
+          "committed": 16
+        },
+        "tool.draw-arrow": {
+          "changed": 12,
+          "committed": 12
+        },
+        "tool.draw-rename": {
+          "changed": 12,
+          "committed": 12
+        },
+        "tool.draw-scale": {
+          "changed": 8,
+          "committed": 8,
+          "failed": 1
+        },
+        "tool.draw-node": {
+          "changed": 18,
+          "committed": 18,
+          "unassigned": 3,
+          "failed": 1
+        }
+      }
+    },
+    "multiple": {
+      "messages": {
+        "n": 200,
+        "strict": 73,
+        "exactState": 75,
+        "unclean": 28,
+        "uninvoked": 0,
+        "failure": 0,
+        "changed": 185,
+        "visitorCompatible": 76,
+        "exactButUnclean": 2,
+        "allGoalsMetButNotStrict": 2,
+        "missedAny": 125,
+        "multipleMisses": 63,
+        "missedAll": 27,
+        "partialHits": 98,
+        "missedWithoutChange": 15,
+        "tiedAssignments": 40,
+        "uncertainMiss": 40,
+        "noEditAttempt": 11,
+        "fewerAttemptsThanGoals": 96,
+        "operationShortfall": 106,
+        "shortfallWithFailedLookup": 45,
+        "shortfallClean": 85,
+        "shortfallWithoutFailedLookup": 61,
+        "dependencyAndEarlierMiss": 28,
+        "unusableLookup": 46,
+        "unclaimedLookup": 48,
+        "clarification": 57,
+        "wrongValues": 13,
+        "unexpected": 28,
+        "material": 35,
+        "dataLoss": 2,
+        "missedAndUnexpected": 28,
+        "noEditRequestedChanged": 0,
+        "unassignedChange": 0
+      },
+      "goals": {
+        "requested": 574,
+        "hits": 366,
+        "missed": 208,
+        "annotatedAmbiguous": 2,
+        "dependent": 197,
+        "dependentMiss": 94,
+        "earlierFailure": 51,
+        "missAfterFailure": 38,
+        "missWithoutCreatedObject": 9,
+        "hitWithoutUniqueExactReceipt": 6
+      },
+      "capacity": {
+        "requested": 574,
+        "attempted": 439,
+        "operation": 425,
+        "committed": 407,
+        "field": 401,
+        "target": 385,
+        "receipt": 366,
+        "shortfallWithFailedLookup": 75,
+        "shortfallWithoutFailedLookup": 74
+      },
+      "reasons": {
+        "noEditAttempt": 47,
+        "wrongValue": 13,
+        "uncommittedEdit": 11,
+        "uncertainAlignment": 90,
+        "wrongEndpoints": 2,
+        "lookupFailedWithoutEdit": 17,
+        "differentOperationResidual": 8,
+        "differentOperationOnSubject": 3,
+        "wrongNewLabel": 6,
+        "lookupWithoutEdit": 2,
+        "wrongField": 4,
+        "uncommittedAfterLookupFailure": 1,
+        "missingCreatedObject": 1,
+        "reversedEndpoints": 1,
+        "wrongSubject": 2
+      },
+      "intervals": {
+        "noEditAttempt": {
+          "min": 83,
+          "max": 85
+        },
+        "wrongValue": {
+          "min": 13,
+          "max": 13
+        },
+        "uncommittedEdit": {
+          "min": 11,
+          "max": 15
+        },
+        "differentOperationOnSubject": {
+          "min": 3,
+          "max": 20
+        },
+        "wrongEndpoints": {
+          "min": 4,
+          "max": 4
+        },
+        "lookupFailedWithoutEdit": {
+          "min": 41,
+          "max": 47
+        },
+        "differentOperationResidual": {
+          "min": 11,
+          "max": 11
+        },
+        "wrongNewLabel": {
+          "min": 6,
+          "max": 6
+        },
+        "wrongSubject": {
+          "min": 3,
+          "max": 9
+        },
+        "lookupWithoutEdit": {
+          "min": 3,
+          "max": 4
+        },
+        "wrongField": {
+          "min": 4,
+          "max": 6
+        },
+        "uncommittedAfterLookupFailure": {
+          "min": 3,
+          "max": 3
+        },
+        "missingCreatedObject": {
+          "min": 2,
+          "max": 2
+        },
+        "reversedEndpoints": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "perKind": {
+        "colour": {
+          "requested": 129,
+          "hits": 86,
+          "misses": {
+            "noEditAttempt": 7,
+            "lookupFailedWithoutEdit": 8,
+            "uncertainAlignment": 17,
+            "differentOperationOnSubject": 2,
+            "wrongValue": 1,
+            "lookupWithoutEdit": 1,
+            "wrongField": 4,
+            "missingCreatedObject": 1,
+            "wrongSubject": 2
+          }
+        },
+        "arrow": {
+          "requested": 155,
+          "hits": 96,
+          "misses": {
+            "uncertainAlignment": 35,
+            "wrongEndpoints": 2,
+            "differentOperationOnSubject": 1,
+            "lookupFailedWithoutEdit": 4,
+            "uncommittedEdit": 1,
+            "uncommittedAfterLookupFailure": 1,
+            "noEditAttempt": 13,
+            "reversedEndpoints": 1,
+            "differentOperationResidual": 1
+          }
+        },
+        "size": {
+          "requested": 103,
+          "hits": 58,
+          "misses": {
+            "noEditAttempt": 8,
+            "uncommittedEdit": 10,
+            "differentOperationResidual": 7,
+            "uncertainAlignment": 17,
+            "lookupWithoutEdit": 1,
+            "wrongValue": 1,
+            "lookupFailedWithoutEdit": 1
+          }
+        },
+        "rename": {
+          "requested": 94,
+          "hits": 47,
+          "misses": {
+            "wrongValue": 11,
+            "noEditAttempt": 15,
+            "uncertainAlignment": 18,
+            "lookupFailedWithoutEdit": 3
+          }
+        },
+        "node": {
+          "requested": 93,
+          "hits": 79,
+          "misses": {
+            "lookupFailedWithoutEdit": 1,
+            "wrongNewLabel": 6,
+            "noEditAttempt": 4,
+            "uncertainAlignment": 3
+          }
+        }
+      },
+      "loss": {
+        "lost": 0,
+        "overwritten": 2,
+        "wrongLabels": 11,
+        "unrelated": 8,
+        "extraNodes": 12,
+        "extraArrows": 6,
+        "reversed": 1
+      },
+      "calls": {
+        "receipts": 1038,
+        "emitted": 1038,
+        "repeatedRejections": 24,
+        "resolutionOverride": 26,
+        "runs": 421,
+        "decoderDecisions": 1435
+      },
+      "receiptStatus": {
+        "found": 466,
+        "changed": 415,
+        "failed": 27,
+        "skipped": 24,
+        "missing": 45,
+        "question": 48,
+        "ambiguous": 7,
+        "answer": 3,
+        "done": 3
+      },
+      "lookup": {
+        "found": 466,
+        "usable": 466,
+        "missing": 45,
+        "ambiguous": 7
+      },
+      "hints": {
+        "all": {
+          "both": 337,
+          "compared": 385,
+          "neither": 24,
+          "appliedOnly": 21,
+          "override.appliedOnly": 20,
+          "hintOnly": 3,
+          "override.hintOnly": 3
+        },
+        "property": {
+          "both": 85,
+          "compared": 95,
+          "appliedOnly": 3,
+          "neither": 5,
+          "hintOnly": 2,
+          "override.hintOnly": 2,
+          "override.appliedOnly": 2
+        },
+        "arrow": {
+          "both": 83,
+          "compared": 99,
+          "neither": 3,
+          "appliedOnly": 13,
+          "override.appliedOnly": 13
+        },
+        "name": {
+          "neither": 16,
+          "compared": 137,
+          "both": 115,
+          "appliedOnly": 5,
+          "override.appliedOnly": 5,
+          "hintOnly": 1,
+          "override.hintOnly": 1
+        },
+        "size": {
+          "both": 54,
+          "compared": 54
+        }
+      },
+      "writes": {
+        "tool.draw-set": {
+          "changed": 158,
+          "committed": 158,
+          "failed": 2
+        },
+        "tool.draw-arrow": {
+          "changed": 102,
+          "committed": 102,
+          "failed": 10
+        },
+        "tool.draw-rename": {
+          "changed": 60,
+          "committed": 60
+        },
+        "tool.draw-node": {
+          "changed": 90,
+          "committed": 90,
+          "failed": 4
+        },
+        "tool.draw-scale": {
+          "failed": 11,
+          "changed": 4,
+          "committed": 4
+        },
+        "tool.draw-copy": {
+          "changed": 1,
+          "committed": 1
+        }
+      }
+    }
+  },
+  "runsComparedWithGoals": {
+    "fewer": {
+      "messages": {
+        "n": 109,
+        "strict": 22,
+        "exactState": 23,
+        "unclean": 18,
+        "uninvoked": 0,
+        "failure": 0,
+        "changed": 96,
+        "visitorCompatible": 22,
+        "exactButUnclean": 1,
+        "allGoalsMetButNotStrict": 1,
+        "missedAny": 86,
+        "multipleMisses": 54,
+        "missedAll": 22,
+        "partialHits": 64,
+        "missedWithoutChange": 13,
+        "tiedAssignments": 36,
+        "uncertainMiss": 36,
+        "noEditAttempt": 9,
+        "fewerAttemptsThanGoals": 77,
+        "operationShortfall": 79,
+        "shortfallWithFailedLookup": 29,
+        "shortfallClean": 63,
+        "shortfallWithoutFailedLookup": 50,
+        "dependencyAndEarlierMiss": 22,
+        "unusableLookup": 29,
+        "unclaimedLookup": 29,
+        "clarification": 34,
+        "wrongValues": 10,
+        "unexpected": 16,
+        "material": 23,
+        "dataLoss": 2,
+        "missedAndUnexpected": 16,
+        "noEditRequestedChanged": 0,
+        "unassignedChange": 0
+      },
+      "goals": {
+        "requested": 315,
+        "hits": 156,
+        "missed": 159,
+        "annotatedAmbiguous": 1,
+        "dependent": 122,
+        "dependentMiss": 77,
+        "earlierFailure": 41,
+        "missAfterFailure": 31,
+        "missWithoutCreatedObject": 7,
+        "hitWithoutUniqueExactReceipt": 5
+      },
+      "capacity": {
+        "requested": 315,
+        "attempted": 202,
+        "operation": 197,
+        "committed": 184,
+        "field": 182,
+        "target": 169,
+        "receipt": 156,
+        "shortfallWithFailedLookup": 55,
+        "shortfallWithoutFailedLookup": 63
+      },
+      "reasons": {
+        "noEditAttempt": 46,
+        "wrongValue": 10,
+        "uncertainAlignment": 83,
+        "wrongEndpoints": 1,
+        "uncommittedEdit": 6,
+        "lookupFailedWithoutEdit": 5,
+        "differentOperationResidual": 2,
+        "uncommittedAfterLookupFailure": 1,
+        "wrongNewLabel": 3,
+        "wrongSubject": 2
+      },
+      "intervals": {
+        "noEditAttempt": {
+          "min": 82,
+          "max": 84
+        },
+        "wrongValue": {
+          "min": 10,
+          "max": 10
+        },
+        "uncommittedEdit": {
+          "min": 6,
+          "max": 10
+        },
+        "differentOperationOnSubject": {
+          "min": 0,
+          "max": 16
+        },
+        "wrongEndpoints": {
+          "min": 3,
+          "max": 3
+        },
+        "wrongSubject": {
+          "min": 3,
+          "max": 9
+        },
+        "lookupFailedWithoutEdit": {
+          "min": 24,
+          "max": 28
+        },
+        "differentOperationResidual": {
+          "min": 5,
+          "max": 5
+        },
+        "lookupWithoutEdit": {
+          "min": 1,
+          "max": 1
+        },
+        "uncommittedAfterLookupFailure": {
+          "min": 3,
+          "max": 3
+        },
+        "wrongNewLabel": {
+          "min": 3,
+          "max": 3
+        },
+        "wrongField": {
+          "min": 0,
+          "max": 2
+        },
+        "missingCreatedObject": {
+          "min": 1,
+          "max": 1
+        }
+      },
+      "perKind": {
+        "colour": {
+          "requested": 73,
+          "hits": 44,
+          "misses": {
+            "noEditAttempt": 7,
+            "uncertainAlignment": 15,
+            "lookupFailedWithoutEdit": 4,
+            "wrongValue": 1,
+            "wrongSubject": 2
+          }
+        },
+        "arrow": {
+          "requested": 90,
+          "hits": 39,
+          "misses": {
+            "uncertainAlignment": 34,
+            "wrongEndpoints": 1,
+            "lookupFailedWithoutEdit": 1,
+            "uncommittedEdit": 1,
+            "uncommittedAfterLookupFailure": 1,
+            "noEditAttempt": 12,
+            "differentOperationResidual": 1
+          }
+        },
+        "size": {
+          "requested": 54,
+          "hits": 23,
+          "misses": {
+            "noEditAttempt": 8,
+            "uncertainAlignment": 16,
+            "uncommittedEdit": 5,
+            "differentOperationResidual": 1,
+            "wrongValue": 1
+          }
+        },
+        "rename": {
+          "requested": 57,
+          "hits": 19,
+          "misses": {
+            "wrongValue": 8,
+            "noEditAttempt": 15,
+            "uncertainAlignment": 15
+          }
+        },
+        "node": {
+          "requested": 41,
+          "hits": 31,
+          "misses": {
+            "noEditAttempt": 4,
+            "uncertainAlignment": 3,
+            "wrongNewLabel": 3
+          }
+        }
+      },
+      "loss": {
+        "lost": 0,
+        "overwritten": 2,
+        "wrongLabels": 8,
+        "unrelated": 7,
+        "extraNodes": 5,
+        "extraArrows": 4,
+        "reversed": 0
+      },
+      "calls": {
+        "receipts": 494,
+        "emitted": 494,
+        "repeatedRejections": 15,
+        "resolutionOverride": 14,
+        "runs": 159,
+        "decoderDecisions": 638
+      },
+      "receiptStatus": {
+        "found": 215,
+        "changed": 187,
+        "failed": 16,
+        "skipped": 15,
+        "ambiguous": 4,
+        "question": 28,
+        "missing": 28,
+        "answer": 1
+      },
+      "lookup": {
+        "found": 215,
+        "usable": 215,
+        "ambiguous": 4,
+        "missing": 28
+      },
+      "hints": {
+        "all": {
+          "both": 140,
+          "compared": 165,
+          "neither": 14,
+          "appliedOnly": 10,
+          "override.appliedOnly": 10,
+          "hintOnly": 1,
+          "override.hintOnly": 1
+        },
+        "property": {
+          "both": 44,
+          "compared": 48,
+          "neither": 3,
+          "appliedOnly": 1,
+          "override.appliedOnly": 1
+        },
+        "arrow": {
+          "both": 31,
+          "compared": 40,
+          "neither": 1,
+          "appliedOnly": 8,
+          "override.appliedOnly": 8
+        },
+        "name": {
+          "neither": 10,
+          "compared": 56,
+          "both": 44,
+          "hintOnly": 1,
+          "override.hintOnly": 1,
+          "appliedOnly": 1,
+          "override.appliedOnly": 1
+        },
+        "size": {
+          "both": 21,
+          "compared": 21
+        }
+      },
+      "writes": {
+        "tool.draw-set": {
+          "changed": 76,
+          "committed": 76,
+          "failed": 2
+        },
+        "tool.draw-arrow": {
+          "changed": 43,
+          "committed": 43,
+          "failed": 8
+        },
+        "tool.draw-rename": {
+          "changed": 29,
+          "committed": 29
+        },
+        "tool.draw-node": {
+          "changed": 36,
+          "committed": 36,
+          "failed": 2
+        },
+        "tool.draw-scale": {
+          "failed": 4,
+          "changed": 3,
+          "committed": 3
+        }
+      }
+    },
+    "equal": {
+      "messages": {
+        "n": 157,
+        "strict": 104,
+        "exactState": 105,
+        "unclean": 12,
+        "uninvoked": 0,
+        "failure": 0,
+        "changed": 148,
+        "visitorCompatible": 109,
+        "exactButUnclean": 1,
+        "allGoalsMetButNotStrict": 3,
+        "missedAny": 50,
+        "multipleMisses": 9,
+        "missedAll": 17,
+        "partialHits": 33,
+        "missedWithoutChange": 9,
+        "tiedAssignments": 3,
+        "uncertainMiss": 3,
+        "noEditAttempt": 7,
+        "fewerAttemptsThanGoals": 23,
+        "operationShortfall": 33,
+        "shortfallWithFailedLookup": 19,
+        "shortfallClean": 27,
+        "shortfallWithoutFailedLookup": 14,
+        "dependencyAndEarlierMiss": 6,
+        "unusableLookup": 19,
+        "unclaimedLookup": 21,
+        "clarification": 26,
+        "wrongValues": 4,
+        "unexpected": 18,
+        "material": 16,
+        "dataLoss": 0,
+        "missedAndUnexpected": 16,
+        "noEditRequestedChanged": 0,
+        "unassignedChange": 2
+      },
+      "goals": {
+        "requested": 319,
+        "hits": 259,
+        "missed": 60,
+        "annotatedAmbiguous": 1,
+        "dependent": 70,
+        "dependentMiss": 17,
+        "earlierFailure": 8,
+        "missAfterFailure": 7,
+        "missWithoutCreatedObject": 2,
+        "hitWithoutUniqueExactReceipt": 1
+      },
+      "capacity": {
+        "requested": 319,
+        "attempted": 293,
+        "operation": 282,
+        "committed": 276,
+        "field": 270,
+        "target": 266,
+        "receipt": 259,
+        "shortfallWithFailedLookup": 23,
+        "shortfallWithoutFailedLookup": 14
+      },
+      "reasons": {
+        "uncommittedEdit": 6,
+        "lookupFailedWithoutEdit": 16,
+        "differentOperationResidual": 8,
+        "differentOperationOnSubject": 3,
+        "wrongNewLabel": 3,
+        "wrongValue": 4,
+        "lookupWithoutEdit": 2,
+        "wrongField": 6,
+        "noEditAttempt": 2,
+        "uncertainAlignment": 6,
+        "wrongEndpoints": 1,
+        "missingCreatedObject": 1,
+        "reversedEndpoints": 2
+      },
+      "intervals": {
+        "uncommittedEdit": {
+          "min": 6,
+          "max": 6
+        },
+        "lookupFailedWithoutEdit": {
+          "min": 21,
+          "max": 22
+        },
+        "differentOperationResidual": {
+          "min": 8,
+          "max": 8
+        },
+        "differentOperationOnSubject": {
+          "min": 3,
+          "max": 4
+        },
+        "wrongNewLabel": {
+          "min": 3,
+          "max": 3
+        },
+        "wrongValue": {
+          "min": 4,
+          "max": 4
+        },
+        "lookupWithoutEdit": {
+          "min": 2,
+          "max": 2
+        },
+        "wrongField": {
+          "min": 6,
+          "max": 6
+        },
+        "noEditAttempt": {
+          "min": 2,
+          "max": 2
+        },
+        "wrongEndpoints": {
+          "min": 1,
+          "max": 1
+        },
+        "missingCreatedObject": {
+          "min": 1,
+          "max": 1
+        },
+        "reversedEndpoints": {
+          "min": 2,
+          "max": 2
+        }
+      },
+      "perKind": {
+        "size": {
+          "requested": 61,
+          "hits": 43,
+          "misses": {
+            "uncommittedEdit": 6,
+            "differentOperationResidual": 7,
+            "lookupWithoutEdit": 1,
+            "uncertainAlignment": 1,
+            "lookupFailedWithoutEdit": 2,
+            "noEditAttempt": 1
+          }
+        },
+        "colour": {
+          "requested": 69,
+          "hits": 52,
+          "misses": {
+            "lookupFailedWithoutEdit": 4,
+            "differentOperationOnSubject": 2,
+            "lookupWithoutEdit": 1,
+            "wrongField": 6,
+            "missingCreatedObject": 1,
+            "uncertainAlignment": 2,
+            "wrongValue": 1
+          }
+        },
+        "node": {
+          "requested": 63,
+          "hits": 59,
+          "misses": {
+            "lookupFailedWithoutEdit": 1,
+            "wrongNewLabel": 3
+          }
+        },
+        "rename": {
+          "requested": 50,
+          "hits": 40,
+          "misses": {
+            "wrongValue": 3,
+            "lookupFailedWithoutEdit": 4,
+            "uncertainAlignment": 2,
+            "differentOperationResidual": 1
+          }
+        },
+        "arrow": {
+          "requested": 76,
+          "hits": 65,
+          "misses": {
+            "differentOperationOnSubject": 1,
+            "lookupFailedWithoutEdit": 5,
+            "noEditAttempt": 1,
+            "wrongEndpoints": 1,
+            "reversedEndpoints": 2,
+            "uncertainAlignment": 1
+          }
+        }
+      },
+      "loss": {
+        "lost": 0,
+        "overwritten": 0,
+        "wrongLabels": 3,
+        "unrelated": 1,
+        "extraNodes": 11,
+        "extraArrows": 3,
+        "reversed": 2
+      },
+      "calls": {
+        "receipts": 659,
+        "emitted": 659,
+        "repeatedRejections": 11,
+        "resolutionOverride": 13,
+        "runs": 319,
+        "decoderDecisions": 967
+      },
+      "receiptStatus": {
+        "found": 303,
+        "changed": 285,
+        "failed": 13,
+        "skipped": 11,
+        "missing": 19,
+        "question": 22,
+        "ambiguous": 3,
+        "answer": 2,
+        "done": 1
+      },
+      "lookup": {
+        "found": 303,
+        "usable": 303,
+        "missing": 19,
+        "ambiguous": 3
+      },
+      "hints": {
+        "all": {
+          "both": 238,
+          "compared": 265,
+          "neither": 13,
+          "appliedOnly": 11,
+          "override.appliedOnly": 10,
+          "hintOnly": 3,
+          "override.hintOnly": 3
+        },
+        "size": {
+          "both": 34,
+          "compared": 34
+        },
+        "property": {
+          "both": 51,
+          "compared": 59,
+          "appliedOnly": 1,
+          "hintOnly": 3,
+          "override.hintOnly": 3,
+          "neither": 4
+        },
+        "name": {
+          "both": 94,
+          "compared": 104,
+          "neither": 6,
+          "appliedOnly": 4,
+          "override.appliedOnly": 4
+        },
+        "arrow": {
+          "both": 59,
+          "compared": 68,
+          "appliedOnly": 6,
+          "override.appliedOnly": 6,
+          "neither": 3
+        }
+      },
+      "writes": {
+        "tool.draw-set": {
+          "changed": 95,
+          "committed": 95
+        },
+        "tool.draw-scale": {
+          "failed": 8,
+          "changed": 9,
+          "committed": 9
+        },
+        "tool.draw-node": {
+          "changed": 69,
+          "committed": 69,
+          "failed": 3,
+          "unassigned": 3
+        },
+        "tool.draw-rename": {
+          "changed": 43,
+          "committed": 43
+        },
+        "tool.draw-arrow": {
+          "changed": 68,
+          "committed": 68,
+          "failed": 2
+        },
+        "tool.draw-copy": {
+          "changed": 1,
+          "committed": 1
+        }
+      }
+    },
+    "more": {
+      "messages": {
+        "n": 4,
+        "strict": 3,
+        "exactState": 3,
+        "unclean": 0,
+        "uninvoked": 0,
+        "failure": 0,
+        "changed": 4,
+        "visitorCompatible": 3,
+        "exactButUnclean": 0,
+        "allGoalsMetButNotStrict": 0,
+        "missedAny": 1,
+        "multipleMisses": 0,
+        "missedAll": 0,
+        "partialHits": 1,
+        "missedWithoutChange": 0,
+        "tiedAssignments": 1,
+        "uncertainMiss": 1,
+        "noEditAttempt": 0,
+        "fewerAttemptsThanGoals": 1,
+        "operationShortfall": 1,
+        "shortfallWithFailedLookup": 1,
+        "shortfallClean": 1,
+        "shortfallWithoutFailedLookup": 0,
+        "dependencyAndEarlierMiss": 0,
+        "unusableLookup": 3,
+        "unclaimedLookup": 3,
+        "clarification": 3,
+        "wrongValues": 0,
+        "unexpected": 0,
+        "material": 0,
+        "dataLoss": 0,
+        "missedAndUnexpected": 0,
+        "noEditRequestedChanged": 0,
+        "unassignedChange": 0
+      },
+      "goals": {
+        "requested": 10,
+        "hits": 9,
+        "missed": 1,
+        "annotatedAmbiguous": 0,
+        "dependent": 5,
+        "dependentMiss": 0,
+        "earlierFailure": 2,
+        "missAfterFailure": 0,
+        "missWithoutCreatedObject": 0,
+        "hitWithoutUniqueExactReceipt": 0
+      },
+      "capacity": {
+        "requested": 10,
+        "attempted": 9,
+        "operation": 9,
+        "committed": 9,
+        "field": 9,
+        "target": 9,
+        "receipt": 9,
+        "shortfallWithFailedLookup": 1,
+        "shortfallWithoutFailedLookup": 0
+      },
+      "reasons": {
+        "uncertainAlignment": 1
+      },
+      "intervals": {
+        "lookupWithoutEdit": {
+          "min": 0,
+          "max": 1
+        },
+        "lookupFailedWithoutEdit": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "perKind": {
+        "node": {
+          "requested": 3,
+          "hits": 3,
+          "misses": {}
+        },
+        "arrow": {
+          "requested": 3,
+          "hits": 3,
+          "misses": {}
+        },
+        "rename": {
+          "requested": 1,
+          "hits": 0,
+          "misses": {
+            "uncertainAlignment": 1
+          }
+        },
+        "size": {
+          "requested": 2,
+          "hits": 2,
+          "misses": {}
+        },
+        "colour": {
+          "requested": 1,
+          "hits": 1,
+          "misses": {}
+        }
+      },
+      "loss": {
+        "lost": 0,
+        "overwritten": 0,
+        "wrongLabels": 0,
+        "unrelated": 0,
+        "extraNodes": 0,
+        "extraArrows": 0,
+        "reversed": 0
+      },
+      "calls": {
+        "receipts": 28,
+        "emitted": 28,
+        "repeatedRejections": 0,
+        "resolutionOverride": 1,
+        "runs": 14,
+        "decoderDecisions": 42
+      },
+      "receiptStatus": {
+        "missing": 3,
+        "question": 3,
+        "changed": 9,
+        "found": 10,
+        "done": 3
+      },
+      "lookup": {
+        "missing": 3,
+        "usable": 10,
+        "found": 10
+      },
+      "hints": {
+        "all": {
+          "both": 8,
+          "compared": 9,
+          "appliedOnly": 1,
+          "override.appliedOnly": 1
+        },
+        "name": {
+          "both": 3,
+          "compared": 3
+        },
+        "arrow": {
+          "both": 3,
+          "compared": 3
+        },
+        "size": {
+          "both": 1,
+          "compared": 1
+        },
+        "property": {
+          "appliedOnly": 1,
+          "compared": 2,
+          "override.appliedOnly": 1,
+          "both": 1
+        }
+      },
+      "writes": {
+        "tool.draw-node": {
+          "changed": 3,
+          "committed": 3
+        },
+        "tool.draw-arrow": {
+          "changed": 3,
+          "committed": 3
+        },
+        "tool.draw-set": {
+          "changed": 3,
+          "committed": 3
+        }
+      }
+    }
+  }
+}
