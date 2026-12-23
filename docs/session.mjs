@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=f8f599c001cc1238'
+import manifest from './build/manifest.mjs?v=135a8ed03fadf95a'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -13,6 +13,10 @@ async function load(name) {
   return bytes
 }
 export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',api,limits) {
+  if(mode==='wireVSS'){
+    const candidate=await import('./model-comparison/wire-c4307b3d014008e0/session.mjs?v=e9d07c093727fd0a')
+    return candidate.createSession(reader,spelling,stage,mode,api,limits)
+  }
   const external=mode==='apiLLM'
   if(!['toolVSS','wireVSS'].includes(mode)&&!(external&&manifest.active))throw Error('Select a response mode.')
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')

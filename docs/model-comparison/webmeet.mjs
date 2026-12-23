@@ -7,10 +7,19 @@ export default {
       "positions": 4096
     },
     "wireVSS": {
-      "version": "joint100",
-      "sha256": "f5691a0bbea6711449b616ac7cf7b76d93264b9cb1952477a46c35acba46c852",
-      "bytes": 6362771,
-      "positions": 4096
+      "version": "blend86",
+      "sha256": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9",
+      "bytes": 6854789,
+      "positions": 4096,
+      "partition": "boundary92",
+      "parameterRules": {
+        "name": true,
+        "property": true,
+        "arrow": true,
+        "size": true,
+        "lookup": true
+      },
+      "inputCondition": "input4"
     }
   },
   "frameworks": {
@@ -507,7 +516,7 @@ export default {
       ]
     }
   ],
-  "build": "38457fc001ec3ad0",
+  "build": "16d493a53016ae83",
   "modules": [
     "diagram",
     "profiling",

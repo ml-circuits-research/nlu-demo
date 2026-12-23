@@ -2,7 +2,7 @@ import {answerReset} from './reset-consent.mjs?v=a696f8c732c044f0'
 import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=556896a22c468de6'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
-import {readChatPreferences} from '../chat-preferences.mjs'
+import {readChatPreferences} from '../chat-preferences.mjs?v=5fc0acd4d3f71597'
 const $=q=>document.querySelector(q)
 const {items,files}=await (await fetch('./manifest.json',{cache:'no-cache'})).json()
 const describe={baseline:'60 operations',plain:'66 · without value types',typed:'66 · with value types'}
@@ -101,7 +101,7 @@ function open(p){
   p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker('./worker.mjs?v=a4be980853281172',{type:'module'})
+  const worker=p.worker=new Worker(selected==='twice-wireVSS-acdc41676d8a'?'./worker-c4307b3d014008e0.mjs?v=c059979cac063c7f':'./worker.mjs?v=a4be980853281172',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
@@ -147,6 +147,7 @@ function open(p){
         block(steps,'summary','API steps')
         block(steps,'pre',data.apiLines.join('\n'))
       }
+      if(data.receipts?.length)block(detail,'pre',JSON.stringify(data.receipts,null,2))
       const digest=external?apiProfile:files[selected==='toolLLM'?'gemma/model.json':selected+'.zip']
       const key=JSON.stringify([p.letter,p.count,model,digest,reply.textContent,calls,data.evidence,data.apiLines])
       if(!reviews.has(key)){

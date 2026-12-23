@@ -1,6 +1,7 @@
+import initialMode from './model-comparison/initial-mode.mjs?v=9a05334f572fd25c'
 import {languageGroups} from './translation.mjs?v=55fc5ac1af6419f1';
 export const chatPreferencesKey = 'circuit-chat.preferences';
-const defaults = Object.freeze({reader: 'rvss', spelling: 'browser', mode: 'toolVSS', language: 'en', profile: 'mini'});
+const defaults = Object.freeze({reader: 'rvss', spelling: 'browser', mode: initialMode, language: 'en', profile: 'mini'});
 export const localProfiles = ['mini', 'toolVSS', 'wireVSS'];
 const languages = Object.values(languageGroups).flat();
 const readers = ['rvss', 'brainvss'];

@@ -1,5 +1,5 @@
 export default {
-  "release": "38457fc001ec3ad0",
+  "release": "16d493a53016ae83",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -51,21 +51,50 @@ export default {
       "sha256": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189"
     },
     "wireVSS": {
-      "name": "twice-wireVSS-f5691a0bbea6",
+      "name": "twice-wireVSS-acdc41676d8a",
       "mode": "wireVSS",
       "arm": "typed",
       "variant": "twice",
-      "dataset": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
+      "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
       "joint": {
         "arm": "frozen",
+        "version": "blend86",
+        "positions": 4096,
         "settings": "interview.json",
         "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-        "positions": 4096,
-        "version": "joint100"
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "inputCondition": "input4",
+        "sourceOrder": true,
+        "nominalSpans": true,
+        "acknowledgement": true,
+        "composeKnowledge": true,
+        "partialResults": true,
+        "discussionFocus": true,
+        "parameterRules": {
+          "name": true,
+          "property": true,
+          "arrow": true,
+          "size": true,
+          "lookup": true
+        },
+        "reusePrefix": false,
+        "partition": {
+          "name": "boundary92",
+          "sources": {
+            "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+            "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+            "tests/lineage/simulation/boundary92/inputs.json": "a78ada291ea89591693049d09127bb4a4b4eed39f077cd69588891eb8a9b55ca",
+            "tests/lineage/simulation/boundary92/fit.json": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
+            "tests/lineage/simulation/boundary92/weights.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde"
+          }
+        }
       },
-      "label": "wireVSS · joint100",
-      "bytes": 6362771,
-      "sha256": "f5691a0bbea6711449b616ac7cf7b76d93264b9cb1952477a46c35acba46c852"
+      "label": "wireVSS · blend86 · boundary92",
+      "bytes": 6854789,
+      "sha256": "acdc41676d8abe9d8d7cc6b1192d003e8c325727df5829ad7e1ca92201ab16a9"
     }
   },
   "gemma": null,

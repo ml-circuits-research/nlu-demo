@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="./model-comparison/api-settings.css?v=e314c2b0fb2c9eda">
   <title>Settings · WebMeet Support</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=cd228d58d1360687">
-  <script type="module" src="./settings.mjs?v=e53d30597766703b"></script>
+  <script type="module" src="./settings.mjs?v=a39336183fd713da"></script>
 </head>
 <body>
 <header>
@@ -26,7 +26,7 @@
 <h2>Engine and input for new chats</h2>
 <div class="model-choice">
 <div><label for="mode">Engine</label>
-<select id="mode"><option value="wireVSS">wireVSS</option><option value="toolVSS">toolVSS</option><option value="apiLLM" hidden>apiLLM · External</option><option value="toolLLM">toolLLM</option></select></div>
+<select id="mode"><option value="wireVSS">wireVSS · blend86 · boundary92</option><option value="toolVSS">toolVSS</option><option value="apiLLM" hidden>apiLLM · External</option><option value="toolLLM">toolLLM</option></select></div>
 <div><label for="reader">Input format</label>
 <select id="reader" aria-describedby="reader-note"><option value="direct">NL Direct</option><option value="rvss">rVSS · syntax wires</option><option value="brainvss">brainVSS · syntax wires</option></select></div>
 </div>
@@ -49,7 +49,7 @@
   <button type="button" id="use-api" hidden></button>
   <a href="./model-comparison/">Compare models</a>
 </div>
-<p id="local-sizes">toolVSS (<span id="toolVSS-size"></span>, default), wireVSS (<span id="wireVSS-size"></span>)<span id="language-mention"> and toolLLM</span> handle chat and drawing. The selected engine and reader run in this browser.</p>
+<p id="local-sizes">toolVSS (<span id="toolVSS-size"></span>), wireVSS (<span id="wireVSS-size"></span>, default)<span id="language-mention"> and toolLLM</span> handle chat and drawing. The selected engine and reader run in this browser.</p>
 <p id="language-note" hidden>toolLLM downloads <strong id="model-size"></strong> of weights and a 10 MB runtime on first use. It reads your current message and the saved facts and drawing. The editor uses the syntax reader to verify values. This is a <a href="./build/gemma/Notice.txt">modified FunctionGemma model</a>. The <a href="./build/gemma/Terms.txt">Gemma Terms of Use</a>, including section 3.2 and the <a href="./build/gemma/Prohibited-Use.txt">Prohibited Use Policy</a>, apply to all use and distribution.</p>
 <label for="spell">Spelling</label>
 <select id="spell"><option value="browser" selected>Browser</option><option value="symbolic">Hybrid · symbolic-spell</option><option value="off">Off</option></select>
