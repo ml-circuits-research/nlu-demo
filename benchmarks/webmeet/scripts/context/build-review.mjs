@@ -1,3 +1,4 @@
+import {releasedLinks,writeLinks} from './learned-links.mjs'
 import {checkReview} from './review-route.mjs'
 // Generate a separate static tree. Never rewrite files in the public demo.
 import {readFile,writeFile,mkdir,cp,copyFile} from 'node:fs/promises'
@@ -48,6 +49,7 @@ const ordered=/^(order32|order33)-(repeat|scene|request)-(73[123])$/.exec(choice
 const transfer=/^transfer33-(order32|order33)-(73[123])$/.exec(choice)
 const inputCondition=reference||bulk||scoreFit?'input4':ordered||transfer||balanced||pointer?'input1':experiment?.[2]??['input1','input4','input5'].find(k=>choice===k+suffix)
 const cohort=inputCondition?'exchanges-v1':newer.get(choice)??(mixed.includes(choice)?'mixed-v1':agreed.includes(choice)?'consensus-v1':'lexical-v1')
+let links
 const arm=cohort==='lexical-v1'?choice:cohort==='history-v1'?choice.split('-')[0]:'frozen'
 assert(['wireVSS','toolVSS'].includes(mode)&&['frozen','copy','categories','uniform','distinct'].includes(arm))
 assert(/^[a-z0-9-]+$/.test(name))
@@ -65,6 +67,8 @@ const record=JSON.parse(await readFile(candidate+'.json'))
 const bytes=await readFile((pointer?join(repo,'models',mode,'weights/candidates',study,filename):registered||experiment?join(repo,'runs',...suffixPath):candidate)+'.zip')
 const hash=s=>createHash('sha256').update(s).digest('hex')
 assert.equal(hash(bytes),record.sha256)
+for(const kind of ['agreement','outcomes'])
+  assert.equal(Object.hasOwn(record.params,kind),studies[bulk?.[1]]?.kind===kind)
 assert.equal(record.params.arm,arm)
 for(const key of ['quantityMenu','quantityOverlay'])assert.equal(Object.hasOwn(record.params,key),counted)
 for(const key of ['relationMenu','relationOverlay'])assert.equal(Object.hasOwn(record.params,key),related)
@@ -147,6 +151,7 @@ if(inputCondition){
         }
         const study=studies[bulk[1]]
         if(study){
+          links=await releasedLinks(repo,study,JSON.parse(schedule),info)
           const log=join(repo,'tests/lineage/simulation')
           assert.equal(JSON.parse(schedule).control,hash(await readFile(join(log,study.control,'schedule.json'))))
           if(['contrast','position','history'].includes(study.kind))
@@ -239,6 +244,7 @@ for(const f of ['wireVMTools','models']){
   await cp(join(repo,f),join(studio,f),{recursive:true,filter:p=>
     !/\/(?:assets|training|weights|archive|__pycache__)$/.test(p)&&(!/\.[^/]+$/.test(p)||p.endsWith('.mjs'))})
 }
+if(links)await writeLinks(studio,links)
 // Opt-in tool comparison. Both builds use the same policy, schema and reader.
 // The reserved terms belong only to the isolated review directory.
 const vocabulary=process.env.WEBMEET_REVIEW_BOOK??'base'
