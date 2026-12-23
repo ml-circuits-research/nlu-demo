@@ -170,7 +170,8 @@ if(inputCondition){
           assert(p.inheritedPrefix&&p.joint.inheritedPrefix&&p.joint.composeKnowledge)
           const prior=JSON.parse(schedule).parent
           assert(bulk[1]==='blend86'?prior==='order74':['order74','blend86'].includes(prior))
-          assert.equal(parent,hash(await readFile(join(repo,'models/wireVSS/weights/candidates/mass38/wireVSS-mass38-'+prior+'-731.zip'))))
+          // A parent archive may be kept outside the repository. Its record, with the hash, stays in git.
+          assert.equal(parent,JSON.parse(await readFile(join(repo,'models/wireVSS/weights/candidates/mass38/wireVSS-mass38-'+prior+'-731.json'))).sha256)
         }
         if(info.intentTable){
           const folder=join(repo,'tests/lineage/simulation',bulk[1])
