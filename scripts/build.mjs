@@ -7,8 +7,24 @@ import {pathToFileURL} from 'node:url'
 import {createHash} from 'node:crypto'
 
 const dest=resolve(import.meta.dirname,'../docs')
-const webmeet=process.argv[2]==='--webmeet'
-const src=webmeet?dest:resolve(process.argv[2]||process.env.WIREVM_SITE||dest)
+const [command,argument,...extra]=process.argv.slice(2)
+const webmeet=command==='--webmeet'
+const blend=['--blend86','--check-blend86','--activate-blend86'].includes(command)
+const readOnly=command==='--verify'
+if(command?.startsWith('--'))assert(webmeet||blend||readOnly,'Unknown build option')
+if(blend)assert(argument&&!extra.length,'Supply one stage directory')
+if(readOnly)assert(!extra.length,'Supply one site directory')
+const stagePath=blend?resolve(argument):null
+if(command==='--blend86'){
+  const {rebuild}=await import('./staging99/release.mjs')
+  await rebuild(stagePath)
+}
+const src=blend?join(stagePath,'docs'):webmeet?dest:readOnly?resolve(argument||dest):resolve(command||process.env.WIREVM_SITE||dest)
+async function hostManifest(site){
+  const source=await readFile(join(site,'build/manifest.mjs'),'utf8')
+  assert(source.startsWith('export default '),'Expected a static host manifest')
+  return JSON.parse(source.slice('export default '.length))
+}
 async function checkFiles(root,files){
   for(const [name,asset] of Object.entries(files)){
     const path=resolve(root,name)
@@ -19,7 +35,8 @@ async function checkFiles(root,files){
   }
 }
 async function verify(site){
-  const {default:manifest}=await import(pathToFileURL(join(site,'build/manifest.mjs')))
+  const manifest=await hostManifest(site)
+  const mixed=manifest.active?.wireVSS?.joint?.version==='blend86'
   const comparison=join(site,'model-comparison')
   const {files,items,main}=JSON.parse(await readFile(join(comparison,'manifest.json'),'utf8'))
   const web=JSON.parse(await readFile(join(comparison,'webmeet.json'),'utf8'))
@@ -37,15 +54,23 @@ async function verify(site){
     assert.equal(web.active[mode].dataset,active.dataset)
     assert.equal(web.files['build/'+active.name+'.zip'],active.sha256)
     assert.equal(files[active.name+'.zip'],active.sha256)
-    assert.equal(active.joint.version,'joint100')
+    assert.equal(active.joint.version,mixed&&mode==='wireVSS'?'blend86':'joint100')
+    assert.equal(active.joint.version,web.joint[mode].version)
     assert.equal(web.joint[mode].sha256,active.sha256)
     assert.equal(files[active.joint.settings],web.files['build/'+active.joint.settings])
   }
   await checkFiles(join(site,'build'),manifest.files)
   await checkFiles(join(comparison,'build'),files)
+  if(mixed){
+    const {verifyMixed}=await import('./staging99/release.mjs')
+    await verifyMixed(site,web)
+  }
   console.log('Verified',manifest.release,Object.keys(manifest.files).length+Object.keys(files).length,'assets')
+  return mixed
 }
 if(webmeet){
+  assert.equal((await hostManifest(dest)).active.wireVSS.joint.version,'joint100',
+    'The legacy WebMeet builder cannot replace a mixed release. Use --blend86 with a fresh directory.')
   const root=resolve(process.argv[3]??join(import.meta.dirname,'../../wireVM-webmeet'))
   const {build}=await import(pathToFileURL(join(root,'build.mjs')))
   const stage=await mkdtemp(join(import.meta.dirname,'webmeet-'))
@@ -76,8 +101,21 @@ if(webmeet){
     }
   }finally{await rm(stage,{recursive:true,force:true})}
 }
-await verify(src)
-if(src!==dest){
+const mixed=await verify(src)
+if(blend){
+  assert(mixed,'Expected the reviewed mixed release')
+  const {activate,verifyStage}=await import('./staging99/release.mjs')
+  if(command==='--blend86'){
+    await verifyStage(stagePath)
+    console.log('Fresh build',src)
+  }else{
+    await activate(stagePath,{checkOnly:command==='--check-blend86'})
+    if(command==='--activate-blend86')await verify(dest)
+  }
+}else if(src!==dest&&!readOnly){
+  assert(!mixed,'Use --activate-blend86 with the directory containing stage.json')
+  assert.equal((await hostManifest(dest)).active.wireVSS.joint.version,'joint100',
+    'Legacy site import would replace the selected wireVSS strategy')
   await cp(src,dest,{recursive:true})
   await verify(dest)
 }
