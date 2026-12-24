@@ -2,9 +2,9 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 2.0.167**, published at 20:05 (build `19aef044a5296cda`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02. The major number rose because the model has three tools more. toolVSS · joint100 is unchanged.
+**wireVSS 2.0.167**, published at 20:08 (build `19aef044a5296cda`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02. The major number rose because the model has three tools more. toolVSS · joint100 is unchanged.
 
-## 2.0.167, 20:05
+## 2.0.167, 20:08
 
 The owner asked on 24 December that nodes be connected automatically with automatic labels (15:00), that the page draw what a story tells, with relations and a fitting layout (18:10), and that this be switched on and off by a button and by words (18:20).
 
