@@ -2,9 +2,9 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 2.1.168**, published at 21:35 (build `751675de8e5617b8`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. toolVSS · joint100 is unchanged.
+**wireVSS 2.1.168**, published at 21:31 (build `751675de8e5617b8`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. toolVSS · joint100 is unchanged.
 
-## 2.1.168, 21:35
+## 2.1.168, 21:31
 
 What the owner found on 2.0.167 on his phone, between 20:40 and 21:20, and what this build does about it.
 
