@@ -2,14 +2,14 @@ import {attachProfile} from './profile.mjs?v=82c26fd2a1e0b196'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=afde9ce3373f5f4a'
+import webmeet from './model-comparison/webmeet.mjs?v=84b881a92c43138c'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=5fc0acd4d3f71597'
-import manifest from './build/manifest.mjs?v=d16f88ea35386c99'
-import {attachBoard} from './board.mjs?v=3dcafdc9918d15e0'
+import manifest from './build/manifest.mjs?v=4f570a32d35aa5ea'
+import {attachBoard} from './board.mjs?v=88e95fc40f9cc669'
 import {drawingOutcome} from './drawing-outcomes.mjs?v=07d33c742d0bf85f'
 const el=id=>document.getElementById(id)
 const initialPrefs=readChatPreferences()
@@ -261,7 +261,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=067aaf5d5fa16809',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=538b6e53a5792da7',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{

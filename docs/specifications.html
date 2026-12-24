@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Model details · WebMeet Support</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=7f84d24f4e161570">
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=0446ca86c00708cc">
 
 </head>
 <body>
@@ -24,7 +24,7 @@
 <p>Select a dimension to see its two endpoints, mean score and observation history. Each observation records a turn and a score. Only direct statements include a source wire. Direct observations reflect what the model identified as an explicit statement. Inferred observations reflect an interpretation. Both can be wrong.</p>
 <p>The five levels run from 1 at the first end of the scale to 5 at the other, with 3 in the middle. The chart shows the mean of active observations, with each reply counted once per dimension. A dash means the dimension has no score. The profile lasts for this chat. Saved drawing worlds do not include interview estimates. The charts are for reflection and cannot establish ability or make a diagnosis.</p>
 <h2>Local releases</h2>
-<p>Settings lists wireVSS · starts162 and toolVSS · joint100. Each model uses a single tool menu for diagrams, profile observations, follow-up questions and knowledge. Compare models uses the same weights as the chat.</p>
+<p>Settings lists wireVSS 1.2.165 and toolVSS · joint100. Each model uses a single tool menu for diagrams, profile observations, follow-up questions and knowledge. Compare models uses the same weights as the chat.</p>
 <p>When a draw-find call misses, place111 can check a position in the same instruction against the board. A recovered match is marked as a guess. The tool cannot create an object or choose an action.</p>
 <p>Once wireVSS chooses a pair of nodes, the arrow tool checks the direction in their clause. It can use an explicit link elsewhere in the same message if the clause is incomplete. It cannot add another connection.</p>
 <p>For wireVSS, soplang-nlu provides syntax and word order. A learned model called cutter-r3 groups that reading into parts. wireVSS chooses the calls, their arguments and when to stop for each part. The input includes the current world, earlier requests and replies, and the current part. A successful part can update the state used by the next one.</p>

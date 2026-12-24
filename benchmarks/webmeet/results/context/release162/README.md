@@ -2,9 +2,22 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-Build `c913fe8c5c31543c`, published at 16:30: the third build of the day. New visitors start with wireVSS · starts162. toolVSS · joint100 is unchanged. The owner tested the first two builds by hand (12:34 and 13:56) and found that no layout request and no drag worked; this build answers that.
+**wireVSS 1.2.165**, published at 17:40 (build `3c12f030f07a62c5`). The page now names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28. toolVSS · joint100 is unchanged.
 
-## The build of 16:30
+## 1.2.165, 17:40
+
+- **A new archive**, `c0e85a2a8d3d`: 1.1.164 with two more passes on every earlier row and on new rows: short remarks after an edit that must change nothing ("Mentor as well.", "ditto Records"), "go", "out" and "off" in sentences that delete nothing, and the removal of an arrow named by its two ends.
+- **Fewer unasked deletions.** A node that should stay is deleted or renamed in 8 development cases of 1,049, against 13 for 1.1.164 and 11 for 1.0.162.
+- **An arrow can be removed**: "Remove the arrow from Kiln to Crating", "Delete a5".
+- **The drawing is cleared only on request.** The tool that clears everything refuses unless the message has a word of clearing. The independent review saw three hidden requests end in a clearing with the archive of 12:34.
+- **The Layout menu lists all 32 layouts**, each with its icon; 32 of 32 buttons work in headless Chromium.
+- **New examples.** The 72 drawing examples, whole diagrams in one long message that this archive completes in no case, are replaced by 24 short ones that it does.
+
+Development sets, 1.1.164 → 1.2.165, both with the tools of this build: scores 84 · 69 · 53 · 51 · 52 · 82 → 83 · 69 · 55 · 58 · 49 · 82; whole drawings 883 → 873 of 1,349; Knowledge single questions 215 of 215 both; Knowledge mixed with personal facts 55 of 124 both; the earlier transfer suite 115 → 119 of 144. Through the files of the build: the same drawing as the loader path in all 421 cases of two sets, 265 of 300 changes exact. The independent review has not measured this archive.
+
+Still wrong: "Run the flow from left to right"; "Label a4 as hot" (the label by the arrow's id; by its ends it works); a label said freely; personal facts; the ten replay stories, which are still the old ones.
+
+## 1.1.164, 16:28
 
 - **A new wireVSS archive**, `2682b616a864`: the archive of 12:34 with three more passes on every earlier row and on new rows for layouts, moves, labels on arrows, series of nodes, stories and the sentences the page itself writes for a gesture. One file of the morning, `conv-n` (a node sent away without a verb of removal), is left out: two fits with it deleted a node unasked in 18 and 21 cases of 1,049, this one in 13, the archive of 12:34 in 11.
 - **Layouts in the visitor's words.** "layout tree", "arrange everything as a heart", "put them in a spiral". The layout tool looks the word up in its book; the editor places 32 layouts, 25 of them figures (triangle, diamond, hexagon, heart, arc, wave, spiral, zigzag, stairs, pyramid, fan, sunflower and others) for any number of nodes. The layout buttons of the board work: 7 of 7 in headless Chromium, none before.
@@ -17,7 +30,7 @@ Development sets, loader path, the archive of 12:34 → this one, both with the 
 
 Still wrong: "Run the flow from left to right"; "Make me a pyramid of 10 nodes" in one sentence; a label said freely ("the link between A and B should say …") can take the wrong words; a short "Mentor as well." after an edit can end in a deletion, which the page asks about first; personal facts.
 
-## The builds of 12:34 and 13:56
+## 1.0.162 and 1.0.163, 12:34 and 13:56
 
 Build `aded7f6abce5fe43` at 12:34 and, with corrected drawing tools, `b4e5df75fbcdba33` at 13:56. The owner asked for the first for his own manual testing.
 

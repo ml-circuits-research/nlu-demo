@@ -14,9 +14,14 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='e602a5d27589e66d51bcc59663e6dd0b62938a05'
-const archive='2682b616a8642f6741d72b2ba16376863b2c43ca9f7e44c5456acd5bbe9eb20e'
+const policy='49f40c144a4b8628c11755dbe47bba83350fd6c0'
+const archive='c0e85a2a8d3db2e7c8a22908b766f9725b866f102abb7f37d5c4a7f80882d66c'
 const release='starts162'
+// The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
+// what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
+// rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
+// 13:56, 1.1.164 that of 16:28. `release` stays the name the loader checks: the batch the archive was fitted on.
+const shown='1.2.165'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
@@ -89,7 +94,7 @@ const terms=source('models/profiling/weights/terms-rvss.json'),termsFile='profil
 // The dimensions that go together in the profiles of the training visitors: the tool moves them with a scored one.
 const links=source('models/profiling/weights/links-interview.json'),linksFile='profile-links-interview.json'
 const joint={...prior.joint,version:release,execution:p.execution,parameterRules:version.host.parameterRules,partition,terms:termsFile,links:linksFile}
-const item={...prior,name,sha256,bytes:weights.length,joint,label:'wireVSS · '+release+' · '+version.splitter.replace('.json','')+' · '+prior.joint.referenceSearch}
+const item={...prior,name,sha256,bytes:weights.length,joint,label:'wireVSS · '+shown+' · '+version.splitter.replace('.json','')+' · '+prior.joint.referenceSearch}
 
 const oldDir=(await readdir(comp)).find(f=>/^wire-[a-f0-9]{16}$/.test(f)),oldKey=oldDir.slice(5)
 const isolated=join(comp,oldDir),lib=join(isolated,'model-comparison')
@@ -105,6 +110,14 @@ delete web.files['build/'+original]
 for(const [file,data] of [[name+'.zip',weights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
+}
+// The page puts a gesture into English with its own copy of two files of the tools. They come from the same
+// commit as the tools, or the page would have no name for a new layout ("Arrange all nodes in undefined").
+for(const file of ['wireVMTools/diagram/intent.mjs','wireVMTools/common/gesture-profile.mjs']){
+  assert(Object.hasOwn(web.files,file),file)
+  const data=source(file)
+  await writeFile(join(comp,file),data)
+  web.files[file]=hash(data)
 }
 
 // The loader of the published site, changed in the places where a version of execution decides.
@@ -196,19 +209,19 @@ await update(join(docs,'settings.html'),s=>replace(s,prior.label,item.label))
 const cutter=version.splitter.replace('.json','')
 await update(join(docs,'settings.mjs'),s=>replace(s,
   "'repair112 uses the learned boundary92 model to split requests. wireVSS chooses the calls for each part. Diagram tools can refine name, property, arrow, size and lookup hints. If a lookup fails,",
-  "'"+release+" uses the learned "+cutter+" model to split requests. wireVSS chooses the calls for each part from the syntax of the request; names reach it as placeholders. Diagram tools can refine name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged. In the profile, wireVSS scores the dimension of the question; the profile tool adds illustrative scores from keywords and from dimensions that go together. If a lookup fails,"))
+  "'wireVSS "+shown+" uses the learned "+cutter+" model to split requests. wireVSS chooses the calls for each part from the syntax of the request; names reach it as placeholders. Diagram tools can refine name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged. In the profile, wireVSS scores the dimension of the question; the profile tool adds illustrative scores from keywords and from dimensions that go together. If a lookup fails,"))
 await update(join(docs,'chat.mjs'),s=>replace(s,"'boundary92 · '","'"+cutter+" · '"))
 await update(join(docs,'guide.html'),s=>{
-  s=replace(s,'New visitors start with wireVSS · repair112.','New visitors start with wireVSS · '+release+'.')
+  s=replace(s,'New visitors start with wireVSS · repair112.','New visitors start with wireVSS '+shown+'.')
   s=replace(s,'<p>wireVSS uses boundary92 to split a message into parts.',
     '<p>A deletion or a rename is refused, with the reason, where the request contradicts it: it asks to remove an arrow, says that the node stays, or gives no name. When a message names a node and nothing was done for it, the reply says so.</p>\n'+
     '<p>Profile scores are illustrative. wireVSS scores the dimension of the question it asked. The profile tool then adds scores of its own for dimensions that the words of the answer support and for dimensions that go together with the scored one. They are minimally trained and not validated.</p>\n'+
-    '<p>Say a layout in your own words: “layout tree”, “arrange everything as a heart”, “put them in a spiral”. The editor knows 32 layouts, among them triangle, diamond, hexagon, heart, arc, wave, spiral, zigzag, stairs, pyramid, fan and sunflower. “Create 10 nodes” makes L1 to L10, and “Add nodes A1 to A5” makes the series. Every node and arrow shows a short id, such as n3 or a5, that you can say instead of its name: “make n3 red”, “label a5 as hot”. The ids button of the diagram hides them.</p>\n'+
+    '<p>Say a layout in your own words: “layout tree”, “arrange everything as a heart”, “put them in a spiral”. The editor knows 32 layouts, among them triangle, diamond, hexagon, heart, arc, wave, spiral, zigzag, stairs, pyramid, fan and sunflower. “Create 10 nodes” makes L1 to L10, and “Add nodes A1 to A5” makes the series. Every node and arrow shows a short id, such as n3 or a5, that you can say instead of its name: “make n3 red”, “label a5 as hot”. The ids button of the diagram hides them. The Layout menu of the diagram lists every layout. An arrow is removed by its ends or its id: “remove the arrow from Kiln to Crating”, “delete a5”.</p>\n'+
     '<p>wireVSS uses '+cutter+' to split a message into parts.')
   return s
 })
 await update(join(docs,'specifications.html'),s=>{
-  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists wireVSS · '+release+' and toolVSS · joint100.')
+  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists wireVSS '+shown+' and toolVSS · joint100.')
   return replace(s,'A learned model called boundary92 groups that reading into parts.','A learned model called '+cutter+' groups that reading into parts.')
 })
 // Every node and every arrow shows a short id, small and grey: "n3", "a5". A visitor can say the id instead of
@@ -259,6 +272,29 @@ await update(join(docs,'properties.mjs'),s=>{
 await update(join(docs,'index.html'),s=>replace(s,'      <button id="blank" disabled title="Start with a blank board">Blank</button>',
   '      <button id="ids" aria-pressed="true" title="Show or hide the short ids of nodes and arrows, such as n3 and a5. Say an id instead of a name.">ids</button>\n'+
   '      <button id="blank" disabled title="Start with a blank board">Blank</button>'))
+// Every layout of the editor is a button of the board (owner, 24 December). The icon of a figure is the figure
+// itself with six nodes, from the geometry of the tools; the menu scrolls.
+const figureSource=source('wireVMTools/diagram/figures.mjs')
+assert.equal(hash(figureSource),hash(await readFile(join(root,'wireVM-webmeet/wireVMTools/diagram/figures.mjs'))),'Commit the figures first')
+const {figures,cells}=await import('../../../wireVM-webmeet/wireVMTools/diagram/figures.mjs')
+function icon(name){
+  const points=cells(name,6,60,30),xs=points.map(p=>p[0]),ys=points.map(p=>p[1])
+  const span=v=>Math.max(...v)-Math.min(...v)||1,mid=v=>(Math.max(...v)+Math.min(...v))/2,k=Math.min(30/span(xs),26/span(ys))
+  return points.map(([x,y])=>[Math.round(20+(x-mid(xs))*k),Math.round(18+(y-mid(ys))*k)])
+}
+await update(join(docs,'board.mjs'),s=>replace(s,"  tree:[[20,6],[7,29],[20,29],[33,29]],flow:[[7,18],[32,6],[32,18],[32,30]]\n}",
+  "  tree:[[20,6],[7,29],[20,29],[33,29]],flow:[[7,18],[32,6],[32,18],[32,30]],\n  "+
+  Object.keys(figures).map(name=>name+':'+JSON.stringify(icon(name))).join(',\n  ')+"\n}"))
+await update(join(docs,'chat.css'),s=>replace(s,'#layout-list{width:258px;display:grid;grid-template-columns:repeat(3,1fr);position:absolute;top:calc(100% + 8px);right:0;',
+  '#layout-list{width:388px;max-height:min(70dvh,520px);overflow:auto;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);position:absolute;top:calc(100% + 8px);left:0;'))
+// The drawing examples of the page were 72 whole diagrams in one long message; the archive of this build
+// completes none of them. They are replaced by short requests that it does, each run on the loader path first;
+// the ones marked "Next" go on from a drawing with Kiln, Crating and Depot.
+await update(join(docs,'examples.json'),s=>{
+  const rows=JSON.parse(s),fresh=[{"module": "diagram", "level": "simple", "topic": "Three nodes", "text": "Add Kiln, Crating and Depot.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Nodes and arrows in one message", "text": "Add Kiln, Crating and Depot. Kiln feeds Crating, and Crating feeds Depot.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Ten blank nodes, L1 to L10", "text": "Create 10 nodes.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A series by its two ends", "text": "Add nodes A1 to A5.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A spiral of eight", "text": "Create 8 nodes. Arrange everything in a spiral.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A heart of twelve", "text": "Create 12 nodes. Arrange everything as a heart.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A pyramid of ten", "text": "Create 10 nodes. Lay everything out as a pyramid.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A sunflower of twenty", "text": "Create 20 nodes. Arrange everything as a sunflower.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Buoys on a wave", "text": "Add nodes Buoy 1 through Buoy 7. Put everything in a wave.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Planets in a ring", "text": "Add Sun, Mercury, Venus, Earth and Mars. Arrange everything in a ring.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A gold star", "text": "Add a gold star named Bea.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Colour and shape", "text": "Add Kiln and Crating. Make Kiln red. Turn Crating into a hexagon.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a node by its id", "text": "Make n2 red.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: an arrow between two ids", "text": "Connect n3 to n1.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: words on an arrow", "text": "Label the arrow from Kiln to Crating as \"hot\".", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: move by pixels", "text": "Move Kiln 80 pixels up.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: another shape", "text": "Turn Depot into a diamond.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a new name", "text": "Rename Depot to Yard.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a hexagon", "text": "Arrange everything as a hexagon.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a zigzag", "text": "Put everything in a zigzag.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a tree, in two words", "text": "layout tree", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: take an arrow away", "text": "Remove the arrow from Kiln to Crating.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: remove an arrow by its id", "text": "Delete a5.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a bigger node", "text": "Make Kiln bigger.", "source": "release 1.2.165, checked on the loader path"}]
+  assert.equal(rows.filter(r=>r.module==='diagram').length,72)
+  return JSON.stringify([...fresh,...rows.filter(r=>r.module!=='diagram')],null,1)+'\n'
+})
 // A finger on a node drags it on every screen: the layer that takes the gesture tells the browser not to pan.
 // It did so only below 760 pixels of width, so on a tablet a drag never started (owner, 24 December).
 await update(join(docs,'chat.css'),s=>replace(s,'#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none}',

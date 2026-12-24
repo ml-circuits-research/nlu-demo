@@ -1,8 +1,8 @@
 export default {
-  "release": "54c314e427b3914f",
+  "release": "fbdedf2b59e81d4c",
   "active": {
     "wireVSS": {
-      "name": "twice-wireVSS-2682b616a864",
+      "name": "twice-wireVSS-c0e85a2a8d3d",
       "mode": "wireVSS",
       "arm": "typed",
       "variant": "twice",
@@ -33,7 +33,8 @@ export default {
           "lookup": true,
           "delete": true,
           "layout": true,
-          "series": true
+          "series": true,
+          "clear": true
         },
         "reusePrefix": false,
         "partition": {
@@ -53,9 +54,9 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · starts162 · cutter-r3 · place111",
-      "bytes": 4975764,
-      "sha256": "2682b616a8642f6741d72b2ba16376863b2c43ca9f7e44c5456acd5bbe9eb20e"
+      "label": "wireVSS · 1.2.165 · cutter-r3 · place111",
+      "bytes": 4975725,
+      "sha256": "c0e85a2a8d3db2e7c8a22908b766f9725b866f102abb7f37d5c4a7f80882d66c"
     }
   },
   "files": {
@@ -118,7 +119,7 @@ export default {
     "nlu/rvss.zip": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
     "boundary92.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde",
     "reference-forms.json": "2bba16a3b8bab3a8dcb6b9617932896905b7fc63dcf487c9959cf87dce23dfbd",
-    "twice-wireVSS-2682b616a864.zip": "2682b616a8642f6741d72b2ba16376863b2c43ca9f7e44c5456acd5bbe9eb20e",
+    "twice-wireVSS-c0e85a2a8d3d.zip": "c0e85a2a8d3db2e7c8a22908b766f9725b866f102abb7f37d5c4a7f80882d66c",
     "structure-words.json": "6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af",
     "visible-words.json": "6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2",
     "cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c",
