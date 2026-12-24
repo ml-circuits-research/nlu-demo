@@ -83,7 +83,9 @@ const bundle=await readFile(join(root,'soplang-nlu/portableLib/dist/soplang-nlu.
 assert.equal(hash(bundle),prior.joint.reader.bundle,'The staged site keeps the reader of the published one')
 const partition={name:version.splitter,sources:{...Object.fromEntries(Object.entries(prior.joint.partition.sources)
   .filter(([k])=>k.startsWith('tools/'))),[lineage+version.splitter]:hash(splitter)}}
-const joint={...prior.joint,version:'candidate',execution:p.execution,parameterRules:version.host.parameterRules,partition}
+// The terms by which the profile tool scores more dimensions of an answer, for the reader of the page.
+const terms=source('models/profiling/weights/terms-rvss.json'),termsFile='profile-terms-rvss.json'
+const joint={...prior.joint,version:'candidate',execution:p.execution,parameterRules:version.host.parameterRules,partition,terms:termsFile}
 const item={...prior,name,sha256,bytes:weights.length,joint,label:'wireVSS · candidate · execution '+p.execution}
 
 const oldDir=(await readdir(comp)).find(f=>/^wire-[a-f0-9]{16}$/.test(f)),oldKey=oldDir.slice(5)
@@ -97,7 +99,7 @@ await rm(join(comp,'build',original))
 delete manifest.assets[original]
 delete catalog.files[original]
 delete web.files['build/'+original]
-for(const [file,data] of [[name+'.zip',weights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),[version.splitter,splitter]]){
+for(const [file,data] of [[name+'.zip',weights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),[version.splitter,splitter],[termsFile,terms]]){
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
 }
@@ -130,6 +132,9 @@ await update(loader,code=>{
     "    // A version may write a word outside a nominal that the model does not know as one code.\n"+
     "    if(version.unknown==='coded')menu.unknownWords=true\n")
   code=replace(code,"boundaryModel(await readJSON('boundary92.json'))","boundaryModel(await readJSON(version.splitter))")
+  // The terms by which the profile tool scores more dimensions of an answer.
+  code=replace(code,"    const settings=await readJSON(joint.settings)\n",
+    "    const settings=await readJSON(joint.settings)\n    if(joint.terms)settings.terms=await readJSON(joint.terms)\n")
   return code
 })
 
