@@ -243,7 +243,9 @@ export function attachBoard(submit) {
     const number=(n,word)=>n+' '+word+(n===1?'':'s')
     el('counts').textContent=[number(count('node'),'node'),number(count('edge'),'arrow'),
       ...(count('group')?[number(count('group'),'group')]:[]),...(bars.length?[number(bars.length,'bar')]:[])].join(' · ')
-    el('undo').textContent=pending?'Cancel':'Undo'
+    el('undo').classList.toggle('cancel',!!pending)
+    el('undo').title=pending?'Cancel':'Undo'
+    el('undo').setAttribute('aria-label',el('undo').title)
     const labels=new Map(objects.map(o=>[o.id,o.label]))
     preview.alt=objects.map(o=>o.kind==='edge'?labels.get(o.start)+' → '+labels.get(o.end)+' '+o.label:o.colour+' '+o.kind+' '+o.label).concat(bars.map(([k,v])=>k+' '+v)).join(', ')
     if(preview.src)URL.revokeObjectURL(preview.src)

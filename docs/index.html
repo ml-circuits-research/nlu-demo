@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WebMeet Support · SOP Lang</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=0446ca86c00708cc">
-  <script type="module" src="./chat.mjs?v=37d301c921145b11"></script>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=0b1f22f63162c83d">
+  <script type="module" src="./chat.mjs?v=99d4c4251b85f229"></script>
   <link rel="stylesheet" href="./profile.css?v=51ac7ad86b655a7f">
 </head>
 <body class="drawing">
@@ -119,10 +119,10 @@
         <button id="layouts" aria-expanded="false" aria-controls="layout-list" disabled>Layout ▾</button>
         <div id="layout-list" hidden></div>
       </div>
-      <button id="ids" aria-pressed="true" title="Show or hide the short ids of nodes and arrows, such as n3 and a5. Say an id instead of a name.">ids</button>
-      <button id="blank" disabled title="Start with a blank board">Blank</button>
-      <button id="undo" disabled>Undo</button>
-      <button id="redo" disabled>Redo</button>
+      <button id="ids" class="icon" aria-pressed="true" aria-label="Short ids" title="Show or hide the short ids of nodes and arrows, such as n3 and a5. Say an id instead of a name."><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3.5 6.5 16.5"/><path d="M13.5 3.5 12 16.5"/><path d="M4 7.5h12.5"/><path d="M3.5 12.5H16"/></svg></button>
+      <button id="blank" class="icon" disabled aria-label="Blank board" title="Start with a blank board"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 2.8h6l4 4.2v10.2h-10z"/><path d="M11.5 2.8V7h4"/></svg></button>
+      <button id="undo" class="icon" disabled aria-label="Undo" title="Undo"><span class="i-undo"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 4 8l3.5 3.5"/><path d="M4 8h7.5a4.5 4.5 0 0 1 0 9H8"/></svg></span><span class="i-cancel"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9"/><path d="M14.5 5.5l-9 9"/></svg></span></button>
+      <button id="redo" class="icon" disabled aria-label="Redo" title="Redo"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 16 8l-3.5 3.5"/><path d="M16 8H8.5a4.5 4.5 0 0 0 0 9H12"/></svg></button>
       <a id="svg" download="diagram.svg" hidden>↓ SVG</a>
     </div>
     <div id="mode-note">Drag nodes to move. Select to resize or reshape an arrow.</div>

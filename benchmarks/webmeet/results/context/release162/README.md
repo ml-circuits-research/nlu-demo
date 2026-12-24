@@ -2,7 +2,12 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 1.2.165**, published at 17:52 (build `3c12f030f07a62c5`). The page now names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28. toolVSS · joint100 is unchanged.
+**wireVSS 1.2.166**, published at 18:10 (build `3351b24671d3173f`): the archive of 1.2.165 with two changes of the page that the owner asked for. The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52. toolVSS · joint100 is unchanged.
+
+## 1.2.166, 18:10, page only
+
+- The four small buttons of the board, ids, Blank, Undo and Redo, carry an icon in place of a word; the word is the title and the label read aloud.
+- The header of the chat shows the version; it still showed the name of the training batch.
 
 ## 1.2.165, 17:52
 

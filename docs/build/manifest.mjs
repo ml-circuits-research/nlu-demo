@@ -1,5 +1,5 @@
 export default {
-  "release": "3c12f030f07a62c5",
+  "release": "3351b24671d3173f",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -103,7 +103,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 1.2.165 · cutter-r3 · place111",
+      "label": "wireVSS · 1.2.166 · cutter-r3 · place111",
       "bytes": 4975725,
       "sha256": "c0e85a2a8d3db2e7c8a22908b766f9725b866f102abb7f37d5c4a7f80882d66c"
     }

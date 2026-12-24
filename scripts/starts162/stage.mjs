@@ -20,8 +20,9 @@ const release='starts162'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
-// 13:56, 1.1.164 that of 16:28. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='1.2.165'
+// 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52. `release` stays the name the loader checks: the batch the
+// archive was fitted on.
+const shown='1.2.166'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
@@ -210,7 +211,9 @@ const cutter=version.splitter.replace('.json','')
 await update(join(docs,'settings.mjs'),s=>replace(s,
   "'repair112 uses the learned boundary92 model to split requests. wireVSS chooses the calls for each part. Diagram tools can refine name, property, arrow, size and lookup hints. If a lookup fails,",
   "'wireVSS "+shown+" uses the learned "+cutter+" model to split requests. wireVSS chooses the calls for each part from the syntax of the request; names reach it as placeholders. Diagram tools can refine name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged. In the profile, wireVSS scores the dimension of the question; the profile tool adds illustrative scores from keywords and from dimensions that go together. If a lookup fails,"))
-await update(join(docs,'chat.mjs'),s=>replace(s,"'boundary92 · '","'"+cutter+" · '"))
+// The header of the chat names the active model by its version, not by the batch it was fitted on.
+await update(join(docs,'chat.mjs'),s=>replace(replace(s,"'boundary92 · '","'"+cutter+" · '"),
+  "  el('active-profile').textContent=joint.version","  el('active-profile').textContent=joint.version==='"+release+"'?'"+shown+"':joint.version"))
 await update(join(docs,'guide.html'),s=>{
   s=replace(s,'New visitors start with wireVSS · repair112.','New visitors start with wireVSS '+shown+'.')
   s=replace(s,'<p>wireVSS uses boundary92 to split a message into parts.',
@@ -269,9 +272,20 @@ await update(join(docs,'properties.mjs'),s=>{
   return replace(s,"      b.append(sample,document.createTextNode(label(o,board.objects)))",
     "      b.append(sample,document.createTextNode(named(o,board.objects)))")
 })
-await update(join(docs,'index.html'),s=>replace(s,'      <button id="blank" disabled title="Start with a blank board">Blank</button>',
-  '      <button id="ids" aria-pressed="true" title="Show or hide the short ids of nodes and arrows, such as n3 and a5. Say an id instead of a name.">ids</button>\n'+
-  '      <button id="blank" disabled title="Start with a blank board">Blank</button>'))
+// The four small buttons of the board carry an icon in place of a word (owner, 24 December); the word stays as
+// the title and the label read aloud. Undo turns into Cancel while a question is open.
+const ic=paths=>'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true">'+paths.map(d=>'<path d="'+d+'"/>').join('')+'</svg>'
+await update(join(docs,'index.html'),s=>{
+  s=replace(s,'      <button id="blank" disabled title="Start with a blank board">Blank</button>',
+    '      <button id="ids" class="icon" aria-pressed="true" aria-label="Short ids" title="Show or hide the short ids of nodes and arrows, such as n3 and a5. Say an id instead of a name.">'+ic(['M8 3.5 6.5 16.5','M13.5 3.5 12 16.5','M4 7.5h12.5','M3.5 12.5H16'])+'</button>\n'+
+    '      <button id="blank" class="icon" disabled aria-label="Blank board" title="Start with a blank board">'+ic(['M5.5 2.8h6l4 4.2v10.2h-10z','M11.5 2.8V7h4'])+'</button>')
+  s=replace(s,'      <button id="undo" disabled>Undo</button>',
+    '      <button id="undo" class="icon" disabled aria-label="Undo" title="Undo"><span class="i-undo">'+ic(['M7.5 4.5 4 8l3.5 3.5','M4 8h7.5a4.5 4.5 0 0 1 0 9H8'])+'</span><span class="i-cancel">'+ic(['M5.5 5.5l9 9','M14.5 5.5l-9 9'])+'</span></button>')
+  return replace(s,'      <button id="redo" disabled>Redo</button>',
+    '      <button id="redo" class="icon" disabled aria-label="Redo" title="Redo">'+ic(['M12.5 4.5 16 8l-3.5 3.5','M16 8H8.5a4.5 4.5 0 0 0 0 9H12'])+'</button>')
+})
+await update(join(docs,'board.mjs'),s=>replace(s,"    el('undo').textContent=pending?'Cancel':'Undo'",
+  "    el('undo').classList.toggle('cancel',!!pending)\n    el('undo').title=pending?'Cancel':'Undo'\n    el('undo').setAttribute('aria-label',el('undo').title)"))
 // Every layout of the editor is a button of the board (owner, 24 December). The icon of a figure is the figure
 // itself with six nodes, from the geometry of the tools; the menu scrolls.
 const figureSource=source('wireVMTools/diagram/figures.mjs')
@@ -300,7 +314,10 @@ await update(join(docs,'examples.json'),s=>{
 await update(join(docs,'chat.css'),s=>replace(s,'#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none}',
   '#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none;touch-action:none}\n'+
   '#hit-map text.oid{fill:#7c8a86;stroke:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none;user-select:none}\n'+
-  '#hit-map.no-ids text.oid{display:none}\n#ids[aria-pressed=false]{opacity:.55;text-decoration:line-through}'))
+  '#hit-map.no-ids text.oid{display:none}\n#ids[aria-pressed=false]{opacity:.5}\n'+
+  '.board-tools button.icon{padding:7px 9px;line-height:0}\n'+
+  '.board-tools svg.ic{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}\n'+
+  '#undo .i-cancel,#undo.cancel .i-undo{display:none}\n#undo.cancel .i-cancel{display:block}'))
 // board.mjs first: it names properties.mjs, and chat.mjs names board.mjs.
 await refresh(docs,['board.mjs','model-comparison/app.mjs','model-comparison/index.html','settings.mjs','settings.html',
   'session.mjs','worker.mjs','chat.mjs','index.html','guide.html','specifications.html'])

@@ -183,7 +183,11 @@ aside{flex-wrap:wrap}
 #hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none;touch-action:none}
 #hit-map text.oid{fill:#7c8a86;stroke:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none;user-select:none}
 #hit-map.no-ids text.oid{display:none}
-#ids[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+#ids[aria-pressed=false]{opacity:.5}
+.board-tools button.icon{padding:7px 9px;line-height:0}
+.board-tools svg.ic{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#undo .i-cancel,#undo.cancel .i-undo{display:none}
+#undo.cancel .i-cancel{display:block}
 #hit-map g{fill:transparent;stroke:transparent;cursor:pointer;stroke-width:7px}
 #hit-map g>*{vector-effect:non-scaling-stroke}
 #hit-map g[data-kind=node]{cursor:grab;touch-action:none}
