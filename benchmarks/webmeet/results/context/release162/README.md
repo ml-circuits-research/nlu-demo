@@ -2,9 +2,9 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-Build `b4e5df75fbcdba33`, published at 14:00: the archive of the first build of the day (`aded7f6abce5fe43`, 12:34) with corrected drawing tools. New visitors start with wireVSS · starts162. toolVSS · joint100 is unchanged. The owner asked for this release for his own manual testing.
+Build `b4e5df75fbcdba33`, published at 13:56: the archive of the first build of the day (`aded7f6abce5fe43`, 12:34) with corrected drawing tools. New visitors start with wireVSS · starts162. toolVSS · joint100 is unchanged. The owner asked for this release for his own manual testing.
 
-## Corrections of 14:00, tools only
+## Corrections of 13:56, tools only
 
 - **An arrow is not drawn where the request removes one.** "Remove the arrow between Kiln and Crating" in the first build had the node deletion refused and then a second arrow drawn. A refused deletion now also refuses an arrow between the two ends in the same part of the message.
 - **An arrow that is already on the drawing is refused**, with the reply that it is there, unless the request asks for one more ("a second arrow", "another arrow").
