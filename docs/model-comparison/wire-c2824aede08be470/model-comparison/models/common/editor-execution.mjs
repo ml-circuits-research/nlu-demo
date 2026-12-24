@@ -1,0 +1,81 @@
+// Shared by the browser release, review build and candidate loader. Older
+// archived controls can still replay the settings recorded when they ran.
+export const editorParameters=Object.freeze(['name','arrow','property','size'])
+export function editorExecution(parameters=editorParameters){
+  return {
+    partialResults:true,discussionFocus:true,
+    parameterRules:Object.fromEntries(parameters.map(key=>[key,true]))
+  }
+}
+
+// One description of how a model is run, by version. An archive names its version; the page, the review build,
+// the loader, the data builders and the measuring scripts read it here and set nothing else.
+//   1  the page of 23 December 2026, wireVSS repair112.
+//   2  under test, and fixed when a model is released with it: the node tool completes a name and reuses a node
+//      that is already there, the arrow tool corrects a pair the text states, a name that is not on the drawing is
+//      answered with a statement, words outside the structure words are numbered placeholders, the policy is shown
+//      the request without the drawing and without earlier messages, and the splitter is the retrained one. The two files are in tests/lineage/simulation/starts162.
+//   5  under test: version 2 without its list of words. The placeholders come from the reading of soplang-nlu: a
+//      word is the content of a name where the reading puts it in a nominal, unless it is a small word of the
+//      grammar or a word the editor has for its own things (wireVMTools/diagram/editor-words.mjs). A verb, a marker
+//      or a modifier is always shown. Owner's decision of 24 December: no list of words drawn from the training
+//      text. Versions 3 and 4 were trials of other lists; none was ahead of version 2 and both are deleted.
+//   6  under test: version 5 where the words that come back in the written drawing requests also stay visible
+//      inside a nominal. Read after three passes, version 5 lost 18 whole drawings of 261 on wordings no fit
+//      trains on: common words of drawing talk, "what", "office", "output", stood in nominals as placeholders and
+//      were drawn as nodes. The reading still decides first: a verb or a marker is shown whatever the list says.
+//   7  under test: version 6 where a word outside a nominal that the model has no learned vector for is written
+//      as one code for an unknown word. After three passes version 6 won back half of what version 5 lost on
+//      wordings no fit trains on. Counted there: 12 of 100 words outside nominals have no learned vector, a verb
+//      such as "lends" or "listens", against 4 to 6 of 100 in the other sets; by role they were shown as they are,
+//      by the list they were placeholders. Here the reading says they are no name and the code says they are unknown.
+//      Words of grammar are not coded: the reading puts them in the slots auxiliary, negation, conjunction and
+//      marker, or cuts them off at an apostrophe. The list holds "don't" whole while the reader gives "do" and
+//      "n't", so by the list alone a negation was a placeholder.
+// visible: the words of the books of the editor that a version by role shows the policy, as a file pinned by its
+// hash. The books go on growing with the tools; a fitted model keeps the words it was fitted with.
+const light=Object.freeze({...editorExecution(),statesMisses:true,statesUntouched:true,reuseNodes:true,
+  parameterRules:Object.freeze({name:'whole',arrow:true,pairs:true,property:true,size:true,lookup:true,delete:true}),
+  // The virtual machine keeps a register of the conversation and resolves from it what points back at it.
+  conversationRegister:true,
+  // The policy is shown the current request and the results of its own calls. The drawing is hidden and no
+  // earlier message is shown: the tools read the drawing.
+  inputView:Object.freeze({world:'rest',requests:false,replies:false}),
+  // The values a tool can be pointed at are laid out in the order of the text, not by their spelling.
+  valueOrder:'text'})
+export const executions=Object.freeze({
+  1:Object.freeze({host:editorExecution()}),
+  2:Object.freeze({
+    host:light,
+    words:'structure-words.json',
+    // The list is fixed with the version: a model run with other words would be shown another input.
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    splitter:'cutter-r3.json'
+  }),
+  5:Object.freeze({
+    host:light,
+    placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
+    splitter:'cutter-r3.json'
+  }),
+  6:Object.freeze({
+    host:light,
+    placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    splitter:'cutter-r3.json'
+  }),
+  7:Object.freeze({
+    host:light,
+    placeholders:'role',
+    visible:'visible-words.json',
+    visibleSha256:'6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2',
+    words:'structure-words.json',
+    wordsSha256:'6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af',
+    unknown:'coded',
+    splitter:'cutter-r3.json'
+  })
+})

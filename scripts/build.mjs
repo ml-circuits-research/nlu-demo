@@ -11,11 +11,12 @@ const [command,argument,...extra]=process.argv.slice(2)
 const webmeet=command==='--webmeet'
 const blend=['--blend86','--check-blend86','--activate-blend86'].includes(command)
 const repair=['--repair112','--check-repair112','--activate-repair112'].includes(command)
+const starts=['--starts162','--check-starts162','--activate-starts162'].includes(command)
 const readOnly=command==='--verify'
-if(command?.startsWith('--'))assert(webmeet||blend||repair||readOnly,'Unknown build option')
-if(blend||repair)assert(argument&&!extra.length,'Supply one stage directory')
+if(command?.startsWith('--'))assert(webmeet||blend||repair||starts||readOnly,'Unknown build option')
+if(blend||repair||starts)assert(argument&&!extra.length,'Supply one stage directory')
 if(readOnly)assert(!extra.length,'Supply one site directory')
-const stagePath=blend||repair?resolve(argument):null
+const stagePath=blend||repair||starts?resolve(argument):null
 if(command==='--blend86'){
   const {rebuild}=await import('./staging99/release.mjs')
   await rebuild(stagePath)
@@ -24,7 +25,11 @@ if(command==='--repair112'){
   const {execFileSync}=await import('node:child_process')
   execFileSync(process.execPath,[join(import.meta.dirname,'repair112/stage.mjs'),stagePath],{stdio:'inherit'})
 }
-const src=blend||repair?join(stagePath,'docs'):webmeet?dest:readOnly?resolve(argument||dest):resolve(command||process.env.WIREVM_SITE||dest)
+if(command==='--starts162'){
+  const {execFileSync}=await import('node:child_process')
+  execFileSync(process.execPath,[join(import.meta.dirname,'starts162/stage.mjs'),stagePath],{stdio:'inherit'})
+}
+const src=blend||repair||starts?join(stagePath,'docs'):webmeet?dest:readOnly?resolve(argument||dest):resolve(command||process.env.WIREVM_SITE||dest)
 async function hostManifest(site){
   const source=await readFile(join(site,'build/manifest.mjs'),'utf8')
   assert(source.startsWith('export default '),'Expected a static host manifest')
@@ -42,7 +47,7 @@ async function checkFiles(root,files){
 async function verify(site){
   const manifest=await hostManifest(site)
   const version=manifest.active?.wireVSS?.joint?.version
-  const mixed=['blend86','repair112'].includes(version)
+  const mixed=['blend86','repair112','starts162'].includes(version)
   const comparison=join(site,'model-comparison')
   const {files,items,main}=JSON.parse(await readFile(join(comparison,'manifest.json'),'utf8'))
   const web=JSON.parse(await readFile(join(comparison,'webmeet.json'),'utf8'))
@@ -69,6 +74,9 @@ async function verify(site){
   await checkFiles(join(comparison,'build'),files)
   if(version==='repair112'){
     const {verifyRelease}=await import('./repair112/release.mjs')
+    await verifyRelease(site,web)
+  }else if(version==='starts162'){
+    const {verifyRelease}=await import('./starts162/release.mjs')
     await verifyRelease(site,web)
   }else if(mixed){
     const {verifyMixed}=await import('./staging99/release.mjs')
@@ -111,7 +119,14 @@ if(webmeet){
   }finally{await rm(stage,{recursive:true,force:true})}
 }
 const mixed=await verify(src)
-if(repair){
+if(starts){
+  assert.equal((await hostManifest(src)).active.wireVSS.joint.version,'starts162')
+  if(command!=='--starts162'){
+    const {activate}=await import('./starts162/release.mjs')
+    await activate(stagePath,command==='--check-starts162')
+    if(command==='--activate-starts162')await verify(dest)
+  }
+}else if(repair){
   assert.equal((await hostManifest(src)).active.wireVSS.joint.version,'repair112')
   if(command!=='--repair112'){
     const {activate}=await import('./repair112/release.mjs')

@@ -124,7 +124,7 @@ export function attachProfile(groups,frameworks,{preview=false,version='joint100
     view.replaceChildren(hero,note)
     if(!preview){
       note.append(' These scores illustrate what the model guesses from our conversation. They can be wrong. Use them for reflection only.')
-      const results=tag('a',version==='repair112'?'Historical joint100 results':'Experimental · See the development results','profile-basis')
+      const results=tag('a',version==='starts162'?'Historical joint100 results':'Experimental · See the development results','profile-basis')
       results.href='https://github.com/ml-circuits-research/nlu-demo/blob/main/benchmarks/webmeet/results/context/joint-100/same-weights.md'
       results.target='_blank'
       results.rel='noopener'

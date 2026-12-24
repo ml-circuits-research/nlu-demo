@@ -18,14 +18,14 @@
       "sha256": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189"
     },
     {
-      "name": "twice-wireVSS-850429283a01",
+      "name": "twice-wireVSS-d6169b057d4f",
       "mode": "wireVSS",
       "arm": "typed",
       "variant": "twice",
       "dataset": "3d28ebd6e653fa402a98ebd0df70f3391049d240884c293cdcb724beb066e043",
       "joint": {
         "arm": "frozen",
-        "version": "repair112",
+        "version": "starts162",
         "positions": 4096,
         "settings": "interview.json",
         "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
@@ -41,32 +41,35 @@
         "partialResults": true,
         "discussionFocus": true,
         "parameterRules": {
-          "name": true,
-          "property": true,
+          "name": "whole",
           "arrow": true,
+          "pairs": true,
+          "property": true,
           "size": true,
-          "lookup": true
+          "lookup": true,
+          "delete": true
         },
         "reusePrefix": false,
         "partition": {
-          "name": "boundary92",
+          "name": "cutter-r3.json",
           "sources": {
             "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
             "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
-            "tests/lineage/simulation/boundary92/inputs.json": "a78ada291ea89591693049d09127bb4a4b4eed39f077cd69588891eb8a9b55ca",
-            "tests/lineage/simulation/boundary92/fit.json": "6a131ff8157e1066ca85edf592b90b7d6abafbc8820aae7693d7bb8ff562077a",
-            "tests/lineage/simulation/boundary92/weights.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde"
+            "tests/lineage/simulation/starts162/cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c"
           }
         },
         "referenceSearch": "place111",
         "trainingReader": {
           "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
           "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
-        }
+        },
+        "execution": 7,
+        "terms": "profile-terms-rvss.json",
+        "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · repair112 · boundary92 · place111",
-      "bytes": 6859536,
-      "sha256": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b"
+      "label": "wireVSS · starts162 · cutter-r3 · place111",
+      "bytes": 4974640,
+      "sha256": "d6169b057d4f996d0644f2f6bbfa56e3889d7a98da9396db086e11e21c8adba5"
     }
   ],
   "files": {
@@ -109,11 +112,16 @@
     "interview.json": "0d997c35c16022bcbb8abd50ed43a31f60156b544bc26759db930002d45c81dd",
     "twice-toolVSS-60b32da11e7c.zip": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189",
     "boundary92.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde",
-    "twice-wireVSS-850429283a01.zip": "850429283a01207bc0bfbac30364a723a9b910ab122e565f413335e5e8368a1b",
-    "reference-forms.json": "2bba16a3b8bab3a8dcb6b9617932896905b7fc63dcf487c9959cf87dce23dfbd"
+    "reference-forms.json": "2bba16a3b8bab3a8dcb6b9617932896905b7fc63dcf487c9959cf87dce23dfbd",
+    "twice-wireVSS-d6169b057d4f.zip": "d6169b057d4f996d0644f2f6bbfa56e3889d7a98da9396db086e11e21c8adba5",
+    "structure-words.json": "6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af",
+    "visible-words.json": "6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2",
+    "cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c",
+    "profile-terms-rvss.json": "a9b72589c7185095e5c037ea0242481b9a2d81b8e3179833bab3493f3a6ed35d",
+    "profile-links-interview.json": "3b570952bd96d40db027fbe3ffdac09fd2dcf4f00a7ea7347056fba5f4727658"
   },
   "main": {
     "toolVSS": "twice-toolVSS-60b32da11e7c",
-    "wireVSS": "twice-wireVSS-850429283a01"
+    "wireVSS": "twice-wireVSS-d6169b057d4f"
   }
 }

@@ -1,0 +1,112 @@
+// Only a pair supplied by the policy can be oriented. In the special case
+// of a duplicated endpoint, consult its successful lookups from this turn.
+import book from './book.mjs'
+import {field,note,objectMentions,occurrences,question} from './scope.mjs'
+import {pairDirection} from './direction.mjs'
+
+export function arrowParameters(scene,a,context,foreign){
+  const {parts,notes,references}=context
+  const duplicate=a.from===a.to
+  const found=[...new Set(references.map(x=>x.id).filter(id=>
+    scene.objects.some(o=>o.id===id&&o.kind==='node')))]
+  const repaired=duplicate&&found.length===2&&found.includes(a.from)
+  const pair=repaired?found:[a.from,a.to]
+  const previous=notes.filter(n=>n.rule==='arrow')
+  const taken=new Set(previous.flatMap(r=>r.consumed))
+  const mentions=objectMentions(parts,scene)
+  const labels=new Set(mentions.flatMap(m=>m.span))
+  const anchors=mentions.filter(m=>pair.includes(m.id))
+  for(const {id,query} of references){
+    if(!pair.includes(id))continue
+    for(const span of occurrences(parts,query)){
+      if(span.some(p=>labels.has(p)))continue
+      anchors.push({id,span})
+    }
+  }
+  const evidence=[]
+  const dependency=[]
+  function orient(marker,id,role){
+    const other=pair.find(k=>k!==id)
+    const ends=role==='to'?{from:other,to:id}:{from:id,to:other}
+    evidence.push({marker,ends})
+  }
+  for(const p of parts){
+    if(p.literal||labels.has(p))continue
+    const order=field(book.endDependency,p.key)
+    if(order){
+      const local=anchors.filter(t=>t.span[0].sentence===p.sentence)
+      const left=local.filter(t=>t.span.at(-1).index<p.index).sort((x,y)=>y.span.at(-1).index-x.span.at(-1).index)[0]
+      const right=local.filter(t=>t.span[0].index>p.index).sort((x,y)=>x.span[0].index-y.span[0].index)[0]
+      if(left&&right&&left.id!==right.id){
+        const connected=t=>t.span.some(q=>q.segment===p.segment||p.links.some(l=>q.wires.includes(l.to)))
+        if(connected(left)&&connected(right)){
+          const ends=order==='from'?{from:left.id,to:right.id}:{from:right.id,to:left.id}
+          dependency.push({marker:p,ends})
+        }
+      }
+    }
+    const symbol=field(book.arrowSymbol,p.key)
+    if(symbol){
+      const same=anchors.filter(t=>t.span[0].sentence===p.sentence)
+      const left=same.find(t=>t.span.at(-1).index===p.index-1)
+      const right=same.find(t=>t.span[0].index===p.index+1)
+      if(left&&right&&left.id!==right.id)orient(p,right.id,symbol)
+      continue
+    }
+    const relation=p.types.includes('syntax.relation')&&field(book.endRole,p.key)
+    const subject=p.types.includes('syntax.clause')&&field(book.endSubject,p.key)
+    if(!relation&&!subject)continue
+    for(const {role,to} of p.links){
+      if(role!==(relation?'to':'subject'))continue
+      for(const {id,span} of anchors){
+        if(span.some(q=>q.sentence===p.sentence&&q.wires.includes(to)))orient(p,id,relation||subject)
+      }
+    }
+  }
+  // A marker on a different pair in a coordinated command is not evidence.
+  // Prefer the smallest segment containing both anchors and that relation.
+  const segments=new Set(anchors.map(t=>t.span[0].segment))
+  const complete=[...segments].filter(s=>pair.every(id=>anchors.some(t=>t.id===id&&t.span[0].segment===s)))
+  const segment=complete.length===1?complete[0]:undefined
+  const inScope=p=>!segment||p.segment===segment
+  const local=parts.filter(inScope)
+  const relevant=evidence.filter(e=>inScope(e.marker))
+  if(!relevant.length)relevant.push(...dependency.filter(e=>inScope(e.marker)))
+  // A marker that already joins two other nodes says nothing about this pair.
+  const elsewhere=foreign?new Set(foreign.filter(p=>!pair.includes(p.from)||!pair.includes(p.to))
+    .flatMap(p=>p.markers.map(m=>m.index))):undefined
+  const free=relevant.filter(e=>!taken.has(e.marker.index)&&!elsewhere?.has(e.marker.index))
+  const markers=[...new Set(free.map(e=>e.marker))]
+  const scope={parts:local,segment,subject:anchors.flatMap(t=>t.span),guessed:!segment}
+  const refuse=reason=>question(note('arrow',a,scope,'ask',undefined,markers,reason),
+    'Which node should the arrow start at, and which should it point to?')
+  const keep=(reason,confidence='weak')=>note('arrow',a,scope,'hint',{...a},[],reason,confidence)
+  if(duplicate&&!repaired)return keep('no unique pair of looked up nodes','none')
+  const direct=!duplicate&&pairDirection(context,scene,mentions,pair)
+  if(direct?.conflict)return keep('conflicting directions for this pair')
+  if(direct){
+    const {from,to,markers,reason,source}=direct
+    // Offsets in the complete request have a different coordinate system.
+    // Never consume an unrelated token at the same offset in this part.
+    const selected=source==='part'?markers:[]
+    const r=note('arrow',a,scope,from===a.from?'both':'rule',{from,to},selected,reason)
+    if(source==='request'){
+      r.used=markers.map(p=>p.value)
+      r.requestOffsets=markers.map(p=>p.index)
+    }
+    return {...r,source}
+  }
+  const selected=free[0]?.ends
+  if(free.some(e=>e.ends.from!==selected.from))return keep('multiple orientations')
+  if(markers.some(m=>local.some(p=>p.segment===m.segment&&p.index<m.index&&
+      !p.literal&&!labels.has(p)&&book.negative.includes(p.key))))refuse('negated connection')
+  if(!selected&&relevant.length)return keep('direction already used')
+  const resolved=selected??{from:pair[0],to:pair[1]}
+  if(previous.some(r=>r.resolved?.from===resolved.from&&r.resolved?.to===resolved.to)&&!markers.length)
+    return keep('repeated connection without new evidence')
+  if(repaired)return {...note('arrow',a,scope,'rule',resolved,markers,
+    'two distinct nodes found by the policy in this turn'),found}
+  return note('arrow',a,scope,!selected?'hint':selected.from===a.from?'both':'rule',resolved,markers,
+    !selected?'typed endpoints':selected.from===a.from?'confirmed orientation':'orientation from the endpoint relation',
+    selected?'strong':'none')
+}

@@ -1,14 +1,14 @@
-import {attachProfile} from './profile.mjs?v=ab16920604ef6dc3'
+import {attachProfile} from './profile.mjs?v=82c26fd2a1e0b196'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=1a7cd272b42a9b43'
+import webmeet from './model-comparison/webmeet.mjs?v=446b1b0b812c24a0'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=5fc0acd4d3f71597'
-import manifest from './build/manifest.mjs?v=d52b789f9eb8fdee'
+import manifest from './build/manifest.mjs?v=049ad571bfe89fcf'
 import {attachBoard} from './board.mjs?v=4622f91a69298f56'
 import {drawingOutcome} from './drawing-outcomes.mjs?v=07d33c742d0bf85f'
 const el=id=>document.getElementById(id)
@@ -209,7 +209,7 @@ function show(turn) {
   if(turn.bindings?.length)details.append(node('h3','Values from the controls'),node('pre',turn.bindings.join('\n')))
   details.append(node('h3','Proposed calls'),node('pre',turn.program||'No complete program.'))
   details.append(node('h3','Execution'),node('pre',turn.trace.map(t=>t.action+(t.result?' → '+t.result:'')).join('\n')))
-  if(turn.circuits?.length)details.append(node('h3','boundary92 · '+turn.circuits.length+' parts'),node('pre',JSON.stringify(turn.circuits.map(({index,decisions,error,partial,interrupted})=>({index,decisions,error,partial,interrupted})),null,2)))
+  if(turn.circuits?.length)details.append(node('h3','cutter-r3 · '+turn.circuits.length+' parts'),node('pre',JSON.stringify(turn.circuits.map(({index,decisions,error,partial,interrupted})=>({index,decisions,error,partial,interrupted})),null,2)))
   if(turn.receipts?.length)details.append(node('h3','Tool hints and resolutions'),node('pre',JSON.stringify(turn.receipts,null,2)))
   if(turn.apiLines)details.append(node('h3','API steps'),node('pre',turn.apiLines.join('\n')))
   if(turn.status==='refused')details.append(node('p','The entire turn was rolled back.'))
@@ -261,7 +261,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=b90b81e287af147b',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=c54b8010a09f0760',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{

@@ -2,9 +2,9 @@
 
 [Open chat](https://ml-circuits-research.github.io/nlu-demo/) · [Guide](https://ml-circuits-research.github.io/nlu-demo/guide.html) · [VSS results](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/) · [Rezultate în română](https://ml-circuits-research.github.io/nlu-demo/benchmark/model-only/?lang=ro) · [Benchmark inputs and traces](benchmarks/) · [Training plan](https://github.com/ml-circuits-research/wireVM-webmeet/blob/main/PLAN.md)
 
-New visitors start with **wireVSS repair112**. The learned boundary92 model splits a message into parts. wireVSS reads the SOP syntax, the board, the profile and previous exchanges, then chooses each tool, its arguments and when to stop. If a drawing lookup misses, place111 can use a description in the same instruction to identify a single existing object. When wireVSS selects an arrow, its tool can verify the direction between those two nodes against the same message. Inspect steps shows the hint and any correction. Check the resulting changes before continuing. The model can still edit the wrong object or treat a remark as an instruction.
+New visitors start with **wireVSS starts162**. A learned model, cutter-r3, splits a message into parts. wireVSS reads the SOP syntax of each part, where the words of a name reach it as placeholders, together with the board, the profile and its own tool results, then chooses each tool, its arguments and when to stop. The diagram tools refine name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. If a drawing lookup misses, place111 can use a description in the same instruction to identify a single existing object. The reply names a node that was mentioned and left unchanged. Profile scores beyond the dimension of the question are added by the profile tool and are illustrative.
 
-[Compare with toolVSS joint100](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) or change models and limits in [Settings](https://ml-circuits-research.github.io/nlu-demo/settings.html). See the [release notes and browser traces](benchmarks/webmeet/results/context/release112/) for the exact build and known failures.
+[Compare with toolVSS joint100](https://ml-circuits-research.github.io/nlu-demo/model-comparison/) or change models and limits in [Settings](https://ml-circuits-research.github.io/nlu-demo/settings.html). See the [release notes and browser check](benchmarks/webmeet/results/context/release162/) for the exact build, the measurements and the known failures. The [release of 23 December](benchmarks/webmeet/results/context/release112/) is in Git history.
 
 ## Build and verify
 
@@ -16,12 +16,12 @@ To rebuild the site, place full Git clones of nlu-demo, wireVM-webmeet, sop-llm-
 npm ci --prefix ../soplang-nlu/portableLib
 node ../soplang-nlu/portableLib/build.mjs --bundle-only
 stage=$(mktemp -d)/release
-node scripts/build.mjs --repair112 "$stage"
+node scripts/build.mjs --starts162 "$stage"
 node scripts/build.mjs --verify "$stage/docs"
-node scripts/build.mjs --check-repair112 "$stage"
+node scripts/build.mjs --check-starts162 "$stage"
 ```
 
-After browser verification, `node scripts/build.mjs --activate-repair112 "$stage"` updates a clean previous release or recognizes the same release. It refuses unrelated changes. Use pworker for server-side inference and browser model checks. The public site runs entirely in the visitor's browser.
+After browser verification, `node scripts/build.mjs --activate-starts162 "$stage"` updates a clean previous release or recognizes the same release. It refuses unrelated changes. Use pworker for server-side inference and browser model checks. The public site runs entirely in the visitor's browser.
 
 ## Previous releases
 
