@@ -122,7 +122,9 @@ await update(loader,code=>{
     "    // By list: the structure words of the version. By role: the words the tools already know, and the list if the version names one.\n"+
     "    const listed=version.words?(await readJSON(version.words)).words:[]\n"+
     "    menu.words=version.placeholders==='role'?new Set([...editorWords(runtime.host),...listed]):new Set(listed)\n"+
-    "    if(version.placeholders==='role')menu.placeholders='role'\n")
+    "    if(version.placeholders==='role')menu.placeholders='role'\n"+
+    "    // A version may write a word outside a nominal that the model does not know as one code.\n"+
+    "    if(version.unknown==='coded')menu.unknownWords=true\n")
   code=replace(code,"boundaryModel(await readJSON('boundary92.json'))","boundaryModel(await readJSON(version.splitter))")
   return code
 })
