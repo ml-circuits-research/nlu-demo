@@ -14,7 +14,7 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='54d706888b4ec68601adb44a317715858c3c85b0'
+const policy='3bcaecc43ea217067fba3900024f8a518b87e2f2'
 const archive='21dbbe3e1694ccf5b837e385f4a198164b5a3081219bd2edf203acbca43d440d'
 const release='starts162'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
@@ -363,6 +363,37 @@ await update(join(docs,'chat.mjs'),s=>{
     "  if(Number.isFinite(took))title.append(node('span',' · '+(took<10?took.toFixed(1):String(Math.round(took)))+' s','took'))\n")
   return replace(s,"      el('timing').textContent=turn.readingMs+turn.generationMs+' ms'","      el('timing').textContent=''")
 })
+// The view is fitted on what is drawn (owner, 24 December: the nodes stood crowded in the middle of the page).
+// The generated SVG keeps an empty border of 130 units and more on every side, and the board kept the frame of an
+// earlier, larger drawing: a ring of eight filled half of a phone's board. Here the frame on screen is the box of
+// the shapes, the routes and the labels with a margin of 40, never smaller than a few nodes side by side; it is
+// taken again when the layout changes or when the drawing has become much smaller than the frame. It still stays
+// put across edits that fit, so that a drag does not make the board jump. The downloaded SVG is not touched.
+await update(join(docs,'board.mjs'),s=>{
+  s=replace(s,"  function project(svg,reset,changed){\n",
+    "  function content(doc){\n"+
+    "    const xs=[],ys=[],n=(e,k)=>Number(e.getAttribute(k))\n"+
+    "    const put=(list,...values)=>{if(values.every(Number.isFinite))list.push(...values)}\n"+
+    "    for(const e of doc.querySelectorAll('g[data-kind] *')){\n"+
+    "      if(e.localName==='rect'){put(xs,n(e,'x'),n(e,'x')+n(e,'width'));put(ys,n(e,'y'),n(e,'y')+n(e,'height'))}\n"+
+    "      else if(e.localName==='ellipse'){put(xs,n(e,'cx')-n(e,'rx'),n(e,'cx')+n(e,'rx'));put(ys,n(e,'cy')-n(e,'ry'),n(e,'cy')+n(e,'ry'))}\n"+
+    "      else if(e.localName==='polygon'||e.localName==='polyline')(e.getAttribute('points')??'').trim().split(/[\\s,]+/).map(Number).forEach((v,i)=>put(i%2?ys:xs,v))\n"+
+    "      else if(e.localName==='text'&&e.hasAttribute('x')){const half=4.8*e.textContent.length;put(xs,n(e,'x')-half,n(e,'x')+half);put(ys,n(e,'y')-14,n(e,'y')+8)}\n"+
+    "    }\n"+
+    "    if(!xs.length||!ys.length)return null\n"+
+    "    const m=40,w=Math.max(460,Math.max(...xs)-Math.min(...xs)+2*m),h=Math.max(320,Math.max(...ys)-Math.min(...ys)+2*m)\n"+
+    "    return [Math.round((Math.min(...xs)+Math.max(...xs)-w)/2),Math.round((Math.min(...ys)+Math.max(...ys)-h)/2),Math.round(w),Math.round(h)]\n"+
+    "  }\n"+
+    "  let shownLayout\n"+
+    "  function project(svg,reset,changed){\n")
+  s=replace(s,"    const next=root.getAttribute('viewBox').split(' ').map(Number)\n",
+    "    const next=(current?.bars?.length?null:content(doc))??root.getAttribute('viewBox').split(' ').map(Number)\n"+
+    "    const relaid=shownLayout!==undefined&&shownLayout!==current?.layout\n"+
+    "    shownLayout=current?.layout\n")
+  return replace(s,"    if(reset||!frame||next.some((v,i)=>i<2?v<frame[i]-92:v+next[i-2]>frame[i]+frame[i-2]+92))",
+    "    const loose=frame&&next[2]<frame[2]*.72&&next[3]<frame[3]*.72\n"+
+    "    if(reset||relaid||!frame||loose||next.some((v,i)=>i<2?v<frame[i]-8:v+next[i-2]>frame[i]+frame[i-2]+8))")
+})
 // A finger on a node drags it on every screen: the layer that takes the gesture tells the browser not to pan.
 // It did so only below 760 pixels of width, so on a tablet a drag never started (owner, 24 December).
 await update(join(docs,'chat.css'),s=>replace(s,'#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none}',
@@ -375,6 +406,14 @@ await update(join(docs,'chat.css'),s=>replace(s,'#hit-map{width:96%;height:96%;o
   '.board-tools button.icon{padding:7px 9px;line-height:0}\n'+
   '.board-tools svg.ic{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}\n'+
   '#undo .i-cancel,#undo.cancel .i-undo{display:none}\n#undo.cancel .i-cancel{display:block}'))
+// On a phone the board had 38% of the height, and its two rows of buttons and the row of the object list left the
+// drawing a strip of 130 pixels. The board gets close to half of the height and the buttons are closer together.
+await update(join(docs,'chat.css'),s=>s+'\n@media(max-width:760px){\n'+
+  ' .drawing .workspace{grid-template-rows:48% auto minmax(0,1fr)}\n'+
+  ' .board-tools{gap:3px;padding-inline:4px}\n'+
+  ' .board-tools button,.board-tools a{padding:6px 5px;font-size:.74rem}\n'+
+  ' .board-tools button.icon{padding:6px 5px}\n'+
+  ' #auto-draw{padding:6px 5px;gap:3px;font-size:.72rem}\n}\n')
 // board.mjs first: it names properties.mjs, and chat.mjs names board.mjs.
 await refresh(docs,['board.mjs','model-comparison/app.mjs','model-comparison/index.html','settings.mjs','settings.html',
   'session.mjs','worker.mjs','chat.mjs','index.html','guide.html','specifications.html'])
