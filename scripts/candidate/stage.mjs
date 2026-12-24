@@ -41,7 +41,10 @@ async function refresh(folder,files){
   }
 }
 
-assert(process.argv.length===3,'Supply a fresh output directory')
+// A second argument names a trial archive outside the review slot, with its .json beside it: for checking that the
+// page and the loader agree before a model is proposed. Everything else still comes from the committed HEAD.
+assert(process.argv.length===3||process.argv.length===4,'Supply a fresh output directory')
+const trial=process.argv[3]?resolve(process.argv[3]):null
 const stage=resolve(process.argv[2]),docs=join(stage,'docs')
 assert(!stage.startsWith(join(root,'nlu-demo','docs')))
 await mkdir(stage)
@@ -57,7 +60,8 @@ const host=await readModule(join(docs,'build/manifest.mjs')),catalog=await json(
 const prior=web.active.wireVSS
 
 // The model, and the version of execution it names.
-const weights=source('models/review/candidate.zip'),record=JSON.parse(source('models/review/candidate.json'))
+const weights=trial?await readFile(trial):source('models/review/candidate.zip')
+const record=JSON.parse(trial?await readFile(trial.replace(/\.zip$/,'.json')):source('models/review/candidate.json'))
 const p=record.params,sha256=hash(weights),name='twice-wireVSS-'+sha256.slice(0,12)
 assert.equal(sha256,record.sha256)
 assert.equal(p.menu,prior.dataset)
@@ -68,8 +72,10 @@ assert.equal(hash(table),hash(await readFile(join(root,'wireVM-webmeet/models/co
 const {executions}=await import('../../../wireVM-webmeet/models/common/editor-execution.mjs')
 const version=executions[p.execution]
 const lineage='tests/lineage/simulation/starts162/'
-const words=source(lineage+version.words),splitter=source(lineage+version.splitter)
-assert.equal(hash(words),version.wordsSha256)
+// A version that tells placeholders by the role in the reading may have no list of words.
+const words=version.words?source(lineage+version.words):null,splitter=source(lineage+version.splitter)
+if(words)assert.equal(hash(words),version.wordsSha256)
+else assert.equal(version.placeholders,'role')
 const bundle=await readFile(join(root,'soplang-nlu/portableLib/dist/soplang-nlu.mjs'))
 assert.equal(hash(bundle),prior.joint.reader.bundle,'The staged site keeps the reader of the published one')
 const partition={name:version.splitter,sources:{...Object.fromEntries(Object.entries(prior.joint.partition.sources)
@@ -88,7 +94,7 @@ await rm(join(comp,'build',original))
 delete manifest.assets[original]
 delete catalog.files[original]
 delete web.files['build/'+original]
-for(const [file,data] of [[name+'.zip',weights],[version.words,words],[version.splitter,splitter]]){
+for(const [file,data] of [[name+'.zip',weights],...(words?[[version.words,words]]:[]),[version.splitter,splitter]]){
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
 }
@@ -98,7 +104,7 @@ const loader=join(lib,'loader.mjs')
 await update(loader,code=>{
   code=replace(code,"joint.version!=='repair112'||joint.referenceSearch!=='place111'||joint.partition.name!=='boundary92'",
     "joint.version!=='candidate'||!executions[joint.execution]||joint.referenceSearch!=='place111'||joint.partition.name!==executions[joint.execution].splitter")
-  code=replace(code,"import {editorExecution} from './models/common/editor-execution.mjs'","import {executions} from './models/common/editor-execution.mjs'")
+  code=replace(code,"import {editorExecution} from './models/common/editor-execution.mjs'","import {executions} from './models/common/editor-execution.mjs'\nimport {editorWords} from './wireVMTools/diagram/editor-words.mjs'")
   code=replace(code,"    const editor=editorExecution(['name','property','arrow','size','lookup'])\n"+
     "    if(JSON.stringify(editor.parameterRules)!==JSON.stringify(joint.parameterRules))\n"+
     "      throw Error('Unexpected diagram parameter rules')\n"+
@@ -113,7 +119,10 @@ await update(loader,code=>{
   code=replace(code,"    const menu=runtime.lib.config\n",
     "    Object.assign(runtime.host,structuredClone(version.host))\n"+
     "    const menu=runtime.lib.config\n"+
-    "    menu.words=new Set((await readJSON(version.words)).words)\n")
+    "    // By list: the structure words of the version. By role: the words the tools already know, and the list if the version names one.\n"+
+    "    const listed=version.words?(await readJSON(version.words)).words:[]\n"+
+    "    menu.words=version.placeholders==='role'?new Set([...editorWords(runtime.host),...listed]):new Set(listed)\n"+
+    "    if(version.placeholders==='role')menu.placeholders='role'\n")
   code=replace(code,"boundaryModel(await readJSON('boundary92.json'))","boundaryModel(await readJSON(version.splitter))")
   return code
 })
