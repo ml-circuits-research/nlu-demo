@@ -2,7 +2,26 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 2.1.168**, published at 21:31 (build `751675de8e5617b8`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. toolVSS · joint100 is unchanged.
+**wireVSS 2.1.169**, published at 23:50 (build `a5b3ed56a6a15a82`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31. toolVSS · joint100 is unchanged.
+
+## 2.1.169, 23:50
+
+The same fitted model as 2.1.168, with the tools and the page of the evening. The archive is `0f33617af388`: the archive of 2.1.168 given the number of version 9 of execution, byte for byte.
+
+- **Negations** (review of 21:08: the change a message rules out was made in 15 of 72 hidden messages). A node that the message puts under a negation, an exception, "instead of" or "leave" is not given to a call that changes or deletes it, and the reply says why: "The message says not to do that to “Parser”, so I left it as it is." It is read from the syntax of the message; the lists hold words of grammar only. "All nodes" in a lookup gives every node less the ones the message leaves out. None of about 26,000 sampled training rows is refused by the rule.
+- **Layouts** (owner, 20:40: the nodes crowd the middle; lines should run over each other as little as possible). Version 9 of execution: a layout of the whole drawing chooses which node stands where, so that arrows cross each other and run over other nodes as little as possible; a tree orders every row by the row above. A drawing without arrows keeps its order. The model is shown no place of a node, so nothing was fitted for it.
+- **The board on a phone**: the frame is fitted on what is drawn (the generated picture kept an empty border and the board kept the frame of an earlier drawing), the board has 48% of the height for 38%, and its buttons stand in one row. A ring of eight nodes fills the board; before, the drawing had a strip of 130 pixels.
+- **One question of the interview a message**, said at the end of the reply.
+
+Development sets with this archive and these tools: 884 whole drawings of 1,349 (883 with the tools of 21:31); a node that should stay gone or renamed in 13 cases of 1,049; sketches 44 of 80, switches 6 of 9, connections of everything 12 of 20, as before. On 89 development conversations with a negation (`cases/context/negation8`, written apart from the training files): the drawing is exact in 44 and the excluded change is made in 8; with the first form of the rule it was made in 11.
+
+In headless Chromium on the staged files: the ten replay stories run through 110 messages to 10 to 17 nodes and 8 to 16 arrows each, 2 messages refused (a star that would overlap its neighbour), none with a rename, a deletion or a clearing; the Auto-draw box works at 390 pixels; a finger drags a node at 390 and at 900 pixels; four layouts fill the board at 390 pixels; no page error.
+
+**Not in this build:**
+- **The profile is still not filled.** A model fitted at 23:00 on rows that start with a question of the interview open fills it again (423 profile calls in the 110 messages of the replay stories) but then stops drawing the story: 2 to 9 nodes a story for 10 to 17. It is not published. The next fit teaches a told sentence to be drawn and scored in the same message.
+- The Auto-draw box said by its name is understood in half of the wordings; "all nodes except X" in unusual words; a group said by a property.
+- The replies of acknowledgement repeat, four wordings in turn (owner, 23:05).
+- A node dragged onto another is refused with "The prediction did not match the requested board action"; the two moves of a drag are checked one by one, so a free place behind another node can be refused.
 
 ## 2.1.168, 21:31
 

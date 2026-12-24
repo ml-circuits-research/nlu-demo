@@ -470,3 +470,11 @@ aside{flex-wrap:wrap}
  #demo-list button{padding:12px 14px}
  #demo-note{margin:10px 0 15px}
 }
+
+@media(max-width:760px){
+ .drawing .workspace{grid-template-rows:48% auto minmax(0,1fr)}
+ .board-tools{gap:3px;padding-inline:4px}
+ .board-tools button,.board-tools a{padding:6px 5px;font-size:.74rem}
+ .board-tools button.icon{padding:6px 5px}
+ #auto-draw{padding:6px 5px;gap:3px;font-size:.72rem}
+}

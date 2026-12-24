@@ -14,15 +14,15 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='3bcaecc43ea217067fba3900024f8a518b87e2f2'
-const archive='21dbbe3e1694ccf5b837e385f4a198164b5a3081219bd2edf203acbca43d440d'
+const policy='7b6efe16b9aee1f687096d7920491dcd56037b7c'
+const archive='0f33617af388aacf3b7616ba307040af87afe44af5c220d005d7b89d660c2ded'
 const release='starts162'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='2.1.168'
+const shown='2.1.169'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})

@@ -181,10 +181,27 @@ export function attachBoard(submit) {
   }
   // Freeze the on-screen frame across selections and edits that fit. The downloaded
   // SVG always has its own tightly fitted viewBox. Fit explicitly recentres the board.
+  function content(doc){
+    const xs=[],ys=[],n=(e,k)=>Number(e.getAttribute(k))
+    const put=(list,...values)=>{if(values.every(Number.isFinite))list.push(...values)}
+    for(const e of doc.querySelectorAll('g[data-kind] *')){
+      if(e.localName==='rect'){put(xs,n(e,'x'),n(e,'x')+n(e,'width'));put(ys,n(e,'y'),n(e,'y')+n(e,'height'))}
+      else if(e.localName==='ellipse'){put(xs,n(e,'cx')-n(e,'rx'),n(e,'cx')+n(e,'rx'));put(ys,n(e,'cy')-n(e,'ry'),n(e,'cy')+n(e,'ry'))}
+      else if(e.localName==='polygon'||e.localName==='polyline')(e.getAttribute('points')??'').trim().split(/[\s,]+/).map(Number).forEach((v,i)=>put(i%2?ys:xs,v))
+      else if(e.localName==='text'&&e.hasAttribute('x')){const half=4.8*e.textContent.length;put(xs,n(e,'x')-half,n(e,'x')+half);put(ys,n(e,'y')-14,n(e,'y')+8)}
+    }
+    if(!xs.length||!ys.length)return null
+    const m=40,w=Math.max(460,Math.max(...xs)-Math.min(...xs)+2*m),h=Math.max(320,Math.max(...ys)-Math.min(...ys)+2*m)
+    return [Math.round((Math.min(...xs)+Math.max(...xs)-w)/2),Math.round((Math.min(...ys)+Math.max(...ys)-h)/2),Math.round(w),Math.round(h)]
+  }
+  let shownLayout
   function project(svg,reset,changed){
     const doc=new DOMParser().parseFromString(svg,'image/svg+xml'),root=doc.documentElement
-    const next=root.getAttribute('viewBox').split(' ').map(Number)
-    if(reset||!frame||next.some((v,i)=>i<2?v<frame[i]-92:v+next[i-2]>frame[i]+frame[i-2]+92))
+    const next=(current?.bars?.length?null:content(doc))??root.getAttribute('viewBox').split(' ').map(Number)
+    const relaid=shownLayout!==undefined&&shownLayout!==current?.layout
+    shownLayout=current?.layout
+    const loose=frame&&next[2]<frame[2]*.72&&next[3]<frame[3]*.72
+    if(reset||relaid||!frame||loose||next.some((v,i)=>i<2?v<frame[i]-8:v+next[i-2]>frame[i]+frame[i-2]+8))
       frame=next
     const [x,y,w,h]=frame
     for(const [k,v] of Object.entries({width:w,height:h,viewBox:frame.join(' ')}))root.setAttribute(k,v)

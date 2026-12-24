@@ -1,9 +1,9 @@
 import {configureApi,apiSettings,notice,label,watchApi} from './model-comparison/api-settings.mjs?v=556896a22c468de6'
-import webmeet from './model-comparison/webmeet.mjs?v=ba369d0ab5ae9bdc'
+import webmeet from './model-comparison/webmeet.mjs?v=ec3e2aa133f86d14'
 import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=5fc0acd4d3f71597';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=27af753d6d6fbcf3'
+import manifest from './build/manifest.mjs?v=6b62a97bd926b562'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
@@ -134,7 +134,7 @@ for(const name of ['toolVSS','wireVSS']){
 }
 function describe(){
   if(mode.value==='wireVSS'){
-    document.getElementById('limits-note').textContent='wireVSS 2.1.168 uses the learned cutter-r3 model to split requests. wireVSS chooses the calls for each part from the syntax of the request; names reach it as placeholders. Diagram tools can refine name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged. In the profile, wireVSS scores the dimension of the question; the profile tool adds illustrative scores from keywords and from dimensions that go together. If a lookup fails, place111 can use a position in the same instruction to identify a single existing object. The board, profile, conversation, input and results share up to '+capacity+' positions. Earlier parts can succeed even if a later part fails.'
+    document.getElementById('limits-note').textContent='wireVSS 2.1.169 uses the learned cutter-r3 model to split requests. wireVSS chooses the calls for each part from the syntax of the request; names reach it as placeholders. Diagram tools can refine name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged. In the profile, wireVSS scores the dimension of the question; the profile tool adds illustrative scores from keywords and from dimensions that go together. If a lookup fails, place111 can use a position in the same instruction to identify a single existing object. The board, profile, conversation, input and results share up to '+capacity+' positions. Earlier parts can succeed even if a later part fails.'
   }else{
     document.getElementById('limits-note').textContent='Joint100 · Up to '+capacity+' positions. The board, profile, history, current message and tool results share this space. Each call can use several positions. If a request exceeds a limit, its changes are discarded. Larger contexts can be slow.'
   }
