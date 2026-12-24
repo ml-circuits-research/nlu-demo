@@ -8,7 +8,9 @@ also a colour, a shape, a size or a name.
   wrong      something else was done: a node or an arrow that was not asked for (a wrong name and a reversed
              arrow are of this kind), or a part of the starting drawing that is gone
 The three shares add up to 100. Score = succeeded - wrong: 0 for doing nothing, 100 for a perfect drawing, below 0
-when more is spoilt than done. An ignored step costs nothing more than the missing point."""
+when more is spoilt than done. An ignored step costs nothing more than the missing point.
+For a set with a final drawing a second table counts the nodes and arrows nobody asked for, and gives the whole
+drawings among the cases that ask for five nodes or more."""
 import json, re, sys
 norm = lambda s: re.sub(r'^(the|a|an) ', '', (s or '?').lower().strip())
 def steps(case, row):
@@ -43,6 +45,19 @@ def table(cases, results):
             d += a; i += b; w += c; whole += not b and not c
         t = d+i+w; pct = lambda x: round(100*x/t)
         yield f'| {name} | {t} | {pct(d)}% | {pct(i)}% | {pct(w)}% | {pct(d)-pct(w)} | {whole} of {len(rows)} |'
+def additions(cases, results):
+    """What a drawing holds without being asked, and the larger drawings on their own."""
+    yield '| Model | unasked nodes | unasked arrows | cases with either | five nodes or more, whole |'
+    yield '| --- | ---: | ---: | ---: | ---: |'
+    for name, rows in results:
+        n = e = either = large = whole = 0
+        for r in rows:
+            old, was, nodes, arrows = cases[r['id']]
+            a, b = len(set(r['got'])-old-nodes), len(set(r['links'])-was-arrows)
+            n += a; e += b; either += bool(a or b)
+            if len(nodes) >= 5:
+                large += 1; d, i, w = steps(cases[r['id']], r); whole += not i and not w
+        yield f'| {name} | {n} | {e} | {either} of {len(rows)} | {whole} of {large} |'
 def read(path):
     cases = {}
     for l in open(path):
@@ -50,4 +65,8 @@ def read(path):
         cases[q['id']] = ({norm(n) for n in q['board']['nodes']}, {edge(e) for e in q['board']['edges']}, {norm(n) for n in q['nodes']}, {edge(e) for e in q['edges']})
     return cases
 if __name__ == '__main__':
-    print('\n'.join(table({} if sys.argv[1] == '-' else read(sys.argv[1]), [(x.split('=', 1)[0], json.load(open(x.split('=', 1)[1]))['rows']) for x in sys.argv[2:]])))
+    cases = {} if sys.argv[1] == '-' else read(sys.argv[1])
+    results = [(x.split('=', 1)[0], json.load(open(x.split('=', 1)[1]))['rows']) for x in sys.argv[2:]]
+    print('\n'.join(table(cases, results)))
+    # For the sets with a final drawing: the additions nobody asked for, and the drawings of five nodes or more.
+    if cases: print('\n'+'\n'.join(additions(cases, results)))
