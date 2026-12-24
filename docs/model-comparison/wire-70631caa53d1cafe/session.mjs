@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=d73a777a1158b986'
+import manifest from './build/manifest.mjs?v=01dee23dd8ea5224'
 
 const url=name=>new URL('../../build/'+name,import.meta.url)
 async function load(name) {
@@ -28,7 +28,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   const seed=[['Client','blue'],['API','teal'],['Cache','orange']]
   const active=external?{name:mode}:manifest.active[mode]
   if(!active)throw Error('This model is not in this release.')
-  const {createStudio}=await import('./model-comparison/studio.mjs?v=f23e4071f0a65407')
+  const {createStudio}=await import('./model-comparison/studio.mjs?v=56ef7978b629e1f8')
   const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api,limits})
   let spell
   if(spelling==='symbolic') {
@@ -40,6 +40,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
     saveWorld:chat.saveWorld,
     loadWorld:chat.loadWorld,
     snapshot:chat.snapshot,
+    setSketching:on=>chat.setSketching?chat.setSketching(on):chat.snapshot(),
     close:async()=>{await chat.close?.();await engine.close()},
     async respond(message,gesture){
       const start=performance.now()

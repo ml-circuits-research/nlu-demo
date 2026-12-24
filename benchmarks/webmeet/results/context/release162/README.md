@@ -2,7 +2,29 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 2.0.167**, published at 20:08 (build `19aef044a5296cda`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02. The major number rose because the model has three tools more. toolVSS · joint100 is unchanged.
+**wireVSS 2.1.168**, published at 21:35 (build `751675de8e5617b8`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. toolVSS · joint100 is unchanged.
+
+## 2.1.168, 21:35
+
+What the owner found on 2.0.167 on his phone, between 20:40 and 21:20, and what this build does about it.
+
+- **The switch was a button with an icon, sent to the model as a sentence, and it could fail** ("The prediction did not match the requested board action"). It is a box named Auto-draw that sets the conversation directly: unticked, nothing is drawn from what is told and clear drawing requests are still drawn. In words it is still the model that switches it. The first sketch of a conversation says how to switch it off.
+- **The button that connected all the nodes is gone.** The request stays, in words.
+- **An example of the profile answered "No valid syntax reading".** One of its sentences has three verbs under one subject, which the reader rejects; it is told in three sentences. One of the eight examples added at 20:08 showed a refusal after the model repeated a call and is replaced; one is removed.
+- **The time of a reply** stands beside each reply, in seconds; the status line showed the time of the last reply in milliseconds.
+- **What the visitor reads after a refusal**: a call that the model repeats after its refusal is not reported twice, and a refusal in the tool's own words stands without the name of the call.
+- **A new archive**, `21dbbe3e1694`: 2.0.167 with two more passes and 212 conversations for what it failed on. The connection of everything in words no fit saw: 12 of 20 for 2. Two arrows with one verb carry the same label.
+
+Development sets, 2.0.167 → 2.1.168: scores 84 · 68 · 51 · 50 · 51 · 84 → 86 · 68 · 55 · 52 · 51 · 83; whole drawings 880 → 883 of 1,349; a node that should stay gone or renamed in 14 → 13 cases of 1,049 (8 for 1.2.165); Knowledge single 215 of 215 both; Knowledge mixed with personal facts 55 → 79 of 124; transfer 117 → 120 of 144. The appended tools on the 53 conversations no fit saw: sketches 48 → 44 of 80, switches 6 of 9 both, connections 2 → 12 of 20.
+
+In headless Chromium on the staged files: the box switches the drawing off and on at 390 and 1,100 pixels of width; the time stands on each reply; the ten replay stories run through 110 messages, 3 with a refusal, none with a rename, a deletion or a clearing; no page error.
+
+**Not repaired in this build, and the work of the night:**
+- **The profile is not filled.** A story is sketched and the interview is never started: no profile call in the 110 messages of the replay stories, against 39 on the build of 12:34 and 220 on the page of 23 December. With a question of the interview open, a drawing request gets profile calls (review of 21:08).
+- **The switch said with the word of the box**: "Turn auto-draw off." draws nodes. Only the taught wordings switch it ("Stop drawing what I say.", "Switch off the automatic drawing.").
+- **Negations** (review of 21:08, 72 hidden messages): the drawing is exact in 27 and the excluded thing is done in 15; "all nodes except X" works in none.
+- "make 5 nodes" with a question open; a typing slip in the word for nodes; a group said by a property ("odd nodes", "the rest").
+- Layouts crowd the nodes in the middle and let arrows cross.
 
 ## 2.0.167, 20:08
 

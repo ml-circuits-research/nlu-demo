@@ -14,15 +14,15 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='c245c08725588692954a2489d4f632eb4d219dfd'
-const archive='03e132bccc4ebc914a6e61ad83e9c974a0f4a25f43fe6b89647ece60d84d617a'
+const policy='54d706888b4ec68601adb44a317715858c3c85b0'
+const archive='21dbbe3e1694ccf5b837e385f4a198164b5a3081219bd2edf203acbca43d440d'
 const release='starts162'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
-// 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02. 2.0 has three tools more in the
+// 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='2.0.167'
+const shown='2.1.168'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
@@ -161,13 +161,20 @@ await update(loader,code=>{
   return code
 })
 
-// Version 8 of execution. The board is told whether what the visitor tells is drawn, and the gestures of its two
-// new buttons are checked by what they must leave behind: new arrows, the switch as asked.
+// Version 8 of execution. The board is told whether what the visitor tells is drawn, and the Auto-draw box of
+// the board sets that directly: it is a setting of the conversation, like a permission, and not a request, so it
+// does not go through the model (owner, 24 December: the button sent a sentence and the model could answer
+// something else). Said in words, "stop drawing what I say", it is still the model that selects the tool.
 await update(join(lib,'studio.mjs'),code=>{
   code=replace(code,"canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||''}","canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||'',sketching:!s.story?.off}")
-  return replace(code,"    kind==='node'?added.some(","    kind==='links'?added.some(o=>o.kind==='edge'):\n"+
-    "    kind==='discussion-off'||kind==='discussion-on'?!!result.session.story?.off===(kind==='discussion-off'):\n    kind==='node'?added.some(")
+  return replace(code,"  return {reset,respond,snapshot,saveWorld:()=>dump(c,s),","  return {reset,respond,snapshot,setSketching(on){s={...s,story:{...s.story,off:!on}};return snapshot()},saveWorld:()=>dump(c,s),")
 })
+await update(join(docs,'worker.mjs'),code=>replace(code,"    } else if(data.type==='ask') {","    } else if(data.type==='setting') {\n      postMessage({type:'setting',board:session.setSketching?session.setSketching(data.sketching):session.snapshot?.()})\n    } else if(data.type==='ask') {"))
+// wireVSS runs in the session of its own folder; the session of the site passes other models through.
+for(const file of [join(isolated,'session.mjs'),join(docs,'session.mjs')])
+  await update(file,code=>replace(code,"    snapshot:chat.snapshot,\n","    snapshot:chat.snapshot,\n    setSketching:on=>chat.setSketching?chat.setSketching(on):chat.snapshot(),\n"))
+await update(join(docs,'chat.mjs'),code=>replace(code,"const board=attachBoard((control,label)=>submit(control,label))",
+  "const board=attachBoard((control,label)=>control?.kind==='setting'?worker.postMessage({type:'setting',sketching:control.sketching}):submit(control,label))"))
 
 // Only the transitive browser dependencies, all from the same commit.
 for(const folder of ['models','wireVMTools','tools'])await rm(join(lib,folder),{recursive:true})
@@ -234,7 +241,7 @@ await update(join(docs,'guide.html'),s=>{
     '<p>A deletion or a rename is refused, with the reason, where the request contradicts it: it asks to remove an arrow, says that the node stays, or gives no name. When a message names a node and nothing was done for it, the reply says so.</p>\n'+
     '<p>Profile scores are illustrative. wireVSS scores the dimension of the question it asked. The profile tool then adds scores of its own for dimensions that the words of the answer support and for dimensions that go together with the scored one. They are minimally trained and not validated.</p>\n'+
     '<p>Say a layout in your own words: “layout tree”, “arrange everything as a heart”, “put them in a spiral”. The editor knows 32 layouts, among them triangle, diamond, hexagon, heart, arc, wave, spiral, zigzag, stairs, pyramid, fan and sunflower. “Create 10 nodes” makes L1 to L10, and “Add nodes A1 to A5” makes the series. Every node and arrow shows a short id, such as n3 or a5, that you can say instead of its name: “make n3 red”, “label a5 as hot”. The ids button of the diagram hides them. The Layout menu of the diagram lists every layout. An arrow is removed by its ends or its id: “remove the arrow from Kiln to Crating”, “delete a5”.</p>\n'+
-    '<p>Tell a story and the diagram draws it. “I’m Tomasz. I keep three beehives on the roof.” gives Tomasz, the beehives and the roof, with arrows named by the verbs. Say “stop drawing what I say” to switch that off and “draw what I say” to switch it back on, or press the speech button of the diagram. “Connect them all” joins every node by the arrows its layout suggests, a ring closed and a row as a chain, and labels them E1, E2 and so on; the link button of the diagram does the same. A number of nodes may be said as a word: “give me nine nodes”.</p>\n'+
+    '<p>Tell a story and the diagram draws it. “I’m Tomasz. I keep three beehives on the roof.” gives Tomasz, the beehives and the roof, with arrows named by the verbs. Say “stop drawing what I say” to switch that off and “draw what I say” to switch it back on, or untick Auto-draw in the bar of the diagram: then only clear drawing requests are drawn. “Connect them all” joins every node by the arrows its layout suggests, a ring closed and a row as a chain, and labels them E1, E2 and so on. A number of nodes may be said as a word: “give me nine nodes”.</p>\n'+
     '<p>wireVSS uses '+cutter+' to split a message into parts.')
   return s
 })
@@ -293,8 +300,8 @@ const ic=paths=>'<svg class="ic" viewBox="0 0 20 20" aria-hidden="true">'+paths.
 await update(join(docs,'index.html'),s=>{
   s=replace(s,'      <button id="blank" disabled title="Start with a blank board">Blank</button>',
     '      <button id="ids" class="icon" aria-pressed="true" aria-label="Short ids" title="Show or hide the short ids of nodes and arrows, such as n3 and a5. Say an id instead of a name.">'+ic(['M8 3.5 6.5 16.5','M13.5 3.5 12 16.5','M4 7.5h12.5','M3.5 12.5H16'])+'</button>\n'+
-    '      <button id="connect" class="icon" disabled aria-label="Connect all" title="Connect all the nodes by the arrows their layout suggests">'+ic(['M2.5 5.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0','M12.5 14.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0','M7 7.5 13 12.5'])+'</button>\n'+
-    '      <button id="sketching" class="icon" disabled aria-pressed="true" aria-label="Draw what I tell" title="Draw what I tell: on. Press to switch it off, or say: stop drawing what I say.">'+ic(['M3.5 4h13v8.5h-7.5l-3 3v-3h-2.5z','M7 8.25h6'])+'</button>\n'+
+    '      <label id="auto-draw" title="Auto-draw: what you tell is drawn as a diagram. Untick it and only clear drawing requests are drawn. In words: stop drawing what I say.">'+
+    '<input type="checkbox" id="sketching" checked disabled> Auto-draw</label>\n'+
     '      <button id="blank" class="icon" disabled aria-label="Blank board" title="Start with a blank board">'+ic(['M5.5 2.8h6l4 4.2v10.2h-10z','M11.5 2.8V7h4'])+'</button>')
   s=replace(s,'      <button id="undo" disabled>Undo</button>',
     '      <button id="undo" class="icon" disabled aria-label="Undo" title="Undo"><span class="i-undo">'+ic(['M7.5 4.5 4 8l3.5 3.5','M4 8h7.5a4.5 4.5 0 0 1 0 9H8'])+'</span><span class="i-cancel">'+ic(['M5.5 5.5l9 9','M14.5 5.5l-9 9'])+'</span></button>')
@@ -303,13 +310,16 @@ await update(join(docs,'index.html'),s=>{
 })
 await update(join(docs,'board.mjs'),s=>{
   s=replace(s,"  el('redo').onclick=()=>send({kind:'redo'})\n","  el('redo').onclick=()=>send({kind:'redo'})\n"+
-    "  el('connect').onclick=()=>send({kind:'links'})\n"+
-    "  el('sketching').onclick=()=>send({kind:current.sketching===false?'discussion-on':'discussion-off'})\n")
+    "  // The box shows the setting of the conversation and never its own state: a tap asks for the other value\n"+
+    "  // and the drawing that comes back sets the box.\n"+
+    "  el('sketching').onclick=event=>{\n"+
+    "    event.preventDefault()\n"+
+    "    event.stopPropagation()\n"+
+    "    if(current&&!busy)submit({kind:'setting',sketching:current.sketching===false})\n"+
+    "  }\n")
   return replace(s,"    el('redo').disabled=busy||!current?.canRedo\n","    el('redo').disabled=busy||!current?.canRedo\n"+
-    "    el('connect').disabled=busy||!current||current.objects.filter(o=>o.kind==='node').length<2\n"+
     "    el('sketching').disabled=busy||!current\n"+
-    "    el('sketching').setAttribute('aria-pressed',String(current?.sketching!==false))\n"+
-    "    el('sketching').title='Draw what I tell: '+(current?.sketching===false?'off. Press to switch it on, or say: draw what I say.':'on. Press to switch it off, or say: stop drawing what I say.')\n")
+    "    if(current)el('sketching').checked=current.sketching!==false\n")
 })
 await update(join(docs,'board.mjs'),s=>replace(s,"    el('undo').textContent=pending?'Cancel':'Undo'",
   "    el('undo').classList.toggle('cancel',!!pending)\n    el('undo').title=pending?'Cancel':'Undo'\n    el('undo').setAttribute('aria-label',el('undo').title)"))
@@ -332,20 +342,36 @@ await update(join(docs,'chat.css'),s=>replace(s,'#layout-list{width:258px;displa
 // completes none of them. They are replaced by short requests that it does, each run on the loader path first;
 // the ones marked "Next" go on from a drawing with Kiln, Crating and Depot.
 await update(join(docs,'examples.json'),s=>{
-  const rows=JSON.parse(s),fresh=[{"module": "diagram", "level": "simple", "topic": "A story draws itself", "text": "I'm Tomasz. I keep three beehives on the roof of our block.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: the story goes on", "text": "Old Pell taught me beekeeping. Old Pell brought the veil to the roof.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: stop drawing what is told", "text": "Stop drawing what I say.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: draw what is told again", "text": "Draw what I say.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: connect every node", "text": "Connect them all.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Six nodes, a ring, all connected", "text": "Create 6 nodes.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: put them in a ring", "text": "Arrange them in a ring.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: close the ring with arrows", "text": "Link them up.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Three nodes", "text": "Add Kiln, Crating and Depot.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Nodes and arrows in one message", "text": "Add Kiln, Crating and Depot. Kiln feeds Crating, and Crating feeds Depot.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Ten blank nodes, L1 to L10", "text": "Create 10 nodes.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A series by its two ends", "text": "Add nodes A1 to A5.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A spiral of eight", "text": "Create 8 nodes. Arrange everything in a spiral.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A heart of twelve", "text": "Create 12 nodes. Arrange everything as a heart.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A pyramid of ten", "text": "Create 10 nodes. Lay everything out as a pyramid.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A sunflower of twenty", "text": "Create 20 nodes. Arrange everything as a sunflower.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Buoys on a wave", "text": "Add nodes Buoy 1 through Buoy 7. Put everything in a wave.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Planets in a ring", "text": "Add Sun, Mercury, Venus, Earth and Mars. Arrange everything in a ring.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A gold star", "text": "Add a gold star named Bea.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Colour and shape", "text": "Add Kiln and Crating. Make Kiln red. Turn Crating into a hexagon.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a node by its id", "text": "Make n2 red.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: an arrow between two ids", "text": "Connect n3 to n1.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: words on an arrow", "text": "Label the arrow from Kiln to Crating as \"hot\".", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: move by pixels", "text": "Move Kiln 80 pixels up.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: another shape", "text": "Turn Depot into a diamond.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a new name", "text": "Rename Depot to Yard.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a hexagon", "text": "Arrange everything as a hexagon.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a zigzag", "text": "Put everything in a zigzag.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a tree, in two words", "text": "layout tree", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: take an arrow away", "text": "Remove the arrow from Kiln to Crating.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: remove an arrow by its id", "text": "Delete a5.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a bigger node", "text": "Make Kiln bigger.", "source": "release 1.2.165, checked on the loader path"}]
+  const rows=JSON.parse(s),fresh=[{"module": "diagram", "level": "simple", "topic": "A story draws itself", "text": "I'm Tomasz. I keep three beehives on the roof of our block.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: the story goes on", "text": "My neighbour Ines carried the box to the roof.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: stop drawing what is told", "text": "Stop drawing what I say.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: draw what is told again", "text": "Draw what I say.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Six nodes, a ring, all connected", "text": "Create 6 nodes.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: put them in a ring", "text": "Arrange them in a ring.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: close the ring with arrows", "text": "Link them up.", "source": "release 2.0.167, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Three nodes", "text": "Add Kiln, Crating and Depot.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Nodes and arrows in one message", "text": "Add Kiln, Crating and Depot. Kiln feeds Crating, and Crating feeds Depot.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Ten blank nodes, L1 to L10", "text": "Create 10 nodes.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A series by its two ends", "text": "Add nodes A1 to A5.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A spiral of eight", "text": "Create 8 nodes. Arrange everything in a spiral.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A heart of twelve", "text": "Create 12 nodes. Arrange everything as a heart.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A pyramid of ten", "text": "Create 10 nodes. Lay everything out as a pyramid.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A sunflower of twenty", "text": "Create 20 nodes. Arrange everything as a sunflower.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Buoys on a wave", "text": "Add nodes Buoy 1 through Buoy 7. Put everything in a wave.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Planets in a ring", "text": "Add Sun, Mercury, Venus, Earth and Mars. Arrange everything in a ring.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "A gold star", "text": "Add a gold star named Bea.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Colour and shape", "text": "Add Kiln and Crating. Make Kiln red. Turn Crating into a hexagon.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a node by its id", "text": "Make n2 red.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: an arrow between two ids", "text": "Connect n3 to n1.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: words on an arrow", "text": "Label the arrow from Kiln to Crating as \"hot\".", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: move by pixels", "text": "Move Kiln 80 pixels up.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: another shape", "text": "Turn Depot into a diamond.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a new name", "text": "Rename Depot to Yard.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a hexagon", "text": "Arrange everything as a hexagon.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a zigzag", "text": "Put everything in a zigzag.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a tree, in two words", "text": "layout tree", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: take an arrow away", "text": "Remove the arrow from Kiln to Crating.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: remove an arrow by its id", "text": "Delete a5.", "source": "release 1.2.165, checked on the loader path"}, {"module": "diagram", "level": "simple", "topic": "Next: a bigger node", "text": "Make Kiln bigger.", "source": "release 1.2.165, checked on the loader path"}]
   assert.equal(rows.filter(r=>r.module==='diagram').length,72)
+  // One example of the profile could not be read: three verbs under one subject in one sentence. It is told in
+  // three sentences (owner, 24 December: an example answered with a syntax error).
+  const clarinet=rows.find(r=>r.topic==='The missing clarinet')
+  clarinet.text=replace(clarinet.text,'I put the older kids in charge of tuning, gave the pianist two extra solos and rearranged the whole running order on the back of a program.',
+    'I put the older kids in charge of tuning. I gave the pianist two extra solos. I rearranged the whole running order on the back of a program.')
   return JSON.stringify([...fresh,...rows.filter(r=>r.module!=='diagram')],null,1)+'\n'
 })
 // The ten stories of "Replay tests" are told in plain sentences that the sketch draws by itself, with a few orders
 // about people of the story and a figure at the end (owner, 24 December: more spectacular and more coherent, no
 // requests about nodes that are not there). Written by Opus 5.5 and run on the loader path with this archive.
 await writeFile(join(docs,'demos.json'),await readFile(new URL('./demos.json',import.meta.url)))
+// Each reply shows how long it took, in seconds, beside the name of the model. The status line showed the time of
+// the last reply in milliseconds, once for the whole chat (owner, 24 December).
+await update(join(docs,'chat.mjs'),s=>{
+  s=replace(s,"  block.append(title)\n","  block.append(title)\n"+
+    "  const took=(turn.readingMs+turn.generationMs)/1000\n"+
+    "  if(Number.isFinite(took))title.append(node('span',' · '+(took<10?took.toFixed(1):String(Math.round(took)))+' s','took'))\n")
+  return replace(s,"      el('timing').textContent=turn.readingMs+turn.generationMs+' ms'","      el('timing').textContent=''")
+})
 // A finger on a node drags it on every screen: the layer that takes the gesture tells the browser not to pan.
 // It did so only below 760 pixels of width, so on a tablet a drag never started (owner, 24 December).
 await update(join(docs,'chat.css'),s=>replace(s,'#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none}',
   '#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none;touch-action:none}\n'+
   '#hit-map text.oid{fill:#7c8a86;stroke:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none;user-select:none}\n'+
-  '#hit-map.no-ids text.oid{display:none}\n#ids[aria-pressed=false],#sketching[aria-pressed=false]{opacity:.5}\n'+
+  '#hit-map.no-ids text.oid{display:none}\n#ids[aria-pressed=false]{opacity:.5}\n'+
+  '#auto-draw{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:white;white-space:nowrap;cursor:pointer;text-transform:none;letter-spacing:0;color:inherit}\n'+
+  '#auto-draw input{width:16px;height:16px;margin:0;accent-color:var(--deep)}\n'+
+  '.reply .who .took{font-weight:400;opacity:.65;text-transform:none;letter-spacing:0}\n'+
   '.board-tools button.icon{padding:7px 9px;line-height:0}\n'+
   '.board-tools svg.ic{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}\n'+
   '#undo .i-cancel,#undo.cancel .i-undo{display:none}\n#undo.cancel .i-cancel{display:block}'))

@@ -2,14 +2,14 @@ import {attachProfile} from './profile.mjs?v=82c26fd2a1e0b196'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=afe164339efd57c8'
+import webmeet from './model-comparison/webmeet.mjs?v=ba369d0ab5ae9bdc'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=5fc0acd4d3f71597'
-import manifest from './build/manifest.mjs?v=b50348092d2bf879'
-import {attachBoard} from './board.mjs?v=9fb2150b84b8736a'
+import manifest from './build/manifest.mjs?v=27af753d6d6fbcf3'
+import {attachBoard} from './board.mjs?v=f998842fd583144d'
 import {drawingOutcome} from './drawing-outcomes.mjs?v=07d33c742d0bf85f'
 const el=id=>document.getElementById(id)
 const initialPrefs=readChatPreferences()
@@ -40,7 +40,7 @@ const language=prefs.mode==='toolLLM'
 el('terms').hidden=!language
 if(language)el('bytes').textContent=Math.ceil(manifest.gemma.parts.reduce((s,f)=>s+f.bytes,0)/1e6)+' MB'
 let restored=false,blank=false
-const board=attachBoard((control,label)=>submit(control,label))
+const board=attachBoard((control,label)=>control?.kind==='setting'?worker.postMessage({type:'setting',sketching:control.sketching}):submit(control,label))
 const input=el('message'),log=el('log')
 const turns=[]
 let worker,busy=true,ready=false,waiting,demos,playback
@@ -50,7 +50,7 @@ const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 const profile=attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:!joint,version:joint?.version})
 el('active-profile').parentNode.hidden=!joint
 if(joint){
-  el('active-profile').textContent=joint.version==='starts162'?'2.0.167':joint.version
+  el('active-profile').textContent=joint.version==='starts162'?'2.1.168':joint.version
   el('active-profile').parentNode.dataset.tip=model
   el('story-intro').hidden=false
   el('intro-title').textContent='Tell me a story'
@@ -173,6 +173,8 @@ function show(turn) {
   const block=node('article','','reply')
   const title=node('div',turn.apiLines?active.label:turn.failure?'No decoded reply':prefs.mode,'who')
   block.append(title)
+  const took=(turn.readingMs+turn.generationMs)/1000
+  if(Number.isFinite(took))title.append(node('span',' · '+(took<10?took.toFixed(1):String(Math.round(took)))+' s','took'))
   const message=node('p',turn.failure||turn.text)
   message.dir='auto'
   block.append(message)
@@ -261,7 +263,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=3a75764833c4d41b',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=793b4d96dab5040e',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -296,7 +298,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
       if(turn.spellChecked&&(turn.english??turn.user)!==turn.clean)log.append(node('p','Hybrid → '+turn.clean,'correction'))
       waiting=null
       show(turn)
-      el('timing').textContent=turn.readingMs+turn.generationMs+' ms'
+      el('timing').textContent=''
       if(!fromBoard&&!dictated){input.value='';draft='typed'}
       scroll()
     }

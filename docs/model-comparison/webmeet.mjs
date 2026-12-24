@@ -8,8 +8,8 @@ export default {
     },
     "wireVSS": {
       "version": "starts162",
-      "sha256": "03e132bccc4ebc914a6e61ad83e9c974a0f4a25f43fe6b89647ece60d84d617a",
-      "bytes": 4976850,
+      "sha256": "21dbbe3e1694ccf5b837e385f4a198164b5a3081219bd2edf203acbca43d440d",
+      "bytes": 4976778,
       "positions": 4096,
       "partition": "boundary92",
       "parameterRules": {
@@ -517,7 +517,7 @@ export default {
       ]
     }
   ],
-  "build": "19aef044a5296cda",
+  "build": "751675de8e5617b8",
   "modules": [
     "diagram",
     "profiling",

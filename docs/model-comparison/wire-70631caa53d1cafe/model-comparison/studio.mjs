@@ -62,7 +62,7 @@ export async function createStudio({active,parse,stage,seed,api,limits}){
     }
   }
   reset()
-  return {reset,respond,snapshot,saveWorld:()=>dump(c,s),
+  return {reset,respond,snapshot,setSketching(on){s={...s,story:{...s.story,off:!on}};return snapshot()},saveWorld:()=>dump(c,s),
     loadWorld:text=>{s=reconcile(restore(c,text));model.reset?.();return snapshot()},
     close:async()=>{await model.close?.();await runtime.lib?.close?.()}}
 }
@@ -83,8 +83,6 @@ function validateGesture(before,result,request){
     kind==='delete'?old&&!item:
     kind==='reverse'?item&&old&&item.start===old.end&&item.end===old.start:
     kind==='arrow'?added.some(o=>o.start===request.target&&o.end===request.to):
-    kind==='links'?added.some(o=>o.kind==='edge'):
-    kind==='discussion-off'||kind==='discussion-on'?!!result.session.story?.off===(kind==='discussion-off'):
     kind==='node'?added.some(o=>o.kind==='node'&&o.label===request.label&&(!request.shape||o.shape===request.shape)):
     result.calls.some(c=>c.type==='tool.draw-'+kind&&(!request.target||Object.values(c.args).includes(request.target)))
   if(!ok)throw Error('The prediction did not match the requested board action.')

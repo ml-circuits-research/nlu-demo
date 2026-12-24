@@ -1,13 +1,13 @@
-import {activeMemory} from './wire-3fba168c65980c70/model-comparison/wireVMTools/common/state.mjs'
+import {activeMemory} from './wire-70631caa53d1cafe/model-comparison/wireVMTools/common/state.mjs'
 import {committedReplies} from './committed-replies.mjs?v=4994ad871d98aaa8'
 import {confirmModelReset} from './reset-consent.mjs?v=a696f8c732c044f0'
-import {loadPolicy} from './wire-3fba168c65980c70/model-comparison/loader.mjs?v=50303bdc2ee539db'
-import * as nlu from './wire-3fba168c65980c70/build/nlu/soplang-nlu.mjs?v=99f4299344f3ea0e'
-import {verified} from './wire-3fba168c65980c70/model-comparison/wireVMTools/common/knowledge-context.mjs'
-import {initial,start} from './wire-3fba168c65980c70/model-comparison/wireVMTools/diagram/scene.mjs'
-import {render} from './wire-3fba168c65980c70/model-comparison/wireVMTools/diagram/svg.mjs'
-import {get,reading,serialize} from './wire-3fba168c65980c70/model-comparison/wireVMTools/common/wires.mjs'
-import {evidence} from './wire-3fba168c65980c70/model-comparison/wireVMTools/common/inference.mjs'
+import {loadPolicy} from './wire-70631caa53d1cafe/model-comparison/loader.mjs?v=50303bdc2ee539db'
+import * as nlu from './wire-70631caa53d1cafe/build/nlu/soplang-nlu.mjs?v=99f4299344f3ea0e'
+import {verified} from './wire-70631caa53d1cafe/model-comparison/wireVMTools/common/knowledge-context.mjs'
+import {initial,start} from './wire-70631caa53d1cafe/model-comparison/wireVMTools/diagram/scene.mjs'
+import {render} from './wire-70631caa53d1cafe/model-comparison/wireVMTools/diagram/svg.mjs'
+import {get,reading,serialize} from './wire-70631caa53d1cafe/model-comparison/wireVMTools/common/wires.mjs'
+import {evidence} from './wire-70631caa53d1cafe/model-comparison/wireVMTools/common/inference.mjs'
 
 const stage=message=>postMessage({stage:message})
 let runtime,model,engine,state

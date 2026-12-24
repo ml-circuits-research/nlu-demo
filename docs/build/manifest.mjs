@@ -1,5 +1,5 @@
 export default {
-  "release": "19aef044a5296cda",
+  "release": "751675de8e5617b8",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -51,7 +51,7 @@ export default {
       "sha256": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189"
     },
     "wireVSS": {
-      "name": "twice-wireVSS-03e132bccc4e",
+      "name": "twice-wireVSS-21dbbe3e1694",
       "mode": "wireVSS",
       "arm": "typed",
       "variant": "twice",
@@ -103,9 +103,9 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 2.0.167 · cutter-r3 · place111",
-      "bytes": 4976850,
-      "sha256": "03e132bccc4ebc914a6e61ad83e9c974a0f4a25f43fe6b89647ece60d84d617a"
+      "label": "wireVSS · 2.1.168 · cutter-r3 · place111",
+      "bytes": 4976778,
+      "sha256": "21dbbe3e1694ccf5b837e385f4a198164b5a3081219bd2edf203acbca43d440d"
     }
   },
   "gemma": null,

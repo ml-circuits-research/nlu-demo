@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=b50348092d2bf879'
+import manifest from './build/manifest.mjs?v=27af753d6d6fbcf3'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -14,7 +14,7 @@ async function load(name) {
 }
 export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',api,limits) {
   if(mode==='wireVSS'){
-    const candidate=await import('./model-comparison/wire-3fba168c65980c70/session.mjs?v=64e8e6930b4e33fa')
+    const candidate=await import('./model-comparison/wire-70631caa53d1cafe/session.mjs?v=394c0bf7e7c23be4')
     return candidate.createSession(reader,spelling,stage,mode,api,limits)
   }
   const external=mode==='apiLLM'
@@ -43,6 +43,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
     saveWorld:chat.saveWorld,
     loadWorld:chat.loadWorld,
     snapshot:chat.snapshot,
+    setSketching:on=>chat.setSketching?chat.setSketching(on):chat.snapshot(),
     close:async()=>{await chat.close?.();await engine.close()},
     async respond(message,gesture){
       const start=performance.now()

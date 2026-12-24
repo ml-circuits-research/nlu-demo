@@ -183,7 +183,10 @@ aside{flex-wrap:wrap}
 #hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none;touch-action:none}
 #hit-map text.oid{fill:#7c8a86;stroke:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none;user-select:none}
 #hit-map.no-ids text.oid{display:none}
-#ids[aria-pressed=false],#sketching[aria-pressed=false]{opacity:.5}
+#ids[aria-pressed=false]{opacity:.5}
+#auto-draw{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:white;white-space:nowrap;cursor:pointer;text-transform:none;letter-spacing:0;color:inherit}
+#auto-draw input{width:16px;height:16px;margin:0;accent-color:var(--deep)}
+.reply .who .took{font-weight:400;opacity:.65;text-transform:none;letter-spacing:0}
 .board-tools button.icon{padding:7px 9px;line-height:0}
 .board-tools svg.ic{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #undo .i-cancel,#undo.cancel .i-undo{display:none}
