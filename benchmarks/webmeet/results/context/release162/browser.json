@@ -8,7 +8,7 @@
     "reply": "node Kiln.\nnode Crating.\nnode Freight Broker.",
     "status": "changed",
     "calls": "draw-node name=$literal.Kiln ; draw-node name=$literal.Crating ; draw-node name=$literal.Freight_20Broker",
-    "ms": 354,
+    "ms": 137,
     "nodes": [
      "Kiln",
      "Crating",
@@ -22,7 +22,7 @@
     "reply": "arrow.\narrow.",
     "status": "changed",
     "calls": "draw-find query=$literal.Kiln ; draw-find query=$literal.Crating ; draw-arrow from=$obj1 to=$obj2 ; draw-find query=$literal.Freight_20Broker ; draw-arrow from=$obj2 to=$obj3",
-    "ms": 744,
+    "ms": 277,
     "nodes": [
      "Kiln",
      "Crating",
@@ -36,7 +36,7 @@
     "reply": "set Kiln.\nset Crating.",
     "status": "changed",
     "calls": "draw-find query=$literal.Kiln ; draw-set target=$obj1 property=$p.colour value=$literal.red ; draw-find query=$literal.Crating ; draw-set target=$obj2 property=$p.shape value=$literal.circle",
-    "ms": 625,
+    "ms": 230,
     "nodes": [
      "Kiln [red]",
      "Crating (circle)",
@@ -47,16 +47,16 @@
    },
    {
     "say": "Remove the arrow between Kiln and Crating.",
-    "reply": "Could not delete (3). That asks to remove an arrow, which I cannot do yet. \u201cKiln\u201d stays.\narrow.",
-    "status": "changed",
-    "calls": "draw-find query=$literal.Kiln ; draw-find query=$literal.Crating ; draw-delete target=$obj1 ; draw-arrow from=$obj1 to=$obj2",
-    "ms": 664,
+    "reply": "Could not delete (3). That asks to remove an arrow, which I cannot do yet. \u201cKiln\u201d stays.\nCould not arrow (4). That asks to remove an arrow between \u201cKiln\u201d and \u201cCrating\u201d, which I cannot do yet. No arrow was drawn.\nCould not arrow (5). Stopped at request 5. It repeats the rejected request 4.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Kiln ; draw-find query=$literal.Crating ; draw-delete target=$obj1 ; draw-arrow from=$obj1 to=$obj2 ; draw-arrow from=$obj1 to=$obj2",
+    "ms": 180,
     "nodes": [
      "Kiln [red]",
      "Crating (circle)",
      "Freight Broker"
     ],
-    "arrows": 3,
+    "arrows": 2,
     "profile": []
    },
    {
@@ -64,13 +64,13 @@
     "reply": "Freight Broker (rounded, grey, medium, x=640, y=0) \u2190 Crating",
     "status": "answer",
     "calls": "draw-find query=$literal.Freight_20Broker ; draw-inspect target=$obj3",
-    "ms": 256,
+    "ms": 80,
     "nodes": [
      "Kiln [red]",
      "Crating (circle)",
      "Freight Broker"
     ],
-    "arrows": 3,
+    "arrows": 2,
     "profile": []
    },
    {
@@ -78,13 +78,13 @@
     "reply": "No change. Removal cancelled. The entire request was discarded.",
     "status": "refused",
     "calls": "draw-find query=$literal.Crating ; draw-delete target=$obj2",
-    "ms": 243,
+    "ms": 54,
     "nodes": [
      "Kiln [red]",
      "Crating (circle)",
      "Freight Broker"
     ],
-    "arrows": 3,
+    "arrows": 2,
     "profile": []
    }
   ],
@@ -94,7 +94,7 @@
     "reply": "Paris",
     "status": "answer",
     "calls": "knowledge-find query=$literal.France source=$knowledge.places ; knowledge-get batch=$batch.t1 field=$kb.capital direction=$direction.out",
-    "ms": 877,
+    "ms": 414,
     "nodes": [],
     "arrows": 0,
     "profile": []
@@ -104,7 +104,7 @@
     "reply": "2",
     "status": "answer",
     "calls": "knowledge-find query=$literal.swan source=$knowledge.general ; knowledge-get batch=$batch.t1 field=$kb.legs direction=$direction.value",
-    "ms": 302,
+    "ms": 112,
     "nodes": [],
     "arrows": 0,
     "profile": []
@@ -116,7 +116,7 @@
     "reply": "When a group is stuck and nobody is in charge, what do you usually find yourself doing?",
     "status": "answer",
     "calls": "profile-ask action=$action.continue",
-    "ms": 227,
+    "ms": 111,
     "nodes": [],
     "arrows": 0,
     "profile": []
@@ -126,7 +126,7 @@
     "reply": "Think of something you\u2019re proud of. Which part worked better with someone else there?",
     "status": "answer",
     "calls": "profile-close question=$profile.question.1.0 status=$status.answered ; profile-infer axis=$axis.lead score=$score.2 ; profile-ask action=$action.continue",
-    "ms": 1426,
+    "ms": 521,
     "nodes": [],
     "arrows": 0,
     "profile": [
@@ -142,7 +142,7 @@
     "reply": "What have you spent more time getting good at than most people would guess?",
     "status": "answer",
     "calls": "profile-close question=$profile.question.2.2 status=$status.answered ; profile-infer axis=$axis.team score=$score.1 ; profile-ask action=$action.continue",
-    "ms": 970,
+    "ms": 329,
     "nodes": [],
     "arrows": 0,
     "profile": [
@@ -164,7 +164,7 @@
     "reply": "You live in Boston.",
     "status": "answer",
     "calls": "frame-set subject=$party.user field=$field.city act=$act.write value=$literal.Boston",
-    "ms": 127,
+    "ms": 80,
     "nodes": [],
     "arrows": 0,
     "profile": []
@@ -174,7 +174,7 @@
     "reply": "Boston.",
     "status": "answer",
     "calls": "frame-lookup subject=$party.user field=$field.city ; dialog-report finding=$d2",
-    "ms": 142,
+    "ms": 71,
     "nodes": [],
     "arrows": 0,
     "profile": []
@@ -182,7 +182,7 @@
   ]
  ],
  "model": {
-  "build": "aded7f6abce5fe43",
+  "build": "b4e5df75fbcdba33",
   "joint": {
    "version": "starts162",
    "sha256": "d6169b057d4f996d0644f2f6bbfa56e3889d7a98da9396db086e11e21c8adba5",

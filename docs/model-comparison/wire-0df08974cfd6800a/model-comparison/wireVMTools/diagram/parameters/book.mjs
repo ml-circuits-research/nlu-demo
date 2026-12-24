@@ -350,11 +350,25 @@ export default {
     "unhook"
   ],
   "keepWord": [
+    "keep",
+    "keeps"
+  ],
+  "stayWord": [
     "stay",
     "stays",
-    "keep",
-    "keeps",
     "remain",
     "remains"
+  ],
+  "againWord": [
+    "second",
+    "another",
+    "more",
+    "extra",
+    "additional"
+  ],
+  "speaker": [
+    "you",
+    "we",
+    "i"
   ]
 }

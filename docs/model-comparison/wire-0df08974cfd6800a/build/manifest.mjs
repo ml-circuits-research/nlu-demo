@@ -1,5 +1,5 @@
 export default {
-  "release": "c2824aede08be470",
+  "release": "0df08974cfd6800a",
   "active": {
     "wireVSS": {
       "name": "twice-wireVSS-d6169b057d4f",

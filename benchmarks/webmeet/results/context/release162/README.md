@@ -2,7 +2,16 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-Build `aded7f6abce5fe43`. New visitors start with wireVSS · starts162. toolVSS · joint100 is unchanged. The owner asked for this release for his own manual testing.
+Build `b4e5df75fbcdba33`, published at 14:00: the archive of the first build of the day (`aded7f6abce5fe43`, 12:34) with corrected drawing tools. New visitors start with wireVSS · starts162. toolVSS · joint100 is unchanged. The owner asked for this release for his own manual testing.
+
+## Corrections of 14:00, tools only
+
+- **An arrow is not drawn where the request removes one.** "Remove the arrow between Kiln and Crating" in the first build had the node deletion refused and then a second arrow drawn. A refused deletion now also refuses an arrow between the two ends in the same part of the message.
+- **An arrow that is already on the drawing is refused**, with the reply that it is there, unless the request asks for one more ("a second arrow", "another arrow").
+- **"it keeps crashing" does not say that the node stays.** In the first build "Delete Parser, it keeps crashing." had its deletion refused. "but it stays" and "this one stays" now also hold beside another node of the message.
+- **The reply does not say "I did nothing for X"** after a remark or a question about X.
+
+Checked on every taught row with an arrow or a deletion (86,646 and 14,463): all unchanged. On the development sets the scores are those below within one point; the same drawings through the files of this build as on the loader path in 421 cases.
 
 ## What changed
 
@@ -31,7 +40,7 @@ Development sets of `cases/context/starts162`, loader path. A step is a node, an
 
 Through the files of this release: the same drawing as the loader path in all 421 cases of two sets, and 270 of 300 changes exact. In [headless Chromium](browser.json) the site drew, answered two Knowledge questions, ran two interview answers that moved five profile dimensions each, and kept a fact about the visitor; no page error.
 
-The independent review measured the drawing-only sibling of this archive on its hidden sets (wireVM-webmeet `review.md`, 12:20): 630 of 786 steps on changes to a prepared drawing against 593 for repair112, 329 of 496 from nothing against 57, 371 and 16 whole drawings against 338 and 1. **The table for this exact archive was not yet written at release time.**
+**The independent review** measured this archive on its hidden sets after the first build (wireVM-webmeet `review.md`, 13:41), steps succeeded · ignored · wrong and unasked changes, repair112 → this archive: changes to a prepared drawing 593 · 161 · 32, 61 → 617 · 142 · 27, 81; drawing from nothing 57 · 420 · 19, 39 → 325 · 160 · 11, 93; whole drawings 338 of 504 and 1 of 72 → 361 and 18; cases with a node deleted unasked 4 → 3 of 504, renamed unasked 13 → 13. On a frozen copy of the page: a first message that draws is exact in 21 of 28 against 17; a question of knowledge leads to a lookup in 7 of 12 against 8. The first build went out before this table, at the owner's request.
 
 ## Known failures
 

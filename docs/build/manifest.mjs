@@ -1,5 +1,5 @@
 export default {
-  "release": "aded7f6abce5fe43",
+  "release": "b4e5df75fbcdba33",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
