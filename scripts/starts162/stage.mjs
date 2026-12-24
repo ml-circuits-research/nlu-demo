@@ -167,7 +167,12 @@ await update(loader,code=>{
 // something else). Said in words, "stop drawing what I say", it is still the model that selects the tool.
 await update(join(lib,'studio.mjs'),code=>{
   code=replace(code,"canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||''}","canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||'',sketching:!s.story?.off}")
-  return replace(code,"  return {reset,respond,snapshot,saveWorld:()=>dump(c,s),","  return {reset,respond,snapshot,setSketching(on){s={...s,story:{...s.story,off:!on}};return snapshot()},saveWorld:()=>dump(c,s),")
+  code=replace(code,"  return {reset,respond,snapshot,saveWorld:()=>dump(c,s),","  return {reset,respond,snapshot,setSketching(on){s={...s,story:{...s.story,off:!on}};return snapshot()},saveWorld:()=>dump(c,s),")
+  // A gesture that the editor refused is answered with the editor's reason, "Crating and Kiln would overlap.",
+  // where it has one; a node dragged onto another was answered with the words of a wrong prediction.
+  return replace(code,"  if(!ok)throw Error('The prediction did not match the requested board action.')",
+    "  const refused=result.receipts?.find(r=>r.issue&&r.status==='failed')?.issue\n"+
+    "  if(!ok)throw Error(refused||'The prediction did not match the requested board action.')")
 })
 await update(join(docs,'worker.mjs'),code=>replace(code,"    } else if(data.type==='ask') {","    } else if(data.type==='setting') {\n      postMessage({type:'setting',board:session.setSketching?session.setSketching(data.sketching):session.snapshot?.()})\n    } else if(data.type==='ask') {"))
 // wireVSS runs in the session of its own folder; the session of the site passes other models through.
