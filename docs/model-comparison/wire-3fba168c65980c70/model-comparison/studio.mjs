@@ -1,6 +1,6 @@
 import {committedReplies} from './committed-replies.mjs?v=4994ad871d98aaa8'
 import {confirmModelReset} from './reset-consent.mjs?v=a696f8c732c044f0'
-import {loadPolicy} from './loader.mjs?v=66704d4d9872fad4'
+import {loadPolicy} from './loader.mjs?v=50303bdc2ee539db'
 import {evidence} from './wireVMTools/common/inference.mjs'
 import {initial,start,dimensions,layouts} from './wireVMTools/diagram/scene.mjs'
 import {render,verifyImage} from './wireVMTools/diagram/svg.mjs'
@@ -19,7 +19,7 @@ export async function createStudio({active,parse,stage,seed,api,limits}){
     return {modules:runtime.tools.snapshot(s),svg,objects,focus:s.focus,layouts,layout:s.scene.layout?.axis,manualLayout:s.scene.layout?.manual,
       ink:c.ink,outlines:c.book.outline,details:c.book.detail,shapes:Object.keys(c.book.primitives),
       styles:Object.keys(c.cat.style),bars:s.scene.bars,revision:s.scene.revision,canUndo:!!(s.back.length||s.pending),
-      canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||''}
+      canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||'',sketching:!s.story?.off}
   }
   function reset(nodes=seed){
     model.reset?.()
@@ -83,6 +83,8 @@ function validateGesture(before,result,request){
     kind==='delete'?old&&!item:
     kind==='reverse'?item&&old&&item.start===old.end&&item.end===old.start:
     kind==='arrow'?added.some(o=>o.start===request.target&&o.end===request.to):
+    kind==='links'?added.some(o=>o.kind==='edge'):
+    kind==='discussion-off'||kind==='discussion-on'?!!result.session.story?.off===(kind==='discussion-off'):
     kind==='node'?added.some(o=>o.kind==='node'&&o.label===request.label&&(!request.shape||o.shape===request.shape)):
     result.calls.some(c=>c.type==='tool.draw-'+kind&&(!request.target||Object.values(c.args).includes(request.target)))
   if(!ok)throw Error('The prediction did not match the requested board action.')

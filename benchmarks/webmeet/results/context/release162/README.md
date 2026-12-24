@@ -2,7 +2,23 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 1.2.166**, published at 18:02 (build `3351b24671d3173f`): the archive of 1.2.165 with two changes of the page that the owner asked for. The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52. toolVSS · joint100 is unchanged.
+**wireVSS 2.0.167**, published at 20:05 (build `19aef044a5296cda`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02. The major number rose because the model has three tools more. toolVSS · joint100 is unchanged.
+
+## 2.0.167, 20:05
+
+The owner asked on 24 December that nodes be connected automatically with automatic labels (15:00), that the page draw what a story tells, with relations and a fitting layout (18:10), and that this be switched on and off by a button and by words (18:20).
+
+- **Three tools more in the menu of the model**, 75 operations for 72, appended so that no operation it knew is renumbered: `links` connects all the nodes by the arrows their layout suggests and labels them E1, E2 and so on; `sketch` draws what a message tells about a subject, the subject and the things it acts on as nodes and each verb as a labelled arrow; `discussion` switches that drawing off and on. The model selects the tool and, for a sketch, the subject; the tool reads the clauses. The model does not see the switch: switched off, a sketch answers that it heard and draws nothing.
+- **A new archive**, `03e132bccc4e`: the archive of 1.2.165 with three more passes on the earlier rows and on the batch rebuilt for version 8 of execution, with 380 new conversations written by Opus 5.5 and 127 earlier story sentences taught as sketches.
+- **The page**: a button that connects all the nodes, a switch for drawing what is told, both sent through the model as a sentence like every gesture; ten new stories in Replay tests, told in plain sentences that draw themselves; eight new examples; a number of nodes may be said as a word.
+
+Development sets, 1.2.165 → 2.0.167, loader path: scores 83 · 69 · 55 · 58 · 49 · 82 → 84 · 68 · 51 · 50 · 51 · 84; whole drawings 873 → 880 of 1,349; **a node that should stay is gone or renamed in 14 cases of 1,049 against 8** (13 for 1.1.164); Knowledge single questions 215 of 215 both; Knowledge mixed with personal facts 55 of 124 both; the earlier transfer suite 119 → 117 of 144.
+
+The new tools by steps, on 53 conversations no fit saw (`cases/context/appended8`, 121 messages, development): 48 of 80 declared sketches done and 32 ignored; 6 of 9 switches; **2 of 20 connections of everything**, 18 ignored; 7 sketches nobody declared; the 7 messages that ask for nothing leave the drawing as it was; no node gone. In plain wordings the connection works ("Connect them all.", "Link them up.", the button of the page).
+
+In headless Chromium on the staged files: the connect button draws six labelled arrows on a ring of six; three story messages draw 8 nodes and 8 labelled arrows; the switch button and "Draw what I say." switch the drawing off and on; the ids, a finger drag and 9 of 9 sampled layout buttons work as before; the ten new replay stories, 110 messages, end with 10 to 17 nodes and 8 to 14 arrows, 4 messages with a refusal, none with a rename, a deletion or a clearing; no page error. The independent review has measured none of the archives since 12:34.
+
+Still wrong: a connection asked in unusual words or in one sentence with a number and a shape ("ten nodes shaped like a funnel, all wired together"); a story sentence beside a drawing order in one message is often left undrawn; "Give me nine nodes." is answered with a count; two arrows with the same verb from one subject are labelled "gave" and "gave 2"; a time said without a preposition becomes a node ("every morning"); one replay story had to be reworded because the model renamed a node nobody named ("Max hid the queen in his pocket").
 
 ## 1.2.166, 18:02, page only
 

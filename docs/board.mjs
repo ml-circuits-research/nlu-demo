@@ -78,6 +78,8 @@ export function attachBoard(submit) {
   }
   el('undo').onclick=()=>send({kind:current.pending?'cancel':'undo'})
   el('redo').onclick=()=>send({kind:'redo'})
+  el('connect').onclick=()=>send({kind:'links'})
+  el('sketching').onclick=()=>send({kind:current.sketching===false?'discussion-on':'discussion-off'})
   function showLayouts(open){
     menu.hidden=!open
     el('layouts').setAttribute('aria-expanded',String(open))
@@ -109,6 +111,10 @@ export function attachBoard(submit) {
     el('blank').disabled=el('add-object').disabled=busy||!current
     el('undo').disabled=busy||!current?.canUndo
     el('redo').disabled=busy||!current?.canRedo
+    el('connect').disabled=busy||!current||current.objects.filter(o=>o.kind==='node').length<2
+    el('sketching').disabled=busy||!current
+    el('sketching').setAttribute('aria-pressed',String(current?.sketching!==false))
+    el('sketching').title='Draw what I tell: '+(current?.sketching===false?'off. Press to switch it on, or say: draw what I say.':'on. Press to switch it off, or say: stop drawing what I say.')
     el('layouts').disabled=busy||!current
     select.disabled=el('legend').disabled=busy||!current?.objects.length
     menu.inert=panel.inert=busy

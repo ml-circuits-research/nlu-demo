@@ -55,6 +55,8 @@ export async function loadPolicy(key,parse,stage,expected,_api,limits={}){
     if(JSON.stringify(version.host.parameterRules)!==JSON.stringify(joint.parameterRules))
       throw Error('Unexpected diagram parameter rules')
     Object.assign(base.host,structuredClone(version.host),{sourceOrder:true,nominalSpans:true,composeKnowledge:true})
+    // A version that appends tools to the menu says so before the menu is compiled.
+    if(version.extensions)base.host.extensions=true
     const settings=await readJSON(joint.settings)
     if(joint.terms)settings.terms=await readJSON(joint.terms)
     if(joint.links)settings.links=await readJSON(joint.links)
@@ -73,7 +75,7 @@ export async function loadPolicy(key,parse,stage,expected,_api,limits={}){
     if(version.unknown==='coded')menu.unknownWords=true
     menu.dataset=await hash(menu.dataset+'-'+joint.arm)
     menu.dataset=await hash(menu.dataset+'-exchanges-v1-'+joint.inputCondition)
-    if(menu.dataset!==item.dataset||menu.ops.length!==72)throw Error('Incompatible wireVSS menu')
+    if(menu.dataset!==item.dataset||menu.ops.length!==(version.extensions?75:72))throw Error('Incompatible wireVSS menu')
     menu.limit=runtime.host.limit=planSize
     exchangeProjection(runtime,joint.inputCondition,async text=>{
       if(!reader){
