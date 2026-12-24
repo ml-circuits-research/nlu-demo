@@ -2,9 +2,9 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 1.2.165**, published at 17:40 (build `3c12f030f07a62c5`). The page now names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28. toolVSS · joint100 is unchanged.
+**wireVSS 1.2.165**, published at 17:52 (build `3c12f030f07a62c5`). The page now names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28. toolVSS · joint100 is unchanged.
 
-## 1.2.165, 17:40
+## 1.2.165, 17:52
 
 - **A new archive**, `c0e85a2a8d3d`: 1.1.164 with two more passes on every earlier row and on new rows: short remarks after an edit that must change nothing ("Mentor as well.", "ditto Records"), "go", "out" and "off" in sentences that delete nothing, and the removal of an arrow named by its two ends.
 - **Fewer unasked deletions.** A node that should stay is deleted or renamed in 8 development cases of 1,049, against 13 for 1.1.164 and 11 for 1.0.162.
