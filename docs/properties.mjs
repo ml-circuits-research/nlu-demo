@@ -43,6 +43,8 @@ const make=(tag,label,cls)=>{
   return e
 }
 const title=value=>value[0].toUpperCase()+value.slice(1)
+const shortId=o=>({node:'n',edge:'a'}[o.kind]??'')&&o.id.startsWith('obj')?{node:'n',edge:'a'}[o.kind]+o.id.slice(3):''
+const named=(o,objects)=>(shortId(o)?shortId(o)+' · ':'')+label(o,objects)
 const label=(o,objects)=>o.kind!=='edge'?o.label:
   (o.label?o.label+' · ':'')+objects.find(a=>a.id===o.start).label+' → '+objects.find(a=>a.id===o.end).label
 
@@ -90,7 +92,7 @@ export function inspector(root,board,selection,send,close){
   apply.type='submit'
   root.append(head)
   if(o){
-    root.append(make('p',title(o.kind)+' · '+label(o,board.objects),'selected-name'))
+    root.append(make('p',title(o.kind)+' · '+named(o,board.objects),'selected-name'))
     if(o.kind==='group')root.append(make('p',o.members.map(k=>board.objects.find(a=>a.id===k).label).join(', '),'members'))
   }
   const name=field('label',edge?'Arrow label':'Label',o?.label??'',null,'text',true)
@@ -207,7 +209,7 @@ export function inspector(root,board,selection,send,close){
 
 export function picker(select,board,selected){
   select.replaceChildren(new Option('Objects',''))
-  for(const o of board.objects)select.add(new Option(label(o,board.objects),o.id))
+  for(const o of board.objects)select.add(new Option(named(o,board.objects),o.id))
   select.value=selected==='new'?'':selected
 }
 
@@ -229,7 +231,7 @@ export function legend(root,board,select){
       sample.style.borderColor=board.ink[o.colour]
       if(kind==='edge')sample.style.borderTopStyle=o.style
       if(o.background)sample.style.backgroundColor=board.ink[o.background]
-      b.append(sample,document.createTextNode(label(o,board.objects)))
+      b.append(sample,document.createTextNode(named(o,board.objects)))
       b.onclick=()=>select(o.id)
       root.append(b)
     }

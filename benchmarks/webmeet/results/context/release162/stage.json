@@ -1,12 +1,12 @@
 {
   "base": "cb733f75e2b1f7c092c71bddff10e56328840056",
-  "policy": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+  "policy": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
   "name": "starts162",
-  "release": "b4e5df75fbcdba33",
-  "weights": "d6169b057d4f996d0644f2f6bbfa56e3889d7a98da9396db086e11e21c8adba5",
+  "release": "c913fe8c5c31543c",
+  "weights": "2682b616a8642f6741d72b2ba16376863b2c43ca9f7e44c5456acd5bbe9eb20e",
   "execution": 7,
-  "folder": "wire-0df08974cfd6800a",
-  "worker": "worker-0df08974cfd6800a.mjs",
+  "folder": "wire-54c314e427b3914f",
+  "worker": "worker-54c314e427b3914f.mjs",
   "retired": [
     "wire-c5ceebd8220f44f1",
     "worker-c5ceebd8220f44f1.mjs",
@@ -14,443 +14,455 @@
   ],
   "sources": {
     "wireVM-webmeet/models/common/archive.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "de272f042879a649bd90637f02c6dd020f92cc402f7d05cea1e918d9ebdc18d1"
     },
     "wireVM-webmeet/models/common/binding.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "fb1a5b4996a4119da32c942a6ab1343a36f19e83b6d8ba117517e9eba77f8f07"
     },
     "wireVM-webmeet/models/common/circuit-link.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "fe577b8188206bde2c317456c8fd3dea00f470fa79cfc9db95eacba8b337f91c"
     },
     "wireVM-webmeet/models/common/circuit-policy.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "bf8baef9d0b8e11e6547725d858053c5ba9140f62b8cec31ef91e7670add418a"
     },
     "wireVM-webmeet/models/common/circuits.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700"
     },
     "wireVM-webmeet/models/common/committed-replies.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "354f810eefbcafb8b9522485e4425d9f7b418c10f5edc2756f12f7ad2b3713db"
     },
     "wireVM-webmeet/models/common/editor-execution.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "05010c1c13a270fede68ab808b187cd38f94ad2cec1c090ab6a8650c2af81772"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "24b7bb82b9117f0c3dbd7040fa645145dff9b311b137c3c234e1ce86940a6952"
     },
     "wireVM-webmeet/models/common/encoder.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "270a11b510d13953d1c80b544917de3e95ca9228ea0db3c0b66b3587a68d3228"
     },
     "wireVM-webmeet/models/common/exchanges.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "00a3d9ae8700038e34a1c4e30f657768b3a079006368412fd8b373e47d5942d4"
     },
     "wireVM-webmeet/models/common/intents.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "103ee3d3437cca75f44c96318a8f37ac1666f335e0f70e630072777feee88aa7"
     },
     "wireVM-webmeet/models/common/joint.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "031a1d7ae88a8c6311c9e5776da59e3aa7629c06bfd55e509310e237d65daba4"
     },
     "wireVM-webmeet/models/common/network.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "96d7cbf59f23eacc80f0cd76a59061ffc93de8057ee8b67b4de7b46a61056fa3"
     },
     "wireVM-webmeet/models/common/placeholders.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "4a3a64515c91ef5b968e8fbddce300b5a2daa088e7dac3e07ea3990532f54952"
     },
     "wireVM-webmeet/models/common/propagation.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "bbb4f7515c9bca33638e8941df16b3880007dc96ba3744ca2b31b96b1feda319"
     },
     "wireVM-webmeet/models/common/reference-policy.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "0273670c15245421d159143343296158744549314f22aad200ffca2296754b46"
     },
     "wireVM-webmeet/models/common/runtime.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "9d98cdc08c57e5a3543b9283bbf407203421a7de6e799338842c9489cdeeec4b"
     },
     "wireVM-webmeet/models/common/source-features.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "aae76fc70a2c9dbad7329d87efa6404d922d3b391e3e35bb91bc2ddca342dd41"
     },
     "wireVM-webmeet/models/common/space.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "2e32141fd543ef0b5ec99e1935b51e4b9ee6f0249b7db0dc3262ded7bdad7c02"
     },
     "wireVM-webmeet/models/common/tensors.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "907872a5a0a080fcf2eaf5cd01f6e7bd981db901f85b133883f9bc7378818fba"
     },
     "wireVM-webmeet/models/common/world-operations.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "cc106ffb34d81cfc13694f907fde08964896db077276c895ea92e4cddc2ad394"
     },
     "wireVM-webmeet/models/profiling/interview.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "fae46971a7de5cc26b2608d1950ec86fef0d2656b76e5684bf552a1b7ea2ec28"
     },
     "wireVM-webmeet/models/profiling/interview/adjacent.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "fa9c2820ab635b727b59eee8bd6d1d2719ae60351be7bf403db74e6e342e299c"
     },
     "wireVM-webmeet/models/profiling/weights/links-interview.json": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "3b570952bd96d40db027fbe3ffdac09fd2dcf4f00a7ea7347056fba5f4727658"
     },
     "wireVM-webmeet/models/profiling/weights/terms-rvss.json": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "a9b72589c7185095e5c037ea0242481b9a2d81b8e3179833bab3493f3a6ed35d"
     },
     "wireVM-webmeet/models/review/candidate.json": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "1e682939d226ad01ed5c8d632769c87e26bdcbadf834c198e3ea2e5249bedaca"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "c0e1ed095150f5c7a57aa49dfff1823218cef1f8556bef7eb30a825ed20f5625"
     },
     "wireVM-webmeet/models/review/candidate.zip": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "d6169b057d4f996d0644f2f6bbfa56e3889d7a98da9396db086e11e21c8adba5"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "2682b616a8642f6741d72b2ba16376863b2c43ca9f7e44c5456acd5bbe9eb20e"
     },
     "wireVM-webmeet/models/wireVSS/attention.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "897fb130005952253c83a55cad7cd83fb087e4f287e99e304b093992108385aa"
     },
     "wireVM-webmeet/models/wireVSS/inference.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "c35df323f0f9d8093f6ead72732584456ac1175e3eb04fbd22c0bc6c965a6f7c"
     },
     "wireVM-webmeet/tests/lineage/simulation/starts162/cutter-r3.json": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c"
     },
     "wireVM-webmeet/tests/lineage/simulation/starts162/structure-words.json": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af"
     },
     "wireVM-webmeet/tests/lineage/simulation/starts162/visible-words.json": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2"
     },
     "wireVM-webmeet/tools/simulation/boundary92/features.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a"
     },
     "wireVM-webmeet/tools/simulation/boundary92/scorer.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e"
     },
     "wireVM-webmeet/tools/simulation/match110/runtime.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "2fe4c0176397a695102cb9e9fe84d6aa1bef24a86b1c38ecb6f21a3bf099b9f4"
     },
     "wireVM-webmeet/tools/simulation/outcomes118/runtime.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "b5abef79bedbc781b09988ffb041b49e5a28e10f217253c01bd300048d9b0294"
     },
     "wireVM-webmeet/wireVMTools/common/effect-profile.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "a03bbee1df3784802c55cf1bac861f9c074d31724c3f46d193113676413ba801"
     },
     "wireVM-webmeet/wireVMTools/common/inference.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "b34685fb5a3c094cb53b3e20d810990bfdf39159e3ba1cac81f5032ff05610f2"
     },
     "wireVM-webmeet/wireVMTools/common/knowledge-context.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "1dee119db989d651a0690239b25a10f85c6680fd6bf28334fdff535245e8e79b"
     },
     "wireVM-webmeet/wireVMTools/common/library-acts.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "0c74e01575ba7f77e596a85b24c35d322daa4b49b6423d2310b9315555d0efc3"
     },
     "wireVM-webmeet/wireVMTools/common/parser.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648"
     },
     "wireVM-webmeet/wireVMTools/common/policy-contract.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9"
     },
     "wireVM-webmeet/wireVMTools/common/prompt.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "b5e9694d49ccef1259d9b0e833d1d081d200bbefe45335cee4ed39792c297c13"
     },
     "wireVM-webmeet/wireVMTools/common/receipts.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "6195e0d5e85fe64f7e97b568cbc227976acddf60bfad5c1e2f7c7d846f16d4ba"
     },
     "wireVM-webmeet/wireVMTools/common/register.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "22ee4c6a4c2c1bc62091bb4ea273197cd72987f285437687fbf9d4baa8df131e"
     },
     "wireVM-webmeet/wireVMTools/common/registry.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "accbcd5750e482b8889fce4aab1602561b29fe5df283cbf7a639d358fa405ddc"
     },
     "wireVM-webmeet/wireVMTools/common/rejection-profile.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "43764088052b3a26ae47e55fe8ce43086e4a212442bb311f572399c796227f9e"
     },
     "wireVM-webmeet/wireVMTools/common/restore-menu.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "8e8dec2ae1a4e5e8cb28c8b5616c84cdbe289c3139e92dfea5d5a64844fa1c56"
     },
     "wireVM-webmeet/wireVMTools/common/sop-world-instance.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "36e16f099d6e9fbce1f89f36a60dcb54beecd595f0a9857a6c124fdc205a93b9"
     },
     "wireVM-webmeet/wireVMTools/common/source-order.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70"
     },
     "wireVM-webmeet/wireVMTools/common/source-segments.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "e112ba0d3de30afce8c733a91024810ee078f288b5d691d98cba3edd5f38bc5a"
     },
     "wireVM-webmeet/wireVMTools/common/state-profile.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "1d8a2d162737b86658f9d45f2c9f1838f891821db93fedbcc2af2e937d4c8610"
     },
     "wireVM-webmeet/wireVMTools/common/state.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "c1297af441dd6f81772ba2fbfd277b920a842f7cc9d2fed28c0545459ea2df1b"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "327415225ef92a79c07bded1f3d53e84d1d470d21cd999ea6d7dab7c848ad3b6"
     },
     "wireVM-webmeet/wireVMTools/common/tool-contract.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "ce817d0f793b018bedef2adde9f5a0660a571497a9d6eb7e2b546af09a8c25f1"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "a86a46d14a48c235f0856700c64887f77edb1405a314e197b32830fc2e3a21b6"
     },
     "wireVM-webmeet/wireVMTools/common/value-observations.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "063064d33adcb6024bc2c81e40ab25df79a54325faf46d4a14c00b8ab49a3615"
     },
     "wireVM-webmeet/wireVMTools/common/vm.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "592e8f1158aca0f5325b70c41625c11c25dd97e7fc22803c8ec1902e2da28e71"
     },
     "wireVM-webmeet/wireVMTools/common/wires.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "a704ff300e4f730c5d4645273163c42368e028bb00a12dd8f0faf11ffca2d6b4"
     },
     "wireVM-webmeet/wireVMTools/diagram/bulk/actions.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "e5ac32a62e17c05c54a3b57789f7b6fab846cc731d617c301a8ee1f5401b895a"
     },
     "wireVM-webmeet/wireVMTools/diagram/bulk/contract.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "6a83f7feaed1b3b5847f01ed37bec8ece414d4c0e82cae82132e7f8cba7311fa"
     },
     "wireVM-webmeet/wireVMTools/diagram/bulk/lists.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "967fbc2884a7ada2057931a6db07b9b51dfcdbc65b48324b41f6de55a636c6b9"
     },
     "wireVM-webmeet/wireVMTools/diagram/bulk/native.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "98f2c742d78f168b1d077515f6e7856d8d5949b4c7e7fe87deeeb785c3f3fae9"
     },
     "wireVM-webmeet/wireVMTools/diagram/bulk/provider.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "4df9e27dcf88b692cdb8e65a76567cace17398fa5aa71bfd0cf8470bacee1a99"
     },
     "wireVM-webmeet/wireVMTools/diagram/connection-contract.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "5f634f003f7854817b9b8c7a9618235836e8bd5df0b4902ca0e8a978e3d1c2c5"
     },
     "wireVM-webmeet/wireVMTools/diagram/connection-menu.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "eacaa2048dfd0f6ebe08830c4390feff49c2126f091bbc5a0fa7e4859b074528"
     },
     "wireVM-webmeet/wireVMTools/diagram/draw.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "9fb2cc5e0f67b652d712ed0aef8fcc89a6cf603a57b958b14dd8a25b03f7bc48"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "b9f8e222a91b2242c23cf8513b22710f8f9673d0157fd80a9f9021499ae09f05"
     },
     "wireVM-webmeet/wireVMTools/diagram/drawing-hashes.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "1bc31e01518f163efa68da731579eba76f66b5091133425c0e1a083d47a2b892"
     },
     "wireVM-webmeet/wireVMTools/diagram/editor-words.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "1284030061b3c51cd75c0db413731778d2b461eaee1e567c61992446146214ee"
     },
     "wireVM-webmeet/wireVMTools/diagram/endpoint-menu.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "0f37785f653603f76206386c338c29cea5b5203bd58f71a4eefc33d67d396fb0"
     },
     "wireVM-webmeet/wireVMTools/diagram/ends.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "4a306fb3fc4327836b592a596ad320f3c10116a868d84426caa0d1b9b8c7de02"
     },
+    "wireVM-webmeet/wireVMTools/diagram/figures.mjs": {
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "b4981214748c8666e24e8081fb7fed8e4622bd2359d8ca675ed20de13731a33b"
+    },
     "wireVM-webmeet/wireVMTools/diagram/geometry.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "467063b5c42f60451ac5f8fe8b4f76085fab08938a9189af257481469fc7734b"
     },
     "wireVM-webmeet/wireVMTools/diagram/index.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "8096cf2086c96c2a546c2d48457eef4d2a0aa6cafa15bf14f33b894c3bff1acb"
     },
     "wireVM-webmeet/wireVMTools/diagram/lookup-book.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "b9605030d5702964c5f6662732f860a98b97d7943cd5b8a6935235e007a37a10"
     },
     "wireVM-webmeet/wireVMTools/diagram/lookup.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "e05cabed5f89275733fdc83e796586c359e47a5c22fe2cd09f679ee6b3224ed1"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/anaphora.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "577522b0f10d4eec4243f582063bd57e98f9cd0ce55aa69ff4a2a9f273dc7e90"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/arrow.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "d038665a77c109188a5f25bd859e29c5f1679eeb0d60f07f87c1dace2c1e4cc6"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/book.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "c448da8d288b180e1fe2382207223fa5294d793f053e2437b3f0c4caad7bd7b6"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "4e018abad32f747dd69b88ba186c990ae2204ff5250ae3d267be6cbd823abba8"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/connect.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "3848023a8c7bdd366d4b998103ac1425fa3c515ef9298a6068855f4eccb6c374"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/delete.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "59f18cd9a9ed48c7259ee1a7ea1f3f000e45d0bd07a2934ef4db50a966e69bf8"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/direction.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "2969020f31ab21680fad3b2cf57932f5cdbfc4513f65eee99a74572840e7a8a3"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/index.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "92d450b00bbd0275e3ab031ee23f61deaeb83cd4d15fb3f6d35e82ae274edc4b"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "726327ff898bbe0ff89bbee5a9e7f1ff7b45fa60ac7ec3f97415289219d90b29"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/label.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "9a7263f9dff5d666c4fb8afee54908b2b965bc003018b6862a4e7d18ee50f399"
     },
+    "wireVM-webmeet/wireVMTools/diagram/parameters/layout.mjs": {
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "95b4d3f3a961efa4fb051fa52d7b0407b06d63b6a94abee6095fca1f0a9dd711"
+    },
     "wireVM-webmeet/wireVMTools/diagram/parameters/name.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "2b6c6d4e1cfaace415015457661cce3b644fe3ec4e02301d8b3b58d99a83c64e"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/pairs.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "2e24b0aa26f80569fc1d2e2a5b768ad3b21be85e2a31ac5615d6e8737436c903"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/property.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "bc715e026a0e37c2421f744caf3eec7b3e70972a734fb47683430f6ca604ec7d"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/reference-groups.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "d188ac895ffc8212b58029aed9975b1c3d5696a99bf6345e78a40997596782a1"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/references.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "962ced54485b428a8915d022e4eaaab957fb2e9327689d6c82afa0e7d7a0a1c7"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "93057401c0fb3e88b02d94dbccaaf00603d710ca5a3c3c39d876b4e2b69ac364"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/scope.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "72d13e9c8e8919f2ffcd03e36b381a8aa552c58bd1a3e76a752c4872a94ad0cd"
     },
+    "wireVM-webmeet/wireVMTools/diagram/parameters/series.mjs": {
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "ae17f2e1edcae98e415aad59468120ce1b370789887b53b548bc913a129f6564"
+    },
     "wireVM-webmeet/wireVMTools/diagram/parameters/size.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "8f9ba5542245cd8d8cee0abfabbe686643d9134f46c484d90c3af74ca192fa79"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/target.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "4db1eb452733e45695e7ece98581ddb174b241a2826b56cb5169107fe27a6379"
     },
     "wireVM-webmeet/wireVMTools/diagram/parameters/whole-name.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "b6d301ca8aba2ba4b8c98ed2303f9d13c5375f907104725f59b119af2574962d"
     },
     "wireVM-webmeet/wireVMTools/diagram/reference-book.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "98a865860a99500895ba2b33446102a94586e3e3f3687c39ce7c4cac2a1c9c2d"
     },
     "wireVM-webmeet/wireVMTools/diagram/register-book.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "af5bc65d23e53a7985cde3b4766aae16b0002b8ff03bb465eb3632329c3b8173"
     },
     "wireVM-webmeet/wireVMTools/diagram/scene.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "11b503d96c38c47a381ba08fa3ea8ff16c4a5ff530166f6514859a29116b9500"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "be7483d16eb924f3c63c2ed975a1494eb4910742202912b7bb0c46a68bd581e1"
     },
     "wireVM-webmeet/wireVMTools/diagram/svg.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "83a226b8ae61b9912acb1d961194c15247bfa937d26f54de2b432508214a6d29"
     },
     "wireVM-webmeet/wireVMTools/diagram/target-menu.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "2fbefc1672aa359b7fe45e6d5bc078417d045385ebc3a06957d35216aace4d7c"
     },
     "wireVM-webmeet/wireVMTools/diagram/untouched.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
-      "sha256": "e94964589c05961110f0258e85cf4d51e49547c6786855dd68df431fa1c00cbe"
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
+      "sha256": "be5ad28d28f1f46786119ac01736222ef625b4600e97097a233d43a3860e6efe"
     },
     "wireVM-webmeet/wireVMTools/index.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "77710ef68ac7adb1bcd53e3d243c59052d6dd099f46faddd324b2519b8d2515b"
     },
     "wireVM-webmeet/wireVMTools/knowledge/index.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "86a27e174a92374ee8cc3815daf5212e030861b8b7cc310cc23ec3ce819a2ce1"
     },
     "wireVM-webmeet/wireVMTools/misc/acknowledgement.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "cdfe8c1e8d78cbed8bc2c5d0542fce44ced5c623a2b9615188905b51248b3664"
     },
     "wireVM-webmeet/wireVMTools/misc/reply.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "939012c097e848d918bba7fd7dddfc1e8e5aa74957d4540776038830023a286d"
     },
     "wireVM-webmeet/wireVMTools/profiling/facts.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "6c5603c2a7c90e5174bb96a8d778d059afe1cb8f178b9a5a96e819761d23f417"
     },
     "wireVM-webmeet/wireVMTools/profiling/frames.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "335129c651efbccd6fa51b7da1616958c1d620bbe4db11dd809e631c5a75340e"
     },
     "wireVM-webmeet/wireVMTools/profiling/identity.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "224d75b909d7c4d6970d50dabd3c339bf8090a1d474ebfe89dbbbf28e5974c72"
     },
     "wireVM-webmeet/wireVMTools/profiling/index.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "90f317784fcfb63676fb93b7930feb30e05ed847a80cb8208f3cafc618e609af"
     },
     "wireVM-webmeet/wireVMTools/profiling/interview.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "bd69e8c95ab3985377d2c6b71d3d5d533a7f51b4ea5d016be3dd1b2404020634"
     },
     "wireVM-webmeet/wireVMTools/profiling/questions/contract.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "125a94ac1854bc50fd15a89dd63c47b7e55a97b36c38d19b4aff0d166aa997e7"
     },
     "wireVM-webmeet/wireVMTools/profiling/questions/provider.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "30a3467c30c5a84b589bcd6c7399a6fe3f9a198d73ae99828ea8e03916a9b10b"
     },
     "wireVM-webmeet/wireVMTools/profiling/questions/state.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "43485c5988ae5b2d392ada8d0585fd9d5c7c5449bec7f581fa0873858bcb3a3d"
     },
     "wireVM-webmeet/wireVMTools/profiling/roles.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "f7888e5cb1cc3d00a22e0689b6d5abf97311e19524ead68e839b726824a17eaf"
     },
     "wireVM-webmeet/wireVMTools/profiling/scores.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "6b1b1f0f463611ee0e9f3b3234a4856776d30b328a9b0ff976d716188b9dd0dd"
     },
     "wireVM-webmeet/wireVMTools/profiling/sequence.mjs": {
-      "revision": "a910e8bbc0f571ac44603d66df103ac3b4915a7c",
+      "revision": "e602a5d27589e66d51bcc59663e6dd0b62938a05",
       "sha256": "5f9681f04cadd554482a27d3b1734a83e629762032dc029d6df860ca433bee4d"
     }
   },
@@ -821,7 +833,7 @@
     "benchmark/stories/index.html": "f61dbe5471a3145590f764679ad48cb4fcbe7808ba3b90945c3f5bc69dd6fb9f",
     "benchmark/stories/stories.css": "720b3c89e7986606df7286b348b86c0d5975f22c03b3126686f6c1cf00fceb82",
     "benchmark/stories/stories.mjs": "da4f2d13ae245584aea98daec4ecf1f113e205af8c607cd56bd13e2fa2f1ca3e",
-    "board.mjs": "4622f91a69298f569df26c570269d69aeec23dc120f8dd3e7488215ff2929375",
+    "board.mjs": "3dcafdc9918d15e013e39b83d7021c81e6a84570ac777a6183813c044737edeb",
     "build/gemma/Notice.txt": "4c2287ec83c41ff1467f14306246a605a5ee030bbda14703c70dbe2c07800b1d",
     "build/gemma/Prohibited-Use.txt": "d3ef3b21a7c5c291b15fcdbc1de75505d2e98ffd8b6f7fe191fcb0a9de4c4dfc",
     "build/gemma/Terms.txt": "62ecf72b0b40271d6ef66d49368be0cfafe66ecb3b98a39ef0e9746af5983ba3",
@@ -834,7 +846,7 @@
     "build/gemma/wllama.LICENSE": "5866e3bd7e3cbd3f7c8bea6efd8a1e7fa7cc8de68c30f428aff7c6584a0fb720",
     "build/gemma/wllama.mjs": "2ecbe275d43cfcfb853d431dc4a988bfb39252410b4d647f51db867aa7d117c7",
     "build/gemma/wllama.wasm": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5",
-    "build/manifest.mjs": "d84224f17b4fe87839461e05119431ad4f13f61725fe061cae576c0737fc17ed",
+    "build/manifest.mjs": "d16f88ea35386c993f2e214f16236e3163fa282f33144193a32a15638419c32b",
     "build/nlu/brainvss.zip": "b145a57364fbc378f12bbe2861d62e32f1d75d37da9cd402d70fa0d2cfc8352c",
     "build/nlu/rvss.zip": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
     "build/nlu/soplang-nlu-assets.zip": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3",
@@ -857,8 +869,8 @@
     "build/wire/editor.mjs": "a9da980d9d28f4a604badcbc866e98b9ea07b4a3faa0b905f8af35db88ca96cd",
     "build/wire/kernels.wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
     "chat-preferences.mjs": "5fc0acd4d3f715977187b6a84743c0a6629461d1efe2f65f002fbe17b13ad6e7",
-    "chat.css": "cd228d58d13606870945156ce1daa7c476070f60440edea85b6a99204da388f5",
-    "chat.mjs": "7fc910063c172fb925dce7f0c6489fcb46cd2acc4fc1df3ce85feaffc30c1d72",
+    "chat.css": "7f84d24f4e161570298a677dd1d87953d0b89dbc4d51cbbb3585d42c994d2fb9",
+    "chat.mjs": "a4c3c4237497388338ed0c1e31f43d7492d1c3b09257b5044e9760af1b4f1d92",
     "demos.json": "fdc380cec6cd649ae50904d6ec68ed4eacd1a645e7eab278da999c2e479e0ef6",
     "demos.mjs": "a70a48a47c959cf48c79cd11e1660022f12348a436793d6511652806a2001f76",
     "dictation.mjs": "985de59666532dae28486a96f504005431542f5838315822ddd3b5824d9a0f54",
@@ -868,13 +880,13 @@
     "feedback.mjs": "fb99d2d468cc760c702948b673bc7217b4d2e77c8e88fd14f18e33062613f343",
     "floating.mjs": "97587430c8c729ae1b672308edb613aaf3ad9d2a51256732ccd48c175c51a93c",
     "function-gemma.mjs": "598b488446334531bbf031684471d7d37bb3747efab7d2e58e442f0ead32475c",
-    "guide.html": "0c00b88b43e0c6d8af16ce4f0b6ecfcf6cefec3a242dbc6556e08f54c350e73f",
+    "guide.html": "e8c6ea042fbe94fc4403f7de0a9b0c9b577e2d54009e084d96690606ad260a79",
     "handles.mjs": "e1e0938c2017f155fc2b12741654578fab3ee43dd9f95930ed9c1e93a4361104",
-    "index.html": "8d4a3029c7b298707b0b8ad371f5027b51343e92a4b0e98449e13db72c24cd9f",
+    "index.html": "094ddcf5652845ab23d13e6a9d2966eada815363de4d90795ece9a7cdf8fec0f",
     "mark.svg": "ebe4fc49a6fa80219365f957f74d1dfc679494fcf01fd72c30bc75e5c0047c3e",
     "model-comparison/api-settings.css": "e314c2b0fb2c9eda6fda1a64004d510f37a9b6b79182093470775d6406117594",
     "model-comparison/api-settings.mjs": "556896a22c468de641c43a4fbaefad56eef92fb8a0c382956afe2bafd41dcdc6",
-    "model-comparison/app.mjs": "67292327a2121e3d6d15e0a308ad064b796919a580ee23aed8c42248b73786c8",
+    "model-comparison/app.mjs": "66d5fa38d3b10a3ee3619eba744a59352175aa8a4efa96c92e32f562979aa776",
     "model-comparison/build/boundary92.json": "d16d359fa8569e2b86201633a0e8dcba3a66e1eb3d1d42e3d782c33843ee5dde",
     "model-comparison/build/cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c",
     "model-comparison/build/gemma/llama.cpp.LICENSE": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
@@ -922,16 +934,16 @@
     "model-comparison/build/sql/sql.wasm": "6918fd54c1192011b85af0365a819411285bb5579b9ae6a7308778a1750a2765",
     "model-comparison/build/structure-words.json": "6c7a79597545a25c076cab8faa6ca8610091332f8631331da97d1fc2e83644af",
     "model-comparison/build/twice-toolVSS-60b32da11e7c.zip": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189",
-    "model-comparison/build/twice-wireVSS-d6169b057d4f.zip": "d6169b057d4f996d0644f2f6bbfa56e3889d7a98da9396db086e11e21c8adba5",
+    "model-comparison/build/twice-wireVSS-2682b616a864.zip": "2682b616a8642f6741d72b2ba16376863b2c43ca9f7e44c5456acd5bbe9eb20e",
     "model-comparison/build/visible-words.json": "6777abb458432f2302c9f4668f5d939921b64f25828279449d45f00e20e2f5e2",
     "model-comparison/committed-replies.mjs": "4994ad871d98aaa877f99743f370b61aff090c820b408000c0c54e1ffcbbfef5",
     "model-comparison/compare.css": "8bf1f461c121e4e35a05ec5b02068614cb2063dd03b57e05ab8ab327a949fca8",
     "model-comparison/feedback.mjs": "83cd194952db4777086b5a0770af5b9c5832050de6aeb3dcf786fa0c2389972e",
     "model-comparison/function-gemma.mjs": "732c4bcbc99fdf9b8f9c1e1e18a7acbaf8451d56067261d8e046ce633ea2c79f",
-    "model-comparison/index.html": "662401a0f296b42528a43503251cc9948736d1048deb3894a59156f32a7d579a",
+    "model-comparison/index.html": "8961bc8276917d3622f9d9c98339b764ec658ac923e0505765cbfb1c5c1c847a",
     "model-comparison/initial-mode.mjs": "9a05334f572fd25cefb8b8aca6417c42a7630ca6be70bf5b0bbd82cb60bc77ef",
     "model-comparison/loader.mjs": "3560554d8357fd3e8d3e2fba961328b6548c40f195ceee4f771c35956b3e1166",
-    "model-comparison/manifest.json": "b3ddb4ad9b7d607ebcd07eb45cd9d1e567a7fe9bf3a5340b99b2850cab400366",
+    "model-comparison/manifest.json": "2090aa71794db1f05f8e55acc7d9878ed64e0f3fcbd467fde285bbdd496eff41",
     "model-comparison/models/apiLLM/discovery.mjs": "41c31955a71805c4997e4996cd5b173f67eaf061490c69bb1bf31fd8cdcde9b5",
     "model-comparison/models/apiLLM/engine.mjs": "44e279ffbd23f4f7448d606fbf1c91804df29518e0425f6ead397f0c22d09443",
     "model-comparison/models/apiLLM/inference.mjs": "4829ee801ac261909236befa9360ac4673fcad542fc074db7b7384b480310926",
@@ -974,119 +986,122 @@
     "model-comparison/reset-consent.mjs": "a696f8c732c044f05a179f8b7a26baf9e3b027a0b032ebe62af42180dbef4232",
     "model-comparison/studio.mjs": "a22f4dd27979659f08748b5528dbff7d9d2ddb61b974e9a1666b81fa3a28e865",
     "model-comparison/transcript.mjs": "ef5ebf2a6a54023e26792b97c9a29f6c3b74943b363f7f1290518e1dddc58754",
-    "model-comparison/webmeet.json": "f8e497129e934f7bd4ecf8c0901b80e1a0d7ad3d22c49c7180a6ddfb97c3fb39",
-    "model-comparison/webmeet.mjs": "1f63b59e2bb0e4bd7f20d90b6da8c0512b245238d745b21e25fae17310224ce2",
-    "model-comparison/wire-0df08974cfd6800a/build/manifest.mjs": "780da5795312b121c7f35067da299962798a7663502626d4cf66cbd70e1c8d63",
-    "model-comparison/wire-0df08974cfd6800a/build/nlu/soplang-nlu-assets.zip": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3",
-    "model-comparison/wire-0df08974cfd6800a/build/nlu/soplang-nlu.mjs": "99f4299344f3ea0e0e6b2a2d0281fd89b3b63afa6a4c730821d89e3f30143a0e",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/committed-replies.mjs": "4994ad871d98aaa877f99743f370b61aff090c820b408000c0c54e1ffcbbfef5",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/loader.mjs": "66704d4d9872fad402b99af603fa6b011a57aec7bda59b7c6687e7be279ee515",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/archive.mjs": "de272f042879a649bd90637f02c6dd020f92cc402f7d05cea1e918d9ebdc18d1",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/binding.mjs": "fb1a5b4996a4119da32c942a6ab1343a36f19e83b6d8ba117517e9eba77f8f07",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/circuit-link.mjs": "fe577b8188206bde2c317456c8fd3dea00f470fa79cfc9db95eacba8b337f91c",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/circuit-policy.mjs": "bf8baef9d0b8e11e6547725d858053c5ba9140f62b8cec31ef91e7670add418a",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/committed-replies.mjs": "354f810eefbcafb8b9522485e4425d9f7b418c10f5edc2756f12f7ad2b3713db",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/editor-execution.mjs": "05010c1c13a270fede68ab808b187cd38f94ad2cec1c090ab6a8650c2af81772",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/encoder.mjs": "270a11b510d13953d1c80b544917de3e95ca9228ea0db3c0b66b3587a68d3228",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/exchanges.mjs": "00a3d9ae8700038e34a1c4e30f657768b3a079006368412fd8b373e47d5942d4",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/intents.mjs": "103ee3d3437cca75f44c96318a8f37ac1666f335e0f70e630072777feee88aa7",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/joint.mjs": "031a1d7ae88a8c6311c9e5776da59e3aa7629c06bfd55e509310e237d65daba4",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/network.mjs": "96d7cbf59f23eacc80f0cd76a59061ffc93de8057ee8b67b4de7b46a61056fa3",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/placeholders.mjs": "4a3a64515c91ef5b968e8fbddce300b5a2daa088e7dac3e07ea3990532f54952",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/propagation.mjs": "bbb4f7515c9bca33638e8941df16b3880007dc96ba3744ca2b31b96b1feda319",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/reference-policy.mjs": "0273670c15245421d159143343296158744549314f22aad200ffca2296754b46",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/runtime.mjs": "9d98cdc08c57e5a3543b9283bbf407203421a7de6e799338842c9489cdeeec4b",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/source-features.mjs": "aae76fc70a2c9dbad7329d87efa6404d922d3b391e3e35bb91bc2ddca342dd41",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/space.mjs": "2e32141fd543ef0b5ec99e1935b51e4b9ee6f0249b7db0dc3262ded7bdad7c02",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/tensors.mjs": "907872a5a0a080fcf2eaf5cd01f6e7bd981db901f85b133883f9bc7378818fba",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/common/world-operations.mjs": "cc106ffb34d81cfc13694f907fde08964896db077276c895ea92e4cddc2ad394",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/profiling/interview.mjs": "fae46971a7de5cc26b2608d1950ec86fef0d2656b76e5684bf552a1b7ea2ec28",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/profiling/interview/adjacent.mjs": "fa9c2820ab635b727b59eee8bd6d1d2719ae60351be7bf403db74e6e342e299c",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/wireVSS/attention.mjs": "897fb130005952253c83a55cad7cd83fb087e4f287e99e304b093992108385aa",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/models/wireVSS/inference.mjs": "c35df323f0f9d8093f6ead72732584456ac1175e3eb04fbd22c0bc6c965a6f7c",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/reset-consent.mjs": "a696f8c732c044f05a179f8b7a26baf9e3b027a0b032ebe62af42180dbef4232",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/studio.mjs": "282f3bb5bb44a7d52a96aac86fb9ef1178f5dfeecf6f24b747b68488b5d7cfdf",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/tools/simulation/match110/runtime.mjs": "2fe4c0176397a695102cb9e9fe84d6aa1bef24a86b1c38ecb6f21a3bf099b9f4",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/tools/simulation/outcomes118/runtime.mjs": "b5abef79bedbc781b09988ffb041b49e5a28e10f217253c01bd300048d9b0294",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/effect-profile.mjs": "a03bbee1df3784802c55cf1bac861f9c074d31724c3f46d193113676413ba801",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/inference.mjs": "b34685fb5a3c094cb53b3e20d810990bfdf39159e3ba1cac81f5032ff05610f2",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/knowledge-context.mjs": "1dee119db989d651a0690239b25a10f85c6680fd6bf28334fdff535245e8e79b",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/library-acts.mjs": "0c74e01575ba7f77e596a85b24c35d322daa4b49b6423d2310b9315555d0efc3",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/prompt.mjs": "b5e9694d49ccef1259d9b0e833d1d081d200bbefe45335cee4ed39792c297c13",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/receipts.mjs": "6195e0d5e85fe64f7e97b568cbc227976acddf60bfad5c1e2f7c7d846f16d4ba",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/register.mjs": "22ee4c6a4c2c1bc62091bb4ea273197cd72987f285437687fbf9d4baa8df131e",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/registry.mjs": "accbcd5750e482b8889fce4aab1602561b29fe5df283cbf7a639d358fa405ddc",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/rejection-profile.mjs": "43764088052b3a26ae47e55fe8ce43086e4a212442bb311f572399c796227f9e",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/restore-menu.mjs": "8e8dec2ae1a4e5e8cb28c8b5616c84cdbe289c3139e92dfea5d5a64844fa1c56",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/sop-world-instance.mjs": "36e16f099d6e9fbce1f89f36a60dcb54beecd595f0a9857a6c124fdc205a93b9",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/source-segments.mjs": "e112ba0d3de30afce8c733a91024810ee078f288b5d691d98cba3edd5f38bc5a",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/state-profile.mjs": "1d8a2d162737b86658f9d45f2c9f1838f891821db93fedbcc2af2e937d4c8610",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/state.mjs": "c1297af441dd6f81772ba2fbfd277b920a842f7cc9d2fed28c0545459ea2df1b",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/tool-contract.mjs": "ce817d0f793b018bedef2adde9f5a0660a571497a9d6eb7e2b546af09a8c25f1",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/value-observations.mjs": "063064d33adcb6024bc2c81e40ab25df79a54325faf46d4a14c00b8ab49a3615",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/vm.mjs": "592e8f1158aca0f5325b70c41625c11c25dd97e7fc22803c8ec1902e2da28e71",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/common/wires.mjs": "a704ff300e4f730c5d4645273163c42368e028bb00a12dd8f0faf11ffca2d6b4",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/bulk/actions.mjs": "e5ac32a62e17c05c54a3b57789f7b6fab846cc731d617c301a8ee1f5401b895a",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/bulk/contract.mjs": "6a83f7feaed1b3b5847f01ed37bec8ece414d4c0e82cae82132e7f8cba7311fa",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/bulk/lists.mjs": "967fbc2884a7ada2057931a6db07b9b51dfcdbc65b48324b41f6de55a636c6b9",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/bulk/native.mjs": "98f2c742d78f168b1d077515f6e7856d8d5949b4c7e7fe87deeeb785c3f3fae9",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/bulk/provider.mjs": "4df9e27dcf88b692cdb8e65a76567cace17398fa5aa71bfd0cf8470bacee1a99",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/connection-contract.mjs": "5f634f003f7854817b9b8c7a9618235836e8bd5df0b4902ca0e8a978e3d1c2c5",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/connection-menu.mjs": "eacaa2048dfd0f6ebe08830c4390feff49c2126f091bbc5a0fa7e4859b074528",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/draw.mjs": "9fb2cc5e0f67b652d712ed0aef8fcc89a6cf603a57b958b14dd8a25b03f7bc48",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/drawing-hashes.mjs": "1bc31e01518f163efa68da731579eba76f66b5091133425c0e1a083d47a2b892",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/editor-words.mjs": "1284030061b3c51cd75c0db413731778d2b461eaee1e567c61992446146214ee",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/endpoint-menu.mjs": "0f37785f653603f76206386c338c29cea5b5203bd58f71a4eefc33d67d396fb0",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/ends.mjs": "4a306fb3fc4327836b592a596ad320f3c10116a868d84426caa0d1b9b8c7de02",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/geometry.mjs": "467063b5c42f60451ac5f8fe8b4f76085fab08938a9189af257481469fc7734b",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/index.mjs": "8096cf2086c96c2a546c2d48457eef4d2a0aa6cafa15bf14f33b894c3bff1acb",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/lookup-book.mjs": "b9605030d5702964c5f6662732f860a98b97d7943cd5b8a6935235e007a37a10",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/lookup.mjs": "e05cabed5f89275733fdc83e796586c359e47a5c22fe2cd09f679ee6b3224ed1",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/anaphora.mjs": "577522b0f10d4eec4243f582063bd57e98f9cd0ce55aa69ff4a2a9f273dc7e90",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/arrow.mjs": "d038665a77c109188a5f25bd859e29c5f1679eeb0d60f07f87c1dace2c1e4cc6",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/book.mjs": "c448da8d288b180e1fe2382207223fa5294d793f053e2437b3f0c4caad7bd7b6",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/connect.mjs": "3848023a8c7bdd366d4b998103ac1425fa3c515ef9298a6068855f4eccb6c374",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/delete.mjs": "59f18cd9a9ed48c7259ee1a7ea1f3f000e45d0bd07a2934ef4db50a966e69bf8",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/direction.mjs": "2969020f31ab21680fad3b2cf57932f5cdbfc4513f65eee99a74572840e7a8a3",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/index.mjs": "92d450b00bbd0275e3ab031ee23f61deaeb83cd4d15fb3f6d35e82ae274edc4b",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/label.mjs": "9a7263f9dff5d666c4fb8afee54908b2b965bc003018b6862a4e7d18ee50f399",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/name.mjs": "2b6c6d4e1cfaace415015457661cce3b644fe3ec4e02301d8b3b58d99a83c64e",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/pairs.mjs": "2e24b0aa26f80569fc1d2e2a5b768ad3b21be85e2a31ac5615d6e8737436c903",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/property.mjs": "bc715e026a0e37c2421f744caf3eec7b3e70972a734fb47683430f6ca604ec7d",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/reference-groups.mjs": "d188ac895ffc8212b58029aed9975b1c3d5696a99bf6345e78a40997596782a1",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/references.mjs": "962ced54485b428a8915d022e4eaaab957fb2e9327689d6c82afa0e7d7a0a1c7",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/scope.mjs": "72d13e9c8e8919f2ffcd03e36b381a8aa552c58bd1a3e76a752c4872a94ad0cd",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/size.mjs": "8f9ba5542245cd8d8cee0abfabbe686643d9134f46c484d90c3af74ca192fa79",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/target.mjs": "4db1eb452733e45695e7ece98581ddb174b241a2826b56cb5169107fe27a6379",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/parameters/whole-name.mjs": "b6d301ca8aba2ba4b8c98ed2303f9d13c5375f907104725f59b119af2574962d",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/reference-book.mjs": "98a865860a99500895ba2b33446102a94586e3e3f3687c39ce7c4cac2a1c9c2d",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/register-book.mjs": "af5bc65d23e53a7985cde3b4766aae16b0002b8ff03bb465eb3632329c3b8173",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/scene.mjs": "11b503d96c38c47a381ba08fa3ea8ff16c4a5ff530166f6514859a29116b9500",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/svg.mjs": "83a226b8ae61b9912acb1d961194c15247bfa937d26f54de2b432508214a6d29",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/target-menu.mjs": "2fbefc1672aa359b7fe45e6d5bc078417d045385ebc3a06957d35216aace4d7c",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/diagram/untouched.mjs": "e94964589c05961110f0258e85cf4d51e49547c6786855dd68df431fa1c00cbe",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/index.mjs": "77710ef68ac7adb1bcd53e3d243c59052d6dd099f46faddd324b2519b8d2515b",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/knowledge/index.mjs": "86a27e174a92374ee8cc3815daf5212e030861b8b7cc310cc23ec3ce819a2ce1",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/misc/acknowledgement.mjs": "cdfe8c1e8d78cbed8bc2c5d0542fce44ced5c623a2b9615188905b51248b3664",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/misc/reply.mjs": "939012c097e848d918bba7fd7dddfc1e8e5aa74957d4540776038830023a286d",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/facts.mjs": "6c5603c2a7c90e5174bb96a8d778d059afe1cb8f178b9a5a96e819761d23f417",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/frames.mjs": "335129c651efbccd6fa51b7da1616958c1d620bbe4db11dd809e631c5a75340e",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/identity.mjs": "224d75b909d7c4d6970d50dabd3c339bf8090a1d474ebfe89dbbbf28e5974c72",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/index.mjs": "90f317784fcfb63676fb93b7930feb30e05ed847a80cb8208f3cafc618e609af",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/interview.mjs": "bd69e8c95ab3985377d2c6b71d3d5d533a7f51b4ea5d016be3dd1b2404020634",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/questions/contract.mjs": "125a94ac1854bc50fd15a89dd63c47b7e55a97b36c38d19b4aff0d166aa997e7",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/questions/provider.mjs": "30a3467c30c5a84b589bcd6c7399a6fe3f9a198d73ae99828ea8e03916a9b10b",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/questions/state.mjs": "43485c5988ae5b2d392ada8d0585fd9d5c7c5449bec7f581fa0873858bcb3a3d",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/roles.mjs": "f7888e5cb1cc3d00a22e0689b6d5abf97311e19524ead68e839b726824a17eaf",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/scores.mjs": "6b1b1f0f463611ee0e9f3b3234a4856776d30b328a9b0ff976d716188b9dd0dd",
-    "model-comparison/wire-0df08974cfd6800a/model-comparison/wireVMTools/profiling/sequence.mjs": "5f9681f04cadd554482a27d3b1734a83e629762032dc029d6df860ca433bee4d",
-    "model-comparison/wire-0df08974cfd6800a/session.mjs": "b3a73b333e8f2b660fc1aa6d388cdebc96b14c4ef48071919902b995f6634ca2",
+    "model-comparison/webmeet.json": "7a98b5daaba625460e6b7f3998acefd8f034db9b7db7151086189f5f8ea4a231",
+    "model-comparison/webmeet.mjs": "afde9ce3373f5f4a935883f02b4b50003bad6d0897ffc437cc59f60c89a31a0b",
+    "model-comparison/wire-54c314e427b3914f/build/manifest.mjs": "fc95099b42d4177878375ea5ab82825c489f5ac4c8d9dbee680e8bdb19b58e37",
+    "model-comparison/wire-54c314e427b3914f/build/nlu/soplang-nlu-assets.zip": "b6a18e9725970ffa486ee6e0ad4d134ecef7cb278151b287a2fd7181092029a3",
+    "model-comparison/wire-54c314e427b3914f/build/nlu/soplang-nlu.mjs": "99f4299344f3ea0e0e6b2a2d0281fd89b3b63afa6a4c730821d89e3f30143a0e",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/committed-replies.mjs": "4994ad871d98aaa877f99743f370b61aff090c820b408000c0c54e1ffcbbfef5",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/loader.mjs": "66704d4d9872fad402b99af603fa6b011a57aec7bda59b7c6687e7be279ee515",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/archive.mjs": "de272f042879a649bd90637f02c6dd020f92cc402f7d05cea1e918d9ebdc18d1",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/binding.mjs": "fb1a5b4996a4119da32c942a6ab1343a36f19e83b6d8ba117517e9eba77f8f07",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/circuit-link.mjs": "fe577b8188206bde2c317456c8fd3dea00f470fa79cfc9db95eacba8b337f91c",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/circuit-policy.mjs": "bf8baef9d0b8e11e6547725d858053c5ba9140f62b8cec31ef91e7670add418a",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/circuits.mjs": "ec6155cf801cf923dc20c3e8032320eed6c515e318d3283f01cf6c727f9f3700",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/committed-replies.mjs": "354f810eefbcafb8b9522485e4425d9f7b418c10f5edc2756f12f7ad2b3713db",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/editor-execution.mjs": "24b7bb82b9117f0c3dbd7040fa645145dff9b311b137c3c234e1ce86940a6952",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/encoder.mjs": "270a11b510d13953d1c80b544917de3e95ca9228ea0db3c0b66b3587a68d3228",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/exchanges.mjs": "00a3d9ae8700038e34a1c4e30f657768b3a079006368412fd8b373e47d5942d4",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/intents.mjs": "103ee3d3437cca75f44c96318a8f37ac1666f335e0f70e630072777feee88aa7",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/joint.mjs": "031a1d7ae88a8c6311c9e5776da59e3aa7629c06bfd55e509310e237d65daba4",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/network.mjs": "96d7cbf59f23eacc80f0cd76a59061ffc93de8057ee8b67b4de7b46a61056fa3",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/placeholders.mjs": "4a3a64515c91ef5b968e8fbddce300b5a2daa088e7dac3e07ea3990532f54952",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/propagation.mjs": "bbb4f7515c9bca33638e8941df16b3880007dc96ba3744ca2b31b96b1feda319",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/reference-policy.mjs": "0273670c15245421d159143343296158744549314f22aad200ffca2296754b46",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/runtime.mjs": "9d98cdc08c57e5a3543b9283bbf407203421a7de6e799338842c9489cdeeec4b",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/source-features.mjs": "aae76fc70a2c9dbad7329d87efa6404d922d3b391e3e35bb91bc2ddca342dd41",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/space.mjs": "2e32141fd543ef0b5ec99e1935b51e4b9ee6f0249b7db0dc3262ded7bdad7c02",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/tensors.mjs": "907872a5a0a080fcf2eaf5cd01f6e7bd981db901f85b133883f9bc7378818fba",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/common/world-operations.mjs": "cc106ffb34d81cfc13694f907fde08964896db077276c895ea92e4cddc2ad394",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/profiling/interview.mjs": "fae46971a7de5cc26b2608d1950ec86fef0d2656b76e5684bf552a1b7ea2ec28",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/profiling/interview/adjacent.mjs": "fa9c2820ab635b727b59eee8bd6d1d2719ae60351be7bf403db74e6e342e299c",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/wireVSS/attention.mjs": "897fb130005952253c83a55cad7cd83fb087e4f287e99e304b093992108385aa",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/models/wireVSS/inference.mjs": "c35df323f0f9d8093f6ead72732584456ac1175e3eb04fbd22c0bc6c965a6f7c",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/reset-consent.mjs": "a696f8c732c044f05a179f8b7a26baf9e3b027a0b032ebe62af42180dbef4232",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/studio.mjs": "282f3bb5bb44a7d52a96aac86fb9ef1178f5dfeecf6f24b747b68488b5d7cfdf",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/tools/simulation/match110/runtime.mjs": "2fe4c0176397a695102cb9e9fe84d6aa1bef24a86b1c38ecb6f21a3bf099b9f4",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/tools/simulation/outcomes118/runtime.mjs": "b5abef79bedbc781b09988ffb041b49e5a28e10f217253c01bd300048d9b0294",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/effect-profile.mjs": "a03bbee1df3784802c55cf1bac861f9c074d31724c3f46d193113676413ba801",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/inference.mjs": "b34685fb5a3c094cb53b3e20d810990bfdf39159e3ba1cac81f5032ff05610f2",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/knowledge-context.mjs": "1dee119db989d651a0690239b25a10f85c6680fd6bf28334fdff535245e8e79b",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/library-acts.mjs": "0c74e01575ba7f77e596a85b24c35d322daa4b49b6423d2310b9315555d0efc3",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/parser.mjs": "de672c4b40ba342dc5d7bce90dc75334ee3528b3a59804f791a5ecf74c50a648",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/policy-contract.mjs": "bf9a8afbe9c7d39daadc76c5e57f4d6fe6ce0dd7534d26e61c632c0b154950c9",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/prompt.mjs": "b5e9694d49ccef1259d9b0e833d1d081d200bbefe45335cee4ed39792c297c13",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/receipts.mjs": "6195e0d5e85fe64f7e97b568cbc227976acddf60bfad5c1e2f7c7d846f16d4ba",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/register.mjs": "22ee4c6a4c2c1bc62091bb4ea273197cd72987f285437687fbf9d4baa8df131e",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/registry.mjs": "accbcd5750e482b8889fce4aab1602561b29fe5df283cbf7a639d358fa405ddc",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/rejection-profile.mjs": "43764088052b3a26ae47e55fe8ce43086e4a212442bb311f572399c796227f9e",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/restore-menu.mjs": "8e8dec2ae1a4e5e8cb28c8b5616c84cdbe289c3139e92dfea5d5a64844fa1c56",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/sop-world-instance.mjs": "36e16f099d6e9fbce1f89f36a60dcb54beecd595f0a9857a6c124fdc205a93b9",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/source-order.mjs": "54e76e9942f48fd0f0ee3e01b267fafd25e84c5c45b791f965b6307a7052ee70",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/source-segments.mjs": "e112ba0d3de30afce8c733a91024810ee078f288b5d691d98cba3edd5f38bc5a",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/state-profile.mjs": "1d8a2d162737b86658f9d45f2c9f1838f891821db93fedbcc2af2e937d4c8610",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/state.mjs": "327415225ef92a79c07bded1f3d53e84d1d470d21cd999ea6d7dab7c848ad3b6",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/tool-contract.mjs": "a86a46d14a48c235f0856700c64887f77edb1405a314e197b32830fc2e3a21b6",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/value-observations.mjs": "063064d33adcb6024bc2c81e40ab25df79a54325faf46d4a14c00b8ab49a3615",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/vm.mjs": "592e8f1158aca0f5325b70c41625c11c25dd97e7fc22803c8ec1902e2da28e71",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/common/wires.mjs": "a704ff300e4f730c5d4645273163c42368e028bb00a12dd8f0faf11ffca2d6b4",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/bulk/actions.mjs": "e5ac32a62e17c05c54a3b57789f7b6fab846cc731d617c301a8ee1f5401b895a",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/bulk/contract.mjs": "6a83f7feaed1b3b5847f01ed37bec8ece414d4c0e82cae82132e7f8cba7311fa",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/bulk/lists.mjs": "967fbc2884a7ada2057931a6db07b9b51dfcdbc65b48324b41f6de55a636c6b9",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/bulk/native.mjs": "98f2c742d78f168b1d077515f6e7856d8d5949b4c7e7fe87deeeb785c3f3fae9",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/bulk/provider.mjs": "4df9e27dcf88b692cdb8e65a76567cace17398fa5aa71bfd0cf8470bacee1a99",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/connection-contract.mjs": "5f634f003f7854817b9b8c7a9618235836e8bd5df0b4902ca0e8a978e3d1c2c5",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/connection-menu.mjs": "eacaa2048dfd0f6ebe08830c4390feff49c2126f091bbc5a0fa7e4859b074528",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/draw.mjs": "b9f8e222a91b2242c23cf8513b22710f8f9673d0157fd80a9f9021499ae09f05",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/drawing-hashes.mjs": "1bc31e01518f163efa68da731579eba76f66b5091133425c0e1a083d47a2b892",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/editor-words.mjs": "1284030061b3c51cd75c0db413731778d2b461eaee1e567c61992446146214ee",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/endpoint-menu.mjs": "0f37785f653603f76206386c338c29cea5b5203bd58f71a4eefc33d67d396fb0",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/ends.mjs": "4a306fb3fc4327836b592a596ad320f3c10116a868d84426caa0d1b9b8c7de02",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/figures.mjs": "b4981214748c8666e24e8081fb7fed8e4622bd2359d8ca675ed20de13731a33b",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/geometry.mjs": "467063b5c42f60451ac5f8fe8b4f76085fab08938a9189af257481469fc7734b",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/index.mjs": "8096cf2086c96c2a546c2d48457eef4d2a0aa6cafa15bf14f33b894c3bff1acb",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/lookup-book.mjs": "b9605030d5702964c5f6662732f860a98b97d7943cd5b8a6935235e007a37a10",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/lookup.mjs": "e05cabed5f89275733fdc83e796586c359e47a5c22fe2cd09f679ee6b3224ed1",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/anaphora.mjs": "577522b0f10d4eec4243f582063bd57e98f9cd0ce55aa69ff4a2a9f273dc7e90",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/arrow.mjs": "d038665a77c109188a5f25bd859e29c5f1679eeb0d60f07f87c1dace2c1e4cc6",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/book.mjs": "4e018abad32f747dd69b88ba186c990ae2204ff5250ae3d267be6cbd823abba8",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/connect.mjs": "3848023a8c7bdd366d4b998103ac1425fa3c515ef9298a6068855f4eccb6c374",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/delete.mjs": "59f18cd9a9ed48c7259ee1a7ea1f3f000e45d0bd07a2934ef4db50a966e69bf8",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/direction.mjs": "2969020f31ab21680fad3b2cf57932f5cdbfc4513f65eee99a74572840e7a8a3",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/index.mjs": "726327ff898bbe0ff89bbee5a9e7f1ff7b45fa60ac7ec3f97415289219d90b29",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/label.mjs": "9a7263f9dff5d666c4fb8afee54908b2b965bc003018b6862a4e7d18ee50f399",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/layout.mjs": "95b4d3f3a961efa4fb051fa52d7b0407b06d63b6a94abee6095fca1f0a9dd711",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/name.mjs": "2b6c6d4e1cfaace415015457661cce3b644fe3ec4e02301d8b3b58d99a83c64e",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/pairs.mjs": "2e24b0aa26f80569fc1d2e2a5b768ad3b21be85e2a31ac5615d6e8737436c903",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/property.mjs": "bc715e026a0e37c2421f744caf3eec7b3e70972a734fb47683430f6ca604ec7d",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/reference-groups.mjs": "d188ac895ffc8212b58029aed9975b1c3d5696a99bf6345e78a40997596782a1",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/references.mjs": "93057401c0fb3e88b02d94dbccaaf00603d710ca5a3c3c39d876b4e2b69ac364",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/scope.mjs": "72d13e9c8e8919f2ffcd03e36b381a8aa552c58bd1a3e76a752c4872a94ad0cd",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/series.mjs": "ae17f2e1edcae98e415aad59468120ce1b370789887b53b548bc913a129f6564",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/size.mjs": "8f9ba5542245cd8d8cee0abfabbe686643d9134f46c484d90c3af74ca192fa79",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/target.mjs": "4db1eb452733e45695e7ece98581ddb174b241a2826b56cb5169107fe27a6379",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/parameters/whole-name.mjs": "b6d301ca8aba2ba4b8c98ed2303f9d13c5375f907104725f59b119af2574962d",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/reference-book.mjs": "98a865860a99500895ba2b33446102a94586e3e3f3687c39ce7c4cac2a1c9c2d",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/register-book.mjs": "af5bc65d23e53a7985cde3b4766aae16b0002b8ff03bb465eb3632329c3b8173",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/scene.mjs": "be7483d16eb924f3c63c2ed975a1494eb4910742202912b7bb0c46a68bd581e1",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/svg.mjs": "83a226b8ae61b9912acb1d961194c15247bfa937d26f54de2b432508214a6d29",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/target-menu.mjs": "2fbefc1672aa359b7fe45e6d5bc078417d045385ebc3a06957d35216aace4d7c",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/diagram/untouched.mjs": "be5ad28d28f1f46786119ac01736222ef625b4600e97097a233d43a3860e6efe",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/index.mjs": "77710ef68ac7adb1bcd53e3d243c59052d6dd099f46faddd324b2519b8d2515b",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/knowledge/index.mjs": "86a27e174a92374ee8cc3815daf5212e030861b8b7cc310cc23ec3ce819a2ce1",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/misc/acknowledgement.mjs": "cdfe8c1e8d78cbed8bc2c5d0542fce44ced5c623a2b9615188905b51248b3664",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/misc/reply.mjs": "939012c097e848d918bba7fd7dddfc1e8e5aa74957d4540776038830023a286d",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/facts.mjs": "6c5603c2a7c90e5174bb96a8d778d059afe1cb8f178b9a5a96e819761d23f417",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/frames.mjs": "335129c651efbccd6fa51b7da1616958c1d620bbe4db11dd809e631c5a75340e",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/identity.mjs": "224d75b909d7c4d6970d50dabd3c339bf8090a1d474ebfe89dbbbf28e5974c72",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/index.mjs": "90f317784fcfb63676fb93b7930feb30e05ed847a80cb8208f3cafc618e609af",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/interview.mjs": "bd69e8c95ab3985377d2c6b71d3d5d533a7f51b4ea5d016be3dd1b2404020634",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/questions/contract.mjs": "125a94ac1854bc50fd15a89dd63c47b7e55a97b36c38d19b4aff0d166aa997e7",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/questions/provider.mjs": "30a3467c30c5a84b589bcd6c7399a6fe3f9a198d73ae99828ea8e03916a9b10b",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/questions/state.mjs": "43485c5988ae5b2d392ada8d0585fd9d5c7c5449bec7f581fa0873858bcb3a3d",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/roles.mjs": "f7888e5cb1cc3d00a22e0689b6d5abf97311e19524ead68e839b726824a17eaf",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/scores.mjs": "6b1b1f0f463611ee0e9f3b3234a4856776d30b328a9b0ff976d716188b9dd0dd",
+    "model-comparison/wire-54c314e427b3914f/model-comparison/wireVMTools/profiling/sequence.mjs": "5f9681f04cadd554482a27d3b1734a83e629762032dc029d6df860ca433bee4d",
+    "model-comparison/wire-54c314e427b3914f/session.mjs": "26aebd82af51f5aeaadcf9b0ed6bbfcc3f2ca1e4744e67cc812870b53dab7b94",
     "model-comparison/wireVMTools/common/effect-profile.mjs": "faf2471879372add007ed6a42b3cb3bf897de448e2511c8a2c52ddd81429c6ee",
     "model-comparison/wireVMTools/common/gesture-profile.mjs": "02fe926f59f56af6bd76e02a87122e8e6ec9d8ef3bcab9a1b3bc11af8430ca92",
     "model-comparison/wireVMTools/common/inference.mjs": "54bf9b58475098e2330fb48407a403b69b0cffa445556617255b7f747b6b2fd9",
@@ -1151,18 +1166,18 @@
     "model-comparison/wireVMTools/profiling/questions/state.mjs": "43485c5988ae5b2d392ada8d0585fd9d5c7c5449bec7f581fa0873858bcb3a3d",
     "model-comparison/wireVMTools/profiling/roles.mjs": "f7888e5cb1cc3d00a22e0689b6d5abf97311e19524ead68e839b726824a17eaf",
     "model-comparison/wireVMTools/profiling/sequence.mjs": "e1f46f1728989e2424b9e1b60236a63cf26b6a282b69c64cc8898d80204f4e0b",
-    "model-comparison/worker-0df08974cfd6800a.mjs": "f03b5aa6d24e2e024869b8b6d302ff899905a54b15557bc69009c69b65520d70",
+    "model-comparison/worker-54c314e427b3914f.mjs": "5e10f50e839e9250c8851449e0f7f2929b1c275451faa7272aa7d337fcaaf66b",
     "model-comparison/worker.mjs": "a4be980853281172f677d8270cbe623a19fe3b57e9887161728c50f11676a64a",
     "profile.css": "51ac7ad86b655a7f6d0625dec18171d3fd230c1afac007f00b9ae45156e267fc",
     "profile.mjs": "82c26fd2a1e0b196650ef6fb2deaac60b3fef2410f431cdd9f827a2e299e914b",
-    "properties.mjs": "41e7c02b7843c96945a18707681458b14b3f48bcc314f05659d1a31c02285fa4",
-    "session.mjs": "ec649beb84697435cfee66b5c9851ad16bcd54250cbdd2d931ca157881cbc34f",
-    "settings.html": "8cf4fc2378bb7821fc69e458b6cb88ccd08e989eee1ab2e1dcb3b113d3cdd516",
-    "settings.mjs": "eb869189cf35a8301fe7f02ec32bd2a3bd51e8c49a6b7c18e6b64db79a10e089",
-    "specifications.html": "1f95c9185e05b456daf9b7f5f4c233c0f1fca051ef89c267079bc041ce56b1b0",
+    "properties.mjs": "475ca6e61a45b1aaf19bbd0ed374898f453d89ac06b46841504f26aa7431e2fe",
+    "session.mjs": "44762b0f0d7622d70207559f938aa01c2551e8c4b088617ec2233496bd43019d",
+    "settings.html": "941bbd5d46360d53d9a75e5860333c3be5368f66bd3379c8236aab8464eb6a96",
+    "settings.mjs": "7226e86024e9e5e116c3bf3d4f7d8f0aa6774df696bc7fbb027629107d5bb648",
+    "specifications.html": "dbd87e9fc1ed578a61dc3aff12e2a6ec86d88d0449b0209d2ff091d4df966136",
     "transcript.mjs": "50070b77c990635f3120de511655941889d4371220c0a27944bcf930ac4d9064",
     "translation.mjs": "55fc5ac1af6419f12914e5aff30e7f32abdb4383a460db89d9807cb7f552f20b",
-    "worker.mjs": "c2d5990801968af891747c64d0d8e857831333a9199dec261f4b37d4d7e83aee"
+    "worker.mjs": "067aaf5d5fa16809ef6d8815314c5aea08b9e81af5f4f1a3bbc0a43faa39d72b"
   },
-  "digest": "4f690a053d6bbd98008c0b55a4ceab7577ae41479ad80312399d13e982a3ce26"
+  "digest": "1ec0ef221f15524792d98d5b185e8c4b9897af28f69e24a43a6327a08a67cb6e"
 }

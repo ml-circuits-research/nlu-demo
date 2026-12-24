@@ -5,6 +5,7 @@ import {edit,lookup,requireThat as check} from './scene.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {resolveReference,targetParameters} from './parameters/target.mjs'
+import {shortId} from './parameters/references.mjs'
 import {connectParameters} from './parameters/connect.mjs'
 import {render} from './svg.mjs'
 import {sha256} from './drawing-hashes.mjs'
@@ -130,6 +131,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
   }else{
     check(!history,'Use history commands separately.')
     const old=scene
+    let series
     if(['undo','redo','reset'].includes(op)){
       check(revision==='rev','History must be first')
       history=op
@@ -157,17 +159,28 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         check(!Object.hasOwn(book.arrowSymbol,a.name.trim()),'An arrow sign is not a name.')
         // A node asked for by the name of one that was on the drawing before this message is that node.
         // Only once: the same request again is a repetition and is refused as such.
-        const known=s.scene.objects.find(o=>o.kind==='node'&&o.label.toLowerCase()===a.name.trim().toLowerCase())
-        if(known&&scene.objects.some(o=>o.id===known.id&&o.label===known.label)&&!evidence.reused?.has(known.id)){
+        const wanted=a.name.trim().toLowerCase()
+        // The short id that the page shows beside a node names that node too: "Connect n3 to n1". A node that
+        // carries the same spelling as its label comes first, and a series is made of new names.
+        const byId=!a.series&&c.parameterRules?.lookup&&!scene.objects.some(o=>o.kind==='node'&&o.label.toLowerCase()===wanted)?
+          scene.objects.find(o=>o.kind==='node'&&shortId(o)===wanted):undefined
+        const known=byId??s.scene.objects.find(o=>o.kind==='node'&&o.label.toLowerCase()===wanted)
+        if(known&&(byId||scene.objects.some(o=>o.id===known.id&&o.label===known.label)&&!evidence.reused?.has(known.id))){
           (evidence.reused??=new Set()).add(known.id)
           matches=[known.id]
           response='“'+known.label+'” is already on the drawing.'
-          add('outcome',ref('by',by),ref('revision',revision),atom('status','found'),ref('object',known.id),str('basis','existing node'))
+          add('outcome',ref('by',by),ref('revision',revision),atom('status','found'),ref('object',known.id),str('basis',byId?'id':'existing node'))
+          // Where the id stands in the message tells an arrow which end it is: "Connect n3 to n1".
+          if(byId)scope?.references.push({id:known.id,query:a.name})
           if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
           return {scene,focus,pending,revision,matches,history,response,svg}
         }
       }
-      ;[scene,focus]=edit(c,scene,op,a,newInTurn)
+      // A series of nodes from one call: the tool read their names from the message.
+      if(op==='node'&&a.series){
+        for(const name of a.series)[scene,focus]=edit(c,scene,op,{...a,name,series:undefined},newInTurn)
+        series=a.series
+      }else [scene,focus]=edit(c,scene,op,a,newInTurn)
     }
     const removed=old.objects.filter(o=>!scene.objects.some(n=>o.id===n.id)).map(o=>o.id)
     matches=[]
@@ -180,7 +193,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
     if(focus)add('focus',ref('object',focus))
     if(op==='bar')put(bar(id(),[a.label,new Map(scene.bars).get(a.label)]))
     const name=focus?item(focus).label:''
-    answer(op+(name?' '+name:'')+'.','changed',focus?[focus]:[],removed)
+    answer(series?series.length+' nodes, '+series[0]+' to '+series.at(-1)+'.':op+(name?' '+name:'')+'.','changed',focus?[focus]:[],removed)
   }
   if(scope?.selected&&scope.notes[traceOffset])scope.notes[traceOffset].selected=scope.selected
   return {scene,focus,pending,revision,matches,history,response,svg}

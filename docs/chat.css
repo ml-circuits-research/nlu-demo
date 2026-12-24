@@ -180,7 +180,10 @@ aside{flex-wrap:wrap}
 .board-body{display:flex;flex:1;min-width:0;min-height:0;position:relative}
 #canvas{min-width:0}
 #sheet>*{grid-area:1/1}
-#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none}
+#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none;touch-action:none}
+#hit-map text.oid{fill:#7c8a86;stroke:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none;user-select:none}
+#hit-map.no-ids text.oid{display:none}
+#ids[aria-pressed=false]{opacity:.55;text-decoration:line-through}
 #hit-map g{fill:transparent;stroke:transparent;cursor:pointer;stroke-width:7px}
 #hit-map g>*{vector-effect:non-scaling-stroke}
 #hit-map g[data-kind=node]{cursor:grab;touch-action:none}

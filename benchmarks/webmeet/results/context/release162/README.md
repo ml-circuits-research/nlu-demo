@@ -2,16 +2,24 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-Build `b4e5df75fbcdba33`, published at 13:56: the archive of the first build of the day (`aded7f6abce5fe43`, 12:34) with corrected drawing tools. New visitors start with wireVSS · starts162. toolVSS · joint100 is unchanged. The owner asked for this release for his own manual testing.
+Build `c913fe8c5c31543c`, published at 16:30: the third build of the day. New visitors start with wireVSS · starts162. toolVSS · joint100 is unchanged. The owner tested the first two builds by hand (12:34 and 13:56) and found that no layout request and no drag worked; this build answers that.
 
-## Corrections of 13:56, tools only
+## The build of 16:30
 
-- **An arrow is not drawn where the request removes one.** "Remove the arrow between Kiln and Crating" in the first build had the node deletion refused and then a second arrow drawn. A refused deletion now also refuses an arrow between the two ends in the same part of the message.
-- **An arrow that is already on the drawing is refused**, with the reply that it is there, unless the request asks for one more ("a second arrow", "another arrow").
-- **"it keeps crashing" does not say that the node stays.** In the first build "Delete Parser, it keeps crashing." had its deletion refused. "but it stays" and "this one stays" now also hold beside another node of the message.
-- **The reply does not say "I did nothing for X"** after a remark or a question about X.
+- **A new wireVSS archive**, `2682b616a864`: the archive of 12:34 with three more passes on every earlier row and on new rows for layouts, moves, labels on arrows, series of nodes, stories and the sentences the page itself writes for a gesture. One file of the morning, `conv-n` (a node sent away without a verb of removal), is left out: two fits with it deleted a node unasked in 18 and 21 cases of 1,049, this one in 13, the archive of 12:34 in 11.
+- **Layouts in the visitor's words.** "layout tree", "arrange everything as a heart", "put them in a spiral". The layout tool looks the word up in its book; the editor places 32 layouts, 25 of them figures (triangle, diamond, hexagon, heart, arc, wave, spiral, zigzag, stairs, pyramid, fan, sunflower and others) for any number of nodes. The layout buttons of the board work: 7 of 7 in headless Chromium, none before.
+- **Series and numbers of nodes.** "Add nodes A1 to A5" makes the series; "Create 10 nodes" makes L1 to L10, numbered on from the drawing.
+- **Short ids.** Every node and arrow shows an id, small and grey, such as n3 or a5; "make n3 red", "label a5 as hot" and "connect n3 to n1" use them. A button of the board hides them; the properties panel, the list of elements and the legend show them.
+- **Dragging.** A finger drags a node on every width of screen (the page allowed it only below 760 pixels), and the policy now executes the sentence the page writes for a drag.
+- **A label on an arrow**: "Label the arrow from Kiln to Crating as hot". The lookup finds an arrow by its two ends.
 
-Checked on every taught row with an arrow or a deletion (86,646 and 14,463): all unchanged. On the development sets the scores are those below within one point; the same drawings through the files of this build as on the loader path in 421 cases.
+Development sets, loader path, the archive of 12:34 → this one, both with the tools of this build: scores 84 · 67 · 53 · 55 · 52 · 81 → 84 · 69 · 53 · 51 · 52 · 82; whole drawings 878 → 883 of 1,349; Knowledge single questions 215 → 215 of 215; Knowledge mixed with personal facts 76 → 55 of 124; the earlier transfer suite 122 → 115 of 144. Through the files of this build: the same drawing as the loader path in all 421 cases of two sets, 271 of 300 changes exact. The independent review has not measured this archive yet.
+
+Still wrong: "Run the flow from left to right"; "Make me a pyramid of 10 nodes" in one sentence; a label said freely ("the link between A and B should say …") can take the wrong words; a short "Mentor as well." after an edit can end in a deletion, which the page asks about first; personal facts.
+
+## The builds of 12:34 and 13:56
+
+Build `aded7f6abce5fe43` at 12:34 and, with corrected drawing tools, `b4e5df75fbcdba33` at 13:56. The owner asked for the first for his own manual testing.
 
 ## What changed
 

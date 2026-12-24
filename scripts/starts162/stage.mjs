@@ -14,8 +14,8 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='a910e8bbc0f571ac44603d66df103ac3b4915a7c'
-const archive='d6169b057d4f996d0644f2f6bbfa56e3889d7a98da9396db086e11e21c8adba5'
+const policy='e602a5d27589e66d51bcc59663e6dd0b62938a05'
+const archive='2682b616a8642f6741d72b2ba16376863b2c43ca9f7e44c5456acd5bbe9eb20e'
 const release='starts162'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
@@ -203,6 +203,7 @@ await update(join(docs,'guide.html'),s=>{
   s=replace(s,'<p>wireVSS uses boundary92 to split a message into parts.',
     '<p>A deletion or a rename is refused, with the reason, where the request contradicts it: it asks to remove an arrow, says that the node stays, or gives no name. When a message names a node and nothing was done for it, the reply says so.</p>\n'+
     '<p>Profile scores are illustrative. wireVSS scores the dimension of the question it asked. The profile tool then adds scores of its own for dimensions that the words of the answer support and for dimensions that go together with the scored one. They are minimally trained and not validated.</p>\n'+
+    '<p>Say a layout in your own words: “layout tree”, “arrange everything as a heart”, “put them in a spiral”. The editor knows 32 layouts, among them triangle, diamond, hexagon, heart, arc, wave, spiral, zigzag, stairs, pyramid, fan and sunflower. “Create 10 nodes” makes L1 to L10, and “Add nodes A1 to A5” makes the series. Every node and arrow shows a short id, such as n3 or a5, that you can say instead of its name: “make n3 red”, “label a5 as hot”. The ids button of the diagram hides them.</p>\n'+
     '<p>wireVSS uses '+cutter+' to split a message into parts.')
   return s
 })
@@ -210,7 +211,62 @@ await update(join(docs,'specifications.html'),s=>{
   s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists wireVSS · '+release+' and toolVSS · joint100.')
   return replace(s,'A learned model called boundary92 groups that reading into parts.','A learned model called '+cutter+' groups that reading into parts.')
 })
-await refresh(docs,['model-comparison/app.mjs','model-comparison/index.html','settings.mjs','settings.html',
+// Every node and every arrow shows a short id, small and grey: "n3", "a5". A visitor can say the id instead of
+// a name, and an arrow without a label has no other name; the lookup tool finds the element by it. A button of
+// the board hides them (owner, 24 December).
+await update(join(docs,'board.mjs'),s=>{
+  s=replace(s,"      hits.append(target)\n    }\n  }",
+    "      hits.append(target)\n"+
+    "      const number=g.id.startsWith('obj')?g.id.slice(3):'',letter={node:'n',edge:'a'}[g.dataset.kind],shape=target.firstElementChild\n"+
+    "      if(!letter||!number||!shape)continue\n"+
+    "      let at\n"+
+    "      try{\n"+
+    "        if(letter==='a'){const p=shape.getPointAtLength(shape.getTotalLength()/2);at=[p.x+6*unit,p.y-6*unit]}\n"+
+    "        else{const box=shape.getBBox();at=[box.x+box.width+3*unit,box.y-3*unit]}\n"+
+    "      }catch{continue}\n"+
+    "      const tag=document.createElementNS(ns,'text')\n"+
+    "      tag.setAttribute('class','oid')\n"+
+    "      tag.setAttribute('x',at[0]);tag.setAttribute('y',at[1]);tag.setAttribute('font-size',11*unit)\n"+
+    "      tag.textContent=letter+number\n"+
+    "      target.append(tag)\n"+
+    "    }\n  }")
+  s=replace(s,"    hits.replaceChildren()\n    for(const g of doc.querySelectorAll('g[id][data-kind]')){",
+    "    hits.replaceChildren()\n"+
+    "    const view=hits.viewBox.baseVal,unit=view.width/(hits.clientWidth||view.width||1)\n"+
+    "    for(const g of doc.querySelectorAll('g[id][data-kind]')){")
+  return replace(s,"  el('add-object').onclick=()=>choose('new')\n",
+    "  el('add-object').onclick=()=>choose('new')\n"+
+    "  const showIds=on=>{hits.classList.toggle('no-ids',!on);el('ids').setAttribute('aria-pressed',String(on))}\n"+
+    "  let idsOn=true\n"+
+    "  try{idsOn=localStorage.getItem('webmeet.ids')!=='0'}catch{}\n"+
+    "  showIds(idsOn)\n"+
+    "  el('ids').onclick=()=>{idsOn=!idsOn;showIds(idsOn);try{localStorage.setItem('webmeet.ids',idsOn?'1':'0')}catch{}}\n")
+})
+// The id of the selected element stands in the title of its panel, read only, and before its name in the list
+// of elements and in the legend (owner, 24 December).
+await update(join(docs,'properties.mjs'),s=>{
+  s=replace(s,"const title=value=>value[0].toUpperCase()+value.slice(1)\n",
+    "const title=value=>value[0].toUpperCase()+value.slice(1)\n"+
+    "const shortId=o=>({node:'n',edge:'a'}[o.kind]??'')&&o.id.startsWith('obj')?{node:'n',edge:'a'}[o.kind]+o.id.slice(3):''\n"+
+    "const named=(o,objects)=>(shortId(o)?shortId(o)+' · ':'')+label(o,objects)\n")
+  s=replace(s,"    root.append(make('p',title(o.kind)+' · '+label(o,board.objects),'selected-name'))",
+    "    root.append(make('p',title(o.kind)+' · '+named(o,board.objects),'selected-name'))")
+  s=replace(s,"  for(const o of board.objects)select.add(new Option(label(o,board.objects),o.id))",
+    "  for(const o of board.objects)select.add(new Option(named(o,board.objects),o.id))")
+  return replace(s,"      b.append(sample,document.createTextNode(label(o,board.objects)))",
+    "      b.append(sample,document.createTextNode(named(o,board.objects)))")
+})
+await update(join(docs,'index.html'),s=>replace(s,'      <button id="blank" disabled title="Start with a blank board">Blank</button>',
+  '      <button id="ids" aria-pressed="true" title="Show or hide the short ids of nodes and arrows, such as n3 and a5. Say an id instead of a name.">ids</button>\n'+
+  '      <button id="blank" disabled title="Start with a blank board">Blank</button>'))
+// A finger on a node drags it on every screen: the layer that takes the gesture tells the browser not to pan.
+// It did so only below 760 pixels of width, so on a tablet a drag never started (owner, 24 December).
+await update(join(docs,'chat.css'),s=>replace(s,'#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none}',
+  '#hit-map{width:96%;height:96%;overflow:visible;position:relative;user-select:none;touch-action:none}\n'+
+  '#hit-map text.oid{fill:#7c8a86;stroke:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;pointer-events:none;user-select:none}\n'+
+  '#hit-map.no-ids text.oid{display:none}\n#ids[aria-pressed=false]{opacity:.55;text-decoration:line-through}'))
+// board.mjs first: it names properties.mjs, and chat.mjs names board.mjs.
+await refresh(docs,['board.mjs','model-comparison/app.mjs','model-comparison/index.html','settings.mjs','settings.html',
   'session.mjs','worker.mjs','chat.mjs','index.html','guide.html','specifications.html'])
 const files=await inventory(docs)
 const retired=[oldDir,oldWorker,'build/'+original]

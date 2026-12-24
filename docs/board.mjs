@@ -1,6 +1,6 @@
 import {handles} from './handles.mjs?v=e1e0938c2017f155'
 import {floating} from './floating.mjs?v=97587430c8c729ae'
-import {inspector,picker,legend} from './properties.mjs?v=41e7c02b7843c969'
+import {inspector,picker,legend} from './properties.mjs?v=475ca6e61a45b1aa'
 import {intent} from './model-comparison/wireVMTools/diagram/intent.mjs?v=b751fd24fec3e150'
 
 const el=id=>document.getElementById(id)
@@ -107,11 +107,17 @@ export function attachBoard(submit) {
   select.onchange=()=>choose(select.value,true)
   el('legend').onclick=()=>choose(selected==='legend'?'':'legend')
   el('add-object').onclick=()=>choose('new')
+  const showIds=on=>{hits.classList.toggle('no-ids',!on);el('ids').setAttribute('aria-pressed',String(on))}
+  let idsOn=true
+  try{idsOn=localStorage.getItem('webmeet.ids')!=='0'}catch{}
+  showIds(idsOn)
+  el('ids').onclick=()=>{idsOn=!idsOn;showIds(idsOn);try{localStorage.setItem('webmeet.ids',idsOn?'1':'0')}catch{}}
 
   // Keep generated SVG in the image. Only whitelisted geometry enters the pointer overlay.
   function overlay(doc){
     hits.setAttribute('viewBox',doc.documentElement.getAttribute('viewBox'))
     hits.replaceChildren()
+    const view=hits.viewBox.baseVal,unit=view.width/(hits.clientWidth||view.width||1)
     for(const g of doc.querySelectorAll('g[id][data-kind]')){
       const target=document.createElementNS(ns,'g')
       target.dataset.id=g.id
@@ -125,6 +131,18 @@ export function attachBoard(submit) {
         target.append(item)
       }
       hits.append(target)
+      const number=g.id.startsWith('obj')?g.id.slice(3):'',letter={node:'n',edge:'a'}[g.dataset.kind],shape=target.firstElementChild
+      if(!letter||!number||!shape)continue
+      let at
+      try{
+        if(letter==='a'){const p=shape.getPointAtLength(shape.getTotalLength()/2);at=[p.x+6*unit,p.y-6*unit]}
+        else{const box=shape.getBBox();at=[box.x+box.width+3*unit,box.y-3*unit]}
+      }catch{continue}
+      const tag=document.createElementNS(ns,'text')
+      tag.setAttribute('class','oid')
+      tag.setAttribute('x',at[0]);tag.setAttribute('y',at[1]);tag.setAttribute('font-size',11*unit)
+      tag.textContent=letter+number
+      target.append(tag)
     }
   }
   // Freeze the on-screen frame across selections and edits that fit. The downloaded
