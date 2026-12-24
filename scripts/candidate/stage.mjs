@@ -76,6 +76,9 @@ const lineage='tests/lineage/simulation/starts162/'
 const words=version.words?source(lineage+version.words):null,splitter=source(lineage+version.splitter)
 if(words)assert.equal(hash(words),version.wordsSha256)
 else assert.equal(version.placeholders,'role')
+// The words of the books of the editor that a version by role pins.
+const visible=version.visible?source(lineage+version.visible):null
+if(visible)assert.equal(hash(visible),version.visibleSha256)
 const bundle=await readFile(join(root,'soplang-nlu/portableLib/dist/soplang-nlu.mjs'))
 assert.equal(hash(bundle),prior.joint.reader.bundle,'The staged site keeps the reader of the published one')
 const partition={name:version.splitter,sources:{...Object.fromEntries(Object.entries(prior.joint.partition.sources)
@@ -94,7 +97,7 @@ await rm(join(comp,'build',original))
 delete manifest.assets[original]
 delete catalog.files[original]
 delete web.files['build/'+original]
-for(const [file,data] of [[name+'.zip',weights],...(words?[[version.words,words]]:[]),[version.splitter,splitter]]){
+for(const [file,data] of [[name+'.zip',weights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),[version.splitter,splitter]]){
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
 }
@@ -119,9 +122,10 @@ await update(loader,code=>{
   code=replace(code,"    const menu=runtime.lib.config\n",
     "    Object.assign(runtime.host,structuredClone(version.host))\n"+
     "    const menu=runtime.lib.config\n"+
-    "    // By list: the structure words of the version. By role: the words the tools already know, and the list if the version names one.\n"+
+    "    // By list: the structure words of the version. By role: the words of the books as the version pins them, and the list if it names one.\n"+
     "    const listed=version.words?(await readJSON(version.words)).words:[]\n"+
-    "    menu.words=version.placeholders==='role'?new Set([...editorWords(runtime.host),...listed]):new Set(listed)\n"+
+    "    const books=version.visible?(await readJSON(version.visible)).words:editorWords(runtime.host)\n"+
+    "    menu.words=version.placeholders==='role'?new Set([...books,...listed]):new Set(listed)\n"+
     "    if(version.placeholders==='role')menu.placeholders='role'\n"+
     "    // A version may write a word outside a nominal that the model does not know as one code.\n"+
     "    if(version.unknown==='coded')menu.unknownWords=true\n")
