@@ -2,9 +2,9 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 2.2.171**, published on 25 December at 09:55 (build `11210d17b0fb3b66`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
+**wireVSS 2.2.171**, published on 25 December at 08:40 (build `11210d17b0fb3b66`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
 
-## 2.2.171, 25 December, 09:55
+## 2.2.171, 25 December, 08:40
 
 The same fitted model as 2.2.170, `ee5c6c1137fe`, with the tools and the page of the morning: repairs of what the owner, the review of 03:45 and probes of the morning found on 2.2.170.
 
