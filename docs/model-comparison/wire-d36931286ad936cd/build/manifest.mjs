@@ -1,5 +1,5 @@
 export default {
-  "release": "40dc619574b9b997",
+  "release": "d36931286ad936cd",
   "active": {
     "wireVSS": {
       "name": "twice-wireVSS-ee5c6c1137fe",
@@ -55,7 +55,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 2.2.170 · cutter-r3 · place111",
+      "label": "wireVSS · 2.2.171 · cutter-r3 · place111",
       "bytes": 4976647,
       "sha256": "ee5c6c1137fe3ef98874d82c05e0106d1b54957d625304845d710108ebb2115d"
     }

@@ -44,6 +44,22 @@ export function describeReceipt(r){
   return r.description??''
 }
 
+// What the visitor reads where every call of a part failed. A refusal in the tool's own words stands as it is,
+// once, without the name of the call; a call that the policy repeated after it adds nothing. With Auto-draw off a
+// statement was answered "Could not node (1). Auto-draw is off, …" and then "Could not node (2). Stopped at
+// request 2. It repeats the rejected request 1." (owner, 25 December: the replies read badly).
+export function failedLines(receipts){
+  const said=new Set(),own=receipts.some(r=>r.resolution?.decision==='refuse')
+  return receipts.map(r=>{
+    if(r.resolution?.decision==='refuse'){
+      if(said.has(r.issue))return ''
+      said.add(r.issue)
+      return r.issue
+    }
+    return own&&r.status==='skipped'?'':describeReceipt(r)
+  }).filter(Boolean)
+}
+
 // Presentation follows the actual calls. The caller keeps a separate copy of
 // the approved tool answers, including any follow-up question, for history.
 export function summarize(result,receipts){
@@ -72,7 +88,15 @@ export function summarize(result,receipts){
   // "An arrow from “Kiln” to “Crating” is already on the drawing."
   const worked=receipts.some(r=>!r.issue)
   const shown=r=>worked&&r.status==='skipped'?'':r.issue&&r.resolution?.decision==='refuse'?r.issue:describeReceipt(r)
-  const reports=receipts.map(shown).filter(Boolean)
+  // A refusal in the tool's own words is said once, however many calls it refused.
+  const refusals=new Set()
+  const reports=receipts.map(r=>{
+    const line=shown(r)
+    if(!r.issue||r.resolution?.decision!=='refuse')return line
+    if(refusals.has(line))return ''
+    refusals.add(line)
+    return line
+  }).filter(Boolean)
   if((failed.length||reports.length>1||receipts.some(r=>r.resolution?.disclosure))&&reports.length){
     const question=result.interviewQuestion
     const other=result.response?.split('\n').filter(t=>t!==question&&!reports.includes(t))??[]

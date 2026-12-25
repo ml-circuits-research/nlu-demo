@@ -2,13 +2,13 @@ import {attachProfile} from './profile.mjs?v=82c26fd2a1e0b196'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=2db3f80f157d018d'
+import webmeet from './model-comparison/webmeet.mjs?v=d547d4dc867ee376'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=5fc0acd4d3f71597'
-import manifest from './build/manifest.mjs?v=c85358d82c7aeaa4'
+import manifest from './build/manifest.mjs?v=80445c1bd591d134'
 import {attachBoard} from './board.mjs?v=dd529d025a9e33b1'
 import {drawingOutcome} from './drawing-outcomes.mjs?v=07d33c742d0bf85f'
 const el=id=>document.getElementById(id)
@@ -50,7 +50,7 @@ const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 const profile=attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:!joint,version:joint?.version})
 el('active-profile').parentNode.hidden=!joint
 if(joint){
-  el('active-profile').textContent=joint.version==='starts162'?'2.2.170':joint.version
+  el('active-profile').textContent=joint.version==='starts162'?'2.2.171':joint.version
   el('active-profile').parentNode.dataset.tip=model
   el('story-intro').hidden=false
   el('intro-title').textContent='Tell me a story'
@@ -114,6 +114,12 @@ function update(){
   el('load-world').disabled=locked||!ready
 }
 function scroll(){el('scroll').scrollTop=el('scroll').scrollHeight}
+const seconds=(t=>t<10?t.toFixed(1):String(Math.round(t)))
+function settle(){
+  if(!waiting)return
+  clearInterval(waiting.timer)
+  waiting.pending?.remove()
+}
 window.addEventListener("resize",()=>{if(turns.length)scroll()})
 function state(message,active=false,error=false) {
   busy=active
@@ -125,6 +131,7 @@ function fail(message) {
   playback?.reject(Error(message))
   playback=null
   if(!ready){spoken.length=0;voice.abort()}
+  settle()
   waiting?.container.remove()
   waiting=null
   if(!ready)resetLabel('Retry loading')
@@ -173,11 +180,11 @@ function show(turn) {
   const block=node('article','','reply')
   const title=node('div',turn.apiLines?active.label:turn.failure?'No decoded reply':prefs.mode,'who')
   block.append(title)
-  const took=(turn.readingMs+turn.generationMs)/1000
-  if(Number.isFinite(took))title.append(node('span',' · '+(took<10?took.toFixed(1):String(Math.round(took)))+' s','took'))
   const message=node('p',turn.failure||turn.text)
   message.dir='auto'
   block.append(message)
+  const took=(turn.waitMs??turn.readingMs+turn.generationMs)/1000
+  if(Number.isFinite(took))block.append(node('small',seconds(took)+' s','took'))
   if(turn.drawing)block.append(showDrawing(turn.drawing))
   if(turn.citations?.length){
     const refs=node('div','','knowledge-sources')
@@ -250,6 +257,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   profile.paint(null,true)
   el('profile').hidden=true
   turns.length=0
+  settle()
   log.replaceChildren()
   waiting=null
   el('intro').hidden=false
@@ -263,7 +271,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=a1c2f5eeb9285b8d',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=603b7986a819a9b4',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -292,10 +300,11 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
         reply.english=waiting.english
       }
       const {text:user,source,fromBoard,dictated}=waiting
-      const turn={user,...reply,rating:null,fromBoard,source}
+      const turn={user,...reply,rating:null,fromBoard,source,waitMs:performance.now()-waiting.began}
       waiting.tag.textContent=origin(turn)
       turns.push(turn)
       if(turn.spellChecked&&(turn.english??turn.user)!==turn.clean)log.append(node('p','Hybrid → '+turn.clean,'correction'))
+      settle()
       waiting=null
       show(turn)
       el('timing').textContent=''
@@ -391,6 +400,10 @@ async function submit(command,label){
   container.lastElementChild.dir='auto'
   waiting={text,source,fromBoard:!!command,dictated,container,tag}
   log.append(container)
+  const pending=node('article','','reply pending'),began=performance.now()
+  pending.append(node('div',prefs.mode,'who'),node('small','0.0 s','took'))
+  log.append(pending)
+  Object.assign(waiting,{pending,began,timer:setInterval(()=>{pending.lastElementChild.textContent=seconds((performance.now()-began)/1000)+' s'},100)})
   state('Reading…',true)
   scroll()
   const request=waiting

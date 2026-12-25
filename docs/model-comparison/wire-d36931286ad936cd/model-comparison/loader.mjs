@@ -100,7 +100,7 @@ export async function loadPolicy(key,parse,stage,expected,_api,limits={}){
       }
     }
     const partition=boundaryModel(await readJSON(version.splitter))
-    const policy=await createStrategy({runtime,item,reusePrefix:false,load})
+    const policy=await createStrategy({runtime,item,reusePrefix:true,load})
     const {model}=policy
     if(model.mode!==item.mode)throw Error('Wrong strategy')
     const run=model.run.bind(model),close=model.close?.bind(model)

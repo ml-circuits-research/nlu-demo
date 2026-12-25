@@ -2,7 +2,22 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 2.2.170**, published on 25 December at 02:00 (build `67c3d44e930247cc`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
+**wireVSS 2.2.171**, published on 25 December at 09:55 (build `11210d17b0fb3b66`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
+
+## 2.2.171, 25 December, 09:55
+
+The same fitted model as 2.2.170, `ee5c6c1137fe`, with the tools and the page of the morning: repairs of what the owner, the review of 03:45 and probes of the morning found on 2.2.170.
+
+- **All of a kind keeps its description.** "Remove every red node." deleted the first four nodes of a drawing, three of them grey: the lookup of all of a kind gave every node. It gives the nodes that the description fits, and nothing where nothing fits.
+- **A question changes nothing.** "Is every node a rectangle?" set a shape on every node (review of 03:45: two hidden questions ended in runs of changes). A message that is nothing but a question about how things are is answered and the drawing stays. An arrow is still drawn for "where is A => B?", and a message that goes on to say what to do is done: read from 103 taught rows that the first form of the rule refused.
+- **All of a kind is deleted only where the message says so**, in a word of removing (review of 03:45: nine nodes deleted in two hidden turns that asked for a layout and a question).
+- **Auto-draw off holds for every tool** (owner: with the box unticked the page still drew from talk). The box stopped the story tool only; a statement such as "Orders go to Shipping." was drawn by the node and arrow tools, in 10 of 20 plain statements. With the box off these tools add something only where the message asks for it: an order, a question put to the one who draws, a clause of the speaker about a thing of the drawing, or a typed arrow. Now 0 of 20, and the clear requests draw as before. The reply says so once: "Auto-draw is off, so I drew nothing from that. Ask for it, “add a node …”, or switch Auto-draw on."
+- **The time of a reply stands under the reply**, and a counter runs there while the page works (owner: beside the name of the model it read as the time of the question, and nothing moved).
+- **Faster on long messages** (owner: 28 seconds for six sentences on an Android phone). Every step of the policy walked its part of the message from the start: 1,432 positions for that message. The policy now keeps what it computed for the earlier steps. On the working machine the network takes 0.44 s for 1.09 s on that message, and the staged page answers it in 0.85 s for 1.3 s. Every call and reply of the stories, the six sets, the appended and the negated measures, about 1,700 messages, is the same with the cache as without. Reading the syntax, 0.5 s of it, is unchanged.
+
+Checked: the 117,070 taught rows replay through the changed tools with none refused; the loader-path measures of 2.2.170 keep every call and drawing. In headless Chromium on the staged files: the ten replay stories reach 129 nodes and 122 arrows with a profile score in 9 stories of 10, no message refused, no rename, deletion or clearing; with the box unticked, of the 104 story messages only the order "Turn Biscuit into a diamond." draws; the owner's message draws nothing with the box unticked; the counter and the time under the reply; a finger drag; no page error.
+
+**Not in this build:** the box said by its name (6 of 12 wordings; 4 draw a node named after the box) and a layout figure taken for a node shape need a newly fitted model; "all nodes" changes five or six nodes at most; a reply to an edit is the name of a call and not a sentence ("node Shipping.").
 
 ## 2.2.170, 25 December, 02:00
 

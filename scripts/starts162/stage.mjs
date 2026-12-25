@@ -14,7 +14,7 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='b3c81531497db3f4705fce02e783cd07752c2751'
+const policy='8beef4f849d47060d5e07f05002da83e87aa52ad'
 const archive='ee5c6c1137fe3ef98874d82c05e0106d1b54957d625304845d710108ebb2115d'
 const release='starts162'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
@@ -22,7 +22,7 @@ const release='starts162'
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='2.2.170'
+const shown='2.2.171'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
@@ -155,6 +155,11 @@ await update(loader,code=>{
     "    // A version may write a word outside a nominal that the model does not know as one code.\n"+
     "    if(version.unknown==='coded')menu.unknownWords=true\n")
   code=replace(code,"boundaryModel(await readJSON('boundary92.json'))","boundaryModel(await readJSON(version.splitter))")
+  // The policy keeps what it computed for the earlier steps of a part of a message. Without it every step walked
+  // its part from the start: 1,432 positions for a message of six sentences, 28 seconds on a phone (owner,
+  // 25 December). With it the network takes 0.44 s for 1.09 s on that message, and every call and reply of the
+  // stories and of the six sets, about 1,700 messages, is the same (wireVM-webmeet runs/v15/measure3 and measure4).
+  code=replace(code,"createStrategy({runtime,item,reusePrefix:false,load})","createStrategy({runtime,item,reusePrefix:true,load})")
   // The terms by which the profile tool scores more dimensions of an answer.
   code=replace(code,"    const settings=await readJSON(joint.settings)\n",
     "    const settings=await readJSON(joint.settings)\n    if(joint.terms)settings.terms=await readJSON(joint.terms)\n    if(joint.links)settings.links=await readJSON(joint.links)\n")
@@ -360,12 +365,31 @@ await update(join(docs,'examples.json'),s=>{
 // about people of the story and a figure at the end (owner, 24 December: more spectacular and more coherent, no
 // requests about nodes that are not there). Written by Opus 5.5 and run on the loader path with this archive.
 await writeFile(join(docs,'demos.json'),await readFile(new URL('./demos.json',import.meta.url)))
-// Each reply shows how long it took, in seconds, beside the name of the model. The status line showed the time of
-// the last reply in milliseconds, once for the whole chat (owner, 24 December).
+// Each reply shows how long the visitor waited for it, in seconds, under the reply itself, and while the page works
+// a counter runs where the reply will stand. The status line showed the time of the last reply in milliseconds,
+// once for the whole chat (owner, 24 December); beside the name of the model the time read as that of the
+// question above it, and nothing moved while a reply was being made (owner, 25 December).
 await update(join(docs,'chat.mjs'),s=>{
-  s=replace(s,"  block.append(title)\n","  block.append(title)\n"+
-    "  const took=(turn.readingMs+turn.generationMs)/1000\n"+
-    "  if(Number.isFinite(took))title.append(node('span',' · '+(took<10?took.toFixed(1):String(Math.round(took)))+' s','took'))\n")
+  const seconds="(t=>t<10?t.toFixed(1):String(Math.round(t)))"
+  s=replace(s,"function scroll(){el('scroll').scrollTop=el('scroll').scrollHeight}\n",
+    "function scroll(){el('scroll').scrollTop=el('scroll').scrollHeight}\n"+
+    "const seconds="+seconds+"\n"+
+    "function settle(){\n  if(!waiting)return\n  clearInterval(waiting.timer)\n  waiting.pending?.remove()\n}\n")
+  s=replace(s,"  log.append(container)\n  state('Reading…',true)\n",
+    "  log.append(container)\n"+
+    "  const pending=node('article','','reply pending'),began=performance.now()\n"+
+    "  pending.append(node('div',prefs.mode,'who'),node('small','0.0 s','took'))\n"+
+    "  log.append(pending)\n"+
+    "  Object.assign(waiting,{pending,began,timer:setInterval(()=>{pending.lastElementChild.textContent=seconds((performance.now()-began)/1000)+' s'},100)})\n"+
+    "  state('Reading…',true)\n")
+  s=replace(s,"  waiting?.container.remove()\n","  settle()\n  waiting?.container.remove()\n")
+  s=replace(s,"  log.replaceChildren()\n  waiting=null\n","  settle()\n  log.replaceChildren()\n  waiting=null\n")
+  s=replace(s,"      const turn={user,...reply,rating:null,fromBoard,source}\n",
+    "      const turn={user,...reply,rating:null,fromBoard,source,waitMs:performance.now()-waiting.began}\n")
+  s=replace(s,"      waiting=null\n      show(turn)\n","      settle()\n      waiting=null\n      show(turn)\n")
+  s=replace(s,"  message.dir='auto'\n  block.append(message)\n","  message.dir='auto'\n  block.append(message)\n"+
+    "  const took=(turn.waitMs??turn.readingMs+turn.generationMs)/1000\n"+
+    "  if(Number.isFinite(took))block.append(node('small',seconds(took)+' s','took'))\n")
   return replace(s,"      el('timing').textContent=turn.readingMs+turn.generationMs+' ms'","      el('timing').textContent=''")
 })
 // The view is fitted on what is drawn (owner, 24 December: the nodes stood crowded in the middle of the page).
@@ -407,7 +431,8 @@ await update(join(docs,'chat.css'),s=>replace(s,'#hit-map{width:96%;height:96%;o
   '#hit-map.no-ids text.oid{display:none}\n#ids[aria-pressed=false]{opacity:.5}\n'+
   '#auto-draw{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:white;white-space:nowrap;cursor:pointer;text-transform:none;letter-spacing:0;color:inherit}\n'+
   '#auto-draw input{width:16px;height:16px;margin:0;accent-color:var(--deep)}\n'+
-  '.reply .who .took{font-weight:400;opacity:.65;text-transform:none;letter-spacing:0}\n'+
+  '.reply>.took{display:block;font-size:.78rem;opacity:.6;margin:-8px 0 12px;font-variant-numeric:tabular-nums}\n'+
+  '.reply.pending>.took{margin:0 0 12px;opacity:.8}\n'+
   '.board-tools button.icon{padding:7px 9px;line-height:0}\n'+
   '.board-tools svg.ic{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}\n'+
   '#undo .i-cancel,#undo.cancel .i-undo{display:none}\n#undo.cancel .i-cancel{display:block}'))
