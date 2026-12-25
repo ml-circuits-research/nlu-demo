@@ -28,13 +28,7 @@ function guard(c,scene,op,a,context){
   if(ids.length){
     const barred=outOfReach(context,scene)
     for(const id of ids){
-      // What a message of questions asks about, by its name or by the description that looked it up: "Is every
-      // node a rectangle?". An arrow is drawn all the same: "where is Parser => Cache?".
-      const entry=barred.get(id)??(context.asked?.has(id)?{how:'asked',span:[]}:undefined)
-      if(entry?.how==='asked'){
-        if(op==='arrow')continue
-        throw leftAlone(scene.objects.find(o=>o.id===id)?.label??id,entry,a)
-      }
+      const entry=barred.get(id)
       if(!entry||naming&&entry.how!=='kept'||entry.how==='end'&&op!=='arrow')continue
       const removal=op==='delete'||op==='remove'
       if(entry.how==='negated'&&!removal&&pointsBack(context,(c.lookupBook??lookupBook).focus))continue
@@ -71,7 +65,10 @@ function renamed(c,scene,op,a,context){
     const subjects=slots(w,'subject'),complements=slots(w,'complement')
     // Only where the clause acts on the node itself. The name as the subject of another clause may be a naming all
     // the same, "In the end Parser won by a small margin": 54 taught rows that a wider form refused.
-    if(fresh.some(p=>p.wires.some(id=>subjects.includes(id)))&&old.some(p=>p.wires.some(id=>complements.includes(id))))
+    // What the clause acts on: its complements, and what a relation leads to from it or from one of them: "Mr Abel
+    // drove his tractor to the post office" renamed Post office to Mr Abel on the staged page of 25 December.
+    const reached=[...complements,...rows.filter(r=>r.type==='syntax.relation'&&slots(r,'from').some(id=>id===w.id||complements.includes(id))).flatMap(r=>slots(r,'to'))]
+    if(fresh.some(p=>p.wires.some(id=>subjects.includes(id)))&&old.some(p=>p.wires.some(id=>reached.includes(id))))
       refuse('That tells what “'+name.trim()+'” did to “'+node.label+'”, so I renamed nothing.','the new name is the subject of a clause that acts on the node')
   }
 }
@@ -157,9 +154,6 @@ function resolved(c,scene,op,a,context){
     return a
   }
   if(rules.layout&&op==='layout'){
-    // The nodes that this part of the message looked up before a layout were looked up to be arranged: see the
-    // deletion below.
-    context.arrangedLookups=new Set([...(context.arrangedLookups??[]),...(context.lookups??[])])
     const result=layoutParameters(c,a,context)
     if(result){
       context.notes.push(result)
@@ -169,19 +163,6 @@ function resolved(c,scene,op,a,context){
   }
   // A deletion is refused, with a statement, where the sentence of the node contradicts it.
   if(rules.delete&&op==='delete'){
-    // A node that this part of the message looked up before its layout call, and not again after it, and that
-    // the message names once, is not deleted by it. The review of 25 December, 00:30: "arrange only these three, leave the rest" lost three nodes
-    // in two of eight hidden messages; the policy looked three nodes up, arranged two and deleted the third. No
-    // taught row deletes after a layout what it looked up before it: 0 of 312,203.
-    // Named once in the message, in the words that are arranged: "…, then remove Kiln" names it again and goes on.
-    const said=context.arrangedLookups?.has(a.target)?targetScope({...context,
-      parts:context.completeReading?requestScope(context.completeReading).parts:context.parts},scene,a.target,[]).subject:[]
-    if(said.length&&said.filter((p,i)=>!i||said[i-1].index+1!==p.index).length===1){
-      const label=scene.objects.find(o=>o.id===a.target)?.label??a.target
-      throw Object.assign(Error('I looked “'+label+'” up to arrange it, so I did not delete it.'),
-        {resolution:{rule:'delete',decision:'refuse',confidence:'strong',overrode:false,hint:{...a},
-          reason:'looked up before the layout of the same request and not after it',segment:null,consumed:[],used:[],skipped:[]}})
-    }
     // A deletion from nowhere beside a layout: the message names a layout, and the node is not looked up by this
     // part, its name does not stand in the message, and no word points back at what the conversation named
     // ("it", "both", "the other one"). "Arrange everything as a hexagon." deleted a node of a large drawing.

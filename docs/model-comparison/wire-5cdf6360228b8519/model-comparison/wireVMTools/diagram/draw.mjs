@@ -8,7 +8,7 @@ import {layoutParameters} from './parameters/layout.mjs'
 import {selectedScope} from './parameters/scope.mjs'
 import {parameters} from './parameters/index.mjs'
 import {asksFor} from './parameters/request.mjs'
-import {saidEdit,saidSeries,saidLinks,saidSketch} from './said.mjs'
+import {saidEdit,saidSeries,saidLinks,saidSketch,saidRow,saidThing,saidDrawing,saidCount} from './said.mjs'
 import {resolveReference,targetParameters} from './parameters/target.mjs'
 import {shortId} from './parameters/references.mjs'
 import {connectParameters} from './parameters/connect.mjs'
@@ -46,7 +46,7 @@ export function direction(s,op){
   return [{...target,serial:Math.max(s.scene.serial,target.serial),revision:s.scene.revision+1},focus]
 }
 
-export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register},draft){
+export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,register,row},draft){
   let {scene,focus,pending,revision,matches,history,response,svg,story}=draft
   scope=selectedScope(scope,args)
   const traceOffset=scope?.notes.length
@@ -93,17 +93,17 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
     // The name that was looked for in vain stays with the empty result.
     matches=c.statesMisses&&result.status==='missing'?Object.assign([],{missed:a.query}):result.objects
-    // What this part of the message has looked up, for the rule on a deletion after a layout (parameters/index.mjs).
-    // Looked up again after the layout, a node is looked up for something else.
-    if(scope){
-      scope.lookups=[...(scope.lookups??[]),...matches]
-      for(const k of matches)scope.arrangedLookups?.delete(k)
-    }
+    // What this part of the message has looked up, for the rule on a deletion beside a layout (parameters/index.mjs).
+    if(scope)scope.lookups=[...(scope.lookups??[]),...matches]
     response=[...matches].map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
     add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
         ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
         ...result.guessed?[atom('guessed',result.guessed)]:[],
         ...(result.skipped??[]).map(token=>str('skipped',token)))
+    // Version 13 of execution: all of a kind is also given as a row, the nodes of the lookup as one thing that
+    // an edit can take as its target. What the message leaves out is not in it.
+    if(c.setTargets&&matches.length>1&&result.basis.every(reason=>reason==='all of a kind'))
+      add('selection',ref('source',by),...matches.map(k=>ref('member',k)))
   }else if(op==='ask'||op==='ask-link'){
     pending=[a.problem,a.anchor||'',matches]
     put(question(id(),pending))
@@ -122,7 +122,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
   }else if(op==='count'){
     check(Object.hasOwn(c.book.category,a.kind),'Unknown kind')
     const list=scene.objects.filter(o=>a.kind==='object'||o.kind===a.kind||a.kind==='box'&&o.kind==='node'&&c.book.primitives[o.shape]==='box')
-    answer(list.length+'.','answer',list.map(o=>o.id))
+    answer(c.saidAnswers?saidCount(list.length):list.length+'.','answer',list.map(o=>o.id))
   }else if(op==='explain'){
     answer(s.last||'No change yet.')
   }else if(op==='discussion'){
@@ -145,7 +145,8 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       return line
     })
     if(op==='inventory')for(const [k,v] of scene.bars)lines.push(k+' = '+v)
-    answer(lines.join(' / ')||'The board is empty.','answer',list.map(o=>o.id))
+    // From version 14 a question about the drawing is answered in sentences.
+    answer(c.saidAnswers?op==='inspect'?saidThing(scene,list[0]):saidDrawing(scene):lines.join(' / ')||'The board is empty.','answer',list.map(o=>o.id))
   }else{
     check(!history,'Use history commands separately.')
     const old=scene
@@ -266,6 +267,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         a=connectParameters(c,scene,focus,a,args,scope,evidence,mem)
       }else if(c.targetHints&&mem.get(args.target)?.type==='vm.value'){
         a=targetParameters(c,scene,focus,op,a,args,scope,evidence,mem)
+      }else if(row){
+        // A set of nodes where one node is asked for: the machine gives its members one at a time (common/sets.mjs)
+        // and each is edited under the rules that hold for one. A node that a rule keeps is left and said.
+        check(row.members.length>1,'A row of nodes is no target here')
+        const {done,said}=row.each(member=>{[scene]=edit(c,scene,op,parameters(c,scene,op,{...a,[row.slot]:member},scope),false)})
+        series={said:[saidRow(c,op,old,scene,done),...said].join(' ')}
+        focus=''
       }else{
         const updated=c.linkParameters?.(c,scene,a,scope,{type:'tool.draw-'+op,args,mem,evidence})
         if(updated?.resolution){
@@ -273,7 +281,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
           a=updated.resolved
         }else a=parameters(c,scene,op,a,scope)
       }
-      const newInTurn=op==='set'&&a.property==='shape'&&!s.scene.objects.some(o=>o.id===a.target)
+      const newInTurn=op==='set'&&a.property==='shape'&&!row&&!s.scene.objects.some(o=>o.id===a.target)
       if(op==='node'&&c.reuseNodes){
         check(!Object.hasOwn(book.arrowSymbol,a.name.trim()),'An arrow sign is not a name.')
         // A node asked for by the name of one that was on the drawing before this message is that node.
@@ -297,7 +305,7 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       }
       // A series of nodes from one call: the tool read their names from the message.
       if(series){
-        // links and sketch have made their edits above.
+        // links, sketch and an edit of a set have made their edits above.
       }else if(op==='node'&&a.series){
         for(const name of a.series)[scene,focus]=edit(c,scene,op,{...a,name,series:undefined},newInTurn)
         series=a.series

@@ -57,6 +57,8 @@ export async function loadPolicy(key,parse,stage,expected,_api,limits={}){
     Object.assign(base.host,structuredClone(version.host),{sourceOrder:true,nominalSpans:true,composeKnowledge:true})
     // A version that appends tools to the menu says so before the menu is compiled.
     if(version.extensions)base.host.extensions=true
+    // A version in which a row of nodes may be the target of an edit says so before the menu is compiled too.
+    if(version.setTargets)base.host.setTargets=true
     const settings=await readJSON(joint.settings)
     if(joint.terms)settings.terms=await readJSON(joint.terms)
     if(joint.links)settings.links=await readJSON(joint.links)

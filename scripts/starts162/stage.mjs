@@ -14,15 +14,15 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='df4a979dc678763ce1ba68a96ce3a985e36cd25d'
-const archive='90f479d1dfe1e5059de325ab4d617c565a72514418385605d076dd1358564684'
+const policy='424a1adcbb5dec3dd31583cdf6bcc68d3a2833a4'
+const archive='998e4f0d616f5e5a03748a8bd86d17eaa060018f0ae244b45d977ff867d57be5'
 const release='starts162'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='2.2.173'
+const shown='3.0.174'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
@@ -142,7 +142,9 @@ await update(loader,code=>{
     "      throw Error('Unexpected diagram parameter rules')\n"+
     "    Object.assign(base.host,structuredClone(version.host),{sourceOrder:true,nominalSpans:true,composeKnowledge:true})\n"+
     "    // A version that appends tools to the menu says so before the menu is compiled.\n"+
-    "    if(version.extensions)base.host.extensions=true\n")
+    "    if(version.extensions)base.host.extensions=true\n"+
+    "    // A version in which a row of nodes may be the target of an edit says so before the menu is compiled too.\n"+
+    "    if(version.setTargets)base.host.setTargets=true\n")
   code=replace(code,"menu.ops.length!==72","menu.ops.length!==(version.extensions?75:72)")
   code=replace(code,"    const menu=runtime.lib.config\n",
     "    Object.assign(runtime.host,structuredClone(version.host))\n"+

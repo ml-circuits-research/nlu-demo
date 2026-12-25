@@ -1,6 +1,6 @@
 import {committedReplies} from './committed-replies.mjs?v=4994ad871d98aaa8'
 import {confirmModelReset} from './reset-consent.mjs?v=a696f8c732c044f0'
-import {loadPolicy} from './loader.mjs?v=e2c787efbf882160'
+import {loadPolicy} from './loader.mjs?v=cf7acb21497366df'
 import {evidence} from './wireVMTools/common/inference.mjs'
 import {initial,start,dimensions,layouts} from './wireVMTools/diagram/scene.mjs'
 import {render,verifyImage} from './wireVMTools/diagram/svg.mjs'

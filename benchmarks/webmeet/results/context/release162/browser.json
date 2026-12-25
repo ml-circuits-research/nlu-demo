@@ -1,6 +1,6 @@
 {
  "browser": "154.0.8037.92",
- "site": "/home/salboaie/work/sopworlds/wireVM-webmeet/runs/page/release-a3/docs",
+ "site": "/home/salboaie/work/sopworlds/wireVM-webmeet/runs/page/release-u174/docs",
  "conversations": [
   [
    {
@@ -8,7 +8,7 @@
     "reply": "I drew Tomasz —keep→ Three beehives and Tomasz —keep on→ Roof. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "profile-infer axis=$axis.practical score=$score.4 ; profile-infer axis=$axis.nature score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 145,
+    "ms": 493,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -25,23 +25,20 @@
    },
    {
     "say": "My neighbour Ines lives under the roof. Her daughter Mila fears the bees. Mila hid behind the door.",
-    "reply": "I drew Ines —lives under→ Roof.\nI drew Mila —fears→ Bees.\nTell me the rest.",
+    "reply": "I drew Ines —lives under→ Roof.\nHer daughter Mila fears the bees, okay.\nTell me more.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.My_20neighbour_20Ines ; draw-sketch subject=$literal.daughter_20Mila ; draw-find query=$literal.Mila ; dialog-reply choice=$speech.ack source=$user",
-    "ms": 162,
+    "calls": "draw-sketch subject=$literal.My_20neighbour_20Ines ; draw-sketch subject=$literal.Her_20daughter ; dialog-reply choice=$speech.ack source=$user",
+    "ms": 608,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
-     "Ines",
-     "Mila",
-     "Bees"
+     "Ines"
     ],
     "arrows": [
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
-     "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\""
+     "Ines > Roof \"lives under\""
     ],
     "profile": [
      "practical 4",
@@ -50,17 +47,15 @@
    },
    {
     "say": "Old Pell taught me beekeeping. Old Pell brought the veil to the roof.",
-    "reply": "I drew Old Pell —taught→ Tomasz, Old Pell —brought→ Veil and Old Pell —brought to→ Roof.\nI drew an arrow from “Roof” to “Veil”.",
+    "reply": "I drew Old Pell —taught→ Tomasz, Old Pell —brought→ Veil and Old Pell —brought to→ Roof.\nOkay so, Old Pell brought the veil to the roof.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Old_20Pell ; draw-find query=$literal.the_20roof ; draw-find query=$literal.roof ; draw-arrow from=$obj4 to=$obj13",
-    "ms": 266,
+    "calls": "draw-sketch subject=$literal.Old_20Pell ; draw-sketch subject=$literal.Pell",
+    "ms": 457,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
      "Ines",
-     "Mila",
-     "Bees",
      "Old Pell",
      "Veil"
     ],
@@ -68,11 +63,9 @@
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
      "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\"",
      "Old Pell > Tomasz \"taught\"",
      "Old Pell > Veil \"brought\"",
-     "Old Pell > Roof \"brought to\"",
-     "Roof > Veil"
+     "Old Pell > Roof \"brought to\""
     ],
     "profile": [
      "practical 4",
@@ -81,17 +74,15 @@
    },
    {
     "say": "Make Mila gold.",
-    "reply": "I made “Mila” gold.",
-    "status": "changed",
-    "calls": "draw-find query=$literal.Mila ; draw-set target=$obj8 property=$p.colour value=$literal.gold",
-    "ms": 75,
+    "reply": "I can’t find “Mila” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Mila ; draw-ask problem=$issue.target",
+    "ms": 274,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
      "Ines",
-     "Mila [gold]",
-     "Bees",
      "Old Pell",
      "Veil"
     ],
@@ -99,11 +90,9 @@
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
      "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\"",
      "Old Pell > Tomasz \"taught\"",
      "Old Pell > Veil \"brought\"",
-     "Old Pell > Roof \"brought to\"",
-     "Roof > Veil"
+     "Old Pell > Roof \"brought to\""
     ],
     "profile": [
      "practical 4",
@@ -115,16 +104,15 @@
     "reply": "I drew Tomasz —gave→ Mila, Tomasz —gave→ Veil and Tomasz —lit→ Smoker.\nI drew Ines —carried→ Box.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Ines",
-    "ms": 206,
+    "ms": 677,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
      "Ines",
-     "Mila [gold]",
-     "Bees",
      "Old Pell",
      "Veil",
+     "Mila",
      "Smoker",
      "Box"
     ],
@@ -132,11 +120,9 @@
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
      "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\"",
      "Old Pell > Tomasz \"taught\"",
      "Old Pell > Veil \"brought\"",
      "Old Pell > Roof \"brought to\"",
-     "Roof > Veil",
      "Tomasz > Mila \"gave\"",
      "Tomasz > Veil \"gave\"",
      "Tomasz > Smoker \"lit\"",
@@ -149,19 +135,18 @@
    },
    {
     "say": "I was nervous for her, honestly.",
-    "reply": "Well okay, you were nervous for her honestly.",
+    "reply": "Gotcha, I'm with you.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 53,
+    "ms": 105,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
      "Ines",
-     "Mila [gold]",
-     "Bees",
      "Old Pell",
      "Veil",
+     "Mila",
      "Smoker",
      "Box"
     ],
@@ -169,11 +154,9 @@
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
      "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\"",
      "Old Pell > Tomasz \"taught\"",
      "Old Pell > Veil \"brought\"",
      "Old Pell > Roof \"brought to\"",
-     "Roof > Veil",
      "Tomasz > Mila \"gave\"",
      "Tomasz > Veil \"gave\"",
      "Tomasz > Smoker \"lit\"",
@@ -186,36 +169,35 @@
    },
    {
     "say": "Mila held the smoker. Old Pell opened the hive. A bee landed on the veil.",
-    "reply": "I drew Mila —held→ Smoker.\nTaking note.",
+    "reply": "I drew Mila —held→ Smoker.\nI drew Old Pell —opened→ Hive.\nA bee landed on the veil, okay then.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Mila ; dialog-reply choice=$speech.ack source=$user",
-    "ms": 141,
+    "calls": "draw-sketch subject=$literal.Mila ; draw-sketch subject=$literal.Old_20Pell ; dialog-reply choice=$speech.ack source=$user",
+    "ms": 541,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
      "Ines",
-     "Mila [gold]",
-     "Bees",
      "Old Pell",
      "Veil",
+     "Mila",
      "Smoker",
-     "Box"
+     "Box",
+     "Hive"
     ],
     "arrows": [
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
      "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\"",
      "Old Pell > Tomasz \"taught\"",
      "Old Pell > Veil \"brought\"",
      "Old Pell > Roof \"brought to\"",
-     "Roof > Veil",
      "Tomasz > Mila \"gave\"",
      "Tomasz > Veil \"gave\"",
      "Tomasz > Smoker \"lit\"",
      "Ines > Box \"carried\"",
-     "Mila > Smoker \"held\""
+     "Mila > Smoker \"held\"",
+     "Old Pell > Hive \"opened\""
     ],
     "profile": [
      "practical 4",
@@ -226,34 +208,33 @@
     "say": "Turn Old Pell into a star.",
     "reply": "I made “Old Pell” a star.",
     "status": "changed",
-    "calls": "draw-find query=$literal.Old_20Pell ; draw-set target=$obj11 property=$p.shape value=$literal.star",
-    "ms": 147,
+    "calls": "draw-find query=$literal.Old_20Pell ; draw-set target=$obj8 property=$p.shape value=$literal.star",
+    "ms": 491,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
      "Ines",
-     "Mila [gold]",
-     "Bees",
      "Old Pell (star)",
      "Veil",
+     "Mila",
      "Smoker",
-     "Box"
+     "Box",
+     "Hive"
     ],
     "arrows": [
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
      "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\"",
      "Old Pell > Tomasz \"taught\"",
      "Old Pell > Veil \"brought\"",
      "Old Pell > Roof \"brought to\"",
-     "Roof > Veil",
      "Tomasz > Mila \"gave\"",
      "Tomasz > Veil \"gave\"",
      "Tomasz > Smoker \"lit\"",
      "Ines > Box \"carried\"",
-     "Mila > Smoker \"held\""
+     "Mila > Smoker \"held\"",
+     "Old Pell > Hive \"opened\""
     ],
     "profile": [
      "practical 4",
@@ -262,21 +243,21 @@
    },
    {
     "say": "Mila laughed at the bee. Mila filled the jar with honey. Ines tasted the honey.",
-    "reply": "Mila laughed at the bee, as you say.\nI drew Mila —filled→ Jar and Mila —filled with→ Honey.\nI drew Ines —tasted→ Honey.",
+    "reply": "Carry on, I'm following.\nI drew Mila —filled→ Jar and Mila —filled with→ Honey.\nI drew Ines —tasted→ Honey.",
     "status": "changed",
     "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Mila ; draw-sketch subject=$literal.Ines",
-    "ms": 233,
+    "ms": 807,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
      "Ines",
-     "Mila [gold]",
-     "Bees",
      "Old Pell (star)",
      "Veil",
+     "Mila",
      "Smoker",
      "Box",
+     "Hive",
      "Jar",
      "Honey"
     ],
@@ -284,16 +265,15 @@
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
      "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\"",
      "Old Pell > Tomasz \"taught\"",
      "Old Pell > Veil \"brought\"",
      "Old Pell > Roof \"brought to\"",
-     "Roof > Veil",
      "Tomasz > Mila \"gave\"",
      "Tomasz > Veil \"gave\"",
      "Tomasz > Smoker \"lit\"",
      "Ines > Box \"carried\"",
      "Mila > Smoker \"held\"",
+     "Old Pell > Hive \"opened\"",
      "Mila > Jar \"filled\"",
      "Mila > Honey \"filled with\"",
      "Ines > Honey \"tasted\""
@@ -308,18 +288,18 @@
     "reply": "I arranged the drawing as a honeycomb.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.honeycomb",
-    "ms": 151,
+    "ms": 622,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
      "Ines",
-     "Mila [gold]",
-     "Bees",
      "Old Pell (star)",
      "Veil",
+     "Mila",
      "Smoker",
      "Box",
+     "Hive",
      "Jar",
      "Honey"
     ],
@@ -327,16 +307,15 @@
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
      "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\"",
      "Old Pell > Tomasz \"taught\"",
      "Old Pell > Veil \"brought\"",
      "Old Pell > Roof \"brought to\"",
-     "Roof > Veil",
      "Tomasz > Mila \"gave\"",
      "Tomasz > Veil \"gave\"",
      "Tomasz > Smoker \"lit\"",
      "Ines > Box \"carried\"",
      "Mila > Smoker \"held\"",
+     "Old Pell > Hive \"opened\"",
      "Mila > Jar \"filled\"",
      "Mila > Honey \"filled with\"",
      "Ines > Honey \"tasted\""
@@ -348,21 +327,21 @@
    },
    {
     "say": "Now Mila waves at the bees every morning from the roof.",
-    "reply": "I'm right here, go on.",
+    "reply": "From what you say, now Mila waves at the bees every morning from the roof.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 127,
+    "ms": 400,
     "nodes": [
      "Tomasz",
      "Three beehives",
      "Roof",
      "Ines",
-     "Mila [gold]",
-     "Bees",
      "Old Pell (star)",
      "Veil",
+     "Mila",
      "Smoker",
      "Box",
+     "Hive",
      "Jar",
      "Honey"
     ],
@@ -370,16 +349,15 @@
      "Tomasz > Three beehives \"keep\"",
      "Tomasz > Roof \"keep on\"",
      "Ines > Roof \"lives under\"",
-     "Mila > Bees \"fears\"",
      "Old Pell > Tomasz \"taught\"",
      "Old Pell > Veil \"brought\"",
      "Old Pell > Roof \"brought to\"",
-     "Roof > Veil",
      "Tomasz > Mila \"gave\"",
      "Tomasz > Veil \"gave\"",
      "Tomasz > Smoker \"lit\"",
      "Ines > Box \"carried\"",
      "Mila > Smoker \"held\"",
+     "Old Pell > Hive \"opened\"",
      "Mila > Jar \"filled\"",
      "Mila > Honey \"filled with\"",
      "Ines > Honey \"tasted\""
@@ -395,8 +373,8 @@
     "say": "I'm Ana. I pilot the small ferry across the bay.",
     "reply": "I drew Ana —pilot→ Small ferry. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.nature score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 81,
+    "calls": "draw-sketch subject=$literal.I",
+    "ms": 391,
     "nodes": [
      "Ana",
      "Small ferry"
@@ -404,303 +382,271 @@
     "arrows": [
      "Ana > Small ferry \"pilot\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4"
-    ]
+    "profile": []
    },
    {
     "say": "Fog covered the bay. My deckhand Rui rang the bell on the ferry. A boy named Leo and his dog Biscuit sat on the deck.",
-    "reply": "I drew Fog —covered→ Bay.\nI drew Rui —rang→ Bell.",
+    "reply": "I drew Rui —rang→ Bell.\nYour deckhand Rui rang the bell on the ferry, all right.\nI drew Boy —sat on→ Deck.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Fog ; draw-sketch subject=$literal.My_20deckhand_20Rui",
-    "ms": 181,
+    "calls": "draw-sketch subject=$literal.My_20deckhand_20Rui ; draw-sketch subject=$literal.My_20deckhand ; draw-sketch subject=$literal.A_20boy",
+    "ms": 852,
     "nodes": [
      "Ana",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
-     "Bell"
+     "Bell",
+     "Boy",
+     "Deck"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
-     "Rui > Bell \"rang\""
+     "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4"
-    ]
+    "profile": []
    },
    {
     "say": "Make Ana teal.",
     "reply": "I made “Ana” teal.",
     "status": "changed",
     "calls": "draw-find query=$literal.Ana ; draw-set target=$obj1 property=$p.colour value=$literal.teal",
-    "ms": 61,
+    "ms": 243,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
-     "Bell"
+     "Bell",
+     "Boy",
+     "Deck"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
-     "Rui > Bell \"rang\""
+     "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4"
-    ]
+    "profile": []
    },
    {
     "say": "Stop drawing what I say.",
     "reply": "I will not draw from what you tell me. Say “draw what I say” to switch it back on.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 48,
+    "ms": 199,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
-     "Bell"
+     "Bell",
+     "Boy",
+     "Deck"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
-     "Rui > Bell \"rang\""
+     "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4"
-    ]
+    "profile": []
    },
    {
     "say": "Honestly, I could not see my own hand that day.",
-    "reply": "Heard.",
+    "reply": "I'm with you so far.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 62,
+    "ms": 275,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
-     "Bell"
+     "Bell",
+     "Boy",
+     "Deck"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
-     "Rui > Bell \"rang\""
+     "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4"
-    ]
+    "profile": []
    },
    {
     "say": "Draw what I say again.",
     "reply": "I will draw what you tell me.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 44,
+    "ms": 220,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
-     "Bell"
+     "Bell",
+     "Boy",
+     "Deck"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
-     "Rui > Bell \"rang\""
+     "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4"
-    ]
+    "profile": []
    },
    {
     "say": "Dina lit the lamp on the pier. Biscuit barked at the lamp. I steered the ferry toward the lamp.",
-    "reply": "I drew Dina —lit→ Lamp.\nI drew Ana —steered toward→ Lamp.",
+    "reply": "I drew Dina —lit→ Lamp.\nI drew Biscuit —barked at→ Lamp.\nI drew Ana —steered toward→ Lamp.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Dina ; profile-infer axis=$axis.initiative score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 192,
+    "calls": "draw-sketch subject=$literal.Dina ; draw-sketch subject=$literal.Biscuit ; draw-sketch subject=$literal.I",
+    "ms": 864,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
      "Bell",
+     "Boy",
+     "Deck",
      "Dina",
-     "Lamp"
+     "Lamp",
+     "Biscuit"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
      "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\"",
      "Dina > Lamp \"lit\"",
+     "Biscuit > Lamp \"barked at\"",
      "Ana > Lamp \"steered toward\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Turn Biscuit into a diamond.",
-    "reply": "I can’t find “Biscuit” on the drawing, so I left that unchanged.",
-    "status": "answer",
-    "calls": "draw-find query=$literal.Biscuit ; draw-ask problem=$issue.target",
-    "ms": 100,
+    "reply": "I made “Biscuit” a diamond.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Biscuit ; draw-set target=$obj13 property=$p.shape value=$literal.diamond",
+    "ms": 318,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
      "Bell",
+     "Boy",
+     "Deck",
      "Dina",
-     "Lamp"
+     "Lamp",
+     "Biscuit (diamond)"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
      "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\"",
      "Dina > Lamp \"lit\"",
+     "Biscuit > Lamp \"barked at\"",
      "Ana > Lamp \"steered toward\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Rui threw the rope to Dina. Dina tied the rope to the pier. Leo hugged Biscuit.",
-    "reply": "I drew Rui —threw→ Rope and Rui —threw to→ Dina.\nI drew Dina —tied→ Rope and Dina —tied to→ Pier.",
+    "reply": "I drew Rui —threw→ Rope and Rui —threw to→ Dina.\nI drew Dina —tied→ Rope and Dina —tied to→ Pier.\nI drew Leo —hugged→ Biscuit.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Rui ; draw-sketch subject=$literal.Dina",
-    "ms": 176,
+    "calls": "draw-sketch subject=$literal.Rui ; draw-sketch subject=$literal.Dina ; draw-sketch subject=$literal.Leo",
+    "ms": 1009,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
      "Bell",
+     "Boy",
+     "Deck",
      "Dina",
      "Lamp",
+     "Biscuit (diamond)",
      "Rope",
-     "Pier"
+     "Pier",
+     "Leo"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
      "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\"",
      "Dina > Lamp \"lit\"",
+     "Biscuit > Lamp \"barked at\"",
      "Ana > Lamp \"steered toward\"",
      "Rui > Rope \"threw\"",
      "Rui > Dina \"threw to\"",
      "Dina > Rope \"tied\"",
-     "Dina > Pier \"tied to\""
+     "Dina > Pier \"tied to\"",
+     "Leo > Biscuit \"hugged\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Arrange everything as a wave.",
     "reply": "I arranged the drawing as a wave.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.wave",
-    "ms": 124,
+    "ms": 297,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
      "Bell",
+     "Boy",
+     "Deck",
      "Dina",
      "Lamp",
+     "Biscuit (diamond)",
      "Rope",
-     "Pier"
+     "Pier",
+     "Leo"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
      "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\"",
      "Dina > Lamp \"lit\"",
+     "Biscuit > Lamp \"barked at\"",
      "Ana > Lamp \"steered toward\"",
      "Rui > Rope \"threw\"",
      "Rui > Dina \"threw to\"",
      "Dina > Rope \"tied\"",
-     "Dina > Pier \"tied to\""
+     "Dina > Pier \"tied to\"",
+     "Leo > Biscuit \"hugged\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Leo walked down the pier with Biscuit, and we all breathed again.",
-    "reply": "You all breathed again, right.",
+    "reply": "Mm-hm, you all breathed again.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 91,
+    "ms": 340,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
-     "Fog",
-     "Bay",
      "Rui",
      "Bell",
+     "Boy",
+     "Deck",
      "Dina",
      "Lamp",
+     "Biscuit (diamond)",
      "Rope",
-     "Pier"
+     "Pier",
+     "Leo"
     ],
     "arrows": [
      "Ana > Small ferry \"pilot\"",
-     "Fog > Bay \"covered\"",
      "Rui > Bell \"rang\"",
+     "Boy > Deck \"sat on\"",
      "Dina > Lamp \"lit\"",
+     "Biscuit > Lamp \"barked at\"",
      "Ana > Lamp \"steered toward\"",
      "Rui > Rope \"threw\"",
      "Rui > Dina \"threw to\"",
      "Dina > Rope \"tied\"",
-     "Dina > Pier \"tied to\""
+     "Dina > Pier \"tied to\"",
+     "Leo > Biscuit \"hugged\""
     ],
-    "profile": [
-     "nature 4",
-     "experiment 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    }
   ],
   [
@@ -708,8 +654,8 @@
     "say": "I'm Gloria. I cook lunch for two hundred children at Hill Street School.",
     "reply": "I drew Gloria —cook→ Lunch, Gloria —cook for→ Two hundred children and Gloria —cook at→ Hill Street School. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.nature score=$score.4 ; profile-infer axis=$axis.practical score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 146,
+    "calls": "draw-sketch subject=$literal.I",
+    "ms": 634,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -721,74 +667,14 @@
      "Gloria > Two hundred children \"cook for\"",
      "Gloria > Hill Street School \"cook at\""
     ],
-    "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4"
-    ]
+    "profile": []
    },
    {
     "say": "The oven broke on pizza day. My helper Sam opened the oven. Sam found a burnt wire.",
-    "reply": "I drew Oven —broke on→ Pizza day.\nI drew Sam —opened→ Oven.\nI see, okay.",
+    "reply": "I drew Oven —broke on→ Pizza day.\nOkay right, your helper Sam opened the oven.\nI drew Sam —found→ Burnt wire.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.The_20oven ; draw-sketch subject=$literal.helper_20Sam ; dialog-reply choice=$speech.ack source=$user",
-    "ms": 150,
-    "nodes": [
-     "Gloria",
-     "Lunch",
-     "Two hundred children",
-     "Hill Street School",
-     "Oven",
-     "Pizza day",
-     "Sam"
-    ],
-    "arrows": [
-     "Gloria > Lunch \"cook\"",
-     "Gloria > Two hundred children \"cook for\"",
-     "Gloria > Hill Street School \"cook at\"",
-     "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\""
-    ],
-    "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4"
-    ]
-   },
-   {
-    "say": "My heart sank, honestly.",
-    "reply": "Your heart sank honestly, okay then.",
-    "status": "chat",
-    "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 34,
-    "nodes": [
-     "Gloria",
-     "Lunch",
-     "Two hundred children",
-     "Hill Street School",
-     "Oven",
-     "Pizza day",
-     "Sam"
-    ],
-    "arrows": [
-     "Gloria > Lunch \"cook\"",
-     "Gloria > Two hundred children \"cook for\"",
-     "Gloria > Hill Street School \"cook at\"",
-     "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\""
-    ],
-    "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4"
-    ]
-   },
-   {
-    "say": "Mr Patel carried his toolbox to the kitchen. Mr Patel checked the wire.",
-    "reply": "I drew Mr Patel —carried→ Toolbox, Mr Patel —carried to→ Kitchen and Mr Patel —checked→ Wire.",
-    "status": "changed",
-    "calls": "profile-infer axis=$axis.community score=$score.4 ; draw-sketch subject=$literal.Mr_20Patel",
-    "ms": 146,
+    "calls": "draw-sketch subject=$literal.The_20oven ; draw-sketch subject=$literal.pizza_20day ; draw-sketch subject=$literal.Sam",
+    "ms": 476,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -797,37 +683,79 @@
      "Oven",
      "Pizza day",
      "Sam",
-     "Mr Patel",
-     "Toolbox",
-     "Kitchen",
-     "Wire"
+     "Burnt wire"
     ],
     "arrows": [
      "Gloria > Lunch \"cook\"",
      "Gloria > Two hundred children \"cook for\"",
      "Gloria > Hill Street School \"cook at\"",
      "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "My heart sank, honestly.",
+    "reply": "Sure, I follow.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 175,
+    "nodes": [
+     "Gloria",
+     "Lunch",
+     "Two hundred children",
+     "Hill Street School",
+     "Oven",
+     "Pizza day",
+     "Sam",
+     "Burnt wire"
+    ],
+    "arrows": [
+     "Gloria > Lunch \"cook\"",
+     "Gloria > Two hundred children \"cook for\"",
+     "Gloria > Hill Street School \"cook at\"",
+     "Oven > Pizza day \"broke on\"",
+     "Sam > Burnt wire \"found\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mr Patel carried his toolbox to the kitchen. Mr Patel checked the wire.",
+    "reply": "I drew Mr Patel —carried→ Toolbox, Mr Patel —carried to→ Kitchen and Mr Patel —checked→ Burnt wire.",
+    "status": "changed",
+    "calls": "draw-sketch subject=$literal.Mr_20Patel",
+    "ms": 416,
+    "nodes": [
+     "Gloria",
+     "Lunch",
+     "Two hundred children",
+     "Hill Street School",
+     "Oven",
+     "Pizza day",
+     "Sam",
+     "Burnt wire",
+     "Mr Patel",
+     "Toolbox",
+     "Kitchen"
+    ],
+    "arrows": [
+     "Gloria > Lunch \"cook\"",
+     "Gloria > Two hundred children \"cook for\"",
+     "Gloria > Hill Street School \"cook at\"",
+     "Oven > Pizza day \"broke on\"",
+     "Sam > Burnt wire \"found\"",
      "Mr Patel > Toolbox \"carried\"",
      "Mr Patel > Kitchen \"carried to\"",
-     "Mr Patel > Wire \"checked\""
+     "Mr Patel > Burnt wire \"checked\""
     ],
-    "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4",
-     "community 4",
-     "trust 2",
-     "purpose 4",
-     "mediate 4"
-    ]
+    "profile": []
    },
    {
     "say": "Make Mr Patel orange.",
     "reply": "I made “Mr Patel” orange.",
     "status": "changed",
-    "calls": "draw-find query=$literal.Mr_20Patel ; draw-set target=$obj13 property=$p.colour value=$literal.orange",
-    "ms": 91,
+    "calls": "draw-find query=$literal.Mr_20Patel ; draw-set target=$obj14 property=$p.colour value=$literal.orange",
+    "ms": 303,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -836,37 +764,29 @@
      "Oven",
      "Pizza day",
      "Sam",
+     "Burnt wire",
      "Mr Patel [orange]",
      "Toolbox",
-     "Kitchen",
-     "Wire"
+     "Kitchen"
     ],
     "arrows": [
      "Gloria > Lunch \"cook\"",
      "Gloria > Two hundred children \"cook for\"",
      "Gloria > Hill Street School \"cook at\"",
      "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
      "Mr Patel > Toolbox \"carried\"",
      "Mr Patel > Kitchen \"carried to\"",
-     "Mr Patel > Wire \"checked\""
+     "Mr Patel > Burnt wire \"checked\""
     ],
-    "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4",
-     "community 4",
-     "trust 2",
-     "purpose 4",
-     "mediate 4"
-    ]
+    "profile": []
    },
    {
     "say": "A girl named Nora came to the kitchen. Nora wanted pizza. I put the big pot on the stove.",
     "reply": "I drew Girl —came to→ Kitchen.\nI drew Gloria —put→ Big pot and Gloria —put on→ Stove.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.optimism score=$score.4 ; draw-sketch subject=$literal.A_20girl ; profile-infer axis=$axis.initiative score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 295,
+    "calls": "draw-sketch subject=$literal.A_20girl ; profile-infer axis=$axis.initiative score=$score.4 ; draw-sketch subject=$literal.I",
+    "ms": 595,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -875,10 +795,10 @@
      "Oven",
      "Pizza day",
      "Sam",
+     "Burnt wire",
      "Mr Patel [orange]",
      "Toolbox",
      "Kitchen",
-     "Wire",
      "Girl",
      "Big pot",
      "Stove"
@@ -888,25 +808,15 @@
      "Gloria > Two hundred children \"cook for\"",
      "Gloria > Hill Street School \"cook at\"",
      "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
      "Mr Patel > Toolbox \"carried\"",
      "Mr Patel > Kitchen \"carried to\"",
-     "Mr Patel > Wire \"checked\"",
+     "Mr Patel > Burnt wire \"checked\"",
      "Girl > Kitchen \"came to\"",
      "Gloria > Big pot \"put\"",
      "Gloria > Stove \"put on\""
     ],
     "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4",
-     "community 4",
-     "trust 2",
-     "purpose 4",
-     "mediate 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
      "initiative 4",
      "product 4",
      "enterprise 4"
@@ -917,7 +827,7 @@
     "reply": "I drew Sam —cut→ Bread.\nI drew Nora —carried→ Tray.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Sam ; draw-sketch subject=$literal.Nora",
-    "ms": 265,
+    "ms": 680,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -926,10 +836,10 @@
      "Oven",
      "Pizza day",
      "Sam",
+     "Burnt wire",
      "Mr Patel [orange]",
      "Toolbox",
      "Kitchen",
-     "Wire",
      "Girl",
      "Big pot",
      "Stove",
@@ -942,10 +852,10 @@
      "Gloria > Two hundred children \"cook for\"",
      "Gloria > Hill Street School \"cook at\"",
      "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
      "Mr Patel > Toolbox \"carried\"",
      "Mr Patel > Kitchen \"carried to\"",
-     "Mr Patel > Wire \"checked\"",
+     "Mr Patel > Burnt wire \"checked\"",
      "Girl > Kitchen \"came to\"",
      "Gloria > Big pot \"put\"",
      "Gloria > Stove \"put on\"",
@@ -953,16 +863,6 @@
      "Nora > Tray \"carried\""
     ],
     "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4",
-     "community 4",
-     "trust 2",
-     "purpose 4",
-     "mediate 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
      "initiative 4",
      "product 4",
      "enterprise 4"
@@ -973,7 +873,7 @@
     "reply": "I made “Nora” a hexagon.",
     "status": "changed",
     "calls": "draw-find query=$literal.Nora ; draw-set target=$obj28 property=$p.shape value=$literal.hexagon",
-    "ms": 144,
+    "ms": 540,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -982,10 +882,10 @@
      "Oven",
      "Pizza day",
      "Sam",
+     "Burnt wire",
      "Mr Patel [orange]",
      "Toolbox",
      "Kitchen",
-     "Wire",
      "Girl",
      "Big pot",
      "Stove",
@@ -998,10 +898,10 @@
      "Gloria > Two hundred children \"cook for\"",
      "Gloria > Hill Street School \"cook at\"",
      "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
      "Mr Patel > Toolbox \"carried\"",
      "Mr Patel > Kitchen \"carried to\"",
-     "Mr Patel > Wire \"checked\"",
+     "Mr Patel > Burnt wire \"checked\"",
      "Girl > Kitchen \"came to\"",
      "Gloria > Big pot \"put\"",
      "Gloria > Stove \"put on\"",
@@ -1009,16 +909,6 @@
      "Nora > Tray \"carried\""
     ],
     "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4",
-     "community 4",
-     "trust 2",
-     "purpose 4",
-     "mediate 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
      "initiative 4",
      "product 4",
      "enterprise 4"
@@ -1026,10 +916,10 @@
    },
    {
     "say": "Mr Patel fixed the oven. Mrs Ade tasted the soup. Mrs Ade praised the bread.",
-    "reply": "I drew Mr Patel —fixed→ Oven.\nI drew Mrs Ade —praised→ Bread.",
+    "reply": "I drew Mr Patel —fixed→ Oven.\nUnfinished program",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Mr_20Patel ; draw-sketch subject=$literal.Mrs_20Ade",
-    "ms": 236,
+    "calls": "draw-sketch subject=$literal.Mr_20Patel ; frame-find field=$field.name value=$literal.Mrs_20Ade",
+    "ms": 721,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -1038,46 +928,34 @@
      "Oven",
      "Pizza day",
      "Sam",
+     "Burnt wire",
      "Mr Patel [orange]",
      "Toolbox",
      "Kitchen",
-     "Wire",
      "Girl",
      "Big pot",
      "Stove",
      "Bread",
      "Nora (hexagon)",
-     "Tray",
-     "Mrs Ade"
+     "Tray"
     ],
     "arrows": [
      "Gloria > Lunch \"cook\"",
      "Gloria > Two hundred children \"cook for\"",
      "Gloria > Hill Street School \"cook at\"",
      "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
      "Mr Patel > Toolbox \"carried\"",
      "Mr Patel > Kitchen \"carried to\"",
-     "Mr Patel > Wire \"checked\"",
+     "Mr Patel > Burnt wire \"checked\"",
      "Girl > Kitchen \"came to\"",
      "Gloria > Big pot \"put\"",
      "Gloria > Stove \"put on\"",
      "Sam > Bread \"cut\"",
      "Nora > Tray \"carried\"",
-     "Mr Patel > Oven \"fixed\"",
-     "Mrs Ade > Bread \"praised\""
+     "Mr Patel > Oven \"fixed\""
     ],
     "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4",
-     "community 4",
-     "trust 2",
-     "purpose 4",
-     "mediate 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
      "initiative 4",
      "product 4",
      "enterprise 4"
@@ -1088,7 +966,7 @@
     "reply": "I arranged the drawing as a sunflower.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.sunflower",
-    "ms": 192,
+    "ms": 474,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -1097,46 +975,34 @@
      "Oven",
      "Pizza day",
      "Sam",
+     "Burnt wire",
      "Mr Patel [orange]",
      "Toolbox",
      "Kitchen",
-     "Wire",
      "Girl",
      "Big pot",
      "Stove",
      "Bread",
      "Nora (hexagon)",
-     "Tray",
-     "Mrs Ade"
+     "Tray"
     ],
     "arrows": [
      "Gloria > Lunch \"cook\"",
      "Gloria > Two hundred children \"cook for\"",
      "Gloria > Hill Street School \"cook at\"",
      "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
      "Mr Patel > Toolbox \"carried\"",
      "Mr Patel > Kitchen \"carried to\"",
-     "Mr Patel > Wire \"checked\"",
+     "Mr Patel > Burnt wire \"checked\"",
      "Girl > Kitchen \"came to\"",
      "Gloria > Big pot \"put\"",
      "Gloria > Stove \"put on\"",
      "Sam > Bread \"cut\"",
      "Nora > Tray \"carried\"",
-     "Mr Patel > Oven \"fixed\"",
-     "Mrs Ade > Bread \"praised\""
+     "Mr Patel > Oven \"fixed\""
     ],
     "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4",
-     "community 4",
-     "trust 2",
-     "purpose 4",
-     "mediate 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
      "initiative 4",
      "product 4",
      "enterprise 4"
@@ -1144,10 +1010,10 @@
    },
    {
     "say": "The children called it the best soup day ever, and Nora still asks for it.",
-    "reply": "Whenever you're ready, continue.",
+    "reply": "Nora still asks for it, as you say.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 125,
+    "ms": 400,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -1156,46 +1022,34 @@
      "Oven",
      "Pizza day",
      "Sam",
+     "Burnt wire",
      "Mr Patel [orange]",
      "Toolbox",
      "Kitchen",
-     "Wire",
      "Girl",
      "Big pot",
      "Stove",
      "Bread",
      "Nora (hexagon)",
-     "Tray",
-     "Mrs Ade"
+     "Tray"
     ],
     "arrows": [
      "Gloria > Lunch \"cook\"",
      "Gloria > Two hundred children \"cook for\"",
      "Gloria > Hill Street School \"cook at\"",
      "Oven > Pizza day \"broke on\"",
-     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
      "Mr Patel > Toolbox \"carried\"",
      "Mr Patel > Kitchen \"carried to\"",
-     "Mr Patel > Wire \"checked\"",
+     "Mr Patel > Burnt wire \"checked\"",
      "Girl > Kitchen \"came to\"",
      "Gloria > Big pot \"put\"",
      "Gloria > Stove \"put on\"",
      "Sam > Bread \"cut\"",
      "Nora > Tray \"carried\"",
-     "Mr Patel > Oven \"fixed\"",
-     "Mrs Ade > Bread \"praised\""
+     "Mr Patel > Oven \"fixed\""
     ],
     "profile": [
-     "nature 4",
-     "practical 4",
-     "care 4",
-     "community 4",
-     "trust 2",
-     "purpose 4",
-     "mediate 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
      "initiative 4",
      "product 4",
      "enterprise 4"
@@ -1207,8 +1061,8 @@
     "say": "I'm Ewan. I keep the lighthouse on Grey Point.",
     "reply": "I drew Ewan —keep→ Lighthouse and Ewan —keep on→ Grey Point. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.practical score=$score.5 ; profile-infer axis=$axis.helping score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 73,
+    "calls": "draw-sketch subject=$literal.I",
+    "ms": 161,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1218,19 +1072,14 @@
      "Ewan > Lighthouse \"keep\"",
      "Ewan > Grey Point \"keep on\""
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4"
-    ]
+    "profile": []
    },
    {
     "say": "My cat Pepper sleeps by the lamp. Marta brings the boat to Grey Point each week.",
     "reply": "Ah right, your cat Pepper sleeps by the lamp.\nAn arrow from “Ewan” to “Grey Point” is already on the drawing.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user ; draw-find query=$literal.Grey_20Point ; draw-arrow from=$obj4 to=$obj1 ; draw-arrow from=$obj4 to=$obj1",
-    "ms": 148,
+    "ms": 366,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1240,19 +1089,14 @@
      "Ewan > Lighthouse \"keep\"",
      "Ewan > Grey Point \"keep on\""
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4"
-    ]
+    "profile": []
    },
    {
     "say": "Marta carried the basket to the lighthouse. Pepper stole a fish from the basket.",
     "reply": "I drew Marta —carried→ Basket and Marta —carried to→ Lighthouse.\nI drew Pepper —stole→ Fish and Pepper —stole from→ Basket.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Marta ; draw-sketch subject=$literal.Pepper",
-    "ms": 144,
+    "ms": 543,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1270,19 +1114,14 @@
      "Pepper > Fish \"stole\"",
      "Pepper > Basket \"stole from\""
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4"
-    ]
+    "profile": []
    },
    {
     "say": "Make Pepper purple.",
     "reply": "I made “Pepper” purple.",
     "status": "changed",
     "calls": "draw-find query=$literal.Pepper ; draw-set target=$obj10 property=$p.colour value=$literal.purple",
-    "ms": 71,
+    "ms": 204,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1300,19 +1139,14 @@
      "Pepper > Fish \"stole\"",
      "Pepper > Basket \"stole from\""
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4"
-    ]
+    "profile": []
    },
    {
     "say": "A storm hit the rocks. Pepper ran out of the lighthouse. I searched the rocks.",
-    "reply": "I drew Storm —hit→ Rocks.\nI drew Pepper —ran out of→ Lighthouse.",
+    "reply": "I drew Storm —hit→ Rocks.\nI drew Pepper —ran out of→ Lighthouse.\nI drew Ewan —searched→ Rocks.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.A_20storm ; draw-sketch subject=$literal.Pepper ; profile-infer axis=$axis.optimism score=$score.4",
-    "ms": 151,
+    "calls": "draw-sketch subject=$literal.A_20storm ; draw-sketch subject=$literal.Pepper ; draw-sketch subject=$literal.I",
+    "ms": 615,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1332,24 +1166,17 @@
      "Pepper > Fish \"stole\"",
      "Pepper > Basket \"stole from\"",
      "Storm > Rocks \"hit\"",
-     "Pepper > Lighthouse \"ran out of\""
+     "Pepper > Lighthouse \"ran out of\"",
+     "Ewan > Rocks \"searched\""
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4"
-    ]
+    "profile": []
    },
    {
     "say": "I did not sleep at all that night.",
     "reply": "Righto!",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 57,
+    "ms": 155,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1369,24 +1196,17 @@
      "Pepper > Fish \"stole\"",
      "Pepper > Basket \"stole from\"",
      "Storm > Rocks \"hit\"",
-     "Pepper > Lighthouse \"ran out of\""
+     "Pepper > Lighthouse \"ran out of\"",
+     "Ewan > Rocks \"searched\""
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4"
-    ]
+    "profile": []
    },
    {
     "say": "Marta's son Finn came on the boat. Finn found Pepper under the boat.",
-    "reply": "Marta's son Finn came on the boat, as you described.\nI drew Finn —found→ Pepper.\nThere's room for more.",
+    "reply": "Marta's son Finn came on the boat, as you described.\nI drew Finn —found→ Pepper.",
     "status": "changed",
-    "calls": "dialog-reply choice=$speech.ack source=$user ; profile-infer axis=$axis.resource score=$score.4 ; draw-sketch subject=$literal.Finn ; draw-sketch subject=$literal.Pepper",
-    "ms": 221,
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Finn",
+    "ms": 472,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1408,26 +1228,17 @@
      "Pepper > Basket \"stole from\"",
      "Storm > Rocks \"hit\"",
      "Pepper > Lighthouse \"ran out of\"",
+     "Ewan > Rocks \"searched\"",
      "Finn > Pepper \"found\""
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    },
    {
     "say": "Turn Finn into a circle.",
     "reply": "I made “Finn” a circle.",
     "status": "changed",
-    "calls": "draw-find query=$literal.Finn ; draw-set target=$obj18 property=$p.shape value=$literal.circle",
-    "ms": 120,
+    "calls": "draw-find query=$literal.Finn ; draw-set target=$obj19 property=$p.shape value=$literal.circle",
+    "ms": 297,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1449,26 +1260,17 @@
      "Pepper > Basket \"stole from\"",
      "Storm > Rocks \"hit\"",
      "Pepper > Lighthouse \"ran out of\"",
+     "Ewan > Rocks \"searched\"",
      "Finn > Pepper \"found\""
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    },
    {
     "say": "Finn carried Pepper to the lighthouse. I gave Pepper the last fish.",
-    "reply": "I drew an arrow from “Finn” to “Lighthouse”.\nAn arrow from “Finn” to “Lighthouse” is already on the drawing.\nI drew an arrow from “Fish” to “Lighthouse”.",
+    "reply": "I drew an arrow from “Finn” to “Lighthouse”.\nI drew an arrow from “Finn” to “Grey Point”.\nI drew an arrow from “Finn” to “Fish”.",
     "status": "changed",
-    "calls": "draw-find query=$literal.Finn ; draw-find query=$literal.Pepper ; draw-arrow from=$obj18 to=$obj10 ; draw-find query=$literal.the_20lighthouse ; draw-arrow from=$obj2 to=$obj18 ; draw-find query=$literal.the_20last ; draw-arrow from=$obj11 to=$obj2",
-    "ms": 452,
+    "calls": "draw-find query=$literal.Finn ; draw-find query=$literal.Pepper ; draw-arrow from=$obj19 to=$obj10 ; draw-find query=$literal.carried ; draw-arrow from=$obj19 to=$obj4 ; draw-find query=$literal.the_20last ; draw-arrow from=$obj19 to=$obj11",
+    "ms": 1709,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1490,28 +1292,20 @@
      "Pepper > Basket \"stole from\"",
      "Storm > Rocks \"hit\"",
      "Pepper > Lighthouse \"ran out of\"",
+     "Ewan > Rocks \"searched\"",
      "Finn > Pepper \"found\"",
      "Finn > Lighthouse",
-     "Fish > Lighthouse"
+     "Finn > Grey Point",
+     "Finn > Fish"
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    },
    {
     "say": "Arrange everything as a spiral.",
     "reply": "I arranged the drawing as a spiral.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.spiral",
-    "ms": 134,
+    "ms": 455,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1533,28 +1327,20 @@
      "Pepper > Basket \"stole from\"",
      "Storm > Rocks \"hit\"",
      "Pepper > Lighthouse \"ran out of\"",
+     "Ewan > Rocks \"searched\"",
      "Finn > Pepper \"found\"",
      "Finn > Lighthouse",
-     "Fish > Lighthouse"
+     "Finn > Grey Point",
+     "Finn > Fish"
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    },
    {
     "say": "Now Pepper sleeps by the lamp again, on Finn's old scarf.",
-    "reply": "Sure okay, now Pepper sleeps by the lamp again on Finn's old scarf.",
+    "reply": "There's room for more.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 95,
+    "ms": 365,
     "nodes": [
      "Ewan",
      "Lighthouse",
@@ -1576,21 +1362,13 @@
      "Pepper > Basket \"stole from\"",
      "Storm > Rocks \"hit\"",
      "Pepper > Lighthouse \"ran out of\"",
+     "Ewan > Rocks \"searched\"",
      "Finn > Pepper \"found\"",
      "Finn > Lighthouse",
-     "Fish > Lighthouse"
+     "Finn > Grey Point",
+     "Finn > Fish"
     ],
-    "profile": [
-     "practical 5",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    }
   ],
   [
@@ -1598,8 +1376,8 @@
     "say": "I'm Ruth. I lead the choir at Saint Anne's.",
     "reply": "I drew Ruth —lead→ Choir and Ruth —lead at→ Anne. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.science score=$score.5 ; profile-infer axis=$axis.steady score=$score.5 ; draw-sketch subject=$literal.I",
-    "ms": 84,
+    "calls": "draw-sketch subject=$literal.I",
+    "ms": 332,
     "nodes": [
      "Ruth",
      "Choir",
@@ -1609,162 +1387,137 @@
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\""
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Hugo plays the organ. A key stuck during the first hymn. The organ howled through the church.",
-    "reply": "I drew Hugo —plays→ Organ.\nListening, okay.",
+    "reply": "I drew Hugo —plays→ Organ.\nI drew Key —stuck during→ First hymn.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Hugo ; draw-sketch subject=$literal.The_20organ",
-    "ms": 120,
+    "calls": "draw-sketch subject=$literal.Hugo ; draw-sketch subject=$literal.A_20key",
+    "ms": 362,
     "nodes": [
      "Ruth",
      "Choir",
      "Anne",
      "Hugo",
-     "Organ"
+     "Organ",
+     "Key",
+     "First hymn"
     ],
     "arrows": [
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\"",
-     "Hugo > Organ \"plays\""
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Make Hugo green.",
     "reply": "I made “Hugo” green.",
     "status": "changed",
     "calls": "draw-find query=$literal.Hugo ; draw-set target=$obj6 property=$p.colour value=$literal.green",
-    "ms": 60,
+    "ms": 161,
     "nodes": [
      "Ruth",
      "Choir",
      "Anne",
      "Hugo [green]",
-     "Organ"
+     "Organ",
+     "Key",
+     "First hymn"
     ],
     "arrows": [
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\"",
-     "Hugo > Organ \"plays\""
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Stop drawing what I say.",
     "reply": "I will not draw from what you tell me. Say “draw what I say” to switch it back on.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 49,
+    "ms": 133,
     "nodes": [
      "Ruth",
      "Choir",
      "Anne",
      "Hugo [green]",
-     "Organ"
+     "Organ",
+     "Key",
+     "First hymn"
     ],
     "arrows": [
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\"",
-     "Hugo > Organ \"plays\""
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "I nearly laughed out loud, to be honest.",
-    "reply": "You nearly laughed out loud to be honest, so then.",
+    "reply": "Right, keep it going.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 38,
+    "ms": 158,
     "nodes": [
      "Ruth",
      "Choir",
      "Anne",
      "Hugo [green]",
-     "Organ"
+     "Organ",
+     "Key",
+     "First hymn"
     ],
     "arrows": [
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\"",
-     "Hugo > Organ \"plays\""
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Draw what I say again.",
     "reply": "I will draw what you tell me.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 46,
-    "nodes": [
-     "Ruth",
-     "Choir",
-     "Anne",
-     "Hugo [green]",
-     "Organ"
-    ],
-    "arrows": [
-     "Ruth > Choir \"lead\"",
-     "Ruth > Anne \"lead at\"",
-     "Hugo > Organ \"plays\""
-    ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
-   },
-   {
-    "say": "Bea kept singing the hymn. Kofi ran to the vestry. Kofi brought a pencil to Hugo.",
-    "reply": "Whenever you're ready, continue.\nI drew Kofi —ran to→ Vestry.\nI drew an arrow from “Kofi” to “Hugo”.",
-    "status": "changed",
-    "calls": "draw-sketch subject=$literal.Bea ; draw-sketch subject=$literal.Kofi ; draw-find query=$literal.Kofi ; draw-find query=$literal.Hugo ; draw-arrow from=$obj9 to=$obj6",
-    "ms": 227,
+    "ms": 126,
     "nodes": [
      "Ruth",
      "Choir",
      "Anne",
      "Hugo [green]",
      "Organ",
+     "Key",
+     "First hymn"
+    ],
+    "arrows": [
+     "Ruth > Choir \"lead\"",
+     "Ruth > Anne \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Bea kept singing the hymn. Kofi ran to the vestry. Kofi brought a pencil to Hugo.",
+    "reply": "Yup, Kofi ran to the vestry.\nI drew Kofi —ran to→ Vestry.\nI drew an arrow from “Kofi” to “Hugo”.",
+    "status": "changed",
+    "calls": "draw-sketch subject=$literal.Bea ; draw-sketch subject=$literal.Kofi ; draw-find query=$literal.Kofi ; draw-find query=$literal.Hugo ; draw-arrow from=$obj12 to=$obj6",
+    "ms": 801,
+    "nodes": [
+     "Ruth",
+     "Choir",
+     "Anne",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn",
      "Kofi",
      "Vestry"
     ],
@@ -1772,30 +1525,26 @@
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\"",
      "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
      "Kofi > Vestry \"ran to\"",
      "Kofi > Hugo"
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Turn Ruth into a star.",
     "reply": "I made “Ruth” a star.",
     "status": "changed",
     "calls": "draw-find query=$literal.Ruth ; draw-set target=$obj1 property=$p.shape value=$literal.star",
-    "ms": 100,
+    "ms": 442,
     "nodes": [
      "Ruth (star)",
      "Choir",
      "Anne",
      "Hugo [green]",
      "Organ",
+     "Key",
+     "First hymn",
      "Kofi",
      "Vestry"
     ],
@@ -1803,140 +1552,113 @@
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\"",
      "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
      "Kofi > Vestry \"ran to\"",
      "Kofi > Hugo"
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Mr Lind opened the organ. Hugo freed the key with the pencil. The choir sang the hymn again.",
-    "reply": "I drew Mr Lind —opened→ Organ.\nI drew Hugo —freed→ Key and Hugo —freed with→ Pencil.\nI drew Choir —sang→ Hymn.",
+    "reply": "I drew Mr Lind —opened→ Organ.\nI drew Hugo —freed→ Key and Hugo —freed with→ Pencil.\nI drew Choir —sang→ First hymn.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mr_20Lind ; draw-sketch subject=$literal.Hugo ; draw-sketch subject=$literal.The_20choir",
-    "ms": 216,
+    "ms": 713,
     "nodes": [
      "Ruth (star)",
      "Choir",
      "Anne",
      "Hugo [green]",
      "Organ",
+     "Key",
+     "First hymn",
      "Kofi",
      "Vestry",
      "Mr Lind",
-     "Key",
-     "Pencil",
-     "Hymn"
+     "Pencil"
     ],
     "arrows": [
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\"",
      "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
      "Kofi > Vestry \"ran to\"",
      "Kofi > Hugo",
      "Mr Lind > Organ \"opened\"",
      "Hugo > Key \"freed\"",
      "Hugo > Pencil \"freed with\"",
-     "Choir > Hymn \"sang\""
+     "Choir > First hymn \"sang\""
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Arrange everything as a fan.",
     "reply": "I arranged the drawing as a fan.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.fan",
-    "ms": 124,
+    "ms": 351,
     "nodes": [
      "Ruth (star)",
      "Choir",
      "Anne",
      "Hugo [green]",
      "Organ",
+     "Key",
+     "First hymn",
      "Kofi",
      "Vestry",
      "Mr Lind",
-     "Key",
-     "Pencil",
-     "Hymn"
+     "Pencil"
     ],
     "arrows": [
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\"",
      "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
      "Kofi > Vestry \"ran to\"",
      "Kofi > Hugo",
      "Mr Lind > Organ \"opened\"",
      "Hugo > Key \"freed\"",
      "Hugo > Pencil \"freed with\"",
-     "Choir > Hymn \"sang\""
+     "Choir > First hymn \"sang\""
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Bea gave Hugo the pencil as a prize, and it lives on the organ still.",
     "reply": "I drew Bea —gave→ Hugo and Bea —gave→ Pencil.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.optimism score=$score.4 ; draw-sketch subject=$literal.Bea",
-    "ms": 224,
+    "calls": "draw-sketch subject=$literal.Bea",
+    "ms": 470,
     "nodes": [
      "Ruth (star)",
      "Choir",
      "Anne",
      "Hugo [green]",
      "Organ",
+     "Key",
+     "First hymn",
      "Kofi",
      "Vestry",
      "Mr Lind",
-     "Key",
      "Pencil",
-     "Hymn",
      "Bea"
     ],
     "arrows": [
      "Ruth > Choir \"lead\"",
      "Ruth > Anne \"lead at\"",
      "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
      "Kofi > Vestry \"ran to\"",
      "Kofi > Hugo",
      "Mr Lind > Organ \"opened\"",
      "Hugo > Key \"freed\"",
      "Hugo > Pencil \"freed with\"",
-     "Choir > Hymn \"sang\"",
+     "Choir > First hymn \"sang\"",
      "Bea > Hugo \"gave\"",
      "Bea > Pencil \"gave\""
     ],
-    "profile": [
-     "science 5",
-     "steady 5",
-     "lead 4",
-     "inquiry 4",
-     "reading 4",
-     "movement 4",
-     "optimism 4",
-     "adaptive 4",
-     "perspective 4"
-    ]
+    "profile": []
    }
   ],
   [
@@ -1944,8 +1666,8 @@
     "say": "I'm Lena. I play chess with my grandmother Vera every Sunday.",
     "reply": "I drew Lena —play→ Chess and Lena —play→ Sunday. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.mentor score=$score.5 ; profile-infer axis=$axis.practical score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 124,
+    "calls": "draw-sketch subject=$literal.I",
+    "ms": 389,
     "nodes": [
      "Lena",
      "Chess",
@@ -1955,18 +1677,14 @@
      "Lena > Chess \"play\"",
      "Lena > Sunday \"play\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4"
-    ]
+    "profile": []
    },
    {
     "say": "Vera set the board on the kitchen table. Vera gave me the white pieces.",
     "reply": "I drew Vera —set→ Board, Vera —set on→ Kitchen table, Vera —gave→ Lena and Vera —gave→ White pieces.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.helping score=$score.4 ; draw-sketch subject=$literal.Vera",
-    "ms": 186,
+    "calls": "draw-sketch subject=$literal.Vera",
+    "ms": 309,
     "nodes": [
      "Lena",
      "Chess",
@@ -1984,21 +1702,14 @@
      "Vera > Lena \"gave\"",
      "Vera > White pieces \"gave\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4"
-    ]
+    "profile": []
    },
    {
     "say": "Vera took my queen in six moves. I cried on the cushion.",
-    "reply": "I drew Vera —took→ Queen and Vera —took in→ Six moves.",
-    "status": "changed",
-    "calls": "profile-infer axis=$axis.community score=$score.4 ; profile-infer axis=$axis.steady score=$score.4 ; draw-sketch subject=$literal.Vera",
-    "ms": 209,
+    "reply": "Fill me in on the rest.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 322,
     "nodes": [
      "Lena",
      "Chess",
@@ -2006,9 +1717,7 @@
      "Vera",
      "Board",
      "Kitchen table",
-     "White pieces",
-     "Queen",
-     "Six moves"
+     "White pieces"
     ],
     "arrows": [
      "Lena > Chess \"play\"",
@@ -2016,30 +1725,16 @@
      "Vera > Board \"set\"",
      "Vera > Kitchen table \"set on\"",
      "Vera > Lena \"gave\"",
-     "Vera > White pieces \"gave\"",
-     "Vera > Queen \"took\"",
-     "Vera > Six moves \"took in\""
+     "Vera > White pieces \"gave\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "community 4",
-     "steady 4",
-     "purpose 4",
-     "mediate 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "I was seven and very proud, you see.",
-    "reply": "You were seven, okay.",
+    "reply": "Ah okay, you were seven.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 64,
+    "ms": 246,
     "nodes": [
      "Lena",
      "Chess",
@@ -2047,9 +1742,7 @@
      "Vera",
      "Board",
      "Kitchen table",
-     "White pieces",
-     "Queen",
-     "Six moves"
+     "White pieces"
     ],
     "arrows": [
      "Lena > Chess \"play\"",
@@ -2057,30 +1750,16 @@
      "Vera > Board \"set\"",
      "Vera > Kitchen table \"set on\"",
      "Vera > Lena \"gave\"",
-     "Vera > White pieces \"gave\"",
-     "Vera > Queen \"took\"",
-     "Vera > Six moves \"took in\""
+     "Vera > White pieces \"gave\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "community 4",
-     "steady 4",
-     "purpose 4",
-     "mediate 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Make Vera violet.",
     "reply": "I made “Vera” violet.",
     "status": "changed",
     "calls": "draw-find query=$literal.Vera ; draw-set target=$obj6 property=$p.colour value=$literal.violet",
-    "ms": 113,
+    "ms": 271,
     "nodes": [
      "Lena",
      "Chess",
@@ -2088,9 +1767,7 @@
      "Vera [violet]",
      "Board",
      "Kitchen table",
-     "White pieces",
-     "Queen",
-     "Six moves"
+     "White pieces"
     ],
     "arrows": [
      "Lena > Chess \"play\"",
@@ -2098,30 +1775,16 @@
      "Vera > Board \"set\"",
      "Vera > Kitchen table \"set on\"",
      "Vera > Lena \"gave\"",
-     "Vera > White pieces \"gave\"",
-     "Vera > Queen \"took\"",
-     "Vera > Six moves \"took in\""
+     "Vera > White pieces \"gave\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "community 4",
-     "steady 4",
-     "purpose 4",
-     "mediate 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "Vera showed me the knight. The knight jumps over the other pieces. I moved the knight across the board.",
-    "reply": "Happy to hear more.\nI drew Lena —moved→ Knight and Lena —moved across→ Board.",
+    "reply": "I drew Vera —showed→ Knight.\nI drew Knight —jumps over→ White pieces.\nI drew Lena —moved→ Knight and Lena —moved across→ Board.",
     "status": "changed",
-    "calls": "dialog-reply choice=$speech.ack source=$user ; profile-infer axis=$axis.steady score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 248,
+    "calls": "draw-sketch subject=$literal.Vera ; draw-sketch subject=$literal.The_20knight ; draw-sketch subject=$literal.I",
+    "ms": 558,
     "nodes": [
      "Lena",
      "Chess",
@@ -2130,8 +1793,6 @@
      "Board",
      "Kitchen table",
      "White pieces",
-     "Queen",
-     "Six moves",
      "Knight"
     ],
     "arrows": [
@@ -2141,33 +1802,19 @@
      "Vera > Kitchen table \"set on\"",
      "Vera > Lena \"gave\"",
      "Vera > White pieces \"gave\"",
-     "Vera > Queen \"took\"",
-     "Vera > Six moves \"took in\"",
+     "Vera > Knight \"showed\"",
+     "Knight > White pieces \"jumps over\"",
      "Lena > Knight \"moved\"",
      "Lena > Board \"moved across\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "community 4",
-     "steady 4",
-     "purpose 4",
-     "mediate 4",
-     "movement 4",
-     "steady 4",
-     "movement 4"
-    ]
+    "profile": []
    },
    {
     "say": "My brother Max watched from the door. Max hid the queen. Vera found the queen under the cushion.",
-    "reply": "I drew Max —watched from→ Door.\nI drew Vera —found under→ Cushion.",
+    "reply": "I drew Max —watched from→ Door.\nI drew Vera —found→ Queen and Vera —found under→ Cushion.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.My_20brother_20Max ; profile-infer axis=$axis.resource score=$score.4 ; draw-sketch subject=$literal.Vera",
-    "ms": 291,
+    "calls": "draw-sketch subject=$literal.My_20brother_20Max ; draw-sketch subject=$literal.Vera",
+    "ms": 659,
     "nodes": [
      "Lena",
      "Chess",
@@ -2176,11 +1823,10 @@
      "Board",
      "Kitchen table",
      "White pieces",
-     "Queen",
-     "Six moves",
      "Knight",
      "Max",
      "Door",
+     "Queen",
      "Cushion"
     ],
     "arrows": [
@@ -2190,37 +1836,22 @@
      "Vera > Kitchen table \"set on\"",
      "Vera > Lena \"gave\"",
      "Vera > White pieces \"gave\"",
-     "Vera > Queen \"took\"",
-     "Vera > Six moves \"took in\"",
+     "Vera > Knight \"showed\"",
+     "Knight > White pieces \"jumps over\"",
      "Lena > Knight \"moved\"",
      "Lena > Board \"moved across\"",
      "Max > Door \"watched from\"",
+     "Vera > Queen \"found\"",
      "Vera > Cushion \"found under\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "community 4",
-     "steady 4",
-     "purpose 4",
-     "mediate 4",
-     "movement 4",
-     "steady 4",
-     "movement 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    },
    {
     "say": "Turn Max into an ellipse.",
-    "reply": "I made “Max” a ellipse.",
+    "reply": "I made “Max” an ellipse.",
     "status": "changed",
-    "calls": "draw-find query=$literal.Max ; draw-set target=$obj21 property=$p.shape value=$literal.ellipse",
-    "ms": 152,
+    "calls": "draw-find query=$literal.Max ; draw-set target=$obj19 property=$p.shape value=$literal.ellipse",
+    "ms": 414,
     "nodes": [
      "Lena",
      "Chess",
@@ -2229,11 +1860,10 @@
      "Board",
      "Kitchen table",
      "White pieces",
-     "Queen",
-     "Six moves",
      "Knight",
      "Max (ellipse)",
      "Door",
+     "Queen",
      "Cushion"
     ],
     "arrows": [
@@ -2243,37 +1873,22 @@
      "Vera > Kitchen table \"set on\"",
      "Vera > Lena \"gave\"",
      "Vera > White pieces \"gave\"",
-     "Vera > Queen \"took\"",
-     "Vera > Six moves \"took in\"",
+     "Vera > Knight \"showed\"",
+     "Knight > White pieces \"jumps over\"",
      "Lena > Knight \"moved\"",
      "Lena > Board \"moved across\"",
      "Max > Door \"watched from\"",
+     "Vera > Queen \"found\"",
      "Vera > Cushion \"found under\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "community 4",
-     "steady 4",
-     "purpose 4",
-     "mediate 4",
-     "movement 4",
-     "steady 4",
-     "movement 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    },
    {
     "say": "Vera took me to the park. Mr Harris set his clock on the stone table. I beat Mr Harris with the knight.",
-    "reply": "So then, Vera took you to the park.\nSo, understood.\nYou beat Mr Harris with the knight, okay then.",
-    "status": "chat",
-    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user",
-    "ms": 317,
+    "reply": "Gotcha, yep.\nI drew Mr Harris —set→ Clock and Mr Harris —set on→ Stone table.\nYou beat Mr Harris with the knight, you mentioned.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Mr_20Harris ; dialog-reply choice=$speech.ack source=$user",
+    "ms": 1075,
     "nodes": [
      "Lena",
      "Chess",
@@ -2282,12 +1897,14 @@
      "Board",
      "Kitchen table",
      "White pieces",
-     "Queen",
-     "Six moves",
      "Knight",
      "Max (ellipse)",
      "Door",
-     "Cushion"
+     "Queen",
+     "Cushion",
+     "Mr Harris",
+     "Clock",
+     "Stone table"
     ],
     "arrows": [
      "Lena > Chess \"play\"",
@@ -2296,37 +1913,24 @@
      "Vera > Kitchen table \"set on\"",
      "Vera > Lena \"gave\"",
      "Vera > White pieces \"gave\"",
-     "Vera > Queen \"took\"",
-     "Vera > Six moves \"took in\"",
+     "Vera > Knight \"showed\"",
+     "Knight > White pieces \"jumps over\"",
      "Lena > Knight \"moved\"",
      "Lena > Board \"moved across\"",
      "Max > Door \"watched from\"",
-     "Vera > Cushion \"found under\""
+     "Vera > Queen \"found\"",
+     "Vera > Cushion \"found under\"",
+     "Mr Harris > Clock \"set\"",
+     "Mr Harris > Stone table \"set on\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "community 4",
-     "steady 4",
-     "purpose 4",
-     "mediate 4",
-     "movement 4",
-     "steady 4",
-     "movement 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    },
    {
     "say": "Arrange everything as a tree.",
     "reply": "I arranged the drawing as a tree.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.tree",
-    "ms": 175,
+    "ms": 509,
     "nodes": [
      "Lena",
      "Chess",
@@ -2335,12 +1939,14 @@
      "Board",
      "Kitchen table",
      "White pieces",
-     "Queen",
-     "Six moves",
      "Knight",
      "Max (ellipse)",
      "Door",
-     "Cushion"
+     "Queen",
+     "Cushion",
+     "Mr Harris",
+     "Clock",
+     "Stone table"
     ],
     "arrows": [
      "Lena > Chess \"play\"",
@@ -2349,37 +1955,24 @@
      "Vera > Kitchen table \"set on\"",
      "Vera > Lena \"gave\"",
      "Vera > White pieces \"gave\"",
-     "Vera > Queen \"took\"",
-     "Vera > Six moves \"took in\"",
+     "Vera > Knight \"showed\"",
+     "Knight > White pieces \"jumps over\"",
      "Lena > Knight \"moved\"",
      "Lena > Board \"moved across\"",
      "Max > Door \"watched from\"",
-     "Vera > Cushion \"found under\""
+     "Vera > Queen \"found\"",
+     "Vera > Cushion \"found under\"",
+     "Mr Harris > Clock \"set\"",
+     "Mr Harris > Stone table \"set on\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "community 4",
-     "steady 4",
-     "purpose 4",
-     "mediate 4",
-     "movement 4",
-     "steady 4",
-     "movement 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    },
    {
     "say": "Now I set the board for Vera every Sunday, and she still lets me play white.",
-    "reply": "Take your time.",
+    "reply": "Go ahead.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 158,
+    "ms": 390,
     "nodes": [
      "Lena",
      "Chess",
@@ -2388,12 +1981,14 @@
      "Board",
      "Kitchen table",
      "White pieces",
-     "Queen",
-     "Six moves",
      "Knight",
      "Max (ellipse)",
      "Door",
-     "Cushion"
+     "Queen",
+     "Cushion",
+     "Mr Harris",
+     "Clock",
+     "Stone table"
     ],
     "arrows": [
      "Lena > Chess \"play\"",
@@ -2402,30 +1997,17 @@
      "Vera > Kitchen table \"set on\"",
      "Vera > Lena \"gave\"",
      "Vera > White pieces \"gave\"",
-     "Vera > Queen \"took\"",
-     "Vera > Six moves \"took in\"",
+     "Vera > Knight \"showed\"",
+     "Knight > White pieces \"jumps over\"",
      "Lena > Knight \"moved\"",
      "Lena > Board \"moved across\"",
      "Max > Door \"watched from\"",
-     "Vera > Cushion \"found under\""
+     "Vera > Queen \"found\"",
+     "Vera > Cushion \"found under\"",
+     "Mr Harris > Clock \"set\"",
+     "Mr Harris > Stone table \"set on\""
     ],
-    "profile": [
-     "mentor 5",
-     "practical 4",
-     "helping 4",
-     "helping 4",
-     "warmth 4",
-     "community 4",
-     "community 4",
-     "steady 4",
-     "purpose 4",
-     "mediate 4",
-     "movement 4",
-     "steady 4",
-     "movement 4",
-     "resource 4",
-     "initiative 5"
-    ]
+    "profile": []
    }
   ],
   [
@@ -2433,8 +2015,8 @@
     "say": "I'm Dev. I run a bike repair stall by the canal.",
     "reply": "I drew Dev —run→ Bike repair stall. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.operations score=$score.4 ; profile-infer axis=$axis.practical score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 108,
+    "calls": "profile-infer axis=$axis.practical score=$score.5 ; profile-infer axis=$axis.initiative score=$score.4 ; draw-sketch subject=$literal.I",
+    "ms": 305,
     "nodes": [
      "Dev",
      "Bike repair stall"
@@ -2443,18 +2025,18 @@
      "Dev > Bike repair stall \"run\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4"
     ]
    },
    {
     "say": "A girl named Joy wheeled her bike to the stall. The chain hung off the wheel.",
     "reply": "I drew Girl —wheeled→ Bike and Girl —wheeled to→ Bike repair stall.\nSo, okay.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.A_20girl ; draw-sketch subject=$literal.the_20wheel",
-    "ms": 156,
+    "calls": "draw-sketch subject=$literal.A_20girl ; draw-sketch subject=$literal.hung",
+    "ms": 555,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2467,18 +2049,18 @@
      "Girl > Bike repair stall \"wheeled to\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4"
     ]
    },
    {
     "say": "Joy put her jar of coins on the bench. I pushed the jar back to Joy.",
     "reply": "I drew Joy —put→ Jar and Joy —put on→ Bench.\nI drew Dev —pushed→ Jar and Dev —pushed to→ Joy.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.steady score=$score.4 ; draw-sketch subject=$literal.Joy ; profile-infer axis=$axis.community score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 267,
+    "calls": "profile-infer axis=$axis.achievement score=$score.4 ; draw-sketch subject=$literal.Joy ; profile-infer axis=$axis.initiative score=$score.5 ; draw-sketch subject=$literal.I",
+    "ms": 580,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2498,15 +2080,14 @@
      "Dev > Joy \"pushed to\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4",
-     "steady 4",
-     "movement 4",
-     "community 4",
-     "purpose 4",
-     "mediate 4"
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4",
+     "achievement 4",
+     "initiative 5",
+     "product 4",
+     "enterprise 4"
     ]
    },
    {
@@ -2514,7 +2095,7 @@
     "reply": "I made “Joy” pink.",
     "status": "changed",
     "calls": "draw-find query=$literal.Joy ; draw-set target=$obj8 property=$p.colour value=$literal.pink",
-    "ms": 88,
+    "ms": 178,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2534,99 +2115,22 @@
      "Dev > Joy \"pushed to\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4",
-     "steady 4",
-     "movement 4",
-     "community 4",
-     "purpose 4",
-     "mediate 4"
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4",
+     "achievement 4",
+     "initiative 5",
+     "product 4",
+     "enterprise 4"
     ]
    },
    {
     "say": "I showed Joy the chain. Joy fitted the chain on the wheel. Joy pumped the tyre.",
-    "reply": "I drew Dev —showed→ Chain.\nJoy pumped the tyre, all right.",
+    "reply": "I drew Joy —fitted→ Chain, Joy —fitted on→ Wheel and Joy —pumped→ Tyre.\nJoy pumped the tyre, all right.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.I ; draw-sketch subject=$literal.wheel",
-    "ms": 203,
-    "nodes": [
-     "Dev",
-     "Bike repair stall",
-     "Girl",
-     "Bike",
-     "Joy [pink]",
-     "Jar",
-     "Bench",
-     "Chain"
-    ],
-    "arrows": [
-     "Dev > Bike repair stall \"run\"",
-     "Girl > Bike \"wheeled\"",
-     "Girl > Bike repair stall \"wheeled to\"",
-     "Joy > Jar \"put\"",
-     "Joy > Bench \"put on\"",
-     "Dev > Jar \"pushed\"",
-     "Dev > Joy \"pushed to\"",
-     "Dev > Chain \"showed\""
-    ],
-    "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4",
-     "steady 4",
-     "movement 4",
-     "community 4",
-     "purpose 4",
-     "mediate 4"
-    ]
-   },
-   {
-    "say": "Her face was all oil and grin.",
-    "reply": "Mm-hm, keep going.",
-    "status": "chat",
-    "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 51,
-    "nodes": [
-     "Dev",
-     "Bike repair stall",
-     "Girl",
-     "Bike",
-     "Joy [pink]",
-     "Jar",
-     "Bench",
-     "Chain"
-    ],
-    "arrows": [
-     "Dev > Bike repair stall \"run\"",
-     "Girl > Bike \"wheeled\"",
-     "Girl > Bike repair stall \"wheeled to\"",
-     "Joy > Jar \"put\"",
-     "Joy > Bench \"put on\"",
-     "Dev > Jar \"pushed\"",
-     "Dev > Joy \"pushed to\"",
-     "Dev > Chain \"showed\""
-    ],
-    "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4",
-     "steady 4",
-     "movement 4",
-     "community 4",
-     "purpose 4",
-     "mediate 4"
-    ]
-   },
-   {
-    "say": "Mrs Bell watched from the bakery. Mrs Bell brought bread to the stall.",
-    "reply": "Uh-huh, Mrs Bell brought bread to the stall.\nI drew Mrs Bell —watched from→ Bakery, Mrs Bell —brought→ Bread and Mrs Bell —brought to→ Bike repair stall.",
-    "status": "changed",
-    "calls": "draw-sketch subject=$literal.the_20bakery ; draw-sketch subject=$literal.Mrs_20Bell",
-    "ms": 189,
+    "calls": "profile-infer axis=$axis.practical score=$score.4 ; profile-infer axis=$axis.achievement score=$score.4 ; draw-sketch subject=$literal.Joy ; draw-sketch subject=$literal.Joy",
+    "ms": 611,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2636,6 +2140,94 @@
      "Jar",
      "Bench",
      "Chain",
+     "Wheel",
+     "Tyre"
+    ],
+    "arrows": [
+     "Dev > Bike repair stall \"run\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\"",
+     "Joy > Jar \"put\"",
+     "Joy > Bench \"put on\"",
+     "Dev > Jar \"pushed\"",
+     "Dev > Joy \"pushed to\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\""
+    ],
+    "profile": [
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4",
+     "achievement 4",
+     "initiative 5",
+     "product 4",
+     "enterprise 4",
+     "practical 4",
+     "achievement 4"
+    ]
+   },
+   {
+    "say": "Her face was all oil and grin.",
+    "reply": "Mm-hm, keep going.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 98,
+    "nodes": [
+     "Dev",
+     "Bike repair stall",
+     "Girl",
+     "Bike",
+     "Joy [pink]",
+     "Jar",
+     "Bench",
+     "Chain",
+     "Wheel",
+     "Tyre"
+    ],
+    "arrows": [
+     "Dev > Bike repair stall \"run\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\"",
+     "Joy > Jar \"put\"",
+     "Joy > Bench \"put on\"",
+     "Dev > Jar \"pushed\"",
+     "Dev > Joy \"pushed to\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\""
+    ],
+    "profile": [
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4",
+     "achievement 4",
+     "initiative 5",
+     "product 4",
+     "enterprise 4",
+     "practical 4",
+     "achievement 4"
+    ]
+   },
+   {
+    "say": "Mrs Bell watched from the bakery. Mrs Bell brought bread to the stall.",
+    "reply": "I drew Mrs Bell —watched from→ Bakery, Mrs Bell —brought→ Bread and Mrs Bell —brought to→ Bike repair stall.",
+    "status": "changed",
+    "calls": "profile-infer axis=$axis.initiative score=$score.4 ; profile-infer axis=$axis.practical score=$score.4 ; draw-sketch subject=$literal.Mrs_20Bell",
+    "ms": 439,
+    "nodes": [
+     "Dev",
+     "Bike repair stall",
+     "Girl",
+     "Bike",
+     "Joy [pink]",
+     "Jar",
+     "Bench",
+     "Chain",
+     "Wheel",
+     "Tyre",
      "Mrs Bell",
      "Bakery",
      "Bread"
@@ -2648,29 +2240,36 @@
      "Joy > Bench \"put on\"",
      "Dev > Jar \"pushed\"",
      "Dev > Joy \"pushed to\"",
-     "Dev > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\"",
      "Mrs Bell > Bakery \"watched from\"",
      "Mrs Bell > Bread \"brought\"",
      "Mrs Bell > Bike repair stall \"brought to\""
     ],
     "profile": [
-     "operations 4",
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4",
+     "achievement 4",
+     "initiative 5",
+     "product 4",
+     "enterprise 4",
      "practical 4",
-     "systems 4",
-     "money 4",
-     "steady 4",
-     "movement 4",
-     "community 4",
-     "purpose 4",
-     "mediate 4"
+     "achievement 4",
+     "initiative 4",
+     "practical 4",
+     "product 4",
+     "enterprise 4"
     ]
    },
    {
     "say": "Turn Mrs Bell into a rectangle.",
     "reply": "I made “Mrs Bell” a rectangle.",
     "status": "changed",
-    "calls": "draw-find query=$literal.Mrs_20Bell ; draw-set target=$obj17 property=$p.shape value=$literal.rectangle",
-    "ms": 164,
+    "calls": "draw-find query=$literal.Mrs_20Bell ; draw-set target=$obj21 property=$p.shape value=$literal.rectangle",
+    "ms": 312,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2680,6 +2279,8 @@
      "Jar",
      "Bench",
      "Chain",
+     "Wheel",
+     "Tyre",
      "Mrs Bell (rectangle)",
      "Bakery",
      "Bread"
@@ -2692,29 +2293,36 @@
      "Joy > Bench \"put on\"",
      "Dev > Jar \"pushed\"",
      "Dev > Joy \"pushed to\"",
-     "Dev > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\"",
      "Mrs Bell > Bakery \"watched from\"",
      "Mrs Bell > Bread \"brought\"",
      "Mrs Bell > Bike repair stall \"brought to\""
     ],
     "profile": [
-     "operations 4",
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4",
+     "achievement 4",
+     "initiative 5",
+     "product 4",
+     "enterprise 4",
      "practical 4",
-     "systems 4",
-     "money 4",
-     "steady 4",
-     "movement 4",
-     "community 4",
-     "purpose 4",
-     "mediate 4"
+     "achievement 4",
+     "initiative 4",
+     "practical 4",
+     "product 4",
+     "enterprise 4"
     ]
    },
    {
     "say": "Joy's dad Arlo came to the canal. Arlo bought Joy a bell for the bike. Joy rode the bike along the canal.",
-    "reply": "Hmm, I'm listening.\nArlo bought Joy a bell for the bike, right.\nI drew Joy —rode→ Bike and Joy —rode along→ Canal.",
+    "reply": "Uh-huh, Joy's dad Arlo came to the canal.\nHmm, I'm listening.\nI drew Joy —rode→ Bike and Joy —rode along→ Canal.",
     "status": "changed",
-    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Joy",
-    "ms": 327,
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; profile-infer axis=$axis.initiative score=$score.4 ; profile-infer axis=$axis.achievement score=$score.4 ; draw-sketch subject=$literal.Joy",
+    "ms": 947,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2724,6 +2332,8 @@
      "Jar",
      "Bench",
      "Chain",
+     "Wheel",
+     "Tyre",
      "Mrs Bell (rectangle)",
      "Bakery",
      "Bread",
@@ -2737,7 +2347,9 @@
      "Joy > Bench \"put on\"",
      "Dev > Jar \"pushed\"",
      "Dev > Joy \"pushed to\"",
-     "Dev > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\"",
      "Mrs Bell > Bakery \"watched from\"",
      "Mrs Bell > Bread \"brought\"",
      "Mrs Bell > Bike repair stall \"brought to\"",
@@ -2745,15 +2357,25 @@
      "Joy > Canal \"rode along\""
     ],
     "profile": [
-     "operations 4",
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4",
+     "achievement 4",
+     "initiative 5",
+     "product 4",
+     "enterprise 4",
      "practical 4",
-     "systems 4",
-     "money 4",
-     "steady 4",
-     "movement 4",
-     "community 4",
-     "purpose 4",
-     "mediate 4"
+     "achievement 4",
+     "initiative 4",
+     "practical 4",
+     "product 4",
+     "enterprise 4",
+     "initiative 4",
+     "achievement 4",
+     "practical 4",
+     "product 4",
+     "enterprise 4"
     ]
    },
    {
@@ -2761,7 +2383,7 @@
     "reply": "I arranged the drawing as a hub.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.hub",
-    "ms": 167,
+    "ms": 450,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2771,6 +2393,8 @@
      "Jar",
      "Bench",
      "Chain",
+     "Wheel",
+     "Tyre",
      "Mrs Bell (rectangle)",
      "Bakery",
      "Bread",
@@ -2784,7 +2408,9 @@
      "Joy > Bench \"put on\"",
      "Dev > Jar \"pushed\"",
      "Dev > Joy \"pushed to\"",
-     "Dev > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\"",
      "Mrs Bell > Bakery \"watched from\"",
      "Mrs Bell > Bread \"brought\"",
      "Mrs Bell > Bike repair stall \"brought to\"",
@@ -2792,23 +2418,33 @@
      "Joy > Canal \"rode along\""
     ],
     "profile": [
-     "operations 4",
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4",
+     "achievement 4",
+     "initiative 5",
+     "product 4",
+     "enterprise 4",
      "practical 4",
-     "systems 4",
-     "money 4",
-     "steady 4",
-     "movement 4",
-     "community 4",
-     "purpose 4",
-     "mediate 4"
+     "achievement 4",
+     "initiative 4",
+     "practical 4",
+     "product 4",
+     "enterprise 4",
+     "initiative 4",
+     "achievement 4",
+     "practical 4",
+     "product 4",
+     "enterprise 4"
     ]
    },
    {
     "say": "Joy helps at the stall on Saturdays now, and she fixes chains faster than me.",
-    "reply": "There's room for more.",
+    "reply": "She fixes chains faster than you, right.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 127,
+    "ms": 286,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2818,6 +2454,8 @@
      "Jar",
      "Bench",
      "Chain",
+     "Wheel",
+     "Tyre",
      "Mrs Bell (rectangle)",
      "Bakery",
      "Bread",
@@ -2831,7 +2469,9 @@
      "Joy > Bench \"put on\"",
      "Dev > Jar \"pushed\"",
      "Dev > Joy \"pushed to\"",
-     "Dev > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\"",
      "Mrs Bell > Bakery \"watched from\"",
      "Mrs Bell > Bread \"brought\"",
      "Mrs Bell > Bike repair stall \"brought to\"",
@@ -2839,15 +2479,25 @@
      "Joy > Canal \"rode along\""
     ],
     "profile": [
-     "operations 4",
+     "practical 5",
+     "initiative 4",
+     "product 4",
+     "enterprise 4",
+     "achievement 4",
+     "initiative 5",
+     "product 4",
+     "enterprise 4",
      "practical 4",
-     "systems 4",
-     "money 4",
-     "steady 4",
-     "movement 4",
-     "community 4",
-     "purpose 4",
-     "mediate 4"
+     "achievement 4",
+     "initiative 4",
+     "practical 4",
+     "product 4",
+     "enterprise 4",
+     "initiative 4",
+     "achievement 4",
+     "practical 4",
+     "product 4",
+     "enterprise 4"
     ]
    }
   ],
@@ -2856,8 +2506,8 @@
     "say": "I'm Hanna. I run the post office in Little Ford.",
     "reply": "I drew Hanna —run→ Post office. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.operations score=$score.4 ; profile-infer axis=$axis.practical score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 93,
+    "calls": "profile-infer axis=$axis.practical score=$score.5 ; profile-infer axis=$axis.craft score=$score.5 ; draw-sketch subject=$literal.I",
+    "ms": 307,
     "nodes": [
      "Hanna",
      "Post office"
@@ -2866,10 +2516,8 @@
      "Hanna > Post office \"run\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5"
     ]
    },
    {
@@ -2877,7 +2525,7 @@
     "reply": "I drew River —rose over→ Bridge.\nI drew Mr Abel —drove→ Tractor and Mr Abel —drove to→ Post office.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.The_20river ; draw-sketch subject=$literal.Mr_20Abel",
-    "ms": 173,
+    "ms": 282,
     "nodes": [
      "Hanna",
      "Post office",
@@ -2893,10 +2541,8 @@
      "Mr Abel > Post office \"drove to\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5"
     ]
    },
    {
@@ -2904,7 +2550,7 @@
     "reply": "I drew Mr Abel —filled→ Sandbags.\nI drew Boy —carried→ Sandbags and Boy —carried to→ Door.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mr_20Abel ; draw-sketch subject=$literal.A_20boy",
-    "ms": 198,
+    "ms": 696,
     "nodes": [
      "Hanna",
      "Post office",
@@ -2926,10 +2572,8 @@
      "Boy > Door \"carried to\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5"
     ]
    },
    {
@@ -2937,7 +2581,7 @@
     "reply": "I made “Hanna” yellow.",
     "status": "changed",
     "calls": "draw-find query=$literal.Hanna ; draw-set target=$obj1 property=$p.colour value=$literal.yellow",
-    "ms": 92,
+    "ms": 164,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2959,18 +2603,16 @@
      "Boy > Door \"carried to\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5"
     ]
    },
    {
     "say": "The water reached the school hall. Old Mrs Kerr sat alone in her cottage.",
-    "reply": "Ah right, Old Mrs Kerr sat alone in her cottage.",
-    "status": "chat",
-    "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 84,
+    "reply": "I drew Water —reached→ School hall.\nI drew Old Mrs Kerr —sat in→ Cottage.",
+    "status": "changed",
+    "calls": "draw-sketch subject=$literal.The_20water ; draw-sketch subject=$literal.Mrs_20Kerr",
+    "ms": 345,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2980,7 +2622,11 @@
      "Tractor",
      "Sandbags",
      "Boy",
-     "Door"
+     "Door",
+     "Water",
+     "School hall",
+     "Old Mrs Kerr",
+     "Cottage"
     ],
     "arrows": [
      "Hanna > Post office \"run\"",
@@ -2989,21 +2635,21 @@
      "Mr Abel > Post office \"drove to\"",
      "Mr Abel > Sandbags \"filled\"",
      "Boy > Sandbags \"carried\"",
-     "Boy > Door \"carried to\""
+     "Boy > Door \"carried to\"",
+     "Water > School hall \"reached\"",
+     "Old Mrs Kerr > Cottage \"sat in\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5"
     ]
    },
    {
     "say": "Mr Abel rowed the boat to the cottage. I held the lamp. Pip wrapped Mrs Kerr in a blanket.",
-    "reply": "I drew Mr Abel —rowed→ Boat and Mr Abel —rowed to→ Cottage.\nI drew Pip —wrapped→ Mrs Kerr and Pip —wrapped in→ Blanket.",
+    "reply": "I drew Mr Abel —rowed→ Boat and Mr Abel —rowed to→ Cottage.\nI drew Pip —wrapped→ Old Mrs Kerr and Pip —wrapped in→ Blanket.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Mr_20Abel ; draw-sketch subject=$literal.Pip",
-    "ms": 242,
+    "calls": "profile-infer axis=$axis.resource score=$score.4 ; draw-sketch subject=$literal.Mr_20Abel ; draw-sketch subject=$literal.Pip",
+    "ms": 902,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -3014,10 +2660,12 @@
      "Sandbags",
      "Boy",
      "Door",
-     "Boat",
+     "Water",
+     "School hall",
+     "Old Mrs Kerr",
      "Cottage",
+     "Boat",
      "Pip",
-     "Mrs Kerr",
      "Blanket"
     ],
     "arrows": [
@@ -3028,24 +2676,25 @@
      "Mr Abel > Sandbags \"filled\"",
      "Boy > Sandbags \"carried\"",
      "Boy > Door \"carried to\"",
+     "Water > School hall \"reached\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
      "Mr Abel > Boat \"rowed\"",
      "Mr Abel > Cottage \"rowed to\"",
-     "Pip > Mrs Kerr \"wrapped\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
      "Pip > Blanket \"wrapped in\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5",
+     "resource 4"
     ]
    },
    {
     "say": "My boots filled with cold water, honestly.",
-    "reply": "Aye, I hear you.",
+    "reply": "Alright then.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 68,
+    "ms": 250,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -3056,10 +2705,12 @@
      "Sandbags",
      "Boy",
      "Door",
-     "Boat",
+     "Water",
+     "School hall",
+     "Old Mrs Kerr",
      "Cottage",
+     "Boat",
      "Pip",
-     "Mrs Kerr",
      "Blanket"
     ],
     "arrows": [
@@ -3070,24 +2721,25 @@
      "Mr Abel > Sandbags \"filled\"",
      "Boy > Sandbags \"carried\"",
      "Boy > Door \"carried to\"",
+     "Water > School hall \"reached\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
      "Mr Abel > Boat \"rowed\"",
      "Mr Abel > Cottage \"rowed to\"",
-     "Pip > Mrs Kerr \"wrapped\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
      "Pip > Blanket \"wrapped in\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5",
+     "resource 4"
     ]
    },
    {
     "say": "Make Mrs Kerr red.",
-    "reply": "I made “Mrs Kerr” red.",
+    "reply": "I made “Old Mrs Kerr” red.",
     "status": "changed",
-    "calls": "draw-find query=$literal.Mrs_20Kerr ; draw-set target=$obj22 property=$p.colour value=$literal.red",
-    "ms": 112,
+    "calls": "draw-find query=$literal.Mrs_20Kerr ; draw-set target=$obj20 property=$p.colour value=$literal.red",
+    "ms": 467,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -3098,10 +2750,12 @@
      "Sandbags",
      "Boy",
      "Door",
-     "Boat",
+     "Water",
+     "School hall",
+     "Old Mrs Kerr [red]",
      "Cottage",
+     "Boat",
      "Pip",
-     "Mrs Kerr [red]",
      "Blanket"
     ],
     "arrows": [
@@ -3112,24 +2766,25 @@
      "Mr Abel > Sandbags \"filled\"",
      "Boy > Sandbags \"carried\"",
      "Boy > Door \"carried to\"",
+     "Water > School hall \"reached\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
      "Mr Abel > Boat \"rowed\"",
      "Mr Abel > Cottage \"rowed to\"",
-     "Pip > Mrs Kerr \"wrapped\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
      "Pip > Blanket \"wrapped in\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5",
+     "resource 4"
     ]
    },
    {
     "say": "Mr Abel rowed the boat to the school hall. Mrs Kerr's dog Toby swam behind the boat. Pip pulled Toby into the boat.",
-    "reply": "I drew Mr Abel —rowed to→ School hall.\nMrs Kerr's dog Toby swam behind the boat, copy that.\nI drew an arrow from “Pip” to “Boat”.\nCould not arrow (5). Two different nodes required",
+    "reply": "I drew Mr Abel —rowed to→ School hall.\nMrs Kerr's dog Toby swam behind the boat, then.\nI drew Pip —pulled→ Toby and Pip —pulled into→ Boat.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Mr_20Abel ; dialog-reply choice=$speech.ack source=$user ; draw-find query=$literal.Pip ; draw-arrow from=$obj21 to=$obj22 ; draw-find query=$literal.the_20boat ; draw-find query=$literal.the_20boat ; draw-arrow from=$obj17 to=$obj17 ; draw-arrow from=$obj17 to=$obj17",
-    "ms": 491,
+    "calls": "profile-infer axis=$axis.resource score=$score.4 ; draw-sketch subject=$literal.Mr_20Abel ; profile-infer axis=$axis.craft score=$score.4 ; draw-sketch subject=$p.bottom ; profile-infer axis=$axis.resource score=$score.4 ; draw-sketch subject=$literal.Pip",
+    "ms": 1567,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -3140,12 +2795,14 @@
      "Sandbags",
      "Boy",
      "Door",
-     "Boat",
+     "Water",
+     "School hall",
+     "Old Mrs Kerr [red]",
      "Cottage",
+     "Boat",
      "Pip",
-     "Mrs Kerr [red]",
      "Blanket",
-     "School hall"
+     "Toby"
     ],
     "arrows": [
      "Hanna > Post office \"run\"",
@@ -3155,18 +2812,24 @@
      "Mr Abel > Sandbags \"filled\"",
      "Boy > Sandbags \"carried\"",
      "Boy > Door \"carried to\"",
+     "Water > School hall \"reached\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
      "Mr Abel > Boat \"rowed\"",
      "Mr Abel > Cottage \"rowed to\"",
-     "Pip > Mrs Kerr \"wrapped\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
      "Pip > Blanket \"wrapped in\"",
      "Mr Abel > School hall \"rowed to\"",
-     "Pip > Boat"
+     "Pip > Toby \"pulled\"",
+     "Pip > Boat \"pulled into\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5",
+     "resource 4",
+     "resource 4",
+     "craft 4",
+     "enterprise 2",
+     "resource 4"
     ]
    },
    {
@@ -3174,7 +2837,7 @@
     "reply": "I arranged the drawing as a pyramid.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.pyramid",
-    "ms": 171,
+    "ms": 571,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -3185,12 +2848,14 @@
      "Sandbags",
      "Boy",
      "Door",
-     "Boat",
+     "Water",
+     "School hall",
+     "Old Mrs Kerr [red]",
      "Cottage",
+     "Boat",
      "Pip",
-     "Mrs Kerr [red]",
      "Blanket",
-     "School hall"
+     "Toby"
     ],
     "arrows": [
      "Hanna > Post office \"run\"",
@@ -3200,26 +2865,32 @@
      "Mr Abel > Sandbags \"filled\"",
      "Boy > Sandbags \"carried\"",
      "Boy > Door \"carried to\"",
+     "Water > School hall \"reached\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
      "Mr Abel > Boat \"rowed\"",
      "Mr Abel > Cottage \"rowed to\"",
-     "Pip > Mrs Kerr \"wrapped\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
      "Pip > Blanket \"wrapped in\"",
      "Mr Abel > School hall \"rowed to\"",
-     "Pip > Boat"
+     "Pip > Toby \"pulled\"",
+     "Pip > Boat \"pulled into\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5",
+     "resource 4",
+     "resource 4",
+     "craft 4",
+     "enterprise 2",
+     "resource 4"
     ]
    },
    {
     "say": "Mrs Kerr baked the whole village a cake when the river went down.",
-    "reply": "There's room for more.",
+    "reply": "Go on, I'm listening.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 169,
+    "ms": 598,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -3230,12 +2901,14 @@
      "Sandbags",
      "Boy",
      "Door",
-     "Boat",
+     "Water",
+     "School hall",
+     "Old Mrs Kerr [red]",
      "Cottage",
+     "Boat",
      "Pip",
-     "Mrs Kerr [red]",
      "Blanket",
-     "School hall"
+     "Toby"
     ],
     "arrows": [
      "Hanna > Post office \"run\"",
@@ -3245,18 +2918,24 @@
      "Mr Abel > Sandbags \"filled\"",
      "Boy > Sandbags \"carried\"",
      "Boy > Door \"carried to\"",
+     "Water > School hall \"reached\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
      "Mr Abel > Boat \"rowed\"",
      "Mr Abel > Cottage \"rowed to\"",
-     "Pip > Mrs Kerr \"wrapped\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
      "Pip > Blanket \"wrapped in\"",
      "Mr Abel > School hall \"rowed to\"",
-     "Pip > Boat"
+     "Pip > Toby \"pulled\"",
+     "Pip > Boat \"pulled into\""
     ],
     "profile": [
-     "operations 4",
-     "practical 4",
-     "systems 4",
-     "money 4"
+     "practical 5",
+     "craft 5",
+     "resource 4",
+     "resource 4",
+     "craft 4",
+     "enterprise 2",
+     "resource 4"
     ]
    }
   ],
@@ -3266,7 +2945,7 @@
     "reply": "I drew Kemal —drive→ Night bus. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.I",
-    "ms": 60,
+    "ms": 188,
     "nodes": [
      "Kemal",
      "Night bus"
@@ -3278,44 +2957,50 @@
    },
    {
     "say": "A brown dog got on the bus at Market Street. The dog sat under the back seat.",
-    "reply": "I drew Brown dog —got on→ Night bus and Brown dog —got at→ Market Street.\nThe dog sat under the back seat, yeah.",
+    "reply": "I drew Brown dog —got on→ Night bus and Brown dog —got at→ Market Street.\nI drew Brown dog —sat under→ Back seat.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.A_20brown_20dog ; dialog-reply choice=$speech.ack source=$user",
-    "ms": 127,
-    "nodes": [
-     "Kemal",
-     "Night bus",
-     "Brown dog",
-     "Market Street"
-    ],
-    "arrows": [
-     "Kemal > Night bus \"drive\"",
-     "Brown dog > Night bus \"got on\"",
-     "Brown dog > Market Street \"got at\""
-    ],
-    "profile": []
-   },
-   {
-    "say": "A student named Jun found the dog. Jun read the tag on the collar. The tag said Rosie.",
-    "reply": "I drew Student —found→ Brown dog.\nI drew Jun —read→ Tag.\nPlease, go on.",
-    "status": "changed",
-    "calls": "draw-sketch subject=$literal.A_20student ; draw-sketch subject=$literal.Jun ; dialog-reply choice=$speech.ack source=$user",
-    "ms": 183,
+    "calls": "draw-sketch subject=$literal.A_20brown_20dog ; draw-sketch subject=$literal.The_20dog",
+    "ms": 558,
     "nodes": [
      "Kemal",
      "Night bus",
      "Brown dog",
      "Market Street",
-     "Student",
-     "Jun",
-     "Tag"
+     "Back seat"
     ],
     "arrows": [
      "Kemal > Night bus \"drive\"",
      "Brown dog > Night bus \"got on\"",
      "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "A student named Jun found the dog. Jun read the tag on the collar. The tag said Rosie.",
+    "reply": "I drew Student —found→ Brown dog.\nI drew Jun —read→ Tag.\nI drew Tag —said→ Rosie.",
+    "status": "changed",
+    "calls": "draw-sketch subject=$literal.A_20student ; draw-sketch subject=$literal.Jun ; draw-sketch subject=$literal.The_20tag",
+    "ms": 747,
+    "nodes": [
+     "Kemal",
+     "Night bus",
+     "Brown dog",
+     "Market Street",
+     "Back seat",
+     "Student",
+     "Jun",
+     "Tag",
+     "Rosie"
+    ],
+    "arrows": [
+     "Kemal > Night bus \"drive\"",
+     "Brown dog > Night bus \"got on\"",
+     "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\"",
      "Student > Brown dog \"found\"",
-     "Jun > Tag \"read\""
+     "Jun > Tag \"read\"",
+     "Tag > Rosie \"said\""
     ],
     "profile": []
    },
@@ -3324,41 +3009,46 @@
     "reply": "I made “Kemal” orange.",
     "status": "changed",
     "calls": "draw-find query=$literal.Kemal ; draw-set target=$obj1 property=$p.colour value=$literal.orange",
-    "ms": 86,
+    "ms": 233,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
      "Brown dog",
      "Market Street",
+     "Back seat",
      "Student",
      "Jun",
-     "Tag"
+     "Tag",
+     "Rosie"
     ],
     "arrows": [
      "Kemal > Night bus \"drive\"",
      "Brown dog > Night bus \"got on\"",
      "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\"",
      "Student > Brown dog \"found\"",
-     "Jun > Tag \"read\""
+     "Jun > Tag \"read\"",
+     "Tag > Rosie \"said\""
     ],
     "profile": []
    },
    {
     "say": "Ida gave Rosie a sandwich. Jun wrapped Rosie in the scarf.",
-    "reply": "I drew Ida —gave→ Rosie and Ida —gave→ Sandwich.\nI drew Jun —wrapped→ Rosie and Jun —wrapped in→ Scarf.",
+    "reply": "I drew Ida —gave→ Rosie and Ida —gave→ Sandwich.\nMm right, Jun wrapped Rosie in the scarf.\nI drew Jun —wrapped→ Rosie and Jun —wrapped in→ Scarf.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Ida ; draw-sketch subject=$literal.Jun",
-    "ms": 181,
+    "calls": "draw-sketch subject=$literal.Ida ; draw-sketch subject=$literal.Rosie ; draw-sketch subject=$literal.Jun",
+    "ms": 774,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
      "Brown dog",
      "Market Street",
+     "Back seat",
      "Student",
      "Jun",
      "Tag",
-     "Ida",
      "Rosie",
+     "Ida",
      "Sandwich",
      "Scarf"
     ],
@@ -3366,8 +3056,10 @@
      "Kemal > Night bus \"drive\"",
      "Brown dog > Night bus \"got on\"",
      "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\"",
      "Student > Brown dog \"found\"",
      "Jun > Tag \"read\"",
+     "Tag > Rosie \"said\"",
      "Ida > Rosie \"gave\"",
      "Ida > Sandwich \"gave\"",
      "Jun > Rosie \"wrapped\"",
@@ -3377,20 +3069,21 @@
    },
    {
     "say": "Nobody wanted to get off the bus that night.",
-    "reply": "Right then, Nobody wanted to get off the bus that night.",
+    "reply": "Mmm, I follow.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 85,
+    "ms": 238,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
      "Brown dog",
      "Market Street",
+     "Back seat",
      "Student",
      "Jun",
      "Tag",
-     "Ida",
      "Rosie",
+     "Ida",
      "Sandwich",
      "Scarf"
     ],
@@ -3398,8 +3091,10 @@
      "Kemal > Night bus \"drive\"",
      "Brown dog > Night bus \"got on\"",
      "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\"",
      "Student > Brown dog \"found\"",
      "Jun > Tag \"read\"",
+     "Tag > Rosie \"said\"",
      "Ida > Rosie \"gave\"",
      "Ida > Sandwich \"gave\"",
      "Jun > Rosie \"wrapped\"",
@@ -3409,20 +3104,21 @@
    },
    {
     "say": "I called the number on the tag. Mr Bryce answered the phone.",
-    "reply": "Hmm, I'm listening.",
-    "status": "chat",
-    "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 104,
+    "reply": "No change. Missing argument for question",
+    "status": "refused",
+    "calls": "",
+    "ms": 276,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
      "Brown dog",
      "Market Street",
+     "Back seat",
      "Student",
      "Jun",
      "Tag",
-     "Ida",
      "Rosie",
+     "Ida",
      "Sandwich",
      "Scarf"
     ],
@@ -3430,8 +3126,10 @@
      "Kemal > Night bus \"drive\"",
      "Brown dog > Night bus \"got on\"",
      "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\"",
      "Student > Brown dog \"found\"",
      "Jun > Tag \"read\"",
+     "Tag > Rosie \"said\"",
      "Ida > Rosie \"gave\"",
      "Ida > Sandwich \"gave\"",
      "Jun > Rosie \"wrapped\"",
@@ -3444,17 +3142,18 @@
     "reply": "I can’t find “Mr Bryce” on the drawing, so I left that unchanged.",
     "status": "answer",
     "calls": "draw-find query=$literal.Mr_20Bryce ; draw-ask problem=$issue.target",
-    "ms": 103,
+    "ms": 364,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
      "Brown dog",
      "Market Street",
+     "Back seat",
      "Student",
      "Jun",
      "Tag",
-     "Ida",
      "Rosie",
+     "Ida",
      "Sandwich",
      "Scarf"
     ],
@@ -3462,8 +3161,10 @@
      "Kemal > Night bus \"drive\"",
      "Brown dog > Night bus \"got on\"",
      "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\"",
      "Student > Brown dog \"found\"",
      "Jun > Tag \"read\"",
+     "Tag > Rosie \"said\"",
      "Ida > Rosie \"gave\"",
      "Ida > Sandwich \"gave\"",
      "Jun > Rosie \"wrapped\"",
@@ -3475,18 +3176,19 @@
     "say": "Mr Bryce waited at the depot. I drove the bus to the depot. Rosie jumped into the arms of Mr Bryce.",
     "reply": "I drew Mr Bryce —waited at→ Depot.\nI drew an arrow from “Rosie” to “Mr Bryce”.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Mr_20Bryce ; draw-find query=$literal.Rosie ; draw-find query=$literal.Mr_20Bryce ; draw-arrow from=$obj14 to=$obj21",
-    "ms": 351,
+    "calls": "draw-sketch subject=$literal.Mr_20Bryce ; draw-find query=$literal.Rosie ; draw-find query=$literal.Mr_20Bryce ; draw-arrow from=$obj15 to=$obj24",
+    "ms": 1359,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
      "Brown dog",
      "Market Street",
+     "Back seat",
      "Student",
      "Jun",
      "Tag",
-     "Ida",
      "Rosie",
+     "Ida",
      "Sandwich",
      "Scarf",
      "Mr Bryce",
@@ -3496,8 +3198,10 @@
      "Kemal > Night bus \"drive\"",
      "Brown dog > Night bus \"got on\"",
      "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\"",
      "Student > Brown dog \"found\"",
      "Jun > Tag \"read\"",
+     "Tag > Rosie \"said\"",
      "Ida > Rosie \"gave\"",
      "Ida > Sandwich \"gave\"",
      "Jun > Rosie \"wrapped\"",
@@ -3512,17 +3216,18 @@
     "reply": "I arranged the drawing as a ring.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.ring",
-    "ms": 147,
+    "ms": 595,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
      "Brown dog",
      "Market Street",
+     "Back seat",
      "Student",
      "Jun",
      "Tag",
-     "Ida",
      "Rosie",
+     "Ida",
      "Sandwich",
      "Scarf",
      "Mr Bryce",
@@ -3532,8 +3237,10 @@
      "Kemal > Night bus \"drive\"",
      "Brown dog > Night bus \"got on\"",
      "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\"",
      "Student > Brown dog \"found\"",
      "Jun > Tag \"read\"",
+     "Tag > Rosie \"said\"",
      "Ida > Rosie \"gave\"",
      "Ida > Sandwich \"gave\"",
      "Jun > Rosie \"wrapped\"",
@@ -3545,20 +3252,21 @@
    },
    {
     "say": "Jun and Ida rode home smiling, and Rosie now rides the number 9 with Mr Bryce every Friday.",
-    "reply": "Rosie now rides the number 9 with Mr Bryce every Friday, you mentioned.",
+    "reply": "Rosie now rides the number 9 with Mr Bryce every Friday, as you tell it.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 191,
+    "ms": 691,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
      "Brown dog",
      "Market Street",
+     "Back seat",
      "Student",
      "Jun",
      "Tag",
-     "Ida",
      "Rosie",
+     "Ida",
      "Sandwich",
      "Scarf",
      "Mr Bryce",
@@ -3568,8 +3276,10 @@
      "Kemal > Night bus \"drive\"",
      "Brown dog > Night bus \"got on\"",
      "Brown dog > Market Street \"got at\"",
+     "Brown dog > Back seat \"sat under\"",
      "Student > Brown dog \"found\"",
      "Jun > Tag \"read\"",
+     "Tag > Rosie \"said\"",
      "Ida > Rosie \"gave\"",
      "Ida > Sandwich \"gave\"",
      "Jun > Rosie \"wrapped\"",
@@ -3585,8 +3295,8 @@
     "say": "I'm Priya. I just started work at a small pottery in Wrenham.",
     "reply": "I drew Priya —started→ Work, Priya —started at→ Small pottery and Priya —started in→ Wrenham. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
-    "calls": "profile-infer axis=$axis.mentor score=$score.4 ; profile-infer axis=$axis.practical score=$score.4 ; draw-sketch subject=$literal.I",
-    "ms": 124,
+    "calls": "draw-sketch subject=$literal.I",
+    "ms": 367,
     "nodes": [
      "Priya",
      "Work",
@@ -3598,26 +3308,23 @@
      "Priya > Small pottery \"started at\"",
      "Priya > Wrenham \"started in\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4"
-    ]
+    "profile": []
    },
    {
     "say": "Gus owns the pottery. Gus gave me an apron. Wen showed me the wheel.",
-    "reply": "I drew Gus —owns→ Small pottery, Gus —gave→ Priya and Gus —gave→ Apron.\nContinue when you like.",
+    "reply": "I drew Gus —owns→ Small pottery, Gus —gave→ Priya and Gus —gave→ Apron.\nI drew Wen —showed→ Priya and Wen —showed→ Wheel.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Gus ; dialog-reply choice=$speech.ack source=$user",
-    "ms": 136,
+    "calls": "draw-sketch subject=$literal.Gus ; draw-sketch subject=$literal.Wen",
+    "ms": 520,
     "nodes": [
      "Priya",
      "Work",
      "Small pottery",
      "Wrenham",
      "Gus",
-     "Apron"
+     "Apron",
+     "Wen",
+     "Wheel"
     ],
     "arrows": [
      "Priya > Work \"started\"",
@@ -3625,21 +3332,18 @@
      "Priya > Wrenham \"started in\"",
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
-     "Gus > Apron \"gave\""
+     "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4"
-    ]
+    "profile": []
    },
    {
     "say": "I threw my first bowl. The bowl collapsed on the wheel. Moth the cat watched from the shelf.",
     "reply": "I drew Bowl —collapsed on→ Wheel.\nI drew Moth cat —watched from→ Shelf.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.The_20bowl ; profile-infer axis=$axis.initiative score=$score.4 ; draw-sketch subject=$literal.the_20cat",
-    "ms": 188,
+    "calls": "draw-sketch subject=$literal.The_20bowl ; draw-sketch subject=$literal.the_20cat",
+    "ms": 423,
     "nodes": [
      "Priya",
      "Work",
@@ -3647,8 +3351,9 @@
      "Wrenham",
      "Gus",
      "Apron",
-     "Bowl",
+     "Wen",
      "Wheel",
+     "Bowl",
      "Moth cat",
      "Shelf"
     ],
@@ -3659,25 +3364,19 @@
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
      "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\"",
      "Bowl > Wheel \"collapsed on\"",
      "Moth cat > Shelf \"watched from\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Make Wen blue.",
-    "reply": "I can’t find “Wen” on the drawing, so I left that unchanged.",
-    "status": "answer",
-    "calls": "draw-find query=$literal.Wen ; draw-ask problem=$issue.target",
-    "ms": 101,
+    "reply": "I made “Wen” blue.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Wen ; draw-set target=$obj13 property=$p.colour value=$literal.blue",
+    "ms": 210,
     "nodes": [
      "Priya",
      "Work",
@@ -3685,8 +3384,9 @@
      "Wrenham",
      "Gus",
      "Apron",
-     "Bowl",
+     "Wen [blue]",
      "Wheel",
+     "Bowl",
      "Moth cat",
      "Shelf"
     ],
@@ -3697,25 +3397,19 @@
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
      "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\"",
      "Bowl > Wheel \"collapsed on\"",
      "Moth cat > Shelf \"watched from\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Stop drawing what I say.",
     "reply": "I will not draw from what you tell me. Say “draw what I say” to switch it back on.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 78,
+    "ms": 246,
     "nodes": [
      "Priya",
      "Work",
@@ -3723,8 +3417,9 @@
      "Wrenham",
      "Gus",
      "Apron",
-     "Bowl",
+     "Wen [blue]",
      "Wheel",
+     "Bowl",
      "Moth cat",
      "Shelf"
     ],
@@ -3735,25 +3430,19 @@
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
      "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\"",
      "Bowl > Wheel \"collapsed on\"",
      "Moth cat > Shelf \"watched from\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "I wanted to run home and hide, really.",
-    "reply": "Hmm, I follow.",
+    "reply": "Right, keep it going.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 60,
+    "ms": 224,
     "nodes": [
      "Priya",
      "Work",
@@ -3761,8 +3450,9 @@
      "Wrenham",
      "Gus",
      "Apron",
-     "Bowl",
+     "Wen [blue]",
      "Wheel",
+     "Bowl",
      "Moth cat",
      "Shelf"
     ],
@@ -3773,25 +3463,19 @@
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
      "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\"",
      "Bowl > Wheel \"collapsed on\"",
      "Moth cat > Shelf \"watched from\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Draw what I say again.",
     "reply": "I will draw what you tell me.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 82,
+    "ms": 261,
     "nodes": [
      "Priya",
      "Work",
@@ -3799,8 +3483,9 @@
      "Wrenham",
      "Gus",
      "Apron",
-     "Bowl",
+     "Wen [blue]",
      "Wheel",
+     "Bowl",
      "Moth cat",
      "Shelf"
     ],
@@ -3811,25 +3496,19 @@
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
      "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\"",
      "Bowl > Wheel \"collapsed on\"",
      "Moth cat > Shelf \"watched from\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Wen pressed the clay with her thumbs. I threw a second bowl. Gus put the bowl in the kiln.",
-    "reply": "I drew Wen —pressed→ Clay and Wen —pressed with→ Thumbs.\nMhm, right.\nI drew Gus —put→ Bowl and Gus —put in→ Kiln.",
+    "reply": "I drew Wen —pressed→ Clay and Wen —pressed with→ Thumbs.\nI drew Priya —threw→ Bowl.\nI drew Gus —put→ Bowl and Gus —put in→ Kiln.",
     "status": "changed",
-    "calls": "draw-sketch subject=$literal.Wen ; draw-sketch subject=$literal.bowl ; profile-infer axis=$axis.initiative score=$score.4 ; draw-sketch subject=$literal.Gus",
-    "ms": 364,
+    "calls": "draw-sketch subject=$literal.Wen ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Gus",
+    "ms": 1443,
     "nodes": [
      "Priya",
      "Work",
@@ -3837,11 +3516,11 @@
      "Wrenham",
      "Gus",
      "Apron",
-     "Bowl",
+     "Wen [blue]",
      "Wheel",
+     "Bowl",
      "Moth cat",
      "Shelf",
-     "Wen",
      "Clay",
      "Thumbs",
      "Kiln"
@@ -3853,32 +3532,24 @@
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
      "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\"",
      "Bowl > Wheel \"collapsed on\"",
      "Moth cat > Shelf \"watched from\"",
      "Wen > Clay \"pressed\"",
      "Wen > Thumbs \"pressed with\"",
+     "Priya > Bowl \"threw\"",
      "Gus > Bowl \"put\"",
      "Gus > Kiln \"put in\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Make Gus bigger.",
     "reply": "I made “Gus” bigger.",
     "status": "changed",
     "calls": "draw-find query=$literal.Gus ; draw-scale target=$obj8 direction=$p.grow",
-    "ms": 127,
+    "ms": 445,
     "nodes": [
      "Priya",
      "Work",
@@ -3886,11 +3557,11 @@
      "Wrenham",
      "Gus",
      "Apron",
-     "Bowl",
+     "Wen [blue]",
      "Wheel",
+     "Bowl",
      "Moth cat",
      "Shelf",
-     "Wen",
      "Clay",
      "Thumbs",
      "Kiln"
@@ -3902,32 +3573,24 @@
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
      "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\"",
      "Bowl > Wheel \"collapsed on\"",
      "Moth cat > Shelf \"watched from\"",
      "Wen > Clay \"pressed\"",
      "Wen > Thumbs \"pressed with\"",
+     "Priya > Bowl \"threw\"",
      "Gus > Bowl \"put\"",
      "Gus > Kiln \"put in\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Arrange everything as an oval.",
-    "reply": "I arranged the drawing as a oval.",
+    "reply": "I arranged the drawing as an oval.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.oval",
-    "ms": 173,
+    "ms": 692,
     "nodes": [
      "Priya",
      "Work",
@@ -3935,11 +3598,11 @@
      "Wrenham",
      "Gus",
      "Apron",
-     "Bowl",
+     "Wen [blue]",
      "Wheel",
+     "Bowl",
      "Moth cat",
      "Shelf",
-     "Wen",
      "Clay",
      "Thumbs",
      "Kiln"
@@ -3951,32 +3614,24 @@
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
      "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\"",
      "Bowl > Wheel \"collapsed on\"",
      "Moth cat > Shelf \"watched from\"",
      "Wen > Clay \"pressed\"",
      "Wen > Thumbs \"pressed with\"",
+     "Priya > Bowl \"threw\"",
      "Gus > Bowl \"put\"",
      "Gus > Kiln \"put in\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    },
    {
     "say": "Gus put my wonky bowl on the shelf, and Moth sleeps in it every afternoon.",
-    "reply": "Moth sleeps in it every afternoon, yep.",
+    "reply": "Yup, Moth sleeps in it every afternoon.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 157,
+    "ms": 544,
     "nodes": [
      "Priya",
      "Work",
@@ -3984,11 +3639,11 @@
      "Wrenham",
      "Gus",
      "Apron",
-     "Bowl",
+     "Wen [blue]",
      "Wheel",
+     "Bowl",
      "Moth cat",
      "Shelf",
-     "Wen",
      "Clay",
      "Thumbs",
      "Kiln"
@@ -4000,34 +3655,26 @@
      "Gus > Small pottery \"owns\"",
      "Gus > Priya \"gave\"",
      "Gus > Apron \"gave\"",
+     "Wen > Priya \"showed\"",
+     "Wen > Wheel \"showed\"",
      "Bowl > Wheel \"collapsed on\"",
      "Moth cat > Shelf \"watched from\"",
      "Wen > Clay \"pressed\"",
      "Wen > Thumbs \"pressed with\"",
+     "Priya > Bowl \"threw\"",
      "Gus > Bowl \"put\"",
      "Gus > Kiln \"put in\""
     ],
-    "profile": [
-     "mentor 4",
-     "practical 4",
-     "initiative 4",
-     "helping 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4",
-     "initiative 4",
-     "product 4",
-     "enterprise 4"
-    ]
+    "profile": []
    }
   ]
  ],
  "model": {
-  "build": "cf5821999fc88250",
+  "build": "704ab24696ac512d",
   "joint": {
    "version": "starts162",
-   "sha256": "90f479d1dfe1e5059de325ab4d617c565a72514418385605d076dd1358564684",
-   "bytes": 4976703,
+   "sha256": "998e4f0d616f5e5a03748a8bd86d17eaa060018f0ae244b45d977ff867d57be5",
+   "bytes": 4976866,
    "positions": 4096,
    "partition": "boundary92",
    "parameterRules": {

@@ -9,7 +9,10 @@ function classify(c,item,key){
   const colour=field(vocabulary.colour,key)??key
   if(Object.hasOwn(c.ink,colour))return {property:'colour',value:colour}
   if(item.kind==='node'){
-    const shape=field(vocabulary.shape,key)??key
+    // A shape said in the plural is that shape: "turn them all into circles". The written requests say it so, and
+    // the rows built from them were dropped, so that no fit had seen it (25 December).
+    const plain=field(vocabulary.shape,key)??key
+    const shape=Object.hasOwn(c.book.shape,plain)?plain:[plain.slice(0,-1),plain.slice(0,-2)].find(k=>plain.endsWith('s')&&Object.hasOwn(c.book.shape,k))??plain
     if(Object.hasOwn(c.book.shape,shape))return {property:'shape',value:shape}
     const scale=c.parameterRules?.property?field(vocabulary.size,key)??key:key
     if(Object.hasOwn(c.book.scale,scale))return {property:'size',value:scale}
@@ -35,7 +38,9 @@ export function propertyParameters(c,scene,a,context){
     choices.push({...value,parts})
     if(pair)i++
   }
-  const keep=reason=>note('property',a,scope,'hint',{property:a.property,value:a.value},[],reason,'weak')
+  // The word the policy pointed at is kept as the value it names: "diamonds", already read for another node of the
+  // same message, is a diamond for this one too. Kept as written, it was no shape, and such rows were dropped.
+  const keep=reason=>note('property',a,scope,'hint',{property:a.property,value:hint?.property===a.property?hint.value:a.value},[],reason,'weak')
   const refuse=(reason,parts)=>question(note('property',a,scope,'ask',undefined,parts,reason),
     'Which property should I change on '+(item.label||item.kind)+', and to what value?')
   const matching=choices.filter(x=>x.parts.some(p=>markers.includes(p)))
