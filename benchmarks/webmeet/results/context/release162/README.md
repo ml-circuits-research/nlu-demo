@@ -2,7 +2,19 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 2.2.171**, published on 25 December at 08:40 (build `11210d17b0fb3b66`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
+**wireVSS 2.2.172**, published on 25 December at 09:12 (build `b145a47d52f9cc0d`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
+
+## 2.2.172, 25 December, 09:12
+
+The same fitted model once more, as the archive `90f479d1dfe1`: the tensors of `ee5c6c1137fe` byte for byte with the number of version 11 of execution.
+
+- **The reply to an edit is a sentence** (owner: "node gather dust." reads badly): "I added “Billing”.", "I drew an arrow from “Billing” to “Dina”.", "I made “Mila” gold.", "I arranged the drawing as a ring.", "I drew Dina —lit→ Lamp and Dina —lit on→ Pier.". The sentence is read from the drawing before and after the edit. The policy is shown the result of its own call, so a few calls move with the wording: of about 1,700 development messages 48 have other calls; whole drawings 887 for 885 of 1,349, a node that should stay gone 13 for 13, the stories, the appended and the negated measures equal.
+- **Each part of a message is shown when it is ready**: its reply where the whole reply will stand, its drawing on the board, while the later parts are worked on (owner: six sentences took 28 seconds on a phone and nothing was seen before the end). The session still adopts the whole message once, at the end; a part that waits for consent is not drawn early.
+- **A name that the message does not give is refused.** In stories of several sentences that end with one person acting on another the model renamed the second after the first: "… Leo hugged Biscuit." renamed Biscuit to Leo, in 2 of 4 such messages. The rename tool refuses a name that another node carries and a name that is the subject of a clause acting on the node: "That tells what “Leo” did to “Biscuit”, so I renamed nothing."
+
+Checked: the 117,070 taught rows replay through the rename rules with none refused. In headless Chromium on the staged files: the ten replay stories reach 129 nodes and 123 arrows with a profile score in 9 stories of 10, no message refused, no rename, deletion or clearing; nothing drawn from talk with the box unticked; a message of six sentences shows one, two and three finished parts with 5, 9 and 13 elements on the board before its reply; a finger drag; no page error.
+
+**Not in this build:** the box said by its name and a layout figure taken for a node shape need a newly fitted model; "all nodes" changes five or six nodes at most.
 
 ## 2.2.171, 25 December, 08:40
 

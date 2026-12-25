@@ -101,7 +101,7 @@ function open(p){
   p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker(selected==='twice-wireVSS-ee5c6c1137fe'?'./worker-d36931286ad936cd.mjs?v=47cff2984b5e3813':'./worker.mjs?v=a4be980853281172',{type:'module'})
+  const worker=p.worker=new Worker(selected==='twice-wireVSS-90f479d1dfe1'?'./worker-bfe2523075186e5f.mjs?v=b914b6d38cb622f7':'./worker.mjs?v=a4be980853281172',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null

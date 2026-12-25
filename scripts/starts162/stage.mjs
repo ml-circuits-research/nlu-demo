@@ -14,15 +14,15 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='8beef4f849d47060d5e07f05002da83e87aa52ad'
-const archive='ee5c6c1137fe3ef98874d82c05e0106d1b54957d625304845d710108ebb2115d'
+const policy='282c1ab6c9bccb06aa28534a21b6b7a42c74300d'
+const archive='90f479d1dfe1e5059de325ab4d617c565a72514418385605d076dd1358564684'
 const release='starts162'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='2.2.171'
+const shown='2.2.172'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
@@ -173,6 +173,21 @@ await update(loader,code=>{
 await update(join(lib,'studio.mjs'),code=>{
   code=replace(code,"canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||''}","canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||'',sketching:!s.story?.off}")
   code=replace(code,"  return {reset,respond,snapshot,saveWorld:()=>dump(c,s),","  return {reset,respond,snapshot,setSketching(on){s={...s,story:{...s.story,off:!on}};return snapshot()},saveWorld:()=>dump(c,s),")
+  // Each part of a message is reported when it is ready: see the note on the page further down.
+  code=replace(code,
+  "      result=model.mode==='apiLLM'?await model.run(runtime,s,syntax,text):await model.run(runtime,s,syntax)\n",
+  "      runtime.progress=expected||model.mode==='apiLLM'?null:({part,of,result:r})=>{\n"+
+  "        let board\n"+
+  "        if(!r.error&&!r.cancelled&&!r.consent&&r.session){\n"+
+  "          const keep=s\n"+
+  "          s=r.session\n"+
+  "          try{board=snapshot()}catch{}finally{s=keep}\n"+
+  "        }\n"+
+  "        const said=r.error?r.response||r.error:r.interviewQuestion&&r.presentation?.body!==undefined?r.presentation.body:r.presentation?.text??r.response??''\n"+
+  "        stage({part:{index:part,of,text:said,board}})\n"+
+  "      }\n"+
+  "      try{result=model.mode==='apiLLM'?await model.run(runtime,s,syntax,text):await model.run(runtime,s,syntax)}\n"+
+  "      finally{runtime.progress=null}\n")
   // A gesture that the editor refused is answered with the editor's reason, "Crating and Kiln would overlap.",
   // where it has one; a node dragged onto another was answered with the words of a wrong prediction.
   return replace(code,"  if(!ok)throw Error('The prediction did not match the requested board action.')",
@@ -365,6 +380,27 @@ await update(join(docs,'examples.json'),s=>{
 // about people of the story and a figure at the end (owner, 24 December: more spectacular and more coherent, no
 // requests about nodes that are not there). Written by Opus 5.5 and run on the loader path with this archive.
 await writeFile(join(docs,'demos.json'),await readFile(new URL('./demos.json',import.meta.url)))
+// Each part of a message is shown when it is ready: its reply in the place where the whole reply will stand, and
+// its drawing on the board, while the later parts are still worked on (owner, 25 December: six sentences took 28
+// seconds on a phone and nothing was seen before the end). The policy reports each part it has finished
+// (models/common/circuit-policy.mjs, runtime.progress). What is shown is a view of that part's own result; the
+// session adopts the whole message once, at the end, as before, and a part that waits for consent is not drawn.
+await update(join(docs,'worker.mjs'),code=>replace(code,"const stage=message=>postMessage({type:'stage',message})",
+  "const stage=message=>postMessage(typeof message==='string'?{type:'stage',message}:{type:'part',...message.part})"))
+await update(join(docs,'chat.mjs'),code=>replace(code,"    if(data.type==='stage'){state(data.message+'…',true);return}\n",
+  "    if(data.type==='stage'){state(data.message+'…',true);return}\n"+
+  "    if(data.type==='part'){\n"+
+  "      if(waiting?.pending&&data.index<data.of){\n"+
+  "        if(data.text){\n"+
+  "          const line=node('p',data.text,'part')\n"+
+  "          line.dir='auto'\n"+
+  "          waiting.pending.insertBefore(line,waiting.pending.lastElementChild)\n"+
+  "        }\n"+
+  "        if(data.board)board.paint(data.board,false)\n"+
+  "        scroll()\n"+
+  "      }\n"+
+  "      return\n"+
+  "    }\n"))
 // Each reply shows how long the visitor waited for it, in seconds, under the reply itself, and while the page works
 // a counter runs where the reply will stand. The status line showed the time of the last reply in milliseconds,
 // once for the whole chat (owner, 24 December); beside the name of the model the time read as that of the
@@ -433,6 +469,7 @@ await update(join(docs,'chat.css'),s=>replace(s,'#hit-map{width:96%;height:96%;o
   '#auto-draw input{width:16px;height:16px;margin:0;accent-color:var(--deep)}\n'+
   '.reply>.took{display:block;font-size:.78rem;opacity:.6;margin:-8px 0 12px;font-variant-numeric:tabular-nums}\n'+
   '.reply.pending>.took{margin:0 0 12px;opacity:.8}\n'+
+  '.reply.pending>p.part{margin:0 0 6px;font-size:1rem;opacity:.8;white-space:pre-wrap}\n'+
   '.board-tools button.icon{padding:7px 9px;line-height:0}\n'+
   '.board-tools svg.ic{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}\n'+
   '#undo .i-cancel,#undo.cancel .i-undo{display:none}\n#undo.cancel .i-cancel{display:block}'))

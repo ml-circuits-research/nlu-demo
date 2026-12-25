@@ -188,6 +188,7 @@ aside{flex-wrap:wrap}
 #auto-draw input{width:16px;height:16px;margin:0;accent-color:var(--deep)}
 .reply>.took{display:block;font-size:.78rem;opacity:.6;margin:-8px 0 12px;font-variant-numeric:tabular-nums}
 .reply.pending>.took{margin:0 0 12px;opacity:.8}
+.reply.pending>p.part{margin:0 0 6px;font-size:1rem;opacity:.8;white-space:pre-wrap}
 .board-tools button.icon{padding:7px 9px;line-height:0}
 .board-tools svg.ic{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #undo .i-cancel,#undo.cancel .i-undo{display:none}

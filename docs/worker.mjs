@@ -1,6 +1,6 @@
-import {createSession} from './session.mjs?v=7763910c247916d5'
+import {createSession} from './session.mjs?v=0638c67dff3cfec4'
 let session
-const stage=message=>postMessage({type:'stage',message})
+const stage=message=>postMessage(typeof message==='string'?{type:'stage',message}:{type:'part',...message.part})
 self.onmessage=async ({data})=>{
   try {
     if(data.type==='open') {

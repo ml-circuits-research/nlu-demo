@@ -34,7 +34,18 @@ export async function createStudio({active,parse,stage,seed,api,limits}){
     let result,calls='',modelInvoked=false
     try{
       const syntax=input.map((sop,i)=>reading(parse,sop,input.coordinates?.[i]))
-      result=model.mode==='apiLLM'?await model.run(runtime,s,syntax,text):await model.run(runtime,s,syntax)
+      runtime.progress=expected||model.mode==='apiLLM'?null:({part,of,result:r})=>{
+        let board
+        if(!r.error&&!r.cancelled&&!r.consent&&r.session){
+          const keep=s
+          s=r.session
+          try{board=snapshot()}catch{}finally{s=keep}
+        }
+        const said=r.error?r.response||r.error:r.interviewQuestion&&r.presentation?.body!==undefined?r.presentation.body:r.presentation?.text??r.response??''
+        stage({part:{index:part,of,text:said,board}})
+      }
+      try{result=model.mode==='apiLLM'?await model.run(runtime,s,syntax,text):await model.run(runtime,s,syntax)}
+      finally{runtime.progress=null}
       modelInvoked=!!result.decisions||model.mode==='apiLLM'&&!!result.apiLines?.length
       if(!modelInvoked)throw Error(result.error||'No model decision was made.')
       if(!result.error&&expected)validateGesture(before,result,expected)
