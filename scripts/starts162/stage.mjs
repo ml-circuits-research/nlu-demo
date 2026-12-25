@@ -14,15 +14,15 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='7b6efe16b9aee1f687096d7920491dcd56037b7c'
-const archive='0f33617af388aacf3b7616ba307040af87afe44af5c220d005d7b89d660c2ded'
+const policy='b3c81531497db3f4705fce02e783cd07752c2751'
+const archive='ee5c6c1137fe3ef98874d82c05e0106d1b54957d625304845d710108ebb2115d'
 const release='starts162'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='2.1.169'
+const shown='2.2.170'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
@@ -171,7 +171,7 @@ await update(join(lib,'studio.mjs'),code=>{
   // A gesture that the editor refused is answered with the editor's reason, "Crating and Kiln would overlap.",
   // where it has one; a node dragged onto another was answered with the words of a wrong prediction.
   return replace(code,"  if(!ok)throw Error('The prediction did not match the requested board action.')",
-    "  const refused=result.receipts?.find(r=>r.issue&&r.status==='failed')?.issue\n"+
+    "  const refused=result.receipts?.find(r=>r.issue&&r.status==='failed')?.issue??result.circuits?.find(c=>c.error)?.error\n"+
     "  if(!ok)throw Error(refused||'The prediction did not match the requested board action.')")
 })
 await update(join(docs,'worker.mjs'),code=>replace(code,"    } else if(data.type==='ask') {","    } else if(data.type==='setting') {\n      postMessage({type:'setting',board:session.setSketching?session.setSketching(data.sketching):session.snapshot?.()})\n    } else if(data.type==='ask') {"))

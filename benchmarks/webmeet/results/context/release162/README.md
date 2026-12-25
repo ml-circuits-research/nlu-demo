@@ -2,7 +2,27 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 2.1.169**, published at 23:50 (build `a5b3ed56a6a15a82`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31. toolVSS · joint100 is unchanged.
+**wireVSS 2.2.170**, published on 25 December at 02:00 (build `67c3d44e930247cc`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
+
+## 2.2.170, 25 December, 02:00
+
+A newly fitted model, `ee5c6c1137fe`, version 10 of execution, with the tools of the night.
+
+- **The profile is filled again, and a story is still drawn** (owner, 24 December, 20:40: the profile was not filled). A sentence in which the teller speaks of himself is drawn and scored in the same message; with a question of the interview open it also closes it and asks the next, one question a message. In the ten replay stories on the staged page: 129 nodes and 122 arrows for 127 and 118, a profile score in 9 stories of 10 (76 scores) for none, no message refused for 2, no rename, deletion or clearing.
+  Two fits before this one read well on every development set and failed on the page: one filled the profile and stopped drawing the story, the other drew 44 nodes for 127. The cause was the same. Every training row started from an empty interview or from one fresh question, and on the page the interview goes on from message to message. A row now starts from the interview that the earlier messages of its conversation left. The replay stories are run on the loader path before any other measure of a fit (`stories.mjs` of wireVM-webmeet).
+- **The replies of acknowledgement vary** (owner, 23:05: "I see" at every reply). Instead of four wordings in turn: 182 plain wordings, 40 that leave room to go on, and the visitor's own statement said back in the second person with a word before or after it: "Ah okay, you need a coffee first.", "Your sister Hana doesn't like the bees, yes." None comes twice in a conversation before all have come. Written by Opus 5.5, 119 of 420 lines taken out by hand; the model was fitted with them.
+- **Deletions nobody asked for** (review of 25 December, 00:30: a layout of two or three named nodes was done in none of eight hidden messages and deleted nodes in two). A node that a message looked up to arrange is not deleted by it; beside a layout, a node that the message does not look up, name or point back at is not deleted; a part of the drawing arranged onto other nodes moves to the nearest free place instead of being refused.
+- **Smaller things**: a shape that would stand on its neighbour lays the drawing out again ("Turn Old Pell into a star." was refused); a drag writes first the move that keeps the node clear of the others, and a drag onto another node is answered with the reason, "Crating and Kiln would overlap."; an arrow sign between two names is an arrow: 110 earlier training rows that taught it as a rename are left out (owner, 25 December: resolve contradictions by logic).
+
+Development sets, 2.1.169 → 2.2.170, loader path: scores 86 · 68 · 55 · 52 · 51 · 83 → 86 · 71 · 55 · 51 · 50 · 81; whole drawings 884 → 885 of 1,349; a node that should stay gone or renamed 13 → 13 of 1,049; sketches 44 → 48 of 80, unasked ones 9 → 8; Knowledge single 215 of 215 both; **Knowledge mixed with personal facts 79 → 124 of 124**; transfer 120 → 123 of 144. The six earlier decomposition sets lose one to three cases of 100 each, and their messages with an unasked change go from 129 to 141 of 600. Negations on 89 development conversations: exact 44 → 43, the excluded change made 8 → 7.
+
+In headless Chromium on the staged files, at 390 and 900 pixels: the replay stories as above; the Profile tab shows 8 of 54 dimensions after a story of six messages; the Auto-draw box; a finger drag; a ring and a tree fill the board of a phone; no page error.
+
+**Not in this build:**
+- "All nodes except X" in unusual words (exact in none of 12 development conversations; the tool protects the excepted node), and the Auto-draw box said by its name (9 of 18).
+- A sentence said back keeps a capital on its first noun ("So, Arrows go from …"), because a name cannot be told from a noun there.
+- A group said by a property ("the rest", "odd nodes"); personal facts outside mixed Knowledge.
+- The examples named "Next:" need the drawing of the example before them.
 
 ## 2.1.169, 23:50
 

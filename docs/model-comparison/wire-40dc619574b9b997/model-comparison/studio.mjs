@@ -85,5 +85,6 @@ function validateGesture(before,result,request){
     kind==='arrow'?added.some(o=>o.start===request.target&&o.end===request.to):
     kind==='node'?added.some(o=>o.kind==='node'&&o.label===request.label&&(!request.shape||o.shape===request.shape)):
     result.calls.some(c=>c.type==='tool.draw-'+kind&&(!request.target||Object.values(c.args).includes(request.target)))
-  if(!ok)throw Error('The prediction did not match the requested board action.')
+  const refused=result.receipts?.find(r=>r.issue&&r.status==='failed')?.issue??result.circuits?.find(c=>c.error)?.error
+  if(!ok)throw Error(refused||'The prediction did not match the requested board action.')
 }

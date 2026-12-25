@@ -91,6 +91,12 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
       resolveReference(c,scene,a.query,focus,scope,{type:'tool.draw-find',args,mem,evidence})
     // The name that was looked for in vain stays with the empty result.
     matches=c.statesMisses&&result.status==='missing'?Object.assign([],{missed:a.query}):result.objects
+    // What this part of the message has looked up, for the rule on a deletion after a layout (parameters/index.mjs).
+    // Looked up again after the layout, a node is looked up for something else.
+    if(scope){
+      scope.lookups=[...(scope.lookups??[]),...matches]
+      for(const k of matches)scope.arrangedLookups?.delete(k)
+    }
     response=[...matches].map(k=>item(k).label||item(k).kind+' '+k).join(', ')||'No match.'
     add('outcome',ref('by',by),ref('revision',revision),atom('status',result.status),
         ...matches.map(k=>ref('object',k)),...result.basis.map(reason=>str('basis',reason)),
@@ -175,7 +181,15 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         check(c.extensions,'Sketch unavailable')
         // Switched off: the message is heard and nothing is drawn. No refusal: the policy did what it does.
         if(story?.off){
-          answer('Noted. I am not drawing from what you tell me.','unchanged')
+          // From version 10 the words of having heard change with every reply; the first one says why nothing
+          // is drawn.
+          let heard='Noted. I am not drawing from what you tell me.'
+          if(c.variedReplies&&c.acknowledge){
+            const made=c.acknowledge(story,scope?.sentences??[])
+            heard=story.offSaid?made.wording:made.wording+' I am not drawing from what you tell me.'
+            story={...made.story,offSaid:true}
+          }
+          answer(heard,'unchanged')
           return {scene,focus,pending,revision,matches,history,response,svg,story}
         }
         const {named,relations}=told(scope?.sentences??[],a.subject)
@@ -215,7 +229,13 @@ export function draw({c,s,op,args,a,by,id,add,put,mem,evidence,same,scope,regist
         }
         // Nothing new to draw about this subject: heard, and the drawing stays as it is.
         if(scene===old){
-          answer('Noted.','unchanged')
+          let heard='Noted.'
+          if(c.variedReplies&&c.acknowledge){
+            const made=c.acknowledge(story,scope?.sentences??[])
+            heard=made.wording
+            story=made.story
+          }
+          answer(heard,'unchanged')
           return {scene,focus,pending,revision,matches,history,response,svg,story}
         }
         // The layout that fits what is drawn, unless the visitor placed the nodes or chose a figure.

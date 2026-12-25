@@ -183,6 +183,22 @@ function untangled(c,seq,objects,axis){
   seq.forEach((o,i)=>{order[at[i]]=o})
   return order
 }
+// The arranged nodes, all moved by the same step, to the nearest place where none of them stands on a node that
+// was not arranged: straight down first, then right, up, left and the diagonals, further at every round.
+function cleared(c,placed,objects){
+  const ids=new Set(placed.map(o=>o.id)),box=(o,dx=0,dy=0)=>{
+    const [w,h]=dimensions(c,o)
+    return [o.x+dx-Math.floor(w/2),o.y+dy-Math.floor(h/2),o.x+dx+Math.ceil(w/2),o.y+dy+Math.ceil(h/2)]
+  }
+  const others=objects.filter(o=>o.kind==='node'&&!ids.has(o.id)).map(o=>box(o))
+  const free=(dx,dy)=>placed.every(o=>{const p=box(o,dx,dy);return others.every(q=>p[2]+8<=q[0]||q[2]+8<=p[0]||p[3]+8<=q[1]||q[3]+8<=p[1])})
+  if(free(0,0))return placed
+  for(let k=1;k<=120;k++)for(const [sx,sy] of [[0,1],[1,0],[0,-1],[-1,0],[1,1],[-1,1],[1,-1],[-1,-1]]){
+    const dx=sx*k*60,dy=sy*k*60
+    if(free(dx,dy))return placed.map(o=>({...o,x:o.x+dx,y:o.y+dy}))
+  }
+  return placed
+}
 // The preset is part of the scene, so a failed transaction, undo or redo restores
 // both geometry and placement policy. Never feed a hidden action to the predictor.
 function positionNew(c,scene,ordered,item){
@@ -221,10 +237,17 @@ export function edit(config,scene,op,a,newInTurn=false){
   const reshaped=newInTurn&&op==='set'&&a.property==='shape'
   const graphChange=['tree','flow'].includes(axis)&&['arrow','redirect','reconnect','reverse'].includes(op)
   const layout={axis,order,manual:!!(manual||moved)}
+  // From version 10 of execution: a shape or a size that makes a node stand on another lays the drawing out
+  // again by its layout, where the visitor has not placed the nodes by hand. Before, the change was refused:
+  // "Turn Old Pell into a star." "Old Pell and Ines would overlap."
+  const crowded=config.reshapeArranges&&!layout.manual&&['set','scale','stretch','dimensions'].includes(op)&&(()=>{
+    const boxes=[...remaining.values()].map(o=>{const [w,h]=dimensions(config,o);return [o.x-Math.floor(w/2),o.y-Math.floor(h/2),o.x+Math.ceil(w/2),o.y+Math.ceil(h/2)]})
+    return boxes.some((p,i)=>boxes.slice(0,i).some(q=>!(p[2]+8<=q[0]||q[2]+8<=p[0]||p[3]+8<=q[1]||q[3]+8<=p[1])))
+  })()
   let objects=next.objects
-  if(order.length>=2&&(added||reshaped||graphChange&&!layout.manual)){
+  if(order.length>=2&&(added||reshaped||crowded||graphChange&&!layout.manual)){
     const seq=order.map(k=>remaining.get(k))
-    const appendOnly=layout.manual||axis==='row'||axis==='column'
+    const appendOnly=!crowded&&(layout.manual||axis==='row'||axis==='column')
     const positions=appendOnly?[positionNew(config,next,seq,remaining.get(focus))]:
       arrange(config,seq,objects,axis)
     const placed=new Map(positions.map(o=>[o.id,o]))
@@ -305,7 +328,11 @@ function apply(config,scene,op,a){
     // The whole drawing laid out anew takes the order with the fewest arrows over each other; a part of it that
     // the request names keeps the order of the request.
     const members=whole&&config.layoutOrder?untangled(config,seq,objects,a.axis):seq
-    const [result,focus]=seq.length<2?[next({}),seq[0]?.id??'']:update(arrange(config,members,objects,a.axis))
+    // From version 10: a part of the drawing arranged where other nodes stand is moved, as it is, to the nearest
+    // free place. Before, "put Kiln and Orders in a row" was refused whenever the row met a node left out.
+    const placed=seq.length<2?[]:!whole&&config.reshapeArranges?cleared(config,arrange(config,members,objects,a.axis),objects):
+      arrange(config,members,objects,a.axis)
+    const [result,focus]=seq.length<2?[next({}),seq[0]?.id??'']:update(placed)
     if(!scene.layout)return [result,focus]
     const layout=whole?{axis:a.axis,order:members.map(o=>o.id),manual:false}:{...scene.layout,manual:true}
     return [{...result,layout},focus]

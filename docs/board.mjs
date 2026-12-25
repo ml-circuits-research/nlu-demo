@@ -1,7 +1,7 @@
 import {handles} from './handles.mjs?v=e1e0938c2017f155'
 import {floating} from './floating.mjs?v=97587430c8c729ae'
 import {inspector,picker,legend} from './properties.mjs?v=475ca6e61a45b1aa'
-import {intent} from './model-comparison/wireVMTools/diagram/intent.mjs?v=c9ee1d77cd65cf9c'
+import {intent} from './model-comparison/wireVMTools/diagram/intent.mjs?v=42c0940dd17eec08'
 
 const el=id=>document.getElementById(id)
 const ns='http://www.w3.org/2000/svg'
