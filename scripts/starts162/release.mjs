@@ -8,13 +8,13 @@ import {inventory} from '../staging99/release.mjs'
 
 const pages=resolve(import.meta.dirname,'../../docs')
 // The build that was checked, the site it replaces, and the archive of the policy.
-const version='b145a47d52f9cc0d'
-const site='5681ccd8ffa84a755a29338368d446c13a6c6e0d54035ffef99d32eea6f49aa9'
+const version='cf5821999fc88250'
+const site='f8977641a98b57d7364cdc274e2c0454639cee577a848ad2c65d60499cc15e0c'
 const baseline='b2b5a34caa5f99f11684037df1fdce7c03e2a593562d0c384d9450819a2d938d'
-const sources='eeeedd69cbf23f290752b4fb7273ae6317636d3f818b8564db6784912bebbb97'
+const sources='4c49f9bd3598cbc7075e37d0e00827ff611b32a67c3ffed71b872a8ac2f40b2e'
 const weights='90f479d1dfe1e5059de325ab4d617c565a72514418385605d076dd1358564684'
-// The build that the site may hold when this one is activated: 2.2.171, of 25 December, 08:40. Its own folder, worker and archive are retired in place of those of the baseline.
-const previous={site:'c2ac7d3255e1f493c1955d7346f6858b82b5bbe6477e8a92b25ddd17c4786673',retired:['wire-d36931286ad936cd','worker-d36931286ad936cd.mjs','build/twice-wireVSS-ee5c6c1137fe.zip']}
+// The build that the site may hold when this one is activated: 2.2.172, of 25 December, 09:12. Its own folder and worker are retired in place of those of the baseline; the archive is the same and stays.
+const previous={site:'5681ccd8ffa84a755a29338368d446c13a6c6e0d54035ffef99d32eea6f49aa9',retired:['wire-bfe2523075186e5f','worker-bfe2523075186e5f.mjs']}
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const digest=map=>hash(JSON.stringify(map))
 const json=async path=>JSON.parse(await readFile(path,'utf8'))

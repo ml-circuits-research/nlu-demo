@@ -2,7 +2,20 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 2.2.172**, published on 25 December at 09:12 (build `b145a47d52f9cc0d`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
+**wireVSS 2.2.173**, published on 25 December at 10:40 (build `cf5821999fc88250`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
+
+## 2.2.173, 25 December, 10:40
+
+The same archive as 2.2.172, `90f479d1dfe1`, with four repairs of the tools.
+
+- **The interview no longer stops a story.** With a question of the interview open, 9 of the 110 messages of the replay stories asked to close a question that an earlier message had closed. The refusal ended that part of the message: its sentences were not drawn, and the visitor read "Could not profile close (1). Question already closed or not yet asked". The call now adds nothing and is no failure. Loader path, question open at the start: 129 nodes and 124 arrows for 120 and 112, no message refused for 3, no reply with such a line for 7.
+- **A node that a told sentence only mentions is not deleted by it.** "I called the number on the tag. Mr Bryce answered the phone." deleted the node Tag and its two arrows in a fit of this morning. "Kiln goes.", "Out with Kiln." and "Sorry, I meant Kiln." delete as before.
+- **The name of the box Auto-draw is no node.** "Untick auto-draw.", "Auto draw: off" and "I want auto-draw off." made a node named after the box; the reply now says how to switch it. "Turn auto-draw off." and most other wordings with a verb switch the box as before.
+- "Missing argument for question" no longer reaches a reply beside parts of a message that did something.
+
+Checked: the loader-path measures of the archive keep their numbers, with one node fewer lost (12 for 13 of 1,049). In headless Chromium on the staged files: the ten replay stories reach 129 nodes and 123 arrows with a profile score in 9 stories of 10, nothing refused, deleted or renamed; nothing drawn from talk with the box unticked; parts shown one by one; no page error.
+
+A fit that shows the policy the words of the box (version 12 of execution) was made and measured this morning and is not in this build: it switches the box in 17 to 18 of 24 wordings for 11 and loses about as much elsewhere.
 
 ## 2.2.172, 25 December, 09:12
 

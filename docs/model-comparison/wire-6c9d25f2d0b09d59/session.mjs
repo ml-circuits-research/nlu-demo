@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=9178ef9f9fe12230'
+import manifest from './build/manifest.mjs?v=65f23ac1382209f4'
 
 const url=name=>new URL('../../build/'+name,import.meta.url)
 async function load(name) {
