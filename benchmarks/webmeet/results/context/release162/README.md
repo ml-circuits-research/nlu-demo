@@ -2,7 +2,40 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 3.0.174**, published on 25 December at 15:30 (build `704ab24696ac512d`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12. toolVSS · joint100 is unchanged. The owner on 24 December, 23:55: publish rarely and test locally; this build carries the work of the night together.
+**wireVSS 4.0.175**, published on 26 December at 06:56 (build `04624206fc4020df`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30. toolVSS · joint100 is unchanged. The owner on 25 December, 23:29: one publication at the end of the round, if the model is better.
+
+## 4.0.175, 26 December, 06:56
+
+A newly fitted model, archive `d9aa192020ea`, and a major version: what the policy is shown has changed (versions 16 to 18 of execution).
+
+- **Operations that the training data had never held.** "Undo.", "Redo.", "Clear the board.", "Reverse the arrow.", "Copy Kiln.", "Swap Kiln and Glaze.", groups and "What can you do?" stood in no written conversation, though the policy had the tools. 5,672 conversations were written for them. Of 325 such messages 227 are carried out as asked, for 15 before.
+- **A node told by a description.** "Make the last two teal.", "Colour the others gold.", "Delete the green one.", "The one after Alder should be a circle.": the policy does not see the drawing and had been taught to guess such a node. It now hands the description to the lookup, which resolves it on the board. 16,864 conversations were built again. Of 739 messages that name no node 649 are carried out as asked, for 477 before.
+- **The words the policy knows.** Its list dated from 23 December and lacked "undo", "redo", "reverse" and "clear": "Undo." and "Redo." reached it as the same input. The list is now made again at every fit. Inside a name the reading decides: there the policy sees the words of the tools and no other.
+- **Requests that no tool can serve.** "Rotate Kiln by 30 degrees.", "Print it on paper.": of 40 such requests 19 are answered with a refusal and leave the drawing alone, for none before. The others may still be taken for something else.
+- **The drawing is cleared only where the message asks for it.** The rule accepted "off" and "over", which also stand in requests to remove one node.
+- **The reader is faster and divides lines.** 16,553 readings are the same byte for byte; "Kiln -> Glaze" above "Glaze -> Oven" no longer makes a node "Glaze Glaze".
+- **"The other one" in the second half of a message.** "Colour Audit pink, and the other one teal." runs in two parts, and the first wiped out what the conversation had mentioned before. The parts of a message now keep it. A lookup that finds nothing also reads the phrase to its end: "make the all nodes like a database".
+- Small repairs: "Make nodes Alder, Birch, Cedar and Damson." no longer names a node "nodes Alder"; "Make Office wider." works without a number; "Undo." with nothing to undo says so; a refusal is said once.
+
+Measured on the loader path, against 3.0.174, in percent. The first four rows are development material, read many times. The kept-out messages were written by the writers of the training data and are easier than real use.
+
+| | cases | 3.0.174 | 4.0.175 |
+| --- | ---: | ---: | ---: |
+| ordinary requests: steps done | ~4,600 | 80 | 84 |
+| steps ignored, steps done wrong | | 9, 11 | 7, 9 |
+| whole drawings right | 1,049 | 62 | 69 |
+| a node that should stay is gone | 1,049 | 1.4 | 0.8 |
+| operations missing until now: right | 325 | 5 | 70 |
+| a node destroyed there | 325 | 12 | 4 |
+| no tool can serve it: said so, drawing untouched | 40 | 0 | 48 |
+| written messages kept out of the fit: right | 1,918 | 68 | 85 |
+| a node destroyed there | 1,918 | 2.7 | 1.5 |
+
+The review of 06:55 played both archives on five sets that no developer reads: every line is equal or better than 3.0.174. Nodes that had to stay and are gone: 5, for 14. Deletions exact in 56 cases of 72, for 45; negations 52 of 72, for 48; layouts 32 of 56, for 21; lists 36 of 60, for 26, with 3 arrows nobody asked for 29; arrows removed on request 9 of 10, for 2. Single changes to a drawing stand where they were: 164 steps of 204, for 161. [The table](https://github.com/ml-circuits-research/wireVM-webmeet/blob/bf39e63/review.md).
+
+In headless Chromium on the staged files: the ten replay stories reach 143 nodes and 147 arrows with a profile in 9 of 10, nothing deleted, the longest reply 1.2 s; three conversations over all the operations, questions, "all nodes except" and dragging by touch and mouse work without a page error.
+
+**Known and not repaired in this build.** A message with four arrows or more is seldom drawn whole. A request to write words on an arrow that stands may delete the arrow or turn it round, in about one of six; the page asks before a deletion. "The same again for X" is not understood. With auto-draw off and an empty board, "Arrange everything as a ring." adds a node "Arrange everything". The rule that completes a name replaces a name the policy chose rightly in 7 of 2,043 cases ("Point Quarry at Orchard" makes "Quarry at Orchard") and repairs it in 12. A name that the reader divides ("paint shed", with "paint" read as a verb) is lost or cut.
 
 ## 3.0.174, 25 December, 15:30
 

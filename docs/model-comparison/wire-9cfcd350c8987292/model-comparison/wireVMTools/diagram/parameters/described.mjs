@@ -1,0 +1,157 @@
+// The nodes that a description means where it holds no name of theirs: "the last two", "the green ones", "the
+// others", "the new one", "the one after Kiln", "the one with no arrows". Inside draw-find only, under
+// describedLookup (version 16 of execution): the policy points at the description, the drawing says which nodes
+// fit it. Of 2,023 written messages that no fit saw, 331 speak of a node without its name; wireVSS picked it right
+// in 150 when it had to compare colours and count nodes itself (26 December).
+// Every word of the description must be known here: a hint with any other word is left to the rest of the lookup.
+import {auxiliaryOf,classesOf,numberOf,looksPlural,formAmong,baseForms} from '../../common/words/index.mjs'
+import {descriptionFields,nodesThatFit,inOrder} from '../lookup.mjs'
+import defaults from '../lookup-book.mjs'
+import said from '../described-book.mjs'
+import {outOfReach} from './negation.mjs'
+import book from './book.mjs'
+import {objectMentions,requestScope} from './scope.mjs'
+
+const is=(list,p)=>!p.literal&&!p.symbol&&said[list].includes(p.key)
+const isEdge=(kinds,p)=>kinds[p.key]==='edge'||book.nodeWord.includes(p.key)&&!book.nodeNoun.includes(p.key)
+
+const isHead=(kinds,p)=>is('head',p)||!p.literal&&kinds[p.key]==='node'
+// A word that carries meaning of its own: no word of grammar, no number, none of the small words of a description.
+const content=p=>!p.symbol&&!p.literal&&!classesOf(p.key).length&&!numberOf(p.key)&&!book.determiner.includes(p.key)&&
+  !['toward','away','filler','near','relative'].some(list=>is(list,p))
+const among=(list,p)=>!!p&&!p.literal&&!!formAmong(p.key,said[list])
+
+// On which side of a named node the described one stands. gap: the words from the start of the description to the
+// name; tail: the words after the name. No list of verbs is kept: whoever does something to the name stands before
+// it, whoever the name does something to stands after it, with "from" and "by" the other way round, whatever the verb.
+//   what feeds X, the one sending work to X: past      what gets work from X, the one fed by X: next
+//   what X feeds, where X's arrow ends: next           what X gets its work from, what X is fed by: past
+// Returns the side, the words before the head (a colour, a number) and whether it was told by the order.
+function besideName(kinds,gap,tail){
+  const h=gap.findIndex(p=>isHead(kinds,p))
+  if(h<0||gap.some(p=>p.symbol||p.literal))return
+  const between=gap.slice(h+1).filter(p=>is('relative',p)||!book.determiner.includes(p.key)),last=between.findLast(p=>p.key!=='of'),open=is('open',gap[h])
+  const told=(side,order=false)=>({side,order,words:gap.slice(0,h+1).filter(p=>!is('near',p))})
+  // The name does it: nothing but "that" or "which" stands before the name.
+  if(between.every(p=>is('relative',p))){
+    if(!open&&!between.length&&!tail.slice(0,4).some(p=>among('link',p)))return
+    const words=[]
+    for(const p of tail.slice(0,7)){
+      if(p.symbol||p.literal||p.key==='and'||p.key==='or')break
+      if(content(p)&&!isEdge(kinds,p)&&words.some(q=>content(q)&&!isEdge(kinds,q)))break
+      if(words.length&&words.some(content)&&auxiliaryOf(p.key))break
+      words.push(p)
+    }
+    const verb=words.find(p=>content(p)&&!isEdge(kinds,p))
+    if(!verb)return
+    if(among('after',verb))return told('past')
+    if(among('before',verb))return told('next')
+    return told(words.some(p=>is('away',p))||among('receive',verb)?'past':'next')
+  }
+  // The described node does it. A description goes on with "that", with "with", with a form in -ing or a participle, or
+  // with the word of order itself; "what" and "whoever" with the verb. "The blue one needs an arrow to X" goes on
+  // with the verb of its sentence and describes nothing.
+  const first=between.find(p=>!is('near',p)),rest=between.filter(p=>!is('near',p)&&!is('relative',p)&&!is('filler',p))
+  const ordered=p=>is('after',p)||is('before',p)
+  if(!first||!last||between.length>7||between.some(p=>auxiliaryOf(p.key)?.modal||among('wanted',p)))return
+  if(!(is('open',gap[h])&&gap[h].key!=='one'&&gap[h].key!=='ones'||is('relative',first)||first.key==='with'||ordered(first)||
+    first.key.endsWith('ing')||isEdge(kinds,first)||content(first)&&baseForms(first.key).length>1&&!looksPlural(first.key)&&between.length>1))return
+  if(ordered(last))return told(is('after',last)?'next':'past',true)
+  const verb=rest.find(p=>content(p))
+  if(!verb||!(is('toward',last)||is('away',last)||content(last)))return
+  if(among('after',verb)&&last===verb)return told('next')
+  if(among('before',verb)&&last===verb)return told('past')
+  // "The one linked to X" does not say which way the arrow runs.
+  if((verb.key.endsWith('ed')||verb.key.endsWith('t'))&&among('either',verb)&&is('toward',last))return told('either')
+  return told(is('away',last)?'next':'past')
+}
+
+// span: the words of the hint in the message. Returns the nodes and the reason, or nothing.
+export function describedNodes(c,scene,span,context,focus=''){
+  const kinds=(c.lookupBook??defaults).kind,nodes=scene.objects.filter(o=>o.kind==='node'),edges=scene.objects.filter(o=>o.kind==='edge')
+  const {parts}=context,names=objectMentions(parts,scene),inName=new Set(names.flatMap(m=>m.span))
+  if(!nodes.length||!span.length||span[0].literal||inName.has(span[0]))return
+  // The clause from the hint on, as far as the next sign: a name in it can be what the description leans on.
+  const line=parts.filter(p=>p.sentence===span[0].sentence),from=line.indexOf(span[0])
+  let end=from
+  while(end<line.length&&end<from+12&&(!line[end].symbol||span.includes(line[end])))end++
+  const run=line.slice(from,end)
+  // "The one after it": what was talked about last stands for its name.
+  const it=run.findIndex((p,i)=>i&&p.key==='it'&&!p.literal),leaning=focus&&it>0?[...names,{id:focus,span:[run[it]]}]:names
+  const anchor=leaning.filter(m=>run.includes(m.span[0])).sort((x,y)=>run.indexOf(x.span[0])-run.indexOf(y.span[0]))[0]
+  const links=p=>!p.literal&&!!formAmong(p.key,said.link)||isEdge(kinds,p)
+  let words=span.filter(p=>!inName.has(p)),rows=nodes,reason=[]
+
+  // Beside a named node, along the arrows: "the one after Kiln", "what feeds Kiln", "the one Kiln points to".
+  if(anchor){
+    const at=run.indexOf(anchor.span[0]),told=besideName(kinds,run.slice(0,at),run.slice(at+anchor.span.length))
+    if(told){
+      const next=edges.filter(e=>e.start===anchor.id).map(e=>e.end),past=edges.filter(e=>e.end===anchor.id).map(e=>e.start)
+      let side=told.side==='next'?next:told.side==='past'?past:new Set([...next,...past]).size===1?[...next,...past]:past
+      // On a drawing without any arrow "after" and "before" can only mean the order in which the nodes stand.
+      if(told.order&&!edges.length)side=[nodes[nodes.findIndex(o=>o.id===anchor.id)+(told.side==='next'?1:-1)]?.id]
+      rows=nodes.filter(o=>side.includes(o.id));reason.push('beside a named node')
+      // Told by its arrow, and there is no such arrow: nothing is meant, least of all the named node itself.
+      if(!rows.length)return {objects:[],reason:'no node stands there'}
+      words=told.words
+    }
+  }
+  // The last one drawn, told by what was done: "the one I just added".
+  let fresh=false
+  const just=run.findIndex(p=>p.key==='just')
+  if(!reason.length&&just>0&&just<6&&run[just+1]&&is('made',run[just+1])&&run.slice(0,just).some(p=>is('head',p))){
+    fresh=true
+    words=run.slice(0,just).filter(p=>!book.speaker.includes(p.key)&&!is('filler',p))
+  }
+  // Without an arrow: "the one on its own", "the box with nothing attached".
+  if(!reason.length){
+    const own=run.findIndex((p,i)=>is('alone',p)||is('itself',p)&&i&&is('possessive',run[i-1])||
+      is('none',p)&&run.slice(i+1,i+4).some(links))
+    if(own>=0&&run.slice(0,own).some(p=>is('head',p)||kinds[p.key]==='node')&&run.slice(0,own).every(p=>!inName.has(p))){
+      rows=rows.filter(o=>!edges.some(e=>e.start===o.id||e.end===o.id));reason.push('without an arrow')
+      words=run.slice(0,own).filter(p=>!is('filler',p))
+    }
+  }
+  if(words.some(p=>p.symbol||p.literal))return
+  const has=list=>words.some(p=>is(list,p))
+  // "The other two get blue" with the hint "the other": the number and the noun after it belong to the description.
+  if(has('rest'))for(let i=line.indexOf(span.at(-1))+1;i&&i<line.length&&!line[i].symbol&&!inName.has(line[i])&&
+    (isHead(kinds,line[i])||numberOf(line[i].key)?.kind==='cardinal');i++)words=[...words,line[i]]
+  fresh||=has('fresh')
+  if(has('rest')){
+    // All that the message neither names nor has looked up before this.
+    const whole=context.completeReading?requestScope(context.completeReading).parts:parts
+    const spoken=new Set([...objectMentions(whole,scene).map(m=>m.id),...context.references.map(r=>r.id),...context.spoken??[]])
+    if(!spoken.size)return
+    rows=rows.filter(o=>!spoken.has(o.id));reason.push('the rest')
+  }
+  const number=p=>{const n=p.key==='one'?undefined:numberOf(p.key);return n&&n.kind!=='ordinal'&&n.value>1&&n.value<=nodes.length?n.value:undefined}
+  const count=words.map(number).find(Boolean)
+  const plural=!!count||has('many')||words.some(p=>looksPlural(p.key)&&(kinds[p.key]==='node'||baseForms(p.key).some(k=>c.book.shape[k])))
+  const rest=words.filter(p=>!is('head',p)&&!is('rest',p)&&!is('fresh',p)&&!is('filler',p)&&!number(p)&&!book.determiner.includes(p.key))
+  const fields=rest.length?descriptionFields(c,rest.map(p=>p.key)):{}
+  if(!fields||fields.kind&&fields.kind!=='node'||fields.rank==='middle')return
+  const looks=!!(fields.colour||fields.shape||fields.size||fields.extremum),placed=!!(fields.rank||fields.ordinal!==undefined||fields.side)
+  if(looks){rows=nodesThatFit(c,rows,fields);reason.push('by the look')}
+  if(c.parameterRules?.negation&&plural){const barred=outOfReach(context,scene);rows=rows.filter(o=>!barred.has(o.id))}
+  if(placed||fresh){
+    // The order on the drawing where the nodes stand in a line, else the order in which they were drawn.
+    const list=fresh&&!placed?rows:inOrder(rows,fields.side),n=count??1
+    if(n>list.length||plural&&!count)return
+    if(fresh&&!placed||fields.rank==='last')rows=list.slice(-n)
+    else if(fields.reverse)rows=[list[list.length-fields.ordinal]].filter(Boolean)
+    else if(fields.ordinal!==undefined)rows=n>1?[]:[list[fields.ordinal-1]].filter(Boolean)
+    else rows=list.slice(0,n)
+    reason.push(placed?'by the order':'the last drawn')
+  }
+  // "the cards", "the boxes": nothing but the word for the kind, in the plural, means all of them.
+  // In the singular, the only node of the drawing: "the box should be violet".
+  if(!reason.length){
+    if(count||!words.some(p=>kinds[p.key]==='node'||book.nodeNoun.includes(p.key))||!plural&&nodes.length>1)return
+    reason.push(plural?'all of the kind':'the only one')
+  }
+  // The arrows lead to several nodes and the words mean one: which of them is a question for the person.
+  if(rows.length>1&&!plural&&!count&&reason[0]==='beside a named node')return {objects:rows.map(o=>o.id),several:true,reason:'several nodes stand there'}
+  if(!rows.length||count&&rows.length!==count||rows.length>1&&!plural)return
+  return {objects:rows.map(o=>o.id),reason:reason.join(', ')}
+}

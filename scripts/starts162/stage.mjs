@@ -14,15 +14,15 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='424a1adcbb5dec3dd31583cdf6bcc68d3a2833a4'
-const archive='998e4f0d616f5e5a03748a8bd86d17eaa060018f0ae244b45d977ff867d57be5'
+const policy='bf980a5ad44076aaeb3e19597867e284d112867a'
+const archive='d9aa192020ea7dd3aaf0c0cf388597f8f8054f33895161115fdcddf330a67ecf'
 const release='starts162'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='3.0.174'
+const shown='4.0.175'
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
@@ -86,18 +86,28 @@ const lineage='tests/lineage/simulation/starts162/'
 const words=version.words?source(lineage+version.words):null,splitter=source(lineage+version.splitter)
 if(words)assert.equal(hash(words),version.wordsSha256)
 else assert.equal(version.placeholders,'role')
+// From version 18 the archive carries the words its policy is shown, made with the rows of its fit; the page gets
+// them as a file of their own.
+const own=version.shown==='archive'?Buffer.from(JSON.stringify({words:p.shown.words,...(p.shown.inside?{inside:p.shown.inside}:{})})+'\n'):null
+if(own)assert(p.shown.words.length>1000,'The archive carries no list of words')
 // The words of the books of the editor that a version by role pins.
 const visible=version.visible?source(lineage+version.visible):null
 if(visible)assert.equal(hash(visible),version.visibleSha256)
+// The reader of the model's worker, built from soplang-nlu at the commit named here. fff88f4e… of 26 December 2026 is
+// the package 99f42993… of 3.0.174 made faster, with 16,553 readings the same byte for byte (its README), and with the
+// end of a line as a boundary of the source order: "Kiln -> Glaze" above "Glaze -> Oven" gave a name "Glaze Glaze".
+const readerCommit='86808dec28db3cbe1edc3cfed6c8cabc6fbfddea',readerBundle='fff88f4ea3746113fedeb16c1ca172fa964ee07f9ab5f077f0193eaa730e5fa9'
 const bundle=await readFile(join(root,'soplang-nlu/portableLib/dist/soplang-nlu.mjs'))
-assert.equal(hash(bundle),prior.joint.reader.bundle,'The staged site keeps the reader of the published one')
+assert.equal(hash(bundle),readerBundle,'Build the reader: node soplang-nlu/portableLib/build.mjs --bundle-only')
+for(const path of ['portableLib/build.mjs','portableLib/rvss/scorer.mjs','portableLib/rvss/complex.mjs','portableLib/brainvss/model/matrix.mjs','portableLib/brainvss/model/math.mjs','portableLib/brainvss/model/segment.mjs','lib/source-order.mjs'])
+  source(path,'soplang-nlu',readerCommit)
 const partition={name:version.splitter,sources:{...Object.fromEntries(Object.entries(prior.joint.partition.sources)
   .filter(([k])=>k.startsWith('tools/'))),[lineage+version.splitter]:hash(splitter)}}
 // The terms by which the profile tool scores more dimensions of an answer, for the reader of the page.
 const terms=source('models/profiling/weights/terms-rvss.json'),termsFile='profile-terms-rvss.json'
 // The dimensions that go together in the profiles of the training visitors: the tool moves them with a scored one.
 const links=source('models/profiling/weights/links-interview.json'),linksFile='profile-links-interview.json'
-const joint={...prior.joint,version:release,execution:p.execution,parameterRules:version.host.parameterRules,partition,terms:termsFile,links:linksFile}
+const joint={...prior.joint,reader:{...prior.joint.reader,bundle:readerBundle},version:release,execution:p.execution,parameterRules:version.host.parameterRules,partition,terms:termsFile,links:linksFile}
 const item={...prior,name,sha256,bytes:weights.length,dataset:p.menu,joint,label:'wireVSS · '+shown+' · '+version.splitter.replace('.json','')+' · '+prior.joint.referenceSearch}
 
 const oldDir=(await readdir(comp)).find(f=>/^wire-[a-f0-9]{16}$/.test(f)),oldKey=oldDir.slice(5)
@@ -111,7 +121,7 @@ await rm(join(comp,'build',original))
 delete manifest.assets[original]
 delete catalog.files[original]
 delete web.files['build/'+original]
-for(const [file,data] of [[name+'.zip',weights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
+for(const [file,data] of [[name+'.zip',weights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
 }
@@ -150,10 +160,13 @@ await update(loader,code=>{
     "    Object.assign(runtime.host,structuredClone(version.host))\n"+
     "    const menu=runtime.lib.config\n"+
     "    // By list: the structure words of the version. By role: the words of the books as the version pins them, and the list if it names one.\n"+
-    "    const listed=version.words?(await readJSON(version.words)).words:[]\n"+
-    "    const books=version.visible?(await readJSON(version.visible)).words:editorWords(runtime.host)\n"+
+    "    // From version 18: the words the archive carries, books and data in one list.\n"+
+    "    const own=version.shown==='archive'?await readJSON('shown-words.json'):null,listed=own?own.words:version.words?(await readJSON(version.words)).words:[]\n"+
+    "    const books=own?[]:version.visible?(await readJSON(version.visible)).words:editorWords(runtime.host)\n"+
     "    menu.words=version.placeholders==='role'?new Set([...books,...listed]):new Set(listed)\n"+
     "    if(version.placeholders==='role')menu.placeholders='role'\n"+
+    "    // The part of them that stays visible inside a nominal, where the names stand.\n"+
+    "    if(own?.inside)menu.nominalWords=new Set(own.inside)\n"+
     "    // A version may write a word outside a nominal that the model does not know as one code.\n"+
     "    if(version.unknown==='coded')menu.unknownWords=true\n")
   code=replace(code,"boundaryModel(await readJSON('boundary92.json'))","boundaryModel(await readJSON(version.splitter))")
@@ -227,6 +240,12 @@ await install(workerSrc.replaceAll('./'+oldDir+'/model-comparison/','./').split(
 const ordered=Object.fromEntries(Object.keys(sources).sort().map(k=>[k,sources[k]]))
 const key=hash(JSON.stringify({base,ordered,item,loader:hash(await readFile(loader))})).slice(0,16)
 const folder='wire-'+key,worker='worker-'+key+'.mjs'
+{
+  const path='nlu/soplang-nlu.mjs',entry=manifest.files[path]
+  assert.equal(entry.sha256,prior.joint.reader.bundle)
+  await writeFile(join(isolated,'build',path),bundle)
+  manifest.files[path]={...entry,sha256:readerBundle,...Object.hasOwn(entry,'bytes')?{bytes:bundle.length}:{}}
+}
 manifest.release=key
 manifest.active.wireVSS=item
 await writeFile(join(isolated,'build/manifest.mjs'),moduleText(manifest))
