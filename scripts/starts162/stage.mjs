@@ -15,7 +15,7 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='ca73eb15c98a4946be143c79c8c1fdd40d96a501'
+const policy='a8e33f6984e1c7024c734e0a0a9a25daf34162ff'
 const archive='e891027d37dddbe86244086c5342a74304bd67ab88b760e55d8bd8de2f111ece'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
