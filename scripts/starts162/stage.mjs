@@ -23,6 +23,10 @@ const release='starts162'
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
 const shown='4.0.175'
+// The settings and the comparison page, from a commit of this repository. They read the names, versions and sizes of
+// the models from the manifest; a release changes only the worker that app.mjs starts.
+const pages='1e3722aa2da473a7e0b009f2e30c70e96071ad27'
+const pageFiles=['settings.html','settings.mjs','settings.css','model-comparison/index.html','model-comparison/app.mjs','model-comparison/compare.css']
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
@@ -47,6 +51,7 @@ async function refresh(folder,files){
       const id=hash(await readFile(join(dirname(path),ref))).slice(0,16)
       code=code.replaceAll(match,match.split('?')[0]+'?v='+id)
     }
+    if(name==='chat.mjs')code=code.replace(/href\+'\?v=[a-f\d]+'/,"href+'?v="+hash(await readFile(join(folder,'settings.html'))).slice(0,16)+"'")
     await writeFile(path,code)
   }
 }
@@ -265,19 +270,18 @@ ui.joint=web.joint
 ui.build=host.release=web.release=releaseHash(web.files)
 web.files['webmeet.mjs']=hash(moduleText(ui))
 host.active.wireVSS=item
+host.sizes={[version.splitter]:splitter.length,[termsFile]:terms.length,[linksFile]:links.length}
 await writeFile(join(comp,'webmeet.mjs'),moduleText(ui))
 await writeFile(join(comp,'webmeet.json'),show(web))
 await writeFile(join(comp,'manifest.json'),show(catalog))
 await writeFile(join(docs,'build/manifest.mjs'),moduleText(host))
 await update(join(docs,'session.mjs'),s=>replace(s,oldDir,folder))
-await update(join(comp,'app.mjs'),s=>replace(replace(s,oldWorker,worker),prior.name,name))
+for(const file of pageFiles)
+  await writeFile(join(docs,file),execFileSync('git',['-C',join(root,'nlu-demo'),'show',pages+':docs/'+file]))
+await update(join(comp,'app.mjs'),s=>replace(s,s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker))
 await update(join(docs,'profile.mjs'),s=>replace(s,"version==='"+prior.joint.version+"'","version==='"+release+"'"))
-await update(join(docs,'settings.html'),s=>replace(s,prior.label,item.label))
 // What the pages say about the model.
 const cutter=version.splitter.replace('.json','')
-await update(join(docs,'settings.mjs'),s=>replace(s,
-  "'repair112 uses the learned boundary92 model to split requests. wireVSS chooses the calls for each part. Diagram tools can refine name, property, arrow, size and lookup hints. If a lookup fails,",
-  "'wireVSS "+shown+" uses the learned "+cutter+" model to split requests. wireVSS chooses the calls for each part from the syntax of the request; names reach it as placeholders. Diagram tools can refine name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged. In the profile, wireVSS scores the dimension of the question; the profile tool adds illustrative scores from keywords and from dimensions that go together. If a lookup fails,"))
 // The header of the chat names the active model by its version, not by the batch it was fitted on.
 await update(join(docs,'chat.mjs'),s=>replace(replace(s,"'boundary92 · '","'"+cutter+" · '"),
   "  el('active-profile').textContent=joint.version","  el('active-profile').textContent=joint.version==='"+release+"'?'"+shown+"':joint.version"))
@@ -507,6 +511,6 @@ await refresh(docs,['board.mjs','model-comparison/app.mjs','model-comparison/ind
   'session.mjs','worker.mjs','chat.mjs','index.html','guide.html','specifications.html'])
 const files=await inventory(docs)
 const retired=[oldDir,oldWorker,'build/'+original]
-const report={base,policy,name:release,release:web.release,weights:sha256,execution:p.execution,folder,worker,retired,sources:ordered,before,files,digest:hash(JSON.stringify(files))}
+const report={base,policy,pages,name:release,release:web.release,weights:sha256,execution:p.execution,folder,worker,retired,sources:ordered,before,files,digest:hash(JSON.stringify(files))}
 await writeFile(join(stage,'stage.json'),show(report),{flag:'wx'})
 console.log(web.release,report.digest,folder)

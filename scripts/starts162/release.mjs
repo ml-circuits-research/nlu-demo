@@ -9,12 +9,12 @@ import {inventory} from '../staging99/release.mjs'
 const pages=resolve(import.meta.dirname,'../../docs')
 // The build that was checked, the site it replaces, and the archive of the policy.
 const version='04624206fc4020df'
-const site='73536c3371d3f64ebd36039de49b0e75de37d0422023dc719c1a92d81b2ebfc9'
+const site='c30e89460d8b46751fa6ff804dd3c4d5672e6e9b2f2f7776d236f0ac0e37733c'
 const baseline='b2b5a34caa5f99f11684037df1fdce7c03e2a593562d0c384d9450819a2d938d'
 const sources='e2e3f4ce2136b797a1c57ee0366d65cd1d53f1354177ce1e8d701434a14f0f05'
 const weights='d9aa192020ea7dd3aaf0c0cf388597f8f8054f33895161115fdcddf330a67ecf'
-// The build that the site may hold when this one is activated: 3.0.174, of 25 December, 15:30. Its own folder, worker, archive and lists of words are retired in place of those of the baseline.
-const previous={site:'b96b1ff5eb23294ceae7fa172ebde24af2ed198f3987a320bba1b243ee8d30ed',retired:['wire-5cdf6360228b8519','worker-5cdf6360228b8519.mjs','build/twice-wireVSS-998e4f0d616f.zip','build/visible-words-12.json','build/structure-words.json']}
+// The build that the site may hold when this one is activated: 4.0.175 as published on 26 December, 06:57, with the earlier settings and comparison pages. The model, its folder and its worker are the same, so nothing is retired.
+const previous={site:'73536c3371d3f64ebd36039de49b0e75de37d0422023dc719c1a92d81b2ebfc9',retired:[]}
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const digest=map=>hash(JSON.stringify(map))
 const json=async path=>JSON.parse(await readFile(path,'utf8'))
