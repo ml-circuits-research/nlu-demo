@@ -55,7 +55,7 @@ async function verify(site){
   assert.equal(createHash('sha256').update(JSON.stringify(Object.fromEntries(Object.entries(web.files).filter(([key])=>key!=='webmeet.mjs')))).digest('hex').slice(0,16),web.release)
   console.log('Verified WebMeet',web.release,Object.keys(web.files).length,'files')
   assert.equal(manifest.release,web.release)
-  assert.equal(items.length,2)
+  assert.equal(items.length,web.active.toolLLM?3:2)
   assert.deepEqual(items,Object.values(web.active))
   assert.deepEqual(manifest.active,web.active)
   for(const mode of ['toolVSS','wireVSS']){

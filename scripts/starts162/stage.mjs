@@ -3,6 +3,7 @@
 //   node scripts/build.mjs --starts162 OUT
 // Every file comes from the pinned commits below, never from a working tree. Derived from scripts/candidate/stage.mjs,
 // which stages the same thing from HEAD for the review.
+import {installLanguage} from './language.mjs'
 import assert from 'node:assert/strict'
 import {execFileSync,spawn} from 'node:child_process'
 import {once} from 'node:events'
@@ -14,7 +15,7 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='c9c78e0b4faca4f43814676df140a2872f01c287'
+const policy='5c00552dfca9c13d5a3b9666c98f7619167652f5'
 const archive='79d008e7f030040f5e20269f07d7a7968c898175f916569511d958ef98e3b111'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
@@ -131,6 +132,10 @@ const toolSha=hash(toolWeights),priorTool=web.active.toolVSS
 }
 const tool={...item,name:'twice-toolVSS-'+toolSha.slice(0,12),mode:'toolVSS',sha256:toolSha,bytes:toolWeights.length,label:item.label.replace('wireVSS','toolVSS')}
 
+// FunctionGemma, where TRIAL_TOOLLLM names the OUT of its export: fitted on the same rows, with the same tools.
+const gemma=process.env.TRIAL_TOOLLLM?await installLanguage({from:process.env.TRIAL_TOOLLLM,folder:join(docs,'build/gemma'),execution:p.execution,menu:p.menu}):null
+const language=gemma&&{...item,name:'toolLLM',mode:'toolLLM',sha256:gemma.sha256,bytes:gemma.bytes,label:'toolLLM · FunctionGemma 270M · '+shown}
+
 const oldDir=(await readdir(comp)).find(f=>/^wire-[a-f0-9]{16}$/.test(f)),oldKey=oldDir.slice(5)
 const isolated=join(comp,oldDir),lib=join(isolated,'model-comparison')
 const manifest=await readModule(join(isolated,'build/manifest.mjs'))
@@ -162,7 +167,7 @@ const loader=join(lib,'loader.mjs')
 await update(loader,code=>{
   // Two policies share the loader; the name of the archive says which one is asked for.
   code=replace(code,"  const item=manifest.active.wireVSS\n  const {joint}=item\n  if(!joint||item.mode!=='wireVSS'||item.name!==key||",
-    "  const external=key==='apiLLM',item=external?{...manifest.active.wireVSS,name:key,mode:key,label:key}:Object.values(manifest.active).find(i=>i.name===key),joint=item?.joint\n  if(!joint||!external&&")
+    "  const external=key==='apiLLM',item=external?{...manifest.active.wireVSS,name:key,mode:key,label:key}:Object.values(manifest.active).find(i=>i.name===key),joint=item?.joint\n  if(!joint||!external&&item.mode!=='toolLLM'&&")
   code=replace(code,"joint.version!=='repair112'||joint.referenceSearch!=='place111'||joint.partition.name!=='boundary92'",
     "joint.version!=='"+release+"'||!executions[joint.execution]||joint.referenceSearch!=='place111'||joint.partition.name!==executions[joint.execution].splitter")
   code=replace(code,"import {editorExecution} from './models/common/editor-execution.mjs'","import {executions} from './models/common/editor-execution.mjs'\nimport {editorWords} from './wireVMTools/diagram/editor-words.mjs'")
@@ -201,12 +206,13 @@ await update(loader,code=>{
   // 25 December). With it the network takes 0.44 s for 1.09 s on that message, and every call and reply of the
   // stories and of the six sets, about 1,700 messages, is the same (wireVM-webmeet runs/v15/measure3 and measure4).
   // The external model gets the same runtime, tools and splitter, with the texts of its settings.
-  code=replace(code,"const source={name:key,mode:item.mode,","const source={name:external?manifest.active.wireVSS.name:key,mode:external?'wireVSS':item.mode,")
-  code=replace(code,"  const {positions}=joint\n","  let api\n  if(external){\n    const {label,apiMenu,apiProfile}=await import(new URL('../../api-settings.mjs',import.meta.url).href)\n    api={..._api,label:label(_api),menu:apiMenu,profile:apiProfile}\n  }\n  const {positions}=joint\n")
-  code=replace(code,"    installCircuits(model,partition.project)\n","    installCircuits(model,partition.project)\n    if(external)model.whole()\n")
-  code=replace(code,"createStrategy({runtime,item,reusePrefix:false,load})","strategies[item.mode]({runtime,item,reusePrefix:true,load,api,stage})")
-  code=replace(code,"import {createStrategy} from './models/wireVSS/inference.mjs'","import {createStrategy as wireVSS} from './models/wireVSS/inference.mjs'\nimport {createStrategy as toolVSS} from './models/toolVSS/inference.mjs'\nimport {createStrategy as apiLLM} from './models/apiLLM/policy.mjs'")
-  code=replace(code,"export async function loadPolicy(","const strategies={wireVSS,toolVSS,apiLLM}\n\nexport async function loadPolicy(")
+  code=replace(code,"const source={name:key,mode:item.mode,","const source={name:borrowed?manifest.active.wireVSS.name:key,mode:borrowed?'wireVSS':item.mode,")
+  code=replace(code,"  const {positions}=joint\n","  // The language models have no menu of their own: they take that of wireVSS.\n  const language=item.mode==='toolLLM',borrowed=external||language\n  let api,link\n  if(external){\n    const {label,apiMenu,apiProfile}=await import(new URL('../../api-settings.mjs',import.meta.url).href)\n    api={..._api,label:label(_api),menu:apiMenu,profile:apiProfile}\n  }\n  const {positions}=joint\n")
+  code=replace(code,"    installCircuits(model,partition.project)\n","    installCircuits(model,partition.project)\n    if(borrowed)model.whole()\n")
+  code=replace(code,"createStrategy({runtime,item,reusePrefix:false,load})","strategies[item.mode]({runtime,item,reusePrefix:true,load,api,link,stage})")
+  code=replace(code,"    const policy=await strategies","    if(language)link=await (await import(new URL('../../../function-gemma.mjs',import.meta.url).href)).loadGemma({info:manifest.gemma,stage})\n    const policy=await strategies")
+  code=replace(code,"import {createStrategy} from './models/wireVSS/inference.mjs'","import {createStrategy as wireVSS} from './models/wireVSS/inference.mjs'\nimport {createStrategy as toolVSS} from './models/toolVSS/inference.mjs'\nimport {createStrategy as apiLLM} from './models/apiLLM/policy.mjs'\nimport {createStrategy as toolLLM} from './models/toolLLM/policy.mjs'")
+  code=replace(code,"export async function loadPolicy(","const strategies={wireVSS,toolVSS,toolLLM,apiLLM}\n\nexport async function loadPolicy(")
   // The terms by which the profile tool scores more dimensions of an answer.
   code=replace(code,"    const settings=await readJSON(joint.settings)\n",
     "    const settings=await readJSON(joint.settings)\n    if(joint.terms)settings.terms=await readJSON(joint.terms)\n    if(joint.links)settings.links=await readJSON(joint.links)\n")
@@ -242,7 +248,7 @@ await update(join(lib,'studio.mjs'),code=>{
   "        const said=r.error?r.response||r.error:r.interviewQuestion&&r.presentation?.body!==undefined?r.presentation.body:r.presentation?.text??r.response??''\n"+
   "        stage({part:{index:part,of,text:said,board}})\n"+
   "      }\n"+
-  "      try{result=model.mode==='apiLLM'?await model.run(runtime,s,syntax,text):await model.run(runtime,s,syntax)}\n"+
+  "      try{result=['apiLLM','toolLLM'].includes(model.mode)?await model.run(runtime,s,syntax,text):await model.run(runtime,s,syntax)}\n"+
   "      finally{runtime.progress=null}\n")
   // A gesture that the editor refused is answered with the editor's reason, "Crating and Kiln would overlap.",
   // where it has one; a node dragged onto another was answered with the words of a wrong prediction.
@@ -290,8 +296,9 @@ const folder='wire-'+key,worker='worker-'+key+'.mjs'
 manifest.release=key
 manifest.active.wireVSS=item
 manifest.active.toolVSS=tool
+if(language){manifest.active.toolLLM=language;manifest.gemma=gemma}
 await writeFile(join(isolated,'build/manifest.mjs'),moduleText(manifest))
-await update(join(isolated,'session.mjs'),s=>replace(replace(s,"  if(mode!=='wireVSS')throw Error('Select wireVSS')\n",''),'  const external=false\n',"  const external=mode==='apiLLM'\n"))
+await update(join(isolated,'session.mjs'),s=>replace(replace(s,"  if(mode!=='wireVSS')throw Error('Select wireVSS')\n",''),'  const external=false\n',"  const external=mode==='apiLLM'\n").replace("if(!['toolVSS','wireVSS'].includes(mode)&&","if(!['toolVSS','wireVSS','toolLLM'].includes(mode)&&"))
 await refresh(isolated,['model-comparison/studio.mjs','session.mjs'])
 await rename(isolated,join(comp,folder))
 await rename(join(comp,oldWorker),join(comp,worker))
@@ -302,10 +309,12 @@ for(const [f,sha] of Object.entries(await inventory(join(comp,folder))))web.file
 web.files[worker]=hash(await readFile(join(comp,worker)))
 web.active.wireVSS=item
 web.active.toolVSS=tool
-for(const i of [item,tool])web.joint[i.mode]={...web.joint.wireVSS,version:joint.version,sha256:i.sha256,bytes:i.bytes}
+if(language)web.active.toolLLM=language
+for(const i of [item,tool,...(language?[language]:[])])web.joint[i.mode]={...web.joint.wireVSS,version:joint.version,sha256:i.sha256,bytes:i.bytes}
 catalog.items=Object.values(web.active)
 catalog.main.wireVSS=name
 catalog.main.toolVSS=tool.name
+if(language)catalog.main.toolLLM=language.name
 // What the external model is given: the same menu, and the instructions of models/apiLLM. Both files are those of the
 // release, or the count and the hash would be of something else.
 for(const f of ['models/apiLLM/instructions.mjs','models/apiLLM/tool-text.mjs'])
@@ -325,15 +334,23 @@ ui.build=host.release=web.release=releaseHash(web.files)
 web.files['webmeet.mjs']=hash(moduleText(ui))
 host.active.wireVSS=item
 host.active.toolVSS=tool
+if(language){
+  host.active.toolLLM=language
+  host.gemma=gemma
+  for(const f of ['model.json','wllama.mjs','wllama.wasm',...gemma.parts.map(part=>part.name)]){
+    const data=await readFile(join(docs,'build/gemma',f))
+    host.files['gemma/'+f]={sha256:hash(data),bytes:data.length}
+  }
+}
 host.sizes={[version.splitter]:splitter.length,[termsFile]:terms.length,[linksFile]:links.length}
 await writeFile(join(comp,'webmeet.mjs'),moduleText(ui))
 await writeFile(join(comp,'webmeet.json'),show(web))
 await writeFile(join(comp,'manifest.json'),show(catalog))
 await writeFile(join(docs,'build/manifest.mjs'),moduleText(host))
-await update(join(docs,'session.mjs'),s=>replace(replace(s,oldDir,folder),"  if(mode==='wireVSS'){","  if(['wireVSS','toolVSS','apiLLM'].includes(mode)){"))
+await update(join(docs,'session.mjs'),s=>replace(replace(s,oldDir,folder),"  if(mode==='wireVSS'){","  if(['wireVSS','toolVSS','toolLLM','apiLLM'].includes(mode)){"))
 for(const file of pageFiles)
   await writeFile(join(docs,file),execFileSync('git',['-C',join(root,'nlu-demo'),'show',pages+':docs/'+file]))
-await update(join(comp,'app.mjs'),s=>replace(replace(s,s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker),"new Worker(mode==='wireVSS'?","new Worker(['wireVSS','toolVSS','apiLLM'].includes(mode)?"))
+await update(join(comp,'app.mjs'),s=>replace(replace(replace(s,"digest:files[m.mode==='toolLLM'?'gemma/model.json':m.name+'.zip']",'digest:m.sha256'),s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker),"new Worker(mode==='wireVSS'?","new Worker(['wireVSS','toolVSS','toolLLM','apiLLM'].includes(mode)?"))
 await update(join(docs,'profile.mjs'),s=>replace(s,"version==='"+prior.joint.version+"'","version==='"+release+"'"))
 // What the pages say about the model.
 const cutter=version.splitter.replace('.json','')

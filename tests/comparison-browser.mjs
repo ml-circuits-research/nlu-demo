@@ -150,7 +150,7 @@ async function comparison(width){
 }
 // A build with toolLLM: both pages show it with its size, and nothing of it loads before it is ticked.
 async function languageModel(){
-  const info=JSON.parse(await readFile(join(root,'build/gemma/model.json'))),item={name:'toolLLM',mode:'toolLLM',label:'toolLLM · test'}
+  const info=JSON.parse(await readFile(join(root,'build/gemma/model.json'))),item={name:'toolLLM',mode:'toolLLM',label:'toolLLM · test',sha256:'0'.repeat(64)}
   const {page,seen}=await open(1280,{
     'build/manifest.mjs':s=>{const m=JSON.parse(s.slice(15));m.active.toolLLM=item;m.gemma=info;return 'export default '+JSON.stringify(m)},
     'model-comparison/manifest.json':s=>{const m=JSON.parse(s);m.items.push(item);m.files['gemma/model.json']='0'.repeat(64);return JSON.stringify(m)}
