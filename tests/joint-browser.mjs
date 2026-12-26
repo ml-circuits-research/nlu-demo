@@ -3,7 +3,8 @@ import {resolve,extname} from 'node:path'
 import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import release from '../docs/build/manifest.mjs'
+// The names and the build are those of the site under test.
+const {default:release}=await import(pathToFileURL(resolve(process.env.PREVIEW??new URL('../docs',import.meta.url).pathname,'build/manifest.mjs')))
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.env.PLAYWRIGHT_PATH):'playwright-core')
 const url='https://ml-circuits-research.github.io/nlu-demo/'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/usr/bin/chromium',headless:true})

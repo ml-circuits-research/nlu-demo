@@ -14,9 +14,13 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='95947507d5371149d9063735e66d4f6b42328367'
+const policy='c9c78e0b4faca4f43814676df140a2872f01c287'
 const archive='79d008e7f030040f5e20269f07d7a7968c898175f916569511d958ef98e3b111'
 const release='starts162'
+// toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
+// reader, splitter, tools and list of words, and its own weights. TRIAL_TOOLVSS names a file on disk for a stage that
+// is only tried; such a stage is never activated, its hash is not the one release.mjs knows.
+const toolFile='models/toolVSS/weights/starts162.zip'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
@@ -115,18 +119,32 @@ const links=source('models/profiling/weights/links-interview.json'),linksFile='p
 const joint={...prior.joint,reader:{...prior.joint.reader,bundle:readerBundle},version:release,execution:p.execution,parameterRules:version.host.parameterRules,partition,terms:termsFile,links:linksFile}
 const item={...prior,name,sha256,bytes:weights.length,dataset:p.menu,joint,label:'wireVSS · '+shown+' · '+version.splitter.replace('.json','')+' · '+prior.joint.referenceSearch}
 
+const toolWeights=process.env.TRIAL_TOOLVSS?await readFile(process.env.TRIAL_TOOLVSS):source(toolFile)
+const toolSha=hash(toolWeights),priorTool=web.active.toolVSS
+{
+  const {unpack}=await import('../../../wireVM-webmeet/models/common/archive.mjs')
+  const head=(await unpack(Uint8Array.from(toolWeights).buffer)).get('manifest.json'),q=head.simulation
+  assert.equal(head.mode,'toolVSS')
+  assert.equal(q.menu,p.menu)
+  assert.equal(q.execution,p.execution)
+  assert.deepEqual(q.shown,p.shown,'toolVSS was fitted with another list of words')
+}
+const tool={...item,name:'twice-toolVSS-'+toolSha.slice(0,12),mode:'toolVSS',sha256:toolSha,bytes:toolWeights.length,label:item.label.replace('wireVSS','toolVSS')}
+
 const oldDir=(await readdir(comp)).find(f=>/^wire-[a-f0-9]{16}$/.test(f)),oldKey=oldDir.slice(5)
 const isolated=join(comp,oldDir),lib=join(isolated,'model-comparison')
 const manifest=await readModule(join(isolated,'build/manifest.mjs'))
 assert.equal(manifest.release,oldKey)
 assert.deepEqual(manifest.active.wireVSS,prior)
-const original=prior.name+'.zip'
-assert.equal(hash(await readFile(join(comp,'build',original))),prior.sha256)
-await rm(join(comp,'build',original))
-delete manifest.assets[original]
-delete catalog.files[original]
-delete web.files['build/'+original]
-for(const [file,data] of [[name+'.zip',weights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
+for(const {name,sha256} of [prior,priorTool]){
+  const original=name+'.zip'
+  assert.equal(hash(await readFile(join(comp,'build',original))),sha256)
+  await rm(join(comp,'build',original))
+  delete manifest.assets[original]
+  delete catalog.files[original]
+  delete web.files['build/'+original]
+}
+for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
 }
@@ -142,6 +160,9 @@ for(const file of ['wireVMTools/diagram/intent.mjs','wireVMTools/common/gesture-
 // The loader of the published site, changed in the places where a version of execution decides.
 const loader=join(lib,'loader.mjs')
 await update(loader,code=>{
+  // Two policies share the loader; the name of the archive says which one is asked for.
+  code=replace(code,"  const item=manifest.active.wireVSS\n  const {joint}=item\n  if(!joint||item.mode!=='wireVSS'||item.name!==key||",
+    "  const external=key==='apiLLM',item=external?{...manifest.active.wireVSS,name:key,mode:key,label:key}:Object.values(manifest.active).find(i=>i.name===key),joint=item?.joint\n  if(!joint||!external&&")
   code=replace(code,"joint.version!=='repair112'||joint.referenceSearch!=='place111'||joint.partition.name!=='boundary92'",
     "joint.version!=='"+release+"'||!executions[joint.execution]||joint.referenceSearch!=='place111'||joint.partition.name!==executions[joint.execution].splitter")
   code=replace(code,"import {editorExecution} from './models/common/editor-execution.mjs'","import {executions} from './models/common/editor-execution.mjs'\nimport {editorWords} from './wireVMTools/diagram/editor-words.mjs'")
@@ -179,7 +200,13 @@ await update(loader,code=>{
   // its part from the start: 1,432 positions for a message of six sentences, 28 seconds on a phone (owner,
   // 25 December). With it the network takes 0.44 s for 1.09 s on that message, and every call and reply of the
   // stories and of the six sets, about 1,700 messages, is the same (wireVM-webmeet runs/v15/measure3 and measure4).
-  code=replace(code,"createStrategy({runtime,item,reusePrefix:false,load})","createStrategy({runtime,item,reusePrefix:true,load})")
+  // The external model gets the same runtime, tools and splitter, with the texts of its settings.
+  code=replace(code,"const source={name:key,mode:item.mode,","const source={name:external?manifest.active.wireVSS.name:key,mode:external?'wireVSS':item.mode,")
+  code=replace(code,"  const {positions}=joint\n","  let api\n  if(external){\n    const {label,apiMenu,apiProfile}=await import(new URL('../../api-settings.mjs',import.meta.url).href)\n    api={..._api,label:label(_api),menu:apiMenu,profile:apiProfile}\n  }\n  const {positions}=joint\n")
+  code=replace(code,"    installCircuits(model,partition.project)\n","    installCircuits(model,partition.project)\n    if(external)model.whole()\n")
+  code=replace(code,"createStrategy({runtime,item,reusePrefix:false,load})","strategies[item.mode]({runtime,item,reusePrefix:true,load,api,stage})")
+  code=replace(code,"import {createStrategy} from './models/wireVSS/inference.mjs'","import {createStrategy as wireVSS} from './models/wireVSS/inference.mjs'\nimport {createStrategy as toolVSS} from './models/toolVSS/inference.mjs'\nimport {createStrategy as apiLLM} from './models/apiLLM/policy.mjs'")
+  code=replace(code,"export async function loadPolicy(","const strategies={wireVSS,toolVSS,apiLLM}\n\nexport async function loadPolicy(")
   // The terms by which the profile tool scores more dimensions of an answer.
   code=replace(code,"    const settings=await readJSON(joint.settings)\n",
     "    const settings=await readJSON(joint.settings)\n    if(joint.terms)settings.terms=await readJSON(joint.terms)\n    if(joint.links)settings.links=await readJSON(joint.links)\n")
@@ -191,12 +218,21 @@ await update(loader,code=>{
 // does not go through the model (owner, 24 December: the button sent a sentence and the model could answer
 // something else). Said in words, "stop drawing what I say", it is still the model that selects the tool.
 await update(join(lib,'studio.mjs'),code=>{
+  // The visitor reads the reply the conversation keeps, also when the message has one part. Until 4.1.176 only a
+  // message of several parts did, and "What is the capital of France?" was answered "Paris" and kept as a sentence.
+  code=replace(code,"=result.circuits?result.presentation:committedReplies(","=result.presentation??committedReplies(")
+  code=replace(code,"const citations=result.circuits?result.presentation.citations:","const citations=result.presentation?result.presentation.citations:")
+  code=replace(code,"const readable=result.circuits?answer:","const readable=result.presentation?answer:")
+  // A second "text" in the same block hid the words of the visitor from the external model: every message to it
+  // ended with "Cannot access 'text' before initialization" (found 26 December, in the chat of the published page).
+  code=replace(code,"      const text=follow&&","      const reply=follow&&")
+  code=replace(code,"return {knowledge,citations,text,modelInvoked,","return {knowledge,citations,text:reply,modelInvoked,")
   code=replace(code,"canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||''}","canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||'',sketching:!s.story?.off}")
   code=replace(code,"  return {reset,respond,snapshot,saveWorld:()=>dump(c,s),","  return {reset,respond,snapshot,setSketching(on){s={...s,story:{...s.story,off:!on}};return snapshot()},saveWorld:()=>dump(c,s),")
   // Each part of a message is reported when it is ready: see the note on the page further down.
   code=replace(code,
   "      result=model.mode==='apiLLM'?await model.run(runtime,s,syntax,text):await model.run(runtime,s,syntax)\n",
-  "      runtime.progress=expected||model.mode==='apiLLM'?null:({part,of,result:r})=>{\n"+
+  "      runtime.progress=expected?null:({part,of,result:r})=>{\n"+
   "        let board\n"+
   "        if(!r.error&&!r.cancelled&&!r.consent&&r.session){\n"+
   "          const keep=s\n"+
@@ -253,32 +289,51 @@ const folder='wire-'+key,worker='worker-'+key+'.mjs'
 }
 manifest.release=key
 manifest.active.wireVSS=item
+manifest.active.toolVSS=tool
 await writeFile(join(isolated,'build/manifest.mjs'),moduleText(manifest))
+await update(join(isolated,'session.mjs'),s=>replace(replace(s,"  if(mode!=='wireVSS')throw Error('Select wireVSS')\n",''),'  const external=false\n',"  const external=mode==='apiLLM'\n"))
 await refresh(isolated,['model-comparison/studio.mjs','session.mjs'])
 await rename(isolated,join(comp,folder))
 await rename(join(comp,oldWorker),join(comp,worker))
-await update(join(comp,worker),s=>s.replaceAll(oldDir,folder))
+await update(join(comp,worker),s=>replace(s.replaceAll(oldDir,folder),"const presented=result.circuits?result.presentation:","const presented=result.presentation??"))
 await refresh(comp,[worker])
 for(const f of Object.keys(web.files))if(f===oldWorker||f.startsWith(oldDir+'/'))delete web.files[f]
 for(const [f,sha] of Object.entries(await inventory(join(comp,folder))))web.files[folder+'/'+f]=sha
 web.files[worker]=hash(await readFile(join(comp,worker)))
 web.active.wireVSS=item
-web.joint.wireVSS={...web.joint.wireVSS,version:joint.version,sha256,bytes:item.bytes}
+web.active.toolVSS=tool
+for(const i of [item,tool])web.joint[i.mode]={...web.joint.wireVSS,version:joint.version,sha256:i.sha256,bytes:i.bytes}
 catalog.items=Object.values(web.active)
 catalog.main.wireVSS=name
+catalog.main.toolVSS=tool.name
+// What the external model is given: the same menu, and the instructions of models/apiLLM. Both files are those of the
+// release, or the count and the hash would be of something else.
+for(const f of ['models/apiLLM/instructions.mjs','models/apiLLM/tool-text.mjs'])
+  assert.equal(hash(source(f)),hash(await readFile(join(root,'wireVM-webmeet',f))),'Commit '+f+' first')
+{
+  const {execFileSync}=await import('node:child_process'),wire=join(root,'wireVM-webmeet')
+  const told=JSON.parse(execFileSync('node',['--import','./tools/simulation/starts162/hooks.mjs','tools/simulation/compare3/menu.mjs','models/review/candidate.zip'],{cwd:wire,encoding:'utf8',stdio:['ignore','pipe','inherit']}).trim().split('\n').at(-1))
+  assert.equal(told.count,version.extensions?74:71)
+  for(const m of [web,ui]){m.apiCount=told.count;m.apiProfile=told.profile}
+}
+await update(join(comp,'api-settings.mjs'),s=>replace(replace(s,' · one SOP wire per step',' · one tool call per step'),
+  'The provider returns one SOP wire or STOP at each step. Earlier messages stay out of the prompt.',
+  'At each step the provider chooses one call among the tools that the local models have, or stops. Earlier messages stay out of the prompt.'))
+if(Object.hasOwn(web.files,'api-settings.mjs'))web.files['api-settings.mjs']=hash(await readFile(join(comp,'api-settings.mjs')))
 ui.joint=web.joint
 ui.build=host.release=web.release=releaseHash(web.files)
 web.files['webmeet.mjs']=hash(moduleText(ui))
 host.active.wireVSS=item
+host.active.toolVSS=tool
 host.sizes={[version.splitter]:splitter.length,[termsFile]:terms.length,[linksFile]:links.length}
 await writeFile(join(comp,'webmeet.mjs'),moduleText(ui))
 await writeFile(join(comp,'webmeet.json'),show(web))
 await writeFile(join(comp,'manifest.json'),show(catalog))
 await writeFile(join(docs,'build/manifest.mjs'),moduleText(host))
-await update(join(docs,'session.mjs'),s=>replace(s,oldDir,folder))
+await update(join(docs,'session.mjs'),s=>replace(replace(s,oldDir,folder),"  if(mode==='wireVSS'){","  if(['wireVSS','toolVSS','apiLLM'].includes(mode)){"))
 for(const file of pageFiles)
   await writeFile(join(docs,file),execFileSync('git',['-C',join(root,'nlu-demo'),'show',pages+':docs/'+file]))
-await update(join(comp,'app.mjs'),s=>replace(s,s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker))
+await update(join(comp,'app.mjs'),s=>replace(replace(s,s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker),"new Worker(mode==='wireVSS'?","new Worker(['wireVSS','toolVSS','apiLLM'].includes(mode)?"))
 await update(join(docs,'profile.mjs'),s=>replace(s,"version==='"+prior.joint.version+"'","version==='"+release+"'"))
 // What the pages say about the model.
 const cutter=version.splitter.replace('.json','')
@@ -287,6 +342,8 @@ await update(join(docs,'chat.mjs'),s=>replace(replace(s,"'boundary92 · '","'"+c
   "  el('active-profile').textContent=joint.version","  el('active-profile').textContent=joint.version==='"+release+"'?'"+shown+"':joint.version"))
 await update(join(docs,'guide.html'),s=>{
   s=replace(s,'New visitors start with wireVSS · repair112.','New visitors start with wireVSS '+shown+'.')
+  s=replace(s,'Choose toolVSS · joint100 in ','Choose toolVSS in ')
+  s=replace(s,'At each step the model returns one SOP Lang tool wire or STOP as plain text.','At each step the model calls one of the tools that the local models have, or stops.')
   s=replace(s,'<p>wireVSS uses boundary92 to split a message into parts.',
     '<p>A deletion or a rename is refused, with the reason, where the request contradicts it: it asks to remove an arrow, says that the node stays, or gives no name. When a message names a node and nothing was done for it, the reply says so.</p>\n'+
     '<p>Profile scores are illustrative. wireVSS scores the dimension of the question it asked. The profile tool then adds scores of its own for dimensions that the words of the answer support and for dimensions that go together with the scored one. They are minimally trained and not validated.</p>\n'+
@@ -296,7 +353,11 @@ await update(join(docs,'guide.html'),s=>{
   return s
 })
 await update(join(docs,'specifications.html'),s=>{
-  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists wireVSS '+shown+' and toolVSS · joint100.')
+  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists wireVSS and toolVSS '+shown+', fitted on the same examples.')
+  s=replace(s,'Its menu contains the enabled modules and their extensions. The provider returns one SOP Lang tool wire or STOP as plain text at each step.',
+    'It has the same tools as the local models. The provider calls one of them at each step, or stops.')
+  s=replace(s,'The editor checks the same constraints as for local policies and commits the entire request together.','The editor checks the same constraints as for local policies. A long message is carried out part by part, as with them.')
+  s=replace(s,'There is no chat transcript or provider-native function calling.','There is no chat transcript.')
   return replace(s,'A learned model called boundary92 groups that reading into parts.','A learned model called '+cutter+' groups that reading into parts.')
 })
 // Every node and every arrow shows a short id, small and grey: "n3", "a5". A visitor can say the id instead of
@@ -510,7 +571,7 @@ await update(join(docs,'chat.css'),s=>s+'\n@media(max-width:760px){\n'+
 await refresh(docs,['board.mjs','model-comparison/app.mjs','model-comparison/index.html','settings.mjs','settings.html',
   'session.mjs','worker.mjs','chat.mjs','index.html','guide.html','specifications.html'])
 const files=await inventory(docs)
-const retired=[oldDir,oldWorker,'build/'+original]
-const report={base,policy,pages,name:release,release:web.release,weights:sha256,execution:p.execution,folder,worker,retired,sources:ordered,before,files,digest:hash(JSON.stringify(files))}
+const retired=[oldDir,oldWorker,...[prior,priorTool].map(i=>'build/'+i.name+'.zip')]
+const report={base,policy,pages,name:release,release:web.release,weights:sha256,toolWeights:toolSha,execution:p.execution,folder,worker,retired,sources:ordered,before,files,digest:hash(JSON.stringify(files))}
 await writeFile(join(stage,'stage.json'),show(report),{flag:'wx'})
 console.log(web.release,report.digest,folder)

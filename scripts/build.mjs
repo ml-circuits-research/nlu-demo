@@ -65,7 +65,8 @@ async function verify(site){
     assert.equal(web.active[mode].dataset,active.dataset)
     assert.equal(web.files['build/'+active.name+'.zip'],active.sha256)
     assert.equal(files[active.name+'.zip'],active.sha256)
-    assert.equal(active.joint.version,mixed&&mode==='wireVSS'?version:'joint100')
+    // Up to 4.1.176 the toolVSS of the site was that of joint100; after it both policies are fitted on the same rows.
+    assert((mixed?[version,...(mode==='toolVSS'?['joint100']:[])]:['joint100']).includes(active.joint.version))
     assert.equal(active.joint.version,web.joint[mode].version)
     assert.equal(web.joint[mode].sha256,active.sha256)
     assert.equal(files[active.joint.settings],web.files['build/'+active.joint.settings])

@@ -8,6 +8,7 @@ const {chromium}=await import(process.env.PLAYWRIGHT_PATH?pathToFileURL(process.
 const base='https://ml-circuits-research.github.io/nlu-demo/'
 const root=resolve(process.env.PREVIEW??new URL('../docs',import.meta.url).pathname)
 const {default:manifest}=await import(pathToFileURL(root+'/build/manifest.mjs'))
+const {default:webmeet}=await import(pathToFileURL(root+'/model-comparison/webmeet.mjs'))
 const {wireVSS,toolVSS}=manifest.active
 const mime={'.mjs':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.svg':'image/svg+xml','.wasm':'application/wasm'}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/usr/bin/chromium',headless:true})
@@ -21,7 +22,11 @@ async function open(width,change={}){
     if(url.protocol==='blob:')return route.continue()
     if(url.origin==='https://api.openai.com'){
       seen.provider++
-      return route.fulfill({json:{choices:[{finish_reason:'stop',message:{content:'STOP'}}]}})
+      // One arrow, then stop. Every request carries the tools of the menu and one tool to stop.
+      const {messages,tools}=route.request().postDataJSON()
+      assert.equal(tools.length,webmeet.apiCount+1)
+      const next=messages[1].content.includes('Calls so far')?{name:'stop',arguments:'{}'}:{name:'draw_arrow',arguments:'{"from":"obj1","to":"obj2"}'}
+      return route.fulfill({json:{choices:[{finish_reason:'tool_calls',message:{tool_calls:[{type:'function',function:next}]}}],usage:{prompt_tokens:9,completion_tokens:1}}})
     }
     if(!url.href.startsWith(base)){seen.outside.push(url.href);return route.abort()}
     let name=decodeURIComponent(url.pathname.slice(new URL(base).pathname.length))
