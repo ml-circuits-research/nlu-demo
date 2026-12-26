@@ -2,13 +2,13 @@ import {attachProfile} from './profile.mjs?v=82c26fd2a1e0b196'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=e29ff32c8f84a3bb'
+import webmeet from './model-comparison/webmeet.mjs?v=22596c08e5e0c929'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=a696f8c732c044f0'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
 import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=5fc0acd4d3f71597'
-import manifest from './build/manifest.mjs?v=d46ed4bc196fe5e0'
+import manifest from './build/manifest.mjs?v=0d3889f613e8b93f'
 import {attachBoard} from './board.mjs?v=dd529d025a9e33b1'
 import {drawingOutcome} from './drawing-outcomes.mjs?v=07d33c742d0bf85f'
 const el=id=>document.getElementById(id)
@@ -50,7 +50,7 @@ const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 const profile=attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:!joint,version:joint?.version})
 el('active-profile').parentNode.hidden=!joint
 if(joint){
-  el('active-profile').textContent=joint.version==='starts162'?'4.0.175':joint.version
+  el('active-profile').textContent=joint.version==='starts162'?'4.1.176':joint.version
   el('active-profile').parentNode.dataset.tip=model
   el('story-intro').hidden=false
   el('intro-title').textContent='Tell me a story'
@@ -271,7 +271,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=8f509bae6f19d558',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=0e6b04d7e4b99725',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -486,7 +486,7 @@ el('open-settings').onclick=event=>{
       if(!await languages.set(code,report))throw Error(el('language-note').textContent)
     },
   }
-  frame.src=event.currentTarget.href+'?v=58cfc380e10182cd'
+  frame.src=event.currentTarget.href+'?v=f254066c49e927f0'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()

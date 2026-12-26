@@ -2,7 +2,36 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 4.0.175**, published on 26 December at 06:56 (build `04624206fc4020df`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30. toolVSS · joint100 is unchanged. The owner on 25 December, 23:29: one publication at the end of the round, if the model is better.
+**wireVSS 4.1.176**, published on 26 December at 11:40 (build `33be00b17bdc16bd`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56. toolVSS · joint100 is unchanged. The owner on 26 December, 11:30: publish it.
+
+## 4.1.176, 26 December, 11:40
+
+A newly fitted model, archive `79d008e7f030`, what it is shown unchanged, and repaired tools (wireVM-webmeet `9594750`).
+
+- **A request in a long story was taken for an answer about the visitor.** After a few messages "Arrange everything as a sunflower." was answered "I noted that for your profile." The scores that the profile tool adds on its own were shown to the model from the next message on, and no fit had seen them. They stay in the profile and are not shown to it. The fault was in 4.0.175 and earlier builds too.
+- **"Delete all the lines." deleted the nodes.** The lookup read "delete all" and not the phrase. The page asked before it did so.
+- **"All … except X", with another change for X.** X was changed with the others. On the hidden set of the review 46 of 50 such changes are made as asked, for 38.
+- **"Colour Kiln red and everything else blue."** did nothing where Kiln was red already; "everything else" and "all the others" are now what is left.
+- **Several arrows in one message.** A second arrow told by the same words, an arrow told by its ends, by a sign or before its verb is found.
+- **Settings and "Compare models" are new.** Settings opens with the controls and explains every model, its parts and its size below them. The comparison sends one request to every model ticked. toolVSS there is the model of 22 December: it has seen none of the data written since.
+
+Measured outside the page, against 4.0.175, in percent. The first four rows are development material, read many times; the kept-out messages were written by the writers of the training data and are easier than real use.
+
+| | cases | 4.0.175 | 4.1.176 |
+| --- | ---: | ---: | ---: |
+| ordinary requests: whole drawings right | 1,049 | 69 | 69 |
+| a node that should stay is gone | 1,049 | 0.8 | 0.7 |
+| rare operations: right | 325 | 70 | 72 |
+| a node destroyed there | 325 | 4 | 3 |
+| no tool can serve it: said so, drawing untouched | 40 | 48 | 55 |
+| written messages kept out of the fit: right | 1,918 | 85 | 86 |
+| a node destroyed there | 1,918 | 1.5 | 0.9 |
+
+The review of 10:10 played the archive on five sets that no developer reads, 587 messages, with the tools of 09:53. Better: changes to a drawing 167 of 204 steps, for 164, with 19 changes nobody asked for, for 27. Worse: 7 nodes gone that had to stay, for 5; asked deletions done 44 of 58, for 47; two renames nobody asked for. [The table](https://github.com/ml-circuits-research/wireVM-webmeet/blob/081e4b9/review.md). Over all sets together a node is missing in 43 of 3,879 messages, for 55.
+
+In headless Chromium on the staged files: the ten replay stories reach 153 nodes and 154 arrows with a profile in 9 of 10, nothing deleted, and all 110 messages give the calls measured outside the page; conversations over all the operations, questions, "all nodes except", dragging by touch and mouse, Settings and the comparison work without a page error. The external models were tried with a local stand-in for the provider, not with a real one.
+
+**Known and not repaired in this build.** "Just Paper Drawers. Take Canvas Rolls away." deletes Paper Drawers. "Rotate Kiln by 30 degrees." adds a node "Rotate Kiln". "Chain Harbour, Mill and Archive." may delete the nodes. "Connect Harbour to all the others." draws only some of the arrows. A message with four arrows or more is seldom drawn whole.
 
 ## 4.0.175, 26 December, 06:56
 

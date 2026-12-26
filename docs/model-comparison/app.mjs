@@ -3,7 +3,7 @@ import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from 
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
 import {readChatPreferences} from '../chat-preferences.mjs?v=5fc0acd4d3f71597'
-import manifest from '../build/manifest.mjs?v=d46ed4bc196fe5e0'
+import manifest from '../build/manifest.mjs?v=0d3889f613e8b93f'
 const $=q=>document.querySelector(q)
 const {items,files}=await (await fetch('./manifest.json',{cache:'no-cache'})).json()
 const megabytes=n=>(n/1e6).toFixed(1)+' MB'
@@ -109,7 +109,7 @@ function open(p){
   const model=external?'apiLLM · '+label(config)+' · '+(syntax?'rVSS syntax':'NL Direct')+' · '+apiMenu:selected
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker(mode==='wireVSS'?'./worker-9cfcd350c8987292.mjs?v=0c915c334af4fd6d':'./worker.mjs?v=a4be980853281172',{type:'module'})
+  const worker=p.worker=new Worker(mode==='wireVSS'?'./worker-4373e9f9634a13db.mjs?v=85ebeb9fcffaa91e':'./worker.mjs?v=a4be980853281172',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
