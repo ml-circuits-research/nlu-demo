@@ -15,8 +15,8 @@ const sources='8d0fffdb3d1ad45268e12639e187b3c732fe426593ad4cb6f302bec118d203e3'
 const weights='79d008e7f030040f5e20269f07d7a7968c898175f916569511d958ef98e3b111'
 // toolVSS of the settings and of the comparison.
 const toolWeights='60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189'
-// The build that the site may hold when this one is activated: 4.0.175, of 26 December, 06:57, with the settings and the comparison page of `1e3722aa` built in. Its own folder, worker and archive are retired in place of those of the baseline.
-const previous={site:'c30e89460d8b46751fa6ff804dd3c4d5672e6e9b2f2f7776d236f0ac0e37733c',retired:['wire-9cfcd350c8987292','worker-9cfcd350c8987292.mjs','build/twice-wireVSS-d9aa192020ea.zip']}
+// The build that the site may hold when this one is activated: 4.1.176, of 26 December, 11:43. Its own folder, worker and two archives are retired in place of those of the baseline.
+const previous={site:'af3b6dd528af959dda4bfbedde2e36ab749b5359a143b9da17d1389dcedb348b',retired:['wire-4373e9f9634a13db','worker-4373e9f9634a13db.mjs','build/twice-wireVSS-79d008e7f030.zip','build/twice-toolVSS-60b32da11e7c.zip']}
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const digest=map=>hash(JSON.stringify(map))
 const json=async path=>JSON.parse(await readFile(path,'utf8'))

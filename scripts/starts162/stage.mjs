@@ -15,8 +15,8 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='5c00552dfca9c13d5a3b9666c98f7619167652f5'
-const archive='79d008e7f030040f5e20269f07d7a7968c898175f916569511d958ef98e3b111'
+const policy='ca73eb15c98a4946be143c79c8c1fdd40d96a501'
+const archive='e891027d37dddbe86244086c5342a74304bd67ab88b760e55d8bd8de2f111ece'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
 // reader, splitter, tools and list of words, and its own weights. TRIAL_TOOLVSS names a file on disk for a stage that
@@ -27,7 +27,7 @@ const toolFile='models/toolVSS/weights/starts162.zip'
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='4.1.176'
+const shown='5.0.177'
 // The settings and the comparison page, from a commit of this repository. They read the names, versions and sizes of
 // the models from the manifest; a release changes only the worker that app.mjs starts.
 const pages='1e3722aa2da473a7e0b009f2e30c70e96071ad27'
@@ -185,7 +185,7 @@ await update(loader,code=>{
     "    // A version that appends tools to the menu says so before the menu is compiled.\n"+
     "    if(version.extensions)base.host.extensions=true\n"+
     "    // A version in which a row of nodes may be the target of an edit says so before the menu is compiled too.\n"+
-    "    if(version.setTargets)base.host.setTargets=true\n")
+    "    if(version.setTargets)base.host.setTargets=version.setTargets\n")
   code=replace(code,"menu.ops.length!==72","menu.ops.length!==(version.extensions?75:72)")
   code=replace(code,"    const menu=runtime.lib.config\n",
     "    Object.assign(runtime.host,structuredClone(version.host))\n"+
