@@ -1,5 +1,5 @@
 export default {
-  "release": "33be00b17bdc16bd",
+  "release": "8398699361368378",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -34,28 +34,11 @@ export default {
   },
   "active": {
     "toolVSS": {
-      "name": "twice-toolVSS-60b32da11e7c",
+      "name": "twice-toolVSS-3a123829051c",
       "mode": "toolVSS",
       "arm": "typed",
       "variant": "twice",
-      "dataset": "6912ad40e3f93afe7bb16096ef3cff8db8a466b679246fe54b762229ad44b390",
-      "joint": {
-        "arm": "frozen",
-        "settings": "interview.json",
-        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-        "positions": 4096,
-        "version": "joint100"
-      },
-      "label": "toolVSS · joint100",
-      "bytes": 3803671,
-      "sha256": "60b32da11e7cbb616bee0dc7c2d5133bcf1d92673663892a40dbb615b0676189"
-    },
-    "wireVSS": {
-      "name": "twice-wireVSS-79d008e7f030",
-      "mode": "wireVSS",
-      "arm": "typed",
-      "variant": "twice",
-      "dataset": "ba4a6c452b374afe09ca51ca634b684deb664b0c1a7358d02e4cdce1490106f4",
+      "dataset": "5ed3b9c876b2f12694b785f7284c05e438a9b3093e5d3a9451d3ca0bafff8500",
       "joint": {
         "arm": "frozen",
         "version": "starts162",
@@ -100,13 +83,71 @@ export default {
           "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
           "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
         },
-        "execution": 18,
+        "execution": 19,
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 4.1.176 · cutter-r3 · place111",
-      "bytes": 4989946,
-      "sha256": "79d008e7f030040f5e20269f07d7a7968c898175f916569511d958ef98e3b111"
+      "label": "toolVSS · 5.0.177 · cutter-r3 · place111",
+      "bytes": 2440669,
+      "sha256": "3a123829051c55e4310a56e66d10109a69b1fe8eeae867ab3434da4176a067d5"
+    },
+    "wireVSS": {
+      "name": "twice-wireVSS-e891027d37dd",
+      "mode": "wireVSS",
+      "arm": "typed",
+      "variant": "twice",
+      "dataset": "5ed3b9c876b2f12694b785f7284c05e438a9b3093e5d3a9451d3ca0bafff8500",
+      "joint": {
+        "arm": "frozen",
+        "version": "starts162",
+        "positions": 4096,
+        "settings": "interview.json",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "fff88f4ea3746113fedeb16c1ca172fa964ee07f9ab5f077f0193eaa730e5fa9"
+        },
+        "inputCondition": "input4",
+        "sourceOrder": true,
+        "nominalSpans": true,
+        "acknowledgement": true,
+        "composeKnowledge": true,
+        "partialResults": true,
+        "discussionFocus": true,
+        "parameterRules": {
+          "name": "whole",
+          "arrow": true,
+          "pairs": true,
+          "property": true,
+          "size": true,
+          "lookup": true,
+          "delete": true,
+          "layout": true,
+          "series": true,
+          "clear": true,
+          "negation": true
+        },
+        "reusePrefix": false,
+        "partition": {
+          "name": "cutter-r3.json",
+          "sources": {
+            "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+            "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+            "tests/lineage/simulation/starts162/cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c"
+          }
+        },
+        "referenceSearch": "place111",
+        "trainingReader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "execution": 19,
+        "terms": "profile-terms-rvss.json",
+        "links": "profile-links-interview.json"
+      },
+      "label": "wireVSS · 5.0.177 · cutter-r3 · place111",
+      "bytes": 4991359,
+      "sha256": "e891027d37dddbe86244086c5342a74304bd67ab88b760e55d8bd8de2f111ece"
     }
   },
   "gemma": null,

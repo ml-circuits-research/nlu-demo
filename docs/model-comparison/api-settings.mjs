@@ -22,7 +22,7 @@ export function watchApi(change){
   addEventListener('storage',e=>{if(e.key===storageKey||e.key===null)change()})
 }
 export function label(config){
-  return config?names[config.provider]+' · '+config.model+' · one SOP wire per step':'Set up a provider in API settings'
+  return config?names[config.provider]+' · '+config.model+' · one tool call per step':'Set up a provider in API settings'
 }
 export function notice(config){
   if(!config)return 'LLM via API needs a key and a model. Open API settings to continue.'
@@ -49,7 +49,7 @@ export function configureApi(onSave){
     <label for="api-key">API key</label>
     <input type="password" id="api-key" autocomplete="off" autocapitalize="off" spellcheck="false">
     <small>Stored in plain text in this browser’s local storage. Other scripts on this site can read it. Use a restricted key on a private device. Saving a new provider replaces the old key.</small>
-    <p>The provider returns one SOP wire or STOP at each step. Earlier messages stay out of the prompt. Saved facts remain part of the world.</p>
+    <p>At each step the provider chooses one call among the tools that the local models have, or stops. Earlier messages stay out of the prompt. Saved facts remain part of the world.</p>
     <p id="api-error" role="alert"></p>
     <div class="api-actions"><button type="button" id="api-clear">Clear saved key</button><button type="button" id="api-save">Save API settings</button></div>`
   document.body.append(dialog)

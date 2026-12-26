@@ -1,16 +1,16 @@
 import {answerReset} from './reset-consent.mjs?v=a696f8c732c044f0'
-import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=556896a22c468de6'
+import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=cfc162c877042e98'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
 import {readChatPreferences} from '../chat-preferences.mjs?v=5fc0acd4d3f71597'
-import manifest from '../build/manifest.mjs?v=0d3889f613e8b93f'
+import manifest from '../build/manifest.mjs?v=ded2046c104b9a63'
 const $=q=>document.querySelector(q)
 const {items,files}=await (await fetch('./manifest.json',{cache:'no-cache'})).json()
 const megabytes=n=>(n/1e6).toFixed(1)+' MB'
 // Every model of the build, the one of the chat first, then the external one. The menu order is the order of the panes.
 const chosen=readChatPreferences().mode
 const local=[...items].sort((a,b)=>(b.mode===chosen)-(a.mode===chosen)).map(m=>({key:m.name,mode:m.mode,label:m.label??m.mode,
-  size:megabytes(m.bytes??manifest.gemma.parts.reduce((n,p)=>n+p.bytes,0)),digest:files[m.mode==='toolLLM'?'gemma/model.json':m.name+'.zip']}))
+  size:megabytes(m.bytes??manifest.gemma.parts.reduce((n,p)=>n+p.bytes,0)),digest:m.sha256}))
 const menu=[...local,{key:'apiLLM',mode:'apiLLM',label:'apiLLM · External',size:'Your API key, charges may apply',digest:apiProfile}]
 const requests=[],panes=[],reviews=new Map()
 const button=$('#send'),input=$('#request')
@@ -109,7 +109,7 @@ function open(p){
   const model=external?'apiLLM · '+label(config)+' · '+(syntax?'rVSS syntax':'NL Direct')+' · '+apiMenu:selected
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker(mode==='wireVSS'?'./worker-4373e9f9634a13db.mjs?v=85ebeb9fcffaa91e':'./worker.mjs?v=a4be980853281172',{type:'module'})
+  const worker=p.worker=new Worker(['wireVSS','toolVSS','toolLLM','apiLLM'].includes(mode)?'./worker-51ac880281198cac.mjs?v=90711db982bff8e7':'./worker.mjs?v=a4be980853281172',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
