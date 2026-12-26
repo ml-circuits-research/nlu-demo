@@ -5,53 +5,91 @@
   <link rel="stylesheet" href="./model-comparison/api-settings.css?v=e314c2b0fb2c9eda">
   <title>Settings · WebMeet Support</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=4259abf1ff1f8d23">
-  <script type="module" src="./settings.mjs?v=24152e71f97054e5"></script>
+  <link rel="stylesheet" href="./settings.css?v=e5a243c865c5e4df">
+  <script type="module" src="./settings.mjs?v=a43cab54de7cc478"></script>
 </head>
 <body>
 <header>
   <a class="brand" href="./"><img src="./mark.svg" alt="" width="30" height="30">WebMeet Support</a>
   <nav><a href="./guide.html">Guide</a><a href="./settings.html">Settings</a></nav>
 </header>
-<main class="page"><a href="./">← Chat</a><h1>Settings</h1><section>
-<div class="model-choice">
-  <div><label for="chat-language">Chat language</label>
-  <select id="chat-language" aria-describedby="chat-language-note"></select></div>
-</div>
-<p id="chat-language-note" role="status">English works directly. Other languages use your browser’s Translator API and may need a download.</p>
-<p id="profile-strategy-note">Choose toolVSS or wireVSS for the experimental profile interview. The same model handles chat and diagrams. Use rVSS for the input format used in training.</p>
-<label class="citation-option"><input type="checkbox" id="knowledge-citations"> Show sources below Knowledge answers</label>
-<p>Sources are always available under Inspect steps.</p>
+<main class="page settings"><a href="./">← Chat</a><h1>Settings</h1>
+<section>
+<h2>Language and sources</h2>
+<div class="setting"><label for="chat-language">Chat language</label>
+  <div><select id="chat-language" aria-describedby="chat-language-note"></select>
+  <p class="hint" id="chat-language-note" role="status">Languages other than English need your browser’s translator.</p></div></div>
+<div class="setting"><span class="eyebrow">Sources</span>
+  <div><label class="citation-option"><input type="checkbox" id="knowledge-citations"> Show below Knowledge answers</label>
+  <p class="hint">Always available under Inspect steps.</p></div></div>
 <p role="status" id="settings-status"></p>
-<hr>
-<h2>Engine and input for new chats</h2>
-<div class="model-choice">
-<div><label for="mode">Engine</label>
-<select id="mode" disabled><option value="wireVSS">wireVSS · 4.0.175 · cutter-r3 · place111</option><option value="toolVSS">toolVSS</option><option value="apiLLM" hidden>apiLLM · External</option><option value="toolLLM">toolLLM</option></select></div>
-<div><label for="reader">Input format</label>
-<select id="reader" aria-describedby="reader-note"><option value="direct">NL Direct</option><option value="rvss">rVSS · syntax wires</option><option value="brainvss">brainVSS · syntax wires</option></select></div>
-</div>
-<p id="reader-note"></p>
-<div id="joint-limits" hidden>
-  <div class="model-choice">
-    <div><label for="context-size">Context size · positions</label>
-      <input id="context-size" type="number" min="1" step="1" required aria-describedby="limits-note"></div>
-    <div><label for="plan-size">Max tool calls per message</label>
-      <input id="plan-size" type="number" min="1" step="1" required aria-describedby="limits-note"></div>
-  </div>
-  <p id="limits-note"></p>
-  <button id="full-window" type="button">Use full capacity</button>
-</div>
+<h2>New chats</h2>
+<div class="setting"><label for="mode">Engine</label>
+  <div><select id="mode" disabled><option value="wireVSS">wireVSS</option><option value="toolVSS">toolVSS</option><option value="apiLLM" hidden>apiLLM · External</option><option value="toolLLM">toolLLM</option></select></div></div>
 <div id="api-section" hidden>
   <p id="api-description"></p>
   <button type="button" id="api-settings">API settings</button>
   <span id="api-config"></span>
   <p id="api-in-use"></p>
   <button type="button" id="use-api" hidden></button>
-  <a href="./model-comparison/">Compare models</a>
 </div>
-<p id="local-sizes">toolVSS (<span id="toolVSS-size"></span>), wireVSS (<span id="wireVSS-size"></span>, default)<span id="language-mention"> and toolLLM</span> handle chat and drawing. The selected engine and reader run in this browser.</p>
-<p id="language-note" hidden>toolLLM downloads <strong id="model-size"></strong> of weights and a 10 MB runtime on first use. It reads your current message and the saved facts and drawing. The editor uses the syntax reader to verify values. This is a <a href="./build/gemma/Notice.txt">modified FunctionGemma model</a>. The <a href="./build/gemma/Terms.txt">Gemma Terms of Use</a>, including section 3.2 and the <a href="./build/gemma/Prohibited-Use.txt">Prohibited Use Policy</a>, apply to all use and distribution.</p>
-<label for="spell">Spelling</label>
-<select id="spell"><option value="browser" selected>Browser</option><option value="symbolic">Hybrid · symbolic-spell</option><option value="off">Off</option></select>
-<p>Browser uses native English spelling suggestions. Accept corrections before sending. Hybrid applies local corrections automatically. Open the details under the reply to see corrections. Off disables both.</p>
-<a id="start-chat" href="./">Start a new chat →</a></section></main></body></html>
+<div class="setting"><label for="reader">Input format</label>
+  <div><select id="reader" aria-describedby="reader-note"><option value="direct">NL Direct</option><option value="rvss">rVSS · syntax wires</option><option value="brainvss">brainVSS · syntax wires</option></select>
+  <p class="hint" id="reader-note"></p></div></div>
+<div class="setting"><label for="spell">Spelling</label>
+  <div><select id="spell" aria-describedby="spell-note"><option value="browser" selected>Browser</option><option value="symbolic">Hybrid · symbolic-spell</option><option value="off">Off</option></select>
+  <p class="hint" id="spell-note"></p></div></div>
+<div class="setting" id="joint-limits" hidden><span class="eyebrow">Limits</span>
+  <div><div class="model-choice">
+    <div><label for="context-size">Context size · positions</label>
+      <input id="context-size" type="number" min="1" step="1" required aria-describedby="limits-note"></div>
+    <div><label for="plan-size">Max tool calls per message</label>
+      <input id="plan-size" type="number" min="1" step="1" required aria-describedby="limits-note"></div>
+  </div>
+  <p class="hint" id="limits-note"></p>
+  <button id="full-window" type="button">Use full capacity</button></div></div>
+<p class="links"><a id="start-chat" href="./">Start a new chat →</a><a id="compare-models" href="./model-comparison/">Compare models →</a></p>
+</section>
+
+<section id="about-models">
+<h2>About the models</h2>
+<p id="local-sizes">wireVSS and toolVSS<span id="language-mention">, and also toolLLM,</span> answer and draw in this browser. A chat downloads only the engine and the reader you choose.</p>
+<h3>Engines</h3>
+<article><h4 id="wireVSS-name">wireVSS</h4><p class="size"><b id="wireVSS-size"></b> · this browser</p>
+  <p>The default. A small learned model that reads the syntax of your message, the board, the profile and its own tool results. It chooses each tool, its arguments and when to stop.</p>
+  <details><summary>How it works</summary><p>A message is split into parts and wireVSS chooses the calls for each part. Earlier parts can succeed even if a later part fails. Names reach the model as placeholders. The diagram tools can refine its name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged.</p></details></article>
+<article><h4 id="toolVSS-name">toolVSS</h4><p class="size"><b id="toolVSS-size"></b> · this browser</p>
+  <p>A smaller learned model for the same chat and drawing. It reads the whole message at once.</p></article>
+<article><h4>toolLLM</h4><p class="size" id="toolLLM-size">Not in this build</p>
+  <p>A small language model, FunctionGemma 270M, modified for these tools. It reads your current message as text, with the saved facts and the drawing.</p>
+  <p id="language-note" hidden>It downloads <strong id="model-size"></strong> of weights and a 10 MB runtime on first use. The editor uses the syntax reader to verify values.</p>
+  <details><summary>Licence</summary><p>This is a <a href="./build/gemma/Notice.txt">modified FunctionGemma model</a>. The <a href="./build/gemma/Terms.txt">Gemma Terms of Use</a>, including section 3.2 and the <a href="./build/gemma/Prohibited-Use.txt">Prohibited Use Policy</a>, apply to all use and distribution.</p></details></article>
+<article><h4>apiLLM</h4><p class="size">No download · at the provider</p>
+  <p>A language model of OpenAI or Anthropic, with your own key. Select the engine apiLLM to open its settings. The same local tools carry out its calls.</p>
+  <details><summary>What the provider receives</summary><p>At each step it receives your request, the board, the saved facts, the tool definitions and the tool results. Earlier chat text is excluded. One message can cause several charges. Your key is stored in plain text in this browser.</p></details></article>
+<h3>Used beside the engines</h3>
+<article><h4>rVSS</h4><p class="size"><b id="rvss-size"></b> · this browser</p>
+  <p>Syntax reader. It turns your message into syntax wires: who does what, and to what. The local models were trained on its wires.</p></article>
+<article><h4>brainVSS</h4><p class="size"><b id="brainvss-size"></b> · this browser</p>
+  <p>The other syntax reader. The local models were not trained on its wires. It is downloaded only if you choose it.</p></article>
+<article><h4 id="cutter-name"></h4><p class="size"><b id="cutter-size"></b> · this browser</p>
+  <p>A learned model that splits a message into parts. Used by wireVSS.</p></article>
+<article><h4 id="place-name"></h4><p class="size">Rules, no weights · this browser</p>
+  <p>If a name is not found on the board, it can use a position in the same instruction, such as “on the left”, to identify a single existing object. Used by wireVSS.</p></article>
+<article><h4>Profile scores</h4><p class="size"><b id="profile-size"></b> · this browser</p>
+  <p id="profile-strategy-note">The selected toolVSS or wireVSS also runs the experimental profile interview and scores the dimension of its question. With wireVSS, the profile tool adds illustrative scores from keywords and from dimensions that go together.</p></article>
+<article><h4>symbolic-spell</h4><p class="size"><b id="spell-size"></b> · this browser</p>
+  <p>Corrects English spelling before the message is read. It is downloaded only with Hybrid spelling.</p></article>
+<article><h4>Browser translation</h4><p class="size">Size set by your browser</p>
+  <p>Your browser’s Translator API translates between your language and English. It may need a download. English works without it.</p></article>
+<h3>Input formats</h3>
+<article><h4>Syntax wires</h4>
+  <p>The model reads the wires that rVSS or brainVSS makes from your message. With apiLLM, the provider receives them in place of your sentence. They include words from your request.</p></article>
+<article><h4>NL Direct</h4>
+  <p>Only for apiLLM. The provider receives your message as text. The syntax reader still supplies the allowed values for tool calls.</p></article>
+<h3>Limits and spelling</h3>
+<article><h4>Context size and tool calls</h4>
+  <p>The board, profile, conversation, message and tool results share up to <span id="capacity"></span> positions. Each call can use several. Larger contexts can be slow. With wireVSS the call limit applies to each part of a message. With toolVSS a request that exceeds a limit changes nothing.</p></article>
+<article><h4>Spelling</h4>
+  <p>Browser uses native English suggestions, which you accept before sending. Hybrid applies local corrections automatically. The details under the reply show them. Off disables both.</p></article>
+</section></main></body></html>

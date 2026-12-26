@@ -3,9 +3,15 @@ import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from 
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
 import {readChatPreferences} from '../chat-preferences.mjs?v=5fc0acd4d3f71597'
+import manifest from '../build/manifest.mjs?v=d46ed4bc196fe5e0'
 const $=q=>document.querySelector(q)
 const {items,files}=await (await fetch('./manifest.json',{cache:'no-cache'})).json()
-const describe={baseline:'60 operations',plain:'66 · without value types',typed:'66 · with value types'}
+const megabytes=n=>(n/1e6).toFixed(1)+' MB'
+// Every model of the build, the one of the chat first, then the external one. The menu order is the order of the panes.
+const chosen=readChatPreferences().mode
+const local=[...items].sort((a,b)=>(b.mode===chosen)-(a.mode===chosen)).map(m=>({key:m.name,mode:m.mode,label:m.label??m.mode,
+  size:megabytes(m.bytes??manifest.gemma.parts.reduce((n,p)=>n+p.bytes,0)),digest:files[m.mode==='toolLLM'?'gemma/model.json':m.name+'.zip']}))
+const menu=[...local,{key:'apiLLM',mode:'apiLLM',label:'apiLLM · External',size:'Your API key, charges may apply',digest:apiProfile}]
 const requests=[],panes=[],reviews=new Map()
 const button=$('#send'),input=$('#request')
 const set=(el,text)=>{el.textContent=text}
@@ -15,68 +21,78 @@ function block(parent,tag,text){
   parent.append(el)
   return el
 }
+const apiPane=()=>panes.find(p=>p.item.mode==='apiLLM')
 function refresh(){
   const busy=panes.some(p=>p.busy)
   const active=panes.filter(p=>p.worker)
   button.disabled=busy||active.length===0
-  button.firstChild.textContent=active.length===2?'Send to both ':'Send '
+  button.firstChild.textContent=active.length>1?'Send to '+active.length+' models ':'Send '
   $('#reset').disabled=busy||requests.length===0
   $('#export').disabled=busy||reviews.size===0
-  const api=panes.find(p=>p.select.value==='apiLLM')
+  const api=apiPane()
   $('.local').classList.toggle('external',!!api)
   set($('.local'),api?'External API selected':'Runs in this browser')
   $('#api-warning').hidden=!api
   $('#api-input-group').hidden=!api
   $('#api-input').disabled=busy
   if(api){
-    set($('#api-warning'),'Model '+api.letter+' · '+notice(apiSettings()))
+    set($('#api-warning'),notice(apiSettings()))
     if(!api.worker)button.disabled=true
-  }
-  for(const p of panes){
-    p.select.disabled=busy&&!p.failed
-    p.select.querySelector('[value="apiLLM"]').disabled=!!api&&api!==p
   }
 }
 // Never replay existing requests through a paid service without consent.
-function switchModel(p){
-  if(p.select.value==='apiLLM'){
+const consent=config=>!requests.length||confirm('Replay all '+requests.length+' previous requests through '+label(config)+'? This sends their content and may incur API charges.')
+function tick(item){
+  if(item.mode==='apiLLM'){
     const config=apiSettings()
-    if(!config){
-      p.select.value=p.selected
-      configureApi(config=>{
-        if(config){
-          p.select.value='apiLLM'
-          switchModel(p)
-        }else refresh()
+    if(!config||!consent(config)){
+      item.box.checked=false
+      if(!config)configureApi(config=>{
+        if(!config)return
+        item.box.checked=true
+        tick(item)
       })
       return
     }
-    if(requests.length&&!confirm('Replay all '+requests.length+' previous requests through '+label(config)+'? This sends their content and may incur API charges.')){
-      p.select.value=p.selected
-      if(p.inputMode)$('#api-input').value=p.inputMode
-      return
-    }
   }
+  const node=$('#pane').content.firstElementChild.cloneNode(true)
+  const p={node,item,order:menu.indexOf(item),log:node.querySelector('.results'),status:node.querySelector('.status')}
+  set(node.querySelector('h3'),item.label)
+  set(node.querySelector('small'),item.size)
+  panes.push(p)
+  panes.sort((a,b)=>a.order-b.order)
+  $('#panes').insertBefore(node,panes[panes.indexOf(p)+1]?.node??null)
   open(p)
 }
+function untick(item){
+  const [p]=panes.splice(panes.findIndex(p=>p.item===item),1)
+  p.worker?.terminate()
+  p.worker=null
+  if(p.url)URL.revokeObjectURL(p.url)
+  p.node.remove()
+  refresh()
+}
 function suspendApi(){
-  for(const p of panes)if(p.selected==='apiLLM'){
+  const p=apiPane()
+  if(p){
     p.worker?.terminate()
     p.worker=null
     p.busy=false
-    p.failed=true
-    set(p.status,'API settings changed. Choose another model or reopen API settings.')
+    set(p.status,'API settings changed. Untick this model or reopen API settings.')
   }
   refresh()
 }
 $('#api-input').onchange=()=>{
-  const pane=panes.find(p=>p.selected==='apiLLM')
-  if(pane)switchModel(pane)
+  const p=apiPane(),config=apiSettings()
+  if(!p||!config)return
+  if(consent(config))open(p)
+  else $('#api-input').value=p.inputMode
 }
 watchApi(suspendApi)
 $('#api-settings').onclick=()=>configureApi(config=>{
   suspendApi()
-  if(config)for(const p of panes)if(p.selected==='apiLLM')switchModel(p)
+  const p=apiPane()
+  if(p&&config&&consent(config))open(p)
 })
 function open(p){
   p.worker?.terminate()
@@ -84,29 +100,20 @@ function open(p){
   p.log.replaceChildren()
   p.count=0
   p.busy=false
-  p.failed=false
   p.node.classList.remove('failed')
-  const selected=p.selected=p.select.value
-  const external=selected==='apiLLM'
+  const {key:selected,mode,digest}=p.item
+  const external=mode==='apiLLM'
   const config=external?apiSettings():undefined
   p.inputMode=$('#api-input').value
   const syntax=p.inputMode==='syntax'
   const model=external?'apiLLM · '+label(config)+' · '+(syntax?'rVSS syntax':'NL Direct')+' · '+apiMenu:selected
-  if(!selected){
-    p.node.classList.add('idle')
-    set(p.status,'Single model mode')
-    refresh()
-    return
-  }
-  p.node.classList.remove('idle')
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker(selected==='twice-wireVSS-d9aa192020ea'?'./worker-9cfcd350c8987292.mjs?v=0c915c334af4fd6d':'./worker.mjs?v=a4be980853281172',{type:'module'})
+  const worker=p.worker=new Worker(mode==='wireVSS'?'./worker-9cfcd350c8987292.mjs?v=0c915c334af4fd6d':'./worker.mjs?v=a4be980853281172',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
     p.busy=false
-    p.failed=true
     p.node.classList.add('failed')
     set(p.status,reason)
     refresh()
@@ -115,7 +122,7 @@ function open(p){
   p.valid=()=>!external||JSON.stringify(apiSettings())===JSON.stringify(config)
   worker.onmessage=({data})=>{
     if(p.worker!==worker)return
-    if(data.type==='confirmDiagramReset'){answerReset(data,p.select.selectedOptions[0].textContent);return}
+    if(data.type==='confirmDiagramReset'){answerReset(data,p.item.label);return}
     if(data.booted){const {contextSize,planSize}=readChatPreferences();worker.postMessage({start:selected,limits:{contextSize,planSize},api:config?{...config,syntax}:undefined});return}
     if(data.stage){set(p.status,data.stage);return}
     if(data.error&&!p.initialized){fail(data.error);return}
@@ -134,7 +141,7 @@ function open(p){
       if(data.failed||data.error)reply.classList.add('fail')
       for(const source of data.evidence||['No result'])block(card,'div',source).className='evidence'
       const detail=block(card,'details','')
-      block(detail,'summary','Tool calls')
+      block(detail,'summary','Tool calls · '+(data.failed||data.error?'none applied':data.calls?data.calls.split('\n').length:0))
       const calls=data.calls||'No valid calls'
       block(detail,'pre',calls)
       if(data.events){
@@ -148,15 +155,14 @@ function open(p){
         block(steps,'pre',data.apiLines.join('\n'))
       }
       if(data.receipts?.length)block(detail,'pre',JSON.stringify(data.receipts,null,2))
-      const digest=external?apiProfile:files[selected==='toolLLM'?'gemma/model.json':selected+'.zip']
-      const key=JSON.stringify([p.letter,p.count,model,digest,reply.textContent,calls,data.evidence,data.apiLines])
+      const key=JSON.stringify([selected,p.count,model,digest,reply.textContent,calls,data.evidence,data.apiLines])
       if(!reviews.has(key)){
-        const lines=['Model '+p.letter+' · '+model+' · '+digest.slice(0,12)+' · turn '+p.count,
+        const lines=['Model · '+model+' · '+digest.slice(0,12)+' · turn '+p.count,
           'Calls · '+calls,...(data.apiLines??(data.events?['Results · '+data.events]:[])),...(data.evidence??[]).map(t=>'Source · '+t)]
         const turn={user:requests[p.count-1],source:'typed',text:reply.textContent,rating:null,comparison:{lines}}
         const controls=document.createElement('div')
         addFeedback(controls,turn)
-        reviews.set(key,{turn,controls,number:p.count,letter:p.letter})
+        reviews.set(key,{turn,controls,number:p.count,order:p.order})
       }
       card.append(reviews.get(key).controls)
     }
@@ -167,27 +173,26 @@ function open(p){
 }
 function next(p){
   p.busy=p.count<requests.length
-  set(p.status,p.busy?'Processing turn '+(p.count+1)+' of '+requests.length:p.selected==='apiLLM'?label(apiSettings())+' · '+apiMenu+' · Ready':'Ready')
+  set(p.status,p.busy?'Processing turn '+(p.count+1)+' of '+requests.length:p.item.mode==='apiLLM'?label(apiSettings())+' · '+apiMenu+' · Ready':'Ready')
   if(p.busy){
     if(!p.valid())return suspendApi()
     p.worker.postMessage({text:requests[p.count]})
   }
   refresh()
 }
-for(const [i,letter] of ['A','B'].entries()){
-  const node=$('#pane').content.firstElementChild.cloneNode(true)
-  $('#panes').append(node)
-  set(node.querySelector('b'),letter)
-  const p={node,letter,select:node.querySelector('select'),log:node.querySelector('.results'),status:node.querySelector('.status')}
-  p.select.setAttribute('aria-label','Model '+letter)
-  for(const m of items)p.select.add(new Option(m.label??m.mode+' · '+describe[m.arm],m.name))
-  p.select.add(new Option('apiLLM · LLM via API (external)','apiLLM'))
-  if(i)p.select.add(new Option('Compare later',''))
-  p.select.value=items.find(m=>m.mode===(i?'wireVSS':'toolVSS')&&m.arm==='typed')?.name??items[i]?.name??''
-  p.select.onchange=()=>switchModel(p)
-  panes.push(p)
-  open(p)
+for(const [i,item] of menu.entries()){
+  const row=block($('#models'),'label','')
+  const box=item.box=document.createElement('input')
+  box.type='checkbox'
+  box.value=item.key
+  row.append(box)
+  block(row,'span',item.label)
+  block(row,'small',item.size)
+  box.onchange=()=>(box.checked?tick:untick)(item)
+  // The model of the chat and the next local one. Each of the others loads its weights only when it is ticked.
+  if(item.mode!=='apiLLM'&&i<2){box.checked=true;tick(item)}
 }
+set($('#shared'),'Every model here also uses the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'.')
 $('form').onsubmit=e=>{
   e.preventDefault()
   if(!input.value.trim()||button.disabled)return
@@ -200,7 +205,7 @@ input.onkeydown=e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('form').requestSubmit()}
 }
 $('#export').onclick=()=>{
-  const turns=[...reviews.values()].sort((a,b)=>a.number-b.number||a.letter.localeCompare(b.letter)).map(r=>r.turn)
+  const turns=[...reviews.values()].sort((a,b)=>a.number-b.number||a.order-b.order).map(r=>r.turn)
   const file=new Blob([transcript('WireVM · Model comparison · rVSS','browser',turns)],{type:'text/plain;charset=utf-8'})
   const a=document.createElement('a')
   a.href=URL.createObjectURL(file)

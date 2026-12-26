@@ -110,5 +110,10 @@ export default {
     }
   },
   "gemma": null,
-  "drawing": "Chat + diagram"
+  "drawing": "Chat + diagram",
+  "sizes": {
+    "cutter-r3.json": 129806,
+    "profile-terms-rvss.json": 119033,
+    "profile-links-interview.json": 4069
+  }
 }
