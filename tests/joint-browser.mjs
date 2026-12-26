@@ -29,7 +29,7 @@ try{
   const show=async (mode,request)=>{
     await go('?sample=1&mode='+mode)
     await page.waitForFunction(()=>!document.getElementById('message').readOnly,null,{timeout:60000})
-    assert.equal(await page.locator('#active-profile').textContent(),'joint100')
+    assert.equal(await page.locator('#active-profile').textContent(),release.active[mode].label.split(' · ')[1])
     assert.equal(await page.locator('#active-build').textContent(),release.release.slice(0,8))
     await page.fill('#message',request)
     await page.click('#send')
@@ -54,7 +54,7 @@ try{
   }
   await go('model-comparison/')
   await page.waitForSelector('#send:enabled',{timeout:60000})
-  assert.equal(await page.locator('#panes select option').evaluateAll(rows=>rows.filter(r=>r.textContent.includes('joint100')).length),4)
+  assert.equal(await page.locator('#panes section').count(),2)
   await page.fill('#request','Connect Client to API.')
   await page.click('#send')
   await page.waitForFunction(()=>[...document.querySelectorAll('.results')].every(e=>e.textContent.includes('tool.draw-arrow')),null,{timeout:60000})

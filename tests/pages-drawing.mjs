@@ -43,7 +43,7 @@ async function visit(width){
   async function ready(mode){
     await page.waitForFunction(()=>document.getElementById('message')?.readOnly===false,null,{timeout})
     assert.equal(await page.locator('#active-mode').textContent(),mode)
-    assert.equal(await page.locator('#active-profile').textContent(),config.joint[mode].version)
+    assert.equal(await page.locator('#active-profile').textContent(),manifest.active[mode].label.split(' · ')[1])
     assert.equal(await page.locator('#active-build').textContent(),release.slice(0,8))
     assert(fetches.some(([path,status])=>path.endsWith('/'+names[mode]+'.zip')&&status===200))
     assert(await fit())
@@ -84,9 +84,8 @@ async function visit(width){
   await ready(mode)
   if(width>500){
     await go('model-comparison/')
-    await page.waitForFunction(()=>document.querySelectorAll('#panes select').length===2&&
-      [...document.querySelectorAll('#panes select')].every(el=>el.value)&&!document.getElementById('send').disabled,null,{timeout})
-    const selected=await page.locator('#panes select').evaluateAll(el=>el.map(o=>o.value))
+    await page.waitForFunction(()=>document.querySelectorAll('#panes section').length===2&&!document.getElementById('send').disabled,null,{timeout})
+    const selected=await page.locator('#models :checked').evaluateAll(el=>el.map(o=>o.value))
     assert.deepEqual(selected.sort(),Object.values(names).sort())
     await page.fill('#request','Connect Client to API.')
     await page.click('#send')
