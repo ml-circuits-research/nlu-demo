@@ -10,8 +10,9 @@ Evaluation only. Never train on these files, and never show them to a writer. Re
 | --- | --- |
 | `own.jsonl`, 28 conversations | Development material. Written by the session that builds the training data, before that data; the wordings were tried on 3.0.174 and their failures were read. |
 | `heldout.jsonl` | Independent of the training data. Written by Opus 5.6 on 26 December 2026 in six calls, from the operations and the paragraph of each kind, without the lines of real speech that the training writers get. The training files are written by Haiku 5.5 and Sonnet 5.6. The texts were not read; only counts are looked at. Conversations that `check.mjs` finds malformed are left out. |
+| `outside.jsonl` | As `heldout.jsonl`, one call: requests that no tool serves ("cannot"), among ordinary ones. The right answer changes nothing and says so. |
 
-The training batch is kept apart from both files with `apart.py`.
+The training batch is kept apart from all three files with `apart.py`.
 
 Measured with `messages.mjs` of wireVM-webmeet: `build.mjs` runs the declared operations in the real editor and gives the drawing before and after each message; the model gets the drawing before and the message, and its drawing is compared with the declared one, places and sizes included. A conversation that the editor cannot carry out as declared is not counted. `manifest.json` holds the hash and the rows of each file.
 
@@ -23,5 +24,6 @@ Numai pentru evaluare. Nu se antrenează pe aceste fișiere și nu se arată unu
 | --- | --- |
 | `own.jsonl`, 28 de conversații | Material de dezvoltare: formulările au fost încercate pe 3.0.174, iar greșelile au fost citite. |
 | `heldout.jsonl` | Independent de datele de antrenare: scris de Opus 5.6, fără să fi fost citit; se privesc doar numerele. |
+| `outside.jsonl` | La fel: cereri pe care nicio unealtă nu le poate îndeplini. Răspunsul bun nu schimbă nimic și spune asta. |
 
 Se măsoară cu `messages.mjs` din wireVM-webmeet: modelul primește desenul dinainte și mesajul, iar desenul lui se compară cu cel declarat.
