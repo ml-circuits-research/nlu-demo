@@ -14,6 +14,8 @@ Evaluation only. Never train on these files, and never show them to a writer. Re
 
 The training batch is kept apart from all three files with `apart.py`.
 
+One sentence of `outside.jsonl`, u009, also stood in the training batch, in a file written on an earlier day (conversation w042). It was found on 26 December at 04:16 and is left out of every fit that starts after that. The models fitted before, up to v35, had seen it: their count on the 40 requests may hold one too many.
+
 Measured with `messages.mjs` of wireVM-webmeet: `build.mjs` runs the declared operations in the real editor and gives the drawing before and after each message; the model gets the drawing before and the message, and its drawing is compared with the declared one, places and sizes included. A conversation that the editor cannot carry out as declared is not counted. `manifest.json` holds the hash and the rows of each file.
 
 ## Română
@@ -25,5 +27,7 @@ Numai pentru evaluare. Nu se antrenează pe aceste fișiere și nu se arată unu
 | `own.jsonl`, 28 de conversații | Material de dezvoltare: formulările au fost încercate pe 3.0.174, iar greșelile au fost citite. |
 | `heldout.jsonl` | Independent de datele de antrenare: scris de Opus 5.6, fără să fi fost citit; se privesc doar numerele. |
 | `outside.jsonl` | La fel: cereri pe care nicio unealtă nu le poate îndeplini. Răspunsul bun nu schimbă nimic și spune asta. |
+
+O propoziție din `outside.jsonl`, u009, se afla și în datele de antrenare (conversația w042). A fost găsită pe 26 decembrie la 04:16 și este scoasă din antrenările care încep după aceea. Modelele de dinainte, până la v35, o văzuseră.
 
 Se măsoară cu `messages.mjs` din wireVM-webmeet: modelul primește desenul dinainte și mesajul, iar desenul lui se compară cu cel declarat.
