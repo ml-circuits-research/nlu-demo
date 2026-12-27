@@ -31,6 +31,22 @@ export default {
       },
       "inputCondition": "input4",
       "referenceSearch": "place111"
+    },
+    "toolLLM": {
+      "version": "starts162",
+      "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f",
+      "bytes": 291557792,
+      "positions": 4096,
+      "partition": "boundary92",
+      "parameterRules": {
+        "name": true,
+        "property": true,
+        "arrow": true,
+        "size": true,
+        "lookup": true
+      },
+      "inputCondition": "input4",
+      "referenceSearch": "place111"
     }
   },
   "frameworks": {
@@ -527,7 +543,7 @@ export default {
       ]
     }
   ],
-  "build": "9a81f738710e4caf",
+  "build": "6f82e64a3ef5757a",
   "modules": [
     "diagram",
     "profiling",

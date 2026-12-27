@@ -1,29 +1,53 @@
 {
-  "name": "toolLLM - Modified FunctionGemma 270M - SOP WireVM editor-v1 fine-tune",
-  "dataset": "ea34c47d36da28b62941f0b00d4e7f03adfd7b5e49ea16efb56c00dcbee4f189",
-  "gguf": "assistant-Q5_0.gguf",
-  "bytes": 191041920,
-  "sha256": "084a6cd73dd56f5e1e9f94951fa70bf56395a63a0518429fed57a50ab56177df",
+  "name": "toolLLM · modified FunctionGemma 270M",
+  "menu": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
+  "execution": 20,
+  "bytes": 291557792,
+  "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f",
+  "limits": {
+    "languageTokens": 4096,
+    "programTokens": 160
+  },
+  "opening": "<start_of_turn>developer\nYou are a model that can do function calling with the following functions\ndialog_ask(address)\ndialog_owner(subject)\ndialog_pending()\ndialog_pick(choice)\ndialog_reply(choice)\ndialog_report(finding)\ndialog_resolve(mention)\ndraw_all()\ndraw_arrow(from,to)\ndraw_ask(problem)\ndraw_ask_link(problem,anchor)\ndraw_at(target,x,y)\ndraw_bar(label,amount)\ndraw_bend(edge,direction,distance)\ndraw_cancel()\ndraw_clear()\ndraw_clear_chart()\ndraw_complete_link(choice)\ndraw_copy(target)\ndraw_count(kind)\ndraw_delete(target)\ndraw_dimensions(target,width,height)\ndraw_examples()\ndraw_explain()\ndraw_export()\ndraw_find(query)\ndraw_group(members,name)\ndraw_help()\ndraw_include(selection,member)\ndraw_inspect(target)\ndraw_inventory()\ndraw_layout(members,axis)\ndraw_move(target,position)\ndraw_node(name)\ndraw_pair(first,second)\ndraw_place(target,relation,anchor)\ndraw_reconnect(edge,start)\ndraw_redirect(edge,to)\ndraw_redo()\ndraw_remove(target)\ndraw_rename(target,name)\ndraw_reset()\ndraw_reverse(edge)\ndraw_scale(target,direction)\ndraw_select(target)\ndraw_set(target,property,value)\ndraw_shape(shape)\ndraw_shift(target,direction,distance)\ndraw_stretch(target,change,distance)\ndraw_swap(target,other)\ndraw_undo()\ndraw_ungroup(target)\nframe_link(parent,relation,role,kind)\nframe_find(field,value)\nframe_set(subject,field,act,value)\nframe_lookup(subject,field)\nframe_confirm(subject,field,value)\nframe_address(subject,field)\nframe_update(address,act,value)\nframe_get(address)\nframe_inverse(field,value)\nframe_related(subject,relation,direction)\nidentity_also(subject,parent,role)\nidentity_except(choice)\nknowledge_find(query,source)\nknowledge_get(batch,field,direction)\nprofile_observe(axis,score,source)\nprofile_infer(axis,score)\nprofile_retract(observation)\nprofile_ask(action)\nprofile_close(question,status)\ndraw_links(members)\ndraw_sketch(subject)\ndraw_discussion()<end_of_turn>\n",
+  "runtime": {
+    "name": "wllama.wasm",
+    "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+  },
   "parts": [
     {
-      "name": "toolLLM-01.zip",
-      "sha256": "05b06f682313cd83a0a9dac3635371c19baeeb64c444b07a768dd2629b3a201b",
-      "bytes": 45443288
+      "name": "toolLLM-01.part",
+      "sha256": "665db39be944e8a4f68ebaf48e004920ebc4bda7fd2137e75e87d2ad6e9c133c",
+      "bytes": 48000000
     },
     {
-      "name": "toolLLM-02.zip",
-      "sha256": "4235f2b87964f285cea16178162db3c6216cfe6722ec1abe54d232303fc99ba4",
-      "bytes": 50025574
+      "name": "toolLLM-02.part",
+      "sha256": "b79366c4b7a46848d7902111ae2e01e48081caf03f610a9ca0b0495ebe1fb188",
+      "bytes": 48000000
     },
     {
-      "name": "toolLLM-03.zip",
-      "sha256": "fecb821cbf9018a0302f944ac0513075055f2891aaca7f59a8fd8872e36af4c5",
-      "bytes": 48277931
+      "name": "toolLLM-03.part",
+      "sha256": "d6c4d61ce717168796e3c003d26e94a2092d1f8409c7966886c4edf300593b88",
+      "bytes": 48000000
     },
     {
-      "name": "toolLLM-04.zip",
-      "sha256": "26389e41c6ce5ad2cc59e40433ba9dfc618b6008bcb155a7b2a4f718a8a6301c",
-      "bytes": 39926767
+      "name": "toolLLM-04.part",
+      "sha256": "abd161b9be00a138912f1f50b56989b7abb9e05397f199392f37450eb325191d",
+      "bytes": 48000000
+    },
+    {
+      "name": "toolLLM-05.part",
+      "sha256": "977ecacf123119a25cc5d7368a2c3df32c90b59542fab247291502694370d6a4",
+      "bytes": 48000000
+    },
+    {
+      "name": "toolLLM-06.part",
+      "sha256": "0397bfbb9c3c33fa9fa2878fecabffe5342447783d1ecb135a9a6b846697db62",
+      "bytes": 48000000
+    },
+    {
+      "name": "toolLLM-07.part",
+      "sha256": "93a7b0c908b9e791e5a7afdd5a3bc016d206ca735d3c0b1897d907e41cd5cf05",
+      "bytes": 3557792
     }
   ]
 }

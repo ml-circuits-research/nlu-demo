@@ -8,15 +8,15 @@ import {inventory} from '../staging99/release.mjs'
 
 const pages=resolve(import.meta.dirname,'../../docs')
 // The build that was checked, the site it replaces, and the archive of the policy.
-const version='9a81f738710e4caf'
-const site='bbef6577da2e80cefaab188ab603fdf21b3df29d467bec73b598543418a91318'
+const version='6f82e64a3ef5757a'
+const site='fa88be8cd4684d18fedd7204dcebda1d6008536f704ccd0cfd5474bb39fe0855'
 const baseline='b2b5a34caa5f99f11684037df1fdce7c03e2a593562d0c384d9450819a2d938d'
-const sources='ed6a509bd1ddb4c11eb5b34f9d4aa5177dd687f6fad4bf92d94948d525b87b61'
+const sources='b4c44c3af92e94fff246f23032b9ca25410be3943e14ce0c2ee0faabdda93d97'
 const weights='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 // toolVSS of the settings and of the comparison.
 const toolWeights='bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e'
-// The build that the site may hold when this one is activated: 5.0.177, of 26 December, 15:29. Its own folder, worker and two archives are retired in place of those of the baseline.
-const previous={site:'05cda2e7ebdd914ac17b0a4a1b0a8da18d0f54d2598b0db8889b9d36b92f993e',retired:['wire-51ac880281198cac','worker-51ac880281198cac.mjs','build/twice-wireVSS-e891027d37dd.zip','build/twice-toolVSS-3a123829051c.zip']}
+// The build that the site may hold when this one is activated: 6.0.178, of 27 December, 03:49. Its own folder and worker are retired in place of those of the baseline, and so are the four parts of the toolLLM of 16 December.
+const previous={site:'bbef6577da2e80cefaab188ab603fdf21b3df29d467bec73b598543418a91318',retired:['wire-97f54e5c45020c46','worker-97f54e5c45020c46.mjs','../build/gemma/toolLLM-01.zip','../build/gemma/toolLLM-02.zip','../build/gemma/toolLLM-03.zip','../build/gemma/toolLLM-04.zip']}
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const digest=map=>hash(JSON.stringify(map))
 const json=async path=>JSON.parse(await readFile(path,'utf8'))
@@ -50,7 +50,7 @@ export async function activate(stage,preview){
   }
   const earlier=digest(current)===previous.site
   assert(earlier||digest(current)===baseline,'Refusing to replace a modified Pages checkout')
-  const retired=(earlier?previous.retired:report.retired).map(path=>'model-comparison/'+path)
+  const retired=(earlier?previous.retired:report.retired).map(path=>join('model-comparison',path))
   const touched=Object.keys(report.files).filter(k=>report.files[k]!==current[k])
   for(const k of Object.keys(current))if(!Object.hasOwn(report.files,k))
     assert(retired.some(r=>k===r||k.startsWith(r+'/')),k)

@@ -2,7 +2,46 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 6.0.178**, published on 27 December at 03:48 (build `9a81f738710e4caf`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner on 26 December, 15:26: publish it.
+**wireVSS 6.1.179**, published on 27 December at 08:18 (build `6f82e64a3ef5757a`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner on 26 December, 15:26: publish it.
+
+## 6.1.179, 27 December, 08:18
+
+**toolLLM is back in "Compare models", fitted anew.** It is FunctionGemma 270M, taught the requests of 6.0.178 in one pass that went on from its fit of the day before, and asked for the same 75 tools (wireVM-webmeet `abdbcac`). It reads the text of the message, the other two its wires. Its 292 MB are fetched only when it is chosen. The weights published on 16 December, of the old tools, leave the site.
+
+wireVSS, toolVSS and the tools are those of 6.0.178: the 110 messages of the ten replay stories get the same replies and the same drawings as there.
+
+Measured outside the page, in percent, all with the tools of 6.0.178. Every set is development material or comes from the writers of the training data; none shows how strangers ask.
+
+| | cases | wireVSS | toolVSS | toolLLM |
+| --- | ---: | ---: | ---: | ---: |
+| ordinary requests: whole drawings right | 1,049 | 72.8 | 67.1 | 77.2 |
+| a node that should stay is gone | 1,049 | 0.5 | 0.6 | 0.2 |
+| changes to a drawing right | 300 | 94.3 | 93.3 | 92.3 |
+| rare operations: right | 325 | 77.5 | 79.4 | 90.8 |
+| ends of arrows not said by name | 272 | 68.4 | 61.8 | 84.2 |
+| no tool can serve it: said so, drawing untouched | 40 | 85.0 | 77.5 | 100 |
+| negations exact | 89 | 83.1 | 76.4 | 85.4 |
+| a node that was to be left alone is changed | 89 | 2.2 | 9.0 | 3.4 |
+| questions of fact: right | 202 | 91.1 | 91.6 | 98.5 |
+| messages of round 17 kept out: right | 457 | 63.9 | 60.6 | 81.0 |
+| written messages kept out of the fits: right | 1,918 | 89.7 | 86.5 | 95.2 |
+
+In 2 of the 1,918 toolLLM removed a node that should stay.
+
+| in the page, headless Chromium, one computer | wireVSS | toolVSS | toolLLM |
+| --- | ---: | ---: | ---: |
+| one prediction | 78 ms | 29 ms | 570 ms |
+| a message, on average, syntax included | 0.23 s | 0.09 s | 1.7 s |
+| the slowest of 22 messages | 0.46 s | 0.18 s | 3.1 s |
+| to download | 3.7 MB | 2.4 MB | 292 MB |
+
+No phone was measured.
+
+The ten replay stories with toolLLM reach 162 nodes and 174 arrows, a profile in eight of the ten, no node lost, no message refused and no page error.
+
+toolLLM writes its call as text, so it can write a name that is not there: 1.4% of its calls are such, and they are refused, not repaired.
+
+**No sealed table of the review stands behind this release.** That session was not open in the night; the owner asked on 26 December, 23:34, for all the models to be published, to try them by hand.
 
 ## 6.0.178, 27 December, 03:48
 

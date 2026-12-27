@@ -1,5 +1,5 @@
 export default {
-  "release": "97f54e5c45020c46",
+  "release": "9c9d286dc70186ab",
   "active": {
     "wireVSS": {
       "name": "twice-wireVSS-596a89a0a114",
@@ -55,7 +55,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.0.178 · cutter-r3 · place111",
+      "label": "wireVSS · 6.1.179 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     },
@@ -113,9 +113,67 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.0.178 · cutter-r3 · place111",
+      "label": "toolVSS · 6.1.179 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
+    },
+    "toolLLM": {
+      "name": "toolLLM",
+      "mode": "toolLLM",
+      "arm": "typed",
+      "variant": "twice",
+      "dataset": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
+      "joint": {
+        "arm": "frozen",
+        "version": "starts162",
+        "positions": 4096,
+        "settings": "interview.json",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "fff88f4ea3746113fedeb16c1ca172fa964ee07f9ab5f077f0193eaa730e5fa9"
+        },
+        "inputCondition": "input4",
+        "sourceOrder": true,
+        "nominalSpans": true,
+        "acknowledgement": true,
+        "composeKnowledge": true,
+        "partialResults": true,
+        "discussionFocus": true,
+        "parameterRules": {
+          "name": "whole",
+          "arrow": true,
+          "pairs": true,
+          "property": true,
+          "size": true,
+          "lookup": true,
+          "delete": true,
+          "layout": true,
+          "series": true,
+          "clear": true,
+          "negation": true
+        },
+        "reusePrefix": false,
+        "partition": {
+          "name": "cutter-r3.json",
+          "sources": {
+            "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+            "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+            "tests/lineage/simulation/starts162/cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c"
+          }
+        },
+        "referenceSearch": "place111",
+        "trainingReader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "execution": 20,
+        "terms": "profile-terms-rvss.json",
+        "links": "profile-links-interview.json"
+      },
+      "label": "toolLLM · FunctionGemma 270M · 6.1.179",
+      "bytes": 291557792,
+      "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
   },
   "files": {
@@ -184,5 +242,58 @@ export default {
     "cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c",
     "profile-terms-rvss.json": "a9b72589c7185095e5c037ea0242481b9a2d81b8e3179833bab3493f3a6ed35d",
     "profile-links-interview.json": "3b570952bd96d40db027fbe3ffdac09fd2dcf4f00a7ea7347056fba5f4727658"
+  },
+  "gemma": {
+    "name": "toolLLM · modified FunctionGemma 270M",
+    "menu": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
+    "execution": 20,
+    "bytes": 291557792,
+    "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f",
+    "limits": {
+      "languageTokens": 4096,
+      "programTokens": 160
+    },
+    "opening": "<start_of_turn>developer\nYou are a model that can do function calling with the following functions\ndialog_ask(address)\ndialog_owner(subject)\ndialog_pending()\ndialog_pick(choice)\ndialog_reply(choice)\ndialog_report(finding)\ndialog_resolve(mention)\ndraw_all()\ndraw_arrow(from,to)\ndraw_ask(problem)\ndraw_ask_link(problem,anchor)\ndraw_at(target,x,y)\ndraw_bar(label,amount)\ndraw_bend(edge,direction,distance)\ndraw_cancel()\ndraw_clear()\ndraw_clear_chart()\ndraw_complete_link(choice)\ndraw_copy(target)\ndraw_count(kind)\ndraw_delete(target)\ndraw_dimensions(target,width,height)\ndraw_examples()\ndraw_explain()\ndraw_export()\ndraw_find(query)\ndraw_group(members,name)\ndraw_help()\ndraw_include(selection,member)\ndraw_inspect(target)\ndraw_inventory()\ndraw_layout(members,axis)\ndraw_move(target,position)\ndraw_node(name)\ndraw_pair(first,second)\ndraw_place(target,relation,anchor)\ndraw_reconnect(edge,start)\ndraw_redirect(edge,to)\ndraw_redo()\ndraw_remove(target)\ndraw_rename(target,name)\ndraw_reset()\ndraw_reverse(edge)\ndraw_scale(target,direction)\ndraw_select(target)\ndraw_set(target,property,value)\ndraw_shape(shape)\ndraw_shift(target,direction,distance)\ndraw_stretch(target,change,distance)\ndraw_swap(target,other)\ndraw_undo()\ndraw_ungroup(target)\nframe_link(parent,relation,role,kind)\nframe_find(field,value)\nframe_set(subject,field,act,value)\nframe_lookup(subject,field)\nframe_confirm(subject,field,value)\nframe_address(subject,field)\nframe_update(address,act,value)\nframe_get(address)\nframe_inverse(field,value)\nframe_related(subject,relation,direction)\nidentity_also(subject,parent,role)\nidentity_except(choice)\nknowledge_find(query,source)\nknowledge_get(batch,field,direction)\nprofile_observe(axis,score,source)\nprofile_infer(axis,score)\nprofile_retract(observation)\nprofile_ask(action)\nprofile_close(question,status)\ndraw_links(members)\ndraw_sketch(subject)\ndraw_discussion()<end_of_turn>\n",
+    "runtime": {
+      "name": "wllama.wasm",
+      "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5"
+    },
+    "parts": [
+      {
+        "name": "toolLLM-01.part",
+        "sha256": "665db39be944e8a4f68ebaf48e004920ebc4bda7fd2137e75e87d2ad6e9c133c",
+        "bytes": 48000000
+      },
+      {
+        "name": "toolLLM-02.part",
+        "sha256": "b79366c4b7a46848d7902111ae2e01e48081caf03f610a9ca0b0495ebe1fb188",
+        "bytes": 48000000
+      },
+      {
+        "name": "toolLLM-03.part",
+        "sha256": "d6c4d61ce717168796e3c003d26e94a2092d1f8409c7966886c4edf300593b88",
+        "bytes": 48000000
+      },
+      {
+        "name": "toolLLM-04.part",
+        "sha256": "abd161b9be00a138912f1f50b56989b7abb9e05397f199392f37450eb325191d",
+        "bytes": 48000000
+      },
+      {
+        "name": "toolLLM-05.part",
+        "sha256": "977ecacf123119a25cc5d7368a2c3df32c90b59542fab247291502694370d6a4",
+        "bytes": 48000000
+      },
+      {
+        "name": "toolLLM-06.part",
+        "sha256": "0397bfbb9c3c33fa9fa2878fecabffe5342447783d1ecb135a9a6b846697db62",
+        "bytes": 48000000
+      },
+      {
+        "name": "toolLLM-07.part",
+        "sha256": "93a7b0c908b9e791e5a7afdd5a3bc016d206ca735d3c0b1897d907e41cd5cf05",
+        "bytes": 3557792
+      }
+    ]
   }
 }
