@@ -8,13 +8,13 @@ import {inventory} from '../staging99/release.mjs'
 
 const pages=resolve(import.meta.dirname,'../../docs')
 // The build that was checked, the site it replaces, and the archive of the policy.
-const version='8398699361368378'
-const site='05cda2e7ebdd914ac17b0a4a1b0a8da18d0f54d2598b0db8889b9d36b92f993e'
+const version='9a81f738710e4caf'
+const site='bbef6577da2e80cefaab188ab603fdf21b3df29d467bec73b598543418a91318'
 const baseline='b2b5a34caa5f99f11684037df1fdce7c03e2a593562d0c384d9450819a2d938d'
-const sources='995e944723521b5f1863c487f0ab520520eaa418facf4428a73f564a78aaf377'
-const weights='e891027d37dddbe86244086c5342a74304bd67ab88b760e55d8bd8de2f111ece'
+const sources='ed6a509bd1ddb4c11eb5b34f9d4aa5177dd687f6fad4bf92d94948d525b87b61'
+const weights='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 // toolVSS of the settings and of the comparison.
-const toolWeights='3a123829051c55e4310a56e66d10109a69b1fe8eeae867ab3434da4176a067d5'
+const toolWeights='bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e'
 // The build that the site may hold when this one is activated: 5.0.177, of 26 December, 15:29. Its own folder, worker and two archives are retired in place of those of the baseline.
 const previous={site:'05cda2e7ebdd914ac17b0a4a1b0a8da18d0f54d2598b0db8889b9d36b92f993e',retired:['wire-51ac880281198cac','worker-51ac880281198cac.mjs','build/twice-wireVSS-e891027d37dd.zip','build/twice-toolVSS-3a123829051c.zip']}
 const hash=value=>createHash('sha256').update(value).digest('hex')

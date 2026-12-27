@@ -2,7 +2,43 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 5.0.177**, published on 26 December at 15:27 (build `8398699361368378`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner on 26 December, 15:26: publish it.
+**wireVSS 6.0.178**, published on 27 December at 03:48 (build `9a81f738710e4caf`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner on 26 December, 15:26: publish it.
+
+## 6.0.178, 27 December, 03:48
+
+wireVSS and toolVSS are both fitted anew, on the same 845,157 rows, with the tools of execution version 20 (wireVM-webmeet `d9d010c`).
+
+- **toolVSS is a new design.** Until now it added all the wires of a message into one sum, which loses which action belongs to which name. It reads them now with two layers of attention, wireVSS with five.
+- **A wire is written into its vector in another way**, in both models: the kind of the wire, then each key bound to its value, a repeated key also bound to the number of its appearances. The wires stand in the order of their references. The table of words beside the vector is gone.
+- **A number of nodes without names** makes that many nodes: "add 7 new random nodes" gives seven.
+- **Groups are found as they are said**: "all nodes except the red or blue ones", "everything with no arrows".
+- **Deletions.** A node goes only where the message holds a sign of it, and "Rosie now rides the number 9" is none. "Apart from Kiln, wipe the lot" no longer clears the drawing with Kiln in it; it is refused, and the reply says how to ask.
+- **Replies** name what was drawn: "I added “Circle”, a circle.", where the page answered "New nodes are now drawn as circle."
+- **With the interview on**, the models are shown the open question only. They were shown every question answered before, closed one of them again, and did not draw the sentence. Fewer questions are asked.
+
+Measured outside the page, in percent. All four models were played with the tools of the night, so the figures of 5.0.177 differ a little from those of its own notes. Every set is development material or comes from the writers of the training data; none shows how strangers ask. Round 17 was written from the failures of the page, and the models were taught the rest of it.
+
+| | cases | wireVSS 5.0.177 | wireVSS 6.0.178 | toolVSS 5.0.177 | toolVSS 6.0.178 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ordinary requests: whole drawings right | 1,049 | 69.9 | 72.8 | 57.5 | 67.1 |
+| a node that should stay is gone | 1,049 | 0.5 | 0.5 | 0.5 | 0.6 |
+| changes to a drawing right | 300 | 93.0 | 94.3 | 88.0 | 93.3 |
+| rare operations: right | 325 | 68.9 | 77.5 | 54.8 | 79.4 |
+| ends of arrows not said by name | 272 | 62.9 | 68.4 | 52.2 | 61.8 |
+| no tool can serve it: said so, drawing untouched | 40 | 45.0 | 85.0 | 60.0 | 77.5 |
+| negations exact | 89 | 74.2 | 83.1 | 67.4 | 76.4 |
+| a node that was to be left alone is changed | 89 | 5.6 | 2.2 | 14.6 | 9.0 |
+| questions of fact: right | 202 | 88.6 | 91.1 | 89.6 | 91.6 |
+| messages of round 17 kept out: right | 457 | 56.5 | 63.9 | 49.0 | 60.6 |
+| written messages kept out of the fits: right | 1,918 | 86.3 | 89.7 | 82.2 | 86.5 |
+
+In headless Chromium on the staged files the ten replay stories reach 155 nodes and 162 arrows with wireVSS, 156 and 168 with toolVSS, a profile in all ten, no node lost and no page error. On one processor core, without the syntax, a message takes toolVSS less than half the time of wireVSS.
+
+**No sealed table of the review stands behind this release.** That session was not open in the night; the owner agreed to the publication on 26 December, 23:34, to try both models by hand.
+
+**Known and not repaired.** "Add two nodes and connect them" connects the whole drawing, not only the two. With a question of the interview open, a sentence of a story is sometimes taken as the answer and not drawn. A message with four arrows or more is seldom drawn whole. toolLLM is still being fitted and is not in this build.
+
+**Correction to the notes below.** Until 26 December, 21:30, the rows "a node destroyed there" counted a node that was asked for and never drawn as a destroyed one, so those figures are too high.
 
 ## 5.0.177, 26 December, 15:27
 
@@ -23,7 +59,7 @@ Measured outside the page, against 4.1.176, in percent. The first rows are devel
 | no tool can serve it: said so, drawing untouched | 40 | 55 | 45 | 60 |
 | questions of fact: right | 202 | 50 | 88 | 90 |
 | written messages kept out of the fit: right | 1,918 | 86 | 86 | |
-| a node destroyed there | 1,918 | 0.9 | 1.1 | |
+| a node destroyed there, or asked for and not drawn (counted together until 26 December, 21:30) | 1,918 | 0.9 | 1.1 | |
 | messages of round 17 kept out: right | 457 | 44 | 56 | 49 |
 
 The review of 14:40 played both archives on sets that no developer reads. Better: lists 41 of 60 exact, for 37; nodes gone that had to stay 5, for 7; an excluded node changed 3 times, for 6. **Worse:** several requests in one message 30 of 72 exact, for 36; changes nobody asked for 28 in 204 steps, for 19; remarks that ask for nothing and change the drawing 5 of 108, for 0, and 25 of 48 on a set of remarks beside requests, for 21. [The table](https://github.com/ml-circuits-research/wireVM-webmeet/blob/8c30b10/review.md).
@@ -50,10 +86,10 @@ Measured outside the page, against 4.0.175, in percent. The first four rows are 
 | ordinary requests: whole drawings right | 1,049 | 69 | 69 |
 | a node that should stay is gone | 1,049 | 0.8 | 0.7 |
 | rare operations: right | 325 | 70 | 72 |
-| a node destroyed there | 325 | 4 | 3 |
+| a node destroyed there, or asked for and not drawn (counted together until 26 December, 21:30) | 325 | 4 | 3 |
 | no tool can serve it: said so, drawing untouched | 40 | 48 | 55 |
 | written messages kept out of the fit: right | 1,918 | 85 | 86 |
-| a node destroyed there | 1,918 | 1.5 | 0.9 |
+| a node destroyed there, or asked for and not drawn (counted together until 26 December, 21:30) | 1,918 | 1.5 | 0.9 |
 
 The review of 10:10 played the archive on five sets that no developer reads, 587 messages, with the tools of 09:53. Better: changes to a drawing 167 of 204 steps, for 164, with 19 changes nobody asked for, for 27. Worse: 7 nodes gone that had to stay, for 5; asked deletions done 44 of 58, for 47; two renames nobody asked for. [The table](https://github.com/ml-circuits-research/wireVM-webmeet/blob/081e4b9/review.md). Over all sets together a node is missing in 43 of 3,879 messages, for 55.
 
@@ -83,10 +119,10 @@ Measured on the loader path, against 3.0.174, in percent. The first four rows ar
 | whole drawings right | 1,049 | 62 | 69 |
 | a node that should stay is gone | 1,049 | 1.4 | 0.8 |
 | operations missing until now: right | 325 | 5 | 70 |
-| a node destroyed there | 325 | 12 | 4 |
+| a node destroyed there, or asked for and not drawn (counted together until 26 December, 21:30) | 325 | 12 | 4 |
 | no tool can serve it: said so, drawing untouched | 40 | 0 | 48 |
 | written messages kept out of the fit: right | 1,918 | 68 | 85 |
-| a node destroyed there | 1,918 | 2.7 | 1.5 |
+| a node destroyed there, or asked for and not drawn (counted together until 26 December, 21:30) | 1,918 | 2.7 | 1.5 |
 
 The review of 06:55 played both archives on five sets that no developer reads: every line is equal or better than 3.0.174. Nodes that had to stay and are gone: 5, for 14. Deletions exact in 56 cases of 72, for 45; negations 52 of 72, for 48; layouts 32 of 56, for 21; lists 36 of 60, for 26, with 3 arrows nobody asked for 29; arrows removed on request 9 of 10, for 2. Single changes to a drawing stand where they were: 164 steps of 204, for 161. [The table](https://github.com/ml-circuits-research/wireVM-webmeet/blob/bf39e63/review.md).
 

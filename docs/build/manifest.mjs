@@ -1,5 +1,5 @@
 export default {
-  "release": "8398699361368378",
+  "release": "9a81f738710e4caf",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -34,11 +34,11 @@ export default {
   },
   "active": {
     "toolVSS": {
-      "name": "twice-toolVSS-3a123829051c",
+      "name": "twice-toolVSS-bab9d03d9ab6",
       "mode": "toolVSS",
       "arm": "typed",
       "variant": "twice",
-      "dataset": "5ed3b9c876b2f12694b785f7284c05e438a9b3093e5d3a9451d3ca0bafff8500",
+      "dataset": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
       "joint": {
         "arm": "frozen",
         "version": "starts162",
@@ -83,20 +83,20 @@ export default {
           "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
           "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
         },
-        "execution": 19,
+        "execution": 20,
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 5.0.177 · cutter-r3 · place111",
-      "bytes": 2440669,
-      "sha256": "3a123829051c55e4310a56e66d10109a69b1fe8eeae867ab3434da4176a067d5"
+      "label": "toolVSS · 6.0.178 · cutter-r3 · place111",
+      "bytes": 2397264,
+      "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
     "wireVSS": {
-      "name": "twice-wireVSS-e891027d37dd",
+      "name": "twice-wireVSS-596a89a0a114",
       "mode": "wireVSS",
       "arm": "typed",
       "variant": "twice",
-      "dataset": "5ed3b9c876b2f12694b785f7284c05e438a9b3093e5d3a9451d3ca0bafff8500",
+      "dataset": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
       "joint": {
         "arm": "frozen",
         "version": "starts162",
@@ -141,13 +141,13 @@ export default {
           "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
           "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
         },
-        "execution": 19,
+        "execution": 20,
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 5.0.177 · cutter-r3 · place111",
-      "bytes": 4991359,
-      "sha256": "e891027d37dddbe86244086c5342a74304bd67ab88b760e55d8bd8de2f111ece"
+      "label": "wireVSS · 6.0.178 · cutter-r3 · place111",
+      "bytes": 3677745,
+      "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     }
   },
   "gemma": null,
