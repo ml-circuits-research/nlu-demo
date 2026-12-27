@@ -15,6 +15,8 @@ const sources='b4c44c3af92e94fff246f23032b9ca25410be3943e14ce0c2ee0faabdda93d97'
 const weights='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 // toolVSS of the settings and of the comparison.
 const toolWeights='bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e'
+// The models that write the call as one VSA vector: the hash of each one's weights.
+const vectorWeights={}
 // The build that the site may hold when this one is activated: 6.0.178, of 27 December, 03:49. Its own folder and worker are retired in place of those of the baseline, and so are the four parts of the toolLLM of 16 December.
 const previous={site:'bbef6577da2e80cefaab188ab603fdf21b3df29d467bec73b598543418a91318',retired:['wire-97f54e5c45020c46','worker-97f54e5c45020c46.mjs','../build/gemma/toolLLM-01.zip','../build/gemma/toolLLM-02.zip','../build/gemma/toolLLM-03.zip','../build/gemma/toolLLM-04.zip']}
 const hash=value=>createHash('sha256').update(value).digest('hex')
@@ -26,6 +28,7 @@ export async function verifyRelease(root,web){
   const {wireVSS,toolVSS}=web.active
   assert.equal(wireVSS.sha256,weights)
   assert.equal(toolVSS.sha256,toolWeights)
+  assert.deepEqual(Object.fromEntries(Object.values(web.active).filter(i=>i.mode.endsWith('VSA')).map(i=>[i.mode,i.sha256])),vectorWeights)
   assert.equal(wireVSS.joint.version,'starts162')
   assert.equal(wireVSS.joint.inputCondition,'input4')
   assert.equal(wireVSS.joint.referenceSearch,'place111')
