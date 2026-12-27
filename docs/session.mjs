@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=b061793ee2daaefa'
+import manifest from './build/manifest.mjs?v=67e8d41b4488001d'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -13,8 +13,8 @@ async function load(name) {
   return bytes
 }
 export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',api,limits) {
-  if(['wireVSS','toolVSS','toolLLM','apiLLM'].includes(mode)){
-    const candidate=await import('./model-comparison/wire-9c9d286dc70186ab/session.mjs?v=89bcee557c06f001')
+  if(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)){
+    const candidate=await import('./model-comparison/wire-69b8b7e4604a1d7f/session.mjs?v=8f7b775b1692f088')
     return candidate.createSession(reader,spelling,stage,mode,api,limits)
   }
   const external=mode==='apiLLM'
@@ -31,7 +31,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   const seed=[['Client','blue'],['API','teal'],['Cache','orange']]
   const active=external?{name:mode}:manifest.active[mode]
   if(!active)throw Error('This model is not in this release.')
-  const {createStudio}=await import('./model-comparison/studio.mjs?v=a22f4dd27979659f')
+  const {createStudio}=await import('./model-comparison/studio.mjs?v=268a57b6567a0e28')
   const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api,limits})
   let spell
   if(spelling==='symbolic') {

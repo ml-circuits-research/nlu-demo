@@ -8,17 +8,17 @@ import {inventory} from '../staging99/release.mjs'
 
 const pages=resolve(import.meta.dirname,'../../docs')
 // The build that was checked, the site it replaces, and the archive of the policy.
-const version='6f82e64a3ef5757a'
-const site='fa88be8cd4684d18fedd7204dcebda1d6008536f704ccd0cfd5474bb39fe0855'
+const version='28a67e27f4e93ab5'
+const site='6e780fd33fc6048a7f663e5b808e1e2496b928573d9153a473f1f436a20c7f8f'
 const baseline='b2b5a34caa5f99f11684037df1fdce7c03e2a593562d0c384d9450819a2d938d'
-const sources='b4c44c3af92e94fff246f23032b9ca25410be3943e14ce0c2ee0faabdda93d97'
+const sources='c12dedf2423a8d507f9dbb0bbd6d0d4e8a6444831ec91ba79aa3602fbe34962d'
 const weights='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 // toolVSS of the settings and of the comparison.
 const toolWeights='bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e'
 // The models that write the call as one VSA vector: the hash of each one's weights.
-const vectorWeights={}
-// The build that the site may hold when this one is activated: 6.0.178, of 27 December, 03:49. Its own folder and worker are retired in place of those of the baseline, and so are the four parts of the toolLLM of 16 December.
-const previous={site:'bbef6577da2e80cefaab188ab603fdf21b3df29d467bec73b598543418a91318',retired:['wire-97f54e5c45020c46','worker-97f54e5c45020c46.mjs','../build/gemma/toolLLM-01.zip','../build/gemma/toolLLM-02.zip','../build/gemma/toolLLM-03.zip','../build/gemma/toolLLM-04.zip']}
+const vectorWeights={textVSA:'4a231ed61b4a3cb9a495b8114f9a484e49f4c9c36b34d0c1e2844dc23723c6a6'}
+// The build that the site may hold when this one is activated: 6.1.179, of 27 December, 08:20. Its own folder and worker are retired in place of those of the baseline.
+const previous={site:'fa88be8cd4684d18fedd7204dcebda1d6008536f704ccd0cfd5474bb39fe0855',retired:['wire-9c9d286dc70186ab','worker-9c9d286dc70186ab.mjs']}
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const digest=map=>hash(JSON.stringify(map))
 const json=async path=>JSON.parse(await readFile(path,'utf8'))

@@ -7,7 +7,11 @@ export async function confirmModelReset(before, result, ask=askPage) {
     (c.type==='tool.draw-clear-chart'&&before.scene.bars.length))
   const removal=result.calls.find(c=>c.type==='tool.draw-remove'||c.type==='tool.draw-delete'||
     c.type==='tool.draw-many-delete'||c.type==='tool.question-confirm')
-  if(!reason&&!removal&&!result.consent)return result
+  // A step back alone is not asked about: one "redo" returns the drawing. When another part of the same message changes the
+  // drawing after it, the history no longer holds what the visitor had, and what is gone is gone.
+  const held=[...result.session.back??[],...result.session.forward??[]].some(([scene])=>scene.revision===before.scene.revision)
+  const stepped=!held&&result.calls.find(c=>c.type==='tool.draw-undo'||c.type==='tool.draw-redo')
+  if(!reason&&!removal&&!stepped&&!result.consent)return result
   // Include collateral losses (incident edges and dissolved groups) and
   // objects created then removed inside a single composite transaction.
   const lost=new Map(),kept=new Set(result.session.scene.objects.map(o=>o.id))

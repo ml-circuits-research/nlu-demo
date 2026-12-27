@@ -1,5 +1,5 @@
 export default {
-  "release": "6f82e64a3ef5757a",
+  "release": "28a67e27f4e93ab5",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -97,7 +97,7 @@ export default {
         "partialResults": true,
         "discussionFocus": true,
         "parameterRules": {
-          "name": "whole",
+          "name": true,
           "arrow": true,
           "pairs": true,
           "property": true,
@@ -127,7 +127,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.1.179 · cutter-r3 · place111",
+      "label": "toolVSS · 6.2.180 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
@@ -155,7 +155,7 @@ export default {
         "partialResults": true,
         "discussionFocus": true,
         "parameterRules": {
-          "name": "whole",
+          "name": true,
           "arrow": true,
           "pairs": true,
           "property": true,
@@ -185,9 +185,68 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.1.179 · cutter-r3 · place111",
+      "label": "wireVSS · 6.2.180 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
+    },
+    "textVSA": {
+      "name": "twice-textVSA-4a231ed61b4a",
+      "mode": "textVSA",
+      "arm": "typed",
+      "variant": "twice",
+      "dataset": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
+      "joint": {
+        "arm": "frozen",
+        "version": "starts162",
+        "positions": 4096,
+        "settings": "interview.json",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "fff88f4ea3746113fedeb16c1ca172fa964ee07f9ab5f077f0193eaa730e5fa9"
+        },
+        "inputCondition": "input4",
+        "sourceOrder": true,
+        "nominalSpans": true,
+        "acknowledgement": true,
+        "composeKnowledge": true,
+        "partialResults": true,
+        "discussionFocus": true,
+        "parameterRules": {
+          "name": true,
+          "arrow": true,
+          "pairs": true,
+          "property": true,
+          "size": true,
+          "lookup": true,
+          "delete": true,
+          "layout": true,
+          "series": true,
+          "clear": true,
+          "negation": true
+        },
+        "reusePrefix": false,
+        "partition": {
+          "name": "cutter-r3.json",
+          "sources": {
+            "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+            "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+            "tests/lineage/simulation/starts162/cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c"
+          }
+        },
+        "referenceSearch": "place111",
+        "trainingReader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "execution": 20,
+        "terms": "profile-terms-rvss.json",
+        "links": "profile-links-interview.json",
+        "shown": "shown-words-ef9e3b8aabc6.json"
+      },
+      "label": "textVSA · 6.2.180 · cutter-r3 · place111",
+      "bytes": 9959681,
+      "sha256": "4a231ed61b4a3cb9a495b8114f9a484e49f4c9c36b34d0c1e2844dc23723c6a6"
     },
     "toolLLM": {
       "name": "toolLLM",
@@ -213,7 +272,7 @@ export default {
         "partialResults": true,
         "discussionFocus": true,
         "parameterRules": {
-          "name": "whole",
+          "name": true,
           "arrow": true,
           "pairs": true,
           "property": true,
@@ -243,7 +302,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.1.179",
+      "label": "toolLLM · FunctionGemma 270M · 6.2.180",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }

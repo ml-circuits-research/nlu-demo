@@ -15,7 +15,7 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='a03fabf6d0a3dbeef7ffb9a9080f4e735c95407c'
+const policy='0f556ea92cc792e715746f87d5edfad0206f050e'
 const archive='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
@@ -23,12 +23,12 @@ const release='starts162'
 // is only tried; such a stage is never activated, its hash is not the one release.mjs knows.
 const toolFile='models/toolVSS/weights/starts162.zip'
 // The models that write a call as one VSA vector, cleaned by likeness under the schema of its tool. Each is in the site only when it has weights: a file
-// named by its TRIAL variable, for a stage that is only tried, or else the committed one. All are fitted on the rows of the policy, with its tools.
+// named by its TRIAL variable, for a stage that is only tried, or else the committed one. All work with the tools of the policy.
 const vectorModels=[
   // owner, 26 December, 21:36, and 27 December, 07:10
   {mode:'wireVSA',trial:'TRIAL_WIREVSA',about:'Reads the same wires as wireVSS and writes each call as one vector: the tool, and a value for each of its arguments. The vector is compared with those of the tools, then with the values that each argument may take, and the nearest are used.'},
   // owner, 27 December, 12:29 and 13:45
-  {mode:'textVSA',trial:'TRIAL_TEXTVSA',about:'Reads the words of the message instead of its syntax. The meaning of each word comes from a table taken from DistilBERT; the rest of DistilBERT is not used. It writes each call as one vector, which is compared with those of the tools, then with the values that each argument may take, and the nearest are used.'}
+  {mode:'textVSA',trial:'TRIAL_TEXTVSA',about:'Reads the words of the message instead of its syntax. The meaning of each word comes from a table taken from DistilBERT; the rest of DistilBERT is not used. The page still reads the syntax, to cut a message into parts and for the tools. It writes each call as one vector, which is compared with those of the tools, then with the values that each argument may take, and the nearest are used.'}
 ].map(m=>({...m,file:'models/'+m.mode+'/weights/starts162.zip'}))
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
@@ -325,11 +325,22 @@ for(const v of vectors)manifest.active[v.mode]=v.item
 if(language){manifest.active.toolLLM=language;manifest.gemma=gemma}
 await writeFile(join(isolated,'build/manifest.mjs'),moduleText(manifest))
 await update(join(isolated,'session.mjs'),s=>replace(replace(s,"  if(mode!=='wireVSS')throw Error('Select wireVSS')\n",''),'  const external=false\n',"  const external=mode==='apiLLM'\n").replace("if(!['toolVSS','wireVSS'].includes(mode)&&","if(!"+names(['toolVSS','wireVSS',...vectorNames,'toolLLM'])+".includes(mode)&&"))
+// A step back alone is not asked about: one "redo" returns the drawing. When another part of the same message changes the
+// drawing after it, the history no longer holds what the visitor had ("when charles darwin was born" was once read as
+// undo, then a new node; review of 27 December).
+const consent=s=>replace(s,"  if(!reason&&!removal&&!result.consent)return result\n",
+  "  // A step back alone is not asked about: one \"redo\" returns the drawing. When another part of the same message changes the\n"+
+  "  // drawing after it, the history no longer holds what the visitor had, and what is gone is gone.\n"+
+  "  const held=[...result.session.back??[],...result.session.forward??[]].some(([scene])=>scene.revision===before.scene.revision)\n"+
+  "  const stepped=!held&&result.calls.find(c=>c.type==='tool.draw-undo'||c.type==='tool.draw-redo')\n"+
+  "  if(!reason&&!removal&&!stepped&&!result.consent)return result\n")
+for(const folder of [comp,join(isolated,'model-comparison')])await update(join(folder,'reset-consent.mjs'),consent)
+if(Object.hasOwn(web.files,'reset-consent.mjs'))web.files['reset-consent.mjs']=hash(await readFile(join(comp,'reset-consent.mjs')))
 await refresh(isolated,['model-comparison/studio.mjs','session.mjs'])
 await rename(isolated,join(comp,folder))
 await rename(join(comp,oldWorker),join(comp,worker))
 await update(join(comp,worker),s=>replace(s.replaceAll(oldDir,folder),"const presented=result.circuits?result.presentation:","const presented=result.presentation??"))
-await refresh(comp,[worker])
+await refresh(comp,[worker,'studio.mjs','worker.mjs'])
 for(const f of Object.keys(web.files))if(f===oldWorker||f.startsWith(oldDir+'/'))delete web.files[f]
 for(const [f,sha] of Object.entries(await inventory(join(comp,folder))))web.files[folder+'/'+f]=sha
 web.files[worker]=hash(await readFile(join(comp,worker)))
@@ -413,7 +424,7 @@ await update(join(docs,'guide.html'),s=>{
   return s
 })
 await update(join(docs,'specifications.html'),s=>{
-  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists '+['wireVSS',...vectorNames].join(', ')+' and toolVSS '+shown+', fitted on the same examples.')
+  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists wireVSS and toolVSS '+shown+', fitted on the same examples'+(vectorNames.length?', and '+vectorNames.join(' and ')+', fitted from nothing on those and later ones.':'.'))
   s=replace(s,'Its menu contains the enabled modules and their extensions. The provider returns one SOP Lang tool wire or STOP as plain text at each step.',
     'It has the same tools as the local models. The provider calls one of them at each step, or stops.')
   s=replace(s,'The editor checks the same constraints as for local policies and commits the entire request together.','The editor checks the same constraints as for local policies. A long message is carried out part by part, as with them.')

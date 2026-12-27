@@ -1,9 +1,9 @@
 import {configureApi,apiSettings,notice,label,watchApi} from './model-comparison/api-settings.mjs?v=cfc162c877042e98'
-import webmeet from './model-comparison/webmeet.mjs?v=0f18c45df5288d04'
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=5fc0acd4d3f71597';
+import webmeet from './model-comparison/webmeet.mjs?v=6d16db70f57e002d'
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=4cdb9f6b0f96cde6';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=b061793ee2daaefa'
+import manifest from './build/manifest.mjs?v=67e8d41b4488001d'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
@@ -148,7 +148,7 @@ const size=(...bytes)=>{
 function about(){
   const set=(id,text)=>{document.getElementById(id).textContent=text}
   const file=name=>manifest.files[name].bytes,part=name=>manifest.sizes?.[name]
-  for(const name of ['toolVSS','wireVSS']){
+  for(const name of ['toolVSS','wireVSS','textVSA']){
     const {label,bytes}=manifest.active[name]
     mode.querySelector('[value="'+name+'"]').textContent=label
     set(name+'-name',label.split(' · ').slice(0,2).join(' '))

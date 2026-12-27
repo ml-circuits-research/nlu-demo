@@ -104,3 +104,23 @@ test('approval of the first page cannot commit when the last page was declined',
     assert.deepEqual(responses,[false])
   }finally{globalThis.confirm=original}
 })
+
+test('a step back is asked about only when the history no longer holds the drawing',async()=>{
+  const scene={objects:[{id:1,label:'Dot'},{id:2,label:'Box'}],bars:[],revision:4},state={scene,back:[],forward:[]}
+  const older={objects:[{id:1,label:'Dot'}],bars:[],revision:5},asked=[]
+  const no=(n,type,names)=>{asked.push([n,type,names]);return false}
+  // "undo": the drawing waits in forward, one "redo" away.
+  const alone={calls:[{type:'tool.draw-undo'}],session:{scene:older,back:[],forward:[[scene,'']]},changed:true}
+  assert.equal(await confirmModelReset(state,alone,no),alone)
+  assert.deepEqual(asked,[])
+  // Undo, then a node from the second part of the message: the new change has emptied forward.
+  const added={objects:[...older.objects,{id:3,label:'Darwin'}],bars:[],revision:6}
+  const both={calls:[{type:'tool.draw-undo'},{type:'tool.draw-node'}],session:{scene:added,back:[[older,'']],forward:[]},changed:true}
+  const result=await confirmModelReset(state,both,no)
+  assert.equal(result.session,state);assert.equal(result.cancelled,true)
+  assert.deepEqual(asked,[[1,'tool.draw-many-delete',['Box [2]']]])
+  assert.equal(await confirmModelReset(state,both,()=>true),both)
+  // Nothing lost, nothing asked.
+  const same={...both,session:{...both.session,scene:{...scene,revision:6}}}
+  assert.equal(await confirmModelReset(state,same,()=>{throw Error('asked')}),same)
+})

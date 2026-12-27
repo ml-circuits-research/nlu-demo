@@ -19,7 +19,7 @@ function checked(preferences) {
     ...(preferences?.apiSyntax===true?{apiSyntax:true}:{}),
     language: languages.includes(preferences?.language) ? preferences.language : defaults.language,
     profile: localProfiles.includes(preferences?.profile) ? preferences.profile : defaults.profile,
-    mode: ['toolVSS','wireVSS','toolLLM','apiLLM'].includes(preferences?.mode) ? preferences.mode : defaults.mode,
+    mode: ['toolVSS','wireVSS','textVSA','toolLLM','apiLLM'].includes(preferences?.mode) ? preferences.mode : defaults.mode,
     reader: readers.includes(preferences?.reader) ? preferences.reader : defaults.reader,
     spelling: spellingModes.includes(preferences?.spelling) ? preferences.spelling : defaults.spelling,
   };

@@ -2,7 +2,72 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 6.1.179**, published on 27 December at 08:18 (build `6f82e64a3ef5757a`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner on 26 December, 15:26: publish it.
+**wireVSS 6.2.180**, published on 27 December at 20:51 (build `28a67e27f4e93ab5`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner on 26 December, 15:26: publish it.
+
+## 6.2.180, 27 December, 20:51
+
+**textVSA is new, in "Compare models" and in Settings.** It is the owner's design (wireVM-webmeet `0f556ea`). It differs from wireVSS at both ends.
+
+On the way in it reads the words of a message and not the wires of its syntax. What a word means comes from the word table of DistilBERT, 30,522 pieces of words with 192 numbers each; the rest of DistilBERT is not used. A text also says where it stands in the message and whether a pause is beside it. The syntax still cuts the message into parts and still says which texts a call may name.
+
+On the way out it writes the call as one vector, in the form that the wire of the call has:
+
+```
+@t2 tool.draw-set target=$obj3 property=$p.shape value=$literal.star
+    TYPE ⊙ tool.draw-set + TARGET ⊙ (code of $obj3) + PROPERTY ⊙ (code of $p.shape) + VALUE ⊙ (code of $literal.star)
+```
+
+The predicted vector is not clean. The most alike of the tools is taken first. The schema of that tool then says which keys follow; each is unbound from the vector and compared with the codes of the wires that the schema allows. The network makes the code of a wire while it reads.
+
+It was fitted from nothing on 884,559 examples, five passes; in the last two, half of the examples came with other names in place of their own, so that the model learns from what stands around a name and not from the name. The other models went on from earlier fits and learned from 845,157, so the table compares what is on the page and not the two designs. A wireVSS fitted from nothing on the same examples comes next.
+
+wireVSS, toolVSS and toolLLM keep their weights. The tools are new, for all of them:
+
+- **"All but X".** In 16 ways of saying that a node stays ("just not X", "leave X alone", "without touching X"), eight took the node with the rest. Now none does. "Delete all the boxes including X" deletes all of them; it deleted only X.
+- **"Them" and "both"** are the nodes that the message has just made, and not the whole drawing.
+- **A node told by its place**: "the last one on the right" was read as the first on the left.
+- **"Keep only X"** deletes the others when a model asks for it. The models of this page have not learned to; the next fit teaches it.
+- **"X hangs off Y"** is no wish to delete.
+- **A step back with something else in the same message.** One "redo" returns what an undo took away, unless another part of the message has changed the drawing since; then it is gone. The page now asks first when a model proposes that. A review found it: "when charles darwin was born" had been read as an undo, then a new node.
+
+Measured outside the page, in percent, all with the tools of this build. Every set is development material or comes from the writers of the training data; none shows how strangers ask. Twelve of the 202 questions of fact are left out: old training rows held them word for word.
+
+| | cases | wireVSS | textVSA | toolVSS | toolLLM |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ordinary requests: whole drawings right | 1,049 | 72.8 | 68.9 | 67.1 | 77.0 |
+| a node that should stay is gone | 1,049 | 0.5 | 0.3 | 0.6 | 0.2 |
+| changes to a drawing right | 300 | 94.3 | 94.7 | 93.3 | 92.3 |
+| rare operations: right | 325 | 77.5 | 86.5 | 79.4 | 90.8 |
+| ends of arrows not said by name | 272 | 68.4 | 69.9 | 61.8 | 84.2 |
+| no tool can serve it: said so, drawing untouched | 40 | 85.0 | 90.0 | 77.5 | 100.0 |
+| negations exact | 89 | 84.3 | 82.0 | 77.5 | 87.6 |
+| a node that was to be left alone is changed | 89 | 2.2 | 5.6 | 9.0 | 2.2 |
+| questions of fact: right | 190 | 90.5 | 91.6 | 91.1 | 98.4 |
+| messages of round 17 kept out: right | 457 | 63.9 | 70.0 | 60.8 | 80.7 |
+| written messages kept out of the fits: right | 1,918 | 89.8 | 92.2 | 86.5 | 95.3 |
+| of these, a node that should stay is gone | 1,918 | 0.2 | 0.2 | 0.2 | 0.1 |
+| remarks that ask for nothing: drawing untouched | 80 | 67.5 | 83.8 | 58.8 | 81.2 |
+| requests in the same words: done | 80 | 91.2 | 87.5 | 90.0 | 82.5 |
+| a node told by its place: right | 45 | 91.1 | 88.9 | 91.1 | 88.9 |
+
+The remarks and requests are 80 pairs on one drawing each, in nearly the same words. A remark passes when the drawing stays as it was. textVSA leaves the drawing alone after a remark more often than the others, and does slightly fewer of the requests. It changes the node that was to be left alone in 5 of 89 negations; wireVSS in 2.
+
+| in the page, headless Chromium, one computer | wireVSS | textVSA | toolVSS | toolLLM |
+| --- | ---: | ---: | ---: | ---: |
+| a message of 1 to 5 words, on average, syntax included | 0.33 s | 0.33 s | 0.20 s | 2.5 s |
+| 6 to 12 words | 0.37 s | 0.41 s | 0.27 s | 2.4 s |
+| 13 to 25 words | 0.74 s | 0.66 s | 0.48 s | 4.0 s |
+| 26 to 45 words | 0.92 s | 0.87 s | 0.73 s | 4.5 s |
+| 46 to 80 words | 2.9 s | 2.2 s | 1.5 s | 10.2 s |
+| more than 80 words | 3.9 s | 2.6 s | 1.8 s | 11.0 s |
+| all 90 messages | 1.00 s | 0.82 s | 0.58 s | 4.4 s |
+| to download | 3.7 MB | 10 MB | 2.4 MB | 292 MB |
+
+The same 90 messages for each model, while the computer did other work too, so the times compare the models and are not the best the page can do: in 6.1.179 wireVSS took 0.23 s on average over 22 messages of up to 25 words. No phone was measured.
+
+The ten replay stories, 110 messages, run in the page with wireVSS, textVSA and toolVSS without a page error, and no node is lost. After 29 messages textVSA changes the drawing otherwise than wireVSS, read one by one: 10 times it draws something that the story says and wireVSS missed ("Her daughter Mila fears the bees"), 12 times it misses something, once both, and 6 times the difference only follows from an earlier one. Its plain mistake is "Turn Nora into a hexagon", twice in the stories with two names: it takes "Turn Nora" for a name and changes nothing. wireVSS does it. textVSA also fills a profile in six of the ten stories, wireVSS and toolVSS in all ten.
+
+**No sealed table of the review stands behind this release.** The owner asked on 26 December, 23:34, for all the models to be published, to try them by hand.
 
 ## 6.1.179, 27 December, 08:18
 

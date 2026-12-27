@@ -1,9 +1,9 @@
-import {answerReset} from './reset-consent.mjs?v=a696f8c732c044f0'
+import {answerReset} from './reset-consent.mjs?v=763f9fba14dc56f7'
 import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=cfc162c877042e98'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
-import {readChatPreferences} from '../chat-preferences.mjs?v=5fc0acd4d3f71597'
-import manifest from '../build/manifest.mjs?v=b061793ee2daaefa'
+import {readChatPreferences} from '../chat-preferences.mjs?v=4cdb9f6b0f96cde6'
+import manifest from '../build/manifest.mjs?v=67e8d41b4488001d'
 const $=q=>document.querySelector(q)
 const {items,files}=await (await fetch('./manifest.json',{cache:'no-cache'})).json()
 const megabytes=n=>(n/1e6).toFixed(1)+' MB'
@@ -109,7 +109,7 @@ function open(p){
   const model=external?'apiLLM · '+label(config)+' · '+(syntax?'rVSS syntax':'NL Direct')+' · '+apiMenu:selected
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker(['wireVSS','toolVSS','toolLLM','apiLLM'].includes(mode)?'./worker-9c9d286dc70186ab.mjs?v=651ada75d6cec642':'./worker.mjs?v=a4be980853281172',{type:'module'})
+  const worker=p.worker=new Worker(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)?'./worker-69b8b7e4604a1d7f.mjs?v=c74519c1c5adcd59':'./worker.mjs?v=5a9868414157a94d',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
