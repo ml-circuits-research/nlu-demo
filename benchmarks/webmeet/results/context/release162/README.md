@@ -431,6 +431,20 @@ Through the files of this release: the same drawing as the loader path in all 42
 
 **The independent review** measured this archive on its hidden sets after the first build (wireVM-webmeet `review.md`, 13:41), steps succeeded · ignored · wrong and unasked changes, repair112 → this archive: changes to a prepared drawing 593 · 161 · 32, 61 → 617 · 142 · 27, 81; drawing from nothing 57 · 420 · 19, 39 → 325 · 160 · 11, 93; whole drawings 338 of 504 and 1 of 72 → 361 and 18; cases with a node deleted unasked 4 → 3 of 504, renamed unasked 13 → 13. On a frozen copy of the page: a first message that draws is exact in 21 of 28 against 17; a question of knowledge leads to a lookup in 7 of 12 against 8. The first build went out before this table, at the owner's request.
 
+## Messages that ask for nothing, with steps to undo (27 December 2026, tools of 6.2.180)
+
+The other sets begin with an empty history, where an unasked "undo" changes nothing and passes unseen. Here two nodes more were drawn and one of them taken back before the message: 202 questions of fact (`cases/context/knowledge163/heldout.jsonl`) and 80 remarks that name a node (`cases/context/starts162/remark-pairs.jsonl`, group `remark`). Made with `wireVM-webmeet/tools/simulation/starts162/history.mjs`; every row is in [history.jsonl](history.jsonl). toolLLM was not measured.
+
+| Of 282 messages | wireVSS | textVSA | toolVSS |
+| --- | ---: | ---: | ---: |
+| the policy called undo or redo | 0 | 0 | 1 |
+| the page asks before a deletion | 3 | 2 | 2 |
+| the drawing changed and nobody was asked: after a question | 1 | 1 | 4 |
+| the same, after a remark | 26 | 13 | 31 |
+| of these, the drawing of before cannot be had back with one step | 0 | 0 | 0 |
+
+The one undo is toolVSS on "how fast was the Concorde". One remark, the same for all three, is refused by the reader.
+
 ## Known failures
 
 - **Personal facts about an animal.** "My nightingale lives in Rome." stores the verb as the city: the animal is a placeholder like a name. Facts about the visitor work.
