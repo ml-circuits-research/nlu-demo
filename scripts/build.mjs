@@ -55,10 +55,10 @@ async function verify(site){
   assert.equal(createHash('sha256').update(JSON.stringify(Object.fromEntries(Object.entries(web.files).filter(([key])=>key!=='webmeet.mjs')))).digest('hex').slice(0,16),web.release)
   console.log('Verified WebMeet',web.release,Object.keys(web.files).length,'files')
   assert.equal(manifest.release,web.release)
-  assert.equal(items.length,web.active.toolLLM?3:2)
+  assert(Object.keys(web.active).every(m=>['toolVSS','wireVSS','wireVSA','toolLLM'].includes(m)),'Unknown engine')
   assert.deepEqual(items,Object.values(web.active))
   assert.deepEqual(manifest.active,web.active)
-  for(const mode of ['toolVSS','wireVSS']){
+  for(const mode of ['toolVSS','wireVSS',...(web.active.wireVSA?['wireVSA']:[])]){
     const active=manifest.active[mode]
     assert.equal(main[mode],active.name)
     assert.equal(web.active[mode].name,active.name)

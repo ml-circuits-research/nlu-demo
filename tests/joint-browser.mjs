@@ -49,7 +49,7 @@ try{
   assert.match(await show('wireVSS','What is a baby whale called?'),/limit exceeded/)
   await go('settings.html')
   await page.click('#full-window')
-  for(const mode of ['toolVSS','wireVSS']){
+  for(const mode of ['toolVSS','wireVSS',...(release.active.wireVSA?['wireVSA']:[])]){
     const answer=await show(mode,'What is a baby whale called?')
     assert.match(answer,/calf/)
   }

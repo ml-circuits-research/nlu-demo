@@ -9,7 +9,7 @@ const base='https://ml-circuits-research.github.io/nlu-demo/'
 const root=resolve(process.env.PREVIEW??new URL('../docs',import.meta.url).pathname)
 const {default:manifest}=await import(pathToFileURL(root+'/build/manifest.mjs'))
 const {default:webmeet}=await import(pathToFileURL(root+'/model-comparison/webmeet.mjs'))
-const {wireVSS,toolVSS}=manifest.active
+const {wireVSS,toolVSS,wireVSA}=manifest.active
 const mime={'.mjs':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.svg':'image/svg+xml','.wasm':'application/wasm'}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM??'/usr/bin/chromium',headless:true})
 async function open(width,change={}){
@@ -51,6 +51,7 @@ async function settings(width){
   assert.equal(await page.textContent('#mode option[value=wireVSS]'),wireVSS.label)
   assert.equal(await page.textContent('#wireVSS-size'),(wireVSS.bytes/1e6).toFixed(1)+' MB')
   assert.equal(await page.textContent('#toolVSS-size'),(toolVSS.bytes/1e6).toFixed(1)+' MB')
+  if(wireVSA)assert.equal(await page.textContent('#wireVSA-size'),(wireVSA.bytes/1e6).toFixed(1)+' MB')
   assert.doesNotMatch(await page.innerText('#about-models'),/not stated|undefined|NaN/)
   assert.equal((await page.textContent('#toolLLM-size'))==='Not in this build',!manifest.active.toolLLM)
   await shot(page,'settings-'+width)
@@ -116,6 +117,16 @@ async function comparison(width){
   await ready(2)
   assert.deepEqual(await page.locator('#panes section').evaluateAll(l=>l.map(e=>e.querySelectorAll('article').length)),[2,2])
   assert.equal(await page.locator('#panes h3').first().innerText(),wireVSS.label)
+  // wireVSA is not ticked at first; ticked, it gets the same requests, and its weights are loaded only then.
+  if(wireVSA){
+    assert(!seen.zips.some(z=>z.includes(wireVSA.name)))
+    await page.check('#models input[value="'+wireVSA.name+'"]')
+    await ready(3)
+    assert.equal(await page.locator('#panes section',{hasText:wireVSA.label}).locator('article').count(),2)
+    assert(seen.zips.some(z=>z.includes(wireVSA.name)))
+    await page.uncheck('#models input[value="'+wireVSA.name+'"]')
+    await ready(2)
+  }
   // The external model asks for a key, then for consent, before it gets one earlier request.
   const box=page.locator('#models input[value=apiLLM]')
   await box.click()

@@ -15,19 +15,22 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='abdbcacfb3a1cb6788160e89b14997425e50cfd6'
+const policy='a03fabf6d0a3dbeef7ffb9a9080f4e735c95407c'
 const archive='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
 // reader, splitter, tools and list of words, and its own weights. TRIAL_TOOLVSS names a file on disk for a stage that
 // is only tried; such a stage is never activated, its hash is not the one release.mjs knows.
 const toolFile='models/toolVSS/weights/starts162.zip'
+// wireVSA (owner, 26 December, 21:36, and 27 December, 07:10): it reads the wires as wireVSS does and writes the call as a vector, cleaned by likeness
+// under the schema of its tool. Fitted on the same rows, with the same tools. TRIAL_WIREVSA names a file on disk for a stage that is only tried.
+const vsaFile='models/wireVSA/weights/starts162.zip'
 // The version a visitor reads: major.minor.build (owner, 24 December). Major: the list of tools of the model or
 // what the model is shown changes. Minor: a newly fitted archive. Build: a counter that goes on from 162 and
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='6.1.179'
+const shown='6.2.180'
 // The settings and the comparison page, from a commit of this repository. They read the names, versions and sizes of
 // the models from the manifest; a release changes only the worker that app.mjs starts.
 const pages='1e3722aa2da473a7e0b009f2e30c70e96071ad27'
@@ -122,15 +125,17 @@ const item={...prior,name,sha256,bytes:weights.length,dataset:p.menu,joint,label
 
 const toolWeights=process.env.TRIAL_TOOLVSS?await readFile(process.env.TRIAL_TOOLVSS):source(toolFile)
 const toolSha=hash(toolWeights),priorTool=web.active.toolVSS
-{
+const vsaWeights=process.env.TRIAL_WIREVSA?await readFile(process.env.TRIAL_WIREVSA):source(vsaFile),vsaSha=hash(vsaWeights)
+for(const [mode,data] of [['toolVSS',toolWeights],['wireVSA',vsaWeights]]){
   const {unpack}=await import('../../../wireVM-webmeet/models/common/archive.mjs')
-  const head=(await unpack(Uint8Array.from(toolWeights).buffer)).get('manifest.json'),q=head.simulation
-  assert.equal(head.mode,'toolVSS')
+  const head=(await unpack(Uint8Array.from(data).buffer)).get('manifest.json'),q=head.simulation
+  assert.equal(head.mode,mode)
   assert.equal(q.menu,p.menu)
   assert.equal(q.execution,p.execution)
-  assert.deepEqual(q.shown,p.shown,'toolVSS was fitted with another list of words')
+  assert.deepEqual(q.shown,p.shown,mode+' was fitted with another list of words')
 }
 const tool={...item,name:'twice-toolVSS-'+toolSha.slice(0,12),mode:'toolVSS',sha256:toolSha,bytes:toolWeights.length,label:item.label.replace('wireVSS','toolVSS')}
+const vsa={...item,name:'twice-wireVSA-'+vsaSha.slice(0,12),mode:'wireVSA',sha256:vsaSha,bytes:vsaWeights.length,label:item.label.replace('wireVSS','wireVSA')}
 
 // FunctionGemma, where TRIAL_TOOLLLM names the OUT of its export: fitted on the same rows, with the same tools.
 const gemma=process.env.TRIAL_TOOLLLM?await installLanguage({from:process.env.TRIAL_TOOLLLM,folder:join(docs,'build/gemma'),execution:p.execution,menu:p.menu}):null
@@ -149,7 +154,7 @@ for(const {name,sha256} of [prior,priorTool]){
   delete catalog.files[original]
   delete web.files['build/'+original]
 }
-for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
+for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],[vsa.name+'.zip',vsaWeights],...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
 }
@@ -211,8 +216,8 @@ await update(loader,code=>{
   code=replace(code,"    installCircuits(model,partition.project)\n","    installCircuits(model,partition.project)\n    if(borrowed)model.whole()\n")
   code=replace(code,"createStrategy({runtime,item,reusePrefix:false,load})","strategies[item.mode]({runtime,item,reusePrefix:true,load,api,link,stage})")
   code=replace(code,"    const policy=await strategies","    if(language)link=await (await import(new URL('../../../function-gemma.mjs',import.meta.url).href)).loadGemma({info:manifest.gemma,stage})\n    const policy=await strategies")
-  code=replace(code,"import {createStrategy} from './models/wireVSS/inference.mjs'","import {createStrategy as wireVSS} from './models/wireVSS/inference.mjs'\nimport {createStrategy as toolVSS} from './models/toolVSS/inference.mjs'\nimport {createStrategy as apiLLM} from './models/apiLLM/policy.mjs'\nimport {createStrategy as toolLLM} from './models/toolLLM/policy.mjs'")
-  code=replace(code,"export async function loadPolicy(","const strategies={wireVSS,toolVSS,toolLLM,apiLLM}\n\nexport async function loadPolicy(")
+  code=replace(code,"import {createStrategy} from './models/wireVSS/inference.mjs'","import {createStrategy as wireVSS} from './models/wireVSS/inference.mjs'\nimport {createStrategy as toolVSS} from './models/toolVSS/inference.mjs'\nimport {createStrategy as wireVSA} from './models/wireVSA/inference.mjs'\nimport {createStrategy as apiLLM} from './models/apiLLM/policy.mjs'\nimport {createStrategy as toolLLM} from './models/toolLLM/policy.mjs'")
+  code=replace(code,"export async function loadPolicy(","const strategies={wireVSS,wireVSA,toolVSS,toolLLM,apiLLM}\n\nexport async function loadPolicy(")
   // The terms by which the profile tool scores more dimensions of an answer.
   code=replace(code,"    const settings=await readJSON(joint.settings)\n",
     "    const settings=await readJSON(joint.settings)\n    if(joint.terms)settings.terms=await readJSON(joint.terms)\n    if(joint.links)settings.links=await readJSON(joint.links)\n")
@@ -296,9 +301,10 @@ const folder='wire-'+key,worker='worker-'+key+'.mjs'
 manifest.release=key
 manifest.active.wireVSS=item
 manifest.active.toolVSS=tool
+manifest.active.wireVSA=vsa
 if(language){manifest.active.toolLLM=language;manifest.gemma=gemma}
 await writeFile(join(isolated,'build/manifest.mjs'),moduleText(manifest))
-await update(join(isolated,'session.mjs'),s=>replace(replace(s,"  if(mode!=='wireVSS')throw Error('Select wireVSS')\n",''),'  const external=false\n',"  const external=mode==='apiLLM'\n").replace("if(!['toolVSS','wireVSS'].includes(mode)&&","if(!['toolVSS','wireVSS','toolLLM'].includes(mode)&&"))
+await update(join(isolated,'session.mjs'),s=>replace(replace(s,"  if(mode!=='wireVSS')throw Error('Select wireVSS')\n",''),'  const external=false\n',"  const external=mode==='apiLLM'\n").replace("if(!['toolVSS','wireVSS'].includes(mode)&&","if(!['toolVSS','wireVSS','wireVSA','toolLLM'].includes(mode)&&"))
 await refresh(isolated,['model-comparison/studio.mjs','session.mjs'])
 await rename(isolated,join(comp,folder))
 await rename(join(comp,oldWorker),join(comp,worker))
@@ -309,11 +315,13 @@ for(const [f,sha] of Object.entries(await inventory(join(comp,folder))))web.file
 web.files[worker]=hash(await readFile(join(comp,worker)))
 web.active.wireVSS=item
 web.active.toolVSS=tool
+web.active.wireVSA=vsa
 if(language)web.active.toolLLM=language
-for(const i of [item,tool,...(language?[language]:[])])web.joint[i.mode]={...web.joint.wireVSS,version:joint.version,sha256:i.sha256,bytes:i.bytes}
+for(const i of [item,tool,vsa,...(language?[language]:[])])web.joint[i.mode]={...web.joint.wireVSS,version:joint.version,sha256:i.sha256,bytes:i.bytes}
 catalog.items=Object.values(web.active)
 catalog.main.wireVSS=name
 catalog.main.toolVSS=tool.name
+catalog.main.wireVSA=vsa.name
 if(language)catalog.main.toolLLM=language.name
 // What the external model is given: the same menu, and the instructions of models/apiLLM. Both files are those of the
 // release, or the count and the hash would be of something else.
@@ -334,6 +342,7 @@ ui.build=host.release=web.release=releaseHash(web.files)
 web.files['webmeet.mjs']=hash(moduleText(ui))
 host.active.wireVSS=item
 host.active.toolVSS=tool
+host.active.wireVSA=vsa
 if(language){
   host.active.toolLLM=language
   host.gemma=gemma
@@ -347,15 +356,30 @@ await writeFile(join(comp,'webmeet.mjs'),moduleText(ui))
 await writeFile(join(comp,'webmeet.json'),show(web))
 await writeFile(join(comp,'manifest.json'),show(catalog))
 await writeFile(join(docs,'build/manifest.mjs'),moduleText(host))
-await update(join(docs,'session.mjs'),s=>replace(replace(s,oldDir,folder),"  if(mode==='wireVSS'){","  if(['wireVSS','toolVSS','toolLLM','apiLLM'].includes(mode)){"))
+await update(join(docs,'session.mjs'),s=>replace(replace(s,oldDir,folder),"  if(mode==='wireVSS'){","  if(['wireVSS','wireVSA','toolVSS','toolLLM','apiLLM'].includes(mode)){"))
 for(const file of pageFiles)
   await writeFile(join(docs,file),execFileSync('git',['-C',join(root,'nlu-demo'),'show',pages+':docs/'+file]))
-await update(join(comp,'app.mjs'),s=>replace(replace(replace(s,"digest:files[m.mode==='toolLLM'?'gemma/model.json':m.name+'.zip']",'digest:m.sha256'),s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker),"new Worker(mode==='wireVSS'?","new Worker(['wireVSS','toolVSS','toolLLM','apiLLM'].includes(mode)?"))
+await update(join(comp,'app.mjs'),s=>replace(replace(replace(s,"digest:files[m.mode==='toolLLM'?'gemma/model.json':m.name+'.zip']",'digest:m.sha256'),s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker),"new Worker(mode==='wireVSS'?","new Worker(['wireVSS','wireVSA','toolVSS','toolLLM','apiLLM'].includes(mode)?"))
+// The engine wireVSA in the settings and in the chat. Every local model works part by part and with the same tools, which the page said of wireVSS only.
+await update(join(docs,'settings.html'),s=>{
+  s=replace(s,'<option value="wireVSS">wireVSS</option>','<option value="wireVSS">wireVSS</option><option value="wireVSA">wireVSA</option>')
+  s=replace(s,'<p id="local-sizes">wireVSS and toolVSS<span id="language-mention">','<p id="local-sizes">wireVSS, wireVSA and toolVSS<span id="language-mention">')
+  s=replace(s,'<article><h4 id="toolVSS-name">','<article><h4 id="wireVSA-name">wireVSA</h4><p class="size"><b id="wireVSA-size"></b> · this browser</p>\n'+
+    '  <p>Reads the same wires as wireVSS and writes each call as one vector: the tool, and a value for each of its arguments. The vector is compared with those of the tools, then with the values that each argument may take, and the nearest are used.</p></article>\n<article><h4 id="toolVSS-name">')
+  s=replace(s,'A smaller learned model for the same chat and drawing. It reads the whole message at once.','A smaller and faster learned model for the same chat and drawing.')
+  s=replace(s,'A message is split into parts and wireVSS chooses the calls for each part.','A message is split into parts and the engine chooses the calls for each part.')
+  s=replace(s,'A learned model that splits a message into parts. Used by wireVSS.','A learned model that splits a message into parts. Used by every local engine.')
+  s=replace(s,'to identify a single existing object. Used by wireVSS.','to identify a single existing object. Used by every local engine.')
+  s=replace(s,'The selected toolVSS or wireVSS also runs the experimental profile interview and scores the dimension of its question. With wireVSS, the profile tool adds','The selected engine also runs the experimental profile interview and scores the dimension of its question. The profile tool adds')
+  return replace(s,'With wireVSS the call limit applies to each part of a message. With toolVSS a request that exceeds a limit changes nothing.','The call limit applies to each part of a message.')
+})
+await update(join(docs,'settings.mjs'),s=>replace(s,"for(const name of ['toolVSS','wireVSS']){","for(const name of ['toolVSS','wireVSS','wireVSA']){"))
+await update(join(docs,'chat-preferences.mjs'),s=>replace(s,"['toolVSS','wireVSS','toolLLM','apiLLM'].includes(preferences?.mode)","['toolVSS','wireVSS','wireVSA','toolLLM','apiLLM'].includes(preferences?.mode)"))
 await update(join(docs,'profile.mjs'),s=>replace(s,"version==='"+prior.joint.version+"'","version==='"+release+"'"))
 // What the pages say about the model.
 const cutter=version.splitter.replace('.json','')
 // The header of the chat names the active model by its version, not by the batch it was fitted on.
-await update(join(docs,'chat.mjs'),s=>replace(replace(s,"'boundary92 · '","'"+cutter+" · '"),
+await update(join(docs,'chat.mjs'),s=>replace(replace(replace(s,"const boardModes=['toolVSS','wireVSS','toolLLM']","const boardModes=['toolVSS','wireVSS','wireVSA','toolLLM']"),"'boundary92 · '","'"+cutter+" · '"),
   "  el('active-profile').textContent=joint.version","  el('active-profile').textContent=joint.version==='"+release+"'?'"+shown+"':joint.version"))
 await update(join(docs,'guide.html'),s=>{
   s=replace(s,'New visitors start with wireVSS · repair112.','New visitors start with wireVSS '+shown+'.')
@@ -370,7 +394,7 @@ await update(join(docs,'guide.html'),s=>{
   return s
 })
 await update(join(docs,'specifications.html'),s=>{
-  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists wireVSS and toolVSS '+shown+', fitted on the same examples.')
+  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists wireVSS, wireVSA and toolVSS '+shown+', fitted on the same examples.')
   s=replace(s,'Its menu contains the enabled modules and their extensions. The provider returns one SOP Lang tool wire or STOP as plain text at each step.',
     'It has the same tools as the local models. The provider calls one of them at each step, or stops.')
   s=replace(s,'The editor checks the same constraints as for local policies and commits the entire request together.','The editor checks the same constraints as for local policies. A long message is carried out part by part, as with them.')
