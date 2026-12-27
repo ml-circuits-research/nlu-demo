@@ -41,7 +41,7 @@ The ten replay stories with toolLLM reach 162 nodes and 174 arrows, a profile in
 
 toolLLM writes its call as text, so it can write a name that is not there: 1.4% of its calls are such, and they are refused, not repaired.
 
-**No sealed table of the review stands behind this release.** That session was not open in the night; the owner asked on 26 December, 23:34, for all the models to be published, to try them by hand.
+**The review measured wireVSS and toolVSS on its hidden sets on 27 December, 08:10** (`review.md` of wireVM-webmeet, `db22e41`), toolLLM not yet. Against 5.0.177 they are better on most rows and worse on one: of 48 remarks that ask for nothing, 28 change the drawing with wireVSS and 32 with toolVSS, where 25 did. In the same set wireVSS does 37 of 48 requests, where 44 were done. The owner asked on 26 December, 23:34, for all the models to be published, to try them by hand.
 
 ## 6.0.178, 27 December, 03:48
 
