@@ -110,7 +110,8 @@ if(words)assert.equal(hash(words),version.wordsSha256)
 else assert.equal(version.placeholders,'role')
 // From version 18 the archive carries the words its policy is shown, made with the rows of its fit; the page gets
 // them as a file of their own.
-const own=version.shown==='archive'?Buffer.from(JSON.stringify({words:p.shown.words,...(p.shown.inside?{inside:p.shown.inside}:{})})+'\n'):null
+const listed=shown=>Buffer.from(JSON.stringify({words:shown.words,...(shown.inside?{inside:shown.inside}:{})})+'\n')
+const own=version.shown==='archive'?listed(p.shown):null
 if(own)assert(p.shown.words.length>1000,'The archive carries no list of words')
 // The words of the books of the editor that a version by role pins.
 const visible=version.visible?source(lineage+version.visible):null
@@ -139,17 +140,22 @@ for(const m of vectorModels){
   const data=process.env[m.trial]?await readFile(process.env[m.trial]):committed(m.file)
   if(data)vectors.push({...m,data,sha:hash(data)})
 }
-const vectorNames=vectors.map(v=>v.mode)
+const vectorNames=vectors.map(v=>v.mode),ownLists={}
 for(const [mode,data] of [['toolVSS',toolWeights],...vectors.map(v=>[v.mode,v.data])]){
   const {unpack}=await import('../../../wireVM-webmeet/models/common/archive.mjs')
   const head=(await unpack(Uint8Array.from(data).buffer)).get('manifest.json'),q=head.simulation
   assert.equal(head.mode,mode)
   assert.equal(q.menu,p.menu)
   assert.equal(q.execution,p.execution)
-  assert.deepEqual(q.shown,p.shown,mode+' was fitted with another list of words')
+  // A model fitted on later data has a longer list of words: it keeps its own, under a name that its item carries.
+  if(own&&!listed(q.shown).equals(own)){
+    assert(q.shown.words.length>1000,'The archive of '+mode+' carries no list of words')
+    ownLists[mode]={file:'shown-words-'+hash(listed(q.shown)).slice(0,12)+'.json',data:listed(q.shown)}
+  }
 }
-const tool={...item,name:'twice-toolVSS-'+toolSha.slice(0,12),mode:'toolVSS',sha256:toolSha,bytes:toolWeights.length,label:item.label.replace('wireVSS','toolVSS')}
-for(const v of vectors)v.item={...item,name:'twice-'+v.mode+'-'+v.sha.slice(0,12),mode:v.mode,sha256:v.sha,bytes:v.data.length,label:item.label.replace('wireVSS',v.mode)}
+const jointOf=mode=>ownLists[mode]?{...joint,shown:ownLists[mode].file}:joint
+const tool={...item,joint:jointOf('toolVSS'),name:'twice-toolVSS-'+toolSha.slice(0,12),mode:'toolVSS',sha256:toolSha,bytes:toolWeights.length,label:item.label.replace('wireVSS','toolVSS')}
+for(const v of vectors)v.item={...item,joint:jointOf(v.mode),name:'twice-'+v.mode+'-'+v.sha.slice(0,12),mode:v.mode,sha256:v.sha,bytes:v.data.length,label:item.label.replace('wireVSS',v.mode)}
 
 // FunctionGemma, where TRIAL_TOOLLLM names the OUT of its export: fitted on the same rows, with the same tools.
 const gemma=process.env.TRIAL_TOOLLLM?await installLanguage({from:process.env.TRIAL_TOOLLLM,folder:join(docs,'build/gemma'),execution:p.execution,menu:p.menu}):null
@@ -168,7 +174,7 @@ for(const {name,sha256} of [prior,priorTool]){
   delete catalog.files[original]
   delete web.files['build/'+original]
 }
-for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],...vectors.map(v=>[v.item.name+'.zip',v.data]),...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
+for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],...vectors.map(v=>[v.item.name+'.zip',v.data]),...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),...new Map(Object.values(ownLists).map(l=>[l.file,l.data])),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
 }
@@ -211,7 +217,7 @@ await update(loader,code=>{
     "    const menu=runtime.lib.config\n"+
     "    // By list: the structure words of the version. By role: the words of the books as the version pins them, and the list if it names one.\n"+
     "    // From version 18: the words the archive carries, books and data in one list.\n"+
-    "    const own=version.shown==='archive'?await readJSON('shown-words.json'):null,listed=own?own.words:version.words?(await readJSON(version.words)).words:[]\n"+
+    "    const own=version.shown==='archive'?await readJSON(joint.shown??'shown-words.json'):null,listed=own?own.words:version.words?(await readJSON(version.words)).words:[]\n"+
     "    const books=own?[]:version.visible?(await readJSON(version.visible)).words:editorWords(runtime.host)\n"+
     "    menu.words=version.placeholders==='role'?new Set([...books,...listed]):new Set(listed)\n"+
     "    if(version.placeholders==='role')menu.placeholders='role'\n"+
