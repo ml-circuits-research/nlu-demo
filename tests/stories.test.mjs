@@ -59,5 +59,6 @@ test('Only user text and chapter headings reach the demo player',async()=>{
   for(const module of ['profiling','diagram','knowledge'])published.push(...(await examples(module)).map(c=>c.say))
   // Since 1.2.165 a release adds examples of its own and takes away what the page no longer does; those of the cases stay as written.
   for(const row of gallery)assert.deepEqual(Object.keys(row).sort(),['level','module','source','text','topic'])
-  assert.deepEqual(gallery.filter(row=>!row.source.startsWith('release')&&!published.includes(row.text)).map(row=>row.text),[])
+  // One is told in three sentences in place of one (owner, 24 December): scripts/starts162/stage.mjs.
+  assert.deepEqual(gallery.filter(row=>!row.source.startsWith('release')&&!published.includes(row.text)).map(row=>row.topic),['The missing clarinet'])
 })
