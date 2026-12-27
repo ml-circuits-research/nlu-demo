@@ -50,6 +50,8 @@ Measured outside the page, in percent, all with the tools of this build. Every s
 | requests in the same words: done | 80 | 91.2 | 87.5 | 90.0 | 82.5 |
 | a node told by its place: right | 45 | 91.1 | 88.9 | 91.1 | 88.9 |
 
+The questions of fact were scored again from the same recorded replies on 27 December, 21:21: a question that names the right thing and field and gets no record back is no longer right. wireVSS 89.5, textVSA 91.1, toolVSS 90.0, toolLLM 96.3 (review of 20:13, point 3).
+
 The remarks and requests are 80 pairs on one drawing each, in nearly the same words. A remark passes when the drawing stays as it was. textVSA leaves the drawing alone after a remark more often than the others, and does slightly fewer of the requests. It changes the node that was to be left alone in 5 of 89 negations; wireVSS in 2.
 
 | in the page, headless Chromium, one computer | wireVSS | textVSA | toolVSS | toolLLM |
