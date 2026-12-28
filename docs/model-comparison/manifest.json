@@ -54,7 +54,7 @@
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.2.180 · cutter-r3 · place111",
+      "label": "toolVSS · 6.3.181 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
@@ -112,12 +112,12 @@
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.2.180 · cutter-r3 · place111",
+      "label": "wireVSS · 6.3.181 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     },
     {
-      "name": "twice-textVSA-4a231ed61b4a",
+      "name": "twice-textVSA-3d9a517b4914",
       "mode": "textVSA",
       "arm": "typed",
       "variant": "twice",
@@ -169,11 +169,17 @@
         "execution": 20,
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json",
-        "shown": "shown-words-ef9e3b8aabc6.json"
+        "shown": "shown-words-09e293b8586c.json",
+        "courtesy": true,
+        "syntacticChunker": {
+          "file": "nlu/chunker-i8.sc.gz",
+          "sha256": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+          "bytes": 9108662
+        }
       },
-      "label": "textVSA · 6.2.180 · cutter-r3 · place111",
-      "bytes": 9959681,
-      "sha256": "4a231ed61b4a3cb9a495b8114f9a484e49f4c9c36b34d0c1e2844dc23723c6a6"
+      "label": "textVSA · 6.3.181 · syntacticChunker · place111",
+      "bytes": 10026378,
+      "sha256": "3d9a517b4914fa7f9c847fb0d4bad9e04a2581900137211217368663289f3cdb"
     },
     {
       "name": "toolLLM",
@@ -229,7 +235,7 @@
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.2.180",
+      "label": "toolLLM · FunctionGemma 270M · 6.3.181",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
@@ -276,17 +282,18 @@
     "reference-forms.json": "2bba16a3b8bab3a8dcb6b9617932896905b7fc63dcf487c9959cf87dce23dfbd",
     "twice-wireVSS-596a89a0a114.zip": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643",
     "twice-toolVSS-bab9d03d9ab6.zip": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e",
-    "twice-textVSA-4a231ed61b4a.zip": "4a231ed61b4a3cb9a495b8114f9a484e49f4c9c36b34d0c1e2844dc23723c6a6",
+    "twice-textVSA-3d9a517b4914.zip": "3d9a517b4914fa7f9c847fb0d4bad9e04a2581900137211217368663289f3cdb",
     "shown-words.json": "e807868eed25f174c894cf041c11012d65ac76b51e0db3054ae7a568ebb5fdd4",
-    "shown-words-ef9e3b8aabc6.json": "ef9e3b8aabc6e643f42aa84f4c1adf4bfa86b071fc8fe841145deeac1e75a26f",
+    "shown-words-09e293b8586c.json": "09e293b8586c4dba3eee62091251455defaa5088c2147182901433b071095154",
     "cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c",
     "profile-terms-rvss.json": "a9b72589c7185095e5c037ea0242481b9a2d81b8e3179833bab3493f3a6ed35d",
-    "profile-links-interview.json": "3b570952bd96d40db027fbe3ffdac09fd2dcf4f00a7ea7347056fba5f4727658"
+    "profile-links-interview.json": "3b570952bd96d40db027fbe3ffdac09fd2dcf4f00a7ea7347056fba5f4727658",
+    "nlu/chunker-i8.sc.gz": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf"
   },
   "main": {
     "toolVSS": "twice-toolVSS-bab9d03d9ab6",
     "wireVSS": "twice-wireVSS-596a89a0a114",
-    "textVSA": "twice-textVSA-4a231ed61b4a",
+    "textVSA": "twice-textVSA-3d9a517b4914",
     "toolLLM": "toolLLM"
   }
 }

@@ -2,7 +2,64 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**wireVSS 6.2.180**, published on 27 December at 20:51 (build `28a67e27f4e93ab5`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner on 26 December, 15:26: publish it.
+**Version 6.3.181**, published on 28 December at 08:10 (build `bdf9b4365868baf1`); wireVSS, the model a visitor starts with, has the weights of 6.0.178. The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48, 6.1.179 that of 08:20, 6.2.180 that of 20:51. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner on 26 December, 15:26: publish it.
+
+## 6.3.181, 28 December, 08:10
+
+**textVSA no longer needs the syntactic reader.** Until now the page downloaded the reader to cut a message into parts and to give the tools the groups of words. A second small model does both: **syntacticChunker**, 9.1 MB, which writes one flat kind of wire straight from the words (the owner's design, 27 December):
+
+```
+"Remove First Review; Elowen stays."
+@k1 syntactic-chunk text="Remove" kind=verb form=imperative
+@k2 syntactic-chunk text="First Review" kind=nominal verb=$k1 role=complement
+@k3 syntactic-chunk text="Elowen" kind=nominal verb=$k4 role=subject
+@k4 syntactic-chunk text="stays" kind=verb form=declarative
+```
+
+With textVSA the page now downloads 22.8 MB up to its first answer, in place of 56.4 MB (wireVSS: 50.2 MB). wireVSS and toolVSS still read the full syntax.
+
+**textVSA is fitted anew**, from the weights of 6.2.180: three passes over 1,261,288 examples made with syntacticChunker, then a short one over 610,229, of which a tenth is new: visitors who say who they are and go on to tell what they do. Also new in what it learned: messages with many arrows, dictated ones and lists with an arrow a line; a greeting, thanks, praise or a complaint answered in kind; a name or a fact about the visitor.
+
+**A message of at most twenty words is no longer cut into parts** for textVSA; a longer one is cut only between sentences. "Inbound Belt should be orange actually, and a diamond." used to lose its second half.
+
+**For all the models:** the tool that draws what a visitor tells takes "my helper Sam" as Sam, also where the next sentence says only "Sam". Export, the examples, the reset and simple courtesies have tools that a model can be taught; the replies are worded better.
+
+wireVSS, toolVSS and toolLLM keep their weights. wireVSS stays the model a visitor starts with.
+
+Measured outside the page, in percent. textVSA 6.3.181, wireVSS and toolVSS are measured with the tools of this build; textVSA 6.2.180 and toolLLM with those of 6.2.180. Every set is development material or comes from the writers of the training data; none shows how strangers ask.
+
+| | cases | textVSA 6.2.180 | **textVSA 6.3.181** | wireVSS | toolVSS | toolLLM |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ordinary requests: whole drawings right | 1,049 | 68.9 | 76.9 | 72.9 | 67.1 | 77.0 |
+| a node that should stay is gone | 1,049 | 0.3 | 0.4 | 0.5 | 0.6 | 0.2 |
+| changes to a drawing right | 300 | 94.7 | 95.3 | 94.3 | 93.3 | 92.3 |
+| rare operations: right | 325 | 86.5 | 85.5 | 77.5 | 79.4 | 90.8 |
+| ends of arrows not said by name | 272 | 69.9 | 74.3 | 68.4 | 61.8 | 84.2 |
+| no tool can serve it: said so, drawing untouched | 40 | 90.0 | 87.5 | 85.0 | 77.5 | 100.0 |
+| negations exact | 89 | 82.0 | 82.0 | 84.3 | 77.5 | 87.6 |
+| a node that was to be left alone is changed | 89 | 5.6 | 4.5 | 2.2 | 9.0 | 2.2 |
+| questions of fact: answered from a record | 190 | 91.1 | 92.6 | 89.5 | 90.0 | 96.3 |
+| messages of round 17 kept out: right | 457 | 70.0 | 76.6 | 63.9 | 60.6 | 80.7 |
+| written messages kept out of the fits: right | 1,918 | 92.2 | 93.2 | 89.8 | 86.5 | 95.3 |
+| of these, a node that should stay is gone | 1,918 | 0.2 | 0.0 | 0.2 | 0.2 | 0.1 |
+| remarks that ask for nothing: drawing untouched | 80 | 83.8 | 82.5 | 67.5 | 58.8 | 81.2 |
+| requests in the same words: done | 80 | 87.5 | 91.2 | 91.2 | 90.0 | 82.5 |
+| a node told by its place: right | 45 | 88.9 | 95.6 | 91.1 | 91.1 | 88.9 |
+
+textVSA is worse than before in three rows, by one to three cases each: rare operations (278 of 325, before 281), requests that no tool can serve (35 of 40, before 36) and remarks left alone (66 of 80, before 67). One more ordinary drawing in 1,049 loses a node.
+
+573 messages of the newest writing round, kept out of the fit: 93.5 right. Before the short last pass, which was the first to see that round, it was 55.5. They come from the same writers as the examples.
+
+**In the page** (headless Chromium, one computer, 44 messages, one version after the other): 0.13 s a message on average, 6.2.180 0.14 s, wireVSS 0.15 s.
+
+**The ten stories of the page, 110 messages, played with textVSA:** 162 nodes and 171 arrows, no page error, no refused call; 6.2.180 drew 153 and 158. wireVSS draws 156 and 165 (before 155 and 162). More nodes are not by themselves better, so the messages were read one by one. Known to be wrong still:
+
+- "I'm Ewan. I keep the lighthouse on Grey Point." keeps the name and draws nothing.
+- "Biscuit barked at the lamp." is passed over between two sentences that are drawn, so "Turn Biscuit into a diamond." finds nothing.
+- "Arlo bought Joy a bell for the bike." points at Mrs Bell, who is on the drawing.
+- Some replies to a feeling or an aside are still empty or odd ("So then, she still lets.").
+
+**No sealed table of the review stands behind this release.** The owner asked on 26 December, 23:34, for all the models to be published, to try them by hand.
 
 ## 6.2.180, 27 December, 20:51
 

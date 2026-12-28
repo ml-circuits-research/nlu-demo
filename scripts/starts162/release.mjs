@@ -8,17 +8,17 @@ import {inventory} from '../staging99/release.mjs'
 
 const pages=resolve(import.meta.dirname,'../../docs')
 // The build that was checked, the site it replaces, and the archive of the policy.
-const version='28a67e27f4e93ab5'
-const site='6e780fd33fc6048a7f663e5b808e1e2496b928573d9153a473f1f436a20c7f8f'
+const version='bdf9b4365868baf1'
+const site='ca87b1f4533209a5e9f6c2d6083c7715f56a96e2aabf78695bba25e53978966c'
 const baseline='b2b5a34caa5f99f11684037df1fdce7c03e2a593562d0c384d9450819a2d938d'
-const sources='c12dedf2423a8d507f9dbb0bbd6d0d4e8a6444831ec91ba79aa3602fbe34962d'
+const sources='735af8c57e2421e72c7b6e73a12edec052e99a49d87f1ef49de10c7e298dd711'
 const weights='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 // toolVSS of the settings and of the comparison.
 const toolWeights='bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e'
 // The models that write the call as one VSA vector: the hash of each one's weights.
-const vectorWeights={textVSA:'4a231ed61b4a3cb9a495b8114f9a484e49f4c9c36b34d0c1e2844dc23723c6a6'}
-// The build that the site may hold when this one is activated: 6.1.179, of 27 December, 08:20. Its own folder and worker are retired in place of those of the baseline.
-const previous={site:'fa88be8cd4684d18fedd7204dcebda1d6008536f704ccd0cfd5474bb39fe0855',retired:['wire-9c9d286dc70186ab','worker-9c9d286dc70186ab.mjs']}
+const vectorWeights={textVSA:'3d9a517b4914fa7f9c847fb0d4bad9e04a2581900137211217368663289f3cdb'}
+// The build that the site may hold when this one is activated: 6.2.180, of 27 December, 20:51. Its own folder and worker are retired in place of those of the baseline, with the weights and the list of words of its textVSA.
+const previous={site:'6e780fd33fc6048a7f663e5b808e1e2496b928573d9153a473f1f436a20c7f8f',retired:['wire-69b8b7e4604a1d7f','worker-69b8b7e4604a1d7f.mjs','build/shown-words-ef9e3b8aabc6.json','build/twice-textVSA-4a231ed61b4a.zip']}
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const digest=map=>hash(JSON.stringify(map))
 const json=async path=>JSON.parse(await readFile(path,'utf8'))

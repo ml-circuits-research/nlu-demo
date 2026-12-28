@@ -3,7 +3,7 @@ import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from 
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
 import {readChatPreferences} from '../chat-preferences.mjs?v=4cdb9f6b0f96cde6'
-import manifest from '../build/manifest.mjs?v=67e8d41b4488001d'
+import manifest from '../build/manifest.mjs?v=e106e675abc34edb'
 const $=q=>document.querySelector(q)
 const {items,files}=await (await fetch('./manifest.json',{cache:'no-cache'})).json()
 const megabytes=n=>(n/1e6).toFixed(1)+' MB'
@@ -109,7 +109,7 @@ function open(p){
   const model=external?'apiLLM · '+label(config)+' · '+(syntax?'rVSS syntax':'NL Direct')+' · '+apiMenu:selected
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)?'./worker-69b8b7e4604a1d7f.mjs?v=c74519c1c5adcd59':'./worker.mjs?v=5a9868414157a94d',{type:'module'})
+  const worker=p.worker=new Worker(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)?'./worker-be908018f4004a74.mjs?v=a34279c28e8d1f36':'./worker.mjs?v=5a9868414157a94d',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
@@ -192,7 +192,7 @@ for(const [i,item] of menu.entries()){
   // The model of the chat and the next local one. Each of the others loads its weights only when it is ticked.
   if(item.mode!=='apiLLM'&&i<2){box.checked=true;tick(item)}
 }
-set($('#shared'),'Every model here also uses the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'.')
+set($('#shared'),'Models that read syntax also use the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'; textVSA uses syntacticChunker, '+megabytes(manifest.sizes['nlu/chunker-i8.sc.gz'])+'.')
 $('form').onsubmit=e=>{
   e.preventDefault()
   if(!input.value.trim()||button.disabled)return

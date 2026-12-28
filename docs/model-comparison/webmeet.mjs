@@ -34,8 +34,8 @@ export default {
     },
     "textVSA": {
       "version": "starts162",
-      "sha256": "4a231ed61b4a3cb9a495b8114f9a484e49f4c9c36b34d0c1e2844dc23723c6a6",
-      "bytes": 9959681,
+      "sha256": "3d9a517b4914fa7f9c847fb0d4bad9e04a2581900137211217368663289f3cdb",
+      "bytes": 10026378,
       "positions": 4096,
       "partition": "boundary92",
       "parameterRules": {
@@ -559,7 +559,7 @@ export default {
       ]
     }
   ],
-  "build": "28a67e27f4e93ab5",
+  "build": "bdf9b4365868baf1",
   "modules": [
     "diagram",
     "profiling",

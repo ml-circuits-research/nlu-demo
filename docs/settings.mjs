@@ -1,9 +1,9 @@
 import {configureApi,apiSettings,notice,label,watchApi} from './model-comparison/api-settings.mjs?v=cfc162c877042e98'
-import webmeet from './model-comparison/webmeet.mjs?v=6d16db70f57e002d'
+import webmeet from './model-comparison/webmeet.mjs?v=ac54cd21c7b01c01'
 import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=4cdb9f6b0f96cde6';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=67e8d41b4488001d'
+import manifest from './build/manifest.mjs?v=e106e675abc34edb'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
@@ -67,6 +67,7 @@ function formats(){
   const name=readerName()
   document.getElementById('reader-note').textContent=external
     ?apiSyntax?'The provider receives '+name+' wires, which include words from your request.':'The provider receives your message as text.'
+    :manifest.active?.[mode.value]?.joint?.syntacticChunker?'This engine uses syntacticChunker instead of a syntax reader; rVSS is not downloaded.'
     :mode.value==='toolLLM'?'The model reads text. '+name+' supplies the allowed values.'
     :name==='rVSS'?'The format used in training.':'The local models were trained on rVSS.'
   document.getElementById('local-sizes').hidden=external
@@ -159,6 +160,7 @@ function about(){
   set('cutter-size',size(part(partition.name)))
   set('place-name',referenceSearch)
   set('profile-size',size(part(terms),part(links)))
+  if(document.getElementById('chunker-size'))set('chunker-size',size(part('nlu/chunker-i8.sc.gz')))
   for(const name of ['rvss','brainvss'])set(name+'-size',size(file('nlu/'+name+'.zip')))
   set('spell-size',size(file('spell/spell-assets.zip'),file('spell/symbolic-spell.mjs')))
   set('capacity',capacity)
