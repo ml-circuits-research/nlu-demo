@@ -24,6 +24,7 @@ const preds = new Map(load(predsFile).map(r => [r.id, r]))
 const COURTESY_RE = /^(ok(ay)?|sure|got it|thanks?|thank you|sounds good|great|nice|alright|noted|fair enough|understood|i see|you're welcome|hello|hi|bye)[.!, ]*$/i
 const UNK_RE = /(i don['’]t know|i do not know|cannot know|can['’]t tell|no way to know|not enough information|not enough evidence|insufficient information|not necessarily|does(?:n['’]t| not) follow|can(?:['’]t|not) conclude|nothing on record|no record of|haven['’]t told|not told|didn['’]t say|unknown|missing)/i
 const DRAW_RE = /(i added|i drew|i created|i connected|want me to draw|would you like me to draw|shall i sketch)/i
+const DRAW_READ_OPS = new Set(['tool.draw-find','tool.draw-inspect','tool.draw-inventory','tool.draw-count','tool.draw-help','tool.draw-examples','tool.draw-explain','tool.draw-cancel'])
 const ANSWER_TOOLS = new Set(['tool.frame-lookup','tool.frame-confirm','tool.knowledge-find','tool.knowledge-get','tool.reason-query','tool.reason-calc','tool.reason-render'])
 
 const ONES = {zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19}
@@ -76,11 +77,17 @@ const fmt = t => t.n ? `${t.right}/${t.n} (${(100 * t.right / t.n).toFixed(1)}%)
 
 const overall = tally(), byEnt = {true: tally(), false: tally()}
 const byType = {}, byGap = {}, byStep = {}, groups = {}
-let drewOnQuestion = 0
+let drewOnQuestion = 0, mutatedOnQuestion = 0, readOnQuestion = 0
 
 for (const c of cases) {
   const pred = preds.get(c.id)
-  if ((pred?.toolCalls ?? []).some(t => t.startsWith('tool.draw-') && t !== 'tool.draw-cancel')) drewOnQuestion++
+  const tc = pred?.toolCalls ?? []
+  const drawCalls = tc.filter(t => t.startsWith('tool.draw-') && t !== 'tool.draw-cancel')
+  if (drawCalls.length) {
+    drewOnQuestion++
+    if (pred?.mutated === true || drawCalls.some(t => !DRAW_READ_OPS.has(t))) mutatedOnQuestion++
+    else readOnQuestion++
+  }
   const res = classify(c, pred)
   add(overall, res)
   add(byEnt[Boolean(c.entails)], res)
@@ -97,7 +104,7 @@ for (const c of cases) {
   }
 }
 
-console.log(`ALL: ${fmt(overall)} | drewOnQuestion=${drewOnQuestion}`)
+console.log(`ALL: ${fmt(overall)} | drewOnQuestion=${drewOnQuestion} (mutated=${mutatedOnQuestion}, readOnly=${readOnQuestion})`)
 console.log(`  entails=true : ${fmt(byEnt.true)}`)
 console.log(`  entails=false: ${fmt(byEnt.false)}`)
 console.log('\nBy type:')
