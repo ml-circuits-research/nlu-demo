@@ -1,13 +1,13 @@
-import {activeMemory} from './wire-be908018f4004a74/model-comparison/wireVMTools/common/state.mjs'
+import {activeMemory} from './wire-bb7d3692c13de426/model-comparison/wireVMTools/common/state.mjs'
 import {committedReplies} from './committed-replies.mjs?v=4994ad871d98aaa8'
 import {confirmModelReset} from './reset-consent.mjs?v=763f9fba14dc56f7'
-import {loadPolicy} from './wire-be908018f4004a74/model-comparison/loader.mjs?v=a868638997015af2'
-import manifest from './wire-be908018f4004a74/build/manifest.mjs?v=f5b2743f90833858'
-import {verified} from './wire-be908018f4004a74/model-comparison/wireVMTools/common/knowledge-context.mjs'
-import {initial,start} from './wire-be908018f4004a74/model-comparison/wireVMTools/diagram/scene.mjs'
-import {render} from './wire-be908018f4004a74/model-comparison/wireVMTools/diagram/svg.mjs'
-import {get,reading,serialize} from './wire-be908018f4004a74/model-comparison/wireVMTools/common/wires.mjs'
-import {evidence} from './wire-be908018f4004a74/model-comparison/wireVMTools/common/inference.mjs'
+import {loadPolicy} from './wire-bb7d3692c13de426/model-comparison/loader.mjs?v=a7ebcd5b3e996009'
+import manifest from './wire-bb7d3692c13de426/build/manifest.mjs?v=f235e17712e50963'
+import {verified} from './wire-bb7d3692c13de426/model-comparison/wireVMTools/common/knowledge-context.mjs'
+import {initial,start} from './wire-bb7d3692c13de426/model-comparison/wireVMTools/diagram/scene.mjs'
+import {render} from './wire-bb7d3692c13de426/model-comparison/wireVMTools/diagram/svg.mjs'
+import {get,reading,serialize} from './wire-bb7d3692c13de426/model-comparison/wireVMTools/common/wires.mjs'
+import {evidence} from './wire-bb7d3692c13de426/model-comparison/wireVMTools/common/inference.mjs'
 
 const stage=message=>postMessage({stage:message})
 let runtime,model,engine,chunker,toReading,nlu,state
@@ -19,15 +19,15 @@ async function reset(){
 }
 async function boot(key,api,limits){
   const files=(await (await fetch('./manifest.json',{cache:'no-cache'})).json()).files
-  const item=key==='apiLLM'?manifest.active.wireVSS:Object.values(manifest.active).find(i=>i.name===key)
+  const item=key==='apiLLM'?{...manifest.active.wireVSS,joint:{...manifest.active.wireVSS.joint,...(manifest.apiChunker?{syntacticChunker:manifest.apiChunker}:{})}}:Object.values(manifest.active).find(i=>i.name===key)
   const chunkerSpec=item?.joint?.syntacticChunker
   let parse
   if(chunkerSpec){
     const fetchAsset=async path=>verified(await (await fetch('./build/'+path+'?v='+files[path].slice(0,12))).arrayBuffer(),files[path])
     const [{loadChunker},{messageReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([
-      import('./wire-be908018f4004a74/build/nlu/chunker.mjs?v=640e2faefdc5d7b8'),
-      import('./wire-be908018f4004a74/model-comparison/models/common/chunker-reading.mjs?v=22c3744d6a75c565'),
-      import('./wire-be908018f4004a74/model-comparison/wireVMTools/common/parser.mjs?v=de672c4b40ba342d'),
+      import('./wire-bb7d3692c13de426/build/nlu/chunker.mjs?v=640e2faefdc5d7b8'),
+      import('./wire-bb7d3692c13de426/model-comparison/models/common/chunker-reading.mjs?v=5e31f47c8e05a36f'),
+      import('./wire-bb7d3692c13de426/model-comparison/wireVMTools/common/parser.mjs?v=de672c4b40ba342d'),
       fetchAsset(chunkerSpec.file),fetchAsset('kernels.wasm')
     ])
     chunker=await loadChunker(chunkerBytes,{wasm:wasmBytes})
@@ -36,14 +36,14 @@ async function boot(key,api,limits){
   }else{
     const path='nlu/rvss.zip'
     const [mod,bytes]=await Promise.all([
-      import('./wire-be908018f4004a74/build/nlu/soplang-nlu.mjs?v=fff88f4ea3746113'),
+      import('./wire-bb7d3692c13de426/build/nlu/soplang-nlu.mjs?v=fff88f4ea3746113'),
       (await fetch('./build/'+path+'?v='+files[path].slice(0,12))).arrayBuffer()
     ])
     nlu=mod
     engine=await nlu.createReader({strategy:nlu.rvss,readings:1,includeSourceOrder:true,modelUrl:await verified(bytes,files[path])})
     parse=nlu.parseCircuit
   }
-  const loaded=await loadPolicy(key,parse,stage,undefined,api,limits)
+  const loaded=await loadPolicy(key,parse,stage,undefined,api,{...limits,smallTalk:false})
   runtime=loaded.runtime
   model=loaded.model
   await reset()
@@ -61,7 +61,7 @@ async function run(text){
     inputs=[reading(nlu.parseCircuit,syntax.candidates[0].sop,syntax.candidates[0].sourceOrder)]
   }
   const before=state
-  const proposal=model.mode==='apiLLM'?await model.run(runtime,state,inputs,text):await model.run(runtime,state,inputs)
+  const proposal=['apiLLM','toolLLM'].includes(model.mode)?await model.run(runtime,state,inputs,text):await model.run(runtime,state,inputs)
   const result=await confirmModelReset(before,proposal)
   if(before!==state)return
   const presented=result.presentation??committedReplies(result,{get,activeMemory,evidence,catalog:runtime.host.public})

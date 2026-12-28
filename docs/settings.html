@@ -6,7 +6,7 @@
   <title>Settings · WebMeet Support</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=4259abf1ff1f8d23">
   <link rel="stylesheet" href="./settings.css?v=e5a243c865c5e4df">
-  <script type="module" src="./settings.mjs?v=12473e5bc50fe727"></script>
+  <script type="module" src="./settings.mjs?v=c1c82775358ac471"></script>
 </head>
 <body>
 <header>
@@ -25,7 +25,7 @@
 <p role="status" id="settings-status"></p>
 <h2>New chats</h2>
 <div class="setting"><label for="mode">Engine</label>
-  <div><select id="mode" disabled><option value="wireVSS">wireVSS</option><option value="textVSA">textVSA</option><option value="toolVSS">toolVSS</option><option value="apiLLM" hidden>apiLLM · External</option><option value="toolLLM">toolLLM</option></select></div></div>
+  <div><select id="mode" disabled><option value="textVSA">textVSA</option><option value="wireVSS">wireVSS</option><option value="toolVSS">toolVSS</option><option value="apiLLM" hidden>apiLLM · External</option><option value="toolLLM">toolLLM</option></select></div></div>
 <div id="api-section" hidden>
   <p id="api-description"></p>
   <button type="button" id="api-settings">API settings</button>
@@ -53,31 +53,33 @@
 
 <section id="about-models">
 <h2>About the models</h2>
-<p id="local-sizes">wireVSS, textVSA and toolVSS<span id="language-mention">, and also toolLLM,</span> answer and draw in this browser. A chat downloads only the engine and the reader you choose.</p>
+<p id="local-sizes">textVSA, wireVSS and toolVSS<span id="language-mention">, and also toolLLM,</span> answer and draw in this browser. A chat downloads only the engine and the reader you choose.</p>
 <h3>Engines</h3>
-<article><h4 id="wireVSS-name">wireVSS</h4><p class="size"><b id="wireVSS-size"></b> · this browser</p>
-  <p>The default. A small learned model that reads the syntax of your message, the board, the profile and its own tool results. It chooses each tool, its arguments and when to stop.</p>
-  <details><summary>How it works</summary><p>A message is split into parts and the engine chooses the calls for each part. Earlier parts can succeed even if a later part fails. Names reach the model as placeholders. The diagram tools can refine its name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged.</p></details></article>
 <article><h4 id="textVSA-name">textVSA</h4><p class="size"><b id="textVSA-size"></b> · this browser</p>
-  <p>Reads the words of the message instead of its syntax. The meaning of each word comes from a table taken from DistilBERT; the rest of DistilBERT is not used. syntacticChunker cuts the message into parts and supplies the chunks for the tools; rVSS is not downloaded. It writes each call as one vector, which is compared with those of the tools, then with the values that each argument may take, and the nearest are used.</p></article>
+  <p>The default. Reads the words of the message instead of its syntax. The meaning of each word comes from a table taken from DistilBERT; the rest of DistilBERT is not used. syntacticChunker cuts the message into parts and supplies the chunks for the tools; rVSS is not downloaded. It writes each call as one vector, which is compared with those of the tools, then with the values that each argument may take, and the nearest are used.</p></article>
+<article><h4 id="wireVSS-name">wireVSS</h4><p class="size"><b id="wireVSS-size"></b> · this browser</p>
+  <p>A small learned model that reads the syntax of your message, the board, the profile and its own tool results. It chooses each tool, its arguments and when to stop.</p>
+  <details><summary>How it works</summary><p>A message is split into parts and the engine chooses the calls for each part. Earlier parts can succeed even if a later part fails. Names reach the model as placeholders. The diagram tools can refine its name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged.</p></details></article>
 <article><h4 id="toolVSS-name">toolVSS</h4><p class="size"><b id="toolVSS-size"></b> · this browser</p>
   <p>A smaller and faster learned model for the same chat and drawing.</p></article>
 <article><h4>toolLLM</h4><p class="size" id="toolLLM-size">Not in this build</p>
   <p>A small language model, FunctionGemma 270M, modified for these tools. It reads your current message as text, with the saved facts and the drawing.</p>
-  <p id="language-note" hidden>It downloads <strong id="model-size"></strong> of weights and a 10 MB runtime on first use. The editor uses the syntax reader to verify values.</p>
+  <p id="language-note" hidden>It downloads <strong id="model-size"></strong> of weights and a 10 MB runtime on first use. syntacticChunker cuts the message into parts and supplies the chunks for the tools; rVSS is not downloaded.</p>
   <details><summary>Licence</summary><p>This is a <a href="./build/gemma/Notice.txt">modified FunctionGemma model</a>. The <a href="./build/gemma/Terms.txt">Gemma Terms of Use</a>, including section 3.2 and the <a href="./build/gemma/Prohibited-Use.txt">Prohibited Use Policy</a>, apply to all use and distribution.</p></details></article>
 <article><h4>apiLLM</h4><p class="size">No download · at the provider</p>
-  <p>A language model of OpenAI or Anthropic, with your own key. Select the engine apiLLM to open its settings. The same local tools carry out its calls.</p>
+  <p>A language model of OpenAI or Anthropic, with your own key. Select the engine apiLLM to open its settings. syntacticChunker cuts the message into parts and supplies the chunks for the local tools; rVSS is not downloaded.</p>
   <details><summary>What the provider receives</summary><p>At each step it receives your request, the board, the saved facts, the tool definitions and the tool results. Earlier chat text is excluded. One message can cause several charges. Your key is stored in plain text in this browser.</p></details></article>
 <h3>Used beside the engines</h3>
 <article><h4>syntacticChunker</h4><p class="size"><b id="chunker-size"></b> · this browser</p>
-  <p>Cuts a message into parts and writes syntactic-chunk wires for textVSA, without downloading rVSS.</p></article>
+  <p>Cuts a message into parts and writes syntactic-chunk wires for textVSA, toolLLM and apiLLM and smallTalk, without downloading rVSS.</p></article>
+<article><h4>smallTalk</h4><p class="size"><b id="smalltalk-size"></b> · this browser</p>
+  <p>A second small textVSA policy for conversation, sharing textVSA’s word table. Called by dialog-start and dialog-reply with textVSA for greetings, visitor facts and remarks when confident, recorded with origin smallTalk; it never chooses drawing edits and is off in Compare models and evaluations.</p></article>
 <article><h4>rVSS</h4><p class="size"><b id="rvss-size"></b> · this browser</p>
-  <p>Syntax reader. It turns your message into syntax wires: who does what, and to what. The local models were trained on its wires.</p></article>
+  <p>Syntax reader used by wireVSS and toolVSS. It turns your message into syntax wires: who does what, and to what. Not downloaded for textVSA, toolLLM or apiLLM.</p></article>
 <article><h4>brainVSS</h4><p class="size"><b id="brainvss-size"></b> · this browser</p>
   <p>The other syntax reader. The local models were not trained on its wires. It is downloaded only if you choose it.</p></article>
 <article><h4 id="cutter-name"></h4><p class="size"><b id="cutter-size"></b> · this browser</p>
-  <p>A learned model that splits a message into parts. Used by every local engine.</p></article>
+  <p>A learned model that splits a message into parts. Used by wireVSS and toolVSS.</p></article>
 <article><h4 id="place-name"></h4><p class="size">Rules, no weights · this browser</p>
   <p>If a name is not found on the board, it can use a position in the same instruction, such as “on the left”, to identify a single existing object. Used by every local engine.</p></article>
 <article><h4>Profile scores</h4><p class="size"><b id="profile-size"></b> · this browser</p>
@@ -88,9 +90,9 @@
   <p>Your browser’s Translator API translates between your language and English. It may need a download. English works without it.</p></article>
 <h3>Input formats</h3>
 <article><h4>Syntax wires</h4>
-  <p>The model reads the wires that rVSS or brainVSS makes from your message. With apiLLM, the provider receives them in place of your sentence. They include words from your request.</p></article>
+  <p>Local syntax engines read the wires that rVSS or brainVSS makes from your message. With apiLLM, choosing syntactic-chunk wires sends the wires of syntacticChunker in place of your sentence. They include words from your request.</p></article>
 <article><h4>NL Direct</h4>
-  <p>Only for apiLLM. The provider receives your message as text. The syntax reader still supplies the allowed values for tool calls.</p></article>
+  <p>Only for apiLLM. The provider receives your message as text. syntacticChunker still cuts long messages into parts and supplies the allowed values for tool calls; rVSS is not downloaded.</p></article>
 <h3>Limits and spelling</h3>
 <article><h4>Context size and tool calls</h4>
   <p>The board, profile, conversation, message and tool results share up to <span id="capacity"></span> positions. Each call can use several. Larger contexts can be slow. The call limit applies to each part of a message.</p></article>

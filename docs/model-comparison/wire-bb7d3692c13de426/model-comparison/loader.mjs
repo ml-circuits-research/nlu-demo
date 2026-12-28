@@ -16,6 +16,8 @@ import {installCircuits} from './models/common/circuit-policy.mjs'
 import {createStrategy as wireVSS} from './models/wireVSS/inference.mjs'
 import {createStrategy as toolVSS} from './models/toolVSS/inference.mjs'
 import {createStrategy as textVSA} from './models/textVSA/inference.mjs'
+import {openSmallTalk} from './models/textVSA/smalltalk.mjs'
+import {ackFallbackModule} from './wireVMTools/common/dialog.mjs'
 import {createStrategy as apiLLM} from './models/apiLLM/policy.mjs'
 import {createStrategy as toolLLM} from './models/toolLLM/policy.mjs'
 import {boundaryModel} from './tools/simulation/boundary92/scorer.mjs'
@@ -38,14 +40,14 @@ const readJSON=async name=>JSON.parse(new TextDecoder().decode(await load(name))
 const strategies={wireVSS,textVSA,toolVSS,toolLLM,apiLLM}
 
 export async function loadPolicy(key,parse,stage,expected,_api,limits={}){
-  const external=key==='apiLLM',item=external?{...manifest.active.wireVSS,name:key,mode:key,label:key}:Object.values(manifest.active).find(i=>i.name===key),joint=item?.joint
+  const external=key==='apiLLM',item=external?{...manifest.active.wireVSS,joint:{...manifest.active.wireVSS.joint,...(manifest.apiChunker?{syntacticChunker:manifest.apiChunker}:{})},name:key,mode:key,label:key}:Object.values(manifest.active).find(i=>i.name===key),joint=item?.joint
   if(!joint||!external&&item.mode!=='toolLLM'&&files[key+'.zip']!==item.sha256||
     expected&&expected!==item.sha256)throw Error('Incorrect wireVSS selection. Reload the demo.')
   if(joint.version!=='starts162'||!executions[joint.execution]||joint.referenceSearch!=='place111'||joint.partition.name!==executions[joint.execution].splitter||joint.inputCondition!=='input4'||
     joint.arm!=='frozen'||joint.reader.model!==files['nlu/rvss.zip']||
     joint.reader.bundle!==manifest.files['nlu/soplang-nlu.mjs'].sha256)
     throw Error('Unexpected wireVSS input contract')
-  if(joint.syntacticChunker&&(item.mode!=='textVSA'||files[joint.syntacticChunker.file]!==joint.syntacticChunker.sha256))
+  if(joint.syntacticChunker&&(!['textVSA','toolLLM','apiLLM'].includes(item.mode)||files[joint.syntacticChunker.file]!==joint.syntacticChunker.sha256))
     throw Error('Unexpected syntacticChunker input contract')
   // The language models have no menu of their own: they take that of wireVSS.
   const language=item.mode==='toolLLM',borrowed=external||language
@@ -125,9 +127,23 @@ export async function loadPolicy(key,parse,stage,expected,_api,limits={}){
     const policy=await strategies[item.mode]({runtime,item,reusePrefix:true,load,api,link,stage})
     const {model}=policy
     if(model.mode!==item.mode)throw Error('Wrong strategy')
+    let stMod
+    if(item.mode==='textVSA'&&manifest.smallTalk&&limits?.smallTalk!==false){
+      const [stLabels,stAxes]=await Promise.all([readJSON(manifest.smallTalk.labels),readJSON(manifest.smallTalk.axes)])
+      stMod=await openSmallTalk({
+        runtime,
+        item:{name:manifest.smallTalk.name,mode:'textVSA',variant:'twice'},
+        shared:model.saidFiles,
+        load:file=>load(file==='starts162.zip'?item.name+'.zip':file),
+        labels:stLabels,
+        axes:stAxes
+      })
+      runtime.host.smallTalk=true
+      runtime.dialog=[stMod,...(runtime.host.acknowledge?[ackFallbackModule(runtime.host.acknowledge)]:[])]
+    }
     const run=model.run.bind(model),close=model.close?.bind(model)
     model.run=async(...args)=>runtime.remember(await run(...args))
-    model.close=async()=>{try{await reader?.close()}finally{await close?.()}}
+    model.close=async()=>{try{await stMod?.model?.close?.();await reader?.close()}finally{await close?.()}}
     installCircuits(model,partition?.project)
     if(borrowed)model.whole()
     return policy

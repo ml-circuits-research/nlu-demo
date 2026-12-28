@@ -1,9 +1,9 @@
 import {configureApi,apiSettings,notice,label,watchApi} from './model-comparison/api-settings.mjs?v=cfc162c877042e98'
-import webmeet from './model-comparison/webmeet.mjs?v=ac54cd21c7b01c01'
-import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=4cdb9f6b0f96cde6';
+import webmeet from './model-comparison/webmeet.mjs?v=7b52cf6f6bdb1c45'
+import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=b33ed006e00de131';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=e106e675abc34edb'
+import manifest from './build/manifest.mjs?v=4c953c853873d9fe'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
@@ -56,18 +56,23 @@ language.onchange=async()=>{
     note.textContent=error.message
   }finally{language.disabled=false}
 }
-const direct=reader.querySelector('[value="direct"]')
+const direct=reader.querySelector('[value="direct"]'),rvssOpt=reader.querySelector('[value="rvss"]'),brainOpt=reader.querySelector('[value="brainvss"]')
+const readerRow=reader.closest('.setting')
+const chunkerOpt=new Option('syntacticChunker · syntactic-chunk wires','chunker')
 let localReader=preferences.reader,apiSyntax=!!preferences.apiSyntax
 const readerName=()=>localReader==='brainvss'?'brainVSS':'rVSS'
 function formats(){
-  const external=mode.value==='apiLLM'
-  if(external)reader.prepend(direct)
-  else direct.remove()
-  reader.value=external&&!apiSyntax?'direct':localReader
+  const external=mode.value==='apiLLM',apiChunk=external&&!!manifest.apiChunker
+  const usesChunker=!external&&!!manifest.active?.[mode.value]?.joint?.syntacticChunker
+  if(readerRow)readerRow.hidden=usesChunker
+  if(apiChunk)reader.replaceChildren(direct,chunkerOpt)
+  else reader.replaceChildren(...(external?[direct]:[]),rvssOpt,brainOpt)
+  reader.value=apiChunk?(apiSyntax?'chunker':'direct'):external&&!apiSyntax?'direct':localReader
   const name=readerName()
-  document.getElementById('reader-note').textContent=external
-    ?apiSyntax?'The provider receives '+name+' wires, which include words from your request.':'The provider receives your message as text.'
-    :manifest.active?.[mode.value]?.joint?.syntacticChunker?'This engine uses syntacticChunker instead of a syntax reader; rVSS is not downloaded.'
+  document.getElementById('reader-note').textContent=apiChunk
+    ?apiSyntax?'The provider receives syntactic-chunk wires from syntacticChunker, which include words from your request; rVSS is not downloaded.':'The provider receives your message as text. syntacticChunker supplies the chunks and allowed values; rVSS is not downloaded.'
+    :external?apiSyntax?'The provider receives '+name+' wires, which include words from your request.':'The provider receives your message as text.'
+    :usesChunker?'This engine uses syntacticChunker instead of a syntax reader; rVSS is not downloaded.'
     :mode.value==='toolLLM'?'The model reads text. '+name+' supplies the allowed values.'
     :name==='rVSS'?'The format used in training.':'The local models were trained on rVSS.'
   document.getElementById('local-sizes').hidden=external
@@ -133,9 +138,14 @@ document.getElementById('full-window').onclick=()=>{
   save()
 }
 const spellingNotes={browser:'Accept the suggestions before you send.',symbolic:'Corrections are automatic. The details under the reply show them.',off:''}
+function setLimitsNote(isToolLLM){const el=document.getElementById('limits-note');if(el)el.textContent=isToolLLM?'Max tool calls per part (up to '+capacity+').':'Up to '+capacity+'. Larger contexts can be slow.'}
 function describe(){
   document.getElementById('spell-note').textContent=spellingNotes[spelling.value]
+  const isToolLLM=mode.value==='toolLLM'
   limits.hidden=!webmeet.joint[mode.value]
+  contextSize.closest('div').hidden=isToolLLM
+  document.getElementById('full-window').hidden=isToolLLM
+  setLimitsNote(isToolLLM)
   formats()
   apiSection.hidden=mode.value!=='apiLLM'
   showApi()
@@ -161,10 +171,11 @@ function about(){
   set('place-name',referenceSearch)
   set('profile-size',size(part(terms),part(links)))
   if(document.getElementById('chunker-size'))set('chunker-size',size(part('nlu/chunker-i8.sc.gz')))
+  if(document.getElementById('smalltalk-size'))set('smalltalk-size',size(part('twice-smallTalk-c78d51cbdecc.zip')))
   for(const name of ['rvss','brainvss'])set(name+'-size',size(file('nlu/'+name+'.zip')))
   set('spell-size',size(file('spell/spell-assets.zip'),file('spell/symbolic-spell.mjs')))
   set('capacity',capacity)
-  set('limits-note','Up to '+capacity+'. Larger contexts can be slow.')
+  setLimitsNote(mode.value==='toolLLM')
   if(!manifest.active.toolLLM||!manifest.gemma)return
   const weights=size(...manifest.gemma.parts.map(p=>p.bytes))
   set('toolLLM-size',weights+' · this browser')
@@ -183,7 +194,7 @@ function save() {
 }
 mode.addEventListener('change', save);
 reader.addEventListener('change',()=>{
-  if(reader.value!=='direct')localReader=reader.value
+  if(reader.value!=='direct'&&reader.value!=='chunker')localReader=reader.value
   if(mode.value==='apiLLM')apiSyntax=reader.value!=='direct'
   save()
 })

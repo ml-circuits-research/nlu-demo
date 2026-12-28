@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=f5b2743f90833858'
+import manifest from './build/manifest.mjs?v=f235e17712e50963'
 
 const url=name=>new URL('../../build/'+name,import.meta.url)
 async function load(name) {
@@ -18,7 +18,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   if(!['rvss','brainvss'].includes(reader))throw Error('Select a syntax reader.')
   if(!globalThis.crypto?.subtle)throw Error('Open the demo on localhost or HTTPS to run the local model.')
   const seed=[['Client','blue'],['API','teal'],['Cache','orange']]
-  const active=external?{name:mode}:manifest.active[mode]
+  const active=external?{name:mode,...(manifest.apiChunker?{joint:{syntacticChunker:manifest.apiChunker}}:{})}:manifest.active[mode]
   if(!active)throw Error('This model is not in this release.')
   const chunkerSpec=active.joint?.syntacticChunker
   let nlu,engine,chunker,toReading,parse
@@ -37,7 +37,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
     }
     const [{loadChunker},{messageReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([
       import('./build/nlu/chunker.mjs?v=640e2faefdc5d7b8'),
-      import('./model-comparison/models/common/chunker-reading.mjs?v=22c3744d6a75c565'),
+      import('./model-comparison/models/common/chunker-reading.mjs?v=5e31f47c8e05a36f'),
       import('./model-comparison/wireVMTools/common/parser.mjs?v=de672c4b40ba342d'),
       asset(chunkerSpec.file),asset('kernels.wasm')
     ])
@@ -56,7 +56,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
       ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
     parse=nlu.parseCircuit
   }
-  const {createStudio}=await import('./model-comparison/studio.mjs?v=72f15f993c0b1648')
+  const {createStudio}=await import('./model-comparison/studio.mjs?v=f655a93d978a8d07')
   const chat=await createStudio({active,stage,parse,seed,api,limits})
   let spell
   if(spelling==='symbolic') {

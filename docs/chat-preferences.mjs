@@ -1,4 +1,4 @@
-import initialMode from './model-comparison/initial-mode.mjs?v=9a05334f572fd25c'
+import initialMode from './model-comparison/initial-mode.mjs?v=d43c8e20254c872b'
 import {languageGroups} from './translation.mjs?v=55fc5ac1af6419f1';
 export const chatPreferencesKey = 'circuit-chat.preferences';
 const defaults = Object.freeze({reader: 'rvss', spelling: 'browser', mode: initialMode, language: 'en', profile: 'mini'});

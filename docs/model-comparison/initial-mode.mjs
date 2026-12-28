@@ -1,1 +1,1 @@
-export default "wireVSS"
+export default "textVSA"

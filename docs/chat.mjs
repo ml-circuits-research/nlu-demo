@@ -2,13 +2,13 @@ import {attachProfile} from './profile.mjs?v=82c26fd2a1e0b196'
 import {attachDemos} from './demos.mjs?v=a70a48a47c959cf4'
 import {attachExamples} from './examples.mjs?v=2c0ad01c1e793287'
 import {attachLanguages,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import webmeet from './model-comparison/webmeet.mjs?v=ac54cd21c7b01c01'
+import webmeet from './model-comparison/webmeet.mjs?v=7b52cf6f6bdb1c45'
 import {answerReset} from './model-comparison/reset-consent.mjs?v=763f9fba14dc56f7'
 import {attachDictation} from './dictation.mjs?v=985de59666532dae'
 import {addFeedback} from './feedback.mjs?v=fb99d2d468cc760c'
 import {origin,transcript} from './transcript.mjs?v=50070b77c990635f'
-import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=4cdb9f6b0f96cde6'
-import manifest from './build/manifest.mjs?v=e106e675abc34edb'
+import {readChatPreferences,chatPreferencesKey} from './chat-preferences.mjs?v=b33ed006e00de131'
+import manifest from './build/manifest.mjs?v=4c953c853873d9fe'
 import {attachBoard} from './board.mjs?v=dd529d025a9e33b1'
 import {drawingOutcome} from './drawing-outcomes.mjs?v=07d33c742d0bf85f'
 const el=id=>document.getElementById(id)
@@ -50,14 +50,15 @@ const readerName=prefs.reader==='brainvss'?'brainVSS':'rVSS'
 const profile=attachProfile(webmeet.profileGroups,webmeet.frameworks,{preview:!joint,version:joint?.version})
 el('active-profile').parentNode.hidden=!joint
 if(joint){
-  el('active-profile').textContent=joint.version==='starts162'?'6.3.181':joint.version
+  el('active-profile').textContent=joint.version==='starts162'?'6.4.182':joint.version
   el('active-profile').parentNode.dataset.tip=model
   el('story-intro').hidden=false
   el('intro-title').textContent='Tell me a story'
 }
-const usesChunker=!!active?.joint?.syntacticChunker
+const usesChunker=!!(external?manifest.apiChunker:active?.joint?.syntacticChunker)
 el('active-reader').textContent=directNL?'Direct':usesChunker?'syntacticChunker':readerName
-if(directNL)el('active-reader').parentNode.dataset.tip='Direct text · '+readerName+' supplies values'
+if(directNL)el('active-reader').parentNode.dataset.tip='Direct text · '+(usesChunker?'syntacticChunker':readerName)+' supplies values'
+else if(usesChunker)el('active-reader').parentNode.dataset.tip=external?'syntacticChunker · sends syntactic-chunk wires':'syntacticChunker · cuts your message into parts and chunks'
 el('active-mode').textContent=prefs.mode
 el('active-mode').parentNode.dataset.tip='Tool executor · '+(active?.label??prefs.mode)+(joint?' · '+joint.sha256.slice(0,12):'')
 el('active-build').textContent=webmeet.build.slice(0,8)
@@ -215,7 +216,7 @@ function show(turn) {
     if(changed)details.append(node('p',turn.clean))
   }else if(turn.input.length&&turn.spelling==='browser')details.append(node('p','Browser spelling · received the submitted text. Native edits are unavailable.'))
   for(const text of turn.sources??[])details.append(node('p',text))
-  if(turn.input.length)details.append(node('h3',(turn.reader==='syntacticChunker'?'Input · syntacticChunker':(language||directNL?'Executor evidence · ':'Input · ')+readerName)),node('pre',turn.input.join('\n\n')))
+  if(turn.input.length)details.append(node('h3',(turn.reader==='syntacticChunker'?(directNL?'Executor evidence · syntacticChunker':'Input · syntacticChunker'):(language||directNL?'Executor evidence · ':'Input · ')+readerName)),node('pre',turn.input.join('\n\n')))
   if(turn.bindings?.length)details.append(node('h3','Values from the controls'),node('pre',turn.bindings.join('\n')))
   details.append(node('h3','Proposed calls'),node('pre',turn.program||'No complete program.'))
   details.append(node('h3','Execution'),node('pre',turn.trace.map(t=>t.action+(t.result?' → '+t.result:'')).join('\n')))
@@ -272,7 +273,7 @@ function start(reload,empty=!external&&new URL(location.href).searchParams.get('
   if(!reload&&ready){worker.postMessage({type:'reset',blank});return}
   worker?.terminate()
   ready=false
-  worker=new Worker(new URL('./worker.mjs?v=fbe76ba59a5555dd',import.meta.url),{type:'module'})
+  worker=new Worker(new URL('./worker.mjs?v=f3c7904c0b712b97',import.meta.url),{type:'module'})
   worker.onerror=e=>{ready=false;fail(e.message||'Cannot open the local worker. Reload to retry.')}
   const current=worker
   worker.onmessage=async ({data})=>{
@@ -372,7 +373,7 @@ el('world-file').onchange=async e=>{
 }
 el('export').onclick=()=>{
   const header=[prefs.mode,model+(restored?' · restored':blank?' · blank':' · sample'),external?api.apiMenu:joint?joint.sha256.slice(0,12):(active??(language?manifest.gemma:manifest.files['wire/'+prefs.mode+'.zip'])).sha256.slice(0,12),
-    external?(directNL?'NL Direct · values from ':'SOP syntax · ')+readerName:usesChunker?'syntacticChunker':readerName,usesChunker?'chunker-i8':manifest.versions[prefs.reader]].join(' · ')
+    external?(directNL?'NL Direct · values from '+(usesChunker?'syntacticChunker':readerName):usesChunker?'syntactic-chunk wires · syntacticChunker':'SOP syntax · '+readerName):usesChunker?'syntacticChunker':readerName,usesChunker?'chunker-i8':manifest.versions[prefs.reader]].join(' · ')
   const history=turns.map(t=>{
     if(t.control)return t
     const lines=[...(t.comparison?.lines??[]),'Model · '+model,'Decision · '+(t.decision??'unavailable')+(t.decisions?' · '+t.decisions+' steps':''),'Calls · '+(t.program||'No valid calls'),
@@ -487,7 +488,7 @@ el('open-settings').onclick=event=>{
       if(!await languages.set(code,report))throw Error(el('language-note').textContent)
     },
   }
-  frame.src=event.currentTarget.href+'?v=b16379d11fea569e'
+  frame.src=event.currentTarget.href+'?v=22747efdfa35d14c'
   settings.showModal()
 }
 el('close-settings').onclick=()=>settings.close()

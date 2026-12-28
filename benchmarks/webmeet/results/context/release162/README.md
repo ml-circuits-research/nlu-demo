@@ -2,7 +2,55 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**Version 6.3.181**, published on 28 December at 08:10 (build `bdf9b4365868baf1`); wireVSS, the model a visitor starts with, has the weights of 6.0.178. The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48, 6.1.179 that of 08:20, 6.2.180 that of 20:51. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner on 26 December, 15:26: publish it.
+**Version 6.4.182**, published on 28 December at 10:55 (build `570b8a6631deffd9`); **textVSA** is now the default model a visitor starts with (weights of 6.3.181, `3d9a517b4914…`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48, 6.1.179 that of 08:20, 6.2.180 that of 20:51, 6.3.181 that of 28 December, 08:10. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner approved publishing 6.4.182 on 28 December.
+
+## 6.4.182, 28 December, 10:55
+
+**textVSA is now the default model** (first in `#mode`, Settings and Guide). Default chat downloads **23.3 MB** (`textVSA` 10.0 MB + `syntacticChunker` 9.1 MB + `smallTalk` 4.2 MB), fetching **zero** `rvss.zip`, `brainvss.zip` or `cutter-r3.json`.
+
+**smallTalk and `ack-fallback` are wired into `textVSA` chat** through `dialog-start` and `dialog-reply` (both off in Compare models and evaluations). `smallTalk` was retrained (`talk-c1-pass6`, `c78d51cbdecc…`, sharing `textVSA`'s word table, `19,497` rows, 6 passes, `HELD=0`, unified `askedQuestion`/`askedField` state) and runs with four fixes: `circuit-policy.mjs` preserves the 4th argument `text`; `start()` never injects `dialog.claim` (`prepare`); `reply()` executes zero extra calls when unsure/`!wording`, keeps `profile-infer` off by default (10% precision), suppresses filler reactions on `changed`, and passes on `answered`. `dialog-reply` also exposes `unhandledParts` per circuit and runs `ackFallbackModule` (`origin: 'ack-fallback'`) so a bare `STOP` with unsure `smallTalk` never leaves an empty reply. Every reaction and stored fact carries its own `origin` (`smallTalk` or `ack-fallback`). Examples from chat:
+
+- `"Hi there!"` → `"Cheerful start, like opening a window on a still room. What should I call you?"` (`smallTalk`)
+- `"Honestly the oven broke twice last Tuesday and I nearly cried."` → `"Sorry to hear about the oven."` (`smallTalk`, was `"Hmm."`)
+- `"Rough morning, the oven broke down."` → `"Right, Rough morning the oven broke down."` (`ack-fallback`)
+
+**toolLLM and apiLLM run on `syntacticChunker`** (no `rVSS` download). **Settings** now show only controls that apply to the selected engine (`#reader` hidden on `textVSA`/`toolLLM`; `apiLLM` shows only `direct`/`chunker`; `wireVSS`/`toolVSS` show only `rvss`/`brainvss`; `context-size`/`full-window` hidden on `toolLLM`; `#joint-limits` hidden on `apiLLM`).
+
+**`anchorWires` (`chunker-reading.mjs`)** now preserves `syntax.coordination`, `complement` and `syntax.relation` wires so `acknowledgement()` reflects full sentences (verified on `"I run a tiny sourdough bakery down by the docks."`).
+
+Measured outside the page, in percent, with the tools of this build (`HOOKS=chunker-hooks.mjs`, `chunker-i8.sc.gz` for chunker engines; `smallTalk` and `ack-fallback` off). `toolLLM (chunker)` is `gemma-181-chunker` (same weights, `syntacticChunker`, no retraining).
+
+| | cases | textVSA 6.3.181 | **textVSA 6.4.182** | wireVSS | toolVSS | toolLLM (chunker) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ordinary requests: whole drawings right | 1,049 | 76.9 | 76.7 | 72.9 | 67.1 | 78.6 |
+| a node that should stay is gone | 1,049 | 0.4 | 0.4 | 0.5 | 0.6 | 0.3 |
+| changes to a drawing right | 300 | 95.3 | 95.3 | 94.3 | 93.3 | 92.7 |
+| rare operations: right | 325 | 85.5 | 85.5 | 77.5 | 79.4 | 90.8 |
+| ends of arrows not said by name | 272 | 74.3 | 74.3 | 68.4 | 61.8 | 82.7 |
+| no tool can serve it: said so, drawing untouched | 40 | 87.5 | 87.5 | 85.0 | 77.5 | 100.0 |
+| negations exact | 89 | 82.0 | 82.0 | 84.3 | 77.5 | 88.8 |
+| a node that was to be left alone is changed | 89 | 4.5 | 4.5 | 2.2 | 9.0 | 1.1 |
+| questions of fact: answered from a record | 202 (190*) | 92.6* | 93.1 | 89.5* | 90.0* | 96.5 |
+| messages of round 17 kept out: right | 457 | 76.6 | 75.9 | 63.9 | 60.6 | 86.2 |
+| written messages kept out of the fits: right | 1,918 | 93.2 | 93.2 | 89.8 | 86.5 | 95.2 |
+| of these, a node that should stay is gone | 1,918 | 0.0 | 0.0 | 0.2 | 0.2 | — |
+| remarks that ask for nothing: drawing untouched | 80 | 82.5 | 82.5 | 67.5 | 58.8 | — |
+| requests in the same words: done | 80 | 91.2 | 91.2 | 91.2 | 90.0 | — |
+| a node told by its place: right | 45 | 95.6 | 95.6 | 91.1 | 91.1 | — |
+
+`*` 6.3.181, `wireVSS` and `toolVSS` counted 190 of 202 questions of fact (leaving out 12 in old training rows); `textVSA 6.4.182` and `toolLLM (chunker)` report all 202 (`188/202` = 93.1%, `195/202` = 96.5%).
+
+**Why 2 whole drawings (`807 -> 805/1049`) and 3 round-17 rows (`350 -> 347/457`) shifted in `textVSA 6.4.182`:** `anchorWires` now emits `syntax.relation`/`syntax.coordination` wires; `takenOut` hides `syntax.*` wires, but `channel.turn` still encodes `COUNT(member)` (e.g. `12 -> 13` on `t100`), slightly shifting `textVSA`'s `channel.turn` embedding without retraining. All other 13 sets are identical (`all-but-one` exception deletions: `0/16` lost, `15/16` done).
+
+**`smallTalk` (`talk-c1-pass6`, `c-holdout`, 1,084 turns):** act 59.04%, topic 59.78%, tone 57.38%, move 65.50%, kind 64.58%, about 55.15%, factR 32.64%, factP 46.53%, traitP 7.14%. Balanced 50/50 split calibration at `sure=0.112, sureTopic=0.10, sureAbout=0.15`: `even` 178/536 spoke (33.2%), act **86.5%**, `sensFP=0`; `odd` 179/548 spoke (32.7%), act **92.2%**, `sensFP=0` (combined **89.4%**, `top 11/15`). Across 12 conversations (117 turns, `converse-talk.mjs`): `drawingDiffTurns: 0`, `unexpectedDiffTurns: 0`, `startPrepare: 0`, `replyReplaced: 27`, `doubtCount: 41`.
+
+**In the page** (headless Chromium, one computer, 10 demos / 110 messages):
+- **`textVSA 6.4.182`** (`browser-textVSA.json`): **162 nodes, 171 arrows, 0 refused, 0 empty replies, 0 page errors, 0.17 s/msg** (`167.0 ms/msg`). UI smoke check (`verify-ui.json`): `pageErrors: []`, `consoleErrors: []`, `forbiddenFetches: []`, 6-turn mixed chat `0.0–0.1 s/msg`, all 5 engines' settings visibility & MB sizes verified.
+- **`wireVSS 6.4.182`** (`browser.json`): **156 nodes, 165 arrows, 0 refused, 0 empty replies, 0 page errors, 0.17 s/msg** (`171.6 ms/msg`).
+
+**Known wrong:** "Add two nodes and connect them" connects the whole drawing; "Clear everything but X" refused with hint; "Regulation you must not erase" still deletes; `textVSA` skips a middle sentence in rare stories / keeps name without drawing on `"I'm Ewan. I keep..."`; `WHOLE = 20` is kept provisionally in `6.4.182` and scheduled next to be replaced by semantic/syntactic independence-based splitting (owner decision, 28 Dec 10:42); `syntactic-chunk` flat schema limits are documented in `soplang-nlu/strategies/syntactic-chunk/README.md`; `smallTalk` `profile-infer` stays off (10% precision).
+
+**No sealed table of the review stands behind this release.**
 
 ## 6.3.181, 28 December, 08:10
 

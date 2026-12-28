@@ -1,5 +1,5 @@
 export default {
-  "release": "be908018f4004a74",
+  "release": "bb7d3692c13de426",
   "active": {
     "wireVSS": {
       "name": "twice-wireVSS-596a89a0a114",
@@ -55,7 +55,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.3.181 · cutter-r3 · place111",
+      "label": "wireVSS · 6.4.182 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     },
@@ -113,7 +113,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.3.181 · cutter-r3 · place111",
+      "label": "toolVSS · 6.4.182 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
@@ -178,7 +178,7 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "textVSA · 6.3.181 · syntacticChunker · place111",
+      "label": "textVSA · 6.4.182 · syntacticChunker · place111",
       "bytes": 10026378,
       "sha256": "3d9a517b4914fa7f9c847fb0d4bad9e04a2581900137211217368663289f3cdb"
     },
@@ -234,9 +234,14 @@ export default {
         },
         "execution": 20,
         "terms": "profile-terms-rvss.json",
-        "links": "profile-links-interview.json"
+        "links": "profile-links-interview.json",
+        "syntacticChunker": {
+          "file": "nlu/chunker-i8.sc.gz",
+          "sha256": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+          "bytes": 9108662
+        }
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.3.181",
+      "label": "toolLLM · FunctionGemma 270M · 6.4.182 · syntacticChunker",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
@@ -309,7 +314,10 @@ export default {
     "cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c",
     "profile-terms-rvss.json": "a9b72589c7185095e5c037ea0242481b9a2d81b8e3179833bab3493f3a6ed35d",
     "profile-links-interview.json": "3b570952bd96d40db027fbe3ffdac09fd2dcf4f00a7ea7347056fba5f4727658",
-    "nlu/chunker-i8.sc.gz": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf"
+    "nlu/chunker-i8.sc.gz": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+    "twice-smallTalk-c78d51cbdecc.zip": "c78d51cbdecceb25270055dd42d68f0710f30cf244551fd8ea84c18e88cdbe96",
+    "smalltalk-labels.json": "cef60a832351671fcae416e6b1f125c5a09cd47a616c372c77bf167e22792bfe",
+    "smalltalk-axes.json": "20b6e5db9979a7e79392c73a5f4403fe538db723d04fe0fe1e582a22ade3ab93"
   },
   "gemma": {
     "name": "toolLLM · modified FunctionGemma 270M",
@@ -363,5 +371,18 @@ export default {
         "bytes": 3557792
       }
     ]
+  },
+  "apiChunker": {
+    "file": "nlu/chunker-i8.sc.gz",
+    "sha256": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+    "bytes": 9108662
+  },
+  "smallTalk": {
+    "name": "twice-smallTalk-c78d51cbdecc",
+    "file": "twice-smallTalk-c78d51cbdecc.zip",
+    "sha256": "c78d51cbdecceb25270055dd42d68f0710f30cf244551fd8ea84c18e88cdbe96",
+    "bytes": 4168882,
+    "labels": "smalltalk-labels.json",
+    "axes": "smalltalk-axes.json"
   }
 }

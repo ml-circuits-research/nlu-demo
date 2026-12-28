@@ -1,5 +1,5 @@
 export default {
-  "release": "bdf9b4365868baf1",
+  "release": "570b8a6631deffd9",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -127,7 +127,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.3.181 · cutter-r3 · place111",
+      "label": "toolVSS · 6.4.182 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
@@ -185,7 +185,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.3.181 · cutter-r3 · place111",
+      "label": "wireVSS · 6.4.182 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     },
@@ -250,7 +250,7 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "textVSA · 6.3.181 · syntacticChunker · place111",
+      "label": "textVSA · 6.4.182 · syntacticChunker · place111",
       "bytes": 10026378,
       "sha256": "3d9a517b4914fa7f9c847fb0d4bad9e04a2581900137211217368663289f3cdb"
     },
@@ -306,9 +306,14 @@ export default {
         },
         "execution": 20,
         "terms": "profile-terms-rvss.json",
-        "links": "profile-links-interview.json"
+        "links": "profile-links-interview.json",
+        "syntacticChunker": {
+          "file": "nlu/chunker-i8.sc.gz",
+          "sha256": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+          "bytes": 9108662
+        }
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.3.181",
+      "label": "toolLLM · FunctionGemma 270M · 6.4.182 · syntacticChunker",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
@@ -367,10 +372,24 @@ export default {
     ]
   },
   "drawing": "Chat + diagram",
+  "apiChunker": {
+    "file": "nlu/chunker-i8.sc.gz",
+    "sha256": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+    "bytes": 9108662
+  },
+  "smallTalk": {
+    "name": "twice-smallTalk-c78d51cbdecc",
+    "file": "twice-smallTalk-c78d51cbdecc.zip",
+    "sha256": "c78d51cbdecceb25270055dd42d68f0710f30cf244551fd8ea84c18e88cdbe96",
+    "bytes": 4168882,
+    "labels": "smalltalk-labels.json",
+    "axes": "smalltalk-axes.json"
+  },
   "sizes": {
     "cutter-r3.json": 129806,
     "profile-terms-rvss.json": 119033,
     "profile-links-interview.json": 4069,
-    "nlu/chunker-i8.sc.gz": 9108662
+    "nlu/chunker-i8.sc.gz": 9108662,
+    "twice-smallTalk-c78d51cbdecc.zip": 4168882
   }
 }
