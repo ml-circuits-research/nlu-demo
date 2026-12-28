@@ -7,6 +7,7 @@ import {installLanguage} from './language.mjs'
 import assert from 'node:assert/strict'
 import {execFileSync,spawn} from 'node:child_process'
 import {once} from 'node:events'
+import {existsSync,readFileSync} from 'node:fs'
 import {mkdir,readFile,readdir,rename,rm,writeFile} from 'node:fs/promises'
 import {dirname,join,resolve} from 'node:path'
 import {pipeline} from 'node:stream/promises'
@@ -15,7 +16,9 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
-const policy='0f556ea92cc792e715746f87d5edfad0206f050e'
+const worktree=process.env.TRIAL_POLICY==='worktree'
+const policy=process.env.TRIAL_POLICY&&!worktree?process.env.TRIAL_POLICY:'cd4829968d6219be75853ddf756b1c19c5e261d5'
+const chunkerCommit=process.env.TRIAL_CHUNKER_COMMIT&&!worktree?process.env.TRIAL_CHUNKER_COMMIT:'0327aa696b3d64c751b8986eadc569b77502382c'
 const archive='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
@@ -42,12 +45,17 @@ const pages='1e3722aa2da473a7e0b009f2e30c70e96071ad27'
 const pageFiles=['settings.html','settings.mjs','settings.css','model-comparison/index.html','model-comparison/app.mjs','model-comparison/compare.css']
 const sources={}
 function source(path,repo='wireVM-webmeet',revision=policy){
+  if(worktree&&((repo==='wireVM-webmeet'&&revision===policy)||(repo==='soplang-nlu'&&revision===chunkerCommit))){
+    const data=readFileSync(join(root,repo,path))
+    sources[repo+'/'+path]={revision:'worktree',sha256:hash(data)}
+    return data
+  }
   const data=execFileSync('git',['-C',join(root,repo),'show',revision+':'+path],{maxBuffer:64*1024*1024})
   sources[repo+'/'+path]={revision,sha256:hash(data)}
   return data
 }
 // The file at the commit of the policy, or null where that commit has none.
-const committed=path=>execFileSync('git',['-C',join(root,'wireVM-webmeet'),'ls-tree','--name-only',policy,'--',path],{encoding:'utf8'}).trim()?source(path):null
+const committed=path=>worktree?(existsSync(join(root,'wireVM-webmeet',path))?source(path):null):execFileSync('git',['-C',join(root,'wireVM-webmeet'),'ls-tree','--name-only',policy,'--',path],{encoding:'utf8'}).trim()?source(path):null
 // A list of names as the pages write it.
 const names=list=>"["+list.map(m=>"'"+m+"'").join()+"]"
 const show=value=>JSON.stringify(value,null,2)+'\n'
@@ -140,22 +148,51 @@ for(const m of vectorModels){
   const data=process.env[m.trial]?await readFile(process.env[m.trial]):committed(m.file)
   if(data)vectors.push({...m,data,sha:hash(data)})
 }
-const vectorNames=vectors.map(v=>v.mode),ownLists={}
+const vectorNames=vectors.map(v=>v.mode),ownLists={},courtesyOf={wireVSS:Boolean(p.courtesy)},chunkerOf={}
 for(const [mode,data] of [['toolVSS',toolWeights],...vectors.map(v=>[v.mode,v.data])]){
   const {unpack}=await import('../../../wireVM-webmeet/models/common/archive.mjs')
   const head=(await unpack(Uint8Array.from(data).buffer)).get('manifest.json'),q=head.simulation
   assert.equal(head.mode,mode)
   assert.equal(q.menu,p.menu)
   assert.equal(q.execution,p.execution)
+  if(q.courtesy)courtesyOf[mode]=true
+  if(q.syntacticChunker||head.syntacticChunker){
+    assert.equal(mode,'textVSA','syntacticChunker is only supported for textVSA')
+    chunkerOf[mode]=q.syntacticChunker||head.syntacticChunker
+  }
   // A model fitted on later data has a longer list of words: it keeps its own, under a name that its item carries.
   if(own&&!listed(q.shown).equals(own)){
     assert(q.shown.words.length>1000,'The archive of '+mode+' carries no list of words')
     ownLists[mode]={file:'shown-words-'+hash(listed(q.shown)).slice(0,12)+'.json',data:listed(q.shown)}
   }
 }
-const jointOf=mode=>ownLists[mode]?{...joint,shown:ownLists[mode].file}:joint
+// syntacticChunker weights: bundled only when an archive in this stage was fitted with syntacticChunker (or TRIAL_CHUNKER is set).
+const needsChunker=Object.keys(chunkerOf).length>0
+const chunkerFile='nlu/chunker-i8.sc.gz'
+const chunkerWeights=needsChunker||process.env.TRIAL_CHUNKER
+  ?(process.env.TRIAL_CHUNKER?await readFile(process.env.TRIAL_CHUNKER):committed('models/textVSA/weights/chunker-i8.sc.gz'))
+  :null
+if(needsChunker&&!chunkerWeights)throw Error('An archive was fitted with syntacticChunker: name its weights in TRIAL_CHUNKER, or commit them')
+// An archive names the very weights whose division and wires it was fitted on; with others it would read other rows.
+for(const [mode,wanted] of Object.entries(chunkerOf))if(typeof wanted==='string')assert.equal(hash(chunkerWeights),wanted,mode+' was fitted with other weights of syntacticChunker')
+const chunkerSpec=chunkerWeights?{file:chunkerFile,sha256:hash(chunkerWeights),bytes:chunkerWeights.length}:null
+const jointOf=mode=>({
+  ...joint,
+  ...(ownLists[mode]?{shown:ownLists[mode].file}:{}),
+  ...(courtesyOf[mode]?{courtesy:true}:{}),
+  ...(chunkerOf[mode]?{syntacticChunker:chunkerSpec}:{})
+})
+item.joint=jointOf('wireVSS')
 const tool={...item,joint:jointOf('toolVSS'),name:'twice-toolVSS-'+toolSha.slice(0,12),mode:'toolVSS',sha256:toolSha,bytes:toolWeights.length,label:item.label.replace('wireVSS','toolVSS')}
-for(const v of vectors)v.item={...item,joint:jointOf(v.mode),name:'twice-'+v.mode+'-'+v.sha.slice(0,12),mode:v.mode,sha256:v.sha,bytes:v.data.length,label:item.label.replace('wireVSS',v.mode)}
+for(const v of vectors){
+  const modeJoint=jointOf(v.mode)
+  let modeLabel=item.label.replace('wireVSS',v.mode)
+  if(modeJoint.syntacticChunker)modeLabel=modeLabel.replace(version.splitter.replace('.json',''),'syntacticChunker')
+  v.item={...item,joint:modeJoint,name:'twice-'+v.mode+'-'+v.sha.slice(0,12),mode:v.mode,sha256:v.sha,bytes:v.data.length,label:modeLabel}
+  if(v.mode==='textVSA'&&modeJoint.syntacticChunker){
+    v.about='Reads the words of the message instead of its syntax. The meaning of each word comes from a table taken from DistilBERT; the rest of DistilBERT is not used. syntacticChunker cuts the message into parts and supplies the chunks for the tools; rVSS is not downloaded. It writes each call as one vector, which is compared with those of the tools, then with the values that each argument may take, and the nearest are used.'
+  }
+}
 
 // FunctionGemma, where TRIAL_TOOLLLM names the OUT of its export: fitted on the same rows, with the same tools.
 const gemma=process.env.TRIAL_TOOLLLM?await installLanguage({from:process.env.TRIAL_TOOLLLM,folder:join(docs,'build/gemma'),execution:p.execution,menu:p.menu}):null
@@ -174,7 +211,8 @@ for(const {name,sha256} of [prior,priorTool]){
   delete catalog.files[original]
   delete web.files['build/'+original]
 }
-for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],...vectors.map(v=>[v.item.name+'.zip',v.data]),...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),...new Map(Object.values(ownLists).map(l=>[l.file,l.data])),[version.splitter,splitter],[termsFile,terms],[linksFile,links]]){
+for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],...vectors.map(v=>[v.item.name+'.zip',v.data]),...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),...new Map(Object.values(ownLists).map(l=>[l.file,l.data])),[version.splitter,splitter],[termsFile,terms],[linksFile,links],...(chunkerWeights?[[chunkerFile,chunkerWeights]]:[])]){
+  await mkdir(dirname(join(comp,'build',file)),{recursive:true})
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
 }
@@ -195,6 +233,10 @@ await update(loader,code=>{
     "  const external=key==='apiLLM',item=external?{...manifest.active.wireVSS,name:key,mode:key,label:key}:Object.values(manifest.active).find(i=>i.name===key),joint=item?.joint\n  if(!joint||!external&&item.mode!=='toolLLM'&&")
   code=replace(code,"joint.version!=='repair112'||joint.referenceSearch!=='place111'||joint.partition.name!=='boundary92'",
     "joint.version!=='"+release+"'||!executions[joint.execution]||joint.referenceSearch!=='place111'||joint.partition.name!==executions[joint.execution].splitter")
+  code=replace(code,"import {withAcknowledgement} from './wireVMTools/misc/acknowledgement.mjs'","import {withAcknowledgement,withCourtesy} from './wireVMTools/misc/acknowledgement.mjs'")
+  code=replace(code,"joint.reader.bundle!==manifest.files['nlu/soplang-nlu.mjs'].sha256)\n    throw Error('Unexpected wireVSS input contract')",
+    "joint.reader.bundle!==manifest.files['nlu/soplang-nlu.mjs'].sha256)\n    throw Error('Unexpected wireVSS input contract')\n  if(joint.syntacticChunker&&(item.mode!=='textVSA'||files[joint.syntacticChunker.file]!==joint.syntacticChunker.sha256))\n    throw Error('Unexpected syntacticChunker input contract')")
+  code=replace(code,"tools:withAcknowledgement","tools:joint.courtesy?withCourtesy:withAcknowledgement")
   code=replace(code,"import {editorExecution} from './models/common/editor-execution.mjs'","import {executions} from './models/common/editor-execution.mjs'\nimport {editorWords} from './wireVMTools/diagram/editor-words.mjs'")
   code=replace(code,"    const editor=editorExecution(['name','property','arrow','size','lookup'])\n"+
     "    if(JSON.stringify(editor.parameterRules)!==JSON.stringify(joint.parameterRules))\n"+
@@ -207,6 +249,7 @@ await update(loader,code=>{
     "    if(JSON.stringify(version.host.parameterRules)!==JSON.stringify(joint.parameterRules))\n"+
     "      throw Error('Unexpected diagram parameter rules')\n"+
     "    Object.assign(base.host,structuredClone(version.host),{sourceOrder:true,nominalSpans:true,composeKnowledge:true})\n"+
+    "    if(joint.syntacticChunker)base.host.syntacticChunker=true\n"+
     "    // A version that appends tools to the menu says so before the menu is compiled.\n"+
     "    if(version.extensions)base.host.extensions=true\n"+
     "    // A version in which a row of nodes may be the target of an edit says so before the menu is compiled too.\n"+
@@ -214,6 +257,7 @@ await update(loader,code=>{
   code=replace(code,"menu.ops.length!==72","menu.ops.length!==(version.extensions?75:72)")
   code=replace(code,"    const menu=runtime.lib.config\n",
     "    Object.assign(runtime.host,structuredClone(version.host))\n"+
+    "    if(joint.syntacticChunker)runtime.host.syntacticChunker=true\n"+
     "    const menu=runtime.lib.config\n"+
     "    // By list: the structure words of the version. By role: the words of the books as the version pins them, and the list if it names one.\n"+
     "    // From version 18: the words the archive carries, books and data in one list.\n"+
@@ -225,7 +269,7 @@ await update(loader,code=>{
     "    if(own?.inside)menu.nominalWords=new Set(own.inside)\n"+
     "    // A version may write a word outside a nominal that the model does not know as one code.\n"+
     "    if(version.unknown==='coded')menu.unknownWords=true\n")
-  code=replace(code,"boundaryModel(await readJSON('boundary92.json'))","boundaryModel(await readJSON(version.splitter))")
+  code=replace(code,"const partition=boundaryModel(await readJSON('boundary92.json'))","const partition=joint.syntacticChunker?null:boundaryModel(await readJSON(version.splitter))")
   // The policy keeps what it computed for the earlier steps of a part of a message. Without it every step walked
   // its part from the start: 1,432 positions for a message of six sentences, 28 seconds on a phone (owner,
   // 25 December). With it the network takes 0.44 s for 1.09 s on that message, and every call and reply of the
@@ -233,7 +277,7 @@ await update(loader,code=>{
   // The external model gets the same runtime, tools and splitter, with the texts of its settings.
   code=replace(code,"const source={name:key,mode:item.mode,","const source={name:borrowed?manifest.active.wireVSS.name:key,mode:borrowed?'wireVSS':item.mode,")
   code=replace(code,"  const {positions}=joint\n","  // The language models have no menu of their own: they take that of wireVSS.\n  const language=item.mode==='toolLLM',borrowed=external||language\n  let api,link\n  if(external){\n    const {label,apiMenu,apiProfile}=await import(new URL('../../api-settings.mjs',import.meta.url).href)\n    api={..._api,label:label(_api),menu:apiMenu,profile:apiProfile}\n  }\n  const {positions}=joint\n")
-  code=replace(code,"    installCircuits(model,partition.project)\n","    installCircuits(model,partition.project)\n    if(borrowed)model.whole()\n")
+  code=replace(code,"    installCircuits(model,partition.project)\n","    installCircuits(model,partition?.project)\n    if(borrowed)model.whole()\n")
   code=replace(code,"createStrategy({runtime,item,reusePrefix:false,load})","strategies[item.mode]({runtime,item,reusePrefix:true,load,api,link,stage})")
   code=replace(code,"    const policy=await strategies","    if(language)link=await (await import(new URL('../../../function-gemma.mjs',import.meta.url).href)).loadGemma({info:manifest.gemma,stage})\n    const policy=await strategies")
   code=replace(code,"import {createStrategy} from './models/wireVSS/inference.mjs'","import {createStrategy as wireVSS} from './models/wireVSS/inference.mjs'\nimport {createStrategy as toolVSS} from './models/toolVSS/inference.mjs'"+vectorNames.map(m=>"\nimport {createStrategy as "+m+"} from './models/"+m+"/inference.mjs'").join('')+"\nimport {createStrategy as apiLLM} from './models/apiLLM/policy.mjs'\nimport {createStrategy as toolLLM} from './models/toolLLM/policy.mjs'")
@@ -260,6 +304,9 @@ await update(join(lib,'studio.mjs'),code=>{
   code=replace(code,"return {knowledge,citations,text,modelInvoked,","return {knowledge,citations,text:reply,modelInvoked,")
   code=replace(code,"canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||''}","canRedo:!!s.forward.length&&!s.pending,pending:s.pending?.[0]||'',sketching:!s.story?.off}")
   code=replace(code,"  return {reset,respond,snapshot,saveWorld:()=>dump(c,s),","  return {reset,respond,snapshot,setSketching(on){s={...s,story:{...s.story,off:!on}};return snapshot()},saveWorld:()=>dump(c,s),")
+  // Accept pre-built syntacticChunker readings alongside raw syntax circuits.
+  code=replace(code,"      const syntax=input.map((sop,i)=>reading(parse,sop,input.coordinates?.[i]))",
+    "      const syntax=input.chunked??input.map((sop,i)=>reading(parse,sop,input.coordinates?.[i]))")
   // Each part of a message is reported when it is ready: see the note on the page further down.
   code=replace(code,
   "      result=model.mode==='apiLLM'?await model.run(runtime,s,syntax,text):await model.run(runtime,s,syntax)\n",
@@ -304,11 +351,17 @@ async function install(code,folder='.'){
     await install(data.toString(),dirname(file))
   }
 }
+const chunkerReadingPath=committed('models/common/chunker-reading.mjs')?'models/common/chunker-reading.mjs':'wireVMTools/common/chunker-input.mjs'
 await install(await text(loader))
+await install(`import './${chunkerReadingPath}'\nimport './wireVMTools/common/parser.mjs'`)
 await install((await text(join(lib,'studio.mjs'))).split('\n').filter(s=>s.includes("from './wireVMTools/")).join('\n'))
 const oldWorker='worker-'+oldKey+'.mjs'
 const workerSrc=await text(join(comp,oldWorker))
 await install(workerSrc.replaceAll('./'+oldDir+'/model-comparison/','./').split('\n').filter(s=>s.includes("from './wireVMTools/")).join('\n'))
+const readerInputJs=source('lib/reader-input.mjs','soplang-nlu',chunkerCommit)
+const chunkerJs=Buffer.from(source('strategies/syntactic-chunk/chunker.mjs','soplang-nlu',chunkerCommit).toString('utf8').replace("'../../lib/reader-input.mjs'","'./reader-input.mjs'"))
+await writeFile(join(isolated,'build/nlu/reader-input.mjs'),readerInputJs)
+await writeFile(join(isolated,'build/nlu/chunker.mjs'),chunkerJs)
 const ordered=Object.fromEntries(Object.keys(sources).sort().map(k=>[k,sources[k]]))
 const key=hash(JSON.stringify({base,ordered,item,loader:hash(await readFile(loader))})).slice(0,16)
 const folder='wire-'+key,worker='worker-'+key+'.mjs'
@@ -324,7 +377,101 @@ manifest.active.toolVSS=tool
 for(const v of vectors)manifest.active[v.mode]=v.item
 if(language){manifest.active.toolLLM=language;manifest.gemma=gemma}
 await writeFile(join(isolated,'build/manifest.mjs'),moduleText(manifest))
-await update(join(isolated,'session.mjs'),s=>replace(replace(s,"  if(mode!=='wireVSS')throw Error('Select wireVSS')\n",''),'  const external=false\n',"  const external=mode==='apiLLM'\n").replace("if(!['toolVSS','wireVSS'].includes(mode)&&","if(!"+names(['toolVSS','wireVSS',...vectorNames,'toolLLM'])+".includes(mode)&&"))
+await update(join(isolated,'session.mjs'),s=>{
+  s=replace(s,"  if(mode!=='wireVSS')throw Error('Select wireVSS')\n",'')
+  s=replace(s,'  const external=false\n',"  const external=mode==='apiLLM'\n")
+  s=replace(s,"if(!['toolVSS','wireVSS'].includes(mode)&&","if(!"+names(['toolVSS','wireVSS',...vectorNames,'toolLLM'])+".includes(mode)&&")
+  s=replace(s,
+    "  stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)\n"+
+    "  const [nlu,readerBytes]=await Promise.all([\n"+
+    "    import('./build/nlu/soplang-nlu.mjs?v=99f4299344f3ea0e'),load('nlu/'+reader+'.zip')\n"+
+    "  ])\n"+
+    "  stage('Preparing local models')\n"+
+    "  const engine=await nlu.createReader({strategy:nlu[reader],readings:1,includeSourceOrder:true,\n"+
+    "    ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})\n"+
+    "  const seed=[['Client','blue'],['API','teal'],['Cache','orange']]\n"+
+    "  const active=external?{name:mode}:manifest.active[mode]\n"+
+    "  if(!active)throw Error('This model is not in this release.')\n"+
+    "  const {createStudio}=await import('./model-comparison/studio.mjs?v=223e57b13ee240ae')\n"+
+    "  const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api,limits})",
+    "  const seed=[['Client','blue'],['API','teal'],['Cache','orange']]\n"+
+    "  const active=external?{name:mode}:manifest.active[mode]\n"+
+    "  if(!active)throw Error('This model is not in this release.')\n"+
+    "  const chunkerSpec=active.joint?.syntacticChunker\n"+
+    "  let nlu,engine,chunker,toReading,parse\n"+
+    "  if(chunkerSpec){\n"+
+    "    stage('Loading syntacticChunker and '+mode)\n"+
+    "    const asset=async name=>{\n"+
+    "      const sha=manifest.assets[name],file=new URL('../build/'+name,import.meta.url)\n"+
+    "      file.searchParams.set('v',sha.slice(0,12))\n"+
+    "      const response=await fetch(file)\n"+
+    "      if(!response.ok)throw Error('Could not load '+name+' ('+response.status+')')\n"+
+    "      const bytes=await response.arrayBuffer()\n"+
+    "      const digest=await crypto.subtle.digest('SHA-256',bytes)\n"+
+    "      const hex=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('')\n"+
+    "      if(hex!==sha)throw Error('Incomplete or outdated '+name+'. Reload the page.')\n"+
+    "      return bytes\n"+
+    "    }\n"+
+    "    const [{loadChunker},{chunkReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([\n"+
+    "      import('./build/nlu/chunker.mjs?v=0000000000000000'),\n"+
+    "      import('./model-comparison/"+chunkerReadingPath+"?v=0000000000000000'),\n"+
+    "      import('./model-comparison/wireVMTools/common/parser.mjs?v=0000000000000000'),\n"+
+    "      asset(chunkerSpec.file),asset('kernels.wasm')\n"+
+    "    ])\n"+
+    "    stage('Preparing local models')\n"+
+    "    chunker=await loadChunker(chunkerBytes,{wasm:wasmBytes})\n"+
+    "    toReading=chunkReading\n"+
+    "    parse=s=>parseSOP(s,{ordered:true})\n"+
+    "  }else{\n"+
+    "    stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)\n"+
+    "    const [mod,readerBytes]=await Promise.all([\n"+
+    "      import('./build/nlu/soplang-nlu.mjs?v=99f4299344f3ea0e'),load('nlu/'+reader+'.zip')\n"+
+    "    ])\n"+
+    "    nlu=mod\n"+
+    "    stage('Preparing local models')\n"+
+    "    engine=await nlu.createReader({strategy:nlu[reader],readings:1,includeSourceOrder:true,\n"+
+    "      ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})\n"+
+    "    parse=nlu.parseCircuit\n"+
+    "  }\n"+
+    "  const {createStudio}=await import('./model-comparison/studio.mjs?v=223e57b13ee240ae')\n"+
+    "  const chat=await createStudio({active,stage,parse,seed,api,limits})")
+  s=replace(s,"await engine.close()","await engine?.close()")
+  s=replace(s,
+    "      stage('Reading syntax')\n"+
+    "      try{\n"+
+    "        const prediction=await engine.propose(clean.trim())\n"+
+    "        if(!prediction.candidates.length)throw Error(prediction.error||'No valid reading.')\n"+
+    "        input.push(prediction.candidates[0].sop)\n"+
+    "        input.coordinates=[prediction.candidates[0].sourceOrder]\n"+
+    "      }catch(error){\n"+
+    "        return {status:'refused',modelInvoked:false,decision:'reader-error',mode,reader,spelling,input,clean,valid:[],"+
+    "\n          text:'No valid syntax reading. '+error.message,trace:[],board:chat.snapshot(),output:[],wires:0,sources:[],"+
+    "\n          readingMs:Math.round(performance.now()-start),generationMs:0}\n"+
+    "      }",
+    "      stage(chunker?'Reading chunks':'Reading syntax')\n"+
+    "      try{\n"+
+    "        const trimmed=clean.trim()\n"+
+    "        if(chunker){\n"+
+    "          const res=chunker.read(trimmed)\n"+
+    "          if(!res.chunks.length)throw Error('No valid reading.')\n"+
+    "          input.push(res.wires)\n"+
+    "          input.chunked=toReading(trimmed,res)\n"+
+    "        }else{\n"+
+    "          const prediction=await engine.propose(trimmed)\n"+
+    "          if(!prediction.candidates.length)throw Error(prediction.error||'No valid reading.')\n"+
+    "          input.push(prediction.candidates[0].sop)\n"+
+    "          input.coordinates=[prediction.candidates[0].sourceOrder]\n"+
+    "        }\n"+
+    "      }catch(error){\n"+
+    "        return {status:'refused',modelInvoked:false,decision:'reader-error',mode,reader:chunker?'syntacticChunker':reader,spelling,input,clean,valid:[],"+
+    "\n          text:'No valid syntax reading. '+error.message,trace:[],board:chat.snapshot(),output:[],wires:0,sources:[],"+
+    "\n          readingMs:Math.round(performance.now()-start),generationMs:0}\n"+
+    "      }")
+  s=replace(s,"const valid=result.output.map((s,i)=>nlu.validateSyntax(result.sentences[i],s).valid)",
+    "const valid=nlu?result.output.map((s,i)=>nlu.validateSyntax(result.sentences[i],s).valid):result.output.map(()=>true)")
+  return replace(s,"return {...result,input,clean,spellChecked:!!correction,mode,reader,spelling,valid,",
+    "return {...result,input,clean,spellChecked:!!correction,mode,reader:chunker?'syntacticChunker':reader,spelling,valid,")
+})
 // A step back alone is not asked about: one "redo" returns the drawing. When another part of the same message changes the
 // drawing after it, the history no longer holds what the visitor had ("when charles darwin was born" was once read as
 // undo, then a new node; review of 27 December).
@@ -339,7 +486,69 @@ if(Object.hasOwn(web.files,'reset-consent.mjs'))web.files['reset-consent.mjs']=h
 await refresh(isolated,['model-comparison/studio.mjs','session.mjs'])
 await rename(isolated,join(comp,folder))
 await rename(join(comp,oldWorker),join(comp,worker))
-await update(join(comp,worker),s=>replace(s.replaceAll(oldDir,folder),"const presented=result.circuits?result.presentation:","const presented=result.presentation??"))
+await update(join(comp,worker),s=>{
+  s=s.replaceAll(oldDir,folder)
+  s=replace(s,"import * as nlu from './"+folder+"/build/nlu/soplang-nlu.mjs?v=99f4299344f3ea0e'",
+    "import manifest from './"+folder+"/build/manifest.mjs?v=0000000000000000'")
+  s=replace(s,"let runtime,model,engine,state","let runtime,model,engine,chunker,toReading,nlu,state")
+  s=replace(s,
+    "async function boot(key,api,limits){\n"+
+    "  const files=(await (await fetch('./manifest.json',{cache:'no-cache'})).json()).files\n"+
+    "  const path='nlu/rvss.zip'\n"+
+    "  const bytes=await (await fetch('./build/'+path+'?v='+files[path].slice(0,12))).arrayBuffer()\n"+
+    "  engine=await nlu.createReader({strategy:nlu.rvss,readings:1,includeSourceOrder:true,modelUrl:await verified(bytes,files[path])})\n"+
+    "  const loaded=await loadPolicy(key,nlu.parseCircuit,stage,undefined,api,limits)\n"+
+    "  runtime=loaded.runtime\n"+
+    "  model=loaded.model\n"+
+    "  await reset()\n"+
+    "}",
+    "async function boot(key,api,limits){\n"+
+    "  const files=(await (await fetch('./manifest.json',{cache:'no-cache'})).json()).files\n"+
+    "  const item=key==='apiLLM'?manifest.active.wireVSS:Object.values(manifest.active).find(i=>i.name===key)\n"+
+    "  const chunkerSpec=item?.joint?.syntacticChunker\n"+
+    "  let parse\n"+
+    "  if(chunkerSpec){\n"+
+    "    const fetchAsset=async path=>verified(await (await fetch('./build/'+path+'?v='+files[path].slice(0,12))).arrayBuffer(),files[path])\n"+
+    "    const [{loadChunker},{chunkReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([\n"+
+    "      import('./"+folder+"/build/nlu/chunker.mjs?v=0000000000000000'),\n"+
+    "      import('./"+folder+"/model-comparison/"+chunkerReadingPath+"?v=0000000000000000'),\n"+
+    "      import('./"+folder+"/model-comparison/wireVMTools/common/parser.mjs?v=0000000000000000'),\n"+
+    "      fetchAsset(chunkerSpec.file),fetchAsset('kernels.wasm')\n"+
+    "    ])\n"+
+    "    chunker=await loadChunker(chunkerBytes,{wasm:wasmBytes})\n"+
+    "    toReading=chunkReading\n"+
+    "    parse=s=>parseSOP(s,{ordered:true})\n"+
+    "  }else{\n"+
+    "    const path='nlu/rvss.zip'\n"+
+    "    const [mod,bytes]=await Promise.all([\n"+
+    "      import('./"+folder+"/build/nlu/soplang-nlu.mjs?v=99f4299344f3ea0e'),\n"+
+    "      (await fetch('./build/'+path+'?v='+files[path].slice(0,12))).arrayBuffer()\n"+
+    "    ])\n"+
+    "    nlu=mod\n"+
+    "    engine=await nlu.createReader({strategy:nlu.rvss,readings:1,includeSourceOrder:true,modelUrl:await verified(bytes,files[path])})\n"+
+    "    parse=nlu.parseCircuit\n"+
+    "  }\n"+
+    "  const loaded=await loadPolicy(key,parse,stage,undefined,api,limits)\n"+
+    "  runtime=loaded.runtime\n"+
+    "  model=loaded.model\n"+
+    "  await reset()\n"+
+    "}")
+  s=replace(s,
+    "  const syntax=await engine.propose(text)\n"+
+    "  if(!syntax.candidates?.length)throw Error(syntax.error||'No valid syntax reading.')\n"+
+    "  const inputs=[reading(nlu.parseCircuit,syntax.candidates[0].sop,syntax.candidates[0].sourceOrder)]",
+    "  let inputs\n"+
+    "  if(chunker){\n"+
+    "    const res=chunker.read(text)\n"+
+    "    if(!res.chunks.length)throw Error('No valid reading.')\n"+
+    "    inputs=toReading(text,res)\n"+
+    "  }else{\n"+
+    "    const syntax=await engine.propose(text)\n"+
+    "    if(!syntax.candidates?.length)throw Error(syntax.error||'No valid syntax reading.')\n"+
+    "    inputs=[reading(nlu.parseCircuit,syntax.candidates[0].sop,syntax.candidates[0].sourceOrder)]\n"+
+    "  }")
+  return replace(s,"const presented=result.circuits?result.presentation:","const presented=result.presentation??")
+})
 await refresh(comp,[worker,'studio.mjs','worker.mjs'])
 for(const f of Object.keys(web.files))if(f===oldWorker||f.startsWith(oldDir+'/'))delete web.files[f]
 for(const [f,sha] of Object.entries(await inventory(join(comp,folder))))web.files[folder+'/'+f]=sha
@@ -382,7 +591,7 @@ if(language){
     host.files['gemma/'+f]={sha256:hash(data),bytes:data.length}
   }
 }
-host.sizes={[version.splitter]:splitter.length,[termsFile]:terms.length,[linksFile]:links.length}
+host.sizes={[version.splitter]:splitter.length,[termsFile]:terms.length,[linksFile]:links.length,...(chunkerWeights?{[chunkerFile]:chunkerWeights.length}:{})}
 await writeFile(join(comp,'webmeet.mjs'),moduleText(ui))
 await writeFile(join(comp,'webmeet.json'),show(web))
 await writeFile(join(comp,'manifest.json'),show(catalog))
@@ -390,12 +599,18 @@ await writeFile(join(docs,'build/manifest.mjs'),moduleText(host))
 await update(join(docs,'session.mjs'),s=>replace(replace(s,oldDir,folder),"  if(mode==='wireVSS'){","  if("+names(['wireVSS',...vectorNames,'toolVSS','toolLLM','apiLLM'])+".includes(mode)){"))
 for(const file of pageFiles)
   await writeFile(join(docs,file),execFileSync('git',['-C',join(root,'nlu-demo'),'show',pages+':docs/'+file]))
-await update(join(comp,'app.mjs'),s=>replace(replace(replace(s,"digest:files[m.mode==='toolLLM'?'gemma/model.json':m.name+'.zip']",'digest:m.sha256'),s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker),"new Worker(mode==='wireVSS'?","new Worker("+names(['wireVSS',...vectorNames,'toolVSS','toolLLM','apiLLM'])+".includes(mode)?"))
+await update(join(comp,'app.mjs'),s=>{
+  s=replace(replace(replace(s,"digest:files[m.mode==='toolLLM'?'gemma/model.json':m.name+'.zip']",'digest:m.sha256'),s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker),"new Worker(mode==='wireVSS'?","new Worker("+names(['wireVSS',...vectorNames,'toolVSS','toolLLM','apiLLM'])+".includes(mode)?")
+  if(chunkerWeights)s=replace(s,"set($('#shared'),'Every model here also uses the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'.')",
+    "set($('#shared'),'Models that read syntax also use the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'; textVSA uses syntacticChunker, '+megabytes(manifest.sizes['"+chunkerFile+"'])+'.')")
+  return s
+})
 // The engines that write a vector, in the settings and in the chat. Every local model works part by part and with the same tools, which the page said of wireVSS only.
 await update(join(docs,'settings.html'),s=>{
   s=replace(s,'<option value="wireVSS">wireVSS</option>',['wireVSS',...vectorNames].map(m=>'<option value="'+m+'">'+m+'</option>').join(''))
   s=replace(s,'<p id="local-sizes">wireVSS and toolVSS<span id="language-mention">','<p id="local-sizes">'+['wireVSS',...vectorNames].join(', ')+' and toolVSS<span id="language-mention">')
   s=replace(s,'<article><h4 id="toolVSS-name">',vectors.map(v=>'<article><h4 id="'+v.mode+'-name">'+v.mode+'</h4><p class="size"><b id="'+v.mode+'-size"></b> · this browser</p>\n  <p>'+v.about+'</p></article>\n').join('')+'<article><h4 id="toolVSS-name">')
+  if(chunkerWeights)s=replace(s,'<article><h4>rVSS</h4>','<article><h4>syntacticChunker</h4><p class="size"><b id="chunker-size"></b> · this browser</p>\n  <p>Cuts a message into parts and writes syntactic-chunk wires for textVSA, without downloading rVSS.</p></article>\n<article><h4>rVSS</h4>')
   s=replace(s,'A smaller learned model for the same chat and drawing. It reads the whole message at once.','A smaller and faster learned model for the same chat and drawing.')
   s=replace(s,'A message is split into parts and wireVSS chooses the calls for each part.','A message is split into parts and the engine chooses the calls for each part.')
   s=replace(s,'A learned model that splits a message into parts. Used by wireVSS.','A learned model that splits a message into parts. Used by every local engine.')
@@ -403,14 +618,31 @@ await update(join(docs,'settings.html'),s=>{
   s=replace(s,'The selected toolVSS or wireVSS also runs the experimental profile interview and scores the dimension of its question. With wireVSS, the profile tool adds','The selected engine also runs the experimental profile interview and scores the dimension of its question. The profile tool adds')
   return replace(s,'With wireVSS the call limit applies to each part of a message. With toolVSS a request that exceeds a limit changes nothing.','The call limit applies to each part of a message.')
 })
-await update(join(docs,'settings.mjs'),s=>replace(s,"for(const name of ['toolVSS','wireVSS']){","for(const name of "+names(['toolVSS','wireVSS',...vectorNames])+"){"))
+await update(join(docs,'settings.mjs'),s=>{
+  s=replace(s,"for(const name of ['toolVSS','wireVSS']){","for(const name of "+names(['toolVSS','wireVSS',...vectorNames])+"){")
+  s=replace(s,"    :mode.value==='toolLLM'?'The model reads text. '+name+' supplies the allowed values.'",
+    "    :manifest.active?.[mode.value]?.joint?.syntacticChunker?'This engine uses syntacticChunker instead of a syntax reader; rVSS is not downloaded.'\n    :mode.value==='toolLLM'?'The model reads text. '+name+' supplies the allowed values.'")
+  if(chunkerWeights)s=replace(s,"  for(const name of ['rvss','brainvss'])set(name+'-size',size(file('nlu/'+name+'.zip')))",
+    "  if(document.getElementById('chunker-size'))set('chunker-size',size(part('"+chunkerFile+"')))\n  for(const name of ['rvss','brainvss'])set(name+'-size',size(file('nlu/'+name+'.zip')))")
+  return s
+})
 await update(join(docs,'chat-preferences.mjs'),s=>replace(s,"['toolVSS','wireVSS','toolLLM','apiLLM'].includes(preferences?.mode)",names(['toolVSS','wireVSS',...vectorNames,'toolLLM','apiLLM'])+".includes(preferences?.mode)"))
 await update(join(docs,'profile.mjs'),s=>replace(s,"version==='"+prior.joint.version+"'","version==='"+release+"'"))
 // What the pages say about the model.
 const cutter=version.splitter.replace('.json','')
 // The header of the chat names the active model by its version, not by the batch it was fitted on.
-await update(join(docs,'chat.mjs'),s=>replace(replace(replace(s,"const boardModes=['toolVSS','wireVSS','toolLLM']","const boardModes="+names(['toolVSS','wireVSS',...vectorNames,'toolLLM'])),"'boundary92 · '","'"+cutter+" · '"),
-  "  el('active-profile').textContent=joint.version","  el('active-profile').textContent=joint.version==='"+release+"'?'"+shown+"':joint.version"))
+await update(join(docs,'chat.mjs'),s=>{
+  s=replace(s,"const boardModes=['toolVSS','wireVSS','toolLLM']","const boardModes="+names(['toolVSS','wireVSS',...vectorNames,'toolLLM']))
+  s=replace(s,"el('active-reader').textContent=directNL?'Direct':readerName",
+    "const usesChunker=!!active?.joint?.syntacticChunker\nel('active-reader').textContent=directNL?'Direct':usesChunker?'syntacticChunker':readerName")
+  s=replace(s,"turn.reader+' syntax'","(turn.reader==='syntacticChunker'?'syntacticChunker chunks':turn.reader+' syntax')")
+  s=replace(s,"(language||directNL?'Executor evidence · ':'Input · ')+readerName",
+    "(turn.reader==='syntacticChunker'?'Input · syntacticChunker':(language||directNL?'Executor evidence · ':'Input · ')+readerName)")
+  s=replace(s,"'boundary92 · '","(turn.reader==='syntacticChunker'?'syntacticChunker · ':'"+cutter+" · ')")
+  s=replace(s,"external?(directNL?'NL Direct · values from ':'SOP syntax · ')+readerName:readerName,manifest.versions[prefs.reader]",
+    "external?(directNL?'NL Direct · values from ':'SOP syntax · ')+readerName:usesChunker?'syntacticChunker':readerName,usesChunker?'chunker-i8':manifest.versions[prefs.reader]")
+  return replace(s,"  el('active-profile').textContent=joint.version","  el('active-profile').textContent=joint.version==='"+release+"'?'"+shown+"':joint.version")
+})
 await update(join(docs,'guide.html'),s=>{
   s=replace(s,'New visitors start with wireVSS · repair112.','New visitors start with wireVSS '+shown+'.')
   s=replace(s,'Choose toolVSS · joint100 in ','Choose toolVSS in ')
