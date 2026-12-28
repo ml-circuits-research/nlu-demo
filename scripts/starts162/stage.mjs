@@ -166,8 +166,13 @@ for(const [mode,data] of [['toolVSS',toolWeights],...vectors.map(v=>[v.mode,v.da
     ownLists[mode]={file:'shown-words-'+hash(listed(q.shown)).slice(0,12)+'.json',data:listed(q.shown)}
   }
 }
-// syntacticChunker weights: bundled only when an archive in this stage was fitted with syntacticChunker (or TRIAL_CHUNKER is set).
-const needsChunker=Object.keys(chunkerOf).length>0
+// syntacticChunker weights: bundled when an archive was fitted with syntacticChunker, toolLLM uses it, or TRIAL_CHUNKER is set.
+// toolLLM runs with syntacticChunker by default; set TRIAL_TOOLLLM_CHUNKER=0 to stage it with the syntax reader instead.
+const toolLLMChunker=Boolean(process.env.TRIAL_TOOLLLM)&&process.env.TRIAL_TOOLLLM_CHUNKER!=='0'
+if(toolLLMChunker)chunkerOf.toolLLM=true
+const chunkerModes=Object.keys(chunkerOf)
+const chunkerNames=chunkerModes.length>1?chunkerModes.slice(0,-1).join(', ')+' and '+chunkerModes.at(-1):chunkerModes[0]
+const needsChunker=chunkerModes.length>0
 const chunkerFile='nlu/chunker-i8.sc.gz'
 const chunkerWeights=needsChunker||process.env.TRIAL_CHUNKER
   ?(process.env.TRIAL_CHUNKER?await readFile(process.env.TRIAL_CHUNKER):committed('models/textVSA/weights/chunker-i8.sc.gz'))
@@ -196,7 +201,7 @@ for(const v of vectors){
 
 // FunctionGemma, where TRIAL_TOOLLLM names the OUT of its export: fitted on the same rows, with the same tools.
 const gemma=process.env.TRIAL_TOOLLLM?await installLanguage({from:process.env.TRIAL_TOOLLLM,folder:join(docs,'build/gemma'),execution:p.execution,menu:p.menu}):null
-const language=gemma&&{...item,name:'toolLLM',mode:'toolLLM',sha256:gemma.sha256,bytes:gemma.bytes,label:'toolLLM · FunctionGemma 270M · '+shown}
+const language=gemma&&{...item,joint:{...item.joint,...(toolLLMChunker?{syntacticChunker:chunkerSpec}:{})},name:'toolLLM',mode:'toolLLM',sha256:gemma.sha256,bytes:gemma.bytes,label:'toolLLM · FunctionGemma 270M · '+shown+(toolLLMChunker?' · syntacticChunker':'')}
 
 const oldDir=(await readdir(comp)).find(f=>/^wire-[a-f0-9]{16}$/.test(f)),oldKey=oldDir.slice(5)
 const isolated=join(comp,oldDir),lib=join(isolated,'model-comparison')
@@ -235,7 +240,7 @@ await update(loader,code=>{
     "joint.version!=='"+release+"'||!executions[joint.execution]||joint.referenceSearch!=='place111'||joint.partition.name!==executions[joint.execution].splitter")
   code=replace(code,"import {withAcknowledgement} from './wireVMTools/misc/acknowledgement.mjs'","import {withAcknowledgement,withCourtesy} from './wireVMTools/misc/acknowledgement.mjs'")
   code=replace(code,"joint.reader.bundle!==manifest.files['nlu/soplang-nlu.mjs'].sha256)\n    throw Error('Unexpected wireVSS input contract')",
-    "joint.reader.bundle!==manifest.files['nlu/soplang-nlu.mjs'].sha256)\n    throw Error('Unexpected wireVSS input contract')\n  if(joint.syntacticChunker&&(item.mode!=='textVSA'||files[joint.syntacticChunker.file]!==joint.syntacticChunker.sha256))\n    throw Error('Unexpected syntacticChunker input contract')")
+    "joint.reader.bundle!==manifest.files['nlu/soplang-nlu.mjs'].sha256)\n    throw Error('Unexpected wireVSS input contract')\n  if(joint.syntacticChunker&&(!['textVSA','toolLLM'].includes(item.mode)||files[joint.syntacticChunker.file]!==joint.syntacticChunker.sha256))\n    throw Error('Unexpected syntacticChunker input contract')")
   code=replace(code,"tools:withAcknowledgement","tools:joint.courtesy?withCourtesy:withAcknowledgement")
   code=replace(code,"import {editorExecution} from './models/common/editor-execution.mjs'","import {executions} from './models/common/editor-execution.mjs'\nimport {editorWords} from './wireVMTools/diagram/editor-words.mjs'")
   code=replace(code,"    const editor=editorExecution(['name','property','arrow','size','lookup'])\n"+
@@ -547,6 +552,8 @@ await update(join(comp,worker),s=>{
     "    if(!syntax.candidates?.length)throw Error(syntax.error||'No valid syntax reading.')\n"+
     "    inputs=[reading(nlu.parseCircuit,syntax.candidates[0].sop,syntax.candidates[0].sourceOrder)]\n"+
     "  }")
+  s=replace(s,"const proposal=model.mode==='apiLLM'?await model.run(runtime,state,inputs,text):await model.run(runtime,state,inputs)",
+    "const proposal=['apiLLM','toolLLM'].includes(model.mode)?await model.run(runtime,state,inputs,text):await model.run(runtime,state,inputs)")
   return replace(s,"const presented=result.circuits?result.presentation:","const presented=result.presentation??")
 })
 await refresh(comp,[worker,'studio.mjs','worker.mjs'])
@@ -602,7 +609,7 @@ for(const file of pageFiles)
 await update(join(comp,'app.mjs'),s=>{
   s=replace(replace(replace(s,"digest:files[m.mode==='toolLLM'?'gemma/model.json':m.name+'.zip']",'digest:m.sha256'),s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker),"new Worker(mode==='wireVSS'?","new Worker("+names(['wireVSS',...vectorNames,'toolVSS','toolLLM','apiLLM'])+".includes(mode)?")
   if(chunkerWeights)s=replace(s,"set($('#shared'),'Every model here also uses the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'.')",
-    "set($('#shared'),'Models that read syntax also use the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'; textVSA uses syntacticChunker, '+megabytes(manifest.sizes['"+chunkerFile+"'])+'.')")
+    "set($('#shared'),'Models that read syntax also use the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'; "+chunkerNames+" "+(chunkerModes.length>1?'use':'uses')+" syntacticChunker, '+megabytes(manifest.sizes['"+chunkerFile+"'])+'.')")
   return s
 })
 // The engines that write a vector, in the settings and in the chat. Every local model works part by part and with the same tools, which the page said of wireVSS only.
@@ -610,10 +617,11 @@ await update(join(docs,'settings.html'),s=>{
   s=replace(s,'<option value="wireVSS">wireVSS</option>',['wireVSS',...vectorNames].map(m=>'<option value="'+m+'">'+m+'</option>').join(''))
   s=replace(s,'<p id="local-sizes">wireVSS and toolVSS<span id="language-mention">','<p id="local-sizes">'+['wireVSS',...vectorNames].join(', ')+' and toolVSS<span id="language-mention">')
   s=replace(s,'<article><h4 id="toolVSS-name">',vectors.map(v=>'<article><h4 id="'+v.mode+'-name">'+v.mode+'</h4><p class="size"><b id="'+v.mode+'-size"></b> · this browser</p>\n  <p>'+v.about+'</p></article>\n').join('')+'<article><h4 id="toolVSS-name">')
-  if(chunkerWeights)s=replace(s,'<article><h4>rVSS</h4>','<article><h4>syntacticChunker</h4><p class="size"><b id="chunker-size"></b> · this browser</p>\n  <p>Cuts a message into parts and writes syntactic-chunk wires for textVSA, without downloading rVSS.</p></article>\n<article><h4>rVSS</h4>')
+  if(chunkerWeights)s=replace(s,'<article><h4>rVSS</h4>','<article><h4>syntacticChunker</h4><p class="size"><b id="chunker-size"></b> · this browser</p>\n  <p>Cuts a message into parts and writes syntactic-chunk wires for '+chunkerNames+', without downloading rVSS.</p></article>\n<article><h4>rVSS</h4>')
+  if(toolLLMChunker)s=replace(s,'The editor uses the syntax reader to verify values.','syntacticChunker cuts the message into parts and supplies the chunks for the tools; rVSS is not downloaded.')
   s=replace(s,'A smaller learned model for the same chat and drawing. It reads the whole message at once.','A smaller and faster learned model for the same chat and drawing.')
   s=replace(s,'A message is split into parts and wireVSS chooses the calls for each part.','A message is split into parts and the engine chooses the calls for each part.')
-  s=replace(s,'A learned model that splits a message into parts. Used by wireVSS.','A learned model that splits a message into parts. Used by every local engine.')
+  s=replace(s,'A learned model that splits a message into parts. Used by wireVSS.','A learned model that splits a message into parts. Used by '+(chunkerWeights?'local engines that read syntax.':'every local engine.'))
   s=replace(s,'to identify a single existing object. Used by wireVSS.','to identify a single existing object. Used by every local engine.')
   s=replace(s,'The selected toolVSS or wireVSS also runs the experimental profile interview and scores the dimension of its question. With wireVSS, the profile tool adds','The selected engine also runs the experimental profile interview and scores the dimension of its question. The profile tool adds')
   return replace(s,'With wireVSS the call limit applies to each part of a message. With toolVSS a request that exceeds a limit changes nothing.','The call limit applies to each part of a message.')
@@ -634,7 +642,7 @@ const cutter=version.splitter.replace('.json','')
 await update(join(docs,'chat.mjs'),s=>{
   s=replace(s,"const boardModes=['toolVSS','wireVSS','toolLLM']","const boardModes="+names(['toolVSS','wireVSS',...vectorNames,'toolLLM']))
   s=replace(s,"el('active-reader').textContent=directNL?'Direct':readerName",
-    "const usesChunker=!!active?.joint?.syntacticChunker\nel('active-reader').textContent=directNL?'Direct':usesChunker?'syntacticChunker':readerName")
+    "const usesChunker=!!active?.joint?.syntacticChunker\nel('active-reader').textContent=directNL?'Direct':usesChunker?'syntacticChunker':readerName\nif(usesChunker)el('active-reader').parentNode.dataset.tip='syntacticChunker · cuts your message into parts and chunks'")
   s=replace(s,"turn.reader+' syntax'","(turn.reader==='syntacticChunker'?'syntacticChunker chunks':turn.reader+' syntax')")
   s=replace(s,"(language||directNL?'Executor evidence · ':'Input · ')+readerName",
     "(turn.reader==='syntacticChunker'?'Input · syntacticChunker':(language||directNL?'Executor evidence · ':'Input · ')+readerName)")
@@ -661,6 +669,8 @@ await update(join(docs,'specifications.html'),s=>{
     'It has the same tools as the local models. The provider calls one of them at each step, or stops.')
   s=replace(s,'The editor checks the same constraints as for local policies and commits the entire request together.','The editor checks the same constraints as for local policies. A long message is carried out part by part, as with them.')
   s=replace(s,'There is no chat transcript or provider-native function calling.','There is no chat transcript.')
+  if(toolLLMChunker)s=replace(s,'It predicts the entire SOP program before execution, so it has to anticipate IDs created by earlier calls. The reader supplies evidence for the executor.',
+    'It chooses one tool call at a time, seeing each tool result before the next call. syntacticChunker divides the message into parts and supplies the chunks and allowed values for the tools; rVSS is not downloaded.')
   return replace(s,'A learned model called boundary92 groups that reading into parts.','A learned model called '+cutter+' groups that reading into parts.')
 })
 // Every node and every arrow shows a short id, small and grey: "n3", "a5". A visitor can say the id instead of
