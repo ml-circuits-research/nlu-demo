@@ -412,7 +412,7 @@ await update(join(isolated,'session.mjs'),s=>{
     "      if(hex!==sha)throw Error('Incomplete or outdated '+name+'. Reload the page.')\n"+
     "      return bytes\n"+
     "    }\n"+
-    "    const [{loadChunker},{chunkReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([\n"+
+    "    const [{loadChunker},{messageReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([\n"+
     "      import('./build/nlu/chunker.mjs?v=0000000000000000'),\n"+
     "      import('./model-comparison/"+chunkerReadingPath+"?v=0000000000000000'),\n"+
     "      import('./model-comparison/wireVMTools/common/parser.mjs?v=0000000000000000'),\n"+
@@ -420,7 +420,7 @@ await update(join(isolated,'session.mjs'),s=>{
     "    ])\n"+
     "    stage('Preparing local models')\n"+
     "    chunker=await loadChunker(chunkerBytes,{wasm:wasmBytes})\n"+
-    "    toReading=chunkReading\n"+
+    "    toReading=messageReading\n"+
     "    parse=s=>parseSOP(s,{ordered:true})\n"+
     "  }else{\n"+
     "    stage('Loading '+(reader==='rvss'?'rVSS':'brainVSS')+' and '+mode)\n"+
@@ -509,14 +509,14 @@ await update(join(comp,worker),s=>{
     "  let parse\n"+
     "  if(chunkerSpec){\n"+
     "    const fetchAsset=async path=>verified(await (await fetch('./build/'+path+'?v='+files[path].slice(0,12))).arrayBuffer(),files[path])\n"+
-    "    const [{loadChunker},{chunkReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([\n"+
+    "    const [{loadChunker},{messageReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([\n"+
     "      import('./"+folder+"/build/nlu/chunker.mjs?v=0000000000000000'),\n"+
     "      import('./"+folder+"/model-comparison/"+chunkerReadingPath+"?v=0000000000000000'),\n"+
     "      import('./"+folder+"/model-comparison/wireVMTools/common/parser.mjs?v=0000000000000000'),\n"+
     "      fetchAsset(chunkerSpec.file),fetchAsset('kernels.wasm')\n"+
     "    ])\n"+
     "    chunker=await loadChunker(chunkerBytes,{wasm:wasmBytes})\n"+
-    "    toReading=chunkReading\n"+
+    "    toReading=messageReading\n"+
     "    parse=s=>parseSOP(s,{ordered:true})\n"+
     "  }else{\n"+
     "    const path='nlu/rvss.zip'\n"+
