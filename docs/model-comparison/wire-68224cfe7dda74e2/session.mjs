@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=f235e17712e50963'
+import manifest from './build/manifest.mjs?v=c4053a53e7cba259'
 
 const url=name=>new URL('../../build/'+name,import.meta.url)
 async function load(name) {
@@ -37,7 +37,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
     }
     const [{loadChunker},{messageReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([
       import('./build/nlu/chunker.mjs?v=640e2faefdc5d7b8'),
-      import('./model-comparison/models/common/chunker-reading.mjs?v=5e31f47c8e05a36f'),
+      import('./model-comparison/models/common/chunker-reading.mjs?v=68c90e0177814376'),
       import('./model-comparison/wireVMTools/common/parser.mjs?v=de672c4b40ba342d'),
       asset(chunkerSpec.file),asset('kernels.wasm')
     ])
@@ -56,7 +56,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
       ...(reader==='rvss'?{modelUrl:readerBytes}:{modelURL:readerBytes})})
     parse=nlu.parseCircuit
   }
-  const {createStudio}=await import('./model-comparison/studio.mjs?v=f655a93d978a8d07')
+  const {createStudio}=await import('./model-comparison/studio.mjs?v=a90269adc969acf6')
   const chat=await createStudio({active,stage,parse,seed,api,limits})
   let spell
   if(spelling==='symbolic') {

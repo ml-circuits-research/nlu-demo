@@ -17,9 +17,9 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
 const worktree=process.env.TRIAL_POLICY==='worktree'
-const policy=process.env.TRIAL_POLICY&&!worktree?process.env.TRIAL_POLICY:'62b724c1bab451b0975ab43266c6e0412b5c65d9'
+const policy=process.env.TRIAL_POLICY&&!worktree?process.env.TRIAL_POLICY:'2b51c11382c719336458e7575bc3c68eb2a5dcd3'
 const chunkerCommit=process.env.TRIAL_CHUNKER_COMMIT&&!worktree?process.env.TRIAL_CHUNKER_COMMIT:'4955731491724fce6180225af83eee08b4a4f64f'
-const datasetCommit='5128267970076c5b59331d26cbb1bdf28da00e81'
+const datasetCommit='da02b8c5645f9e9622c6d839414a61c227fe5c0d'
 const archive='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
@@ -39,7 +39,7 @@ const vectorModels=[
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='6.4.182'
+const shown='6.4.183'
 // The settings and the comparison page, from a commit of this repository. They read the names, versions and sizes of
 // the models from the manifest; a release changes only the worker that app.mjs starts.
 const pages='1e3722aa2da473a7e0b009f2e30c70e96071ad27'
@@ -312,7 +312,8 @@ await update(loader,code=>{
     "        shared:model.saidFiles,\n"+
     "        load:file=>load(file==='starts162.zip'?item.name+'.zip':file),\n"+
     "        labels:stLabels,\n"+
-    "        axes:stAxes\n"+
+    "        axes:stAxes,\n"+
+    "        seedOffset:Math.floor(Math.random()*1000003)\n"+
     "      })\n"+
     "      runtime.host.smallTalk=true\n"+
     "      runtime.dialog=[stMod,...(runtime.host.acknowledge?[ackFallbackModule(runtime.host.acknowledge)]:[])]\n"+

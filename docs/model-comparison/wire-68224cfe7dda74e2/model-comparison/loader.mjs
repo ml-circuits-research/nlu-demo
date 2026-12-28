@@ -136,7 +136,8 @@ export async function loadPolicy(key,parse,stage,expected,_api,limits={}){
         shared:model.saidFiles,
         load:file=>load(file==='starts162.zip'?item.name+'.zip':file),
         labels:stLabels,
-        axes:stAxes
+        axes:stAxes,
+        seedOffset:Math.floor(Math.random()*1000003)
       })
       runtime.host.smallTalk=true
       runtime.dialog=[stMod,...(runtime.host.acknowledge?[ackFallbackModule(runtime.host.acknowledge)]:[])]

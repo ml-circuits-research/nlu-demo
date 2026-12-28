@@ -2,7 +2,32 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**Version 6.4.182**, published on 28 December at 10:55 (build `570b8a6631deffd9`); **textVSA** is now the default model a visitor starts with (weights of 6.3.181, `3d9a517b4914…`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48, 6.1.179 that of 08:20, 6.2.180 that of 20:51, 6.3.181 that of 28 December, 08:10. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner approved publishing 6.4.182 on 28 December.
+**Version 6.4.183**, published on 28 December at 11:38 (build `1b3edf8d277cbe63`); **textVSA** is the default model a visitor starts with (weights of 6.3.181, `3d9a517b4914…`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48, 6.1.179 that of 08:20, 6.2.180 that of 20:51, 6.3.181 that of 28 December, 08:10, 6.4.182 that of 10:55. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner approved publishing 6.4.183 on 28 December.
+
+## 6.4.183, 28 December, 11:38
+
+**Diagram arrow & endpoint-node protection** (`wireVM-webmeet` `2b51c11`, `sop-llm-dataset` `da02b8c5`):
+
+- **Typo recognition for long edge nouns (`described.mjs`, `delete.mjs`, `references.mjs`, `arrow.mjs`):** conservative 1-edit Damerau-Levenshtein check requiring the same starting letter and target length ≥ 5 (`arraw`, `arow`, `arrrow`, `arro`, `arorw`, `conection`, `connecion`), rejecting `narrow`, `marrow`, `barrow`, `allow`, `array`.
+- **Syntactic object-vs-endpoint guard (`delete.mjs`):** `"remove the arraw between leo and Fog"` (and even an unknown non-node object followed by `between`/`from`/`to` endpoints) refuses deleting `Leo` and `Fog` and names the arrow short ID (`Say “delete a32” to remove the arrow.`).
+- **Direction-reversal vs. duplicate arrow (`parameters/index.mjs`, `scene.mjs`):** `draw-arrow` refuses adding a duplicate opposite arrow when an opposite arrow exists and the request asks to reverse/change direction without an arrow-creation verb (`Say “reverse a32” to change its direction.`); `reverse`/`redirect`/`reconnect` forbid creating parallel duplicate arrows when `reuseArrows` is enabled.
+- **Ambiguous arrow prompt (`arrow-phrase.mjs`, `draw.mjs`):** when two opposite arrows connect the same pair, singular arrow lookup returns both as ambiguous and `draw-ask` responds `"Which arrow, a4 (Leo → Fog) or a5 (Fog → Leo)?"`.
+- **`anchorWires` gerund crash fix (`chunker-reading.mjs`):** restricts `subject`/`complement` ref attachment to `c.kind === 'nominal'`, preventing `Bad reference subject=$u0.x0 (syntax.clause)` on messages such as `"Grouping Stock and Checkout shows they share the same cabinet while Bakery stands outside."`.
+
+**`smallTalk` reply quality, conversation seeding & real-page evaluation:**
+
+- **Plain, everyday replies (`talk.json`):** rewrote 111 florid similes, metaphors and melodramatic sympathy entries across `reactions`, `lines` and `moves_pieces` into short natural wording (0 duplicates, all coverage and sensitive-tone rules intact).
+- **Per-conversation seed (`talk.mjs`, `smalltalk.mjs`, `stage.mjs`):** fixed the `seed = 0` repetition bug where 9 of 12 conversations shared 2 greetings. Each conversation now initializes its seed from its opening words, a counter, and a random browser `seedOffset` (8/9 greetings unique on the 12-conversation suite).
+- **No generic wallpaper (`smalltalk.mjs`):** with `requireAbout = true` (default), non-direct, non-sensitive acts without a concrete `{about}` template pass instead of replacing today's concrete reflection (`c2-converse.json`: 22 replaced vs. 27, 0 florid similes, 0 drawing diffs, concrete `{about}` hits kept: `"Sorry to hear about the oven."`, `"Sorry to hear about your laptop."`, `"No harm done over the typo."`).
+- **Real-page blind comparison (`measure-talk.mjs --today-archive --rollout --gated`, `judge-pairs.py`):** now runs full `textVSA` page circuits with `installCircuits`, includes turn/board/fact context, and writes `pworker` packets (`--prepare-only`, no direct `agy` CLI subprocess). On `c-holdout.jsonl` (1,084 turns), real `textVSA` replies differed from bare `acknowledgement()` on **`795/1,084` turns (73.3%)**, confirming the earlier `205 vs 73` comparison was not against the real page; 5 packets (`217` differing pairs) are prepared in `runs/v42/talk/judge-c2/packets/`.
+
+**Verification:**
+
+- `wireVM-webmeet` `npm test`: **479/479 pass** + full audit + catalog (95 tools). `nlu-demo` tests: **3/3 pass**.
+- Owner's exact 4-turn `ferry` (`Leo`/`Fog`) replay on `docs/session.mjs`: both `arraw` and `arrow` pass with `0` nodes lost and `1` edge max (no duplicate opposite arrow).
+- Headless Chromium (`pworker`): `textVSA` **10 demos, 110 messages, 162 nodes, 171 arrows, 0 refused, 0 empty, 0 errors (`185.5 ms/msg`)**; `wireVSS` **156 nodes, 165 arrows, 0 refused, 0 empty, 0 errors (`179.3 ms/msg`)**.
+
+**No sealed table of the review stands behind this release.**
 
 ## 6.4.182, 28 December, 10:55
 

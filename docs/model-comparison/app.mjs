@@ -3,7 +3,7 @@ import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from 
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
 import {readChatPreferences} from '../chat-preferences.mjs?v=4cdb9f6b0f96cde6'
-import manifest from '../build/manifest.mjs?v=4c953c853873d9fe'
+import manifest from '../build/manifest.mjs?v=6d1f5180f92349ca'
 const $=q=>document.querySelector(q)
 const {items,files}=await (await fetch('./manifest.json',{cache:'no-cache'})).json()
 const megabytes=n=>(n/1e6).toFixed(1)+' MB'
@@ -109,7 +109,7 @@ function open(p){
   const model=external?'apiLLM · '+label(config)+' · '+(syntax?(manifest.apiChunker?'syntactic-chunk wires':'rVSS syntax'):'NL Direct')+' · '+apiMenu:selected
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)?'./worker-bb7d3692c13de426.mjs?v=b428463b8c03411f':'./worker.mjs?v=5a9868414157a94d',{type:'module'})
+  const worker=p.worker=new Worker(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)?'./worker-68224cfe7dda74e2.mjs?v=dbdec6f096f9b658':'./worker.mjs?v=5a9868414157a94d',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null

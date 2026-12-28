@@ -1,6 +1,6 @@
 {
  "browser": "154.0.8037.92",
- "site": "/home/salboaie/work/sopworlds/wireVM-webmeet/runs/page/release-182/docs",
+ "site": "/home/salboaie/work/sopworlds/wireVM-webmeet/runs/page/release-183/docs",
  "conversations": [
   [
    {
@@ -8,7 +8,7 @@
     "reply": "Your name is Tomasz.\nI drew an arrow “keep” from “Tomasz” to “Three beehives” and an arrow “keep on” from “Tomasz” to “Roof”. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Tomasz ; draw-sketch subject=$literal.I",
-    "ms": 330,
+    "ms": 353,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -25,7 +25,7 @@
     "reply": "Mila hid behind the door, right.\nI drew an arrow “fears” from “Mila” to “Bees” and an arrow “hid behind” from “Mila” to “Door”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.My_20neighbour ; draw-sketch subject=$literal.Her_20daughter_20Mila",
-    "ms": 159,
+    "ms": 167,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -47,7 +47,7 @@
     "reply": "I drew an arrow “taught” from “Old Pell” to “Tomasz”, an arrow “brought” from “Old Pell” to “Veil” and an arrow “brought to” from “Old Pell” to “Roof”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Old_20Pell",
-    "ms": 130,
+    "ms": 136,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -74,7 +74,7 @@
     "reply": "I made “Mila” gold.",
     "status": "changed",
     "calls": "draw-find query=$literal.Mila ; draw-set target=$obj6 property=$p.colour value=$literal.gold",
-    "ms": 103,
+    "ms": 101,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -101,7 +101,7 @@
     "reply": "I drew an arrow “gave” from “Tomasz” to “Mila”, an arrow “gave” from “Tomasz” to “Veil” and an arrow “lit” from “Tomasz” to “Smoker”.\nNo rush, go on.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.I ; draw-sketch subject=$literal.I",
-    "ms": 200,
+    "ms": 202,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -132,7 +132,7 @@
     "reply": "I noted that for your profile.",
     "status": "answer",
     "calls": "profile-infer axis=$axis.steady score=$score.2",
-    "ms": 50,
+    "ms": 51,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -166,7 +166,7 @@
     "reply": "I drew an arrow “held” from “Mila” to “Smoker”.\nI drew an arrow “opened” from “Old Pell” to “Hive”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mila ; draw-sketch subject=$literal.Old_20Pell",
-    "ms": 195,
+    "ms": 205,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -203,7 +203,7 @@
     "reply": "I made “Old Pell” a star.",
     "status": "changed",
     "calls": "draw-find query=$literal.Old_20Pell ; draw-set target=$obj11 property=$p.shape value=$literal.star",
-    "ms": 142,
+    "ms": 150,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -240,7 +240,7 @@
     "reply": "I drew an arrow “laughed at” from “Mila” to “Bee”, an arrow “filled” from “Mila” to “Jar” and an arrow “filled with” from “Mila” to “Honey”.\nI drew an arrow “tasted” from “Ines” to “Honey”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mila ; draw-sketch subject=$literal.Ines",
-    "ms": 232,
+    "ms": 249,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -285,7 +285,7 @@
     "reply": "I arranged the drawing as a honeycomb.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.honeycomb",
-    "ms": 167,
+    "ms": 175,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -330,7 +330,7 @@
     "reply": "I drew an arrow “waves” from “Mila” to “Morning”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mila",
-    "ms": 184,
+    "ms": 192,
     "nodes": [
      "Tomasz",
      "Three beehives",
@@ -379,7 +379,7 @@
     "reply": "Your name is Ana.\nI drew an arrow “pilot” from “Ana” to “Small ferry” and an arrow “pilot across” from “Ana” to “Bay”. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Ana ; draw-sketch subject=$literal.I",
-    "ms": 160,
+    "ms": 166,
     "nodes": [
      "Ana",
      "Small ferry",
@@ -396,7 +396,7 @@
     "reply": "I drew an arrow “covered” from “Fog” to “Bay”.\nI drew an arrow “rang” from “Rui” to “Bell” and an arrow “rang on” from “Rui” to “Small ferry”.\nAlrighty.\nI drew an arrow “sat on” from “Boy” to “Deck”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Fog ; draw-sketch subject=$literal.My_20deckhand_20Rui ; draw-sketch subject=$literal.A_20boy_20named_20Leo ; draw-sketch subject=$literal.A_20boy",
-    "ms": 269,
+    "ms": 303,
     "nodes": [
      "Ana",
      "Small ferry",
@@ -422,7 +422,7 @@
     "reply": "I made “Ana” teal.",
     "status": "changed",
     "calls": "draw-find query=$literal.Ana ; draw-set target=$obj1 property=$p.colour value=$literal.teal",
-    "ms": 94,
+    "ms": 106,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
@@ -448,7 +448,7 @@
     "reply": "I will not draw from what you tell me. Say “draw what I say” to switch it back on.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 54,
+    "ms": 61,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
@@ -474,7 +474,7 @@
     "reply": "Well, okay.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 94,
+    "ms": 109,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
@@ -500,7 +500,7 @@
     "reply": "I will draw what you tell me.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 51,
+    "ms": 59,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
@@ -526,7 +526,7 @@
     "reply": "I drew an arrow “lit” from “Dina” to “Lamp” and an arrow “lit on” from “Dina” to “Pier”.\nI drew an arrow “steered toward” from “Ana” to “Lamp”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Dina ; draw-sketch subject=$literal.I",
-    "ms": 225,
+    "ms": 256,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
@@ -558,7 +558,7 @@
     "reply": "I can’t find “Biscuit” on the drawing, so I left that unchanged.",
     "status": "answer",
     "calls": "draw-find query=$literal.Biscuit ; draw-ask problem=$issue.target",
-    "ms": 111,
+    "ms": 123,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
@@ -590,7 +590,7 @@
     "reply": "I drew an arrow “threw” from “Rui” to “Rope” and an arrow “threw to” from “Rui” to “Dina”.\nI drew an arrow “tied” from “Dina” to “Rope”.\nI drew an arrow “hugged” from “Leo” to “Biscuit”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Rui ; draw-sketch subject=$literal.Dina ; draw-sketch subject=$literal.Leo",
-    "ms": 250,
+    "ms": 281,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
@@ -629,7 +629,7 @@
     "reply": "I arranged the drawing as a wave.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.wave",
-    "ms": 156,
+    "ms": 177,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
@@ -668,7 +668,7 @@
     "reply": "I drew an arrow “walked” from “Leo” to “Pier”.\nYou all breathed again, okay.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Leo ; draw-sketch subject=$literal.we",
-    "ms": 143,
+    "ms": 163,
     "nodes": [
      "Ana [teal]",
      "Small ferry",
@@ -710,7 +710,7 @@
     "reply": "Your name is Gloria.\nI drew an arrow “cook” from “Gloria” to “Lunch”. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Gloria ; draw-sketch subject=$literal.I",
-    "ms": 297,
+    "ms": 339,
     "nodes": [
      "Gloria",
      "Lunch"
@@ -725,7 +725,7 @@
     "reply": "I drew an arrow “broke on” from “Oven” to “Pizza day”.\nI drew an arrow “opened” from “Sam” to “Oven”.\nI drew an arrow “found” from “Sam” to “Burnt wire”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.The_20oven ; draw-sketch subject=$literal.My_20helper ; draw-sketch subject=$literal.Sam",
-    "ms": 183,
+    "ms": 206,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -747,7 +747,7 @@
     "reply": "Very well, I follow.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 53,
+    "ms": 58,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -769,7 +769,7 @@
     "reply": "I drew an arrow “carried” from “Mr Patel” to “Toolbox”, an arrow “carried to” from “Mr Patel” to “Kitchen” and an arrow “checked” from “Mr Patel” to “Burnt wire”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mr_20Patel",
-    "ms": 124,
+    "ms": 140,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -797,7 +797,7 @@
     "reply": "I made “Mr Patel” orange.",
     "status": "changed",
     "calls": "draw-find query=$literal.Mr_20Patel ; draw-set target=$obj11 property=$p.colour value=$literal.orange",
-    "ms": 99,
+    "ms": 112,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -825,7 +825,7 @@
     "reply": "I drew an arrow “wanted” from “Nora” to “Pizza”.\nYou put the big pot on the stove, yeah.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.A_20girl_20named_20Nora ; draw-sketch subject=$literal.Nora",
-    "ms": 206,
+    "ms": 234,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -856,7 +856,7 @@
     "reply": "I drew an arrow “cut” from “Sam” to “Bread”.\nI drew an arrow “made” from “Gloria” to “Soup” and an arrow “made in” from “Gloria” to “Big pot”.\nI drew an arrow “carried” from “Nora” to “Tray” and an arrow “carried to” from “Nora” to “Hall”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Sam ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Nora",
-    "ms": 347,
+    "ms": 399,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -897,7 +897,7 @@
     "reply": "I made “Nora” a hexagon.",
     "status": "changed",
     "calls": "draw-find query=$literal.Nora ; draw-set target=$obj17 property=$p.shape value=$literal.hexagon",
-    "ms": 140,
+    "ms": 164,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -938,7 +938,7 @@
     "reply": "I drew an arrow “fixed” from “Mr Patel” to “Oven”.\nI drew an arrow “tasted” from “Mrs Ade” to “Soup” and an arrow “praised” from “Mrs Ade” to “Bread”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mr_20Patel ; draw-sketch subject=$literal.Mrs_20Ade",
-    "ms": 234,
+    "ms": 281,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -983,7 +983,7 @@
     "reply": "I arranged the drawing as a sunflower.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.sunflower",
-    "ms": 176,
+    "ms": 203,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -1028,7 +1028,7 @@
     "reply": "I drew an arrow “called” from “Children” to “Best soup day”.\nTake your time.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.The_20children ; draw-sketch subject=$literal.Nora",
-    "ms": 202,
+    "ms": 185,
     "nodes": [
      "Gloria",
      "Lunch",
@@ -1078,7 +1078,7 @@
     "reply": "Your name is Ewan.",
     "status": "answer",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Ewan",
-    "ms": 100,
+    "ms": 69,
     "nodes": [],
     "arrows": [],
     "profile": []
@@ -1088,7 +1088,7 @@
     "reply": "I drew an arrow “sleeps by” from “Pepper” to “Lamp”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nI drew an arrow “brings” from “Marta” to “Boat”, an arrow “brings” from “Marta” to “Week” and an arrow “brings to” from “Marta” to “Grey Point”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.My_20cat_20Pepper ; draw-sketch subject=$literal.Marta",
-    "ms": 185,
+    "ms": 163,
     "nodes": [
      "Pepper",
      "Lamp",
@@ -1110,7 +1110,7 @@
     "reply": "I drew an arrow “carried” from “Marta” to “Basket” and an arrow “carried to” from “Marta” to “Lighthouse”.\nI drew an arrow “stole” from “Pepper” to “Fish” and an arrow “stole from” from “Pepper” to “Basket”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Marta ; draw-sketch subject=$literal.Pepper",
-    "ms": 208,
+    "ms": 182,
     "nodes": [
      "Pepper",
      "Lamp",
@@ -1139,7 +1139,7 @@
     "reply": "I made “Pepper” purple.",
     "status": "changed",
     "calls": "draw-find query=$literal.Pepper ; draw-set target=$obj1 property=$p.colour value=$literal.purple",
-    "ms": 103,
+    "ms": 108,
     "nodes": [
      "Pepper [purple]",
      "Lamp",
@@ -1168,7 +1168,7 @@
     "reply": "I drew an arrow “hit” from “Storm” to “Rocks”.\nI drew an arrow “ran out of” from “Pepper” to “Lighthouse”.\nI drew an arrow “searched” from “Me” to “Rocks”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.A_20storm ; draw-sketch subject=$literal.Pepper ; draw-sketch subject=$literal.I",
-    "ms": 245,
+    "ms": 268,
     "nodes": [
      "Pepper [purple]",
      "Lamp",
@@ -1200,10 +1200,10 @@
    },
    {
     "say": "I did not sleep at all that night.",
-    "reply": "No easy corner anywhere in that. What else goes along with that?",
+    "reply": "I'm all ears.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 84,
+    "ms": 126,
     "nodes": [
      "Pepper [purple]",
      "Lamp",
@@ -1238,7 +1238,7 @@
     "reply": "Right okay so, Finn found Pepper under the boat.\nI drew an arrow “came on” from “Finn” to “Boat” and an arrow “found” from “Finn” to “Pepper”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Marta ; draw-sketch subject=$literal.Finn",
-    "ms": 216,
+    "ms": 297,
     "nodes": [
      "Pepper [purple]",
      "Lamp",
@@ -1276,7 +1276,7 @@
     "reply": "I made “Finn” a circle.",
     "status": "changed",
     "calls": "draw-find query=$literal.Finn ; draw-set target=$obj24 property=$p.shape value=$literal.circle",
-    "ms": 126,
+    "ms": 186,
     "nodes": [
      "Pepper [purple]",
      "Lamp",
@@ -1314,7 +1314,7 @@
     "reply": "I drew an arrow “carried to” from “Finn” to “Lighthouse”.\nI drew an arrow “gave” from “Me” to “Pepper” and an arrow “gave” from “Me” to “Fish”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Finn ; draw-sketch subject=$literal.I",
-    "ms": 232,
+    "ms": 341,
     "nodes": [
      "Pepper [purple]",
      "Lamp",
@@ -1355,7 +1355,7 @@
     "reply": "I arranged the drawing as a spiral.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.spiral",
-    "ms": 163,
+    "ms": 236,
     "nodes": [
      "Pepper [purple]",
      "Lamp",
@@ -1396,7 +1396,7 @@
     "reply": "I drew an arrow “sleeps on” from “Pepper” to “Old scarf”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Pepper",
-    "ms": 153,
+    "ms": 213,
     "nodes": [
      "Pepper [purple]",
      "Lamp",
@@ -1441,7 +1441,7 @@
     "reply": "Your name is Ruth.\nI drew an arrow “lead” from “Ruth” to “Choir” and an arrow “lead at” from “Ruth” to “Saint Anne 's”. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Ruth ; draw-sketch subject=$literal.I",
-    "ms": 164,
+    "ms": 249,
     "nodes": [
      "Ruth",
      "Choir",
@@ -1458,7 +1458,7 @@
     "reply": "I drew an arrow “plays” from “Hugo” to “Organ”.\nI drew an arrow “stuck during” from “Key” to “First hymn”.\nI drew an arrow “howled through” from “Organ” to “Church”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Hugo ; draw-sketch subject=$literal.A_20key ; draw-sketch subject=$literal.The_20organ",
-    "ms": 145,
+    "ms": 212,
     "nodes": [
      "Ruth",
      "Choir",
@@ -1483,7 +1483,7 @@
     "reply": "I made “Hugo” green.",
     "status": "changed",
     "calls": "draw-find query=$literal.Hugo ; draw-set target=$obj6 property=$p.colour value=$literal.green",
-    "ms": 76,
+    "ms": 103,
     "nodes": [
      "Ruth",
      "Choir",
@@ -1508,7 +1508,7 @@
     "reply": "I will not draw from what you tell me. Say “draw what I say” to switch it back on.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 48,
+    "ms": 59,
     "nodes": [
      "Ruth",
      "Choir",
@@ -1533,7 +1533,7 @@
     "reply": "Right, keep it going. I am not drawing from what you tell me.",
     "status": "answer",
     "calls": "draw-sketch subject=$literal.I",
-    "ms": 65,
+    "ms": 89,
     "nodes": [
      "Ruth",
      "Choir",
@@ -1558,7 +1558,7 @@
     "reply": "I will draw what you tell me.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 46,
+    "ms": 65,
     "nodes": [
      "Ruth",
      "Choir",
@@ -1583,7 +1583,7 @@
     "reply": "Yup, Kofi brought a pencil to Hugo.\nI drew an arrow “ran to” from “Kofi” to “Vestry”, an arrow “brought” from “Kofi” to “Pencil” and an arrow “brought to” from “Kofi” to “Hugo”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Bea ; draw-sketch subject=$literal.Kofi",
-    "ms": 164,
+    "ms": 183,
     "nodes": [
      "Ruth",
      "Choir",
@@ -1614,7 +1614,7 @@
     "reply": "I made “Ruth” a star.",
     "status": "changed",
     "calls": "draw-find query=$literal.Ruth ; draw-set target=$obj1 property=$p.shape value=$literal.star",
-    "ms": 120,
+    "ms": 127,
     "nodes": [
      "Ruth (star)",
      "Choir",
@@ -1645,7 +1645,7 @@
     "reply": "I drew an arrow “opened” from “Mr Lind” to “Organ”.\nI drew an arrow “freed” from “Hugo” to “Key” and an arrow “freed with” from “Hugo” to “Pencil”.\nI drew an arrow “sang” from “Choir” to “First hymn”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mr_20Lind ; draw-sketch subject=$literal.Hugo ; draw-sketch subject=$literal.The_20choir",
-    "ms": 259,
+    "ms": 286,
     "nodes": [
      "Ruth (star)",
      "Choir",
@@ -1681,7 +1681,7 @@
     "reply": "I arranged the drawing as a fan.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.fan",
-    "ms": 129,
+    "ms": 153,
     "nodes": [
      "Ruth (star)",
      "Choir",
@@ -1717,7 +1717,7 @@
     "reply": "I drew an arrow “gave” from “Bea” to “Hugo” and an arrow “gave” from “Bea” to “Pencil”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Bea",
-    "ms": 165,
+    "ms": 183,
     "nodes": [
      "Ruth (star)",
      "Choir",
@@ -1758,7 +1758,7 @@
     "reply": "Your name is Lena.\nI drew an arrow “play” from “Lena” to “Chess”, an arrow “play” from “Lena” to “Sunday” and an arrow “play with” from “Lena” to “Vera”. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Lena ; draw-sketch subject=$literal.I",
-    "ms": 223,
+    "ms": 248,
     "nodes": [
      "Lena",
      "Chess",
@@ -1777,7 +1777,7 @@
     "reply": "I drew an arrow “set” from “Vera” to “Board”, an arrow “set on” from “Vera” to “Kitchen table”, an arrow “gave” from “Vera” to “Lena” and an arrow “gave” from “Vera” to “White pieces”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Vera",
-    "ms": 136,
+    "ms": 150,
     "nodes": [
      "Lena",
      "Chess",
@@ -1803,7 +1803,7 @@
     "reply": "I drew an arrow “took” from “Vera” to “Queen” and an arrow “took in” from “Vera” to “Six moves”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Vera",
-    "ms": 119,
+    "ms": 131,
     "nodes": [
      "Lena",
      "Chess",
@@ -1833,7 +1833,7 @@
     "reply": "You were seven very proud, okay.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 74,
+    "ms": 71,
     "nodes": [
      "Lena",
      "Chess",
@@ -1863,7 +1863,7 @@
     "reply": "I made “Vera” violet.",
     "status": "changed",
     "calls": "draw-find query=$literal.Vera ; draw-set target=$obj6 property=$p.colour value=$literal.violet",
-    "ms": 91,
+    "ms": 100,
     "nodes": [
      "Lena",
      "Chess",
@@ -1893,7 +1893,7 @@
     "reply": "I drew an arrow “showed” from “Vera” to “Knight”.\nI drew an arrow “moved” from “Lena” to “Knight” and an arrow “moved across” from “Lena” to “Board”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Vera ; draw-sketch subject=$literal.I",
-    "ms": 226,
+    "ms": 250,
     "nodes": [
      "Lena",
      "Chess",
@@ -1927,7 +1927,7 @@
     "reply": "I drew an arrow “watched from” from “Max” to “Door” and an arrow “hid” from “Max” to “Queen”.\nHappy to hear more.\nI drew an arrow “found under” from “Vera” to “Cushion”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.My_20brother_20Max ; draw-sketch subject=$literal.Max ; draw-sketch subject=$literal.Vera",
-    "ms": 261,
+    "ms": 288,
     "nodes": [
      "Lena",
      "Chess",
@@ -1967,7 +1967,7 @@
     "reply": "I made “Max” an ellipse.",
     "status": "changed",
     "calls": "draw-find query=$literal.Max ; draw-set target=$obj23 property=$p.shape value=$literal.ellipse",
-    "ms": 119,
+    "ms": 131,
     "nodes": [
      "Lena",
      "Chess",
@@ -2007,7 +2007,7 @@
     "reply": "I drew an arrow “took to” from “Vera” to “Park”.\nI drew an arrow “set” from “Mr Harris” to “Clock” and an arrow “set on” from “Mr Harris” to “Stone table”.\nI drew an arrow “beat” from “Lena” to “Mr Harris”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Vera ; draw-sketch subject=$literal.Mr_20Harris ; draw-sketch subject=$literal.I",
-    "ms": 414,
+    "ms": 479,
     "nodes": [
      "Lena",
      "Chess",
@@ -2055,7 +2055,7 @@
     "reply": "I arranged the drawing as a tree.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.tree",
-    "ms": 178,
+    "ms": 182,
     "nodes": [
      "Lena",
      "Chess",
@@ -2103,7 +2103,7 @@
     "reply": "So then, she still lets you play white.",
     "status": "answer",
     "calls": "draw-sketch subject=$literal.I",
-    "ms": 227,
+    "ms": 254,
     "nodes": [
      "Lena",
      "Chess",
@@ -2153,7 +2153,7 @@
     "reply": "Your name is Dev.\nI drew an arrow “run” from “Dev” to “Bike repair stall” and an arrow “run by” from “Dev” to “Canal”. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Dev ; draw-sketch subject=$literal.I",
-    "ms": 197,
+    "ms": 215,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2170,7 +2170,7 @@
     "reply": "So, okay.\nI drew an arrow “wheeled” from “Girl” to “Bike” and an arrow “wheeled to” from “Girl” to “Bike repair stall”.\nI drew an arrow “hung off” from “Chain” to “Wheel”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.A_20girl_20named_20Joy ; draw-sketch subject=$literal.A_20girl ; draw-sketch subject=$literal.The_20chain",
-    "ms": 179,
+    "ms": 207,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2194,7 +2194,7 @@
     "reply": "I drew an arrow “put” from “Joy” to “Jar” and an arrow “put on” from “Joy” to “Bench”.\nI drew an arrow “pushed” from “Dev” to “Jar” and an arrow “pushed to” from “Dev” to “Joy”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Joy ; draw-sketch subject=$literal.I",
-    "ms": 206,
+    "ms": 233,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2225,7 +2225,7 @@
     "reply": "I made “Joy” pink.",
     "status": "changed",
     "calls": "draw-find query=$literal.Joy ; draw-set target=$obj13 property=$p.colour value=$literal.pink",
-    "ms": 87,
+    "ms": 98,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2256,7 +2256,7 @@
     "reply": "I drew an arrow “showed” from “Dev” to “Chain”.\nI drew an arrow “fitted” from “Joy” to “Chain”, an arrow “fitted on” from “Joy” to “Wheel” and an arrow “pumped” from “Joy” to “Tyre”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Joy",
-    "ms": 184,
+    "ms": 203,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2292,7 +2292,7 @@
     "reply": "Yes, I see.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 68,
+    "ms": 75,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2328,7 +2328,7 @@
     "reply": "I drew an arrow “watched from” from “Mrs Bell” to “Bakery”, an arrow “brought” from “Mrs Bell” to “Bread” and an arrow “brought to” from “Mrs Bell” to “Bike repair stall”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mrs_20Bell",
-    "ms": 134,
+    "ms": 149,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2370,7 +2370,7 @@
     "reply": "I made “Mrs Bell” a rectangle.",
     "status": "changed",
     "calls": "draw-find query=$literal.Mrs_20Bell ; draw-set target=$obj25 property=$p.shape value=$literal.rectangle",
-    "ms": 136,
+    "ms": 151,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2412,7 +2412,7 @@
     "reply": "Mm-hm, keep going.\nI drew an arrow “bought” from “Arlo” to “Joy” and an arrow “bought” from “Arlo” to “Mrs Bell”.\nI drew an arrow “rode” from “Joy” to “Bike” and an arrow “rode along” from “Joy” to “Canal”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Joy ; draw-sketch subject=$literal.Arlo ; draw-sketch subject=$literal.Joy",
-    "ms": 385,
+    "ms": 412,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2459,7 +2459,7 @@
     "reply": "I arranged the drawing as a hub.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.hub",
-    "ms": 172,
+    "ms": 184,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2506,7 +2506,7 @@
     "reply": "I drew an arrow “helps at” from “Joy” to “Bike repair stall”.\nI drew an arrow “fixes” from “Joy” to “Chains”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Joy ; draw-sketch subject=$literal.she",
-    "ms": 232,
+    "ms": 258,
     "nodes": [
      "Dev",
      "Bike repair stall",
@@ -2558,7 +2558,7 @@
     "reply": "Your name is Hanna.\nI drew an arrow “run” from “Hanna” to “Post office” and an arrow “run in” from “Hanna” to “Little Ford”. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Hanna ; draw-sketch subject=$literal.I",
-    "ms": 163,
+    "ms": 185,
     "nodes": [
      "Hanna",
      "Post office",
@@ -2575,7 +2575,7 @@
     "reply": "I drew an arrow “rose over” from “River” to “Bridge”.\nI drew an arrow “drove” from “Mr Abel” to “Tractor” and an arrow “drove to” from “Mr Abel” to “Post office”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.The_20river ; draw-sketch subject=$literal.Mr_20Abel",
-    "ms": 161,
+    "ms": 183,
     "nodes": [
      "Hanna",
      "Post office",
@@ -2599,7 +2599,7 @@
     "reply": "I drew an arrow “filled” from “Mr Abel” to “Sandbags”.\nI drew an arrow “carried” from “Boy” to “Sandbags” and an arrow “carried to” from “Boy” to “Door”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mr_20Abel ; draw-sketch subject=$literal.A_20boy",
-    "ms": 167,
+    "ms": 173,
     "nodes": [
      "Hanna",
      "Post office",
@@ -2629,7 +2629,7 @@
     "reply": "I made “Hanna” yellow.",
     "status": "changed",
     "calls": "draw-find query=$literal.Hanna ; draw-set target=$obj1 property=$p.colour value=$literal.yellow",
-    "ms": 94,
+    "ms": 105,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2659,7 +2659,7 @@
     "reply": "I drew an arrow “reached” from “Water” to “School hall”.\nI drew an arrow “sat in” from “Old Mrs Kerr” to “Cottage”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.The_20water ; draw-sketch subject=$literal.Old_20Mrs_20Kerr",
-    "ms": 136,
+    "ms": 148,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2695,7 +2695,7 @@
     "reply": "I drew an arrow “rowed” from “Mr Abel” to “Boat” and an arrow “rowed to” from “Mr Abel” to “Cottage”.\nI drew an arrow “held” from “Hanna” to “Lamp”.\nI drew an arrow “wrapped” from “Pip” to “Old Mrs Kerr” and an arrow “wrapped in” from “Pip” to “Blanket”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mr_20Abel ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Pip",
-    "ms": 342,
+    "ms": 382,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2740,7 +2740,7 @@
     "reply": "I drew an arrow “filled with” from “Boots” to “Water”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.My_20boots",
-    "ms": 108,
+    "ms": 119,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2787,7 +2787,7 @@
     "reply": "I made “Old Mrs Kerr” red.",
     "status": "changed",
     "calls": "draw-find query=$literal.Mrs_20Kerr ; draw-set target=$obj22 property=$p.colour value=$literal.red",
-    "ms": 137,
+    "ms": 150,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2834,7 +2834,7 @@
     "reply": "I drew an arrow “rowed to” from “Mr Abel” to “School hall”.\nMhm, I follow.\nAlrighty, with you.\nI left “Boat” and “Pip” as they were.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mr_20Abel ; draw-sketch subject=$literal.Mrs_20Kerr ; draw-sketch subject=$literal.Pip",
-    "ms": 409,
+    "ms": 458,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2882,7 +2882,7 @@
     "reply": "I arranged the drawing as a pyramid.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.pyramid",
-    "ms": 173,
+    "ms": 202,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2930,7 +2930,7 @@
     "reply": "I drew an arrow “baked” from “Old Mrs Kerr” to “Whole village” and an arrow “baked” from “Old Mrs Kerr” to “Cake”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mrs_20Kerr",
-    "ms": 225,
+    "ms": 247,
     "nodes": [
      "Hanna [yellow]",
      "Post office",
@@ -2984,7 +2984,7 @@
     "reply": "Your name is Kemal.\nI drew an arrow “drive” from “Kemal” to “Night bus”. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Kemal ; draw-sketch subject=$literal.I",
-    "ms": 119,
+    "ms": 134,
     "nodes": [
      "Kemal",
      "Night bus"
@@ -2999,7 +2999,7 @@
     "reply": "I drew an arrow “got on” from “Brown dog” to “Night bus” and an arrow “got at” from “Brown dog” to “Market Street”.\nI drew an arrow “sat under” from “Brown dog” to “Back seat”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.A_20brown_20dog ; draw-sketch subject=$literal.The_20dog",
-    "ms": 175,
+    "ms": 174,
     "nodes": [
      "Kemal",
      "Night bus",
@@ -3020,7 +3020,7 @@
     "reply": "I drew an arrow “read” from “Jun” to “Tag”.\nThe tag said Rosie, yes.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.A_20student_20named_20Jun ; draw-sketch subject=$literal.Jun",
-    "ms": 159,
+    "ms": 176,
     "nodes": [
      "Kemal",
      "Night bus",
@@ -3044,7 +3044,7 @@
     "reply": "I made “Kemal” orange.",
     "status": "changed",
     "calls": "draw-find query=$literal.Kemal ; draw-set target=$obj1 property=$p.colour value=$literal.orange",
-    "ms": 78,
+    "ms": 90,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
@@ -3068,7 +3068,7 @@
     "reply": "I drew an arrow “gave” from “Ida” to “Rosie” and an arrow “gave” from “Ida” to “Sandwich”.\nI drew an arrow “wrapped” from “Jun” to “Rosie” and an arrow “wrapped in” from “Jun” to “Scarf”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Ida ; draw-sketch subject=$literal.Jun",
-    "ms": 159,
+    "ms": 175,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
@@ -3097,10 +3097,10 @@
    },
    {
     "say": "Nobody wanted to get off the bus that night.",
-    "reply": "No easy corner anywhere in that. Easy to see why.",
+    "reply": "Go ahead.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 90,
+    "ms": 96,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
@@ -3132,7 +3132,7 @@
     "reply": "I drew an arrow “called” from “Kemal” to “Number”.\nI drew an arrow “answered” from “Mr Bryce” to “Phone”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Mr_20Bryce",
-    "ms": 156,
+    "ms": 169,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
@@ -3169,7 +3169,7 @@
     "reply": "I made “Mr Bryce” blue.",
     "status": "changed",
     "calls": "draw-find query=$literal.Mr_20Bryce ; draw-set target=$obj23 property=$p.colour value=$literal.blue",
-    "ms": 103,
+    "ms": 114,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
@@ -3206,7 +3206,7 @@
     "reply": "I drew an arrow “waited at” from “Mr Bryce” to “Depot”.\nI drew an arrow “drove to” from “Kemal” to “Depot”.\nI drew an arrow “jumped into” from “Rosie” to “Arms”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Mr_20Bryce ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Rosie",
-    "ms": 313,
+    "ms": 348,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
@@ -3248,7 +3248,7 @@
     "reply": "I arranged the drawing as a ring.",
     "status": "changed",
     "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.ring",
-    "ms": 149,
+    "ms": 173,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
@@ -3290,7 +3290,7 @@
     "reply": "Mhm right, Rosie now rides the number 9 with Mr Bryce every Friday.\nHeard, okay.\nI drew an arrow “rides” from “Rosie” to “Number”, an arrow “rides” from “Rosie” to “Friday” and an arrow “rides with” from “Rosie” to “Mr Bryce”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Jun ; draw-sketch subject=$literal.Ida ; draw-sketch subject=$literal.Rosie",
-    "ms": 362,
+    "ms": 369,
     "nodes": [
      "Kemal [orange]",
      "Night bus",
@@ -3338,7 +3338,7 @@
     "reply": "Your name is Priya.\nI drew an arrow “started” from “Priya” to “Work”. I draw what you tell me. Say “stop drawing what I say” to switch that off.",
     "status": "changed",
     "calls": "frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Priya ; draw-sketch subject=$literal.I",
-    "ms": 223,
+    "ms": 220,
     "nodes": [
      "Priya",
      "Work"
@@ -3353,7 +3353,7 @@
     "reply": "I drew an arrow “owns” from “Gus” to “Pottery”, an arrow “gave” from “Gus” to “Priya” and an arrow “gave” from “Gus” to “Apron”.\nI drew an arrow “showed” from “Wen” to “Priya” and an arrow “showed” from “Wen” to “Wheel”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Gus ; draw-sketch subject=$literal.Wen",
-    "ms": 146,
+    "ms": 133,
     "nodes": [
      "Priya",
      "Work",
@@ -3378,7 +3378,7 @@
     "reply": "I drew an arrow “threw” from “Priya” to “First bowl”.\nI drew an arrow “collapsed on” from “First bowl” to “Wheel”.\nThe cat watched from the shelf, understood.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.I ; draw-sketch subject=$literal.The_20bowl ; draw-sketch subject=$literal.Moth_20the_20cat",
-    "ms": 151,
+    "ms": 150,
     "nodes": [
      "Priya",
      "Work",
@@ -3406,7 +3406,7 @@
     "reply": "I made “Wen” blue.",
     "status": "changed",
     "calls": "draw-find query=$literal.Wen ; draw-set target=$obj10 property=$p.colour value=$literal.blue",
-    "ms": 83,
+    "ms": 82,
     "nodes": [
      "Priya",
      "Work",
@@ -3434,7 +3434,7 @@
     "reply": "I will not draw from what you tell me. Say “draw what I say” to switch it back on.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 51,
+    "ms": 52,
     "nodes": [
      "Priya",
      "Work",
@@ -3462,7 +3462,7 @@
     "reply": "Tell me more.",
     "status": "chat",
     "calls": "dialog-reply choice=$speech.ack source=$user",
-    "ms": 67,
+    "ms": 66,
     "nodes": [
      "Priya",
      "Work",
@@ -3490,7 +3490,7 @@
     "reply": "I will draw what you tell me.",
     "status": "answer",
     "calls": "draw-discussion revision=$rev",
-    "ms": 54,
+    "ms": 57,
     "nodes": [
      "Priya",
      "Work",
@@ -3518,7 +3518,7 @@
     "reply": "I drew an arrow “pressed” from “Wen” to “Clay” and an arrow “pressed with” from “Wen” to “Thumbs”.\nI drew an arrow “threw” from “Priya” to “Second bowl”.\nI drew an arrow “put” from “Gus” to “Bowl” and an arrow “put in” from “Gus” to “Kiln”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Wen ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Gus",
-    "ms": 307,
+    "ms": 306,
     "nodes": [
      "Priya",
      "Work",
@@ -3556,7 +3556,7 @@
     "reply": "I made “Gus” bigger.",
     "status": "changed",
     "calls": "draw-find query=$literal.Gus ; draw-scale target=$obj4 direction=$p.grow",
-    "ms": 115,
+    "ms": 113,
     "nodes": [
      "Priya",
      "Work",
@@ -3632,7 +3632,7 @@
     "reply": "I drew an arrow “put on” from “Gus” to “Shelf”.\nI drew an arrow “sleeps” from “Moth” to “Afternoon”.",
     "status": "changed",
     "calls": "draw-sketch subject=$literal.Gus ; draw-sketch subject=$literal.Moth",
-    "ms": 251,
+    "ms": 247,
     "nodes": [
      "Priya",
      "Work",
@@ -3674,7 +3674,7 @@
  ],
  "model": {
   "mode": "textVSA",
-  "build": "570b8a6631deffd9",
+  "build": "1b3edf8d277cbe63",
   "joint": {
    "version": "starts162",
    "sha256": "3d9a517b4914fa7f9c847fb0d4bad9e04a2581900137211217368663289f3cdb",
