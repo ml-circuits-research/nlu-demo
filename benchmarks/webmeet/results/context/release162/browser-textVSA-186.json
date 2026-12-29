@@ -1,0 +1,3034 @@
+{
+ "browser": "154.0.8037.92",
+ "site": "/home/salboaie/work/sopworlds/wireVM-webmeet/runs/page/release-186/docs",
+ "conversations": [
+  [
+   {
+    "say": "I'm Tomasz. I keep three beehives on the roof of our block.",
+    "reply": "That lays it out clearly. Easy to see why that sticks in the mind.\nI drew an arrow “keep” from “Me” to “Three beehives” and an arrow “keep on” from “Me” to “Roof”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nMakes sense — thanks for sharing that. What else is on your mind about it?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Tomasz ; draw-sketch subject=$literal.I",
+    "ms": 282,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "My neighbour Ines lives under the roof. Her daughter Mila fears the bees. Mila hid behind the door.",
+    "reply": "Mm-hm, Mila hid behind the door.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 302,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Old Pell taught me beekeeping. Old Pell brought the veil to the roof.",
+    "reply": "I drew an arrow “taught” from “Old Pell” to “Me”, an arrow “brought” from “Old Pell” to “Veil” and an arrow “brought to” from “Old Pell” to “Roof”.\nNow the sketch of things has a bit more shape. Care to say a bit more on that?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.the_20veil_20to anchor=$literal.roof ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.veil object=$literal.roof prop=$literal.veil ; draw-sketch subject=$literal.Old_20Pell",
+    "ms": 261,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof",
+     "Old Pell",
+     "Veil"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\"",
+     "Old Pell > Me \"taught\"",
+     "Old Pell > Veil \"brought\"",
+     "Old Pell > Roof \"brought to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Mila gold.",
+    "reply": "I can’t find “Mila” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Mila ; draw-ask problem=$issue.target",
+    "ms": 83,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof",
+     "Old Pell",
+     "Veil"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\"",
+     "Old Pell > Me \"taught\"",
+     "Old Pell > Veil \"brought\"",
+     "Old Pell > Roof \"brought to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "I gave Mila the veil. Ines carried the box to the roof. I lit the smoker.",
+    "reply": "I drew an arrow “gave” from “Me” to “Mila” and an arrow “gave” from “Me” to “Veil”.\nThat is an interesting detail. Good timing, too.\nI drew an arrow “carried” from “Ines” to “Box” and an arrow “carried to” from “Ines” to “Roof”.\nPlain enough on the surface, yet worth hearing. How did that go down on your end?\nI drew an arrow “lit” from “Me” to “Smoker”.\nGood to know, Tomasz. Where does that leave things now?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.Mila_20the_20veil anchor=$literal.I ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.Mila object=$literal.veil prop=$literal.veil ; draw-sketch subject=$literal.I ; reason-scope mode=$scope.world agent=$register.reason.subject anchor=$literal.Ines ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.box object=$literal.roof prop=$register.reason.prev0 ; draw-sketch subject=$literal.Ines ; draw-sketch subject=$literal.I",
+    "ms": 381,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof",
+     "Old Pell",
+     "Veil",
+     "Mila",
+     "Ines",
+     "Box",
+     "Smoker"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\"",
+     "Old Pell > Me \"taught\"",
+     "Old Pell > Veil \"brought\"",
+     "Old Pell > Roof \"brought to\"",
+     "Me > Mila \"gave\"",
+     "Me > Veil \"gave\"",
+     "Ines > Box \"carried\"",
+     "Ines > Roof \"carried to\"",
+     "Me > Smoker \"lit\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "I was nervous for her, honestly.",
+    "reply": "You are feeling nervous.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.feeling act=$act.write value=$literal.nervous",
+    "ms": 107,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof",
+     "Old Pell",
+     "Veil",
+     "Mila",
+     "Ines",
+     "Box",
+     "Smoker"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\"",
+     "Old Pell > Me \"taught\"",
+     "Old Pell > Veil \"brought\"",
+     "Old Pell > Roof \"brought to\"",
+     "Me > Mila \"gave\"",
+     "Me > Veil \"gave\"",
+     "Ines > Box \"carried\"",
+     "Ines > Roof \"carried to\"",
+     "Me > Smoker \"lit\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mila held the smoker. Old Pell opened the hive. A bee landed on the veil.",
+    "reply": "I drew an arrow “held” from “Mila” to “Smoker”.\nGood detail to mention. Easy to picture straight away.\nFollowing you so far.\nHmm, a bee landed on the veil.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Mila",
+    "ms": 309,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof",
+     "Old Pell",
+     "Veil",
+     "Mila",
+     "Ines",
+     "Box",
+     "Smoker"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\"",
+     "Old Pell > Me \"taught\"",
+     "Old Pell > Veil \"brought\"",
+     "Old Pell > Roof \"brought to\"",
+     "Me > Mila \"gave\"",
+     "Me > Veil \"gave\"",
+     "Ines > Box \"carried\"",
+     "Ines > Roof \"carried to\"",
+     "Me > Smoker \"lit\"",
+     "Mila > Smoker \"held\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Turn Old Pell into a star.",
+    "reply": "I made “Old Pell” a star.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Old_20Pell ; draw-set target=$obj6 property=$p.shape value=$literal.star",
+    "ms": 195,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof",
+     "Old Pell (star)",
+     "Veil",
+     "Mila",
+     "Ines",
+     "Box",
+     "Smoker"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\"",
+     "Old Pell > Me \"taught\"",
+     "Old Pell > Veil \"brought\"",
+     "Old Pell > Roof \"brought to\"",
+     "Me > Mila \"gave\"",
+     "Me > Veil \"gave\"",
+     "Ines > Box \"carried\"",
+     "Ines > Roof \"carried to\"",
+     "Me > Smoker \"lit\"",
+     "Mila > Smoker \"held\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mila laughed at the bee. Mila filled the jar with honey. Ines tasted the honey.",
+    "reply": "I drew an arrow “tasted” from “Ines” to “Honey”.\nThat gives the conversation some real ground under it. How are you feeling about it all now?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Mila ; draw-sketch subject=$literal.Ines",
+    "ms": 308,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof",
+     "Old Pell (star)",
+     "Veil",
+     "Mila",
+     "Ines",
+     "Box",
+     "Smoker",
+     "Bee",
+     "Jar",
+     "Honey"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\"",
+     "Old Pell > Me \"taught\"",
+     "Old Pell > Veil \"brought\"",
+     "Old Pell > Roof \"brought to\"",
+     "Me > Mila \"gave\"",
+     "Me > Veil \"gave\"",
+     "Ines > Box \"carried\"",
+     "Ines > Roof \"carried to\"",
+     "Me > Smoker \"lit\"",
+     "Mila > Smoker \"held\"",
+     "Mila > Bee \"laughed at\"",
+     "Mila > Jar \"filled\"",
+     "Mila > Honey \"filled with\"",
+     "Ines > Honey \"tasted\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as a honeycomb.",
+    "reply": "I arranged the drawing as a honeycomb.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.honeycomb",
+    "ms": 204,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof",
+     "Old Pell (star)",
+     "Veil",
+     "Mila",
+     "Ines",
+     "Box",
+     "Smoker",
+     "Bee",
+     "Jar",
+     "Honey"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\"",
+     "Old Pell > Me \"taught\"",
+     "Old Pell > Veil \"brought\"",
+     "Old Pell > Roof \"brought to\"",
+     "Me > Mila \"gave\"",
+     "Me > Veil \"gave\"",
+     "Ines > Box \"carried\"",
+     "Ines > Roof \"carried to\"",
+     "Me > Smoker \"lit\"",
+     "Mila > Smoker \"held\"",
+     "Mila > Bee \"laughed at\"",
+     "Mila > Jar \"filled\"",
+     "Mila > Honey \"filled with\"",
+     "Ines > Honey \"tasted\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Now Mila waves at the bees every morning from the roof.",
+    "reply": "Now Mila waves at the bees every morning from the roof, you mentioned.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 183,
+    "nodes": [
+     "Me",
+     "Three beehives",
+     "Roof",
+     "Old Pell (star)",
+     "Veil",
+     "Mila",
+     "Ines",
+     "Box",
+     "Smoker",
+     "Bee",
+     "Jar",
+     "Honey"
+    ],
+    "arrows": [
+     "Me > Three beehives \"keep\"",
+     "Me > Roof \"keep on\"",
+     "Old Pell > Me \"taught\"",
+     "Old Pell > Veil \"brought\"",
+     "Old Pell > Roof \"brought to\"",
+     "Me > Mila \"gave\"",
+     "Me > Veil \"gave\"",
+     "Ines > Box \"carried\"",
+     "Ines > Roof \"carried to\"",
+     "Me > Smoker \"lit\"",
+     "Mila > Smoker \"held\"",
+     "Mila > Bee \"laughed at\"",
+     "Mila > Jar \"filled\"",
+     "Mila > Honey \"filled with\"",
+     "Ines > Honey \"tasted\""
+    ],
+    "profile": []
+   }
+  ],
+  [
+   {
+    "say": "I'm Ana. I pilot the small ferry across the bay.",
+    "reply": "That gives the conversation some real ground under it. Just a steady, ordinary day.\nI drew an arrow “pilot” from “Me” to “Small ferry” and an arrow “pilot across” from “Me” to “Bay”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nNow the sketch of things has a bit more shape. One busy hour can throw off a week.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Ana ; draw-sketch subject=$literal.I",
+    "ms": 184,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Fog covered the bay. My deckhand Rui rang the bell on the ferry. A boy named Leo and his dog Biscuit sat on the deck.",
+    "reply": "Fog covered the bay, heard.\nThere's room for more.\nI drew an arrow “sat on” from “Boy” to “Deck”.\nAlways worth knowing what sort of world someone is speaking from. What is the story behind that one?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.A_20boy",
+    "ms": 338,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Ana teal.",
+    "reply": "I can’t find “Ana” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Ana ; draw-ask problem=$issue.target",
+    "ms": 77,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Stop drawing what I say.",
+    "reply": "I will not draw from what you tell me. Say “draw what I say” to switch it back on.",
+    "status": "answer",
+    "calls": "draw-discussion revision=$rev",
+    "ms": 49,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Honestly, I could not see my own hand that day.",
+    "reply": "Yes, okay.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 126,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Draw what I say again.",
+    "reply": "I will draw what you tell me.",
+    "status": "answer",
+    "calls": "draw-discussion revision=$rev",
+    "ms": 48,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Dina lit the lamp on the pier. Biscuit barked at the lamp. I steered the ferry toward the lamp.",
+    "reply": "I drew an arrow “barked at” from “Biscuit” to “Lamp”.\nA neat little detail. How are you feeling about it all now?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Dina ; draw-sketch subject=$literal.Biscuit",
+    "ms": 426,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck",
+     "Dina",
+     "Lamp",
+     "Pier",
+     "Biscuit"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\"",
+     "Dina > Lamp \"lit\"",
+     "Dina > Pier \"lit on\"",
+     "Biscuit > Lamp \"barked at\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Turn Biscuit into a diamond.",
+    "reply": "I made “Biscuit” a diamond.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Biscuit ; draw-set target=$obj14 property=$p.shape value=$literal.diamond",
+    "ms": 131,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck",
+     "Dina",
+     "Lamp",
+     "Pier",
+     "Biscuit (diamond)"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\"",
+     "Dina > Lamp \"lit\"",
+     "Dina > Pier \"lit on\"",
+     "Biscuit > Lamp \"barked at\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Rui threw the rope to Dina. Dina tied the rope to the pier. Leo hugged Biscuit.",
+    "reply": "I drew an arrow “tied” from “Dina” to “Rope”.\nMakes sense — thanks for sharing that. Truth really does outrun fiction some days.\nI drew an arrow “hugged” from “Leo” to “Biscuit”.\nThat is an interesting detail. Nice when the pieces actually line up.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.to_20Dina anchor=$literal.rope ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.rope object=$literal.Dina prop=$literal.Rui_20threw ; reason-scope mode=$scope.world agent=$register.reason.subject anchor=$literal.rope ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.rope object=$literal.pier prop=$literal.tied ; draw-sketch subject=$literal.Rui ; draw-sketch subject=$literal.Dina ; draw-sketch subject=$literal.Leo",
+    "ms": 528,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck",
+     "Dina",
+     "Lamp",
+     "Pier",
+     "Biscuit (diamond)",
+     "Rui",
+     "Rope",
+     "Leo"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\"",
+     "Dina > Lamp \"lit\"",
+     "Dina > Pier \"lit on\"",
+     "Biscuit > Lamp \"barked at\"",
+     "Rui > Rope \"threw\"",
+     "Rui > Dina \"threw to\"",
+     "Dina > Rope \"tied\"",
+     "Leo > Biscuit \"hugged\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as a wave.",
+    "reply": "I arranged the drawing as a wave.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.wave",
+    "ms": 193,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck",
+     "Dina",
+     "Lamp",
+     "Pier",
+     "Biscuit (diamond)",
+     "Rui",
+     "Rope",
+     "Leo"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\"",
+     "Dina > Lamp \"lit\"",
+     "Dina > Pier \"lit on\"",
+     "Biscuit > Lamp \"barked at\"",
+     "Rui > Rope \"threw\"",
+     "Rui > Dina \"threw to\"",
+     "Dina > Rope \"tied\"",
+     "Leo > Biscuit \"hugged\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Leo walked down the pier with Biscuit, and we all breathed again.",
+    "reply": "I drew an arrow “walked” from “Leo” to “Pier”.\nPlain enough on the surface, yet worth hearing. What made you think of that just now?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Leo ; draw-sketch subject=$literal.we",
+    "ms": 176,
+    "nodes": [
+     "Me",
+     "Small ferry",
+     "Bay",
+     "Boy",
+     "Deck",
+     "Dina",
+     "Lamp",
+     "Pier",
+     "Biscuit (diamond)",
+     "Rui",
+     "Rope",
+     "Leo"
+    ],
+    "arrows": [
+     "Me > Small ferry \"pilot\"",
+     "Me > Bay \"pilot across\"",
+     "Boy > Deck \"sat on\"",
+     "Dina > Lamp \"lit\"",
+     "Dina > Pier \"lit on\"",
+     "Biscuit > Lamp \"barked at\"",
+     "Rui > Rope \"threw\"",
+     "Rui > Dina \"threw to\"",
+     "Dina > Rope \"tied\"",
+     "Leo > Biscuit \"hugged\"",
+     "Leo > Pier \"walked\""
+    ],
+    "profile": []
+   }
+  ],
+  [
+   {
+    "say": "I'm Gloria. I cook lunch for two hundred children at Hill Street School.",
+    "reply": "Clear enough, I'm following. Good to keep a clear head about it.\nI drew an arrow “cook” from “Me” to “Lunch”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nAlways worth knowing what sort of world someone is speaking from. How did all of that start in the first place?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Gloria ; draw-sketch subject=$literal.I",
+    "ms": 282,
+    "nodes": [
+     "Me",
+     "Lunch"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "The oven broke on pizza day. My helper Sam opened the oven. Sam found a burnt wire.",
+    "reply": "I drew an arrow “opened” from “Sam” to “Oven” and an arrow “found” from “Sam” to “Burnt wire”.\nNow the sketch of things has a bit more shape. What stands out most to you about it?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.wire anchor=$literal.found ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.Sam object=$literal.burnt_20wire prop=$literal.burnt ; draw-sketch subject=$literal.Sam",
+    "ms": 350,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "My heart sank, honestly.",
+    "reply": "You are feeling sank.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.feeling act=$act.write value=$literal.sank",
+    "ms": 95,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mr Patel carried his toolbox to the kitchen. Mr Patel checked the wire.",
+    "reply": "I drew an arrow “carried” from “Mr Patel” to “Toolbox”, an arrow “carried to” from “Mr Patel” to “Kitchen” and an arrow “checked” from “Mr Patel” to “Burnt wire”.\nGood to know. Good timing, too.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Mr_20Patel ; draw-sketch subject=$literal.Mr",
+    "ms": 267,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire",
+     "Mr Patel",
+     "Toolbox",
+     "Kitchen"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
+     "Mr Patel > Toolbox \"carried\"",
+     "Mr Patel > Kitchen \"carried to\"",
+     "Mr Patel > Burnt wire \"checked\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Mr Patel orange.",
+    "reply": "I made “Mr Patel” orange.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Mr_20Patel ; draw-set target=$obj9 property=$p.colour value=$literal.orange",
+    "ms": 123,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire",
+     "Mr Patel [orange]",
+     "Toolbox",
+     "Kitchen"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
+     "Mr Patel > Toolbox \"carried\"",
+     "Mr Patel > Kitchen \"carried to\"",
+     "Mr Patel > Burnt wire \"checked\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "A girl named Nora came to the kitchen. Nora wanted pizza. I put the big pot on the stove.",
+    "reply": "I drew an arrow “came to” from “Girl” to “Kitchen”.\nThat is an interesting detail. What else goes along with that?\nI drew an arrow “put” from “Me” to “Big pot” and an arrow “put on” from “Me” to “Stove”.\nGood to know, Gloria. Where does that leave things now?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.A_20girl ; reason-scope mode=$scope.world agent=$literal.on_20the_20stove anchor=$literal.on_20the_20stove ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.pot object=$literal.stove prop=$literal.big ; draw-sketch subject=$literal.I",
+    "ms": 403,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire",
+     "Mr Patel [orange]",
+     "Toolbox",
+     "Kitchen",
+     "Girl",
+     "Big pot",
+     "Stove"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
+     "Mr Patel > Toolbox \"carried\"",
+     "Mr Patel > Kitchen \"carried to\"",
+     "Mr Patel > Burnt wire \"checked\"",
+     "Girl > Kitchen \"came to\"",
+     "Me > Big pot \"put\"",
+     "Me > Stove \"put on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Sam cut the bread. I made soup in the big pot. Nora carried the tray to the hall.",
+    "reply": "I drew an arrow “cut” from “Sam” to “Bread”.\nGood detail to mention. Funny how fast a week changes its tune.\nI drew an arrow “made” from “Me” to “Soup”.\nMakes sense — thanks for sharing that. What else is on your mind about it?\nI drew an arrow “carried” from “Nora” to “Tray” and an arrow “carried to” from “Nora” to “Hall”.\nThat lays it out clearly. What comes next on that front?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Sam ; draw-sketch subject=$literal.I ; reason-scope mode=$scope.world agent=$register.reason.subject anchor=$literal.tray ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.tray object=$literal.hall prop=$register.reason.prev0 ; draw-sketch subject=$literal.Nora",
+    "ms": 424,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire",
+     "Mr Patel [orange]",
+     "Toolbox",
+     "Kitchen",
+     "Girl",
+     "Big pot",
+     "Stove",
+     "Bread",
+     "Soup",
+     "Nora",
+     "Tray",
+     "Hall"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
+     "Mr Patel > Toolbox \"carried\"",
+     "Mr Patel > Kitchen \"carried to\"",
+     "Mr Patel > Burnt wire \"checked\"",
+     "Girl > Kitchen \"came to\"",
+     "Me > Big pot \"put\"",
+     "Me > Stove \"put on\"",
+     "Sam > Bread \"cut\"",
+     "Me > Soup \"made\"",
+     "Nora > Tray \"carried\"",
+     "Nora > Hall \"carried to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Turn Nora into a hexagon.",
+    "reply": "I made “Nora” a hexagon.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Nora ; draw-set target=$obj25 property=$p.shape value=$literal.hexagon",
+    "ms": 163,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire",
+     "Mr Patel [orange]",
+     "Toolbox",
+     "Kitchen",
+     "Girl",
+     "Big pot",
+     "Stove",
+     "Bread",
+     "Soup",
+     "Nora (hexagon)",
+     "Tray",
+     "Hall"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
+     "Mr Patel > Toolbox \"carried\"",
+     "Mr Patel > Kitchen \"carried to\"",
+     "Mr Patel > Burnt wire \"checked\"",
+     "Girl > Kitchen \"came to\"",
+     "Me > Big pot \"put\"",
+     "Me > Stove \"put on\"",
+     "Sam > Bread \"cut\"",
+     "Me > Soup \"made\"",
+     "Nora > Tray \"carried\"",
+     "Nora > Hall \"carried to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mr Patel fixed the oven. Mrs Ade tasted the soup. Mrs Ade praised the bread.",
+    "reply": "I drew an arrow “fixed” from “Mr Patel” to “Oven”.\nPlain enough on the surface, yet worth hearing. There is a whole little world in that.\nMrs Ade praised the bread, all right.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Mr_20Patel",
+    "ms": 303,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire",
+     "Mr Patel [orange]",
+     "Toolbox",
+     "Kitchen",
+     "Girl",
+     "Big pot",
+     "Stove",
+     "Bread",
+     "Soup",
+     "Nora (hexagon)",
+     "Tray",
+     "Hall"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
+     "Mr Patel > Toolbox \"carried\"",
+     "Mr Patel > Kitchen \"carried to\"",
+     "Mr Patel > Burnt wire \"checked\"",
+     "Girl > Kitchen \"came to\"",
+     "Me > Big pot \"put\"",
+     "Me > Stove \"put on\"",
+     "Sam > Bread \"cut\"",
+     "Me > Soup \"made\"",
+     "Nora > Tray \"carried\"",
+     "Nora > Hall \"carried to\"",
+     "Mr Patel > Oven \"fixed\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as a sunflower.",
+    "reply": "I arranged the drawing as a sunflower.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.sunflower",
+    "ms": 191,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire",
+     "Mr Patel [orange]",
+     "Toolbox",
+     "Kitchen",
+     "Girl",
+     "Big pot",
+     "Stove",
+     "Bread",
+     "Soup",
+     "Nora (hexagon)",
+     "Tray",
+     "Hall"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
+     "Mr Patel > Toolbox \"carried\"",
+     "Mr Patel > Kitchen \"carried to\"",
+     "Mr Patel > Burnt wire \"checked\"",
+     "Girl > Kitchen \"came to\"",
+     "Me > Big pot \"put\"",
+     "Me > Stove \"put on\"",
+     "Sam > Bread \"cut\"",
+     "Me > Soup \"made\"",
+     "Nora > Tray \"carried\"",
+     "Nora > Hall \"carried to\"",
+     "Mr Patel > Oven \"fixed\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "The children called it the best soup day ever, and Nora still asks for it.",
+    "reply": "I'd like to hear more.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 149,
+    "nodes": [
+     "Me",
+     "Lunch",
+     "Sam",
+     "Oven",
+     "Burnt wire",
+     "Mr Patel [orange]",
+     "Toolbox",
+     "Kitchen",
+     "Girl",
+     "Big pot",
+     "Stove",
+     "Bread",
+     "Soup",
+     "Nora (hexagon)",
+     "Tray",
+     "Hall"
+    ],
+    "arrows": [
+     "Me > Lunch \"cook\"",
+     "Sam > Oven \"opened\"",
+     "Sam > Burnt wire \"found\"",
+     "Mr Patel > Toolbox \"carried\"",
+     "Mr Patel > Kitchen \"carried to\"",
+     "Mr Patel > Burnt wire \"checked\"",
+     "Girl > Kitchen \"came to\"",
+     "Me > Big pot \"put\"",
+     "Me > Stove \"put on\"",
+     "Sam > Bread \"cut\"",
+     "Me > Soup \"made\"",
+     "Nora > Tray \"carried\"",
+     "Nora > Hall \"carried to\"",
+     "Mr Patel > Oven \"fixed\""
+    ],
+    "profile": []
+   }
+  ],
+  [
+   {
+    "say": "I'm Ewan. I keep the lighthouse on Grey Point.",
+    "reply": "Always worth knowing what sort of world someone is speaking from. Nice when the pieces actually line up.\nI drew an arrow “keep” from “Me” to “Lighthouse” and an arrow “keep on” from “Me” to “Grey Point”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nA neat little detail. Where does that leave things now?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Ewan ; draw-sketch subject=$literal.I",
+    "ms": 143,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "My cat Pepper sleeps by the lamp. Marta brings the boat to Grey Point each week.",
+    "reply": "Your cat Pepper sleeps by the lamp, understood.\nI drew an arrow “brings” from “Marta” to “Boat”, an arrow “brings” from “Marta” to “Week” and an arrow “brings to” from “Marta” to “Grey Point”.\nThat is an interesting detail. What stands out most to you about it?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Marta",
+    "ms": 232,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Marta carried the basket to the lighthouse. Pepper stole a fish from the basket.",
+    "reply": "I drew an arrow “carried” from “Marta” to “Basket” and an arrow “carried to” from “Marta” to “Lighthouse”.\nMakes sense — thanks for sharing that. Good to keep a clear head about it.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.temporal agent=$literal.carried_20the_20basket anchor=$literal.Marta ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.basket object=$literal.lighthouse prop=$literal.lighthouse ; draw-sketch subject=$literal.Marta",
+    "ms": 341,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week",
+     "Basket"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\"",
+     "Marta > Basket \"carried\"",
+     "Marta > Lighthouse \"carried to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Pepper purple.",
+    "reply": "I can’t find “Pepper” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Pepper ; draw-ask problem=$issue.target",
+    "ms": 81,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week",
+     "Basket"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\"",
+     "Marta > Basket \"carried\"",
+     "Marta > Lighthouse \"carried to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "A storm hit the rocks. Pepper ran out of the lighthouse. I searched the rocks.",
+    "reply": "I drew an arrow “hit” from “Storm” to “Rocks”.\nThat lays it out clearly. Care to say a bit more on that?\nPepper ran out of the lighthouse, mhm.\nI drew an arrow “searched” from “Me” to “Rocks”.\nPlain enough on the surface, yet worth hearing. Who else had a front-row seat to that?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.A_20storm ; reason-scope mode=$scope.world agent=$literal.Pepper anchor=$literal.the ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.Pepper object=$literal.lighthouse prop=$literal.lighthouse ; draw-sketch subject=$literal.I",
+    "ms": 263,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week",
+     "Basket",
+     "Storm",
+     "Rocks"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\"",
+     "Marta > Basket \"carried\"",
+     "Marta > Lighthouse \"carried to\"",
+     "Storm > Rocks \"hit\"",
+     "Me > Rocks \"searched\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "I did not sleep at all that night.",
+    "reply": "Hmm, you did not sleep at all that night.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 80,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week",
+     "Basket",
+     "Storm",
+     "Rocks"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\"",
+     "Marta > Basket \"carried\"",
+     "Marta > Lighthouse \"carried to\"",
+     "Storm > Rocks \"hit\"",
+     "Me > Rocks \"searched\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Marta's son Finn came on the boat. Finn found Pepper under the boat.",
+    "reply": "Taking note.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$register.reason.subject anchor=$literal.Finn ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.Pepper object=$literal.boat prop=$literal.found",
+    "ms": 306,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week",
+     "Basket",
+     "Storm",
+     "Rocks"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\"",
+     "Marta > Basket \"carried\"",
+     "Marta > Lighthouse \"carried to\"",
+     "Storm > Rocks \"hit\"",
+     "Me > Rocks \"searched\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Turn Finn into a circle.",
+    "reply": "I can’t find “Finn” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Finn ; draw-ask problem=$issue.target",
+    "ms": 107,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week",
+     "Basket",
+     "Storm",
+     "Rocks"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\"",
+     "Marta > Basket \"carried\"",
+     "Marta > Lighthouse \"carried to\"",
+     "Storm > Rocks \"hit\"",
+     "Me > Rocks \"searched\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Finn carried Pepper to the lighthouse. I gave Pepper the last fish.",
+    "reply": "I drew an arrow “carried” from “Finn” to “Pepper” and an arrow “carried to” from “Finn” to “Lighthouse”.\nGood detail to mention. There is plenty to chew on there.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.temporal agent=$literal.Pepper_20to anchor=$literal.Finn ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.Finn object=$literal.lighthouse prop=$literal.lighthouse ; draw-sketch subject=$literal.Finn",
+    "ms": 301,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week",
+     "Basket",
+     "Storm",
+     "Rocks",
+     "Finn",
+     "Pepper"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\"",
+     "Marta > Basket \"carried\"",
+     "Marta > Lighthouse \"carried to\"",
+     "Storm > Rocks \"hit\"",
+     "Me > Rocks \"searched\"",
+     "Finn > Pepper \"carried\"",
+     "Finn > Lighthouse \"carried to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as a spiral.",
+    "reply": "I arranged the drawing as a spiral.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.spiral",
+    "ms": 154,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week",
+     "Basket",
+     "Storm",
+     "Rocks",
+     "Finn",
+     "Pepper"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\"",
+     "Marta > Basket \"carried\"",
+     "Marta > Lighthouse \"carried to\"",
+     "Storm > Rocks \"hit\"",
+     "Me > Rocks \"searched\"",
+     "Finn > Pepper \"carried\"",
+     "Finn > Lighthouse \"carried to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Now Pepper sleeps by the lamp again, on Finn's old scarf.",
+    "reply": "I'm right here, go on.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 122,
+    "nodes": [
+     "Me",
+     "Lighthouse",
+     "Grey Point",
+     "Marta",
+     "Boat",
+     "Week",
+     "Basket",
+     "Storm",
+     "Rocks",
+     "Finn",
+     "Pepper"
+    ],
+    "arrows": [
+     "Me > Lighthouse \"keep\"",
+     "Me > Grey Point \"keep on\"",
+     "Marta > Boat \"brings\"",
+     "Marta > Week \"brings\"",
+     "Marta > Grey Point \"brings to\"",
+     "Marta > Basket \"carried\"",
+     "Marta > Lighthouse \"carried to\"",
+     "Storm > Rocks \"hit\"",
+     "Me > Rocks \"searched\"",
+     "Finn > Pepper \"carried\"",
+     "Finn > Lighthouse \"carried to\""
+    ],
+    "profile": []
+   }
+  ],
+  [
+   {
+    "say": "I'm Ruth. I lead the choir at Saint Anne's.",
+    "reply": "Your name is Ruth.\nI drew an arrow “lead” from “Me” to “Choir” and an arrow “lead at” from “Me” to “Saint Anne 's”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nGood to know. Days that behave themselves deserve a small nod.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Ruth ; draw-sketch subject=$literal.I",
+    "ms": 163,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Hugo plays the organ. A key stuck during the first hymn. The organ howled through the church.",
+    "reply": "I drew an arrow “plays” from “Hugo” to “Organ”.\nPlain enough on the surface, yet worth hearing. How did that go down on your end?\nI drew an arrow “stuck during” from “Key” to “First hymn”.\nAlways worth knowing what sort of world someone is speaking from. What part stood out most to you?\nAlright then, the organ howled through the church.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Hugo ; draw-sketch subject=$literal.A_20key",
+    "ms": 207,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo",
+     "Organ",
+     "Key",
+     "First hymn"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Hugo green.",
+    "reply": "I made “Hugo” green.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Hugo ; draw-set target=$obj6 property=$p.colour value=$literal.green",
+    "ms": 94,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Stop drawing what I say.",
+    "reply": "I will not draw from what you tell me. Say “draw what I say” to switch it back on.",
+    "status": "answer",
+    "calls": "draw-discussion revision=$rev",
+    "ms": 54,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "I nearly laughed out loud, to be honest.",
+    "reply": "That lays it out clearly. An ordinary day has its own quiet charm.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.I",
+    "ms": 91,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Draw what I say again.",
+    "reply": "I will draw what you tell me.",
+    "status": "answer",
+    "calls": "draw-discussion revision=$rev",
+    "ms": 50,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Bea kept singing the hymn. Kofi ran to the vestry. Kofi brought a pencil to Hugo.",
+    "reply": "That gives the conversation some real ground under it. How did things end up settling?\nI drew an arrow “ran to” from “Kofi” to “Vestry”, an arrow “brought” from “Kofi” to “Pencil” and an arrow “brought to” from “Kofi” to “Hugo”.\nGood to know. What stands out most to you about it?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.Bea anchor=$literal.Bea ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.Bea object=$literal.hymn prop=$literal.kept_20singing ; draw-sketch subject=$literal.Bea ; reason-scope mode=$scope.temporal agent=$register.reason.subject anchor=$literal.Kofi ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.Kofi object=$literal.vestry prop=$register.reason.subject ; reason-scope mode=$scope.world agent=$literal.to anchor=$literal.Kofi ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.pencil object=$literal.Hugo prop=$register.reason.subject ; draw-sketch subject=$literal.Kofi",
+    "ms": 437,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn",
+     "Kofi",
+     "Vestry",
+     "Pencil"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
+     "Kofi > Vestry \"ran to\"",
+     "Kofi > Pencil \"brought\"",
+     "Kofi > Hugo \"brought to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Turn Ruth into a star.",
+    "reply": "I can’t find “Ruth” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Ruth ; draw-ask problem=$issue.target",
+    "ms": 110,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn",
+     "Kofi",
+     "Vestry",
+     "Pencil"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
+     "Kofi > Vestry \"ran to\"",
+     "Kofi > Pencil \"brought\"",
+     "Kofi > Hugo \"brought to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mr Lind opened the organ. Hugo freed the key with the pencil. The choir sang the hymn again.",
+    "reply": "I drew an arrow “opened” from “Mr Lind” to “Organ”.\nA neat little detail. No two days ever keep the same pace.\nI drew an arrow “freed” from “Hugo” to “Key” and an arrow “freed with” from “Hugo” to “Pencil”.\nGood to know, Ruth. What else goes along with that?\nI drew an arrow “sang” from “Choir” to “First hymn”.\nNow the sketch of things has a bit more shape. How are you feeling about it all now?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Mr_20Lind ; draw-sketch subject=$literal.Hugo ; draw-sketch subject=$literal.The_20choir",
+    "ms": 377,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn",
+     "Kofi",
+     "Vestry",
+     "Pencil",
+     "Mr Lind"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
+     "Kofi > Vestry \"ran to\"",
+     "Kofi > Pencil \"brought\"",
+     "Kofi > Hugo \"brought to\"",
+     "Mr Lind > Organ \"opened\"",
+     "Hugo > Key \"freed\"",
+     "Hugo > Pencil \"freed with\"",
+     "Choir > First hymn \"sang\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as a fan.",
+    "reply": "I arranged the drawing as a fan.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.fan",
+    "ms": 188,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn",
+     "Kofi",
+     "Vestry",
+     "Pencil",
+     "Mr Lind"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
+     "Kofi > Vestry \"ran to\"",
+     "Kofi > Pencil \"brought\"",
+     "Kofi > Hugo \"brought to\"",
+     "Mr Lind > Organ \"opened\"",
+     "Hugo > Key \"freed\"",
+     "Hugo > Pencil \"freed with\"",
+     "Choir > First hymn \"sang\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Bea gave Hugo the pencil as a prize, and it lives on the organ still.",
+    "reply": "Alright, with you.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 164,
+    "nodes": [
+     "Me",
+     "Choir",
+     "Saint Anne 's",
+     "Hugo [green]",
+     "Organ",
+     "Key",
+     "First hymn",
+     "Kofi",
+     "Vestry",
+     "Pencil",
+     "Mr Lind"
+    ],
+    "arrows": [
+     "Me > Choir \"lead\"",
+     "Me > Saint Anne 's \"lead at\"",
+     "Hugo > Organ \"plays\"",
+     "Key > First hymn \"stuck during\"",
+     "Kofi > Vestry \"ran to\"",
+     "Kofi > Pencil \"brought\"",
+     "Kofi > Hugo \"brought to\"",
+     "Mr Lind > Organ \"opened\"",
+     "Hugo > Key \"freed\"",
+     "Hugo > Pencil \"freed with\"",
+     "Choir > First hymn \"sang\""
+    ],
+    "profile": []
+   }
+  ],
+  [
+   {
+    "say": "I'm Lena. I play chess with my grandmother Vera every Sunday.",
+    "reply": "Your name is Lena.\nI drew an arrow “play” from “Me” to “Chess”, an arrow “play” from “Me” to “Sunday” and an arrow “play with” from “Me” to “Vera”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nThat lays it out clearly. An ordinary day has its own quiet charm.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Lena ; draw-sketch subject=$literal.I",
+    "ms": 211,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Vera set the board on the kitchen table. Vera gave me the white pieces.",
+    "reply": "I drew an arrow “set” from “Vera” to “Board”, an arrow “set on” from “Vera” to “Kitchen table”, an arrow “gave” from “Vera” to “Me” and an arrow “gave” from “Vera” to “White pieces”.\nQuiet kind of fact, the sort that actually says a lot. What made you think of that just now?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Vera",
+    "ms": 310,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera",
+     "Board",
+     "Kitchen table",
+     "White pieces"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Vera took my queen in six moves. I cried on the cushion.",
+    "reply": "Keep going.\nAlright, you cried on the cushion.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user",
+    "ms": 176,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera",
+     "Board",
+     "Kitchen table",
+     "White pieces"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "I was seven and very proud, you see.",
+    "reply": "Alright, with you.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 75,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera",
+     "Board",
+     "Kitchen table",
+     "White pieces"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Vera violet.",
+    "reply": "I made “Vera” violet.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Vera ; draw-set target=$obj6 property=$p.colour value=$literal.violet",
+    "ms": 116,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera [violet]",
+     "Board",
+     "Kitchen table",
+     "White pieces"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Vera showed me the knight. The knight jumps over the other pieces. I moved the knight across the board.",
+    "reply": "I drew an arrow “moved” from “Me” to “Knight” and an arrow “moved across” from “Me” to “Board”.\nClear enough, I'm following. Care to say a bit more on that?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.moved_20the_20knight anchor=$literal.I ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.knight object=$literal.board prop=$literal.moved ; draw-sketch subject=$literal.Vera ; draw-sketch subject=$literal.I",
+    "ms": 509,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera [violet]",
+     "Board",
+     "Kitchen table",
+     "White pieces",
+     "Knight"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\"",
+     "Vera > Knight \"showed\"",
+     "Me > Knight \"moved\"",
+     "Me > Board \"moved across\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "My brother Max watched from the door. Max hid the queen. Vera found the queen under the cushion.",
+    "reply": "I drew an arrow “watched from” from “Max” to “Door” and an arrow “hid” from “Max” to “Queen”.\nGood to know, Lena. Easy to see why.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$register.reason.subject anchor=$literal.Vera ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.queen object=$literal.cushion prop=$register.reason.subject ; draw-sketch subject=$literal.Max",
+    "ms": 412,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera [violet]",
+     "Board",
+     "Kitchen table",
+     "White pieces",
+     "Knight",
+     "Max",
+     "Door",
+     "Queen"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\"",
+     "Vera > Knight \"showed\"",
+     "Me > Knight \"moved\"",
+     "Me > Board \"moved across\"",
+     "Max > Door \"watched from\"",
+     "Max > Queen \"hid\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Turn Max into an ellipse.",
+    "reply": "I made “Max” an ellipse.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Max ; draw-set target=$obj19 property=$p.shape value=$literal.ellipse",
+    "ms": 155,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera [violet]",
+     "Board",
+     "Kitchen table",
+     "White pieces",
+     "Knight",
+     "Max (ellipse)",
+     "Door",
+     "Queen"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\"",
+     "Vera > Knight \"showed\"",
+     "Me > Knight \"moved\"",
+     "Me > Board \"moved across\"",
+     "Max > Door \"watched from\"",
+     "Max > Queen \"hid\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Vera took me to the park. Mr Harris set his clock on the stone table. I beat Mr Harris with the knight.",
+    "reply": "I drew an arrow “took to” from “Vera” to “Park”.\nPlain enough on the surface, yet worth hearing. How did that go down on your end?\nI drew an arrow “beat” from “Me” to “Mr Harris”.\nMakes sense — thanks for sharing that. What else is on your mind about it?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$register.reason.prev0 anchor=$literal.me ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.Vera object=$literal.park prop=$literal.Vera_20took ; draw-sketch subject=$literal.Vera ; reason-scope mode=$scope.world agent=$register.reason.prev1 anchor=$literal.stone ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.clock object=$literal.stone_20table prop=$literal.Harris ; draw-sketch subject=$literal.Mr_20Harris ; draw-sketch subject=$literal.I",
+    "ms": 671,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera [violet]",
+     "Board",
+     "Kitchen table",
+     "White pieces",
+     "Knight",
+     "Max (ellipse)",
+     "Door",
+     "Queen",
+     "Park",
+     "Mr Harris",
+     "Clock",
+     "Stone table"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\"",
+     "Vera > Knight \"showed\"",
+     "Me > Knight \"moved\"",
+     "Me > Board \"moved across\"",
+     "Max > Door \"watched from\"",
+     "Max > Queen \"hid\"",
+     "Vera > Park \"took to\"",
+     "Mr Harris > Clock \"set\"",
+     "Mr Harris > Stone table \"set on\"",
+     "Me > Mr Harris \"beat\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as a tree.",
+    "reply": "I arranged the drawing as a tree.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.tree",
+    "ms": 223,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera [violet]",
+     "Board",
+     "Kitchen table",
+     "White pieces",
+     "Knight",
+     "Max (ellipse)",
+     "Door",
+     "Queen",
+     "Park",
+     "Mr Harris",
+     "Clock",
+     "Stone table"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\"",
+     "Vera > Knight \"showed\"",
+     "Me > Knight \"moved\"",
+     "Me > Board \"moved across\"",
+     "Max > Door \"watched from\"",
+     "Max > Queen \"hid\"",
+     "Vera > Park \"took to\"",
+     "Mr Harris > Clock \"set\"",
+     "Mr Harris > Stone table \"set on\"",
+     "Me > Mr Harris \"beat\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Now I set the board for Vera every Sunday, and she still lets me play white.",
+    "reply": "I drew an arrow “lets” from “Mr Harris” to “Me”.\nAlways worth knowing what sort of world someone is speaking from. Good detail, that one.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.she",
+    "ms": 267,
+    "nodes": [
+     "Me",
+     "Chess",
+     "Sunday",
+     "Vera [violet]",
+     "Board",
+     "Kitchen table",
+     "White pieces",
+     "Knight",
+     "Max (ellipse)",
+     "Door",
+     "Queen",
+     "Park",
+     "Mr Harris",
+     "Clock",
+     "Stone table"
+    ],
+    "arrows": [
+     "Me > Chess \"play\"",
+     "Me > Sunday \"play\"",
+     "Me > Vera \"play with\"",
+     "Vera > Board \"set\"",
+     "Vera > Kitchen table \"set on\"",
+     "Vera > Me \"gave\"",
+     "Vera > White pieces \"gave\"",
+     "Vera > Knight \"showed\"",
+     "Me > Knight \"moved\"",
+     "Me > Board \"moved across\"",
+     "Max > Door \"watched from\"",
+     "Max > Queen \"hid\"",
+     "Vera > Park \"took to\"",
+     "Mr Harris > Clock \"set\"",
+     "Mr Harris > Stone table \"set on\"",
+     "Me > Mr Harris \"beat\"",
+     "Mr Harris > Me \"lets\""
+    ],
+    "profile": []
+   }
+  ],
+  [
+   {
+    "say": "I'm Dev. I run a bike repair stall by the canal.",
+    "reply": "Now the sketch of things has a bit more shape. Easy to see why.\nI drew an arrow “run” from “Me” to “Bike repair stall” and an arrow “run by” from “Me” to “Canal”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nThat gives the conversation some real ground under it. What made you think of that just now?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Dev ; draw-sketch subject=$literal.I",
+    "ms": 193,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "A girl named Joy wheeled her bike to the stall. The chain hung off the wheel.",
+    "reply": "I drew an arrow “wheeled” from “Girl” to “Bike” and an arrow “wheeled to” from “Girl” to “Bike repair stall”.\nClear enough, I'm following. What part stood out most to you?\nHmm okay, the chain hung off the wheel.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.bike anchor=$literal.her ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.bike object=$literal.stall prop=$literal.wheeled ; draw-sketch subject=$literal.A_20girl",
+    "ms": 230,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Joy put her jar of coins on the bench. I pushed the jar back to Joy.",
+    "reply": "Mm-kay.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.her_20jar_20of anchor=$literal.Joy ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.jar object=$literal.bench prop=$register.reason.subject",
+    "ms": 377,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Joy pink.",
+    "reply": "I can’t find “Joy” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Joy ; draw-ask problem=$issue.target",
+    "ms": 66,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "I showed Joy the chain. Joy fitted the chain on the wheel. Joy pumped the tyre.",
+    "reply": "I drew an arrow “fitted” from “Joy” to “Chain”, an arrow “fitted on” from “Joy” to “Wheel” and an arrow “pumped” from “Joy” to “Tyre”.\nThat is an interesting detail. Quiet craft, that sort of thing.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Joy",
+    "ms": 309,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike",
+     "Joy",
+     "Chain",
+     "Wheel",
+     "Tyre"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\"",
+     "Me > Joy \"showed\"",
+     "Me > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Her face was all oil and grin.",
+    "reply": "Go on, then.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 70,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike",
+     "Joy",
+     "Chain",
+     "Wheel",
+     "Tyre"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\"",
+     "Me > Joy \"showed\"",
+     "Me > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mrs Bell watched from the bakery. Mrs Bell brought bread to the stall.",
+    "reply": "Oh okay, Mrs Bell brought bread to the stall.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.Mrs_20Bell anchor=$literal.bread ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.bread object=$literal.stall prop=$register.reason.prev0",
+    "ms": 293,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike",
+     "Joy",
+     "Chain",
+     "Wheel",
+     "Tyre"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\"",
+     "Me > Joy \"showed\"",
+     "Me > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Turn Mrs Bell into a rectangle.",
+    "reply": "I can’t find “Mrs Bell” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Mrs_20Bell ; draw-ask problem=$issue.target",
+    "ms": 112,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike",
+     "Joy",
+     "Chain",
+     "Wheel",
+     "Tyre"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\"",
+     "Me > Joy \"showed\"",
+     "Me > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Joy's dad Arlo came to the canal. Arlo bought Joy a bell for the bike. Joy rode the bike along the canal.",
+    "reply": "I drew an arrow “came to” from “Arlo” to “Canal”, an arrow “bought” from “Arlo” to “Joy” and an arrow “bought” from “Arlo” to “Bell”.\nA neat little detail. Who else had a front-row seat to that?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$register.reason.prev0 anchor=$register.reason.subject ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.bike object=$literal.canal prop=$register.reason.prev1 ; draw-sketch subject=$literal.Arlo",
+    "ms": 422,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike",
+     "Joy",
+     "Chain",
+     "Wheel",
+     "Tyre",
+     "Arlo",
+     "Bell"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\"",
+     "Me > Joy \"showed\"",
+     "Me > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\"",
+     "Arlo > Canal \"came to\"",
+     "Arlo > Joy \"bought\"",
+     "Arlo > Bell \"bought\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as a hub.",
+    "reply": "I arranged the drawing as a hub.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.hub",
+    "ms": 167,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike",
+     "Joy",
+     "Chain",
+     "Wheel",
+     "Tyre",
+     "Arlo",
+     "Bell"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\"",
+     "Me > Joy \"showed\"",
+     "Me > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\"",
+     "Arlo > Canal \"came to\"",
+     "Arlo > Joy \"bought\"",
+     "Arlo > Bell \"bought\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Joy helps at the stall on Saturdays now, and she fixes chains faster than me.",
+    "reply": "She fixes chains faster than you, all right.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 146,
+    "nodes": [
+     "Me",
+     "Bike repair stall",
+     "Canal",
+     "Girl",
+     "Bike",
+     "Joy",
+     "Chain",
+     "Wheel",
+     "Tyre",
+     "Arlo",
+     "Bell"
+    ],
+    "arrows": [
+     "Me > Bike repair stall \"run\"",
+     "Me > Canal \"run by\"",
+     "Girl > Bike \"wheeled\"",
+     "Girl > Bike repair stall \"wheeled to\"",
+     "Me > Joy \"showed\"",
+     "Me > Chain \"showed\"",
+     "Joy > Chain \"fitted\"",
+     "Joy > Wheel \"fitted on\"",
+     "Joy > Tyre \"pumped\"",
+     "Arlo > Canal \"came to\"",
+     "Arlo > Joy \"bought\"",
+     "Arlo > Bell \"bought\""
+    ],
+    "profile": []
+   }
+  ],
+  [
+   {
+    "say": "I'm Hanna. I run the post office in Little Ford.",
+    "reply": "Makes sense — thanks for sharing that. Good days travel light.\nI drew an arrow “run” from “Me” to “Post office” and an arrow “run in” from “Me” to “Little Ford”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nThat gives the conversation some real ground under it. Funny how fast a week changes its tune.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Hanna ; draw-sketch subject=$literal.I",
+    "ms": 158,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "The river rose over the bridge. Mr Abel drove his tractor to the post office.",
+    "reply": "The river rose over the bridge, understood.\nI drew an arrow “drove” from “Mr Abel” to “Tractor” and an arrow “drove to” from “Mr Abel” to “Post office”.\nGood to know. What comes next on that front?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.temporal agent=$literal.Mr_20Abel anchor=$literal.tractor_20to ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.tractor object=$literal.post_20office prop=$literal.tractor ; draw-sketch subject=$literal.Mr_20Abel",
+    "ms": 226,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mr Abel filled the sandbags. A boy named Pip carried the sandbags to the door.",
+    "reply": "Ah okay, a boy named Pip carried the sandbags to the door.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 270,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Hanna yellow.",
+    "reply": "I can’t find “Hanna” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Hanna ; draw-ask problem=$issue.target",
+    "ms": 65,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "The water reached the school hall. Old Mrs Kerr sat alone in her cottage.",
+    "reply": "I drew an arrow “sat in” from “Old Mrs Kerr” to “Cottage”.\nQuiet kind of fact, the sort that actually says a lot. Care to say a bit more on that?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Old_20Mrs_20Kerr",
+    "ms": 234,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor",
+     "Old Mrs Kerr",
+     "Cottage"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\"",
+     "Old Mrs Kerr > Cottage \"sat in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mr Abel rowed the boat to the cottage. I held the lamp. Pip wrapped Mrs Kerr in a blanket.",
+    "reply": "I drew an arrow “rowed” from “Mr Abel” to “Boat” and an arrow “rowed to” from “Mr Abel” to “Cottage”.\nNow the sketch of things has a bit more shape. There is plenty to chew on there.\nI drew an arrow “held” from “Me” to “Lamp”.\nGood to know. Where does that leave things now?\nI drew an arrow “wrapped” from “Pip” to “Old Mrs Kerr” and an arrow “wrapped in” from “Pip” to “Blanket”.\nThat lays it out clearly. What part stood out most to you?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.Mr_20Abel ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Pip",
+    "ms": 301,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor",
+     "Old Mrs Kerr",
+     "Cottage",
+     "Boat",
+     "Lamp",
+     "Pip",
+     "Blanket"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
+     "Mr Abel > Boat \"rowed\"",
+     "Mr Abel > Cottage \"rowed to\"",
+     "Me > Lamp \"held\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
+     "Pip > Blanket \"wrapped in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "My boots filled with cold water, honestly.",
+    "reply": "Ah, all right.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 90,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor",
+     "Old Mrs Kerr",
+     "Cottage",
+     "Boat",
+     "Lamp",
+     "Pip",
+     "Blanket"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
+     "Mr Abel > Boat \"rowed\"",
+     "Mr Abel > Cottage \"rowed to\"",
+     "Me > Lamp \"held\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
+     "Pip > Blanket \"wrapped in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Mrs Kerr red.",
+    "reply": "I made “Old Mrs Kerr” red.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Mrs_20Kerr ; draw-set target=$obj10 property=$p.colour value=$literal.red",
+    "ms": 126,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor",
+     "Old Mrs Kerr [red]",
+     "Cottage",
+     "Boat",
+     "Lamp",
+     "Pip",
+     "Blanket"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
+     "Mr Abel > Boat \"rowed\"",
+     "Mr Abel > Cottage \"rowed to\"",
+     "Me > Lamp \"held\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
+     "Pip > Blanket \"wrapped in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mr Abel rowed the boat to the school hall. Mrs Kerr's dog Toby swam behind the boat. Pip pulled Toby into the boat.",
+    "reply": "Mr Abel rowed the boat to the school hall, gotcha.\nI left “Boat” and “Pip” as they were.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 132,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor",
+     "Old Mrs Kerr [red]",
+     "Cottage",
+     "Boat",
+     "Lamp",
+     "Pip",
+     "Blanket"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
+     "Mr Abel > Boat \"rowed\"",
+     "Mr Abel > Cottage \"rowed to\"",
+     "Me > Lamp \"held\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
+     "Pip > Blanket \"wrapped in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as a pyramid.",
+    "reply": "I arranged the drawing as a pyramid.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.pyramid",
+    "ms": 160,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor",
+     "Old Mrs Kerr [red]",
+     "Cottage",
+     "Boat",
+     "Lamp",
+     "Pip",
+     "Blanket"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
+     "Mr Abel > Boat \"rowed\"",
+     "Mr Abel > Cottage \"rowed to\"",
+     "Me > Lamp \"held\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
+     "Pip > Blanket \"wrapped in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mrs Kerr baked the whole village a cake when the river went down.",
+    "reply": "No rush, go on.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 171,
+    "nodes": [
+     "Me",
+     "Post office",
+     "Little Ford",
+     "Mr Abel",
+     "Tractor",
+     "Old Mrs Kerr [red]",
+     "Cottage",
+     "Boat",
+     "Lamp",
+     "Pip",
+     "Blanket"
+    ],
+    "arrows": [
+     "Me > Post office \"run\"",
+     "Me > Little Ford \"run in\"",
+     "Mr Abel > Tractor \"drove\"",
+     "Mr Abel > Post office \"drove to\"",
+     "Old Mrs Kerr > Cottage \"sat in\"",
+     "Mr Abel > Boat \"rowed\"",
+     "Mr Abel > Cottage \"rowed to\"",
+     "Me > Lamp \"held\"",
+     "Pip > Old Mrs Kerr \"wrapped\"",
+     "Pip > Blanket \"wrapped in\""
+    ],
+    "profile": []
+   }
+  ],
+  [
+   {
+    "say": "I'm Kemal. I drive the night bus, the number 9.",
+    "reply": "Your name is Kemal.\nI drew an arrow “drive” from “Me” to “Night bus”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nThat gives the conversation some real ground under it. What comes next on that front?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Kemal ; draw-sketch subject=$literal.I",
+    "ms": 144,
+    "nodes": [
+     "Me",
+     "Night bus"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "A brown dog got on the bus at Market Street. The dog sat under the back seat.",
+    "reply": "Take your time.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 189,
+    "nodes": [
+     "Me",
+     "Night bus"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "A student named Jun found the dog. Jun read the tag on the collar. The tag said Rosie.",
+    "reply": "Alright, the tag said Rosie.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.the_20collar anchor=$literal.tag ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.tag object=$literal.collar prop=$literal.tag ; reason-scope mode=$scope.world agent=$register.reason.subject anchor=$literal.tag ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.tag object=$literal.Rosie prop=$register.reason.subject",
+    "ms": 301,
+    "nodes": [
+     "Me",
+     "Night bus"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Kemal orange.",
+    "reply": "I can’t find “Kemal” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Kemal ; draw-ask problem=$issue.target",
+    "ms": 51,
+    "nodes": [
+     "Me",
+     "Night bus"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Ida gave Rosie a sandwich. Jun wrapped Rosie in the scarf.",
+    "reply": "I drew an arrow “wrapped” from “Jun” to “Rosie” and an arrow “wrapped in” from “Jun” to “Scarf”.\nNow the sketch of things has a bit more shape. Which bit surprised you the most?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.Rosie anchor=$literal.wrapped ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.Jun_20wrapped object=$literal.scarf prop=$register.reason.subject ; draw-sketch subject=$literal.Ida ; draw-sketch subject=$literal.Jun",
+    "ms": 237,
+    "nodes": [
+     "Me",
+     "Night bus",
+     "Ida",
+     "Rosie",
+     "Sandwich",
+     "Jun",
+     "Scarf"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\"",
+     "Ida > Rosie \"gave\"",
+     "Ida > Sandwich \"gave\"",
+     "Jun > Rosie \"wrapped\"",
+     "Jun > Scarf \"wrapped in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Nobody wanted to get off the bus that night.",
+    "reply": "Nobody wanted to get off the bus that night, okay then.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 107,
+    "nodes": [
+     "Me",
+     "Night bus",
+     "Ida",
+     "Rosie",
+     "Sandwich",
+     "Jun",
+     "Scarf"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\"",
+     "Ida > Rosie \"gave\"",
+     "Ida > Sandwich \"gave\"",
+     "Jun > Rosie \"wrapped\"",
+     "Jun > Scarf \"wrapped in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "I called the number on the tag. Mr Bryce answered the phone.",
+    "reply": "I drew an arrow “called” from “Me” to “Number”.\nAlways worth knowing what sort of world someone is speaking from. Easy to see why.\nOkay right, Mr Bryce answered the phone.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.I",
+    "ms": 173,
+    "nodes": [
+     "Me",
+     "Night bus",
+     "Ida",
+     "Rosie",
+     "Sandwich",
+     "Jun",
+     "Scarf",
+     "Number"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\"",
+     "Ida > Rosie \"gave\"",
+     "Ida > Sandwich \"gave\"",
+     "Jun > Rosie \"wrapped\"",
+     "Jun > Scarf \"wrapped in\"",
+     "Me > Number \"called\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Mr Bryce blue.",
+    "reply": "I can’t find “Mr Bryce” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Mr_20Bryce ; draw-ask problem=$issue.target",
+    "ms": 84,
+    "nodes": [
+     "Me",
+     "Night bus",
+     "Ida",
+     "Rosie",
+     "Sandwich",
+     "Jun",
+     "Scarf",
+     "Number"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\"",
+     "Ida > Rosie \"gave\"",
+     "Ida > Sandwich \"gave\"",
+     "Jun > Rosie \"wrapped\"",
+     "Jun > Scarf \"wrapped in\"",
+     "Me > Number \"called\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Mr Bryce waited at the depot. I drove the bus to the depot. Rosie jumped into the arms of Mr Bryce.",
+    "reply": "Well, understood.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.depot anchor=$literal.I ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.bus object=$literal.depot prop=$register.reason.prev0",
+    "ms": 369,
+    "nodes": [
+     "Me",
+     "Night bus",
+     "Ida",
+     "Rosie",
+     "Sandwich",
+     "Jun",
+     "Scarf",
+     "Number"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\"",
+     "Ida > Rosie \"gave\"",
+     "Ida > Sandwich \"gave\"",
+     "Jun > Rosie \"wrapped\"",
+     "Jun > Scarf \"wrapped in\"",
+     "Me > Number \"called\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as a ring.",
+    "reply": "I arranged the drawing as a ring.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.ring",
+    "ms": 122,
+    "nodes": [
+     "Me",
+     "Night bus",
+     "Ida",
+     "Rosie",
+     "Sandwich",
+     "Jun",
+     "Scarf",
+     "Number"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\"",
+     "Ida > Rosie \"gave\"",
+     "Ida > Sandwich \"gave\"",
+     "Jun > Rosie \"wrapped\"",
+     "Jun > Scarf \"wrapped in\"",
+     "Me > Number \"called\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Jun and Ida rode home smiling, and Rosie now rides the number 9 with Mr Bryce every Friday.",
+    "reply": "Rosie now rides the number 9 with Mr Bryce every Friday, then.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 183,
+    "nodes": [
+     "Me",
+     "Night bus",
+     "Ida",
+     "Rosie",
+     "Sandwich",
+     "Jun",
+     "Scarf",
+     "Number"
+    ],
+    "arrows": [
+     "Me > Night bus \"drive\"",
+     "Ida > Rosie \"gave\"",
+     "Ida > Sandwich \"gave\"",
+     "Jun > Rosie \"wrapped\"",
+     "Jun > Scarf \"wrapped in\"",
+     "Me > Number \"called\""
+    ],
+    "profile": []
+   }
+  ],
+  [
+   {
+    "say": "I'm Priya. I just started work at a small pottery in Wrenham.",
+    "reply": "Your name is Priya.\nI drew an arrow “started” from “Me” to “Work”. I draw what you tell me. Say “stop drawing what I say” to switch that off.\nAlways worth knowing what sort of world someone is speaking from. What stands out most to you about it?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; frame-set subject=$party.user field=$field.name act=$act.write value=$literal.Priya ; draw-sketch subject=$literal.I",
+    "ms": 210,
+    "nodes": [
+     "Me",
+     "Work"
+    ],
+    "arrows": [
+     "Me > Work \"started\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Gus owns the pottery. Gus gave me an apron. Wen showed me the wheel.",
+    "reply": "Do continue.\nSure okay, Wen showed you the wheel.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user",
+    "ms": 184,
+    "nodes": [
+     "Me",
+     "Work"
+    ],
+    "arrows": [
+     "Me > Work \"started\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "I threw my first bowl. The bowl collapsed on the wheel. Moth the cat watched from the shelf.",
+    "reply": "I drew an arrow “collapsed on” from “First bowl” to “Wheel”.\nThat is an interesting detail. Who else had a front-row seat to that?\nThe cat watched from the shelf, yeah.",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.The_20bowl",
+    "ms": 298,
+    "nodes": [
+     "Me",
+     "Work",
+     "First bowl",
+     "Wheel"
+    ],
+    "arrows": [
+     "Me > Work \"started\"",
+     "Me > First bowl \"threw\"",
+     "First bowl > Wheel \"collapsed on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Wen blue.",
+    "reply": "I can’t find “Wen” on the drawing, so I left that unchanged.",
+    "status": "answer",
+    "calls": "draw-find query=$literal.Wen ; draw-ask problem=$issue.target",
+    "ms": 61,
+    "nodes": [
+     "Me",
+     "Work",
+     "First bowl",
+     "Wheel"
+    ],
+    "arrows": [
+     "Me > Work \"started\"",
+     "Me > First bowl \"threw\"",
+     "First bowl > Wheel \"collapsed on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Stop drawing what I say.",
+    "reply": "I will not draw from what you tell me. Say “draw what I say” to switch it back on.",
+    "status": "answer",
+    "calls": "draw-discussion revision=$rev",
+    "ms": 38,
+    "nodes": [
+     "Me",
+     "Work",
+     "First bowl",
+     "Wheel"
+    ],
+    "arrows": [
+     "Me > Work \"started\"",
+     "Me > First bowl \"threw\"",
+     "First bowl > Wheel \"collapsed on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "I wanted to run home and hide, really.",
+    "reply": "Now the sketch of things has a bit more shape. No two days ever keep the same pace.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; draw-sketch subject=$literal.I",
+    "ms": 85,
+    "nodes": [
+     "Me",
+     "Work",
+     "First bowl",
+     "Wheel"
+    ],
+    "arrows": [
+     "Me > Work \"started\"",
+     "Me > First bowl \"threw\"",
+     "First bowl > Wheel \"collapsed on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Draw what I say again.",
+    "reply": "I will draw what you tell me.",
+    "status": "answer",
+    "calls": "draw-discussion revision=$rev",
+    "ms": 39,
+    "nodes": [
+     "Me",
+     "Work",
+     "First bowl",
+     "Wheel"
+    ],
+    "arrows": [
+     "Me > Work \"started\"",
+     "Me > First bowl \"threw\"",
+     "First bowl > Wheel \"collapsed on\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Wen pressed the clay with her thumbs. I threw a second bowl. Gus put the bowl in the kiln.",
+    "reply": "Mhm.\nI drew an arrow “put” from “Gus” to “Bowl” and an arrow “put in” from “Gus” to “Kiln”.\nThat lays it out clearly. Which bit surprised you the most?",
+    "status": "changed",
+    "calls": "dialog-reply choice=$speech.ack source=$user ; dialog-reply choice=$speech.ack source=$user ; reason-scope mode=$scope.world agent=$literal.put_20the anchor=$literal.bowl ; reason-assert rel=$rel.moves_to polarity=$mod.pos weight=$wt.all subject=$literal.bowl object=$literal.kiln prop=$literal.bowl ; draw-sketch subject=$literal.I ; draw-sketch subject=$literal.Gus",
+    "ms": 417,
+    "nodes": [
+     "Me",
+     "Work",
+     "First bowl",
+     "Wheel",
+     "Second bowl",
+     "Gus",
+     "Bowl",
+     "Kiln"
+    ],
+    "arrows": [
+     "Me > Work \"started\"",
+     "Me > First bowl \"threw\"",
+     "First bowl > Wheel \"collapsed on\"",
+     "Me > Second bowl \"threw\"",
+     "Gus > Bowl \"put\"",
+     "Gus > Kiln \"put in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Make Gus bigger.",
+    "reply": "I made “Gus” bigger.",
+    "status": "changed",
+    "calls": "draw-find query=$literal.Gus ; draw-scale target=$obj10 direction=$p.grow",
+    "ms": 96,
+    "nodes": [
+     "Me",
+     "Work",
+     "First bowl",
+     "Wheel",
+     "Second bowl",
+     "Gus",
+     "Bowl",
+     "Kiln"
+    ],
+    "arrows": [
+     "Me > Work \"started\"",
+     "Me > First bowl \"threw\"",
+     "First bowl > Wheel \"collapsed on\"",
+     "Me > Second bowl \"threw\"",
+     "Gus > Bowl \"put\"",
+     "Gus > Kiln \"put in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Arrange everything as an oval.",
+    "reply": "I arranged the drawing as an oval.",
+    "status": "changed",
+    "calls": "draw-all revision=$rev ; draw-layout members=$d1 axis=$literal.oval",
+    "ms": 121,
+    "nodes": [
+     "Me",
+     "Work",
+     "First bowl",
+     "Wheel",
+     "Second bowl",
+     "Gus",
+     "Bowl",
+     "Kiln"
+    ],
+    "arrows": [
+     "Me > Work \"started\"",
+     "Me > First bowl \"threw\"",
+     "First bowl > Wheel \"collapsed on\"",
+     "Me > Second bowl \"threw\"",
+     "Gus > Bowl \"put\"",
+     "Gus > Kiln \"put in\""
+    ],
+    "profile": []
+   },
+   {
+    "say": "Gus put my wonky bowl on the shelf, and Moth sleeps in it every afternoon.",
+    "reply": "Keep talking, I'm here.",
+    "status": "chat",
+    "calls": "dialog-reply choice=$speech.ack source=$user",
+    "ms": 139,
+    "nodes": [
+     "Me",
+     "Work",
+     "First bowl",
+     "Wheel",
+     "Second bowl",
+     "Gus",
+     "Bowl",
+     "Kiln"
+    ],
+    "arrows": [
+     "Me > Work \"started\"",
+     "Me > First bowl \"threw\"",
+     "First bowl > Wheel \"collapsed on\"",
+     "Me > Second bowl \"threw\"",
+     "Gus > Bowl \"put\"",
+     "Gus > Kiln \"put in\""
+    ],
+    "profile": []
+   }
+  ]
+ ],
+ "model": {
+  "mode": "textVSA",
+  "build": "54fc22eca8c55a42",
+  "joint": {
+   "version": "starts162",
+   "sha256": "10b91ffdd02e9e14c58feb298f760f1f15fb712e0f883e6754067383947dad72",
+   "bytes": 10025552,
+   "positions": 4096,
+   "partition": "boundary92",
+   "parameterRules": {
+    "name": true,
+    "property": true,
+    "arrow": true,
+    "size": true,
+    "lookup": true
+   },
+   "inputCondition": "input4",
+   "referenceSearch": "place111"
+  }
+ },
+ "errors": [],
+ "titles": [
+  "hive",
+  "ferry",
+  "oven",
+  "lighthouse",
+  "organ",
+  "chess",
+  "bikes",
+  "flood",
+  "nightbus",
+  "pottery"
+ ]
+}

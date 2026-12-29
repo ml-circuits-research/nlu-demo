@@ -1,8 +1,8 @@
 export default {
-  "release": "fd6e34bfee1320fd",
+  "release": "408d5c94a213003a",
   "active": {
     "textVSA": {
-      "name": "twice-textVSA-6317a9b64cd4",
+      "name": "twice-textVSA-10b91ffdd02e",
       "mode": "textVSA",
       "arm": "typed",
       "variant": "twice",
@@ -62,9 +62,9 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "textVSA · 6.6.185 · syntacticChunker · place111",
-      "bytes": 10025946,
-      "sha256": "6317a9b64cd491a990146f965a02efba0139611e620dbd6343f7fab817d9f783"
+      "label": "textVSA · 6.7.186 · syntacticChunker · place111",
+      "bytes": 10025552,
+      "sha256": "10b91ffdd02e9e14c58feb298f760f1f15fb712e0f883e6754067383947dad72"
     },
     "wireVSS": {
       "name": "twice-wireVSS-596a89a0a114",
@@ -120,7 +120,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.6.185 · cutter-r3 · place111",
+      "label": "wireVSS · 6.7.186 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     },
@@ -178,7 +178,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.6.185 · cutter-r3 · place111",
+      "label": "toolVSS · 6.7.186 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
@@ -241,7 +241,7 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.6.185 · syntacticChunker",
+      "label": "toolLLM · FunctionGemma 270M · 6.7.186 · syntacticChunker",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
@@ -308,7 +308,7 @@ export default {
     "reference-forms.json": "2bba16a3b8bab3a8dcb6b9617932896905b7fc63dcf487c9959cf87dce23dfbd",
     "twice-wireVSS-596a89a0a114.zip": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643",
     "twice-toolVSS-bab9d03d9ab6.zip": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e",
-    "twice-textVSA-6317a9b64cd4.zip": "6317a9b64cd491a990146f965a02efba0139611e620dbd6343f7fab817d9f783",
+    "twice-textVSA-10b91ffdd02e.zip": "10b91ffdd02e9e14c58feb298f760f1f15fb712e0f883e6754067383947dad72",
     "shown-words.json": "e807868eed25f174c894cf041c11012d65ac76b51e0db3054ae7a568ebb5fdd4",
     "shown-words-09e293b8586c.json": "09e293b8586c4dba3eee62091251455defaa5088c2147182901433b071095154",
     "cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c",
@@ -318,8 +318,8 @@ export default {
     "smalltalk-labels.json": "cef60a832351671fcae416e6b1f125c5a09cd47a616c372c77bf167e22792bfe",
     "smalltalk-axes.json": "20b6e5db9979a7e79392c73a5f4403fe538db723d04fe0fe1e582a22ade3ab93",
     "twice-smallTalk-ae3ef9dbfd82.zip": "ae3ef9dbfd8218aeb1944afa6dfe84616886b3b583c0a7798a05785c5da30ff7",
-    "twice-reasoning-96fff6b497cc.zip": "96fff6b497cc740f61fd6253f5c96a0f34a678c65cd8463cc476cab98d32a200",
-    "commonsense.json.gz": "83bf90992b82964ed66bc55b66f59487daff7bd4751667361f626f4b195fbba9"
+    "twice-reasoning-b2ec34ef3bda.zip": "b2ec34ef3bdaebac8f3f7cc36ee2e3a8712eb66bc4f964c200b4aeecb9282f0d",
+    "commonsense.json.gz": "ebba6fb35093bdc6e7dd24fb1b03653436a76ed4b530ea0c78b86e31496b6469"
   },
   "gemma": {
     "name": "toolLLM · modified FunctionGemma 270M",
@@ -389,17 +389,17 @@ export default {
     "axes": "smalltalk-axes.json"
   },
   "reasoning": {
-    "name": "twice-reasoning-96fff6b497cc",
-    "file": "twice-reasoning-96fff6b497cc.zip",
-    "sha256": "96fff6b497cc740f61fd6253f5c96a0f34a678c65cd8463cc476cab98d32a200",
-    "bytes": 4253922,
+    "name": "twice-reasoning-b2ec34ef3bda",
+    "file": "twice-reasoning-b2ec34ef3bda.zip",
+    "sha256": "b2ec34ef3bdaebac8f3f7cc36ee2e3a8712eb66bc4f964c200b4aeecb9282f0d",
+    "bytes": 4271659,
     "dataset": "78eb0c31847afb151e076d5f733351c68558e85088afc210a92611fcc67d297c",
     "labels": "smalltalk-labels.json",
     "axes": "smalltalk-axes.json"
   },
   "commonsense": {
     "file": "commonsense.json.gz",
-    "sha256": "83bf90992b82964ed66bc55b66f59487daff7bd4751667361f626f4b195fbba9",
-    "bytes": 380907
+    "sha256": "ebba6fb35093bdc6e7dd24fb1b03653436a76ed4b530ea0c78b86e31496b6469",
+    "bytes": 379847
   }
 }

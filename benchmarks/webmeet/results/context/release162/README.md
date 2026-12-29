@@ -2,7 +2,64 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**Version 6.6.185**, published on 29 December (build `a6b9cb74deafc475`, site `20453202c4e3101c…`); **textVSA** is the default model a visitor starts with (`textvsa-v48-soup70`, `6317a9b64cd4…`), delegating non-drawing chat turns to **reasoning** (`reason-s9-pass8`, `96fff6b497cc…`) with **commonsense** (`83bf90992b82…`), then **smallTalk** (`smalltalk-p189-pass8`, `ae3ef9dbfd82…`). Earlier builds: 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, or `commonsense` (owner decision, 29 Dec 2026).
+**Version 6.7.186**, published on 29 December (build `54fc22eca8c55a42`, site `02793ee047155712…`); **textVSA** is the default model a visitor starts with (`textvsa-v49-soup50`, `10b91ffdd02e…`), delegating non-drawing chat turns to **reasoning** (`reason-s11-soup35`, `b2ec34ef3bda…`) with **commonsense** (`ebba6fb35093…`, `50,020` triples, `0/80` non-human words classified as `person`), then **smallTalk** (`smalltalk-p189-pass8`, `ae3ef9dbfd82…`). Earlier builds: 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, or `commonsense` (owner decision, 29 Dec 2026).
+
+## 6.7.186, 29 December
+
+**Pinned commits:** `soplang-nlu` `f83704a5`, `symbolic-spell` `f2c2304`, `sop-llm-dataset` `2042e871`, `wireVM-webmeet` `71949c9c`.
+
+### 4-Module Cortical VSA Architecture (initial Chat download: 28.0 MB, zero `rVSS`/`brainVSS`)
+
+| Module | Role | Staged asset | Bytes | SHA-256 | Delegation / threshold |
+| --- | --- | --- | ---: | --- | --- |
+| `syntacticChunker` | Cuts messages into independent parts & emits `syntactic-chunk` wires | `nlu/chunker-i8.sc.gz` | 9,108,662 | `cd2d8b473b84…` | Always runs first on `textVSA`/`toolLLM`/`apiLLM` |
+| `textVSA` | Pure-drawing policy & shared DistilBERT-derived lexical table (`said`) | `twice-textVSA-10b91ffdd02e.zip` | 10,025,552 | `10b91ffdd02e…` | `textvsa-v49-soup50` (50/50 soup of `v48-soup70` + `v49-pass2`) |
+| `reasoning` | Syllogisms, taxonomy, identity lookups, calc & counterfactuals (`tool.reason-*`) | `twice-reasoning-b2ec34ef3bda.zip` | 4,271,659 | `b2ec34ef3bda…` | `reason-s11-soup35` (65% `s9` + 35% `s11-p6`), `defaultReasonSure = 0.03` |
+| `smallTalk` | Greetings, visitor facts, remarks & story sketches (`tool.draw-sketch`) | `twice-smallTalk-ae3ef9dbfd82.zip` | 4,204,025 | `ae3ef9dbfd82…` | `smalltalk-p189-pass8`, `sure = 0.24`, `sureTopic = 0.18`, `sureFact = 0.10`, `sureAbout = 0.15` |
+| `commonsense` | Gzip-compressed taxonomic & commonsense triple graph (`50,020` triples) | `commonsense.json.gz` | 379,847 | `ebba6fb35093…` | Loaded only when `reasoning` is active (`0/80` `person` hits) |
+
+### Key fixes in 6.7.186 (Review #4)
+
+- **Commonsense taxonomy hygiene (`build-commonsense.py`, `solver.mjs`):** broadened `HUMAN_SINKS` (`artist`, `musician`, `actress`, `painter`, `writer`, `conductor`, `inventor`, etc.), removed wrong-sense WordNet/ConceptNet homonym edges (`("wood","actress")`, `("wood","conductor")`, `("wood","writer")`, `("thrush","singer")`, `("singer","inventor")`, `("hawk","militarist")`, `("bear","investor")`, `("substance","capital")`, `("capital","character")`), and added biological disjointness pairs (`bird/fish/reptile/plant/insect/canine/feline/equine/bovine/ungulate` vs `human/person`). Everyday non-human taxonomy test dropped from `36/80` to **`0/80` classified as `person`** (`>=66/80` right kind, `dog`/`bus` → `no`, `trout` → `yes`). Also stopped stemming known `cs.terms` (`hammer → ham`), superseded earlier-turn `made_of`/`at_loc` facts on updates, prioritized session `at_loc` over generic habitat, and worded `wt.some`/`wt.most` accurately (`"some bakers are rich"`, `"Yes, probably"`).
+- **Comma-safe paired negated arrow ends (`negation.mjs`):** propagated negation across bare markers in paired `"not from Harbor to Intake"` phrases so `Intake` is blocked while shared `Harbor` stays free, guarded by pause/comma boundaries so `"Connect from Cache, not from Harbor, to Intake."` keeps `Intake` free.
+- **`pack-talk.mjs` Astra §1 parity fix + `reason-s11-soup35`:** fixed `resolveReasonCalls` to pass raw `wireText(...)` into `applyReasonAssert` and advance `lastSubject` across `reason-assert`/`kb`/`query`; fixed `advanceSession` with `ensureReasonState`. Audited across `200` multi-turn conversations (`592` turns, `630` `register.reason.*` registers): **`0` mismatches**. Regenerated `reasoning-v9-188` (`5,227` convs, `480` distinct Category E property-memory, `360` multiclause/named-person, `1,500` unasked-field-lookup + `300` multi-known-lookup, `0` eval overlap). `reason-s11` trained at `RATE=0.0003`; promoting `reason-s11-soup35` (`65% s9 + 35% s11-p6`) raises `5×5` probe **`11/20 → 14/20`**, `heldout` **`295/316 → 300/316 (94.9%)`**, `coh308` wrong **`47 → 30`**, `D_deductive_chains` **`55/58 → 57/58 (98.3%)`**, `coh600-del` **`339/600 → 355/600 (59.2%)`** (`F`: `42 → 56`), while `knowledge163` delegated is `171/202` (vs `176/202`).
+- **`textvsa-precision189` v2 + `textvsa-v49-soup50`:** fixed `all-except` encoding in `encode-precision189-draw.mjs` (`neg`: `959 → 1,179/1,200`, `0` `indexOf` crashes), verified shuffled board IDs (`obj1` share: `polite 23.0%`, `neg 20.1%`), removed `op_move_ask`, added `600` comparison/superlative delegation rows (`0` eval overlap). Promoting `textvsa-v49-soup50` (50/50 soup of `v48-soup70` + `v49-pass2`, identical `said.sha256` `d97c1cc87148…`) sets a new `compare3` whole-drawing record (**`826/1,049 = 78.7%`**), improves `edits` (`94.7% → 95.0%`), `heldout-wordings` (`72.8% → 73.9%`), `place` (`95.6% → 97.8%`), `eval-s3 heldout --full-page` (**`269/316 → 279/316 = 88.3%, 6/6 mandatory`** — fixing `"Can a terrier photosynthesize?"`), and keeps `0/89` excluded nodes changed on negations.
+
+### Comparison: `6.6.185` → `6.7.186`
+
+| Suite (exact mode) | Metric | 6.6.185 | **6.7.186** | Delta |
+| --- | --- | ---: | ---: | ---: |
+| `compare3` whole drawings (1,049) | Exact drawing | 821 (78.3%) | **826 (78.7%)** | **+0.5%** |
+| `compare3` a node lost (1,049) | Lost | 3 (0.3%) | **3 (0.3%)** | 0.0% |
+| `compare3` edits (300) | Exact | 284 (94.7%) | **285 (95.0%)** | **+0.3%** |
+| `compare3` rare ops (325) | Exact | 282 (86.8%) | **281 (86.5%)** | -0.3% |
+| `compare3` arrow ends (272) | Exact | 219 (80.5%) | **216 (79.4%)** | -1.1% |
+| `compare3` negations (89) | Exact / excl. changed | 77 (86.5%) / 0 | **77 (86.5%) / 0** | 0.0% |
+| `compare3` heldout-wordings (261) | Exact | 190 (72.8%) | **193 (73.9%)** | **+1.1%** |
+| `compare3` turns (160) / refs (160) | Exact | 135 / 102 | **136 / 104** | **+1 / +2** |
+| `probes` place (45) / all-but-one (16) | Exact / lost | — | **44 (97.8%) / 0 lost** | — |
+| `kept` round17 (457) / before-round14 (1,918) | Exact | 346 / 1,745 | **341 / 1,742** (`0` destr.) | -5 / -3 |
+| `eval-s3` `heldout` (316, **delegated**) | Verdict (mand.) | 298 (94.3%) | **300 (94.9%, 6/6)** | **+0.6%** |
+| `eval-s3` `heldout` (316, **`--full-page`**) | Verdict (mand.) | 269 (85.1%, 5/6) | **279 (88.3%, 6/6)** | **+3.2%** |
+| `knowledge163` (202, **delegated**) | Exact `(find,get,val)` | 177 (87.6%) | **171 (84.7%)** | -2.9% |
+| `knowledge163` (202, **`--full-page`**) | Exact `(find,get,val)` | 167 (82.7%) | **167 (82.7%)** | 0.0% |
+| `coherence-308` (**delegated**) — Cat E is **session property memory** | Right / wrong | 164 (53.2%) / 47 | **161 (52.3%) / 30** | **-17 wrong** (`D=57/58=98.3%`, `E=0/32`) |
+| `coherence-308` (**`--mode full-page`**) — Cat E is **session property memory** | Right / wrong / `drawQ` | 144 (46.8%) / 34 / 24 | **144 (46.8%) / 27 / 23** | **-7 wrong**, `A=52/72`, `D=57/58` |
+| `coherence-wide-600` (**delegated**) — Cat E is **KB lookup** | Right / wrong | 339 (56.5%) / 65 | **355 (59.2%) / 52** | **+2.7%**, `F=56/70`, `E=75/80` |
+| `coherence-wide-600` (**`--mode full-page`**) — Cat E is **KB lookup** | Right / wrong | — | **330 (55.0%) / 49** | `E=75/80 (93.8%)` |
+| `5×5` `(told X, asked unknown Y)` probe (20) | Refused w/o leak | 11/20 (55.0%) | **14/20 (70.0%)** | **+15.0%** (`s11-p6` raw: `17/20`) |
+| Chromium `replay-run.mjs` (`MODEL=textVSA`, `browser-textVSA-186.json`) | 10 story demos / 110 msgs | 10/10, 115n/113a, 0 err | **10/10, 115n/113a, 0 err, 0 empty, 0 ref, 207.2 ms/msg** | clean |
+| `wireVM-webmeet` `npm test` | Audits + tests + catalog | 517/517 + 9/9 + 95 | **519/519 + 9/9 + 95** | +2 tests |
+
+**Note on Category E:** `coherence-308` Category E (`0/32`) tests multi-turn **session property memory** (different objects/materials/locations updated across turns), whereas `coherence-wide-600` Category E (`75/80 = 93.8%`) tests **KB lookup** (legs/young of animals). They measure distinct capabilities and are reported separately.
+
+**Known honest limitations (verified in live Chromium `smoke-186b`):**
+- On single-turn `"Is a dog a person?"` and `"Is a trout a fish?"`, `reasoning` deferred (`opMargin < 0.03` / `frame-confirm`), so live chat returned `"I don’t know that yet."` via `smallTalk:tool.frame-confirm`, even though `commonsense.json.gz` + `solver.mjs` return `No` / `Yes` on all 24/24 unit tests (`Is a bus a person?`, `Can a terrier photosynthesize?`, `Is a hammer a tool?`, and `teachers/singers/artists` all pass live).
+- `reason-s11-pass6` alone reached `17/20` on the `5×5` probe (`85.0%`), but regressed `knowledge163` (`176 → 158/202`); `reason-s11-soup35` balances `14/20` (`70.0%`, `job → city` among the 6 remaining pairs) with `300/316` `heldout` and `355/600` `coh600`.
+- `coherence-308` Category E (session property memory) remains `0/32` under `reason-s11-soup35` (while `pass6` alone scored `1/32`).
+- `tests/support.test.mjs` (pre-existing `blend86`-era test) still fails as noted in `6.6.185`.
+
+Artifacts copied beside this file: `stage-186.json` and `browser-textVSA-186.json`.
 
 ## 6.6.185, 29 December
 
