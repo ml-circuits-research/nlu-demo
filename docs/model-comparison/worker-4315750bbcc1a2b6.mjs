@@ -1,13 +1,13 @@
-import {activeMemory} from './wire-1c628c2514089bcc/model-comparison/wireVMTools/common/state.mjs'
+import {activeMemory} from './wire-4315750bbcc1a2b6/model-comparison/wireVMTools/common/state.mjs'
 import {committedReplies} from './committed-replies.mjs?v=4994ad871d98aaa8'
 import {confirmModelReset} from './reset-consent.mjs?v=763f9fba14dc56f7'
-import {loadPolicy} from './wire-1c628c2514089bcc/model-comparison/loader.mjs?v=70d41cf2a977ee77'
-import manifest from './wire-1c628c2514089bcc/build/manifest.mjs?v=6a01bdf954dbe185'
-import {verified} from './wire-1c628c2514089bcc/model-comparison/wireVMTools/common/knowledge-context.mjs'
-import {initial,start} from './wire-1c628c2514089bcc/model-comparison/wireVMTools/diagram/scene.mjs'
-import {render} from './wire-1c628c2514089bcc/model-comparison/wireVMTools/diagram/svg.mjs'
-import {get,reading,serialize} from './wire-1c628c2514089bcc/model-comparison/wireVMTools/common/wires.mjs'
-import {evidence} from './wire-1c628c2514089bcc/model-comparison/wireVMTools/common/inference.mjs'
+import {loadPolicy} from './wire-4315750bbcc1a2b6/model-comparison/loader.mjs?v=70d41cf2a977ee77'
+import manifest from './wire-4315750bbcc1a2b6/build/manifest.mjs?v=f8a369e9f9258b12'
+import {verified} from './wire-4315750bbcc1a2b6/model-comparison/wireVMTools/common/knowledge-context.mjs'
+import {initial,start} from './wire-4315750bbcc1a2b6/model-comparison/wireVMTools/diagram/scene.mjs'
+import {render} from './wire-4315750bbcc1a2b6/model-comparison/wireVMTools/diagram/svg.mjs'
+import {get,reading,serialize} from './wire-4315750bbcc1a2b6/model-comparison/wireVMTools/common/wires.mjs'
+import {evidence} from './wire-4315750bbcc1a2b6/model-comparison/wireVMTools/common/inference.mjs'
 
 const stage=message=>postMessage({stage:message})
 let runtime,model,engine,chunker,toReading,nlu,state
@@ -25,9 +25,9 @@ async function boot(key,api,limits){
   if(chunkerSpec){
     const fetchAsset=async path=>verified(await (await fetch('./build/'+path+'?v='+files[path].slice(0,12))).arrayBuffer(),files[path])
     const [{loadChunker},{messageReading},{parse:parseSOP},chunkerBytes,wasmBytes]=await Promise.all([
-      import('./wire-1c628c2514089bcc/build/nlu/chunker.mjs?v=640e2faefdc5d7b8'),
-      import('./wire-1c628c2514089bcc/model-comparison/models/common/chunker-reading.mjs?v=b0941731ed9f13ea'),
-      import('./wire-1c628c2514089bcc/model-comparison/wireVMTools/common/parser.mjs?v=de672c4b40ba342d'),
+      import('./wire-4315750bbcc1a2b6/build/nlu/chunker.mjs?v=640e2faefdc5d7b8'),
+      import('./wire-4315750bbcc1a2b6/model-comparison/models/common/chunker-reading.mjs?v=b0941731ed9f13ea'),
+      import('./wire-4315750bbcc1a2b6/model-comparison/wireVMTools/common/parser.mjs?v=de672c4b40ba342d'),
       fetchAsset(chunkerSpec.file),fetchAsset('kernels.wasm')
     ])
     chunker=await loadChunker(chunkerBytes,{wasm:wasmBytes})
@@ -36,7 +36,7 @@ async function boot(key,api,limits){
   }else{
     const path='nlu/rvss.zip'
     const [mod,bytes]=await Promise.all([
-      import('./wire-1c628c2514089bcc/build/nlu/soplang-nlu.mjs?v=fff88f4ea3746113'),
+      import('./wire-4315750bbcc1a2b6/build/nlu/soplang-nlu.mjs?v=fff88f4ea3746113'),
       (await fetch('./build/'+path+'?v='+files[path].slice(0,12))).arrayBuffer()
     ])
     nlu=mod

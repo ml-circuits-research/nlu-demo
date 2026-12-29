@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=5bc7e8f57b711b2f'
+import manifest from './build/manifest.mjs?v=b6bef06b91bae1da'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -14,7 +14,7 @@ async function load(name) {
 }
 export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',api,limits) {
   if(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)){
-    const candidate=await import('./model-comparison/wire-1c628c2514089bcc/session.mjs?v=c5bfe8f83d0ed53e')
+    const candidate=await import('./model-comparison/wire-4315750bbcc1a2b6/session.mjs?v=5cd88d46b4f5cacd')
     return candidate.createSession(reader,spelling,stage,mode,api,limits)
   }
   const external=mode==='apiLLM'

@@ -8,17 +8,17 @@ import {inventory} from '../staging99/release.mjs'
 
 const pages=resolve(import.meta.dirname,'../../docs')
 // The build that was checked, the site it replaces, and the archive of the policy.
-const version='6a1db7f189fe44d3'
-const site='ada17452b6db98e7497461d2989d00251ff3631fa748eb8e3117431ae978e1f1'
+const version='70bdca686e1a1902'
+const site='1239f5f6e03d97a8fea879fbff7b0b5e458574f5a00dcb828f8da6d1c6f4b2bc'
 const baseline='b2b5a34caa5f99f11684037df1fdce7c03e2a593562d0c384d9450819a2d938d'
-const sources='2a6dd2a87fc6b612c4e93eff560f700ca9131e77d2a0a1fa4ed2d583ce0cd1d8'
+const sources='6037a0a0146789c7e4597296e59ae2d5f62f95aa7490c345d304bc629b14ff49'
 const weights='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 // toolVSS of the settings and of the comparison.
 const toolWeights='bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e'
 // The models that write the call as one VSA vector: the hash of each one's weights.
 const vectorWeights={textVSA:'aae3c58968aedd856dbc5b4161c6eabc93e1a0283fc6851aa645dfa1c1707d06'}
-// The build that the site may hold when this one is activated: 6.12.191, of 29 December.
-const previous={site:'3983feff9060e1e0fc44e44df43750e8de240dad7bd739c3039dc3abb35b3036',retired:['wire-bde5743d77ebfa7f','worker-bde5743d77ebfa7f.mjs']}
+// The build that the site may hold when this one is activated: 6.13.192, of 29 December.
+const previous={site:'ada17452b6db98e7497461d2989d00251ff3631fa748eb8e3117431ae978e1f1',retired:['build/twice-reasoning-94bfa66d7274.zip','wire-1c628c2514089bcc','worker-1c628c2514089bcc.mjs']}
 const hash=value=>createHash('sha256').update(value).digest('hex')
 const digest=map=>hash(JSON.stringify(map))
 const json=async path=>JSON.parse(await readFile(path,'utf8'))
