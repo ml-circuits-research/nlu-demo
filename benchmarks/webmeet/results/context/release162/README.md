@@ -2,6 +2,51 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
+**Version 6.12.191**, published on 29 December (build `0db85d4c892fa296`, site `3983feff9060e1e0…`); deliberately holds all **`smallBrains`** weights unchanged at their `6.10.189`/`6.11.190` archives (**`textVSA`**: `aae3c58968ae…` `v50-soup-p50`, **`reasoning`**: `94bfa66d7274…` `s13-soup678`, **`smallTalk`**: `ae3ef9dbfd82…` `p189-pass8`, **`syntacticChunker`**: `cd2d8b473b84…` `chunker-i8.sc.gz`) so Review #10 measures pure **Cognitive Architecture**, Execution, and infrastructure-parity (`A1–A5`, `C1.2`) gains without confounding weight changes, and audits all 8 de-noised/oracle-verified training batches before `reason-s16` and `textvsa-v52` GPU fits start. `workingMemory` preparation is enabled by default in `textVSA` Chat (`limits?.groundedContext !== false`) and **OFF** in Compare Models and model-only evaluations (`groundedContext: false`); `inferredSummary` wires activate only when `model.inferredSummary === true`. Earlier builds: 6.11.190 (`b2b4d731dc880f8b`, 29 Dec), 6.10.189 (`aeea2c6649891f5f`, 29 Dec), 6.9.188 (`3a0c5b2a1267ba69`, 29 Dec), 6.8.187 (`f7fa3d92ad091d14`, 29 Dec), 6.7.186 (`54fc22eca8c55a42`, 29 Dec), 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` remain standalone comparison baselines without `reasoning`, `smallTalk`, `knowledgeBase`, or `workingMemory`.
+
+## 6.12.191, 29 December
+
+**Pinned commits:** `soplang-nlu` `b7f2f6e9`, `symbolic-spell` `f2c2304`, `sop-llm-dataset` `0d285067`, `wireVM-webmeet` `d4203961` (merges Review #9 `workingMemory`/`history`/Execution fixes `bef7f7d`..`9726d99`, Stage-A infrastructure parity `e7fde40`, and dataset de-noising generators/scrubber `e2e3f9f`).
+
+**Unchanged active archives (zero retraining — pre-training verification baseline for Review #10):**
+- `models/textVSA/weights/starts162.zip` (`textvsa-v50-soup-p50`): `aae3c58968aedd856dbc5b4161c6eabc93e1a0283fc6851aa645dfa1c1707d06` (`10,025,562` B)
+- `models/textVSA/weights/reasoning.zip` (`reason-s13-soup678`): `94bfa66d72748a3d01ea618b6b4f5b017f54add5e43cda57b721e9d8f9108508` (`4,240,542` B)
+- `models/textVSA/weights/smalltalk.zip` (`smalltalk-p189-pass8`): `ae3ef9dbfd8218aeb1944afa6dfe84616886b3b583c0a7798a05785c5da30ff7` (`4,204,025` B)
+- `models/textVSA/weights/chunker-i8.sc.gz` (`syntacticChunker`): `cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf` (`9,108,662` B)
+
+### What changed for a visitor (Opus Review #9 + Astra Review #9 + Stage-A Parity `A1–A5` & `C1.2`, zero weight changes)
+
+- **Step 6 Update → `history` wired on the real page (Opus §2a, Astra §3):** `circuit-policy.mjs` commits an exchange record via `recordExchange` after reply presentation (including refusals) using monotonic `session.exchangeSeq` (never colliding at `ex.49`). On the live browser worker: `"Add Paris and Oslo."` → `"Rename Paris to Lyon."` → `"What was Lyon called before?"` answers **`"“Lyon” was called “Paris” before."`** (`66 ms`).
+- **Proper names with comparative adjectives & verb-particle `"around"` (Opus §2b, §2c):** `"Add Upper Lake and Lower Lake. Connect Upper Lake to Lower Lake."` draws both nodes and their arrow (`400 ms` in browser, zero 100-item search expansion). `NEAR_DEICTIC` requires a nominal/place complement rather than a verb particle, so `"Turn the arrows around."` matches `workingMemory` OFF identically with zero `"location is unknown"` error.
+- **Type & question guards on `sessionState` writes (Opus §2d):** `tool.frame-set` rejects non-numeric `age` values and interrogative name/fact writes. `"We stayed three nights in Lisbon and ten days in Porto."` never writes `"Porto years old"`, and `(trumpet, piano, shovel)` + `"Which one is not a musical instrument?"` answers **`"“shovel” is a tool, not a musical instrument (unlike “trumpet”, “piano”)."`** (`149 ms`, never `"My name is musical."`).
+- **Answering tools & `workingMemory` Retrieval/Deduction generality (Opus §4a, §4b, Astra §3, §4):**
+  - Answering tools (`reason-calc`, `knowledge-find`, `knowledge-get`) consult verified `workingMemory` conclusions matching the question before falling back; `assembleCircuits` and `dialog.mjs` preserve per-part `(part, state, workingMemory)` bindings and rebuild `workingMemory` when an earlier delegated part mutates `sessionState`.
+  - Plain-noun board kinds (`"Group the mammals"`, `"Paint the fruit orange"`, `"Which of these are birds?"`), verb-owned resultative colour arguments (`"Turn everything that lives in the sea green"`), and inapplicable geographic scopes (`"Draw the seas of Switzerland"` → explicit `nothing found`, never all 22 seas) resolve cleanly through data-driven `relationKeyFor` (`taxonomy-0` + `language-0`, zero `canonicalPairs`), polarity-preserving `replies.mjs`, and content-aware Deduction fixed-point checks.
+  - Renamed `unseen-wordings.test.mjs` → `review8-regressions.test.mjs` and added the 10-idea × 10-wording benchmark (`measure-10x-wordings.mjs`, Opus §3): **`workingMemory` right `97/100 (97%)`, whole-page right `79/100 (79%)`** with `workingMemory` ON (vs **`0/100` and `37/100 (37%)`** with `workingMemory` OFF).
+- **Deletion safety & speaker-alias resolution in Execution (Astra §1, §4):**
+  - `removal.mjs` and `parameters/index.mjs` require syntactic attachment between removal cues and the proposed deletion target (blocking isolated particles like `"came out nicely"` or `"right away"` and recording contrast notes on refusal).
+  - Diagram lookup resolves the speaker's known name to the existing `"Me"` node when unambiguous: in `browser-textVSA-191.json`, all **4/4** Astra §4 edits (`2/3` `"Make Ana teal."`, `5/8` `"Turn Ruth into a star."`, `8/4` `"Make Hanna yellow."`, `9/4` `"Make Kemal orange."`) now succeed (`"I made “Me” teal/a star/yellow/orange."`, `0` `"user"` nodes).
+- **Pre-training infrastructure parity (`A1–A5`, `C1.2`) & 8-batch dataset scrub:**
+  - `exchanges.mjs`, `network.mjs`, `load.mjs`, `stage.mjs`, `fit31/encode.mjs`, `vsa-calls/words.mjs`, `smalltalk.mjs`, `chunker-reading.mjs`, `translate.mjs`, and `pack-talk.mjs` enforce 100% training-vs-page wire, quote, `sent`/`ask`, `knowledgeFocus`, `--per-sentence`, `kb.other` menu-guard, and browser-safe closed-class grammar parity (`infrastructure-parity.test.mjs`), plus explicit `act.no-answer` question abstention in `wrapReasoningModule`.
+
+### With vs Without `workingMemory` (`6.12.191`, exact merged numbers on unchanged weights)
+
+Per `AGENTS.md` (29 Dec 2026), `workingMemory` additions are reported separately and never credited to a `smallBrain`.
+
+| Suite (exact mode) | Metric | 6.11.190 OFF | 6.11.190 ON | **6.12.191 OFF** | **6.12.191 ON** |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `measure-10x-wordings.mjs` (100 = 10×10) | `workingMemory` right / Page right | — | — | **0/100 (0%) / 37/100 (37%)** | **97/100 (97%) / 79/100 (79%)** |
+| `coherence-308` (`--mode full-page --ack-fallback`) | Right / wrong / `4-wording` (`F`) | 174 (56.5%) / 31 / 4/8* | 175 (56.8%) / 31 / 4/8 (`11/38`) | **174 (56.5%) / 36 / 4/8 (`10/38`)** | **175 (56.8%) / 36 / 4/8 (`11/38`)** |
+| `coherence-wide-600` (`--mode full-page --ack-fallback`) | Right / wrong (`B` right / wrong) | 393 (65.5%) / 34 (`31/90`)* | 399 (66.5%) / 33 (`39/90`, w=21) | **411 (68.5%) / 34 (`31/90`, w=24)** | **417 (69.5%) / 33 (`39/90`, w=21)** |
+| `probe-5x5.mjs` (20) & `probe-review6.mjs` (20+9) | Full-page (`s13-soup678`, OFF) | — | — | **19/20 (95.0%) · 16/20 mov · 6/9 other** | — |
+| `compare3` (`starts162.zip` `v50-soup-p50`) | Whole (1,049) / Edits (300) / Rare (325) / Ends (272) / Neg (89) | 826 (78.7%) / 279 (93.0%) / 279 (85.8%) / 215 (79.0%) / 80 (89.9%) | — | **825 (78.6%) / 279 (93.0%) / 280 (86.2%) / 219 (80.5%) / 80 (89.9%)** | — |
+| Chromium `replay-run.mjs` (`MODEL=textVSA`, `browser-textVSA-191.json`) | 10 demos / 110 msgs | — | 130n/127a, `0` `"user"`, 176 ms med | — | **10/10, 130n/127a, `0` `"user"`, `4/4` speaker-alias edits, `0` err/empty/ref, 191 ms med (219.9 ms mean)** |
+| `wireVM-webmeet` `npm test` & `npm run audit` | Tests + Audits + Catalog | 589/589 + 9/9 + 95 | — | **632/632 + 9/9 + 95** | (incl. `review9-fullpage`, `removal-safety`, `speaker-alias`, `infrastructure-parity`, `scrub-and-audit-talk-data`) |
+
+*\*`6.11.190` OFF column was recorded without `--ack-fallback`; in `6.12.191`, both OFF and ON use the exact live page `ackFallbackModule(runtime.host.acknowledge)` configuration (Astra Review #9 §5).*
+
+Artifacts copied beside this file: `stage-191.json` and `browser-textVSA-191.json`.
+
 **Version 6.11.190**, published on 29 December (build `b2b4d731dc880f8b`, site `4dfe68997a694869…`); keeps the proven `6.10.189` **`smallBrains`** weights unchanged (**`textVSA`**: `aae3c58968ae…`, **`reasoning`**: `94bfa66d7274…`, **`smallTalk`**: `ae3ef9dbfd82…`) so the new **Cognitive Architecture** (`knowledgeBase`, `sessionState`, `history`, `workingMemory`, **Reading → Retrieval ↔ Deduction → Decision / Inference → Execution → Update**) and all Review #8 safety and generality fixes are measured cleanly without confounding weight changes. `workingMemory` preparation is enabled by default in `textVSA` Chat (`limits?.groundedContext !== false`) and **OFF** in Compare Models and model-only evaluations (`groundedContext: false`). Earlier builds: 6.10.189 (`aeea2c6649891f5f`, 29 Dec), 6.9.188 (`3a0c5b2a1267ba69`, 29 Dec), 6.8.187 (`f7fa3d92ad091d14`, 29 Dec), 6.7.186 (`54fc22eca8c55a42`, 29 Dec), 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` remain standalone comparison baselines without `reasoning`, `smallTalk`, `knowledgeBase`, or `workingMemory`.
 
 ## 6.11.190, 29 December
