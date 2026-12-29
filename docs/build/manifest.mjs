@@ -1,5 +1,5 @@
 export default {
-  "release": "70bdca686e1a1902",
+  "release": "b6037059d6701cd8",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -74,7 +74,7 @@ export default {
   },
   "active": {
     "textVSA": {
-      "name": "twice-textVSA-aae3c58968ae",
+      "name": "twice-textVSA-91d91d95399b",
       "mode": "textVSA",
       "arm": "typed",
       "variant": "twice",
@@ -126,7 +126,7 @@ export default {
         "execution": 20,
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json",
-        "shown": "shown-words-09e293b8586c.json",
+        "shown": "shown-words-71f6ea311357.json",
         "courtesy": true,
         "syntacticChunker": {
           "file": "nlu/chunker-i8.sc.gz",
@@ -134,9 +134,9 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "textVSA · 6.14.193 · syntacticChunker · place111",
-      "bytes": 10025562,
-      "sha256": "aae3c58968aedd856dbc5b4161c6eabc93e1a0283fc6851aa645dfa1c1707d06"
+      "label": "textVSA · 6.15.194 · syntacticChunker · place111",
+      "bytes": 10035604,
+      "sha256": "91d91d95399bd1f04995a79f1e87539f405b60bc20c2946b6540c19c9c84b615"
     },
     "wireVSS": {
       "name": "twice-wireVSS-596a89a0a114",
@@ -192,7 +192,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.14.193 · cutter-r3 · place111",
+      "label": "wireVSS · 6.15.194 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     },
@@ -250,7 +250,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.14.193 · cutter-r3 · place111",
+      "label": "toolVSS · 6.15.194 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
@@ -313,7 +313,7 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.14.193 · syntacticChunker",
+      "label": "toolLLM · FunctionGemma 270M · 6.15.194 · syntacticChunker",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
