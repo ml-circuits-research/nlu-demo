@@ -17,9 +17,9 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
 const worktree=process.env.TRIAL_POLICY==='worktree'
-const policy=process.env.TRIAL_POLICY&&!worktree?process.env.TRIAL_POLICY:'2b51c11382c719336458e7575bc3c68eb2a5dcd3'
-const chunkerCommit=process.env.TRIAL_CHUNKER_COMMIT&&!worktree?process.env.TRIAL_CHUNKER_COMMIT:'4955731491724fce6180225af83eee08b4a4f64f'
-const datasetCommit='da02b8c5645f9e9622c6d839414a61c227fe5c0d'
+const policy=process.env.TRIAL_POLICY&&!worktree?process.env.TRIAL_POLICY:'d164245d1e0327469936191cff174a06ac670c9d'
+const chunkerCommit=process.env.TRIAL_CHUNKER_COMMIT&&!worktree?process.env.TRIAL_CHUNKER_COMMIT:'f83704a51dd75ee45f5bd039f5d731ff49d243a2'
+const datasetCommit='edc4364af4638dbb84d25594e8f8e45974a7355b'
 const archive='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
@@ -39,7 +39,7 @@ const vectorModels=[
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='6.4.183'
+const shown='6.6.185'
 // The settings and the comparison page, from a commit of this repository. They read the names, versions and sizes of
 // the models from the manifest; a release changes only the worker that app.mjs starts.
 const pages='1e3722aa2da473a7e0b009f2e30c70e96071ad27'
@@ -206,18 +206,37 @@ for(const v of vectors){
 const gemma=process.env.TRIAL_TOOLLLM?await installLanguage({from:process.env.TRIAL_TOOLLLM,folder:join(docs,'build/gemma'),execution:p.execution,menu:p.menu}):null
 const language=gemma&&{...item,joint:{...item.joint,...(toolLLMChunker?{syntacticChunker:chunkerSpec}:{})},name:'toolLLM',mode:'toolLLM',sha256:gemma.sha256,bytes:gemma.bytes,label:'toolLLM · FunctionGemma 270M · '+shown+(toolLLMChunker?' · syntacticChunker':'')}
 
-// smallTalk: separate learned conversation policy sharing textVSA's word table (owner, 28 December 2026).
+// smallTalk, reasoning & commonsense: separate learned policies sharing textVSA's word table (owner, 28 December 2026).
+const legacyTalkDataset='04f328f1e915b8e4902cdf96d7bc3f91560c274b31f9ae9efe53d146c8b355c6'
 const smallTalkWeights=process.env.TRIAL_SMALLTALK?await readFile(process.env.TRIAL_SMALLTALK):committed('models/textVSA/weights/smalltalk.zip')
-let smallTalkSpec=null,smallTalkLabels=null,smallTalkAxes=null
-if(smallTalkWeights){
+const reasoningWeights=process.env.TRIAL_REASONING?await readFile(process.env.TRIAL_REASONING):committed('models/textVSA/weights/reasoning.zip')
+const commonsenseBytes=process.env.TRIAL_COMMONSENSE?await readFile(process.env.TRIAL_COMMONSENSE):committed('models/textVSA/weights/commonsense.json.gz')
+let smallTalkSpec=null,smallTalkLabels=null,smallTalkAxes=null,reasoningSpec=null,commonsenseSpec=null
+if(smallTalkWeights||reasoningWeights){
   const {unpack}=await import('../../../wireVM-webmeet/models/common/archive.mjs')
-  const stHead=(await unpack(Uint8Array.from(smallTalkWeights).buffer)).get('manifest.json')
-  assert.equal(stHead.mode,'textVSA','smallTalk archive must use textVSA mode')
-  assert.equal(stHead.said?.shared,true,'smallTalk archive must share textVSA word table')
-  const stSha=hash(smallTalkWeights),stName='twice-smallTalk-'+stSha.slice(0,12),stFile=stName+'.zip'
   smallTalkLabels=source('datasets/common/simulation/batches/smalltalk181/labels.json','sop-llm-dataset',datasetCommit)
   smallTalkAxes=source('worlds/profiling/discovery/axes.json','sop-llm-dataset',datasetCommit)
-  smallTalkSpec={name:stName,file:stFile,sha256:stSha,bytes:smallTalkWeights.length,labels:'smalltalk-labels.json',axes:'smalltalk-axes.json'}
+  let stSaidSha=null
+  if(smallTalkWeights){
+    const stHead=(await unpack(Uint8Array.from(smallTalkWeights).buffer)).get('manifest.json')
+    assert.equal(stHead.mode,'textVSA','smallTalk archive must use textVSA mode')
+    assert.equal(stHead.said?.shared,true,'smallTalk archive must share textVSA word table')
+    stSaidSha=stHead.said?.sha256??null
+    const stSha=hash(smallTalkWeights),stName='twice-smallTalk-'+stSha.slice(0,12),stFile=stName+'.zip'
+    smallTalkSpec={name:stName,file:stFile,sha256:stSha,bytes:smallTalkWeights.length,dataset:stHead.dataset,labels:'smalltalk-labels.json',axes:'smalltalk-axes.json'}
+  }
+  if(reasoningWeights){
+    const rHead=(await unpack(Uint8Array.from(reasoningWeights).buffer)).get('manifest.json')
+    assert.equal(rHead.mode,'textVSA','reasoning archive must use textVSA mode')
+    assert.equal(rHead.said?.shared,true,'reasoning archive must share textVSA word table')
+    if(stSaidSha&&rHead.said?.sha256)assert.equal(rHead.said.sha256,stSaidSha,'reasoning and smallTalk must share the same textVSA word table')
+    const rSha=hash(reasoningWeights),rName='twice-reasoning-'+rSha.slice(0,12),rFile=rName+'.zip'
+    reasoningSpec={name:rName,file:rFile,sha256:rSha,bytes:reasoningWeights.length,dataset:rHead.dataset,labels:'smalltalk-labels.json',axes:'smalltalk-axes.json'}
+  }
+}
+if(reasoningSpec&&!commonsenseBytes)throw Error('reasoning.zip requires commonsense.json.gz: name it in TRIAL_COMMONSENSE, or commit it')
+if(commonsenseBytes){
+  commonsenseSpec={file:'commonsense.json.gz',sha256:hash(commonsenseBytes),bytes:commonsenseBytes.length}
 }
 
 const oldDir=(await readdir(comp)).find(f=>/^wire-[a-f0-9]{16}$/.test(f)),oldKey=oldDir.slice(5)
@@ -233,7 +252,7 @@ for(const {name,sha256} of [prior,priorTool]){
   delete catalog.files[original]
   delete web.files['build/'+original]
 }
-for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],...vectors.map(v=>[v.item.name+'.zip',v.data]),...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),...new Map(Object.values(ownLists).map(l=>[l.file,l.data])),[version.splitter,splitter],[termsFile,terms],[linksFile,links],...(chunkerWeights?[[chunkerFile,chunkerWeights]]:[]),...(smallTalkSpec?[[smallTalkSpec.file,smallTalkWeights],[smallTalkSpec.labels,smallTalkLabels],[smallTalkSpec.axes,smallTalkAxes]]:[])]){
+for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],...vectors.map(v=>[v.item.name+'.zip',v.data]),...(words?[[version.words,words]]:[]),...(visible?[[version.visible,visible]]:[]),...(own?[['shown-words.json',own]]:[]),...new Map(Object.values(ownLists).map(l=>[l.file,l.data])),[version.splitter,splitter],[termsFile,terms],[linksFile,links],...(chunkerWeights?[[chunkerFile,chunkerWeights]]:[]),...(smallTalkSpec||reasoningSpec?[['smalltalk-labels.json',smallTalkLabels],['smalltalk-axes.json',smallTalkAxes]]:[]),...(smallTalkSpec?[[smallTalkSpec.file,smallTalkWeights]]:[]),...(reasoningSpec?[[reasoningSpec.file,reasoningWeights]]:[]),...(commonsenseSpec?[[commonsenseSpec.file,commonsenseBytes]]:[])]){
   await mkdir(dirname(join(comp,'build',file)),{recursive:true})
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
@@ -303,25 +322,47 @@ await update(loader,code=>{
   code=replace(code,"createStrategy({runtime,item,reusePrefix:false,load})","strategies[item.mode]({runtime,item,reusePrefix:true,load,api,link,stage})")
   code=replace(code,"    const policy=await strategies","    if(language)link=await (await import(new URL('../../../function-gemma.mjs',import.meta.url).href)).loadGemma({info:manifest.gemma,stage})\n    const policy=await strategies")
   code=replace(code,"    const run=model.run.bind(model),close=model.close?.bind(model)\n    model.run=async(...args)=>runtime.remember(await run(...args))\n    model.close=async()=>{try{await reader?.close()}finally{await close?.()}}\n",
-    "    let stMod\n"+
-    "    if(item.mode==='textVSA'&&manifest.smallTalk&&limits?.smallTalk!==false){\n"+
-    "      const [stLabels,stAxes]=await Promise.all([readJSON(manifest.smallTalk.labels),readJSON(manifest.smallTalk.axes)])\n"+
-    "      stMod=await openSmallTalk({\n"+
-    "        runtime,\n"+
-    "        item:{name:manifest.smallTalk.name,mode:'textVSA',variant:'twice'},\n"+
-    "        shared:model.saidFiles,\n"+
-    "        load:file=>load(file==='starts162.zip'?item.name+'.zip':file),\n"+
-    "        labels:stLabels,\n"+
-    "        axes:stAxes,\n"+
-    "        seedOffset:Math.floor(Math.random()*1000003)\n"+
-    "      })\n"+
+    "    let stMod,rsMod\n"+
+    "    if(item.mode==='textVSA'&&(manifest.smallTalk||manifest.reasoning)&&limits?.smallTalk!==false){\n"+
+    "      const labelSpec=manifest.smallTalk??manifest.reasoning\n"+
+    "      const [stLabels,stAxes]=await Promise.all([readJSON(labelSpec.labels),readJSON(labelSpec.axes)])\n"+
+    (commonsenseSpec?
+    "      if(manifest.commonsense){\n"+
+    "        setDefaultCommonsense(await loadCommonsense(new Uint8Array(await load(manifest.commonsense.file))))\n"+
+    "      }\n":'')+
+    (reasoningSpec?
+    "      if(manifest.reasoning){\n"+
+    "        rsMod=await openReasoning({\n"+
+    "          runtime,\n"+
+    "          item:{name:manifest.reasoning.name,mode:'textVSA',variant:'twice'},\n"+
+    "          menu:await resolveTalkMenu(stLabels,stAxes,manifest.reasoning.dataset),\n"+
+    "          shared:model.saidFiles,\n"+
+    "          load:file=>load(file==='starts162.zip'?item.name+'.zip':file),\n"+
+    "          labels:stLabels,\n"+
+    "          axes:stAxes,\n"+
+    "          seedOffset:Math.floor(Math.random()*1000003)\n"+
+    "        })\n"+
+    "      }\n":'')+
+    "      if(manifest.smallTalk){\n"+
+    "        stMod=await openSmallTalk({\n"+
+    "          runtime,\n"+
+    "          item:{name:manifest.smallTalk.name,mode:'textVSA',variant:'twice'},\n"+
+    "          menu:await resolveTalkMenu(stLabels,stAxes,manifest.smallTalk.dataset),\n"+
+    "          hideReasonState:Boolean(manifest.reasoning),\n"+
+    "          shared:model.saidFiles,\n"+
+    "          load:file=>load(file==='starts162.zip'?item.name+'.zip':file),\n"+
+    "          labels:stLabels,\n"+
+    "          axes:stAxes,\n"+
+    "          seedOffset:Math.floor(Math.random()*1000003)\n"+
+    "        })\n"+
+    "      }\n"+
     "      runtime.host.smallTalk=true\n"+
-    "      runtime.dialog=[stMod,...(runtime.host.acknowledge?[ackFallbackModule(runtime.host.acknowledge)]:[])]\n"+
+    "      runtime.dialog=[...(rsMod?[rsMod]:[]),...(stMod?[stMod]:[]),...(runtime.host.acknowledge?[ackFallbackModule(runtime.host.acknowledge)]:[])]\n"+
     "    }\n"+
     "    const run=model.run.bind(model),close=model.close?.bind(model)\n"+
     "    model.run=async(...args)=>runtime.remember(await run(...args))\n"+
-    "    model.close=async()=>{try{await stMod?.model?.close?.();await reader?.close()}finally{await close?.()}}\n")
-  code=replace(code,"import {createStrategy} from './models/wireVSS/inference.mjs'","import {createStrategy as wireVSS} from './models/wireVSS/inference.mjs'\nimport {createStrategy as toolVSS} from './models/toolVSS/inference.mjs'"+vectorNames.map(m=>"\nimport {createStrategy as "+m+"} from './models/"+m+"/inference.mjs'").join('')+"\nimport {openSmallTalk} from './models/textVSA/smalltalk.mjs'\nimport {ackFallbackModule} from './wireVMTools/common/dialog.mjs'\nimport {createStrategy as apiLLM} from './models/apiLLM/policy.mjs'\nimport {createStrategy as toolLLM} from './models/toolLLM/policy.mjs'")
+    "    model.close=async()=>{try{await rsMod?.model?.close?.();await stMod?.model?.close?.();await reader?.close()}finally{await close?.()}}\n")
+  code=replace(code,"import {createStrategy} from './models/wireVSS/inference.mjs'","import {createStrategy as wireVSS} from './models/wireVSS/inference.mjs'\nimport {createStrategy as toolVSS} from './models/toolVSS/inference.mjs'"+vectorNames.map(m=>"\nimport {createStrategy as "+m+"} from './models/"+m+"/inference.mjs'").join('')+"\nimport {openSmallTalk"+(reasoningSpec?',openReasoning':'')+",resolveTalkMenu} from './models/textVSA/smalltalk.mjs'"+(commonsenseSpec?"\nimport {loadCommonsense,setDefaultCommonsense} from './wireVMTools/misc/reasoning/commonsense.mjs'":'')+"\nimport {ackFallbackModule} from './wireVMTools/common/dialog.mjs'\nimport {createStrategy as apiLLM} from './models/apiLLM/policy.mjs'\nimport {createStrategy as toolLLM} from './models/toolLLM/policy.mjs'")
   code=replace(code,"export async function loadPolicy(","const strategies={"+['wireVSS',...vectorNames,'toolVSS','toolLLM','apiLLM'].join()+"}\n\nexport async function loadPolicy(")
   // The terms by which the profile tool scores more dimensions of an answer.
   code=replace(code,"    const settings=await readJSON(joint.settings)\n",
@@ -382,10 +423,13 @@ const visited=new Set()
 async function install(code,folder='.'){
   for(const dep of dependencies(code)){
     const file=join(folder,dep)
-    if(file.startsWith('../build/')||file.startsWith('../../build/')||visited.has(file))continue
+    if(/^(?:\.\.\/)+build\//.test(file)||visited.has(file))continue
     assert(/^(models|wireVMTools|tools\/simulation\/(boundary92|match110|outcomes118))\//.test(file),file)
     visited.add(file)
-    const data=source(file)
+    let data=source(file)
+    if(file==='wireVMTools/misc/reasoning/commonsense.mjs'){
+      data=Buffer.from(data.toString('utf8').replace("'../../../../soplang-nlu/strategies/z3/src/lattice/morph.mjs'","'../../../../../build/nlu/morph.mjs'"))
+    }
     assert(!/['"]node:/.test(data.toString()),file)
     await mkdir(dirname(join(lib,file)),{recursive:true})
     await writeFile(join(lib,file),data)
@@ -419,6 +463,14 @@ for(const v of vectors)manifest.active[v.mode]=v.item
 if(language){manifest.active.toolLLM=language;manifest.gemma=gemma}
 if(apiLLMChunker)manifest.apiChunker=chunkerSpec
 if(smallTalkSpec)manifest.smallTalk=smallTalkSpec
+if(reasoningSpec)manifest.reasoning=reasoningSpec
+if(commonsenseSpec)manifest.commonsense=commonsenseSpec
+const modelOrder=['textVSA','wireVSS','toolVSS','toolLLM','wireVSA']
+const orderActive=active=>Object.fromEntries([
+  ...modelOrder.filter(k=>Object.hasOwn(active,k)).map(k=>[k,active[k]]),
+  ...Object.entries(active).filter(([k])=>!modelOrder.includes(k))
+])
+manifest.active=orderActive(manifest.active)
 await writeFile(join(isolated,'build/manifest.mjs'),moduleText(manifest))
 await update(join(isolated,'session.mjs'),s=>{
   s=replace(s,"  if(mode!=='wireVSS')throw Error('Select wireVSS')\n",'')
@@ -602,6 +654,7 @@ web.active.wireVSS=item
 web.active.toolVSS=tool
 for(const v of vectors)web.active[v.mode]=v.item
 if(language)web.active.toolLLM=language
+web.active=orderActive(web.active)
 for(const i of [item,tool,...vectors.map(v=>v.item),...(language?[language]:[])])web.joint[i.mode]={...web.joint.wireVSS,version:joint.version,sha256:i.sha256,bytes:i.bytes}
 catalog.items=Object.values(web.active)
 catalog.main.wireVSS=name
@@ -638,9 +691,15 @@ if(language){
     host.files['gemma/'+f]={sha256:hash(data),bytes:data.length}
   }
 }
+host.active=orderActive(host.active)
 if(apiLLMChunker)host.apiChunker=chunkerSpec
 if(smallTalkSpec)host.smallTalk=smallTalkSpec
-host.sizes={[version.splitter]:splitter.length,[termsFile]:terms.length,[linksFile]:links.length,...(chunkerWeights?{[chunkerFile]:chunkerWeights.length}:{}),...(smallTalkSpec?{[smallTalkSpec.file]:smallTalkWeights.length}:{})}
+if(reasoningSpec)host.reasoning=reasoningSpec
+if(commonsenseSpec)host.commonsense=commonsenseSpec
+host.sizes={[version.splitter]:splitter.length,[termsFile]:terms.length,[linksFile]:links.length,...(chunkerWeights?{[chunkerFile]:chunkerWeights.length}:{}),...(smallTalkSpec?{[smallTalkSpec.file]:smallTalkWeights.length}:{}),...(reasoningSpec?{[reasoningSpec.file]:reasoningWeights.length}:{}),...(commonsenseSpec?{[commonsenseSpec.file]:commonsenseBytes.length}:{})}
+execFileSync('npx',['--prefix',join(root,'symbolic-spell'),'esbuild',join(root,'symbolic-spell/src/browser.mjs'),'--bundle','--format=esm','--platform=browser','--outfile='+join(docs,'build/spell/symbolic-spell.mjs')],{stdio:'inherit'})
+const spellBytes=await readFile(join(docs,'build/spell/symbolic-spell.mjs'))
+host.files['spell/symbolic-spell.mjs']={sha256:hash(spellBytes),bytes:spellBytes.length}
 await writeFile(join(comp,'webmeet.mjs'),moduleText(ui))
 await writeFile(join(comp,'webmeet.json'),show(web))
 await writeFile(join(comp,'manifest.json'),show(catalog))
@@ -650,11 +709,47 @@ for(const file of pageFiles)
   await writeFile(join(docs,file),execFileSync('git',['-C',join(root,'nlu-demo'),'show',pages+':docs/'+file]))
 await update(join(comp,'app.mjs'),s=>{
   s=replace(replace(replace(s,"digest:files[m.mode==='toolLLM'?'gemma/model.json':m.name+'.zip']",'digest:m.sha256'),s.match(/worker-[a-f0-9]{16}\.mjs/)[0],worker),"new Worker(mode==='wireVSS'?","new Worker("+names(['wireVSS',...vectorNames,'toolVSS','toolLLM','apiLLM'])+".includes(mode)?")
+  s=replace(s,
+    "// Every model of the build, the one of the chat first, then the external one. The menu order is the order of the panes.\n"+
+    "const chosen=readChatPreferences().mode\n"+
+    "const local=[...items].sort((a,b)=>(b.mode===chosen)-(a.mode===chosen)).map(m=>({key:m.name,mode:m.mode,label:m.label??m.mode,",
+    "// Every model of the build, in recommended order, then the external one. The menu order is the order of the panes.\n"+
+    "const rank=['textVSA','wireVSS','toolVSS','toolLLM','wireVSA']\n"+
+    "const local=[...items].sort((a,b)=>rank.indexOf(a.mode)-rank.indexOf(b.mode)).map(m=>({key:m.name,mode:m.mode,label:m.label??m.mode,")
+  s=replace(s,
+    "  block(row,'span',item.label)\n"+
+    "  block(row,'small',item.size)\n"+
+    "  box.onchange=()=>(box.checked?tick:untick)(item)\n"+
+    "  // The model of the chat and the next local one. Each of the others loads its weights only when it is ticked.",
+    "  const title=block(row,'span',''),sep=item.label.indexOf(' · ')\n"+
+    "  block(title,'b',sep>0?item.label.slice(0,sep):item.mode)\n"+
+    "  if(sep>0)block(title,'span',item.label.slice(sep)).className='detail'\n"+
+    "  else if(item.label!==item.mode)block(title,'span',' · '+item.label).className='detail'\n"+
+    "  const size=block(row,'small','')\n"+
+    "  if(item.mode==='apiLLM'){size.append('API key');block(size,'span',', charges may apply').className='detail'}\n"+
+    "  else set(size,item.size)\n"+
+    "  box.onchange=()=>(box.checked?tick:untick)(item)\n"+
+    "  // The first two recommended local models. Each of the others loads its weights only when it is ticked.")
   if(apiLLMChunker)s=replace(s,"(syntax?'rVSS syntax':'NL Direct')","(syntax?(manifest.apiChunker?'syntactic-chunk wires':'rVSS syntax'):'NL Direct')")
   if(chunkerWeights)s=replace(s,"set($('#shared'),'Every model here also uses the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'.')",
     "set($('#shared'),'Models that read syntax also use the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'; "+chunkerNames+" "+(chunkerModes.length>1?'use':'uses')+" syntacticChunker, '+megabytes(manifest.sizes['"+chunkerFile+"'])+'.')")
   return s
 })
+await update(join(comp,'compare.css'),s=>replace(s,
+  '@media(max-width:800px){header{flex-wrap:wrap;gap:8px 14px}.local{flex-basis:100%}}',
+  '@media(max-width:800px){\n'+
+  '  header{flex-wrap:wrap;gap:8px 14px}\n'+
+  '  .local{flex-basis:100%}\n'+
+  '  main,header{width:100%;padding-inline:6px}\n'+
+  '  #models{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}\n'+
+  '  #models label{padding:6px 4px;gap:2px 3px;border-radius:8px;font-size:11px;line-height:1.15}\n'+
+  '  #models input{width:13px;height:13px}\n'+
+  '  #models label .detail{display:none}\n'+
+  '  #models small{grid-column:1/-1;font-size:9.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n'+
+  '  form{padding:10px 12px}\n'+
+  '  #panes{gap:8px}\n'+
+  '  article{padding:12px 10px}\n'+
+  '}'))
 if(apiLLMChunker)await update(join(comp,'index.html'),s=>replace(s,'<option value="syntax">rVSS · syntax wires</option>','<option value="syntax">syntacticChunker · syntactic-chunk wires</option>'))
 // Default engine is textVSA (owner, 28 December 2026); engines listed with textVSA first.
 await update(join(docs,'settings.html'),s=>{
@@ -663,24 +758,42 @@ await update(join(docs,'settings.html'),s=>{
   s=replace(s,'<p id="local-sizes">wireVSS and toolVSS<span id="language-mention">','<p id="local-sizes">'+orderedEngines.join(', ')+' and toolVSS<span id="language-mention">')
   const tv=vectors.find(v=>v.mode==='textVSA')
   const otherVectors=vectors.filter(v=>v.mode!=='textVSA')
+  const tvAuxNote=(smallTalkSpec||reasoningSpec)?' In Chat it delegates non-drawing turns to '+[reasoningSpec&&'reasoning',smallTalkSpec&&'smallTalk'].filter(Boolean).join(' and ')+(commonsenseSpec?' (with commonsense)':'')+'.':''
   const wireStart='<article><h4 id="wireVSS-name">wireVSS</h4>'
   if(tv){
-    s=replace(s,wireStart,'<article><h4 id="textVSA-name">textVSA</h4><p class="size"><b id="textVSA-size"></b> · this browser</p>\n  <p>The default. '+tv.about+'</p></article>\n'+wireStart)
-    s=replace(s,'<p>The default. A small learned model that reads the syntax of your message,','<p>A small learned model that reads the syntax of your message,')
+    s=replace(s,wireStart,'<article><h4 id="textVSA-name">textVSA</h4><p class="size"><b id="textVSA-size"></b> · this browser</p>\n  <p>The default. '+tv.about+tvAuxNote+'</p></article>\n'+wireStart)
+    s=replace(s,'<p>The default. A small learned model that reads the syntax of your message, the board, the profile and its own tool results. It chooses each tool, its arguments and when to stop.</p>',
+      '<p>A small learned model that reads the syntax of your message, the board, the profile and its own tool results. It chooses each tool, its arguments and when to stop. Standalone comparison baseline: does not use the reasoning model, smallTalk or commonsense.</p>')
   }
   s=replace(s,'<article><h4 id="toolVSS-name">',otherVectors.map(v=>'<article><h4 id="'+v.mode+'-name">'+v.mode+'</h4><p class="size"><b id="'+v.mode+'-size"></b> · this browser</p>\n  <p>'+v.about+'</p></article>\n').join('')+'<article><h4 id="toolVSS-name">')
-  if(chunkerWeights)s=replace(s,'<article><h4>rVSS</h4>','<article><h4>syntacticChunker</h4><p class="size"><b id="chunker-size"></b> · this browser</p>\n  <p>Cuts a message into parts and writes syntactic-chunk wires for '+chunkerNames+(smallTalkSpec?' and smallTalk':'')+', without downloading rVSS.</p></article>\n'+(smallTalkSpec?'<article><h4>smallTalk</h4><p class="size"><b id="smalltalk-size"></b> · this browser</p>\n  <p>A second small textVSA policy for conversation, sharing textVSA’s word table. Called by dialog-start and dialog-reply with textVSA for greetings, visitor facts and remarks when confident, recorded with origin smallTalk; it never chooses drawing edits and is off in Compare models and evaluations.</p></article>\n':'')+'<article><h4>rVSS</h4>')
+  const mb=bytes=>(bytes/1e6).toFixed(1)+' MB'
+  const textVsaEntry=vectors.find(v=>v.mode==='textVSA')
+  const chatDownloadParts=[
+    ...(textVsaEntry?[['textVSA',textVsaEntry.data.length]]:[]),
+    ...(chunkerWeights?[['syntacticChunker',chunkerWeights.length]]:[]),
+    ...(smallTalkSpec?[['smallTalk',smallTalkWeights.length]]:[]),
+    ...(reasoningSpec?[['reasoning',reasoningWeights.length]]:[]),
+    ...(commonsenseSpec?[['commonsense',commonsenseBytes.length]]:[])
+  ]
+  const chatDownloadNote=chatDownloadParts.length>1
+    ?' Initial chat download is '+mb(chatDownloadParts.reduce((n,[,b])=>n+b,0))+' ('+chatDownloadParts.map(([k,b])=>k+' '+mb(b)).join(' + ')+'), with no rVSS or brainVSS download.'
+    :''
+  const chunkerAuxNames=[smallTalkSpec&&'smallTalk',reasoningSpec&&'reasoning'].filter(Boolean).join(' and ')
+  if(chunkerWeights)s=replace(s,'<article><h4>rVSS</h4>','<article><h4>syntacticChunker</h4><p class="size"><b id="chunker-size"></b> · this browser</p>\n  <p>Cuts a message into parts and writes syntactic-chunk wires for '+chunkerNames+(chunkerAuxNames?' and '+chunkerAuxNames:'')+', without downloading rVSS or brainVSS.'+chatDownloadNote+'</p></article>\n'+(smallTalkSpec?'<article><h4>smallTalk</h4><p class="size"><b id="smalltalk-size"></b> · this browser</p>\n  <p>A second small textVSA policy for conversation, sharing textVSA’s word table. Called by dialog-start and dialog-reply with textVSA for greetings, visitor facts and remarks when confident, recorded with origin smallTalk; it never chooses drawing edits and is off in Compare models and evaluations.</p></article>\n':'')+(reasoningSpec?'<article><h4>reasoning</h4><p class="size"><b id="reasoning-size"></b> · this browser</p>\n  <p>A separate small textVSA policy sharing textVSA’s word table for neuro-symbolic reasoning (tool.reason-*), identity lookups and confirmations, run ahead of smallTalk when textVSA delegates a non-drawing turn; recorded with origin reasoning and off in Compare models and evaluations.</p></article>\n':'')+(commonsenseSpec?'<article><h4>commonsense</h4><p class="size"><b id="commonsense-size"></b> · this browser</p>\n  <p>A compact gzip-compressed commonsense and taxonomic graph used by the reasoning engine in textVSA chat; verified by SHA-256 and not downloaded in Compare models or evaluations.</p></article>\n':'')+'<article><h4>rVSS</h4>')
   s=replace(s,'Syntax reader. It turns your message into syntax wires: who does what, and to what. The local models were trained on its wires.','Syntax reader used by wireVSS and toolVSS. It turns your message into syntax wires: who does what, and to what. Not downloaded for textVSA, toolLLM or apiLLM.')
   if(toolLLMChunker)s=replace(s,'The editor uses the syntax reader to verify values.','syntacticChunker cuts the message into parts and supplies the chunks for the tools; rVSS is not downloaded.')
   if(apiLLMChunker){
     s=replace(s,'A language model of OpenAI or Anthropic, with your own key. Select the engine apiLLM to open its settings. The same local tools carry out its calls.',
-      'A language model of OpenAI or Anthropic, with your own key. Select the engine apiLLM to open its settings. syntacticChunker cuts the message into parts and supplies the chunks for the local tools; rVSS is not downloaded.')
+      'A language model of OpenAI or Anthropic, with your own key. Select the engine apiLLM to open its settings. syntacticChunker cuts the message into parts and supplies the chunks for the local tools; rVSS is not downloaded, and it runs standalone without the reasoning model, smallTalk or commonsense.')
     s=replace(s,'The model reads the wires that rVSS or brainVSS makes from your message. With apiLLM, the provider receives them in place of your sentence. They include words from your request.',
       'Local syntax engines read the wires that rVSS or brainVSS makes from your message. With apiLLM, choosing syntactic-chunk wires sends the wires of syntacticChunker in place of your sentence. They include words from your request.')
     s=replace(s,'Only for apiLLM. The provider receives your message as text. The syntax reader still supplies the allowed values for tool calls.',
       'Only for apiLLM. The provider receives your message as text. syntacticChunker still cuts long messages into parts and supplies the allowed values for tool calls; rVSS is not downloaded.')
   }
-  s=replace(s,'A smaller learned model for the same chat and drawing. It reads the whole message at once.','A smaller and faster learned model for the same chat and drawing.')
+  s=replace(s,'A smaller learned model for the same chat and drawing. It reads the whole message at once.',
+    'A smaller and faster learned model for the same chat and drawing. Standalone comparison baseline: does not use the reasoning model, smallTalk or commonsense.')
+  s=replace(s,'A small language model, FunctionGemma 270M, modified for these tools. It reads your current message as text, with the saved facts and the drawing.',
+    'A small language model, FunctionGemma 270M, modified for these tools. It reads your current message as text, with the saved facts and the drawing. Standalone comparison baseline: does not use the reasoning model, smallTalk or commonsense.')
   s=replace(s,'A message is split into parts and wireVSS chooses the calls for each part.','A message is split into parts and the engine chooses the calls for each part.')
   s=replace(s,'A learned model that splits a message into parts. Used by wireVSS.','A learned model that splits a message into parts. Used by '+(chunkerWeights?'wireVSS and toolVSS.':'every local engine.'))
   s=replace(s,'to identify a single existing object. Used by wireVSS.','to identify a single existing object. Used by every local engine.')
@@ -736,7 +849,9 @@ await update(join(docs,'settings.mjs'),s=>{
   s=replace(s,"  if(reader.value!=='direct')localReader=reader.value","  if(reader.value!=='direct'&&reader.value!=='chunker')localReader=reader.value")
   const sizeLines=[
     ...(chunkerWeights?["  if(document.getElementById('chunker-size'))set('chunker-size',size(part('"+chunkerFile+"')))"]:[]),
-    ...(smallTalkSpec?["  if(document.getElementById('smalltalk-size'))set('smalltalk-size',size(part('"+smallTalkSpec.file+"')))"]:[])
+    ...(smallTalkSpec?["  if(document.getElementById('smalltalk-size'))set('smalltalk-size',size(part('"+smallTalkSpec.file+"')))"]:[]),
+    ...(reasoningSpec?["  if(document.getElementById('reasoning-size'))set('reasoning-size',size(part('"+reasoningSpec.file+"')))"]:[]),
+    ...(commonsenseSpec?["  if(document.getElementById('commonsense-size'))set('commonsense-size',size(part('"+commonsenseSpec.file+"')))"]:[])
   ].join('\n')
   if(sizeLines)s=replace(s,"  for(const name of ['rvss','brainvss'])set(name+'-size',size(file('nlu/'+name+'.zip')))",
     sizeLines+"\n  for(const name of ['rvss','brainvss'])set(name+'-size',size(file('nlu/'+name+'.zip')))")
@@ -774,9 +889,20 @@ await update(join(docs,'guide.html'),s=>{
   return s
 })
 await update(join(docs,'specifications.html'),s=>{
+  const mb=bytes=>(bytes/1e6).toFixed(1)+' MB'
+  const tv=vectors.find(v=>v.mode==='textVSA')
+  const specParts=[
+    ...(tv?[['textVSA',tv.data.length]]:[]),
+    ...(chunkerWeights?[['syntacticChunker',chunkerWeights.length]]:[]),
+    ...(smallTalkSpec?[['smallTalk',smallTalkWeights.length]]:[]),
+    ...(reasoningSpec?[['reasoning',reasoningWeights.length]]:[]),
+    ...(commonsenseSpec?[['commonsense',commonsenseBytes.length]]:[])
+  ]
+  const specDl=specParts.length>1?' Total initial chat download is '+mb(specParts.reduce((n,[,b])=>n+b,0))+' ('+specParts.map(([k,b])=>k+' '+mb(b)).join(' + ')+'), with zero rVSS or brainVSS download.':''
   s=replace(s,'Small talk is disabled.',
-    'With textVSA in chat, dialog-start and dialog-reply may call smallTalk, a separate learned conversation policy sharing textVSA’s word table; its replies and stored facts carry origin smallTalk and stay off in Compare models and evaluations.')
-  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists textVSA (default), wireVSS and toolVSS '+shown+(toolLLMChunker?', and toolLLM':'')+'. textVSA, toolLLM'+(apiLLMChunker?', apiLLM':'')+(smallTalkSpec?' and smallTalk':'')+' use syntacticChunker without downloading rVSS.')
+    'With textVSA in chat, dialog-start and dialog-reply may call '+(reasoningSpec?'reasoning (origin reasoning) and ':'')+'smallTalk (origin smallTalk), separate learned policies sharing textVSA’s word table'+(commonsenseSpec?', backed by commonsense.json.gz':'')+'; they stay off in Compare models and evaluations.'+specDl)
+  const auxList=[smallTalkSpec&&'smallTalk',reasoningSpec&&'reasoning'].filter(Boolean)
+  s=replace(s,'Settings lists wireVSS · repair112 and toolVSS · joint100.','Settings lists textVSA (default), wireVSS and toolVSS '+shown+(toolLLMChunker?', and toolLLM':'')+'. textVSA, toolLLM'+(apiLLMChunker?', apiLLM':'')+(auxList.length?' and '+auxList.join(' / '):'')+' use syntacticChunker without downloading rVSS or brainVSS.')
   s=replace(s,'Its menu contains the enabled modules and their extensions. The provider returns one SOP Lang tool wire or STOP as plain text at each step.',
     'It has the same tools as the local models. The provider calls one of them at each step, or stops.')
   s=replace(s,'The editor checks the same constraints as for local policies and commits the entire request together.',
@@ -993,8 +1119,21 @@ await update(join(docs,'chat.css'),s=>s+'\n@media(max-width:760px){\n'+
   ' .board-tools button,.board-tools a{padding:6px 5px;font-size:.74rem}\n'+
   ' .board-tools button.icon{padding:6px 5px}\n'+
   ' #auto-draw{padding:6px 5px;gap:3px;font-size:.72rem}\n}\n')
+// Rebrand header/titles to "AI Agents without LLMs" and keep mobile header on one line.
+for(const page of ['index.html','settings.html','guide.html','specifications.html']){
+  await update(join(docs,page),s=>{
+    if(page==='guide.html')s=replace(s,'<title>Trying WebMeet Support · WebMeet Support</title>','<title>Trying AI Agents without LLMs</title>')
+    s=s.replaceAll('WebMeet Support','AI Agents without LLMs')
+    assert(!s.includes('WebMeet Support'),'Leftover WebMeet Support in '+page)
+    return s
+  })
+}
+await update(join(docs,'chat.css'),s=>s+
+  '\n.brand{white-space:nowrap}\n'+
+  '@media(max-width:760px){header{padding:0 10px}nav{gap:10px}header a{font-size:.82rem}.brand{font-size:.92rem;gap:6px}}\n'+
+  '@media(max-width:380px){.brand,.drawing header .brand{font-size:.84rem;gap:5px}nav,.drawing header nav{gap:8px}header a,.drawing header nav a{font-size:.78rem}}\n')
 // board.mjs first: it names properties.mjs, and chat.mjs names board.mjs.
-await refresh(docs,['board.mjs','model-comparison/app.mjs','model-comparison/index.html','chat-preferences.mjs','settings.mjs','settings.html',
+await refresh(docs,['board.mjs','chat-preferences.mjs','model-comparison/app.mjs','model-comparison/index.html','settings.mjs','settings.html',
   'session.mjs','worker.mjs','chat.mjs','index.html','guide.html','specifications.html'])
 const files=await inventory(docs)
 const retired=[oldDir,oldWorker,...[prior,priorTool].map(i=>'build/'+i.name+'.zip')]

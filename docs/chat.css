@@ -480,3 +480,7 @@ aside{flex-wrap:wrap}
  .board-tools button.icon{padding:6px 5px}
  #auto-draw{padding:6px 5px;gap:3px;font-size:.72rem}
 }
+
+.brand{white-space:nowrap}
+@media(max-width:760px){header{padding:0 10px}nav{gap:10px}header a{font-size:.82rem}.brand{font-size:.92rem;gap:6px}}
+@media(max-width:380px){.brand,.drawing header .brand{font-size:.84rem;gap:5px}nav,.drawing header nav{gap:8px}header a,.drawing header nav a{font-size:.78rem}}

@@ -2,7 +2,53 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**Version 6.4.183**, published on 28 December at 11:38 (build `1b3edf8d277cbe63`); **textVSA** is the default model a visitor starts with (weights of 6.3.181, `3d9a517b4914…`). The page names its model by a version, major.minor.build, where the build number is a counter that goes on from 162: 1.0.162 was the build of 12:34, 1.0.163 that of 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08, 2.1.168 that of 21:31, 2.1.169 that of 23:51, 2.2.170 that of 25 December, 02:00, 2.2.171 that of 08:40, 2.2.172 that of 09:12, 2.2.173 that of 10:40, 3.0.174 that of 15:30, 4.0.175 that of 26 December, 06:56, 4.1.176 that of 11:40, 5.0.177 that of 15:27, 6.0.178 that of 27 December, 03:48, 6.1.179 that of 08:20, 6.2.180 that of 20:51, 6.3.181 that of 28 December, 08:10, 6.4.182 that of 10:55. toolVSS was fitted anew for 5.0.177; every build before it carried `joint100` of 22 December. The owner approved publishing 6.4.183 on 28 December.
+**Version 6.6.185**, published on 29 December (build `a6b9cb74deafc475`, site `20453202c4e3101c…`); **textVSA** is the default model a visitor starts with (`textvsa-v48-soup70`, `6317a9b64cd4…`), delegating non-drawing chat turns to **reasoning** (`reason-s9-pass8`, `96fff6b497cc…`) with **commonsense** (`83bf90992b82…`), then **smallTalk** (`smalltalk-p189-pass8`, `ae3ef9dbfd82…`). Earlier builds: 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, or `commonsense` (owner decision, 29 Dec 2026).
+
+## 6.6.185, 29 December
+
+**Pinned commits:** `soplang-nlu` `f83704a5`, `symbolic-spell` `f2c2304`, `sop-llm-dataset` `edc4364a`, `wireVM-webmeet` `d164245d`.
+
+### 4-Module Cortical VSA Architecture (initial Chat download: 28.0 MB, zero `rVSS`/`brainVSS`)
+
+| Module | Role | Staged asset | Bytes | SHA-256 | Delegation / threshold |
+| --- | --- | --- | ---: | --- | --- |
+| `syntacticChunker` | Cuts messages into independent parts & emits `syntactic-chunk` wires | `nlu/chunker-i8.sc.gz` | 9,108,662 | `cd2d8b473b84…` | Always runs first on `textVSA`/`toolLLM`/`apiLLM` |
+| `textVSA` | Pure-drawing policy & shared DistilBERT-derived lexical table (`said`) | `twice-textVSA-6317a9b64cd4.zip` | 10,025,946 | `6317a9b64cd4…` | Runs first on every turn; delegates non-drawing turns |
+| `reasoning` | Syllogisms, taxonomy, identity lookups, calc & counterfactuals (`tool.reason-*`) | `twice-reasoning-96fff6b497cc.zip` | 4,253,922 | `96fff6b497cc…` | `defaultReasonSure = 0.03` (shared `said`) |
+| `smallTalk` | Greetings, visitor facts, remarks & story sketches (`tool.draw-sketch`) | `twice-smallTalk-ae3ef9dbfd82.zip` | 4,204,025 | `ae3ef9dbfd82…` | `sure = 0.24`, `sureTopic = 0.18`, `sureFact = 0.10`, `sureAbout = 0.15` |
+| `commonsense` | Gzip-compressed taxonomic & commonsense triple graph (`50,280` triples) | `commonsense.json.gz` | 380,907 | `83bf90992b82…` | Loaded only when `reasoning` is active |
+
+**Comparison baselines (`settings.html`):** per owner decision (29 Dec), `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are not retrained and their model cards explicitly state *"Standalone comparison baseline: does not use the reasoning model, smallTalk or commonsense."* (Compare models orders engines `textVSA, wireVSS, toolVSS, toolLLM, apiLLM` and fits all 5 columns on one row at `375px` mobile width).
+
+### Key fixes in 6.6.185
+
+- **`smalltalk-p189-pass8` restores 10/10 homepage story demos:** fixed training starvation (only `1.6%` of `draw-sketch` rows previously had known visitor facts and `0.9%` were at `turn > 0`), added multi-subject `draw-sketch` deduplication and `canRescueSketch` margin rescue in `smalltalk.mjs`, and separated `sketchResponse` from `toolResponse` in `dialog.mjs`. On `c-holdout.jsonl` (1,084 turns, `--rollout --gated --sure 0.24`): `precisionWhenAnswering` **`94.70% → 97.37%`**, `toneClash` **`37 → 28`**, `fact precision` **`33.65% → 40.96%`**, `knownFactAsked` **`3/61 → 1/40`**.
+- **Everyday `is_a` taxonomy backfill (`build-commonsense.py`, `solver.mjs`):** prioritized concrete WordNet noun synsets over act/attribute senses and backfilled ConceptNet/OpenCyc parents (`50,280` triples); verified `hammer → tool`, `chair → furniture`, `carrot → vegetable`, `rose → flower`, `dolphin → fish (no)`, `pig → fly (no)`.
+- **No drawing on multi-part questions (`dialog.mjs`, `smalltalk.mjs`):** added wire-only `readingHasQuestion` / `messageQuestion` so declarative premises in a question turn never trigger `tool.draw-sketch` (`drewOnQuestion = 0` on both `coherence-308` and `coherence-wide-600`), while declarative stories still sketch even after speculative `reasoning` `prepare`.
+- **Other fixes:** `hasLookupSyntax` stops spurious `"Tomasz."` declarative lookups; person-scoped `either_or` and open WH `has_prop` in `solver.mjs`; removed flowery `"stray hour"` line from `talk.json` and regenerated `talk-book.mjs`; `symbolic-spell` `f2c2304` protects repeated sentence-initial proper nouns (`Socrate... All Mans → All Men`).
+
+### Verification & measured benchmarks
+
+| Suite | Metric | Score |
+| --- | --- | --- |
+| `eval-s3` `heldout.jsonl` (316, delegated) | Verdict accuracy | **298/316 (94.3%)** |
+| `eval-s3` `heldout.jsonl` (316, `--full-page`) | Verdict accuracy | **269/316 (85.1%)** (`5/6` mandatory) |
+| `knowledge163/heldout.jsonl` (202, delegated) | Exact `(find, get, value)` | **177/202 (87.6%)** (on-record `90.4%`) |
+| `knowledge163/heldout.jsonl` (202, `--full-page`) | Exact `(find, get, value)` | **167/202 (82.7%)** (on-record `86.2%`) |
+| `coherence-308` (delegated, `reasonSure=0.03`) | 3-way right | **164/308 (53.2%)**, `D=55/58`, `drewOnQuestion=0` |
+| `coherence-wide-600` (delegated, `reasonSure=0.03`) | 3-way right | **339/600 (56.5%)**, **`E=75/80 (93.8%, wrong=0)`**, `drewOnQuestion=0` |
+| `c-holdout` (1,084 turns, `--rollout --gated`) | Precision when answering | **111/114 (97.37%)**, `toneClash=28`, `fact prec=40.96%` |
+| Chromium `replay-run.mjs` (`MODEL=textVSA`, `browser-textVSA-185.json`) | 10 story demos / 110 msgs | **10/10 drawn: 115 nodes, 113 arrows, 0 errors, 0 empty, 0 refused, 172.2 ms/msg** |
+| Playwright mobile (`375×812`) & desktop smoke check | UI, cards, live probes | **0 errors, 0 `rvss.zip` downloads, 5-column mobile grid (`375 === 375`)** |
+| `wireVM-webmeet` `npm test` | Audits + tests + catalog | **517/517 pass + 9/9 audits + 95 tools** |
+| `nlu-demo` `node --test tests/*.test.mjs` | Staging & UI tests | **43/45 pass** (`release184.test.mjs` 4/4, `release182`, `apillm`, `toolllm`) |
+
+**Known issues & pre-existing notes:**
+- `tests/support.test.mjs` (21 Dec `blend86` era, commit `e9065957`) fails for `toolVSS` & `wireVSS` (`['Alex']` vs `[]`) because `starts162` seeds `Client`/`API`/`Cache` in `session.mjs`; pre-existing since `6.0.178` and intentionally left untouched.
+- `reason-s10` was **not** promoted because it ran at `lr=0.001` (`3.33×` above `reason-s9`'s `lr=0.0003`), regressing `knowledge163` (`87.6% → 68.3%`) despite boosting `C_unanswerable` (`16/32 → 23/32`). It is scheduled next as `reason-s10b` at `RATE=0.0003`.
+- In live Chromium chat, `"Where do I live?"` after `"I'm a taxi driver. My boss lives in Oslo."` returned `"taxi driver."` (did not store city as Oslo, but `reason-s9` confused `field.city` with `field.work`), and `"Can a terrier photosynthesize?"` was intercepted by `textVSA` `tool.draw-examples` on `--full-page` (addressed next by `textvsa-v49` with `textvsa-precision189`).
+
+Artifacts copied beside this file: `stage-185.json` and `browser-textVSA-185.json`.
 
 ## 6.4.183, 28 December, 11:38
 

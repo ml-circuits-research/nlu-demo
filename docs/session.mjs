@@ -1,4 +1,4 @@
-import manifest from './build/manifest.mjs?v=6d1f5180f92349ca'
+import manifest from './build/manifest.mjs?v=6fa24a202293c80c'
 
 const url=name=>new URL('./build/'+name,import.meta.url)
 async function load(name) {
@@ -14,7 +14,7 @@ async function load(name) {
 }
 export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',api,limits) {
   if(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)){
-    const candidate=await import('./model-comparison/wire-68224cfe7dda74e2/session.mjs?v=eb394c08843bb8ca')
+    const candidate=await import('./model-comparison/wire-fd6e34bfee1320fd/session.mjs?v=77e9a121011e1bd2')
     return candidate.createSession(reader,spelling,stage,mode,api,limits)
   }
   const external=mode==='apiLLM'
@@ -35,7 +35,7 @@ export async function createSession(reader,spelling,stage=()=>{},mode='toolVSS',
   const chat=await createStudio({active,stage,parse:nlu.parseCircuit,seed,api,limits})
   let spell
   if(spelling==='symbolic') {
-    const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=c07a6a411e0e8305')
+    const {createSpellChecker}=await import('./build/spell/symbolic-spell.mjs?v=e83aa2446c687d3d')
     spell=await createSpellChecker({assets:url('spell/spell-assets.zip'),strategy:'hybrid'})
   }
   return {

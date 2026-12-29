@@ -1,4 +1,4 @@
-// node_modules/fflate/esm/browser.js
+// ../symbolic-spell/node_modules/fflate/esm/browser.js
 var u8 = Uint8Array;
 var u16 = Uint16Array;
 var i32 = Int32Array;
@@ -479,7 +479,7 @@ function unzipSync(data, opts) {
   return files;
 }
 
-// src/distance.mjs
+// ../symbolic-spell/src/distance.mjs
 function damerauLevenshtein(a, b) {
   const m = a.length;
   const n = b.length;
@@ -780,7 +780,7 @@ function isProductiveMorphology(lowerWord, hasBaseWord) {
   return false;
 }
 
-// src/vocab-core.mjs
+// ../symbolic-spell/src/vocab-core.mjs
 var PURE_WORD_RE = /^(?=.*[a-z])[a-z0-9]+(?:['-][a-z0-9]+)*$/;
 var VALID_SHORT_ENGLISH_WORDS = /* @__PURE__ */ new Set([
   "a",
@@ -1343,7 +1343,7 @@ function buildSpellVocab({
   };
 }
 
-// src/world-vocab-core.mjs
+// ../symbolic-spell/src/world-vocab-core.mjs
 function buildWorldVocabFromResources(kbLex, eng, {
   includeEnglishDict = true,
   useContext = true,
@@ -1374,11 +1374,11 @@ function buildWorldVocabFromResources(kbLex, eng, {
   });
 }
 
-// src/tokenize.mjs
+// ../symbolic-spell/src/tokenize.mjs
 var TZ_PATH_RE = /^[A-Z][A-Za-z_]+\/[A-Za-z_]+(?:\/[A-Za-z_]+)?$/;
 var TZ_ABBR_RE = /^(?:UTC|GMT|EST|EDT|CST|CDT|MST|MDT|PST|PDT|CET|CEST|EET|EEST|BST|IST|JST)$/;
 var CODE_RE = /^[$@]?(?:[a-zA-Z]{1,2}\d+|\d+[a-zA-Z]{1,2}|[A-Za-z]+\d+[A-Za-z0-9]*)$/;
-var NAME_INTRO_WORDS = /* @__PURE__ */ new Set(["called", "named", "titled", "labelled", "labeled", "name", "id"]);
+var NAME_INTRO_WORDS = /* @__PURE__ */ new Set(["called", "named", "titled", "labelled", "labeled", "renamed", "name", "id"]);
 var CALENDAR_PROPER_WORDS = /* @__PURE__ */ new Set([
   "january",
   "february",
@@ -1578,10 +1578,19 @@ function segmentText(text, vocab) {
       atSentenceStart = false;
     }
   }
-  for (let i2 = 0; i2 + 1 < segments.length; i2++) {
+  for (let i2 = 0; i2 < segments.length; i2++) {
     const cur = segments[i2];
+    if (cur.atSentenceStart && cur.isWord && !cur.protected && !cur.inVocab && !cur.shiftHoldTypo && /^[A-Z][a-z]{2,}$/.test(cur.text) && !vocab?.misspellingMap?.has(cur.lower)) {
+      const repeatsMidSentence = segments.some((other, j) => j !== i2 && other.isWord && !other.atSentenceStart && other.text === cur.text);
+      if (repeatsMidSentence) {
+        cur.protected = true;
+        cur.isOov = false;
+        cur.capitalize = false;
+        continue;
+      }
+    }
     const nxt = segments[i2 + 1];
-    if (cur.atSentenceStart && cur.isWord && !cur.protected && !cur.inVocab && !cur.shiftHoldTypo && /^[A-Z][a-z]{2,}$/.test(cur.text) && nxt.isWord && nxt.leadingWs === " " && /^[A-Z][a-z]{2,}$/.test(nxt.text) && !vocab?.misspellingMap?.has(cur.lower)) {
+    if (nxt && cur.atSentenceStart && cur.isWord && !cur.protected && !cur.inVocab && !cur.shiftHoldTypo && /^[A-Z][a-z]{2,}$/.test(cur.text) && nxt.isWord && nxt.leadingWs === " " && /^[A-Z][a-z]{2,}$/.test(nxt.text) && !vocab?.misspellingMap?.has(cur.lower)) {
       let splitsIntoCommonWords = false;
       if (vocab && cur.lower.length >= 5) {
         for (let k = 2; k <= cur.lower.length - 3; k++) {
@@ -1603,7 +1612,7 @@ function segmentText(text, vocab) {
   return { segments, trailingWs: pendingWs };
 }
 
-// src/strategies/naive-core.mjs
+// ../symbolic-spell/src/strategies/naive-core.mjs
 function createNaiveChecker({ vocab, minOdds = 1.5 }) {
   function scoreCandidate(hit) {
     const freqPrior = hit.freq + 1;
@@ -1732,7 +1741,7 @@ function createNaiveChecker({ vocab, minOdds = 1.5 }) {
   };
 }
 
-// src/strategies/world-symspell-core.mjs
+// ../symbolic-spell/src/strategies/world-symspell-core.mjs
 function isValidSplitPiece(piece, vocab) {
   if (!vocab.hasWord(piece)) return false;
   if (piece.length <= 2) return VALID_SHORT_ENGLISH_WORDS.has(piece);
@@ -2438,7 +2447,7 @@ function createWorldSymSpellChecker({ vocab, joiners, allowRealWord = true }) {
   };
 }
 
-// src/strategies/trained-model-core.mjs
+// ../symbolic-spell/src/strategies/trained-model-core.mjs
 function charDice(a, b) {
   const s1 = `^${a}$`;
   const s2 = `^${b}$`;
@@ -2666,7 +2675,7 @@ function createTrainedModelChecker({ vocab, joiners, model }) {
   };
 }
 
-// src/strategies/hybrid-core.mjs
+// ../symbolic-spell/src/strategies/hybrid-core.mjs
 function createHybridChecker({ vocab, joiners, model, neuralWeight = 0.55, symbolicWeight = 0.45 }) {
   async function check(text, { topK = 2 } = {}) {
     const t0 = performance.now();
@@ -2819,7 +2828,7 @@ function createHybridChecker({ vocab, joiners, model, neuralWeight = 0.55, symbo
   };
 }
 
-// src/align.mjs
+// ../symbolic-spell/src/align.mjs
 function unquoteSop(v) {
   const s = String(v ?? "");
   if (s.startsWith('"') && s.endsWith('"')) {
@@ -2985,7 +2994,7 @@ function originalEvidence(report, original, corrections) {
   };
 }
 
-// src/browser.mjs
+// ../symbolic-spell/src/browser.mjs
 var strategies = /* @__PURE__ */ new Map([
   ["naive", createNaiveChecker],
   ["world-symspell", createWorldSymSpellChecker],

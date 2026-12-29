@@ -1,9 +1,9 @@
 import {configureApi,apiSettings,notice,label,watchApi} from './model-comparison/api-settings.mjs?v=cfc162c877042e98'
-import webmeet from './model-comparison/webmeet.mjs?v=c77aa40aaf7a22a7'
+import webmeet from './model-comparison/webmeet.mjs?v=0f3ca820b09adaae'
 import {readChatPreferences, saveChatPreferences} from './chat-preferences.mjs?v=b33ed006e00de131';
 
 import {languageOptions,openTranslation,languageName} from './translation.mjs?v=55fc5ac1af6419f1'
-import manifest from './build/manifest.mjs?v=6d1f5180f92349ca'
+import manifest from './build/manifest.mjs?v=6fa24a202293c80c'
 const mode = document.getElementById('mode');
 const reader = document.getElementById('reader');
 const spelling = document.getElementById('spell');
@@ -171,7 +171,9 @@ function about(){
   set('place-name',referenceSearch)
   set('profile-size',size(part(terms),part(links)))
   if(document.getElementById('chunker-size'))set('chunker-size',size(part('nlu/chunker-i8.sc.gz')))
-  if(document.getElementById('smalltalk-size'))set('smalltalk-size',size(part('twice-smallTalk-c78d51cbdecc.zip')))
+  if(document.getElementById('smalltalk-size'))set('smalltalk-size',size(part('twice-smallTalk-ae3ef9dbfd82.zip')))
+  if(document.getElementById('reasoning-size'))set('reasoning-size',size(part('twice-reasoning-96fff6b497cc.zip')))
+  if(document.getElementById('commonsense-size'))set('commonsense-size',size(part('commonsense.json.gz')))
   for(const name of ['rvss','brainvss'])set(name+'-size',size(file('nlu/'+name+'.zip')))
   set('spell-size',size(file('spell/spell-assets.zip'),file('spell/symbolic-spell.mjs')))
   set('capacity',capacity)

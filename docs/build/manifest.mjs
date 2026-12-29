@@ -1,5 +1,5 @@
 export default {
-  "release": "1b3edf8d277cbe63",
+  "release": "a6b9cb74deafc475",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -28,8 +28,8 @@ export default {
       "sha256": "a5b3f250a49a75e4286286267a9428a7e092adf4d45f1cb98974bf5d619026a5"
     },
     "spell/symbolic-spell.mjs": {
-      "bytes": 107464,
-      "sha256": "c07a6a411e0e83059309bfd6145287226190ef2fde2d4887b8202f6b05ab3274"
+      "sha256": "e83aa2446c687d3d0698e033b532aa622be4de35b56363da8324d0412ffe437c",
+      "bytes": 108150
     },
     "gemma/model.json": {
       "sha256": "89adf08e79ebb3f329084ec3608af0d428c03169a81fcca70f23e1f8f6831eb8",
@@ -73,124 +73,8 @@ export default {
     }
   },
   "active": {
-    "toolVSS": {
-      "name": "twice-toolVSS-bab9d03d9ab6",
-      "mode": "toolVSS",
-      "arm": "typed",
-      "variant": "twice",
-      "dataset": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
-      "joint": {
-        "arm": "frozen",
-        "version": "starts162",
-        "positions": 4096,
-        "settings": "interview.json",
-        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-        "reader": {
-          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
-          "bundle": "fff88f4ea3746113fedeb16c1ca172fa964ee07f9ab5f077f0193eaa730e5fa9"
-        },
-        "inputCondition": "input4",
-        "sourceOrder": true,
-        "nominalSpans": true,
-        "acknowledgement": true,
-        "composeKnowledge": true,
-        "partialResults": true,
-        "discussionFocus": true,
-        "parameterRules": {
-          "name": true,
-          "arrow": true,
-          "pairs": true,
-          "property": true,
-          "size": true,
-          "lookup": true,
-          "delete": true,
-          "layout": true,
-          "series": true,
-          "clear": true,
-          "negation": true
-        },
-        "reusePrefix": false,
-        "partition": {
-          "name": "cutter-r3.json",
-          "sources": {
-            "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
-            "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
-            "tests/lineage/simulation/starts162/cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c"
-          }
-        },
-        "referenceSearch": "place111",
-        "trainingReader": {
-          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
-          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
-        },
-        "execution": 20,
-        "terms": "profile-terms-rvss.json",
-        "links": "profile-links-interview.json"
-      },
-      "label": "toolVSS · 6.4.183 · cutter-r3 · place111",
-      "bytes": 2397264,
-      "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
-    },
-    "wireVSS": {
-      "name": "twice-wireVSS-596a89a0a114",
-      "mode": "wireVSS",
-      "arm": "typed",
-      "variant": "twice",
-      "dataset": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
-      "joint": {
-        "arm": "frozen",
-        "version": "starts162",
-        "positions": 4096,
-        "settings": "interview.json",
-        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
-        "reader": {
-          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
-          "bundle": "fff88f4ea3746113fedeb16c1ca172fa964ee07f9ab5f077f0193eaa730e5fa9"
-        },
-        "inputCondition": "input4",
-        "sourceOrder": true,
-        "nominalSpans": true,
-        "acknowledgement": true,
-        "composeKnowledge": true,
-        "partialResults": true,
-        "discussionFocus": true,
-        "parameterRules": {
-          "name": true,
-          "arrow": true,
-          "pairs": true,
-          "property": true,
-          "size": true,
-          "lookup": true,
-          "delete": true,
-          "layout": true,
-          "series": true,
-          "clear": true,
-          "negation": true
-        },
-        "reusePrefix": false,
-        "partition": {
-          "name": "cutter-r3.json",
-          "sources": {
-            "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
-            "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
-            "tests/lineage/simulation/starts162/cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c"
-          }
-        },
-        "referenceSearch": "place111",
-        "trainingReader": {
-          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
-          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
-        },
-        "execution": 20,
-        "terms": "profile-terms-rvss.json",
-        "links": "profile-links-interview.json"
-      },
-      "label": "wireVSS · 6.4.183 · cutter-r3 · place111",
-      "bytes": 3677745,
-      "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
-    },
     "textVSA": {
-      "name": "twice-textVSA-3d9a517b4914",
+      "name": "twice-textVSA-6317a9b64cd4",
       "mode": "textVSA",
       "arm": "typed",
       "variant": "twice",
@@ -250,9 +134,125 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "textVSA · 6.4.183 · syntacticChunker · place111",
-      "bytes": 10026378,
-      "sha256": "3d9a517b4914fa7f9c847fb0d4bad9e04a2581900137211217368663289f3cdb"
+      "label": "textVSA · 6.6.185 · syntacticChunker · place111",
+      "bytes": 10025946,
+      "sha256": "6317a9b64cd491a990146f965a02efba0139611e620dbd6343f7fab817d9f783"
+    },
+    "wireVSS": {
+      "name": "twice-wireVSS-596a89a0a114",
+      "mode": "wireVSS",
+      "arm": "typed",
+      "variant": "twice",
+      "dataset": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
+      "joint": {
+        "arm": "frozen",
+        "version": "starts162",
+        "positions": 4096,
+        "settings": "interview.json",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "fff88f4ea3746113fedeb16c1ca172fa964ee07f9ab5f077f0193eaa730e5fa9"
+        },
+        "inputCondition": "input4",
+        "sourceOrder": true,
+        "nominalSpans": true,
+        "acknowledgement": true,
+        "composeKnowledge": true,
+        "partialResults": true,
+        "discussionFocus": true,
+        "parameterRules": {
+          "name": true,
+          "arrow": true,
+          "pairs": true,
+          "property": true,
+          "size": true,
+          "lookup": true,
+          "delete": true,
+          "layout": true,
+          "series": true,
+          "clear": true,
+          "negation": true
+        },
+        "reusePrefix": false,
+        "partition": {
+          "name": "cutter-r3.json",
+          "sources": {
+            "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+            "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+            "tests/lineage/simulation/starts162/cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c"
+          }
+        },
+        "referenceSearch": "place111",
+        "trainingReader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "execution": 20,
+        "terms": "profile-terms-rvss.json",
+        "links": "profile-links-interview.json"
+      },
+      "label": "wireVSS · 6.6.185 · cutter-r3 · place111",
+      "bytes": 3677745,
+      "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
+    },
+    "toolVSS": {
+      "name": "twice-toolVSS-bab9d03d9ab6",
+      "mode": "toolVSS",
+      "arm": "typed",
+      "variant": "twice",
+      "dataset": "81581fa9db303cf9aa3bcd11f65fd27e3c84208e93100ca1f06db6d0e934f648",
+      "joint": {
+        "arm": "frozen",
+        "version": "starts162",
+        "positions": 4096,
+        "settings": "interview.json",
+        "sourceMenu": "27c25146270d86f22a2ce1cbd847dc49761b1e277edfd6a4e2f98a85d8292ca5",
+        "reader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "fff88f4ea3746113fedeb16c1ca172fa964ee07f9ab5f077f0193eaa730e5fa9"
+        },
+        "inputCondition": "input4",
+        "sourceOrder": true,
+        "nominalSpans": true,
+        "acknowledgement": true,
+        "composeKnowledge": true,
+        "partialResults": true,
+        "discussionFocus": true,
+        "parameterRules": {
+          "name": true,
+          "arrow": true,
+          "pairs": true,
+          "property": true,
+          "size": true,
+          "lookup": true,
+          "delete": true,
+          "layout": true,
+          "series": true,
+          "clear": true,
+          "negation": true
+        },
+        "reusePrefix": false,
+        "partition": {
+          "name": "cutter-r3.json",
+          "sources": {
+            "tools/simulation/boundary92/features.mjs": "9d126bcd4408e2c4fda64f8424f7fe0fbba029fd78c29c9235dbc4a5cd195b1a",
+            "tools/simulation/boundary92/scorer.mjs": "4cf167a5a1fb03df394cd154ba94c49c299c673b84273a1d87f34a6d30c5e98e",
+            "tests/lineage/simulation/starts162/cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c"
+          }
+        },
+        "referenceSearch": "place111",
+        "trainingReader": {
+          "model": "23342f01014c631b3e9fc6275711ea44344f70e47f6b5e6bf7aa76facdc66f1c",
+          "bundle": "0ebcc5f74057f06b59b13b179a419dd2e52aab478b070652a4f1ce0e428cd93e"
+        },
+        "execution": 20,
+        "terms": "profile-terms-rvss.json",
+        "links": "profile-links-interview.json"
+      },
+      "label": "toolVSS · 6.6.185 · cutter-r3 · place111",
+      "bytes": 2397264,
+      "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
     "toolLLM": {
       "name": "toolLLM",
@@ -313,7 +313,7 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.4.183 · syntacticChunker",
+      "label": "toolLLM · FunctionGemma 270M · 6.6.185 · syntacticChunker",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
@@ -378,18 +378,35 @@ export default {
     "bytes": 9108662
   },
   "smallTalk": {
-    "name": "twice-smallTalk-c78d51cbdecc",
-    "file": "twice-smallTalk-c78d51cbdecc.zip",
-    "sha256": "c78d51cbdecceb25270055dd42d68f0710f30cf244551fd8ea84c18e88cdbe96",
-    "bytes": 4168882,
+    "name": "twice-smallTalk-ae3ef9dbfd82",
+    "file": "twice-smallTalk-ae3ef9dbfd82.zip",
+    "sha256": "ae3ef9dbfd8218aeb1944afa6dfe84616886b3b583c0a7798a05785c5da30ff7",
+    "bytes": 4204025,
+    "dataset": "78eb0c31847afb151e076d5f733351c68558e85088afc210a92611fcc67d297c",
     "labels": "smalltalk-labels.json",
     "axes": "smalltalk-axes.json"
+  },
+  "reasoning": {
+    "name": "twice-reasoning-96fff6b497cc",
+    "file": "twice-reasoning-96fff6b497cc.zip",
+    "sha256": "96fff6b497cc740f61fd6253f5c96a0f34a678c65cd8463cc476cab98d32a200",
+    "bytes": 4253922,
+    "dataset": "78eb0c31847afb151e076d5f733351c68558e85088afc210a92611fcc67d297c",
+    "labels": "smalltalk-labels.json",
+    "axes": "smalltalk-axes.json"
+  },
+  "commonsense": {
+    "file": "commonsense.json.gz",
+    "sha256": "83bf90992b82964ed66bc55b66f59487daff7bd4751667361f626f4b195fbba9",
+    "bytes": 380907
   },
   "sizes": {
     "cutter-r3.json": 129806,
     "profile-terms-rvss.json": 119033,
     "profile-links-interview.json": 4069,
     "nlu/chunker-i8.sc.gz": 9108662,
-    "twice-smallTalk-c78d51cbdecc.zip": 4168882
+    "twice-smallTalk-ae3ef9dbfd82.zip": 4204025,
+    "twice-reasoning-96fff6b497cc.zip": 4253922,
+    "commonsense.json.gz": 380907
   }
 }

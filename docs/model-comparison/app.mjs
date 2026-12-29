@@ -2,14 +2,14 @@ import {answerReset} from './reset-consent.mjs?v=763f9fba14dc56f7'
 import {apiMenu,apiProfile,apiSettings,configureApi,notice,label,watchApi} from './api-settings.mjs?v=cfc162c877042e98'
 import {addFeedback} from './feedback.mjs'
 import {transcript} from './transcript.mjs'
-import {readChatPreferences} from '../chat-preferences.mjs?v=4cdb9f6b0f96cde6'
-import manifest from '../build/manifest.mjs?v=6d1f5180f92349ca'
+import {readChatPreferences} from '../chat-preferences.mjs?v=b33ed006e00de131'
+import manifest from '../build/manifest.mjs?v=6fa24a202293c80c'
 const $=q=>document.querySelector(q)
 const {items,files}=await (await fetch('./manifest.json',{cache:'no-cache'})).json()
 const megabytes=n=>(n/1e6).toFixed(1)+' MB'
-// Every model of the build, the one of the chat first, then the external one. The menu order is the order of the panes.
-const chosen=readChatPreferences().mode
-const local=[...items].sort((a,b)=>(b.mode===chosen)-(a.mode===chosen)).map(m=>({key:m.name,mode:m.mode,label:m.label??m.mode,
+// Every model of the build, in recommended order, then the external one. The menu order is the order of the panes.
+const rank=['textVSA','wireVSS','toolVSS','toolLLM','wireVSA']
+const local=[...items].sort((a,b)=>rank.indexOf(a.mode)-rank.indexOf(b.mode)).map(m=>({key:m.name,mode:m.mode,label:m.label??m.mode,
   size:megabytes(m.bytes??manifest.gemma.parts.reduce((n,p)=>n+p.bytes,0)),digest:m.sha256}))
 const menu=[...local,{key:'apiLLM',mode:'apiLLM',label:'apiLLM · External',size:'Your API key, charges may apply',digest:apiProfile}]
 const requests=[],panes=[],reviews=new Map()
@@ -109,7 +109,7 @@ function open(p){
   const model=external?'apiLLM · '+label(config)+' · '+(syntax?(manifest.apiChunker?'syntactic-chunk wires':'rVSS syntax'):'NL Direct')+' · '+apiMenu:selected
   p.busy=true
   refresh()
-  const worker=p.worker=new Worker(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)?'./worker-68224cfe7dda74e2.mjs?v=dbdec6f096f9b658':'./worker.mjs?v=5a9868414157a94d',{type:'module'})
+  const worker=p.worker=new Worker(['wireVSS','textVSA','toolVSS','toolLLM','apiLLM'].includes(mode)?'./worker-fd6e34bfee1320fd.mjs?v=18f8684ddefc9477':'./worker.mjs?v=5a9868414157a94d',{type:'module'})
   const fail=reason=>{
     worker.terminate()
     p.worker=null
@@ -186,10 +186,15 @@ for(const [i,item] of menu.entries()){
   box.type='checkbox'
   box.value=item.key
   row.append(box)
-  block(row,'span',item.label)
-  block(row,'small',item.size)
+  const title=block(row,'span',''),sep=item.label.indexOf(' · ')
+  block(title,'b',sep>0?item.label.slice(0,sep):item.mode)
+  if(sep>0)block(title,'span',item.label.slice(sep)).className='detail'
+  else if(item.label!==item.mode)block(title,'span',' · '+item.label).className='detail'
+  const size=block(row,'small','')
+  if(item.mode==='apiLLM'){size.append('API key');block(size,'span',', charges may apply').className='detail'}
+  else set(size,item.size)
   box.onchange=()=>(box.checked?tick:untick)(item)
-  // The model of the chat and the next local one. Each of the others loads its weights only when it is ticked.
+  // The first two recommended local models. Each of the others loads its weights only when it is ticked.
   if(item.mode!=='apiLLM'&&i<2){box.checked=true;tick(item)}
 }
 set($('#shared'),'Models that read syntax also use the rVSS reader, '+megabytes(manifest.files['nlu/rvss.zip'].bytes)+'; textVSA, toolLLM and apiLLM use syntacticChunker, '+megabytes(manifest.sizes['nlu/chunker-i8.sc.gz'])+'.')

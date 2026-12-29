@@ -55,4 +55,16 @@ nav a{color:var(--teal);text-decoration:none}
 #shared{font-size:13px;margin:6px 0 14px}
 #api-input-group:not([hidden]){display:flex;align-items:center;gap:10px;margin:0 0 10px}
 #api-input{flex:0 1 260px}
-@media(max-width:800px){header{flex-wrap:wrap;gap:8px 14px}.local{flex-basis:100%}}
+@media(max-width:800px){
+  header{flex-wrap:wrap;gap:8px 14px}
+  .local{flex-basis:100%}
+  main,header{width:100%;padding-inline:6px}
+  #models{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  #models label{padding:6px 4px;gap:2px 3px;border-radius:8px;font-size:11px;line-height:1.15}
+  #models input{width:13px;height:13px}
+  #models label .detail{display:none}
+  #models small{grid-column:1/-1;font-size:9.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  form{padding:10px 12px}
+  #panes{gap:8px}
+  article{padding:12px 10px}
+}

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="./model-comparison/api-settings.css?v=e314c2b0fb2c9eda">
-  <title>Settings · WebMeet Support</title>
-  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=4259abf1ff1f8d23">
+  <title>Settings · AI Agents without LLMs</title>
+  <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=55cdc77b98f5d3c3">
   <link rel="stylesheet" href="./settings.css?v=e5a243c865c5e4df">
-  <script type="module" src="./settings.mjs?v=9e45a69a0bf07281"></script>
+  <script type="module" src="./settings.mjs?v=7de1e57955f35359"></script>
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><img src="./mark.svg" alt="" width="30" height="30">WebMeet Support</a>
+  <a class="brand" href="./"><img src="./mark.svg" alt="" width="30" height="30">AI Agents without LLMs</a>
   <nav><a href="./guide.html">Guide</a><a href="./settings.html">Settings</a></nav>
 </header>
 <main class="page settings"><a href="./">← Chat</a><h1>Settings</h1>
@@ -56,24 +56,28 @@
 <p id="local-sizes">textVSA, wireVSS and toolVSS<span id="language-mention">, and also toolLLM,</span> answer and draw in this browser. A chat downloads only the engine and the reader you choose.</p>
 <h3>Engines</h3>
 <article><h4 id="textVSA-name">textVSA</h4><p class="size"><b id="textVSA-size"></b> · this browser</p>
-  <p>The default. Reads the words of the message instead of its syntax. The meaning of each word comes from a table taken from DistilBERT; the rest of DistilBERT is not used. syntacticChunker cuts the message into parts and supplies the chunks for the tools; rVSS is not downloaded. It writes each call as one vector, which is compared with those of the tools, then with the values that each argument may take, and the nearest are used.</p></article>
+  <p>The default. Reads the words of the message instead of its syntax. The meaning of each word comes from a table taken from DistilBERT; the rest of DistilBERT is not used. syntacticChunker cuts the message into parts and supplies the chunks for the tools; rVSS is not downloaded. It writes each call as one vector, which is compared with those of the tools, then with the values that each argument may take, and the nearest are used. In Chat it delegates non-drawing turns to reasoning and smallTalk (with commonsense).</p></article>
 <article><h4 id="wireVSS-name">wireVSS</h4><p class="size"><b id="wireVSS-size"></b> · this browser</p>
-  <p>A small learned model that reads the syntax of your message, the board, the profile and its own tool results. It chooses each tool, its arguments and when to stop.</p>
+  <p>A small learned model that reads the syntax of your message, the board, the profile and its own tool results. It chooses each tool, its arguments and when to stop. Standalone comparison baseline: does not use the reasoning model, smallTalk or commonsense.</p>
   <details><summary>How it works</summary><p>A message is split into parts and the engine chooses the calls for each part. Earlier parts can succeed even if a later part fails. Names reach the model as placeholders. The diagram tools can refine its name, property, arrow, size and lookup hints, and refuse a deletion or a rename that the request contradicts. The reply names a node that was mentioned and left unchanged.</p></details></article>
 <article><h4 id="toolVSS-name">toolVSS</h4><p class="size"><b id="toolVSS-size"></b> · this browser</p>
-  <p>A smaller and faster learned model for the same chat and drawing.</p></article>
+  <p>A smaller and faster learned model for the same chat and drawing. Standalone comparison baseline: does not use the reasoning model, smallTalk or commonsense.</p></article>
 <article><h4>toolLLM</h4><p class="size" id="toolLLM-size">Not in this build</p>
-  <p>A small language model, FunctionGemma 270M, modified for these tools. It reads your current message as text, with the saved facts and the drawing.</p>
+  <p>A small language model, FunctionGemma 270M, modified for these tools. It reads your current message as text, with the saved facts and the drawing. Standalone comparison baseline: does not use the reasoning model, smallTalk or commonsense.</p>
   <p id="language-note" hidden>It downloads <strong id="model-size"></strong> of weights and a 10 MB runtime on first use. syntacticChunker cuts the message into parts and supplies the chunks for the tools; rVSS is not downloaded.</p>
   <details><summary>Licence</summary><p>This is a <a href="./build/gemma/Notice.txt">modified FunctionGemma model</a>. The <a href="./build/gemma/Terms.txt">Gemma Terms of Use</a>, including section 3.2 and the <a href="./build/gemma/Prohibited-Use.txt">Prohibited Use Policy</a>, apply to all use and distribution.</p></details></article>
 <article><h4>apiLLM</h4><p class="size">No download · at the provider</p>
-  <p>A language model of OpenAI or Anthropic, with your own key. Select the engine apiLLM to open its settings. syntacticChunker cuts the message into parts and supplies the chunks for the local tools; rVSS is not downloaded.</p>
+  <p>A language model of OpenAI or Anthropic, with your own key. Select the engine apiLLM to open its settings. syntacticChunker cuts the message into parts and supplies the chunks for the local tools; rVSS is not downloaded, and it runs standalone without the reasoning model, smallTalk or commonsense.</p>
   <details><summary>What the provider receives</summary><p>At each step it receives your request, the board, the saved facts, the tool definitions and the tool results. Earlier chat text is excluded. One message can cause several charges. Your key is stored in plain text in this browser.</p></details></article>
 <h3>Used beside the engines</h3>
 <article><h4>syntacticChunker</h4><p class="size"><b id="chunker-size"></b> · this browser</p>
-  <p>Cuts a message into parts and writes syntactic-chunk wires for textVSA, toolLLM and apiLLM and smallTalk, without downloading rVSS.</p></article>
+  <p>Cuts a message into parts and writes syntactic-chunk wires for textVSA, toolLLM and apiLLM and smallTalk and reasoning, without downloading rVSS or brainVSS. Initial chat download is 28.0 MB (textVSA 10.0 MB + syntacticChunker 9.1 MB + smallTalk 4.2 MB + reasoning 4.3 MB + commonsense 0.4 MB), with no rVSS or brainVSS download.</p></article>
 <article><h4>smallTalk</h4><p class="size"><b id="smalltalk-size"></b> · this browser</p>
   <p>A second small textVSA policy for conversation, sharing textVSA’s word table. Called by dialog-start and dialog-reply with textVSA for greetings, visitor facts and remarks when confident, recorded with origin smallTalk; it never chooses drawing edits and is off in Compare models and evaluations.</p></article>
+<article><h4>reasoning</h4><p class="size"><b id="reasoning-size"></b> · this browser</p>
+  <p>A separate small textVSA policy sharing textVSA’s word table for neuro-symbolic reasoning (tool.reason-*), identity lookups and confirmations, run ahead of smallTalk when textVSA delegates a non-drawing turn; recorded with origin reasoning and off in Compare models and evaluations.</p></article>
+<article><h4>commonsense</h4><p class="size"><b id="commonsense-size"></b> · this browser</p>
+  <p>A compact gzip-compressed commonsense and taxonomic graph used by the reasoning engine in textVSA chat; verified by SHA-256 and not downloaded in Compare models or evaluations.</p></article>
 <article><h4>rVSS</h4><p class="size"><b id="rvss-size"></b> · this browser</p>
   <p>Syntax reader used by wireVSS and toolVSS. It turns your message into syntax wires: who does what, and to what. Not downloaded for textVSA, toolLLM or apiLLM.</p></article>
 <article><h4>brainVSS</h4><p class="size"><b id="brainvss-size"></b> · this browser</p>
