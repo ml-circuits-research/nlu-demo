@@ -2,7 +2,55 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**Version 6.7.186**, published on 29 December (build `54fc22eca8c55a42`, site `02793ee047155712…`); **textVSA** is the default model a visitor starts with (`textvsa-v49-soup50`, `10b91ffdd02e…`), delegating non-drawing chat turns to **reasoning** (`reason-s11-soup35`, `b2ec34ef3bda…`) with **commonsense** (`ebba6fb35093…`, `50,020` triples, `0/80` non-human words classified as `person`), then **smallTalk** (`smalltalk-p189-pass8`, `ae3ef9dbfd82…`). Earlier builds: 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, or `commonsense` (owner decision, 29 Dec 2026).
+**Version 6.8.187**, published on 29 December (build `f7fa3d92ad091d14`, site `2cb6488e138d7519…`); **textVSA** is the default model a visitor starts with (`textvsa-v49-soup50`, `10b91ffdd02e…`), delegating non-drawing chat turns to **reasoning** (`reason-s12-pass6`, `709ee0fae69d…`, `useTurnIndex = true`) with **commonsense** (`3d3a61a43f72…`, `50,125` triples, `0/80` non-human words classified as `person`, material/colour/room taxonomies), then **smallTalk** (`smalltalk-p189-pass8`, `ae3ef9dbfd82…`, `useTurnIndex = false` until thresholds are recalibrated). Earlier builds: 6.7.186 (`54fc22eca8c55a42`, 29 Dec), 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, or `commonsense` (owner decision, 29 Dec 2026).
+
+## 6.8.187, 29 December
+
+**Pinned commits:** `soplang-nlu` `f83704a5`, `symbolic-spell` `f2c2304`, `sop-llm-dataset` `6fd36dca`, `wireVM-webmeet` `b08afea4`.
+
+### 4-Module Cortical VSA Architecture (initial Chat download: 28.0 MB, zero `rVSS`/`brainVSS`)
+
+| Module | Role | Staged asset | Bytes | SHA-256 | Delegation / threshold |
+| --- | --- | --- | ---: | --- | --- |
+| `syntacticChunker` | Cuts messages into independent parts & emits `syntactic-chunk` wires | `nlu/chunker-i8.sc.gz` | 9,108,662 | `cd2d8b473b84…` | Always runs first on `textVSA`/`toolLLM`/`apiLLM` |
+| `textVSA` | Pure-drawing policy & shared DistilBERT-derived lexical table (`said`) | `twice-textVSA-10b91ffdd02e.zip` | 10,025,552 | `10b91ffdd02e…` | `textvsa-v49-soup50` (50/50 soup of `v48-soup70` + `v49-pass2`) |
+| `reasoning` | Syllogisms, taxonomy, identity lookups, calc & counterfactuals (`tool.reason-*`) | `twice-reasoning-709ee0fae69d.zip` | 4,245,766 | `709ee0fae69d…` | `reason-s12-pass6`, `defaultReasonSure = 0.03`, `useTurnIndex = true` |
+| `smallTalk` | Greetings, visitor facts, remarks & story sketches (`tool.draw-sketch`) | `twice-smallTalk-ae3ef9dbfd82.zip` | 4,204,025 | `ae3ef9dbfd82…` | `smalltalk-p189-pass8`, `useTurnIndex = false`, `sure = 0.24`, `sureTopic = 0.18`, `sureFact = 0.10`, `sureAbout = 0.15` |
+| `commonsense` | Gzip-compressed taxonomic & commonsense triple graph (`50,125` triples) | `commonsense.json.gz` | 380,581 | `3d3a61a43f72…` | Loaded only when `reasoning` is active (`0/80` `person` hits) |
+
+### Key fixes in 6.8.187 (Review #5 — Opus #5 + Astra #5 under `AGENTS.md`)
+
+- **Turn-index parity (`smalltalk.mjs`, Opus A):** fixed off-by-2 `channel.turn.index` mismatch (`encodeTalkReading` / `encodeTalkTurn` / `runCompose` / `executeReasonPlan`) for `reasoning` (`useTurnIndex = true`); kept `useTurnIndex = false` on `smallTalk` until `smallTalk` thresholds are recalibrated on `c-holdout`. Restored live Chromium `"Is a dog a person?"` → `"No — dog is a canine, but canine cannot be person."` and `"Is a trout a fish?"` → `"Yes — trout is a fish."` while keeping `"I'm a taxi driver."` → `"You work as a taxi driver."` / `"taxi driver."` and `c-holdout` precision **`97.39%` (`112/115`)**. Invalid `tool.reason-calc` calls now decline cleanly (`calcFailed -> pass`) instead of showing `"Invalid numeric operand."`.
+- **Model integrity & clean symbolic solver (`solver.mjs`, `explain.mjs`, `commonsense.json.gz`, Opus B1–B4 + Astra #4/#5/#7/#G):** removed all relation rewriting (`inspectAssertSyntax`) from `smalltalk.mjs` and removed cross-relation `temporal -> has_prop` fallback and `has_prop <-> made_of` cross-mapping from `solver.mjs`. Added `isSubkind` object entailment backed by rebuilt `commonsense.json.gz` (`50,125` triples, `gold/brass/steel -> metal`, `oak/pine -> wood`, `porcelain -> ceramic`, `navy -> blue`, `crimson -> red`, `cellar/kitchen -> room`; removed polysemous `light`/`heavy`/`dark`/`hard`/`soft` antonyms and `paris -> plant genus`). Same-turn multi-material/colour stays true; unstated materials and nested places return honest `"I don’t know — you told me …"` (only same-leaf `room`/`city`/`country` pairs return `No`). Added `at_loc` to `checkImplicationRules` with direct-over-`viaRule` precedence (so habitat rules with explicit entity exceptions return `No`), negative-fact filtering and `is_a` profession support on `openQuery`, relation/scope matching on `either_or`, and natural `edgeText` wording (`is (not) in`, `is (not) made of`).
+- **Fixed `is_a(animal, habitat)` training bug + `reason-s12-pass6` (`sop-llm-dataset` `6fd36dca`):** fixed `generate-s8-supplements.mjs` (`23,315` convs, `bad_s8 = 0`, replacing `is_a(lynx, tundra)` with `implies(tundra, shy)` + `at_loc(lynx, tundra)` + `has_prop(lynx, shy, neg)`). Upgraded `gen-v9-188.mjs` (`reasoning-v9-188`: `7,844` convs, `bad_rv9 = 0`; `smalltalk-v9-188`: `2,655` convs): grammatical `modus_ponens`, deduplicated `multi_known_lookup` & `diverse_conv`, `origin_and_residence` (`field.city`), `kb_to_reason_followon` (incl. earlier-entity follow-ons), `kb_single_turn_refresh`, `wh_object_property_memory`, solver-verified `multiclause_and_person` (incl. pronouns & 2–3 facts/turn), `story_entity_override_kb`, `location_rule_with_exception`, and `unanswerable_no_quantities`. Packed `70,733` convs (`110,803` rows, `384,149` decisions) with `audit-pack-parity.mjs`: **`580` turns, `618` registers, `0` mismatches**. Trained `reason-s12` (`RATE=0.0003`, `HELD=0`, `8` passes, `24m48s`, `peakGiB 2.6`); promoted **`reason-s12-pass6`** (`709ee0fae69d…`, tied with `p6soup75` at `822.5`, selected by deterministic tie-break rule over soups).
+- **Bare paired negated arrow ends (`negation.mjs`):** added `pairedEndTarget` so `"but not X to Y"` (without `"from"`) blocks only the pair endpoint while keeping shared `X` free (`negation8/dev.jsonl`: **`77/89 → 78/89 (87.6%)`, `excluded = 0`**).
+- **Note on `kept162` scores (Astra #1 clarification):** the previously reported `round17 341/457` (`1` node lost) and `before-round14 1,742/1,918` (`0` nodes lost) are `right` scores, not `exact`; `round17 exact` is **`331/457`**.
+
+### Comparison: `6.7.186` → `6.8.187`
+
+| Suite (exact mode) | Metric | 6.7.186 | **6.8.187** | Delta |
+| --- | --- | ---: | ---: | ---: |
+| `compare3` negations (89) | Exact / excl. changed | 77 (86.5%) / 0 | **78 (87.6%) / 0** | **+1 (+1.1%)** |
+| `eval-s3` `heldout` (316, **delegated**) | Verdict (mand.) | 300 (94.9%, 6/6) | **290 (91.8%, 6/6)** | -10 (`cold-know`: **75/75 = 100%**) |
+| `eval-s3` `heldout` (316, **`--full-page`**) | Verdict (mand.) | 279 (88.3%, 6/6) | **271 (85.8%, 6/6)** | -8 (`6/6` mand.) |
+| `knowledge163` (202, **delegated**) | Exact `(find,get,val)` | 171 (84.7%) | **184 (91.1%)** | **+13 (+6.4%)** |
+| `knowledge163` (202, **`--full-page`**) | Exact `(find,get,val)` | 167 (82.7%) | **180 (89.1%)** | **+13 (+6.4%)** |
+| `coherence-308` (**delegated**) | Right / wrong | 161 (52.3%) / 30 | **178 (57.8%) / 33** | **+17 (+5.5%)**, `G: 13→24/32 (w=0!)` |
+| `coherence-308` (**`--mode full-page`**) | Right / wrong / `drawQ` | 144 (46.8%) / 27 / 23 | **159 (51.6%) / 24 / 23** | **+15 (+4.8%)**, `-3 wrong`, `G: 11→22/32 (w=0!)` |
+| `coherence-wide-600` (**delegated**) | Right / wrong | 355 (59.2%) / 52 | **385 (64.2%) / 46** | **+30 (+5.0%)**, `-6 wrong`, `G: 42→60/80 (w=0!)` |
+| `coherence-wide-600` (**`--mode full-page`**) | Right / wrong / `drawQ` | 330 (55.0%) / 49 / — | **358 (59.7%) / 43 / 21** | **+28 (+4.7%)**, `-6 wrong`, `G=59/80 (w=0!)` |
+| `5×5` `(told X, asked unknown Y)` probe (20) | Refused w/o leak | 14/20 (70.0%) | **17/20 (85.0%)** | **+3 (+15.0%)** |
+| `c-holdout` (`smallTalk`, `--rollout --gated`) | Precision / `toneClash` | 97.37% / 28 | **97.39% (112/115) / 28** | stable |
+| Chromium `replay-run.mjs` (`MODEL=textVSA`, `browser-textVSA-187.json`) | 10 story demos / 110 msgs | 10/10, 115n/113a, 207.2 ms/msg | **10/10, 122n/123a, 0 err, 0 empty, 0 ref, 192.9 ms/msg** | **+7n/+10a, faster** |
+| `wireVM-webmeet` `npm test` | Audits + tests + catalog | 519/519 + 9/9 + 95 | **521/521 + 9/9 + 95** | +2 tests |
+
+**Known honest limitations (verified in live Chromium `smoke-187`):**
+- On the single-turn prompt `"Some teachers are singers. All singers are artists. Are some teachers artists?"`, `textVSA` / `reasoning` returned `"Continue when you like."` (it worked on `6.7.186` and needs attention alongside `eval-s3` `identity-and-anaphora` `27/40`).
+- `coherence-308` Category E (multi-turn session property memory) remains `0/32` because `textVSA` / `reasoning` still routes most property questions to `knowledge-find` or the board (see Astra #8 / Opus D; targeted next in `textvsa-v50`).
+- Drawing gaps flagged by Opus #5 & Astra #5 (`same-again` last-action register, `chains`, `nodes-then-arrows`, non-board object colour/property questions, ambiguous edge deletion, `pairs.mjs` weak swap) are queued next for **`textvsa-v50`**.
+- `tests/support.test.mjs` (pre-existing `blend86`-era test expecting an empty initial board) remains unchanged.
+
+Artifacts copied beside this file: `stage-187.json` and `browser-textVSA-187.json`.
 
 ## 6.7.186, 29 December
 

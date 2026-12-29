@@ -6,7 +6,7 @@
   <title>Settings · AI Agents without LLMs</title>
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=55cdc77b98f5d3c3">
   <link rel="stylesheet" href="./settings.css?v=e5a243c865c5e4df">
-  <script type="module" src="./settings.mjs?v=8679ef5fbb3a1171"></script>
+  <script type="module" src="./settings.mjs?v=1dbdafe2c45d659d"></script>
 </head>
 <body>
 <header>
@@ -71,7 +71,7 @@
   <details><summary>What the provider receives</summary><p>At each step it receives your request, the board, the saved facts, the tool definitions and the tool results. Earlier chat text is excluded. One message can cause several charges. Your key is stored in plain text in this browser.</p></details></article>
 <h3>Used beside the engines</h3>
 <article><h4>syntacticChunker</h4><p class="size"><b id="chunker-size"></b> · this browser</p>
-  <p>Cuts a message into parts and writes syntactic-chunk wires for textVSA, toolLLM and apiLLM and smallTalk and reasoning, without downloading rVSS or brainVSS. Initial chat download is 28.0 MB (textVSA 10.0 MB + syntacticChunker 9.1 MB + smallTalk 4.2 MB + reasoning 4.3 MB + commonsense 0.4 MB), with no rVSS or brainVSS download.</p></article>
+  <p>Cuts a message into parts and writes syntactic-chunk wires for textVSA, toolLLM and apiLLM and smallTalk and reasoning, without downloading rVSS or brainVSS. Initial chat download is 28.0 MB (textVSA 10.0 MB + syntacticChunker 9.1 MB + smallTalk 4.2 MB + reasoning 4.2 MB + commonsense 0.4 MB), with no rVSS or brainVSS download.</p></article>
 <article><h4>smallTalk</h4><p class="size"><b id="smalltalk-size"></b> · this browser</p>
   <p>A second small textVSA policy for conversation, sharing textVSA’s word table. Called by dialog-start and dialog-reply with textVSA for greetings, visitor facts and remarks when confident, recorded with origin smallTalk; it never chooses drawing edits and is off in Compare models and evaluations.</p></article>
 <article><h4>reasoning</h4><p class="size"><b id="reasoning-size"></b> · this browser</p>

@@ -1,5 +1,5 @@
 export default {
-  "release": "408d5c94a213003a",
+  "release": "69d4494b916a5641",
   "active": {
     "textVSA": {
       "name": "twice-textVSA-10b91ffdd02e",
@@ -62,7 +62,7 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "textVSA · 6.7.186 · syntacticChunker · place111",
+      "label": "textVSA · 6.8.187 · syntacticChunker · place111",
       "bytes": 10025552,
       "sha256": "10b91ffdd02e9e14c58feb298f760f1f15fb712e0f883e6754067383947dad72"
     },
@@ -120,7 +120,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.7.186 · cutter-r3 · place111",
+      "label": "wireVSS · 6.8.187 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     },
@@ -178,7 +178,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.7.186 · cutter-r3 · place111",
+      "label": "toolVSS · 6.8.187 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
@@ -241,7 +241,7 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.7.186 · syntacticChunker",
+      "label": "toolLLM · FunctionGemma 270M · 6.8.187 · syntacticChunker",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
@@ -318,8 +318,8 @@ export default {
     "smalltalk-labels.json": "cef60a832351671fcae416e6b1f125c5a09cd47a616c372c77bf167e22792bfe",
     "smalltalk-axes.json": "20b6e5db9979a7e79392c73a5f4403fe538db723d04fe0fe1e582a22ade3ab93",
     "twice-smallTalk-ae3ef9dbfd82.zip": "ae3ef9dbfd8218aeb1944afa6dfe84616886b3b583c0a7798a05785c5da30ff7",
-    "twice-reasoning-b2ec34ef3bda.zip": "b2ec34ef3bdaebac8f3f7cc36ee2e3a8712eb66bc4f964c200b4aeecb9282f0d",
-    "commonsense.json.gz": "ebba6fb35093bdc6e7dd24fb1b03653436a76ed4b530ea0c78b86e31496b6469"
+    "twice-reasoning-709ee0fae69d.zip": "709ee0fae69d7e0d2c604f853cd1042a912d8751a2595207e86fcf4f4abcfa7b",
+    "commonsense.json.gz": "3d3a61a43f72dc1a8719daade952ca7e7438a11871c5e144160522ba83df8b72"
   },
   "gemma": {
     "name": "toolLLM · modified FunctionGemma 270M",
@@ -389,17 +389,17 @@ export default {
     "axes": "smalltalk-axes.json"
   },
   "reasoning": {
-    "name": "twice-reasoning-b2ec34ef3bda",
-    "file": "twice-reasoning-b2ec34ef3bda.zip",
-    "sha256": "b2ec34ef3bdaebac8f3f7cc36ee2e3a8712eb66bc4f964c200b4aeecb9282f0d",
-    "bytes": 4271659,
+    "name": "twice-reasoning-709ee0fae69d",
+    "file": "twice-reasoning-709ee0fae69d.zip",
+    "sha256": "709ee0fae69d7e0d2c604f853cd1042a912d8751a2595207e86fcf4f4abcfa7b",
+    "bytes": 4245766,
     "dataset": "78eb0c31847afb151e076d5f733351c68558e85088afc210a92611fcc67d297c",
     "labels": "smalltalk-labels.json",
     "axes": "smalltalk-axes.json"
   },
   "commonsense": {
     "file": "commonsense.json.gz",
-    "sha256": "ebba6fb35093bdc6e7dd24fb1b03653436a76ed4b530ea0c78b86e31496b6469",
-    "bytes": 379847
+    "sha256": "3d3a61a43f72dc1a8719daade952ca7e7438a11871c5e144160522ba83df8b72",
+    "bytes": 380581
   }
 }
