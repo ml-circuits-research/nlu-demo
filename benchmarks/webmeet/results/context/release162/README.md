@@ -2,7 +2,69 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**Version 6.8.187**, published on 29 December (build `f7fa3d92ad091d14`, site `2cb6488e138d7519…`); **textVSA** is the default model a visitor starts with (`textvsa-v49-soup50`, `10b91ffdd02e…`), delegating non-drawing chat turns to **reasoning** (`reason-s12-pass6`, `709ee0fae69d…`, `useTurnIndex = true`) with **commonsense** (`3d3a61a43f72…`, `50,125` triples, `0/80` non-human words classified as `person`, material/colour/room taxonomies), then **smallTalk** (`smalltalk-p189-pass8`, `ae3ef9dbfd82…`, `useTurnIndex = false` until thresholds are recalibrated). Earlier builds: 6.7.186 (`54fc22eca8c55a42`, 29 Dec), 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, or `commonsense` (owner decision, 29 Dec 2026).
+**Version 6.9.188**, published on 29 December (build `3a0c5b2a1267ba69`, site `3bee2195d579ae38…`); **textVSA** is the default model a visitor starts with (`textvsa-v50-soup-p50`, `aae3c58968ae…`), delegating non-drawing chat turns to **reasoning** (`reason-s13-soup678`, `94bfa66d7274…`, `useTurnIndex = true`, `turnInvariant = true` when no active focus/facts) with **commonsense** (`c19b9d983c60…`, `52,442` triples, `35` disjoint pairs, CLDR 48 currencies, sourced `places-2.sqlite.gz` geography), then **smallTalk** (`smalltalk-p190b-soup678`, `afe415854647…`, `useTurnIndex = false` until thresholds are recalibrated). Earlier builds: 6.8.187 (`f7fa3d92ad091d14`, 29 Dec), 6.7.186 (`54fc22eca8c55a42`, 29 Dec), 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, or `commonsense` (owner decision, 29 Dec 2026).
+
+## 6.9.188, 29 December
+
+**Pinned commits:** `soplang-nlu` `f83704a5`, `symbolic-spell` `f2c2304`, `sop-llm-dataset` `9a2e1648`, `wireVM-webmeet` `2cf929e8`.
+
+### 4-Module Cortical VSA Architecture (initial Chat download: 28.0 MB, zero `rVSS`/`brainVSS`)
+
+| Module | Role | Staged asset | Bytes | SHA-256 | Delegation / threshold |
+| --- | --- | --- | ---: | --- | --- |
+| `syntacticChunker` | Cuts messages into independent parts & emits `syntactic-chunk` wires | `nlu/chunker-i8.sc.gz` | 9,108,662 | `cd2d8b473b84…` | Always runs first on `textVSA`/`toolLLM`/`apiLLM` |
+| `textVSA` | Pure-drawing policy & shared DistilBERT-derived lexical table (`said`) | `twice-textVSA-aae3c58968ae.zip` | 10,025,562 | `aae3c58968ae…` | `textvsa-v50-soup-p50` (`drawing-v50-189` `same-again` register + 6–10 node drawings + question delegation) |
+| `reasoning` | Syllogisms, taxonomy, identity lookups, calc, currencies & counterfactuals (`tool.reason-*`) | `twice-reasoning-94bfa66d7274.zip` | 4,240,542 | `94bfa66d7274…` | `reason-s13-soup678`, `defaultReasonSure = 0.03`, `useTurnIndex = true` |
+| `smallTalk` | Greetings, visitor facts, remarks & story sketches (`tool.draw-sketch`) | `twice-smallTalk-afe415854647.zip` | 4,207,173 | `afe415854647…` | `smalltalk-p190b-soup678`, `useTurnIndex = false`, `hideReasonState = true` |
+| `commonsense` | Gzip-compressed taxonomic & commonsense triple graph (`52,442` triples, `35` disjoint) | `commonsense.json.gz` | 403,897 | `c19b9d983c60…` | Loaded only when `reasoning` is active (CLDR 48 currencies, capitals, `0/80` `person` hits) |
+
+### Key fixes in 6.9.188 (Review #6 + 14-Turn Live Transcript + `bumpSince`/`turnInvariant` Parity)
+
+- **Three promoted `smalltalk-v10` / `v50` archives (`wireVM-webmeet` `2cf929e8`, `sop-llm-dataset` `9a2e1648`):**
+  - `textvsa-v50-soup-p50` (`aae3c58968ae…`): adds `drawing-v50-189` (`4,450` convs: `2,150` `same-again` register pairs, `1,500` 6–10 node drawings, `800` non-board question delegations), raising `sameAgain` **`13/16 → 15/16`**, `turns` **`136/160 → 142/160`**, `negations` **`78/89 → 80/89 (89.9%)`**, and tying `compare3` whole drawings (**`826/1,049 = 78.7%`**).
+  - `reason-s13-soup678` (`94bfa66d7274…`): trained on expanded `reasoning-v9-188` (`10,340` convs) and `smalltalk-coherence186` (`s8`: `23,316` convs), fixing Darii existential syllogisms (`"Some teachers are singers..." -> Yes`), `5×5` probe (**`17/20 → 20/20 = 100.0%`**), `knowledge163` (**`195/202 = 96.5%` delegated, `190/202 = 94.1%` full-page**), `coherence-308` Category E (`0/32 → 10/32`), and `coherence-wide-600` Category G (`60/80 → 80/80 = 100.0%, w=0`).
+  - `smalltalk-p190b-soup678` (`afe415854647…`): trained on expanded `smalltalk-v9-188` (`3,032` convs), raising `c-holdout` precision **`97.39% → 98.78% (81/82)`**.
+- **Parity & `knowledge-find` fixes (`models/textVSA/smalltalk.mjs`):**
+  - Restored `bumpSince = (Number(ctx.talk?.sinceDraw ?? 0) | 0) + 1` in `smallTalkModule.reply` and passed `talk: {...ctx.talk, sinceDraw: 0}` into `session` for `predictReading` only when `hideReasonState === true && !ctx.talk?.lastAct`, keeping `smallTalk` responsive on its first utterance without regressing multi-turn reasoning/knowledge parity.
+  - Updated `encodeTalkReading` `hasActiveFocus` to check `rs.premises.length || worldView(session?.world ?? emptyWorld()).facts.size > 0 || (hasRefPronoun && (session?.knowledgeFocus?.term || rs.lastSubject))`.
+  - Removed the uncommitted `isPureImperative` guard blocking `tool.knowledge-find` on imperatives (`"Give me information about ostriches."`, `"Tell me about X."`), restoring **`12` `knowledge163` cases** (`183/202 → 195/202`) and fixing `Max-MaxBot-Paris`.
+- **Sourced geography, self-check safety, grounding & quoted inside-vocabulary labels (`test 21` in `solver-and-dialog.test.mjs`):** sourced `places-2.sqlite.gz` answers for Rome/London (`"Rome is the capital of Italy."`, `"London is the capital of the United Kingdom."`), degenerate `rop.check(is_a, X, X)` rejection, ungrounded `party.user` `frame-lookup` rejection, bare copula `"I am an alien."` rejection for `field.work`, use-mention `P1` placeholder for quoted inside-vocab `vm.value` (`"Draw a node \"me\""`, `"Rename L1/\"me\" to \"Me\""`).
+- **Browser verification (`smoke-188.mjs` + `browser-textVSA-188.json`):** `0` page errors, `0` `rvss.zip`/`brainvss.zip`/`cutter-r3.json` downloads, mobile `375×812` clean, **7/7** single-turn probes (including `"Some teachers are singers..." -> Yes`, CLDR 48 JPY/EUR, dog/trout/terrier/hammer, hybrid Socrates), and sequential 11-turn live transcript verified in the real Chromium worker.
+
+### Comparison: `6.8.187` → `6.9.188`
+
+| Suite (exact mode) | Metric | 6.8.187 | **6.9.188** | Delta |
+| --- | --- | ---: | ---: | ---: |
+| `compare3` whole drawings (1,049) | Exact drawing / lost | 826 (78.7%) / 3 | **826 (78.7%) / 4** | 0.0% |
+| `compare3` turns (160) / refs (160) | Exact | 136 / 104 | **142 (88.8%) / 104 (65.0%)** | **+6 turns** |
+| `compare3` edits (300) / rare (325) | Exact | 285 (95.0%) / 281 (86.5%) | **279 (93.0%) / 279 (85.8%)** | -6 / -2 |
+| `compare3` arrow ends (272) | Exact | 216 (79.4%) | **212 (77.9%)** | -4 |
+| `compare3` negations (89) | Exact / excl. changed | 78 (87.6%) / 0 | **80 (89.9%) / 1** | **+2 (+2.2%)** |
+| `compare3` heldout-wordings (261) | Exact | 193 (73.9%) | **192 (73.6%)** | -1 |
+| `probes` place (45) / except (16) / remarks (160) | Exact / lost | 44 (97.8%) / — / — | **44 (97.8%) / 14 (0 lost) / 138** | stable |
+| `probes` `sameAgain` (16) / `large` (12) | Pass | 13/16 / 6/12 | **15/16 / 6/12** | **+2** |
+| `kept` round17 (457) / before-round14 (1,918) | Right (`exact`) | 341 (`331`) / 1,742 | **338 (`329`, 1d) / 1,727 (`1,712`, 0d)** | -3 / -15 |
+| `eval-s3` `heldout` (316, **delegated**) | Verdict (mand.) | 290 (91.8%, 6/6) | **297 (94.0%, 6/6)** | **+7 (+2.2%)** |
+| `eval-s3` `heldout` (316, **`--full-page`**) | Verdict (mand.) | 271 (85.8%, 6/6) | **282 (89.2%, 6/6)** | **+11 (+3.5%)** |
+| `eval-s3` `external-public` (320) / `academic` (400) | Delegated | — | **24 (7.5%) / 38 (9.5%)** | — |
+| `knowledge163` (202, **delegated**) | Exact (on-record) | 184 (91.1%) | **195 (96.5%, onRec 97.9%)** | **+11 (+5.4%)** |
+| `knowledge163` (202, **`--full-page`**) | Exact (on-record) | 180 (89.1%) | **190 (94.1%, onRec 96.3%)** | **+10 (+5.0%)** |
+| `coherence-308` (**delegated**) | Right / wrong | 178 (57.8%) / 33 | **200 (64.9%) / 42** | **+22 (+7.1%)**, `E: 0→10/32`, `D=56/58 w=0` |
+| `coherence-308` (**`--mode full-page`**) | Right / wrong / `drawQ` | 159 (51.6%) / 24 / 23 | **181 (58.8%) / 34 / 22** | **+22 (+7.1%)**, `E: 0→10/32` |
+| `coherence-wide-600` (**delegated**) | Right / wrong | 385 (64.2%) / 46 | **400 (66.7%) / 95** | **+15 (+2.5%)**, `G: 60→80/80 (100%, w=0!)` |
+| `coherence-wide-600` (**`--mode full-page`**) | Right / wrong / `drawQ` | 358 (59.7%) / 43 / 21 | **373 (62.2%) / 90 / 25** | **+15 (+2.5%)**, `G=79/80 (w=0!)` |
+| `5×5` `(told X, asked unknown Y)` probe (20) | Refused w/o leak | 17/20 (85.0%) | **20/20 (100.0%)** | **+3 (+15.0%)** |
+| `c-holdout` (`smallTalk`, `--gated`) | Precision / `toneClash` | 97.39% / 28 | **98.78% (81/82) / 42** | **+1.4%** |
+| Chromium `replay-run.mjs` (`MODEL=textVSA`, `browser-textVSA-188.json`) | 10 story demos / 110 msgs | 10/10, 122n/123a, 192.9 ms/msg | **10/10, 115n/114a, 0 err, 0 empty, 0 ref, 182.2 ms/msg** | **faster** |
+| `wireVM-webmeet` `npm test` | Audits + tests + catalog | 521/521 + 9/9 + 95 | **524/524 + 9/9 + 95** | +3 tests |
+
+**Known honest limitations (verified in `probe-review6.mjs` / `eval-promoted`):**
+- On `probe-review6.mjs`: `movement` is `16/20` (4 multi-turn carried-object stories routed to `tool.draw-find` / `tool.draw-inspect`), `other` is `6/9` (`mc-nora`, `kb-chile-other`, and `kbfo-ostrich` — on `kbfo-ostrich`, Turn 1 now properly calls `tool.knowledge-find` setting `kf.term="ostrich"`, but Turn 2 picks `literal.they_20birds` instead of `register.kf.term`, overwriting `reasonLast`, and `reportBook.knowledgeRef` does not include `"they"`).
+- `compare3` `edits` (`285→279`), `rare` (`281→279`), `arrow ends` (`216→212`), and `negations` excluded changed (`0→1`) slipped slightly alongside `sameAgain` (`13→15/16`) and `negations` exact (`78→80/89`).
+- `coherence-wide-600` `wrong` increased (`46→95` delegated, `43→90` full-page) even as `right` rose (`385→400`, `358→373`), concentrated in `D_deductive_chains` (`w=25`), `F_calc_time_compare` (`w=28`), and `B_followon_register` (`w=24`).
+- `nlu-demo/tests/support.test.mjs` (2 pre-existing `blend86`-era tests expecting an empty initial board) remains unchanged (`43/45` pass).
+
+Artifacts copied beside this file: `stage-188.json` and `browser-textVSA-188.json`.
 
 ## 6.8.187, 29 December
 

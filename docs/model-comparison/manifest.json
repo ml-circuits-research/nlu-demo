@@ -1,7 +1,7 @@
 {
   "items": [
     {
-      "name": "twice-textVSA-10b91ffdd02e",
+      "name": "twice-textVSA-aae3c58968ae",
       "mode": "textVSA",
       "arm": "typed",
       "variant": "twice",
@@ -61,9 +61,9 @@
           "bytes": 9108662
         }
       },
-      "label": "textVSA · 6.8.187 · syntacticChunker · place111",
-      "bytes": 10025552,
-      "sha256": "10b91ffdd02e9e14c58feb298f760f1f15fb712e0f883e6754067383947dad72"
+      "label": "textVSA · 6.9.188 · syntacticChunker · place111",
+      "bytes": 10025562,
+      "sha256": "aae3c58968aedd856dbc5b4161c6eabc93e1a0283fc6851aa645dfa1c1707d06"
     },
     {
       "name": "twice-wireVSS-596a89a0a114",
@@ -119,7 +119,7 @@
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.8.187 · cutter-r3 · place111",
+      "label": "wireVSS · 6.9.188 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     },
@@ -177,7 +177,7 @@
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.8.187 · cutter-r3 · place111",
+      "label": "toolVSS · 6.9.188 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
@@ -240,7 +240,7 @@
           "bytes": 9108662
         }
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.8.187 · syntacticChunker",
+      "label": "toolLLM · FunctionGemma 270M · 6.9.188 · syntacticChunker",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
@@ -287,7 +287,7 @@
     "reference-forms.json": "2bba16a3b8bab3a8dcb6b9617932896905b7fc63dcf487c9959cf87dce23dfbd",
     "twice-wireVSS-596a89a0a114.zip": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643",
     "twice-toolVSS-bab9d03d9ab6.zip": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e",
-    "twice-textVSA-10b91ffdd02e.zip": "10b91ffdd02e9e14c58feb298f760f1f15fb712e0f883e6754067383947dad72",
+    "twice-textVSA-aae3c58968ae.zip": "aae3c58968aedd856dbc5b4161c6eabc93e1a0283fc6851aa645dfa1c1707d06",
     "shown-words.json": "e807868eed25f174c894cf041c11012d65ac76b51e0db3054ae7a568ebb5fdd4",
     "shown-words-09e293b8586c.json": "09e293b8586c4dba3eee62091251455defaa5088c2147182901433b071095154",
     "cutter-r3.json": "44b13ed0f1eb5cb989352343c4101e8b274f79980e103610d9f9457814e8382c",
@@ -296,14 +296,14 @@
     "nlu/chunker-i8.sc.gz": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
     "smalltalk-labels.json": "cef60a832351671fcae416e6b1f125c5a09cd47a616c372c77bf167e22792bfe",
     "smalltalk-axes.json": "20b6e5db9979a7e79392c73a5f4403fe538db723d04fe0fe1e582a22ade3ab93",
-    "twice-smallTalk-ae3ef9dbfd82.zip": "ae3ef9dbfd8218aeb1944afa6dfe84616886b3b583c0a7798a05785c5da30ff7",
-    "twice-reasoning-709ee0fae69d.zip": "709ee0fae69d7e0d2c604f853cd1042a912d8751a2595207e86fcf4f4abcfa7b",
-    "commonsense.json.gz": "3d3a61a43f72dc1a8719daade952ca7e7438a11871c5e144160522ba83df8b72"
+    "twice-smallTalk-afe415854647.zip": "afe4158546479dfed51f617fecd3c4b2402852901e6b027445457777a044fe17",
+    "twice-reasoning-94bfa66d7274.zip": "94bfa66d72748a3d01ea618b6b4f5b017f54add5e43cda57b721e9d8f9108508",
+    "commonsense.json.gz": "c19b9d983c6044a09b2cabf72c0ba3e54d5ad461d4ee3a6fd3bcc925377a846f"
   },
   "main": {
     "toolVSS": "twice-toolVSS-bab9d03d9ab6",
     "wireVSS": "twice-wireVSS-596a89a0a114",
-    "textVSA": "twice-textVSA-10b91ffdd02e",
+    "textVSA": "twice-textVSA-aae3c58968ae",
     "toolLLM": "toolLLM"
   }
 }
