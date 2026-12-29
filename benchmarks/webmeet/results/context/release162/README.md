@@ -2,6 +2,59 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
+**Version 6.11.190**, published on 29 December (build `b2b4d731dc880f8b`, site `4dfe68997a694869…`); keeps the proven `6.10.189` **`smallBrains`** weights unchanged (**`textVSA`**: `aae3c58968ae…`, **`reasoning`**: `94bfa66d7274…`, **`smallTalk`**: `ae3ef9dbfd82…`) so the new **Cognitive Architecture** (`knowledgeBase`, `sessionState`, `history`, `workingMemory`, **Reading → Retrieval ↔ Deduction → Decision / Inference → Execution → Update**) and all Review #8 safety and generality fixes are measured cleanly without confounding weight changes. `workingMemory` preparation is enabled by default in `textVSA` Chat (`limits?.groundedContext !== false`) and **OFF** in Compare Models and model-only evaluations (`groundedContext: false`). Earlier builds: 6.10.189 (`aeea2c6649891f5f`, 29 Dec), 6.9.188 (`3a0c5b2a1267ba69`, 29 Dec), 6.8.187 (`f7fa3d92ad091d14`, 29 Dec), 6.7.186 (`54fc22eca8c55a42`, 29 Dec), 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` remain standalone comparison baselines without `reasoning`, `smallTalk`, `knowledgeBase`, or `workingMemory`.
+
+## 6.11.190, 29 December
+
+**Pinned commits:** `soplang-nlu` `f83704a5` (repo `AGENTS.md`: `b7f2f6e9`), `symbolic-spell` `f2c2304`, `sop-llm-dataset` `c781bd43`, `wireVM-webmeet` `2c803514` (includes `wt-cognitive-arch` `b7d980b`, `wt-knowledge-base` `d1bad58`, and browser-safe `literalSpans` helper fix).
+
+### What changed for a visitor (Cognitive Architecture refactor + Review #8 fixes, zero weight changes)
+
+- **Unified four-part Cognitive Architecture (`knowledgeBase`, `sessionState`, `history`, `workingMemory`):**
+  - **Reading** (`syntacticChunker`) produces `syntactic-chunk` wires without touching raw text downstream.
+  - **Retrieval** (from `sessionState`, `history`, and lazy `knowledgeBase`) and **Deduction** alternate to fixed point in `buildWorkingMemory`, preserving explicit sources, premises, quantifiers, units, and doubts.
+  - **Decision / Inference** runs the unchanged `smallBrains` (`textVSA`, then `reasoning`, then `smallTalk` on delegated parts; optional `ack-fallback` speaks last under its own name).
+  - **Execution** resolves parameters against the part's own `workingMemory` and committed `sessionState`, never crossing clauses; the dialogue layer now has zero imports from the drawing layer.
+  - **Update** updates `sessionState` and appends the exchange record to `history` without copying the drawing on every turn.
+- **Lazy `knowledgeBase` & canonical closed-class grammar:** replaces ad-hoc open-class noun/verb lists (`UNKNOWN_PUBLIC_KINDS`, `NON_OCCUPATION_HEADS`, `PLURAL_STOP`, `LIVE_VERBS`, `EAT_VERBS`, `QUANT_VERBS`, `ROLE_WORDS`) with semantic `knowledgeBase` queries and one frozen closed-class grammar module (8 core geographic record-type keys remain documented). Cold-start drops from **`523.9 ms / +67.9 MB` → `10.3 ms / +0.7 MB`** (measured during `wt-cognitive-arch` verification).
+- **Opus Review #8 & Astra Review #8 critical fixes (all verified with `workingMemory` ON vs OFF):**
+  - **Literal-name guard (Opus §1):** bare nouns, quoted labels, and names after "called"/"named" stay single literal nodes instead of expanding into `knowledgeBase` sets or returning "nothing found"; set expansion is hard-capped at `≤ 12` nodes unless the visitor gives a higher count. All 7 Opus §1 cases and 50 plain drawings match identically `ON === OFF` (`identical-board-gate.test.mjs`: `3/3`).
+  - **Semantic operations & unseen wordings (Opus §3):** board filtering (`"Paint every sea animal blue"` → shark & dolphin only, `168 ms` in browser), negative ability guards (`"Erase whatever is unable to fly"` leaves unknown `"rock"` untouched), non-tool filtering, unit-aware comparisons (`"Hanna saved 40 euros and Piet saved 65."` → Piet), multi-entity capital expansion, and full-sentence biography answers (`unseen-wordings.test.mjs`: `18/18`).
+  - **Unsound "No" & surname accidents (Opus §4.1, §4.2):** `"Can a dog swim?"` → `"Yes — dog can swim."` (no unsound mammal-vs-fish refusal); `"The baker sold us old bread. Is that fair?"` and the `ferry` demo turn 1 no longer trigger accidental biographical surname disambiguations.
+  - **Sentence-form answers & speaker identity (Opus §4.3, §4.4, Astra):** `"Is Tokyo in Germany?"` returns a full sentence, `"How long does an elephant live?"` returns unknown, `"Draw my hobbies"` (empty) never draws a lone `"user"` node, and `browser-textVSA-190.json` drops `"user"` speaker nodes from **`3` → `0`** across all 10 demos (`Me` reused consistently).
+  - **Astra context integrity guards:** missing habitat/food/category returns `unknown` (never false `no` for deletion); existential `"Some otters are shy"` never promotes to universal `"all"`; occupation and workplace remain distinct; comparisons enforce compatible units/scales and report ties; graphic board properties are excluded from `knowledgeBase` `"other"` lookups.
+- **Browser packaging fixes discovered during staging:** kept browser-safe `literalSpans` helper in the chunker reader (avoiding Node-only `node:fs` import during bundling) and copied `mention-tokens.json` into the staged worker bundle (`323` verified site files, `432` total stage files).
+
+### With vs Without `workingMemory` (`6.11.190`, exact numbers)
+
+Per `AGENTS.md` (29 Dec 2026), `workingMemory` additions are reported separately and never credited to a `smallBrain`.
+
+| Suite (exact mode) | Metric | 6.10.189 OFF | 6.10.189 ON | **6.11.190 OFF** | **6.11.190 ON** |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `identical-board-gate.test.mjs` (3) | Opus §1 (7) + 50 plain + 12-cap | — | failed (§1) | **3/3** | **3/3 (`ON === OFF`)** |
+| `unseen-wordings.test.mjs` (18) | Opus §3/§4 + Astra #1–#4 + arch | — | — | **18/18** | **18/18** |
+| `e2e-opus7.test.mjs` (10) | Pass | 1/10 | 6/10 | **1/10** | **6/10** |
+| `coherence-308` (`--mode full-page`) | Right / wrong / `4-wording` | 174 (56.5%) / 31 / 4/8 | 172 (55.8%) / 34 / 3/8 | **174 (56.5%) / 31 / 4/8** | **174 (56.5%) / 32 / 4/8** |
+| `coherence-308` (`--mode full-page --ack-fallback`) | Right / wrong / `F` | — | — | — | **175 (56.8%) / 31 / 11/38** |
+| `coherence-wide-600` (`--mode full-page`) | Right / wrong / `B` (`wrong`) | 393 (65.5%) / 34 / 31 | 399 (66.5%) / 36 / 39 (24) | **393 (65.5%) / 34 / 31** | **399 (66.5%) / 33 / 39 (21)** |
+| `coherence-wide-600` (`--mode full-page --ack-fallback`) | Right / wrong | — | — | — | **399 (66.5%) / 33** |
+| `eval-s3` `heldout` (316, `--full-page`) | Verdict (mand.) | 275 (87.03%, 6/6) | — | **275 (87.03%, 6/6)** | — |
+| `eval-s3` `knowledge163` (202, `--full-page`) | Exact (on-record) | 191 (94.55%, 96.28%) | — | **191 (94.55%, 181/188 = 96.28%)** | — |
+| Chromium `replay-run.mjs` (`MODEL=textVSA`, `browser-textVSA-190.json`) | 10 demos / 110 msgs | — | 132n/125a, `3` `"user"`, 172 ms | — | **10/10, 130n/127a, `0` `"user"`, `0` err/empty/ref, 176 ms med (207.9 ms mean)** |
+| `wireVM-webmeet` `npm test` | Audits + tests + catalog | 559/559 + 9/9 + 95 | — | **589/589 + 9/9 + 95** | (incl. `identical-board-gate` & `unseen-wordings`) |
+
+**Live browser smoke test (`smoke-190.mjs`, Chromium `154.0.8037.92`, `0` errors, `0` `rvss`/`brainvss`/`cutter-r3` downloads):**
+- Mobile `375×812`: `"AI Agents without LLMs"`, `homeOverflow=false`, 5-model compare grid `sameRow=true`, `overflow=false`.
+- Literal-name cases (all 6 completed in `600–815 ms`, zero `knowledgeBase` expansion): `"City"` & `"Village"` (`2` nodes; `textVSA` set `"City"` to circle), `"Mountain"` (`1`), `"Station, Hotel and Museum in a row"` (`3`), `"Add \"Hotel\""` (`1`), `"Connect Bakery to Market"` (`2`), `"River"` & `"Bridge"` connected (`2`).
+- `"Can a dog swim?"` → `"Yes — dog can swim."` (`681 ms`).
+- `"The baker sold us old bread. Is that fair?"` → `"I’m not sure — I don’t have enough information to answer that."` (`818 ms`).
+- `(shark, owl, dolphin, horse)` + `"Paint every sea animal blue"` → `"I made 2 nodes blue."` (`168 ms`).
+
+**Held back cleanly off-release (preliminary Step 3 / `smallBrains` experiments, per Opus §5):**
+- `reason-s14` (`pass8`: `coh600` `434/600 = 72.3%, wrong=22`; `soup678`: `coh600` `428/600 = 71.3%, wrong=21`, `D` `97/100 = 97.0%`, `F` `56/70 = 80.0%`) and `textvsa-v51` (`pass2`: `edits` `286/300 = 95.3%`, `negations` `80/89 = 89.9%`, `turns` `142/160 = 88.8%`; `soup-p50-pass2`: `turns` `143/160 = 89.4%`, `whole drawings` `820/1,049 = 78.2%`) stay out of `6.11.190` until `workingMemory` preparation and training-wire parity are verified further.
+
+Artifacts copied beside this file: `stage-190.json` and `browser-textVSA-190.json`.
+
 **Version 6.10.189**, published on 29 December (build `aeea2c6649891f5f`, site `257264e063e397f0…`); **textVSA** is the default model a visitor starts with (`textvsa-v50-soup-p50`, `aae3c58968ae…`), delegating non-drawing chat turns to **reasoning** (`reason-s13-soup678`, `94bfa66d7274…`, `useTurnIndex = true`), then **smallTalk** (`smalltalk-p189-pass8`, `ae3ef9dbfd82…`, restored for story auto-draw & lower `toneClash`, default **`useTurnIndex = true`** per `smalltalk.mjs:1657` — correcting the `6.9.188` README note that said `false`), with **commonsense** (`d8e69ea03d67…`, `54,873` triples, `35` disjoint pairs, `153` CLDR 48 currencies, `258` capitals, `1,613` occupation taxonomy rows, zero loose `city at_loc germany` rows) and **groundedContext** (`syntactic-chunk` + `local-context` + `kb-context` + `inferred-context`) enabled by default in `textVSA` Chat (`limits?.groundedContext !== false`) and **OFF** in Compare Models and model-only evaluations (`groundedContext: false`). Earlier builds: 6.9.188 (`3a0c5b2a1267ba69`, 29 Dec), 6.8.187 (`f7fa3d92ad091d14`, 29 Dec), 6.7.186 (`54fc22eca8c55a42`, 29 Dec), 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, `commonsense`, or `groundedContext` (owner decision, 29 Dec 2026).
 
 ## 6.10.189, 29 December

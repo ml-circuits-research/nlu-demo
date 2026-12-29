@@ -58,3 +58,13 @@ Write code, identifiers, comments and developer notes in English. Maintain the W
 ## Server-side jobs
 
 Use pworker for all server-side model calls, including local generation, evaluation, OpenAI and Anthropic. Register jobs and record the model, purpose and run ID. Schedule GPU workloads through pworker. Keep the public browser-only demo independent.
+
+## Cognitive architecture & communication vocabulary
+
+Owner decision (29 December 2026, `cognitive-architecture.md`): use this exact vocabulary across all discussions, reviews, documentation, and owner updates.
+
+- **Four kinds of information:** **`knowledgeBase`**, **`sessionState`**, **`history`**, **`workingMemory`**.
+- **Six-step path per message part:** **Reading** → **Retrieval** ↔ **Deduction** (`buildWorkingMemory`) → **Decision / Inference** (`smallBrains`) → **Execution** → **Update**.
+- **`smallBrains`:** specialized small learned VSA policies sharing one word table: **`textVSA`** (drawing), **`reasoning`** (reasoning, knowledge, identity lookups), and **`smallTalk`** (conversation, visitor facts, profile, story sketches).
+- **No ad-hoc open-class word lists:** use only (1) one canonical closed-class grammar module, (2) comprehensive sourced descriptions in `knowledgeBase`, or (3) a small learned VSA classifier/head.
+- **High-level communication with the owner:** explain work, trade-offs, and progress in terms of the Cognitive Architecture components, **which `smallBrain`** is affected, **how components connect**, and **what semantic capability improves** — avoid cluttering replies with internal file paths or low-level code identifiers unless explicitly requested.

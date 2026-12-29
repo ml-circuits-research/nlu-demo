@@ -17,9 +17,9 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
 const worktree=process.env.TRIAL_POLICY==='worktree'
-const policy=process.env.TRIAL_POLICY&&!worktree?process.env.TRIAL_POLICY:'40ad404002113fa9bf3a55775fa4e57a58742ea8'
+const policy=process.env.TRIAL_POLICY&&!worktree?process.env.TRIAL_POLICY:'2c803514635a6a7a810c9bd34b52155e5666cf07'
 const chunkerCommit=process.env.TRIAL_CHUNKER_COMMIT&&!worktree?process.env.TRIAL_CHUNKER_COMMIT:'f83704a51dd75ee45f5bd039f5d731ff49d243a2'
-const datasetCommit='03e3edcc2447f63582ec0027968ca9cf57aa60f4'
+const datasetCommit='c781bd43f92ca1a607bc9bdc895bb016e8d77a05'
 const archive='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
@@ -39,7 +39,7 @@ const vectorModels=[
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='6.10.189'
+const shown='6.11.190'
 // The settings and the comparison page, from a commit of this repository. They read the names, versions and sizes of
 // the models from the manifest; a release changes only the worker that app.mjs starts.
 const pages='1e3722aa2da473a7e0b009f2e30c70e96071ad27'
@@ -459,6 +459,11 @@ await install((await text(join(lib,'studio.mjs'))).split('\n').filter(s=>s.inclu
 const oldWorker='worker-'+oldKey+'.mjs'
 const workerSrc=await text(join(comp,oldWorker))
 await install(workerSrc.replaceAll('./'+oldDir+'/model-comparison/','./').split('\n').filter(s=>s.includes("from './wireVMTools/")).join('\n'))
+const mentionTokens=committed('models/common/assets/mention-tokens.json')
+if(mentionTokens){
+  await mkdir(dirname(join(lib,'models/common/assets/mention-tokens.json')),{recursive:true})
+  await writeFile(join(lib,'models/common/assets/mention-tokens.json'),mentionTokens)
+}
 const readerInputJs=source('lib/reader-input.mjs','soplang-nlu',chunkerCommit)
 const chunkerJs=Buffer.from(source('strategies/syntactic-chunk/chunker.mjs','soplang-nlu',chunkerCommit).toString('utf8').replace("'../../lib/reader-input.mjs'","'./reader-input.mjs'"))
 await writeFile(join(isolated,'build/nlu/reader-input.mjs'),readerInputJs)
