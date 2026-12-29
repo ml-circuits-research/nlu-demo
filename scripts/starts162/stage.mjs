@@ -17,9 +17,9 @@ import {inventory,releaseHash} from '../staging99/verify.mjs'
 // The published site this release replaces, the policy and its tools, and the archive in the review slot there.
 const base='cb733f75e2b1f7c092c71bddff10e56328840056'
 const worktree=process.env.TRIAL_POLICY==='worktree'
-const policy=process.env.TRIAL_POLICY&&!worktree?process.env.TRIAL_POLICY:'2cf929e81b6e5128a993f0a0595629703b6615a4'
+const policy=process.env.TRIAL_POLICY&&!worktree?process.env.TRIAL_POLICY:'40ad404002113fa9bf3a55775fa4e57a58742ea8'
 const chunkerCommit=process.env.TRIAL_CHUNKER_COMMIT&&!worktree?process.env.TRIAL_CHUNKER_COMMIT:'f83704a51dd75ee45f5bd039f5d731ff49d243a2'
-const datasetCommit='9a2e1648bd68b0b59f967da5a6add7e7d14029b9'
+const datasetCommit='03e3edcc2447f63582ec0027968ca9cf57aa60f4'
 const archive='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
 const release='starts162'
 // toolVSS of the comparison and of the settings, fitted on the same rows as the policy (owner, 26 December): the same
@@ -39,7 +39,7 @@ const vectorModels=[
 // rises with every build, published or internal. 1.0.162 was the build of 24 December 12:34, 1.0.163 that of
 // 13:56, 1.1.164 that of 16:28, 1.2.165 that of 17:52, 1.2.166 that of 18:02, 2.0.167 that of 20:08. 2.0 has three tools more in the
 // menu of the model. `release` stays the name the loader checks: the batch the archive was fitted on.
-const shown='6.9.188'
+const shown='6.10.189'
 // The settings and the comparison page, from a commit of this repository. They read the names, versions and sizes of
 // the models from the manifest; a release changes only the worker that app.mjs starts.
 const pages='1e3722aa2da473a7e0b009f2e30c70e96071ad27'
@@ -257,6 +257,21 @@ for(const [file,data] of [[name+'.zip',weights],[tool.name+'.zip',toolWeights],.
   await writeFile(join(comp,'build',file),data,{flag:'wx'})
   manifest.assets[file]=catalog.files[file]=web.files['build/'+file]=hash(data)
 }
+// Overwrite repaired public knowledge shards from sop-llm-dataset at datasetCommit.
+for(const [srcPath,destRel] of [
+  ['worlds/common/catalog/catalog.json','knowledge/catalog.json'],
+  ['worlds/common/catalog/places-2.sqlite.gz','knowledge/places-2.sqlite.gz'],
+  ['worlds/common/catalog/taxonomy-0.sqlite.gz','knowledge/taxonomy-0.sqlite.gz'],
+  ['worlds/knowledge/build.json','knowledge/build.json']
+]){
+  const data=source(srcPath,'sop-llm-dataset',datasetCommit)
+  const digest=hash(data)
+  await mkdir(dirname(join(comp,'build',destRel)),{recursive:true})
+  await writeFile(join(comp,'build',destRel),data)
+  if(Object.hasOwn(manifest.assets,destRel))manifest.assets[destRel]=digest
+  if(Object.hasOwn(catalog.files,destRel))catalog.files[destRel]=digest
+  if(Object.hasOwn(web.files,'build/'+destRel))web.files['build/'+destRel]=digest
+}
 // The page puts a gesture into English with its own copy of two files of the tools. They come from the same
 // commit as the tools, or the page would have no name for a new layout ("Arrange all nodes in undefined").
 for(const file of ['wireVMTools/diagram/intent.mjs','wireVMTools/common/gesture-profile.mjs']){
@@ -357,6 +372,7 @@ await update(loader,code=>{
     "        })\n"+
     "      }\n"+
     "      runtime.host.smallTalk=true\n"+
+    "      if(limits?.groundedContext!==false)runtime.host.groundedContext=true\n"+
     "      runtime.dialog=[...(rsMod?[rsMod]:[]),...(stMod?[stMod]:[]),...(runtime.host.acknowledge?[ackFallbackModule(runtime.host.acknowledge)]:[])]\n"+
     "    }\n"+
     "    const run=model.run.bind(model),close=model.close?.bind(model)\n"+

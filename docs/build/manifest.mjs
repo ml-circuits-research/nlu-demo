@@ -1,5 +1,5 @@
 export default {
-  "release": "3a0c5b2a1267ba69",
+  "release": "aeea2c6649891f5f",
   "versions": {
     "rvss": "vsa2k2hmm-d22seg-e1",
     "brainvss": "v24-ka-c24-slim",
@@ -134,7 +134,7 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "textVSA · 6.9.188 · syntacticChunker · place111",
+      "label": "textVSA · 6.10.189 · syntacticChunker · place111",
       "bytes": 10025562,
       "sha256": "aae3c58968aedd856dbc5b4161c6eabc93e1a0283fc6851aa645dfa1c1707d06"
     },
@@ -192,7 +192,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "wireVSS · 6.9.188 · cutter-r3 · place111",
+      "label": "wireVSS · 6.10.189 · cutter-r3 · place111",
       "bytes": 3677745,
       "sha256": "596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643"
     },
@@ -250,7 +250,7 @@ export default {
         "terms": "profile-terms-rvss.json",
         "links": "profile-links-interview.json"
       },
-      "label": "toolVSS · 6.9.188 · cutter-r3 · place111",
+      "label": "toolVSS · 6.10.189 · cutter-r3 · place111",
       "bytes": 2397264,
       "sha256": "bab9d03d9ab6b1360772a9318b685aa159adcde603eba039e1ef1a54251f4e9e"
     },
@@ -313,7 +313,7 @@ export default {
           "bytes": 9108662
         }
       },
-      "label": "toolLLM · FunctionGemma 270M · 6.9.188 · syntacticChunker",
+      "label": "toolLLM · FunctionGemma 270M · 6.10.189 · syntacticChunker",
       "bytes": 291557792,
       "sha256": "6c3f2c22b4ce7ab581298c80f77e377fa2ad454b02fd4c28170827084ce47e0f"
     }
@@ -378,11 +378,11 @@ export default {
     "bytes": 9108662
   },
   "smallTalk": {
-    "name": "twice-smallTalk-afe415854647",
-    "file": "twice-smallTalk-afe415854647.zip",
-    "sha256": "afe4158546479dfed51f617fecd3c4b2402852901e6b027445457777a044fe17",
-    "bytes": 4207173,
-    "dataset": "158409714a4ef18814ce2cf24b6c579e4f489adbd9514f915e8e725354522a96",
+    "name": "twice-smallTalk-ae3ef9dbfd82",
+    "file": "twice-smallTalk-ae3ef9dbfd82.zip",
+    "sha256": "ae3ef9dbfd8218aeb1944afa6dfe84616886b3b583c0a7798a05785c5da30ff7",
+    "bytes": 4204025,
+    "dataset": "78eb0c31847afb151e076d5f733351c68558e85088afc210a92611fcc67d297c",
     "labels": "smalltalk-labels.json",
     "axes": "smalltalk-axes.json"
   },
@@ -397,16 +397,16 @@ export default {
   },
   "commonsense": {
     "file": "commonsense.json.gz",
-    "sha256": "c19b9d983c6044a09b2cabf72c0ba3e54d5ad461d4ee3a6fd3bcc925377a846f",
-    "bytes": 403897
+    "sha256": "d8e69ea03d674131d9e4b7a45b41b2f47467c3adf6cbfdb5cfb4959639c64026",
+    "bytes": 417839
   },
   "sizes": {
     "cutter-r3.json": 129806,
     "profile-terms-rvss.json": 119033,
     "profile-links-interview.json": 4069,
     "nlu/chunker-i8.sc.gz": 9108662,
-    "twice-smallTalk-afe415854647.zip": 4207173,
+    "twice-smallTalk-ae3ef9dbfd82.zip": 4204025,
     "twice-reasoning-94bfa66d7274.zip": 4240542,
-    "commonsense.json.gz": 403897
+    "commonsense.json.gz": 417839
   }
 }

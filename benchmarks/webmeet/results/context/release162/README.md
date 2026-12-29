@@ -2,7 +2,81 @@
 
 [Open the demo](https://ml-circuits-research.github.io/nlu-demo/) · [Compare both models](https://ml-circuits-research.github.io/nlu-demo/model-comparison/)
 
-**Version 6.9.188**, published on 29 December (build `3a0c5b2a1267ba69`, site `3bee2195d579ae38…`); **textVSA** is the default model a visitor starts with (`textvsa-v50-soup-p50`, `aae3c58968ae…`), delegating non-drawing chat turns to **reasoning** (`reason-s13-soup678`, `94bfa66d7274…`, `useTurnIndex = true`, `turnInvariant = true` when no active focus/facts) with **commonsense** (`c19b9d983c60…`, `52,442` triples, `35` disjoint pairs, CLDR 48 currencies, sourced `places-2.sqlite.gz` geography), then **smallTalk** (`smalltalk-p190b-soup678`, `afe415854647…`, `useTurnIndex = false` until thresholds are recalibrated). Earlier builds: 6.8.187 (`f7fa3d92ad091d14`, 29 Dec), 6.7.186 (`54fc22eca8c55a42`, 29 Dec), 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, or `commonsense` (owner decision, 29 Dec 2026).
+**Version 6.10.189**, published on 29 December (build `aeea2c6649891f5f`, site `257264e063e397f0…`); **textVSA** is the default model a visitor starts with (`textvsa-v50-soup-p50`, `aae3c58968ae…`), delegating non-drawing chat turns to **reasoning** (`reason-s13-soup678`, `94bfa66d7274…`, `useTurnIndex = true`), then **smallTalk** (`smalltalk-p189-pass8`, `ae3ef9dbfd82…`, restored for story auto-draw & lower `toneClash`, default **`useTurnIndex = true`** per `smalltalk.mjs:1657` — correcting the `6.9.188` README note that said `false`), with **commonsense** (`d8e69ea03d67…`, `54,873` triples, `35` disjoint pairs, `153` CLDR 48 currencies, `258` capitals, `1,613` occupation taxonomy rows, zero loose `city at_loc germany` rows) and **groundedContext** (`syntactic-chunk` + `local-context` + `kb-context` + `inferred-context`) enabled by default in `textVSA` Chat (`limits?.groundedContext !== false`) and **OFF** in Compare Models and model-only evaluations (`groundedContext: false`). Earlier builds: 6.9.188 (`3a0c5b2a1267ba69`, 29 Dec), 6.8.187 (`f7fa3d92ad091d14`, 29 Dec), 6.7.186 (`54fc22eca8c55a42`, 29 Dec), 6.6.185 (`a6b9cb74deafc475`, 29 Dec), 6.4.183 (`1b3edf8d277cbe63`, 28 Dec 11:38), 6.4.182 (28 Dec 10:55), 6.3.181 (28 Dec 08:10), and 1.0.162–6.2.180 (24–27 Dec). `wireVSS`, `toolVSS`, `toolLLM`, and `apiLLM` are kept strictly as **standalone comparison baselines** without `reasoning`, `smallTalk`, `commonsense`, or `groundedContext` (owner decision, 29 Dec 2026).
+
+## 6.10.189, 29 December
+
+**Pinned commits:** `soplang-nlu` `f83704a5`, `symbolic-spell` `f2c2304`, `sop-llm-dataset` `03e3edcc`, `wireVM-webmeet` `40ad4040` (post-stage `eval-coherence.mjs` typo fix: `a8aa616`).
+
+### 4-Module Cortical VSA Architecture + Grounded Context (`textVSA` Chat default: ON; Compare Models / model-only evals: OFF)
+
+| Module | Role | Staged asset | Bytes | SHA-256 | Delegation / threshold |
+| --- | --- | --- | ---: | --- | --- |
+| `syntacticChunker` | Cuts messages into independent parts & emits `syntactic-chunk` wires | `nlu/chunker-i8.sc.gz` | 9,108,662 | `cd2d8b473b84…` | Always runs first on `textVSA`/`toolLLM`/`apiLLM` |
+| `textVSA` | Pure-drawing policy & shared DistilBERT-derived lexical table (`said`) | `twice-textVSA-aae3c58968ae.zip` | 10,025,562 | `aae3c58968ae…` | `textvsa-v50-soup-p50` (no retraining in `6.10.189`) |
+| `reasoning` | Syllogisms, taxonomy, identity lookups, calc, currencies & counterfactuals (`tool.reason-*`) | `twice-reasoning-94bfa66d7274.zip` | 4,240,542 | `94bfa66d7274…` | `reason-s13-soup678`, `defaultReasonSure = 0.03`, `useTurnIndex = true` |
+| `smallTalk` | Greetings, visitor facts, remarks & story sketches (`tool.draw-sketch`) | `twice-smallTalk-ae3ef9dbfd82.zip` | 4,204,025 | `ae3ef9dbfd82…` | `smalltalk-p189-pass8` restored (`97.48%`, `toneClash=28`), **`useTurnIndex = true`** (default in `smalltalk.mjs:1657`), `hideReasonState = true` |
+| `commonsense` | Gzip-compressed taxonomic & commonsense triple graph (`54,873` triples, `35` disjoint, `1,613` occupations) | `commonsense.json.gz` | 417,839 | `d8e69ea03d67…` | Loaded only when `reasoning` is active; loose `city at_loc germany` / `mountain at_loc austria/canada/colorado` removed |
+| Public KB shards (repaired) | `places-2.sqlite.gz`, `taxonomy-0.sqlite.gz`, `catalog.json`, `build.json` | `build/knowledge/*` | — | `dfe31fa2…` / `b64e9cc4…` / `a5ae5096…` | `k.kinds.relation` scale metadata + repaired country/city unification |
+
+### Key fixes in 6.10.189 (Opus Review #7 + Astra Review + `groundedContext` Steps 1 & 2)
+
+- **Grounded context preparation (`wireVMTools/common/grounded-context/`, `wireVMTools/diagram/grounded-step{1,2}.mjs`, `models/common/circuit-policy.mjs`):**
+  - Enabled in `textVSA` Chat (`limits?.groundedContext !== false`), OFF in Compare Models and model-only evaluations. Never selects an action, adds a call, or picks a tool (`AGENTS.md`, 29 Dec 2026).
+  - Multi-turn side-channel `historyReadings` (last 12 turns, never enters `represent()` / model state wires) allows Turn 2 `"Draw only the city where I stayed longer."` to see Turn 1 `"I spent five days in Oslo and a week in Rome."` and draw `"Rome"`.
+  - Step 1 & Step 2 consumers enable Europe's 5 largest capitals, biographies (`"Who was Agatha Christie?"`), board filtering/grouping (`(shark, camel, dolphin, crow)` `"Group the ones that live in water."`), destructive-tool uncertainty guards (`"Delete the ones that cannot swim."` leaves `"rock"` untouched), and empty-result honesty (`"Draw the rivers of Malta."` → empty board + `"No river records found for malta."`).
+- **Opus #7 fixes (2a, 2b, 2d, 2e, 2f, 5.3) & 6 surgical pre-release fixes:**
+  - **2a (geo `at_loc`):** removed loose place-kind rows from `commonsense.json.gz`; **`0` false `Germany` hits and `200/200` own-country hits** on the 200 largest cities in `places-2.sqlite.gz`.
+  - **2b (proof & entity-selection validation):** `proofMatchesQuestion` validates subject, relation/object, and `who`/`which` selection in `explain.mjs` (eliminating `D_deductive_chains` `w=25→0` and `F_calc_time_compare` `w=28→0`!).
+  - **2d (`knowledge-find` function-word guard):** refuses meaningless queries (`"did"`, `"the"`, `"you"`, `"Who"`, `"take"`).
+  - **2e (story auto-draw):** restored `smalltalk-p189-pass8` (`ae3ef9dbfd82…`), raising `browser-189` story replay from `115n/114a` → **`132n/125a`** and `c-holdout` answered turns `82 → 119` (`97.48%` precision, `toneClash: 42 → 28`).
+  - **2f (`NON_OCCUPATION_HEADS` deleted):** replaced with data-driven occupation taxonomy check (`1,613` `is_a occupation` rows in `commonsense.json.gz`).
+  - **5.3 (`they`/`them`/`their`):** resolves `register.kf.term` for plural knowledge anaphora.
+  - **Calc type separation (Astra F):** `parseTemporalOperand` separates clock times from durations (`days`/`hours`/`minutes`); `time_diff` rejects mismatched clock+duration operands instead of parsing `"45 minutes"` as `00:45` (`-12 hours` bug eliminated).
+  - **Currency ambiguity (Astra #2):** `lookupCurrency('dollar', 'direction.in')` returns ambiguity across all **22** distinct ISO currency codes instead of silently picking `AUD`.
+  - **City homonym rendering (Astra):** `explain.mjs` renders session `told` `at_loc` location & source (`"(from what you told me)"`) instead of overriding with `capitalCountryOf(subj)`.
+  - **Refusal prefix (Astra C) & held-call audit (`smalltalk.mjs`):** prefixed `"I don’t have that detail on record"` refusals with `"I don’t know — "`; `dedupModuleCalls` records explicit `reason` on every guarded/rejected call in `held`.
+  - **`eval-coherence.mjs` `scene.bars`:** includes `scene.bars` diff in `mutated`.
+- **Note on `smallTalk` `useTurnIndex` (Astra correction):** the `6.9.188` README mistakenly stated `useTurnIndex = false` for `smallTalk`; `models/textVSA/smalltalk.mjs` defaults `useTurnIndex = true`, and neither `loader.mjs` nor `eval-coherence.mjs` overrode it. Both `reasoning` and `smallTalk` run with `useTurnIndex = true`.
+
+### With vs Without `groundedContext` (`6.10.189`, exact numbers)
+
+Per `AGENTS.md` (29 Dec 2026), prepared knowledge additions are reported separately and never credited to a model.
+
+| Suite (exact mode) | Metric | 6.9.188 | **6.10.189 OFF** (`groundedContext: false`) | **6.10.189 ON** (`groundedContext: true`) |
+| --- | --- | ---: | ---: | ---: |
+| `e2e-opus7.test.mjs` (10) | Pass | — | **1/10** | **6/10** (Case 4 now draws `Rome` via `historyReadings`; Turn 1 `draw-sketch` keeps `Oslo` on board) |
+| `opus7-fixes.test.mjs` (200 largest cities) | False Germany / Own country | 19/19 false | **0/200 false / 200/200 own** | **0/200 false / 200/200 own** |
+| `coherence-308` (**delegated**) | Right / wrong / `4-wording` | 200 (64.9%) / 42 / 3/8 | **194 (63.0%) / 40 / 4/8 (50.0%)** | — |
+| `coherence-308` (**`--mode full-page`**) | Right / wrong / `drawQ` / `4-wording` | 181 (58.8%) / 34 / 22 / 3/8 | **174 (56.5%) / 31 / 30 / 4/8** | **172 (55.8%) / 34 / 30 / 3/8** |
+| `coherence-wide-600` (**delegated**) | Right / wrong (`D/E/F/G` wrong) | 400 (66.7%) / 95 (`25/5/28/0`) | **419 (69.8%) / 34 (`0/0/0/0`)** | — |
+| `coherence-wide-600` (**`--mode full-page`**) | Right / wrong / `drawQ` (`B` right) | 373 (62.2%) / 90 / 25 (`34/90`) | **393 (65.5%) / 34 / 24 (`31/90`)** | **399 (66.5%) / 36 / 24 (`39/90`)** |
+| `eval-s3` `heldout` (316, **delegated**) | Verdict (mand.) | 297 (94.0%, 6/6) | **289 (91.46%, 6/6)** | — |
+| `eval-s3` `heldout` (316, **`--full-page`**) | Verdict (mand.) | 282 (89.2%, 6/6) | **275 (87.03%, 6/6)** | — |
+| `eval-s3` `external-public` (320) / `academic` (400) | Delegated | 24 (7.5%) / 38 (9.5%) | **25 (7.81%) / 39 (9.75%)** | — |
+| `eval-s3` `external-public` (320) / `academic` (400) | Full-page | — | **20 (6.25%) / 29 (7.25%)** | — |
+| `knowledge163` (202, **delegated**) | Exact (on-record) | 195 (96.5%, 97.9%) | **196 (97.03%, 184/188 = 97.87%)** | — |
+| `knowledge163` (202, **`--full-page`**) | Exact (on-record) | 190 (94.1%, 96.3%) | **191 (94.55%, 181/188 = 96.28%)** | — |
+| `c-holdout` (`smallTalk`, `--gated`) | Precision / `toneClash` | 98.78% (81/82) / 42 | **97.48% (116/119) / 28** | — |
+| Chromium `replay-run.mjs` (`MODEL=textVSA`, `browser-textVSA-189.json`) | 10 demos / 110 msgs | 10/10, 115n/114a, 182.2 ms/msg | — | **10/10, 132n/125a, 0 err, 0 empty, 0 ref, 172 ms median (202.7 ms mean)** |
+| `wireVM-webmeet` `npm test` | Audits + tests + catalog | 524/524 + 9/9 + 95 | **559/559 + 9/9 + 95** | (incl. `e2e-opus7` & `opus7-fixes`) |
+
+**Live browser smoke test (`smoke-189.mjs`, Chromium `154.0.8037.92`, `0` errors, `0` `rvss`/`brainvss` downloads):**
+- Mobile `375×812`: `"AI Agents without LLMs"`, `homeOverflow=false`, 5-model compare grid `sameRow=true`, `overflow=false`.
+- `"Is Naples a city in Germany?"` → `"No — naples is in italy, but italy excludes germany."`
+- `"Who was Agatha Christie?"` → `"Agatha Christie (writer, born 1890 in Torquay; from biography-0)."`
+- `(shark, camel, dolphin, crow)` + `"Group the ones that live in water."` → `"I grouped 2 nodes as “water”."` (`4` nodes, `1` group).
+- `"My aunt found a kitten near the station."` → `"I drew an arrow “found” from “Aunt” to “Kitten”."` (`2` nodes; Turn 2 `"She took the kitten home."` got a `smallTalk` remark instead of drawing).
+- `"Draw the rivers of Malta."` → `"No river records found for malta."` (`0` nodes).
+- `"I spent five days in Oslo and a week in Rome."` / `"Draw only the city where I stayed longer."` → Turn 2 drew `"Rome"` with `stayed_in (7 day)` via `historyReadings` (Turn 1 premature `draw-sketch` left `Oslo` on board).
+- `"The meeting starts at 12:45 and lasts 45 minutes. When does it end?"` → routed to `tool.draw-node` (`"I added “lasts 45”."`) by `textVSA` (unit tests verify `calc.mjs` type-separated `time_add -> 13:30` and `time_diff` rejection).
+
+**Known deferred items (no model retraining yet — Step 3 summary-wire training next):**
+- `e2e-opus7` Cases `1` (draws text reply of 5 capitals rather than nodes), `4` (Turn 1 premature `draw-sketch` draws `Oslo` before Turn 2 draws `Rome`), `5` (calls `draw-inventory` instead of `not-instrument` check), and `7` (`"Peru and Chile"` added as one node) require Step 3 training on summary wires.
+- Astra #1 (`rv9-pet-*` mapped to `field.hobby`), Astra #2 (`kb.currency`/`kb.other` `tx.step` contract), Astra #4 (`pack-talk.mjs` vs `smalltalk.mjs` intermediate verdict parity), Astra D/B/F data-balance updates, and Opus 2c (tag questions `rop.check`) are queued for the next training round.
+- `coherence-wide-600` known dataset caveats (Astra): 499 distinct texts across 600 items; 3 expect `"Reykjavik"` vs `"Reykjavík"`; 3 expect Bulgarian lev vs CLDR 48 `EUR`.
+
+Artifacts copied beside this file: `stage-189.json` and `browser-textVSA-189.json`.
 
 ## 6.9.188, 29 December
 
