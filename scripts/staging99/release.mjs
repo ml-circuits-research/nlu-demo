@@ -26,6 +26,7 @@ export async function inventory(root){
   const entries={}
   async function visit(dir){
     for(const item of await readdir(join(root,dir),{withFileTypes:true})){
+      if(!dir&&item.name==='vsaLLM')continue
       const key=join(dir,item.name)
       if(item.isDirectory())await visit(key)
       else{
