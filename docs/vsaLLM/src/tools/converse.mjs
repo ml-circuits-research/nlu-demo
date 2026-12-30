@@ -93,6 +93,7 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
           turn: turnIndex
         },
         talkUpdate: {act, topic, tone, move: 'ask', field, askedQuestion: true, lastQuestion: qText, askedTurn: turnIndex},
+        ...(resolutions.length ? {resolutions} : {}),
         origin: 'tool.dialog-say',
         reply: qText
       }
@@ -113,6 +114,7 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
           turn: turnIndex
         },
         talkUpdate: {act, topic, tone, move: 'ask', field, askedQuestion: true, lastQuestion: offer.question, askedTurn: turnIndex},
+        ...(resolutions.length ? {resolutions} : {}),
         origin: 'tool.dialog-say',
         reply: offer.question
       }
@@ -125,6 +127,7 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
         items: [nothing],
         selectedRef: aboutRef,
         talkUpdate: {act: 'no-answer', topic, tone, move: 'none', field: null, askedQuestion: false, lastQuestion: null},
+        ...(resolutions.length ? {resolutions} : {}),
         origin: 'tool.dialog-say',
         reply: nothing.detail || "I don't have enough information from our conversation to know that."
       }

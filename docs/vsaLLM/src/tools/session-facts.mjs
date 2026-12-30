@@ -160,6 +160,9 @@ const DISTINCT_SUBSLOT_FIELDS = new Set([
   'cuisine', 'price_range', 'stars', 'vehicle', 'party_size',
   'destination', 'departure', 'leave_at', 'arrive_by'
 ])
+const SUBSLOT_PERSONAL_FOOD_FALLBACK = new Map([['cuisine', 'favorite_food']])
+const SUBSLOT_BOOKING_LOCATION_FIELDS = new Set(['destination', 'departure'])
+const SUBSLOT_BOOKING_TIME_FIELDS = new Set(['leave_at', 'arrive_by'])
 
 export function semanticSlotGroup(field, semanticCategory = '') {
   const f = lower(field)
@@ -2305,10 +2308,15 @@ async function refineRecallSubslotFromReading(
     (p === 'to' && proj.sentences.some(s => s.hasToPrep)) ||
     (p === 'from' && proj.sentences.some(s => s.hasFromPrep))
 
+  const bookingConcepts =
+    isBookingRole && kb?.bookingSubslotConceptsOf
+      ? await kb.bookingSubslotConceptsOf(contentWordsLow)
+      : new Set()
+
   if (
     field === 'preference' ||
     field === 'likes' ||
-    (field === 'hobby' && !contentWordsLow.some(w => w.startsWith('hobb'))) ||
+    (field === 'hobby' && !contentWordsLow.some(w => PERSONAL_ATTRIBUTE_NOUNS[w] === 'hobby')) ||
     !field
   ) {
     if (!isBookingRole) {
@@ -2325,8 +2333,9 @@ async function refineRecallSubslotFromReading(
       return pickBookingSub('stars')
     }
     if (isBookingRole) {
+      if (bookingConcepts.has('cuisine')) return pickBookingSub('cuisine')
       for (const w of contentWordsLow) {
-        if (w === 'cuisine' || (await kb?.isKindOf?.(w, 'food_or_beverage'))) {
+        if (await kb?.isKindOf?.(w, 'food_or_beverage')) {
           return pickBookingSub('cuisine')
         }
       }
@@ -2341,10 +2350,10 @@ async function refineRecallSubslotFromReading(
     }
   }
   if (isBookingRole && (field === 'location' || field === 'place' || field === 'city')) {
-    if (contentWordsLow.includes('destination') || (hasPrep('to') && !hasPrep('from'))) {
+    if (bookingConcepts.has('destination') || (hasPrep('to') && !hasPrep('from'))) {
       return pickBookingSub('destination')
     }
-    if (contentWordsLow.includes('departure') || (hasPrep('from') && !hasPrep('to'))) {
+    if (bookingConcepts.has('departure') || (hasPrep('from') && !hasPrep('to'))) {
       return pickBookingSub('departure')
     }
   }
@@ -2505,11 +2514,12 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
     if (DISTINCT_SUBSLOT_FIELDS.has(field)) {
       // Exact subslot match when refined (`vehicle` must NOT fall back to `favorite_color`; `arrive_by` can fall back to `time` on booking)
       if (lower(f.field) !== field) {
+        const fLow = lower(f.field)
         const allowFallback =
-          (field === 'cuisine' && lower(f.field) === 'favorite_food' && !hasBookingQueryCue) ||
-          (field === 'favorite_food' && (lower(f.field) === 'preference' || lower(f.field) === 'likes')) ||
-          ((field === 'leave_at' || field === 'arrive_by') && lower(f.field) === 'time' && f.role === 'booking') ||
-          ((field === 'destination' || field === 'departure') && lower(f.field) === 'location' && f.role === 'booking')
+          (SUBSLOT_PERSONAL_FOOD_FALLBACK.get(field) === fLow && !hasBookingQueryCue) ||
+          (field === 'favorite_food' && (fLow === 'preference' || fLow === 'likes')) ||
+          (SUBSLOT_BOOKING_TIME_FIELDS.has(field) && fLow === 'time' && f.role === 'booking') ||
+          (SUBSLOT_BOOKING_LOCATION_FIELDS.has(field) && fLow === 'location' && f.role === 'booking')
         if (!allowFallback) return false
       }
     } else if (!areFieldsCompatibleForRecall(field, f.field, f.semanticCategory)) {

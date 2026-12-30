@@ -520,6 +520,18 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
     premiseKeys: projectedPremises.map(p => p.key).filter(Boolean)
   }
 
+  // Expire `knowledgeFocus` when an intervening turn executes without resolving or querying public knowledge (`Blocker 2`)
+  const hadPublicKnowledgeActivity =
+    partCalls.some(c => c?.type === 'tool.knowledge-find' || c?.type === 'tool.knowledge-get') ||
+    partOutcomes.some(
+      o =>
+        Boolean(o?.knowledgeFocus) ||
+        (o?.origin === 'tool.reason-render' && o?.status === 'found' && o?.items?.[0]?.scope === 'public')
+    )
+  if (!hadPublicKnowledgeActivity && knowledgeFocus && Number.isFinite(knowledgeFocus.turn) && turnIndex > knowledgeFocus.turn) {
+    knowledgeFocus = null
+  }
+
   const pendingOffer = pendingOffers.at(-1) ?? null
   return {
     nextState: {

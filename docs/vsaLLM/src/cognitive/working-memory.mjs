@@ -995,10 +995,14 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
   const hasWhWord = Boolean(qSent?.isWhQuestion)
   const thanIdx = qSent?.thanTokenPos ?? -1
   const orIdx = qSent?.orTokenPos ?? -1
+  const qArithCompConcepts =
+    isQuestion && compWord && kb?.arithmeticQueryConceptsOf
+      ? await kb.arithmeticQueryConceptsOf(proj.contentLemmas)
+      : new Set()
   const isDifferenceWh = Boolean(
     isQuestion &&
       compWord &&
-      (qSent?.howDegree === 'much' || qSent?.howDegree === 'many' || proj.contentLemmas.includes('difference'))
+      (qSent?.howDegree === 'much' || qSent?.howDegree === 'many' || qArithCompConcepts.has('difference'))
   )
   const isAlternativeOr =
     isQuestion &&

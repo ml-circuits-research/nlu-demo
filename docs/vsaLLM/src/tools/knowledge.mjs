@@ -2,7 +2,7 @@
 // Executes `tool.knowledge-find` and `tool.knowledge-get` against `knowledgeBase` with
 // genuine `found` / `miss` / `ambiguous` / `pending` outcomes and Explanatory Coverage guard.
 
-import {CLOSED_CLASS_WORDS} from '../kb/grammar.mjs'
+import {ANAPHOR_WORDS, CLOSED_CLASS_WORDS} from '../kb/grammar.mjs'
 import {normalizeTerm} from '../kb/commonsense.mjs'
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
 import {projectPartReading} from '../cognitive/reading.mjs'
@@ -38,7 +38,21 @@ export function extractEllipticalFollowUpInfo(proj, entityTerms = []) {
   ]
   const whWords = (proj.sentences ?? []).map(s => s.whWord).filter(Boolean)
   const hasIncompatibleWh = whWords.some(w => ['where', 'when', 'who', 'why'].includes(w))
+  // Require genuine elliptical syntactic structure:
+  //   - verbless fragment / preposition-led NP / `"What/How about X?"` (`vLemmas.length === 0`), OR
+  //   - anaphoric copular `"What is it for/of X?"` (`subj` is anaphoric + prepositional complement),
+  //   NEVER a full finite copular `"What is X?"` clause!
+  const isVerbless = vLemmas.length === 0
+  const hasAnaphorPrepEllipsis =
+    vLemmas.length === 1 &&
+    vLemmas[0] === 'be' &&
+    (proj.clauses ?? []).some(
+      c =>
+        ANAPHOR_WORDS.has(normalizeTerm(c.subjectNP?.rawText)) &&
+        (c.complements ?? []).some(comp => ['of', 'for', 'in', 'about'].includes(comp.marker))
+    )
   const isElliptical =
+    (isVerbless || hasAnaphorPrepEllipsis) &&
     predicateLemmas.length === 0 &&
     nonCopulaVerbs.length === 0 &&
     !hasIncompatibleWh
@@ -46,18 +60,31 @@ export function extractEllipticalFollowUpInfo(proj, entityTerms = []) {
 }
 
 export function findLastResolvedKnowledgeField(sessionState = null, history = []) {
-  if (sessionState?.knowledgeFocus?.field) {
-    return sessionState.knowledgeFocus.field
-  }
-  for (let i = (history?.length ?? 0) - 1; i >= 0; i--) {
-    const ex = history[i]
-    const calls = ex?.calls ?? []
-    const outcomes = ex?.outcomes ?? []
+  const kf = sessionState?.knowledgeFocus
+  if (Array.isArray(history) && history.length > 0) {
+    const prevEx = history.at(-1)
+    if (prevEx?.sameTurnPrefix) {
+      return kf?.field && Number.isFinite(kf.turn) && kf.turn === prevEx.turn ? String(kf.field) : null
+    }
+    const calls = prevEx?.calls ?? []
+    const outcomes = prevEx?.outcomes ?? []
     for (let j = calls.length - 1; j >= 0; j--) {
-      if (calls[j]?.type === 'tool.knowledge-get' && outcomes[j]?.status === 'found' && calls[j]?.args?.field) {
-        return String(calls[j].args.field)
+      if (calls[j]?.type === 'tool.knowledge-get' && outcomes[j]?.status === 'found' && (outcomes[j]?.field || calls[j]?.args?.field)) {
+        return String(outcomes[j]?.field || calls[j].args.field)
+      }
+      if (calls[j]?.type === 'tool.reason-render' && outcomes[j]?.status === 'found' && outcomes[j]?.items?.[0]?.scope === 'public') {
+        const rel = String(outcomes[j].items[0].rel ?? '').trim()
+        if (rel) return rel.startsWith('kb.') ? rel : `kb.${rel}`
+        if (kf?.field && kf.turn === prevEx?.turn) return String(kf.field)
       }
     }
+    return null
+  }
+  if (kf?.field) {
+    if (Number.isFinite(sessionState?.turnIndex) && Number.isFinite(kf.turn) && kf.turn < sessionState.turnIndex) {
+      return null
+    }
+    return String(kf.field)
   }
   return null
 }

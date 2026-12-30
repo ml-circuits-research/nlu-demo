@@ -157,7 +157,13 @@ export const CANONICAL_KIND_ROOT_IDS = Object.freeze({
   vehicle: ['k.words.conveyance.noun.1', 'k.words.vehicle.noun.1', 'k.words.craft.noun.2', 'k.words.motor_vehicle.noun.1', 'k.words.wheeled_vehicle.noun.1'],
   food_or_beverage: ['k.words.food.noun.1', 'k.words.beverage.noun.1', 'k.words.nutrient.noun.1', 'k.words.dish.noun.2', 'k.words.produce.noun.1'],
   musical_instrument: ['k.words.musical_instrument.noun.1'],
-  establishment_or_transport: ['k.words.establishment.noun.2', 'k.words.building.noun.1', 'k.words.conveyance.noun.1', 'k.words.air_travel.noun.1'],
+  establishment_or_transport: [
+    'k.words.building.noun.1',
+    'k.words.facility.noun.1',
+    'k.words.mercantile_establishment.noun.1',
+    'k.words.conveyance.noun.1',
+    'k.words.air_travel.noun.1'
+  ],
   place: ['k.words.location.noun.1', 'k.words.region.noun.1', 'k.words.administrative_district.noun.1', 'k.words.municipality.noun.2', 'k.words.country.noun.1', 'k.words.continent.noun.1'],
   clothing: ['k.words.clothing.noun.1', 'k.words.garment.noun.1', 'k.words.footwear.noun.1'],
   plant: ['k.words.plant.noun.2', 'k.words.flora.noun.1'],
@@ -209,7 +215,13 @@ export const RELATION_CONCEPT_SENSE_IDS = Object.freeze({
 export const ARITHMETIC_QUERY_SENSE_IDS = Object.freeze({
   aggregate: ['k.words.total.noun.1', 'k.words.total.adjective.1', 'k.words.sum.noun.2', 'k.words.combine.verb.2', 'k.words.altogether.adverb.2', 'k.words.share.verb.3'],
   remainder: ['k.words.remain.verb.3', 'k.words.leave.verb.2', 'k.words.odd.adjective.4', 'k.words.miss.verb.5'],
-  difference: ['k.words.difference.noun.1', 'k.words.difference.noun.2']
+  difference: ['k.words.remainder.noun.3', 'k.words.minus.noun.1']
+})
+
+export const BOOKING_SUBSLOT_SENSE_IDS = Object.freeze({
+  cuisine: ['k.words.cuisine.noun.1'],
+  destination: ['k.words.destination.noun.1'],
+  departure: ['k.words.departure.noun.1']
 })
 
 const K_ACTIONS_SCHEMA_ENUM = Object.freeze({
@@ -724,10 +736,10 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       }
 
       // Check commonsense `is_a` graph:
-      // When `knowledge.language` is loaded and `clean` has WordNet senses (`senses.length > 0`), only check direct 1-hop
-      // non-WordNet `commonsense` triples on `clean` itself so multi-hop surface homographs (`canoe -> boat -> vessel -> container`)
-      // NEVER cross between distinct WordNet senses (`vessel.noun.2` watercraft vs `vessel.noun.3` container — `Astra §2`)!
-      const csMaxHops = hasLanguageCatalog && senses.length > 0 ? 1 : maxHops
+      // When `knowledge.language` is loaded, only check direct 1-hop non-WordNet `commonsense` triples on `clean` itself
+      // (multi-hop walks transition into `k.words.*.sense` IDs as soon as a WordNet sense is reached so noisy surface chains
+      // like `tartu -> city -> market -> marketplace` or `canoe -> boat -> vessel -> container` NEVER cross senses — `Astra §2`)!
+      const csMaxHops = hasLanguageCatalog ? 1 : maxHops
       if (isSubkindInCs(clean, targets, csMaxHops)) {
         if (rootConcept === 'occupation') {
           // Ensure non-person homographs ("engineer -> instrument") still have a person sense when senses exist
@@ -876,7 +888,21 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
             if (rootConcept === 'substance') massWordSet.add(clean)
             return true
           }
-          if (!visitedSurfaceTerms.has(nxt) && visitedSurfaceTerms.size < 36) {
+          if (hasLanguageCatalog && nxtSenses.length > 0) {
+            for (const ns of nxtSenses.slice(0, 1)) {
+              if (!visitedSenseIds.has(ns.id) && visitedSenseIds.size < 48) {
+                visitedSenseIds.add(ns.id)
+                queue.push({
+                  kind: 'sense',
+                  sense: ns,
+                  term: nxt,
+                  depth: curNode.depth + 1,
+                  source: ns.source || edge.source,
+                  alternatives: nxtSenses.map(s => s.id)
+                })
+              }
+            }
+          } else if (!visitedSurfaceTerms.has(nxt) && visitedSurfaceTerms.size < 36) {
             visitedSurfaceTerms.add(nxt)
             queue.push({
               kind: 'term',
@@ -885,7 +911,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
               depth: curNode.depth + 1,
               maxSurfaceHops: surfaceCap,
               source: edge.source,
-              alternatives: nxtSenses.map(s => s.id)
+              alternatives: []
             })
           }
         }
@@ -1499,6 +1525,20 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     return matched
   }
 
+  async function bookingSubslotConceptsOf(lemmas = []) {
+    const matched = new Set()
+    for (const rawLem of lemmas ?? []) {
+      const lem = normalizeTerm(rawLem)
+      if (!lem) continue
+      const senses = await lookupWordNetSenses(lem)
+      const senseIds = new Set(senses.map(s => s.id))
+      for (const [group, ids] of Object.entries(BOOKING_SUBSLOT_SENSE_IDS)) {
+        if (ids.some(id => senseIds.has(id))) matched.add(group)
+      }
+    }
+    return matched
+  }
+
   async function isMeasureAttributeTerm(rawTerm) {
     const clean = normalizeTerm(rawTerm)
     if (!clean) return false
@@ -1641,7 +1681,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         if (exactNamePlaces.some(isPlaceRec)) {
           activeRecords = exactNamePlaces
         }
-        if (['kb.population', 'kb.capital', 'kb.currency', 'kb.continent'].includes(normField)) {
+        if (['kb.population', 'kb.capital', 'kb.currency', 'kb.continent', 'kb.country'].includes(normField)) {
           const isCountryRecord = r =>
             r.type === 'k.geo.country' ||
             r.type === 'k.city-records.country' ||
@@ -1649,6 +1689,26 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
             Boolean(r.fields?.capital || r.fields?.capital_source || r.fields?.independent === 'true')
           const countryRecs = activeRecords.filter(isCountryRecord)
           if (countryRecs.length > 0) {
+            if (normField === 'kb.country') {
+              const sovRec = countryRecs.find(r => r.fields?.continent || r.fields?.region || r.fields?.formal) || countryRecs[0]
+              const sovName = String(sovRec?.fields?.name || queryTerm || '').trim()
+              const sovCont = String(sovRec?.fields?.continent || sovRec?.fields?.region || '').trim()
+              const sovCitations = new Set()
+              for (const cr of countryRecs) {
+                for (const srcItem of Array.isArray(cr.source) ? cr.source : cr.source ? [cr.source] : []) {
+                  if (srcItem) sovCitations.add(String(srcItem))
+                }
+              }
+              return {
+                status: 'found',
+                field: normField,
+                subject: queryTerm,
+                isSovereignCountry: true,
+                values: [sovName],
+                citations: [...sovCitations],
+                body: sovCont ? `${sovName} is a sovereign country in ${sovCont}.` : `${sovName} is a sovereign country.`
+              }
+            }
             activeRecords = countryRecs
             if (normField === 'kb.population' && countryRecs.some(r => r.fields?.population !== undefined && r.fields?.population !== '')) {
               activeRecords = countryRecs.filter(r => r.fields?.population !== undefined && r.fields?.population !== '')
@@ -1731,12 +1791,12 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
           : `${values.slice(0, -1).join(', ')} and ${values.at(-1)}`
     let body = `${subj}: ${joined}.`
     if (isMultiEntityHolder && (normField === 'kb.other' || normField === 'kb.population' || normField === 'kb.country')) {
-      const desc = holders.map(h => {
+      const desc = [...new Set(holders.map(h => {
         const v0 = normField === 'kb.population' && Number.isFinite(Number(h.values[0]))
           ? Number(h.values[0]).toLocaleString('en-US')
           : h.values.slice(0, 2).join(', ')
         return h.qualifier && !v0.includes(h.qualifier) ? `${v0} (${h.qualifier})` : v0
-      })
+      }))]
       body = `Multiple records match ${subj}: ${desc.join('; ')}.`
     } else if (normField === 'kb.capital') body = `The capital of ${subj} is ${joined}.`
     else if (normField === 'kb.country') body = `${subj} is in ${joined}.`
@@ -2713,7 +2773,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       if (asksQuantity) {
         let hasPersonNoun = false
         for (const lem of qLemmas) {
-          if (lem === 'people' || (await isKindOf(lem, 'person_or_group'))) {
+          if (await isKindOf(lem, 'person_or_group')) {
             hasPersonNoun = true
             break
           }
@@ -2751,6 +2811,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     relationConceptOf,
     resolveGraphObjective,
     arithmeticQueryConceptsOf,
+    bookingSubslotConceptsOf,
     isMeasureAttributeTerm,
     questionMatchesKbField,
     recordGuardCheck,

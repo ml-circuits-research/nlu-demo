@@ -1483,22 +1483,42 @@ function solveComparative(subject, rel, object, prop, facts, cs, isWhQuestion = 
   if (!prop && availableAxes.length === 1) {
     qComp = {...qComp, axis: availableAxes[0], axes: [availableAxes[0]]}
   }
-  const activeAxis = (qComp.axes ?? [qComp.axis]).map(a => a.toLowerCase()).find(ax => availableAxes.includes(ax)) ?? String(qComp.axis ?? 'degree').toLowerCase()
-  const wantSign = qComp.signByAxis?.[activeAxis] ?? qComp.sign
+  const candAxes = [...new Set((qComp.axes ?? [qComp.axis]).map(a => String(a ?? '').toLowerCase()).filter(ax => availableAxes.includes(ax)))]
+  if (!candAxes.length) {
+    return {verdict: 'unknown', polarity: 0, op: 'check', rel, subject: s, object: o, displaySubject: dispS, displayObject: dispO, steps: [], sources: []}
+  }
+  const scoredAxes = candAxes.map(ax => {
+    const axFacts = compFacts.filter(f => f.args[0] === ax)
+    const coverage = new Set(axFacts.map(f => f.meta?.canonicalPremiseId || f.id)).size
+    const nodeSet = new Set(axFacts.flatMap(f => [f.args[1], f.args[2]]))
+    const hasBothEndpoints = Boolean(s && o && nodeSet.has(s) && nodeSet.has(o))
+    return {ax, coverage, hasBothEndpoints}
+  })
 
   // Open WH comparative extremum query ("Who is younger?", "Who is taller?", "Who is shorter?") via shared Datalog solver (`Opus §2.1`)
   if ((isWhQuestion && (!s || !o)) || (!s && !o)) {
-    const dRes = getActiveDeductionEngine().deriveConclusions({
-      ...typed,
-      query: {
-        pred: 'more_than',
-        args: [activeAxis, '?X', '?Y'],
-        qualifiers: {extremum: wantSign >= 0 ? 'max' : 'min'}
+    const maxCov = Math.max(...scoredAxes.map(x => x.coverage))
+    const topAxes = scoredAxes.filter(x => x.coverage === maxCov)
+    const solvedPerAxis = []
+    for (const {ax} of topAxes) {
+      const wantSign = qComp.signByAxis?.[ax] ?? qComp.sign
+      const dRes = getActiveDeductionEngine().deriveConclusions({
+        ...typed,
+        query: {
+          pred: 'more_than',
+          args: [ax, '?X', '?Y'],
+          qualifiers: {extremum: wantSign >= 0 ? 'max' : 'min'}
+        }
+      })
+      if (dRes.unknown || !dRes.conclusions.length) {
+        return {verdict: 'unknown', polarity: 0, op: 'check', rel, subject: s, object: o, displaySubject: dispS, displayObject: dispO, steps: [], sources: ['session']}
       }
-    })
-    if (!dRes.unknown && dRes.conclusions.length > 0) {
       const c0 = dRes.conclusions[0]
-      const winDisp = resolveDisplayTerm(canonicalTerm(c0.value, cs?.terms), c0.value, facts, cs)
+      solvedPerAxis.push({ax, c0, canonWin: canonicalTerm(c0.value, cs?.terms)})
+    }
+    if (new Set(solvedPerAxis.map(x => x.canonWin)).size === 1 && solvedPerAxis.length > 0) {
+      const {c0, canonWin} = solvedPerAxis[0]
+      const winDisp = resolveDisplayTerm(canonWin, c0.value, facts, cs)
       const baseSteps = c0.proofSteps.filter(st => st.status !== 'derived').map(st => st.text)
       return {
         verdict: 'yes',
@@ -1540,19 +1560,33 @@ function solveComparative(subject, rel, object, prop, facts, cs, isWhQuestion = 
     }
   }
 
-  const [high, low] = wantSign >= 0 ? [s, o] : [o, s]
-  const [dHigh, dLow] = wantSign >= 0 ? [dispS, dispO] : [dispO, dispS]
-  const dRes = getActiveDeductionEngine().deriveConclusions({
-    ...typed,
-    query: {
-      pred: 'more_than',
-      args: [activeAxis, high, low],
-      displayArgs: [activeAxis, dHigh, dLow],
-      negated: false
+  const coveringAxes = scoredAxes.filter(x => x.hasBothEndpoints)
+  if (!coveringAxes.length) {
+    return {verdict: 'unknown', polarity: 0, op: 'check', rel, subject: s, object: o, displaySubject: dispS, displayObject: dispO, prop: qComp.label, steps: [], sources: []}
+  }
+  const maxPolarCov = Math.max(...coveringAxes.map(x => x.coverage))
+  const topPolarAxes = coveringAxes.filter(x => x.coverage === maxPolarCov)
+  const polarResults = []
+  for (const {ax} of topPolarAxes) {
+    const wantSign = qComp.signByAxis?.[ax] ?? qComp.sign
+    const [high, low] = wantSign >= 0 ? [s, o] : [o, s]
+    const [dHigh, dLow] = wantSign >= 0 ? [dispS, dispO] : [dispO, dispS]
+    const dRes = getActiveDeductionEngine().deriveConclusions({
+      ...typed,
+      query: {
+        pred: 'more_than',
+        args: [ax, high, low],
+        displayArgs: [ax, dHigh, dLow],
+        negated: false
+      }
+    })
+    if (dRes.unknown || !dRes.conclusions.length) {
+      return {verdict: 'unknown', polarity: 0, op: 'check', rel, subject: s, object: o, displaySubject: dispS, displayObject: dispO, prop: qComp.label, steps: [], sources: []}
     }
-  })
-  if (!dRes.unknown && dRes.conclusions.length > 0) {
-    const c0 = dRes.conclusions[0]
+    polarResults.push(dRes.conclusions[0])
+  }
+  if (polarResults.length > 0 && new Set(polarResults.map(c => c.verdict)).size === 1) {
+    const c0 = polarResults[0]
     const baseSteps = c0.proofSteps.filter(st => st.status !== 'derived').map(st => st.text)
     if (c0.verdict === 'contradiction') {
       return {
@@ -3212,7 +3246,8 @@ export function solveReasonQuery(
   }
   // Single shared replaceable `DeductionEngine` path (`Opus §4`, `Astra §3, §5`):
   // Route moved-object narrative `at_loc` queries to `solveTemporal`, and route ALL deductive queries
-  // exclusively through `getActiveDeductionEngine()` with `needs`-driven KB/commonsense retrieval (`options.closedWorld = Boolean(strictRuleWorld)`).
+  // exclusively through `getActiveDeductionEngine()` with `needs`-driven KB/commonsense retrieval
+  // (three-valued open-world logic by default; `options.closedWorld = Boolean(closedWorld)` only when explicitly set).
   const rawCleanSubj = String(subject ?? '').replace(/^(?:my|our)\s+/i, '').trim()
   const sCanon = canonicalTerm(rawCleanSubj || subject, cs?.terms)
   const oCanon = canonicalTerm(object, cs?.terms)
@@ -3299,10 +3334,8 @@ export function solveReasonQuery(
 
   if (dRes && !dRes.unknown && dRes.conclusions.length > 0) {
     const c0 = dRes.conclusions[0]
-    const explainSteps = (c0.proofSteps.length > 1 && c0.status === 'derived'
-      ? c0.proofSteps.slice(0, -1)
-      : c0.proofSteps
-    ).map(st => st.text)
+    const baseSteps = c0.proofSteps.filter(st => st.status !== 'derived')
+    const explainSteps = (baseSteps.length > 0 ? baseSteps : c0.proofSteps).map(st => st.text)
     if (c0.verdict === 'value') {
       return finalizeVerdict({
         verdict: 'yes',

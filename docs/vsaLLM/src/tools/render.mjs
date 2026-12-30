@@ -5,7 +5,7 @@
 
 import {humanizeQuantity, lookupUnit} from '../kb/units.mjs'
 import {withIndefiniteArticle, formatSubjectWithArticle} from '../kb/lexicon.mjs'
-import {PREPOSITIONS} from '../kb/grammar.mjs'
+import {PREPOSITIONS, WH_WORDS} from '../kb/grammar.mjs'
 
 const strip = (v, p) => {
   const s = String(v ?? '')
@@ -59,8 +59,10 @@ function ensureAbstentionPrefix(text) {
 }
 
 function formatUnknownRelationSentence(_v, subj) {
-  const isVisitor = ['visitor', 'user', 'i'].includes(String(subj ?? '').trim().toLowerCase())
-  const dispSubj = isVisitor ? 'you' : subj
+  const sLow = String(subj ?? '').trim().toLowerCase()
+  const isVisitor = ['visitor', 'user', 'i'].includes(sLow)
+  const isWh = WH_WORDS.has(sLow)
+  const dispSubj = isVisitor ? 'you' : isWh ? '' : subj
   return `I don't know — I don't have enough evidence to determine that${dispSubj && !isVisitor ? ` about ${dispSubj}` : ''}.`
 }
 
