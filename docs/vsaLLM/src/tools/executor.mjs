@@ -5,7 +5,7 @@
 
 import {wire, atom, str, ref, get} from '../vsa/wires.mjs'
 import {WH_WORDS, ANAPHOR_WORDS} from '../kb/grammar.mjs'
-import {unitDimensionOf, parseClockTime} from '../kb/units.mjs'
+import {unitDimensionOf, parseClockTime, parseFractionPhrase} from '../kb/units.mjs'
 import {
   extractCoordinatedEndpoints,
   isInterrogativePartReading,
@@ -447,7 +447,11 @@ export async function executeSelectedTool(
         await kb.classifyValueSemantics(obj)
       }
       if (!subj || !obj) {
-        outcome = {status: 'rejected', reason: 'missing-assert-subject-or-object', origin: 'tool.reason-assert'}
+        outcome = {
+          status: 'rejected',
+          reason: resolvedAssert.ungroundedMergedAssert ? 'cross-clause-merged-assert-rejected' : 'missing-assert-subject-or-object',
+          origin: 'tool.reason-assert'
+        }
       } else {
         // Resolve anaphoric subject ("it", "he", "she") across unified store when `rs.lastSubject` is absent
         if (ANAPHOR_WORDS.has(subj.trim().toLowerCase()) && !rs.lastSubject) {
@@ -581,8 +585,14 @@ export async function executeSelectedTool(
       const declNodes =
         workingMemory?.declaredNodes ??
         activeDeclaredEntities(sessionState, proj.declaredEntities)
+      let queryReasonState = rs
+      if (Array.isArray(resolvedQuery.inlineKinshipPremises) && resolvedQuery.inlineKinshipPremises.length > 0) {
+        for (const ikp of resolvedQuery.inlineKinshipPremises) {
+          queryReasonState = applyReasonAssert(queryReasonState, ikp, {cs: kb?.commonsense, turn: turnIndex}).reason
+        }
+      }
       const solved = solveReasonQuery(
-        rs,
+        queryReasonState,
         {
           op: resolvedQuery.op,
           rel: resolvedQuery.rel,
@@ -605,7 +615,8 @@ export async function executeSelectedTool(
             : {}),
           nestedBeliefAgents: resolvedQuery.nestedBeliefAgents ?? null,
           strictRuleWorld: Boolean(resolvedQuery.strictRuleWorld),
-          queryNegated: resolvedQuery.queryNegated
+          queryNegated: resolvedQuery.queryNegated,
+          existentialQueryObj: Boolean(resolvedQuery.existentialQueryObj)
         }
       )
       const verdictId = `verdict.${stepNumber}`
@@ -640,14 +651,23 @@ export async function executeSelectedTool(
       let opB = resolveCalcOperand(call.args?.b, rs)
       const calcResolutions = []
       const calcOpNorm = String(call.args?.op ?? '').replace(/^calcop\./, '')
-      if ((calcOpNorm === 'time_add' || calcOpNorm === 'time_diff') && Array.isArray(reading) && reading.length > 0) {
+      if (Array.isArray(reading) && reading.length > 0) {
         const proj = projectPartReading(reading)
-        if (proj.clocks.length === 1) {
-          const clk = proj.clocks[0].clock
-          const isEventSubjectOfClock = rawOpnd => {
+        if ((calcOpNorm === 'time_add' || calcOpNorm === 'time_diff') && proj.clocks.length === 1) {
+          const clkEntry = proj.clocks[0]
+          const clk = clkEntry.clock
+          const clkSpanToks = new Set(
+            String(clkEntry.spanText ?? '')
+              .toLowerCase()
+              .split(/\s+/)
+              .map(t => t.replace(/^[.,;:!?]+|[.,;:!?]+$/g, ''))
+              .filter(Boolean)
+          )
+          const matchesClockSubjectOrSubtoken = rawOpnd => {
             if (typeof rawOpnd !== 'string') return false
             const lowOp = rawOpnd.trim().toLowerCase()
             if (!lowOp || parseClockTime(lowOp)) return false
+            if (clkSpanToks.has(lowOp)) return true
             return proj.clauses.some(
               cl =>
                 cl.subjectNP &&
@@ -657,14 +677,46 @@ export async function executeSelectedTool(
                   .trim() === lowOp
             )
           }
-          if (isEventSubjectOfClock(opA)) {
-            calcResolutions.push({slot: 'a', from: String(opA), to: clk.formatted, evidence: 'strong:clause-event-subject-clock'})
+          if (matchesClockSubjectOrSubtoken(opA)) {
+            calcResolutions.push({slot: 'a', from: String(opA), to: clk.formatted, evidence: 'strong:clause-clock-span'})
             opA = {isStructuredQuantity: true, value: clk.totalMinutes, amount: clk.totalMinutes, unit: 'clock', scale: 'clock', clockMeta: clk, subject: String(opA)}
-          } else if (isEventSubjectOfClock(opB)) {
-            calcResolutions.push({slot: 'b', from: String(opB), to: clk.formatted, evidence: 'strong:clause-event-subject-clock'})
+          } else if (matchesClockSubjectOrSubtoken(opB)) {
+            calcResolutions.push({slot: 'b', from: String(opB), to: clk.formatted, evidence: 'strong:clause-clock-span'})
             opB = {isStructuredQuantity: true, value: clk.totalMinutes, amount: clk.totalMinutes, unit: 'clock', scale: 'clock', clockMeta: clk, subject: String(opB)}
           }
         }
+        // Enrich bare single-number `literal.*` duration operands on `time_add` / `time_diff` with their
+        // syntactic time unit (`"95"` -> `"95 minutes"`), and mark partitive fraction literals (`"third"` in
+        // `"a third of them"`) on `add` / `sub` when `"of"` appears in the reading!
+        const enrichUtteranceCalcLiteral = (rawOpnd, slotName) => {
+          if (typeof rawOpnd !== 'string') return rawOpnd
+          const trimmed = rawOpnd.trim()
+          if (!trimmed || parseClockTime(trimmed)) return rawOpnd
+          if (calcOpNorm === 'add' || calcOpNorm === 'sub') {
+            const pf = parseFractionPhrase(trimmed)
+            if (pf && !pf.hadPartitiveOf) {
+              const hasPartitiveInReading = proj.nominalMentions.some(m => m.marker === 'of')
+              if (hasPartitiveInReading) {
+                return `${trimmed} of them`
+              }
+            }
+          }
+          if (calcOpNorm !== 'time_add' && calcOpNorm !== 'time_diff') return rawOpnd
+          if (!/^[+-]?\d+(?:\.\d+)?$/.test(trimmed)) return rawOpnd
+          const numVal = Number(trimmed)
+          const matchingNums = proj.numbers.filter(
+            n => !n.isFraction && !n.isPercent && !n.isRate && Math.abs(n.value - numVal) < 1e-9 && n.unit && n.scale === 'time'
+          )
+          if (matchingNums.length === 1) {
+            const mn = matchingNums[0]
+            const enriched = `${trimmed} ${mn.unit}`
+            calcResolutions.push({slot: slotName, from: trimmed, to: enriched, evidence: 'strong:syntactic-number-unit'})
+            return enriched
+          }
+          return rawOpnd
+        }
+        opA = enrichUtteranceCalcLiteral(opA, 'a')
+        opB = enrichUtteranceCalcLiteral(opB, 'b')
       }
       const bindingCheck = validateReasonCalcBinding({
         opRaw: call.args?.op,

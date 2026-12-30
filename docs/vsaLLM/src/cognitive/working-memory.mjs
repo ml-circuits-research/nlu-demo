@@ -14,7 +14,14 @@ import {
   extractEllipticalFollowUpInfo,
   findLastResolvedKnowledgeField
 } from '../tools/knowledge.mjs'
-import {solveReasonQuery, ensureReasonState, applyReasonAssert} from '../tools/reasoning.mjs'
+import {
+  solveReasonQuery,
+  ensureReasonState,
+  applyReasonAssert,
+  extractClauseVerbPhrase,
+  extractClauseComparativePhrase
+} from '../tools/reasoning.mjs'
+import {formatTwoReadingsReply} from '../tools/render.mjs'
 import {
   comparativeOf,
   extractComparativeMorph,
@@ -623,12 +630,18 @@ export async function retrieveFacts(sessionCtx, kb, partReading, history = []) {
   if (isQ) {
     const choiceFrame = extractChoiceListFrame(partReading, history)
     if (choiceFrame?.options?.length >= 2) hasChoiceOptions = true
+    const relConceptTerms = [
+      ...new Set([
+        ...proj.contentLemmas,
+        ...proj.contentWords.map(cw => String(cw.raw ?? '').toLowerCase()).filter(Boolean)
+      ])
+    ]
     const relConcepts = typeof kb.relationConceptOf === 'function'
-      ? (await Promise.all(proj.contentLemmas.map(w => kb.relationConceptOf(w)))).filter(Boolean)
+      ? (await Promise.all(relConceptTerms.map(w => kb.relationConceptOf(w)))).filter(Boolean)
       : []
     const asksAntonym = relConcepts.some(rc => rc.concept === 'antonym') || Boolean(proj.quoteFrame?.asksAntonym)
     const asksCycleNext =
-      relConcepts.some(rc => rc.concept === 'next') ||
+      relConcepts.some(rc => rc.concept === 'next' || rc.concept === 'prev') ||
       proj.sentences.some(s => s.hasAfterPrep || s.hasBeforePrep)
     const asksOddOneOut =
       Boolean(proj.quoteFrame?.asksOddOneOut) || relConcepts.some(rc => rc.rel === 'odd_one_out')
@@ -648,7 +661,10 @@ export async function retrieveFacts(sessionCtx, kb, partReading, history = []) {
         if (cw.raw && (await kb.isCycleMember(cw.raw))) cycleItems.push(cw.raw)
       }
       if (cycleItems.length >= 1) {
-        const dir = proj.sentences.some(s => s.hasBeforePrep && !s.hasAfterPrep) ? 'prev' : 'next'
+        const asksPrev =
+          relConcepts.some(rc => rc.concept === 'prev') ||
+          proj.sentences.some(s => s.hasBeforePrep && !s.hasAfterPrep)
+        const dir = asksPrev ? 'prev' : 'next'
         cycleConclusion = await kb.nextInCycle(cycleItems, {direction: dir})
       }
     }
@@ -1600,42 +1616,52 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
     // (e.g. "Alice is Bob's mother. Bob is Clara's father. Who is Clara's grandmother?") into a local
     // Deduction-only working `rs` copy (never mutating `sessionState`!).
     let rs = ensureReasonState(retrieved.reasonState)
-    for (const kin of extractEmbeddedKinshipRelations(partReading)) {
-      rs = applyReasonAssert(
-        rs,
-        {
-          rel: 'rel.has_prop',
-          polarity: 'mod.pos',
-          weight: 'wt.all',
-          subject: kin.subject,
-          object: kin.object,
-          prop: kin.kinTerm,
-          ...(kin.gender ? {fromGender: kin.gender} : {}),
-          ...(kin.objectGender ? {toGender: kin.objectGender} : {})
-        },
-        {cs: kb?.commonsense}
-      ).reason
-    }
-    for (const rule of extractConjunctiveRulesFromReading(partReading, {isGenericHeadFn: kb?.peekIsGenericTopNoun})) {
-      rs = applyReasonAssert(
-        rs,
-        {
-          rel: 'rel.' + rule.rel,
-          polarity: rule.polarity === 'neg' ? 'mod.neg' : 'mod.pos',
-          weight: rule.quantifier === 'never' ? 'wt.never' : 'wt.all',
-          subject: rule.antecedents.join(', '),
-          object: rule.consequent,
-          antecedents: rule.antecedents,
-          ...(rule.targetEntity ? {targetEntity: rule.targetEntity} : {})
-        },
-        {cs: kb?.commonsense}
-      ).reason
+    const sameTurnPrefixParts = (Array.isArray(history) ? history : [])
+      .filter(h => h?.sameTurnPrefix && Array.isArray(h.reading) && h.reading.length > 0)
+      .map(h => h.reading)
+    const sameTurnAndCurrentParts = [...sameTurnPrefixParts, partReading]
+    for (const rPart of sameTurnAndCurrentParts) {
+      for (const kin of extractEmbeddedKinshipRelations(rPart)) {
+        rs = applyReasonAssert(
+          rs,
+          {
+            rel: 'rel.has_prop',
+            polarity: 'mod.pos',
+            weight: 'wt.all',
+            subject: kin.subject,
+            object: kin.object,
+            prop: kin.kinTerm,
+            ...(kin.gender ? {fromGender: kin.gender} : {}),
+            ...(kin.objectGender ? {toGender: kin.objectGender} : {})
+          },
+          {cs: kb?.commonsense}
+        ).reason
+      }
+      for (const rule of extractConjunctiveRulesFromReading(rPart, {isGenericHeadFn: kb?.peekIsGenericTopNoun})) {
+        rs = applyReasonAssert(
+          rs,
+          {
+            rel: 'rel.' + rule.rel,
+            polarity: rule.polarity === 'neg' ? 'mod.neg' : 'mod.pos',
+            weight: rule.quantifier === 'never' ? 'wt.never' : 'wt.all',
+            subject: rule.antecedents.join(', '),
+            object: rule.consequent,
+            antecedents: rule.antecedents,
+            ...(rule.targetEntity ? {targetEntity: rule.targetEntity} : {})
+          },
+          {cs: kb?.commonsense}
+        ).reason
+      }
     }
     const {
       relationalPair: partRelationalPair,
       embeddedClaim: partEmbeddedClaim
     } = extractFramingAndRelationalTarget(partReading)
     const partClausesAll = extractReadingClauses(partReading)
+    const inlineSetupClauses = [
+      ...sameTurnPrefixParts.flatMap(rPart => extractReadingClauses(rPart)),
+      ...partClausesAll
+    ]
     const hasFormalRuleContext =
       Boolean(partEmbeddedClaim?.isTruthFrame) ||
       rs.premises.some(
@@ -1644,14 +1670,14 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           Boolean(p?.binaryRel) ||
           (Array.isArray(p?.relativeClauses) && p.relativeClauses.length >= 1)
       ) ||
-      partClausesAll.some(
+      inlineSetupClauses.some(
         c =>
           (Array.isArray(c.relativeClauses) && c.relativeClauses.length >= 1) ||
           /^(?:all|every|each|any|no)\s+/i.test(String(c.subjectNP?.rawText ?? ''))
       ) ||
-      extractConjunctiveRulesFromReading(partReading, {isGenericHeadFn: kb?.peekIsGenericTopNoun}).length > 0
+      sameTurnAndCurrentParts.some(rPart => extractConjunctiveRulesFromReading(rPart, {isGenericHeadFn: kb?.peekIsGenericTopNoun}).length > 0)
 
-    for (const cl of partClausesAll) {
+    for (const cl of inlineSetupClauses) {
       if (cl.form === 'interrogative' || cl.form === 'imperative' || cl.isQuestion || cl.isEntityDeclaration || cl.isFragment || !cl.subjectNP) continue
       const sFullOrRaw = cl.subjectNP.fullText || cl.subjectNP.rawText
       // Do not project an embedded target claim inside a truth-evaluation question ("...is it true, false, or unknown that: Gary is red.") as a premise!
@@ -1868,13 +1894,12 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
         continue
       }
 
-      // Inline qualitative comparative clause ("Mabli is taller than Iorwerth.", "Iorwerth is taller than Gwilym.")
+      // Inline qualitative comparative clause ("Mabli is taller than Iorwerth.", "Corin is more unalert than Beryl.")
       if (vLem === 'be') {
         const thanComp = cl.complements.find(c => c.marker === 'than')
-        const compMod = cl.complements.find(c => !c.marker && (comparativeOf(c.text) || extractComparativeMorph(c.text)))
-        if (thanComp && compMod) {
-          const compProp = compMod.text.trim()
-          if (compProp && kb?.warmComparativeTerm) await kb.warmComparativeTerm(compProp)
+        const compProp = extractClauseComparativePhrase(cl)
+        if (thanComp && compProp) {
+          if (kb?.warmComparativeTerm) await kb.warmComparativeTerm(compProp)
           rs = applyReasonAssert(
             rs,
             {
@@ -1916,6 +1941,30 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           ).reason
         }
         continue
+      }
+
+      // Inline universal / rule-context verb-phrase rule ("All glassblowers work at night.", "All bakers get up early." — `Opus §3.2`)
+      const inlineVp = extractClauseVerbPhrase(cl)
+      const isNoQVp = /^no\s+/i.test(sRaw)
+      const isAllQVp = /^(?:all|every|each|any)\s+/i.test(sRaw)
+      const isPluralGenVp = Boolean(cl.subjectNP?.isPlural) && !/^[A-Z]/.test(cl.subjectNP?.rawTokens?.at(-1) || '') && (isAllQVp || isNoQVp)
+      if (inlineVp && (isAllQVp || isNoQVp || isPluralGenVp || rs.premises.some(p => p && !p.retracted && p.rel === 'does_vp'))) {
+        const cleanS = sRaw.replace(/^(?:all|every|each|any|no|the|a|an)\s+/i, '').trim()
+        if (cleanS) {
+          rs = applyReasonAssert(
+            rs,
+            {
+              rel: 'rel.does_vp',
+              polarity: isNoQVp ? 'mod.neg' : pol,
+              weight: isNoQVp ? 'wt.never' : 'wt.all',
+              subject: cleanS,
+              object: inlineVp.vpText,
+              ...(isNoQVp || isAllQVp ? {ruleQuantifier: isNoQVp ? 'no' : 'all'} : {})
+            },
+            {cs: kb?.commonsense}
+          ).reason
+          continue
+        }
       }
 
       // Inline transitive relational fact or binary Horn rule in formal rule deduction ("Every cat that chases a mouse sees a dog.", "Tom chases Jerry.")
@@ -2002,9 +2051,14 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
         return true
       }
       if (solved.twoReadings && Array.isArray(solved.viaNodes) && solved.viaNodes.length > 0) {
-        const twoReply = solved.renderedReply || `Not directly; through ${solved.viaNodes.join(' → ')}, yes.`
-        const cleanSteps = (solved.steps ?? []).map(s => s.replace(/\s*\[[^\]]+\]$/, '')).join('; ')
         const dirTruth = solved.directTruth === 'false' ? 'false' : 'unknown'
+        const twoReply = formatTwoReadingsReply({
+          subject: dispS,
+          object: dispO,
+          viaNodes: solved.viaNodes,
+          directTruth: dirTruth
+        })
+        const cleanSteps = (solved.steps ?? []).map(s => s.replace(/\s*\[[^\]]+\]$/, '')).join('; ')
         addDoubt({
           id: `wm.d${doubts.length + 1}`,
           kind: 'two_readings',
@@ -2016,6 +2070,7 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           via: solved.viaNodes,
           path: solved.pathNodes ?? [dispS, ...solved.viaNodes, dispO],
           candidates: [dirTruth === 'false' ? 'direct connection (no)' : 'direct connection (unknown)', `path through ${solved.viaNodes.join(' → ')} (yes)`],
+          premisesText: cleanSteps,
           reply: twoReply,
           explanation: cleanSteps ? `${twoReply.replace(/\.$/, '')} (${cleanSteps}).` : twoReply
         })
@@ -2411,12 +2466,14 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           emitFromSolved(solvedFit, {kind: 'qualitative-comparative', fallbackRel: 'less_than', sHint: sFit, oHint: oFit})
         }
       }
+      for (const p of rs.premises ?? []) {
+        if (p && !p.retracted && ['more_than', 'less_than'].includes(p.rel) && p.prop && kb?.warmComparativeTerm) {
+          await kb.warmComparativeTerm(p.prop)
+        }
+      }
       let askedComp = null
       const qSentIdx = qSent?.sentIdx ?? 0
-      const qCompTokens = (proj.comparativeTokens ?? []).filter(ct => {
-        const cw = proj.contentWords.find(x => x.pos === ct.pos)
-        return !cw || cw.sentIdx === qSentIdx
-      })
+      const qCompTokens = (proj.comparativeTokens ?? []).filter(ct => (ct.sentIdx ?? 0) === qSentIdx)
       for (const ct of qCompTokens.length ? qCompTokens : proj.comparativeTokens ?? []) {
         let candWord = ct.word
         if (['more', 'less', 'most', 'least'].includes(candWord)) {
@@ -2425,7 +2482,7 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
         }
         if (kb?.warmComparativeTerm) await kb.warmComparativeTerm(candWord)
         const ax = lookupComparativeAxis(candWord)
-        if (ax && ax.primaryAxis !== 'degree') {
+        if (ax && ax.primaryAxis !== 'degree' && ax.verifiedAdjective) {
           askedComp = candWord
           break
         }
@@ -2444,7 +2501,10 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           )
           emitFromSolved(solvedWhComp, {kind: 'qualitative-comparative', fallbackRel: 'more_than'})
         } else if (!hasWhWord && thanC) {
-          const sComp = qCl?.subjectNP ? stripLeadingArticles(qCl.subjectNP.fullText || qCl.subjectNP.rawText) : ''
+          let sComp = qCl?.subjectNP ? stripLeadingArticles(qCl.subjectNP.fullText || qCl.subjectNP.rawText) : ''
+          if (sComp && askedComp && sComp.toLowerCase().endsWith(` ${askedComp.toLowerCase()}`)) {
+            sComp = sComp.slice(0, -(askedComp.length + 1)).trim()
+          }
           const oComp = stripLeadingArticles(thanC.expandedText || thanC.text || thanC.cleanText || '')
           if (sComp && oComp) {
             const solvedPolComp = solveReasonQuery(
@@ -2742,12 +2802,26 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
         const compC = qCl.complements?.[0] ?? null
         const vHead = qCl.verbLemma || ''
         const hasAuxCan = Boolean(qCl.hasAuxCan)
-        const oText = compC
-          ? stripLeadingArticles(compC.text)
-          : hasAuxCan && vHead && vHead !== 'be'
-            ? vHead
-            : ''
+        const qVpPolar = rs.premises.some(p => p && !p.retracted && p.rel === 'does_vp') ? extractClauseVerbPhrase(qCl) : null
+        const oText = qVpPolar
+          ? qVpPolar.vpText
+          : compC
+            ? stripLeadingArticles(compC.text)
+            : hasAuxCan && vHead && vHead !== 'be'
+              ? vHead
+              : ''
         if (!sText || !oText || CLOSED_CLASS_WORDS.has(normKey(sText)) || WH_WORDS.has(normKey(sText))) continue
+        if (qVpPolar) {
+          const solvedVp = solveReasonQuery(
+            rs,
+            {op: 'rop.check', rel: 'rel.does_vp', subject: sText, object: qVpPolar.vpText},
+            {cs: kb?.commonsense, knowledgeFacts: solverFacts, sessionState: rawSessionState}
+          )
+          if (emitFromSolved(solvedVp, {kind: 'deductive', fallbackRel: 'does_vp', sHint: sText, oHint: qVpPolar.vpText})) {
+            break
+          }
+          continue
+        }
 
         const nonUniv = (retrieved.facts ?? []).find(
           f => NON_UNIVERSAL_QUANTS.has(f.quantifier) && normKey(f.value) === normKey(oText)
@@ -2801,7 +2875,10 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
                 pred: qPredTry,
                 args: [normKey(sText), normKey(oText)],
                 displayArgs: [sText, oText],
-                negated: false
+                negated: false,
+                qualifiers: {
+                  existentialObject: Boolean(isBinRelQuery && compC && /^(?:a|an|any|some)\s+/i.test(String(compC.text ?? '').trim()))
+                }
               }
             })
             if (!dProbe.unknown || !dProbe.needs.length) break
@@ -2875,11 +2952,12 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           }
         }
 
+        const isExistentialQueryObj = Boolean(compC && /^(?:a|an|any|some)\s+/i.test(String(compC.text ?? '').trim()))
         if (isBinRelQuery) {
           const solvedBin = solveReasonQuery(
             rs,
-            {op: 'rop.check', rel: 'rel.has_prop', subject: sText, object: oText, binaryQueryRel: qCl.predicate.rel},
-            {cs: kb?.commonsense, knowledgeFacts: iterKbFacts, sessionState: rawSessionState}
+            {op: 'rop.check', rel: 'rel.has_prop', subject: sText, object: oText, binaryQueryRel: qCl.predicate.rel, existentialQueryObj: isExistentialQueryObj},
+            {cs: kb?.commonsense, knowledgeFacts: iterKbFacts, sessionState: rawSessionState, existentialQueryObj: isExistentialQueryObj}
           )
           if (emitFromSolved(solvedBin, {kind: 'deductive', fallbackRel: qCl.predicate.rel, sHint: sText, oHint: oText})) {
             break

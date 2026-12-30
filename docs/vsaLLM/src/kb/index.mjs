@@ -32,6 +32,7 @@ import {
   inverseComparativeOf,
   extractComparativeCandidates,
   registerComparativeOpposite,
+  registerVerifiedAdjectiveBase,
   CURRENCY_LEXICON,
   parseNarrativeTimeAnchor,
   PERSONAL_ATTRIBUTE_NOUNS,
@@ -204,18 +205,30 @@ export const GRAPH_OBJECTIVE_SENSE_IDS = Object.freeze({
 })
 
 export const RELATION_CONCEPT_SENSE_IDS = Object.freeze({
-  antonym: {ids: ['k.words.antonym.noun.1', 'k.words.opposite.noun.1'], rel: 'antonym_of'},
-  synonym: {ids: ['k.words.synonym.noun.1'], rel: 'same_as'},
-  hypernym: {ids: ['k.words.category.noun.1', 'k.words.category.noun.2'], rel: 'is_a'},
-  material: {ids: ['k.words.material.noun.1', 'k.words.ingredient.noun.1'], rel: 'made_of'},
-  purpose: {ids: ['k.words.purpose.noun.2', 'k.words.function.noun.2'], rel: 'used_for'},
-  part: {ids: ['k.words.part.noun.1', 'k.words.component.noun.1'], rel: 'has_part'}
+  antonym: {ids: ['k.words.antonym.noun.1', 'k.words.opposite.noun.1'], rel: 'antonym_of', kbField: 'kb.antonym'},
+  synonym: {ids: ['k.words.synonym.noun.1'], rel: 'same_as', kbField: 'kb.other'},
+  hypernym: {ids: ['k.words.category.noun.1', 'k.words.category.noun.2'], rel: 'is_a', kbField: 'kb.other'},
+  material: {ids: ['k.words.material.noun.1', 'k.words.ingredient.noun.1'], rel: 'made_of', kbField: 'kb.other'},
+  purpose: {ids: ['k.words.purpose.noun.2', 'k.words.function.noun.2'], rel: 'used_for', kbField: 'kb.other'},
+  part: {ids: ['k.words.part.noun.1', 'k.words.component.noun.1'], rel: 'has_part', kbField: 'kb.other'},
+  next: {
+    ids: ['k.words.following.adjective.2', 'k.words.follow.verb.2', 'k.words.next.adjective.1', 'k.words.succeed.verb.2'],
+    rel: 'next',
+    kbField: 'kb.next'
+  },
+  prev: {
+    ids: ['k.words.preceding.adjective.1', 'k.words.precede.verb.1', 'k.words.previous.adjective.1', 'k.words.anterior.adjective.2'],
+    rel: 'prev',
+    kbField: 'kb.next'
+  }
 })
 
 export const ARITHMETIC_QUERY_SENSE_IDS = Object.freeze({
   aggregate: ['k.words.total.noun.1', 'k.words.total.adjective.1', 'k.words.sum.noun.2', 'k.words.combine.verb.2', 'k.words.altogether.adverb.2', 'k.words.share.verb.3'],
-  remainder: ['k.words.remain.verb.3', 'k.words.leave.verb.2', 'k.words.odd.adjective.4', 'k.words.miss.verb.5'],
-  difference: ['k.words.remainder.noun.3', 'k.words.minus.noun.1']
+  remainder: ['k.words.remain.verb.3', 'k.words.leave.verb.2', 'k.words.odd.adjective.4', 'k.words.miss.verb.5', 'k.words.still.adverb.1'],
+  difference: ['k.words.remainder.noun.3', 'k.words.minus.noun.1'],
+  modulo: ['k.words.remainder.noun.2'],
+  division: ['k.words.divide.verb.2', 'k.words.division.noun.3', 'k.words.quotient.noun.1']
 })
 
 export const BOOKING_SUBSLOT_SENSE_IDS = Object.freeze({
@@ -1343,6 +1356,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     const cands = extractComparativeCandidates(clean)
     for (const c of cands) {
       const adjSenses = await lookupWordNetSenses(c, {pos: 'adjective'})
+      if (adjSenses.length > 0) registerVerifiedAdjectiveBase(c)
       for (const s of adjSenses.slice(0, 4)) {
         for (const oppKey of ['opposite', 'near_opposite']) {
           for (const opp of Array.isArray(s.fields?.[oppKey]) ? s.fields[oppKey] : s.fields?.[oppKey] ? [s.fields[oppKey]] : []) {
@@ -1419,8 +1433,8 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         }
       }
 
-      const senses = await lookupWordNetSenses(clean, {pos: 'noun'})
-      for (const s of senses.slice(0, 3)) {
+      const senses = await lookupWordNetSenses(clean)
+      for (const s of senses.slice(0, 5)) {
         const w = normalizeTerm(s.fields?.word)
         const syns = (Array.isArray(s.fields?.synonym) ? s.fields.synonym : s.fields?.synonym ? [s.fields.synonym] : []).map(normalizeTerm)
         const parents = [
@@ -1428,15 +1442,17 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
           ...(Array.isArray(s.fields?.kind_of) ? s.fields.kind_of : s.fields?.kind_of ? [s.fields.kind_of] : [])
         ].map(normalizeTerm)
         const relatedPool = new Set([w, ...syns, ...parents])
-        for (const [fieldId, keys] of Object.entries(KB_FIELD_MAP)) {
-          if (fieldId === 'kb.other' || fieldId === 'kb.antonym') continue
-          if (keys.some(k => relatedPool.has(k))) {
-            return Object.freeze({concept: fieldId.slice(3), kbField: fieldId, rel: keys[0]})
+        for (const [concept, spec] of Object.entries(RELATION_CONCEPT_SENSE_IDS)) {
+          if (spec.ids.includes(s.id) || (s.fields?.pos === 'noun' && spec.ids.some(id => relatedPool.has(lemmaFromWireId(id))))) {
+            return Object.freeze({concept, kbField: spec.kbField || 'kb.other', rel: spec.rel})
           }
         }
-        for (const [concept, spec] of Object.entries(RELATION_CONCEPT_SENSE_IDS)) {
-          if (spec.ids.includes(s.id) || spec.ids.some(id => relatedPool.has(lemmaFromWireId(id)))) {
-            return Object.freeze({concept, kbField: 'kb.other', rel: spec.rel})
+        if (s.fields?.pos === 'noun') {
+          for (const [fieldId, keys] of Object.entries(KB_FIELD_MAP)) {
+            if (fieldId === 'kb.other' || fieldId === 'kb.antonym') continue
+            if (keys.some(k => relatedPool.has(k))) {
+              return Object.freeze({concept: fieldId.slice(3), kbField: fieldId, rel: keys[0]})
+            }
           }
         }
       }
@@ -1513,14 +1529,39 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
 
   async function arithmeticQueryConceptsOf(lemmas = []) {
     const matched = new Set()
+    let sawPolysemousRemainderWord = false
+    let sawNonRemainderDifference = false
     for (const rawLem of lemmas ?? []) {
       const lem = normalizeTerm(rawLem)
       if (!lem) continue
       const senses = await lookupWordNetSenses(lem)
       const senseIds = new Set(senses.map(s => s.id))
+      const hasMod = ARITHMETIC_QUERY_SENSE_IDS.modulo.some(id => senseIds.has(id))
+      const hasDiff = ARITHMETIC_QUERY_SENSE_IDS.difference.some(id => senseIds.has(id))
+      if (hasMod && hasDiff && senses[0]?.id === 'k.words.remainder.noun.1') {
+        sawPolysemousRemainderWord = true
+      } else if (hasDiff) {
+        sawNonRemainderDifference = true
+      }
       for (const [group, ids] of Object.entries(ARITHMETIC_QUERY_SENSE_IDS)) {
         if (ids.some(id => senseIds.has(id))) matched.add(group)
       }
+    }
+    // Astra §5: Distinguish division modulo ("remainder when 17 is divided by 5") from subtraction `difference`
+    // and leftover `remainder`: when polysemous `"remainder"` appears in a division query (`matched.has('division')`),
+    // classify it as `'modulo'` (removing spurious `'difference'`); when `"remainder"` appears without division or
+    // explicit subtraction (`minus`/`difference`), classify it as leftover `'remainder'` rather than `'difference'`.
+    if (sawPolysemousRemainderWord) {
+      if (matched.has('division')) {
+        matched.add('modulo')
+        if (!sawNonRemainderDifference) matched.delete('difference')
+      } else {
+        matched.delete('modulo')
+        matched.add('remainder')
+        if (!sawNonRemainderDifference) matched.delete('difference')
+      }
+    } else if (!matched.has('division')) {
+      matched.delete('modulo')
     }
     return matched
   }
@@ -1714,6 +1755,63 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
               activeRecords = countryRecs.filter(r => r.fields?.population !== undefined && r.fields?.population !== '')
               candidateKeys = ['population']
             }
+          }
+        }
+        // Deduplicate cross-source duplicate city records (`k.geo.city` vs `k.city-records.city`) for the SAME physical city
+        // (same normalized `(name, country)` and non-conflicting coordinates within 0.5°, e.g. Nairobi in Kenya — `Opus §1`),
+        // while keeping genuinely distinct same-named cities (different countries or distant coordinates) separate!
+        const isCityRecord = r => r.type === 'k.geo.city' || r.type === 'k.city-records.city'
+        if (activeRecords.filter(isCityRecord).length > 1) {
+          const dedupedCities = []
+          const seenCityReps = []
+          for (const rec of activeRecords) {
+            if (!isCityRecord(rec)) {
+              dedupedCities.push(rec)
+              continue
+            }
+            const nm = normalizeTerm(rec.fields?.name || queryTerm)
+            const ctry = normalizeTerm(rec.fields?.country || '')
+            const lat = Number(rec.fields?.lat ?? rec.fields?.latitude_source)
+            const lon = Number(rec.fields?.lon ?? rec.fields?.longitude_source)
+            const hasCoords = Number.isFinite(lat) && Number.isFinite(lon)
+            const existingRep = seenCityReps.find(rep => {
+              if (rep.nm !== nm || !ctry || rep.ctry !== ctry) return false
+              if (hasCoords && rep.hasCoords) {
+                return Math.abs(rep.lat - lat) <= 0.5 && Math.abs(rep.lon - lon) <= 0.5
+              }
+              return true
+            })
+            if (existingRep) {
+              // Merge missing fields/source onto primary city record only if primary lacked the requested field
+              if (normField === 'kb.population' && (existingRep.rec.fields?.population === undefined || existingRep.rec.fields?.population === '') && rec.fields?.population !== undefined) {
+                dedupedCities[existingRep.idx] = rec
+                existingRep.rec = rec
+              }
+              continue
+            }
+            seenCityReps.push({nm, ctry, lat, lon, hasCoords, rec, idx: dedupedCities.length})
+            dedupedCities.push(rec)
+          }
+          activeRecords = dedupedCities
+        }
+      }
+    }
+
+    // Cycle member lookup on `kb.next` when `cycleMap` is loaded (`"The day following Sunday is?"` -> `Monday`)
+    if (normField === 'kb.next' && normQuery && cycleMap.size > 0) {
+      for (const [, cyc] of cycleMap.entries()) {
+        const singQ = singularCycleToken(normQuery)
+        const idx = cyc.lowerMembers.indexOf(normQuery) >= 0 ? cyc.lowerMembers.indexOf(normQuery) : cyc.lowerMembers.indexOf(singQ)
+        if (idx >= 0) {
+          const step = direction === 'direction.in' ? -1 : 1
+          const nextMember = cyc.members[(idx + step + cyc.members.length) % cyc.members.length]
+          return {
+            status: 'found',
+            field: 'kb.next',
+            subject: queryTerm,
+            values: [nextMember],
+            citations: [cyc.source || 'k.time.cycle'],
+            body: step > 0 ? `${nextMember} comes after ${queryTerm}.` : `${nextMember} comes before ${queryTerm}.`
           }
         }
       }

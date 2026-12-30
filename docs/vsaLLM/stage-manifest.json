@@ -1,14 +1,14 @@
 {
   "application": "vsaLLM",
   "urlPath": "/nlu-demo/vsaLLM/",
-  "codeCommit": "32c5560d632e08d234c85519e5b7d6431e510838",
+  "codeCommit": "53706dc59117104056e7ee919e7e227cca9a4183",
   "contractVersion": "vsaLLM-v1",
   "archiveVersion": "vsaLLM-v1",
   "archiveSha256": "83835a1229f034dc25948efd01f685a281f6172511d00634e2c5d68ad21cb14d",
   "datasetHash": "5c2d760fecef0e77bc945ac6b169fae1d4fb0f8794c03b506a0d9f82d20bb814",
   "policyUntrained": false,
   "totalFiles": 58,
-  "totalBytes": 24145970,
+  "totalBytes": 24200619,
   "knowledgeShardsBytes": 7233654,
   "knowledgeDomains": [
     "places",
@@ -142,32 +142,32 @@
       "sha256": "3e2756ef625209c04e39807e7e68c4a787dd319fce7413b374369b4dab64b455"
     },
     "src/cognitive/datalog-strategy.mjs": {
-      "bytes": 27404,
-      "sha256": "e59c818cd684ce61e3f7904cd44020eb9450ab4299af15fe10be821996baccc7"
+      "bytes": 29569,
+      "sha256": "d8db95660acd99db789ba3a5b27285c6d3eaacc287a033a17660ce1bbde82495"
     },
     "src/cognitive/deduction-strategy.mjs": {
-      "bytes": 33154,
-      "sha256": "93c51b4db383fd418a81255e8e906595914e98df52b8f567f5d5e3eaee2c1a1d"
+      "bytes": 38025,
+      "sha256": "113ad11effc302966ce357ea397b45aef7bff593375f36edfa58f30b82be33b4"
     },
     "src/cognitive/loop.mjs": {
-      "bytes": 37459,
-      "sha256": "308035a810f9e5f53daa90fb8a534d653aac0a0da9d1b6e8296c11b54f011fdb"
+      "bytes": 37663,
+      "sha256": "36427c07e4dc3b412f19e00bf27981a58736064ffba071889abd0d697ff7126c"
     },
     "src/cognitive/reading.mjs": {
-      "bytes": 172375,
-      "sha256": "91a644cd01db5499425446672735744b27b4e974d446da7e494b3d00b38a4ae5"
+      "bytes": 175345,
+      "sha256": "7ca8e44ad595e1a29ea99d4ca7733e8fbe93a680498fde32aeb82547c83cb2f6"
     },
     "src/cognitive/state.mjs": {
       "bytes": 12711,
       "sha256": "c438d54d66ef24f8f4306a27d4f1811f263e513b0185bca594b58ec0c091ad22"
     },
     "src/cognitive/story-deduction.mjs": {
-      "bytes": 45813,
-      "sha256": "6bbe0625d787265de038811dd4b381bcd7143b07a82f41b4aa91e195711b006e"
+      "bytes": 57181,
+      "sha256": "adfac278660c7f9d3bbe9af928a81e4b677571c2dbe863a3c2176a0e10fc76e2"
     },
     "src/cognitive/working-memory.mjs": {
-      "bytes": 151870,
-      "sha256": "57de10433c71fc9cf48bcc40ada1d11d053dab4bb6872bf391c87264c4d2ea77"
+      "bytes": 155372,
+      "sha256": "ba54de34a0601ed792e48d7b12620f2caa2edfd793314af2f45371159224a05f"
     },
     "src/kb/catalog-browser.mjs": {
       "bytes": 9470,
@@ -178,36 +178,36 @@
       "sha256": "1eaf2a0bd8df5e6a21bab4f0dfddab9f11f748174a3831991e59b00b8411484e"
     },
     "src/kb/grammar.mjs": {
-      "bytes": 7785,
-      "sha256": "2c8aee4308064b0700559209122778668f932df2afeedda0470da13607657af6"
+      "bytes": 8223,
+      "sha256": "d98dfcd61bf3adda369685bfe0d407b5980846bb153f78d90b1051f8e5cd8ca8"
     },
     "src/kb/index.mjs": {
-      "bytes": 115295,
-      "sha256": "38f0c8704a96b25750b254e79845fff7d85f0963e0433a95cb94d16d6046dfd4"
+      "bytes": 120550,
+      "sha256": "583b916e7f04fb17b9170448fcc221239285037bc4a4a9f36563079b64c49c65"
     },
     "src/kb/lexicon.mjs": {
-      "bytes": 45337,
-      "sha256": "83d7c7ec9083dc87e1bf8b02b39907f3ca5be73e9a24c2eaf7c7effd73135341"
+      "bytes": 46155,
+      "sha256": "670f74fe60c2ec8aef9d9b54197bd4bd104a9b9e9092ab0115ca277c4c9ed925"
     },
     "src/kb/units.mjs": {
-      "bytes": 31413,
-      "sha256": "bd839e8b346aeb6f7cc997aca4609708a05e4c9dfd6ae3624210cc7673e66440"
+      "bytes": 32570,
+      "sha256": "49f3a2a5f0fe97a0d3c3fbcc0724df070c4da644a0377351f1f76acbe696521c"
     },
     "src/tools/converse-book.mjs": {
       "bytes": 3727,
       "sha256": "c66b0b5932192c7f0cc9a29a6b1ae8dc40b1fe1c61e46b1a20721c885dfd840a"
     },
     "src/tools/converse.mjs": {
-      "bytes": 8343,
-      "sha256": "d9eceb4c7eb88ea5bfc1d67b52475d1be6247b87ac8d0e59a7ffedf1c86b5f1b"
+      "bytes": 9344,
+      "sha256": "51acc25ed0babbb2dbace063f3004d8878b42645553892ad4c4adc6938e95c9c"
     },
     "src/tools/executor.mjs": {
-      "bytes": 31559,
-      "sha256": "9a97d2eac0d345aecb3fa3a8816cc75b8a24a0bf3a774652c10f31b4b53b6303"
+      "bytes": 34214,
+      "sha256": "fde1bf531145e18e17158ebd59764656f19b2a16b2675f48d02a893177a29456"
     },
     "src/tools/knowledge.mjs": {
-      "bytes": 13499,
-      "sha256": "f28eac5de59a12e4e34614348a0a37814069e4b7ef20f3faadf4373309764bbc"
+      "bytes": 13867,
+      "sha256": "f940b22686c96a92cbf03c409d6ce3c8874d588d6b5af663c2b8a993b14ee81e"
     },
     "src/tools/labels.json": {
       "bytes": 19793,
@@ -218,16 +218,16 @@
       "sha256": "7208e1a9ab5395c84fc40ebd1c78e8b5d2770108c712fe97bc918ad4741031d5"
     },
     "src/tools/reasoning.mjs": {
-      "bytes": 165499,
-      "sha256": "9a5cfc898b7ac308c344e5c1618038dff66fdb970da3182e29678293137fdc27"
+      "bytes": 178362,
+      "sha256": "c56f89a458cf39fdecbd598fbacc3514b896a8ec6e152a586de82b5da150a449"
     },
     "src/tools/render.mjs": {
-      "bytes": 19700,
-      "sha256": "67b4c5b570b1fb527ea993980ce1e560b4b476e854e74cf9a2aecad96a9f0e43"
+      "bytes": 22114,
+      "sha256": "15064ee160fe893542c8cb7b5481331176bd60f4cb3c61900a0d691b334d7c6a"
     },
     "src/tools/session-facts.mjs": {
-      "bytes": 107690,
-      "sha256": "99cd075e549b1b9c3a8422eca722389e8b319a88d4c0289845394b8792d61e06"
+      "bytes": 110290,
+      "sha256": "6ad73b3fc789af1319b0d94e4d03248d099adb6d2ad10c7d25352b6b5fd42706"
     },
     "src/vendor/nlu/PROVENANCE.json": {
       "bytes": 409,

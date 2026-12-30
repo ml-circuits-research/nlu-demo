@@ -77,6 +77,8 @@ import {
   REL_MARKERS,
   REL_ADVERB_MARKERS,
   EXCLUSIVE_WORDS,
+  FAREWELL_PARTICLES,
+  FAREWELL_PHRASES,
   NEG_WORDS,
   COURTESY_PARTICLES,
   AFFIRMATIVE_PARTICLES,
@@ -1632,6 +1634,9 @@ function extractReadingClausesUncached(partReading) {
         const ppChildren = chunks.filter(
           ch => ch.kind === 'nominal' && ch.verb === c.id && ch.marker !== "'s" && ch.marker !== '’s'
         )
+        const degChildren = chunks.filter(
+          ch => ch.kind === 'modifier' && ch.verb === c.id && /^(?:more|less|most|least)$/i.test(textOf(ch))
+        )
         const compPossChildren = chunks.filter(
           ch => ch.kind === 'nominal' && (ch.marker === "'s" || ch.marker === '’s') && ch.verb === c.id
         )
@@ -1656,6 +1661,7 @@ function extractReadingClausesUncached(partReading) {
           ? chunks.filter(ch => descPartIds.has(ch.verb) && (ch.kind === 'nominal' || ch.kind === 'modifier'))
           : []
         const fullParts = [
+          ...degChildren.flatMap(ch => ch.parts ?? []),
           ...(c.parts ?? []),
           ...ppChildren.flatMap(ch => ch.parts ?? []),
           ...descParticiples.flatMap(ch => ch.parts ?? []),
@@ -3217,10 +3223,15 @@ function projectNumbersAndClocksFromTokens(tokens, chunks = []) {
       t.low === 'quarter' ||
       t.low === 'half' ||
       (t.low === 'a' && (next1?.low === 'quarter' || next1?.low === 'half')) ||
-      ((next1?.low === 'past' || next1?.low === 'to' || next2?.low === 'past' || next2?.low === 'to' || (next1?.low?.startsWith('minute') && (next2?.low === 'past' || next2?.low === 'to'))) &&
+      ((next1?.low === 'past' ||
+        next1?.low === 'to' ||
+        next2?.low === 'past' ||
+        next2?.low === 'to' ||
+        (next3?.low === 'past' || next3?.low === 'to') ||
+        (next1?.low?.startsWith('minute') && (next2?.low === 'past' || next2?.low === 'to'))) &&
         parseNumberToken(t.low) !== null)
     if (hasSpokenClockPivot) {
-      for (const winLen of [7, 6, 5, 4, 3]) {
+      for (const winLen of [8, 7, 6, 5, 4, 3]) {
         if (i + winLen > tokens.length) continue
         const spanText = tokens.slice(i, i + winLen).map(x => x.text).join(' ')
         const clk = parseClockTime(spanText)
@@ -3243,12 +3254,12 @@ function projectNumbersAndClocksFromTokens(tokens, chunks = []) {
         continue
       }
     }
-    if (next1 && ['am', 'pm', "o'clock"].includes(next1.low)) {
+    if (next1 && ['am', 'pm', "o'clock", 'oclock'].includes(next1.low)) {
       const nClock = parseNumberToken(t.low)
       if (nClock !== null && nClock >= 1 && nClock <= 12) {
         const spanText = `${t.text} ${next1.text}`
         const clk = parseClockTime(`${nClock} ${next1.low}`)
-        if (clk && next1.low !== "o'clock") {
+        if (clk) {
           clocks.push({clock: clk, spanText, tokenIndex: i, endIndex: i + 1})
         }
         consumed.add(i)
@@ -3275,15 +3286,36 @@ function projectNumbersAndClocksFromTokens(tokens, chunks = []) {
       continue
     }
 
-    // 2. Spoken fraction (`two fifths`, `a third`, `one half`, `a quarter`)
+    // 2. Spoken fraction (`two fifths`, `a third`, `one half`, `a quarter`, `three quarters`, `half`)
     if (next1) {
       const twoFrac = parseFractionPhrase(`${t.low} ${next1.low}`)
-      if (twoFrac) {
+      if (twoFrac && twoFrac.numerator < twoFrac.denominator) {
+        numbers.push({
+          value: twoFrac.factor,
+          numerator: twoFrac.numerator,
+          denominator: twoFrac.denominator,
+          isFraction: true,
+          tokenIndex: i
+        })
         fractions.push(twoFrac.factor)
+        consumed.add(i)
+        consumed.add(i + 1)
+        continue
       }
     }
     const oneFrac = parseFractionPhrase(t.low)
-    if (oneFrac) fractions.push(oneFrac.factor)
+    if (oneFrac && oneFrac.numerator < oneFrac.denominator) {
+      numbers.push({
+        value: oneFrac.factor,
+        numerator: oneFrac.numerator,
+        denominator: oneFrac.denominator,
+        isFraction: true,
+        tokenIndex: i
+      })
+      fractions.push(oneFrac.factor)
+      consumed.add(i)
+      continue
+    }
 
     // 3. Multiplier (`twice`, `double`, `three times`)
     if (next1?.low === 'times') {
@@ -3418,7 +3450,18 @@ function projectNumbersAndClocksFromTokens(tokens, chunks = []) {
 
     let qualifier = ''
     let countNoun = ''
+    let itemNoun = ''
     let nounSpanTokens = 0
+    if ((u1 || cur1) && n2Low === 'of' && n3Low) {
+      let substanceIdx = i + 3
+      while (substanceIdx < tokens.length && LEADING_ART.has(tokens[substanceIdx]?.low ?? '')) {
+        substanceIdx++
+      }
+      const subLow = tokens[substanceIdx]?.low ?? ''
+      if (subLow && !CLOSED_CLASS_WORDS.has(subLow) && !/^\d/.test(subLow) && /^[a-z'-]+$/.test(subLow)) {
+        itemNoun = stemMorphWord(subLow)
+      }
+    }
     if (!u1 && !cur1 && n1Low && !CLOSED_CLASS_WORDS.has(n1Low) && !/^\d/.test(n1Low) && /^[a-z'-]+$/.test(n1Low)) {
       const modBuf = []
       let hitPluralHead = ''
@@ -3452,6 +3495,7 @@ function projectNumbersAndClocksFromTokens(tokens, chunks = []) {
       scale: u1?.scale || (cur1 ? 'money' : 'amount'),
       qualifier,
       countNoun,
+      ...(itemNoun ? {itemNoun} : {}),
       perUnit,
       perScale,
       isRate,
@@ -3779,6 +3823,7 @@ export function projectPartReading(partReading) {
     return {
       isQuestion: false,
       sentenceAct: 'declarative',
+      farewellCheck: Object.freeze({isFarewellAct: false, isFarewellCompatible: true, incompatibleReason: null}),
       hasDesignator: false,
       hasDeclarativeClause: false,
       hasFirstPerson: false,
@@ -3852,11 +3897,11 @@ export function projectPartReading(partReading) {
       if (SHELL_HEADS.has(lowV) || ANAPHOR_WORDS.has(lowV)) {
         anaphorMentions.push({word: lowV, pos: baseOffset + i})
       }
-      if (comparativeOf(lowV) || extractComparativeMorph(lowV)) {
-        comparativeTokens.push({word: lowV, pos: baseOffset + i})
-      }
       const cleanPunct = rawV.replace(/^[.,;:!?()[\]{}"'“”‘’]+|[.,;:!?()[\]{}"'“”‘’]+$/g, '')
       const cleanLow = cleanPunct.toLowerCase()
+      if (cleanLow && (comparativeOf(cleanLow) || extractComparativeMorph(cleanLow))) {
+        comparativeTokens.push({word: cleanLow, pos: baseOffset + i, sentIdx: order[i]?.sent ?? 0})
+      }
       if (cleanLow && !CLOSED_CLASS_WORDS.has(cleanLow) && !/^\d+$/.test(cleanLow)) {
         contentWords.push({raw: cleanPunct, low: cleanLow, lemma: stemMorphWord(cleanLow), pos: baseOffset + i, sentIdx: order[i]?.sent ?? 0})
         contentLemmas.push(stemMorphWord(cleanLow))
@@ -4030,8 +4075,22 @@ export function projectPartReading(partReading) {
       .map(t => stemMorphWord(t.low))
       .filter(w => w && !CLOSED_CLASS_WORDS.has(w) && !/^\d+$/.test(w))
 
+    const sentHasFarewell =
+      sLow.some(w => FAREWELL_PARTICLES.has(w)) ||
+      FAREWELL_PHRASES.some(ph => hasPhraseSeq(sLow, ph) >= 0)
+    const sentIsImperative = sClauses.some(c => c.form === 'imperative')
+    const sentAct = s.isQuestion
+      ? 'interrogative'
+      : sentHasFarewell
+        ? 'farewell'
+        : sentIsImperative
+          ? 'imperative'
+          : 'declarative'
+
     return Object.freeze({
       sentIdx: s.sentIdx,
+      sentenceAct: sentAct,
+      hasFarewellCue: sentHasFarewell,
       isQuestion: s.isQuestion,
       isWhQuestion,
       whWord,
@@ -4114,10 +4173,33 @@ export function projectPartReading(partReading) {
     clauses.some(c => !c.isQuestion && !c.isEntityDeclaration && c.form === 'declarative')
 
   const partSalt = allPartLowTokens.filter(Boolean).join(' ')
+  const hasAnyFarewellCue =
+    sentences.some(s => Boolean(s.hasFarewellCue)) ||
+    allPartLowTokens.some(w => FAREWELL_PARTICLES.has(w)) ||
+    FAREWELL_PHRASES.some(ph => hasPhraseSeq(allPartLowTokens, ph) >= 0)
+  const farewellIncompatibleReason = hasAnyFarewellCue
+    ? isQuestion
+      ? 'interrogative_clause_with_farewell'
+      : null
+    : isQuestion
+      ? 'interrogative_clause'
+      : sentenceAct === 'imperative'
+        ? 'imperative_request'
+        : clauses.some(c => Boolean(c.verbId))
+          ? 'declarative_content_clause'
+          : contentWords.length >= 1
+            ? 'non_farewell_nominal_request'
+            : null
+  const farewellCheck = Object.freeze({
+    isFarewellAct: Boolean(hasAnyFarewellCue && !isQuestion),
+    isFarewellCompatible: farewellIncompatibleReason === null,
+    incompatibleReason: farewellIncompatibleReason
+  })
 
   const projected = Object.freeze({
     isQuestion,
     sentenceAct,
+    farewellCheck,
     hasDesignator,
     hasDeclarativeClause,
     hasFirstPerson,

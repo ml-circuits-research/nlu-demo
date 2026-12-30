@@ -19,6 +19,25 @@ const PRONOUN_SWAP = Object.freeze({
   mine: 'yours'
 })
 
+const farewellGuardTelemetry = {
+  checked: 0,
+  allowed: 0,
+  rewritten: 0
+}
+
+export function farewellGuardStats() {
+  return {
+    checked: farewellGuardTelemetry.checked,
+    allowed: farewellGuardTelemetry.allowed,
+    rewritten: farewellGuardTelemetry.rewritten,
+    reset() {
+      farewellGuardTelemetry.checked = 0
+      farewellGuardTelemetry.allowed = 0
+      farewellGuardTelemetry.rewritten = 0
+    }
+  }
+}
+
 function formatAboutPhrase(raw) {
   const words = String(raw ?? '').trim().split(/\s+/).filter(Boolean)
   if (!words.length) return ''
@@ -35,18 +54,26 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
   if (move === 'offer') move = 'more' // No story-sketch offers in vsaLLM!
   const resolutions = []
 
-  // Review 81 / Opus §3.1 parameter validation: never emit a harmful `"Goodbye!"` (`act.farewell`)
-  // on a syntactically interrogative question or multi-word content request that carries zero farewell act!
+  // Review 81 / Opus §3.1 / Astra §5 typed farewell-compatibility parameter validation:
+  // Use typed grammatical farewell compatibility (`proj.farewellCheck`) from `Reading`, keeping the model's
+  // original decision (`originalHints`) separate from the Review-81 parameter correction and counting rewrites apart!
+  const originalActHint = call.args?.act ?? 'act.plain'
+  const originalMoveHint = call.args?.move ?? 'move.none'
   if (act === 'farewell' && Array.isArray(reading) && reading.length > 0) {
+    farewellGuardTelemetry.checked++
     const proj = projectPartReading(reading)
-    const hasFarewellAct = proj.sentences.some(s => s.sentenceAct === 'farewell')
-    if (!hasFarewellAct && (proj.isQuestion || proj.contentWords.length >= 2)) {
+    const fw = proj.farewellCheck
+    if (fw && !fw.isFarewellCompatible) {
+      farewellGuardTelemetry.rewritten++
       const nextAct = proj.isQuestion ? 'no-answer' : 'plain'
+      const evTag = 'strong:non-farewell-request-clause'
+      const incompatReason = fw.incompatibleReason || 'non-farewell-clause'
       resolutions.push({
         slot: 'act',
         from: 'act.farewell',
         to: `act.${nextAct}`,
-        evidence: 'strong:non-farewell-request-clause'
+        evidence: evTag,
+        reason: incompatReason
       })
       act = nextAct
       if (move === 'close') {
@@ -54,10 +81,13 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
           slot: 'move',
           from: 'move.close',
           to: 'move.none',
-          evidence: 'strong:non-farewell-request-clause'
+          evidence: evTag,
+          reason: incompatReason
         })
         move = 'none'
       }
+    } else {
+      farewellGuardTelemetry.allowed++
     }
   }
   const field =
@@ -143,7 +173,7 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
       count: 0,
       items: [],
       talkUpdate: {act, topic, tone, move: 'none', field: null, askedQuestion: false, lastQuestion: null},
-      ...(resolutions.length ? {resolutions} : {}),
+      ...(resolutions.length ? {resolutions, originalHints: {act: originalActHint, move: originalMoveHint}, farewellGuardActed: true} : {}),
       origin: 'tool.dialog-say',
       reply
     }
@@ -213,7 +243,7 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
       lastQuestion,
       askedTurn: askedQuestion ? turnIndex : null
     },
-    ...(resolutions.length ? {resolutions} : {}),
+    ...(resolutions.length ? {resolutions, originalHints: {act: originalActHint, move: originalMoveHint}, farewellGuardActed: true} : {}),
     origin: 'tool.dialog-say',
     reply
   }

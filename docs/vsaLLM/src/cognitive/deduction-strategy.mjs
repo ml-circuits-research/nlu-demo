@@ -71,6 +71,25 @@ export function formatProofStepText(step, dispOf) {
   }
   const [a = '', b = ''] = dArgs
   if (step.pred === 'is_a' || step.pred === 'has_prop') return `${a} is ${neg ? 'not ' : ''}${b}`
+  if (step.pred === 'does_vp') {
+    const isPluralOrClass =
+      step.kind === 'class_fact' ||
+      step.kind === 'universal_neg' ||
+      (!/^[A-Z]/.test(a) && a.endsWith('s') && !a.endsWith('ss'))
+    if (isPluralOrClass) return `${a} ${neg ? 'do not ' : ''}${b}`.trim()
+    if (neg) return `${a} does not ${b}`.trim()
+    const vpParts = String(b).trim().split(/\s+/).filter(Boolean)
+    const v0 = (vpParts[0] || '').toLowerCase()
+    const v3 =
+      v0 === 'have' ? 'has'
+      : v0 === 'be' ? 'is'
+      : v0 === 'do' ? 'does'
+      : v0 === 'go' ? 'goes'
+      : /[^aeiou]y$/i.test(v0) ? `${v0.slice(0, -1)}ies`
+      : /(?:s|sh|ch|x|z)$/i.test(v0) ? `${v0}es`
+      : v0 && !v0.endsWith('s') ? `${v0}s` : v0
+    return `${a} ${[v3, ...vpParts.slice(1)].join(' ')}`.trim()
+  }
   if (step.pred === 'capable_of') return `${a} ${neg ? 'cannot' : 'can'} ${b}`
   if (step.pred === 'connected_to') return `${a} is ${neg ? 'not ' : ''}connected to ${b}`
   if (step.pred === 'reachable') return `${a} reaches ${b}`
@@ -120,6 +139,29 @@ export function collectProofChain(targetAtom, byId, dispOf) {
   }
 }
 
+export function verifyCitedPremiseIds(proofSteps = [], validPremiseIds = new Set()) {
+  const validSet = validPremiseIds instanceof Set ? validPremiseIds : new Set(validPremiseIds ?? [])
+  const baseSteps = (proofSteps ?? []).filter(st => st && st.status !== 'derived')
+  const invalidStepIds = []
+  const verifiedSteps = []
+  const citedPremiseIds = []
+  for (const st of baseSteps) {
+    const cid = String(st.meta?.canonicalPremiseId || st.id || '').trim()
+    if (!cid || !validSet.has(cid)) {
+      invalidStepIds.push(cid || '<missing-id>')
+    } else {
+      verifiedSteps.push(st)
+      if (!citedPremiseIds.includes(cid)) citedPremiseIds.push(cid)
+    }
+  }
+  return {
+    ok: invalidStepIds.length === 0,
+    verifiedSteps,
+    citedPremiseIds,
+    invalidStepIds
+  }
+}
+
 export function makeDeductionConclusion(id, pred, args, displayArgs, truth, verdict, extra = {}) {
   return {
     id,
@@ -156,6 +198,76 @@ export function mergeProofChains(chains) {
     allPremiseIds: [...new Set(chains.flatMap(ch => ch?.allPremiseIds ?? []))],
     ruleIds: [...new Set(chains.flatMap(ch => ch?.ruleIds ?? []))]
   }
+}
+
+export function shortestGraphPath(adj, extraAdj, src, dst, blocked, nodes, weighted) {
+  if (src === dst && nodes.has(src)) return {nodes: [src], edges: [], cost: 0, hops: 0}
+  const dist = new Map([[src, 0]])
+  const pq = [{node: src, nodes: [src], edges: [], cost: 0}]
+  while (pq.length) {
+    if (weighted) pq.sort((a, b) => a.cost - b.cost || a.edges.length - b.edges.length)
+    const cur = pq.shift()
+    if (cur.cost > (dist.get(cur.node) ?? Infinity)) continue
+    if (cur.node === dst && cur.edges.length > 0) return {...cur, hops: cur.edges.length}
+    const arcs = [...(adj.get(cur.node) ?? []), ...(extraAdj ? extraAdj.get(cur.node) ?? [] : [])]
+    for (const {to, edge, weight, hasWeight} of arcs) {
+      if (blocked.has(`${cur.node}|${to}`) || cur.nodes.includes(to)) continue
+      if (weighted && (!hasWeight || !Number.isFinite(weight) || weight < 0)) continue
+      const nextCost = Math.round((cur.cost + (weighted ? weight : 1)) * 1e6) / 1e6
+      if (nextCost < (dist.get(to) ?? Infinity)) {
+        dist.set(to, nextCost)
+        pq.push({node: to, nodes: [...cur.nodes, to], edges: [...cur.edges, edge], cost: nextCost})
+      }
+    }
+  }
+  return null
+}
+
+export function unweightedCouldAffectShortestCost(adj, blocked, nodes, src, dst, weightedRes) {
+  if (!hasAnyReachablePath(adj, blocked, src, dst)) return false
+  if (!weightedRes) return true
+  if (src === dst && nodes.has(src)) return false
+  const bestKey = (cost, usedUnw) => cost * 2 - (usedUnw ? 1e-4 : 0)
+  const dist = new Map([[src, 0]])
+  const pq = [{node: src, nodes: [src], cost: 0, usedUnweighted: false}]
+  while (pq.length) {
+    pq.sort((a, b) => bestKey(a.cost, a.usedUnweighted) - bestKey(b.cost, b.usedUnweighted))
+    const cur = pq.shift()
+    if (bestKey(cur.cost, cur.usedUnweighted) > (dist.get(cur.node) ?? Infinity) + 1e-7) continue
+    if (cur.node === dst && cur.nodes.length > 1) {
+      return Boolean(cur.usedUnweighted && cur.cost <= weightedRes.cost)
+    }
+    for (const {to, weight, hasWeight} of adj.get(cur.node) ?? []) {
+      if (blocked.has(`${cur.node}|${to}`) || cur.nodes.includes(to)) continue
+      if (hasWeight && (!Number.isFinite(weight) || weight < 0)) continue
+      const stepCost = hasWeight ? weight : 0
+      const nextCost = Math.round((cur.cost + stepCost) * 1e6) / 1e6
+      if (nextCost > weightedRes.cost) continue
+      const nextUnw = Boolean(cur.usedUnweighted || !hasWeight)
+      const nk = bestKey(nextCost, nextUnw)
+      if (nk < (dist.get(to) ?? Infinity) - 1e-7) {
+        dist.set(to, nk)
+        pq.push({node: to, nodes: [...cur.nodes, to], cost: nextCost, usedUnweighted: nextUnw})
+      }
+    }
+  }
+  return false
+}
+
+function hasAnyReachablePath(adj, blocked, src, dst) {
+  if (src === dst) return true
+  const seen = new Set([src])
+  const q = [src]
+  while (q.length) {
+    const u = q.shift()
+    for (const {to} of adj.get(u) ?? []) {
+      if (blocked.has(`${u}|${to}`) || seen.has(to)) continue
+      if (to === dst) return true
+      seen.add(to)
+      q.push(to)
+    }
+  }
+  return false
 }
 
 export function resolveComparativeExtremum({ax, wantHigh, allFacts, factMap, byId, dispOf, trace}) {
@@ -479,6 +591,7 @@ export function setActiveDeductionEngine(engineOrStrategy) {
 export function projectPremisesToTypedAtoms({premises = [], kbFacts = [], declaredEntities = [], closedWorld = false} = {}) {
   const facts = []
   const rules = []
+  const validBaseIds = new Set()
   const displayLabels = {}
   const recordDisp = (canon, raw) => {
     const k = normAtomId(canon)
@@ -505,6 +618,7 @@ export function projectPremisesToTypedAtoms({premises = [], kbFacts = [], declar
     const p = premises[i]
     if (!p || p.retracted || p.superseded || p.scope?.mode === 'believe') continue
     const pid = String(p.id || `p${i + 1}`)
+    validBaseIds.add(pid)
     const quant = p.ruleQuantifier || (p.weightLabel === 'never' ? 'no' : p.isDefault ? 'most' : p.weightLabel || 'all')
     const negated = Number(p.polarity ?? 1) < 0 || quant === 'no'
 
@@ -647,13 +761,16 @@ export function projectPremisesToTypedAtoms({premises = [], kbFacts = [], declar
         axes = ['time']
         signByAxis = {time: -1}
       } else {
+        // Re-evaluate `lookupComparativeAxis` dynamically so KB-warmed opposite pairs (`strong <-> weak`)
+        // unify comparative premises asserted on earlier turns onto the shared `A:B` axis (`Opus §3.1`)!
         const compInfo = lookupComparativeAxis(p.prop || '', pred)
-        axes = Array.isArray(p.compAxes) && p.compAxes.length ? p.compAxes : compInfo.axes
-        signByAxis = p.compSignByAxis && Object.keys(p.compSignByAxis).length ? p.compSignByAxis : compInfo.signByAxis
-        // Include any newly registered opposite axes from `lookupComparativeAxis`
-        for (const ax of compInfo.axes) {
-          if (!axes.includes(ax)) axes = [...axes, ax]
-          if (signByAxis[ax] === undefined) signByAxis = {...signByAxis, [ax]: compInfo.signByAxis[ax]}
+        axes = [...compInfo.axes]
+        signByAxis = {...compInfo.signByAxis}
+        for (const ax of p.compAxes ?? []) {
+          if (!axes.includes(ax)) axes.push(ax)
+          if (signByAxis[ax] === undefined && p.compSignByAxis?.[ax] !== undefined) {
+            signByAxis[ax] = p.compSignByAxis[ax]
+          }
         }
       }
       const stepWord =
@@ -695,8 +812,8 @@ export function projectPremisesToTypedAtoms({premises = [], kbFacts = [], declar
       parsedRawSubj.hadClassMarker ||
       (!/^[A-Z]/.test(String(p.rawSubject || '').trim()) && (classTerms.has(s) || pred === 'is_a'))
 
-    // 4. Universal / Disjoint class rule ("Every frib is a stell", "No stell is a wump", "All red things are bright")
-    if (isClassSubject && ['is_a', 'has_prop', 'capable_of', 'has_part', 'made_of', 'used_for'].includes(pred)) {
+    // 4. Universal / Disjoint class rule ("Every frib is a stell", "No stell is a wump", "All red things are bright", "All glassblowers work at night")
+    if (isClassSubject && ['is_a', 'has_prop', 'capable_of', 'has_part', 'made_of', 'used_for', 'does_vp'].includes(pred)) {
       const isDisjoint = negated && pred === 'is_a' && (quant === 'no' || p.ruleQuantifier === 'no' || p.weightLabel === 'never' || classTerms.has(s))
       rules.push({
         id: `r.${pid}.${++ruleSeq}`,
@@ -792,8 +909,10 @@ export function projectPremisesToTypedAtoms({premises = [], kbFacts = [], declar
     recordDisp(s, kf.displayArgs?.[0] || kf.rawSubject || s)
     recordDisp(o, kf.displayArgs?.[1] || kf.rawObject || o)
     const negated = kf.negated !== undefined ? Boolean(kf.negated) : Number(kf.polarity ?? 1) < 0
+    const kbId = String(kf.id || `kb.${i + 1}`)
+    validBaseIds.add(kbId)
     facts.push({
-      id: String(kf.id || `kb.${i + 1}`),
+      id: kbId,
       pred,
       args: [s, o],
       displayArgs: [displayLabels[s] || s, displayLabels[o] || o],
@@ -809,6 +928,7 @@ export function projectPremisesToTypedAtoms({premises = [], kbFacts = [], declar
     facts,
     rules,
     declaredEntities: (declaredEntities ?? []).map(normAtomId).filter(Boolean),
-    options: {closedWorld: Boolean(closedWorld), displayLabels}
+    validBaseIds,
+    options: {closedWorld: Boolean(closedWorld), displayLabels, validBaseIds: [...validBaseIds]}
   }
 }

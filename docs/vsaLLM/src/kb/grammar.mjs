@@ -100,6 +100,16 @@ export const COURTESY_PARTICLES = freezeSet([
 export const AFFIRMATIVE_PARTICLES = freezeSet(['yes', 'yeah', 'yep', 'sure', 'indeed', 'ok', 'okay'])
 export const NEGATIVE_PARTICLES = freezeSet(['no', 'nope', 'nah', 'never'])
 export const CORRECTION_CUES = freezeSet(['actually', 'instead', 'sorry', 'oops'])
+export const FAREWELL_PARTICLES = freezeSet(['bye', 'goodbye', 'farewell', 'goodnight', 'cheerio', 'ciao', 'adios', 'cya'])
+export const FAREWELL_PHRASES = Object.freeze([
+  Object.freeze(['see', 'you']),
+  Object.freeze(['take', 'care']),
+  Object.freeze(['so', 'long']),
+  Object.freeze(['good', 'night']),
+  Object.freeze(['good', 'bye']),
+  Object.freeze(['until', 'next', 'time']),
+  Object.freeze(['talk', 'to', 'you', 'later'])
+])
 
 export const EXCLUSIVE_WORDS = freezeSet(['only', 'just', 'solely', 'merely', 'exclusively'])
 

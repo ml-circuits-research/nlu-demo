@@ -3,35 +3,14 @@
 import {
   isVar, normAtomId as normId, atomKey, NON_UNIVERSAL_QUANTS as NON_UNIVERSAL,
   assertPureDeductionInput, formatProofStepText as formatStepText,
-  collectProofChain, mergeProofChains, makeDeductionConclusion as makeConc, resolveComparativeExtremum
+  collectProofChain, mergeProofChains, makeDeductionConclusion as makeConc,
+  shortestGraphPath, unweightedCouldAffectShortestCost, resolveComparativeExtremum
 } from './deduction-strategy.mjs'
 
-const INHERITABLE_PREDS = new Set(['is_a', 'has_prop', 'capable_of', 'has_part', 'made_of', 'used_for'])
+const INHERITABLE_PREDS = new Set(['is_a', 'has_prop', 'capable_of', 'has_part', 'made_of', 'used_for', 'does_vp'])
 const KB_NEED_PREDS = new Set(['antonym_of', 'has_part', 'capable_of', 'used_for', 'made_of'])
 
-function shortestGraphPath(adj, extraAdj, src, dst, blocked, nodes, weighted) {
-  if (src === dst && nodes.has(src)) return {nodes: [src], edges: [], cost: 0, hops: 0}
-  const dist = new Map([[src, 0]])
-  const pq = [{node: src, nodes: [src], edges: [], cost: 0}]
-  while (pq.length) {
-    if (weighted) pq.sort((a, b) => a.cost - b.cost || a.edges.length - b.edges.length)
-    const cur = pq.shift()
-    if (cur.cost > (dist.get(cur.node) ?? Infinity)) continue
-    if (cur.node === dst && cur.edges.length > 0) return {...cur, hops: cur.edges.length}
-    const arcs = [...(adj.get(cur.node) ?? []), ...(extraAdj ? extraAdj.get(cur.node) ?? [] : [])]
-    for (const {to, edge, weight} of arcs) {
-      if (blocked.has(`${cur.node}|${to}`)) continue
-      const nextCost = Math.round((cur.cost + (weighted ? weight : 1)) * 1e6) / 1e6
-      if (nextCost < (dist.get(to) ?? Infinity)) {
-        dist.set(to, nextCost)
-        pq.push({node: to, nodes: [...cur.nodes, to], edges: [...cur.edges, edge], cost: nextCost})
-      }
-    }
-  }
-  return null
-}
-
-function solveGraphConnectivity({factList, declaredEntities, query, dispOf, closedWorld = false}) {
+function solveGraphConnectivity({factList, declaredEntities, query, dispOf, closedWorld = false, capped = false}) {
   const [src = '', dst = ''] = (query.args ?? []).map(normId)
   const [dispSrc, dispDst] = [query.displayArgs?.[0] || dispOf(src), query.displayArgs?.[1] || dispOf(dst)]
   const objMode = query.qualifiers?.objective || ''
@@ -39,97 +18,95 @@ function solveGraphConnectivity({factList, declaredEntities, query, dispOf, clos
   const explicitPath = Boolean(query.qualifiers?.path) || objMode === 'reachable_path'
   const explicitSteps = Boolean(query.qualifiers?.explicitStepsUnit)
 
-  const nodes = new Set((declaredEntities ?? []).map(normId).filter(Boolean))
-  const adj = new Map()
-  const uncertainAdj = new Map()
-  const blocked = new Set()
-  const connFacts = factList.filter(f => f.pred === 'connected_to' && f.args.length >= 2)
+  const declaredSet = new Set((declaredEntities ?? []).map(normId).filter(Boolean))
+  const nodes = new Set(declaredSet)
+  const adj = new Map(), uncertainAdj = new Map(), blocked = new Set()
+  const posByPair = new Map(), negByPair = new Map()
+  const connFacts = factList.filter(f => f.pred === 'connected_to' && f.args.length >= 2 && f.status !== 'derived')
   const addArc = (m, u, v, edge) => {
     if (!m.has(u)) m.set(u, [])
-    m.get(u).push({to: v, edge, weight: Number.isFinite(edge.weight) ? edge.weight : 1})
+    const hasWeight = Number.isFinite(edge.weight)
+    m.get(u).push({to: v, edge, hasWeight, weight: hasWeight ? edge.weight : null})
   }
-
   for (const f of connFacts) {
     const [u, v] = f.args
     if (!u || !v) continue
     nodes.add(u); nodes.add(v)
     const dir = Boolean(f.meta?.directed)
     if (f.negated) {
-      blocked.add(`${u}|${v}`); if (!dir) blocked.add(`${v}|${u}`)
+      blocked.add(`${u}|${v}`); negByPair.set(`${u}|${v}`, f)
+      if (!dir) { blocked.add(`${v}|${u}`); negByPair.set(`${v}|${u}`, f) }
       continue
     }
     const target = NON_UNIVERSAL.has(f.quantifier) ? uncertainAdj : adj
-    addArc(target, u, v, f); if (!dir) addArc(target, v, u, f)
+    addArc(target, u, v, f); if (target === adj) posByPair.set(`${u}|${v}`, f)
+    if (!dir) { addArc(target, v, u, f); if (target === adj) posByPair.set(`${v}|${u}`, f) }
   }
 
   const stepsOf = edges => edges.map(e => ({...e, text: formatStepText(e, dispOf)}))
-  const graphNo = (id, pred, ev, ruleId, extra = {}) => ({
-    unknown: false, doubts: [],
-    conclusions: [makeConc(id, pred, [src, dst], [dispSrc, dispDst], 'false', 'no', {premiseIds: ev.map(e => e.id), ruleId, proofSteps: stepsOf(ev), ...extra})]
-  })
+  const graphNo = (id, pred, ev, ruleId, extra = {}) => ({unknown: false, doubts: [], conclusions: [makeConc(id, pred, [src, dst], [dispSrc, dispDst], 'false', 'no', {premiseIds: ev.map(e => e.id), ruleId, proofSteps: stepsOf(ev), ...extra})]})
 
   if (objMode === 'neighbor_degree' || query.pred === 'neighbor_count') {
     if (!src || !nodes.has(src)) return {conclusions: [], doubts: [], unknown: true}
     const neigh = new Map()
-    for (const {to, edge} of adj.get(src) ?? []) {
-      if (to !== src && !blocked.has(`${src}|${to}`) && !neigh.has(to)) neigh.set(to, edge)
-    }
+    for (const {to, edge} of adj.get(src) ?? []) if (to !== src && !blocked.has(`${src}|${to}`) && !neigh.has(to)) neigh.set(to, edge)
     const used = [...neigh.values()]
+    return {unknown: false, doubts: [], conclusions: [makeConc('dc.deg.1', 'neighbor_count', [src], [dispSrc], 'true', 'value', {value: neigh.size, values: [String(neigh.size)], neighbors: [...neigh.keys()].map(dispOf), premiseIds: used.map(e => e.id), ruleId: 'schema.neighbor_count', proofSteps: stepsOf(used)})]}
+  }
+
+  if (!src || !dst) return {conclusions: [], doubts: [], unknown: true}
+  const cPos = posByPair.get(`${src}|${dst}`), cNeg = negByPair.get(`${src}|${dst}`)
+  if (cPos && cNeg && (explicitDirect || (!explicitPath && query.pred !== 'reachable'))) {
+    const cEdges = [cPos, cNeg]
+    return {unknown: false, doubts: [{id: 'dd.contra.conn', kind: 'contradiction', pred: 'connected_to', args: [src, dst], candidates: ['true', 'false']}], conclusions: [makeConc('dc.contra.conn', 'connected_to', [src, dst], [dispSrc, dispDst], 'contradiction', 'contradiction', {premiseIds: cEdges.map(e => e.id), ruleId: 'schema.contradiction', proofSteps: stepsOf(cEdges)})]}
+  }
+
+  const bothInGraph = nodes.has(src) && nodes.has(dst)
+  const isCompleteGraphForPath = !capped && ((closedWorld && bothInGraph) || (declaredSet.size >= 2 && declaredSet.has(src) && declaredSet.has(dst)))
+  const directArc = (adj.get(src) ?? []).find(x => x.to === dst && !blocked.has(`${src}|${dst}`)) || null
+  const negDirect = cNeg || null
+  const hopRes = shortestGraphPath(adj, null, src, dst, blocked, nodes, false)
+
+  if (['min_hops', 'min_weight', 'shortest_path'].includes(objMode) || query.pred === 'min_hops' || query.pred === 'min_weight') {
+    const asksWeight = objMode === 'min_weight' || query.pred === 'min_weight'
+    const asksHops = objMode === 'min_hops' || query.pred === 'min_hops'
+    const hasNegWeight = connFacts.some(f => !f.negated && Number.isFinite(f.weight) && f.weight < 0)
+    const hasAnyWeights = connFacts.some(f => !f.negated && Number.isFinite(f.weight))
+    if ((asksWeight || (!asksHops && hasAnyWeights)) && hasNegWeight) {
+      return {conclusions: [], unknown: true, doubts: [{id: 'dd.neg_weights.1', kind: 'invalid_negative_weight', pred: 'min_weight', args: [src, dst], displayArgs: [dispSrc, dispDst], reason: `Negative edge weights are not valid for shortest-path cost between ${dispSrc} and ${dispDst}.`}]}
+    }
+    if (!hopRes) {
+      const incEdges = connFacts.filter(f => f.args.includes(src) || f.args.includes(dst)).slice(0, 4)
+      return isCompleteGraphForPath
+        ? graphNo('dc.dist.no', 'reachable', incEdges, 'schema.graph_disconnected', {asksDistance: true})
+        : {conclusions: [], doubts: [], unknown: true}
+    }
+    const useWeight = asksWeight || (!asksHops && hasAnyWeights)
+    const weightRes = useWeight ? shortestGraphPath(adj, null, src, dst, blocked, nodes, true) : null
+    if (useWeight && (!hasAnyWeights || unweightedCouldAffectShortestCost(adj, blocked, nodes, src, dst, weightRes))) {
+      return {conclusions: [], unknown: true, doubts: [{id: 'dd.missing_weights.1', kind: 'missing_edge_weights', pred: 'min_weight', args: [src, dst], displayArgs: [dispSrc, dispDst], reason: `Edge weights are not specified on all paths between ${dispSrc} and ${dispDst}.`}]}
+    }
+    const chosen = useWeight ? weightRes : hopRes
+    if (!chosen) return {conclusions: [], doubts: [], unknown: true}
+    const numVal = useWeight ? chosen.cost : chosen.hops
+    const dispPath = chosen.nodes.map(dispOf)
+    const valStr = !useWeight && explicitSteps ? `${numVal} ${numVal === 1 ? 'step' : 'steps'}` : String(numVal)
     return {
       unknown: false, doubts: [],
-      conclusions: [makeConc('dc.deg.1', 'neighbor_count', [src], [dispSrc], 'true', 'value', {
-        value: neigh.size, values: [String(neigh.size)], neighbors: [...neigh.keys()].map(dispOf),
-        premiseIds: used.map(e => e.id), ruleId: 'schema.neighbor_count', proofSteps: stepsOf(used)
+      conclusions: [makeConc('dc.dist.1', useWeight ? 'min_weight' : 'min_hops', [src, dst], [dispSrc, dispDst], 'true', 'value', {
+        value: numVal, values: [valStr], hopCount: hopRes.hops, ...(weightRes ? {weightCost: weightRes.cost} : {}),
+        path: dispPath, minHopPath: hopRes.nodes.map(dispOf), ...(weightRes ? {minWeightPath: weightRes.nodes.map(dispOf)} : {}),
+        premiseIds: chosen.edges.map(e => e.id), ruleId: useWeight ? 'schema.min_weight_dijkstra' : 'schema.min_hops_bfs', proofSteps: stepsOf(chosen.edges)
       })]
     }
   }
 
-  if (!src || !dst) return {conclusions: [], doubts: [], unknown: true}
-  const bothInGraph = nodes.has(src) && nodes.has(dst)
-  const directArc = (adj.get(src) ?? []).find(x => x.to === dst && !blocked.has(`${src}|${dst}`)) || null
-  const hopRes = shortestGraphPath(adj, null, src, dst, blocked, nodes, false)
-  const weightRes = shortestGraphPath(adj, null, src, dst, blocked, nodes, true)
-  const hasAnyWeights = connFacts.some(f => !f.negated && Number.isFinite(f.weight))
-
-  if (['min_hops', 'min_weight', 'shortest_path'].includes(objMode) || query.pred === 'min_hops' || query.pred === 'min_weight') {
-    const asksWeight = objMode === 'min_weight' || query.pred === 'min_weight'
-    if (asksWeight && !hasAnyWeights) {
-      return {conclusions: [], unknown: true, doubts: [{id: 'dd.missing_weights.1', kind: 'missing_edge_weights', pred: 'min_weight', args: [src, dst], displayArgs: [dispSrc, dispDst], reason: `Edge weights are not specified between ${dispSrc} and ${dispDst}.`}]}
-    }
-    const useWeight = asksWeight || (objMode === 'shortest_path' && hasAnyWeights)
-    const chosen = useWeight ? weightRes : hopRes
-    if (chosen) {
-      const numVal = useWeight ? chosen.cost : chosen.hops
-      const dispPath = chosen.nodes.map(dispOf)
-      const valStr = !useWeight && explicitSteps ? `${numVal} ${numVal === 1 ? 'step' : 'steps'}` : String(numVal)
-      return {
-        unknown: false, doubts: [],
-        conclusions: [makeConc('dc.dist.1', useWeight ? 'min_weight' : 'min_hops', [src, dst], [dispSrc, dispDst], 'true', 'value', {
-          value: numVal, values: [valStr], hopCount: hopRes?.hops ?? chosen.edges.length, weightCost: weightRes?.cost ?? numVal,
-          path: dispPath, minHopPath: hopRes ? hopRes.nodes.map(dispOf) : dispPath, minWeightPath: weightRes ? weightRes.nodes.map(dispOf) : dispPath,
-          premiseIds: chosen.edges.map(e => e.id), ruleId: useWeight ? 'schema.min_weight_dijkstra' : 'schema.min_hops_bfs', proofSteps: stepsOf(chosen.edges)
-        })]
-      }
-    }
-    const incEdges = connFacts.filter(f => f.args.includes(src) || f.args.includes(dst)).slice(0, 4)
-    return bothInGraph
-      ? graphNo('dc.dist.no', 'reachable', incEdges, 'schema.graph_disconnected', {asksDistance: true})
-      : {conclusions: [], doubts: [], unknown: true}
-  }
-
-  const negDirect = connFacts.find(f => f.negated && ((f.args[0] === src && f.args[1] === dst) || (f.args[0] === dst && f.args[1] === src)))
   if (explicitDirect) {
     if (directArc) {
       const isOrig = directArc.edge.args[0] === src
-      return {
-        unknown: false, doubts: [],
-        conclusions: [makeConc('dc.dir.yes', 'connected_to', [src, dst], [dispSrc, dispDst], 'true', 'yes', {
-          status: isOrig ? 'said' : 'derived', hopCount: 1, path: [dispSrc, dispDst],
-          premiseIds: [directArc.edge.id], ruleId: isOrig ? null : 'schema.connected_symmetric', proofSteps: stepsOf([directArc.edge])
-        })]
-      }
+      return {unknown: false, doubts: [], conclusions: [makeConc('dc.dir.yes', 'connected_to', [src, dst], [dispSrc, dispDst], 'true', 'yes', {status: isOrig ? 'said' : 'derived', hopCount: 1, path: [dispSrc, dispDst], premiseIds: [directArc.edge.id], ruleId: isOrig ? null : 'schema.connected_symmetric', proofSteps: stepsOf([directArc.edge])})]}
     }
-    if (negDirect || (closedWorld && bothInGraph)) {
+    if (negDirect || (closedWorld && !capped && bothInGraph)) {
       const ev = negDirect ? [negDirect] : (hopRes?.edges ?? connFacts.filter(f => f.args.includes(src) || f.args.includes(dst)).slice(0, 4))
       return graphNo('dc.dir.no', 'connected_to', ev, negDirect ? null : 'schema.connected_non_transitive', {graphMode: 'direct_edge', status: negDirect ? 'said' : 'derived'})
     }
@@ -137,49 +114,33 @@ function solveGraphConnectivity({factList, declaredEntities, query, dispOf, clos
   }
 
   if (directArc) {
-    const isOrig = directArc.edge.args[0] === src
-    const predOut = explicitPath || query.pred === 'reachable' ? 'reachable' : 'connected_to'
-    return {
-      unknown: false, doubts: [],
-      conclusions: [makeConc('dc.conn.direct', predOut, [src, dst], [dispSrc, dispDst], 'true', 'yes', {
-        status: isOrig ? 'said' : 'derived', hopCount: 1, weightCost: weightRes?.cost ?? directArc.weight,
-        path: [dispSrc, dispDst], minHopPath: [dispSrc, dispDst], minWeightPath: weightRes ? weightRes.nodes.map(dispOf) : [dispSrc, dispDst],
-        premiseIds: [directArc.edge.id], ruleId: isOrig ? null : 'schema.connected_symmetric', proofSteps: stepsOf([directArc.edge])
-      })]
-    }
+    const isOrig = directArc.edge.args[0] === src, predOut = explicitPath || query.pred === 'reachable' ? 'reachable' : 'connected_to'
+    return {unknown: false, doubts: [], conclusions: [makeConc('dc.conn.direct', predOut, [src, dst], [dispSrc, dispDst], 'true', 'yes', {status: isOrig ? 'said' : 'derived', hopCount: 1, ...(directArc.hasWeight ? {weightCost: directArc.weight} : {}), path: [dispSrc, dispDst], minHopPath: [dispSrc, dispDst], premiseIds: [directArc.edge.id], ruleId: isOrig ? null : 'schema.connected_symmetric', proofSteps: stepsOf([directArc.edge])})]}
   }
 
   if (hopRes && hopRes.hops >= 2) {
-    const dispPath = hopRes.nodes.map(dispOf)
-    const dispVia = dispPath.slice(1, -1)
+    const dispPath = hopRes.nodes.map(dispOf), dispVia = dispPath.slice(1, -1)
     const [pIds, steps] = [hopRes.edges.map(e => e.id), stepsOf(hopRes.edges)]
     if (explicitPath || query.pred === 'reachable') {
-      return {
-        unknown: false, doubts: [],
-        conclusions: [makeConc('dc.reach.yes', 'reachable', [src, dst], [dispSrc, dispDst], 'true', 'yes', {
-          graphMode: 'reachable_path', hopCount: hopRes.hops, weightCost: weightRes?.cost ?? hopRes.hops,
-          path: dispPath, via: dispVia, premiseIds: pIds, ruleId: 'schema.reachable_transitive', proofSteps: steps
-        })]
-      }
+      return {unknown: false, doubts: [], conclusions: [makeConc('dc.reach.yes', 'reachable', [src, dst], [dispSrc, dispDst], 'true', 'yes', {graphMode: 'reachable_path', hopCount: hopRes.hops, path: dispPath, via: dispVia, premiseIds: pIds, ruleId: 'schema.reachable_transitive', proofSteps: steps})]}
     }
-    const isDirectFalse = closedWorld || Boolean(negDirect) || blocked.has(`${src}|${dst}`)
+    const isDirectFalse = (closedWorld && !capped) || Boolean(negDirect)
     const dirTruth = isDirectFalse ? 'false' : 'unknown'
-    const twoReply = `Not directly; through ${dispVia.join(' → ')}, yes.`
     const cReach = makeConc('dc.two.reach', 'reachable', [src, dst], [dispSrc, dispDst], 'true', 'yes', {
-      twoReadings: true, directTruth: dirTruth, reachableTruth: 'true', hopCount: hopRes.hops, weightCost: weightRes?.cost ?? hopRes.hops,
-      path: dispPath, via: dispVia, renderedReply: twoReply, premiseIds: pIds, ruleId: 'schema.reachable_transitive', proofSteps: steps
+      twoReadings: true, directTruth: dirTruth, reachableTruth: 'true', hopCount: hopRes.hops,
+      path: dispPath, via: dispVia, premiseIds: pIds, ruleId: 'schema.reachable_transitive', proofSteps: steps
     })
     const cDirect = makeConc('dc.two.direct', 'connected_to', [src, dst], [dispSrc, dispDst], dirTruth, isDirectFalse ? 'no' : 'unknown', {
-      twoReadings: true, directTruth: dirTruth, reachableTruth: 'true', renderedReply: twoReply,
-      graphMode: 'direct_edge', premiseIds: pIds, ruleId: 'schema.connected_non_transitive', proofSteps: steps
+      twoReadings: true, directTruth: dirTruth, reachableTruth: 'true',
+      graphMode: 'direct_edge', premiseIds: negDirect ? [negDirect.id, ...pIds] : pIds, ruleId: 'schema.connected_non_transitive', proofSteps: negDirect ? stepsOf([negDirect, ...hopRes.edges]) : steps
     })
     return {
       unknown: false, conclusions: [cReach, cDirect],
       doubts: [{
         id: 'dd.two_readings.1', kind: 'two_readings', pred: 'connected_to', args: [src, dst], displayArgs: [dispSrc, dispDst],
-        directTruth: dirTruth, reachableTruth: 'true', via: dispVia, path: dispPath,
+        subject: dispSrc, object: dispDst, directTruth: dirTruth, reachableTruth: 'true', via: dispVia, path: dispPath,
         directConclusionId: cDirect.id, reachableConclusionId: cReach.id,
-        candidates: [isDirectFalse ? 'direct connection (no)' : 'direct connection (unknown)', `path through ${dispVia.join(' → ')} (yes)`], reply: twoReply
+        candidates: [isDirectFalse ? 'direct connection (no)' : 'direct connection (unknown)', `path through ${dispVia.join(' → ')} (yes)`]
       }]
     }
   }
@@ -192,9 +153,19 @@ function solveGraphConnectivity({factList, declaredEntities, query, dispOf, clos
     }
   }
 
-  if (!bothInGraph) return {conclusions: [], doubts: [], unknown: true}
-  const ev = negDirect ? [negDirect] : connFacts.filter(f => f.args.includes(src) || f.args.includes(dst)).slice(0, 4)
-  return graphNo('dc.conn.no', explicitPath || query.pred === 'reachable' ? 'reachable' : 'connected_to', ev, negDirect ? null : 'schema.graph_disconnected', {status: negDirect ? 'said' : 'derived'})
+  if (explicitPath || query.pred === 'reachable') {
+    if (isCompleteGraphForPath) {
+      const ev = connFacts.filter(f => f.args.includes(src) || f.args.includes(dst)).slice(0, 4)
+      return graphNo('dc.conn.no', 'reachable', ev, 'schema.graph_disconnected', {status: 'derived'})
+    }
+    return {conclusions: [], doubts: [], unknown: true}
+  }
+  if (negDirect) return graphNo('dc.conn.no', 'connected_to', [negDirect], null, {status: 'said'})
+  if (isCompleteGraphForPath) {
+    const ev = connFacts.filter(f => f.args.includes(src) || f.args.includes(dst)).slice(0, 4)
+    return graphNo('dc.conn.no', 'connected_to', ev, 'schema.graph_disconnected', {status: 'derived'})
+  }
+  return {conclusions: [], doubts: [], unknown: true}
 }
 
 export const datalogStrategy = Object.freeze({
@@ -207,17 +178,13 @@ export const datalogStrategy = Object.freeze({
     const fulfilled = new Set((input.needs ?? []).map(n => (typeof n === 'string' ? n : `${n.pred}:${normId(n.term)}`)))
     const displayMap = new Map(Object.entries(input.options?.displayLabels ?? {}).map(([k, v]) => [normId(k), String(v)]))
     const dispOf = k => displayMap.get(normId(k)) || k
-
-    const factMap = new Map()
-    const byId = new Map()
-    const nonUnivFacts = []
+    const factMap = new Map(), byId = new Map(), nonUnivFacts = []
     let derivedSeq = 0
 
     for (let i = 0; i < (input.facts ?? []).length; i++) {
       const rf = input.facts[i]
       if (!rf?.pred) continue
-      const pred = normId(rf.pred)
-      const args = (rf.args ?? []).map(normId)
+      const pred = normId(rf.pred), args = (rf.args ?? []).map(normId)
       const dArgs = Array.isArray(rf.displayArgs) ? rf.displayArgs.map(String) : args.map(String)
       args.forEach((a, idx) => { if (a && dArgs[idx] && !displayMap.has(a)) displayMap.set(a, dArgs[idx]) })
       const rec = {
@@ -233,8 +200,7 @@ export const datalogStrategy = Object.freeze({
       else if (!factMap.has(atomKey(pred, args, rec.negated))) factMap.set(atomKey(pred, args, rec.negated), rec)
     }
 
-    const univRules = []
-    const nonUnivRules = []
+    const univRules = [], nonUnivRules = []
     for (let i = 0; i < (input.rules ?? []).length; i++) {
       const r = input.rules[i]
       if (!r?.head || !Array.isArray(r.body) || !r.body.length) continue
@@ -365,7 +331,7 @@ export const datalogStrategy = Object.freeze({
 
     const qPred = normId(q.pred)
     if (['connected_to', 'reachable', 'neighbor_count', 'min_hops', 'min_weight'].includes(qPred)) {
-      return {...solveGraphConnectivity({factList: [...allFacts, ...nonUnivFacts], declaredEntities: input.declaredEntities, query: {...q, pred: qPred}, dispOf, closedWorld}), needs: [], trace}
+      return {...solveGraphConnectivity({factList: [...allFacts, ...nonUnivFacts], declaredEntities: input.declaredEntities, query: {...q, pred: qPred}, dispOf, closedWorld, capped}), needs: [], trace}
     }
 
     const qArgs = (q.args ?? []).map(a => (isVar(a) ? a : normId(a)))
@@ -376,17 +342,33 @@ export const datalogStrategy = Object.freeze({
 
     if (openIdx >= 0) {
       const hits = allFacts.filter(f => !f.negated && f.pred === qPred && f.args.length === qArgs.length && qArgs.every((qa, idx) => idx === openIdx || qa === f.args[idx]))
-      if (hits.length > 0) {
+      const contested = hits.filter(h => factMap.has(atomKey(qPred, h.args, true)))
+      const uncontested = hits.filter(h => !factMap.has(atomKey(qPred, h.args, true)))
+      if (contested.length > 0 && uncontested.length === 0) {
+        const negC = factMap.get(atomKey(qPred, contested[0].args, true))
+        const [cPos, cNeg] = [collectProofChain(contested[0], byId, dispOf), collectProofChain(negC, byId, dispOf)]
+        return {
+          unknown: false, needs: [], trace, doubts: [{id: 'dd.contradiction.open', kind: 'contradiction', pred: qPred, args: contested[0].args, candidates: ['true', 'false']}],
+          conclusions: [makeConc('dc.contra.open', qPred, contested[0].args, contested[0].displayArgs, 'contradiction', 'contradiction', {
+            premiseIds: [...new Set([...cPos.basePremiseIds, ...cNeg.basePremiseIds])], ruleId: 'schema.contradiction',
+            proofSteps: [...cPos.proofSteps, ...cNeg.proofSteps], sources: [...new Set([contested[0].source, negC.source])]
+          })]
+        }
+      }
+      if (uncontested.length > 0) {
         const byVal = new Map()
-        for (const h of hits) if (!byVal.has(h.args[openIdx])) byVal.set(h.args[openIdx], h)
+        for (const h of uncontested) if (!byVal.has(h.args[openIdx])) byVal.set(h.args[openIdx], h)
         const distinctAtoms = [...byVal.values()]
         const distinctVals = distinctAtoms.map(h => h.displayArgs[openIdx] || dispOf(h.args[openIdx]))
         const primaryChain = collectProofChain(distinctAtoms[0], byId, dispOf)
-        const doubts = distinctVals.length > 1 ? [{
-          id: 'dd.multi_holder.1', kind: 'multi_holder', pred: qPred, args: qArgs, spanLabel: q.displayArgs?.[1 - openIdx] || dispOf(qArgs[1 - openIdx] || ''),
-          candidates: distinctVals, holders: distinctAtoms.map(a => ({value: a.displayArgs[openIdx] || dispOf(a.args[openIdx]), source: a.source, id: a.id})),
-          reply: `Multiple valid records found: ${distinctVals.join('; ')}.`
-        }] : []
+        const doubts = [
+          ...(distinctVals.length > 1 ? [{
+            id: 'dd.multi_holder.1', kind: 'multi_holder', pred: qPred, args: qArgs, spanLabel: q.displayArgs?.[1 - openIdx] || dispOf(qArgs[1 - openIdx] || ''),
+            candidates: distinctVals, holders: distinctAtoms.map(a => ({value: a.displayArgs[openIdx] || dispOf(a.args[openIdx]), source: a.source, id: a.id})),
+            reply: `Multiple valid records found: ${distinctVals.join('; ')}.`
+          }] : []),
+          ...(contested.length > 0 ? [{id: 'dd.contradiction.open', kind: 'contradiction', pred: qPred, args: contested[0].args, candidates: ['true', 'false']}] : [])
+        ]
         return {
           unknown: false, needs: [], doubts, trace,
           conclusions: [makeConc('dc.open.1', qPred, distinctAtoms[0].args, distinctAtoms[0].displayArgs, 'true', 'value', {
@@ -401,20 +383,25 @@ export const datalogStrategy = Object.freeze({
     } else {
       const [posHit, negHit] = [factMap.get(atomKey(qPred, qArgs, false)), factMap.get(atomKey(qPred, qArgs, true))]
       const dispQArgs = qArgs.map((a, i) => q.displayArgs?.[i] || dispOf(a))
-      if (posHit && negHit) {
-        const [cPos, cNeg] = [collectProofChain(posHit, byId, dispOf), collectProofChain(negHit, byId, dispOf)]
+      let exChain = null, exContraNeg = null
+      if (qArgs.length === 2 && Boolean(q.qualifiers?.existentialObject)) {
+        const witness = allFacts.find(f => !f.negated && f.pred === qPred && f.args.length === 2 && f.args[0] === qArgs[0] && factMap.has(atomKey('is_a', [f.args[1], qArgs[1]], false)))
+        if (witness) {
+          exChain = {status: witness.status, source: witness.source, chain: mergeProofChains([collectProofChain(witness, byId, dispOf), collectProofChain(factMap.get(atomKey('is_a', [witness.args[1], qArgs[1]], false)), byId, dispOf)])}
+          exContraNeg = factMap.get(atomKey(qPred, [qArgs[0], witness.args[1]], true)) || null
+        }
+      }
+      if ((posHit || exChain) && (negHit || exContraNeg)) {
+        const cPos = posHit ? collectProofChain(posHit, byId, dispOf) : exChain.chain
+        const effNeg = negHit || exContraNeg
+        const cNeg = collectProofChain(effNeg, byId, dispOf)
         return {
           unknown: false, needs: [], trace, doubts: [{id: 'dd.contradiction.1', kind: 'contradiction', pred: qPred, args: qArgs, candidates: ['true', 'false']}],
           conclusions: [makeConc('dc.contra.1', qPred, qArgs, dispQArgs, 'contradiction', 'contradiction', {
-            premiseIds: [...new Set([...cPos.basePremiseIds, ...cNeg.basePremiseIds])], ruleId: posHit.ruleId || negHit.ruleId || 'schema.contradiction',
-            proofSteps: [...cPos.proofSteps, ...cNeg.proofSteps], sources: [...new Set([posHit.source, negHit.source])]
+            premiseIds: [...new Set([...cPos.basePremiseIds, ...cNeg.basePremiseIds])], ruleId: posHit?.ruleId || effNeg?.ruleId || 'schema.contradiction',
+            proofSteps: [...cPos.proofSteps, ...cNeg.proofSteps], sources: [...new Set([posHit?.source || exChain?.source, effNeg.source].filter(Boolean))]
           })]
         }
-      }
-      let exChain = null
-      if (!posHit && !negHit && qArgs.length === 2) {
-        const witness = allFacts.find(f => !f.negated && f.pred === qPred && f.args.length === 2 && f.args[0] === qArgs[0] && factMap.has(atomKey('is_a', [f.args[1], qArgs[1]], false)))
-        if (witness) exChain = {status: witness.status, chain: mergeProofChains([collectProofChain(witness, byId, dispOf), collectProofChain(factMap.get(atomKey('is_a', [witness.args[1], qArgs[1]], false)), byId, dispOf)])}
       }
       const decided = q.negated ? (negHit ? {hit: negHit, truth: 'true'} : posHit ? {hit: posHit, truth: 'false'} : exChain ? {ex: exChain, truth: 'false'} : null) : (posHit ? {hit: posHit, truth: 'true'} : negHit ? {hit: negHit, truth: 'false'} : exChain ? {ex: exChain, truth: 'true'} : null)
       if (decided) {
@@ -435,7 +422,7 @@ export const datalogStrategy = Object.freeze({
     if (partialAtom || partialRule) {
       return {unknown: true, needs: [], trace, conclusions: [], doubts: [{id: 'dd.quant.1', kind: 'non_universal_quantifier', pred: qPred, args: qArgs, premiseIds: partialAtom ? [partialAtom.id] : [], ruleId: partialRule ? partialRule.id : null}]}
     }
-    if (closedWorld && openIdx < 0) {
+    if (closedWorld && !capped && openIdx < 0) {
       const truth = q.negated ? 'true' : 'false'
       return {unknown: false, needs: [], doubts: [], trace, conclusions: [makeConc('dc.cwa.1', qPred, qArgs, qArgs.map((a, i) => q.displayArgs?.[i] || dispOf(a)), truth, truth === 'true' ? 'yes' : 'no', {ruleId: 'schema.closed_world_negation', sources: ['closed_world']})]}
     }

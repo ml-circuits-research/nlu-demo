@@ -894,6 +894,9 @@ export async function runCognitiveTurn({
       ...(o.resolvedOfferId ? {resolvedOfferId: o.resolvedOfferId} : {}),
       ...(o.originalHints ? {originalHints: o.originalHints} : {}),
       ...(o.resolutions ? {resolutions: o.resolutions} : {}),
+      ...(o.guardrailBlocked ? {guardrailBlocked: true} : {}),
+      ...(o.guardDiagnostic ? {guardDiagnostic: o.guardDiagnostic} : {}),
+      ...(o.farewellGuardActed ? {farewellGuardActed: true} : {}),
       ...(o.reason ? {reason: o.reason} : {})
     })),
     citations: [...allCitations],

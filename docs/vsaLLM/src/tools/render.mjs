@@ -51,6 +51,37 @@ export function appendCleanParenthetical(leadSentence, noteText) {
   return `${withoutEndDot} (${cleanNote}).`
 }
 
+export function conjugate3sgVerbPhrase(rawVp) {
+  const s = String(rawVp ?? '').trim()
+  if (!s) return ''
+  const parts = s.split(/\s+/)
+  const v = parts[0].toLowerCase()
+  let conj = v
+  if (v === 'have') conj = 'has'
+  else if (v === 'be') conj = 'is'
+  else if (v === 'do') conj = 'does'
+  else if (v === 'go') conj = 'goes'
+  else if (/[^aeiou]y$/i.test(v)) conj = `${v.slice(0, -1)}ies`
+  else if (/(?:s|sh|ch|x|z)$/i.test(v)) conj = `${v}es`
+  else if (!v.endsWith('s')) conj = `${v}s`
+  return [conj, ...parts.slice(1)].join(' ')
+}
+
+// Canonical single-source `two_readings` formatter (`Astra §2`):
+//   - Open world (`directTruth === 'unknown'`): "I know a path through B, though I don't know whether A and C are directly connected."
+//   - Closed world or explicit `!connected_to(A, C)` (`directTruth === 'false'`): "Not directly; through B, yes."
+export function formatTwoReadingsReply({subject = '', object = '', viaNodes = [], directTruth = 'unknown'} = {}) {
+  const viaStr = (viaNodes ?? []).join(' → ')
+  if (directTruth === 'false') {
+    return `Not directly; through ${viaStr}, yes.`
+  }
+  const sClean = cleanRenderedEntityName(subject)
+  const oClean = cleanRenderedEntityName(object)
+  return sClean && oClean
+    ? `I know a path through ${viaStr}, though I don't know whether ${sClean} and ${oClean} are directly connected.`
+    : `I know a path through ${viaStr}, though I don't know whether they are directly connected.`
+}
+
 function ensureAbstentionPrefix(text) {
   const s = String(text ?? '').trim()
   if (!s) return "I don't know — I don't have enough evidence to determine that."
@@ -130,7 +161,16 @@ export function executeReasonRender(call, {reasonState, workingMemory, resolveWi
     const doubt = (workingMemory?.doubts ?? []).find(d => d.id === targetId)
     if (doubt) {
       if (doubt.kind === 'two_readings') {
-        const reply = format === 'explain' && doubt.explanation ? doubt.explanation : doubt.reply || `Not directly; through ${(doubt.via ?? []).join(' → ')}, yes.`
+        const baseLead = formatTwoReadingsReply({
+          subject: doubt.subject || doubt.displayArgs?.[0] || '',
+          object: doubt.object || doubt.displayArgs?.[1] || '',
+          viaNodes: doubt.via ?? [],
+          directTruth: doubt.directTruth || 'unknown'
+        })
+        const reply =
+          format === 'explain' && doubt.premisesText
+            ? appendCleanParenthetical(baseLead, doubt.premisesText)
+            : baseLead
         return {
           status: 'found',
           count: 2,
@@ -234,8 +274,15 @@ export function executeReasonRender(call, {reasonState, workingMemory, resolveWi
 
 function renderWorkingMemoryConclusion(conc, format, focus) {
   const sources = conc.sources ?? []
-  if (conc.twoReadings && (conc.shortAnswer || conc.explanation)) {
-    const reply = format === 'explain' && conc.explanation ? conc.explanation : conc.shortAnswer || conc.explanation
+  if (conc.twoReadings) {
+    const baseLead = formatTwoReadingsReply({
+      subject: conc.subject || '',
+      object: conc.object || '',
+      viaNodes: conc.viaNodes ?? [],
+      directTruth: conc.directTruth || 'unknown'
+    })
+    const premStr = (conc.premises ?? []).map(s => String(s).replace(/\s*\[[^\]]+\]$/, '').trim()).filter(Boolean).join('; ')
+    const reply = format === 'explain' && premStr ? appendCleanParenthetical(baseLead, premStr) : baseLead
     return {
       status: 'found',
       count: 2,
@@ -366,6 +413,26 @@ function renderSolverVerdict(v, targetId, format, focus) {
   const subj = cleanRenderedEntityName(v.displaySubject || v.subject || '')
   const obj = cleanRenderedEntityName(v.displayObject || v.object || '')
 
+  if (v.twoReadings && Array.isArray(v.viaNodes) && v.viaNodes.length > 0 && v.graphMode !== 'direct_edge' && v.graphMode !== 'reachable_path') {
+    const lead = formatTwoReadingsReply({
+      subject: subj,
+      object: obj,
+      viaNodes: v.viaNodes,
+      directTruth: v.directTruth || 'unknown'
+    })
+    const reply = format === 'explain' && stepsText ? appendCleanParenthetical(lead, stepsText) : lead
+    return {
+      status: 'found',
+      count: 2,
+      items: [v],
+      selectedRef: targetId,
+      sources: v.sources ?? ['session'],
+      focus: focus || subj,
+      origin: 'tool.reason-render',
+      reply
+    }
+  }
+
   if (v.verdict === 'contradiction' || v.verdict === 'conflict') {
     const reply = stepsText
       ? `Those premises conflict: ${stepsText}.`
@@ -450,21 +517,6 @@ function renderSolverVerdict(v, targetId, format, focus) {
     }
   }
 
-  if (v.twoReadings && Array.isArray(v.viaNodes) && v.viaNodes.length > 0 && v.graphMode !== 'direct_edge' && v.graphMode !== 'reachable_path') {
-    const lead = v.renderedReply || `Not directly; through ${v.viaNodes.join(' → ')}, yes.`
-    const reply = format === 'explain' && stepsText ? appendCleanParenthetical(lead, stepsText) : lead
-    return {
-      status: 'found',
-      count: 2,
-      items: [v],
-      selectedRef: targetId,
-      sources: v.sources ?? ['session'],
-      focus: focus || subj,
-      origin: 'tool.reason-render',
-      reply
-    }
-  }
-
   const yn = v.verdict === 'yes' ? 'Yes' : 'No'
   let reply = `${yn}.`
   if (v.negatedClaimEvaluated && subj && obj) {
@@ -479,6 +531,8 @@ function renderSolverVerdict(v, targetId, format, focus) {
   } else if (subj && obj) {
     if (v.rel === 'capable_of') {
       reply = v.verdict === 'yes' ? `Yes, ${subj} can ${obj}.` : `No, ${subj} cannot ${obj}.`
+    } else if (v.rel === 'does_vp') {
+      reply = v.verdict === 'yes' ? `Yes, ${subj} ${conjugate3sgVerbPhrase(obj)}.` : `No, ${subj} does not ${obj}.`
     } else if (v.rel === 'is_a') {
       const artObj = withIndefiniteArticle(obj)
       reply = v.verdict === 'yes' ? `Yes, ${subj} is ${artObj}.` : `No, ${subj} is not ${artObj}.`
@@ -494,10 +548,12 @@ function renderSolverVerdict(v, targetId, format, focus) {
             : `Yes, ${subj} is connected to ${obj}.`
       } else if (v.graphMode === 'direct_edge') {
         reply = `No, ${subj} is not directly connected to ${obj}.`
-      } else {
+      } else if (v.asksDistance || v.graphMode === 'reachable_path' || v.ruleId === 'schema.graph_disconnected') {
         reply = v.asksDistance
           ? `No, there is no path between ${subj} and ${obj} (unreachable).`
           : `No, there is no path between ${subj} and ${obj}.`
+      } else {
+        reply = `No, ${subj} is not connected to ${obj}.`
       }
     } else if (v.rel === 'kinship') {
       const roleWord = v.prop || 'related'

@@ -890,6 +890,34 @@ async function resolveSyntacticToldFact({
     }
   }
 
+  // Guard `field === 'name'` against non-naming action/preference clauses ("I study plants.", "I water plants.")
+  // where `fieldHint === 'name'` was mis-predicted without `"my/your name"` or `be`/`call`/`name` verb (`Opus §1`).
+  if (
+    resolvedField === 'name' &&
+    !resolvedRole &&
+    subjInfo.attributeField !== 'name' &&
+    !clause.isFragment &&
+    !['be', 'call', 'name'].includes(clause.verbLemma || '')
+  ) {
+    const vProf = clause.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(clause.verbLemma) : null
+    if (vProf?.isPreferenceOrEnjoyment) {
+      resolutions.push({slot: 'field', from: 'name', to: 'preference', evidence: 'strong:preference-verb-replaces-mispredicted-name'})
+      resolvedField = 'preference'
+    } else {
+      resolutions.push({slot: 'field', from: 'name', to: '', evidence: 'strong:non-naming-verb-rejects-name-slot'})
+      resolvedField = ''
+    }
+  } else if (
+    resolvedField === 'name' &&
+    !resolvedRole &&
+    subjInfo.attributeField !== 'name' &&
+    !['call', 'name'].includes(clause.verbLemma || '') &&
+    /^[a-z]/.test(String(resolvedValue ?? '').trim())
+  ) {
+    resolutions.push({slot: 'field', from: 'name', to: '', evidence: 'strong:lowercase-common-word-not-personal-name'})
+    resolvedField = ''
+  }
+
   const semanticCategory =
     sem.category && sem.category !== 'other' && sem.category !== 'unknown'
       ? sem.category
@@ -1719,6 +1747,22 @@ export async function executeSessionRemember(
       origin: 'tool.session-remember'
     }
   }
+  if (field === 'name' && !role && /^[a-z]/.test(String(value ?? '').trim())) {
+    const rProj = Array.isArray(reading) && reading.length ? projectPartReading(reading) : null
+    const hasExplicitNameIntro =
+      rProj?.clauses?.some(
+        cl =>
+          ['call', 'name'].includes(cl.verbLemma || '') ||
+          parseSubjectOwnerAndAliases(cl.subjectNP).attributeField === 'name'
+      ) ?? false
+    if (!hasExplicitNameIntro) {
+      return {
+        status: 'rejected',
+        reason: 'lowercase-common-noun-not-personal-name',
+        origin: 'tool.session-remember'
+      }
+    }
+  }
 
   const parsedQty =
     resolved.quantityFromKb ??
@@ -2379,11 +2423,23 @@ async function refineRecallSubslotFromReading(
 }
 
 export async function executeSessionRecall(call, {sessionState, resolveWireText, turnIndex = 0, reading = [], kb = null}) {
-  const subject = strip(call.args?.subject ?? 'party.user', 'party.') || 'user'
+  let subject = strip(call.args?.subject ?? 'party.user', 'party.') || 'user'
   const rawField = strip(call.args?.field ?? '', 'field.')
   let role = call.args?.role && call.args.role !== 'arg.none' ? resolveWireText(call.args.role) : ''
   if (role && (isInvalidRoleSpan(role) || Object.hasOwn(PERSONAL_ATTRIBUTE_NOUNS, cleanRoleKey(role)))) {
     role = ''
+  }
+
+  const recallResolutions = []
+  const proj = projectPartReading(reading)
+  if (Array.isArray(reading) && reading.length > 0) {
+    if (proj.hasFirstPerson && !proj.hasSecondPerson && subject === 'assistant') {
+      recallResolutions.push({slot: 'subject', from: 'party.assistant', to: 'party.user', evidence: 'strong:first-person-query-recalls-user'})
+      subject = 'user'
+    } else if (proj.hasSecondPerson && !proj.hasFirstPerson && subject === 'user' && rawField === 'name') {
+      recallResolutions.push({slot: 'subject', from: 'party.user', to: 'party.assistant', evidence: 'strong:second-person-name-query-recalls-assistant'})
+      subject = 'assistant'
+    }
   }
 
   const allUnified = unifiedActiveFacts(sessionState, kb).filter(f => f.subject === subject)
@@ -2392,7 +2448,6 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
   let hasPersonalPronounOrPossessive = subject === 'assistant'
   let hasBookingQueryCue = false
 
-  const proj = projectPartReading(reading)
   const qClauses = proj.clauses
   const contentWordsLow = proj.contentWords.map(cw => cw.low.replace(/(?:'s|’s)$/u, ''))
   if (proj.hasFirstPerson || proj.hasSecondPerson) {
@@ -2560,6 +2615,7 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
       subject,
       field,
       role: cleanRoleLabel,
+      ...(recallResolutions.length ? {resolutions: recallResolutions} : {}),
       origin: 'tool.session-recall',
       reply: abstentionBody
     }

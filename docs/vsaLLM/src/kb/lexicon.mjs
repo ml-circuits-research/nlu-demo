@@ -122,11 +122,19 @@ export const CURRENCY_LEXICON = Object.freeze({
 // Open-class adjective synonym/antonym equivalence is resolved dynamically by `knowledgeBase`
 // against `k.words.*.sense` (`opposite` / `synonym`) in `knowledge.language` + `commonsense`.
 const LEARNED_COMPARATIVE_OPPOSITES = new Map()
+const VERIFIED_ADJECTIVE_BASES = new Set()
+
+export function registerVerifiedAdjectiveBase(base) {
+  const clean = String(base ?? '').trim().toLowerCase()
+  if (clean) VERIFIED_ADJECTIVE_BASES.add(clean)
+}
 
 export function registerComparativeOpposite(baseA, baseB) {
   const a = String(baseA ?? '').trim().toLowerCase()
   const b = String(baseB ?? '').trim().toLowerCase()
   if (!a || !b || a === b) return
+  VERIFIED_ADJECTIVE_BASES.add(a)
+  VERIFIED_ADJECTIVE_BASES.add(b)
   if (!LEARNED_COMPARATIVE_OPPOSITES.has(a)) LEARNED_COMPARATIVE_OPPOSITES.set(a, new Set())
   if (!LEARNED_COMPARATIVE_OPPOSITES.has(b)) LEARNED_COMPARATIVE_OPPOSITES.set(b, new Set())
   LEARNED_COMPARATIVE_OPPOSITES.get(a).add(b)
@@ -167,27 +175,39 @@ export function lookupComparativeAxis(rawWord, rel = 'more_than') {
       signByAxis: {[spec.axis]: effSign},
       label: clean,
       inverse: spec.inverse,
+      verifiedAdjective: true,
       baseCandidates: [clean]
     }
   }
 
   let degMult = 1
   let core = clean
+  let hasAnalyticDegree = false
   if (clean.startsWith('more ') || clean.startsWith('most ')) {
     core = clean.slice(5).trim()
     degMult = 1
+    hasAnalyticDegree = true
   } else if (clean.startsWith('less ')) {
     core = clean.slice(5).trim()
     degMult = -1
+    hasAnalyticDegree = true
   } else if (clean.startsWith('least ')) {
     core = clean.slice(6).trim()
     degMult = -1
+    hasAnalyticDegree = true
   }
 
   const baseCandidates = extractComparativeCandidates(core)
+  const verifiedAdjective = Boolean(
+    hasAnalyticDegree ||
+      Object.hasOwn(IRREGULAR_COMPARATIVE_BASES, core) ||
+      baseCandidates.some(c => VERIFIED_ADJECTIVE_BASES.has(c) || LEARNED_COMPARATIVE_OPPOSITES.has(c))
+  )
   const base =
     baseCandidates.find(c => c !== core && LEARNED_COMPARATIVE_OPPOSITES.has(c)) ||
     baseCandidates.find(c => LEARNED_COMPARATIVE_OPPOSITES.has(c)) ||
+    baseCandidates.find(c => c !== core && VERIFIED_ADJECTIVE_BASES.has(c)) ||
+    baseCandidates.find(c => VERIFIED_ADJECTIVE_BASES.has(c)) ||
     baseCandidates.find(c => c !== core) ||
     core
 
@@ -218,6 +238,7 @@ export function lookupComparativeAxis(rawWord, rel = 'more_than') {
     signByAxis,
     label: clean,
     inverse: firstOpp,
+    verifiedAdjective,
     base,
     baseCandidates
   }

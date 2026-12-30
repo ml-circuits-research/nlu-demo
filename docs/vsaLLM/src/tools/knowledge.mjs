@@ -291,6 +291,7 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
   }
 
   if (guardBlocked) {
+    const unblockedProbe = !batch.episodicBlocked && typeof kb?.get === 'function' ? kb.get(batch, field, direction) : null
     return {
       status: 'miss',
       count: 0,
@@ -299,6 +300,11 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
       subject: batch.query,
       reason: 'no-matching-kb-relation',
       guardrailBlocked: true,
+      guardDiagnostic: {
+        unblockedStatus: unblockedProbe?.status ?? 'miss',
+        unblockedBody: String(unblockedProbe?.body ?? ''),
+        unblockedValues: Array.isArray(unblockedProbe?.values) ? unblockedProbe.values : []
+      },
       origin: 'tool.knowledge-get',
       reply: NO_RELATION_ABSTENTION
     }
