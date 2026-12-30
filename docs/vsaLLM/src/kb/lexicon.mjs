@@ -1,102 +1,14 @@
-// Sourced Lexical, Comparative, Temporal, Measure-Verb & Relation Metadata for `knowledgeBase` (`src/kb/lexicon.mjs`).
-// Centralizes lexical semantic properties inside `knowledgeBase` (`AGENTS.md` §3):
-//   1. Measure-taking and story-delta verb valency (`isQuantitativeVerb`, `storyDeltaOfVerb`)
-//   2. Inverse comparative degree pairs & axes (`older/younger`, `taller/shorter`, `longer/shorter`,
-//      `heavier/lighter`, `faster/slower`, `earlier/later`, `before/after`, `more/fewer/less`,
-//      `larger/smaller`, `warmer/cooler`, `cheaper/pricier`)
-//   3. Calendar & core occupation fallback descriptions when full `commonsense.json.gz` is unloaded
-//   4. `knowledgeBase` field relation cues & English indefinite-article formatting (`"A spider has 8 legs."`)
+// Closed-Class Algebraic & Phonological Schemas for `knowledgeBase` (`src/kb/lexicon.mjs`).
+// Strictly closed-class grammatical/algebraic structures ONLY (`AGENTS.md` §3):
+//   1. Closed-class personal attribute slot head nouns & booking price-tier protocol labels
+//   2. ISO/CLDR currency symbols & unit aliases
+//   3. Inverse comparative degree morphology (`older/younger`, `taller/shorter`, `longer/shorter`, etc.)
+//   4. Closed-class `kb.*` protocol field relation cues & English indefinite-article `a`/`an` phonology
+//   5. Kinship relational composition algebra & 2D/3D spatial vector algebra
+// ZERO open-class word lists (occupations, pets, vehicles, foods, cuisines, venues, verbs, weekdays, months).
 // Browser-bundleable: zero node: imports.
 
-import {baseForms} from '../vendor/nlu/words.mjs'
-
 const freezeSet = list => Object.freeze(new Set(list))
-
-// Verbs whose primary complement or extent modifier denotes a measurable quantity, duration, distance, mass, or cost.
-export const MEASURE_CLAUSE_VERBS = freezeSet([
-  'stay', 'spend', 'last', 'take', 'run', 'walk', 'drive', 'ride', 'swim', 'hike', 'cycle',
-  'jog', 'row', 'paddle', 'fly', 'travel', 'sail', 'climb', 'measure', 'weigh', 'hold',
-  'contain', 'span', 'cover', 'have', 'log', 'record', 'stand', 'come', 'cost', 'pay',
-  'earn', 'save', 'buy', 'sell', 'eat', 'drink', 'give', 'lose', 'use', 'bake', 'pick',
-  'collect', 'carry', 'stretch', 'reach', 'rise', 'drop', 'score', 'wait', 'sleep', 'work'
-])
-
-// Story arithmetic state-transfer verb polarity (+1 initial stock / acquisition, -1 consumption / expenditure / transfer out).
-export const STORY_STOCK_VERBS = freezeSet([
-  'have', 'own', 'hold', 'start', 'begin', 'keep', 'carry'
-])
-
-export const STORY_GAIN_VERBS = freezeSet([
-  'buy', 'get', 'find', 'earn', 'receive', 'collect', 'bake', 'make', 'pick', 'gather',
-  'bring', 'win', 'save', 'pack', 'harvest', 'add', 'catch', 'grow', 'adopt', 'order'
-])
-
-export const STORY_LOSS_VERBS = freezeSet([
-  'spend', 'eat', 'give', 'lose', 'drop', 'sell', 'use', 'pay', 'drink', 'break',
-  'consume', 'donate', 'share', 'spill', 'waste', 'hand', 'lend', 'return', 'remove', 'burn'
-])
-
-export const DEPARTURE_OR_SCHEDULE_VERBS = freezeSet([
-  'leave', 'depart', 'start', 'begin', 'open', 'close', 'arrive', 'land', 'board',
-  'end', 'finish', 'meet', 'happen', 'occur', 'run', 'air', 'sail', 'fly', 'gather', 'schedule'
-])
-
-export const DURATION_CLAUSE_VERBS = freezeSet(['take', 'last', 'run'])
-
-export const RESIDENCE_OR_LOC_VERBS = freezeSet([
-  'live', 'reside', 'park', 'meet', 'happen', 'sit', 'stand', 'locate', 'hold', 'host',
-  'study', 'gather', 'base', 'take'
-])
-
-export const PREFERENCE_CLAUSE_VERBS = freezeSet([
-  'prefer', 'like', 'love', 'adore', 'fancy', 'favor', 'favour'
-])
-
-export const HOBBY_CLAUSE_VERBS = freezeSet([
-  'enjoy', 'play', 'practice', 'practise', 'collect', 'knit', 'paint', 'garden'
-])
-
-export const LIVELIHOOD_AS_VERBS = freezeSet([
-  'work', 'earn', 'serve', 'train', 'practice', 'practise', 'act', 'teach'
-])
-
-export const PET_OWNERSHIP_VERBS = freezeSet([
-  'have', 'own', 'keep', 'adopt', 'get', 'raise'
-])
-
-export const TIME_OF_DAY_TERMS = freezeSet([
-  'morning', 'mornings', 'afternoon', 'afternoons', 'evening', 'evenings', 'night', 'nights'
-])
-
-// Discourse meta-framing & relational shell nouns (Review 79 parameter resolution in `Execution`, `AGENTS.md`).
-export const FRAMING_AND_RELATIONAL_SHELL_NOUNS = freezeSet([
-  'path', 'paths', 'route', 'routes', 'connection', 'connections', 'link', 'links',
-  'relation', 'relations', 'relationship', 'relationships', 'fact', 'facts', 'rule', 'rules',
-  'premise', 'premises', 'sequence', 'sequences', 'event', 'events', 'statement', 'statements',
-  'claim', 'claims', 'above', 'following', 'preceding', 'story', 'context', 'node', 'nodes',
-  'agent', 'agents', 'object', 'objects', 'entity', 'entities', 'verdict', 'conclusion',
-  'true', 'false', 'unknown'
-])
-
-export const GENERIC_RULE_HEAD_NOUNS = freezeSet([
-  'thing', 'things', 'person', 'people', 'someone', 'anyone', 'everybody', 'everyone',
-  'something', 'anything', 'everything', 'one', 'ones', 'item', 'items', 'entity', 'entities', 'object', 'objects'
-])
-
-export const SELF_OP_ARITHMETIC_CUES = freezeSet([
-  'double', 'doubled', 'doubling', 'twice', 'square', 'squared', 'squaring'
-])
-
-export function isFramingOrShellNoun(raw) {
-  const clean = String(raw ?? '')
-    .trim()
-    .toLowerCase()
-    .replace(/^(?:the|a|an|this|that|these|those|all|only)\s+/i, '')
-    .replace(/[.,;:!?]+$/g, '')
-    .trim()
-  if (!clean) return false
-  return FRAMING_AND_RELATIONAL_SHELL_NOUNS.has(clean)
-}
 
 // Closed-class personal attribute slot head nouns ("My hobby is cycling" -> field: 'hobby', owner: self;
 // "My sister's job is nursing" -> field: 'work', owner: 'sister').
@@ -126,34 +38,6 @@ export const PERSONAL_ATTRIBUTE_NOUNS = Object.freeze({
   mood: 'feeling',
   feeling: 'feeling'
 })
-
-export const CORE_PET_TERMS = freezeSet([
-  'beagle', 'poodle', 'terrier', 'retriever', 'golden retriever', 'labrador', 'bulldog',
-  'collie', 'dachshund', 'spaniel', 'greyhound', 'husky', 'corgi', 'chihuahua', 'pug',
-  'shepherd', 'german shepherd', 'border collie', 'puppy', 'dog', 'hound',
-  'tabby', 'siamese', 'persian', 'maine coon', 'calico', 'tortoiseshell', 'kitten', 'cat',
-  'parakeet', 'canary', 'cockatiel', 'parrot', 'budgie', 'macaw',
-  'hamster', 'guinea pig', 'gerbil', 'ferret', 'rabbit', 'bunny', 'tortoise', 'turtle', 'goldfish'
-])
-
-export const VEHICLE_CLAUSE_VERBS = freezeSet(['drive'])
-
-export const CORE_VEHICLE_TERMS = freezeSet([
-  'car', 'truck', 'pickup', 'suv', 'sedan', 'hatchback', 'convertible', 'coupe', 'minivan', 'van',
-  'jeep', 'motorcycle', 'motorbike', 'scooter', 'moped', 'bicycle', 'mercedes', 'toyota', 'honda',
-  'ford', 'bmw', 'audi', 'volvo', 'subaru', 'tesla', 'chevy', 'chevrolet', 'nissan', 'mazda',
-  'volkswagen', 'porsche', 'lexus', 'hyundai', 'kia', 'fiat', 'renault', 'peugeot', 'jaguar'
-])
-
-export const BOOKING_ACTION_VERBS = freezeSet(['book', 'reserve', 'dine'])
-
-export const BOOKING_VENUE_TERMS = freezeSet([
-  'reservation', 'booking', 'table', 'hotel', 'guesthouse', 'restaurant', 'restaurants',
-  'bistro', 'brasserie', 'trattoria', 'pizzeria', 'steakhouse', 'diner', 'cafe', 'motel', 'inn',
-  'train', 'trains', 'flight', 'flights', 'taxi', 'cab', 'ticket', 'tickets', 'venue', 'attraction'
-])
-
-export const TOWN_AREA_TERMS = freezeSet(['north', 'south', 'east', 'west', 'centre', 'center', 'downtown', 'midtown', 'uptown'])
 
 export const PRICE_RANGE_TERMS = Object.freeze({
   cheap: 'cheap',
@@ -189,50 +73,6 @@ export function parseNarrativeTimeAnchor(raw) {
   if (/\btomorrow\b/.test(s)) return {rank: 60, label: 'tomorrow'}
   return null
 }
-
-export const CUISINE_STYLE_TERMS = freezeSet([
-  'african', 'american', 'asian', 'australian', 'austrian', 'barbecue', 'basque', 'belgian',
-  'bistro', 'brazilian', 'british', 'cambodian', 'cantonese', 'caribbean', 'catalan', 'chinese',
-  'corsican', 'creole', 'crossover', 'cuban', 'danish', 'dutch', 'english', 'eritrean',
-  'ethiopian', 'european', 'french', 'fusion', 'gastropub', 'german', 'greek', 'halal',
-  'hungarian', 'indian', 'indonesian', 'international', 'irish', 'italian', 'jamaican',
-  'japanese', 'korean', 'kosher', 'latin', 'lebanese', 'malaysian', 'mediterranean', 'mexican',
-  'modern', 'moroccan', 'nepalese', 'oriental', 'pakistani', 'persian', 'peruvian', 'polish',
-  'polynesian', 'portuguese', 'punjabi', 'romanian', 'russian', 'scandinavian', 'scottish',
-  'seafood', 'singaporean', 'spanish', 'sri lankan', 'steakhouse', 'swedish', 'swiss', 'thai',
-  'traditional', 'turkish', 'tuscan', 'vegan', 'vegetarian', 'venetian', 'vietnamese', 'welsh'
-])
-
-export const WEEKDAY_TERMS = freezeSet([
-  'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
-  'mondays', 'tuesdays', 'wednesdays', 'thursdays', 'fridays', 'saturdays', 'sundays',
-  'weekday', 'weekdays', 'weekend', 'weekends'
-])
-
-export const MONTH_TERMS = freezeSet([
-  'january', 'february', 'march', 'april', 'may', 'june',
-  'july', 'august', 'september', 'october', 'november', 'december'
-])
-
-// Core occupation fallback terms so unit tests without `commonsense.json.gz` still classify common trades;
-// with `commonsense.json.gz` loaded, `isSubkind(term, 'occupation' | 'worker' | 'professional', cs)` covers thousands.
-export const CORE_OCCUPATION_TERMS = freezeSet([
-  'architect', 'baker', 'barber', 'biologist', 'blacksmith', 'bookkeeper', 'botanist',
-  'builder', 'butcher', 'carpenter', 'cashier', 'chef', 'chemist', 'clerk', 'coach',
-  'composer', 'cook', 'counselor', 'curator', 'dancer', 'dentist', 'designer', 'detective',
-  'doctor', 'driver', 'economist', 'editor', 'electrician', 'engineer', 'farmer',
-  'firefighter', 'florist', 'gardener', 'geologist', 'goldsmith', 'grocer', 'historian',
-  'illustrator', 'inspector', 'interpreter', 'jeweler', 'journalist', 'judge', 'lawyer',
-  'lecturer', 'librarian', 'locksmith', 'machinist', 'mason', 'mathematician', 'mechanic',
-  'midwife', 'miner', 'musician', 'navigator', 'notary', 'nurse', 'optician', 'painter',
-  'paramedic', 'pharmacist', 'photographer', 'physician', 'physicist', 'pianist', 'pilot',
-  'plumber', 'poet', 'potter', 'printer', 'professor', 'programmer', 'psychologist',
-  'ranger', 'receptionist', 'reporter', 'researcher', 'roofer', 'sailor', 'scientist',
-  'sculptor', 'seamstress', 'shoemaker', 'singer', 'smith', 'soldier', 'surgeon',
-  'surveyor', 'tailor', 'teacher', 'technician', 'therapist', 'translator', 'tutor',
-  'typesetter', 'veterinarian', 'violinist', 'waiter', 'waitress', 'watchmaker', 'weaver',
-  'welder', 'writer'
-])
 
 export const CURRENCY_LEXICON = Object.freeze({
   euro: 'euro',
@@ -280,7 +120,7 @@ export const CURRENCY_LEXICON = Object.freeze({
 })
 
 // Canonical inverse comparative degree pairs & axes in `knowledgeBase` (Opus §3.5).
-// Note: polysemous comparatives such as `shorter` belong to BOTH `height` (inverse of `taller`)
+// Polysemous comparatives such as `shorter` belong to BOTH `height` (inverse of `taller`)
 // and `length` (inverse of `longer`), so qualitative comparative chains match either axis!
 export const COMPARATIVE_AXIS_DEFS = Object.freeze([
   {
@@ -297,9 +137,27 @@ export const COMPARATIVE_AXIS_DEFS = Object.freeze([
   },
   {
     axis: 'length',
-    pos: ['long', 'longer', 'longest', 'far', 'farther', 'farthest', 'further', 'furthest', 'wide', 'wider', 'widest', 'deep', 'deeper', 'deepest'],
-    neg: ['short', 'shorter', 'shortest', 'brief', 'briefer', 'briefest', 'close', 'closer', 'closest', 'near', 'nearer', 'nearest', 'narrow', 'narrower', 'narrowest', 'shallow', 'shallower', 'shallowest'],
-    canonicalInverse: {long: 'short', longer: 'shorter', longest: 'shortest', far: 'close', farther: 'closer', further: 'closer', wide: 'narrow', wider: 'narrower', deep: 'shallow', deeper: 'shallower', brief: 'long', briefer: 'longer', close: 'far', closer: 'farther', narrow: 'wide', narrower: 'wider'}
+    pos: ['long', 'longer', 'longest'],
+    neg: ['short', 'shorter', 'shortest', 'brief', 'briefer', 'briefest'],
+    canonicalInverse: {long: 'short', longer: 'shorter', longest: 'shortest', short: 'long', shorter: 'longer', shortest: 'longest', brief: 'long', briefer: 'longer', briefest: 'longest'}
+  },
+  {
+    axis: 'distance',
+    pos: ['far', 'farther', 'farthest', 'further', 'furthest'],
+    neg: ['close', 'closer', 'closest', 'near', 'nearer', 'nearest'],
+    canonicalInverse: {far: 'close', farther: 'closer', farthest: 'closest', further: 'closer', furthest: 'closest', close: 'far', closer: 'farther', closest: 'farthest', near: 'far', nearer: 'farther', nearest: 'farthest'}
+  },
+  {
+    axis: 'width',
+    pos: ['wide', 'wider', 'widest'],
+    neg: ['narrow', 'narrower', 'narrowest'],
+    canonicalInverse: {wide: 'narrow', wider: 'narrower', widest: 'narrowest', narrow: 'wide', narrower: 'wider', narrowest: 'widest'}
+  },
+  {
+    axis: 'depth',
+    pos: ['deep', 'deeper', 'deepest'],
+    neg: ['shallow', 'shallower', 'shallowest'],
+    canonicalInverse: {deep: 'shallow', deeper: 'shallower', deepest: 'shallowest', shallow: 'deep', shallower: 'deeper', shallowest: 'deepest'}
   },
   {
     axis: 'weight',
@@ -426,48 +284,19 @@ export function inverseComparativeOf(word) {
   return COMPARATIVE_BY_WORD.get(String(word ?? '').trim().toLowerCase())?.inverse ?? null
 }
 
-export function isQuantitativeVerb(lemma) {
-  const raw = String(lemma ?? '').trim().toLowerCase()
-  if (!raw) return false
-  return baseForms(raw).some(f => MEASURE_CLAUSE_VERBS.has(f))
-}
-
-export function storyDeltaOfVerb(lemma) {
-  const raw = String(lemma ?? '').trim().toLowerCase()
-  if (!raw) return null
-  const forms = baseForms(raw)
-  if (forms.some(f => STORY_LOSS_VERBS.has(f))) return {role: 'loss', sign: -1}
-  if (forms.some(f => STORY_GAIN_VERBS.has(f))) return {role: 'gain', sign: 1}
-  if (forms.some(f => STORY_STOCK_VERBS.has(f))) return {role: 'stock', sign: 1}
-  return null
-}
-
-// Sourced lexical relation cues for `knowledge-get` Relation Guard (Opus §3.7).
+// Closed-class protocol field relation cues for `knowledge-get` Relation Guard (Opus §3.7).
 export const KB_FIELD_LEXICAL_CUES = Object.freeze({
   'kb.capital': freezeSet(['capital', 'capitals', 'seat']),
   'kb.country': freezeSet(['country', 'countries', 'nation', 'where', 'located', 'part', 'continent', 'state', 'in']),
   'kb.population': freezeSet(['population', 'people', 'inhabitants', 'residents', 'many', 'populous', 'live', 'size']),
-  'kb.currency': freezeSet([
-    'currency', 'currencies', 'money', 'coin', 'coins', 'pay', 'paid', 'tender', 'banknote', 'spend',
-    ...Object.keys(CURRENCY_LEXICON)
-  ]),
+  'kb.currency': freezeSet(['currency', 'currencies', 'money', 'coin', 'coins', 'pay', 'paid', 'tender', 'banknote', 'spend']),
   'kb.legs': freezeSet(['leg', 'legs', 'foot', 'feet', 'limb', 'limbs', 'walk']),
   'kb.eats': freezeSet(['eat', 'eats', 'eating', 'diet', 'food', 'feed', 'feeds', 'prey', 'consume', 'herbivore', 'carnivore']),
   'kb.habitat': freezeSet(['habitat', 'habitats', 'live', 'lives', 'living', 'where', 'home', 'environment', 'found', 'dwell', 'native']),
-  'kb.sound': freezeSet(['sound', 'sounds', 'noise', 'call', 'calls', 'say', 'says', 'voice', 'cry', 'bark', 'meow', 'roar', 'chirp', 'moo']),
-  'kb.baby': freezeSet(['baby', 'babies', 'young', 'offspring', 'called', 'juvenile', 'infant', 'newborn', 'cub', 'calf', 'pup', 'kitten', 'chick']),
+  'kb.sound': freezeSet(['sound', 'sounds', 'noise', 'call', 'calls', 'say', 'says', 'voice', 'cry']),
+  'kb.baby': freezeSet(['baby', 'babies', 'young', 'offspring', 'called', 'juvenile', 'infant', 'newborn']),
   'kb.next': freezeSet(['next', 'after', 'follow', 'follows', 'following', 'succeed', 'comes', 'come', 'before', 'day', 'month', 'number'])
 })
-
-const MASS_OR_SUBSTANCE_SUPERKINDS = freezeSet([
-  'substance', 'liquid', 'fluid', 'metal', 'element', 'material', 'chemical', 'gas', 'wood', 'cloth', 'fabric'
-])
-
-const UNCOUNTABLE_HEAD_NOUNS = freezeSet([
-  'furniture', 'equipment', 'information', 'advice', 'water', 'milk', 'wood', 'music',
-  'luggage', 'baggage', 'traffic', 'weather', 'money', 'rice', 'bread', 'sand', 'air',
-  'gold', 'silver', 'steel', 'iron', 'plastic', 'glass', 'cloth', 'wool', 'cotton', 'produce', 'matter'
-])
 
 export function indefiniteArticleFor(rawPhrase) {
   const first = String(rawPhrase ?? '')
@@ -482,31 +311,63 @@ export function indefiniteArticleFor(rawPhrase) {
   return 'a'
 }
 
-export function withIndefiniteArticle(rawPhrase) {
+function isMassNounViaKb(head, {cs = null, isMassFn = null} = {}) {
+  if (!head) return false
+  if (typeof isMassFn === 'function' && isMassFn(head)) return true
+  if (!cs?.lookup) return false
+  const q = [head]
+  const seen = new Set([head])
+  for (let hop = 0; hop < 2 && q.length; hop++) {
+    const nextQ = []
+    for (const cur of q) {
+      for (const t of cs.lookup(cur) ?? []) {
+        if (t.polarity <= 0 || (t.rel !== 'is_a' && t.rel !== 'has_prop')) continue
+        const obj = String(t.object ?? '').trim().toLowerCase()
+        if (!obj) continue
+        if (
+          obj === 'substance' ||
+          obj === 'matter' ||
+          obj === 'liquid' ||
+          obj === 'fluid' ||
+          obj === 'gas' ||
+          obj === 'metal' ||
+          obj === 'furnishing' ||
+          obj === 'data'
+        ) {
+          return true
+        }
+        if (t.rel === 'is_a' && !seen.has(obj)) {
+          seen.add(obj)
+          nextQ.push(obj)
+        }
+      }
+    }
+    q.splice(0, q.length, ...nextQ)
+  }
+  return false
+}
+
+export function withIndefiniteArticle(rawPhrase, opts = {}) {
   const clean = String(rawPhrase ?? '').trim()
   if (!clean) return ''
   if (/^(?:a|an|the|some|any|my|your|his|her|our|their)\b/i.test(clean)) return clean
   const head = clean.toLowerCase().split(/\s+/).at(-1)
-  if (UNCOUNTABLE_HEAD_NOUNS.has(head)) return clean
+  if (isMassNounViaKb(head, opts)) return clean
   return `${indefiniteArticleFor(clean)} ${clean}`
 }
 
-export function formatCategoryNounPhrase(rawPhrase, {cs = null, looksPluralFn = null} = {}) {
+export function formatCategoryNounPhrase(rawPhrase, {cs = null, looksPluralFn = null, isMassFn = null} = {}) {
   const clean = String(rawPhrase ?? '').trim()
   if (!clean) return ''
   if (/^(?:a|an|the)\s+/i.test(clean)) return clean
   const low = clean.toLowerCase()
   const head = low.split(/\s+/).at(-1)
   const isPlural = looksPluralFn ? looksPluralFn(head) : /[^s]s$/u.test(head) && !/(?:us|is|ss)$/u.test(head)
-  if (isPlural || UNCOUNTABLE_HEAD_NOUNS.has(head)) return clean
-  if (cs) {
-    const triples = cs.lookup?.(low, 'is_a') ?? []
-    if (triples.some(t => t.polarity > 0 && MASS_OR_SUBSTANCE_SUPERKINDS.has(t.object))) return clean
-  }
+  if (isPlural || isMassNounViaKb(head, {cs, isMassFn})) return clean
   return `${indefiniteArticleFor(clean)} ${clean}`
 }
 
-export function formatSubjectWithArticle(rawTerm, {cs = null, isProper = false, looksPluralFn = null} = {}) {
+export function formatSubjectWithArticle(rawTerm, {cs = null, isProper = false, looksPluralFn = null, isMassFn = null} = {}) {
   const clean = String(rawTerm ?? '').trim()
   if (!clean) return 'It'
   if (/^(?:a|an|the)\s+/i.test(clean)) {
@@ -519,12 +380,12 @@ export function formatSubjectWithArticle(rawTerm, {cs = null, isProper = false, 
     return clean[0].toUpperCase() + clean.slice(1)
   }
   const isPlural = looksPluralFn ? looksPluralFn(head) : /[^s]s$/u.test(head) && !/(?:us|is|ss)$/u.test(head)
-  if (isPlural || UNCOUNTABLE_HEAD_NOUNS.has(head)) {
+  if (isPlural || isMassNounViaKb(head, {cs, isMassFn})) {
     return clean[0].toUpperCase() + clean.slice(1)
   }
   if (cs) {
     const triples = cs.lookup?.(low, 'is_a') ?? []
-    if (triples.some(t => t.polarity > 0 && (MASS_OR_SUBSTANCE_SUPERKINDS.has(t.object) || t.object === 'city' || t.object === 'country'))) {
+    if (triples.some(t => t.polarity > 0 && (t.object === 'city' || t.object === 'country'))) {
       return clean[0].toUpperCase() + clean.slice(1)
     }
   }
@@ -833,27 +694,27 @@ export function canonicalizeSpatialEntity(raw) {
 }
 
 export const SPATIAL_RELATION_DEFS = Object.freeze([
-  {canonical: 'left', phrases: ['directly to the left of', 'horizontally to the left of', 'to the left side of', 'on the left side of', 'to the left of', 'on the left of', 'left to', 'left of', '9 o\'clock', '9 o’clock', 'left'], kind: 'vector', vec: {dx: -1, dy: 0, dz: 0, dew: 0, dns: 0}, inverse: 'right', display: 'to the left of'},
-  {canonical: 'right', phrases: ['directly to the right of', 'horizontally to the right of', 'to the right side of', 'on the right side of', 'to the right of', 'on the right of', 'right to', 'right of', '3 o\'clock', '3 o’clock', 'right'], kind: 'vector', vec: {dx: 1, dy: 0, dz: 0, dew: 0, dns: 0}, inverse: 'left', display: 'to the right of'},
-  {canonical: 'above', phrases: ['directly above', 'at the top of', 'on the top of', 'on top of', 'top of', 'above', 'over', 'higher than', '12 o\'clock', '12 o’clock'], kind: 'vector', vec: {dx: 0, dy: 1, dz: 0, dew: 0, dns: 0}, inverse: 'below', display: 'above'},
-  {canonical: 'below', phrases: ['directly below', 'at the bottom of', 'on the bottom of', 'bottom of', 'below', 'under', 'beneath', 'underneath', 'lower than', '6 o\'clock', '6 o’clock'], kind: 'vector', vec: {dx: 0, dy: -1, dz: 0, dew: 0, dns: 0}, inverse: 'above', display: 'below'},
-  {canonical: 'upper-left', phrases: ['diagonally to the upper left of', 'diagonally to the upper-left of', 'at the upper left of', 'to the upper left of', 'on the upper left of', 'upper left of', 'upper-left of', 'upper left to', 'upper-left to', 'top left of', 'top-left of', 'above and to the left of', 'to the left of and above', 'to the left and above', 'diagonally left and above', 'diagonally above and to the left of', '10 o\'clock', '11 o\'clock', 'upper-left', 'upper left', 'top-left', 'top left'], kind: 'vector', vec: {dx: -1, dy: 1, dz: 0, dew: 0, dns: 0}, inverse: 'lower-right', display: 'upper-left'},
-  {canonical: 'upper-right', phrases: ['diagonally to the upper right of', 'diagonally to the upper-right of', 'at the upper right of', 'to the upper right of', 'on the upper right of', 'upper right of', 'upper-right of', 'upper right to', 'upper-right to', 'top right of', 'top-right of', 'above and to the right of', 'to the right of and above', 'to the right and above', 'diagonally right and above', 'diagonally above and to the right of', '1 o\'clock', '2 o\'clock', 'upper-right', 'upper right', 'top-right', 'top right'], kind: 'vector', vec: {dx: 1, dy: 1, dz: 0, dew: 0, dns: 0}, inverse: 'lower-left', display: 'upper-right'},
-  {canonical: 'lower-left', phrases: ['diagonally to the lower left of', 'diagonally to the lower-left of', 'at the lower left of', 'to the lower left of', 'on the lower left of', 'lower left of', 'lower-left of', 'lower left to', 'lower-left to', 'bottom left of', 'bottom-left of', 'below and to the left of', 'to the left of and below', 'to the left and below', 'diagonally left and below', 'diagonally below and to the left of', '7 o\'clock', '8 o\'clock', 'lower-left', 'lower left', 'bottom-left', 'bottom left'], kind: 'vector', vec: {dx: -1, dy: -1, dz: 0, dew: 0, dns: 0}, inverse: 'upper-right', display: 'lower-left'},
-  {canonical: 'lower-right', phrases: ['diagonally to the lower right of', 'diagonally to the lower-right of', 'at the lower right of', 'to the lower right of', 'on the lower right of', 'lower right of', 'lower-right of', 'lower right to', 'lower-right to', 'bottom right of', 'bottom-right of', 'below and to the right of', 'to the right of and below', 'to the right and below', 'diagonally right and below', 'diagonally below and to the right of', '4 o\'clock', '5 o\'clock', 'lower-right', 'lower right', 'bottom-right', 'bottom right'], kind: 'vector', vec: {dx: 1, dy: -1, dz: 0, dew: 0, dns: 0}, inverse: 'upper-left', display: 'lower-right'},
-  {canonical: 'overlap', phrases: ['overlapping with', 'overlapping', 'at the same position as', 'in the same place as', 'overlap'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 0, dns: 0}, inverse: 'overlap', display: 'overlap'},
-  {canonical: 'front', phrases: ['in front of', 'ahead of', 'front of', 'front'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 1, dew: 0, dns: 0}, inverse: 'behind', display: 'in front of'},
-  {canonical: 'behind', phrases: ['in back of', 'behind', 'back of'], kind: 'vector', vec: {dx: 0, dy: 0, dz: -1, dew: 0, dns: 0}, inverse: 'front', display: 'behind'},
-  {canonical: 'north', phrases: ['to the north of', 'north of', 'north'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 0, dns: 1}, inverse: 'south', display: 'north of'},
-  {canonical: 'south', phrases: ['to the south of', 'south of', 'south'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 0, dns: -1}, inverse: 'north', display: 'south of'},
-  {canonical: 'east', phrases: ['to the east of', 'east of', 'east'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 1, dns: 0}, inverse: 'west', display: 'east of'},
-  {canonical: 'west', phrases: ['to the west of', 'west of', 'west'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: -1, dns: 0}, inverse: 'east', display: 'west of'},
-  {canonical: 'northeast', phrases: ['to the northeast of', 'to the north-east of', 'northeast of', 'north-east of', 'northeast', 'north-east'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 1, dns: 1}, inverse: 'southwest', display: 'northeast of'},
-  {canonical: 'northwest', phrases: ['to the northwest of', 'to the north-west of', 'northwest of', 'north-west of', 'northwest', 'north-west'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: -1, dns: 1}, inverse: 'southeast', display: 'northwest of'},
-  {canonical: 'southeast', phrases: ['to the southeast of', 'to the south-east of', 'southeast of', 'south-east of', 'southeast', 'south-east'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 1, dns: -1}, inverse: 'northwest', display: 'southeast of'},
-  {canonical: 'southwest', phrases: ['to the southwest of', 'to the south-west of', 'southwest of', 'south-west of', 'southwest', 'south-west'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: -1, dns: -1}, inverse: 'northeast', display: 'southwest of'},
-  {canonical: 'inside', phrases: ['inside and touching', 'inside of', 'inside', 'within'], kind: 'containment', sign: 1, inverse: 'contains', display: 'inside'},
-  {canonical: 'outside', phrases: ['disconnected from', 'outside of', 'outside'], kind: 'containment', sign: -1, inverse: 'outside', display: 'outside'}
+  {canonical: 'left', phrases: ['left', "9 o'clock"], kind: 'vector', vec: {dx: -1, dy: 0, dz: 0, dew: 0, dns: 0}, inverse: 'right', display: 'to the left of'},
+  {canonical: 'right', phrases: ['right', "3 o'clock"], kind: 'vector', vec: {dx: 1, dy: 0, dz: 0, dew: 0, dns: 0}, inverse: 'left', display: 'to the right of'},
+  {canonical: 'above', phrases: ['above', 'top', 'over', 'higher than', "12 o'clock"], kind: 'vector', vec: {dx: 0, dy: 1, dz: 0, dew: 0, dns: 0}, inverse: 'below', display: 'above'},
+  {canonical: 'below', phrases: ['below', 'bottom', 'under', 'beneath', 'underneath', 'lower than', "6 o'clock"], kind: 'vector', vec: {dx: 0, dy: -1, dz: 0, dew: 0, dns: 0}, inverse: 'above', display: 'below'},
+  {canonical: 'upper-left', phrases: ['upper-left', 'top-left', "10 o'clock", "11 o'clock"], kind: 'vector', vec: {dx: -1, dy: 1, dz: 0, dew: 0, dns: 0}, inverse: 'lower-right', display: 'upper-left'},
+  {canonical: 'upper-right', phrases: ['upper-right', 'top-right', "1 o'clock", "2 o'clock"], kind: 'vector', vec: {dx: 1, dy: 1, dz: 0, dew: 0, dns: 0}, inverse: 'lower-left', display: 'upper-right'},
+  {canonical: 'lower-left', phrases: ['lower-left', 'bottom-left', "7 o'clock", "8 o'clock"], kind: 'vector', vec: {dx: -1, dy: -1, dz: 0, dew: 0, dns: 0}, inverse: 'upper-right', display: 'lower-left'},
+  {canonical: 'lower-right', phrases: ['lower-right', 'bottom-right', "4 o'clock", "5 o'clock"], kind: 'vector', vec: {dx: 1, dy: -1, dz: 0, dew: 0, dns: 0}, inverse: 'upper-left', display: 'lower-right'},
+  {canonical: 'overlap', phrases: ['overlap', 'overlapping', 'overlapping with', 'same position as', 'same place as'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 0, dns: 0}, inverse: 'overlap', display: 'overlap'},
+  {canonical: 'front', phrases: ['front', 'in front', 'ahead'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 1, dew: 0, dns: 0}, inverse: 'behind', display: 'in front of'},
+  {canonical: 'behind', phrases: ['behind', 'in back', 'back'], kind: 'vector', vec: {dx: 0, dy: 0, dz: -1, dew: 0, dns: 0}, inverse: 'front', display: 'behind'},
+  {canonical: 'north', phrases: ['north'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 0, dns: 1}, inverse: 'south', display: 'north of'},
+  {canonical: 'south', phrases: ['south'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 0, dns: -1}, inverse: 'north', display: 'south of'},
+  {canonical: 'east', phrases: ['east'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 1, dns: 0}, inverse: 'west', display: 'east of'},
+  {canonical: 'west', phrases: ['west'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: -1, dns: 0}, inverse: 'east', display: 'west of'},
+  {canonical: 'northeast', phrases: ['northeast', 'north-east'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 1, dns: 1}, inverse: 'southwest', display: 'northeast of'},
+  {canonical: 'northwest', phrases: ['northwest', 'north-west'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: -1, dns: 1}, inverse: 'southeast', display: 'northwest of'},
+  {canonical: 'southeast', phrases: ['southeast', 'south-east'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: 1, dns: -1}, inverse: 'northwest', display: 'southeast of'},
+  {canonical: 'southwest', phrases: ['southwest', 'south-west'], kind: 'vector', vec: {dx: 0, dy: 0, dz: 0, dew: -1, dns: -1}, inverse: 'northeast', display: 'southwest of'},
+  {canonical: 'inside', phrases: ['inside', 'within', 'inside and touching'], kind: 'containment', sign: 1, inverse: 'contains', display: 'inside'},
+  {canonical: 'outside', phrases: ['outside', 'disconnected', 'disconnected from'], kind: 'containment', sign: -1, inverse: 'outside', display: 'outside'}
 ])
 
 const SPATIAL_BY_PHRASE = (() => {
@@ -865,23 +726,32 @@ const SPATIAL_BY_PHRASE = (() => {
   return map
 })()
 
-const SPATIAL_PREFIXES_SORTED = SPATIAL_RELATION_DEFS
-  .flatMap(def =>
-    def.phrases
-      .filter(
-        p =>
-          p.includes(' ') ||
-          ['above', 'below', 'behind', 'inside', 'outside', 'under', 'over', 'beneath', 'underneath', 'within'].includes(p)
-      )
-      .map(p => ({phrase: p, def}))
-  )
-  .sort((a, b) => b.phrase.length - a.phrase.length)
-
-export function lookupSpatialRelation(raw) {
-  const clean = String(raw ?? '')
+function normalizeSpatialDirectionSpan(raw) {
+  let s = String(raw ?? '')
     .trim()
     .toLowerCase()
+    .replace(/’/g, "'")
     .replace(/\s+/g, ' ')
+  if (!s) return ''
+  s = s.replace(/^(?:(?:diagonally|horizontally|vertically|directly|immediately|slightly)\s+)+/, '')
+  s = s.replace(/^(?:at|to|on|in)\s+the\s+/, '')
+  s = s.replace(/^on\s+(?=top\b|bottom\b)/, '')
+  s = s.replace(/\s+(?:of|to|from)$/, '')
+  s = s.replace(/\s+side$/, '')
+  s = s.replace(/\b(upper|lower|top|bottom|north|south)\s+(left|right|east|west)\b/g, '$1-$2')
+  const vh = s.match(/^(above|over|higher|upper|top|below|under|lower|bottom)\s+and\s+(?:(?:diagonally|slightly)\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?$/)
+  if (vh) {
+    return `${['above', 'over', 'higher', 'upper', 'top'].includes(vh[1]) ? 'upper' : 'lower'}-${vh[2]}`
+  }
+  const hv = s.match(/^(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?(?:\s+of)?\s+and\s+(?:(?:diagonally|slightly)\s+)?(above|over|higher|upper|top|below|under|lower|bottom)$/)
+  if (hv) {
+    return `${['above', 'over', 'higher', 'upper', 'top'].includes(hv[2]) ? 'upper' : 'lower'}-${hv[1]}`
+  }
+  return s
+}
+
+export function lookupSpatialRelation(raw) {
+  const clean = normalizeSpatialDirectionSpan(raw)
   if (!clean) return null
   return SPATIAL_BY_PHRASE.get(clean) ?? null
 }
@@ -909,9 +779,7 @@ export function parseSpatialComplement(rawText) {
     .replace(/^on\s+the\s+same\s+(?:horizontal|vertical)\s+plane\s+(?:directly\s+)?/i, '')
     .replace(/\s+(?:with\s+a\s+small\s+gap\s+between\s+them|and\s+is\s+on\s+the\s+same\s+(?:horizontal|vertical)\s+plane|at\s+(?:approximately\s+|about\s+)?an?\s+(?:angle\s+of\s+(?:about\s+|approximately\s+)?)?45[- ]degrees?(?:\s+angle)?)$/i, '')
     .trim()
-  const low = clean.toLowerCase().replace(/\s+/g, ' ')
 
-  // "at a 45 degree angle to Q, in the lower lefthand corner"
   const angleCorner = clean.match(
     /^at\s+an?\s+45[- ]degrees?\s+angle\s+(?:to|from|of)\s+(.+?)\s*,\s*in\s+the\s+(upper|lower|top|bottom)[-\s]*(left|right)(?:hand)?\s+corner$/i
   )
@@ -922,7 +790,6 @@ export function parseSpatialComplement(rawText) {
     return {spatial: lookupSpatialRelation(dir), object: canonicalizeSpatialEntity(angleCorner[1])}
   }
 
-  // Clock-face complement: "at [the] 9 o'clock [position] relative to Z" / "above Z at 2 o'clock" / "at the 10 position of a clock face [from U]"
   const clkRel = clean.match(
     /^(?:at\s+)?(?:the\s+)?(\d{1,2})(?:\s*(?:o['’]clock|position))?(?:\s+position)?(?:\s+of\s+a\s+clock\s+face)?\s+(?:relative\s+to|from|of)\s+(.+)$/i
   )
@@ -936,7 +803,6 @@ export function parseSpatialComplement(rawText) {
     if (sp) return {spatial: sp, object: canonicalizeSpatialEntity(aboveAtClk[1])}
   }
 
-  // Dual-axis same-anchor complement: "above Q and to the right of Q", "above object Q and to the right of it", "above X and to the left"
   const dualSame = clean.match(
     /^(?:diagonally\s+)?(above|over|higher|upper|below|under|lower)\s+(?!and\b)(.+?)\s+(?:and\s+)?(?:slightly\s+|diagonally\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?(?:\s+of\s+(.+))?$/i
   )
@@ -952,7 +818,6 @@ export function parseSpatialComplement(rawText) {
     }
   }
 
-  // Horizontal-first same-anchor complement: "to the left of S and below S", "on the left side of A and above it"
   const dualSameHV = clean.match(
     /^(?:diagonally\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?\s+(?:of|to)\s+(.+?)\s+and\s+(?:slightly\s+|diagonally\s+)?(above|over|higher|upper|below|under|lower)(?:\s+(?:of\s+)?(.+))?$/i
   )
@@ -968,7 +833,6 @@ export function parseSpatialComplement(rawText) {
     }
   }
 
-  // Dual-direction-first (vertical + horizontal): "lower and slightly to the left of the object M", "above and to the right of O"
   const dualVH = clean.match(
     /^(?:diagonally\s+)?(above|over|higher|upper|below|under|lower)\s+and\s+(?:slightly\s+|diagonally\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?\s+(?:of|to|from)\s+(.+)$/i
   )
@@ -979,7 +843,6 @@ export function parseSpatialComplement(rawText) {
     return {spatial: lookupSpatialRelation(dir), object: canonicalizeSpatialEntity(dualVH[3])}
   }
 
-  // Dual-direction-first (horizontal + vertical): "on the right side and below J", "to the right and above C", "diagonally right and above P"
   const dualHV = clean.match(
     /^(?:diagonally\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?\s+and\s+(?:slightly\s+|diagonally\s+)?(above|over|higher|upper|below|under|lower)\s+(?:of\s+)?(.+)$/i
   )
@@ -990,7 +853,6 @@ export function parseSpatialComplement(rawText) {
     return {spatial: lookupSpatialRelation(dir), object: canonicalizeSpatialEntity(dualHV[3])}
   }
 
-  // "in the left/right/upper/lower/top/bottom direction of X"
   const dirNoun = clean.match(/^(?:in\s+)?the\s+(left|right|top|bottom|upper|lower|north|south|east|west)\s+direction\s+(?:of|from|to)\s+(.+)$/i)
   if (dirNoun) {
     const dWord = dirNoun[1].toLowerCase()
@@ -999,186 +861,26 @@ export function parseSpatialComplement(rawText) {
     if (sp) return {spatial: sp, object: canonicalizeSpatialEntity(dirNoun[2])}
   }
 
-  for (const {phrase, def} of SPATIAL_PREFIXES_SORTED) {
-    if (low.startsWith(phrase + ' ')) {
-      const rest = clean.slice(phrase.length).trim().replace(/^(?:of|to)\s+/i, '').trim()
-      if (rest) return {spatial: def, object: canonicalizeSpatialEntity(rest)}
+  // Compositional spatial prefix split: `<spatial direction> (of|to|from|than|with|as) <entity>` or `<single spatial preposition> <entity>`
+  const prepSplit = clean.match(
+    /^((?:(?:diagonally|horizontally|vertically|directly|immediately)\s+)*(?:(?:at|to|on|in)\s+(?:the\s+)?)?[a-z'-]+(?:\s+[a-z'-]+){0,4}?)\s+(?:of|to|from|than|with|as)\s+(.+)$/i
+  )
+  if (prepSplit) {
+    const sp = lookupSpatialRelation(prepSplit[1])
+    if (sp && prepSplit[2]) {
+      return {spatial: sp, object: canonicalizeSpatialEntity(prepSplit[2])}
+    }
+  }
+  const directPrep = clean.match(
+    /^(?:(?:directly|immediately)\s+)?(above|below|under|over|beneath|underneath|behind|inside|outside|within|overlapping)\s+(.+)$/i
+  )
+  if (directPrep) {
+    const sp = lookupSpatialRelation(directPrep[1])
+    if (sp && directPrep[2]) {
+      return {spatial: sp, object: canonicalizeSpatialEntity(directPrep[2])}
     }
   }
   return null
-}
-
-// Extract structured 2D/containment spatial edges `[{from, to, spatial}]` from multi-pattern spatial prose
-// (including clock-face centers, `"presents <dir> to"`, `"Z is at the bottom and H is on the top"`,
-//  `"U and F are horizontal and U is to the left of F"`, and inverted PP-first clauses).
-export function extractSpatialEdgesFromText(rawText) {
-  const edges = []
-  const sentences = String(rawText ?? '')
-    .split(/(?<=[.!?])\s+|\n+/)
-    .map(s => s.trim().replace(/[.!?]+$/, '').trim())
-    .filter(Boolean)
-
-  for (const sent of sentences) {
-    // 1. "If O is the center of a clock face, Z is located between 4 and 5" / "at 10"
-    const centerClk = sent.match(
-      /^if\s+(.+?)\s+is\s+(?:at\s+)?the\s+cent(?:er|re)\s+of\s+a\s+clock(?:\s+face)?\s*,\s*(.+?)\s+is\s+(?:located\s+|positioned\s+|placed\s+)?(?:between\s+(\d{1,2})\s+and\s+(\d{1,2})|at\s+(?:the\s+)?(\d{1,2}))/i
-    )
-    if (centerClk) {
-      const center = canonicalizeSpatialEntity(centerClk[1])
-      const target = canonicalizeSpatialEntity(centerClk[2])
-      const sp = centerClk[3]
-        ? clockHourToSpatialRelation(Number(centerClk[3]), Number(centerClk[4]))
-        : clockHourToSpatialRelation(Number(centerClk[5]))
-      if (center && target && sp) {
-        edges.push({from: target, to: center, rawFrom: target, rawTo: center, spatial: sp})
-        continue
-      }
-    }
-
-    // 2. "U is there and B is at the 10 position of a clock face"
-    const thereClk = sent.match(
-      /^(.+?)\s+is\s+there\s+and\s+(.+?)\s+is\s+(?:located\s+|placed\s+)?(?:between\s+(\d{1,2})\s+and\s+(\d{1,2})|at\s+(?:the\s+)?(\d{1,2}))(?:\s*(?:o['’]clock|position))?(?:\s+of\s+a\s+clock(?:\s+face)?)?/i
-    )
-    if (thereClk) {
-      const center = canonicalizeSpatialEntity(thereClk[1])
-      const target = canonicalizeSpatialEntity(thereClk[2])
-      const sp = thereClk[3]
-        ? clockHourToSpatialRelation(Number(thereClk[3]), Number(thereClk[4]))
-        : clockHourToSpatialRelation(Number(thereClk[5]))
-      if (center && target && sp) {
-        edges.push({from: target, to: center, rawFrom: target, rawTo: center, spatial: sp})
-        continue
-      }
-    }
-
-    // 2b. "B is [over] there and I is on the left/right/top/bottom"
-    const thereDir = sent.match(
-      /^(.+?)\s+is\s+(?:over\s+)?there\s+and\s+(.+?)\s+is\s+(?:on|at|to)\s+the\s+(left|right|top|bottom|upper\s+left|upper\s+right|lower\s+left|lower\s+right)$/i
-    )
-    if (thereDir) {
-      const anchor = canonicalizeSpatialEntity(thereDir[1])
-      const target = canonicalizeSpatialEntity(thereDir[2])
-      const dRaw = thereDir[3].toLowerCase()
-      const sp = lookupSpatialRelation(dRaw === 'top' ? 'above' : dRaw === 'bottom' ? 'below' : dRaw)
-      if (anchor && target && sp) {
-        edges.push({from: target, to: anchor, rawFrom: target, rawTo: anchor, spatial: sp})
-        continue
-      }
-    }
-
-    // 3. "Z is at the bottom and H is on the top" / "Z is on the left and H is on the right"
-    const oppPair = sent.match(
-      /^(.+?)\s+is\s+(?:at|on)\s+the\s+(bottom|top|left|right)\s+and\s+(.+?)\s+is\s+(?:at|on)\s+the\s+(bottom|top|left|right)$/i
-    )
-    if (oppPair) {
-      const a = canonicalizeSpatialEntity(oppPair[1])
-      const dirA = oppPair[2].toLowerCase()
-      const b = canonicalizeSpatialEntity(oppPair[3])
-      const dirB = oppPair[4].toLowerCase()
-      if (dirA === 'bottom' && dirB === 'top') {
-        edges.push({from: a, to: b, rawFrom: a, rawTo: b, spatial: lookupSpatialRelation('below')})
-        continue
-      }
-      if (dirA === 'top' && dirB === 'bottom') {
-        edges.push({from: a, to: b, rawFrom: a, rawTo: b, spatial: lookupSpatialRelation('above')})
-        continue
-      }
-      if (dirA === 'left' && dirB === 'right') {
-        edges.push({from: a, to: b, rawFrom: a, rawTo: b, spatial: lookupSpatialRelation('left')})
-        continue
-      }
-      if (dirA === 'right' && dirB === 'left') {
-        edges.push({from: a, to: b, rawFrom: a, rawTo: b, spatial: lookupSpatialRelation('right')})
-        continue
-      }
-    }
-
-    // 3b. "Y and S are in a vertical/horizontal line with Y on top" / "A and V are both there with the object V below the object A"
-    const lineWith = sent.match(
-      /^(.+?)\s+and\s+(.+?)\s+are\s+(?:in\s+a\s+(?:vertical|horizontal)\s+line|both\s+there)\s+with\s+(.+?)\s+(on\s+top|at\s+the\s+top|at\s+the\s+bottom|on\s+the\s+bottom|on\s+the\s+left|on\s+the\s+right|(?:above|below|under|over|left\s+of|right\s+of)\s+.+)$/i
-    )
-    if (lineWith) {
-      const pair1 = canonicalizeSpatialEntity(lineWith[1])
-      const pair2 = canonicalizeSpatialEntity(lineWith[2])
-      const x = canonicalizeSpatialEntity(lineWith[3])
-      const pred = lineWith[4].trim()
-      const predLow = pred.toLowerCase()
-      const other = x.toLowerCase() === pair1.toLowerCase() ? pair2 : pair1
-      if (/^(?:on|at\s+the)\s+top$/.test(predLow)) {
-        edges.push({from: x, to: other, rawFrom: x, rawTo: other, spatial: lookupSpatialRelation('above')})
-        continue
-      }
-      if (/^(?:on|at)\s+the\s+bottom$/.test(predLow)) {
-        edges.push({from: x, to: other, rawFrom: x, rawTo: other, spatial: lookupSpatialRelation('below')})
-        continue
-      }
-      if (predLow === 'on the left') {
-        edges.push({from: x, to: other, rawFrom: x, rawTo: other, spatial: lookupSpatialRelation('left')})
-        continue
-      }
-      if (predLow === 'on the right') {
-        edges.push({from: x, to: other, rawFrom: x, rawTo: other, spatial: lookupSpatialRelation('right')})
-        continue
-      }
-      const parsedP = parseSpatialComplement(pred)
-      if (x && parsedP?.spatial && parsedP?.object) {
-        edges.push({from: x, to: parsedP.object, rawFrom: x, rawTo: parsedP.object, spatial: parsedP.spatial})
-        continue
-      }
-    }
-
-    // 4. Strip leading symmetric alignment prefix: "M and G are parallel, and M [is] on the right of G" / "U and F are horizontal and ..."
-    let coreSent = sent.replace(
-      /^.+?\s+and\s+.+?\s+are\s+(?:parallel|horizontal|vertical|next\s+to\s+each\s+other|aligned)(?:\s*,\s*|\s+)and\s+/i,
-      ''
-    )
-
-    // 5. "<A> presents <dir> [to|of] <B>"
-    const presMatch = coreSent.match(/^(.+?)\s+presents\s+(.+?)\s+(?:to|of)\s+(.+)$/i)
-    if (presMatch) {
-      const a = canonicalizeSpatialEntity(presMatch[1])
-      const sp = lookupSpatialRelation(presMatch[2])
-      const b = canonicalizeSpatialEntity(presMatch[3])
-      if (a && b && sp) {
-        edges.push({from: a, to: b, rawFrom: a, rawTo: b, spatial: sp})
-        continue
-      }
-    }
-    const presDirect = coreSent.match(/^(.+?)\s+presents\s+(above|below|over|under|left|right)\s+(.+)$/i)
-    if (presDirect) {
-      const a = canonicalizeSpatialEntity(presDirect[1])
-      const sp = lookupSpatialRelation(presDirect[2])
-      const b = canonicalizeSpatialEntity(presDirect[3])
-      if (a && b && sp) {
-        edges.push({from: a, to: b, rawFrom: a, rawTo: b, spatial: sp})
-        continue
-      }
-    }
-
-    // 6. Inverted PP-first spatial sentence: "To the south of X is Y" / "Behind X there is Y"
-    const invMatch = coreSent.match(/^(to\s+the\s+[a-z-]+\s+of|in\s+front\s+of|behind|above|below|over|under|inside|within)\s+(.+?)\s+(?:there\s+)?(?:is|are)\s+(.+)$/i)
-    if (invMatch) {
-      const sp = lookupSpatialRelation(invMatch[1].replace(/\s+of$/i, '')) || lookupSpatialRelation(invMatch[1])
-      const anchor = canonicalizeSpatialEntity(invMatch[2])
-      const subj = canonicalizeSpatialEntity(invMatch[3])
-      if (sp && anchor && subj) {
-        edges.push({from: subj, to: anchor, rawFrom: subj, rawTo: anchor, spatial: sp})
-        continue
-      }
-    }
-
-    // 7. Standard "<A> [is|are] <spatialComplement>" (including verbless ellipsis after parallel prefix: "M on the right of G")
-    const copMatch = coreSent.match(/^(.+?)\s+(?:is|are|was|were)\s+(.+)$/i) || coreSent.match(/^([A-Za-z0-9]{1,3})\s+((?:on|to|at|in)\s+.+)$/i)
-    if (copMatch) {
-      const a = canonicalizeSpatialEntity(copMatch[1])
-      const parsed = parseSpatialComplement(copMatch[2])
-      if (a && parsed?.spatial && parsed?.object) {
-        edges.push({from: a, to: parsed.object, rawFrom: a, rawTo: parsed.object, spatial: parsed.spatial})
-      }
-    }
-  }
-
-  return edges
 }
 
 export function describeSpatialVector(vec) {

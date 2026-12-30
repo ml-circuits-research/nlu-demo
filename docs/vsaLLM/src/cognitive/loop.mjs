@@ -11,12 +11,22 @@
 
 import {encodeCircuit} from '../vsa/encoder.mjs'
 import {computeExplanatoryCoverage, summarizeTurnMetrics, spansOverlap} from '../vsa/metrics.mjs'
-import {readVisitorMessage, buildPartInputWires} from './reading.mjs'
-import {createEmptySessionState, createEmptyHistory, buildSessionStateWires} from './state.mjs'
+import {readVisitorMessage, buildPartInputWires, projectPartReading} from './reading.mjs'
+import {
+  createEmptySessionState,
+  createEmptyHistory,
+  buildSessionStateWires,
+  readUnifiedToldFacts,
+  factRecordToToldFact,
+  premiseRecordToToldFact,
+  projectFactsFromToldFacts,
+  projectPremisesFromToldFacts
+} from './state.mjs'
 import {buildWorkingMemory} from './working-memory.mjs'
 import {executeSelectedTool} from '../tools/executor.mjs'
 import {factSlotKey, entityMatchesRole, semanticSlotGroup} from '../tools/session-facts.mjs'
 import {ensureReasonState} from '../tools/reasoning.mjs'
+import {canonicalizeSpatialEntity} from '../kb/lexicon.mjs'
 
 export function encodePartForDecision(config, sessionState, history, partReading, workingMemory) {
   const stateWires = buildSessionStateWires(sessionState, history, config.labels)
@@ -79,10 +89,14 @@ export function appendStepResultWires(encoded, stepWires) {
   return encoded
 }
 
-// Step 6a: Apply a part's executed tool outcomes to `sessionState` immediately so subsequent parts
-// of the same visitor message (e.g. "Yes. So which was longer?") see the updated facts!
+// Step 6a: Apply a part's executed tool outcomes to the single unified `sessionState.toldFacts` store
+// so subsequent steps and parts of the same visitor message see updated facts and retracted entries stay retracted permanently!
 export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcomes, reasonState, turnIndex}) {
-  let facts = [...(prevState?.facts ?? [])]
+  let toldFacts = readUnifiedToldFacts(prevState).map(tf => ({...tf}))
+  let nextFactSeq = Math.max(
+    Number(prevState?.nextFactSeq ?? 1),
+    toldFacts.reduce((m, tf) => Math.max(m, Number(tf.factSeq ?? 0)), 0) + 1
+  )
   let nextOfferSeq = Number(prevState?.nextOfferSeq ?? 1)
   let pendingOffers = Array.isArray(prevState?.pendingOffers)
     ? [...prevState.pendingOffers]
@@ -96,15 +110,85 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
   const priorValues = []
   const resolvedQuestions = []
 
-  const retractPremiseIdsInReasonState = idsToRetract => {
+  const deactivateStoryEdgesMatching = (subjRaw, objRaw = '', supersededBy = 'retracted') => {
+    const sKey = canonicalizeSpatialEntity(subjRaw).toLowerCase()
+    const oKey = objRaw ? canonicalizeSpatialEntity(objRaw).toLowerCase() : ''
+    if (!sKey) return
+    toldFacts = toldFacts.map(tf => {
+      if (tf.active === false || tf.kind !== 'story' || !tf.sentenceProjection) return tf
+      const spEdges = tf.sentenceProjection.spatialEdges ?? []
+      const hitsEdge = spEdges.some(e => {
+        const ef = canonicalizeSpatialEntity(e.from).toLowerCase()
+        const et = canonicalizeSpatialEntity(e.to).toLowerCase()
+        return oKey ? (ef === sKey && et === oKey) || (ef === oKey && et === sKey) : ef === sKey || et === sKey
+      })
+      if (!hitsEdge) return tf
+      return {...tf, active: false, supersededBy}
+    })
+  }
+
+  const deactivatePremiseIdsInToldFacts = (idsToRetract, supersededBy = 'retracted') => {
     if (!Array.isArray(idsToRetract) || !idsToRetract.length) return
     const idSet = new Set(idsToRetract)
-    const nextPremises = effReasonState.premises.filter(p => !idSet.has(p?.id))
-    effReasonState = {
-      ...effReasonState,
-      premises: nextPremises,
-      premiseKeys: nextPremises.map(p => p.key).filter(Boolean)
+    const retractedSubjects = []
+    toldFacts = toldFacts.map(tf => {
+      if (tf.active === false) return tf
+      if (idSet.has(tf.id) || idSet.has(tf.legacyId) || (tf.premiseRecord && idSet.has(tf.premiseRecord.id))) {
+        retractedSubjects.push([tf.subject, tf.object])
+        return {...tf, active: false, supersededBy}
+      }
+      return tf
+    })
+    for (const [rs, ro] of retractedSubjects) {
+      deactivateStoryEdgesMatching(rs, ro, supersededBy)
     }
+  }
+
+  const deactivateFactIdsInToldFacts = (idsToRetract, supersededBy = 'retracted') => {
+    if (!Array.isArray(idsToRetract) || !idsToRetract.length) return
+    const idSet = new Set(idsToRetract)
+    const retractedSubjects = []
+    toldFacts = toldFacts.map(tf => {
+      if (tf.active === false) return tf
+      if (idSet.has(tf.id) || idSet.has(tf.legacyId) || (tf.factRecord && idSet.has(tf.factRecord.id))) {
+        retractedSubjects.push([tf.subject, tf.object])
+        return {...tf, active: false, supersededBy}
+      }
+      return tf
+    })
+    for (const [rs, ro] of retractedSubjects) {
+      deactivateStoryEdgesMatching(rs, ro, supersededBy)
+    }
+  }
+
+  // Synchronize any newly added or superseded/retracted `effReasonState.premises` into `toldFacts`
+  const incomingPremises = effReasonState.premises ?? []
+  const incomingById = new Map(incomingPremises.filter(Boolean).map(p => [p.id, p]))
+  const newPremiseTfs = []
+  for (const p of incomingPremises) {
+    if (!p || p.retracted || p.superseded) continue
+    const existing = toldFacts.find(tf => tf.legacyId === p.id || tf.premiseRecord?.id === p.id)
+    if (!existing) {
+      const seq = nextFactSeq++
+      const newTf = premiseRecordToToldFact({...p, turnIndex}, seq, 'tool.reason-assert')
+      newPremiseTfs.push(newTf)
+    }
+  }
+  const latestNewPremId = newPremiseTfs.at(-1)?.id || 'retracted'
+  toldFacts = toldFacts.map(tf => {
+    if (!tf.premiseRecord || tf.active === false) return tf
+    const pIn = incomingById.get(tf.premiseRecord.id)
+    if (!pIn || pIn.retracted || pIn.superseded) {
+      deactivateStoryEdgesMatching(tf.subject, tf.object, latestNewPremId)
+      return {...tf, active: false, supersededBy: latestNewPremId}
+    }
+    return tf
+  })
+  for (const newTf of newPremiseTfs) {
+    if (newTf.polarity < 0) {
+      deactivateStoryEdgesMatching(newTf.subject, newTf.object, newTf.id)
+    }
+    toldFacts.push(newTf)
   }
 
   for (let i = 0; i < partOutcomes.length; i++) {
@@ -117,32 +201,33 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
     }
 
     if (Array.isArray(out.retractedPremiseIds) && out.retractedPremiseIds.length) {
-      retractPremiseIdsInReasonState(out.retractedPremiseIds)
+      deactivatePremiseIdsInToldFacts(out.retractedPremiseIds, 'retracted')
     }
 
     if (Array.isArray(out.retractedFactIds) && out.retractedFactIds.length) {
-      const retractSet = new Set(out.retractedFactIds)
-      facts = facts.map(f => (f && retractSet.has(f.id) ? {...f, retracted: true} : f))
+      deactivateFactIdsInToldFacts(out.retractedFactIds, 'retracted')
     }
 
     if (out.committedFact) {
       const cf = out.committedFact
-      // Retract earlier conflicting entries for the same entity (including by alias!) and semantic slot
+      const seq = nextFactSeq++
+      const newTf = factRecordToToldFact({...cf, turnIndex}, seq, call?.type || 'tool.session-remember')
       const cfGroup = semanticSlotGroup(cf.field, cf.semanticCategory)
-      facts = facts.map(f => {
-        if (!f || f.retracted || f.subject !== cf.subject) return f
+      toldFacts = toldFacts.map(tf => {
+        if (!tf || tf.active === false || !tf.factRecord) return tf
+        const f = tf.factRecord
+        if (f.subject !== cf.subject) return tf
         const sameGroup = semanticSlotGroup(f.field, f.semanticCategory) === cfGroup || f.field === cf.field
-        if (!sameGroup) return f
+        if (!sameGroup) return tf
         const sameEntity =
           (!f.role && !cf.role) ||
           (f.role && cf.role && (entityMatchesRole(f, cf.role) || entityMatchesRole(cf, f.role)))
-        return sameEntity ? {...f, retracted: true} : f
+        return sameEntity ? {...tf, active: false, supersededBy: newTf.id} : tf
       })
       if (cf.previousValue !== null && cf.previousValue !== undefined) {
         priorValues.push({subject: cf.subject, field: cf.field, role: cf.role, before: cf.previousValue, after: cf.value, turn: turnIndex})
       }
-      facts.push(cf)
-      // Close an ask-field open question ONLY if this fact answers the asked field
+      toldFacts.push(newTf)
       if (openQuestion?.kind === 'ask-field' && openQuestion.field === cf.field) {
         resolvedQuestions.push({questionId: openQuestion.id, resolvedOption: cf.value, turn: turnIndex})
         openQuestion = null
@@ -152,14 +237,22 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
 
     if (Array.isArray(out.committedFacts) && out.committedFacts.length) {
       for (const cf of out.committedFacts) {
+        const seq = nextFactSeq++
+        const newTf = factRecordToToldFact({...cf, turnIndex}, seq, call?.type || 'tool.session-apply-correction')
         const slot = factSlotKey(cf.subject, cf.field, cf.role)
-        const old = facts.findLast(f => !f.retracted && factSlotKey(f.subject, f.field, f.role) === slot)
-        const beforeVal = old ? old.value : cf.previousValue ?? null
+        const oldTf = toldFacts.findLast(
+          tf => tf.active !== false && tf.factRecord && factSlotKey(tf.factRecord.subject, tf.factRecord.field, tf.factRecord.role) === slot
+        )
+        const beforeVal = oldTf?.factRecord ? oldTf.factRecord.value : cf.previousValue ?? null
         if (beforeVal !== null && beforeVal !== undefined) {
           priorValues.push({subject: cf.subject, field: cf.field, role: cf.role, before: beforeVal, after: cf.value, turn: turnIndex})
         }
-        facts = facts.map(f => (!f?.retracted && factSlotKey(f.subject, f.field, f.role) === slot ? {...f, retracted: true} : f))
-        facts.push(cf)
+        toldFacts = toldFacts.map(tf =>
+          tf.active !== false && tf.factRecord && factSlotKey(tf.factRecord.subject, tf.factRecord.field, tf.factRecord.role) === slot
+            ? {...tf, active: false, supersededBy: newTf.id}
+            : tf
+        )
+        toldFacts.push(newTf)
       }
     }
 
@@ -272,22 +365,125 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
     }
   }
 
+  const projectedFacts = projectFactsFromToldFacts(toldFacts)
+  const projectedPremises = projectPremisesFromToldFacts(toldFacts)
+  const syncedReasonState = {
+    ...effReasonState,
+    premises: projectedPremises,
+    premiseKeys: projectedPremises.map(p => p.key).filter(Boolean)
+  }
+
   const pendingOffer = pendingOffers.at(-1) ?? null
   return {
     nextState: {
       ...prevState,
       turnIndex,
       nextOfferSeq,
-      facts,
+      nextFactSeq,
+      toldFacts,
+      facts: projectedFacts,
       pendingOffer,
       pendingOffers,
       openQuestion,
       knowledgeFocus,
-      reasonState: effReasonState,
+      reasonState: syncedReasonState,
       talk
     },
     priorValues,
     resolvedQuestions
+  }
+}
+
+export function commitPartReadingEntitiesAndStory(prevState, partReading, {turnIndex = 0} = {}) {
+  const proj = projectPartReading(partReading)
+  if (!proj) return prevState
+  let toldFacts = readUnifiedToldFacts(prevState).map(tf => ({...tf}))
+  let nextFactSeq = Math.max(
+    Number(prevState?.nextFactSeq ?? 1),
+    toldFacts.reduce((m, tf) => Math.max(m, Number(tf.factSeq ?? 0)), 0) + 1
+  )
+  let changed = false
+
+  if (proj.declaredEntities?.length > 0) {
+    const seq = nextFactSeq++
+    toldFacts.push({
+      id: `tf.${seq}`,
+      kind: 'entities',
+      owner: 'world',
+      isVisitorSelf: false,
+      subject: 'entities',
+      rel: 'declared_entities',
+      object: proj.declaredEntities.join(', '),
+      unit: '',
+      polarity: 1,
+      turnIndex,
+      factSeq: seq,
+      active: true,
+      supersededBy: null,
+      originTool: 'reading.entities',
+      declaredEntities: [...proj.declaredEntities]
+    })
+    changed = true
+  }
+
+  for (const s of proj.sentences ?? []) {
+    if (s.isQuestion || s.isEntityDeclaration) continue
+    const seq = nextFactSeq++
+    if (Array.isArray(s.negatedSpatialEdges) && s.negatedSpatialEdges.length > 0) {
+      const retractId = `tf.${seq}`
+      for (const ne of s.negatedSpatialEdges) {
+        const sKey = canonicalizeSpatialEntity(ne.from).toLowerCase()
+        const oKey = canonicalizeSpatialEntity(ne.to).toLowerCase()
+        toldFacts = toldFacts.map(tf => {
+          if (tf.active === false) return tf
+          if (tf.kind === 'story' && tf.sentenceProjection?.spatialEdges?.length) {
+            const hits = tf.sentenceProjection.spatialEdges.some(
+              e =>
+                canonicalizeSpatialEntity(e.from).toLowerCase() === sKey &&
+                canonicalizeSpatialEntity(e.to).toLowerCase() === oKey
+            )
+            if (hits) return {...tf, active: false, supersededBy: retractId}
+          }
+          if (tf.premiseRecord) {
+            const ps = canonicalizeSpatialEntity(tf.subject).toLowerCase()
+            const po = canonicalizeSpatialEntity(tf.object).toLowerCase()
+            if (ps === sKey && (po === oKey || po.includes(oKey))) {
+              return {...tf, active: false, supersededBy: retractId}
+            }
+          }
+          return tf
+        })
+      }
+      changed = true
+      continue
+    }
+    // Store non-interrogative typed sentence projection (`numbers`, `clauses`, `spatialEdges`, `subordinator`) in `toldFacts` (`kind: 'story'`)
+    const firstSubj = s.clauses?.[0]?.subjectNP?.rawText || s.spatialEdges?.[0]?.from || 'story'
+    toldFacts.push({
+      id: `tf.${seq}`,
+      kind: 'story',
+      owner: 'world',
+      isVisitorSelf: false,
+      subject: firstSubj,
+      rel: 'story_clause',
+      object: s.clauses?.[0]?.verbLemma || 'event',
+      unit: '',
+      polarity: 1,
+      turnIndex,
+      factSeq: seq,
+      active: true,
+      supersededBy: null,
+      originTool: 'reading.story',
+      sentenceProjection: s
+    })
+    changed = true
+  }
+
+  if (!changed) return prevState
+  return {
+    ...prevState,
+    nextFactSeq,
+    toldFacts
   }
 }
 
@@ -522,7 +718,8 @@ export async function runCognitiveTurn({
       }
     }
 
-    currentState = {...currentState, reasonState}
+    currentState = commitPartReadingEntitiesAndStory({...currentState, reasonState: currentState.reasonState}, partReading, {turnIndex})
+    reasonState = currentState.reasonState
     allCalls.push(...partCalls)
     allOutcomes.push(...partOutcomes)
 

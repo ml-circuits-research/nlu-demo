@@ -1,12 +1,8 @@
 // Compact commonsense & taxonomic graph loader for vsaLLM (Node + browser via DecompressionStream('gzip')).
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
+import {REASON_RELS} from '../tools/menu.mjs'
 
-export const REASON_RELS = Object.freeze([
-  'is_a', 'has_prop', 'has_part', 'capable_of', 'at_loc', 'made_of', 'used_for',
-  'causes', 'same_as', 'antonym_of', 'implies', 'before', 'after', 'during',
-  'until', 'moves_to', 'holds_at', 'sees', 'told', 'requires', 'either_or',
-  'more_than', 'less_than', 'connected_to'
-])
+export {REASON_RELS}
 
 export function normalizeTerm(value) {
   return String(value ?? '')

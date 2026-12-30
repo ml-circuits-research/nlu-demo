@@ -1,15 +1,19 @@
-// `sessionState` & `history` schemas and state-wire encoder for vsaLLM (cognitive-architecture.md §1 & §3).
-// ZERO drawing scene, ZERO personality profile scores, ZERO story sketches.
+// `sessionState` & `history` schemas, canonical unified `toldFacts` store, and state-wire encoder for vsaLLM.
+// ZERO drawing scene, ZERO personality profile scores, ZERO story sketches, ZERO dual mutable stores.
 
 import {wire, str, atom, ref, handle} from '../vsa/wires.mjs'
 import {emptyReasonState, ensureReasonState} from '../tools/reasoning.mjs'
 import {activeSessionFacts, factSlotKey} from '../tools/session-facts.mjs'
 import {KNOWLEDGE_FIELDS, KNOWLEDGE_SOURCES} from '../tools/menu.mjs'
+import {FIRST_PERSON} from '../kb/grammar.mjs'
+import {PERSONAL_ATTRIBUTE_NOUNS} from '../kb/lexicon.mjs'
 
 export function createEmptySessionState() {
   return {
     turnIndex: 0,
     nextOfferSeq: 1,
+    nextFactSeq: 1,
+    toldFacts: [],
     facts: [],
     openQuestion: null,
     pendingOffer: null,
@@ -30,6 +34,162 @@ export function createEmptySessionState() {
 
 export function createEmptyHistory() {
   return []
+}
+
+function inferPremiseKindAndOwner(p) {
+  const rawSubj = String(p?.rawSubject || p?.subject || '').trim()
+  const lowSubj = rawSubj.toLowerCase()
+  if (
+    (Array.isArray(p?.antecedents) && p.antecedents.length > 0) ||
+    /^(?:all|every|each|any|no)\s+/i.test(rawSubj)
+  ) {
+    return {kind: 'rule', owner: 'world', isVisitorSelf: false}
+  }
+  const strippedPoss = rawSubj.replace(/^(?:my|our)\s+/i, '').trim()
+  const strippedLow = strippedPoss.toLowerCase()
+  const hadFirstPoss = strippedPoss.length < rawSubj.length
+  const isSelf =
+    FIRST_PERSON.has(lowSubj) ||
+    lowSubj === 'visitor' ||
+    lowSubj === 'user' ||
+    (hadFirstPoss &&
+      Boolean(strippedLow) &&
+      (Object.hasOwn(PERSONAL_ATTRIBUTE_NOUNS, strippedLow) || /^(?:favourite|favorite)\b/.test(strippedLow)))
+  if (isSelf) {
+    return {kind: 'personal', owner: 'user', isVisitorSelf: true}
+  }
+  if (hadFirstPoss && strippedPoss) {
+    return {kind: 'personal', owner: strippedPoss, isVisitorSelf: false}
+  }
+  return {kind: 'story', owner: rawSubj || 'world', isVisitorSelf: false}
+}
+
+export function factRecordToToldFact(f, factSeq, originTool = 'tool.session-remember') {
+  const isUserSelf = (f.subject || 'user') === 'user' && !f.role
+  const isPersonal =
+    !f.isRemarkStory &&
+    (isUserSelf || f.subject === 'assistant' || f.role === 'booking' || (f.subject || 'user') === 'user')
+  const owner = f.role ? f.role : f.subject === 'assistant' ? 'assistant' : 'user'
+  const id = f.toldFactId || `tf.${factSeq}`
+  return {
+    id,
+    legacyId: f.id,
+    kind: isPersonal ? 'personal' : 'story',
+    owner,
+    isVisitorSelf: isUserSelf && isPersonal,
+    subject: f.role || (f.subject === 'assistant' ? 'assistant' : 'visitor'),
+    subjectParty: f.subject || 'user',
+    rel: f.field || '',
+    object: String(f.value ?? ''),
+    unit: f.unit || '',
+    polarity: 1,
+    turnIndex: Number(f.turnIndex ?? f.turn ?? 0),
+    factSeq,
+    active: !f.retracted,
+    supersededBy: f.supersededBy ?? null,
+    originTool,
+    factRecord: {
+      ...f,
+      toldFactId: id,
+      turnIndex: Number(f.turnIndex ?? f.turn ?? 0),
+      factSeq
+    }
+  }
+}
+
+export function premiseRecordToToldFact(p, factSeq, originTool = 'tool.reason-assert') {
+  const {kind, owner, isVisitorSelf} = inferPremiseKindAndOwner(p)
+  const id = p.toldFactId || `tf.${factSeq}`
+  return {
+    id,
+    legacyId: p.id,
+    kind,
+    owner,
+    isVisitorSelf,
+    subject: String(p.rawSubject || p.subject || ''),
+    rel: String(p.rel || ''),
+    object: String(p.rawObject || p.object || ''),
+    unit: '',
+    polarity: Number(p.polarity ?? 1) < 0 ? -1 : 1,
+    turnIndex: Number(p.turnIndex ?? p.turn ?? 0),
+    factSeq,
+    active: !p.retracted && !p.superseded,
+    supersededBy: p.supersededBy ?? null,
+    originTool,
+    premiseRecord: {
+      ...p,
+      toldFactId: id,
+      turnIndex: Number(p.turnIndex ?? p.turn ?? 0),
+      factSeq
+    }
+  }
+}
+
+// Read the single canonical `toldFacts` store (also adapting ad-hoc `{facts, reasonState}` unit-test fixtures seamlessly).
+export function readUnifiedToldFacts(sessionState) {
+  if (!sessionState) return []
+  const base = Array.isArray(sessionState.toldFacts) ? [...sessionState.toldFacts] : []
+  const seenFactLegacy = new Set(base.filter(x => x.factRecord).map(x => x.legacyId || x.factRecord?.id))
+  const seenPremLegacy = new Set(base.filter(x => x.premiseRecord).map(x => x.legacyId || x.premiseRecord?.id))
+  let seq = base.reduce((m, x) => Math.max(m, Number(x.factSeq ?? 0)), 0) + 1
+
+  for (const f of sessionState.facts ?? []) {
+    if (!f || seenFactLegacy.has(f.id)) continue
+    seenFactLegacy.add(f.id)
+    base.push(factRecordToToldFact(f, Number(f.factSeq ?? seq++), f.originTool || 'tool.session-remember'))
+  }
+  for (const p of sessionState.reasonState?.premises ?? []) {
+    if (!p || seenPremLegacy.has(p.id)) continue
+    seenPremLegacy.add(p.id)
+    base.push(premiseRecordToToldFact(p, Number(p.factSeq ?? seq++), p.originTool || 'tool.reason-assert'))
+  }
+  return base
+}
+
+export function projectFactsFromToldFacts(toldFacts) {
+  const out = []
+  for (const tf of toldFacts ?? []) {
+    if (!tf?.factRecord) continue
+    out.push({
+      ...tf.factRecord,
+      toldFactId: tf.id,
+      turnIndex: tf.turnIndex,
+      factSeq: tf.factSeq,
+      retracted: tf.active === false,
+      ...(tf.supersededBy ? {supersededBy: tf.supersededBy} : {})
+    })
+  }
+  return out
+}
+
+export function projectPremisesFromToldFacts(toldFacts) {
+  const out = []
+  for (const tf of toldFacts ?? []) {
+    if (!tf?.premiseRecord || tf.active === false) continue
+    out.push({
+      ...tf.premiseRecord,
+      toldFactId: tf.id,
+      turnIndex: tf.turnIndex,
+      factSeq: tf.factSeq,
+      retracted: false,
+      superseded: false
+    })
+  }
+  return out
+}
+
+export function activeDeclaredEntities(sessionState, extraEntities = []) {
+  const out = []
+  const add = raw => {
+    const s = String(raw ?? '').trim()
+    if (s && !out.some(x => x.toLowerCase() === s.toLowerCase())) out.push(s)
+  }
+  for (const tf of readUnifiedToldFacts(sessionState)) {
+    if (tf.active === false || tf.kind !== 'entities') continue
+    for (const e of tf.declaredEntities ?? []) add(e)
+  }
+  for (const e of extraEntities ?? []) add(e)
+  return out
 }
 
 // Encode current `sessionState` and active open question / focus from `history` into typed state wires.

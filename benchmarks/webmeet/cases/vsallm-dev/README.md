@@ -17,7 +17,7 @@
 | File | Description | Rows |
 | --- | --- | ---: |
 | [`conversations.jsonl`](conversations.jsonl) | 11-kind multi-turn conversation evaluation set (`55` rows per kind). Inference receives `turns` only; `goldKind`, `goldAnswers`, `rivalAnswers`, and `expectedMeta` stay strictly outside inference. | 605 |
-| [`fact-reading-40.jsonl`](fact-reading-40.jsonl) | 40 verbatim sentences from the selected PersonaChat (`train`, 20) and SGD/MultiWOZ (`train`, 20) items with expected `{ owner, aliases, field, value, unit }` entries in `workingMemory` for policy-free checking of `Reading -> Retrieval` (`buildWorkingMemory`). | 40 |
+| [`fact-reading-40.jsonl`](fact-reading-40.jsonl) | **Seen development material (built on Review 13 examples / development failure inspection):** 40 verbatim sentences from the selected PersonaChat (`train`, 20) and SGD/MultiWOZ (`train`, 20) items with expected `{ owner, aliases, field, value, unit }` entries in `workingMemory` for policy-free checking of `Reading -> Retrieval` (`buildWorkingMemory`). | 40 |
 | [`build-vsallm-dev.py`](build-vsallm-dev.py) | Deterministic reproducible builder (`python3 build-vsallm-dev.py`). | — |
 | [`score-vsallm-dev.mjs`](score-vsallm-dev.mjs) | Deterministic non-LLM word/number-boundary & conclusion-span provenance scorer (`node score-vsallm-dev.mjs ...`). | — |
 | [`run-qwen3-1.7b.mjs`](run-qwen3-1.7b.mjs) | Resumable `Qwen3-1.7B-Q8_0.gguf` native-thinking baseline runner (`temperature: 0`, `max_tokens: 8192`, `90s` per-conversation `AbortSignal` timeout, 25-row checkpoints, `EXIT` cleanup, yields to `fit_vsallm`). | — |
@@ -41,7 +41,7 @@ Uniform schema per JSONL row:
 | 8 | `graphs_in_words` | 55 | `Arthur-Heng/NLGraph` (`connectivity/train.json` 16, `shortest_path/train.json` 12) + `baharef/GraphQA` (`zero_shot_train` reachability 9, edge_existence 9, shortest_path 9): edges stated as `"Node A is connected to node B"` across turns, ending with the upstream graph question (verified via BFS/Dijkstra). |
 | 9 | `spatial_relations` | 55 | `tasksource/stepgame` (`train`, 30 multi-hop 2D spatial chains) + `tasksource/SpaRTUN` (`train`, 25 single-answer spatial narratives). |
 | 10 | `public_after_told_facts` | 55 | `google-research-datasets/nq_open` (`train`, 28) + `stanfordnlp/web_questions` (`train`, 27) placed after 3 real told persona turns from disjoint `AlekseyKorshuk/persona-chat` (`train`) items (`rivalAnswers` = preceding told persona values). |
-| 11 | `verbal_lexicon` | 55 | Local `WordNet 3.1` (14 non-prefix antonyms, 14 `"kind of"` hypernyms, 14 deterministic 3-co-hyponym + 1-disjoint-branch `"odd one out"` items) + local `ConceptNet 5.7` (13 `/d/conceptnet/4/en` OMCS high-weight commonsense items). |
+| 11 | `verbal_lexicon` (`kb_lexical_lookup`) | 55 | **`kb_lexical_lookup` over local lexical KBs:** Local `WordNet 3.1` (14 non-prefix antonyms, 14 `"kind of"` hypernyms, 14 deterministic 3-co-hyponym + 1-disjoint-branch `"odd one out"` items) + local `ConceptNet 5.7` (13 `/d/conceptnet/4/en` OMCS high-weight commonsense items). |
 | **Total** | | **605** | |
 
 ## Non-LLM Scoring (`score-vsallm-dev.mjs`)

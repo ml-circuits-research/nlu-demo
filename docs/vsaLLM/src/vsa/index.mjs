@@ -29,7 +29,7 @@ function mulberry32(a) {
 // for fast CPU unit tests or cold-boot smoke verification before a full GPU training run completes.
 // Marked explicitly with `untrained: true` in manifest.json so it is NEVER mistaken for a trained model!
 export async function buildBootstrapArchive(config, {
-  vocab = ['[PAD]', '[UNK]', 'yes', 'no', 'riga', 'oslo', 'nights', 'longer', 'backwards', 'happier', 'hello', 'paris', 'france', 'capital', 'two', 'five', 'three', 'train', 'seven'],
+  vocab = ['[PAD]', '[UNK]', 'yes', 'no', 'i', 'you', 'what', 'which', 'where', 'when', 'who', 'how'],
   width = 192,
   layers = 2,
   ffWidth = 384,

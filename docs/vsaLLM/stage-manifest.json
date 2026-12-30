@@ -1,20 +1,89 @@
 {
   "application": "vsaLLM",
   "urlPath": "/nlu-demo/vsaLLM/",
+  "codeCommit": "4375344536a278259a5e9c80e779dae2c591ceb1",
   "contractVersion": "vsaLLM-v1",
+  "archiveVersion": "vsaLLM-v1",
+  "archiveSha256": "83835a1229f034dc25948efd01f685a281f6172511d00634e2c5d68ad21cb14d",
   "datasetHash": "5c2d760fecef0e77bc945ac6b169fae1d4fb0f8794c03b506a0d9f82d20bb814",
   "policyUntrained": false,
-  "totalFiles": 55,
-  "totalBytes": 21102774,
-  "knowledgeShardsBytes": 4461970,
+  "totalFiles": 56,
+  "totalBytes": 21236684,
+  "knowledgeShardsBytes": 4524342,
   "knowledgeDomains": [
     "places",
     "biography",
     "general",
     "basics",
     "language",
-    "taxonomy"
+    "taxonomy",
+    "procedures"
   ],
+  "knowledgeDomainProvenance": {
+    "places": {
+      "file": "places.json.gz",
+      "facts": 40723,
+      "terms": 37659,
+      "labels": 438,
+      "uncompressedBytes": 9747917,
+      "bytes": 1197559,
+      "sha256": "bc7edb353337836938c1d3c68b4bec1d52225dc8feb4be2a9b3a2177f52f9f80"
+    },
+    "biography": {
+      "file": "biography.json.gz",
+      "facts": 11341,
+      "terms": 11328,
+      "labels": 0,
+      "uncompressedBytes": 3417961,
+      "bytes": 461569,
+      "sha256": "7497f59e9c2e10f55512d5c7428ed3aee95333e905be66f88e3e2a0ba87f71c2"
+    },
+    "general": {
+      "file": "general.json.gz",
+      "facts": 6682,
+      "terms": 4879,
+      "labels": 333,
+      "uncompressedBytes": 1276395,
+      "bytes": 178849,
+      "sha256": "c6ef3c0fb6ff6b17da143556d071dc1065e17769d866fab4c716a79ead958c05"
+    },
+    "basics": {
+      "file": "basics.json.gz",
+      "facts": 2149,
+      "terms": 1516,
+      "labels": 14,
+      "uncompressedBytes": 394530,
+      "bytes": 59100,
+      "sha256": "20b369dc069351a5a17dc1e9752dc96dad37c8e8c886e2e4ab99d50f04b47253"
+    },
+    "language": {
+      "file": "language.json.gz",
+      "facts": 40813,
+      "terms": 29696,
+      "labels": 0,
+      "uncompressedBytes": 10127559,
+      "bytes": 2017238,
+      "sha256": "4a9e6b46e1da898c3f9ae7d25ef118dab906eb228634a330abf6d3828516e60e"
+    },
+    "taxonomy": {
+      "file": "taxonomy.json.gz",
+      "facts": 27049,
+      "terms": 6833,
+      "labels": 0,
+      "uncompressedBytes": 5366920,
+      "bytes": 547655,
+      "sha256": "7b290dd3ef7c2b1f5c880ef0990b6402e397ffe6bd7fb0246062074a33414eb2"
+    },
+    "procedures": {
+      "file": "procedures.json.gz",
+      "facts": 2054,
+      "terms": 1049,
+      "labels": 0,
+      "uncompressedBytes": 397554,
+      "bytes": 62372,
+      "sha256": "e10a76e0f91a4a77dd6d89f9ad107c61ba6838fab83a12fed6f0c62cc835849b"
+    }
+  },
   "files": {
     "app.mjs": {
       "bytes": 5843,
@@ -45,8 +114,8 @@
       "sha256": "c6ef3c0fb6ff6b17da143556d071dc1065e17769d866fab4c716a79ead958c05"
     },
     "assets/knowledge/index.json": {
-      "bytes": 1709,
-      "sha256": "82b080e9bbae9311bcb3a4aef7ef0ae0f97eb68faf7a6bc3f9ce7075289f36e0"
+      "bytes": 1973,
+      "sha256": "1673a2dd9448045a6a476d10ac11264ad1b0f5f5b7e854df643347b6db8419e8"
     },
     "assets/knowledge/language.json.gz": {
       "bytes": 2017238,
@@ -55,6 +124,10 @@
     "assets/knowledge/places.json.gz": {
       "bytes": 1197559,
       "sha256": "bc7edb353337836938c1d3c68b4bec1d52225dc8feb4be2a9b3a2177f52f9f80"
+    },
+    "assets/knowledge/procedures.json.gz": {
+      "bytes": 62372,
+      "sha256": "e10a76e0f91a4a77dd6d89f9ad107c61ba6838fab83a12fed6f0c62cc835849b"
     },
     "assets/knowledge/taxonomy.json.gz": {
       "bytes": 547655,
@@ -69,48 +142,48 @@
       "sha256": "3e2756ef625209c04e39807e7e68c4a787dd319fce7413b374369b4dab64b455"
     },
     "src/cognitive/loop.mjs": {
-      "bytes": 26268,
-      "sha256": "835c2a418f840b8b75089dac7aecf9f23c190f894438431523db6021675e6608"
+      "bytes": 33742,
+      "sha256": "709239ff9624c2f4d55478d79a4ae43f99869a6d569a89baf2036b028185f5e4"
     },
     "src/cognitive/reading.mjs": {
-      "bytes": 104474,
-      "sha256": "449dc1e2a157abaea00e0b1a107d5c12fa29f2554ef19963a66a4fdf6ee8c577"
+      "bytes": 143309,
+      "sha256": "e10ffaa74be0b287c8597abcdb205ac32d1ab8bddcdbac0746087854af0e1c53"
     },
     "src/cognitive/state.mjs": {
-      "bytes": 5925,
-      "sha256": "006d082dc3263bbd65212cbd009d3fc75817fa7ebd910ca7b002514186abbd64"
+      "bytes": 11360,
+      "sha256": "42e4ed51a11d7081fd3f4336b6e0e738e574d0095b94bf3c5bdbab12ce899bb2"
     },
     "src/cognitive/story-deduction.mjs": {
-      "bytes": 46364,
-      "sha256": "6d38c7ff7c2f68e24a70bd3900b3c2baec22517675e334a7d1fe4ec53dc9f106"
+      "bytes": 35182,
+      "sha256": "f14b32977f690968c41d18c06ef22f1edf5b75a6ae2718e2ce5e512cee703fc6"
     },
     "src/cognitive/working-memory.mjs": {
-      "bytes": 129937,
-      "sha256": "630e4688338287db74c2de0476a475d3e1d33d47c33a9fa4200efb76b7bdb7f1"
+      "bytes": 136679,
+      "sha256": "c2ad03496b381119af783a351f91ed7d5b8821b48b939f0d88c346f6c412a3c1"
     },
     "src/kb/catalog-browser.mjs": {
-      "bytes": 8591,
-      "sha256": "555b9208ba54ac8a6672b582d99ba6a237a581ad2920b54b619e64c211a07f32"
+      "bytes": 8607,
+      "sha256": "d29ce345be229f6374c5a3cb120187c357ede64b01567fca0a530089cae831c3"
     },
     "src/kb/commonsense.mjs": {
-      "bytes": 9234,
-      "sha256": "f0acea805a5fe607d6b8fc162beb49a75df6c989124588bd30b76a79124d94e1"
+      "bytes": 8978,
+      "sha256": "1eaf2a0bd8df5e6a21bab4f0dfddab9f11f748174a3831991e59b00b8411484e"
     },
     "src/kb/grammar.mjs": {
       "bytes": 6384,
       "sha256": "0914e03cefbef3233f7908f82a320d834a3dcd4b0e72a8ac7e5ab37bc470b2c4"
     },
     "src/kb/index.mjs": {
-      "bytes": 47332,
-      "sha256": "1083b7c0b9835c29a68a330f046bd40aaf506624c76cba9bff0bb40ebc830b84"
+      "bytes": 74873,
+      "sha256": "7c45aa4918f54066fb75a6dec7185565525f654f9fc7c73f37c5c42eac734c8f"
     },
     "src/kb/lexicon.mjs": {
-      "bytes": 68301,
-      "sha256": "e5fdf7954fe5ffca118cb736dc38fa2ae1033630bf0011cd88a28af902284577"
+      "bytes": 49637,
+      "sha256": "1a340dc9b9c2546ffd9d8205fdead4e43b8f80a538deaab11db0417655b443f5"
     },
     "src/kb/units.mjs": {
-      "bytes": 32998,
-      "sha256": "5bd2f2e989e1dfdd33e79a579708bcdd15f1827358cd4fad536b4071c90e7008"
+      "bytes": 33387,
+      "sha256": "a3682eb1cdc5038fffd8260721c2d6c0c41c15790299fdf9160f3c47719265b7"
     },
     "src/tools/converse-book.mjs": {
       "bytes": 3642,
@@ -121,8 +194,8 @@
       "sha256": "3f1aa1f729c899747d28bcc5b70333a33b0d22be7e23c4d900c4b7dcbb015e94"
     },
     "src/tools/executor.mjs": {
-      "bytes": 25626,
-      "sha256": "a88f5e76c7ee1727b5d9e660582d2939537b60a5a73cf0e15a1173cc7a44a9c4"
+      "bytes": 27016,
+      "sha256": "9765f2baa7d2f9fd9b7a14ba307a10412e9aa6addedf42b6888205b67dab9c29"
     },
     "src/tools/knowledge.mjs": {
       "bytes": 6780,
@@ -133,20 +206,20 @@
       "sha256": "cef60a832351671fcae416e6b1f125c5a09cd47a616c372c77bf167e22792bfe"
     },
     "src/tools/menu.mjs": {
-      "bytes": 12810,
-      "sha256": "510f356a82cb6f6601911e2532fc479191e5ddc72870e392e86cbea990971ca6"
+      "bytes": 13125,
+      "sha256": "7208e1a9ab5395c84fc40ebd1c78e8b5d2770108c712fe97bc918ad4741031d5"
     },
     "src/tools/reasoning.mjs": {
-      "bytes": 131690,
-      "sha256": "88192cb96e976ac5dfa3de1789d4690f4589dc63ae7c85338ec0ff9f1a4f9d70"
+      "bytes": 133994,
+      "sha256": "87df874176b09b84ffcbf465156ff8f223a7f8496163b7ad3247a6e5c78fd31a"
     },
     "src/tools/render.mjs": {
       "bytes": 17685,
       "sha256": "2f038def2037dce8807e3dd3516c3dd90767ad657e2d3271db5d02782d0e2b11"
     },
     "src/tools/session-facts.mjs": {
-      "bytes": 99741,
-      "sha256": "8aa875513013c9422498daafe80df2c68ee37c7aab85ca7335a898cd8f687836"
+      "bytes": 110757,
+      "sha256": "3fc9bd668cfd5ce8219caa06614c612b1f167711a44a622b760086e2fcc423cb"
     },
     "src/vendor/nlu/PROVENANCE.json": {
       "bytes": 409,
@@ -197,8 +270,8 @@
       "sha256": "30cf8d7412edc7b3cde30c5771c918968d5edc394b4612bb1571b925dbe9ba93"
     },
     "src/vsa/index.mjs": {
-      "bytes": 4325,
-      "sha256": "c1a4f577d9274c1e955e0b03f4fa24532418f66935539f1e5730dde60dc503b0"
+      "bytes": 4244,
+      "sha256": "4f61458337518dfb76c8449db07df05dfdea1ce210b0be3cf9815d2dcf6aa3f7"
     },
     "src/vsa/mention-tokens.json": {
       "bytes": 596,

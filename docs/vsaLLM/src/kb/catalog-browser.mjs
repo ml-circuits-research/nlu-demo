@@ -14,7 +14,8 @@ const LAZY_SHARD_DOMAINS = Object.freeze([
   'general',
   'basics',
   'language',
-  'taxonomy'
+  'taxonomy',
+  'procedures'
 ])
 
 async function fetchAndDecompressGzipJson(url) {

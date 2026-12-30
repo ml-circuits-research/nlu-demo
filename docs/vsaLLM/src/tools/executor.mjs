@@ -6,7 +6,12 @@
 import {wire, atom, str, ref, get} from '../vsa/wires.mjs'
 import {WH_WORDS, ANAPHOR_WORDS} from '../kb/grammar.mjs'
 import {unitDimensionOf} from '../kb/units.mjs'
-import {extractCoordinatedEndpoints} from '../cognitive/reading.mjs'
+import {
+  extractCoordinatedEndpoints,
+  isInterrogativePartReading,
+  projectPartReading
+} from '../cognitive/reading.mjs'
+import {activeDeclaredEntities} from '../cognitive/state.mjs'
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
 import {
   executeSessionRemember,
@@ -303,16 +308,16 @@ export async function executeSelectedTool(
 
   switch (call.type) {
     case 'tool.session-remember':
-      outcome = executeSessionRemember(call, {sessionState, workingMemory, wireById, resolveWireText, turnIndex, reading, kb})
+      outcome = await executeSessionRemember(call, {sessionState, workingMemory, wireById, resolveWireText, turnIndex, reading, kb})
       break
     case 'tool.session-offer-correction':
-      outcome = executeSessionOfferCorrection(call, {sessionState, workingMemory, wireById, resolveWireText, turnIndex, kb})
+      outcome = await executeSessionOfferCorrection(call, {sessionState, workingMemory, wireById, resolveWireText, turnIndex, kb})
       break
     case 'tool.session-apply-correction':
       outcome = executeSessionApplyCorrection(call, {sessionState, workingMemory, turnIndex})
       break
     case 'tool.session-recall':
-      outcome = executeSessionRecall(call, {sessionState, resolveWireText, turnIndex, reading, kb})
+      outcome = await executeSessionRecall(call, {sessionState, resolveWireText, turnIndex, reading, kb})
       if (outcome?.status === 'found' && outcome.quantity) {
         const valId = `v${stepNumber}`
         outcome.valueId = valId
@@ -364,10 +369,19 @@ export async function executeSelectedTool(
       break
     }
     case 'tool.reason-assert': {
+      // Guard against storing interrogative clauses as premises ("How many tortoises do I keep?" / "Is A above B?")
+      if (Array.isArray(reading) && reading.length > 0 && isInterrogativePartReading(reading)) {
+        outcome = {
+          status: 'rejected',
+          reason: 'interrogative-clause-cannot-be-stored',
+          origin: 'tool.reason-assert'
+        }
+        break
+      }
       const rawSubjHint = resolveWireText(call.args?.subject)
       const rawObjHint = resolveWireText(call.args?.object)
       const rawPropHint = call.args?.prop && call.args.prop !== 'arg.none' ? resolveWireText(call.args.prop) : ''
-      const resolvedAssert = resolveReasonAssertFromClause({
+      const resolvedAssert = await resolveReasonAssertFromClause({
         rel: call.args?.rel,
         polarity: call.args?.polarity,
         weight: call.args?.weight,
@@ -377,11 +391,15 @@ export async function executeSelectedTool(
         reading,
         reasonState: rs,
         sessionState,
-        cs: kb?.commonsense
+        cs: kb?.commonsense,
+        kb
       })
       let subj = resolvedAssert.subject
       const obj = resolvedAssert.object
       const prop = resolvedAssert.prop
+      if (obj && kb?.classifyValueSemantics) {
+        await kb.classifyValueSemantics(obj)
+      }
       if (!subj || !obj) {
         outcome = {status: 'rejected', reason: 'missing-assert-subject-or-object', origin: 'tool.reason-assert'}
       } else {
@@ -476,7 +494,7 @@ export async function executeSelectedTool(
       const rawSubjHint = resolveWireText(call.args?.subject)
       const rawObjHint = call.args?.object && call.args.object !== 'arg.none' ? resolveWireText(call.args.object) : ''
       const rawPropHint = call.args?.prop && call.args.prop !== 'arg.none' ? resolveWireText(call.args.prop) : ''
-      const resolvedQuery = resolveReasonQueryFromClause({
+      const resolvedQuery = await resolveReasonQueryFromClause({
         op: call.args?.op,
         rel: call.args?.rel,
         subject: rawSubjHint,
@@ -485,16 +503,19 @@ export async function executeSelectedTool(
         reading,
         reasonState: rs,
         sessionState,
-        cs: kb?.commonsense
+        cs: kb?.commonsense,
+        kb
       })
       const subj = resolvedQuery.subject
       const obj = resolvedQuery.object
       const prop = resolvedQuery.prop
-      const rWords = Array.isArray(reading)
-        ? reading.flatMap(r => (r?.sourceOrder ?? []).map(o => String(o?.value ?? '')))
-        : []
-      const isWhQuestion = rWords.some(w => WH_WORDS.has(w.toLowerCase()))
+      const proj = projectPartReading(reading)
+      const isWhQuestion = proj.sentences.some(s => WH_WORDS.has(s.lowWords?.[0] ?? ''))
       const kFacts = typeof workingMemory?.knowledgeFacts === 'function' ? workingMemory.knowledgeFacts() : []
+      const cleanRelQ = String(resolvedQuery.rel ?? '').replace(/^rel\./, '')
+      const declNodes =
+        workingMemory?.declaredNodes ??
+        activeDeclaredEntities(sessionState, proj.declaredEntities)
       const solved = solveReasonQuery(
         rs,
         {op: resolvedQuery.op, rel: resolvedQuery.rel, subject: subj, object: obj, prop},
@@ -503,7 +524,21 @@ export async function executeSelectedTool(
           knowledgeFacts: kFacts,
           isWhQuestion,
           sessionState,
-          readingWords: rWords,
+          ...(cleanRelQ === 'connected_to'
+            ? {
+                graphObjective:
+                  resolvedQuery.graphObjective ||
+                  workingMemory?.queryCandidate?.graphObjective ||
+                  '',
+                explicitStepsUnit: Boolean(
+                  resolvedQuery.explicitStepsUnit ||
+                    workingMemory?.queryCandidate?.explicitStepsUnit
+                ),
+                declaredNodes: declNodes
+              }
+            : {}),
+          nestedBeliefAgents: resolvedQuery.nestedBeliefAgents ?? null,
+          strictRuleWorld: Boolean(resolvedQuery.strictRuleWorld),
           queryNegated: resolvedQuery.queryNegated
         }
       )

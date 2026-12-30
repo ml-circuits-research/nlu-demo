@@ -3,7 +3,23 @@
 // exact surface units when quantities share the same unit (e.g. "two nights" vs "five nights" -> "by three nights").
 
 import {CLOSED_CLASS_WORDS, LEADING_ART, NUMBER_WORDS} from './grammar.mjs'
-import {CURRENCY_LEXICON, MONTH_TERMS, WEEKDAY_TERMS} from './lexicon.mjs'
+import {CURRENCY_LEXICON} from './lexicon.mjs'
+
+const REGISTERED_CALENDAR_TERMS = new Set()
+
+export function registerCalendarTerms(terms) {
+  for (const t of terms ?? []) {
+    const clean = String(t ?? '').trim().toLowerCase()
+    if (clean) {
+      REGISTERED_CALENDAR_TERMS.add(clean)
+      REGISTERED_CALENDAR_TERMS.add(`${clean}s`)
+    }
+  }
+}
+
+export function isRegisteredCalendarTerm(word) {
+  return REGISTERED_CALENDAR_TERMS.has(String(word ?? '').trim().toLowerCase())
+}
 
 export const UNIT_TABLE = Object.freeze({
   second: {unit: 'second', plural: 'seconds', scale: 'duration', baseUnit: 'day', factor: 1 / 86400},
@@ -346,7 +362,7 @@ export function parseEntityDesignator(raw) {
     const low = ht.toLowerCase()
     if (!/^[a-z][\p{L}-]{1,}$/iu.test(ht)) return null
     if (CLOSED_CLASS_WORDS.has(low)) return null
-    if (MONTH_TERMS.has(low) || WEEKDAY_TERMS.has(low)) return null
+    if (isRegisteredCalendarTerm(low)) return null
     if (lookupUnit(low) || Object.hasOwn(CURRENCY_LEXICON, low)) return null
     if (low === 'aged' || parseNumberToken(low) !== null) return null
   }

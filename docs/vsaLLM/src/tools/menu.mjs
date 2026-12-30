@@ -44,6 +44,13 @@ export const REASON_RELS = Object.freeze([
   'more_than', 'less_than', 'connected_to'
 ])
 
+export const WM_SEM_CATS = Object.freeze([
+  'time', 'day', 'schedule', 'age', 'money', 'duration', 'quantity', 'work',
+  'pet', 'vehicle', 'place', 'preference', 'hobby', 'name', 'goal', 'feeling',
+  'kinship', 'spatial', 'connectivity', 'comparative', 'taxonomy', 'capability',
+  'antonym', 'belief', 'other'
+])
+
 export const REASON_MODALITIES = Object.freeze([
   'pos', 'neg', 'must', 'may', 'must_not', 'can', 'cannot', 'always', 'none'
 ])
