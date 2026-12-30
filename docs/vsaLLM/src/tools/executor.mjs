@@ -11,7 +11,11 @@ import {
   isInterrogativePartReading,
   projectPartReading
 } from '../cognitive/reading.mjs'
-import {activeDeclaredEntities} from '../cognitive/state.mjs'
+import {
+  activeDeclaredEntities,
+  readUnifiedToldFacts,
+  projectPremisesFromToldFacts
+} from '../cognitive/state.mjs'
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
 import {
   executeSessionRemember,
@@ -304,6 +308,16 @@ export async function executeSelectedTool(
   }
 
   let rs = ensureReasonState(reasonState)
+  if (sessionState && Array.isArray(sessionState.toldFacts) && sessionState.toldFacts.length > 0) {
+    const projectedPremises = projectPremisesFromToldFacts(
+      readUnifiedToldFacts(reasonState ? {...sessionState, reasonState: rs} : sessionState)
+    )
+    rs = {
+      ...rs,
+      premises: projectedPremises,
+      premiseKeys: projectedPremises.map(p => p.key).filter(Boolean)
+    }
+  }
   let outcome
 
   switch (call.type) {
@@ -337,10 +351,10 @@ export async function executeSelectedTool(
       }
       break
     case 'tool.knowledge-find':
-      outcome = await executeKnowledgeFind(call, {kb, resolveWireText, stepNumber, batchStore, reading})
+      outcome = await executeKnowledgeFind(call, {kb, resolveWireText, stepNumber, batchStore, reading, sessionState})
       break
     case 'tool.knowledge-get':
-      outcome = executeKnowledgeGet(call, {kb, batchStore, reading, sessionState})
+      outcome = await executeKnowledgeGet(call, {kb, batchStore, reading, sessionState})
       if (outcome?.status === 'found' && outcome.quantity) {
         const valId = `v${stepNumber}`
         outcome.valueId = valId
@@ -378,6 +392,31 @@ export async function executeSelectedTool(
         }
         break
       }
+      const assertProj = Array.isArray(reading) && reading.length > 0 ? projectPartReading(reading) : null
+      const committedDeclaredEntities =
+        assertProj?.declaredEntities?.length > 0 ? [...assertProj.declaredEntities] : []
+      const committedStorySentences = assertProj
+        ? assertProj.sentences.filter(s => !s.isQuestion && !s.isEntityDeclaration && !(s.negatedSpatialEdges?.length > 0))
+        : []
+
+      // Pure entity-declaration framing sentence ("Here is a network of the towns Kessel, Dorsk and Ostrow.")
+      // commits ONLY `declaredEntities` (zero bogus `is_a("Here", "towns Kessel")` edges — Opus §3.3)!
+      if (
+        assertProj &&
+        committedDeclaredEntities.length > 0 &&
+        assertProj.sentences.length > 0 &&
+        assertProj.sentences.every(s => s.isEntityDeclaration)
+      ) {
+        outcome = {
+          status: 'found',
+          count: committedDeclaredEntities.length,
+          items: [],
+          committedDeclaredEntities,
+          origin: 'tool.reason-assert'
+        }
+        break
+      }
+
       const rawSubjHint = resolveWireText(call.args?.subject)
       const rawObjHint = resolveWireText(call.args?.object)
       const rawPropHint = call.args?.prop && call.args.prop !== 'arg.none' ? resolveWireText(call.args.prop) : ''
@@ -412,7 +451,7 @@ export async function executeSelectedTool(
         // Preserve coordinated second endpoints ("A is connected to B and C" -> both (A,B) and (A,C)!)
         const relClean = String(resolvedAssert.rel ?? '').replace(/^rel\./, '')
         const endpoints =
-          !resolvedAssert.antecedents && (relClean === 'connected_to' || /\s+and\s+/i.test(obj))
+          !resolvedAssert.antecedents && !resolvedAssert.binaryRel && (relClean === 'connected_to' || /\s+and\s+/i.test(obj))
             ? extractCoordinatedEndpoints(reading, obj)
             : [obj]
         const targetObjs = endpoints.length ? endpoints : [obj]
@@ -430,15 +469,32 @@ export async function executeSelectedTool(
               object: singleObj,
               ...(prop ? {prop} : {}),
               ...(resolvedAssert.antecedents ? {antecedents: resolvedAssert.antecedents} : {}),
+              ...(resolvedAssert.antecedentFreeVar ? {antecedentFreeVar: true} : {}),
               ...(resolvedAssert.targetEntity ? {targetEntity: resolvedAssert.targetEntity} : {}),
               ...(resolvedAssert.fromGender ? {fromGender: resolvedAssert.fromGender} : {}),
-              ...(resolvedAssert.toGender ? {toGender: resolvedAssert.toGender} : {})
+              ...(resolvedAssert.toGender ? {toGender: resolvedAssert.toGender} : {}),
+              ...(resolvedAssert.ruleQuantifier ? {ruleQuantifier: resolvedAssert.ruleQuantifier} : {}),
+              ...(resolvedAssert.existentialObj ? {existentialObj: true} : {}),
+              ...(resolvedAssert.binaryRel
+                ? {
+                    binaryRel: resolvedAssert.binaryRel,
+                    binarySubj: resolvedAssert.binarySubj || subj,
+                    binaryObj: resolvedAssert.binaryObj || singleObj
+                  }
+                : {}),
+              ...(resolvedAssert.relativeClauses ? {relativeClauses: resolvedAssert.relativeClauses} : {})
             },
             {cs: kb?.commonsense, turn: turnIndex}
           )
           rs = res.reason
           if (res.premise) addedPremises.push(res.premise)
           if (res.duplicate) anyDuplicate = true
+        }
+
+        for (const sib of resolvedAssert.siblingAssertions ?? []) {
+          const sibRes = applyReasonAssert(rs, sib, {cs: kb?.commonsense, turn: turnIndex})
+          rs = sibRes.reason
+          if (sibRes.premise) addedPremises.push(sibRes.premise)
         }
 
         // Retract any superseded `sessionState.facts` entry on world-scope positive place/work/schedule assertions!
@@ -461,6 +517,8 @@ export async function executeSelectedTool(
           count: addedPremises.length,
           duplicate: anyDuplicate && addedPremises.length <= 1,
           items: addedPremises,
+          ...(committedDeclaredEntities.length ? {committedDeclaredEntities} : {}),
+          ...(committedStorySentences.length ? {committedStorySentences} : {}),
           ...(retractedFactIds.length ? {retractedFactIds} : {}),
           originalHints: {
             rel: call.args?.rel,
@@ -510,7 +568,7 @@ export async function executeSelectedTool(
       const obj = resolvedQuery.object
       const prop = resolvedQuery.prop
       const proj = projectPartReading(reading)
-      const isWhQuestion = proj.sentences.some(s => WH_WORDS.has(s.lowWords?.[0] ?? ''))
+      const isWhQuestion = proj.sentences.some(s => Boolean(s.isWhQuestion))
       const kFacts = typeof workingMemory?.knowledgeFacts === 'function' ? workingMemory.knowledgeFacts() : []
       const cleanRelQ = String(resolvedQuery.rel ?? '').replace(/^rel\./, '')
       const declNodes =
@@ -518,7 +576,14 @@ export async function executeSelectedTool(
         activeDeclaredEntities(sessionState, proj.declaredEntities)
       const solved = solveReasonQuery(
         rs,
-        {op: resolvedQuery.op, rel: resolvedQuery.rel, subject: subj, object: obj, prop},
+        {
+          op: resolvedQuery.op,
+          rel: resolvedQuery.rel,
+          subject: subj,
+          object: obj,
+          prop,
+          ...(resolvedQuery.binaryQueryRel ? {binaryQueryRel: resolvedQuery.binaryQueryRel} : {})
+        },
         {
           cs: kb?.commonsense,
           knowledgeFacts: kFacts,
@@ -526,14 +591,8 @@ export async function executeSelectedTool(
           sessionState,
           ...(cleanRelQ === 'connected_to'
             ? {
-                graphObjective:
-                  resolvedQuery.graphObjective ||
-                  workingMemory?.queryCandidate?.graphObjective ||
-                  '',
-                explicitStepsUnit: Boolean(
-                  resolvedQuery.explicitStepsUnit ||
-                    workingMemory?.queryCandidate?.explicitStepsUnit
-                ),
+                graphObjective: resolvedQuery.graphObjective || '',
+                explicitStepsUnit: Boolean(resolvedQuery.explicitStepsUnit),
                 declaredNodes: declNodes
               }
             : {}),

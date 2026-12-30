@@ -46,8 +46,11 @@ export const ACT_REACTIONS = Object.freeze({
     ]
   },
   'no-answer': {
-    honest: ["I don't have enough information to answer that.", "I don't know from what we have established so far."],
-    default: ["I don't have enough evidence to answer that honestly."]
+    honest: [
+      "I don't know — I don't have enough information to answer that.",
+      "I don't know — I don't have enough evidence from what we have established so far."
+    ],
+    default: ["I don't know — I don't have enough evidence to answer that honestly."]
   },
   interest: {
     warm: ['That sounds interesting.', 'Good to know.'],

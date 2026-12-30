@@ -51,40 +51,49 @@ export function appendCleanParenthetical(leadSentence, noteText) {
   return `${withoutEndDot} (${cleanNote}).`
 }
 
+function ensureAbstentionPrefix(text) {
+  const s = String(text ?? '').trim()
+  if (!s) return "I don't know — I don't have enough evidence to determine that."
+  if (/^I don't know\b/i.test(s)) return s
+  return `I don't know — ${s}`
+}
+
 function formatUnknownRelationSentence(v, subj, obj) {
-  if (!subj || !obj) {
-    return `I don't have enough evidence to determine that${subj ? ` about ${subj}` : ''}.`
+  const isVisitor = ['visitor', 'user', 'i'].includes(String(subj ?? '').trim().toLowerCase())
+  const dispSubj = isVisitor ? 'you' : subj
+  if (!dispSubj || !obj) {
+    return `I don't know — I don't have enough evidence to determine that${dispSubj ? ` about ${dispSubj}` : ''}.`
   }
   switch (v.rel) {
     case 'is_a':
-      return `I don't have enough evidence to tell whether ${subj} is ${withIndefiniteArticle(obj)}.`
+      return `I don't know — I don't have enough evidence to tell whether ${dispSubj} ${isVisitor ? 'are' : 'is'} ${withIndefiniteArticle(obj)}.`
     case 'has_prop':
-      return `I don't have enough evidence to tell whether ${subj} is ${obj}.`
+      return `I don't know — I don't have enough evidence to tell whether ${dispSubj} ${isVisitor ? 'are' : 'is'} ${obj}.`
     case 'capable_of':
-      return `I don't have enough evidence to tell whether ${subj} can ${obj}.`
+      return `I don't know — I don't have enough evidence to tell whether ${dispSubj} can ${obj}.`
     case 'has_part':
-      return `I don't have enough evidence to tell whether ${subj} has ${obj}.`
+      return `I don't know — I don't have enough evidence to tell whether ${dispSubj} ${isVisitor ? 'have' : 'has'} ${withIndefiniteArticle(obj)}.`
     case 'at_loc':
     case 'holds_at':
-      return `I don't have enough evidence to tell whether ${subj} is in ${obj}.`
+      return `I don't know — I don't have enough evidence to tell whether ${subj} is in ${obj}.`
     case 'moves_to':
-      return `I don't have enough evidence to tell whether ${subj} moved to ${obj}.`
+      return `I don't know — I don't have enough evidence to tell whether ${subj} moved to ${obj}.`
     case 'connected_to':
-      return `I don't have enough evidence to tell whether there is a path between ${subj} and ${obj}.`
+      return `I don't know — I don't have enough evidence to tell whether there is a path between ${subj} and ${obj}.`
     case 'more_than':
     case 'less_than':
       return v.prop
-        ? `I don't have enough evidence to tell whether ${subj} is ${v.prop} than ${obj}.`
-        : `I don't have enough evidence to compare ${subj} and ${obj}.`
+        ? `I don't know — I don't have enough evidence to tell whether ${subj} is ${v.prop} than ${obj}.`
+        : `I don't know — I don't have enough evidence to compare ${subj} and ${obj}.`
     case 'before':
     case 'after':
-      return `I don't have enough evidence to tell whether ${subj} comes ${v.rel} ${obj}.`
+      return `I don't know — I don't have enough evidence to tell whether ${subj} comes ${v.rel} ${obj}.`
     case 'used_for':
-      return `I don't have enough evidence to tell whether ${subj} is used for ${obj}.`
+      return `I don't know — I don't have enough evidence to tell whether ${subj} is used for ${obj}.`
     case 'made_of':
-      return `I don't have enough evidence to tell whether ${subj} is composed of ${obj}.`
+      return `I don't know — I don't have enough evidence to tell whether ${subj} is composed of ${obj}.`
     default:
-      return `I don't have enough evidence to determine that about ${subj} and ${obj}.`
+      return `I don't know — I don't have enough evidence to determine that about ${subj} and ${obj}.`
   }
 }
 
@@ -146,11 +155,50 @@ export function executeReasonRender(call, {reasonState, workingMemory, resolveWi
         selectedRef: targetId,
         sources: nothing.source ? [nothing.source] : [],
         origin: 'tool.reason-render',
-        reply: nothing.detail || `I don't have enough evidence to establish ${nothing.spanLabel || 'that'}.`
+        reply: ensureAbstentionPrefix(nothing.detail || `I don't have enough evidence to establish ${nothing.spanLabel || 'that'}.`)
       }
     }
     const doubt = (workingMemory?.doubts ?? []).find(d => d.id === targetId)
     if (doubt) {
+      if (doubt.kind === 'two_readings') {
+        const reply = format === 'explain' && doubt.explanation ? doubt.explanation : doubt.reply || `Not directly; through ${(doubt.via ?? []).join(' → ')}, yes.`
+        return {
+          status: 'found',
+          count: 2,
+          items: [doubt],
+          selectedRef: targetId,
+          sources: ['session'],
+          origin: 'tool.reason-render',
+          reply
+        }
+      }
+      if (doubt.kind === 'multi_holder') {
+        const opts = doubt.candidates ?? []
+        const reply = doubt.reply || `Multiple valid records found: ${opts.join('; ')}.`
+        return {
+          status: 'found',
+          count: opts.length,
+          items: opts,
+          selectedRef: targetId,
+          sources: ['knowledge'],
+          origin: 'tool.reason-render',
+          reply
+        }
+      }
+      if (doubt.kind === 'unused_quantity') {
+        const reply = ensureAbstentionPrefix(
+          doubt.reply || doubt.reason || "I don't have enough evidence to combine all of those quantities cleanly."
+        )
+        return {
+          status: 'miss',
+          count: 0,
+          items: [doubt],
+          selectedRef: targetId,
+          sources: ['workingMemory.doubt'],
+          origin: 'tool.reason-render',
+          reply
+        }
+      }
       const opts = doubt.candidates ?? []
       const cands = opts.join(' or ')
       const reply = cands
@@ -225,7 +273,7 @@ function renderWorkingMemoryConclusion(conc, format, focus) {
       selectedRef: conc.id,
       sources,
       origin: 'tool.reason-render',
-      reply: conc.explanation || `I don't know — the available facts do not establish that.`
+      reply: ensureAbstentionPrefix(conc.explanation || `I don't have enough evidence — the available facts do not establish that.`)
     }
   }
   if (conc.verdict === 'contradiction' || conc.verdict === 'conflict') {
@@ -354,9 +402,9 @@ function renderSolverVerdict(v, targetId, format, focus) {
   if (v.verdict === 'unknown') {
     let reply = formatUnknownRelationSentence(v, subj, obj)
     if (v.partial && stepsText) {
-      reply = `I can't be sure — the premise is not universal (${stepsText}).`
+      reply = `I don't know — I don't have enough evidence because the premise is not universal (${stepsText}).`
     } else if (v.knownValues?.length) {
-      reply = `I know ${subj || 'that'} is associated with ${v.knownValues.join(', ')}, which doesn't establish ${obj}.`
+      reply = `I don't know — I don't have enough evidence to establish ${obj} (${subj || 'that'} is associated with ${v.knownValues.join(', ')}).`
     }
     return {
       status: 'miss',
@@ -390,18 +438,20 @@ function renderSolverVerdict(v, targetId, format, focus) {
   }
 
   if (v.openQuery && v.values?.length) {
-    const ans = v.values.join(', ')
+    const ans = v.multiHolder && v.values.length > 1 ? v.values.join('; ') : v.values.join(', ')
     const isProperSubj = /^[A-Z]/.test(subj)
     const base =
-      v.rel === 'at_loc' || v.op === 'temporal'
-        ? isProperSubj
-          ? `${subj} is in ${/^[A-Z]/.test(ans) ? ans : 'the ' + ans}.`
-          : `The ${subj} is in ${/^[A-Z]/.test(ans) ? ans : 'the ' + ans}.`
-        : v.rel === 'used_for'
-          ? `${formatSubjectWithArticle(subj, {isProper: isProperSubj})} is used for ${ans}.`
-          : v.rel === 'made_of'
-            ? `${formatSubjectWithArticle(subj, {isProper: isProperSubj})} is composed of ${ans}.`
-            : `${capFirst(ans)}.`
+      v.multiHolder && v.values.length > 1
+        ? `Multiple valid records found${subj ? ` for ${subj}` : ''}: ${ans}.`
+        : v.rel === 'at_loc' || v.op === 'temporal'
+          ? isProperSubj
+            ? `${subj} is in ${/^[A-Z]/.test(ans) ? ans : 'the ' + ans}.`
+            : `The ${subj} is in ${/^[A-Z]/.test(ans) ? ans : 'the ' + ans}.`
+          : v.rel === 'used_for'
+            ? `${formatSubjectWithArticle(subj, {isProper: isProperSubj})} is used for ${ans}.`
+            : v.rel === 'made_of'
+              ? `${formatSubjectWithArticle(subj, {isProper: isProperSubj})} is composed of ${ans}.`
+              : `${capFirst(ans)}.`
     const reply =
       format === 'explain' && stepsText
         ? appendCleanParenthetical(base, `${stepsText}${srcPhrase ? ', ' + srcPhrase : ''}`)
@@ -418,9 +468,31 @@ function renderSolverVerdict(v, targetId, format, focus) {
     }
   }
 
+  if (v.twoReadings && Array.isArray(v.viaNodes) && v.viaNodes.length > 0 && v.graphMode !== 'direct_edge' && v.graphMode !== 'reachable_path') {
+    const lead = v.renderedReply || `Not directly; through ${v.viaNodes.join(' → ')}, yes.`
+    const reply = format === 'explain' && stepsText ? appendCleanParenthetical(lead, stepsText) : lead
+    return {
+      status: 'found',
+      count: 2,
+      items: [v],
+      selectedRef: targetId,
+      sources: v.sources ?? ['session'],
+      focus: focus || subj,
+      origin: 'tool.reason-render',
+      reply
+    }
+  }
+
   const yn = v.verdict === 'yes' ? 'Yes' : 'No'
   let reply = `${yn}.`
-  if (format === 'explain' && stepsText) {
+  if (v.negatedClaimEvaluated && subj && obj) {
+    const objLabel = v.rel === 'is_a' ? withIndefiniteArticle(obj) : obj
+    const base =
+      v.verdict === 'yes'
+        ? `Yes, that is true (${subj} is not ${objLabel}).`
+        : `No, that is false (${subj} is ${objLabel}).`
+    reply = format === 'explain' && stepsText ? appendCleanParenthetical(base, stepsText) : base
+  } else if (format === 'explain' && stepsText) {
     reply = `${yn} — ${stepsText}${srcPhrase ? ' (' + srcPhrase + ')' : ''}.`
   } else if (subj && obj) {
     if (v.rel === 'capable_of') {

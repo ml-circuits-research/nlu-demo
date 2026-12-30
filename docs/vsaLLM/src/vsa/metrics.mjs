@@ -216,24 +216,22 @@ export function computeExplanatoryCoverage({reading = [], calls = [], inputWires
 
   let totalChunks = 0
   let coveredChunks = 0
-  for (const rows of Array.isArray(reading) ? reading : []) {
-    const chunks = Array.isArray(rows?.chunks) ? rows.chunks : []
-    const order = Array.isArray(rows?.sourceOrder) ? rows.sourceOrder : []
-    for (const c of chunks) {
-      if (c?.kind !== 'nominal') continue
-      const label =
-        Array.isArray(c.parts) && c.parts.length
-          ? c.parts.map(idx => order[idx]?.value ?? '').join(' ').trim()
-          : String(c.value ?? c.text ?? '').trim()
-      if (!label) continue
-      // Skip 1st/2nd person single-token pronouns when measuring content nominal coverage
-      const low = normSpan(label)
-      if (['i', 'me', 'my', 'you', 'your', 'we', 'us', 'it', 'one', 'which', 'what', 'where', 'who'].includes(low)) {
-        continue
-      }
-      totalChunks++
-      if (boundTexts.some(v => spansOverlap(label, v))) coveredChunks++
+  const nominalLabels = Array.isArray(reading?.nominalChunkLabels)
+    ? reading.nominalChunkLabels
+    : (Array.isArray(reading) ? reading : []).flatMap(rows => {
+        if (Array.isArray(rows?.nominalChunkLabels)) return rows.nominalChunkLabels
+        return (Array.isArray(rows?.chunks) ? rows.chunks : [])
+          .filter(c => c?.kind === 'nominal')
+          .map(c => String(c.value ?? c.text ?? '').trim())
+          .filter(Boolean)
+      })
+  for (const label of nominalLabels) {
+    const low = normSpan(label)
+    if (['i', 'me', 'my', 'you', 'your', 'we', 'us', 'it', 'one', 'which', 'what', 'where', 'who'].includes(low)) {
+      continue
     }
+    totalChunks++
+    if (boundTexts.some(v => spansOverlap(label, v))) coveredChunks++
   }
 
   const chunkCoverage = totalChunks > 0 ? coveredChunks / totalChunks : 1

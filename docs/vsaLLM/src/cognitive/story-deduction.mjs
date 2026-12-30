@@ -2,7 +2,7 @@
 // (`src/cognitive/story-deduction.mjs`).
 // Consumes ONLY active (`active !== false`) typed facts/clauses from `sessionState.toldFacts`
 // and structured `syntactic-chunk` wire projections (`projectPartReading`) — NEVER raw `visitorText`,
-// NEVER `sourceText`, NEVER `splitRawSentences`, and NEVER raw-text regex re-parsing!
+// NEVER `sourceText`, NEVER `sourceOrder`, NEVER `lowWords`, and NEVER downstream complement regex re-parsing!
 // Browser-bundleable: ZERO `node:` imports, ZERO ad-hoc open-class word lists.
 
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
@@ -10,19 +10,15 @@ import {
   convertQuantity,
   humanizeNumber,
   humanizeQuantity,
-  lookupUnit
+  lookupUnit,
+  parseFractionPhrase
 } from '../kb/units.mjs'
 import {
   canonicalizeSpatialEntity,
   inferSpatialClosure,
-  lookupSpatialRelation,
-  parseSpatialComplement
+  lookupSpatialRelation
 } from '../kb/lexicon.mjs'
-import {
-  CLOSED_CLASS_WORDS,
-  LEADING_ART,
-  NEG_WORDS
-} from '../kb/grammar.mjs'
+import {CLOSED_CLASS_WORDS, CLOSED_COMPARATIVES} from '../kb/grammar.mjs'
 import {projectPartReading} from './reading.mjs'
 import {readUnifiedToldFacts} from './state.mjs'
 
@@ -45,6 +41,20 @@ function orthoLemma(word) {
   return forms[0] ?? clean
 }
 
+const isClosedQuantModifier = w => !w || CLOSED_CLASS_WORDS.has(w) || Object.hasOwn(CLOSED_COMPARATIVES, w)
+
+function singularNoun(word) {
+  const clean = String(word ?? '').trim().toLowerCase()
+  if (!clean) return ''
+  if (clean === 'people' || clean === 'persons') return 'person'
+  if (clean === 'children') return 'child'
+  if (clean.endsWith('ies') && clean.length > 4) return `${clean.slice(0, -3)}y`
+  if (clean.endsWith('boxes') || clean === 'boxe') return 'box'
+  if (clean.endsWith('es') && /(?:shes|ches|xes|zes|sses)$/.test(clean)) return clean.slice(0, -2)
+  if (clean.endsWith('s') && !clean.endsWith('ss') && clean.length > 3) return clean.slice(0, -1)
+  return clean
+}
+
 function formatNumericAnswer(val, unit = '') {
   const rounded = Math.round(Number(val) * 1e6) / 1e6
   if (!Number.isFinite(rounded)) return null
@@ -59,12 +69,11 @@ function formatNumericAnswer(val, unit = '') {
 
 // Collect active typed sentence projections strictly from `sessionState.toldFacts` (`active !== false`)
 // plus the current part's `projectPartReading(partReading)` wires.
-// Only falls back to `projectPartReading(h.reading)` (typed syntactic-chunk wires, never `visitorText`!)
-// when `sessionState` is a fresh empty fixture in isolated stateless unit tests.
 function collectActiveProjectedSentences(sessionState = null, history = [], partReading = []) {
   const out = []
   const unified = readUnifiedToldFacts(sessionState)
-  if (unified.length > 0) {
+  const historyFromLiveLoop = Array.isArray(history) && history.some(h => Array.isArray(h?.calls))
+  if (unified.length > 0 || historyFromLiveLoop) {
     for (const tf of unified) {
       if (tf.active === false) continue
       if (tf.kind === 'story' && tf.sentenceProjection) {
@@ -94,58 +103,6 @@ function collectActiveProjectedSentences(sessionState = null, history = [], part
   return {sentences: out, currentProjection: curProj}
 }
 
-function hasConsecutiveWords(lowWords, seq) {
-  for (let i = 0; i <= lowWords.length - seq.length; i++) {
-    let ok = true
-    for (let j = 0; j < seq.length; j++) {
-      if (lowWords[i + j] !== seq[j]) {
-        ok = false
-        break
-      }
-    }
-    if (ok) return i
-  }
-  return -1
-}
-
-// Split a projected sentence (`tokens`, `numbers`, `multipliers`, `fractions`) at comma / `and` / `while` boundaries
-// when a single turn sentence contains conditional setup + question ("If she writes a third of the remaining pages tomorrow, how many pages will she write?")
-// or multi-step subclauses ("On Monday she filled 10 pages, and on Tuesday she filled twice as many pages as Monday.").
-function splitProjectedSubclauses(sent) {
-  const toks = sent.tokens ?? []
-  if (!toks.length) return []
-  const ranges = []
-  let start = 0
-  for (let i = 1; i < toks.length; i++) {
-    const tk = toks[i]
-    const isCommaBreak = Boolean(tk.listSep === ',')
-    const isConjBreak = ['and', 'while', 'whereas'].includes(tk.low)
-    if (isCommaBreak || isConjBreak) {
-      const end = isConjBreak ? i : i
-      if (end > start) ranges.push([start, end])
-      start = isConjBreak ? i + 1 : i
-    }
-  }
-  if (start < toks.length) ranges.push([start, toks.length])
-
-  return ranges.map(([lo, hi]) => {
-    const subToks = toks.slice(lo, hi)
-    const subLow = subToks.map(t => t.low)
-    const subNums = (sent.numbers ?? []).filter(n => n.tokenIndex >= lo && n.tokenIndex < hi)
-    const subMults = (sent.multipliers ?? []).filter(m => m.tokenIndex >= lo && m.tokenIndex < hi)
-    return {
-      tokens: subToks,
-      lowWords: subLow,
-      numbers: subNums,
-      multipliers: subMults,
-      isQuestionPart:
-        subLow.includes('how') ||
-        subLow.includes('what') ||
-        subToks.some(t => t.text === '?')
-    }
-  })
-}
-
 // Capability 3: Multi-Turn Symbolic Story Arithmetic (`story_arithmetic`) over projected wires.
 export async function deduceStoryArithmetic({
   sessionState = null,
@@ -158,50 +115,49 @@ export async function deduceStoryArithmetic({
   if (!allSents.length) return null
   const qSent = [...allSents].reverse().find(s => s.isQuestion) ?? allSents.at(-1)
   if (!qSent) return null
-  const qLow = qSent.lowWords ?? []
 
-  const isBookingOrGraphQ = qLow.some(w =>
-    ['reservation', 'booking', 'hops', 'vertices', 'nodes', 'degree', 'neighbors', 'neighbours'].includes(w)
-  ) || hasConsecutiveWords(qLow, ['shortest', 'path']) >= 0 || hasConsecutiveWords(qLow, ['table', 'for']) >= 0
-  if (isBookingOrGraphQ) return null
-
-  const hasHowQuant =
-    qLow.some((w, idx) => w === 'how' && ['many', 'much', 'long', 'far', 'old'].includes(qLow[idx + 1]))
-  const hasWhatTotal =
-    qLow.includes('what') &&
-    qLow.some(w => ['total', 'cost', 'price', 'amount', 'sum', 'difference', 'number'].includes(w))
-  if (!hasHowQuant && !hasWhatTotal) return null
+  const qLemmas = qSent.contentLemmas ?? []
+  const hasQuantInquiry =
+    Boolean(qSent.howDegree) ||
+    (qSent.whWord === 'what' && qLemmas.some(l => l === 'total' || l === 'sum' || l === 'difference'))
+  if (!hasQuantInquiry) return null
 
   const setupSents = allSents.filter(s => s !== qSent)
-  const qSubs = splitProjectedSubclauses(qSent)
+  const qSubs = qSent.subclauses ?? []
   const qQuestionSubIdx = qSubs.findIndex(sub => sub.isQuestionPart)
   const qSetupSubs = qQuestionSubIdx > 0 ? qSubs.slice(0, qQuestionSubIdx) : []
-  const qCoreLow =
+  const qCoreLemmas =
     qQuestionSubIdx >= 0
-      ? qSubs.slice(qQuestionSubIdx).flatMap(sub => sub.lowWords)
-      : qLow
+      ? qSubs.slice(qQuestionSubIdx).flatMap(sub => sub.contentLemmas ?? [])
+      : qLemmas
   const qCoreNums =
     qQuestionSubIdx >= 0
-      ? qSubs.slice(qQuestionSubIdx).flatMap(sub => sub.numbers)
+      ? qSubs.slice(qQuestionSubIdx).flatMap(sub => sub.numbers ?? [])
       : qSent.numbers ?? []
 
   const storyRecords = [
     ...setupSents.map(s => ({
-      tokens: s.tokens ?? [],
-      lowWords: s.lowWords ?? [],
       clauses: s.clauses ?? [],
       nums: s.numbers ?? [],
       multipliers: s.multipliers ?? [],
       fractions: s.fractions ?? [],
-      subclauses: splitProjectedSubclauses(s)
+      comparators: s.comparators ?? [],
+      hasRoundTrip: Boolean(s.hasRoundTrip),
+      hasNowTemporal: Boolean(s.hasNowTemporal),
+      hasSomeIndefinite: Boolean(s.hasSomeIndefinite),
+      contentLemmas: s.contentLemmas ?? [],
+      subclauses: s.subclauses ?? []
     })),
     ...qSetupSubs.map(sub => ({
-      tokens: sub.tokens,
-      lowWords: sub.lowWords,
       clauses: [],
-      nums: sub.numbers,
-      multipliers: sub.multipliers,
-      fractions: [],
+      nums: sub.numbers ?? [],
+      multipliers: sub.multipliers ?? [],
+      fractions: sub.fractions ?? [],
+      comparators: [],
+      hasRoundTrip: false,
+      hasNowTemporal: false,
+      hasSomeIndefinite: false,
+      contentLemmas: sub.contentLemmas ?? [],
       subclauses: [sub]
     }))
   ]
@@ -209,22 +165,57 @@ export async function deduceStoryArithmetic({
   const allStoryNums = storyRecords.flatMap(r => r.nums)
   if (allStoryNums.length === 0 && quantities.length === 0) return null
 
-  const makeArithmeticConclusion = (val, unit, stepsText, premisesList = []) => {
+  const makeUnusedQuantityDoubt = (unusedList, reasonText) => ({
+    isDoubt: true,
+    kind: 'unused_quantity',
+    spanLabel: 'unused or incompatible quantities',
+    candidates: unusedList.map(u => String(u)),
+    unusedNumbers: unusedList,
+    reason: reasonText,
+    reply: `I can't safely compute a single answer: ${reasonText}`
+  })
+
+  // Mandatory incompatible-dimension abstention (`Opus §3.4, §3.5`):
+  // When multiple physical dimensions appear without a connecting rate (`isRate` / `perQualifierRates`), emit `unused_quantity` doubt!
+  const plainStoryNums = allStoryNums.filter(n => !n.isPercent && !n.isFraction && !n.isRate && !n.isDesignator)
+  const hasAnyRate =
+    allStoryNums.some(n => Boolean(n.isRate)) ||
+    storyRecords.some(r => r.nums.some(n => Boolean(n.qualifier && n.countNoun)))
+  const distinctPhysScales = [
+    ...new Set(plainStoryNums.map(n => n.scale).filter(sc => sc && sc !== 'amount' && sc !== 'scalar'))
+  ]
+  const hasUnlinkedCountAndPhys =
+    distinctPhysScales.length === 1 &&
+    plainStoryNums.some(n => (!n.scale || n.scale === 'amount') && n.countNoun && !lookupUnit(n.countNoun) && n.countNoun !== 'time' && n.countNoun !== 'trip')
+  if (!hasAnyRate && plainStoryNums.length >= 2 && (distinctPhysScales.length >= 2 || hasUnlinkedCountAndPhys)) {
+    return makeUnusedQuantityDoubt(
+      plainStoryNums.map(n => `${n.value} ${n.unit || n.countNoun || n.scale}`.trim()),
+      'stated quantities measure incompatible units without a connecting rate.'
+    )
+  }
+
+  const makeArithmeticConclusion = (val, unit, stepsText, premisesList = [], countNoun = '') => {
     const rounded = Math.round(Number(val) * 1e6) / 1e6
     if (!Number.isFinite(rounded)) return null
-    const ansText = formatNumericAnswer(rounded, unit)
+    const cleanNoun = singularNoun(countNoun)
+    const ansText =
+      unit && lookupUnit(unit)
+        ? formatNumericAnswer(rounded, unit)
+        : cleanNoun
+          ? `${humanizeNumber(rounded)} ${Math.abs(rounded) === 1 ? cleanNoun : (cleanNoun === 'box' ? 'boxes' : `${cleanNoun}s`)}`
+          : formatNumericAnswer(rounded, unit)
     const plainNum = humanizeNumber(rounded)
     return {
       kind: 'story-arithmetic',
       verdict: 'value',
-      subjects: [unit || 'total'],
-      subject: unit || 'total',
+      subjects: [unit || cleanNoun || 'total'],
+      subject: unit || cleanNoun || 'total',
       rel: 'story_calc',
       answer: ansText,
-      unit: unit || '',
+      unit: unit || cleanNoun || '',
       diff: rounded,
       scope: 'told',
-      summary: `story arithmetic ${unit || 'amount'} ${plainNum}`,
+      summary: `story arithmetic ${unit || cleanNoun || 'amount'} ${plainNum}`,
       shortAnswer: `${ansText}.`,
       explanation: stepsText ? `${ansText} (${stepsText}).` : `${ansText}.`,
       sources: ['told', 'calculator'],
@@ -237,16 +228,33 @@ export async function deduceStoryArithmetic({
   if (hourlyRate) {
     let threshold = null
     for (const rec of storyRecords) {
-      const mtIdx = hasConsecutiveWords(rec.lowWords, ['more', 'than'])
-      if (mtIdx >= 0) {
-        const hitN = rec.nums.find(n => n.unit === 'hour' && !n.isRate && n.tokenIndex >= mtIdx)
+      const mt = rec.comparators.find(c => c.kind === 'more_than')
+      if (mt) {
+        const hitN = rec.nums.find(n => n.unit === 'hour' && !n.isRate && n.tokenIndex >= mt.tokenIndex)
         if (hitN) threshold = hitN.value
       }
     }
-    const otRecord = storyRecords.find(r => r.lowWords.includes('overtime'))
+    const otRecord = storyRecords.find(r => r.contentLemmas.includes('overtime'))
     if (threshold !== null && otRecord) {
       const otFrac = otRecord.nums.find(n => n.isFraction)?.value ?? otRecord.fractions[0] ?? null
-      const otMult = otFrac !== null ? 1 + otFrac : otRecord.multipliers[0]?.factor ?? 1.5
+      const otMult = otFrac !== null ? 1 + otFrac : otRecord.multipliers[0]?.factor ?? null
+      if (otMult === null) {
+        return {
+          kind: 'missing-rate',
+          verdict: 'unknown',
+          subjects: ['overtime'],
+          subject: 'overtime',
+          rel: 'story_calc',
+          answer: 'unknown',
+          unit: 'dollar',
+          scope: 'told',
+          summary: 'overtime rate multiplier missing',
+          shortAnswer: "I don't know — the overtime pay multiplier is not stated.",
+          explanation: "I don't know — the overtime pay rate or multiplier is not stated in the premises.",
+          sources: ['told'],
+          premises: []
+        }
+      }
       const workHours = [...allStoryNums].reverse().find(n => n.unit === 'hour' && !n.isRate && n.value !== threshold)
       const workDays = [...allStoryNums, ...qCoreNums].reverse().find(n => n.unit === 'day' && !n.isRate)
       if (workHours) {
@@ -283,29 +291,23 @@ export async function deduceStoryArithmetic({
   const speedRate = allStoryNums.find(n => n.isRate && n.scale === 'length' && n.perScale === 'duration')
   if (
     speedRate &&
-    (hasConsecutiveWords(qLow, ['how', 'long']) >= 0 ||
-      hasConsecutiveWords(qLow, ['how', 'many', 'hours']) >= 0 ||
-      hasConsecutiveWords(qLow, ['how', 'many', 'minutes']) >= 0)
+    (qSent.howDegree === 'long' ||
+      (qSent.howDegree === 'many' && qCoreLemmas.some(l => lookupUnit(l)?.scale === 'duration')))
   ) {
     let totalDist = 0
     for (const rec of storyRecords) {
       const dists = rec.nums.filter(n => !n.isRate && n.scale === 'length')
       const dayNums = rec.nums.filter(n => !n.isRate && (n.unit === 'day' || n.countNoun === 'time' || n.countNoun === 'trip'))
-      const isRoundTrip =
-        hasConsecutiveWords(rec.lowWords, ['to', 'and', 'from']) >= 0 ||
-        hasConsecutiveWords(rec.lowWords, ['back', 'and', 'forth']) >= 0 ||
-        hasConsecutiveWords(rec.lowWords, ['each', 'way']) >= 0 ||
-        rec.lowWords.includes('round-trip')
       for (const d of dists) {
         const convD = convertQuantity(d.value, d.unit, speedRate.unit) ?? d.value
-        const tripFactor = isRoundTrip ? 2 : 1
+        const tripFactor = rec.hasRoundTrip ? 2 : 1
         const dayFactor = dayNums.length === 1 ? dayNums[0].value : 1
         totalDist += convD * tripFactor * dayFactor
       }
     }
     if (totalDist > 0 && speedRate.value > 0) {
       const timeInPerUnit = totalDist / speedRate.value
-      const askMin = qCoreLow.includes('minute') || qCoreLow.includes('minutes')
+      const askMin = qCoreLemmas.includes('minute')
       const outVal = askMin
         ? convertQuantity(timeInPerUnit, speedRate.perUnit || 'hour', 'minute') ?? timeInPerUnit * 60
         : timeInPerUnit
@@ -359,15 +361,11 @@ export async function deduceStoryArithmetic({
       for (const sub of rec.subclauses) {
         const pct = sub.numbers.find(n => n.isPercent)
         const plain = sub.numbers.find(n => !n.isPercent && !n.isFraction)
-        const hasMetaGroupWord = sub.lowWords.some(w => ['different', 'types', 'kinds', 'colors', 'colours', 'categories'].includes(w))
-        if (!pct && plain && !hasMetaGroupWord) {
-          const copIdx = sub.lowWords.findIndex(w => ['are', 'is', 'were'].includes(w))
-          const label = copIdx >= 0 && sub.lowWords[copIdx + 1]
-            ? orthoLemma(sub.lowWords[copIdx + 1])
-            : plain.countNoun || `g${groups.length + 1}`
-          groups.push({label, value: plain.value})
+        const isMetaCount = Boolean(plain?.countNoun && (await kb?.isMetaOrRelationalNoun?.(plain.countNoun)))
+        if (!pct && plain && !isMetaCount && sub.copulaPredLemma) {
+          groups.push({label: sub.copulaPredLemma, value: plain.value})
         } else if (pct && groups.length >= 1) {
-          const namedRefs = groups.filter(g => g.label && sub.lowWords.includes(g.label))
+          const namedRefs = groups.filter(g => g.label && sub.contentLemmas.includes(g.label))
           const refBase =
             namedRefs.length >= 2
               ? namedRefs.reduce((acc, g) => acc + g.value, 0)
@@ -375,17 +373,13 @@ export async function deduceStoryArithmetic({
                 ? namedRefs[0].value
                 : groups.at(-1).value
           const nextVal = refBase * pct.factor
-          const inIdx = sub.lowWords.indexOf('in')
-          const label = inIdx >= 0 && sub.lowWords[inIdx + 1]
-            ? orthoLemma(sub.lowWords[inIdx + 1])
-            : `g${groups.length + 1}`
+          const label = sub.inPrepLemma || `g${groups.length + 1}`
           groups.push({label, value: nextVal})
         }
       }
     }
     if (groups.length >= 2) {
-      const asksTotal = qCoreLow.some(w => ['altogether', 'total', 'all'].includes(w))
-      const specific = !asksTotal ? groups.find(g => g.label && qCoreLow.includes(g.label)) : null
+      const specific = groups.find(g => g.label && qCoreLemmas.includes(g.label))
       const ans = specific ? specific.value : groups.reduce((s, g) => s + g.value, 0)
       return makeArithmeticConclusion(ans, '', groups.map(g => `${g.label}:${g.value}`).join(' + '))
     }
@@ -402,7 +396,9 @@ export async function deduceStoryArithmetic({
       }
     }
   }
-  const asksComplement = qCoreLow.some(w => ['not', 'left', 'remain', 'remaining', 'miss', 'missed'].includes(w))
+  const asksComplement =
+    qSent.clauses?.some(c => c.negated) ||
+    qCoreLemmas.some(l => l === 'leave' || l === 'remain' || l === 'miss')
   if (fracPartitions.length >= 1 && (fracPartitions.length >= 2 || asksComplement)) {
     const sumWhole = fracPartitions.reduce((a, p) => a + p.whole, 0)
     const sumPart = fracPartitions.reduce((a, p) => a + p.part, 0)
@@ -421,7 +417,11 @@ export async function deduceStoryArithmetic({
     const multFactor = allMultipliers[0].factor
     if (baseNum && Number.isFinite(multFactor)) {
       const secondVal = baseNum.value * multFactor
-      const asksCombined = qCoreLow.some(w => ['share', 'shared', 'total', 'altogether', 'both', 'together', 'all', 'combined'].includes(w))
+      const asksCombined =
+        qCoreLemmas.includes('share') ||
+        qCoreLemmas.includes('total') ||
+        qCoreLemmas.includes('combine') ||
+        qCoreLemmas.includes('altogether')
       const ans = asksCombined ? baseNum.value + secondVal : secondVal
       return makeArithmeticConclusion(
         ans,
@@ -432,30 +432,24 @@ export async function deduceStoryArithmetic({
   }
 
   // --- Structure D: Capacity / Budget Ledger (`90-page notebook; Monday 10, Tuesday twice as many -> a third of remaining = 20`) ---
-  const capacityNum =
-    allStoryNums.find(n => n.isHyphenCapacity) ??
-    (() => {
-      for (const rec of storyRecords) {
-        if (
-          rec.nums.length >= 1 &&
-          (rec.lowWords.some(w => ['budget', 'total', 'capacity', 'brought', 'saved'].includes(w)) ||
-            hasConsecutiveWords(rec.lowWords, ['started', 'with']) >= 0)
-        ) {
-          return rec.nums[0]
-        }
-      }
-      return null
-    })()
+  let capacityNum = allStoryNums.find(n => n.isHyphenCapacity) ?? null
+  if (!capacityNum && setupSents.length >= 2 && setupSents[0].numbers?.length === 1) {
+    const firstCl = setupSents[0].clauses?.[0]
+    const firstVp = firstCl?.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(firstCl.verbLemma) : null
+    if (
+      firstVp?.isPossessionOrKeeping ||
+      setupSents[0].contentLemmas?.includes('budget') ||
+      setupSents[0].contentLemmas?.includes('total')
+    ) {
+      capacityNum = setupSents[0].numbers[0]
+    }
+  }
 
   if (capacityNum) {
     const subAmounts = []
     let explicitLeftover = null
-    const setupOnlyRecords = setupSents.map(s => ({
-      nums: s.numbers ?? [],
-      subclauses: splitProjectedSubclauses(s)
-    }))
-    for (const rec of setupOnlyRecords) {
-      for (const sub of rec.subclauses) {
+    for (const s of setupSents) {
+      for (const sub of s.subclauses ?? []) {
         const cNums = sub.numbers.filter(n => n !== capacityNum && !(n.isHyphenCapacity && n.value === capacityNum.value))
         if (sub.multipliers.length >= 1 && sub.multipliers[0].hasAsMany && subAmounts.length >= 1 && cNums.length === 0) {
           subAmounts.push(subAmounts.at(-1) * sub.multipliers[0].factor)
@@ -480,26 +474,26 @@ export async function deduceStoryArithmetic({
         )
       }
     }
-    if (subAmounts.length >= 1 && capacityNum.value > sumSubs) {
+    const qAsksRemaining =
+      qLemmas.some(l => l === 'remain' || l === 'leave') ||
+      qCoreLemmas.some(l => l === 'remain' || l === 'leave')
+    if (subAmounts.length >= 1 && capacityNum.value > sumSubs && qAsksRemaining) {
       const remaining = capacityNum.value - sumSubs
       const qFrac = qCoreNums.find(n => n.isFraction)?.value ?? qSent.fractions?.[0] ?? null
-      const qMentionsRem = qLow.some(w => ['remaining', 'left', 'rest', 'still'].includes(w))
-      if (qFrac !== null && qMentionsRem) {
+      if (qFrac !== null) {
         return makeArithmeticConclusion(
           remaining * qFrac,
           capacityNum.unit,
           `${qFrac} × (${capacityNum.value} - ${sumSubs})`
         )
       }
-      if (qCoreLow.some(w => ['remaining', 'left', 'rest', 'still'].includes(w))) {
-        return makeArithmeticConclusion(remaining, capacityNum.unit, `${capacityNum.value} - ${sumSubs}`)
-      }
+      return makeArithmeticConclusion(remaining, capacityNum.unit, `${capacityNum.value} - ${sumSubs}`)
     }
   }
 
   // --- Structure E: Start-Unknown, Change-Unknown & Multi-Turn Signed Delta Equations via `kb.verbSemanticProfile` ---
-  const nowRecord = [...storyRecords].reverse().find(r => r.lowWords.includes('now') && r.nums.length >= 1)
-  const hasSomeUnknownStart = storyRecords.some(r => r !== nowRecord && r.lowWords.includes('some') && r.nums.length === 0)
+  const nowRecord = [...storyRecords].reverse().find(r => r.hasNowTemporal && r.nums.length >= 1)
+  const hasSomeUnknownStart = storyRecords.some(r => r !== nowRecord && r.hasSomeIndefinite && r.nums.length === 0)
   if (hasSomeUnknownStart && nowRecord) {
     const finalVal = nowRecord.nums[0].value
     const deltaRecs = storyRecords.filter(r => r !== nowRecord && r.nums.length >= 1)
@@ -533,177 +527,210 @@ export async function deduceStoryArithmetic({
     }
   }
 
-  const signedEvents = []
+  // --- Structure E2: Sequential Multi-Clause Ledger (`12 + 7 - 5 = 14`, `4 × 8 - 3 = 29`, `30 - 0.5 × 30 = 15`, `40m + 1h = 100m`)
+  //     + Mandatory `unused_quantity` Abstention (`Opus §3.4, §3.5`) ---
+  const qAskedUnitObj = qCoreLemmas.map(l => lookupUnit(l)).find(Boolean) ?? null
+  const qAskedCountNoun = !qAskedUnitObj
+    ? qCoreLemmas.map(singularNoun).find(l => l && !CLOSED_CLASS_WORDS.has(l) && plainStoryNums.some(n => singularNoun(n.countNoun) === l)) || ''
+    : ''
+
+  const consumedNums = new Set()
+  const ledgerSteps = []
+  let runningVal = null
+  let ledgerUnit = qAskedUnitObj?.unit || ''
+  let ledgerScale = qAskedUnitObj?.scale || ''
+  let ledgerNoun = qAskedCountNoun || ''
+
+  const resolveClauseSign = async (cl, fallbackPositive = false) => {
+    if (!cl?.verbLemma) return fallbackPositive ? 1 : null
+    const vp = kb?.verbSemanticProfile ? await kb.verbSemanticProfile(cl.verbLemma) : null
+    if (vp && vp.polarityDelta !== 0) return cl.negated ? 0 : vp.polarityDelta
+    if (vp && (vp.isPossessionOrKeeping || vp.takesExtentOrMeasure || vp.isScheduleOrMotion)) {
+      return cl.negated ? 0 : 1
+    }
+    return fallbackPositive ? 1 : null
+  }
+
+  const pushLedgerTerm = (sign, rawVal, rawUnit, rawScale, rawNoun, stepExpr) => {
+    if (sign === 0) return true
+    let convVal = rawVal
+    if (rawUnit && lookupUnit(rawUnit)) {
+      const uInfo = lookupUnit(rawUnit)
+      if (!ledgerScale) {
+        ledgerScale = uInfo.scale
+        ledgerUnit = qAskedUnitObj?.scale === uInfo.scale ? qAskedUnitObj.unit : uInfo.unit
+      }
+      if (ledgerScale && ledgerScale !== uInfo.scale) return false
+      const c = convertQuantity(rawVal, uInfo.unit, ledgerUnit || uInfo.unit)
+      if (c === null) return false
+      convVal = c
+    } else if (rawNoun) {
+      const cn = singularNoun(rawNoun)
+      if (!ledgerNoun && !ledgerUnit) ledgerNoun = cn
+    }
+    runningVal = (runningVal ?? 0) + sign * convVal
+    ledgerSteps.push(ledgerSteps.length === 0 && sign > 0 ? `${stepExpr ?? convVal}` : `${sign < 0 ? '-' : '+'} ${stepExpr ?? convVal}`)
+    return true
+  }
+
   for (const rec of storyRecords) {
-    const sNums = rec.nums.filter(n => !n.isPercent && !n.isFraction && !n.isRate)
-    if (!sNums.length) continue
-    let sign = null
-    for (const cl of rec.clauses) {
-      const vp = cl.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(cl.verbLemma) : null
-      if (vp && vp.polarityDelta !== 0) {
-        sign = vp.polarityDelta
-        break
+    const recPlain = rec.nums.filter(n => !n.isPercent && !n.isFraction && !n.isRate && !n.isDesignator)
+
+    // (a) Single-clause Group × Per-Group multiplication (`Odalys bought 4 boxes of 8 crayons` -> `4 × 8 = 32`)
+    if (recPlain.length === 2 && rec.clauses.length <= 1 && !recPlain[0].unit && !recPlain[1].unit) {
+      const c1 = singularNoun(recPlain[0].countNoun)
+      const c2 = singularNoun(recPlain[1].countNoun)
+      const isContainerGroup =
+        Boolean(c1 && c2 && c1 !== c2) &&
+        (c2 === qAskedCountNoun ||
+          Boolean(await kb?.isKindOf?.(c1, 'container')) ||
+          Boolean(await kb?.isMetaOrRelationalNoun?.(c1)))
+      if (isContainerGroup) {
+        const sign = (await resolveClauseSign(rec.clauses[0], runningVal === null)) ?? (runningVal === null ? 1 : null)
+        if (sign !== null) {
+          const prod = recPlain[0].value * recPlain[1].value
+          if (pushLedgerTerm(sign, prod, '', 'amount', c2, `${recPlain[0].value} × ${recPlain[1].value}`)) {
+            consumedNums.add(recPlain[0])
+            consumedNums.add(recPlain[1])
+            continue
+          }
+        }
       }
     }
-    if (sign === null) {
-      for (const w of rec.lowWords) {
-        const lem = orthoLemma(w)
-        if (!lem || (CLOSED_CLASS_WORDS.has(lem) && !['have', 'get', 'take', 'make'].includes(lem))) continue
+
+    // (b) Clause-aligned numbers & anaphoric running-stock fractions (`Lorenka: 12 -> +7 -> -5`, `Ottar: 30 -> -0.5 × 30`, `paddled: 40m + 1h`)
+    if (rec.clauses.length >= 1) {
+      const sentBase = Math.min(...rec.clauses.map(c => c.tokenSpan?.[0] ?? 0))
+      const numToClause = new Map()
+      for (const n of recPlain) {
+        let bestCl = null
+        let bestSpan = Infinity
+        for (const cl of rec.clauses) {
+          const [rawS0 = 0, rawS1 = 999] = cl.tokenSpan ?? [0, 999]
+          const s0 = Math.max(0, rawS0 - sentBase)
+          const s1 = Math.max(s0, rawS1 - sentBase)
+          const spanLen = Math.max(0, s1 - s0)
+          if (n.tokenIndex >= s0 && n.tokenIndex <= s1 + 1 && spanLen < bestSpan) {
+            bestCl = cl
+            bestSpan = spanLen
+          }
+        }
+        if (!bestCl) bestCl = rec.clauses.find(cl => Math.max(0, (cl.tokenSpan?.[0] ?? 0) - sentBase) <= n.tokenIndex) ?? rec.clauses[0]
+        numToClause.set(n, bestCl)
+      }
+
+      for (const cl of rec.clauses) {
+        const clNums = recPlain.filter(n => numToClause.get(n) === cl)
+        const sign = await resolveClauseSign(cl, runningVal === null && cl === rec.clauses[0] && Boolean(cl.verbLemma))
+        if (clNums.length > 0) {
+          if (sign === null) continue
+          for (const cn of clNums) {
+            const rawCN = singularNoun(cn.countNoun)
+            const cNoun = isClosedQuantModifier(rawCN) ? '' : rawCN
+            // Skip explicit distractor count nouns when the question names a specific count noun (`12 pebbles and 5 marbles. How many pebbles?`)
+            if (qAskedCountNoun && cNoun && cNoun !== qAskedCountNoun) continue
+            if (pushLedgerTerm(sign, cn.value, cn.unit, cn.scale, cNoun || ledgerNoun, null)) {
+              consumedNums.add(cn)
+            }
+          }
+        } else if (runningVal !== null && runningVal > 0 && sign !== null && sign !== 0) {
+          // Check for anaphoric fraction complement (`"and gave half of them away"` -> `0.5 * runningVal`)
+          let fracVal = null
+          for (const comp of cl.complements ?? []) {
+            const pf = parseFractionPhrase(comp.text)
+            if (pf && pf.factor > 0 && pf.factor < 1) {
+              fracVal = pf.factor
+              break
+            }
+          }
+          if (fracVal === null && rec.fractions.length >= 1 && recPlain.length <= 1) {
+            const f0 = rec.fractions[0]
+            if (f0 > 0 && f0 < 1) fracVal = f0
+          }
+          if (fracVal !== null) {
+            const delta = runningVal * fracVal
+            pushLedgerTerm(sign, delta, ledgerUnit, ledgerScale, ledgerNoun, `${fracVal} × ${runningVal}`)
+          }
+        }
+      }
+      continue
+    }
+
+    // (c) Verbless subclause continuation (`... and 5 more`)
+    if (recPlain.length > 0) {
+      let sign = null
+      for (const lem of rec.contentLemmas) {
+        if (!lem || CLOSED_CLASS_WORDS.has(lem)) continue
         const vp = kb?.verbSemanticProfile ? await kb.verbSemanticProfile(lem) : null
         if (vp && vp.polarityDelta !== 0) {
           sign = vp.polarityDelta
           break
         }
       }
-    }
-    if (sign === null && signedEvents.length === 0) sign = 1
-    if (sign !== null) {
-      for (const sn of sNums) {
-        signedEvents.push({sign, val: sn.value, unit: sn.unit, countNoun: sn.countNoun})
+      if (sign !== null) {
+        for (const sn of recPlain) {
+          const rawCN = singularNoun(sn.countNoun)
+          const cNoun = isClosedQuantModifier(rawCN) ? '' : rawCN
+          if (qAskedCountNoun && cNoun && cNoun !== qAskedCountNoun) continue
+          if (pushLedgerTerm(sign, sn.value, sn.unit, sn.scale, cNoun || ledgerNoun, null)) {
+            consumedNums.add(sn)
+          }
+        }
       }
     }
   }
-  if (signedEvents.length >= 2 && signedEvents[0].sign > 0) {
-    const total = signedEvents.reduce((acc, ev) => acc + ev.sign * ev.val, 0)
-    if (total >= 0) {
-      return makeArithmeticConclusion(
-        total,
-        signedEvents[0].unit,
-        signedEvents.map((e, i) => (i === 0 ? `${e.val}` : `${e.sign < 0 ? '-' : '+'} ${e.val}`)).join(' ')
-      )
-    }
+
+  // Mandatory `unused_quantity` abstention check:
+  // Every relevant problem number on the queried entity/unit/scale must be consumed!
+  const relevantProblemNums = plainStoryNums.filter(n => {
+    const rawCN = singularNoun(n.countNoun)
+    const cNoun = isClosedQuantModifier(rawCN) ? '' : rawCN
+    if (qAskedUnitObj && n.scale && n.scale !== 'amount') return n.scale === qAskedUnitObj.scale
+    if (qAskedCountNoun && cNoun) return cNoun === qAskedCountNoun || (!consumedNums.has(n) && ledgerSteps.length > 0 && !plainStoryNums.some(o => o !== n && singularNoun(o.countNoun) === cNoun))
+    return true
+  })
+  const unusedRelevant = relevantProblemNums.filter(n => !consumedNums.has(n))
+  if (unusedRelevant.length > 0 && plainStoryNums.length >= 2) {
+    return makeUnusedQuantityDoubt(
+      unusedRelevant.map(n => `${n.value} ${n.unit || n.countNoun || ''}`.trim()),
+      `unused problem quantity (${unusedRelevant.map(n => `${n.value} ${n.unit || n.countNoun || ''}`.trim()).join(', ')}) on the queried story.`
+    )
+  }
+
+  if (runningVal !== null && ledgerSteps.length >= 2 && runningVal >= 0) {
+    return makeArithmeticConclusion(runningVal, ledgerUnit, ledgerSteps.join(' '), [], ledgerUnit ? '' : ledgerNoun)
   }
 
   return null
-}
-
-function tokenSliceContentLemmas(tokens) {
-  return (tokens ?? [])
-    .map(t => orthoLemma(t.low ?? t.text))
-    .filter(
-      w =>
-        w &&
-        w.length >= 2 &&
-        !CLOSED_CLASS_WORDS.has(w) &&
-        !LEADING_ART.has(w) &&
-        !['start', 'begin', 'finish', 'end', 'happen', 'occur', 'event', 'sequence', 'base', 'true', 'false'].includes(w)
-    )
 }
 
 // Capability 4B: Narrative Event Sequence Temporal Ordering (`time_and_comparisons`) over projected wires.
 export function deduceNarrativeEventOrder({sessionState = null, history = [], partReading = []} = {}) {
   const {sentences: allSents} = collectActiveProjectedSentences(sessionState, history, partReading)
   if (allSents.length < 2) return null
-  const qSent =
-    [...allSents].reverse().find(
-      s => s.isQuestion || (s.lowWords?.includes('true') && (s.lowWords?.includes('is') || s.lowWords?.includes('false')))
-    ) ?? allSents.at(-1)
-  if (!qSent) return null
+  const qSent = [...allSents].reverse().find(s => Boolean(s.temporalProposition)) ?? null
+  if (!qSent?.temporalProposition) return null
 
-  const qToks = qSent.tokens ?? []
-  const qLow = qSent.lowWords ?? []
-  const isTruthFrame = qLow.includes('true') || qLow.includes('false')
-
-  // Slice after `:` if present, or after leading `'did'` / `'that'` / `'whether'`
-  const colonIdx = qToks.findIndex(t => t.listSep === ':')
-  let propToks = colonIdx >= 0 ? qToks.slice(colonIdx) : qToks
-  while (propToks.length && ['did', 'that', 'whether'].includes(propToks[0].low)) {
-    propToks = propToks.slice(1)
-  }
-  const relIdx = propToks.findIndex((t, idx) => idx >= 1 && (t.low === 'before' || t.low === 'after'))
-  if (relIdx < 1 || relIdx >= propToks.length - 1) return null
-
-  const relDir = propToks[relIdx].low
-  let leftToks = propToks.slice(0, relIdx)
-  let rightToks = propToks.slice(relIdx + 1).filter(t => !['.', '?', '!'].includes(t.text))
-
-  let aspectA = 'start'
-  const lastLeftLem = orthoLemma(leftToks.at(-1)?.low)
-  if (['start', 'begin', 'finish', 'end', 'happen', 'occur'].includes(lastLeftLem)) {
-    if (lastLeftLem === 'finish' || lastLeftLem === 'end') aspectA = 'end'
-    leftToks = leftToks.slice(0, -1)
-  }
-  const lastRightLem = orthoLemma(rightToks.at(-1)?.low)
-  if (['start', 'begin', 'finish', 'end', 'happen', 'occur'].includes(lastRightLem)) {
-    rightToks = rightToks.slice(0, -1)
-  }
-
-  const lemmasA = tokenSliceContentLemmas(leftToks)
-  const lemmasB = tokenSliceContentLemmas(rightToks)
-  if (!lemmasA.length || !lemmasB.length) return null
-
-  const eventAText = leftToks.map(t => t.text).join(' ').trim()
-  const eventBText = rightToks.map(t => t.text).join(' ').trim()
-
-  const storyEvents = []
+  const tp = qSent.temporalProposition
   const setupSents = allSents.filter(s => s !== qSent)
+  const storyEvents = []
   let stepClock = 10
-
-  const addStoryEvent = (tokSlice, startT, endT) => {
-    const cleanToks = tokSlice.filter(t => !['.', ',', '!', '?'].includes(t.text))
-    const cLemmas = tokenSliceContentLemmas(cleanToks)
-    if (!cLemmas.length) return
-    const hasNeg = cleanToks.some(t => NEG_WORDS.has(t.low) || t.low.endsWith("n't"))
-    storyEvents.push({
-      text: cleanToks.map(t => t.text).join(' ').trim(),
-      lemmas: cLemmas,
-      hasNeg,
-      start: startT,
-      end: endT
-    })
-  }
 
   for (const s of setupSents) {
     stepClock += 2
-    const sToks = s.tokens ?? []
-    if (!sToks.length) continue
-
-    if (s.subordinatorIdx === 0 && (s.subordinator === 'after' || s.subordinator === 'before')) {
-      const commaPos = sToks.findIndex((t, idx) => idx > 1 && t.listSep === ',')
-      if (commaPos > 1) {
-        const subPart = sToks.slice(1, commaPos)
-        const mainPart = sToks.slice(commaPos)
-        if (s.subordinator === 'after') {
-          addStoryEvent(subPart, stepClock - 0.6, stepClock - 0.4)
-          addStoryEvent(mainPart, stepClock, stepClock + 0.2)
-        } else {
-          addStoryEvent(mainPart, stepClock - 0.4, stepClock - 0.2)
-          addStoryEvent(subPart, stepClock + 0.2, stepClock + 0.4)
-        }
-        continue
-      }
-    }
-
-    if (s.subordinatorIdx > 0 && (s.subordinator === 'after' || s.subordinator === 'before')) {
-      const mainPart = sToks.slice(0, s.subordinatorIdx)
-      const subPart = sToks.slice(s.subordinatorIdx + 1)
-      if (tokenSliceContentLemmas(mainPart).length >= 1 && tokenSliceContentLemmas(subPart).length >= 1) {
-        if (s.subordinator === 'after') {
-          addStoryEvent(subPart, stepClock - 0.6, stepClock - 0.4)
-          addStoryEvent(mainPart, stepClock + 0.1, stepClock + 0.3)
-        } else {
-          addStoryEvent(mainPart, stepClock - 0.3, stepClock - 0.1)
-          addStoryEvent(subPart, stepClock + 0.3, stepClock + 0.5)
-        }
-        continue
-      }
-    }
-
-    const subs = splitProjectedSubclauses(s)
-    for (const [subIdx, sub] of subs.entries()) {
-      const baseT = stepClock + subIdx * 0.4
-      const subPastPerf = sub.lowWords.includes('had')
-      const subProg = (sub.lowWords.includes('was') || sub.lowWords.includes('were')) && sub.lowWords.some(w => w.endsWith('ing'))
-      const startT = subPastPerf ? baseT - 1.5 : subProg ? baseT - 0.3 : baseT
-      const endT = subPastPerf ? baseT - 1.3 : subProg ? baseT + 2.8 : baseT + 0.2
-      addStoryEvent(sub.tokens, startT, endT)
+    for (const ev of s.narrativeEvents ?? []) {
+      storyEvents.push({
+        text: ev.text,
+        lemmas: ev.lemmas,
+        hasNeg: ev.hasNeg,
+        start: stepClock + ev.relStart,
+        end: stepClock + ev.relEnd
+      })
     }
   }
-
   if (storyEvents.length < 2) return null
 
-  const matchQueryToEvent = (qLemmas, qTokSlice, excludeEvent = null) => {
-    const qNeg = qTokSlice.some(t => NEG_WORDS.has(t.low) || t.low.endsWith("n't"))
+  const matchQueryToEvent = (qLemmas, qNeg, excludeEvent = null) => {
     let best = null
     let bestScore = 0
     for (const ev of storyEvents) {
@@ -720,15 +747,15 @@ export function deduceNarrativeEventOrder({sessionState = null, history = [], pa
     return best
   }
 
-  const hitA = matchQueryToEvent(lemmasA, leftToks)
-  const hitB = matchQueryToEvent(lemmasB, rightToks, hitA)
+  const hitA = matchQueryToEvent(tp.eventALemmas, tp.eventANeg)
+  const hitB = matchQueryToEvent(tp.eventBLemmas, tp.eventBNeg, hitA)
   if (!hitA || !hitB) return null
 
-  const timeA = aspectA === 'end' ? hitA.end : hitA.start
+  const timeA = tp.aspectA === 'end' ? hitA.end : hitA.start
   const timeB = hitB.start
-  const holds = relDir === 'before' ? timeA < timeB : timeA > timeB
+  const holds = tp.rel === 'before' ? timeA < timeB : timeA > timeB
   const verdict = holds ? 'yes' : 'no'
-  const shortAnswer = isTruthFrame
+  const shortAnswer = tp.isTruthFrame
     ? verdict === 'yes'
       ? 'Yes, that is true.'
       : 'No, that is false.'
@@ -739,14 +766,14 @@ export function deduceNarrativeEventOrder({sessionState = null, history = [], pa
   return {
     kind: 'temporal-order',
     verdict,
-    isTruthFrame,
-    subjects: [eventAText, eventBText],
-    subject: eventAText,
-    rel: relDir,
-    object: eventBText,
+    isTruthFrame: tp.isTruthFrame,
+    subjects: [tp.eventAText, tp.eventBText],
+    subject: tp.eventAText,
+    rel: tp.rel,
+    object: tp.eventBText,
     answer: verdict,
     scope: 'told',
-    summary: `${eventAText} ${relDir} ${eventBText} ${verdict}`,
+    summary: `${tp.eventAText} ${tp.rel} ${tp.eventBText} ${verdict}`,
     shortAnswer,
     explanation: shortAnswer,
     sources: ['session'],
@@ -776,12 +803,10 @@ export function deduceMultiTurnSpatial({
     const rawS = canonicalizeSpatialEntity(p.rawSubject || p.subject || '')
     const rawO = String(p.rawObject || p.object || '').trim()
     const rawP = String(p.prop || '').trim()
-    if (rawS && rawP && lookupSpatialRelation(rawP)) {
+    const sp = rawP ? lookupSpatialRelation(rawP) : null
+    if (rawS && rawO && sp) {
       const cleanO = canonicalizeSpatialEntity(rawO)
-      seedEdges.push({from: rawS, to: cleanO, rawFrom: rawS, rawTo: cleanO, spatial: lookupSpatialRelation(rawP)})
-    } else if (rawS && rawO) {
-      const parsed = parseSpatialComplement(rawO)
-      if (parsed) seedEdges.push({from: rawS, to: parsed.object, rawFrom: rawS, rawTo: parsed.object, spatial: parsed.spatial})
+      seedEdges.push({from: rawS, to: cleanO, rawFrom: rawS, rawTo: cleanO, spatial: sp})
     }
   }
   for (const s of setupSents) {
@@ -792,19 +817,15 @@ export function deduceMultiTurnSpatial({
 
   if (seedEdges.length === 0) return null
   const closure = inferSpatialClosure(seedEdges, 10)
-  const qLow = qSent.lowWords ?? []
   const relationalPair = currentProjection.relationalPair
 
   // Form 1: "What is the relation/position/direction of X to Y?" / "Where is X relative to Y?"
   let pairA = ''
   let pairB = ''
-  if (
-    relationalPair?.pattern === 'of-to' &&
-    qLow.some(w => ['relation', 'relationship', 'position', 'direction', 'location'].includes(w))
-  ) {
+  if (relationalPair?.pattern === 'of-to' && qSent.whWord === 'what') {
     pairA = canonicalizeSpatialEntity(relationalPair.endpointA)
     pairB = canonicalizeSpatialEntity(relationalPair.endpointB)
-  } else if (qLow[0] === 'where' && qLow.includes('to')) {
+  } else if (qSent.whWord === 'where' && qSent.hasToPrep) {
     const qCl = (qSent.clauses ?? []).find(c => c.isQuestion && c.subjectNP)
     const toComp = qCl?.complements?.find(c => c.marker === 'to')
     if (qCl?.subjectNP && toComp) {
@@ -838,10 +859,7 @@ export function deduceMultiTurnSpatial({
   const qCl = [...(qSent.clauses ?? [])].reverse().find(c => c.isQuestion && c.subjectNP)
   if (qCl?.subjectNP && !['all', 'every', 'each'].includes(qCl.subjectNP.rawTokens?.[0]?.toLowerCase() ?? '')) {
     const entA = canonicalizeSpatialEntity(qCl.subjectNP.fullText || qCl.subjectNP.rawText)
-    const predSpan = qCl.complements
-      .map(c => (c.marker ? `${c.marker} ${c.expandedText || c.text}` : c.expandedText || c.text))
-      .join(' ')
-    const parsedSp = parseSpatialComplement(predSpan)
+    const parsedSp = qCl.spatialPredicate
     if (entA && parsedSp) {
       const chk = closure.checkRelation(entA, parsedSp.object, parsedSp.spatial)
       if (chk.verdict === 'yes' || chk.verdict === 'no') {

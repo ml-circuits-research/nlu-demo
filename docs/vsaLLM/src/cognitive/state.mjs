@@ -6,7 +6,7 @@ import {emptyReasonState, ensureReasonState} from '../tools/reasoning.mjs'
 import {activeSessionFacts, factSlotKey} from '../tools/session-facts.mjs'
 import {KNOWLEDGE_FIELDS, KNOWLEDGE_SOURCES} from '../tools/menu.mjs'
 import {FIRST_PERSON} from '../kb/grammar.mjs'
-import {PERSONAL_ATTRIBUTE_NOUNS} from '../kb/lexicon.mjs'
+import {PERSONAL_ATTRIBUTE_NOUNS, canonicalizeSpatialEntity, lookupSpatialRelation} from '../kb/lexicon.mjs'
 
 export function createEmptySessionState() {
   return {
@@ -71,19 +71,26 @@ export function factRecordToToldFact(f, factSeq, originTool = 'tool.session-reme
     (isUserSelf || f.subject === 'assistant' || f.role === 'booking' || (f.subject || 'user') === 'user')
   const owner = f.role ? f.role : f.subject === 'assistant' ? 'assistant' : 'user'
   const id = f.toldFactId || `tf.${factSeq}`
+  const subj = f.role || (f.subject === 'assistant' ? 'assistant' : 'visitor')
+  const obj = String(f.value ?? '')
+  const turn = Number(f.turnIndex ?? f.turn ?? 0)
   return {
     id,
     legacyId: f.id,
     kind: isPersonal ? 'personal' : 'story',
     owner,
+    author: f.author || 'visitor',
     isVisitorSelf: isUserSelf && isPersonal,
-    subject: f.role || (f.subject === 'assistant' ? 'assistant' : 'visitor'),
+    subject: subj,
     subjectParty: f.subject || 'user',
     rel: f.field || '',
-    object: String(f.value ?? ''),
+    args: [subj, obj],
+    direction: '',
+    object: obj,
     unit: f.unit || '',
     polarity: 1,
-    turnIndex: Number(f.turnIndex ?? f.turn ?? 0),
+    turn,
+    turnIndex: turn,
     factSeq,
     active: !f.retracted,
     supersededBy: f.supersededBy ?? null,
@@ -91,35 +98,74 @@ export function factRecordToToldFact(f, factSeq, originTool = 'tool.session-reme
     factRecord: {
       ...f,
       toldFactId: id,
-      turnIndex: Number(f.turnIndex ?? f.turn ?? 0),
+      turn,
+      turnIndex: turn,
       factSeq
     }
+  }
+}
+
+export function extractPremiseDirectionAndArgs(p) {
+  if (p?.binaryRel) {
+    return {
+      args: [
+        String(p.binarySubj || p.rawSubject || p.subject || '').trim(),
+        String(p.binaryObj || p.rawObject || p.object || '').trim()
+      ],
+      direction: ''
+    }
+  }
+  const rawSubj = String(p?.rawSubject || p?.subject || '').trim()
+  const rawObj = String(p?.rawObject || p?.object || '').trim()
+  const rawProp = String(p?.prop || '').trim()
+  const spFromProp = rawProp ? lookupSpatialRelation(rawProp) : null
+  if (spFromProp) {
+    return {
+      args: [canonicalizeSpatialEntity(rawSubj) || rawSubj, canonicalizeSpatialEntity(rawObj) || rawObj],
+      direction: spFromProp.canonical
+    }
+  }
+  return {
+    args: [rawSubj, rawObj],
+    direction: rawProp ? rawProp.toLowerCase() : ''
   }
 }
 
 export function premiseRecordToToldFact(p, factSeq, originTool = 'tool.reason-assert') {
   const {kind, owner, isVisitorSelf} = inferPremiseKindAndOwner(p)
   const id = p.toldFactId || `tf.${factSeq}`
+  const {args, direction} = extractPremiseDirectionAndArgs(p)
+  const turn = Number(p.turnIndex ?? p.turn ?? 0)
+  const author = p.author || p.scope?.agent || 'visitor'
   return {
     id,
     legacyId: p.id,
     kind,
     owner,
+    author,
     isVisitorSelf,
-    subject: String(p.rawSubject || p.subject || ''),
-    rel: String(p.rel || ''),
-    object: String(p.rawObject || p.object || ''),
+    subject: String(p.binarySubj || p.rawSubject || p.subject || ''),
+    rel: String(p.binaryRel || p.rel || ''),
+    args,
+    direction,
+    object: String(p.binaryObj || p.rawObject || p.object || ''),
     unit: '',
     polarity: Number(p.polarity ?? 1) < 0 ? -1 : 1,
-    turnIndex: Number(p.turnIndex ?? p.turn ?? 0),
+    turn,
+    turnIndex: turn,
     factSeq,
-    active: !p.retracted && !p.superseded,
+    active: !p.retracted,
+    fluentSuperseded: Boolean(p.superseded && !p.retracted),
     supersededBy: p.supersededBy ?? null,
     originTool,
     premiseRecord: {
       ...p,
       toldFactId: id,
-      turnIndex: Number(p.turnIndex ?? p.turn ?? 0),
+      args,
+      direction,
+      author,
+      turn,
+      turnIndex: turn,
       factSeq
     }
   }
@@ -169,10 +215,11 @@ export function projectPremisesFromToldFacts(toldFacts) {
     out.push({
       ...tf.premiseRecord,
       toldFactId: tf.id,
+      turn: tf.turn ?? tf.turnIndex,
       turnIndex: tf.turnIndex,
       factSeq: tf.factSeq,
       retracted: false,
-      superseded: false
+      superseded: Boolean(tf.fluentSuperseded)
     })
   }
   return out

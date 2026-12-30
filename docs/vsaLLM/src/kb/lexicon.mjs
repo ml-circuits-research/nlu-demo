@@ -8,7 +8,8 @@
 // ZERO open-class word lists (occupations, pets, vehicles, foods, cuisines, venues, verbs, weekdays, months).
 // Browser-bundleable: zero node: imports.
 
-const freezeSet = list => Object.freeze(new Set(list))
+import {CLOSED_COMPARATIVES} from './grammar.mjs'
+import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
 
 // Closed-class personal attribute slot head nouns ("My hobby is cycling" -> field: 'hobby', owner: self;
 // "My sister's job is nursing" -> field: 'work', owner: 'sister').
@@ -37,22 +38,6 @@ export const PERSONAL_ATTRIBUTE_NOUNS = Object.freeze({
   schedule: 'schedule',
   mood: 'feeling',
   feeling: 'feeling'
-})
-
-export const PRICE_RANGE_TERMS = Object.freeze({
-  cheap: 'cheap',
-  inexpensive: 'cheap',
-  budget: 'cheap',
-  affordable: 'cheap',
-  moderate: 'moderate',
-  moderately: 'moderate',
-  'mid-range': 'moderate',
-  midrange: 'moderate',
-  expensive: 'expensive',
-  pricey: 'expensive',
-  upscale: 'expensive',
-  'high-end': 'expensive',
-  luxury: 'expensive'
 })
 
 export function parseNarrativeTimeAnchor(raw) {
@@ -119,184 +104,116 @@ export const CURRENCY_LEXICON = Object.freeze({
   won: 'won'
 })
 
-// Canonical inverse comparative degree pairs & axes in `knowledgeBase` (Opus §3.5).
-// Polysemous comparatives such as `shorter` belong to BOTH `height` (inverse of `taller`)
-// and `length` (inverse of `longer`), so qualitative comparative chains match either axis!
-export const COMPARATIVE_AXIS_DEFS = Object.freeze([
-  {
-    axis: 'age',
-    pos: ['old', 'older', 'oldest'],
-    neg: ['young', 'younger', 'youngest'],
-    canonicalInverse: {old: 'young', older: 'younger', oldest: 'youngest', young: 'old', younger: 'older', youngest: 'oldest'}
-  },
-  {
-    axis: 'height',
-    pos: ['tall', 'taller', 'tallest', 'high', 'higher', 'highest'],
-    neg: ['short', 'shorter', 'shortest', 'low', 'lower', 'lowest'],
-    canonicalInverse: {tall: 'short', taller: 'shorter', tallest: 'shortest', high: 'low', higher: 'lower', highest: 'lowest', short: 'tall', shorter: 'taller', shortest: 'tallest', low: 'high', lower: 'higher', lowest: 'highest'}
-  },
-  {
-    axis: 'length',
-    pos: ['long', 'longer', 'longest'],
-    neg: ['short', 'shorter', 'shortest', 'brief', 'briefer', 'briefest'],
-    canonicalInverse: {long: 'short', longer: 'shorter', longest: 'shortest', short: 'long', shorter: 'longer', shortest: 'longest', brief: 'long', briefer: 'longer', briefest: 'longest'}
-  },
-  {
-    axis: 'distance',
-    pos: ['far', 'farther', 'farthest', 'further', 'furthest'],
-    neg: ['close', 'closer', 'closest', 'near', 'nearer', 'nearest'],
-    canonicalInverse: {far: 'close', farther: 'closer', farthest: 'closest', further: 'closer', furthest: 'closest', close: 'far', closer: 'farther', closest: 'farthest', near: 'far', nearer: 'farther', nearest: 'farthest'}
-  },
-  {
-    axis: 'width',
-    pos: ['wide', 'wider', 'widest'],
-    neg: ['narrow', 'narrower', 'narrowest'],
-    canonicalInverse: {wide: 'narrow', wider: 'narrower', widest: 'narrowest', narrow: 'wide', narrower: 'wider', narrowest: 'widest'}
-  },
-  {
-    axis: 'depth',
-    pos: ['deep', 'deeper', 'deepest'],
-    neg: ['shallow', 'shallower', 'shallowest'],
-    canonicalInverse: {deep: 'shallow', deeper: 'shallower', deepest: 'shallowest', shallow: 'deep', shallower: 'deeper', shallowest: 'deepest'}
-  },
-  {
-    axis: 'weight',
-    pos: ['heavy', 'heavier', 'heaviest'],
-    neg: ['light', 'lighter', 'lightest'],
-    canonicalInverse: {heavy: 'light', heavier: 'lighter', heaviest: 'lightest', light: 'heavy', lighter: 'heavier', lightest: 'heaviest'}
-  },
-  {
-    axis: 'speed',
-    pos: ['fast', 'faster', 'fastest', 'quick', 'quicker', 'quickest', 'rapid'],
-    neg: ['slow', 'slower', 'slowest'],
-    canonicalInverse: {fast: 'slow', faster: 'slower', fastest: 'slowest', quick: 'slow', quicker: 'slower', quickest: 'slowest', slow: 'fast', slower: 'faster', slowest: 'fastest'}
-  },
-  {
-    axis: 'time',
-    pos: ['early', 'earlier', 'earliest', 'before', 'sooner'],
-    neg: ['late', 'later', 'latest', 'after'],
-    canonicalInverse: {early: 'late', earlier: 'later', earliest: 'latest', before: 'after', sooner: 'later', late: 'early', later: 'earlier', latest: 'earliest', after: 'before'}
-  },
-  {
-    axis: 'quantity',
-    pos: ['more', 'most'],
-    neg: ['less', 'fewer', 'least', 'fewest'],
-    canonicalInverse: {more: 'less', most: 'least', less: 'more', fewer: 'more', least: 'most', fewest: 'most'}
-  },
-  {
-    axis: 'size',
-    pos: ['large', 'larger', 'largest', 'big', 'bigger', 'biggest'],
-    neg: ['small', 'smaller', 'smallest', 'tiny', 'tinier', 'tiniest'],
-    canonicalInverse: {large: 'small', larger: 'smaller', largest: 'smallest', big: 'small', bigger: 'smaller', biggest: 'smallest', small: 'large', smaller: 'larger', smallest: 'largest', tiny: 'large', tinier: 'larger'}
-  },
-  {
-    axis: 'temperature',
-    pos: ['warm', 'warmer', 'warmest', 'hot', 'hotter', 'hottest'],
-    neg: ['cool', 'cooler', 'coolest', 'cold', 'colder', 'coldest'],
-    canonicalInverse: {warm: 'cool', warmer: 'cooler', warmest: 'coolest', hot: 'cold', hotter: 'colder', hottest: 'coldest', cool: 'warm', cooler: 'warmer', coolest: 'warmest', cold: 'hot', colder: 'hotter', coldest: 'hottest'}
-  },
-  {
-    axis: 'cost',
-    pos: ['pricier', 'priciest', 'expensive', 'costly', 'costlier', 'costliest'],
-    neg: ['cheap', 'cheaper', 'cheapest', 'inexpensive'],
-    canonicalInverse: {pricier: 'cheaper', priciest: 'cheapest', expensive: 'cheap', costly: 'cheap', costlier: 'cheaper', costliest: 'cheapest', cheap: 'expensive', cheaper: 'pricier', cheapest: 'priciest', inexpensive: 'expensive'}
-  },
-  {
-    axis: 'volume',
-    pos: ['full', 'fuller', 'fullest'],
-    neg: ['empty', 'emptier', 'emptiest'],
-    canonicalInverse: {full: 'empty', fuller: 'emptier', fullest: 'emptiest', empty: 'full', emptier: 'fuller', emptiest: 'fullest'}
-  }
-])
+// Morphological & closed-class comparative normalization (ZERO open-class adjective list!).
+// Open-class adjective synonym/antonym equivalence is resolved dynamically by `knowledgeBase`
+// against `k.words.*.sense` (`opposite` / `synonym`) in `knowledge.language` + `commonsense`.
+const LEARNED_COMPARATIVE_OPPOSITES = new Map()
 
-const COMPARATIVE_BY_WORD = (() => {
-  const map = new Map()
-  for (const def of COMPARATIVE_AXIS_DEFS) {
-    for (const [sign, words] of [[1, def.pos], [-1, def.neg]]) {
-      for (const w of words) {
-        const prev = map.get(w)
-        if (!prev) {
-          map.set(w, {
-            word: w,
-            primaryAxis: def.axis,
-            axes: [def.axis],
-            signByAxis: {[def.axis]: sign},
-            sign,
-            inverse: def.canonicalInverse[w] ?? null
-          })
-        } else {
-          if (!prev.axes.includes(def.axis)) prev.axes.push(def.axis)
-          prev.signByAxis[def.axis] = sign
-        }
-      }
-    }
+export function registerComparativeOpposite(baseA, baseB) {
+  const a = String(baseA ?? '').trim().toLowerCase()
+  const b = String(baseB ?? '').trim().toLowerCase()
+  if (!a || !b || a === b) return
+  if (!LEARNED_COMPARATIVE_OPPOSITES.has(a)) LEARNED_COMPARATIVE_OPPOSITES.set(a, new Set())
+  if (!LEARNED_COMPARATIVE_OPPOSITES.has(b)) LEARNED_COMPARATIVE_OPPOSITES.set(b, new Set())
+  LEARNED_COMPARATIVE_OPPOSITES.get(a).add(b)
+  LEARNED_COMPARATIVE_OPPOSITES.get(b).add(a)
+}
+
+export function extractComparativeCandidates(rawWord) {
+  const clean = String(rawWord ?? '').trim().toLowerCase()
+  if (!clean) return []
+  const core = clean.replace(/^(?:more|less|most|least)\s+/, '').trim()
+  const out = new Set([core, ...lemmatiseWord(core)])
+  if (core === 'further' || core === 'furthest' || core === 'farther' || core === 'farthest') out.add('far')
+  if (core === 'better' || core === 'best') out.add('good')
+  if (core === 'worse' || core === 'worst') out.add('bad')
+  if (core.endsWith('ier') || core.endsWith('iest')) {
+    const yStem = core.replace(/i(?:er|est)$/, 'y')
+    out.add(yStem)
+    if (yStem.endsWith('cy')) out.add(`${yStem.slice(0, -1)}ey`)
   }
-  return map
-})()
+  return [...out].filter(Boolean)
+}
 
 export function lookupComparativeAxis(rawWord, rel = 'more_than') {
-  const clean = String(rawWord ?? '').trim().toLowerCase().replace(/^more\s+|^less\s+/, m => m)
+  const clean = String(rawWord ?? '').trim().toLowerCase()
   const isLessRel = String(rel ?? '').replace(/^rel\./, '') === 'less_than'
   const flip = isLessRel ? -1 : 1
   if (!clean) {
-    return {primaryAxis: 'degree', axes: ['degree'], sign: flip, signByAxis: {degree: flip}, label: '', inverse: null}
+    return {primaryAxis: 'degree', axes: ['degree'], sign: flip, signByAxis: {degree: flip}, label: '', inverse: null, baseCandidates: []}
   }
-  if (clean.startsWith('more ')) {
-    const adj = clean.slice(5).trim()
-    const base = COMPARATIVE_BY_WORD.get(adj)
-    if (base) {
-      const signByAxis = Object.fromEntries(Object.entries(base.signByAxis).map(([a, s]) => [a, s * flip]))
-      return {primaryAxis: base.primaryAxis, axes: [...base.axes], sign: base.sign * flip, signByAxis, label: clean, inverse: base.inverse}
-    }
-  }
-  if (clean.startsWith('less ')) {
-    const adj = clean.slice(5).trim()
-    const base = COMPARATIVE_BY_WORD.get(adj)
-    if (base) {
-      const signByAxis = Object.fromEntries(Object.entries(base.signByAxis).map(([a, s]) => [a, -s * flip]))
-      return {primaryAxis: base.primaryAxis, axes: [...base.axes], sign: -base.sign * flip, signByAxis, label: clean, inverse: adj}
-    }
-  }
-  const hit = COMPARATIVE_BY_WORD.get(clean)
-  if (hit) {
-    const signByAxis = Object.fromEntries(Object.entries(hit.signByAxis).map(([a, s]) => [a, s * flip]))
+  if (Object.hasOwn(CLOSED_COMPARATIVES, clean)) {
+    const spec = CLOSED_COMPARATIVES[clean]
+    const rawSign = spec.axis === 'time' ? (spec.way === 'down' ? 1 : -1) : spec.way === 'up' ? 1 : -1
+    const effSign = rawSign * flip
     return {
-      primaryAxis: hit.primaryAxis,
-      axes: [...hit.axes],
-      sign: hit.sign * flip,
-      signByAxis,
+      primaryAxis: spec.axis,
+      axes: [spec.axis],
+      sign: effSign,
+      signByAxis: {[spec.axis]: effSign},
       label: clean,
-      inverse: hit.inverse
+      inverse: spec.inverse,
+      baseCandidates: [clean]
     }
   }
-  const stem = clean.length > 3 && clean.endsWith('er') ? clean.slice(0, -2) : clean
+
+  let degMult = 1
+  let core = clean
+  if (clean.startsWith('more ') || clean.startsWith('most ')) {
+    core = clean.slice(5).trim()
+    degMult = 1
+  } else if (clean.startsWith('less ')) {
+    core = clean.slice(5).trim()
+    degMult = -1
+  } else if (clean.startsWith('least ')) {
+    core = clean.slice(6).trim()
+    degMult = -1
+  }
+
+  const baseCandidates = extractComparativeCandidates(core)
+  const base =
+    baseCandidates.find(c => c !== core && LEARNED_COMPARATIVE_OPPOSITES.has(c)) ||
+    baseCandidates.find(c => LEARNED_COMPARATIVE_OPPOSITES.has(c)) ||
+    baseCandidates.find(c => c !== core) ||
+    core
+
+  const oppSet = new Set()
+  for (const c of baseCandidates) {
+    for (const o of LEARNED_COMPARATIVE_OPPOSITES.get(c) ?? []) oppSet.add(o)
+  }
+  const axes = []
+  const signByAxis = {}
+  if (oppSet.size > 0) {
+    for (const opp of oppSet) {
+      const pairAxis = base < opp ? `${base}:${opp}` : `${opp}:${base}`
+      const poleSign = (base < opp ? 1 : -1) * degMult * flip
+      if (!axes.includes(pairAxis)) {
+        axes.push(pairAxis)
+        signByAxis[pairAxis] = poleSign
+      }
+    }
+  } else {
+    axes.push(base)
+    signByAxis[base] = degMult * flip
+  }
+  const firstOpp = [...oppSet][0] ?? null
   return {
-    primaryAxis: stem,
-    axes: [stem],
-    sign: flip,
-    signByAxis: {[stem]: flip},
+    primaryAxis: axes[0],
+    axes,
+    sign: signByAxis[axes[0]],
+    signByAxis,
     label: clean,
-    inverse: null
+    inverse: firstOpp,
+    base,
+    baseCandidates
   }
 }
 
 export function inverseComparativeOf(word) {
-  return COMPARATIVE_BY_WORD.get(String(word ?? '').trim().toLowerCase())?.inverse ?? null
+  return lookupComparativeAxis(word)?.inverse ?? null
 }
 
-// Closed-class protocol field relation cues for `knowledge-get` Relation Guard (Opus §3.7).
-export const KB_FIELD_LEXICAL_CUES = Object.freeze({
-  'kb.capital': freezeSet(['capital', 'capitals', 'seat']),
-  'kb.country': freezeSet(['country', 'countries', 'nation', 'where', 'located', 'part', 'continent', 'state', 'in']),
-  'kb.population': freezeSet(['population', 'people', 'inhabitants', 'residents', 'many', 'populous', 'live', 'size']),
-  'kb.currency': freezeSet(['currency', 'currencies', 'money', 'coin', 'coins', 'pay', 'paid', 'tender', 'banknote', 'spend']),
-  'kb.legs': freezeSet(['leg', 'legs', 'foot', 'feet', 'limb', 'limbs', 'walk']),
-  'kb.eats': freezeSet(['eat', 'eats', 'eating', 'diet', 'food', 'feed', 'feeds', 'prey', 'consume', 'herbivore', 'carnivore']),
-  'kb.habitat': freezeSet(['habitat', 'habitats', 'live', 'lives', 'living', 'where', 'home', 'environment', 'found', 'dwell', 'native']),
-  'kb.sound': freezeSet(['sound', 'sounds', 'noise', 'call', 'calls', 'say', 'says', 'voice', 'cry']),
-  'kb.baby': freezeSet(['baby', 'babies', 'young', 'offspring', 'called', 'juvenile', 'infant', 'newborn']),
-  'kb.next': freezeSet(['next', 'after', 'follow', 'follows', 'following', 'succeed', 'comes', 'come', 'before', 'day', 'month', 'number'])
-})
+const SILENT_H_STEMS = Object.freeze(new Set(['hour', 'hours', 'honest', 'honor', 'honour', 'heir']))
 
 export function indefiniteArticleFor(rawPhrase) {
   const first = String(rawPhrase ?? '')
@@ -305,7 +222,7 @@ export function indefiniteArticleFor(rawPhrase) {
     .replace(/^[^a-z0-9]+/, '')
     .split(/[\s-]+/)[0]
   if (!first) return 'a'
-  if (/^(?:hour|hours|honest|honor|honour|heir)\b/.test(first)) return 'an'
+  if (SILENT_H_STEMS.has(first)) return 'an'
   if (/^(?:one|once|uni(?:vers|form|on|que|t)|use|user|usu|euro|ewe)\b/.test(first)) return 'a'
   if (/^[aeiou]/.test(first)) return 'an'
   return 'a'
@@ -548,14 +465,16 @@ const KINSHIP_COMPOSITION_MAP = Object.freeze({
 })
 
 export function lookupKinshipTerm(raw) {
-  let clean = String(raw ?? '')
+  const clean = String(raw ?? '')
     .trim()
     .toLowerCase()
     .replace(/^(?:the|a|an|my|your|his|her|our|their)\s+/i, '')
     .replace(/\s+(?:of|to)$/i, '')
     .replace(/\s+/g, ' ')
-  clean = clean.replace(/^(?:older|elder|younger|little|big|twin|eldest|oldest|youngest)\s+/, '')
-  return KINSHIP_BY_TERM.get(clean) ?? null
+  if (KINSHIP_BY_TERM.has(clean)) return KINSHIP_BY_TERM.get(clean)
+  const parts = clean.split(' ')
+  if (parts.length === 2 && KINSHIP_BY_TERM.has(parts[1])) return KINSHIP_BY_TERM.get(parts[1])
+  return null
 }
 
 export function formatKinshipLabel(base, gender = null) {
@@ -683,13 +602,14 @@ export function canonicalizeSpatialEntity(raw) {
     .trim()
     .replace(/^[.,;:!?()[\]{}"'“”‘’]+|[.,;:!?()[\]{}"'“”‘’]+$/g, '')
     .replace(/\s+/g, ' ')
-  s = s.replace(/^(?:the|a|an)\s+/i, '').trim()
-  const wrapper = s.match(
-    /^(?:(?:object|entity|item|node|point|agent|letter|marker)\s+(?:labeled|labelled|named|called)\s+|(?:agent|object|entity|letter)\s+)([A-Za-z0-9]{1,4})$/i
-  )
-  if (wrapper) return wrapper[1]
-  const namedBox = s.match(/^(?:another\s+)?(box|block|circle|triangle|square|rectangle)\s+(?:named|called|labeled|labelled)\s+([A-Za-z0-9]+)$/i)
-  if (namedBox) return `${namedBox[1]} ${namedBox[2]}`
+  s = s.replace(/^(?:the|a|an|another)\s+/i, '').trim()
+  const toks = s.split(' ').filter(Boolean)
+  if (toks.length === 2 && /^[a-z]+$/.test(toks[0]) && /^[A-Z0-9]{1,4}$/.test(toks[1])) {
+    return toks[1]
+  }
+  if (toks.length === 3 && /^[a-z]+$/.test(toks[0]) && /(?:ed|en)$/.test(toks[1].toLowerCase()) && /^[A-Za-z0-9]{1,4}$/.test(toks[2])) {
+    return /^[A-Z0-9]{1,4}$/.test(toks[2]) && toks[2].length === 1 ? toks[2] : `${toks[0]} ${toks[2]}`
+  }
   return s
 }
 
@@ -770,100 +690,111 @@ export function clockHourToSpatialRelation(h1, h2 = null) {
   return null
 }
 
+const VERTICAL_POS_WORDS = new Set(['above', 'over', 'upper', 'top'])
+const VERTICAL_NEG_WORDS = new Set(['below', 'under', 'beneath', 'underneath', 'lower', 'bottom'])
+const VERTICAL_ALL_WORDS = new Set([...VERTICAL_POS_WORDS, ...VERTICAL_NEG_WORDS])
+const HORIZ_WORDS = new Set(['left', 'right'])
+const COMPASS_WORDS = new Set(['north', 'south', 'east', 'west'])
+
 export function parseSpatialComplement(rawText) {
   let clean = String(rawText ?? '')
     .trim()
     .replace(/[.,;!?]+$/g, '')
     .replace(/,?\s+too$/i, '')
-    .replace(/^(?:on\s+the\s+same\s+(?:horizontal|vertical)\s+plane\s+)?(?:positioned|placed|located|situated|sitting|standing|lying|directly|immediately)\s+/i, '')
-    .replace(/^on\s+the\s+same\s+(?:horizontal|vertical)\s+plane\s+(?:directly\s+)?/i, '')
-    .replace(/\s+(?:with\s+a\s+small\s+gap\s+between\s+them|and\s+is\s+on\s+the\s+same\s+(?:horizontal|vertical)\s+plane|at\s+(?:approximately\s+|about\s+)?an?\s+(?:angle\s+of\s+(?:about\s+|approximately\s+)?)?45[- ]degrees?(?:\s+angle)?)$/i, '')
+    .replace(/^on\s+the\s+same\s+[a-z]+\s+[a-z]+\s+/i, '')
+    .replace(/^(?:[a-z]+(?:ed|ing|ly)\s+)+(?=(?:at|to|on|in|the|above|below|under|over|beneath|underneath|behind|inside|outside|within|north|south|east|west|upper|lower|top|bottom|left|right)\b)/i, '')
+    .replace(/\s+(?:with\s+a\s+[a-z\s]+between\s+them|and\s+is\s+on\s+the\s+same\s+[a-z\s]+|at\s+(?:[a-z]+\s+)*an?\s+(?:[a-z]+\s+of\s+(?:[a-z]+\s+)*)?45[- ][a-z]+(?:\s+[a-z]+)?)$/i, '')
     .trim()
 
   const angleCorner = clean.match(
-    /^at\s+an?\s+45[- ]degrees?\s+angle\s+(?:to|from|of)\s+(.+?)\s*,\s*in\s+the\s+(upper|lower|top|bottom)[-\s]*(left|right)(?:hand)?\s+corner$/i
+    /^at\s+an?\s+45[- ][a-z]+\s+[a-z]+\s+(?:to|from|of)\s+(.+?)\s*,\s*in\s+the\s+([a-z]+)[-\s]*(left|right)(?:hand)?\s+[a-z]+$/i
   )
-  if (angleCorner) {
+  if (angleCorner && VERTICAL_ALL_WORDS.has(angleCorner[2].toLowerCase())) {
     const v = angleCorner[2].toLowerCase()
     const h = angleCorner[3].toLowerCase()
-    const dir = (v === 'upper' || v === 'top' ? 'upper-' : 'lower-') + h
+    const dir = (VERTICAL_POS_WORDS.has(v) ? 'upper-' : 'lower-') + h
     return {spatial: lookupSpatialRelation(dir), object: canonicalizeSpatialEntity(angleCorner[1])}
   }
 
   const clkRel = clean.match(
-    /^(?:at\s+)?(?:the\s+)?(\d{1,2})(?:\s*(?:o['’]clock|position))?(?:\s+position)?(?:\s+of\s+a\s+clock\s+face)?\s+(?:relative\s+to|from|of)\s+(.+)$/i
+    /^(?:at\s+)?(?:the\s+)?(\d{1,2})(?:\s*(?:o['’]clock|[a-z]+))?(?:\s+[a-z]+)?(?:\s+of\s+a\s+12[- ]?[a-z]+|\s+of\s+a\s+[a-z]+\s+[a-z]+)?\s+(?:relative\s+to|from|of)\s+(.+)$/i
   )
-  if (clkRel) {
+  if (clkRel && /o['’]clock|\bclock\b|\bposition\b/i.test(clean)) {
     const sp = clockHourToSpatialRelation(Number(clkRel[1]))
     if (sp) return {spatial: sp, object: canonicalizeSpatialEntity(clkRel[2])}
   }
-  const aboveAtClk = clean.match(/^(?:above|below|over|under|near|beside)\s+(.+?)\s+at\s+(?:the\s+)?(\d{1,2})\s*(?:o['’]clock|position)\b/i)
+  const aboveAtClk = clean.match(/^[a-z]+\s+(.+?)\s+at\s+(?:the\s+)?(\d{1,2})\s*(?:o['’]clock|position)\b/i)
   if (aboveAtClk) {
     const sp = clockHourToSpatialRelation(Number(aboveAtClk[2]))
     if (sp) return {spatial: sp, object: canonicalizeSpatialEntity(aboveAtClk[1])}
   }
 
   const dualSame = clean.match(
-    /^(?:diagonally\s+)?(above|over|higher|upper|below|under|lower)\s+(?!and\b)(.+?)\s+(?:and\s+)?(?:slightly\s+|diagonally\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?(?:\s+of\s+(.+))?$/i
+    /^(?:[a-z]+ly\s+)?([a-z]+)\s+(?!and\b)(.+?)\s+(?:and\s+)?(?:[a-z]+ly\s+)*(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+[a-z]+)?(?:\s+of\s+(.+))?$/i
   )
-  if (dualSame) {
+  if (dualSame && VERTICAL_ALL_WORDS.has(dualSame[1].toLowerCase())) {
     const v = dualSame[1].toLowerCase()
     const h = dualSame[3].toLowerCase()
     const objA = canonicalizeSpatialEntity(dualSame[2])
     const rawB = dualSame[4] ? dualSame[4].trim() : ''
     const objB = rawB ? canonicalizeSpatialEntity(rawB) : objA
     if (objA && (!rawB || ['it', 'them', 'that', 'him', 'her'].includes(rawB.toLowerCase()) || objA.toLowerCase() === objB.toLowerCase())) {
-      const dir = (['above', 'over', 'higher', 'upper'].includes(v) ? 'upper-' : 'lower-') + h
+      const dir = (VERTICAL_POS_WORDS.has(v) ? 'upper-' : 'lower-') + h
       return {spatial: lookupSpatialRelation(dir), object: objA}
     }
   }
 
   const dualSameHV = clean.match(
-    /^(?:diagonally\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?\s+(?:of|to)\s+(.+?)\s+and\s+(?:slightly\s+|diagonally\s+)?(above|over|higher|upper|below|under|lower)(?:\s+(?:of\s+)?(.+))?$/i
+    /^(?:[a-z]+ly\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+[a-z]+)?\s+(?:of|to)\s+(.+?)\s+and\s+(?:[a-z]+ly\s+)*([a-z]+)(?:\s+(?:of\s+)?(.+))?$/i
   )
-  if (dualSameHV) {
+  if (dualSameHV && VERTICAL_ALL_WORDS.has(dualSameHV[3].toLowerCase())) {
     const h = dualSameHV[1].toLowerCase()
     const v = dualSameHV[3].toLowerCase()
     const objA = canonicalizeSpatialEntity(dualSameHV[2])
     const rawB = dualSameHV[4] ? dualSameHV[4].trim() : ''
     const objB = rawB ? canonicalizeSpatialEntity(rawB) : objA
     if (objA && (!rawB || ['it', 'them', 'that', 'him', 'her'].includes(rawB.toLowerCase()) || objA.toLowerCase() === objB.toLowerCase())) {
-      const dir = (['above', 'over', 'higher', 'upper'].includes(v) ? 'upper-' : 'lower-') + h
+      const dir = (VERTICAL_POS_WORDS.has(v) ? 'upper-' : 'lower-') + h
       return {spatial: lookupSpatialRelation(dir), object: objA}
     }
   }
 
   const dualVH = clean.match(
-    /^(?:diagonally\s+)?(above|over|higher|upper|below|under|lower)\s+and\s+(?:slightly\s+|diagonally\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?\s+(?:of|to|from)\s+(.+)$/i
+    /^(?:[a-z]+ly\s+)?([a-z]+)\s+and\s+(?:[a-z]+ly\s+)*(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+[a-z]+)?\s+(?:of|to|from)\s+(.+)$/i
   )
-  if (dualVH) {
+  if (dualVH && VERTICAL_ALL_WORDS.has(dualVH[1].toLowerCase())) {
     const v = dualVH[1].toLowerCase()
     const h = dualVH[2].toLowerCase()
-    const dir = (['above', 'over', 'higher', 'upper'].includes(v) ? 'upper-' : 'lower-') + h
+    const dir = (VERTICAL_POS_WORDS.has(v) ? 'upper-' : 'lower-') + h
     return {spatial: lookupSpatialRelation(dir), object: canonicalizeSpatialEntity(dualVH[3])}
   }
 
   const dualHV = clean.match(
-    /^(?:diagonally\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+side)?\s+and\s+(?:slightly\s+|diagonally\s+)?(above|over|higher|upper|below|under|lower)\s+(?:of\s+)?(.+)$/i
+    /^(?:[a-z]+ly\s+)?(?:(?:to|on)\s+the\s+)?(left|right)(?:\s+[a-z]+)?\s+and\s+(?:[a-z]+ly\s+)*([a-z]+)\s+(?:of\s+)?(.+)$/i
   )
-  if (dualHV) {
+  if (dualHV && VERTICAL_ALL_WORDS.has(dualHV[2].toLowerCase())) {
     const h = dualHV[1].toLowerCase()
     const v = dualHV[2].toLowerCase()
-    const dir = (['above', 'over', 'higher', 'upper'].includes(v) ? 'upper-' : 'lower-') + h
+    const dir = (VERTICAL_POS_WORDS.has(v) ? 'upper-' : 'lower-') + h
     return {spatial: lookupSpatialRelation(dir), object: canonicalizeSpatialEntity(dualHV[3])}
   }
 
-  const dirNoun = clean.match(/^(?:in\s+)?the\s+(left|right|top|bottom|upper|lower|north|south|east|west)\s+direction\s+(?:of|from|to)\s+(.+)$/i)
-  if (dirNoun) {
+  const dirNoun = clean.match(/^(?:in\s+)?the\s+([a-z]+)\s+[a-z]+\s+(?:of|from|to)\s+(.+)$/i)
+  if (
+    dirNoun &&
+    (HORIZ_WORDS.has(dirNoun[1].toLowerCase()) ||
+      VERTICAL_ALL_WORDS.has(dirNoun[1].toLowerCase()) ||
+      COMPASS_WORDS.has(dirNoun[1].toLowerCase()))
+  ) {
     const dWord = dirNoun[1].toLowerCase()
-    const mapped = dWord === 'top' || dWord === 'upper' ? 'above' : dWord === 'bottom' || dWord === 'lower' ? 'below' : dWord
+    const mapped = VERTICAL_POS_WORDS.has(dWord) ? 'above' : VERTICAL_NEG_WORDS.has(dWord) ? 'below' : dWord
     const sp = lookupSpatialRelation(mapped)
     if (sp) return {spatial: sp, object: canonicalizeSpatialEntity(dirNoun[2])}
   }
 
   // Compositional spatial prefix split: `<spatial direction> (of|to|from|than|with|as) <entity>` or `<single spatial preposition> <entity>`
   const prepSplit = clean.match(
-    /^((?:(?:diagonally|horizontally|vertically|directly|immediately)\s+)*(?:(?:at|to|on|in)\s+(?:the\s+)?)?[a-z'-]+(?:\s+[a-z'-]+){0,4}?)\s+(?:of|to|from|than|with|as)\s+(.+)$/i
+    /^((?:[a-z]+ly\s+)*(?:(?:at|to|on|in)\s+(?:the\s+)?)?[a-z'-]+(?:\s+[a-z'-]+){0,4}?)\s+(?:of|to|from|than|with|as)\s+(.+)$/i
   )
   if (prepSplit) {
     const sp = lookupSpatialRelation(prepSplit[1])
@@ -872,9 +803,9 @@ export function parseSpatialComplement(rawText) {
     }
   }
   const directPrep = clean.match(
-    /^(?:(?:directly|immediately)\s+)?(above|below|under|over|beneath|underneath|behind|inside|outside|within|overlapping)\s+(.+)$/i
+    /^(?:[a-z]+ly\s+)*([a-z-]+)\s+(.+)$/i
   )
-  if (directPrep) {
+  if (directPrep && !['in', 'at', 'on', 'to', 'from', 'with', 'for', 'by', 'of'].includes(directPrep[1].toLowerCase())) {
     const sp = lookupSpatialRelation(directPrep[1])
     if (sp && directPrep[2]) {
       return {spatial: sp, object: canonicalizeSpatialEntity(directPrep[2])}

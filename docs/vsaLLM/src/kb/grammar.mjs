@@ -43,14 +43,15 @@ export const ANAPHOR_FORMS = freezeSet([
   'both', 'same', 'other', 'others', 'another', 'either', 'neither', 'rest', 'former', 'latter', 'everything', 'such'
 ])
 export const SHELL_HEADS = freezeSet([
-  'one', 'ones', 'item', 'items', 'thing', 'things', 'anything', 'everything', 'which', 'those', 'these', 'them'
+  'one', 'ones', 'thing', 'things', 'anything', 'everything', 'something', 'nothing',
+  'someone', 'anyone', 'everyone', 'which', 'those', 'these', 'them'
 ])
 
 export const ARTICLES = freezeSet(classes.article)
 export const LEADING_ART = freezeSet(['the', 'a', 'an', 'only', 'just', 'all'])
 export const QUANTIFIERS = freezeSet(classes.quantifier)
 export const NON_UNIVERSAL_QUANTS = freezeSet([
-  'some', 'most', 'many', 'few', 'several', 'partly', 'sometimes', 'occasionally', 'likely', 'rarely'
+  'some', 'most', 'many', 'few', 'several'
 ])
 export const INDEFINITES = freezeSet(classes.indefinite)
 
@@ -96,19 +97,57 @@ export const COURTESY_PARTICLES = freezeSet([
   'yes', 'no', 'ok', 'okay', 'yeah', 'yep', 'nope', 'nah', 'hmm', 'oops', 'hey', 'hello', 'hi',
   'please', 'sorry', 'thanks', 'thank', 'sure', 'well', 'maybe', 'really', 'actually'
 ])
-export const AFFIRMATIVE_PARTICLES = freezeSet(['yes', 'yeah', 'yep', 'sure', 'correct', 'right', 'indeed'])
+export const AFFIRMATIVE_PARTICLES = freezeSet(['yes', 'yeah', 'yep', 'sure', 'indeed', 'ok', 'okay'])
 export const NEGATIVE_PARTICLES = freezeSet(['no', 'nope', 'nah', 'never'])
-export const CORRECTION_CUES = freezeSet(['actually', 'instead', 'sorry', 'wait', 'oops', 'meant', 'correction'])
-export const REVERSAL_CUES = freezeSet(['backwards', 'reversed', 'swapped', 'opposite', 'other way around'])
+export const CORRECTION_CUES = freezeSet(['actually', 'instead', 'sorry', 'oops'])
 
 export const EXCLUSIVE_WORDS = freezeSet(['only', 'just', 'solely', 'merely', 'exclusively'])
-export const LIGHT_VERBS = freezeSet([
-  'say', 'said', 'says', 'saying', 'tell', 'told', 'take', 'took', 'taken',
-  'get', 'got', 'go', 'went', 'come', 'came', 'make', 'made', 'know', 'knew'
+
+export const CLOSED_COMPARATIVES = Object.freeze({
+  more: {label: 'more', way: 'up', axis: 'quantity', inverse: 'less', superlative: false},
+  most: {label: 'most', way: 'up', axis: 'quantity', inverse: 'least', superlative: true},
+  less: {label: 'less', way: 'down', axis: 'quantity', inverse: 'more', superlative: false},
+  fewer: {label: 'fewer', way: 'down', axis: 'quantity', inverse: 'more', superlative: false},
+  least: {label: 'least', way: 'down', axis: 'quantity', inverse: 'most', superlative: true},
+  fewest: {label: 'fewest', way: 'down', axis: 'quantity', inverse: 'most', superlative: true},
+  before: {label: 'before', way: 'down', axis: 'time', inverse: 'after', superlative: false},
+  after: {label: 'after', way: 'up', axis: 'time', inverse: 'before', superlative: false}
+})
+
+// Closed-class fixed function-word phrases read ONCE in `Reading` (`Opus §2.2`):
+export const SELF_SOLO_PHRASES = Object.freeze([
+  Object.freeze(['for', 'just', 'me']),
+  Object.freeze(['just', 'for', 'me']),
+  Object.freeze(['by', 'myself']),
+  Object.freeze(['for', 'myself'])
 ])
-export const REPORT_VERBS = freezeSet([
-  'say', 'said', 'says', 'tell', 'told', 'think', 'thought', 'believe', 'know', 'knew',
-  'mean', 'means', 'remember', 'recall', 'ask', 'asked'
+
+export const DEGREE_QUESTION_BIGRAMS = Object.freeze({
+  many: Object.freeze(['how', 'many']),
+  much: Object.freeze(['how', 'much']),
+  long: Object.freeze(['how', 'long']),
+  far: Object.freeze(['how', 'far']),
+  old: Object.freeze(['how', 'old'])
+})
+
+export const BOUND_COMPARATOR_PHRASES = Object.freeze({
+  at_least: Object.freeze(['at', 'least']),
+  at_most: Object.freeze(['at', 'most']),
+  more_than: Object.freeze(['more', 'than']),
+  less_than: Object.freeze(['less', 'than']),
+  fewer_than: Object.freeze(['fewer', 'than'])
+})
+
+export const ROUND_TRIP_PHRASES = Object.freeze([
+  Object.freeze(['to', 'and', 'from']),
+  Object.freeze(['back', 'and', 'forth']),
+  Object.freeze(['each', 'way'])
+])
+
+export const PROSPECTIVE_SUGGESTION_PHRASES = Object.freeze([
+  Object.freeze(['how', 'about']),
+  Object.freeze(['what', 'about']),
+  Object.freeze(['would', 'be'])
 ])
 
 export const CLOSED_CLASS_WORDS = freezeSet([
@@ -124,8 +163,7 @@ export const CLOSED_CLASS_WORDS = freezeSet([
   ...MODALS,
   ...PREPOSITIONS,
   ...CONJUNCTIONS,
-  ...DISCOURSE_PARTICLES,
-  ...LIGHT_VERBS
+  ...DISCOURSE_PARTICLES
 ])
 
 const buildNumberWords = () => {

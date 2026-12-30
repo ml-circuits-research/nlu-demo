@@ -11,7 +11,7 @@
 
 import {encodeCircuit} from '../vsa/encoder.mjs'
 import {computeExplanatoryCoverage, summarizeTurnMetrics, spansOverlap} from '../vsa/metrics.mjs'
-import {readVisitorMessage, buildPartInputWires, projectPartReading} from './reading.mjs'
+import {readVisitorMessage, buildPartInputWires} from './reading.mjs'
 import {
   createEmptySessionState,
   createEmptyHistory,
@@ -26,7 +26,7 @@ import {buildWorkingMemory} from './working-memory.mjs'
 import {executeSelectedTool} from '../tools/executor.mjs'
 import {factSlotKey, entityMatchesRole, semanticSlotGroup} from '../tools/session-facts.mjs'
 import {ensureReasonState} from '../tools/reasoning.mjs'
-import {canonicalizeSpatialEntity} from '../kb/lexicon.mjs'
+import {canonicalizeSpatialEntity, lookupSpatialRelation} from '../kb/lexicon.mjs'
 
 export function encodePartForDecision(config, sessionState, history, partReading, workingMemory) {
   const stateWires = buildSessionStateWires(sessionState, history, config.labels)
@@ -110,19 +110,38 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
   const priorValues = []
   const resolvedQuestions = []
 
-  const deactivateStoryEdgesMatching = (subjRaw, objRaw = '', supersededBy = 'retracted') => {
+  const deactivateStoryEdgesMatching = (subjRaw, objRaw = '', dirCanonical = '', supersededBy = 'retracted') => {
     const sKey = canonicalizeSpatialEntity(subjRaw).toLowerCase()
     const oKey = objRaw ? canonicalizeSpatialEntity(objRaw).toLowerCase() : ''
+    const spSpec = dirCanonical ? lookupSpatialRelation(dirCanonical) : null
+    const dCanon = spSpec?.canonical || String(dirCanonical || '').toLowerCase()
+    const dInv = spSpec?.inverse || ''
     if (!sKey) return
     toldFacts = toldFacts.map(tf => {
       if (tf.active === false || tf.kind !== 'story' || !tf.sentenceProjection) return tf
       const spEdges = tf.sentenceProjection.spatialEdges ?? []
-      const hitsEdge = spEdges.some(e => {
+      if (!spEdges.length) return tf
+      const edgeMatches = e => {
         const ef = canonicalizeSpatialEntity(e.from).toLowerCase()
         const et = canonicalizeSpatialEntity(e.to).toLowerCase()
-        return oKey ? (ef === sKey && et === oKey) || (ef === oKey && et === sKey) : ef === sKey || et === sKey
-      })
-      if (!hitsEdge) return tf
+        const ed = String(e.spatial?.canonical ?? '').toLowerCase()
+        if (!oKey) return ef === sKey || et === sKey
+        if (dCanon) {
+          return (ef === sKey && et === oKey && ed === dCanon) || (dInv && ef === oKey && et === sKey && ed === dInv)
+        }
+        return (ef === sKey && et === oKey) || (ef === oKey && et === sKey)
+      }
+      if (!spEdges.some(edgeMatches)) return tf
+      const remainingEdges = spEdges.filter(e => !edgeMatches(e))
+      if (remainingEdges.length > 0) {
+        return {
+          ...tf,
+          sentenceProjection: {
+            ...tf.sentenceProjection,
+            spatialEdges: remainingEdges
+          }
+        }
+      }
       return {...tf, active: false, supersededBy}
     })
   }
@@ -130,63 +149,98 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
   const deactivatePremiseIdsInToldFacts = (idsToRetract, supersededBy = 'retracted') => {
     if (!Array.isArray(idsToRetract) || !idsToRetract.length) return
     const idSet = new Set(idsToRetract)
-    const retractedSubjects = []
+    const retractedTriples = []
     toldFacts = toldFacts.map(tf => {
       if (tf.active === false) return tf
       if (idSet.has(tf.id) || idSet.has(tf.legacyId) || (tf.premiseRecord && idSet.has(tf.premiseRecord.id))) {
-        retractedSubjects.push([tf.subject, tf.object])
+        retractedTriples.push([tf.args?.[0] || tf.subject, tf.args?.[1] || tf.object, tf.direction || ''])
         return {...tf, active: false, supersededBy}
       }
       return tf
     })
-    for (const [rs, ro] of retractedSubjects) {
-      deactivateStoryEdgesMatching(rs, ro, supersededBy)
+    for (const [rs, ro, rd] of retractedTriples) {
+      deactivateStoryEdgesMatching(rs, ro, rd, supersededBy)
     }
   }
 
   const deactivateFactIdsInToldFacts = (idsToRetract, supersededBy = 'retracted') => {
     if (!Array.isArray(idsToRetract) || !idsToRetract.length) return
     const idSet = new Set(idsToRetract)
-    const retractedSubjects = []
+    const retractedTriples = []
     toldFacts = toldFacts.map(tf => {
       if (tf.active === false) return tf
       if (idSet.has(tf.id) || idSet.has(tf.legacyId) || (tf.factRecord && idSet.has(tf.factRecord.id))) {
-        retractedSubjects.push([tf.subject, tf.object])
+        retractedTriples.push([tf.subject, tf.object, ''])
         return {...tf, active: false, supersededBy}
       }
       return tf
     })
-    for (const [rs, ro] of retractedSubjects) {
-      deactivateStoryEdgesMatching(rs, ro, supersededBy)
+    for (const [rs, ro, rd] of retractedTriples) {
+      deactivateStoryEdgesMatching(rs, ro, rd, supersededBy)
     }
   }
 
   // Synchronize any newly added or superseded/retracted `effReasonState.premises` into `toldFacts`
+  // (NEVER nesting `deactivateStoryEdgesMatching` inside `toldFacts.map`, and preserving negative retraction records!)
   const incomingPremises = effReasonState.premises ?? []
   const incomingById = new Map(incomingPremises.filter(Boolean).map(p => [p.id, p]))
   const newPremiseTfs = []
+  const legacyToTfId = new Map()
+  for (const tf of toldFacts) {
+    if (tf.legacyId) legacyToTfId.set(tf.legacyId, tf.id)
+    if (tf.premiseRecord?.id) legacyToTfId.set(tf.premiseRecord.id, tf.id)
+  }
   for (const p of incomingPremises) {
-    if (!p || p.retracted || p.superseded) continue
+    if (!p || p.retracted) continue
     const existing = toldFacts.find(tf => tf.legacyId === p.id || tf.premiseRecord?.id === p.id)
     if (!existing) {
       const seq = nextFactSeq++
       const newTf = premiseRecordToToldFact({...p, turnIndex}, seq, 'tool.reason-assert')
       newPremiseTfs.push(newTf)
+      legacyToTfId.set(p.id, newTf.id)
     }
   }
   const latestNewPremId = newPremiseTfs.at(-1)?.id || 'retracted'
+  const storyRetractions = []
   toldFacts = toldFacts.map(tf => {
     if (!tf.premiseRecord || tf.active === false) return tf
     const pIn = incomingById.get(tf.premiseRecord.id)
-    if (!pIn || pIn.retracted || pIn.superseded) {
-      deactivateStoryEdgesMatching(tf.subject, tf.object, latestNewPremId)
-      return {...tf, active: false, supersededBy: latestNewPremId}
+    if (!pIn || pIn.retracted) {
+      const supId = (pIn?.supersededBy && legacyToTfId.get(pIn.supersededBy)) || pIn?.supersededBy || latestNewPremId
+      storyRetractions.push([tf.args?.[0] || tf.subject, tf.args?.[1] || tf.object, tf.direction || '', supId])
+      return {...tf, active: false, supersededBy: supId}
+    }
+    if (Boolean(pIn.superseded) !== Boolean(tf.fluentSuperseded)) {
+      return {...tf, fluentSuperseded: Boolean(pIn.superseded)}
     }
     return tf
   })
+  for (const [rs, ro, rd, supId] of storyRetractions) {
+    deactivateStoryEdgesMatching(rs, ro, rd, supId)
+  }
   for (const newTf of newPremiseTfs) {
     if (newTf.polarity < 0) {
-      deactivateStoryEdgesMatching(newTf.subject, newTf.object, newTf.id)
+      const sArg = newTf.args?.[0] || newTf.subject
+      const oArg = newTf.args?.[1] || newTf.object
+      const dirArg = newTf.direction || ''
+      const spSpec = dirArg ? lookupSpatialRelation(dirArg) : null
+      const dCanon = spSpec?.canonical || dirArg.toLowerCase()
+      const dInv = spSpec?.inverse || ''
+      const sNorm = canonicalizeSpatialEntity(sArg).toLowerCase()
+      const oNorm = canonicalizeSpatialEntity(oArg).toLowerCase()
+      // Exact directional retraction in `toldFacts` (ZERO `.includes()` substring collision like `B` vs `BB`!)
+      toldFacts = toldFacts.map(tf => {
+        if (tf.active === false || !tf.premiseRecord || tf.polarity <= 0) return tf
+        if (tf.rel !== newTf.rel) return tf
+        const tfS = canonicalizeSpatialEntity(tf.args?.[0] || tf.subject).toLowerCase()
+        const tfO = canonicalizeSpatialEntity(tf.args?.[1] || tf.object).toLowerCase()
+        const tfD = String(tf.direction || '').toLowerCase()
+        const exactSame = tfS === sNorm && tfO === oNorm && tfD === dCanon
+        const exactInverse = Boolean(dCanon && dInv && tfS === oNorm && tfO === sNorm && tfD === dInv)
+        if (!exactSame && !exactInverse) return tf
+        return {...tf, active: false, supersededBy: newTf.id}
+      })
+      deactivateStoryEdgesMatching(sArg, oArg, dirArg, newTf.id)
     }
     toldFacts.push(newTf)
   }
@@ -206,6 +260,78 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
 
     if (Array.isArray(out.retractedFactIds) && out.retractedFactIds.length) {
       deactivateFactIdsInToldFacts(out.retractedFactIds, 'retracted')
+    }
+
+    if (Array.isArray(out.committedDeclaredEntities) && out.committedDeclaredEntities.length) {
+      const alreadyDeclared = toldFacts.some(
+        tf =>
+          tf.active !== false &&
+          tf.kind === 'entities' &&
+          tf.turnIndex === turnIndex &&
+          JSON.stringify(tf.declaredEntities) === JSON.stringify(out.committedDeclaredEntities)
+      )
+      if (!alreadyDeclared) {
+        const seq = nextFactSeq++
+        toldFacts.push({
+          id: `tf.${seq}`,
+          kind: 'entities',
+          owner: 'world',
+          author: 'visitor',
+          isVisitorSelf: false,
+          subject: 'entities',
+          rel: 'declared_entities',
+          args: [...out.committedDeclaredEntities],
+          direction: '',
+          object: out.committedDeclaredEntities.join(', '),
+          unit: '',
+          polarity: 1,
+          turn: turnIndex,
+          turnIndex,
+          factSeq: seq,
+          active: true,
+          supersededBy: null,
+          originTool: call?.type || 'tool.reason-assert',
+          declaredEntities: [...out.committedDeclaredEntities]
+        })
+      }
+    }
+
+    if (Array.isArray(out.committedStorySentences) && out.committedStorySentences.length) {
+      for (const s of out.committedStorySentences) {
+        if (!s || s.isQuestion || s.isEntityDeclaration) continue
+        const alreadyStored = toldFacts.some(
+          tf =>
+            tf.active !== false &&
+            tf.kind === 'story' &&
+            tf.turnIndex === turnIndex &&
+            tf.sentenceProjection?.sentIdx === s.sentIdx
+        )
+        if (alreadyStored) continue
+        const seq = nextFactSeq++
+        const firstSubj = s.clauses?.[0]?.subjectNP?.rawText || s.spatialEdges?.[0]?.from || 'story'
+        const firstObj = s.clauses?.[0]?.verbLemma || 'event'
+        toldFacts.push({
+          id: `tf.${seq}`,
+          kind: 'story',
+          owner: 'world',
+          author: 'visitor',
+          isVisitorSelf: false,
+          subject: firstSubj,
+          rel: 'story_clause',
+          args: [firstSubj, firstObj],
+          direction: '',
+          object: firstObj,
+          unit: '',
+          polarity: 1,
+          turn: turnIndex,
+          turnIndex,
+          factSeq: seq,
+          active: true,
+          supersededBy: null,
+          originTool: call?.type || 'tool.reason-assert',
+          sentenceProjection: s
+        })
+      }
     }
 
     if (out.committedFact) {
@@ -316,7 +442,28 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
       openQuestion = out.openQuestion
     }
     if (out.knowledgeFocus) {
-      knowledgeFocus = out.knowledgeFocus
+      knowledgeFocus = {...out.knowledgeFocus, turn: turnIndex}
+    } else if (
+      out.origin === 'tool.reason-render' &&
+      out.status === 'found' &&
+      Array.isArray(out.items) &&
+      out.items[0]?.scope === 'public' &&
+      out.items[0]?.answer
+    ) {
+      const it = out.items[0]
+      const ansEnt = String(it.answer ?? '').trim()
+      const relK = String(it.rel ?? '').trim()
+      knowledgeFocus = {
+        term: ansEnt || out.focus || '',
+        entity: ansEnt || out.focus || '',
+        kind: relK === 'country' ? 'country' : relK === 'capital' ? 'city' : relK || 'entity',
+        queriedTerm: String(it.subject ?? out.focus ?? '').trim(),
+        queriedKind: relK === 'country' ? 'city' : relK === 'capital' ? 'country' : 'entity',
+        field: relK ? `kb.${relK}` : 'kb.other',
+        value: ansEnt,
+        source: (out.sources ?? [])[0] || 'knowledge',
+        turn: turnIndex
+      }
     }
     if (out.talkUpdate) {
       talk = {...talk, ...out.talkUpdate}
@@ -391,99 +538,6 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
     },
     priorValues,
     resolvedQuestions
-  }
-}
-
-export function commitPartReadingEntitiesAndStory(prevState, partReading, {turnIndex = 0} = {}) {
-  const proj = projectPartReading(partReading)
-  if (!proj) return prevState
-  let toldFacts = readUnifiedToldFacts(prevState).map(tf => ({...tf}))
-  let nextFactSeq = Math.max(
-    Number(prevState?.nextFactSeq ?? 1),
-    toldFacts.reduce((m, tf) => Math.max(m, Number(tf.factSeq ?? 0)), 0) + 1
-  )
-  let changed = false
-
-  if (proj.declaredEntities?.length > 0) {
-    const seq = nextFactSeq++
-    toldFacts.push({
-      id: `tf.${seq}`,
-      kind: 'entities',
-      owner: 'world',
-      isVisitorSelf: false,
-      subject: 'entities',
-      rel: 'declared_entities',
-      object: proj.declaredEntities.join(', '),
-      unit: '',
-      polarity: 1,
-      turnIndex,
-      factSeq: seq,
-      active: true,
-      supersededBy: null,
-      originTool: 'reading.entities',
-      declaredEntities: [...proj.declaredEntities]
-    })
-    changed = true
-  }
-
-  for (const s of proj.sentences ?? []) {
-    if (s.isQuestion || s.isEntityDeclaration) continue
-    const seq = nextFactSeq++
-    if (Array.isArray(s.negatedSpatialEdges) && s.negatedSpatialEdges.length > 0) {
-      const retractId = `tf.${seq}`
-      for (const ne of s.negatedSpatialEdges) {
-        const sKey = canonicalizeSpatialEntity(ne.from).toLowerCase()
-        const oKey = canonicalizeSpatialEntity(ne.to).toLowerCase()
-        toldFacts = toldFacts.map(tf => {
-          if (tf.active === false) return tf
-          if (tf.kind === 'story' && tf.sentenceProjection?.spatialEdges?.length) {
-            const hits = tf.sentenceProjection.spatialEdges.some(
-              e =>
-                canonicalizeSpatialEntity(e.from).toLowerCase() === sKey &&
-                canonicalizeSpatialEntity(e.to).toLowerCase() === oKey
-            )
-            if (hits) return {...tf, active: false, supersededBy: retractId}
-          }
-          if (tf.premiseRecord) {
-            const ps = canonicalizeSpatialEntity(tf.subject).toLowerCase()
-            const po = canonicalizeSpatialEntity(tf.object).toLowerCase()
-            if (ps === sKey && (po === oKey || po.includes(oKey))) {
-              return {...tf, active: false, supersededBy: retractId}
-            }
-          }
-          return tf
-        })
-      }
-      changed = true
-      continue
-    }
-    // Store non-interrogative typed sentence projection (`numbers`, `clauses`, `spatialEdges`, `subordinator`) in `toldFacts` (`kind: 'story'`)
-    const firstSubj = s.clauses?.[0]?.subjectNP?.rawText || s.spatialEdges?.[0]?.from || 'story'
-    toldFacts.push({
-      id: `tf.${seq}`,
-      kind: 'story',
-      owner: 'world',
-      isVisitorSelf: false,
-      subject: firstSubj,
-      rel: 'story_clause',
-      object: s.clauses?.[0]?.verbLemma || 'event',
-      unit: '',
-      polarity: 1,
-      turnIndex,
-      factSeq: seq,
-      active: true,
-      supersededBy: null,
-      originTool: 'reading.story',
-      sentenceProjection: s
-    })
-    changed = true
-  }
-
-  if (!changed) return prevState
-  return {
-    ...prevState,
-    nextFactSeq,
-    toldFacts
   }
 }
 
@@ -718,7 +772,6 @@ export async function runCognitiveTurn({
       }
     }
 
-    currentState = commitPartReadingEntitiesAndStory({...currentState, reasonState: currentState.reasonState}, partReading, {turnIndex})
     reasonState = currentState.reasonState
     allCalls.push(...partCalls)
     allOutcomes.push(...partOutcomes)

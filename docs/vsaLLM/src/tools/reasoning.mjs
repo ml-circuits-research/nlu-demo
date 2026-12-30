@@ -24,21 +24,21 @@ import {
   inferKinshipClosure,
   canonicalizeSpatialEntity,
   lookupSpatialRelation,
-  parseSpatialComplement,
   inferSpatialClosure,
   parseNarrativeTimeAnchor
 } from '../kb/lexicon.mjs'
 import {ANAPHOR_WORDS, WH_WORDS, INDEFINITES, SHELL_HEADS, FIRST_PERSON} from '../kb/grammar.mjs'
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
 import {activeDeclaredEntities} from '../cognitive/state.mjs'
+import {getActiveDeductionEngine, projectPremisesToTypedAtoms} from '../cognitive/deduction-strategy.mjs'
 import {
   detectSentenceAct,
   extractReadingClauses,
   extractConjunctiveRulesFromReading,
   extractEmbeddedKinshipRelations,
-  extractFramingAndRelationalTarget
+  extractFramingAndRelationalTarget,
+  projectPartReading
 } from '../cognitive/reading.mjs'
-import {spans} from '../vsa/words.mjs'
 import {get} from '../vsa/wires.mjs'
 import {projectFactsAsPremises, activeSessionFacts} from './session-facts.mjs'
 
@@ -171,7 +171,11 @@ export function applyReasonAssert(reasonState, args, {cs = emptyCommonsense(), t
   if (ANAPHOR_WORDS.has(rawSubj.toLowerCase()) && rs.lastSubject) {
     rawSubj = rs.lastSubject
   }
-  const cleanSubjDisplay = rawSubj.replace(/^(?:the|a|an)\s+/i, '').trim() || rawSubj
+  const inferredRuleQuant =
+    args.ruleQuantifier ||
+    (/^no\s+/i.test(rawSubj) ? 'no' : /^(?:all|every|each|any)\s+/i.test(rawSubj) ? 'all' : null)
+  const cleanSubjDisplay =
+    rawSubj.replace(/^(?:the|a|an|all|every|each|any|no)\s+/i, '').trim() || rawSubj
   let cleanObjDisplay = rawObj.replace(/^(?:the|a|an|to|with)\s+/i, '').trim() || rawObj
 
   // Extract optional numeric edge weight on `connected_to` ("node 1 with weight 4" or prop="weight 4" / "4")
@@ -209,7 +213,12 @@ export function applyReasonAssert(reasonState, args, {cs = emptyCommonsense(), t
     antecedents = [
       ...new Set(
         args.antecedents
-          .map(a => canonicalTerm(String(a ?? '').trim(), cs?.terms))
+          .map(a => {
+            const rawA = String(a ?? '').trim()
+            const isNegA = rawA.startsWith('!not:')
+            const cleanA = canonicalTerm(isNegA ? rawA.slice(5).trim() : rawA, cs?.terms)
+            return cleanA ? (isNegA ? `!not:${cleanA}` : cleanA) : ''
+          })
           .filter(Boolean)
       )
     ]
@@ -243,10 +252,18 @@ export function applyReasonAssert(reasonState, args, {cs = emptyCommonsense(), t
   }
 
   const targetEntity = args.targetEntity ? canonicalTerm(String(args.targetEntity).trim(), cs?.terms) : null
+  const premSpatial =
+    rel === 'at_loc' && rawProp ? lookupSpatialRelation(rawProp) : null
+  const premSpatialTarget =
+    rel === 'at_loc' ? canonicalizeSpatialEntity(cleanObjDisplay) : ''
 
   const premise = {
     id: 'p' + rs.nextId,
     rel,
+    ...(inferredRuleQuant ? {ruleQuantifier: inferredRuleQuant} : {}),
+    ...(args.existentialObj ? {existentialObj: true} : {}),
+    ...(args.binaryRel ? {binaryRel: String(args.binaryRel), binarySubj: String(args.binarySubj || cleanSubjDisplay), binaryObj: String(args.binaryObj || cleanObjDisplay)} : {}),
+    ...(Array.isArray(args.relativeClauses) && args.relativeClauses.length ? {relativeClauses: args.relativeClauses} : {}),
     modality: mod.modality,
     deontic: mod.deontic,
     alethic: mod.alethic,
@@ -262,6 +279,7 @@ export function applyReasonAssert(reasonState, args, {cs = emptyCommonsense(), t
     ...(args.fromGender ? {fromGender: args.fromGender} : {}),
     ...(args.toGender ? {toGender: args.toGender} : {}),
     ...(antecedents?.length ? {antecedents} : {}),
+    ...(args.antecedentFreeVar ? {antecedentFreeVar: true} : {}),
     ...(targetEntity ? {targetEntity, rawTargetEntity: String(args.targetEntity).trim()} : {}),
     ...(comp
       ? {
@@ -295,14 +313,49 @@ export function applyReasonAssert(reasonState, args, {cs = emptyCommonsense(), t
     }
   }
   let basePremises = rs.premises
+  const extractPremiseSpatialKey = p => {
+    if (!p || p.rel !== 'at_loc') return null
+    const pSp = p.prop ? lookupSpatialRelation(p.prop) : null
+    if (!pSp) return null
+    const pTarget = canonicalizeSpatialEntity(p.rawObject || p.object || '')
+    return {
+      from: canonicalizeSpatialEntity(p.rawSubject || p.subject).toLowerCase(),
+      to: pTarget.toLowerCase(),
+      dir: pSp.canonical
+    }
+  }
+
+  // Negative world-scope assertion retracts ONLY exact matching directional/relational positive premises (ZERO `.includes()` substring match!)
+  // Note: chronological event transitions (`holds_at(item, agent, neg)` = dropped, `at_loc(agent, room, neg)` = left room) are narrative steps, not retractions!
+  const isNarrativeFluentTransition = rel === 'holds_at' || rel === 'moves_to' || (rel === 'at_loc' && !premSpatial)
+  if (polarity < 0 && scope.mode === 'world' && !isNarrativeFluentTransition) {
+    const sSpat = canonicalizeSpatialEntity(cleanSubjDisplay).toLowerCase()
+    const oSpat = premSpatialTarget ? premSpatialTarget.toLowerCase() : canonicalizeSpatialEntity(cleanObjDisplay).toLowerCase()
+    basePremises = basePremises.map(p => {
+      if (!p || p.retracted || p.polarity <= 0 || (p.scope?.mode ?? 'world') !== 'world' || p.rel !== rel) return p
+      if (premSpatial) {
+        const pk = extractPremiseSpatialKey(p)
+        if (!pk) return p
+        const exactSame = pk.from === sSpat && pk.to === oSpat && pk.dir === premSpatial.canonical
+        const exactInv = Boolean(premSpatial.inverse && pk.from === oSpat && pk.to === sSpat && pk.dir === premSpatial.inverse)
+        return exactSame || exactInv ? {...p, retracted: true, supersededBy: premise.id} : p
+      }
+      const exactNonSpatial = p.subject === subject && p.object === object && String(p.prop || '') === String(premise.prop || '')
+      return exactNonSpatial ? {...p, retracted: true, supersededBy: premise.id} : p
+    })
+  }
+
   // Mark earlier positive world-scope `made_of`/`at_loc`/`holds_at` premises `superseded: true` rather than deleting them
   // so deductive state sees the latest fluent while temporal/belief solvers retain the full chronological history!
-  if (polarity > 0 && scope.mode === 'world' && (rel === 'made_of' || rel === 'at_loc' || rel === 'holds_at')) {
-    basePremises = basePremises.map(p =>
-      p.turn < premise.turn && p.polarity > 0 && p.scope?.mode === 'world' && p.rel === rel && p.subject === subject
-        ? {...p, superseded: true}
-        : p
-    )
+  // Note: 2D directional spatial relations (`A left of B` + `A above B` + `A left of BB`) hold simultaneously and do NOT supersede orthogonal/other edges!
+  if (polarity > 0 && scope.mode === 'world' && (rel === 'made_of' || rel === 'at_loc' || rel === 'holds_at') && !premSpatial) {
+    basePremises = basePremises.map(p => {
+      if (p.turn < premise.turn && p.polarity > 0 && p.scope?.mode === 'world' && p.rel === rel && p.subject === subject) {
+        if (rel === 'at_loc' && extractPremiseSpatialKey(p)) return p
+        return {...p, superseded: true}
+      }
+      return p
+    })
   }
   const nextSubj = !ANAPHOR_WORDS.has(cleanSubjDisplay.toLowerCase()) ? cleanSubjDisplay : rs.lastSubject
   return {
@@ -385,6 +438,8 @@ function mutuallyExclusive(a, b, cs) {
   const cb = canonicalTerm(b, cs?.terms)
   if (!ca || !cb) return false
   if (isSubkind(ca, cb, cs, 4) || isSubkind(cb, ca, cs, 4)) return false
+  // Astra §5: An object can have two colors (e.g. red and blue) unless an explicit exclusion rule is stated!
+  if (isSubkind(ca, 'color', cs, 3) && isSubkind(cb, 'color', cs, 3)) return false
   if (
     ca === `non${cb}` ||
     cb === `non${ca}` ||
@@ -396,7 +451,6 @@ function mutuallyExclusive(a, b, cs) {
     return true
   }
   if (cs.antonymsOf(a).includes(b) || cs.areDisjoint(a, b)) return true
-  if (isSubkind(ca, 'color', cs, 2) && isSubkind(cb, 'color', cs, 2)) return true
   return false
 }
 
@@ -438,6 +492,11 @@ function edgeText(f) {
   const s = f.rawSubject || f.subject
   const o = f.rawObject || f.object
   const tag = `[${f.origin === 'commonsense' ? f.source || 'commonsense' : f.origin}]`
+  if (f.binaryRel) {
+    const bs = f.binarySubj || s
+    const bo = f.binaryObj || o
+    return neg ? `${bs} does not ${f.binaryRel} ${bo} ${tag}` : `${bs} ${f.binaryRel}s ${bo} ${tag}`
+  }
   if (Array.isArray(f.antecedents) && f.antecedents.length >= 2) {
     const antLabel = f.antecedents.join(' and ')
     const targetPrefix = f.rawTargetEntity || f.targetEntity ? `${f.rawTargetEntity || f.targetEntity}: ` : 'all '
@@ -1690,6 +1749,13 @@ function solveDeductive(subject, rel, object, facts, cs, isWhQuestion = false, {
   const ancestors = getAncestors(s, facts, cs, 6)
   const forwardDerived = deriveForwardRuleFacts(s, ancestors, facts, cs)
   const sessionNamedOnly = facts.sessionFacts.some(f => sameTerm(f.subject, s, cs)) && !cs.hasTerm(s)
+  const sessionStoryParticipant = facts.sessionFacts.some(
+    f =>
+      sameTerm(f.subject, s, cs) ||
+      sameTerm(f.object, s, cs) ||
+      (f.binaryObj && sameTerm(f.binaryObj, s, cs)) ||
+      (f.rel === 'negated_event' && String(f.rawObject || f.object || '').toLowerCase().includes(s))
+  )
   const isGeoPlace = ancestors.some(
     a =>
       Boolean(cs?.capitalCityOf?.(a.term) || cs?.capitalCountryOf?.(a.term)) ||
@@ -1709,7 +1775,7 @@ function solveDeductive(subject, rel, object, facts, cs, isWhQuestion = false, {
       if (anc.dist > 2) continue
       for (const e of getAllEdgesFor(anc.term, rel, facts, cs)) {
         if (e.polarity <= 0) continue
-        if (rel === 'at_loc' && anc.dist > 0 && e.origin === 'commonsense' && (sessionNamedOnly || isGeoPlace)) continue
+        if (rel === 'at_loc' && e.origin === 'commonsense' && (sessionStoryParticipant || (anc.dist > 0 && (sessionNamedOnly || isGeoPlace)))) continue
         hits.push({val: String(e.rawObject || e.object || '').trim(), tier: edgeTier(e), dist: anc.dist, weight: e.weight ?? 1, edge: e})
       }
     }
@@ -1744,6 +1810,12 @@ function solveDeductive(subject, rel, object, facts, cs, isWhQuestion = false, {
     for (const anc of ancestors) {
       for (const e of getAllEdgesFor(anc.term, 'is_a', facts, cs)) {
         if (e.polarity < 0 && sameTerm(e.object, o, cs)) {
+          directNeg.push({polarity: -1, weight: e.weight ?? 1, tier: TIER_RANK[e.origin] ?? 1, dist: anc.dist, isDefault: Boolean(e.isDefault), path: [...anc.path, e]})
+        }
+      }
+      // Symmetric universal disjointness (`No Y is an X`: `is_a(o, anc.term, polarity < 0, universal)` => `s` (an `X`) is NOT a `Y`!)
+      for (const e of [...facts.sessionFacts, ...facts.kbFacts]) {
+        if (e.rel === 'is_a' && e.polarity < 0 && isUniversalEdge(e) && sameTerm(e.subject, o, cs) && sameTerm(e.object, anc.term, cs)) {
           directNeg.push({polarity: -1, weight: e.weight ?? 1, tier: TIER_RANK[e.origin] ?? 1, dist: anc.dist, isDefault: Boolean(e.isDefault), path: [...anc.path, e]})
         }
       }
@@ -2006,12 +2078,7 @@ function extractSpatialSeedEdges(sessionFacts) {
       if (sp) {
         const cleanO = canonicalizeSpatialEntity(rawO)
         edges.push({from: rawS, to: cleanO, rawFrom: rawS, rawTo: cleanO, spatial: sp})
-        continue
       }
-    }
-    const parsedComp = parseSpatialComplement(rawO)
-    if (parsedComp) {
-      edges.push({from: rawS, to: parsedComp.object, rawFrom: rawS, rawTo: parsedComp.object, spatial: parsedComp.spatial})
     }
   }
   return edges
@@ -2023,16 +2090,9 @@ function solveSpatial(subject, rel, object, prop, facts, isWhQuestion = false) {
   const closure = inferSpatialClosure(seedEdges, 8)
 
   let effSubj = canonicalizeSpatialEntity(subject)
-  let effObj = String(object ?? '').trim()
-  let effSpat = lookupSpatialRelation(prop)
-  if (!effSpat && effObj) {
-    const parsed = parseSpatialComplement(effObj)
-    if (parsed) {
-      effSpat = parsed.spatial
-      effObj = parsed.object
-    }
-  }
-  effObj = canonicalizeSpatialEntity(effObj)
+  let effObj = canonicalizeSpatialEntity(String(object ?? '').trim())
+  let effSpat = lookupSpatialRelation(prop) || lookupSpatialRelation(effObj)
+  if (effSpat && lookupSpatialRelation(effObj)) effObj = ''
   const subjIsEmptyOrWh = !effSubj || WH_WORDS.has(effSubj.toLowerCase())
 
   // 1. Entity WH-query: "What is to the right of the cup?" (`subj='', effObj='cup', effSpat='right'`)
@@ -2200,9 +2260,18 @@ export async function resolveReasonAssertFromClause({
   let resolvedObject = String(object ?? '').trim()
   let resolvedProp = String(prop ?? '').trim()
   let antecedents = null
+  let antecedentFreeVar = false
   let targetEntity = null
   let fromGender = null
   let toGender = null
+
+  let binaryRel = null
+  let binarySubj = null
+  let binaryObj = null
+  let relativeClauses = null
+  let ruleQuantifier = null
+  let existentialObj = false
+  let siblingAssertions = []
 
   if (!Array.isArray(reading) || !reading.length) {
     return {
@@ -2213,22 +2282,29 @@ export async function resolveReasonAssertFromClause({
       object: resolvedObject,
       prop: resolvedProp,
       antecedents,
+      antecedentFreeVar,
       targetEntity,
       fromGender,
       toGender,
+      binaryRel,
+      binarySubj,
+      binaryObj,
+      relativeClauses,
+      ruleQuantifier,
+      existentialObj,
+      siblingAssertions,
       resolutions
     }
   }
 
+  const proj = projectPartReading(reading)
   if (kb?.isGenericTopNoun) {
-    for (const rows of reading) {
-      for (const o of rows?.sourceOrder ?? []) {
-        if (o?.value) await kb.isGenericTopNoun(o.value)
-      }
+    for (const lem of proj.contentLemmas) {
+      await kb.isGenericTopNoun(lem)
     }
   }
 
-  const {relationalPair, embeddedClaim, graphQuery} = extractFramingAndRelationalTarget(reading)
+  const {relationalPair, embeddedClaim} = extractFramingAndRelationalTarget(reading)
   const isMetaSpan = async val => {
     const clean = String(val ?? '').replace(/^(?:the|a|an|those|these|this|that)\s+/i, '').trim().toLowerCase()
     if (!clean) return true
@@ -2238,7 +2314,13 @@ export async function resolveReasonAssertFromClause({
   }
 
   // 1. Conjunctive / conditional rule antecedent recovery ("All green, cold things are red.", "If X is big and furry then X is nice.", "If someone likes the bald eagle then they need the bald eagle.")
-  const conjRules = extractConjunctiveRulesFromReading(reading, {isGenericHeadFn: kb?.peekIsGenericTopNoun})
+  // Do NOT squash universal binary relational Horn clauses with relative clauses ("Every cat that chases a mouse sees a dog" — Astra §5)!
+  const hasBinaryRelativeHornClause = extractReadingClauses(reading).some(
+    cl => cl.form === 'declarative' && cl.predicate?.kind === 'binary_rel' && cl.verbLemma !== 'be' && cl.relativeClauses?.length > 0
+  )
+  const conjRules = hasBinaryRelativeHornClause
+    ? []
+    : extractConjunctiveRulesFromReading(reading, {isGenericHeadFn: kb?.peekIsGenericTopNoun})
   if (conjRules.length) {
     const subjLooksSpecificProper =
       Boolean(resolvedSubject) &&
@@ -2254,7 +2336,18 @@ export async function resolveReasonAssertFromClause({
     ) || null
     if (matchedRule && (matchedRule.kind === 'conditional' || matchedRule.antecedents?.length >= 2) && matchedRule.antecedents?.length >= 1) {
       antecedents = [...matchedRule.antecedents]
+      antecedentFreeVar = Boolean(matchedRule.antecedentFreeVar)
       targetEntity = matchedRule.targetEntity || null
+      const wantRuleRel = 'rel.' + (matchedRule.rel || 'has_prop')
+      if (resolvedRel !== wantRuleRel) {
+        resolutions.push({
+          slot: 'rel',
+          from: resolvedRel,
+          to: wantRuleRel,
+          evidence: 'strong:conjunctive-rule-rel'
+        })
+        resolvedRel = wantRuleRel
+      }
       const joinedAnt = matchedRule.antecedents.join(', ')
       const cleanSubj = stripGenericRuleSubject(resolvedSubject, kb).toLowerCase()
       if (!cleanSubj || cleanSubj !== joinedAnt.toLowerCase()) {
@@ -2322,11 +2415,59 @@ export async function resolveReasonAssertFromClause({
     }
   }
 
+  // 2b. Resolve 2D spatial clauses ("A is to the left of B.", "Crate B is not to the left of Crate C.") BEFORE shell-noun `of-to` fallback
+  // so `"A"` and `"to the left of B"` are never mistaken for a shell noun `"A"` + `relationalPair('left', 'B')`!
+  const allReadingClauses = extractReadingClauses(reading).filter(
+    cl => cl.form === 'declarative' && !cl.isQuestion && !cl.isEntityDeclaration && !cl.isFragment && cl.subjectNP
+  )
+  const cleanQuantSubj = raw => String(raw ?? '').replace(/^(?:all|every|each|any|no|the|a|an)\s+/i, '').trim()
+  const cleanConnObj = raw => String(raw ?? '').replace(/^[a-z]+ed\s+(?:to|with)\s+/i, '').replace(/^(?:to|with|the|a|an)\s+/i, '').trim()
+  let handledSpatialClause = false
+
+  if (!antecedents && allReadingClauses.length > 0) {
+    for (const cl of allReadingClauses) {
+      if (cl.verbLemma !== 'be') continue
+      const parsedSp = cl.spatialPredicate
+      if (!parsedSp) continue
+      const spSubj = canonicalizeSpatialEntity(cl.subjectNP.rawText)
+      const spObj = canonicalizeSpatialEntity(parsedSp.object)
+      if (!spSubj || !spObj) continue
+      if (allReadingClauses.length === 1 || (sameTerm(spSubj, canonicalizeSpatialEntity(resolvedSubject), cs) && (!resolvedObject || sameTerm(spObj, canonicalizeSpatialEntity(resolvedObject), cs)))) {
+        const spDir = parsedSp.spatial.canonical
+        const spPol = cl.negated ? 'mod.neg' : 'mod.pos'
+        if (stripPrefix(resolvedRel, 'rel.') !== 'at_loc') {
+          resolutions.push({slot: 'rel', from: resolvedRel, to: 'rel.at_loc', evidence: 'strong:clause-spatial-at_loc'})
+          resolvedRel = 'rel.at_loc'
+        }
+        if (spSubj !== resolvedSubject) {
+          resolutions.push({slot: 'subject', from: resolvedSubject, to: spSubj, evidence: 'strong:clause-spatial-subject'})
+          resolvedSubject = spSubj
+        }
+        if (spObj !== resolvedObject) {
+          resolutions.push({slot: 'object', from: resolvedObject, to: spObj, evidence: 'strong:clause-spatial-object'})
+          resolvedObject = spObj
+        }
+        if (!lookupSpatialRelation(resolvedProp) || lookupSpatialRelation(resolvedProp)?.canonical !== spDir) {
+          resolutions.push({slot: 'prop', from: resolvedProp, to: spDir, evidence: 'strong:clause-spatial-direction'})
+          resolvedProp = spDir
+        }
+        if (stripPrefix(resolvedPolarity, 'mod.') !== stripPrefix(spPol, 'mod.')) {
+          resolutions.push({slot: 'polarity', from: resolvedPolarity, to: spPol, evidence: 'strong:clause-spatial-polarity'})
+          resolvedPolarity = spPol
+        }
+        handledSpatialClause = true
+        break
+      }
+    }
+  }
+
   // 3. Framing / relational shell noun fallback on binary assertion ("There is a path between Granite and Harbor.")
-  if (!antecedents) {
+  if (!antecedents && !handledSpatialClause) {
     const liveTerms = collectLiveEntityTerms(reasonState, sessionState, cs)
     const isShell = async val => {
-      const clean = String(val ?? '').replace(/^(?:the|a|an)\s+/i, '').trim().toLowerCase()
+      const trimmed = String(val ?? '').trim()
+      if (/^[A-Z]$/.test(trimmed)) return false
+      const clean = trimmed.replace(/^(?:the|a|an)\s+/i, '').trim().toLowerCase()
       return !clean || ANAPHOR_WORDS.has(clean) || (!liveTerms.has(clean) && (await isMetaSpan(clean)))
     }
     const subjIsShell = await isShell(resolvedSubject)
@@ -2358,6 +2499,242 @@ export async function resolveReasonAssertFromClause({
     }
   }
 
+  // 3a-clause. Clause-grounded relation, negative quantifier ("No X is a Y"), `connected_to` restoration,
+  // negated action event guard ("Ana did not pick up the key"), and Review 79 sibling premise fallback!
+  const condSentSet = new Set((proj.sentences ?? []).filter(s => s.startsConditional).map(s => s.sentIdx))
+  const nonCondDeclClauses = allReadingClauses.filter(cl => !condSentSet.has(cl.sentIdx ?? 0))
+  const groundDeclPool = nonCondDeclClauses.length > 0 ? nonCondDeclClauses : allReadingClauses
+
+  const objectAppearsInAnotherClause = Boolean(
+    resolvedObject &&
+      groundDeclPool.some(cl =>
+        cl.complements.some(c => {
+          const cClean = cleanConnObj(c.expandedText || c.text)
+          return Boolean(cClean && sameTerm(cClean, cleanConnObj(resolvedObject), cs))
+        }) && !sameTerm(cleanQuantSubj(cl.subjectNP.rawText), resolvedSubject, cs)
+      )
+  )
+
+  if (!antecedents && !handledSpatialClause && allReadingClauses.length > 0) {
+    const clauseTargetComp = cl => {
+      if (cl.predicate?.rel === 'connected_to') {
+        return cl.complements.find(c => c.marker === 'to' || c.marker === 'with') || cl.complements.at(-1) || null
+      }
+      return cl.complements.find(c => c.kind === 'nominal' && !c.marker) || cl.complements[0] || null
+    }
+
+    const matchedDeclClause =
+      groundDeclPool.find(cl => {
+        const csClean = cleanQuantSubj(cl.subjectNP.rawText)
+        const tc = clauseTargetComp(cl)
+        const coClean = tc ? cleanConnObj(tc.expandedText || tc.text) : ''
+        return sameTerm(csClean, resolvedSubject, cs) && Boolean(coClean && resolvedObject && sameTerm(coClean, cleanConnObj(resolvedObject), cs))
+      }) ||
+      (!objectAppearsInAnotherClause && groundDeclPool.filter(cl => sameTerm(cleanQuantSubj(cl.subjectNP.rawText), resolvedSubject, cs)).length === 1
+        ? groundDeclPool.find(cl => sameTerm(cleanQuantSubj(cl.subjectNP.rawText), resolvedSubject, cs))
+        : null)
+
+    if (matchedDeclClause) {
+      const rawS = matchedDeclClause.subjectNP.rawText || ''
+      const isNoQuant = /^no\s+/i.test(rawS)
+      const isAllQuant = /^(?:all|every|each|any)\s+/i.test(rawS)
+      if (isNoQuant) ruleQuantifier = 'no'
+      else if (isAllQuant) ruleQuantifier = 'all'
+      const clauseIsNeg = Boolean(matchedDeclClause.negated || isNoQuant || matchedDeclClause.predicate?.polarity === 'neg')
+
+      // Restore negative quantifier / clause negation ("No grelp is a vonn." -> mod.neg + wt.never),
+      // and restore positive polarity when matched clause is affirmative ("Harry is not big. Harry is white." -> mod.pos on "white")
+      if (clauseIsNeg && stripPrefix(resolvedPolarity, 'mod.') !== 'neg') {
+        resolutions.push({
+          slot: 'polarity',
+          from: resolvedPolarity,
+          to: 'mod.neg',
+          evidence: isNoQuant ? 'strong:clause-negative-quantifier-no' : 'strong:clause-syntactic-negation'
+        })
+        resolvedPolarity = 'mod.neg'
+        if (isNoQuant && resolvedWeight !== 'wt.never') {
+          resolutions.push({slot: 'weight', from: resolvedWeight, to: 'wt.never', evidence: 'strong:clause-negative-quantifier-no'})
+          resolvedWeight = 'wt.never'
+        }
+      } else if (!clauseIsNeg && stripPrefix(resolvedPolarity, 'mod.') === 'neg') {
+        resolutions.push({
+          slot: 'polarity',
+          from: resolvedPolarity,
+          to: 'mod.pos',
+          evidence: 'strong:clause-affirmative-copula'
+        })
+        resolvedPolarity = 'mod.pos'
+        if (resolvedWeight === 'wt.never') {
+          resolvedWeight = 'wt.all'
+        }
+      }
+      const strippedS = cleanQuantSubj(rawS)
+      if (isNoQuant && strippedS && /^no\s+/i.test(resolvedSubject)) {
+        resolutions.push({slot: 'subject', from: resolvedSubject, to: strippedS, evidence: 'strong:strip-negative-quantifier'})
+        resolvedSubject = strippedS
+      }
+
+      // Align object to the matched clause's own complement ONLY when `resolvedObject` does not match another clause's complement
+      if (!objectAppearsInAnotherClause && allReadingClauses.length > 1 && matchedDeclClause.complements.length > 0) {
+        const toOrFirst = clauseTargetComp(matchedDeclClause)
+        const ownObj = toOrFirst ? cleanConnObj(toOrFirst.expandedText || toOrFirst.text) : ''
+        if (ownObj && !sameTerm(ownObj, cleanConnObj(resolvedObject), cs)) {
+          resolutions.push({slot: 'object', from: resolvedObject, to: ownObj, evidence: 'strong:align-same-clause-complement'})
+          resolvedObject = ownObj
+        }
+      }
+
+      // Restore `rel.connected_to` when clause predicate is `connected_to` ("Kessel is connected to Dorsk.")
+      if (matchedDeclClause.predicate?.rel === 'connected_to') {
+        if (stripPrefix(resolvedRel, 'rel.') !== 'connected_to') {
+          resolutions.push({slot: 'rel', from: resolvedRel, to: 'rel.connected_to', evidence: 'strong:clause-connected-to-predicate'})
+          resolvedRel = 'rel.connected_to'
+        }
+        const toC = matchedDeclClause.complements.find(c => c.marker === 'to' || c.marker === 'with') || matchedDeclClause.complements.at(-1)
+        const cleanEp = toC ? cleanConnObj(toC.expandedText || toC.text) : cleanConnObj(resolvedObject)
+        if (cleanEp && cleanEp !== resolvedObject && !/\s+and\s+/i.test(resolvedObject)) {
+          resolutions.push({slot: 'object', from: resolvedObject, to: cleanEp, evidence: 'strong:strip-connected-to-complement'})
+          resolvedObject = cleanEp
+        }
+      }
+
+      // Astra §2: Negated action events ("Ana did not pick up the key", "Ana did not go to the garden")
+      // MUST NOT assert `holds_at` or `moves_to` or update object location state!
+      const mVp = matchedDeclClause.verbLemma && kb?.verbSemanticProfile
+        ? await kb.verbSemanticProfile(matchedDeclClause.verbLemma)
+        : null
+      if (
+        matchedDeclClause.negated &&
+        matchedDeclClause.verbLemma &&
+        !['be', 'have'].includes(matchedDeclClause.verbLemma) &&
+        Boolean(
+          mVp?.isScheduleOrMotion ||
+            mVp?.polarityDelta !== 0 ||
+            mVp?.vnEffects?.includes('transfer_in') ||
+            mVp?.vnEffects?.includes('transfer_out')
+        )
+      ) {
+        const itemComp =
+          matchedDeclClause.complements.find(c => c.kind === 'nominal' && !c.marker) ||
+          matchedDeclClause.complements.find(c => c.kind === 'nominal') ||
+          matchedDeclClause.complements[0]
+        const itemClean = itemComp ? cleanQuantSubj(itemComp.text) : cleanQuantSubj(resolvedObject)
+        const negPred = `${matchedDeclClause.verbLemma} ${itemClean}`.trim()
+        resolutions.push({
+          slot: 'rel',
+          from: resolvedRel,
+          to: 'rel.has_prop',
+          evidence: 'strong:negated-action-event-does-not-mutate-location'
+        })
+        resolvedRel = 'rel.has_prop'
+        resolvedPolarity = 'mod.neg'
+        resolvedSubject = strippedS || resolvedSubject
+        resolvedObject = negPred
+        resolvedProp = ''
+        binaryRel = matchedDeclClause.verbLemma
+        binarySubj = resolvedSubject
+        binaryObj = itemClean
+      }
+    }
+
+    // Review 79 rest-of-request sibling premise fallback inside policy-selected `tool.reason-assert`
+    // for multi-sentence universal/conditional/taxonomic/named-graph premise turns ("No grelp is a vonn. Every tusk is a grelp.",
+    // "Smart, cold people are red. If someone is round then they are cold.", "Kessel is connected to Dorsk. Dorsk is connected to Ostrow.")
+    for (const cr of conjRules) {
+      if (!cr.antecedents?.length || !cr.consequent) continue
+      if (antecedents && sameTerm(cr.consequent, resolvedObject, cs) && JSON.stringify(cr.antecedents) === JSON.stringify(antecedents)) {
+        continue
+      }
+      siblingAssertions.push({
+        rel: 'rel.' + (cr.rel || 'has_prop'),
+        polarity: cr.polarity === 'neg' ? 'mod.neg' : 'mod.pos',
+        weight: cr.quantifier === 'never' ? 'wt.never' : 'wt.all',
+        subject: cr.antecedents.join(', '),
+        object: cr.consequent,
+        antecedents: cr.antecedents,
+        ...(cr.antecedentFreeVar ? {antecedentFreeVar: true} : {}),
+        ...(cr.targetEntity ? {targetEntity: cr.targetEntity} : {}),
+        ruleQuantifier: cr.quantifier === 'never' ? 'no' : 'all'
+      })
+      resolutions.push({
+        slot: 'sibling_rule',
+        from: '',
+        to: `${cr.antecedents.join('&')} -> ${cr.consequent}`,
+        evidence: 'fallback:rest-of-request-sibling-rule'
+      })
+    }
+
+    if (allReadingClauses.length > 1) {
+      for (const sib of allReadingClauses) {
+        if (sib === matchedDeclClause) continue
+        if (condSentSet.has(sib.sentIdx ?? 0)) continue
+        if (sib.subjectNP.isFirstPerson || sib.subjectNP.isSecondPerson || sib.subjectNP.isExpletive) continue
+        if (sib.subjectNP.conjunctiveModifiers?.length >= 2) continue
+        const sibRawS = sib.subjectNP.rawText || ''
+        const sibHead = sib.subjectNP.rawTokens?.at(-1) || ''
+        const sibIsPluralGeneric =
+          Boolean(sib.subjectNP.isPlural) &&
+          sib.verbText?.toLowerCase() === 'are' &&
+          !/^[A-Z]/.test(sibHead)
+        const sibIsNo = /^no\s+/i.test(sibRawS)
+        const sibIsUniv = /^(?:all|every|each|any)\s+/i.test(sibRawS) || sibIsNo || sibIsPluralGeneric
+        const sibIsConn = sib.predicate?.rel === 'connected_to' && !/\d/.test(sibRawS)
+        let sibSubj = cleanQuantSubj(sibRawS)
+        if (sibIsPluralGeneric && sib.subjectNP.rawTokens?.length >= 2 && Boolean(kb?.peekIsGenericTopNoun?.(sibHead.toLowerCase()))) {
+          sibSubj = sib.subjectNP.rawTokens.slice(0, -1).join(' ').trim()
+        }
+        const sibIsGroundProperCopula =
+          !sibIsUniv &&
+          !sibIsConn &&
+          sib.verbLemma === 'be' &&
+          !sib.spatialPredicate &&
+          /^[A-Z][\p{L}'-]+$/u.test(sibSubj) &&
+          sib.complements.length === 1 &&
+          !sib.complements[0].marker &&
+          !/\d/.test(sib.complements[0].text || '')
+        if (!sibIsUniv && !sibIsConn && !sibIsGroundProperCopula) {
+          continue
+        }
+        if (!sibSubj) continue
+        if (sibIsConn) {
+          const toC = sib.complements.find(c => c.marker === 'to' || c.marker === 'with') || sib.complements.at(-1)
+          const weightC = sib.complements.find(c => c.marker === 'with' && /\b(?:weight|cost|length|distance)\b.*[+-]?\d|^[+-]?\d+(?:\.\d+)?$/i.test(c.expandedText || c.text))
+          const ep = toC ? cleanConnObj(toC.expandedText || toC.text) : ''
+          if (ep && !/\bconnected\b/i.test(ep)) {
+            siblingAssertions.push({
+              rel: 'rel.connected_to',
+              polarity: sib.negated || sibIsNo ? 'mod.neg' : 'mod.pos',
+              weight: sibIsNo ? 'wt.never' : 'wt.all',
+              subject: sibSubj,
+              object: ep,
+              ...(weightC ? {prop: weightC.expandedText || weightC.text} : {})
+            })
+            resolutions.push({slot: 'sibling_clause', from: '', to: `connected_to(${sibSubj}, ${ep})`, evidence: 'fallback:rest-of-request-sibling-clause'})
+          }
+        } else if (sib.complements[0]) {
+          const c0 = sib.complements[0]
+          const sibObj = cleanQuantSubj(c0.text)
+          if (sibIsGroundProperCopula && sameTerm(sibSubj, resolvedSubject, cs) && sameTerm(sibObj, resolvedObject, cs)) {
+            continue
+          }
+          const sibRel = c0.kind === 'modifier' ? 'rel.has_prop' : 'rel.is_a'
+          const sibPol = sib.negated || sibIsNo ? 'mod.neg' : 'mod.pos'
+          if (sibObj) {
+            siblingAssertions.push({
+              rel: sibRel,
+              polarity: sibPol,
+              weight: sibIsNo ? 'wt.never' : 'wt.all',
+              subject: sibSubj,
+              object: sibObj,
+              ...(sibIsUniv ? {ruleQuantifier: sibIsNo ? 'no' : 'all'} : {})
+            })
+            resolutions.push({slot: 'sibling_clause', from: '', to: `${sibRel}(${sibSubj}, ${sibObj}, ${sibPol})`, evidence: 'fallback:rest-of-request-sibling-clause'})
+          }
+        }
+      }
+    }
+  }
+
   // 3b. Weighted graph edge weight recovery on `connected_to` ("Node 0 is connected to node 2 with weight 3")
   if (stripPrefix(resolvedRel, 'rel.') === 'connected_to' && resolvedSubject && resolvedObject && !/[+-]?\d/.test(resolvedProp)) {
     const clauses = extractReadingClauses(reading)
@@ -2381,16 +2758,14 @@ export async function resolveReasonAssertFromClause({
     }
   }
 
-  // 4. Transitive action verb preservation on `has_prop`/`is_a` assertions ("The rabbit needs the bald eagle" -> object="need bald eagle")
-  if (!antecedents && ['has_prop', 'is_a'].includes(stripPrefix(resolvedRel, 'rel.')) && resolvedSubject && resolvedObject) {
+  // 4. Binary transitive relation preservation on `has_prop`/`is_a` assertions ("The rabbit needs the bald eagle", "Every cat that chases a mouse sees a dog")
+  if (!antecedents && !binaryRel && ['has_prop', 'is_a'].includes(stripPrefix(resolvedRel, 'rel.')) && resolvedSubject && resolvedObject) {
     const wantNeg = stripPrefix(resolvedPolarity, 'mod.') === 'neg'
     const clauses = extractReadingClauses(reading)
     let hitActionClause = null
     for (const cl of clauses) {
       if (cl.form !== 'declarative' || cl.isFragment || !cl.subjectNP || !cl.complements.length) continue
-      if (!cl.verbLemma || ['be', 'have', 'connect', 'link', 'fit'].includes(cl.verbLemma)) continue
-      const vp = kb?.verbSemanticProfile ? await kb.verbSemanticProfile(cl.verbLemma) : null
-      if (vp?.isScheduleOrMotion) continue
+      if (!cl.verbLemma || cl.verbLemma === 'be' || cl.verbLemma === 'have' || cl.predicate?.rel === 'connected_to') continue
       if (Boolean(cl.negated) !== wantNeg) continue
       const c0 = cl.complements[0]
       if (c0.marker) continue
@@ -2404,15 +2779,25 @@ export async function resolveReasonAssertFromClause({
       break
     }
     if (hitActionClause) {
+      const rawHitS = hitActionClause.subjectNP.rawText || ''
+      if (/^no\s+/i.test(rawHitS)) ruleQuantifier = 'no'
+      else if (/^(?:all|every|each|any)\s+/i.test(rawHitS)) ruleQuantifier = 'all'
+      existentialObj = /^(?:a|an)\s+/i.test(String(hitActionClause.complements[0].text ?? '').trim())
+      const sClean = rawHitS.replace(/^(?:the|a|an|all|every|each|any|no)\s+/i, '').trim()
       const oClean = hitActionClause.complements[0].text.replace(/^(?:the|a|an)\s+/i, '').trim()
       const actionPred = `${hitActionClause.verbLemma} ${oClean}`.trim()
+      binaryRel = hitActionClause.verbLemma
+      binarySubj = sClean
+      binaryObj = oClean
+      relativeClauses = hitActionClause.relativeClauses?.length ? hitActionClause.relativeClauses : null
       resolutions.push({
-        slot: 'object',
-        from: resolvedObject,
-        to: actionPred,
-        evidence: 'strong:transitive-clause-verb-predicate'
+        slot: 'binary_rel',
+        from: `${resolvedRel}(${resolvedSubject}, ${resolvedObject})`,
+        to: `${binaryRel}(${binarySubj}, ${binaryObj})`,
+        evidence: 'strong:transitive-clause-binary-rel-predicate'
       })
       resolvedRel = 'rel.has_prop'
+      resolvedSubject = sClean
       resolvedObject = actionPred
       resolvedProp = ''
     }
@@ -2426,9 +2811,17 @@ export async function resolveReasonAssertFromClause({
     object: resolvedObject,
     prop: resolvedProp,
     antecedents,
+    antecedentFreeVar,
     targetEntity,
     fromGender,
     toGender,
+    binaryRel,
+    binarySubj,
+    binaryObj,
+    relativeClauses,
+    ruleQuantifier,
+    existentialObj,
+    siblingAssertions,
     resolutions
   }
 }
@@ -2465,7 +2858,8 @@ export async function resolveReasonQueryFromClause({
     return liveTerms.has(clean) || (canon ? liveTerms.has(canon) : false)
   }
 
-  const {relationalPair, embeddedClaim, graphQuery} = extractFramingAndRelationalTarget(reading)
+  const proj = projectPartReading(reading)
+  const {relationalPair, embeddedClaim} = extractFramingAndRelationalTarget(reading)
   const isMetaSpan = async val => {
     const clean = String(val ?? '').replace(/^(?:the|a|an|those|these|this|that)\s+/i, '').trim().toLowerCase()
     if (!clean) return true
@@ -2573,32 +2967,177 @@ export async function resolveReasonQueryFromClause({
     }
   }
 
-  if (graphQuery?.objective === 'neighbor_degree' && graphQuery.nodeTarget && (!resolvedSubject || await isFramingOrInvalid(resolvedSubject))) {
-    resolutions.push({
-      slot: 'subject',
-      from: resolvedSubject,
-      to: graphQuery.nodeTarget,
-      evidence: 'strong:graph-degree-node-target'
-    })
-    resolvedSubject = graphQuery.nodeTarget
+  if (
+    !relationalPair &&
+    stripPrefixes(resolvedRel) === 'connected_to' &&
+    (!resolvedSubject || (await isFramingOrInvalid(resolvedSubject)))
+  ) {
+    const nodeMention = proj.nominalMentions.find(
+      m => !m.isWh && (matchesLive(m.cleanText) || parseEntityDesignator(m.cleanText))
+    )
+    if (nodeMention?.cleanText) {
+      resolutions.push({
+        slot: 'subject',
+        from: resolvedSubject,
+        to: nodeMention.cleanText,
+        evidence: 'strong:graph-single-node-target'
+      })
+      resolvedSubject = nodeMention.cleanText
+    }
   }
 
   // Project initial-location temporal anchor (`at the beginning` / `initially` / `originally` / `where ... first`)
   // and 2nd-order epistemic clause subjects strictly from `syntactic-chunk` clauses in `reading` (zero raw `readingWords` forwarding!).
   const rClauses = extractReadingClauses(reading)
-  if (!resolvedProp) {
-    const asksInit = rClauses.some(cl =>
-      cl.complements.some(c =>
-        (c.words ?? []).some(w => ['beginning', 'initially', 'originally'].includes(w.toLowerCase()))
-      ) ||
-      (WH_WORDS.has(cl.subjectNP?.rawTokens?.[0]?.toLowerCase() ?? '') &&
-        cl.complements.some(c => (c.words ?? []).some(w => w.toLowerCase() === 'first')))
-    )
-    if (asksInit) resolvedProp = 'beginning'
+  const qCl = [...rClauses].reverse().find(c => c.isQuestion || c.form === 'interrogative') || null
+  const qVerbProf = qCl?.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(qCl.verbLemma) : null
+  const rsEnsure = ensureReasonState(reasonState)
+  const hasConnPremises = rsEnsure.premises.some(p => p && !p.retracted && p.rel === 'connected_to')
+  let binaryQueryRel = null
+  let graphObjective = ''
+  let explicitStepsUnit = false
+
+  // Block `rel.antonym_of` on possession queries ("I have a sister called Brindle. Do I have a brother?" — Opus §2.5)
+  if (stripPrefixes(resolvedRel) === 'antonym_of' && qCl?.verbLemma === 'have') {
+    const nextSubj = qCl.subjectNP?.isFirstPerson ? 'visitor' : (qCl.subjectNP?.rawText?.replace(/^(?:the|a|an)\s+/i, '').trim() || resolvedSubject)
+    const nextObj = qCl.complements?.[0]?.text?.replace(/^(?:the|a|an|any)\s+/i, '').trim() || resolvedObject
+    resolutions.push({
+      slot: 'rel',
+      from: resolvedRel,
+      to: 'rel.has_part',
+      evidence: 'strong:possession-clause-blocks-antonym-fallback'
+    })
+    resolvedRel = 'rel.has_part'
+    resolvedSubject = nextSubj
+    resolvedObject = nextObj
+  }
+
+  // Motion-verb reachability query over active `connected_to` graph ("Can you travel from Tarvik to Ospra?" — Opus §3.3)
+  if (hasConnPremises && qVerbProf?.isScheduleOrMotion && qCl) {
+    const fromC = qCl.complements.find(c => c.marker === 'from')
+    const toC = qCl.complements.find(c => c.marker === 'to') || qCl.complements.find(c => !c.marker && c.kind === 'nominal')
+    if (fromC && toC) {
+      const fClean = fromC.text.replace(/^(?:the|a|an)\s+/i, '').trim()
+      const tClean = toC.text.replace(/^(?:the|a|an)\s+/i, '').trim()
+      if (fClean && tClean) {
+        if (stripPrefixes(resolvedRel) !== 'connected_to') {
+          resolutions.push({slot: 'rel', from: resolvedRel, to: 'rel.connected_to', evidence: 'strong:motion-verb-from-to-over-graph'})
+          resolvedRel = 'rel.connected_to'
+        }
+        resolvedSubject = fClean
+        resolvedObject = tClean
+        graphObjective = 'reachable_path'
+      }
+    }
+  }
+
+  // Restore `rel.connected_to` when interrogative clause predicate is `connected_to` ("Is Kessel connected to Ostrow?" — Opus §3.3)
+  if (qCl?.predicate?.rel === 'connected_to') {
+    if (stripPrefixes(resolvedRel) !== 'connected_to') {
+      resolutions.push({
+        slot: 'rel',
+        from: resolvedRel,
+        to: 'rel.connected_to',
+        evidence: 'strong:interrogative-connected-to-predicate'
+      })
+      resolvedRel = 'rel.connected_to'
+    }
+    const qSubjClean = String(qCl.subjectNP?.rawText ?? '').replace(/^(?:the|a|an)\s+/i, '').trim()
+    const toC = qCl.complements.find(c => c.marker === 'to' || c.marker === 'with') || qCl.complements.at(-1)
+    const qObjClean = toC
+      ? String(toC.expandedText || toC.text).replace(/^[a-z]+ed\s+(?:to|with)\s+/i, '').replace(/^(?:to|with|the|a|an)\s+/i, '').trim()
+      : String(resolvedObject).replace(/^[a-z]+ed\s+(?:to|with)\s+/i, '').trim()
+    if (qSubjClean && !WH_WORDS.has(qSubjClean.toLowerCase()) && !ANAPHOR_WORDS.has(qSubjClean.toLowerCase()) && !sameTerm(qSubjClean, resolvedSubject, cs)) {
+      resolutions.push({slot: 'subject', from: resolvedSubject, to: qSubjClean, evidence: 'strong:interrogative-connected-to-subject'})
+      resolvedSubject = qSubjClean
+    }
+    if (qObjClean && !sameTerm(qObjClean, resolvedObject, cs)) {
+      resolutions.push({slot: 'object', from: resolvedObject, to: qObjClean, evidence: 'strong:interrogative-connected-to-object'})
+      resolvedObject = qObjClean
+    }
+  }
+
+  if (stripPrefixes(resolvedRel) === 'connected_to' && !graphObjective) {
+    const hasWhOrHowMany = proj.sentences.some(s => s.howDegree === 'many' || s.isWhQuestion)
+    if (resolvedSubject && !resolvedObject) {
+      graphObjective = 'neighbor_degree'
+    } else if (hasWhOrHowMany) {
+      graphObjective = proj.contentLemmas.includes('weight') || proj.contentLemmas.includes('cost') ? 'min_weight' : 'min_hops'
+      explicitStepsUnit = graphObjective === 'min_hops' && proj.contentLemmas.includes('step') && !proj.contentLemmas.includes('path')
+    } else if (proj.contentLemmas.includes('directly') || proj.contentLemmas.includes('adjacent')) {
+      graphObjective = 'direct_edge'
+    } else if (proj.contentLemmas.includes('path') || proj.contentLemmas.includes('route') || Boolean(qVerbProf?.isScheduleOrMotion)) {
+      graphObjective = 'reachable_path'
+    }
+  }
+
+  // Binary relational query preservation ("Does Tom see a dog?" -> `binaryQueryRel: 'see'`)
+  if (
+    qCl?.predicate?.kind === 'binary_rel' &&
+    qCl.predicate.rel !== 'connected_to' &&
+    qCl.verbLemma !== 'be' &&
+    qCl.verbLemma !== 'have' &&
+    rsEnsure.premises.some(p => p && !p.retracted && p.binaryRel === qCl.predicate.rel)
+  ) {
+    binaryQueryRel = qCl.predicate.rel
+    if (qCl.predicate.subjectArg && !WH_WORDS.has(qCl.predicate.subjectArg.toLowerCase())) {
+      resolvedSubject = qCl.predicate.subjectArg
+    }
+    if (qCl.predicate.objectArg && !WH_WORDS.has(qCl.predicate.objectArg.toLowerCase())) {
+      resolvedObject = qCl.predicate.objectArg
+    }
+  }
+
+  // Resolve stale register subject when the interrogative copular clause has its own explicit non-anaphoric, non-WH subject
+  // ("Is a tusk a vonn?" where `register.reason.subject` held `"grelp"` from the prior turn! — Opus §3.4)
+  if (
+    !embeddedClaim?.subject &&
+    !relationalPair &&
+    qCl &&
+    qCl.verbLemma === 'be' &&
+    qCl.subjectNP &&
+    !qCl.subjectNP.isAnaphor &&
+    !qCl.subjectNP.isExpletive &&
+    !qCl.subjectNP.isFirstPerson &&
+    !qCl.subjectNP.isSecondPerson &&
+    qCl.complements?.length === 1 &&
+    !qCl.complements[0].marker
+  ) {
+    const qSubj = qCl.subjectNP.rawText.replace(/^(?:the|a|an)\s+/i, '').trim()
+    const qObj = qCl.complements[0].text.replace(/^(?:the|a|an)\s+/i, '').trim()
+    if (
+      qSubj &&
+      qObj &&
+      !WH_WORDS.has(qSubj.toLowerCase()) &&
+      !WH_WORDS.has(qObj.toLowerCase()) &&
+      !sameTerm(qSubj, qObj, cs) &&
+      sameTerm(qObj, resolvedObject, cs) &&
+      !sameTerm(qSubj, resolvedSubject, cs)
+    ) {
+      resolutions.push({
+        slot: 'subject',
+        from: resolvedSubject,
+        to: qSubj,
+        evidence: 'strong:interrogative-explicit-subject-overrides-stale-register'
+      })
+      resolvedSubject = qSubj
+      if (qCl.complements[0].kind === 'nominal' && /^(?:a|an)\s+/i.test(qCl.complements[0].text) && stripPrefixes(resolvedRel) !== 'is_a') {
+        resolutions.push({slot: 'rel', from: resolvedRel, to: 'rel.is_a', evidence: 'strong:interrogative-indefinite-nominal-is_a'})
+        resolvedRel = 'rel.is_a'
+      }
+    }
+  }
+
+  if (!resolvedProp && proj.sentences.some(s => s.asksInitialTime)) {
+    resolvedProp = 'beginning'
   }
   const epistemicSubjects = []
   for (const cl of rClauses) {
-    if (['think', 'believe', 'look', 'search'].includes(cl.verbLemma) && cl.subjectNP) {
+    const vProf = cl.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(cl.verbLemma) : null
+    const isEpistemicOrSearch =
+      Boolean(vProf?.isEpistemicOrBelief) ||
+      (proj.sentences.some(s => s.whWord === 'where') && cl.complements?.some(c => c.marker === 'for'))
+    if (isEpistemicOrSearch && cl.subjectNP) {
       const sRaw = cl.subjectNP.rawText?.trim() ?? ''
       if (sRaw && !WH_WORDS.has(sRaw.toLowerCase()) && !epistemicSubjects.some(x => x.toLowerCase() === sRaw.toLowerCase())) {
         epistemicSubjects.push(sRaw)
@@ -2612,8 +3151,9 @@ export async function resolveReasonQueryFromClause({
     subject: resolvedSubject,
     object: resolvedObject,
     prop: resolvedProp,
-    graphObjective: graphQuery?.objective || '',
-    explicitStepsUnit: Boolean(graphQuery?.explicitStepsUnit),
+    ...(binaryQueryRel ? {binaryQueryRel} : {}),
+    ...(graphObjective ? {graphObjective} : {}),
+    ...(explicitStepsUnit ? {explicitStepsUnit} : {}),
     nestedBeliefAgents: epistemicSubjects.length >= 2 ? epistemicSubjects.slice(0, 2) : null,
     strictRuleWorld: Boolean(embeddedClaim?.isTruthFrame),
     queryNegated,
@@ -2669,15 +3209,139 @@ export function solveReasonQuery(
   }
 
   if (rel === 'connected_to') {
-    return finalizeVerdict(
-      solveConnected(subject, rel, object, facts, cs, {
-        prop,
-        graphObjective: graphObjective || args.graphObjective || '',
-        declaredNodes: effDeclaredNodes,
-        explicitStepsUnit: Boolean(explicitStepsUnit || args.explicitStepsUnit),
-        isWhQuestion
+    const rawGraphObj = graphObjective || args.graphObjective || ''
+    const propLow = String(prop ?? '').trim().toLowerCase()
+    const effGraphObj =
+      rawGraphObj ||
+      (subject && !object && (isWhQuestion || propLow === 'degree' || propLow === 'neighbor' || propLow === 'neighbors')
+        ? 'neighbor_degree'
+        : propLow === 'direct_edge' || propLow === 'direct' || propLow === 'directly' || propLow === 'adjacent'
+          ? 'direct_edge'
+          : propLow === 'min_weight' || propLow === 'weight' || propLow === 'cost'
+            ? 'min_weight'
+            : propLow === 'min_hops' || propLow === 'hops' || propLow === 'distance' || propLow === 'shortest' || isWhQuestion
+              ? 'min_hops'
+              : propLow === 'reachable_path' || propLow === 'path' || propLow === 'reachable'
+                ? 'reachable_path'
+                : '')
+    const sCanon = subject ? canonicalTerm(subject, cs?.terms) : ''
+    const oCanon = object ? canonicalTerm(object, cs?.terms) : ''
+    const dispS = sCanon ? resolveDisplayTerm(sCanon, subject, facts, cs) : ''
+    const dispO = oCanon ? resolveDisplayTerm(oCanon, object, facts, cs) : ''
+    const typed = projectPremisesToTypedAtoms({
+      premises: facts.sessionFacts,
+      kbFacts: facts.kbFacts,
+      declaredEntities: effDeclaredNodes
+    })
+    const dRes = getActiveDeductionEngine().deriveConclusions({
+      ...typed,
+      query: {
+        pred: 'connected_to',
+        args: [sCanon, oCanon],
+        displayArgs: [dispS, dispO],
+        qualifiers: {
+          objective: effGraphObj,
+          direct: effGraphObj === 'direct_edge',
+          path: effGraphObj === 'reachable_path',
+          explicitStepsUnit: Boolean(explicitStepsUnit || args.explicitStepsUnit)
+        }
+      }
+    })
+    if (dRes.unknown) {
+      const quantDoubt = dRes.doubts.find(d => d.kind === 'non_universal_quantifier')
+      return finalizeVerdict({
+        verdict: 'unknown',
+        ...(quantDoubt ? {partial: true} : {}),
+        ...(effGraphObj ? {graphMode: effGraphObj, graphObjective: effGraphObj} : {}),
+        polarity: 0,
+        op: 'check',
+        rel: 'connected_to',
+        subject: sCanon,
+        object: oCanon,
+        displaySubject: dispS,
+        displayObject: dispO,
+        steps: quantDoubt?.proofSteps?.map(st => st.text) ?? [],
+        sources: ['session']
       })
-    )
+    }
+    const c0 = dRes.conclusions[0]
+    if (c0.pred === 'neighbor_count') {
+      return finalizeVerdict({
+        verdict: 'yes',
+        openQuery: true,
+        values: c0.values,
+        degree: c0.value,
+        graphMode: 'neighbor_degree',
+        graphObjective: 'neighbor_degree',
+        polarity: 1,
+        op: 'check',
+        rel: 'connected_to',
+        subject: sCanon,
+        object: oCanon,
+        displaySubject: dispS,
+        displayObject: dispO,
+        steps: c0.proofSteps.map(st => st.text),
+        premiseIds: c0.premiseIds,
+        ruleId: c0.ruleId,
+        sources: c0.sources
+      })
+    }
+    if (c0.pred === 'min_hops' || c0.pred === 'min_weight') {
+      return finalizeVerdict({
+        verdict: 'yes',
+        openQuery: true,
+        values: c0.values,
+        asksDistance: true,
+        graphMode: 'shortest_path',
+        graphObjective: c0.pred,
+        shortestDistance: c0.value,
+        hopCount: c0.hopCount,
+        weightCost: c0.weightCost,
+        pathNodes: c0.path,
+        minHopPath: c0.minHopPath,
+        minWeightPath: c0.minWeightPath,
+        shortestPath: (c0.path ?? []).join(' → '),
+        polarity: 1,
+        op: 'check',
+        rel: 'connected_to',
+        subject: sCanon,
+        object: oCanon,
+        displaySubject: dispS,
+        displayObject: dispO,
+        steps: c0.proofSteps.map(st => st.text),
+        premiseIds: c0.premiseIds,
+        ruleId: c0.ruleId,
+        sources: c0.sources
+      })
+    }
+    return finalizeVerdict({
+      verdict: c0.verdict,
+      polarity: c0.truth === 'true' ? 1 : -1,
+      ...(c0.twoReadings
+        ? {
+            twoReadings: true,
+            directConnected: false,
+            reachable: true,
+            viaNodes: c0.via,
+            renderedReply: c0.renderedReply,
+            doubts: dRes.doubts,
+            allConclusions: dRes.conclusions
+          }
+        : {}),
+      ...(c0.graphMode || effGraphObj ? {graphMode: c0.graphMode || effGraphObj} : {}),
+      ...(c0.asksDistance ? {asksDistance: true} : {}),
+      op: 'check',
+      rel: 'connected_to',
+      subject: sCanon,
+      object: oCanon,
+      displaySubject: dispS,
+      displayObject: dispO,
+      ...(c0.path ? {pathNodes: c0.path, hopCount: c0.hopCount, shortestDistance: c0.hopCount, shortestPath: c0.path.join(' → ')} : {}),
+      steps: c0.proofSteps.map(st => st.text),
+      premiseIds: c0.premiseIds,
+      ruleId: c0.ruleId,
+      sources: c0.sources
+    })
   }
   if (rel === 'antonym_of') return finalizeVerdict(solveAntonym(subject, object, facts, cs, isWhQuestion))
 
@@ -2721,6 +3385,110 @@ export function solveReasonQuery(
     if (pos && neg) return finalizeVerdict({verdict: 'contradiction', polarity: 0, op: 'deontic', rel, subject: s, object: o, steps: hits.map(edgeText), sources: ['session']})
     return finalizeVerdict({verdict: pos ? 'yes' : 'no', polarity: pos ? 1 : -1, deontic: hits[0].deontic, op: 'deontic', rel, subject: s, object: o, steps: hits.map(edgeText), sources: ['session']})
   }
+  // Shared replaceable `DeductionEngine` path (`Opus §4`, `Astra §5`) for binary relational Horn rules,
+  // negated syllogisms / contrapositives, conjunctive rules, and multi-holder open queries!
+  const binPred = args.binaryQueryRel ? String(args.binaryQueryRel).trim().toLowerCase() : ''
+  const isDatalogEligible =
+    Boolean(binPred) ||
+    (['is_a', 'has_prop', 'capable_of', 'has_part', 'made_of', 'used_for'].includes(rel) &&
+      facts.sessionFacts.length > 0)
+  if (isDatalogEligible) {
+    const rawCleanSubj = String(subject ?? '').replace(/^(?:my|our)\s+/i, '').trim()
+    const sCanon = canonicalTerm(rawCleanSubj || subject, cs?.terms)
+    const oCanon = canonicalTerm(object, cs?.terms)
+    const dispS = sCanon ? resolveDisplayTerm(sCanon, subject, facts, cs) : ''
+    const dispO = oCanon ? resolveDisplayTerm(oCanon, object, facts, cs) : ''
+    const openObj = !binPred && (!oCanon || (isWhQuestion && sameTerm(sCanon, oCanon, cs)))
+    const typed = projectPremisesToTypedAtoms({
+      premises: facts.sessionFacts,
+      kbFacts: facts.kbFacts,
+      declaredEntities: effDeclaredNodes
+    })
+    const qPred = binPred || rel
+    const dRes = getActiveDeductionEngine().deriveConclusions({
+      ...typed,
+      query: {
+        pred: qPred,
+        args: openObj ? [sCanon, '?X'] : [sCanon, oCanon],
+        displayArgs: openObj ? [dispS, '?X'] : [dispS, dispO],
+        openVarIndex: openObj ? 1 : -1,
+        negated: false
+      }
+    })
+    if (!dRes.unknown && dRes.conclusions.length > 0) {
+      const c0 = dRes.conclusions[0]
+      const explainSteps = (c0.proofSteps.length > 1 && c0.status === 'derived'
+        ? c0.proofSteps.slice(0, -1)
+        : c0.proofSteps
+      ).map(st => st.text)
+      if (c0.verdict === 'value') {
+        return finalizeVerdict({
+          verdict: 'yes',
+          openQuery: true,
+          values: c0.values,
+          ...(c0.multiHolder ? {multiHolder: true, doubts: dRes.doubts} : {}),
+          polarity: 1,
+          op,
+          rel: qPred,
+          ...(binPred ? {binaryRel: binPred} : {}),
+          subject: sCanon,
+          object: c0.values?.[0] || '',
+          displaySubject: dispS,
+          steps: explainSteps,
+          premiseIds: c0.premiseIds,
+          ruleId: c0.ruleId,
+          sources: c0.sources
+        })
+      }
+      return finalizeVerdict({
+        verdict: c0.verdict,
+        polarity: c0.verdict === 'yes' ? 1 : c0.verdict === 'no' ? -1 : 0,
+        op,
+        rel: qPred,
+        ...(binPred ? {binaryRel: binPred} : {}),
+        subject: sCanon,
+        object: oCanon,
+        displaySubject: dispS,
+        displayObject: dispO,
+        steps: explainSteps,
+        premiseIds: c0.premiseIds,
+        ruleId: c0.ruleId,
+        sources: c0.sources
+      })
+    }
+    if (dRes.unknown && dRes.doubts.some(d => d.kind === 'non_universal_quantifier')) {
+      return finalizeVerdict({
+        verdict: 'unknown',
+        partial: true,
+        polarity: 0,
+        op,
+        rel: qPred,
+        ...(binPred ? {binaryRel: binPred} : {}),
+        subject: sCanon,
+        object: oCanon,
+        displaySubject: dispS,
+        displayObject: dispO,
+        steps: [],
+        sources: ['session']
+      })
+    }
+    if (binPred) {
+      return finalizeVerdict({
+        verdict: 'unknown',
+        polarity: 0,
+        op,
+        rel: binPred,
+        binaryRel: binPred,
+        subject: sCanon,
+        object: oCanon,
+        displaySubject: dispS,
+        displayObject: dispO,
+        steps: [],
+        sources: ['session']
+      })
+    }
+  }
+
   return finalizeVerdict({...solveDeductive(subject, rel, object, facts, cs, isWhQuestion, {prop, strictRuleWorld}), op})
 }
 
@@ -2928,14 +3696,9 @@ export function validateReasonCalcBinding({
   // Two distinct structured `@v*` wires (`v1` vs `v2`) are always valid distinct tool results
   if (aIsStruct && bIsStruct && idA !== idB) return {ok: true}
 
-  const partWords = (Array.isArray(reading) ? reading : []).flatMap(r =>
-    (r?.sourceOrder ?? []).map(o => String(o?.value ?? '')).filter(Boolean)
-  )
-  const lowWords = partWords.map(w => w.toLowerCase())
-  const sentenceAct = Array.isArray(reading) && reading.length ? detectSentenceAct(reading) : 'interrogative'
-  const hasSelfOpCue = lowWords.some(
-    w => parseMultiplierPhrase(w)?.factor === 2 || lemmatiseWord(w).includes('square')
-  )
+  const proj = Array.isArray(reading) && reading.length ? projectPartReading(reading) : null
+  const sentenceAct = proj ? proj.sentenceAct : 'interrogative'
+  const hasSelfOpCue = Boolean(proj?.hasSelfMultiplierCue)
 
   // Same structured `@v1` bound to both `a` and `b` on a declarative statement without a self-op cue
   if (aIsStruct && bIsStruct && idA === idB) {
@@ -2946,33 +3709,21 @@ export function validateReasonCalcBinding({
   }
 
   // When both `a` and `b` come from utterance `vm.value` (`literal.*`) spans (not structured `@v*` wires):
-  if (!aIsStruct && !bIsStruct && partWords.length > 0) {
+  if (!aIsStruct && !bIsStruct && proj) {
     const wA = wireById?.get?.(idA)
     const wB = wireById?.get?.(idB)
     const isRegA = Boolean(wA?.slots?.some(([k]) => k === 'register'))
     const isRegB = Boolean(wB?.slots?.some(([k]) => k === 'register'))
     if (!isRegA && !isRegB) {
-      const txtA = wA?.type === 'vm.value' ? String(get(wA, 'text') ?? '') : String(opA ?? '')
-      const txtB = wB?.type === 'vm.value' ? String(get(wB, 'text') ?? '') : String(opB ?? '')
-      const spA = spans(partWords, txtA)
-      const spB = spans(partWords, txtB)
+      const spA = wA?.spanMeta?.spans ?? []
+      const spB = wB?.spanMeta?.spans ?? []
 
       if (spA.length > 0 && spB.length > 0) {
-        const numericIndicesInSpan = ([from, to]) => {
-          const idxs = []
-          for (let k = from; k <= to; k++) {
-            const clean = String(partWords[k] ?? '').replace(/^[€$£.,;:!?]+|[.,;:!?]+$/g, '')
-            if (parseNumberToken(clean) !== null || parseClockTime(clean) !== null) idxs.push(k)
-          }
-          return idxs.length ? idxs : Array.from({length: to - from + 1}, (_, d) => from + d)
-        }
-
         let hasDisjointPair = false
         for (const sa of spA) {
-          const na = new Set(numericIndicesInSpan(sa))
+          const na = new Set(sa.numericIndices)
           for (const sb of spB) {
-            const nb = numericIndicesInSpan(sb)
-            if (nb.every(idx => !na.has(idx))) {
+            if (sb.numericIndices.every(idx => !na.has(idx))) {
               hasDisjointPair = true
               break
             }
@@ -2985,6 +3736,11 @@ export function validateReasonCalcBinding({
           if (!allowSelfOp) {
             return {ok: false, error: 'single-mention-self-calc-rejected'}
           }
+        }
+      } else if (idA && idA === idB) {
+        const allowSelfOp = hasSelfOpCue && (sentenceAct !== 'declarative' || op === 'mul')
+        if (!allowSelfOp) {
+          return {ok: false, error: 'single-mention-self-calc-rejected'}
         }
       }
     }
@@ -3021,6 +3777,18 @@ export function computeReasonCalc(opRaw, aRaw, bRaw) {
   if (op === 'time_add' || (op === 'add' && (oaTime?.kind === 'clock' || obTime?.kind === 'clock'))) {
     let oa = oaTime
     let ob = obTime
+    if (op === 'time_add' && !oa && ob?.kind === 'duration') {
+      const hrA = typeof aRaw === 'object' ? Number(aRaw.value) : parseNumberToken(aRaw)
+      if (hrA !== null && Number.isInteger(hrA) && hrA >= 0 && hrA <= 23) {
+        oa = {kind: 'clock', minutes: (hrA % 24) * 60, use12h: false, zeroPaddedHour: false}
+      }
+    } else if (op === 'time_add' && !ob && oa?.kind === 'duration') {
+      const hrB = typeof bRaw === 'object' ? Number(bRaw.value) : parseNumberToken(bRaw)
+      if (hrB !== null && Number.isInteger(hrB) && hrB >= 0 && hrB <= 23) {
+        oa = {kind: 'clock', minutes: (hrB % 24) * 60, use12h: false, zeroPaddedHour: false}
+        ob = oaTime
+      }
+    }
     if (oa?.kind === 'clock' && !ob) {
       const bareB = typeof bRaw === 'object' ? Number(bRaw.value) : parseNumberToken(bRaw)
       if (bareB !== null && Number.isFinite(bareB)) ob = {kind: 'duration', minutes: bareB}

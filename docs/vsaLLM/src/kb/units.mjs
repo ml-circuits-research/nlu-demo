@@ -2,8 +2,9 @@
 // Supports unit conversion (e.g. weeks <-> days, hours <-> minutes, km <-> m) while preserving
 // exact surface units when quantities share the same unit (e.g. "two nights" vs "five nights" -> "by three nights").
 
-import {CLOSED_CLASS_WORDS, LEADING_ART, NUMBER_WORDS} from './grammar.mjs'
+import {CLOSED_CLASS_WORDS, CLOSED_COMPARATIVES, LEADING_ART, NUMBER_WORDS} from './grammar.mjs'
 import {CURRENCY_LEXICON} from './lexicon.mjs'
+import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
 
 const REGISTERED_CALENDAR_TERMS = new Set()
 
@@ -132,67 +133,25 @@ export const UNIT_TABLE = Object.freeze({
   '°f': {unit: '°F', plural: '°F', scale: 'temperature', baseUnit: '°F', factor: 1}
 })
 
-export const COMPARATIVE_TABLE = Object.freeze({
-  longer: {label: 'longer', way: 'up', scales: ['duration', 'length']},
-  longest: {label: 'longest', way: 'up', scales: ['duration', 'length'], superlative: true},
-  shorter: {label: 'shorter', way: 'down', scales: ['duration', 'length']},
-  shortest: {label: 'shortest', way: 'down', scales: ['duration', 'length'], superlative: true},
-  briefer: {label: 'briefer', way: 'down', scales: ['duration']},
-  taller: {label: 'taller', way: 'up', scales: ['length']},
-  tallest: {label: 'tallest', way: 'up', scales: ['length'], superlative: true},
-  wider: {label: 'wider', way: 'up', scales: ['length']},
-  narrower: {label: 'narrower', way: 'down', scales: ['length']},
-  deeper: {label: 'deeper', way: 'up', scales: ['length']},
-  shallower: {label: 'shallower', way: 'down', scales: ['length']},
-  more: {label: 'more', way: 'up', scales: ['duration', 'length', 'mass', 'volume', 'money', 'age', 'speed', 'temperature', 'amount']},
-  most: {label: 'most', way: 'up', scales: ['duration', 'length', 'mass', 'volume', 'money', 'age', 'speed', 'temperature', 'amount'], superlative: true},
-  less: {label: 'less', way: 'down', scales: ['duration', 'length', 'mass', 'volume', 'money', 'age', 'speed', 'temperature', 'amount']},
-  fewer: {label: 'fewer', way: 'down', scales: ['duration', 'money', 'amount']},
-  least: {label: 'least', way: 'down', scales: ['duration', 'length', 'mass', 'volume', 'money', 'age', 'speed', 'temperature', 'amount'], superlative: true},
-  fewest: {label: 'fewest', way: 'down', scales: ['duration', 'money', 'amount'], superlative: true},
-  larger: {label: 'larger', way: 'up', scales: ['length', 'mass', 'volume', 'amount']},
-  largest: {label: 'largest', way: 'up', scales: ['length', 'mass', 'volume', 'amount'], superlative: true},
-  bigger: {label: 'bigger', way: 'up', scales: ['length', 'mass', 'volume', 'amount']},
-  biggest: {label: 'biggest', way: 'up', scales: ['length', 'mass', 'volume', 'amount'], superlative: true},
-  smaller: {label: 'smaller', way: 'down', scales: ['length', 'mass', 'volume', 'amount']},
-  smallest: {label: 'smallest', way: 'down', scales: ['length', 'mass', 'volume', 'amount'], superlative: true},
-  higher: {label: 'higher', way: 'up', scales: ['length', 'money', 'temperature', 'amount']},
-  lower: {label: 'lower', way: 'down', scales: ['length', 'money', 'temperature', 'amount']},
-  heavier: {label: 'heavier', way: 'up', scales: ['mass']},
-  heaviest: {label: 'heaviest', way: 'up', scales: ['mass'], superlative: true},
-  lighter: {label: 'lighter', way: 'down', scales: ['mass']},
-  lightest: {label: 'lightest', way: 'down', scales: ['mass'], superlative: true},
-  faster: {label: 'faster', way: 'up', scales: ['speed']},
-  fastest: {label: 'fastest', way: 'up', scales: ['speed'], superlative: true},
-  quicker: {label: 'quicker', way: 'up', scales: ['speed', 'duration']},
-  slower: {label: 'slower', way: 'down', scales: ['speed']},
-  slowest: {label: 'slowest', way: 'down', scales: ['speed'], superlative: true},
-  fuller: {label: 'fuller', way: 'up', scales: ['volume']},
-  emptier: {label: 'emptier', way: 'down', scales: ['volume']},
-  older: {label: 'older', way: 'up', scales: ['age', 'duration']},
-  oldest: {label: 'oldest', way: 'up', scales: ['age', 'duration'], superlative: true},
-  younger: {label: 'younger', way: 'down', scales: ['age', 'duration']},
-  youngest: {label: 'youngest', way: 'down', scales: ['age', 'duration'], superlative: true},
-  earlier: {label: 'earlier', way: 'down', scales: ['time']},
-  earliest: {label: 'earliest', way: 'down', scales: ['time'], superlative: true},
-  before: {label: 'before', way: 'down', scales: ['time']},
-  later: {label: 'later', way: 'up', scales: ['time']},
-  latest: {label: 'latest', way: 'up', scales: ['time'], superlative: true},
-  after: {label: 'after', way: 'up', scales: ['time']},
-  farther: {label: 'farther', way: 'up', scales: ['length']},
-  further: {label: 'further', way: 'up', scales: ['length']},
-  closer: {label: 'closer', way: 'down', scales: ['length']},
-  nearer: {label: 'nearer', way: 'down', scales: ['length']},
-  warmer: {label: 'warmer', way: 'up', scales: ['temperature']},
-  hotter: {label: 'hotter', way: 'up', scales: ['temperature']},
-  cooler: {label: 'cooler', way: 'down', scales: ['temperature']},
-  colder: {label: 'colder', way: 'down', scales: ['temperature']},
-  cheaper: {label: 'cheaper', way: 'down', scales: ['money']},
-  cheapest: {label: 'cheapest', way: 'down', scales: ['money'], superlative: true},
-  pricier: {label: 'pricier', way: 'up', scales: ['money']},
-  priciest: {label: 'priciest', way: 'up', scales: ['money'], superlative: true},
-  costlier: {label: 'costlier', way: 'up', scales: ['money']}
-})
+const ALL_UNIT_SCALES = Object.freeze([
+  'duration', 'length', 'mass', 'volume', 'money', 'age', 'speed', 'temperature', 'time', 'amount'
+])
+
+export const COMPARATIVE_TABLE = Object.freeze(
+  Object.fromEntries(
+    Object.entries(CLOSED_COMPARATIVES).map(([k, v]) => [
+      k,
+      Object.freeze({
+        label: v.label,
+        way: v.way,
+        scales: v.axis === 'time' ? ['time'] : ALL_UNIT_SCALES,
+        ...(v.superlative ? {superlative: true} : {})
+      })
+    ])
+  )
+)
+
+const CLOCK_DAYPARTS = Object.freeze(new Set(['morning', 'afternoon', 'evening', 'night']))
 
 const SMALL_NUMBER_NAMES = Object.freeze({
   0: 'zero',
@@ -213,6 +172,41 @@ const SMALL_NUMBER_NAMES = Object.freeze({
 export function lookupUnit(word) {
   const k = String(word ?? '').trim().toLowerCase()
   return Object.hasOwn(UNIT_TABLE, k) ? UNIT_TABLE[k] : null
+}
+
+const IRREGULAR_COMPARATIVE_BASES = Object.freeze({
+  farther: {base: 'far', superlative: false},
+  further: {base: 'far', superlative: false},
+  farthest: {base: 'far', superlative: true},
+  furthest: {base: 'far', superlative: true},
+  elder: {base: 'old', superlative: false},
+  eldest: {base: 'old', superlative: true},
+  better: {base: 'good', superlative: false},
+  best: {base: 'good', superlative: true},
+  worse: {base: 'bad', superlative: false},
+  worst: {base: 'bad', superlative: true}
+})
+
+export function extractComparativeMorph(rawWord) {
+  const k = String(rawWord ?? '').trim().toLowerCase()
+  if (!k || CLOSED_CLASS_WORDS.has(k)) {
+    return Object.hasOwn(CLOSED_COMPARATIVES, k)
+      ? {word: k, baseCandidates: [k], isClosed: true, superlative: Boolean(CLOSED_COMPARATIVES[k].superlative), closedSpec: CLOSED_COMPARATIVES[k]}
+      : null
+  }
+  if (Object.hasOwn(IRREGULAR_COMPARATIVE_BASES, k)) {
+    const irr = IRREGULAR_COMPARATIVE_BASES[k]
+    return {word: k, baseCandidates: [irr.base], isClosed: false, superlative: irr.superlative, closedSpec: null}
+  }
+  const superlative = k.length > 4 && (k.endsWith('est') || k.endsWith('iest'))
+  const comparative = !superlative && k.length > 3 && (k.endsWith('er') || k.endsWith('ier'))
+  if (!comparative && !superlative) return null
+  const stems = lemmatiseWord(k).filter(f => f && f !== k)
+  if ((k.endsWith('ier') || k.endsWith('iest')) && stems.includes(k.replace(/i(?:er|est)$/, 'y'))) {
+    const yBase = k.replace(/i(?:er|est)$/, 'y')
+    if (yBase.endsWith('cy') || yBase.endsWith('sy')) stems.push(`${yBase.slice(0, -1)}ey`)
+  }
+  return stems.length ? {word: k, baseCandidates: [...new Set(stems)], isClosed: false, superlative, closedSpec: null} : null
 }
 
 export function comparativeOf(word) {
@@ -293,9 +287,9 @@ export function parseClockTime(raw) {
     .replace(/,?\s*please$/i, '')
     .trim()
   const spokenMatch = spoken.match(
-    /^(quarter\s+past|half\s+past|quarter\s+to)\s+([a-z0-9]+)(?:\s+in\s+the\s+(morning|afternoon|evening)|\s+at\s+(night))?$/i
+    /^(quarter\s+past|half\s+past|quarter\s+to)\s+([a-z0-9]+)(?:\s+in\s+the\s+([a-z]+)|\s+at\s+([a-z]+))?$/i
   )
-  if (spokenMatch) {
+  if (spokenMatch && (!spokenMatch[3] || CLOCK_DAYPARTS.has(spokenMatch[3].toLowerCase())) && (!spokenMatch[4] || CLOCK_DAYPARTS.has(spokenMatch[4].toLowerCase()))) {
     let h = parseNumberToken(spokenMatch[2])
     if (h !== null && Number.isInteger(h) && h >= 1 && h <= 23) {
       const rel = spokenMatch[1].toLowerCase().replace(/\s+/g, ' ')
@@ -606,7 +600,7 @@ export function parseQuantityPhrase(raw) {
   return null
 }
 
-const ORDINAL_DENOMINATORS = Object.freeze({
+const FRACTION_DENOMINATORS = Object.freeze({
   half: 2,
   halves: 2,
   third: 3,
@@ -640,12 +634,12 @@ export function parseFractionPhrase(raw) {
     if (den > 0 && Number.isFinite(num)) return {numerator: num, denominator: den, factor: num / den, raw: s}
   }
   const toks = s.replace(/-/g, ' ').split(/\s+/).filter(Boolean)
-  if (toks.length === 1 && Object.hasOwn(ORDINAL_DENOMINATORS, toks[0])) {
-    const den = ORDINAL_DENOMINATORS[toks[0]]
+  if (toks.length === 1 && Object.hasOwn(FRACTION_DENOMINATORS, toks[0])) {
+    const den = FRACTION_DENOMINATORS[toks[0]]
     return {numerator: 1, denominator: den, factor: 1 / den, raw: s}
   }
-  if (toks.length === 2 && Object.hasOwn(ORDINAL_DENOMINATORS, toks[1])) {
-    const den = ORDINAL_DENOMINATORS[toks[1]]
+  if (toks.length === 2 && Object.hasOwn(FRACTION_DENOMINATORS, toks[1])) {
+    const den = FRACTION_DENOMINATORS[toks[1]]
     const num = toks[0] === 'a' || toks[0] === 'an' || toks[0] === 'one' ? 1 : parseNumberToken(toks[0])
     if (num !== null && den > 0) {
       return {numerator: num, denominator: den, factor: num / den, raw: s}
@@ -657,15 +651,15 @@ export function parseFractionPhrase(raw) {
 export function parsePercentagePhrase(raw) {
   const s = String(raw ?? '').trim().toLowerCase().replace(/[.,;!?]+$/g, '').trim()
   if (!s) return null
-  const m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*(?:%|\s+percent)\s*(more|higher|increase|extra|less|fewer|lower|off|discount|of|as\s+many|as\s+much)?$/i)
+  const m = s.match(/^([+-]?\d+(?:\.\d+)?)\s*(?:%|\s+percent)\s*(more|above|over|less|fewer|under|off|of|as\s+many|as\s+much)?$/i)
   if (!m) return null
   const pct = Number(m[1])
   if (!Number.isFinite(pct)) return null
   const mod = (m[2] || '').replace(/\s+/g, ' ').toLowerCase()
   const kind =
-    mod === 'more' || mod === 'higher' || mod === 'increase' || mod === 'extra'
+    mod === 'more' || mod === 'above' || mod === 'over'
       ? 'more'
-      : mod === 'less' || mod === 'fewer' || mod === 'lower' || mod === 'off' || mod === 'discount'
+      : mod === 'less' || mod === 'fewer' || mod === 'under' || mod === 'off'
         ? 'less'
         : 'of'
   const factor = kind === 'more' ? 1 + pct / 100 : kind === 'less' ? 1 - pct / 100 : pct / 100

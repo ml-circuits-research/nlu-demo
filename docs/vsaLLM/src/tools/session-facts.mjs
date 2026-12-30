@@ -12,15 +12,14 @@ import {
   humanizeQuantity,
   humanizeNumber,
   parseNumberToken,
+  isEntityDesignator,
   lookupUnit
 } from '../kb/units.mjs'
 import {
   withIndefiniteArticle,
   lookupKinshipTerm,
-  parseSpatialComplement,
   lookupSpatialRelation,
-  PERSONAL_ATTRIBUTE_NOUNS,
-  PRICE_RANGE_TERMS
+  PERSONAL_ATTRIBUTE_NOUNS
 } from '../kb/lexicon.mjs'
 import {get, all as allWireSlots} from '../vsa/wires.mjs'
 import {
@@ -666,7 +665,7 @@ async function resolveSyntacticToldFact({
         resolutions.push({slot: 'value', from: resolvedValue, to: valueComp.text, evidence: 'strong:compound-duration-complement'})
         resolvedValue = valueComp.text
       } else if (
-        /^(?:level|floor|platform|gate|room|bay|deck|zone|terminal|aisle|track)\s+/i.test(valueComp.text) &&
+        isEntityDesignator(valueComp.text) &&
         lower(resolvedValue) !== lower(valueComp.text) &&
         lower(valueComp.text).includes(lower(resolvedValue))
       ) {
@@ -705,7 +704,8 @@ async function resolveSyntacticToldFact({
         marker: valueComp?.marker ?? '',
         verbLemma: clause.verbLemma,
         trailingModifier: valueComp?.trailingModifier ?? '',
-        subjectHead: subjInfo.attributeField || clause.subjectNP?.rawTokens?.at(-1) || ''
+        subjectHead: subjInfo.attributeField || clause.subjectNP?.rawTokens?.at(-1) || '',
+        chunkKind: valueComp?.kind ?? ''
       })
     : {category: 'other', field: null, compatibleFields: []}
 
@@ -722,8 +722,34 @@ async function resolveSyntacticToldFact({
   // --- Step B: Resolve `owner` (`role`) & `aliases` from syntactic subject NP or unified-store correction target ---
   let resolvedRole = String(rawRole ?? '').trim()
   let resolvedAliases = []
-  let resolvedSubject = subjectHint
+  let resolvedSubject = subjInfo.isAssistant ? 'assistant' : subjectHint
   let matchedExisting = null
+  const hasExplicitCorrectionAct = Boolean(clause.isFragment || clause.isExplicitMeanCorrection || clause.hasCorrectionCue)
+  const hasVisitorOrAssistantOwner = Boolean(
+    subjInfo.isUser ||
+      subjInfo.isAssistant ||
+      clause.subjectNP?.hasFirstPersonPossessive
+  )
+
+  // Reject ownerless presentational/existential remarks ("There is a smell of glue in the hallway.") when no explicit correction or open question is active!
+  if (subjInfo.isExpletive && !hasExplicitCorrectionAct && !sessionState?.openQuestion) {
+    return {
+      subject: resolvedSubject,
+      field: '',
+      semanticCategory: '',
+      role: '',
+      aliases: [],
+      value: '',
+      explicitUnit,
+      quantityFromKb: null,
+      deltaInfo: null,
+      matchedExisting: null,
+      isOwnerlessRemark: true,
+      hasVisitorOrAssistantOwner: false,
+      hasExplicitCorrectionAct: false,
+      resolutions
+    }
+  }
 
   // 1. Discard invalid leftover verb/number/unit-preposition role spans ("The bus leaves at", "12", "km after")
   if (resolvedRole && isInvalidRoleSpan(resolvedRole, clause)) {
@@ -837,7 +863,13 @@ async function resolveSyntacticToldFact({
   }
 
   // --- Step C: Validate / Infer `field` from `knowledgeBase` semantic description ---
-  let resolvedField = fieldHint
+  let resolvedField = subjInfo.attributeField || fieldHint
+  if (subjInfo.attributeField && resolvedField !== fieldHint) {
+    resolutions.push({slot: 'field', from: fieldHint, to: resolvedField, evidence: 'strong:syntactic-attribute-head'})
+  }
+  if (subjInfo.isAssistant && resolvedSubject !== subjectHint) {
+    resolutions.push({slot: 'subject', from: subjectHint, to: 'assistant', evidence: 'strong:second-person-possessive-or-pronoun'})
+  }
   if (matchedExisting?.field) {
     // Preserve the exact field name of the slot being corrected so recall on that field sees the update!
     if (resolvedField !== matchedExisting.field) {
@@ -864,6 +896,11 @@ async function resolveSyntacticToldFact({
     ? {deltaSign: deltaVerb.sign, deltaRole: deltaVerb.role, verb: clause.verbLemma}
     : null
 
+  const hasMatchedVisitorEntity = Boolean(
+    matchedExisting &&
+      (matchedExisting.subject === 'user' || matchedExisting.aliases?.some(a => /^my\s+/i.test(a)))
+  )
+
   return {
     subject: resolvedSubject,
     field: resolvedField,
@@ -875,6 +912,9 @@ async function resolveSyntacticToldFact({
     quantityFromKb: sem.quantity ?? null,
     deltaInfo,
     matchedExisting,
+    isOwnerlessRemark: false,
+    hasVisitorOrAssistantOwner: hasVisitorOrAssistantOwner || hasMatchedVisitorEntity,
+    hasExplicitCorrectionAct,
     resolutions
   }
 }
@@ -910,50 +950,31 @@ function resolveSelectedWmFact(argId, workingMemory = null, wireById = null) {
 }
 
 // Extract task-oriented booking / reservation / venue-search slot constraints (`owner: 'booking'`)
-// from `partReading` syntactic chunks & clauses when a prospective booking/search frame is expressed
-// OR when `sessionState` already holds an active `booking` and the user updates/adds slot constraints!
-async function extractBookingFrameCandidates(partReading, clauses, kb, sessionState = null) {
-  const proj = projectPartReading(partReading)
-  const words = (Array.isArray(partReading) ? partReading : []).flatMap(r =>
-    (r?.sourceOrder ?? []).map(o => String(o?.value ?? '').trim()).filter(Boolean)
-  )
-  if (!words.length) return []
-  const lowWords = words.map(w => w.toLowerCase())
-  const hasSeq = (...seq) =>
-    lowWords.some((_, idx) => seq.every((tok, k) => lowWords[idx + k] === tok))
+// strictly from `projectPartReading` typed chunks, clauses, numbers, and clocks + `knowledgeBase` SOPLang queries.
+// ZERO token-window scanning (`sourceOrder`/`.words`/`lowWords`), ZERO open-class word lists!
+async function extractBookingSlotCandidatesFromProjection(proj, clauses, kb, sessionState = null) {
+  if (!proj || (!proj.nominalMentions.length && !proj.clocks.length && !proj.numbers.length && !proj.partySelfQuantity)) {
+    return []
+  }
 
-  // Do NOT treat retrospective recall questions ("What time did I settle on?", "Which cuisine did I decide on?") as new slot updates!
-  const startsWhOrHowMany = WH_WORDS.has(lowWords[0]) || (lowWords[0] === 'how' && lowWords[1] === 'many')
-  const hasPastAux =
-    hasSeq('did', 'i') || hasSeq('have', 'i') || hasSeq('should', 'the') || hasSeq('was', 'the')
-  const hasRetroVerb = lowWords.some(w =>
-    ['decide', 'decided', 'settle', 'settled', 'choose', 'chose', 'pick', 'picked', 'booked', 'booking', 'reservation', 'end'].includes(w)
+  const hasProspectiveCue = proj.sentences.some(
+    s => s.prospectivePhrases.length > 0 || s.hasInstead || s.hasPoliteSecondPersonModal || s.hasPlease
   )
-  if (startsWhOrHowMany && hasPastAux && hasRetroVerb) return []
+  // Do NOT treat retrospective recall questions ("What cuisine did I choose?", "How many guests is my table booking set for?") as slot updates!
+  if (
+    proj.isQuestion &&
+    !hasProspectiveCue &&
+    proj.sentences.some(s => s.isWhQuestion && (s.hasPastFirstPersonAux || s.howDegree === 'many' || s.asksThirdPersonProperty))
+  ) {
+    return []
+  }
 
   const activeFactsMap = activeSessionFacts(sessionState)
   const activeFactsList = [...activeFactsMap.values()]
   const hasActiveBooking = activeFactsList.some(f => f?.role === 'booking')
-  const hasFirstOrSecondPerson = lowWords.some(w => FIRST_PERSON.has(w) || SECOND_PERSON.has(w))
-  const GENERIC_FOOD_HEADS = new Set(['food', 'foods', 'cuisine', 'dish', 'dishes', 'meal', 'meals', 'option', 'options'])
-  const isTownAreaToken = w => {
-    if (!w) return false
-    if (w === 'centre' || w === 'center') return true
-    const sp = lookupSpatialRelation(w)
-    return Boolean(sp && ['north', 'south', 'east', 'west'].includes(sp.canonical))
-  }
-  const isVenueOrTransportWord = async w => {
-    if (!w || CLOSED_CLASS_WORDS.has(w)) return false
-    return Boolean(await kb?.isKindOf?.(w, 'establishment_or_transport'))
-  }
-  const isCuisineOrDietTerm = async phrase => {
-    if (!phrase || CLOSED_CLASS_WORDS.has(phrase) || GENERIC_FOOD_HEADS.has(phrase)) return false
-    if (isTownAreaToken(phrase) || Object.hasOwn(PRICE_RANGE_TERMS, phrase)) return false
-    if (await kb?.isDemonymOrOrigin?.(phrase)) return true
-    return Boolean(await kb?.isKindOf?.(phrase, 'food_or_beverage'))
-  }
+  const hasFirstOrSecondPerson = proj.hasFirstPerson || proj.hasSecondPerson
 
-  // Guard: 1st-person possessive personal-attribute declarations ("My favorite food is steak...", "My hobby is...") are personal facts, not booking requests!
+  // Guard: 1st-person possessive personal-attribute declarations ("My favorite food is steak", "My hobby is...") are personal facts, not booking requests!
   if (
     !hasActiveBooking &&
     clauses.length === 1 &&
@@ -963,129 +984,119 @@ async function extractBookingFrameCandidates(partReading, clauses, kb, sessionSt
   ) {
     return []
   }
-  const mentionsFoodHead = lowWords.some(w => ['food', 'foods', 'cuisine', 'restaurant', 'restaurants'].includes(w))
-  if (!hasActiveBooking && !hasFirstOrSecondPerson && !mentionsFoodHead && clauses.length > 0) {
-    let allThirdPersonNarrative = true
-    for (const c of clauses) {
-      if (c.form !== 'declarative' || c.isFragment || !c.subjectNP) {
-        allThirdPersonNarrative = false
-        break
-      }
-      const sRaw = c.subjectNP.rawText
-      const sLow = sRaw.toLowerCase()
-      if (['he', 'she', 'they'].includes(sLow)) continue
-      if (/^[A-Z][a-z]+$/.test(sRaw) && !(await isVenueOrTransportWord(sLow))) continue
-      allThirdPersonNarrative = false
-      break
+
+  const isCompassArea = w => {
+    const clean = String(w ?? '').trim().toLowerCase()
+    if (!clean) return false
+    if (clean === 'centre' || clean === 'center') return true
+    const sp = lookupSpatialRelation(clean)
+    return Boolean(sp && ['north', 'south', 'east', 'west'].includes(sp.canonical))
+  }
+  const isVenueOrTransport = async w => {
+    const clean = String(w ?? '').trim().toLowerCase()
+    if (!clean || CLOSED_CLASS_WORDS.has(clean)) return false
+    return Boolean(await kb?.isKindOf?.(clean, 'establishment_or_transport'))
+  }
+  const isFoodOrOrigin = async w => {
+    const clean = String(w ?? '').trim().toLowerCase()
+    if (!clean || CLOSED_CLASS_WORDS.has(clean) || isCompassArea(clean)) return false
+    if (parseNumberToken(clean) !== null) return false
+    if (await kb?.classifyPriceTier?.(clean)) return false
+    if (await kb?.isDemonymOrOrigin?.(clean)) return true
+    if (
+      clauses.length === 1 &&
+      clauses[0].verbLemma === 'have' &&
+      clauses[0].subjectNP?.isFirstPerson &&
+      (await kb?.isKindOf?.(clean, 'animal'))
+    ) {
+      return false
     }
-    if (allThirdPersonNarrative) return []
+    return Boolean(await kb?.isKindOf?.(clean, 'food_or_beverage'))
   }
 
   let hasBookingVerb = false
-  for (const c of clauses) {
-    if (c.verbLemma && (await kb?.verbSemanticProfile?.(c.verbLemma))?.isBookingOrReservation) {
+  let hasScheduleMotionPrepVerb = false
+  let hasScheduleMotionVerb = false
+  let hasDiningVerb = false
+  for (const vm of proj.verbMentions) {
+    const vp = vm.lemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(vm.lemma) : null
+    if (vp?.isBookingOrReservation) hasBookingVerb = true
+    if (vp?.isScheduleOrMotion) {
+      hasScheduleMotionVerb = true
+      if (vm.nextPrep) hasScheduleMotionPrepVerb = true
+    }
+    if (vp?.isConsumptionOrDining) hasDiningVerb = true
+  }
+
+  let hasVenueMention = false
+  let hasFoodOrOriginMention = false
+  let hasCompassAreaMention = false
+  for (const m of proj.nominalMentions) {
+    if (await isVenueOrTransport(m.headLow || m.cleanText)) hasVenueMention = true
+    if (await isFoodOrOrigin(m.headLow || m.cleanText)) hasFoodOrOriginMention = true
+    if (isCompassArea(m.headLow) || m.preModifiers.some(isCompassArea)) hasCompassAreaMention = true
+    // Deverbal reservation/booking noun check via morphological stem + `kb.verbSemanticProfile` ("make a reservation" -> `reserve`)
+    const derivedStem = m.headLow?.endsWith('ation')
+      ? m.headLow.slice(0, -5) + 'e'
+      : m.headLow?.endsWith('ing')
+        ? m.headLow.slice(0, -3)
+        : ''
+    if (derivedStem && (await kb?.verbSemanticProfile?.(derivedStem))?.isBookingOrReservation) {
       hasBookingVerb = true
-      break
+    }
+    for (const pm of m.preModifiers) {
+      if (await isFoodOrOrigin(pm)) hasFoodOrOriginMention = true
     }
   }
-  if (!hasBookingVerb) {
-    for (const rows of Array.isArray(partReading) ? partReading : []) {
-      const order = rows?.sourceOrder ?? []
-      for (const ch of rows?.chunks ?? []) {
-        if (ch?.kind !== 'verb') continue
-        for (const pi of ch.parts ?? []) {
-          const vw = String(order[pi]?.value ?? '').toLowerCase()
-          if (vw && !CLOSED_CLASS_WORDS.has(vw) && (await kb?.verbSemanticProfile?.(vw))?.isBookingOrReservation) {
-            hasBookingVerb = true
-            break
-          }
-        }
-        if (hasBookingVerb) break
-      }
-      if (hasBookingVerb) break
-    }
-  }
-  let hasVenueTerm = false
-  for (const w of lowWords) {
-    if (!CLOSED_CLASS_WORDS.has(w) && (await isVenueOrTransportWord(w))) {
-      hasVenueTerm = true
-      break
-    }
-  }
-  const hasMoodOrSearch =
-    hasSeq('in', 'the', 'mood', 'for') ||
-    hasSeq('looking', 'for') ||
-    hasSeq('looking', 'to') ||
-    hasSeq('how', 'about') ||
-    hasSeq('what', 'about') ||
-    lowWords.includes('instead') ||
-    clauses.some(c =>
-      ['look', 'need', 'want', 'like', 'find', 'book', 'reserve', 'check', 'suggest', 'change', 'make'].includes(c.verbLemma) &&
-      (hasFirstOrSecondPerson || c.form === 'imperative' || c.isQuestion)
-    ) ||
-    (hasSeq('would', 'be') && lowWords.some(w => ['good', 'great', 'nice', 'perfect', 'fine', 'better'].includes(w)))
-  let hasCuisineFoodPhrase =
-    lowWords.some((w, idx) => ['kind', 'type', 'sort', 'style'].includes(w) && lowWords[idx + 1] === 'of' && ['food', 'foods', 'cuisine'].includes(lowWords[idx + 2])) ||
-    (mentionsFoodHead && (lowWords.includes('eat') || lowWords.includes('would') || lowWords.includes('want')))
-  if (!hasCuisineFoodPhrase) {
-    for (let i = 0; i < lowWords.length; i++) {
-      if (
-        [lowWords[i + 1], lowWords[i + 3]].some(nx =>
-          ['food', 'foods', 'cuisine', 'places', 'place', 'restaurant', 'restaurants', 'dining'].includes(nx || '')
-        ) &&
-        (await isCuisineOrDietTerm(lowWords[i]))
-      ) {
-        hasCuisineFoodPhrase = true
+
+  let hasPriceOrStarMention = proj.numbers.some(n => n.countNoun === 'star' || n.unit === 'night')
+  if (!hasPriceOrStarMention) {
+    for (const cw of proj.contentWords) {
+      if (await kb?.classifyPriceTier?.(cw.low)) {
+        hasPriceOrStarMention = true
         break
       }
     }
   }
-  const hasPriceOrStarPhrase =
-    hasSeq('price', 'range') ||
-    lowWords.some(w => Object.hasOwn(PRICE_RANGE_TERMS, w)) ||
-    proj.numbers.some(n => n.countNoun === 'star')
-  const hasTransitSchedulePhrase = lowWords.some(
-    (w, idx) =>
-      ['leave', 'leaving', 'depart', 'departing', 'arrive', 'arriving'].includes(w) &&
-      ['at', 'after', 'by', 'before', 'from'].includes(lowWords[idx + 1])
-  )
-  const hasReachThereClock =
-    lowWords.some((w, idx) => ['reach', 'arrive', 'be'].includes(w) && lowWords[idx + 1] === 'there' && lowWords[idx + 2] === 'at') &&
-    proj.clocks.length > 0
-  const standaloneSpokenClock = words.length <= 8 ? parseClockTime(words.join(' ')) : null
 
+  // Third-person story narratives without booking/venue/food/prospective cues and with clauses present are never bookings
+  if (
+    !hasActiveBooking &&
+    clauses.length > 0 &&
+    !hasFirstOrSecondPerson &&
+    !hasBookingVerb &&
+    !hasVenueMention &&
+    !hasFoodOrOriginMention &&
+    !hasProspectiveCue
+  ) {
+    return []
+  }
+
+  const hasLocAnaphor = proj.anaphorMentions.some(a => a.word === 'there' || a.word === 'here')
+  const standaloneSent = proj.sentences.find(s => Boolean(s.standaloneClock))
   const isBookingFrame =
     hasActiveBooking ||
     hasBookingVerb ||
-    hasVenueTerm ||
-    hasMoodOrSearch ||
-    hasCuisineFoodPhrase ||
-    hasPriceOrStarPhrase ||
-    hasTransitSchedulePhrase ||
-    hasReachThereClock ||
-    Boolean(standaloneSpokenClock && lowWords.includes('please'))
+    hasVenueMention ||
+    (hasDiningVerb && (proj.clocks.length > 0 || hasCompassAreaMention || hasLocAnaphor)) ||
+    (hasFoodOrOriginMention &&
+      (clauses.length === 0 ||
+        !clauses.some(c => Boolean(c.verbId)) ||
+        hasFirstOrSecondPerson ||
+        hasProspectiveCue ||
+        proj.isQuestion ||
+        proj.sentenceAct === 'imperative' ||
+        proj.nominalMentions.some(m => m.marker === 'for'))) ||
+    (hasPriceOrStarMention && (hasProspectiveCue || hasFirstOrSecondPerson)) ||
+    (hasScheduleMotionPrepVerb && (proj.clocks.length > 0 || proj.nominalMentions.some(m => m.marker === 'from' || m.marker === 'to'))) ||
+    (hasScheduleMotionVerb && hasLocAnaphor && proj.clocks.length > 0) ||
+    Boolean(standaloneSent && standaloneSent.hasPlease)
 
   if (!isBookingFrame) return []
 
-  // Skip pure venue-property inquiry turns ("Do they serve alcohol? What is the address? How pricey are they?")
-  const hasProspectiveSuggestion =
-    hasSeq('how', 'about') ||
-    hasSeq('what', 'about') ||
-    lowWords.includes('instead') ||
-    hasSeq('available', 'at') ||
-    hasSeq('place', 'to', 'eat') ||
-    hasSeq('place', 'to', 'stay') ||
-    ((lowWords.includes('can') || lowWords.includes('could')) &&
-      lowWords.includes('you') &&
-      lowWords.some(w => ['check', 'book', 'find', 'make', 'reserve'].includes(w)))
-  const asksVenueProperty =
-    hasSeq('what', 'is', 'the') ||
-    hasSeq('what', 'is', 'their') ||
-    hasSeq('do', 'they') ||
-    hasSeq('does', 'it') ||
-    (lowWords[0] === 'how' && ['pricey', 'expensive'].includes(lowWords[1])) ||
-    (hasSeq('can', 'i', 'have', 'the') && lowWords.some(w => ['phone', 'address', 'postcode'].includes(w)))
-  if (proj.isQuestion && !hasProspectiveSuggestion && asksVenueProperty) return []
+  if (proj.isQuestion && !hasProspectiveCue && proj.sentences.some(s => s.asksThirdPersonProperty)) {
+    return []
+  }
 
   const out = []
   const pushBookingSlot = (field, category, value, unit = '', pq = null) => {
@@ -1120,45 +1131,32 @@ async function extractBookingFrameCandidates(partReading, clauses, kb, sessionSt
     })
   }
 
-  // Classify whether a projected clock time at `tokenIndex` is `leave_at`, `arrive_by`, or `time`
-  const hasTransitToken = lowWords.some(w => ['train', 'trains', 'flight', 'flights', 'taxi', 'cab', 'depart', 'leave', 'from'].includes(w))
-  const classifyClockSlotAt = tokIdx => {
-    const preWindow = lowWords.slice(Math.max(0, tokIdx - 5), tokIdx)
-    if (
-      (hasTransitToken && preWindow.some(w => ['arrive', 'arriving', 'arrival', 'reach'].includes(w))) ||
-      (hasTransitToken && hasSeq('get', 'there') && tokIdx >= 2) ||
-      (hasTransitToken && hasSeq('be', 'there') && tokIdx >= 2)
-    ) {
-      return 'arrive_by'
-    }
-    if (preWindow.some(w => ['leave', 'leaving', 'depart', 'departing', 'departure'].includes(w))) {
-      return 'leave_at'
+  // 1. Clock time slots (`leave_at`, `arrive_by`, `time`) from `proj.clocks`, `standaloneClock`, and clause complements
+  const classifyClockSlotNear = tokPos => {
+    const nearVerb = [...proj.verbMentions]
+      .filter(v => v.tokenPos <= tokPos && tokPos - v.tokenPos <= 6)
+      .at(-1)
+    if (nearVerb) {
+      if (nearVerb.lemma === 'arrive' || nearVerb.lemma === 'reach' || nearVerb.nextPrep === 'by') return 'arrive_by'
+      if (nearVerb.lemma === 'leave' || nearVerb.lemma === 'depart') return 'leave_at'
     }
     return 'time'
   }
-
-  // 1. Clock time directly from `proj.clocks` & clause complements (`units.mjs`)
-  const recordClock = (clk, rawSpan = '', tokIdx = 0) => {
+  const recordClock = (clk, rawSpan = '', tokPos = 0) => {
     if (!clk) return
-    const slot = classifyClockSlotAt(tokIdx)
+    const slot = classifyClockSlotNear(tokPos)
     const cleanSpan = String(rawSpan ?? '')
       .trim()
       .replace(/^(?:a|an|at|for|as|by|after|around)\s+/i, '')
-      .replace(/[.,;!?]+$/g, '')
-      .replace(/,?\s+please$/i, '')
+      .replace(/,?\s+please[.,;!?]*$/i, '')
       .replace(/[.,;!?]+$/g, '')
       .trim()
-    const cleanToksLow = cleanSpan.toLowerCase().split(/\s+/)
-    const hasExplicitDaypartText =
-      ['morning', 'afternoon', 'evening'].includes(cleanToksLow[0]) ||
-      (cleanToksLow.includes('in') && cleanToksLow.includes('the') && cleanToksLow.some(x => ['morning', 'afternoon', 'evening'].includes(x)))
-    const val = hasExplicitDaypartText ? cleanSpan : clk.spoken ? clk.rawSpoken : clk.formatted
+    const val = clk.spoken ? clk.rawSpoken : clk.formatted || cleanSpan
     pushBookingSlot(slot, 'time', val, 'clock')
     if (slot !== 'time') pushBookingSlot('time', 'time', val, 'clock')
   }
-
-  if (standaloneSpokenClock) {
-    recordClock(standaloneSpokenClock, words.join(' '), 0)
+  if (standaloneSent?.standaloneClock) {
+    recordClock(standaloneSent.standaloneClock, standaloneSent.standaloneClockSpan, 0)
   }
   for (const cEntry of proj.clocks) {
     recordClock(cEntry.clock, cEntry.spanText, cEntry.tokenIndex ?? 0)
@@ -1166,205 +1164,181 @@ async function extractBookingFrameCandidates(partReading, clauses, kb, sessionSt
   for (const cl of clauses) {
     for (const comp of cl.complements ?? []) {
       const clk = parseClockTime(comp.expandedText || comp.text) || parseClockTime(comp.text)
-      if (clk) {
-        const cPos = lowWords.indexOf((comp.words?.[0] ?? '').toLowerCase())
-        recordClock(clk, comp.expandedText || comp.text, cPos >= 0 ? cPos : 0)
-      }
+      if (clk) recordClock(clk, comp.expandedText || comp.text, comp.tokenPos ?? 0)
     }
   }
 
-  // 2. Party size (`table for 2`, `party of six`, `for 4 people`, `for one person`, `2 tickets`, `just me` / `by myself`)
-  for (let i = 0; i < lowWords.length; i++) {
-    if ((lowWords[i] === 'table' && lowWords[i + 1] === 'for') || (lowWords[i] === 'party' && lowWords[i + 1] === 'of')) {
-      const n = parseNumberToken(lowWords[i + 2])
-      if (n !== null) pushBookingSlot('party_size', 'quantity', String(n), 'people')
-    } else if (['people', 'person', 'guests', 'adults', 'tickets', 'seats', 'passengers'].includes(lowWords[i + 1])) {
-      const n = parseNumberToken(lowWords[i])
-      if (n !== null) pushBookingSlot('party_size', 'quantity', String(n), 'people')
-    }
-  }
-  if (hasSeq('for', 'just', 'me') || hasSeq('just', 'for', 'me') || hasSeq('by', 'myself')) {
+  // 2. Party size (`party_size`) from closed-class `partySelfQuantity` + `proj.numbers` (`person_or_group` / `seat_or_ticket`) + `for/of <N>` PPs
+  if (proj.partySelfQuantity === 1) {
     pushBookingSlot('party_size', 'quantity', '1', 'people')
   }
-
-  // 3. Stay duration (`5 nights`, `4 nights`, `for 3 days`)
-  for (let i = 0; i < lowWords.length - 1; i++) {
-    if (lowWords[i + 1] === 'night' || lowWords[i + 1] === 'nights') {
-      const n = parseNumberToken(lowWords[i])
-      if (n !== null) {
-        const pq = parseQuantityPhrase(`${n} nights`)
-        pushBookingSlot('stay', 'duration', String(n), 'night', pq)
+  for (const n of proj.numbers) {
+    if (n.isRate || n.isPercent || n.isFraction) continue
+    if (
+      n.unit === 'person' ||
+      (n.countNoun &&
+        ((await kb?.isKindOf?.(n.countNoun, 'person_or_group')) ||
+          (await kb?.isKindOf?.(n.countNoun, 'seat_or_ticket'))))
+    ) {
+      pushBookingSlot('party_size', 'quantity', String(n.value), 'people')
+    }
+  }
+  for (const m of proj.nominalMentions) {
+    if (m.marker === 'for' || m.marker === 'of') {
+      const bareN = parseNumberToken(m.cleanText.toLowerCase())
+      if (bareN !== null && Number.isInteger(bareN) && bareN >= 1 && bareN <= 40) {
+        pushBookingSlot('party_size', 'quantity', String(bareN), 'people')
+      }
+    }
+  }
+  for (const cl of clauses) {
+    if (cl.verbLemma === 'be' && cl.subjectNP?.isFirstPerson && cl.complements?.length === 1 && !cl.complements[0].marker) {
+      const bareN = parseNumberToken(cl.complements[0].text.toLowerCase())
+      if (bareN !== null && Number.isInteger(bareN) && bareN >= 1 && bareN <= 40) {
+        pushBookingSlot('party_size', 'quantity', String(bareN), 'people')
       }
     }
   }
 
-  // 4. Price range (`cheap`, `moderate`, `moderately priced`, `expensive`, `inexpensive`, `not very costly`) & Hotel stars (`4-star`, `3 stars`)
-  for (let i = 0; i < lowWords.length; i++) {
-    const w = lowWords[i]
-    if (Object.hasOwn(PRICE_RANGE_TERMS, w)) {
-      const prevNeg = lowWords.slice(Math.max(0, i - 3), i).some(pw => pw === 'not' || pw === "isn't" || pw === 'no')
-      const basePrice = PRICE_RANGE_TERMS[w]
-      const effPrice = prevNeg && basePrice === 'expensive' ? 'cheap' : prevNeg && basePrice === 'cheap' ? 'expensive' : basePrice
-      pushBookingSlot('price_range', 'preference', effPrice, '')
-    }
-    const hyphStar = w.match(/^(\d|one|two|three|four|five)-(?:star|stars)$/)
-    if (hyphStar) {
-      const n = parseNumberToken(hyphStar[1])
-      if (n !== null) pushBookingSlot('stars', 'preference', String(n), 'star')
-    } else if ((lowWords[i + 1] === 'star' || lowWords[i + 1] === 'stars') && parseNumberToken(w) !== null) {
-      pushBookingSlot('stars', 'preference', String(parseNumberToken(w)), 'star')
+  // 3. Stay duration (`stay`) & Star rating (`stars`)
+  for (const n of proj.numbers) {
+    if (n.unit === 'night') {
+      const pq = parseQuantityPhrase(`${n.value} nights`)
+      pushBookingSlot('stay', 'duration', String(n.value), 'night', pq)
+    } else if (n.countNoun === 'star') {
+      pushBookingSlot('stars', 'preference', String(n.value), 'star')
     }
   }
 
-  // 5. Day / Calendar Date (`Tuesday`, `starting from tuesday`, `March 13th`, `the 2nd of this month`, `on the 9th`) via `knowledge.basics` cycles
-  for (let i = 0; i < words.length; i++) {
-    if (await kb?.isCycleMember?.(lowWords[i], 'week')) {
-      pushBookingSlot('day', 'day', words[i], '')
-    } else if ((await kb?.isCycleMember?.(lowWords[i], 'year')) && lowWords[i + 1] && /^\d{1,2}(?:st|nd|rd|th)?$/.test(lowWords[i + 1])) {
-      pushBookingSlot('day', 'day', `${words[i]} ${words[i + 1]}`, '')
-    } else if (
-      /^\d{1,2}(?:st|nd|rd|th)$/.test(lowWords[i]) &&
-      (lowWords[i - 1] === 'the' || lowWords[i - 1] === 'on' || (lowWords[i + 1] === 'of' && (await kb?.isCycleMember?.(lowWords[i + 2] || '', 'year'))))
-    ) {
-      const fullDate =
-        lowWords[i + 1] === 'of' && (await kb?.isCycleMember?.(lowWords[i + 2] || '', 'year'))
-          ? `${words[i]} of ${words[i + 2]}`
-          : words[i]
-      pushBookingSlot('day', 'day', fullDate, '')
+  // 4. Price tier (`price_range`) via `kb.classifyPriceTier`
+  for (const m of proj.nominalMentions) {
+    for (const tok of [...m.preModifiers, m.headWord]) {
+      const baseTier = await kb?.classifyPriceTier?.(tok)
+      if (baseTier) {
+        const effTier =
+          m.negatedNear && baseTier === 'expensive'
+            ? 'cheap'
+            : m.negatedNear && baseTier === 'cheap'
+              ? 'expensive'
+              : baseTier
+        pushBookingSlot('price_range', 'preference', effTier, '')
+      }
     }
   }
 
-  // 6. Cuisine (`<Cuisine> [kind/type of] food(s)/places/restaurant`, `serves <Cuisine>`, `in the mood for <Cuisine>`) via `syntactic-chunk` NP structure + `kb.isDemonymOrOrigin` / `kb.isKindOf`
-  const isNonCuisineToken = w =>
-    !w ||
-    CLOSED_CLASS_WORDS.has(w) ||
-    GENERIC_FOOD_HEADS.has(w) ||
-    Object.hasOwn(PERSONAL_ATTRIBUTE_NOUNS, w) ||
-    Object.hasOwn(PRICE_RANGE_TERMS, w) ||
-    isTownAreaToken(w)
-  for (let i = 0; i < lowWords.length; i++) {
-    const wLow = lowWords[i]
-    const next1 = lowWords[i + 1] || ''
-    const isKindTypeFood =
-      (next1 === 'kind' || next1 === 'type' || next1 === 'sort' || next1 === 'style') &&
-      lowWords[i + 2] === 'of' &&
-      ['food', 'foods', 'cuisine', 'restaurant', 'restaurants', 'dish', 'dishes'].includes(lowWords[i + 3] || '')
-    if (isKindTypeFood && !isNonCuisineToken(wLow)) {
-      pushBookingSlot('cuisine', 'preference', words[i], '')
-      continue
+  // 5. Day / Calendar date (`day`) via `knowledge.basics` cycles
+  for (const m of proj.nominalMentions) {
+    const cleanLow = m.cleanText.toLowerCase()
+    const parts = m.cleanText.split(/\s+/).filter(Boolean)
+    if (await kb?.isCycleMember?.(cleanLow, 'week')) {
+      pushBookingSlot('day', 'day', m.cleanText, '')
+    } else if (parts.length === 2 && (await kb?.isCycleMember?.(parts[0].toLowerCase(), 'year')) && /^\d{1,2}(?:st|nd|rd|th)?$/i.test(parts[1])) {
+      pushBookingSlot('day', 'day', m.cleanText, '')
+    } else if (/^\d{1,2}(?:st|nd|rd|th)$/i.test(parts[0]) && m.ofText && (await kb?.isCycleMember?.(m.ofText.toLowerCase(), 'year'))) {
+      pushBookingSlot('day', 'day', `${parts[0]} of ${m.ofText}`, '')
+    } else if (m.marker === 'on' && /^\d{1,2}(?:st|nd|rd|th)$/i.test(m.cleanText)) {
+      pushBookingSlot('day', 'day', m.cleanText, '')
     }
-    const twoWord = next1 ? `${wLow} ${next1}` : ''
-    if (twoWord && !isNonCuisineToken(wLow) && !isNonCuisineToken(next1) && (await kb?.isDemonymOrOrigin?.(twoWord))) {
-      pushBookingSlot('cuisine', 'preference', `${words[i]} ${words[i + 1]}`, '')
-      i++
-      continue
-    }
-    if (!(await isCuisineOrDietTerm(wLow))) {
-      // Syntactic pre-nominal modifier inside a `[<Mod>, food|foods|cuisine]` nominal chunk ("crossover food", "take-out food")
-      if (['food', 'foods', 'cuisine'].includes(next1) && !isNonCuisineToken(wLow)) {
-        const sameChunk = (Array.isArray(partReading) ? partReading : []).some(r => {
-          const ord = r?.sourceOrder ?? []
-          return (r?.chunks ?? []).some(ch => {
-            if (ch?.kind !== 'nominal') return false
-            const cToks = (ch.parts ?? []).map(pi => String(ord[pi]?.value ?? '').toLowerCase())
-            const idxInC = cToks.indexOf(wLow)
-            return idxInC >= 0 && cToks[idxInC + 1] === next1
-          })
-        })
-        const ant = kb?.antonymsOf ? await kb.antonymsOf(wLow) : null
-        const isGenericQualityAdj = Boolean(ant?.antonyms?.includes('bad') || ant?.antonyms?.includes('old'))
-        if (sameChunk && !isGenericQualityAdj) {
-          pushBookingSlot('cuisine', 'preference', words[i], '')
+  }
+
+  // 6. Cuisine (`cuisine`) from nominal modifiers, `for <VenueSubkind>`, & standalone demonym/food nominals
+  for (const m of proj.nominalMentions) {
+    if (['in', 'near', 'around', 'from', 'to'].includes(m.marker)) continue
+    const headIsFood =
+      (await kb?.isKindOf?.(m.headLow, 'food_or_beverage')) ||
+      (m.ofText && (await kb?.isKindOf?.(m.ofText.toLowerCase(), 'food_or_beverage')))
+    if (headIsFood && m.preModifiers.length >= 1) {
+      let pushedMod = false
+      for (const pm of m.preModifiers) {
+        const pmLow = pm.toLowerCase()
+        if (
+          CLOSED_CLASS_WORDS.has(pmLow) ||
+          parseNumberToken(pmLow) !== null ||
+          isCompassArea(pmLow) ||
+          (await kb?.classifyPriceTier?.(pmLow))
+        ) {
           continue
         }
+        const ant = kb?.antonymsOf ? await kb.antonymsOf(pmLow) : null
+        if (ant?.antonyms?.includes('bad') || ant?.antonyms?.includes('old')) continue
+        pushBookingSlot('cuisine', 'preference', pm, '')
+        pushedMod = true
       }
-      // Specific restaurant subkind (`bistro`, `steakhouse`, `pizzeria`) in `"in the mood for ... <Subkind>"`
-      const prevWin4 = lowWords.slice(Math.max(0, i - 4), i)
-      if (
-        prevWin4.some((pw, pIdx) => pw === 'mood' && prevWin4[pIdx + 1] === 'for') &&
-        !['restaurant', 'restaurants', 'place', 'places', 'hotel', 'guesthouse'].includes(wLow) &&
-        (await isVenueOrTransportWord(wLow))
-      ) {
-        pushBookingSlot('cuisine', 'preference', words[i].toLowerCase(), '')
+      if (pushedMod) continue
+    }
+    if (m.preModifiers.length >= 1) {
+      const demMod = []
+      for (const pm of m.preModifiers) {
+        if (!isCompassArea(pm) && (await kb?.isDemonymOrOrigin?.(pm))) demMod.push(pm)
+      }
+      if (demMod.length) {
+        for (const dm of demMod) pushBookingSlot('cuisine', 'preference', dm, '')
         continue
       }
-      const activeHasCuisine = activeFactsList.some(f => f?.role === 'booking' && f?.field === 'cuisine')
-      if (
-        activeHasCuisine &&
-        /^[A-Z][a-zA-Z-]+$/.test(words[i]) &&
-        !isNonCuisineToken(wLow) &&
-        i >= 2 &&
-        lowWords[i - 1] === 'like' &&
-        ['something', 'anything', 'food', 'cuisine'].includes(lowWords[i - 2])
-      ) {
-        pushBookingSlot('cuisine', 'preference', words[i], '')
-      }
+    }
+    // Specific restaurant subkind (`bistro`, `steakhouse`, `pizzeria`) under `marker === 'for'`
+    if (
+      m.marker === 'for' &&
+      m.headLow &&
+      !(await kb?.isMetaOrRelationalNoun?.(m.headLow)) &&
+      (await isVenueOrTransport(m.headLow)) &&
+      (/^[A-Z]/.test(m.headWord) || m.preModifiers.length >= 1)
+    ) {
+      pushBookingSlot('cuisine', 'preference', m.headLow, '')
       continue
     }
-    const prevWinToks = lowWords.slice(Math.max(0, i - 4), i)
     if (
-      ['food', 'foods', 'cuisine', 'restaurant', 'restaurants', 'place', 'places', 'options', 'dining', 'takeaway'].includes(next1) ||
-      isKindTypeFood ||
-      prevWinToks.some(pw => ['serve', 'serves', 'serving', 'eat', 'want', 'like', 'about', 'prefer'].includes(pw)) ||
-      prevWinToks.some((pw, pIdx) => pw === 'mood' && prevWinToks[pIdx + 1] === 'for')
+      m.tokenCount <= 2 &&
+      !isCompassArea(m.cleanText) &&
+      !(await kb?.classifyPriceTier?.(m.cleanText)) &&
+      (await kb?.isDemonymOrOrigin?.(m.cleanText))
     ) {
-      pushBookingSlot('cuisine', 'preference', words[i], '')
+      pushBookingSlot('cuisine', 'preference', m.cleanText, '')
     }
   }
 
-  // 7. Transit Departure & Destination (`from <Origin>`, `leaving from <Origin>`, `to <Dest>`, `going to <Dest>`)
-  for (const rows of Array.isArray(partReading) ? partReading : []) {
-    const order = rows?.sourceOrder ?? []
-    for (const c of rows?.chunks ?? []) {
-      if (c?.kind !== 'nominal') continue
-      const mLow = String(c.marker ?? '').toLowerCase()
-      if (mLow !== 'from' && mLow !== 'to') continue
-      const cWords = (c.parts ?? []).map(idx => String(order[idx]?.value ?? '')).filter(Boolean)
-      const stripped = cWords.join(' ').replace(/^(?:the\s+)/i, '').trim()
-      if (!stripped || parseClockTime(stripped) || parseNumberToken(stripped) !== null) continue
-      const firstLow = stripped.split(/\s+/)[0]?.toLowerCase() ?? ''
-      if ((await kb?.isCycleMember?.(firstLow)) || CLOSED_CLASS_WORDS.has(stripped.toLowerCase())) continue
-      if (/^[A-Z][\p{L}'-]+(?:\s+[A-Z][\p{L}'-]+)*$/u.test(stripped)) {
-        if (mLow === 'from') pushBookingSlot('departure', 'place', stripped, '')
-        else if (mLow === 'to') pushBookingSlot('destination', 'place', stripped, '')
-      }
-    }
-  }
+  // 7. Transit Departure / Destination & Area / Municipality Location
+  for (const m of proj.nominalMentions) {
+    if (m.kind !== 'nominal' || !m.cleanText) continue
+    if (parseClockTime(m.cleanText) || parseNumberToken(m.cleanText.toLowerCase()) !== null) continue
+    const firstLow = m.cleanText.split(/\s+/)[0]?.toLowerCase() ?? ''
+    if ((await kb?.isCycleMember?.(firstLow)) || CLOSED_CLASS_WORDS.has(m.cleanText.toLowerCase())) continue
 
-  // 8. Area / Municipality Location (`in/on the <north|south|east|west|centre> [side of town]`, `in <Place>`)
-  for (let i = 0; i < lowWords.length; i++) {
-    if (['in', 'on', 'near', 'around'].includes(lowWords[i])) {
-      let k = i + 1
-      if (lowWords[k] === 'the') k++
-      if (isTownAreaToken(lowWords[k]) && !(await kb?.isDemonymOrOrigin?.(`${lowWords[k]} ${lowWords[k + 1] || ''}`))) {
-        const canonArea = lowWords[k] === 'center' ? 'centre' : lowWords[k]
-        pushBookingSlot('location', 'place', canonArea, '')
-        continue
-      }
+    if (m.marker === 'from' && m.isProper) {
+      pushBookingSlot('departure', 'place', m.cleanText, '')
+      continue
     }
-  }
-  for (const rows of Array.isArray(partReading) ? partReading : []) {
-    const order = rows?.sourceOrder ?? []
-    for (const c of rows?.chunks ?? []) {
-      if (c?.kind !== 'nominal') continue
-      const mLow = String(c.marker ?? '').toLowerCase()
-      const firstPart = c.parts?.[0] ?? -1
-      const prevWordLow = firstPart >= 2 ? String(order[firstPart - 2]?.value ?? '').toLowerCase() : ''
-      const isLocPrep = mLow === 'in' || mLow === 'near' || mLow === 'around' || (mLow === 'to' && prevWordLow === 'close')
-      if (!isLocPrep) continue
-      const cWords = (c.parts ?? []).map(idx => String(order[idx]?.value ?? '')).filter(Boolean)
-      const stripped = cWords.join(' ').replace(/^(?:the\s+)/i, '').trim()
-      const firstLow = stripped.split(/\s+/)[0]?.toLowerCase() ?? ''
-      if (!stripped || isTownAreaToken(firstLow) || (await kb?.isCycleMember?.(firstLow)) || firstLow === 'mood' || firstLow === 'town' || firstLow === 'end') {
-        continue
-      }
-      const sem = kb?.classifyValueSemantics ? await kb.classifyValueSemantics(stripped, {marker: 'in'}) : null
-      if (
-        sem?.category === 'place' ||
-        /^[A-Z][\p{L}'-]+(?:\s+[A-Z][\p{L}'-]+)*$/u.test(stripped) ||
-        (cWords.length === 1 && !CLOSED_CLASS_WORDS.has(firstLow) && !(await isCuisineOrDietTerm(firstLow)) && !Object.hasOwn(PRICE_RANGE_TERMS, firstLow))
-      ) {
-        pushBookingSlot('location', 'place', stripped, '')
+    if (m.marker === 'to' && m.prevWordBeforeMarker !== 'close' && m.isProper) {
+      pushBookingSlot('destination', 'place', m.cleanText, '')
+      continue
+    }
+
+    const compMod = m.preModifiers.find(isCompassArea) || (isCompassArea(firstLow) ? firstLow : '')
+    const isLocPrep =
+      m.marker === 'in' ||
+      m.marker === 'near' ||
+      m.marker === 'around' ||
+      (m.marker === 'on' && Boolean(compMod)) ||
+      (m.marker === 'to' && m.prevWordBeforeMarker === 'close')
+    if (!isLocPrep) continue
+
+    if (compMod && !(await kb?.isDemonymOrOrigin?.(m.cleanText))) {
+      const lowComp = compMod.toLowerCase()
+      pushBookingSlot('location', 'place', lowComp === 'center' ? 'centre' : lowComp, '')
+      continue
+    }
+    const sem = kb?.classifyValueSemantics
+      ? await kb.classifyValueSemantics(m.cleanText, {marker: 'in', chunkKind: 'nominal'})
+      : null
+    if (
+      sem?.category === 'place' ||
+      m.isProper ||
+      (m.prevWordBeforeMarker === 'close' && m.marker === 'to') ||
+      (m.marker === 'in' && m.tokenCount === 1 && !(await isFoodOrOrigin(firstLow)) && !(await kb?.isMetaOrRelationalNoun?.(firstLow)))
+    ) {
+      const plRes = !m.isProper && sem?.category !== 'place' && m.tokenCount === 1 ? await kb?.find?.(firstLow, 'knowledge.places') : null
+      if (sem?.category === 'place' || m.isProper || (m.prevWordBeforeMarker === 'close' && m.marker === 'to') || plRes?.status === 'found') {
+        pushBookingSlot('location', 'place', m.cleanText, '')
       }
     }
   }
@@ -1377,13 +1351,12 @@ async function extractBookingFrameCandidates(partReading, clauses, kb, sessionSt
 export async function extractPreparedFactCandidates(partReading, sessionState = null, kb = null) {
   const proj = projectPartReading(partReading)
   const clauses = proj.clauses
-  const bookingCandidates = await extractBookingFrameCandidates(partReading, clauses, kb, sessionState)
+  const bookingCandidates = await extractBookingSlotCandidatesFromProjection(proj, clauses, kb, sessionState)
   if (bookingCandidates.length) return bookingCandidates
   if (!clauses.length) return []
   // Reject genuine WH / auxiliary-inverted recall questions ("How many tortoises do I keep?", "What is my favourite drink?")
   // while allowing declarative-syntax hedged hypotheses ("Maybe my cousin is a carpenter?") used by `session-offer-correction`!
-  const firstSentTokens = proj.sentences[0]?.lowWords ?? []
-  const startsHedgedDeclarative = ['maybe', 'perhaps', 'possibly'].includes(firstSentTokens[0] ?? '')
+  const startsHedgedDeclarative = Boolean(proj.startsHedgedDeclarative)
   if (isInterrogativePartReading(partReading) && !startsHedgedDeclarative) return []
   const unifiedFacts = unifiedActiveFacts(sessionState, kb)
   const candidates = []
@@ -1403,12 +1376,17 @@ export async function extractPreparedFactCandidates(partReading, sessionState = 
     if (/\bconnect(?:s|ed)?\b/.test(vTextLow)) continue
     if (cl.complements.some(c => c.marker === 'than' || /\bconnected\b/i.test(c.text))) continue
     if (
-      cl.complements.some(c => parseSpatialComplement(c.expandedText || c.text) || (c.ofTokens?.length && lookupSpatialRelation(c.text)))
+      Boolean(cl.spatialPredicate) ||
+      cl.complements.some(c => c.ofTokens?.length && lookupSpatialRelation(c.text))
     ) {
       continue
     }
 
     const subjInfo = parseSubjectOwnerAndAliases(cl.subjectNP)
+    // Skip ownerless existential / expletive remarks ("There is a smell of glue in the hallway.") unless answering an open question or correcting!
+    if (subjInfo.isExpletive && !cl.hasCorrectionCue && !cl.isExplicitMeanCorrection && !sessionState?.openQuestion) {
+      continue
+    }
     // Skip 3rd-person binary kinship edges ("Alice is Bob's mother", "Dario is Elena's brother") — handled by kinship solver
     if (
       !subjInfo.isUser &&
@@ -1433,10 +1411,7 @@ export async function extractPreparedFactCandidates(partReading, sessionState = 
       if (!valText) return
       if (comp.trailingModifier === 'old' && !/\bold\b/i.test(valText)) {
         valText = `${valText} old`
-      } else if (
-        comp.expandedText &&
-        /^(?:level|floor|platform|gate|room|bay|deck|zone|terminal|aisle|track)\s+/i.test(comp.expandedText)
-      ) {
+      } else if (comp.expandedText && isEntityDesignator(comp.expandedText)) {
         valText = comp.expandedText
       }
 
@@ -1467,7 +1442,8 @@ export async function extractPreparedFactCandidates(partReading, sessionState = 
             marker: comp.marker ?? '',
             verbLemma: cl.verbLemma,
             trailingModifier: comp.trailingModifier ?? '',
-            subjectHead: subjHead
+            subjectHead: subjHead,
+            chunkKind: comp.kind ?? ''
           })
         : {category: 'other', field: subjInfo.attributeField || null, unit: '', normalizedValue: valText}
 
@@ -1494,7 +1470,9 @@ export async function extractPreparedFactCandidates(partReading, sessionState = 
         subjInfo.anaphor === 'it' &&
         !cl.hasCorrectionCue &&
         cl.verbLemma !== 'be' &&
-        !['take', 'last', 'cost', 'start', 'begin', 'leave', 'depart', 'open', 'close'].includes(cl.verbLemma)
+        !vProf?.takesExtentOrMeasure &&
+        !vProf?.isScheduleOrMotion &&
+        !vProf?.isCostOrAsset
       if (isExpletiveWeatherOrRemark) return
 
       const isImplicitCorr =
@@ -1690,6 +1668,14 @@ export async function executeSessionRemember(
         ? resolveWireText(call.args.unit)
         : ''
 
+  if (resolved.isOwnerlessRemark) {
+    return {
+      status: 'rejected',
+      reason: 'ownerless-remark-not-personal-fact',
+      origin: 'tool.session-remember'
+    }
+  }
+
   const {subject, field, semanticCategory, role, aliases, value, deltaInfo, matchedExisting, resolutions} = resolved
 
   if (!field || !value) {
@@ -1729,6 +1715,25 @@ export async function executeSessionRemember(
         (semanticSlotGroup(f.field, f.semanticCategory) === targetGroup || lower(f.field) === lower(field))
     ) ??
     null
+
+  // Opus §3.1: `session-remember` may replace an earlier personal fact ONLY when the chunk's owner is the visitor/assistant
+  // (`I`/`my`/visitor's kin/`your`/booking) OR an explicit correction act / openQuestion answer is present!
+  if (
+    previous &&
+    !selectedWmFact &&
+    !resolved.hasVisitorOrAssistantOwner &&
+    !resolved.hasExplicitCorrectionAct &&
+    !sessionState?.openQuestion &&
+    role !== 'booking' &&
+    previous.subject === 'user' &&
+    (!previous.role || previous.aliases?.some(a => /^my\s+/i.test(a)))
+  ) {
+    return {
+      status: 'rejected',
+      reason: 'ownerless-remark-cannot-overwrite-personal-fact',
+      origin: 'tool.session-remember'
+    }
+  }
 
   const mergedAliases = [
     ...new Set(
@@ -1790,6 +1795,11 @@ export async function executeSessionRemember(
     previousValue: previous ? previous.value : null
   }
 
+  const proj = Array.isArray(reading) && reading.length ? projectPartReading(reading) : null
+  const committedStorySentences = proj
+    ? proj.sentences.filter(s => !s.isQuestion && !s.isEntityDeclaration && !(s.negatedSpatialEdges?.length > 0))
+    : []
+
   const updated = Boolean(previous && lower(previous.value) !== lower(value))
   return {
     status: 'found',
@@ -1798,6 +1808,7 @@ export async function executeSessionRemember(
     updated,
     previousValue: previous ? previous.value : null,
     committedFact: factRecord,
+    ...(committedStorySentences.length ? {committedStorySentences} : {}),
     ...(selectedWmFact?.id ? {selectedRef: selectedWmFact.id} : {}),
     ...(retractedPremiseIds.length ? {retractedPremiseIds} : {}),
     originalHints: {subject: subjectHint, field: fieldHint, role: rawRole, value: rawValue, unit: explicitUnit},
@@ -2263,70 +2274,72 @@ export function executeSessionApplyCorrection(call, {sessionState, workingMemory
 async function refineRecallSubslotFromReading(
   field,
   qClauses,
-  qWordsLow,
+  contentWordsLow,
+  proj,
   kb,
   {isBookingRole = false, availableFieldsOnRole = null} = {}
 ) {
-  if (!qWordsLow.length) return field
+  if (!contentWordsLow.length) return field
   const pickBookingSub = sub =>
     !availableFieldsOnRole || availableFieldsOnRole.has(sub) || !availableFieldsOnRole.has(field) ? sub : field
 
-  const contentWords = qWordsLow.filter(w => w.length >= 3 && !CLOSED_CLASS_WORDS.has(w))
-  const hasPrep = p => qClauses.some(cl => cl.complements.some(c => c.marker === p)) || qWordsLow.includes(p)
+  const hasPrep = p =>
+    qClauses.some(cl => cl.complements.some(c => c.marker === p)) ||
+    (p === 'to' && proj.sentences.some(s => s.hasToPrep)) ||
+    (p === 'from' && proj.sentences.some(s => s.hasFromPrep))
 
   if (field === 'preference' || field === 'likes' || !field) {
     if (!isBookingRole) {
-      for (const w of contentWords) {
+      for (const w of contentWordsLow) {
         if (await kb?.isKindOf?.(w, 'vehicle')) return 'vehicle'
       }
     }
-    if (isBookingRole && contentWords.some(w => Object.hasOwn(PRICE_RANGE_TERMS, w) || w === 'price' || w === 'range')) {
-      return pickBookingSub('price_range')
+    if (isBookingRole) {
+      for (const w of contentWordsLow) {
+        if (w === 'price' || (await kb?.classifyPriceTier?.(w))) return pickBookingSub('price_range')
+      }
     }
-    if (isBookingRole && contentWords.some(w => w === 'star' || w === 'stars' || w === 'rating')) {
+    if (isBookingRole && contentWordsLow.some(w => w.startsWith('star'))) {
       return pickBookingSub('stars')
     }
     if (isBookingRole) {
-      for (const w of contentWords) {
+      for (const w of contentWordsLow) {
         if (w === 'cuisine' || (await kb?.isKindOf?.(w, 'food_or_beverage'))) {
           return pickBookingSub('cuisine')
         }
       }
     }
-    if (!isBookingRole && contentWords.some(w => w === 'color' || w === 'colour' || w === 'colors' || w === 'colours')) {
+    if (!isBookingRole && contentWordsLow.some(w => w.startsWith('color') || w.startsWith('colou'))) {
       return 'favorite_color'
     }
     if (!isBookingRole) {
-      for (const w of contentWords) {
-        if (w === 'drink' || w === 'drinks' || w === 'beverage' || w === 'beverages') return 'favorite_drink'
-      }
-      for (const w of contentWords) {
+      for (const w of contentWordsLow) {
         if (await kb?.isKindOf?.(w, 'food_or_beverage')) return 'favorite_food'
       }
     }
   }
   if (isBookingRole && (field === 'location' || field === 'place' || field === 'city')) {
-    if (contentWords.includes('destination') || (hasPrep('to') && !hasPrep('from'))) {
+    if (contentWordsLow.includes('destination') || (hasPrep('to') && !hasPrep('from'))) {
       return pickBookingSub('destination')
     }
-    if (contentWords.includes('departure') || contentWords.includes('origin') || (hasPrep('from') && !hasPrep('to'))) {
+    if (contentWordsLow.includes('departure') || (hasPrep('from') && !hasPrep('to'))) {
       return pickBookingSub('departure')
     }
   }
   if (isBookingRole && (field === 'time' || field === 'schedule')) {
     const verbLemmas = qClauses.map(c => c.verbLemma).filter(Boolean)
-    const asksArrive = contentWords.some(w => w.startsWith('arriv')) || verbLemmas.includes('arrive')
+    const asksArrive = contentWordsLow.some(w => w.startsWith('arriv')) || verbLemmas.includes('arrive')
     const asksLeave =
-      contentWords.some(w => w.startsWith('leav') || w.startsWith('depart')) ||
+      contentWordsLow.some(w => w.startsWith('leav') || w.startsWith('depart')) ||
       verbLemmas.includes('leave') ||
       verbLemmas.includes('depart')
     if (asksArrive && !asksLeave) return pickBookingSub('arrive_by')
     if (asksLeave && !asksArrive) return pickBookingSub('leave_at')
   }
   if (isBookingRole && field === 'quantity') {
-    for (const w of contentWords) {
+    for (const w of contentWordsLow) {
       const u = lookupUnit(w)
-      if (u?.unit === 'person' || (await kb?.isKindOf?.(w, 'occupation')) || w === 'party' || w === 'guests' || w === 'people' || w === 'person') {
+      if (u?.unit === 'person' || (await kb?.isKindOf?.(w, 'person_or_group')) || (await kb?.isKindOf?.(w, 'seat_or_ticket'))) {
         return pickBookingSub('party_size')
       }
     }
@@ -2342,13 +2355,6 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
     role = ''
   }
 
-  // Inspect syntactic nominals in `reading` to distinguish:
-  //   (a) a known unified-store 3rd-person or booking entity ("What is my cousin's job?", "What time did I settle on for the booking?"),
-  //   (b) an UNTOLD personal/1st-person-possessed entity ("What is my aunt's job?", "What kind of car do I drive?"),
-  //   (c) a 1st-person visitor-self query ("What is my job?", "Where do I live?", "What is my hobby?"),
-  //   (d) a NON-PERSONAL open-domain entity never mentioned in `sessionState` ("Where did they film hot tub time machine?",
-  //       "Who does Annie work for Attack on Titan?") -> clean `no_answer` miss, NEVER leaking visitor facts or fabricating
-  //       `"You haven't told me <X>'s work yet."`!
   const allUnified = unifiedActiveFacts(sessionState, kb).filter(f => f.subject === subject)
   let queriedUntoldEntity = ''
   let explicitFirstPersonSelfQuery = false
@@ -2357,21 +2363,17 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
 
   const proj = projectPartReading(reading)
   const qClauses = proj.clauses
-  const qWords = proj.sentences.flatMap(s => s.tokens.map(t => t.text))
-  const qWordsLow = qWords.map(w => w.toLowerCase().replace(/(?:'s|’s)$/u, ''))
-  if (qWordsLow.some(w => FIRST_PERSON.has(w) || SECOND_PERSON.has(w))) {
+  const contentWordsLow = proj.contentWords.map(cw => cw.low.replace(/(?:'s|’s)$/u, ''))
+  if (proj.hasFirstPerson || proj.hasSecondPerson) {
     hasPersonalPronounOrPossessive = true
   }
   if (allUnified.some(f => f.role === 'booking')) {
-    const contentWords = qWordsLow.filter(w => w.length >= 3 && !CLOSED_CLASS_WORDS.has(w))
-    for (const w of contentWords) {
+    for (const w of contentWordsLow) {
       if (
-        w === 'booking' ||
-        w === 'reservation' ||
-        w === 'cuisine' ||
-        Object.hasOwn(PRICE_RANGE_TERMS, w) ||
+        (await kb?.classifyPriceTier?.(w)) ||
         (await kb?.isKindOf?.(w, 'establishment_or_transport')) ||
-        (await kb?.isKindOf?.(w, 'vehicle'))
+        (await kb?.isKindOf?.(w, 'vehicle')) ||
+        (await kb?.verbSemanticProfile?.(w))?.isBookingOrReservation
       ) {
         hasBookingQueryCue = true
         break
@@ -2388,14 +2390,14 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
     }
   }
 
-  if (!role && qWords.length) {
+  if (!role && (contentWordsLow.length > 0 || qClauses.length > 0)) {
     const candidateEntities = allUnified.filter(f => {
       if (!f.role) return false
       const handles = [f.role, ...(f.aliases ?? [])]
       return handles.some(h => {
         const hToks = cleanRoleKey(h).split(/\s+/).filter(Boolean)
         if (!hToks.length) return false
-        return hToks.every(ht => qWordsLow.includes(ht))
+        return hToks.every(ht => contentWordsLow.includes(ht))
       })
     })
     const distinctRoles = [...new Set(candidateEntities.map(f => f.role))]
@@ -2421,23 +2423,20 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
                 isAnaphor: false
               })
               if (pInfo.owner) queriedUntoldEntity = pInfo.owner
-            } else {
-              const cToks = comp.words ?? []
-              if (cToks.length >= 2 && ['my', 'our'].includes(cToks[0].toLowerCase())) {
-                const headL = cToks.at(-1).toLowerCase()
-                const isAttrOrKind =
-                  Object.hasOwn(PERSONAL_ATTRIBUTE_NOUNS, headL) ||
-                  cToks.some(t => /^(?:favourite|favorite)$/i.test(t)) ||
-                  Boolean(await kb?.isKindOf?.(headL, 'vehicle')) ||
-                  Boolean(await kb?.isKindOf?.(headL, 'food_or_beverage'))
-                if (isAttrOrKind) {
-                  explicitFirstPersonSelfQuery = true
-                } else {
-                  queriedUntoldEntity = cToks.slice(1).join(' ')
-                }
-              } else if (cToks.length === 1 && /^[A-Z][\p{L}'-]+$/u.test(cToks[0]) && !WH_WORDS.has(cToks[0].toLowerCase())) {
-                queriedUntoldEntity = cToks[0]
+            } else if (comp.hasFirstPersonPossessive) {
+              const headL = comp.headWordLow || ''
+              const isAttrOrKind =
+                Object.hasOwn(PERSONAL_ATTRIBUTE_NOUNS, headL) ||
+                Boolean(comp.hasFavoriteModifier) ||
+                Boolean(await kb?.isKindOf?.(headL, 'vehicle')) ||
+                Boolean(await kb?.isKindOf?.(headL, 'food_or_beverage'))
+              if (isAttrOrKind) {
+                explicitFirstPersonSelfQuery = true
+              } else if (comp.tailAfterPossessive) {
+                queriedUntoldEntity = comp.tailAfterPossessive
               }
+            } else if (comp.isSingleProperWord) {
+              queriedUntoldEntity = comp.text
             }
           }
         } else {
@@ -2456,20 +2455,16 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
   const availableFieldsOnRole = role
     ? new Set(allUnified.filter(f => f.role && entityMatchesRole(f, role)).map(f => f.field))
     : null
-  const field = await refineRecallSubslotFromReading(rawField, qClauses, qWordsLow, kb, {
+  const field = await refineRecallSubslotFromReading(rawField, qClauses, contentWordsLow, proj, kb, {
     isBookingRole,
     availableFieldsOnRole
   })
 
-  // Non-personal open-domain recall guard:
-  // If `reading` is present and contains ZERO 1st/2nd-person references, ZERO active booking cues,
-  // and ZERO entity matching any known `sessionState` role/alias, abstain cleanly as `no_answer` (`miss`)
-  // instead of returning an unrelated personal fact or fabricating `"You haven't told me <Movie/PublicEntity>'s <field> yet."`!
   const matchesKnownRole = Boolean(
     (role || queriedUntoldEntity) &&
       allUnified.some(f => entityMatchesRole(f, role || queriedUntoldEntity))
   )
-  if (qWords.length > 0 && !hasPersonalPronounOrPossessive && !hasBookingQueryCue && !matchesKnownRole) {
+  if (contentWordsLow.length > 0 && !hasPersonalPronounOrPossessive && !hasBookingQueryCue && !matchesKnownRole) {
     return {
       status: 'miss',
       count: 0,
@@ -2524,8 +2519,8 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
       subject === 'assistant' && field === 'name'
         ? "You haven't given me a personal name yet — I'm vsaLLM."
         : knownFields.length > 0 && cleanRoleLabel && displayField
-          ? `You haven't told me ${targetDesc} yet (only ${knownFields.join(', ')}).`
-          : `You haven't told me ${targetDesc} yet.`
+          ? `I don't know — You haven't told me ${targetDesc} yet (only ${knownFields.join(', ')}).`
+          : `I don't know — You haven't told me ${targetDesc} yet.`
     return {
       status: 'miss',
       count: 0,

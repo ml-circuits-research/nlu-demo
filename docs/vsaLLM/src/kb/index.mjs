@@ -11,6 +11,7 @@ import {
   COMPARATIVE_TABLE,
   lookupUnit,
   comparativeOf,
+  extractComparativeMorph,
   parseNumberToken,
   parseClockTime,
   formatClockMinutes,
@@ -29,11 +30,11 @@ import {
 import {
   lookupComparativeAxis,
   inverseComparativeOf,
+  extractComparativeCandidates,
+  registerComparativeOpposite,
   CURRENCY_LEXICON,
-  PRICE_RANGE_TERMS,
   parseNarrativeTimeAnchor,
   PERSONAL_ATTRIBUTE_NOUNS,
-  KB_FIELD_LEXICAL_CUES,
   indefiniteArticleFor,
   withIndefiniteArticle,
   formatCategoryNounPhrase,
@@ -86,7 +87,6 @@ export {
   parseSpatialComplement,
   describeSpatialVector,
   inferSpatialClosure,
-  PRICE_RANGE_TERMS,
   parseNarrativeTimeAnchor,
   parseNumberToken,
   parseClockTime,
@@ -145,40 +145,46 @@ const KB_FIELD_MAP = Object.freeze({
 
 const CYCLE_NAMES = Object.freeze(['week', 'year', 'day', 'seasons', 'clock'])
 
-// Closed canonical WordNet 3.1 / SOPLang root concepts for `kb.isKindOf` (<= 5 canonical synset roots per schema category)
-const CANONICAL_KIND_ROOTS = Object.freeze({
-  occupation: ['occupation', 'worker', 'professional', 'creator', 'entertainer'],
-  animal: ['animal', 'vertebrate', 'invertebrate'],
-  domestic_animal: ['domestic animal', 'pet'],
-  vehicle: ['conveyance', 'vehicle', 'craft', 'motor vehicle', 'wheeled vehicle'],
-  food_or_beverage: ['food', 'beverage', 'nutrient', 'dish', 'produce'],
-  musical_instrument: ['musical instrument'],
-  establishment_or_transport: ['establishment', 'building', 'public transport', 'conveyance', 'air travel', 'reservation', 'ticket'],
-  place: ['location', 'region', 'administrative district', 'municipality', 'country', 'continent'],
-  clothing: ['clothing', 'garment', 'footwear'],
-  plant: ['plant', 'flora'],
-  container: ['container', 'vessel', 'receptacle'],
-  time_period: ['time period', 'time unit', 'calendar month', 'day of the week'],
-  activity_or_sport: ['sport', 'game', 'pastime', 'hobby', 'handicraft', 'cultivation', 'music', 'dancing'],
-  substance: ['substance', 'matter', 'liquid', 'fluid', 'gas', 'metal', 'furnishing', 'data']
+// Closed tool-schema concept anchors referenced strictly as formal SOPLang `k.words` catalog wire IDs (`Opus §2.4`, `Astra §2`).
+// Domain leaves (`reservation`, `ticket`, `public transport`, `data`, `furnishing`) removed from `establishment_or_transport` and `substance`.
+const CANONICAL_KIND_ROOT_IDS = Object.freeze({
+  occupation: ['k.words.occupation.noun.1', 'k.words.worker.noun.1', 'k.words.professional.noun.1', 'k.words.creator.noun.1', 'k.words.entertainer.noun.1'],
+  animal: ['k.words.animal.noun.1', 'k.words.vertebrate.noun.1', 'k.words.invertebrate.noun.1'],
+  domestic_animal: ['k.words.domestic_animal.noun.1', 'k.words.pet.noun.1'],
+  vehicle: ['k.words.conveyance.noun.1', 'k.words.vehicle.noun.1', 'k.words.craft.noun.1', 'k.words.motor_vehicle.noun.1', 'k.words.wheeled_vehicle.noun.1'],
+  food_or_beverage: ['k.words.food.noun.1', 'k.words.beverage.noun.1', 'k.words.nutrient.noun.1', 'k.words.dish.noun.1', 'k.words.produce.noun.1'],
+  musical_instrument: ['k.words.musical_instrument.noun.1'],
+  establishment_or_transport: ['k.words.establishment.noun.1', 'k.words.building.noun.1', 'k.words.conveyance.noun.1', 'k.words.air_travel.noun.1'],
+  place: ['k.words.location.noun.1', 'k.words.region.noun.1', 'k.words.administrative_district.noun.1', 'k.words.municipality.noun.1', 'k.words.country.noun.1', 'k.words.continent.noun.1'],
+  clothing: ['k.words.clothing.noun.1', 'k.words.garment.noun.1', 'k.words.footwear.noun.1'],
+  plant: ['k.words.plant.noun.1', 'k.words.flora.noun.1'],
+  container: ['k.words.container.noun.1', 'k.words.vessel.noun.1', 'k.words.receptacle.noun.1'],
+  time_period: ['k.words.time_period.noun.1', 'k.words.time_unit.noun.1', 'k.words.calendar_month.noun.1', 'k.words.day_of_the_week.noun.1'],
+  activity_or_sport: ['k.words.sport.noun.1', 'k.words.game.noun.1', 'k.words.pastime.noun.1', 'k.words.hobby.noun.1', 'k.words.handicraft.noun.1', 'k.words.cultivation.noun.1', 'k.words.music.noun.1', 'k.words.dancing.noun.1'],
+  substance: ['k.words.substance.noun.1', 'k.words.matter.noun.1', 'k.words.liquid.noun.1', 'k.words.fluid.noun.1', 'k.words.gas.noun.1', 'k.words.metal.noun.1'],
+  person_or_group: ['k.words.person.noun.1', 'k.words.group.noun.1'],
+  seat_or_ticket: ['k.words.seat.noun.1', 'k.words.ticket.noun.1']
 })
 
-const VERB_GAIN_ROOTS = Object.freeze([
-  'get', 'acquire', 'obtain', 'receive', 'find', 'win', 'make', 'create',
-  'produce', 'gather', 'collect', 'earn', 'save', 'grow', 'catch', 'order'
-])
+// Closed `UNIT_TABLE` physical-scale `+1` positive-pole anchors as formal SOPLang `k.words` catalog wire IDs.
+const SCALE_POSITIVE_POLE_IDS = Object.freeze({
+  duration: ['k.words.long.adjective.1'],
+  length: ['k.words.long.adjective.2', 'k.words.tall.adjective.1', 'k.words.wide.adjective.1', 'k.words.deep.adjective.3', 'k.words.far.adjective.1', 'k.words.large.adjective.1', 'k.words.big.adjective.1', 'k.words.high.adjective.2'],
+  mass: ['k.words.heavy.adjective.1', 'k.words.large.adjective.1', 'k.words.big.adjective.1'],
+  volume: ['k.words.large.adjective.1', 'k.words.big.adjective.1', 'k.words.full.adjective.1'],
+  speed: ['k.words.fast.adjective.1'],
+  age: ['k.words.old.adjective.1'],
+  time: ['k.words.late.adjective.1'],
+  temperature: ['k.words.hot.adjective.1', 'k.words.warm.adjective.1', 'k.words.high.adjective.1'],
+  money: ['k.words.expensive.adjective.1', 'k.words.high.adjective.1'],
+  amount: ['k.words.large.adjective.1', 'k.words.big.adjective.1', 'k.words.high.adjective.1']
+})
 
-const VERB_LOSS_ROOTS = Object.freeze([
-  'give', 'transfer', 'lose', 'spend', 'pay', 'sell', 'consume', 'eat',
-  'drink', 'remove', 'destroy', 'drop', 'break', 'waste', 'burn', 'use'
-])
-
-const VERB_STOCK_ROOTS = Object.freeze(['have', 'own', 'possess', 'hold', 'keep', 'carry', 'start', 'begin'])
-
-const VERB_SCHEDULE_ROOTS = Object.freeze([
-  'begin', 'end', 'start', 'finish', 'stop', 'open', 'close',
-  'schedule', 'happen', 'occur', 'meet', 'gather', 'leave', 'arrive'
-])
+const PRICE_POLE_IDS = Object.freeze({
+  cheap: 'k.words.cheap.adjective.1',
+  moderate: 'k.words.moderate.adjective.1',
+  expensive: 'k.words.expensive.adjective.1'
+})
 
 const VERB_MEASURE_SUPERSENSES = Object.freeze([
   'verb.motion', 'verb.possession', 'verb.consumption', 'verb.stative', 'verb.creation', 'verb.competition'
@@ -187,6 +193,11 @@ const VERB_MEASURE_SUPERSENSES = Object.freeze([
 const META_OR_RELATIONAL_SUPERSENSES = Object.freeze([
   'noun.Tops', 'noun.relation', 'noun.communication', 'noun.cognition'
 ])
+
+function lemmaFromWireId(wireId) {
+  const m = /^k\.words\.([a-z0-9_-]+)\.(?:noun|verb|adjective|adverb)\.\d+$/i.exec(String(wireId ?? ''))
+  return m ? m[1].replace(/_/g, ' ').toLowerCase() : ''
+}
 
 export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
   const cs = commonsense ?? emptyCommonsense()
@@ -369,7 +380,33 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       sensesCache.set(clean, allSenses)
     }
     if (!pos) return allSenses
+    if (pos === 'adjective' || pos === 'adj') {
+      return allSenses.filter(s => !s.fields?.pos || s.fields.pos === 'adjective' || s.fields.pos === 'adj')
+    }
     return allSenses.filter(s => !s.fields?.pos || s.fields.pos === pos)
+  }
+
+  const resolvedRootTermsCache = new Map()
+  async function resolveCanonicalKindTargets(rootConcept) {
+    if (resolvedRootTermsCache.has(rootConcept)) return resolvedRootTermsCache.get(rootConcept)
+    const ids = CANONICAL_KIND_ROOT_IDS[rootConcept] ?? []
+    const targetIds = new Set(ids)
+    const targetTerms = new Set()
+    for (const id of ids) {
+      const seedLemma = lemmaFromWireId(id)
+      if (!seedLemma) continue
+      const res = await find(seedLemma, 'knowledge.language')
+      const matchedRec = (res?.records ?? []).find(r => r.id === id)
+      if (matchedRec?.fields?.word) {
+        targetTerms.add(normalizeTerm(matchedRec.fields.word))
+      } else {
+        targetTerms.add(seedLemma)
+      }
+    }
+    if (!targetTerms.size && !ids.length) targetTerms.add(normalizeTerm(rootConcept))
+    const resolved = {targetIds, targetTerms}
+    resolvedRootTermsCache.set(rootConcept, resolved)
+    return resolved
   }
 
   function isSubkindInCs(term, targetSet, maxHops = 3) {
@@ -403,8 +440,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     if (kindOfCache.has(cacheKey)) return kindOfCache.get(cacheKey)
 
     const compute = async () => {
-      const targets = new Set(CANONICAL_KIND_ROOTS[rootConcept] ?? [normalizeTerm(rootConcept)])
-      if (targets.has(clean)) return true
+      const {targetIds, targetTerms: targets} = await resolveCanonicalKindTargets(rootConcept)
 
       if (rootConcept === 'time_period') {
         if (await isCycleMember(clean)) return true
@@ -425,7 +461,8 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         }
       }
 
-      if (rootConcept === 'animal' || rootConcept === 'domestic_animal') {
+      // Astra §2: `k.animals.animal` ONLY satisfies `'animal'`, NEVER `'domestic_animal'`!
+      if (rootConcept === 'animal') {
         const genRes = await find(clean, 'knowledge.general')
         if (
           (genRes?.records ?? []).some(
@@ -443,39 +480,62 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         if (nounSenses.some(s => Number(s.fields?.n ?? 1) <= 2 && s.fields?.supersense === 'noun.location')) {
           return true
         }
-        // Guard lowercase common words whose primary WordNet sense is non-locative ("march", "table", "apple")
+        // Guard lowercase common words whose primary WordNet sense is non-locative ("march", "mood", "table", "apple")
         const primaryNonLoc =
           !isCapitalized &&
           nounSenses.length > 0 &&
           nounSenses[0].fields?.supersense &&
           nounSenses[0].fields.supersense !== 'noun.location'
-        if (!primaryNonLoc) {
-          const plRes = await find(clean, 'knowledge.places')
-          const hasPlaceRec = (plRes?.records ?? []).some(r => {
-            if (!r.type?.startsWith('k.city-records.') && !r.type?.startsWith('k.geo.')) return false
-            const recName = normalizeTerm(r.fields?.name || r.fields?.city || r.fields?.country)
-            return recName === clean
-          })
-          if (hasPlaceRec) return true
-        }
+        if (primaryNonLoc) return false
+        const plRes = await find(clean, 'knowledge.places')
+        const hasPlaceRec = (plRes?.records ?? []).some(r => {
+          if (!r.type?.startsWith('k.city-records.') && !r.type?.startsWith('k.geo.')) return false
+          const recName = normalizeTerm(r.fields?.name || r.fields?.city || r.fields?.country)
+          return recName === clean
+        })
+        if (hasPlaceRec) return true
       }
 
+      // Consult `knowledge.language` (`k.words.*.sense`) BEFORE checking root membership (`Astra §2`: never return before catalog lookup!)
       const senses = await lookupWordNetSenses(clean, {pos})
+      if (senses.some(s => targetIds.has(s.id))) {
+        if (rootConcept === 'substance') massWordSet.add(clean)
+        return true
+      }
       const primarySense = senses[0] ?? null
       const primarySS = primarySense?.fields?.supersense || ''
 
-      if (rootConcept === 'occupation' && senses.length > 0 && primarySS && primarySS !== 'noun.person') {
+      if (rootConcept === 'person_or_group') {
+        if (senses.some(s => Number(s.fields?.n ?? 1) <= 2 && s.fields?.supersense === 'noun.animal')) return false
+        if (senses.length > 0 && primarySS && primarySS !== 'noun.person' && primarySS !== 'noun.group') return false
+      }
+      const NON_OCCUPATION_SUPERSENSES = new Set([
+        'noun.artifact', 'noun.food', 'noun.plant', 'noun.location', 'noun.time',
+        'noun.substance', 'noun.Tops', 'noun.quantity', 'noun.attribute', 'noun.feeling', 'noun.state', 'noun.event'
+      ])
+      if (rootConcept === 'occupation' && senses.length > 0 && primarySS && NON_OCCUPATION_SUPERSENSES.has(primarySS)) {
         return false
       }
       if (rootConcept === 'vehicle' && (senses.length === 0 || (primarySS && primarySS !== 'noun.artifact'))) {
-        if (!isSubkindInCs(clean, new Set(['car', 'motor vehicle', 'wheeled vehicle', 'conveyance']), 2)) {
+        if (!isSubkindInCs(clean, targets, 2)) {
           return false
         }
       }
-      if (rootConcept === 'animal' && senses.some(s => Number(s.fields?.n ?? 1) <= 2 && s.fields?.supersense === 'noun.animal')) {
-        return true
+      if (rootConcept === 'animal' || rootConcept === 'domestic_animal') {
+        if (senses.length > 0 && primarySS && primarySS !== 'noun.animal') return false
+        if (rootConcept === 'animal' && senses.some(s => Number(s.fields?.n ?? 1) <= 2 && s.fields?.supersense === 'noun.animal')) {
+          return true
+        }
       }
       if (rootConcept === 'food_or_beverage') {
+        if (
+          senses.length > 0 &&
+          Number(senses[0].fields?.n ?? 1) === 1 &&
+          senses[0].fields?.supersense === 'noun.animal' &&
+          !senses.slice(0, 2).some(s => s.fields?.supersense === 'noun.food')
+        ) {
+          return false
+        }
         if (senses.some(s => Number(s.fields?.n ?? 1) <= 2 && s.fields?.supersense === 'noun.food')) return true
         if (senses.some(s => /\b(?:eater of|eats no\b|dietary law)/i.test(String(s.fields?.gloss ?? '')))) return true
       }
@@ -521,12 +581,18 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         const curSenses = cur === clean ? senses : await lookupWordNetSenses(cur, {pos})
         const nextCandidates = []
 
-        for (const s of curSenses.slice(0, cur === clean && rootConcept === 'occupation' ? 1 : 3)) {
+        const maxSensesAtHop =
+          rootConcept === 'occupation' ||
+          rootConcept === 'person_or_group' ||
+          rootConcept === 'animal' ||
+          rootConcept === 'domestic_animal'
+            ? 1
+            : 3
+        for (const s of curSenses.slice(0, maxSensesAtHop)) {
           if (
             rootConcept === 'occupation' &&
-            cur === clean &&
             s.fields?.supersense &&
-            s.fields.supersense !== 'noun.person'
+            NON_OCCUPATION_SUPERSENSES.has(s.fields.supersense)
           ) {
             continue
           }
@@ -538,7 +604,8 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
           ) {
             continue
           }
-          for (const key of ['is_a', 'kind_of']) {
+          const parentKeys = rootConcept === 'person_or_group' || rootConcept === 'occupation' ? ['is_a'] : ['is_a', 'kind_of']
+          for (const key of parentKeys) {
             const rawParents = s.fields?.[key]
             const arr = Array.isArray(rawParents) ? rawParents : rawParents ? [rawParents] : []
             for (const p of arr) {
@@ -680,7 +747,8 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     return ans
   }
 
-  // 5. Verb Valency & State-Transfer Polarity Profile (`knowledge.procedures` + `knowledge.language`)
+  // 5. Verb Valency & State-Transfer Polarity Profile strictly from `knowledge.procedures` (`k.verbnet.member` + `k.actions`) & `knowledge.language` (`k.words.sense`).
+  // ZERO hardcoded open-class verb lists!
   async function verbSemanticProfile(rawVerb) {
     const clean = normalizeTerm(rawVerb)
     if (!clean) {
@@ -694,7 +762,9 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         isPossessionOrKeeping: false,
         impliesVehicleObject: false,
         isBookingOrReservation: false,
-        isResidenceOrLocation: false
+        isResidenceOrLocation: false,
+        isCostOrAsset: false,
+        isEpistemicOrBelief: false
       }
     }
     if (verbProfileCache.has(clean)) return verbProfileCache.get(clean)
@@ -704,19 +774,33 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
 
     const actionRecs = []
     const verbActSet = new Set()
+    const vnEffects = new Set()
+    const vnPreds = new Set()
+    const vnRoles = new Set()
+    const vnPreps = new Set()
     const supersenses = new Set()
     let primarySupersense = ''
-    const hypernyms = new Set(forms)
     const glosses = []
+
+    const addMany = (set, raw) => {
+      for (const x of Array.isArray(raw) ? raw : raw ? [raw] : []) {
+        const nx = String(x ?? '').trim().toLowerCase()
+        if (nx) set.add(nx)
+      }
+    }
 
     for (const f of forms) {
       const pRes = await find(f, 'knowledge.procedures')
       for (const r of pRes?.records ?? []) {
-        if (r.type === 'k.actions.action' && normalizeTerm(r.fields?.name) === f) {
+        if (r.type === 'k.verbnet.member' && normalizeTerm(r.fields?.word) === f) {
+          addMany(vnEffects, r.fields?.effect)
+          addMany(vnPreds, r.fields?.predicates)
+          addMany(vnRoles, r.fields?.roles)
+          addMany(vnPreps, r.fields?.preps)
+        } else if (r.type === 'k.actions.action' && normalizeTerm(r.fields?.name) === f) {
           actionRecs.push(r.fields)
         } else if (r.type === 'k.actions.similar' && normalizeTerm(r.fields?.name) === f && r.fields?.action) {
           const targetAct = normalizeTerm(r.fields.action)
-          hypernyms.add(targetAct)
           const tRes = await find(targetAct, 'knowledge.procedures')
           for (const tr of tRes?.records ?? []) {
             if (tr.type === 'k.actions.action' && normalizeTerm(tr.fields?.name) === targetAct) {
@@ -736,28 +820,6 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
           supersenses.add(ss)
         }
         if (s.fields?.gloss) glosses.push(String(s.fields.gloss))
-        for (const k of ['is_a', 'kind_of']) {
-          const v = s.fields?.[k]
-          for (const p of Array.isArray(v) ? v : v ? [v] : []) {
-            const np = normalizeTerm(p)
-            if (np) hypernyms.add(np)
-          }
-        }
-      }
-    }
-
-    // Expand 1 extra hop of WordNet verb `is_a` so hyponyms (`donate -> give`, `purchase -> buy -> get`, `consume -> eat`) reach canonical roots
-    for (const h of [...hypernyms].slice(0, 10)) {
-      if (forms.includes(h)) continue
-      const hSenses = await lookupWordNetSenses(h, {pos: 'verb'})
-      for (const hs of hSenses.slice(0, 2)) {
-        for (const k of ['is_a', 'kind_of']) {
-          const v = hs.fields?.[k]
-          for (const p of Array.isArray(v) ? v : v ? [v] : []) {
-            const np = normalizeTerm(p)
-            if (np) hypernyms.add(np)
-          }
-        }
       }
     }
 
@@ -766,11 +828,6 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     const groups = new Set(actionRecs.map(a => normalizeTerm(a.group)).filter(Boolean))
     const joinedGloss = glosses.join(' | ').toLowerCase()
 
-    const hasRoot = list => list.some(r => hypernyms.has(r))
-
-    // Polarity delta classification:
-    // Note: `buy` has `holds: 'add', money: 'remove'` (acquires item -> +1), whereas `spend`/`pay` has `money: 'remove'` without `holds: 'add'` (-1),
-    // and `share`/`donate`/`remove` has `verbActSet` `remove`/`send` or `VERB_LOSS_ROOTS` (-1).
     let polarityDelta = 0
     let deltaRole = null
 
@@ -780,20 +837,32 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       (moneyVals.has('remove') && !holdsVals.has('add')) ||
       verbActSet.has('remove') ||
       verbActSet.has('send') ||
-      forms.some(f => VERB_LOSS_ROOTS.includes(f)) ||
-      (/\b(?:divide|portion|give out|distribute)\b/.test(joinedGloss) && forms.includes('share'))
+      (vnEffects.has('transfer_out') && !vnEffects.has('transfer_in') && primarySupersense !== 'verb.motion') ||
+      (primarySupersense === 'verb.consumption' && vnEffects.has('consumption'))
 
     const explicitGain =
-      holdsVals.has('add') ||
-      moneyVals.has('add') ||
-      forms.some(f => VERB_GAIN_ROOTS.includes(f)) ||
-      (!explicitPureLoss && (verbActSet.has('add') || verbActSet.has('make') || hasRoot(VERB_GAIN_ROOTS)))
+      !explicitPureLoss &&
+      (holdsVals.has('add') ||
+        moneyVals.has('add') ||
+        verbActSet.has('add') ||
+        verbActSet.has('make') ||
+        (vnEffects.has('transfer_in') &&
+          !vnEffects.has('transfer_out') &&
+          (supersenses.has('verb.possession') || supersenses.has('verb.competition') || supersenses.has('verb.contact'))) ||
+        (vnEffects.has('creation') && ['verb.creation', 'verb.change', 'verb.social'].includes(primarySupersense) && !vnEffects.has('possession_stock')))
 
-    const explicitLoss = explicitPureLoss || (!explicitGain && hasRoot(VERB_LOSS_ROOTS))
+    const explicitLoss =
+      explicitPureLoss ||
+      (!explicitGain &&
+        vnEffects.has('consumption') &&
+        !vnEffects.has('possession_stock') &&
+        !vnEffects.has('transfer_in'))
+
     const explicitStock =
       !explicitGain &&
       !explicitLoss &&
-      (holdsVals.has('set') || forms.some(f => VERB_STOCK_ROOTS.includes(f)) || hasRoot(VERB_STOCK_ROOTS))
+      (holdsVals.has('set') ||
+        (vnEffects.has('possession_stock') && ['verb.possession', 'verb.stative'].includes(primarySupersense)))
 
     if (explicitLoss) {
       polarityDelta = -1
@@ -808,39 +877,55 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
 
     const isPreferenceOrEnjoyment =
       primarySupersense === 'verb.emotion' ||
-      (verbActSet.has('pick') && supersenses.has('verb.emotion')) ||
-      (/\b(?:pleasure|enjoyment|like better|fondness)\b/.test(joinedGloss) && supersenses.has('verb.emotion'))
+      (vnEffects.has('preference_emotion') && supersenses.has('verb.emotion'))
+
+    const isCostOrAsset =
+      vnEffects.has('cost_asset') ||
+      moneyVals.size > 0 ||
+      vnRoles.has('asset') ||
+      vnPreds.has('cost') ||
+      vnPreds.has('has_value')
+
+    const isEpistemicOrBelief =
+      vnPreds.has('think') ||
+      vnPreds.has('believe') ||
+      (primarySupersense === 'verb.cognition' && vnEffects.has('epistemic_belief') && !vnEffects.has('transfer_in'))
 
     const takesExtentOrMeasure =
       !isPreferenceOrEnjoyment &&
       (polarityDelta !== 0 ||
-        VERB_MEASURE_SUPERSENSES.some(ss => supersenses.has(ss)) ||
-        hasRoot(['measure', 'be', 'last', 'take', 'stay', 'wait', 'sleep', 'work']))
+        vnEffects.has('measure_extent') ||
+        vnRoles.has('extent') ||
+        VERB_MEASURE_SUPERSENSES.some(ss => supersenses.has(ss)))
 
     const isScheduleOrMotion =
       groups.has('move') ||
+      primarySupersense === 'verb.motion' ||
       supersenses.has('verb.motion') ||
-      hasRoot(VERB_SCHEDULE_ROOTS)
+      vnEffects.has('motion_schedule') ||
+      vnPreds.has('co-temporal')
 
     const isPossessionOrKeeping =
       holdsVals.has('set') ||
       holdsVals.has('add') ||
-      supersenses.has('verb.possession') ||
-      hasRoot(['have', 'own', 'keep', 'adopt', 'raise'])
+      vnEffects.has('possession_stock') ||
+      supersenses.has('verb.possession')
 
     const impliesVehicleObject =
-      actionRecs.some(a => normalizeTerm(a.tool) === 'car' || (Array.isArray(a.object) && a.object.includes('car'))) ||
-      (supersenses.has('verb.motion') && /\b(?:operate or control a vehicle|in a vehicle)\b/.test(joinedGloss))
+      actionRecs.some(a => Boolean(a.tool) && supersenses.has('verb.motion')) ||
+      (supersenses.has('verb.motion') && vnPreds.has('utilize') && vnPreds.has('motion'))
 
     const isBookingOrReservation =
-      hasRoot(['schedule']) ||
-      /\b(?:reserve|reservation|lodging|take one's meals|dine|eat dinner|have supper|in advance|hold back or set aside)\b/.test(
-        joinedGloss
-      )
+      /\b(?:reserve|reservation|lodging|in advance)\b/.test(joinedGloss) ||
+      (vnEffects.has('cost_asset') && vnRoles.has('beneficiary') && supersenses.has('verb.cognition'))
 
     const isResidenceOrLocation =
-      /\b(?:inhabitant|reside|dwell|populate|situated|located|park a vehicle)\b/.test(joinedGloss) ||
-      hasRoot(['populate', 'reside', 'dwell', 'inhabit', 'stay', 'meet', 'study'])
+      vnPreds.has('reside') ||
+      (vnPreds.has('has_location') && ['verb.stative', 'verb.change'].includes(primarySupersense))
+
+    const isConsumptionOrDining =
+      primarySupersense === 'verb.consumption' ||
+      vnEffects.has('consumption')
 
     const profile = Object.freeze({
       lemma: primaryLemma,
@@ -852,24 +937,166 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       isPossessionOrKeeping,
       impliesVehicleObject,
       isBookingOrReservation,
-      isResidenceOrLocation
+      isResidenceOrLocation,
+      isCostOrAsset,
+      isEpistemicOrBelief,
+      isConsumptionOrDining,
+      vnEffects: Object.freeze([...vnEffects]),
+      vnPreds: Object.freeze([...vnPreds]),
+      vnRoles: Object.freeze([...vnRoles]),
+      vnPreps: Object.freeze([...vnPreps])
     })
     verbProfileCache.set(clean, profile)
     return profile
   }
 
+  // 5b. Dynamic Adjective Comparative & Physical Scale Orientation via `k.words.*.adjective.*` SOPLang wires
+  let scalePolesPromise = null
+  const scalePoleMap = new Map() // scale -> { up: Set<string>, down: Set<string> }
+  const pricePoleMap = new Map() // word -> 'cheap' | 'moderate' | 'expensive'
+
+  async function ensureScaleAndPricePoles() {
+    if (scalePolesPromise) return scalePolesPromise
+    scalePolesPromise = (async () => {
+      for (const [scale, ids] of Object.entries(SCALE_POSITIVE_POLE_IDS)) {
+        const up = new Set()
+        const down = new Set()
+        for (const id of ids) {
+          const seed = lemmaFromWireId(id)
+          if (!seed) continue
+          up.add(seed)
+          const senses = await lookupWordNetSenses(seed, {pos: 'adjective'})
+          const exactSense = senses.find(s => s.id === id) ?? senses[0] ?? null
+          const targetSenses = exactSense ? [exactSense] : []
+          for (const s of targetSenses) {
+            for (const oppKey of ['opposite', 'near_opposite']) {
+              for (const opp of Array.isArray(s.fields?.[oppKey]) ? s.fields[oppKey] : s.fields?.[oppKey] ? [s.fields[oppKey]] : []) {
+                const no = normalizeTerm(opp)
+                if (no && no !== seed) {
+                  down.add(no)
+                  registerComparativeOpposite(seed, no)
+                }
+              }
+            }
+          }
+          for (const csAnt of cs.antonymsOf?.(seed) ?? []) {
+            const na = normalizeTerm(csAnt)
+            if (na && na !== seed) {
+              down.add(na)
+              registerComparativeOpposite(seed, na)
+            }
+          }
+        }
+        scalePoleMap.set(scale, {up, down})
+      }
+
+      for (const [tier, id] of Object.entries(PRICE_POLE_IDS)) {
+        const seed = lemmaFromWireId(id)
+        if (!seed) continue
+        pricePoleMap.set(seed, tier)
+        const senses = await lookupWordNetSenses(seed, {pos: 'adjective'})
+        for (const s of senses.slice(0, 3)) {
+          for (const syn of Array.isArray(s.fields?.synonym) ? s.fields.synonym : s.fields?.synonym ? [s.fields.synonym] : []) {
+            const ns = normalizeTerm(syn)
+            if (ns && !pricePoleMap.has(ns)) pricePoleMap.set(ns, tier)
+          }
+        }
+      }
+      // Also include direct adjective opposites of `expensive` -> `cheap` and `cheap` -> `expensive`
+      for (const [baseWord, invTier] of [['expensive', 'cheap'], ['cheap', 'expensive']]) {
+        const senses = await lookupWordNetSenses(baseWord, {pos: 'adjective'})
+        for (const s of senses.slice(0, 3)) {
+          for (const opp of Array.isArray(s.fields?.opposite) ? s.fields.opposite : s.fields?.opposite ? [s.fields.opposite] : []) {
+            const no = normalizeTerm(opp)
+            if (no && !pricePoleMap.has(no)) pricePoleMap.set(no, invTier)
+          }
+        }
+        for (const csAnt of cs.antonymsOf?.(baseWord) ?? []) {
+          const na = normalizeTerm(csAnt)
+          if (na && !pricePoleMap.has(na)) pricePoleMap.set(na, invTier)
+        }
+      }
+    })()
+    return scalePolesPromise
+  }
+
+  async function warmComparativeTerm(rawWord) {
+    const clean = normalizeTerm(rawWord)
+    if (!clean) return null
+    await ensureScaleAndPricePoles()
+    const cands = extractComparativeCandidates(clean)
+    for (const c of cands) {
+      const adjSenses = await lookupWordNetSenses(c, {pos: 'adjective'})
+      for (const s of adjSenses.slice(0, 4)) {
+        for (const oppKey of ['opposite', 'near_opposite']) {
+          for (const opp of Array.isArray(s.fields?.[oppKey]) ? s.fields[oppKey] : s.fields?.[oppKey] ? [s.fields[oppKey]] : []) {
+            const no = normalizeTerm(opp)
+            if (no && no !== c) registerComparativeOpposite(c, no)
+          }
+        }
+      }
+      for (const csAnt of cs.antonymsOf?.(c) ?? []) {
+        const na = normalizeTerm(csAnt)
+        if (na && na !== c) registerComparativeOpposite(c, na)
+      }
+    }
+    return lookupComparativeAxis(rawWord)
+  }
+
+  async function resolveScaleComparative(rawWord) {
+    const k = normalizeTerm(rawWord)
+    if (!k) return null
+    const closedHit = comparativeOf(k)
+    if (closedHit) return closedHit
+    const morph = extractComparativeMorph(k)
+    if (!morph) return null
+    await warmComparativeTerm(k)
+
+    let way = null
+    const scales = []
+    for (const [scale, poles] of scalePoleMap.entries()) {
+      const isUp = morph.baseCandidates.some(b => poles.up.has(b))
+      const isDown = morph.baseCandidates.some(b => poles.down.has(b))
+      if (isUp) {
+        if (!way) way = 'up'
+        scales.push(scale)
+      } else if (isDown) {
+        if (!way) way = 'down'
+        scales.push(scale)
+      }
+    }
+    if (way && scales.length) {
+      return {
+        label: k,
+        way,
+        scales: [...new Set(scales)],
+        ...(morph.superlative ? {superlative: true} : {})
+      }
+    }
+    return null
+  }
+
+  async function classifyPriceTier(rawWord) {
+    const clean = normalizeTerm(rawWord)
+    if (!clean || grammar.CLOSED_CLASS_WORDS.has(clean)) return null
+    await ensureScaleAndPricePoles()
+    for (const cand of [clean, ...extractComparativeCandidates(clean)]) {
+      if (pricePoleMap.has(cand)) return pricePoleMap.get(cand)
+    }
+    return null
+  }
+
   // 6. Relational Noun Concept Mapping (`kb.relationConceptOf`) via `KB_FIELD_MAP` + `knowledge.language`
   async function relationConceptOf(rawTerm) {
     const clean = normalizeTerm(rawTerm)
-    if (!clean) return null
+    if (!clean || grammar.CLOSED_CLASS_WORDS.has(clean)) return null
     if (relationConceptCache.has(clean)) return relationConceptCache.get(clean)
 
     const compute = async () => {
       const forms = [...new Set([clean, ...termForms(clean, lemmatiseWord)].map(normalizeTerm).filter(Boolean))]
       for (const [fieldId, keys] of Object.entries(KB_FIELD_MAP)) {
         if (fieldId === 'kb.other') continue
-        const cues = KB_FIELD_LEXICAL_CUES[fieldId]
-        if (forms.some(f => keys.includes(f) || (cues && cues.has(f) && !grammar.CLOSED_CLASS_WORDS.has(f)))) {
+        if (forms.some(f => keys.includes(f))) {
           const concept = fieldId.slice(3)
           return Object.freeze({concept, kbField: fieldId, rel: keys[0]})
         }
@@ -879,6 +1106,17 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       for (const s of senses.slice(0, 3)) {
         const w = normalizeTerm(s.fields?.word)
         const syns = (Array.isArray(s.fields?.synonym) ? s.fields.synonym : s.fields?.synonym ? [s.fields.synonym] : []).map(normalizeTerm)
+        const parents = [
+          ...(Array.isArray(s.fields?.is_a) ? s.fields.is_a : s.fields?.is_a ? [s.fields.is_a] : []),
+          ...(Array.isArray(s.fields?.kind_of) ? s.fields.kind_of : s.fields?.kind_of ? [s.fields.kind_of] : [])
+        ].map(normalizeTerm)
+        const relatedPool = new Set([w, ...syns, ...parents])
+        for (const [fieldId, keys] of Object.entries(KB_FIELD_MAP)) {
+          if (fieldId === 'kb.other') continue
+          if (keys.some(k => relatedPool.has(k))) {
+            return Object.freeze({concept: fieldId.slice(3), kbField: fieldId, rel: keys[0]})
+          }
+        }
         const gloss = String(s.fields?.gloss ?? '').toLowerCase()
         if (w === 'opposite' || w === 'antonym' || syns.includes('antonym') || syns.includes('opposite') || /\bopposite meaning\b/.test(gloss)) {
           return Object.freeze({concept: 'antonym', kbField: 'kb.other', rel: 'antonym_of'})
@@ -1002,16 +1240,19 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
 
     const candidateKeys = KB_FIELD_MAP[normField] ?? [normField.slice(3)]
     const values = []
+    const holders = []
     const citations = new Set()
 
     for (const rec of batchResult.records) {
       const f = rec.fields ?? {}
+      const recVals = []
       for (const k of candidateKeys) {
         if (f[k] !== undefined && f[k] !== '' && f[k] !== null) {
           const arr = Array.isArray(f[k]) ? f[k] : [f[k]]
           for (const v of arr) {
             const sv = String(v).trim()
             if (sv && !values.includes(sv)) values.push(sv)
+            if (sv && !recVals.includes(sv)) recVals.push(sv)
           }
           if (rec.source) citations.add(rec.source)
         }
@@ -1019,11 +1260,20 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       if (f.rel && f.object && (f.polarity === undefined || Number(f.polarity) > 0)) {
         if (candidateKeys.includes(f.rel) || (normField === 'kb.habitat' && f.rel === 'at_loc')) {
           const sv = String(f.object).trim()
-          if (sv && !values.includes(sv)) {
-            values.push(sv)
-            if (rec.source) citations.add(rec.source)
-          }
+          if (sv && !values.includes(sv)) values.push(sv)
+          if (sv && !recVals.includes(sv)) recVals.push(sv)
+          if (rec.source) citations.add(rec.source)
         }
+      }
+      if (recVals.length > 0 && rec.id && !holders.some(h => h.id === rec.id)) {
+        const periodOrCtx = String(f.birth_year || f.period || f.country || f.birthplace || '').trim()
+        holders.push({
+          id: rec.id,
+          name: String(f.name || queryTerm || '').trim(),
+          values: recVals,
+          ...(periodOrCtx ? {qualifier: periodOrCtx} : {}),
+          source: rec.source || ''
+        })
       }
     }
 
@@ -1031,6 +1281,9 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       return {status: 'miss', field: normField, values: [], citations: [], body: ''}
     }
 
+    const isMultiEntityHolder =
+      holders.length > 1 &&
+      new Set(holders.map(h => `${h.values[0]}|${h.qualifier || ''}`)).size > 1
     const subj = queryTerm ? queryTerm[0].toUpperCase() + queryTerm.slice(1) : 'It'
     const articleSubj = formatSubjectWithArticle(queryTerm, {cs, looksPluralFn: looksPlural, isMassFn})
     const joined =
@@ -1040,7 +1293,15 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
           ? `${values[0]} and ${values[1]}`
           : `${values.slice(0, -1).join(', ')} and ${values.at(-1)}`
     let body = `${subj}: ${joined}.`
-    if (normField === 'kb.capital') body = `The capital of ${subj} is ${joined}.`
+    if (isMultiEntityHolder && (normField === 'kb.other' || normField === 'kb.population' || normField === 'kb.country')) {
+      const desc = holders.map(h => {
+        const v0 = normField === 'kb.population' && Number.isFinite(Number(h.values[0]))
+          ? Number(h.values[0]).toLocaleString('en-US')
+          : h.values.slice(0, 2).join(', ')
+        return h.qualifier && !v0.includes(h.qualifier) ? `${v0} (${h.qualifier})` : v0
+      })
+      body = `Multiple records match ${subj}: ${desc.join('; ')}.`
+    } else if (normField === 'kb.capital') body = `The capital of ${subj} is ${joined}.`
     else if (normField === 'kb.country') body = `${subj} is in ${joined}.`
     else if (normField === 'kb.population') body = `The population of ${subj} is ${Number(values[0]).toLocaleString('en-US')}.`
     else if (normField === 'kb.habitat') body = `${articleSubj} ${looksPlural(queryTerm) ? 'live' : 'lives'} in ${joined}.`
@@ -1078,6 +1339,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       field: normField,
       subject: queryTerm,
       values,
+      ...(isMultiEntityHolder ? {multiHolder: true, holders} : {}),
       ...(quantity ? {quantity} : {}),
       citations: [...citations],
       body
@@ -1108,14 +1370,15 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
   }
 
   // Classify a candidate told-fact value phrase into its semantic category & preferred session field
-  // strictly via `knowledgeBase` SOPLang wires (cycles, WordNet hypernyms/supersenses, procedures verb profiles, currencies, units).
+  // strictly via `knowledgeBase` SOPLang wires (cycles, WordNet hypernyms/supersenses, VerbNet/procedures profiles, currencies, units).
+  // ZERO hardcoded open-class verb/noun lists!
   async function classifyValueSemantics(
     rawValue,
-    {marker = '', verbLemma = '', trailingModifier = '', subjectHead = ''} = {}
+    {marker = '', verbLemma = '', trailingModifier = '', subjectHead = '', chunkKind = ''} = {}
   ) {
     const raw = String(rawValue ?? '').trim()
     if (!raw) return {category: 'unknown', field: null}
-    const cKey = valueSemCacheKey(raw, {marker, verbLemma, trailingModifier, subjectHead})
+    const cKey = `${valueSemCacheKey(raw, {marker, verbLemma, trailingModifier, subjectHead})}|${chunkKind}`
     if (valueSemCache.has(cKey)) return valueSemCache.get(cKey)
 
     const rememberSem = res => {
@@ -1133,8 +1396,8 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     const mLow = String(marker ?? '').trim().toLowerCase()
     const rawVLow = String(verbLemma ?? '').trim().toLowerCase()
     const vForms = rawVLow ? baseForms(rawVLow) : []
-    const hasVerb = arr => vForms.some(f => arr.includes(f))
-    const vProf = rawVLow ? await verbSemanticProfile(rawVLow) : null
+    const isCopulaBe = vForms.includes('be')
+    const vProf = rawVLow && !isCopulaBe ? await verbSemanticProfile(rawVLow) : null
     const modLow = String(trailingModifier ?? '').trim().toLowerCase()
     const sHeadLow = normalizeTerm(subjectHead)
     const attrFieldFromSubj =
@@ -1183,10 +1446,6 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         (await isCycleMember(parts.at(-1), 'year')))
     if (
       (await isCycleMember(dayTok, 'week')) ||
-      dayTok === 'weekday' ||
-      dayTok === 'weekdays' ||
-      dayTok === 'weekend' ||
-      dayTok === 'weekends' ||
       isWeekdayPlusDaypart ||
       isMonthDate
     ) {
@@ -1202,7 +1461,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       })
     }
 
-    // 3. Age ("7 years old", "<N> years" + trailing modifier "old", or "turned <N>", or "age is <N>")
+    // 3. Age ("7 years old", "<N> years" + trailing modifier "old", or "age is <N>", or VerbNet change-of-state + bare age)
     const combinedForAge = modLow === 'old' && !/\bold\b/i.test(stripped) ? `${stripped} old` : stripped
     const qty = parseQuantityPhrase(combinedForAge)
     if (qty?.isAge || qty?.scale === 'age') {
@@ -1215,7 +1474,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         quantity: qty
       })
     }
-    if (hasVerb(['turn']) || attrFieldFromSubj === 'age') {
+    if (attrFieldFromSubj === 'age' || (vForms.includes('turn') && !mLow)) {
       const bareAge = parseNumberToken(low)
       if (bareAge !== null && Number.isInteger(bareAge) && bareAge >= 1 && bareAge <= 125) {
         return rememberSem({
@@ -1261,9 +1520,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     if (
       qty &&
       isAmbiguousPound &&
-      (vProf?.polarityDelta === -1 ||
-        hasVerb(['cost', 'earn', 'save', 'buy', 'owe', 'borrow', 'charge']) ||
-        ['money', 'price', 'cost', 'budget', 'rent', 'fee', 'salary'].includes(attrFieldFromSubj ?? ''))
+      (vProf?.polarityDelta === -1 || vProf?.isCostOrAsset || attrFieldFromSubj === 'money')
     ) {
       const moneyQty = {...qty, unit: 'pound', plural: 'pounds', scale: 'money', baseUnit: 'gbp', canonicalValue: qty.value}
       return rememberSem({
@@ -1277,8 +1534,9 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     }
 
     // 5. Duration ("40 minutes", "1 hour 15 minutes", "two nights")
+    // Note: "paddled for 40 minutes" is `duration` (never `stay`), whereas `unit === 'night'` or residence/lodging verb (`vProf.isResidenceOrLocation && !isScheduleOrMotion`) is `stay`!
     if (qty?.scale === 'duration') {
-      const field = hasVerb(['stay']) || qty.unit === 'night' ? 'stay' : 'duration'
+      const field = qty.unit === 'night' || (vForms.includes('stay')) ? 'stay' : 'duration'
       return rememberSem({
         category: 'duration',
         field,
@@ -1292,13 +1550,11 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     // 6. Other physical measure or discrete quantity ("14 km", "3.5 kg", "4 liters", "5 pears", "12 people", "3 dogs", "two tortoises")
     if (qty && (qty.unit || qty.countNoun)) {
       const unitOut = qty.unit || singularUnitOfCountNoun(qty.countNoun)
-      // Counted animals in possession/keeping clauses ("I have 3 dog", "two tortoises") denote the `pet` slot with `unit: unitOut`!
       if (
         !qty.unit &&
         unitOut &&
-        unitOut !== 'person' &&
-        unitOut !== 'child' &&
-        (!vProf || vProf.isPossessionOrKeeping || hasVerb(['be'])) &&
+        !(await isKindOf(unitOut, 'person_or_group')) &&
+        (!vProf || vProf.isPossessionOrKeeping || isCopulaBe) &&
         (await isKindOf(unitOut, 'animal'))
       ) {
         return rememberSem({
@@ -1321,12 +1577,15 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     }
 
     // 7. Occupation / work ("baker", "an architect", "civil engineer", "works as a <NP>")
+    // Chunk-role homograph guard: interjection/adjective `modifier` chunks (like `"Okay great."`) are NEVER occupations!
+    const isNonNominalModifier = Boolean(chunkKind && chunkKind !== 'nominal')
     const headWord = parts.at(-1) || low
     if (
       attrFieldFromSubj === 'work' ||
-      (mLow === 'as' && hasVerb(['work', 'earn', 'serve', 'train', 'practice', 'practise', 'act', 'teach'])) ||
-      (await isKindOf(low, 'occupation')) ||
-      (parts.length <= 3 && !grammar.CLOSED_CLASS_WORDS.has(headWord) && (await isKindOf(headWord, 'occupation')))
+      (!isNonNominalModifier &&
+        ((mLow === 'as' && Boolean(rawVLow) && !isCopulaBe) ||
+          (await isKindOf(low, 'occupation')) ||
+          (parts.length <= 3 && !grammar.CLOSED_CLASS_WORDS.has(headWord) && (await isKindOf(headWord, 'occupation')))))
     ) {
       return rememberSem({category: 'work', field: 'work', unit: '', compatibleFields: ['work'], normalizedValue: stripped})
     }
@@ -1335,9 +1594,10 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     const subjIsAnimal = sHeadLow && !Object.hasOwn(PERSONAL_ATTRIBUTE_NOUNS, sHeadLow) && (await isKindOf(sHeadLow, 'animal'))
     if (
       attrFieldFromSubj === 'pet' ||
-      (!mLow && (hasVerb(['be']) || !rawVLow) && subjIsAnimal) ||
-      (!mLow &&
-        (vProf?.isPossessionOrKeeping || hasVerb(['be'])) &&
+      (!isNonNominalModifier && !mLow && (isCopulaBe || !rawVLow) && subjIsAnimal) ||
+      (!isNonNominalModifier &&
+        !mLow &&
+        (vProf?.isPossessionOrKeeping || isCopulaBe) &&
         ((await isKindOf(low, 'animal')) || (parts.length <= 3 && (await isKindOf(headWord, 'animal')))))
     ) {
       return rememberSem({category: 'pet', field: 'pet', unit: '', compatibleFields: ['pet'], normalizedValue: stripped})
@@ -1346,54 +1606,38 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     // 8b. Vehicle ("I drive a mercedes", "My car is a Volvo")
     const subjIsVehicle = sHeadLow && (await isKindOf(sHeadLow, 'vehicle'))
     if (
-      (!mLow && (hasVerb(['be']) || !rawVLow) && subjIsVehicle) ||
-      (!mLow &&
+      (!isNonNominalModifier && !mLow && (isCopulaBe || !rawVLow) && subjIsVehicle) ||
+      (!isNonNominalModifier &&
+        !mLow &&
         (vProf?.impliesVehicleObject ||
-          ((vProf?.isPossessionOrKeeping || hasVerb(['be']) || !rawVLow) &&
+          ((vProf?.isPossessionOrKeeping || isCopulaBe || !rawVLow) &&
             ((await isKindOf(low, 'vehicle')) || (parts.length <= 3 && (await isKindOf(headWord, 'vehicle')))))))
     ) {
       return rememberSem({category: 'vehicle', field: 'vehicle', unit: '', compatibleFields: ['vehicle'], normalizedValue: stripped})
     }
 
-    // 9. Place / location ("Ghent", "Turku", "Passau", "level B2", "floor 3", "platform 4", "room 204")
+    // 9. Place / location ("Ghent", "Turku", "Passau", "level B2", "floor 3", "platform 6", "room 204")
     if (
       attrFieldFromSubj === 'city' ||
       attrFieldFromSubj === 'location' ||
-      /^(?:level|floor|platform|gate|room|bay|deck|zone|terminal|aisle|hall|ward|track)\s+[a-z0-9-]+$/i.test(stripped) ||
-      (await isKindOf(stripped, 'place')) ||
-      ((mLow === 'in' || mLow === 'at' || mLow === 'from' || vProf?.isResidenceOrLocation) &&
+      (!isNonNominalModifier && isEntityDesignator(stripped) && (!mLow || ['on', 'at', 'in', 'from', 'to'].includes(mLow))) ||
+      (!isNonNominalModifier && (await isKindOf(stripped, 'place'))) ||
+      (!isNonNominalModifier &&
+        (mLow === 'in' || mLow === 'at' || mLow === 'from' || vProf?.isResidenceOrLocation) &&
         /^[A-Z][\p{L}'-]+(?:\s+[A-Z][\p{L}'-]+)*$/u.test(stripped) &&
         !(await isCycleMember(low)))
     ) {
-      const field =
-        vProf?.isResidenceOrLocation || hasVerb(['live', 'reside', 'study', 'base']) || attrFieldFromSubj === 'city'
-          ? 'city'
-          : 'location'
+      const field = vProf?.isResidenceOrLocation || attrFieldFromSubj === 'city' ? 'city' : 'location'
       return rememberSem({category: 'place', field, unit: '', compatibleFields: ['place', 'location', 'city'], normalizedValue: stripped})
     }
 
-    // 10. Preference / likes ("I prefer green tea", "My favorite drink is espresso", "I love jazz")
-    if (
-      attrFieldFromSubj === 'preference' ||
-      (!mLow && vProf?.isPreferenceOrEnjoyment && !hasVerb(['enjoy']))
-    ) {
-      return rememberSem({
-        category: 'preference',
-        field: 'preference',
-        unit: '',
-        compatibleFields: ['preference', 'likes'],
-        normalizedValue: stripped
-      })
-    }
-
-    // 11. Hobby ("My hobby is cycling", "enjoys beekeeping", "plays water polo")
+    // 10. Hobby vs Preference ("My hobby is cycling", "enjoys beekeeping", "plays water polo", "I prefer green tea")
+    const isActivityOrInstrument =
+      !isNonNominalModifier &&
+      ((await isKindOf(low, 'activity_or_sport')) || (await isKindOf(low, 'musical_instrument')))
     if (
       attrFieldFromSubj === 'hobby' ||
-      (!mLow &&
-        (hasVerb(['enjoy']) ||
-          ((await isKindOf(low, 'activity_or_sport')) &&
-            hasVerb(['do', 'keep', 'play', 'practice', 'practise', 'collect'])) ||
-          ((await isKindOf(low, 'musical_instrument')) && hasVerb(['play', 'practice', 'practise']))))
+      (!mLow && isActivityOrInstrument && (Boolean(rawVLow) && !isCopulaBe))
     ) {
       return rememberSem({
         category: 'hobby',
@@ -1403,11 +1647,27 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         normalizedValue: stripped
       })
     }
+    if (
+      attrFieldFromSubj === 'preference' ||
+      (!mLow && vProf?.isPreferenceOrEnjoyment)
+    ) {
+      const prefField =
+        attrFieldFromSubj === 'preference' && sHeadLow && (await isKindOf(sHeadLow, 'food_or_beverage'))
+          ? 'favorite_food'
+          : 'preference'
+      return rememberSem({
+        category: 'preference',
+        field: prefField,
+        unit: '',
+        compatibleFields: ['preference', 'likes', 'favorite_food', 'favorite_drink', 'favorite_color', 'favorite_music'],
+        normalizedValue: stripped
+      })
+    }
 
     // 12. Personal name ("My name is Kofi", "Call me Nora")
     if (
       attrFieldFromSubj === 'name' ||
-      (hasVerb(['call', 'name']) && /^[A-Z][\p{L}'-]+(?:\s+[A-Z][\p{L}'-]+)?$/u.test(stripped))
+      (Boolean(rawVLow) && !isCopulaBe && !mLow && vProf?.vnPreds?.includes('characterize') && /^[A-Z][\p{L}'-]+(?:\s+[A-Z][\p{L}'-]+)?$/u.test(stripped))
     ) {
       return rememberSem({category: 'name', field: 'name', unit: '', compatibleFields: ['name'], normalizedValue: stripped})
     }
@@ -1913,25 +2173,92 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     return null
   }
 
-  function questionMatchesKbField(fieldId, words = []) {
+  // KB-grounded `knowledge-get` field guard (`Opus §3.7`):
+  // Verifies that the question's typed content/verb concepts match the requested `KB_FIELD_MAP` schema field
+  // strictly via `knowledgeBase` (`k.words.sense` synonyms, 1–2 hop `is_a`/`kind_of`, `k.verbnet`/`k.actions` predicates — ZERO word lists!).
+  async function questionMatchesKbField(fieldId, proj = null) {
     const normField = fieldId.startsWith('kb.') ? fieldId : 'kb.' + fieldId
     if (normField === 'kb.other') return true
-    const cues = KB_FIELD_LEXICAL_CUES[normField]
-    if (!cues) return true
-    for (const rawW of words) {
-      const w = normalizeTerm(rawW)
-      if (!w) continue
-      if (cues.has(w)) return true
-      for (const lem of lemmatiseWord(w)) {
-        if (cues.has(normalizeTerm(lem))) return true
+    const targetKeys = KB_FIELD_MAP[normField]
+    if (!targetKeys || !proj) return true
+
+    const qLemmas = [...new Set((proj.contentLemmas ?? []).map(normalizeTerm).filter(Boolean))]
+    const vLemmas = [...new Set((proj.verbMentions ?? []).map(v => normalizeTerm(v.lemma)).filter(Boolean))]
+    const allLemmas = [...new Set([...qLemmas, ...vLemmas])]
+    if (!allLemmas.length) return true
+
+    const targetSet = new Set()
+    for (const rawKey of targetKeys) {
+      const nk = normalizeTerm(rawKey)
+      if (!nk) continue
+      targetSet.add(nk)
+      for (const bf of baseForms(nk)) targetSet.add(normalizeTerm(bf))
+      const lem = normalizeTerm(lemmatiseWord(nk, 'NOUN') || lemmatiseWord(nk, 'VERB') || nk)
+      if (lem) targetSet.add(lem)
+    }
+    const sents = proj.sentences ?? []
+    const whWords = sents.map(s => s.whWord).filter(Boolean)
+    const howDegrees = sents.map(s => s.howDegree).filter(Boolean)
+    const hasTemporalSeqPrep = sents.some(s => Boolean(s.hasAfterPrep || s.hasBeforePrep))
+
+    if (normField === 'kb.next' && hasTemporalSeqPrep) return true
+
+    // 1. Direct `relationConceptOf` & 1–2 hop WordNet 3.1 `k.words.sense` (`synonym`, `is_a`, `kind_of`) against `targetSet`
+    for (const lem of allLemmas) {
+      if (targetSet.has(lem)) return true
+      const rc = await relationConceptOf(lem)
+      if (rc?.kbField === normField) return true
+
+      if (normField === 'kb.currency') {
+        if (Object.hasOwn(CURRENCY_LEXICON, lem) || cs.lookupCurrency?.(lem, 'direction.in')) return true
+        const shared = await commonHypernymOf([lem, 'currency'])
+        if (shared && shared.depth >= 4) return true
       }
-      if (
-        normField === 'kb.currency' &&
-        (Object.hasOwn(CURRENCY_LEXICON, w) || cs.lookupCurrency?.(w, 'direction.in'))
-      ) {
+
+      const senses = await lookupWordNetSenses(lem)
+      for (const s of senses.slice(0, 3)) {
+        const hop1 = [
+          ...(Array.isArray(s.fields?.synonym) ? s.fields.synonym : s.fields?.synonym ? [s.fields.synonym] : []),
+          ...(Array.isArray(s.fields?.is_a) ? s.fields.is_a : s.fields?.is_a ? [s.fields.is_a] : []),
+          ...(Array.isArray(s.fields?.kind_of) ? s.fields.kind_of : s.fields?.kind_of ? [s.fields.kind_of] : [])
+        ].map(normalizeTerm).filter(Boolean)
+        if (hop1.some(h => targetSet.has(h))) return true
+        for (const p of hop1.slice(0, 2)) {
+          const pSenses = await lookupWordNetSenses(p)
+          for (const ps of pSenses.slice(0, 1)) {
+            const hop2 = [
+              ...(Array.isArray(ps.fields?.synonym) ? ps.fields.synonym : ps.fields?.synonym ? [ps.fields.synonym] : []),
+              ...(Array.isArray(ps.fields?.is_a) ? ps.fields.is_a : ps.fields?.is_a ? [ps.fields.is_a] : [])
+            ].map(normalizeTerm).filter(Boolean)
+            if (hop2.some(h => targetSet.has(h))) return true
+          }
+        }
+      }
+    }
+
+    // 2. VerbNet 3.4 (`k.verbnet.member`) + SOPLang `isKindOf` structural equivalences
+    // Exclude copula `'be'` from VerbNet location/consumption matching (`'be'` carries `has_location` in VerbNet 3.4)
+    const nonCopulaVerbs = vLemmas.filter(v => v !== 'be')
+    const nonCopulaProfiles = await Promise.all(nonCopulaVerbs.map(v => verbSemanticProfile(v)))
+    if (normField === 'kb.eats') {
+      if (nonCopulaProfiles.some(vp => vp.isConsumptionOrDining)) return true
+      for (const lem of qLemmas) {
+        if (await isKindOf(lem, 'food_or_beverage')) return true
+      }
+    } else if (normField === 'kb.habitat') {
+      if (nonCopulaProfiles.some(vp => vp.isResidenceOrLocation) && (whWords.includes('where') || qLemmas.length >= 1)) {
+        return true
+      }
+    } else if (normField === 'kb.population') {
+      if (howDegrees.includes('many') && nonCopulaProfiles.some(vp => vp.isResidenceOrLocation)) {
+        return true
+      }
+    } else if (normField === 'kb.country') {
+      if (whWords.includes('where') && !whWords.includes('when') && nonCopulaVerbs.every((_, idx) => nonCopulaProfiles[idx]?.isResidenceOrLocation)) {
         return true
       }
     }
+
     return false
   }
 
@@ -1951,15 +2278,18 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     isDemonymOrOrigin,
     verbSemanticProfile,
     relationConceptOf,
+    questionMatchesKbField,
     isGenericTopNoun,
     peekIsGenericTopNoun,
     isMetaOrRelationalNoun,
     comparativeOf,
+    warmComparativeTerm,
+    resolveScaleComparative,
+    classifyPriceTier,
     lookupComparativeAxis,
     inverseComparativeOf,
     classifyValueSemantics,
     peekCachedValueSemantics,
-    questionMatchesKbField,
     antonymsOf,
     hypernymPathsOf,
     commonHypernymOf,
