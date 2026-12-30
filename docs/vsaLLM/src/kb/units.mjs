@@ -198,6 +198,23 @@ export function parseQuantityPhrase(raw) {
   if (plainNum !== null) {
     return {value: plainNum, unit: '', scale: 'amount', canonicalValue: plainNum, baseUnit: '', raw: s}
   }
+  // Counted noun phrase ("3 apples", "six pears") — discrete count (`scale: 'amount'`)
+  const tail = tokens.at(-1)
+  if (tail && /^[a-z]{2,}$/.test(tail) && tail !== 'am' && tail !== 'pm') {
+    const numPart = tokens.slice(0, -1).join(' ')
+    const n = parseNumberToken(numPart)
+    if (n !== null) {
+      return {
+        value: n,
+        unit: '',
+        countNoun: tail,
+        scale: 'amount',
+        canonicalValue: n,
+        baseUnit: 'count',
+        raw: s
+      }
+    }
+  }
   return null
 }
 

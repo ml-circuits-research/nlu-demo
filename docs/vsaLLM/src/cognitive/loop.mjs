@@ -10,7 +10,7 @@
 //   6. Update (`sessionState` committed after each part; full exchange appended to `history`)
 
 import {encodeCircuit} from '../vsa/encoder.mjs'
-import {summarizeTurnMetrics} from '../vsa/metrics.mjs'
+import {computeExplanatoryCoverage, summarizeTurnMetrics, spansOverlap} from '../vsa/metrics.mjs'
 import {readVisitorMessage, buildPartInputWires} from './reading.mjs'
 import {createEmptySessionState, createEmptyHistory, buildSessionStateWires} from './state.mjs'
 import {buildWorkingMemory} from './working-memory.mjs'
@@ -20,7 +20,7 @@ import {factSlotKey} from '../tools/session-facts.mjs'
 export function encodePartForDecision(config, sessionState, history, partReading, workingMemory) {
   const stateWires = buildSessionStateWires(sessionState, history, config.labels)
   const registerWires = stateWires.filter(w => w.type === 'vm.value')
-  const partInput = buildPartInputWires(partReading, sessionState?.turnIndex ?? 0)
+  const partInput = buildPartInputWires(partReading)
   const summaryWires = workingMemory?.summaryWires ?? []
   const selectableWmWires = workingMemory?.selectableWires ?? []
 
@@ -47,11 +47,16 @@ export function encodePartForDecision(config, sessionState, history, partReading
 // of the same visitor message (e.g. "Yes. So which was longer?") see the updated facts!
 export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcomes, reasonState, turnIndex}) {
   let facts = [...(prevState?.facts ?? [])]
-  let pendingOffer = prevState?.pendingOffer ?? null
+  let pendingOffers = Array.isArray(prevState?.pendingOffers)
+    ? [...prevState.pendingOffers]
+    : prevState?.pendingOffer
+      ? [prevState.pendingOffer]
+      : []
   let openQuestion = prevState?.openQuestion ?? null
   let knowledgeFocus = prevState?.knowledgeFocus ?? null
   let talk = {...(prevState?.talk ?? {})}
   const priorValues = []
+  const resolvedQuestions = []
 
   for (let i = 0; i < partOutcomes.length; i++) {
     const call = partCalls[i]
@@ -66,6 +71,7 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
       facts.push(cf)
       // Close an ask-field open question ONLY if this fact answers the asked field
       if (openQuestion?.kind === 'ask-field' && openQuestion.field === cf.field) {
+        resolvedQuestions.push({questionId: openQuestion.id, resolvedOption: cf.value, turn: turnIndex})
         openQuestion = null
         talk.askedQuestion = false
       }
@@ -83,15 +89,21 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
     }
 
     if (out.closeOffer) {
-      pendingOffer = null
-      if (openQuestion?.kind === 'confirm-correction') {
+      if (out.closedOfferSummary && pendingOffers.length > 1) {
+        pendingOffers = pendingOffers.filter(o => o.summary !== out.closedOfferSummary)
+      } else {
+        pendingOffers = []
+      }
+      if (openQuestion?.kind === 'confirm-correction' && pendingOffers.length === 0) {
         openQuestion = null
         talk.askedQuestion = false
       }
     }
 
     if (out.pendingOffer) {
-      pendingOffer = out.pendingOffer
+      const nextOff = out.pendingOffer
+      pendingOffers = pendingOffers.filter(o => o.summary !== nextOff.summary)
+      pendingOffers.push(nextOff)
     }
     if (out.openQuestion) {
       openQuestion = out.openQuestion
@@ -101,37 +113,66 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
     }
     if (out.talkUpdate) {
       talk = {...talk, ...out.talkUpdate}
-      // Do NOT overwrite an open confirmation question created earlier in the same part unless closed!
-      if (!out.openQuestion && openQuestion && openQuestion.turn === turnIndex) {
+      // Preserve an open question created earlier unless explicitly closed or replaced!
+      if (!out.openQuestion && openQuestion) {
         talk.askedQuestion = true
         talk.lastQuestion = openQuestion.text
       }
     }
-    // Close a clarification question when a subsequent turn resolves one of its offered candidates
+
+    // Close a clarification question ONLY when one of its offered candidate options is resolved or explicitly cancelled!
     if (
       openQuestion &&
       openQuestion.turn < turnIndex &&
       openQuestion.kind === 'clarification' &&
-      (call?.type === 'tool.reason-render' || call?.type === 'tool.session-remember' || call?.type === 'tool.knowledge-get') &&
-      out.status === 'found'
+      !out.openQuestion
     ) {
-      openQuestion = null
-      talk.askedQuestion = false
+      const opts = Array.isArray(openQuestion.options) ? openQuestion.options : []
+      const itemTexts = [
+        out.reply ?? '',
+        out.subject ?? '',
+        out.role ?? '',
+        ...(Array.isArray(out.items)
+          ? out.items.map(it =>
+              typeof it === 'string'
+                ? it
+                : [it?.subject, it?.role, it?.value, it?.answer].filter(Boolean).join(' ')
+            )
+          : [])
+      ].filter(Boolean)
+
+      const matchedOpt = opts.find(opt => itemTexts.some(txt => spansOverlap(opt, txt)))
+      const explicitlyCancelled =
+        call?.type === 'tool.dialog-say' &&
+        ['act.farewell', 'act.apology'].includes(String(call.args?.act ?? ''))
+
+      if (matchedOpt && out.status === 'found') {
+        resolvedQuestions.push({questionId: openQuestion.id, resolvedOption: matchedOpt, turn: turnIndex})
+        openQuestion = null
+        talk.askedQuestion = false
+      } else if (explicitlyCancelled) {
+        resolvedQuestions.push({questionId: openQuestion.id, resolvedOption: 'cancelled', turn: turnIndex})
+        openQuestion = null
+        talk.askedQuestion = false
+      }
     }
   }
 
+  const pendingOffer = pendingOffers.at(-1) ?? null
   return {
     nextState: {
       ...prevState,
       turnIndex,
       facts,
       pendingOffer,
+      pendingOffers,
       openQuestion,
       knowledgeFocus,
       reasonState,
       talk
     },
-    priorValues
+    priorValues,
+    resolvedQuestions
   }
 }
 
@@ -168,13 +209,15 @@ export async function runCognitiveTurn({
   sessionState = createEmptySessionState(),
   history = createEmptyHistory(),
   enableDeduction = true,
-  maxStepsPerPart = 8,
+  maxCallsPerPart = 8,
+  maxStepsPerPart = null,
   policyOrigin = null
 } = {}) {
   if (!policy) throw Error('runCognitiveTurn requires a policy instance (no bypass permitted)')
   if (!reader) throw Error('runCognitiveTurn requires a syntacticChunker reader')
   if (!config) throw Error('runCognitiveTurn requires a compiled vsaLLM menu config')
 
+  const effectiveMaxCalls = maxStepsPerPart !== null ? maxStepsPerPart : maxCallsPerPart
   const turnStart = performance.now()
   const turnIndex = sessionState.turnIndex ?? history.length
 
@@ -185,8 +228,10 @@ export async function runCognitiveTurn({
   const allCalls = []
   const allOutcomes = []
   const allStepMetrics = []
+  const partCoverages = []
   const partTraces = []
   const allPriorValues = []
+  const allResolvedQuestions = []
   const allCitations = new Set()
   const explicitSegments = []
   const receiptSegments = []
@@ -196,6 +241,7 @@ export async function runCognitiveTurn({
 
   for (let pIdx = 0; pIdx < readResult.parts.length; pIdx++) {
     const partReading = readResult.parts[pIdx]
+    const partFocusBefore = currentState.knowledgeFocus
 
     // Step 2 · Retrieval <-> Step 3 · Deduction
     const wmStart = performance.now()
@@ -212,7 +258,7 @@ export async function runCognitiveTurn({
     const stepper = policy.begin({
       reading: partReading,
       inputWires: encoded.allVisibleWires,
-      focus: currentState.knowledgeFocus,
+      focus: partFocusBefore,
       workingMemory: wm,
       partIndex: pIdx
     })
@@ -222,8 +268,10 @@ export async function runCognitiveTurn({
     const partStepTraces = []
     const batchStore = new Map()
     let reasonState = currentState.reasonState
+    let stopReason = 'max-calls-reached'
 
-    for (let stepNum = 1; stepNum <= maxStepsPerPart; stepNum++) {
+    // Separate `effectiveMaxCalls` (up to 8 executed tool calls) from the 9th `STOP` step!
+    for (let stepNum = 1; stepNum <= effectiveMaxCalls + 1; stepNum++) {
       // Step 4 · Decision (`vsaLLM`)
       const decStart = performance.now()
       const decision = stepper(encoded.enc, {
@@ -241,6 +289,7 @@ export async function runCognitiveTurn({
       }
 
       if (decision.stop) {
+        stopReason = 'model-stop'
         partStepTraces.push({
           step: stepNum,
           action: 'STOP',
@@ -251,7 +300,13 @@ export async function runCognitiveTurn({
         break
       }
 
+      if (stepNum > effectiveMaxCalls) {
+        stopReason = 'max-calls-reached'
+        break
+      }
+
       if (decision.missingSlot) {
+        stopReason = 'missing-slot'
         const rejOutcome = {
           status: 'rejected',
           reason: `missing-slot:${decision.missingSlot.type}.${decision.missingSlot.slot}`,
@@ -300,6 +355,7 @@ export async function runCognitiveTurn({
       })
       currentState = stepUpdate.nextState
       allPriorValues.push(...stepUpdate.priorValues)
+      allResolvedQuestions.push(...(stepUpdate.resolvedQuestions ?? []))
 
       partCalls.push(decision.call)
       partOutcomes.push(execRes.outcome)
@@ -324,13 +380,28 @@ export async function runCognitiveTurn({
       })
 
       if (execRes.outcome.status === 'rejected') {
-        if (partOutcomes.filter(o => o.status === 'rejected').length >= 2) break
+        if (partOutcomes.filter(o => o.status === 'rejected').length >= 2) {
+          stopReason = 'repeated-rejection'
+          break
+        }
       }
     }
 
     currentState = {...currentState, reasonState}
     allCalls.push(...partCalls)
     allOutcomes.push(...partOutcomes)
+
+    const partCov = computeExplanatoryCoverage({
+      reading: partReading,
+      calls: partCalls,
+      inputWires: encoded.allVisibleWires,
+      focus: partFocusBefore,
+      workingMemory: wm
+    })
+    partCoverages.push({
+      ...partCov,
+      hadFocus: Boolean(partFocusBefore?.term || (typeof partFocusBefore === 'string' && partFocusBefore.trim()))
+    })
 
     const {explicitReply, receiptReply} = classifyPartReplies(partCalls, partOutcomes)
     if (explicitReply) explicitSegments.push(explicitReply)
@@ -340,6 +411,8 @@ export async function runCognitiveTurn({
     partTraces.push({
       partIndex: pIdx,
       words: encoded.partInput.words,
+      stopReason,
+      coverage: partCov,
       workingMemory: {
         rounds: wm.rounds,
         deductionEnabled: wm.deductionEnabled,
@@ -355,17 +428,19 @@ export async function runCognitiveTurn({
   }
 
   const chosenSegments = explicitSegments.length ? explicitSegments : receiptSegments
-  const replyText =
-    chosenSegments.join(' ').trim() ||
-    (policy.untrained
+  const joinedReply = chosenSegments.join(' ').trim()
+  // Never synthesize a fake abstention ("I don't have enough evidence...") on a bare silent STOP!
+  const replyStatus = joinedReply ? 'answered' : 'unanswered'
+  const replyText = joinedReply
+    ? joinedReply
+    : policy.untrained
       ? '[Untrained bootstrap policy: no verbalizing tool selected before STOP.]'
-      : "I don't have enough evidence to answer that yet.")
+      : ''
 
   const turnMetrics = summarizeTurnMetrics(allStepMetrics, {
     reading: readResult.fullReading,
     calls: allCalls,
-    inputWires: partTraces.length ? [] : [],
-    focus: currentState.knowledgeFocus
+    partCoverages
   })
 
   const totalMs = Number((performance.now() - turnStart).toFixed(3))
@@ -378,6 +453,7 @@ export async function runCognitiveTurn({
     visitorText: readResult.text,
     reading: readResult.fullReading,
     replyText,
+    replyStatus,
     calls: allCalls,
     outcomes: allOutcomes.map(o => ({
       status: o.status,
@@ -389,6 +465,7 @@ export async function runCognitiveTurn({
     citations: [...allCitations],
     openQuestionAfter: finalState.openQuestion,
     pendingOfferAfter: finalState.pendingOffer,
+    resolvedQuestions: allResolvedQuestions,
     priorValues: allPriorValues,
     partTraces,
     metrics: turnMetrics,

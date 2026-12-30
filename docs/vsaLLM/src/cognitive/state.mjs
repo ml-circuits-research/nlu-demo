@@ -12,6 +12,7 @@ export function createEmptySessionState() {
     facts: [],
     openQuestion: null,
     pendingOffer: null,
+    pendingOffers: [],
     knowledgeFocus: null,
     reasonState: emptyReasonState(),
     talk: {
@@ -63,13 +64,20 @@ export function buildSessionStateWires(sessionState, history, labels) {
     }
   }
 
-  // 2. Role-scoped session facts (e.g. stay in Riga=two nights, stay in Oslo=five nights, sister's city=Bergen, train schedule=seven)
-  const roleValuesSeen = new Set()
+  // 2. Role-scoped session facts sorted canonically by slot handle so stateWires is invariant to turn order!
+  const roleEntries = []
   for (const entry of factsMap.values()) {
     if (!entry.role && entry.subject === 'user') continue
-    const subjRef = entry.subject === 'assistant' ? 'party.assistant' : 'party.user'
     if (!labels.field.includes(entry.field)) continue
     const safeId = `talk.role.${entry.subject}.${entry.field}.${handle(entry.role || 'self')}`
+    roleEntries.push({entry, safeId})
+  }
+  roleEntries.sort((a, b) => (a.safeId < b.safeId ? -1 : a.safeId > b.safeId ? 1 : 0))
+
+  const roleValuesSeen = new Set()
+  const canonicalRoles = []
+  for (const {entry, safeId} of roleEntries) {
+    const subjRef = entry.subject === 'assistant' ? 'party.assistant' : 'party.user'
     wires.push(
       wire(
         safeId,
@@ -84,13 +92,16 @@ export function buildSessionStateWires(sessionState, history, labels) {
     )
     if (entry.role && !roleValuesSeen.has(entry.role.toLowerCase())) {
       roleValuesSeen.add(entry.role.toLowerCase())
+      canonicalRoles.push(entry.role)
     }
   }
 
   // 3. Dialogue & open-question context wire (`talk.context`)
   const t = sessionState?.talk ?? {}
   const openQ = sessionState?.openQuestion ?? null
-  const pendingOffer = sessionState?.pendingOffer ?? null
+  const hasOffers =
+    Boolean(sessionState?.pendingOffer) ||
+    (Array.isArray(sessionState?.pendingOffers) && sessionState.pendingOffers.length > 0)
   const hasQuestion = Boolean(openQ || t.askedQuestion)
   const askedField = openQ?.field ?? (hasQuestion ? t.lastField : null)
   const rs = ensureReasonState(sessionState?.reasonState)
@@ -100,7 +111,7 @@ export function buildSessionStateWires(sessionState, history, labels) {
 
   const slots = [
     atom('askedQuestion', hasQuestion ? 'yes' : 'no'),
-    atom('hasOpenOffer', pendingOffer ? 'yes' : 'no'),
+    atom('hasOpenOffer', hasOffers ? 'yes' : 'no'),
     atom('premiseCount', String(premiseCount)),
     atom('hasKnowledgeFocus', kf?.term ? 'yes' : 'no'),
     ...(assistantNamed ? [atom('assistantNamed', 'yes')] : [])
@@ -136,10 +147,9 @@ export function buildSessionStateWires(sessionState, history, labels) {
     }
   }
   let roleIdx = 0
-  for (const rName of roleValuesSeen) {
+  for (const orig of canonicalRoles) {
     if (roleIdx >= 4) break
-    const orig = [...factsMap.values()].find(e => e.role?.toLowerCase() === rName)?.role
-    if (orig) pushRegister('register.role.' + roleIdx++, orig)
+    pushRegister('register.role.' + roleIdx++, orig)
   }
   if (openQ?.text) {
     pushRegister('register.open.question', openQ.text)

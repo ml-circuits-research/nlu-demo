@@ -4,7 +4,7 @@
 // Browser-bundleable: zero node: imports, zero diagram/proof-graph logic.
 
 import {canonicalTerm, termForms, normalizeTerm, emptyCommonsense} from '../kb/commonsense.mjs'
-import {parseQuantityPhrase, convertQuantity, humanizeQuantity, humanizeNumber} from '../kb/units.mjs'
+import {parseQuantityPhrase, parseNumberToken, convertQuantity, humanizeQuantity, humanizeNumber} from '../kb/units.mjs'
 import {ANAPHOR_WORDS} from '../kb/grammar.mjs'
 
 export const WEIGHT_VALUES = Object.freeze({
@@ -850,8 +850,17 @@ export function computeReasonCalc(opRaw, aRaw, bRaw) {
     return {ok: true, op, value: diff, unit: 'minute', text: fmtMinutes(diff)}
   }
   if (op === 'time_add') {
-    const oa = parseClockOrDuration(aRaw)
-    const ob = parseClockOrDuration(bRaw)
+    let oa = parseClockOrDuration(aRaw)
+    let ob = parseClockOrDuration(bRaw)
+    // When adding a duration to a clock time and the second operand was bound as a bare number
+    // (e.g. "begins at 10:20 and lasts 25 minutes" -> a="10:20", b="25"), interpret bare integer as minutes.
+    if (oa?.kind === 'clock' && !ob) {
+      const bareB = parseNumberToken(bRaw)
+      if (bareB !== null && Number.isFinite(bareB)) ob = {kind: 'duration', minutes: bareB}
+    } else if (ob?.kind === 'clock' && !oa) {
+      const bareA = parseNumberToken(aRaw)
+      if (bareA !== null && Number.isFinite(bareA)) oa = {kind: 'duration', minutes: bareA}
+    }
     if (oa?.kind === 'clock' && ob?.kind === 'duration') {
       const total = oa.minutes + ob.minutes
       return {ok: true, op, value: total, unit: 'clock', text: fmtClock(total, oa.use12h)}

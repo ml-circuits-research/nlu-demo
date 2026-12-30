@@ -26,7 +26,7 @@ function formatSourceTag(sources = []) {
   return [...new Set(labels)].join(' and ')
 }
 
-export function executeReasonRender(call, {reasonState, workingMemory, resolveWireText}) {
+export function executeReasonRender(call, {reasonState, workingMemory, resolveWireText, turnIndex = 0}) {
   const rawFormat = String(call.args?.format ?? 'rout.answer')
   const format = strip(rawFormat, 'rout.')
   if (format === 'proof_graph') {
@@ -76,17 +76,28 @@ export function executeReasonRender(call, {reasonState, workingMemory, resolveWi
     }
     const doubt = (workingMemory?.doubts ?? []).find(d => d.id === targetId)
     if (doubt) {
-      const cands = (doubt.candidates ?? []).join(' or ')
+      const opts = doubt.candidates ?? []
+      const cands = opts.join(' or ')
+      const reply = cands
+        ? `“${doubt.spanLabel}” is ambiguous between ${cands}. Which one do you mean?`
+        : doubt.reason || 'Could you clarify which one you mean?'
       return {
         status: 'ambiguous',
-        count: doubt.candidates?.length ?? 0,
-        items: doubt.candidates ?? [],
+        count: opts.length,
+        items: opts,
         selectedRef: targetId,
+        openQuestion: {
+          id: `q.${turnIndex}`,
+          kind: 'clarification',
+          text: reply,
+          doubtId: doubt.id,
+          options: opts,
+          turn: turnIndex
+        },
+        talkUpdate: {askedQuestion: true, lastQuestion: reply, askedTurn: turnIndex},
         sources: ['workingMemory.doubt'],
         origin: 'tool.reason-render',
-        reply: cands
-          ? `“${doubt.spanLabel}” is ambiguous between ${cands}. Which one do you mean?`
-          : doubt.reason || 'Could you clarify which one you mean?'
+        reply
       }
     }
     const fact = (workingMemory?.facts ?? []).find(f => f.id === targetId)
@@ -165,15 +176,40 @@ function renderWorkingMemoryConclusion(conc, format, focus) {
     }
   }
 
-  // Comparative quantity / stay duration conclusions (e.g. Oslo vs Riga, or mixed-unit 2 weeks vs 5 days)
-  if (conc.winner && conc.runnerUp && conc.unit && Number.isFinite(conc.diff)) {
-    const diffText = humanizeQuantity(conc.diff, conc.unit, {prose: true})
-    const winQty = conc.surfaceWinnerQty || humanizeQuantity(conc.winnerValue, conc.unit, {prose: true})
-    const runQty = conc.surfaceRunnerUpQty || humanizeQuantity(conc.runnerUpValue, conc.runnerUpUnit || conc.unit, {prose: true})
+  if (conc.kind === 'polar-comparative' || conc.kind === 'difference') {
+    const reply =
+      format === 'explain'
+        ? conc.explanation || conc.shortAnswer || `${capFirst(conc.answer)}.`
+        : conc.shortAnswer || conc.explanation || `${capFirst(conc.answer)}.`
+    return {
+      status: 'found',
+      count: 1,
+      items: [conc],
+      selectedRef: conc.id,
+      sources,
+      focus: focus || conc.subject || '',
+      origin: 'tool.reason-render',
+      reply
+    }
+  }
+
+  // Comparative quantity / stay duration / counted-item conclusions
+  if (conc.winner && conc.runnerUp && Number.isFinite(conc.diff)) {
+    const diffText = conc.unit
+      ? humanizeQuantity(conc.diff, conc.unit, {prose: true})
+      : humanizeQuantity(conc.diff, '', {prose: true})
+    const winQty =
+      conc.surfaceWinnerQty ||
+      (conc.unit ? humanizeQuantity(conc.winnerValue, conc.unit, {prose: true}) : String(conc.winnerValue))
+    const runQty =
+      conc.surfaceRunnerUpQty ||
+      (conc.unit
+        ? humanizeQuantity(conc.runnerUpValue, conc.runnerUpUnit || conc.unit, {prose: true})
+        : String(conc.runnerUpValue))
     const reply =
       format === 'explain'
         ? conc.explanation || `${conc.winner}. ${capFirst(winQty)} there, compared with ${runQty} in ${conc.runnerUp}.`
-        : `${conc.winner}, by ${diffText}.`
+        : conc.shortAnswer || `${conc.winner}, by ${diffText}.`
     return {
       status: 'found',
       count: 1,

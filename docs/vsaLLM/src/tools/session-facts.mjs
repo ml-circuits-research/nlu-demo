@@ -78,6 +78,7 @@ export function executeSessionRemember(call, {sessionState, resolveWireText, tur
       ? {
           numValue: parsedQty.value,
           unit: parsedQty.unit || explicitUnit || '',
+          ...(parsedQty.countNoun ? {countNoun: parsedQty.countNoun} : {}),
           scale: parsedQty.scale,
           canonicalValue: parsedQty.canonicalValue
         }
@@ -207,9 +208,15 @@ export function executeSessionOfferCorrection(call, {sessionState, turnIndex = 0
         ? `Do you mean ${valAText} in ${first.role} and ${valBQuestionText} in ${second.role}?`
         : `Do you mean ${first.role} is ${valAText} and ${second.role} is ${valBText}?`
 
+    const existingOffers = Array.isArray(sessionState?.pendingOffers)
+      ? sessionState.pendingOffers
+      : sessionState?.pendingOffer
+        ? [sessionState.pendingOffer]
+        : []
     const offer = {
-      id: `wm.offer1`,
+      id: `wm.offer${existingOffers.length + 1}`,
       kind: 'swap_recent',
+      field: first.field,
       turn: turnIndex,
       question,
       summary: `${first.role}=${valAText}, ${second.role}=${valBText}`,
@@ -258,6 +265,7 @@ export function executeSessionOfferCorrection(call, {sessionState, turnIndex = 0
       ? {
           numValue: parsedQty.value,
           unit: parsedQty.unit,
+          ...(parsedQty.countNoun ? {countNoun: parsedQty.countNoun} : {}),
           scale: parsedQty.scale,
           canonicalValue: parsedQty.canonicalValue
         }
@@ -267,9 +275,15 @@ export function executeSessionOfferCorrection(call, {sessionState, turnIndex = 0
   }
   const label = role ? `${newVal} for ${role}` : `${field} as ${newVal}`
   const question = `Do you mean ${label}?`
+  const existingOffers = Array.isArray(sessionState?.pendingOffers)
+    ? sessionState.pendingOffers
+    : sessionState?.pendingOffer
+      ? [sessionState.pendingOffer]
+      : []
   const offer = {
-    id: 'wm.offer1',
+    id: `wm.offer${existingOffers.length + 1}`,
     kind: 'replace',
+    field,
     turn: turnIndex,
     question,
     summary: label,
@@ -296,11 +310,15 @@ export function executeSessionOfferCorrection(call, {sessionState, turnIndex = 0
 export function executeSessionApplyCorrection(call, {sessionState, workingMemory, turnIndex = 0}) {
   const decision = strip(call.args?.decision ?? 'confirm.accept', 'confirm.')
   const offerId = call.args?.offer
+  const sessionOffers = Array.isArray(sessionState?.pendingOffers)
+    ? sessionState.pendingOffers
+    : sessionState?.pendingOffer
+      ? [sessionState.pendingOffer]
+      : []
   const activeOffer =
     (workingMemory?.offers ?? []).find(o => o.id === offerId) ??
-    (sessionState?.pendingOffer && (!offerId || sessionState.pendingOffer.id === offerId)
-      ? sessionState.pendingOffer
-      : null)
+    sessionOffers.find(o => !offerId || o.id === offerId) ??
+    null
 
   if (!activeOffer) {
     return {
@@ -315,7 +333,9 @@ export function executeSessionApplyCorrection(call, {sessionState, workingMemory
       status: 'found',
       count: 0,
       items: [],
+      selectedRef: activeOffer.id,
       appliedOffer: null,
+      closedOfferSummary: activeOffer.summary,
       closeOffer: true,
       origin: 'tool.session-apply-correction',
       reply: 'Okay, I kept the original details as they were.'
@@ -333,15 +353,17 @@ export function executeSessionApplyCorrection(call, {sessionState, workingMemory
     status: 'found',
     count: committedFacts.length,
     items: committedFacts,
+    selectedRef: activeOffer.id,
     committedFacts,
     appliedOffer: activeOffer,
+    closedOfferSummary: activeOffer.summary,
     closeOffer: true,
     origin: 'tool.session-apply-correction',
     reply: `Updated to ${activeOffer.summary}.`
   }
 }
 
-export function executeSessionRecall(call, {sessionState, resolveWireText}) {
+export function executeSessionRecall(call, {sessionState, resolveWireText, turnIndex = 0}) {
   const subject = strip(call.args?.subject ?? 'party.user', 'party.') || 'user'
   const field = strip(call.args?.field ?? '', 'field.')
   const role = call.args?.role && call.args.role !== 'arg.none' ? resolveWireText(call.args.role) : ''
@@ -350,17 +372,17 @@ export function executeSessionRecall(call, {sessionState, resolveWireText}) {
   )
 
   if (!facts.length) {
-    // Check if we know something closely related (e.g. stay durations exist when happiness is queried)
-    // so abstention can honestly state what WAS told without inventing an assessment!
-    const allUserFacts = [...activeSessionFacts(sessionState).values()].filter(f => f.subject === subject)
-    const stayFacts = allUserFacts.filter(f => f.field === 'stay' || f.field === 'duration')
-    let abstentionBody =
+    const relatedFacts = [...activeSessionFacts(sessionState).values()].filter(
+      f => f.subject === subject && (!role || lower(f.role) === lower(role))
+    )
+    const knownFields = [...new Set(relatedFacts.map(f => f.field).filter(Boolean))]
+    const targetDesc = role ? `${role}'s ${field}` : `your ${field}`
+    const abstentionBody =
       subject === 'assistant' && field === 'name'
         ? "You haven't given me a personal name yet — I'm vsaLLM."
-        : `You haven't told me your ${role ? `${role}'s ${field}` : field} yet.`
-    if ((field === 'happiness' || field === 'feeling' || field === 'preference') && stayFacts.length >= 2) {
-      abstentionBody = 'You told me how long you stayed, but not which trip you enjoyed more.'
-    }
+        : knownFields.length > 0 && role
+          ? `You haven't told me ${targetDesc} yet (only ${knownFields.join(', ')}).`
+          : `You haven't told me ${targetDesc} yet.`
     return {
       status: 'miss',
       count: 0,
@@ -374,7 +396,7 @@ export function executeSessionRecall(call, {sessionState, resolveWireText}) {
   }
 
   if (facts.length > 1 && !role) {
-    // Multiple distinct role facts (e.g., stays in Riga and Oslo, or two sisters)
+    // Multiple distinct role facts (e.g., stays in two cities, or two relatives)
     if (field === 'stay' || field === 'duration') {
       const parts = facts.map(f => {
         const q = f.numValue !== undefined && f.unit ? humanizeQuantity(f.numValue, f.unit, {prose: true}) : f.value
@@ -388,13 +410,24 @@ export function executeSessionRecall(call, {sessionState, resolveWireText}) {
         reply: `You stayed ${parts.join(' and ')}.`
       }
     }
+    const candidates = facts.map(f => f.role || f.value)
+    const reply = `Which one do you mean: ${candidates.join(' or ')}?`
     return {
       status: 'ambiguous',
       count: facts.length,
       items: facts,
-      candidates: facts.map(f => f.role || f.value),
+      candidates,
+      openQuestion: {
+        id: `q.${turnIndex}`,
+        kind: 'clarification',
+        field,
+        text: reply,
+        options: candidates,
+        turn: turnIndex
+      },
+      talkUpdate: {askedQuestion: true, lastQuestion: reply, field, askedTurn: turnIndex},
       origin: 'tool.session-recall',
-      reply: `Which one do you mean: ${facts.map(f => f.role || f.value).join(' or ')}?`
+      reply
     }
   }
 

@@ -36,6 +36,9 @@ async function initializeWorker() {
     tryFetchBytes('./assets/commonsense.json.gz')
   ])
 
+  if (!chunkerBytes) {
+    throw Error('Missing required syntacticChunker asset (./assets/chunker-i8.sc.gz) — refusing fallback chunker in Chat')
+  }
   const effectiveArchive = archiveBytes ?? (await buildBootstrapArchive(config))
   const policy = await createVsaModel({
     archiveBytes: effectiveArchive,

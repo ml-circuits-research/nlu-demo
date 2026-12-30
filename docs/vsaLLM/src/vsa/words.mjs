@@ -8,6 +8,7 @@ import {vector} from './tensors.mjs'
 import mentionTokensList from './mention-tokens.json' with {type: 'json'}
 
 const MOST = 2048
+export const MAX_WORD_PIECES = 16
 
 export const takenOut = type => type === 'vm.evidence' || type.startsWith('syntax.')
 
@@ -70,6 +71,27 @@ export function pieces(word, vocab) {
   return out
 }
 
+export function weightedWordPieces(text, vocab, maxPieces = MAX_WORD_PIECES) {
+  const own = String(text ?? '').split(/\s+/u).filter(Boolean)
+  if (!own.length) return []
+  const raw = []
+  for (const word of own) {
+    const cut = pieces(word, vocab)
+    if (!cut.length) continue
+    const w = 1 / cut.length
+    for (const id of cut) {
+      raw.push([id, w])
+      if (raw.length >= maxPieces) break
+    }
+    if (raw.length >= maxPieces) break
+  }
+  if (!raw.length) return []
+  let sum = 0
+  for (const [, w] of raw) sum += w
+  const inv = sum > 0 ? 1 / sum : 0
+  return raw.map(([id, w]) => [id, Math.fround(w * inv)])
+}
+
 export function createWordReader({files, math, manifest}) {
   if (manifest.said?.shared || manifest.said?.from) {
     throw Error('vsaLLM independence violation: external shared word tables are forbidden')
@@ -90,14 +112,10 @@ export function createWordReader({files, math, manifest}) {
     let sum = known.get(text)
     if (sum) return sum
     sum = vector(width)
-    const own = String(text ?? '').split(/\s+/u).filter(Boolean)
-    for (const word of own) {
-      const cut = pieces(word, vocab)
-      if (!cut.length) continue
-      for (const id of cut) {
-        const share = scales[id] / cut.length / own.length
-        for (let k = 0; k < width; k++) sum[k] += values[id * width + k] * share
-      }
+    const pairs = weightedWordPieces(text, vocab, MAX_WORD_PIECES)
+    for (const [id, weight] of pairs) {
+      const share = scales[id] * weight
+      for (let k = 0; k < width; k++) sum[k] += values[id * width + k] * share
     }
     if (known.size > 8192) known.clear()
     known.set(text, sum)

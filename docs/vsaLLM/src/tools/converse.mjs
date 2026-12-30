@@ -103,10 +103,10 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
     }
   }
 
-  // 2. Honest abstention act (`act === 'no-answer'`)
+  // 2. Honest abstention act (`act === 'no-answer'`) — never auto-grabs `nothings[0]` without an explicit `about` `@wm.n*` reference!
   if (act === 'no-answer') {
-    const firstNothing = (workingMemory?.nothings ?? [])[0]
-    const reply = firstNothing?.detail || ACT_REACTIONS['no-answer'].default[0]
+    const variants = ACT_REACTIONS['no-answer']?.default ?? ["I don't have enough information to answer that."]
+    const reply = variants[turnIndex % variants.length]
     return {
       status: 'miss',
       count: 0,
@@ -143,19 +143,10 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
       clauses.push(lastQuestion)
     }
   } else if (move === 'more') {
-    // Contextual follow-up (e.g. two stays recorded -> "How did the two trips compare?")
-    const stays = [...knownFacts.values()].filter(f => f.field === 'stay')
-    if (stays.length >= 2) {
-      lastQuestion = 'How did the two trips compare?'
-      askedQuestion = true
-      clauses.length = 0
-      clauses.push(lastQuestion)
-    } else {
-      const q = MOVE_FOLLOWUPS.more[topic] ?? MOVE_FOLLOWUPS.more.default
-      lastQuestion = q
-      askedQuestion = q.endsWith('?')
-      clauses.push(q)
-    }
+    const q = MOVE_FOLLOWUPS.more[topic] ?? MOVE_FOLLOWUPS.more.default
+    lastQuestion = q
+    askedQuestion = q.endsWith('?')
+    clauses.push(q)
   } else if (move === 'comment') {
     const c = MOVE_FOLLOWUPS.comment[topic] ?? ''
     if (c) clauses.push(c)

@@ -117,7 +117,7 @@ export async function executeSelectedTool(
       outcome = executeSessionApplyCorrection(call, {sessionState, workingMemory, turnIndex})
       break
     case 'tool.session-recall':
-      outcome = executeSessionRecall(call, {sessionState, resolveWireText})
+      outcome = executeSessionRecall(call, {sessionState, resolveWireText, turnIndex})
       break
     case 'tool.knowledge-find':
       outcome = await executeKnowledgeFind(call, {kb, resolveWireText, stepNumber, batchStore})
@@ -234,7 +234,7 @@ export async function executeSelectedTool(
       break
     }
     case 'tool.reason-render':
-      outcome = executeReasonRender(call, {reasonState: rs, workingMemory, resolveWireText})
+      outcome = executeReasonRender(call, {reasonState: rs, workingMemory, resolveWireText, turnIndex})
       break
     case 'tool.dialog-say':
       outcome = executeDialogSay(call, {sessionState, workingMemory, resolveWireText, turnIndex})

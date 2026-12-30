@@ -27,8 +27,8 @@ function appendBubble(role, text, exchange = null) {
   wrap.className = `turn ${role}`
 
   const bubble = document.createElement('div')
-  bubble.className = 'bubble'
-  bubble.textContent = text
+  bubble.className = text ? 'bubble' : 'bubble unanswered'
+  bubble.textContent = text || '[No reply selected before STOP]'
   wrap.appendChild(bubble)
 
   if (role === 'assistant' && exchange) {
@@ -100,7 +100,7 @@ function renderHowDrawer(exchange) {
   const m = exchange.metrics ?? {}
   addRow(
     'VSA diagnostics',
-    `ppl=${m.vsaPerplexity ?? 1} · margin=${m.meanResonanceMargin ?? 0} · entropy=${m.cleanupEntropy ?? 0} · coverage=${m.explanatoryCoverage ?? 1} · mdl=${m.totalMdlBits ?? 0} bits`
+    `op_ppl=${m.opVsaPerplexity ?? m.vsaPerplexity ?? 1} · slot_ppl=${m.slotVsaPerplexity ?? 1} · ppl=${m.vsaPerplexity ?? 1} · margin=${m.meanResonanceMargin ?? 0} · entropy=${m.cleanupEntropy ?? 0} · coverage=${m.explanatoryCoverage ?? 1} · mdl=${m.totalMdlBits ?? 0} bits`
   )
 
   const t = exchange.timings ?? {}

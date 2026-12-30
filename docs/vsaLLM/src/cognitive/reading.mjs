@@ -39,7 +39,7 @@ import {
 } from '../kb/grammar.mjs'
 
 const QUOTES = /“[^”\n]+”|«[^»\n]+»|"(?:\\.|[^"\\\n])+"|‘(?:[^’\n]|’(?=[\p{L}\p{N}]))+’|(?<![\p{L}\p{N}])'(?:[^'\n]|'(?=[\p{L}\p{N}]))+'(?![\p{L}\p{N}])/gu
-const COMPOUND = /[\p{L}\p{M}\p{N}_]+(?:[-‐‑][\p{L}\p{M}\p{N}_]+)+/gu
+const COMPOUND = /\b\d{1,2}:\d{2}\b|[\p{L}\p{M}\p{N}_]+(?:[-‐‑][\p{L}\p{M}\p{N}_]+)+/gu
 const SYMBOL = /^[\p{Sm}\u2190-\u21ff]+$/u
 const CLAUSE_SLOT = new Set(['auxiliary', 'modifier', 'negation', 'discourse'])
 const ADJ_WORD = /^[\p{L}\p{N}][\p{L}\p{N}'’&-]*$/u
@@ -48,7 +48,7 @@ const UPPER_LETTER = /^\p{Lu}$/u
 const JOINING = new Set(['marker', 'conjunction', 'auxiliary', 'negation'])
 const INTRODUCES = new Set(['with', 'as'])
 
-export async function openSyntaxReader(chunkerBytes = null, {wasm = null} = {}) {
+export async function openSyntaxReader(chunkerBytes = null, {wasm = null, allowTestChunker = false} = {}) {
   if (chunkerBytes) {
     const byteLength =
       chunkerBytes instanceof ArrayBuffer ? chunkerBytes.byteLength : chunkerBytes.byteLength ?? 0
@@ -60,8 +60,12 @@ export async function openSyntaxReader(chunkerBytes = null, {wasm = null} = {}) 
       readWords: (text, words, gaps) => chunker.readWords(text, words, gaps)
     }
   }
-  // Lightweight closed-class grammar chunker for fast unit tests when chunker-i8.sc.gz is not staged.
-  // Explicitly labelled `closed-class-test-chunker` so benchmarks/Chat always verify real `syntacticChunker`.
+  if (!allowTestChunker) {
+    throw Error(
+      'syntacticChunker weights (chunker-i8.sc.gz) are required; pass {allowTestChunker: true} only in isolated unit tests'
+    )
+  }
+  // Lightweight closed-class grammar chunker strictly gated behind `{allowTestChunker: true}`.
   return createClosedClassFallbackChunker()
 }
 
@@ -86,7 +90,7 @@ function createClosedClassFallbackChunker() {
       !cls.includes('quantifier') &&
       !Object.hasOwn(NUMBER_WORDS, low) &&
       (REPORT_VERBS.has(low) ||
-        ['spent', 'stayed', 'stay', 'got', 'leaves', 'leave', 'works', 'work', 'lives', 'live', 'put', 'puts', 'moved', 'moves', 'brings', 'brought', 'takes', 'took', 'carries', 'carried', 'am', 'is', 'was', 'are', 'were', 'did', 'do', 'does', 'can', 'mean', 'enjoyed'].includes(low))
+        ['got', 'leaves', 'leave', 'works', 'work', 'lives', 'live', 'put', 'puts', 'moved', 'moves', 'brings', 'brought', 'takes', 'took', 'carries', 'carried', 'am', 'is', 'was', 'are', 'were', 'did', 'do', 'does', 'can', 'mean'].includes(low))
     ) {
       return {kind: 'verb', form: 'declarative'}
     }
@@ -787,8 +791,12 @@ export function chunkCandidates(sentences) {
     const role = (p, ...kinds) => plain(p) && kinds.includes(p.kind)
     for (let first = 0; first < source.length; first++) {
       const before = source[first - 1]
+      const infinitiveTo = Boolean(before && fold(before.value) === 'to' && role(source[first], 'verb'))
       const alone = (!before || (!plain(before) && !before.literal && before.value !== ',')) && !role(source[first], 'verb')
-      if (!plain(source[first]) || !(alone || role(before, 'verb') || (role(before, 'marker') && INTRODUCES.has(fold(before.value))))) {
+      if (
+        !plain(source[first]) ||
+        !(alone || infinitiveTo || role(before, 'verb') || (role(before, 'marker') && INTRODUCES.has(fold(before.value))))
+      ) {
         continue
       }
       for (let last = first + 1; last < source.length && last - first < 5 && plain(source[last]); last++) {
@@ -828,10 +836,11 @@ export function readVisitorMessage(text, reader) {
   }
 }
 
-export function buildPartInputWires(partReading, turnIndex = 0) {
+export function buildPartInputWires(partReading) {
   const list = Array.isArray(partReading) ? partReading : []
   const offered = list.length ? chunkCandidates(list) : new Map()
-  const user = wire('user', 'channel.turn', atom('speaker', 'user'), atom('listener', 'assistant'), atom('index', turnIndex))
+  // Turn-index invariant channel wire: never expose raw turn index (0, 1, 2, ...) as a shortcut wire!
+  const user = wire('user', 'channel.turn', atom('speaker', 'user'), atom('listener', 'assistant'))
   const wires = [user]
   for (const value of offered.keys()) {
     wires.push(wire('literal.' + handle(value), 'vm.value', str('text', value), ref('source', 'user')))

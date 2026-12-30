@@ -1,8 +1,9 @@
 // Research Instrumentation for vsaLLM:
-//   1. Geometric VSA Perplexity (`vsaPerplexity`)
+//   1. Geometric VSA Decision Perplexity (`opVsaPerplexity` over discrete ops, `slotVsaPerplexity` over active role slots;
+//      discrete VSA cleanup uncertainty — NOT comparable to token-level language-model perplexity!)
 //   2. Cosine Resonance Margin (`resonanceMargin`: `top1 - top2`) per unbound tool/role head
 //   3. Cleanup Entropy (`cleanupEntropy`)
-//   4. Explanatory Coverage (`explanatoryCoverage`: content-chunk & focus coverage)
+//   4. Explanatory Coverage (`explanatoryCoverage`: per-part content-chunk & focus coverage aggregated across parts)
 //   5. Step MDL (`stepMdl`: Minimum Description Length in bits under VSA cleanup)
 // Zero ad-hoc word lists; pure spherical VSA geometry + syntactic-chunk wire structure.
 
@@ -274,6 +275,7 @@ export function computeStepMetrics({
 
   let roleBitsSum = 0
   let roleUniformSum = 0
+  const activeSlotPerplexities = []
   const activePerplexities = [opHead.vsaPerplexity]
   const activeEntropies = [opHead.cleanupEntropy]
   const activeMargins = Number.isFinite(opHead.rawMargin) ? [opHead.rawMargin] : []
@@ -290,12 +292,22 @@ export function computeStepMetrics({
     roleBitsSum += hm.mdlBits
     roleUniformSum += hm.uniformBits
     if (hm.candidates > 1) {
+      activeSlotPerplexities.push(hm.vsaPerplexity)
       activePerplexities.push(hm.vsaPerplexity)
       activeEntropies.push(hm.cleanupEntropy)
       if (Number.isFinite(hm.rawMargin)) activeMargins.push(hm.rawMargin)
     }
   }
 
+  const opVsaPerplexity = Number(opHead.vsaPerplexity.toFixed(4))
+  const slotVsaPerplexity = activeSlotPerplexities.length
+    ? Number(
+        Math.exp(
+          activeSlotPerplexities.reduce((acc, p) => acc + Math.log(Math.max(1, p)), 0) /
+            activeSlotPerplexities.length
+        ).toFixed(4)
+      )
+    : 1
   const logPplMean =
     activePerplexities.reduce((acc, p) => acc + Math.log(Math.max(1, p)), 0) / activePerplexities.length
   const vsaPerplexity = Number(Math.exp(logPplMean).toFixed(4))
@@ -329,6 +341,9 @@ export function computeStepMetrics({
 
   return {
     vsaPerplexity,
+    opVsaPerplexity,
+    slotVsaPerplexity,
+    hasActiveSlots: activeSlotPerplexities.length > 0,
     resonanceMargin: {
       opMargin: opHead.rawMargin,
       roleMargins,
@@ -352,11 +367,16 @@ export function computeStepMetrics({
   }
 }
 
-export function summarizeTurnMetrics(stepMetricsList = [], {reading = [], calls = [], inputWires = [], focus = null, workingMemory = null} = {}) {
+export function summarizeTurnMetrics(
+  stepMetricsList = [],
+  {reading = [], calls = [], inputWires = [], focus = null, workingMemory = null, partCoverages = null} = {}
+) {
   if (!stepMetricsList.length) {
     return {
       steps: 0,
       vsaPerplexity: 1,
+      opVsaPerplexity: 1,
+      slotVsaPerplexity: 1,
       minResonanceMargin: 0,
       meanResonanceMargin: 0,
       cleanupEntropy: 0,
@@ -366,6 +386,13 @@ export function summarizeTurnMetrics(stepMetricsList = [], {reading = [], calls 
   }
   const logPpl =
     stepMetricsList.reduce((s, m) => s + Math.log(Math.max(1, m.vsaPerplexity ?? 1)), 0) / stepMetricsList.length
+  const logOpPpl =
+    stepMetricsList.reduce((s, m) => s + Math.log(Math.max(1, m.opVsaPerplexity ?? m.vsaPerplexity ?? 1)), 0) /
+    stepMetricsList.length
+  const slotSteps = stepMetricsList.filter(m => m.hasActiveSlots)
+  const logSlotPpl = slotSteps.length
+    ? slotSteps.reduce((s, m) => s + Math.log(Math.max(1, m.slotVsaPerplexity ?? 1)), 0) / slotSteps.length
+    : 0
   const finiteMargins = stepMetricsList
     .map(m => m.resonanceMargin?.minMargin)
     .filter(x => Number.isFinite(x))
@@ -375,11 +402,33 @@ export function summarizeTurnMetrics(stepMetricsList = [], {reading = [], calls 
   const meanEntropy =
     stepMetricsList.reduce((s, m) => s + (m.cleanupEntropy ?? 0), 0) / stepMetricsList.length
   const totalMdlBits = stepMetricsList.reduce((s, m) => s + (m.stepMdl?.totalBits ?? 0), 0)
-  const turnCov = computeExplanatoryCoverage({reading, calls, inputWires, focus, workingMemory})
+
+  let turnCov
+  if (Array.isArray(partCoverages) && partCoverages.length > 0) {
+    const coveredChunks = partCoverages.reduce((s, c) => s + (c.coveredChunks ?? 0), 0)
+    const totalChunks = partCoverages.reduce((s, c) => s + (c.totalChunks ?? 0), 0)
+    const chunkCoverage = totalChunks > 0 ? coveredChunks / totalChunks : 1
+    const focusedParts = partCoverages.filter(c => c.hadFocus)
+    const focusCoverage = focusedParts.length
+      ? focusedParts.reduce((s, c) => s + (c.focusCoverage ?? 1), 0) / focusedParts.length
+      : 1
+    const explanatoryCoverage = focusedParts.length ? 0.7 * chunkCoverage + 0.3 * focusCoverage : chunkCoverage
+    turnCov = {
+      explanatoryCoverage: Number(explanatoryCoverage.toFixed(4)),
+      chunkCoverage: Number(chunkCoverage.toFixed(4)),
+      focusCoverage: Number(focusCoverage.toFixed(4)),
+      coveredChunks,
+      totalChunks
+    }
+  } else {
+    turnCov = computeExplanatoryCoverage({reading, calls, inputWires, focus, workingMemory})
+  }
 
   return {
     steps: stepMetricsList.length,
     vsaPerplexity: Number(Math.exp(logPpl).toFixed(4)),
+    opVsaPerplexity: Number(Math.exp(logOpPpl).toFixed(4)),
+    slotVsaPerplexity: Number(Math.exp(logSlotPpl).toFixed(4)),
     minResonanceMargin: finiteMargins.length ? Number(Math.min(...finiteMargins).toFixed(6)) : 0,
     meanResonanceMargin: meanMargins.length
       ? Number((meanMargins.reduce((a, b) => a + b, 0) / meanMargins.length).toFixed(6))
