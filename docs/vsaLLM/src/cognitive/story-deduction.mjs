@@ -6,6 +6,7 @@
 // Browser-bundleable: ZERO `node:` imports, ZERO ad-hoc open-class word lists.
 
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
+import {irregular as IRREGULAR_EN_FORMS} from '../vendor/nlu/english-forms.mjs'
 import {
   convertQuantity,
   humanizeNumber,
@@ -18,7 +19,14 @@ import {
   inferSpatialClosure,
   lookupSpatialRelation
 } from '../kb/lexicon.mjs'
-import {CLOSED_CLASS_WORDS, CLOSED_COMPARATIVES} from '../kb/grammar.mjs'
+import {
+  CLOSED_CLASS_WORDS,
+  CLOSED_COMPARATIVES,
+  LEADING_ART,
+  WH_WORDS,
+  ANAPHOR_WORDS,
+  FIRST_PERSON
+} from '../kb/grammar.mjs'
 import {projectPartReading} from './reading.mjs'
 import {readUnifiedToldFacts} from './state.mjs'
 
@@ -46,10 +54,12 @@ const isClosedQuantModifier = w => !w || CLOSED_CLASS_WORDS.has(w) || Object.has
 function singularNoun(word) {
   const clean = String(word ?? '').trim().toLowerCase()
   if (!clean) return ''
-  if (clean === 'people' || clean === 'persons') return 'person'
-  if (clean === 'children') return 'child'
+  if (Object.hasOwn(IRREGULAR_EN_FORMS, clean)) {
+    const hitPl = IRREGULAR_EN_FORMS[clean].find(([, kind]) => kind === 'plural')
+    if (hitPl?.[0]) return hitPl[0]
+  }
   if (clean.endsWith('ies') && clean.length > 4) return `${clean.slice(0, -3)}y`
-  if (clean.endsWith('boxes') || clean === 'boxe') return 'box'
+  if (clean.endsWith('xe') && clean.length === 4) return clean.slice(0, -1)
   if (clean.endsWith('es') && /(?:shes|ches|xes|zes|sses)$/.test(clean)) return clean.slice(0, -2)
   if (clean.endsWith('s') && !clean.endsWith('ss') && clean.length > 3) return clean.slice(0, -1)
   return clean
@@ -72,12 +82,26 @@ function formatNumericAnswer(val, unit = '') {
 function collectActiveProjectedSentences(sessionState = null, history = [], partReading = []) {
   const out = []
   const unified = readUnifiedToldFacts(sessionState)
-  const historyFromLiveLoop = Array.isArray(history) && history.some(h => Array.isArray(h?.calls))
+  const historyFromLiveLoop = Array.isArray(history) && history.some(h => Array.isArray(h?.calls) && !h?.sameTurnPrefix)
   if (unified.length > 0 || historyFromLiveLoop) {
     for (const tf of unified) {
       if (tf.active === false) continue
       if (tf.kind === 'story' && tf.sentenceProjection) {
         out.push({...tf.sentenceProjection, turnIdx: tf.turnIndex, fromCurrent: false})
+      }
+    }
+    for (const h of Array.isArray(history) ? history : []) {
+      if (!h?.sameTurnPrefix || !h?.reading) continue
+      const hProj = projectPartReading(h.reading)
+      for (const s of hProj.sentences ?? []) {
+        if (s.isEntityDeclaration) continue
+        const dup = out.some(
+          prev =>
+            prev.turnIdx === h.turn &&
+            JSON.stringify(prev.contentLemmas) === JSON.stringify(s.contentLemmas) &&
+            (prev.numbers?.length ?? 0) === (s.numbers?.length ?? 0)
+        )
+        if (!dup) out.push({...s, turnIdx: h.turn, fromCurrent: false})
       }
     }
   } else if (Array.isArray(history) && history.length > 0) {
@@ -117,9 +141,10 @@ export async function deduceStoryArithmetic({
   if (!qSent) return null
 
   const qLemmas = qSent.contentLemmas ?? []
+  const qArithConcepts = kb?.arithmeticQueryConceptsOf ? await kb.arithmeticQueryConceptsOf(qLemmas) : new Set()
   const hasQuantInquiry =
     Boolean(qSent.howDegree) ||
-    (qSent.whWord === 'what' && qLemmas.some(l => l === 'total' || l === 'sum' || l === 'difference'))
+    (qSent.whWord === 'what' && (qArithConcepts.has('aggregate') || qArithConcepts.has('difference')))
   if (!hasQuantInquiry) return null
 
   const setupSents = allSents.filter(s => s !== qSent)
@@ -130,6 +155,7 @@ export async function deduceStoryArithmetic({
     qQuestionSubIdx >= 0
       ? qSubs.slice(qQuestionSubIdx).flatMap(sub => sub.contentLemmas ?? [])
       : qLemmas
+  const qCoreConcepts = kb?.arithmeticQueryConceptsOf ? await kb.arithmeticQueryConceptsOf(qCoreLemmas) : qArithConcepts
   const qCoreNums =
     qQuestionSubIdx >= 0
       ? qSubs.slice(qQuestionSubIdx).flatMap(sub => sub.numbers ?? [])
@@ -319,13 +345,16 @@ export async function deduceStoryArithmetic({
   const qualifiedCounts = []
   const perQualifierRates = new Map()
   for (const rec of storyRecords) {
+    const sentBase = rec.clauses.length ? Math.min(...rec.clauses.map(c => c.tokenSpan?.[0] ?? 0)) : 0
     for (const cl of rec.clauses) {
       if (!cl.subjectNP || !cl.complements?.length) continue
       const sToks = cl.subjectNP.rawTokens.map(w => w.toLowerCase())
       if (['a', 'an', 'each', 'one', 'every'].includes(sToks[0]) && sToks.length >= 3) {
-        const qual = orthoLemma(sToks[1])
-        const head = orthoLemma(sToks[2])
-        const compNum = rec.nums.find(n => n.tokenIndex >= (cl.tokenSpan?.[0] ?? 0) && n.tokenIndex <= (cl.tokenSpan?.[1] ?? 999))
+        const qual = sToks.slice(1, -1).map(orthoLemma).filter(Boolean).join(' ')
+        const head = orthoLemma(sToks.at(-1))
+        const relS0 = Math.max(0, (cl.tokenSpan?.[0] ?? 0) - sentBase)
+        const relS1 = Math.max(relS0, (cl.tokenSpan?.[1] ?? 999) - sentBase)
+        const compNum = rec.nums.find(n => n.tokenIndex >= relS0 && n.tokenIndex <= relS1 + 1) ?? (rec.clauses.length === 1 ? rec.nums[0] : null)
         if (qual && head && compNum) {
           perQualifierRates.set(`${qual}|${head}`, {val: compNum.value, unitOrNoun: compNum.unit || compNum.countNoun || ''})
         }
@@ -398,7 +427,7 @@ export async function deduceStoryArithmetic({
   }
   const asksComplement =
     qSent.clauses?.some(c => c.negated) ||
-    qCoreLemmas.some(l => l === 'leave' || l === 'remain' || l === 'miss')
+    qCoreConcepts.has('remainder')
   if (fracPartitions.length >= 1 && (fracPartitions.length >= 2 || asksComplement)) {
     const sumWhole = fracPartitions.reduce((a, p) => a + p.whole, 0)
     const sumPart = fracPartitions.reduce((a, p) => a + p.part, 0)
@@ -417,11 +446,7 @@ export async function deduceStoryArithmetic({
     const multFactor = allMultipliers[0].factor
     if (baseNum && Number.isFinite(multFactor)) {
       const secondVal = baseNum.value * multFactor
-      const asksCombined =
-        qCoreLemmas.includes('share') ||
-        qCoreLemmas.includes('total') ||
-        qCoreLemmas.includes('combine') ||
-        qCoreLemmas.includes('altogether')
+      const asksCombined = qCoreConcepts.has('aggregate')
       const ans = asksCombined ? baseNum.value + secondVal : secondVal
       return makeArithmeticConclusion(
         ans,
@@ -474,9 +499,7 @@ export async function deduceStoryArithmetic({
         )
       }
     }
-    const qAsksRemaining =
-      qLemmas.some(l => l === 'remain' || l === 'leave') ||
-      qCoreLemmas.some(l => l === 'remain' || l === 'leave')
+    const qAsksRemaining = qArithConcepts.has('remainder') || qCoreConcepts.has('remainder')
     if (subAmounts.length >= 1 && capacityNum.value > sumSubs && qAsksRemaining) {
       const remaining = capacityNum.value - sumSubs
       const qFrac = qCoreNums.find(n => n.isFraction)?.value ?? qSent.fractions?.[0] ?? null
@@ -527,78 +550,147 @@ export async function deduceStoryArithmetic({
     }
   }
 
-  // --- Structure E2: Sequential Multi-Clause Ledger (`12 + 7 - 5 = 14`, `4 × 8 - 3 = 29`, `30 - 0.5 × 30 = 15`, `40m + 1h = 100m`)
-  //     + Mandatory `unused_quantity` Abstention (`Opus §3.4, §3.5`) ---
+  // --- Structure E2: Per-`(Owner, Item, Unit)` Ledgers (`set` vs `delta`), Per-Clause `N containers of M`,
+  //     Anaphoric Fractions (`a quarter of them`), & Mandatory `unused_quantity` Abstention (`Astra §3`, `Opus §3`) ---
   const qAskedUnitObj = qCoreLemmas.map(l => lookupUnit(l)).find(Boolean) ?? null
   const qAskedCountNoun = !qAskedUnitObj
     ? qCoreLemmas.map(singularNoun).find(l => l && !CLOSED_CLASS_WORDS.has(l) && plainStoryNums.some(n => singularNoun(n.countNoun) === l)) || ''
     : ''
 
-  const consumedNums = new Set()
-  const ledgerSteps = []
-  let runningVal = null
-  let ledgerUnit = qAskedUnitObj?.unit || ''
-  let ledgerScale = qAskedUnitObj?.scale || ''
-  let ledgerNoun = qAskedCountNoun || ''
-
-  const resolveClauseSign = async (cl, fallbackPositive = false) => {
-    if (!cl?.verbLemma) return fallbackPositive ? 1 : null
-    const vp = kb?.verbSemanticProfile ? await kb.verbSemanticProfile(cl.verbLemma) : null
-    if (vp && vp.polarityDelta !== 0) return cl.negated ? 0 : vp.polarityDelta
-    if (vp && (vp.isPossessionOrKeeping || vp.takesExtentOrMeasure || vp.isScheduleOrMotion)) {
-      return cl.negated ? 0 : 1
-    }
-    return fallbackPositive ? 1 : null
+  const normalizeOwnerKey = rawText => {
+    const toks = String(rawText ?? '')
+      .trim()
+      .split(/\s+/)
+      .map(t => t.replace(/^[.,;:!?]+|[.,;:!?]+$/g, ''))
+      .filter(Boolean)
+    while (toks.length > 1 && LEADING_ART.has(toks[0].toLowerCase())) toks.shift()
+    const clean = toks.join(' ').trim()
+    const low = clean.toLowerCase()
+    if (!low || low === 'there' || toks.some(t => WH_WORDS.has(t.toLowerCase())) || /^\d/.test(low)) return ''
+    if (FIRST_PERSON.has(low)) return 'visitor'
+    if (ANAPHOR_WORDS.has(low) || CLOSED_CLASS_WORDS.has(low)) return ''
+    return low
   }
 
-  const pushLedgerTerm = (sign, rawVal, rawUnit, rawScale, rawNoun, stepExpr) => {
-    if (sign === 0) return true
-    let convVal = rawVal
+  let qAskedOwner = ''
+  for (const qCl of qSent.clauses ?? []) {
+    const candOwner = normalizeOwnerKey(qCl.subjectNP?.rawText)
+    if (candOwner && singularNoun(candOwner) !== qAskedCountNoun) {
+      qAskedOwner = candOwner
+      break
+    }
+  }
+
+  const consumedNums = new Set()
+  const ledgers = new Map() // `${ownerKey}|${itemKey}|${scaleKey}` -> { ownerKey, itemNoun, unit, scale, value, hasStock, steps, stepCount }
+  let activeOwner = '__shared__'
+
+  const getOrCreateLedger = (ownerKey, rawUnit, rawScale, rawNoun) => {
+    let unit = ''
+    let scale = rawScale || 'amount'
+    let itemNoun = ''
     if (rawUnit && lookupUnit(rawUnit)) {
       const uInfo = lookupUnit(rawUnit)
-      if (!ledgerScale) {
-        ledgerScale = uInfo.scale
-        ledgerUnit = qAskedUnitObj?.scale === uInfo.scale ? qAskedUnitObj.unit : uInfo.unit
-      }
-      if (ledgerScale && ledgerScale !== uInfo.scale) return false
-      const c = convertQuantity(rawVal, uInfo.unit, ledgerUnit || uInfo.unit)
+      scale = uInfo.scale
+      unit = qAskedUnitObj?.scale === uInfo.scale ? qAskedUnitObj.unit : uInfo.unit
+    } else if (rawNoun) {
+      itemNoun = singularNoun(rawNoun)
+    }
+    const effOwner = ownerKey || '__shared__'
+    const key = `${effOwner}|${unit || itemNoun || 'scalar'}|${scale}`
+    if (!ledgers.has(key)) {
+      ledgers.set(key, {ownerKey: effOwner, itemNoun, unit, scale, value: null, hasStock: false, steps: [], stepCount: 0})
+    }
+    return ledgers.get(key)
+  }
+
+  const applyLedgerOp = (ownerKey, opKind, sign, rawVal, rawUnit, rawScale, rawNoun, stepExpr) => {
+    if (sign === 0) return true
+    let convVal = rawVal
+    const ledger = getOrCreateLedger(ownerKey, rawUnit, rawScale, rawNoun)
+    if (rawUnit && lookupUnit(rawUnit)) {
+      const uInfo = lookupUnit(rawUnit)
+      if (ledger.scale && ledger.scale !== uInfo.scale) return false
+      const c = convertQuantity(rawVal, uInfo.unit, ledger.unit || uInfo.unit)
       if (c === null) return false
       convVal = c
-    } else if (rawNoun) {
-      const cn = singularNoun(rawNoun)
-      if (!ledgerNoun && !ledgerUnit) ledgerNoun = cn
     }
-    runningVal = (runningVal ?? 0) + sign * convVal
-    ledgerSteps.push(ledgerSteps.length === 0 && sign > 0 ? `${stepExpr ?? convVal}` : `${sign < 0 ? '-' : '+'} ${stepExpr ?? convVal}`)
+    const expr = stepExpr ?? String(convVal)
+    if (opKind === 'set' && !ledger.hasStock && ledger.stepCount === 0) {
+      ledger.value = sign * convVal
+      ledger.hasStock = true
+      ledger.steps.push(sign < 0 ? `- ${expr}` : `${expr}`)
+    } else {
+      ledger.value = (ledger.value ?? 0) + sign * convVal
+      ledger.steps.push(ledger.steps.length === 0 && sign > 0 ? `${expr}` : `${sign < 0 ? '-' : '+'} ${expr}`)
+    }
+    ledger.stepCount++
     return true
+  }
+
+  const resolveClauseOperation = async (cl, clNums, fallbackInitial = false) => {
+    if (!cl?.verbLemma) return fallbackInitial ? {kind: 'set', sign: 1, vp: null} : null
+    const vp = kb?.verbSemanticProfile ? await kb.verbSemanticProfile(cl.verbLemma) : null
+
+    // Intransitive change-of-state spoilage/loss on a counted item subject (`"7 lemons went bad"`)
+    const subjStartsNumeric = /^\d/.test(String(cl.subjectNP?.rawText ?? '').trim()) || clNums.some(n => (cl.tokenSpan?.[0] ?? 0) >= n.tokenIndex - 1 && (cl.tokenSpan?.[0] ?? 0) <= n.tokenIndex + 1 && !cl.complements?.some(c => c.text?.includes(String(n.value))))
+    if (subjStartsNumeric && (vp?.isInchoativeState || cl.verbLemma === 'be')) {
+      const modComp = (cl.complements ?? []).find(c => c.kind === 'modifier' && !c.marker)
+      const adjLem = modComp ? orthoLemma(modComp.text) : ''
+      if (adjLem && kb?.antonymsOf) {
+        const antRes = await kb.antonymsOf(adjLem)
+        const contrastsQuery = (antRes?.antonyms ?? []).some(a => qCoreLemmas.includes(orthoLemma(a)))
+        if (contrastsQuery || qCoreConcepts.has('remainder') || qArithConcepts.has('remainder')) {
+          return {kind: 'delta', sign: cl.negated ? 0 : -1, vp, isItemStateChange: true}
+        }
+      }
+    }
+
+    // Per-frame VerbNet transfer direction (`from` vs `to`/`for`)
+    const hasFromPrep = (cl.complements ?? []).some(c => c.marker === 'from')
+    const hasToOrForPrep = (cl.complements ?? []).some(c => c.marker === 'to' || c.marker === 'for')
+    if (vp?.vnFrames?.length) {
+      const outFrame = hasToOrForPrep && vp.vnFrames.find(fr => fr.effects.includes('transfer_out') && (fr.preps.includes('to') || fr.preps.includes('for')))
+      const inFrame = hasFromPrep && vp.vnFrames.find(fr => fr.effects.includes('transfer_in') && fr.preps.includes('from'))
+      if (outFrame && !inFrame) return {kind: 'delta', sign: cl.negated ? 0 : -1, vp}
+      if (inFrame && !outFrame) return {kind: 'delta', sign: cl.negated ? 0 : 1, vp}
+    }
+
+    if (vp?.deltaRole === 'stock') return {kind: 'set', sign: cl.negated ? 0 : 1, vp}
+    if (vp && vp.polarityDelta !== 0) return {kind: 'delta', sign: cl.negated ? 0 : vp.polarityDelta, vp}
+    if (vp?.isPossessionOrKeeping) return {kind: 'set', sign: cl.negated ? 0 : 1, vp}
+    if (vp && (vp.takesExtentOrMeasure || vp.isScheduleOrMotion)) {
+      return {kind: 'delta', sign: cl.negated ? 0 : 1, vp}
+    }
+    return fallbackInitial ? {kind: 'set', sign: 1, vp} : null
+  }
+
+  const tryContainerGroupPair = async (n0, n1) => {
+    if (!n0 || !n1 || n0.unit || n1.unit) return null
+    const c1 = singularNoun(n0.countNoun)
+    const c2 = singularNoun(n1.countNoun)
+    const ok =
+      Boolean(c1 && c2 && c1 !== c2) &&
+      (c2 === qAskedCountNoun ||
+        Boolean(await kb?.isKindOf?.(c1, 'container')) ||
+        Boolean(await kb?.isMetaOrRelationalNoun?.(c1)))
+    return ok ? {prod: n0.value * n1.value, itemNoun: c2, expr: `${n0.value} × ${n1.value}`} : null
   }
 
   for (const rec of storyRecords) {
     const recPlain = rec.nums.filter(n => !n.isPercent && !n.isFraction && !n.isRate && !n.isDesignator)
 
-    // (a) Single-clause Group × Per-Group multiplication (`Odalys bought 4 boxes of 8 crayons` -> `4 × 8 = 32`)
-    if (recPlain.length === 2 && rec.clauses.length <= 1 && !recPlain[0].unit && !recPlain[1].unit) {
-      const c1 = singularNoun(recPlain[0].countNoun)
-      const c2 = singularNoun(recPlain[1].countNoun)
-      const isContainerGroup =
-        Boolean(c1 && c2 && c1 !== c2) &&
-        (c2 === qAskedCountNoun ||
-          Boolean(await kb?.isKindOf?.(c1, 'container')) ||
-          Boolean(await kb?.isMetaOrRelationalNoun?.(c1)))
-      if (isContainerGroup) {
-        const sign = (await resolveClauseSign(rec.clauses[0], runningVal === null)) ?? (runningVal === null ? 1 : null)
-        if (sign !== null) {
-          const prod = recPlain[0].value * recPlain[1].value
-          if (pushLedgerTerm(sign, prod, '', 'amount', c2, `${recPlain[0].value} × ${recPlain[1].value}`)) {
-            consumedNums.add(recPlain[0])
-            consumedNums.add(recPlain[1])
-            continue
-          }
-        }
+    // (a) Verbless / single-clause Group × Per-Group multiplication (`4 boxes of 8 crayons`)
+    if (recPlain.length === 2 && rec.clauses.length === 0) {
+      const grp = await tryContainerGroupPair(recPlain[0], recPlain[1])
+      if (grp && applyLedgerOp(activeOwner, 'set', 1, grp.prod, '', 'amount', grp.itemNoun, grp.expr)) {
+        consumedNums.add(recPlain[0])
+        consumedNums.add(recPlain[1])
+        continue
       }
     }
 
-    // (b) Clause-aligned numbers & anaphoric running-stock fractions (`Lorenka: 12 -> +7 -> -5`, `Ottar: 30 -> -0.5 × 30`, `paddled: 40m + 1h`)
+    // (b) Clause-aligned numbers, per-clause `N containers of M`, per-owner ledgers & anaphoric fractions
     if (rec.clauses.length >= 1) {
       const sentBase = Math.min(...rec.clauses.map(c => c.tokenSpan?.[0] ?? 0))
       const numToClause = new Map()
@@ -615,41 +707,87 @@ export async function deduceStoryArithmetic({
             bestSpan = spanLen
           }
         }
-        if (!bestCl) bestCl = rec.clauses.find(cl => Math.max(0, (cl.tokenSpan?.[0] ?? 0) - sentBase) <= n.tokenIndex) ?? rec.clauses[0]
+        if (!bestCl) {
+          const preceding = rec.clauses.filter(cl => Math.max(0, (cl.tokenSpan?.[0] ?? 0) - sentBase) <= n.tokenIndex)
+          bestCl = preceding.at(-1) ?? rec.clauses[0]
+        }
         numToClause.set(n, bestCl)
       }
 
       for (const cl of rec.clauses) {
         const clNums = recPlain.filter(n => numToClause.get(n) === cl)
-        const sign = await resolveClauseSign(cl, runningVal === null && cl === rec.clauses[0] && Boolean(cl.verbLemma))
+        const candSubjOwner = normalizeOwnerKey(cl.subjectNP?.rawText)
+        const isCountedItemSubject =
+          candSubjOwner && clNums.some(cn => singularNoun(cn.countNoun) && candSubjOwner.includes(singularNoun(cn.countNoun)))
+        if (candSubjOwner && !isCountedItemSubject) {
+          activeOwner = candSubjOwner
+        }
+        const clauseOwner = activeOwner
+        const op = await resolveClauseOperation(cl, clNums, ledgers.size === 0 && cl === rec.clauses[0] && Boolean(cl.verbLemma))
+
+        if (clNums.length === 2 && op !== null) {
+          const grp = await tryContainerGroupPair(clNums[0], clNums[1])
+          if (grp) {
+            if (applyLedgerOp(clauseOwner, op.kind, op.sign, grp.prod, '', 'amount', grp.itemNoun, grp.expr)) {
+              consumedNums.add(clNums[0])
+              consumedNums.add(clNums[1])
+              continue
+            }
+          }
+        }
+
         if (clNums.length > 0) {
-          if (sign === null) continue
+          if (op === null) continue
+          // Check VerbNet transfer counterparty (`gave 2 apples to Dan` / `took 2 apples from Ana`)
+          const toComp = op.sign < 0 ? (cl.complements ?? []).find(c => c.marker === 'to' || c.marker === 'for') : null
+          const fromComp = op.sign > 0 ? (cl.complements ?? []).find(c => c.marker === 'from') : null
+          const counterOwner = normalizeOwnerKey(toComp?.text || fromComp?.text || '')
+
           for (const cn of clNums) {
             const rawCN = singularNoun(cn.countNoun)
             const cNoun = isClosedQuantModifier(rawCN) ? '' : rawCN
-            // Skip explicit distractor count nouns when the question names a specific count noun (`12 pebbles and 5 marbles. How many pebbles?`)
             if (qAskedCountNoun && cNoun && cNoun !== qAskedCountNoun) continue
-            if (pushLedgerTerm(sign, cn.value, cn.unit, cn.scale, cNoun || ledgerNoun, null)) {
+            const targetNoun = cNoun || qAskedCountNoun
+            if (applyLedgerOp(clauseOwner, op.kind, op.sign, cn.value, cn.unit, cn.scale, targetNoun, null)) {
               consumedNums.add(cn)
+              if (counterOwner && counterOwner !== clauseOwner && op.kind === 'delta') {
+                applyLedgerOp(counterOwner, 'delta', -op.sign, cn.value, cn.unit, cn.scale, targetNoun, null)
+              }
             }
           }
-        } else if (runningVal !== null && runningVal > 0 && sign !== null && sign !== 0) {
-          // Check for anaphoric fraction complement (`"and gave half of them away"` -> `0.5 * runningVal`)
-          let fracVal = null
-          for (const comp of cl.complements ?? []) {
-            const pf = parseFractionPhrase(comp.text)
-            if (pf && pf.factor > 0 && pf.factor < 1) {
-              fracVal = pf.factor
-              break
+        } else if (op !== null && op.sign !== 0) {
+          // Anaphoric fraction complement (`"and gave a quarter of them away"` -> `0.25 * currentStock`)
+          const ownerLedgers = [...ledgers.values()].filter(l => l.ownerKey === clauseOwner && l.value !== null && l.value > 0)
+          const activeLedger =
+            ownerLedgers.find(l => (qAskedCountNoun && l.itemNoun === qAskedCountNoun) || (qAskedUnitObj && l.scale === qAskedUnitObj.scale)) ??
+            ownerLedgers.at(-1) ??
+            null
+          if (activeLedger) {
+            let fracVal = null
+            for (const comp of cl.complements ?? []) {
+              const pf = parseFractionPhrase(comp.expandedText || comp.text) || parseFractionPhrase(comp.text)
+              if (pf && pf.factor > 0 && pf.factor < 1) {
+                fracVal = pf.factor
+                break
+              }
             }
-          }
-          if (fracVal === null && rec.fractions.length >= 1 && recPlain.length <= 1) {
-            const f0 = rec.fractions[0]
-            if (f0 > 0 && f0 < 1) fracVal = f0
-          }
-          if (fracVal !== null) {
-            const delta = runningVal * fracVal
-            pushLedgerTerm(sign, delta, ledgerUnit, ledgerScale, ledgerNoun, `${fracVal} × ${runningVal}`)
+            if (fracVal === null && rec.fractions.length >= 1 && recPlain.length <= 1) {
+              const f0 = rec.fractions[0]
+              if (f0 > 0 && f0 < 1) fracVal = f0
+            }
+            if (fracVal !== null) {
+              const delta = activeLedger.value * fracVal
+              applyLedgerOp(
+                clauseOwner,
+                'delta',
+                op.sign,
+                delta,
+                activeLedger.unit,
+                activeLedger.scale,
+                activeLedger.itemNoun,
+                `${fracVal} × ${activeLedger.value}`
+              )
+            }
           }
         }
       }
@@ -672,7 +810,7 @@ export async function deduceStoryArithmetic({
           const rawCN = singularNoun(sn.countNoun)
           const cNoun = isClosedQuantModifier(rawCN) ? '' : rawCN
           if (qAskedCountNoun && cNoun && cNoun !== qAskedCountNoun) continue
-          if (pushLedgerTerm(sign, sn.value, sn.unit, sn.scale, cNoun || ledgerNoun, null)) {
+          if (applyLedgerOp(activeOwner, 'delta', sign, sn.value, sn.unit, sn.scale, cNoun || qAskedCountNoun, null)) {
             consumedNums.add(sn)
           }
         }
@@ -680,25 +818,67 @@ export async function deduceStoryArithmetic({
     }
   }
 
+  const allLedgers = [...ledgers.values()].filter(l => l.value !== null)
+  const matchingItemLedgers = allLedgers.filter(l => {
+    if (qAskedUnitObj) return l.scale === qAskedUnitObj.scale
+    if (qAskedCountNoun) return !l.itemNoun || l.itemNoun === qAskedCountNoun
+    return true
+  })
+  const distinctOwnersOnItem = new Set(matchingItemLedgers.map(l => l.ownerKey))
+
   // Mandatory `unused_quantity` abstention check:
-  // Every relevant problem number on the queried entity/unit/scale must be consumed!
+  // Every relevant problem number on the queried dimension/item must enter a valid `(owner, item, unit)` ledger!
   const relevantProblemNums = plainStoryNums.filter(n => {
     const rawCN = singularNoun(n.countNoun)
     const cNoun = isClosedQuantModifier(rawCN) ? '' : rawCN
     if (qAskedUnitObj && n.scale && n.scale !== 'amount') return n.scale === qAskedUnitObj.scale
-    if (qAskedCountNoun && cNoun) return cNoun === qAskedCountNoun || (!consumedNums.has(n) && ledgerSteps.length > 0 && !plainStoryNums.some(o => o !== n && singularNoun(o.countNoun) === cNoun))
+    if (qAskedCountNoun && cNoun) {
+      return cNoun === qAskedCountNoun || (!consumedNums.has(n) && matchingItemLedgers.length > 0 && !plainStoryNums.some(o => o !== n && singularNoun(o.countNoun) === cNoun))
+    }
     return true
   })
   const unusedRelevant = relevantProblemNums.filter(n => !consumedNums.has(n))
   if (unusedRelevant.length > 0 && plainStoryNums.length >= 2) {
     return makeUnusedQuantityDoubt(
       unusedRelevant.map(n => `${n.value} ${n.unit || n.countNoun || ''}`.trim()),
-      `unused problem quantity (${unusedRelevant.map(n => `${n.value} ${n.unit || n.countNoun || ''}`.trim()).join(', ')}) on the queried story.`
+      `unused problem quantity (${unusedRelevant.map(n => `${n.value} ${n.countNoun || n.unit || ''}`.trim()).join(', ')}) on the queried story.`
     )
   }
 
-  if (runningVal !== null && ledgerSteps.length >= 2 && runningVal >= 0) {
-    return makeArithmeticConclusion(runningVal, ledgerUnit, ledgerSteps.join(' '), [], ledgerUnit ? '' : ledgerNoun)
+  if (qAskedOwner) {
+    const ownerLedger = matchingItemLedgers.find(l => l.ownerKey === qAskedOwner)
+    if (ownerLedger && ownerLedger.value >= 0 && (ownerLedger.stepCount >= 2 || distinctOwnersOnItem.size >= 2)) {
+      return makeArithmeticConclusion(
+        ownerLedger.value,
+        ownerLedger.unit,
+        ownerLedger.steps.join(' '),
+        [],
+        ownerLedger.unit ? '' : ownerLedger.itemNoun
+      )
+    }
+  }
+
+  const asksPluralTotal =
+    qCoreConcepts.has('aggregate') ||
+    Boolean(qSent.clauses?.some(c => String(c.subjectNP?.rawText ?? '').trim().toLowerCase() === 'they'))
+  if (!qAskedOwner && matchingItemLedgers.length >= 2 && asksPluralTotal) {
+    const totalVal = matchingItemLedgers.reduce((acc, l) => acc + l.value, 0)
+    if (totalVal >= 0) {
+      const u0 = matchingItemLedgers[0].unit
+      const n0 = matchingItemLedgers[0].itemNoun
+      return makeArithmeticConclusion(
+        totalVal,
+        u0,
+        matchingItemLedgers.map(l => `${l.ownerKey}:${l.value}`).join(' + '),
+        [],
+        u0 ? '' : n0
+      )
+    }
+  }
+
+  if (!qAskedOwner && matchingItemLedgers.length === 1 && matchingItemLedgers[0].stepCount >= 2 && matchingItemLedgers[0].value >= 0) {
+    const chosen = matchingItemLedgers[0]
+    return makeArithmeticConclusion(chosen.value, chosen.unit, chosen.steps.join(' '), [], chosen.unit ? '' : chosen.itemNoun)
   }
 
   return null

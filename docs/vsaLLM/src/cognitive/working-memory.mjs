@@ -9,10 +9,15 @@ import {wire, atom, ref, get} from '../vsa/wires.mjs'
 import {seed} from '../vsa/encoder.mjs'
 import {normalizeDialogueLabels, REASON_RELS, WM_SEM_CATS} from '../tools/menu.mjs'
 import {activeSessionFacts, unifiedActiveFacts, extractPreparedFactCandidates} from '../tools/session-facts.mjs'
-import {resolveKnowledgeFocusAnaphor} from '../tools/knowledge.mjs'
+import {
+  resolveKnowledgeFocusAnaphor,
+  extractEllipticalFollowUpInfo,
+  findLastResolvedKnowledgeField
+} from '../tools/knowledge.mjs'
 import {solveReasonQuery, ensureReasonState, applyReasonAssert} from '../tools/reasoning.mjs'
 import {
   comparativeOf,
+  extractComparativeMorph,
   convertQuantity,
   humanizeQuantity,
   humanizeNumber,
@@ -618,9 +623,6 @@ export async function retrieveFacts(sessionCtx, kb, partReading, history = []) {
   if (isQ) {
     const choiceFrame = extractChoiceListFrame(partReading, history)
     if (choiceFrame?.options?.length >= 2) hasChoiceOptions = true
-    if (choiceFrame && typeof kb.resolveChoiceRelation === 'function' && (choiceFrame.options.length >= 2 || choiceFrame.relationCue === 'odd_one_out')) {
-      choiceConclusion = await kb.resolveChoiceRelation(choiceFrame)
-    }
     const relConcepts = typeof kb.relationConceptOf === 'function'
       ? (await Promise.all(proj.contentLemmas.map(w => kb.relationConceptOf(w)))).filter(Boolean)
       : []
@@ -628,7 +630,17 @@ export async function retrieveFacts(sessionCtx, kb, partReading, history = []) {
     const asksCycleNext =
       relConcepts.some(rc => rc.concept === 'next') ||
       proj.sentences.some(s => s.hasAfterPrep || s.hasBeforePrep)
-    const asksOddOneOut = Boolean(proj.quoteFrame?.asksOddOneOut)
+    const asksOddOneOut =
+      Boolean(proj.quoteFrame?.asksOddOneOut) || relConcepts.some(rc => rc.rel === 'odd_one_out')
+
+    if (choiceFrame && (!choiceFrame.relationCue || choiceFrame.relationCue === 'commonsense_pred')) {
+      if (asksOddOneOut) choiceFrame.relationCue = 'odd_one_out'
+      else if (asksAntonym) choiceFrame.relationCue = 'antonym_of'
+      else if (!choiceFrame.relationCue && relConcepts.some(rc => rc.concept === 'hypernym')) choiceFrame.relationCue = 'hypernym'
+    }
+    if (choiceFrame && typeof kb.resolveChoiceRelation === 'function' && (choiceFrame.options.length >= 2 || choiceFrame.relationCue === 'odd_one_out')) {
+      choiceConclusion = await kb.resolveChoiceRelation(choiceFrame)
+    }
 
     if (asksCycleNext && typeof kb.nextInCycle === 'function' && typeof kb.isCycleMember === 'function') {
       const cycleItems = []
@@ -646,7 +658,7 @@ export async function retrieveFacts(sessionCtx, kb, partReading, history = []) {
         const termRel = typeof kb.relationConceptOf === 'function' ? await kb.relationConceptOf(term) : null
         if (termRel?.concept === 'antonym' || termRel?.concept === 'synonym' || (await kb.isMetaOrRelationalNoun?.(term))) continue
         const antRes = await kb.antonymsOf(term)
-        for (const ant of (antRes?.antonyms ?? []).slice(0, 3)) {
+        for (const [antIdx, ant] of (antRes?.antonyms ?? []).slice(0, 3).entries()) {
           facts.push({
             id: `wm.f${++fIdx}`,
             owner: term,
@@ -656,12 +668,60 @@ export async function retrieveFacts(sessionCtx, kb, partReading, history = []) {
             subject: term,
             relation: 'antonym_of',
             value: ant,
+            senseOrder: antIdx,
             summary: `${term} antonym_of ${ant}`,
             polarity: 'pos',
             quantifier: 'all',
             origin: 'public',
             source: antRes.sources?.[0] || 'wordnet 3.1'
           })
+        }
+      }
+    }
+
+    // Elliptical follow-up inherited-field retrieval ("And of Mongolia?", "What about a lobster?" — `Opus §2.2`)
+    const inheritedField = findLastResolvedKnowledgeField(sessionCtx.rawSessionState, history)
+    if (inheritedField && inheritedField !== 'kb.other' && typeof kb.find === 'function' && typeof kb.get === 'function') {
+      const entityMentions = proj.nominalMentions.filter(
+        m => m.kind === 'nominal' && !m.isWh && m.cleanText && !CLOSED_CLASS_WORDS.has(normKey(m.cleanText))
+      )
+      if (entityMentions.length === 1) {
+        const entM = entityMentions[0]
+        const {isElliptical} = extractEllipticalFollowUpInfo(proj, [entM.cleanText, entM.text])
+        if (isElliptical) {
+          const focusSrc =
+            sessionCtx.rawSessionState?.knowledgeFocus?.source ||
+            (['kb.capital', 'kb.country', 'kb.population', 'kb.currency', 'kb.continent'].includes(inheritedField)
+              ? 'knowledge.places'
+              : 'knowledge.general')
+          const bRes = await kb.find(entM.cleanText, focusSrc)
+          if (bRes?.status === 'found') {
+            const got = kb.get({...bRes, query: entM.cleanText, source: focusSrc}, inheritedField, 'direction.out')
+            if (got?.status === 'found' && got.values?.length) {
+              const relSlot = inheritedField.replace(/^kb\./, '')
+              const val0 = String(got.values[0]).trim()
+              const alreadyHas = facts.some(
+                f => normKey(f.subject) === normKey(entM.cleanText) && normKey(f.relation) === normKey(relSlot) && normKey(f.value) === normKey(val0)
+              )
+              if (!alreadyHas) {
+                facts.push({
+                  id: `wm.f${++fIdx}`,
+                  owner: entM.cleanText,
+                  field: relSlot,
+                  aliases: [],
+                  unit: '',
+                  subject: entM.cleanText,
+                  relation: relSlot,
+                  value: val0,
+                  summary: `${entM.cleanText} ${relSlot} ${val0}`,
+                  polarity: 'pos',
+                  quantifier: 'all',
+                  origin: 'public',
+                  source: focusSrc
+                })
+              }
+            }
+          }
         }
       }
     }
@@ -1196,8 +1256,23 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
     const partClauses = extractReadingClauses(partReading)
     const clocks = [...(retrieved.clockTimes ?? [])]
     const durations = quantities.filter(q => q.scale === 'duration' && q.field !== 'stay')
+    const spokenClockSpansLow = (proj.clocks ?? [])
+      .map(pc => String(pc?.spanText ?? '').trim().toLowerCase())
+      .filter(s => s.includes(' '))
+    const isTruncatedSpokenClockPrefix = rawText => {
+      const clean = String(rawText ?? '').trim().toLowerCase().replace(/^at\s+/, '').trim()
+      return Boolean(clean && !clean.includes(' ') && spokenClockSpansLow.some(sp => sp.startsWith(`${clean} `)))
+    }
+
+    for (const pc of proj.clocks ?? []) {
+      if (pc?.clock && !clocks.some(c => c.clock.totalMinutes === pc.clock.totalMinutes)) {
+        const subj = partClauses.find(cl => Boolean(cl.subjectNP?.rawText))?.subjectNP?.rawText || 'start'
+        clocks.push({subject: subj, field: 'time', clock: pc.clock})
+      }
+    }
 
     const tryBareHourClock = rawText => {
+      if (isTruncatedSpokenClockPrefix(rawText)) return null
       const direct = parseClockTime(rawText)
       if (direct) return direct
       const hr = parseNumberToken(String(rawText ?? '').trim().toLowerCase().replace(/^at\s+/, ''))
@@ -1304,12 +1379,14 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
 
   // 1d. Session-Quantity Delta Arithmetic Fallback (for multi-turn `sessionState.quantities` without `story` clauses)
   if (conclusions.length === 0 && !hasUnusedQuantityDoubt) {
+    const qArithConcepts = kb?.arithmeticQueryConceptsOf ? await kb.arithmeticQueryConceptsOf(proj.contentLemmas) : new Set()
     const asksRemainingOrTotal =
       isQuestion &&
       (qSent?.howDegree === 'much' ||
         qSent?.howDegree === 'many' ||
         Boolean(qSent?.hasNowTemporal) ||
-        proj.contentLemmas.some(l => l === 'leave' || l === 'remain' || l === 'total'))
+        qArithConcepts.has('remainder') ||
+        qArithConcepts.has('aggregate'))
 
     if (asksRemainingOrTotal) {
       const qAskedU = (qSent?.contentLemmas ?? []).map(l => lookupUnit(l)).find(Boolean) ?? null
@@ -1712,10 +1789,10 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
         !destLocComp &&
         !parseClockTime(directItemComp.text) &&
         !parseQuantityPhrase(directItemComp.text) &&
-        (vLem === 'leave' || vLem === 'exit' || vLem === 'enter')
+        (vProf?.isDepartureMotion || vProf?.isEntryMotion)
       ) {
-        const targetRel = vLem === 'enter' ? 'rel.moves_to' : 'rel.at_loc'
-        const targetPol = vLem === 'enter' ? 'mod.pos' : 'mod.neg'
+        const targetRel = vProf.isEntryMotion ? 'rel.moves_to' : 'rel.at_loc'
+        const targetPol = vProf.isEntryMotion ? 'mod.pos' : 'mod.neg'
         if (cl.negated) {
           rs = applyReasonAssert(
             rs,
@@ -1785,6 +1862,29 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           rs = applyReasonAssert(rs, {rel: 'rel.holds_at', polarity: 'mod.neg', weight: 'wt.all', subject: directItemComp.text, object: sRaw}, {cs: kb?.commonsense}).reason
         }
         continue
+      }
+
+      // Inline qualitative comparative clause ("Mabli is taller than Iorwerth.", "Iorwerth is taller than Gwilym.")
+      if (vLem === 'be') {
+        const thanComp = cl.complements.find(c => c.marker === 'than')
+        const compMod = cl.complements.find(c => !c.marker && (comparativeOf(c.text) || extractComparativeMorph(c.text)))
+        if (thanComp && compMod) {
+          const compProp = compMod.text.trim()
+          if (compProp && kb?.warmComparativeTerm) await kb.warmComparativeTerm(compProp)
+          rs = applyReasonAssert(
+            rs,
+            {
+              rel: 'rel.more_than',
+              polarity: pol,
+              weight: 'wt.all',
+              subject: sFullOrRaw,
+              object: thanComp.expandedText || thanComp.text,
+              prop: compProp
+            },
+            {cs: kb?.commonsense}
+          ).reason
+          continue
+        }
       }
 
       // Inline simple copular property / category clause ("Gary is green.", "All red things are bright.")
@@ -1900,17 +2000,18 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
       if (solved.twoReadings && Array.isArray(solved.viaNodes) && solved.viaNodes.length > 0) {
         const twoReply = solved.renderedReply || `Not directly; through ${solved.viaNodes.join(' → ')}, yes.`
         const cleanSteps = (solved.steps ?? []).map(s => s.replace(/\s*\[[^\]]+\]$/, '')).join('; ')
+        const dirTruth = solved.directTruth === 'false' ? 'false' : 'unknown'
         addDoubt({
           id: `wm.d${doubts.length + 1}`,
           kind: 'two_readings',
           spanLabel: `${dispS} ↔ ${dispO}`,
           subject: dispS,
           object: dispO,
-          directTruth: 'false',
+          directTruth: dirTruth,
           reachableTruth: 'true',
           via: solved.viaNodes,
           path: solved.pathNodes ?? [dispS, ...solved.viaNodes, dispO],
-          candidates: ['direct connection (no)', `path through ${solved.viaNodes.join(' → ')} (yes)`],
+          candidates: [dirTruth === 'false' ? 'direct connection (no)' : 'direct connection (unknown)', `path through ${solved.viaNodes.join(' → ')} (yes)`],
           reply: twoReply,
           explanation: cleanSteps ? `${twoReply.replace(/\.$/, '')} (${cleanSteps}).` : twoReply
         })
@@ -1920,6 +2021,7 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           verdict: 'yes',
           truth: 'true',
           twoReadings: true,
+          directTruth: dirTruth,
           viaNodes: solved.viaNodes,
           subjects: [dispS, dispO].filter(Boolean),
           subject: dispS,
@@ -1936,9 +2038,10 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
         addConc({
           id: `wm.c${conclusions.length + 1}`,
           kind: 'graph-connectivity',
-          verdict: 'no',
-          truth: 'false',
+          verdict: dirTruth === 'false' ? 'no' : 'unknown',
+          truth: dirTruth,
           twoReadings: true,
+          directTruth: dirTruth,
           viaNodes: solved.viaNodes,
           subjects: [dispS, dispO].filter(Boolean),
           subject: dispS,
@@ -2206,16 +2309,6 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           }
         }
       }
-      const asksSingleNodeDegree =
-        !dst &&
-        Boolean(qSent?.howDegree === 'many' || proj.contentLemmas.includes('degree') || proj.contentLemmas.includes('neighbor') || proj.contentLemmas.includes('neighbour'))
-      if (asksSingleNodeDegree && !src) {
-        const qSentIdx = qSent?.sentIdx ?? 0
-        const nodeM = proj.nominalMentions.find(
-          m => m.sentIdx === qSentIdx && !m.isWh && (m.marker === 'of' || isEntityDesignator(m.cleanText) || m.isProper)
-        )
-        if (nodeM?.cleanText) src = nodeM.cleanText
-      }
       let qHasMotionVerb = false
       for (const cl of qClauses) {
         const vp = cl.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(cl.verbLemma) : null
@@ -2224,16 +2317,31 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           break
         }
       }
-      const inferredObj = asksSingleNodeDegree
-        ? 'neighbor_degree'
-        : qSent?.howDegree === 'many' || qSent?.isWhQuestion
-          ? (proj.contentLemmas.includes('weight') || proj.contentLemmas.includes('cost') ? 'min_weight' : 'min_hops')
-          : proj.contentLemmas.includes('adjacent') || proj.contentLemmas.includes('directly')
-            ? 'direct_edge'
-            : qHasMotionVerb || proj.contentLemmas.includes('path') || proj.contentLemmas.includes('route')
-              ? 'reachable_path'
-              : ''
-      const explicitSteps = inferredObj === 'min_hops' && proj.contentLemmas.includes('step') && !proj.contentLemmas.includes('path')
+      const graphNodeNames = [src, dst].filter(Boolean)
+      const hasHowMany = Boolean(qSent?.howDegree === 'many')
+      const resolvedGraphObj = kb?.resolveGraphObjective
+        ? await kb.resolveGraphObjective({
+            lemmas: proj.contentLemmas,
+            nodeNames: graphNodeNames,
+            hasWhOrHowMany: Boolean(hasHowMany || qSent?.isWhQuestion),
+            hasHowMany,
+            hasSingleEndpoint: !dst,
+            hasMotionVerb: qHasMotionVerb
+          })
+        : {
+            objective: !dst && hasHowMany ? 'neighbor_degree' : hasHowMany ? 'min_hops' : qSent?.isWhQuestion ? 'shortest_path' : qHasMotionVerb ? 'reachable_path' : '',
+            explicitStepsUnit: false
+          }
+      const asksSingleNodeDegree = !dst && resolvedGraphObj.objective === 'neighbor_degree'
+      if (asksSingleNodeDegree && !src) {
+        const qSentIdx = qSent?.sentIdx ?? 0
+        const nodeM = proj.nominalMentions.find(
+          m => m.sentIdx === qSentIdx && !m.isWh && (m.marker === 'of' || isEntityDesignator(m.cleanText) || m.isProper)
+        )
+        if (nodeM?.cleanText) src = nodeM.cleanText
+      }
+      const inferredObj = resolvedGraphObj.objective
+      const explicitSteps = resolvedGraphObj.explicitStepsUnit
 
       if (src && (dst || inferredObj === 'neighbor_degree')) {
         const solvedConn = solveReasonQuery(
@@ -2248,7 +2356,16 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
             declaredNodes: retrieved.declaredNodes ?? activeDeclaredEntities(rawSessionState, proj.declaredEntities)
           }
         )
-        if (solvedConn.verdict === 'unknown' && !solvedConn.partial) {
+        if (solvedConn.missingWeights) {
+          addDoubt({
+            id: `wm.d${doubts.length + 1}`,
+            kind: 'missing_edge_weights',
+            spanLabel: `${solvedConn.displaySubject || src} ↔ ${solvedConn.displayObject || dst}`,
+            candidates: [],
+            reason: `Edge weights are not specified between ${solvedConn.displaySubject || src} and ${solvedConn.displayObject || dst}.`,
+            reply: `I don't know — edge weights are not specified between ${solvedConn.displaySubject || src} and ${solvedConn.displayObject || dst}.`
+          })
+        } else if (solvedConn.verdict === 'unknown' && !solvedConn.partial) {
           addConc({
             id: `wm.c${conclusions.length + 1}`,
             kind: 'graph-connectivity',
@@ -2260,7 +2377,10 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
             answer: 'unknown',
             scope: 'told',
             summary: `${src} connected_to ${dst} unknown`,
-            explanation: `I don't know — I don't have enough evidence to tell whether there is a path between ${solvedConn.displaySubject || src} and ${solvedConn.displayObject || dst}.`,
+            explanation:
+              inferredObj === 'direct_edge'
+                ? `I don't know — the stated edges do not specify whether ${solvedConn.displaySubject || src} is directly connected to ${solvedConn.displayObject || dst}.`
+                : `I don't know — I don't have enough evidence to tell whether there is a path between ${solvedConn.displaySubject || src} and ${solvedConn.displayObject || dst}.`,
             sources: ['session'],
             premises: []
           })
@@ -2288,28 +2408,40 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
         }
       }
       let askedComp = null
-      for (const ct of proj.comparativeTokens ?? []) {
-        const ax = lookupComparativeAxis(ct.word)
-        if (ax && ax.primaryAxis !== ct.word && ax.primaryAxis !== 'degree') {
-          askedComp = ct.word
+      const qSentIdx = qSent?.sentIdx ?? 0
+      const qCompTokens = (proj.comparativeTokens ?? []).filter(ct => {
+        const cw = proj.contentWords.find(x => x.pos === ct.pos)
+        return !cw || cw.sentIdx === qSentIdx
+      })
+      for (const ct of qCompTokens.length ? qCompTokens : proj.comparativeTokens ?? []) {
+        let candWord = ct.word
+        if (['more', 'less', 'most', 'least'].includes(candWord)) {
+          const nextAdj = proj.contentWords.find(x => x.pos === ct.pos + 1)
+          if (nextAdj?.low) candWord = `${candWord} ${nextAdj.low}`
+        }
+        if (kb?.warmComparativeTerm) await kb.warmComparativeTerm(candWord)
+        const ax = lookupComparativeAxis(candWord)
+        if (ax && ax.primaryAxis !== 'degree') {
+          askedComp = candWord
           break
         }
       }
       if (conclusions.length === 0 && askedComp) {
-        if (hasWhWord && thanIdx < 0) {
+        const qCl = partClausesAll.find(c => (c.form === 'interrogative' || c.isQuestion) && c.subjectNP)
+        const thanC =
+          qCl?.complements?.find(c => c.marker === 'than') ||
+          proj.nominalMentions.find(m => m.sentIdx === qSentIdx && m.marker === 'than') ||
+          null
+        if (hasWhWord && !thanC) {
           const solvedWhComp = solveReasonQuery(
             rs,
             {op: 'rop.check', rel: 'rel.more_than', subject: '', object: '', prop: askedComp},
             {cs: kb?.commonsense, knowledgeFacts: solverFacts, isWhQuestion: true, sessionState: rawSessionState}
           )
           emitFromSolved(solvedWhComp, {kind: 'qualitative-comparative', fallbackRel: 'more_than'})
-        } else if (!hasWhWord && thanIdx > 0) {
-          const qCl = partClausesAll.find(c => c.form === 'interrogative' && c.subjectNP)
+        } else if (!hasWhWord && thanC) {
           const sComp = qCl?.subjectNP ? stripLeadingArticles(qCl.subjectNP.fullText || qCl.subjectNP.rawText) : ''
-          const thanC = qCl?.complements?.find(c => c.marker === 'than')
-          const oComp = thanC
-            ? stripLeadingArticles(thanC.expandedText || thanC.text)
-            : stripLeadingArticles(proj.nominalMentions.find(m => m.marker === 'than')?.cleanText ?? '')
+          const oComp = stripLeadingArticles(thanC.expandedText || thanC.text || thanC.cleanText || '')
           if (sComp && oComp) {
             const solvedPolComp = solveReasonQuery(
               rs,
@@ -2674,7 +2806,7 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
               const nk = `${nd.pred}:${nd.term}`
               if (fulfilledNeeds.includes(nk)) continue
               fulfilledNeeds.push(nk)
-              if (nd.pred === 'is_a') {
+              if (nd.pred === 'is_a' && kb?.hypernymChain) {
                 const chain = await kb.hypernymChain(nd.term, 6)
                 for (let ci = 0; ci + 1 < chain.length; ci++) {
                   const child = normKey(chain[ci])
@@ -2693,6 +2825,42 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
                       weightLabel: 'all',
                       origin: 'knowledge',
                       source: 'wordnet 3.1'
+                    })
+                    addedNeed = true
+                  }
+                }
+              } else if (nd.pred === 'antonym_of' && kb?.antonymsOf) {
+                const antRes = await kb.antonymsOf(nd.term)
+                for (const ant of antRes?.antonyms ?? []) {
+                  const cAnt = normKey(ant)
+                  const ek = `antonym_of|${normKey(nd.term)}|${cAnt}`
+                  if (cAnt && !seenKbEdge.has(ek)) {
+                    seenKbEdge.add(ek)
+                    iterKbFacts.push({
+                      subject: normKey(nd.term),
+                      rawSubject: nd.term,
+                      rel: 'antonym_of',
+                      object: cAnt,
+                      rawObject: ant,
+                      polarity: 1,
+                      weight: 1.0,
+                      weightLabel: 'all',
+                      origin: 'knowledge',
+                      source: 'wordnet 3.1'
+                    })
+                    addedNeed = true
+                  }
+                }
+              } else if (['has_part', 'capable_of', 'used_for', 'made_of', 'is_a'].includes(nd.pred) && kb?.commonsense?.bySubject) {
+                for (const ce of kb.commonsense.bySubject.get(normKey(nd.term)) ?? []) {
+                  if (ce.rel !== nd.pred) continue
+                  const ek = `${ce.rel}|${ce.subject}|${ce.object}`
+                  if (!seenKbEdge.has(ek)) {
+                    seenKbEdge.add(ek)
+                    iterKbFacts.push({
+                      ...ce,
+                      origin: ce.origin || 'commonsense',
+                      source: ce.source || 'commonsense'
                     })
                     addedNeed = true
                   }
@@ -3400,8 +3568,9 @@ export async function buildWorkingMemory({
   const summaryWires = summarizeWorkingMemory(wm, partReading)
 
   function knowledgeFacts() {
-    return (wm.facts ?? [])
+    return [...(wm.facts ?? [])]
       .filter(f => (f.quantifier || 'all') === 'all')
+      .sort((a, b) => (a.senseOrder ?? 999) - (b.senseOrder ?? 999))
       .map(f => ({
         subject: normKey(f.subject),
         rel: f.relation === 'role' ? 'is_a' : f.relation,

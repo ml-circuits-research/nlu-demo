@@ -5,6 +5,7 @@
 
 import {ACT_REACTIONS, FIELD_QUESTIONS, MOVE_FOLLOWUPS} from './converse-book.mjs'
 import {activeSessionFacts} from './session-facts.mjs'
+import {projectPartReading} from '../cognitive/reading.mjs'
 
 const strip = (v, p) => {
   const s = String(v ?? '')
@@ -25,13 +26,40 @@ function formatAboutPhrase(raw) {
   return words.map(w => PRONOUN_SWAP[w.toLowerCase()] ?? w).join(' ')
 }
 
-export function executeDialogSay(call, {sessionState, workingMemory, resolveWireText, turnIndex = 0}) {
-  const act = strip(call.args?.act ?? 'act.plain', 'act.')
+export function executeDialogSay(call, {sessionState, workingMemory, resolveWireText, reading = null, turnIndex = 0}) {
+  let act = strip(call.args?.act ?? 'act.plain', 'act.')
   let topic = strip(call.args?.topic ?? 'topic.other', 'topic.')
   if (topic === 'drawing') topic = 'other'
   let tone = strip(call.args?.tone ?? 'tone.neutral', 'tone.')
   let move = strip(call.args?.move ?? 'move.none', 'move.')
   if (move === 'offer') move = 'more' // No story-sketch offers in vsaLLM!
+  const resolutions = []
+
+  // Review 81 / Opus §3.1 parameter validation: never emit a harmful `"Goodbye!"` (`act.farewell`)
+  // on a syntactically interrogative question or multi-word content request that carries zero farewell act!
+  if (act === 'farewell' && Array.isArray(reading) && reading.length > 0) {
+    const proj = projectPartReading(reading)
+    const hasFarewellAct = proj.sentences.some(s => s.sentenceAct === 'farewell')
+    if (!hasFarewellAct && (proj.isQuestion || proj.contentWords.length >= 2)) {
+      const nextAct = proj.isQuestion ? 'no-answer' : 'plain'
+      resolutions.push({
+        slot: 'act',
+        from: 'act.farewell',
+        to: `act.${nextAct}`,
+        evidence: 'strong:non-farewell-request-clause'
+      })
+      act = nextAct
+      if (move === 'close') {
+        resolutions.push({
+          slot: 'move',
+          from: 'move.close',
+          to: 'move.none',
+          evidence: 'strong:non-farewell-request-clause'
+        })
+        move = 'none'
+      }
+    }
+  }
   const field =
     call.args?.field && call.args.field !== 'arg.none' ? strip(call.args.field, 'field.') : null
   const kind = strip(call.args?.kind ?? 'kind.none', 'kind.')
@@ -112,6 +140,7 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
       count: 0,
       items: [],
       talkUpdate: {act, topic, tone, move: 'none', field: null, askedQuestion: false, lastQuestion: null},
+      ...(resolutions.length ? {resolutions} : {}),
       origin: 'tool.dialog-say',
       reply
     }
@@ -181,6 +210,7 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
       lastQuestion,
       askedTurn: askedQuestion ? turnIndex : null
     },
+    ...(resolutions.length ? {resolutions} : {}),
     origin: 'tool.dialog-say',
     reply
   }

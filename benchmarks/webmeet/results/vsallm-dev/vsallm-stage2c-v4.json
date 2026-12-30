@@ -1,0 +1,419 @@
+{
+  "benchmark": "vsallm-dev",
+  "bannedDatasetsAssertion": "PASS",
+  "deductionOn": {
+    "overall": {
+      "total": 605,
+      "right": 158,
+      "wrong": 99,
+      "no_answer": 348,
+      "empty": 0,
+      "rightPct": 26.1,
+      "wrongPct": 16.4,
+      "noAnswerPct": 57.5,
+      "emptyPct": 0,
+      "medianMs": 39.2
+    },
+    "byKind": {
+      "told_facts_persona": {
+        "total": 55,
+        "right": 33,
+        "wrong": 5,
+        "no_answer": 17,
+        "empty": 0,
+        "rightPct": 60,
+        "wrongPct": 9.1,
+        "noAnswerPct": 30.9,
+        "emptyPct": 0,
+        "medianMs": 35.1
+      },
+      "slot_corrections": {
+        "total": 55,
+        "right": 3,
+        "wrong": 5,
+        "no_answer": 47,
+        "empty": 0,
+        "rightPct": 5.5,
+        "wrongPct": 9.1,
+        "noAnswerPct": 85.5,
+        "emptyPct": 0,
+        "medianMs": 35
+      },
+      "kinship_chains": {
+        "total": 55,
+        "right": 14,
+        "wrong": 7,
+        "no_answer": 34,
+        "empty": 0,
+        "rightPct": 25.5,
+        "wrongPct": 12.7,
+        "noAnswerPct": 61.8,
+        "emptyPct": 0,
+        "medianMs": 32.6
+      },
+      "rules_deduction": {
+        "total": 55,
+        "right": 7,
+        "wrong": 4,
+        "no_answer": 44,
+        "empty": 0,
+        "rightPct": 12.7,
+        "wrongPct": 7.3,
+        "noAnswerPct": 80,
+        "emptyPct": 0,
+        "medianMs": 56.1
+      },
+      "story_arithmetic": {
+        "total": 55,
+        "right": 0,
+        "wrong": 22,
+        "no_answer": 33,
+        "empty": 0,
+        "rightPct": 0,
+        "wrongPct": 40,
+        "noAnswerPct": 60,
+        "emptyPct": 0,
+        "medianMs": 37
+      },
+      "time_and_comparisons": {
+        "total": 55,
+        "right": 16,
+        "wrong": 15,
+        "no_answer": 24,
+        "empty": 0,
+        "rightPct": 29.1,
+        "wrongPct": 27.3,
+        "noAnswerPct": 43.6,
+        "emptyPct": 0,
+        "medianMs": 44.7
+      },
+      "moved_objects_and_beliefs": {
+        "total": 55,
+        "right": 22,
+        "wrong": 21,
+        "no_answer": 12,
+        "empty": 0,
+        "rightPct": 40,
+        "wrongPct": 38.2,
+        "noAnswerPct": 21.8,
+        "emptyPct": 0,
+        "medianMs": 39.6
+      },
+      "graphs_in_words": {
+        "total": 55,
+        "right": 29,
+        "wrong": 14,
+        "no_answer": 12,
+        "empty": 0,
+        "rightPct": 52.7,
+        "wrongPct": 25.5,
+        "noAnswerPct": 21.8,
+        "emptyPct": 0,
+        "medianMs": 65.5
+      },
+      "spatial_relations": {
+        "total": 55,
+        "right": 3,
+        "wrong": 0,
+        "no_answer": 52,
+        "empty": 0,
+        "rightPct": 5.5,
+        "wrongPct": 0,
+        "noAnswerPct": 94.5,
+        "emptyPct": 0,
+        "medianMs": 43.7
+      },
+      "public_after_told_facts": {
+        "total": 55,
+        "right": 1,
+        "wrong": 2,
+        "no_answer": 52,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 3.6,
+        "noAnswerPct": 94.5,
+        "emptyPct": 0,
+        "medianMs": 35.6
+      },
+      "verbal_lexicon": {
+        "total": 55,
+        "right": 30,
+        "wrong": 4,
+        "no_answer": 21,
+        "empty": 0,
+        "rightPct": 54.5,
+        "wrongPct": 7.3,
+        "noAnswerPct": 38.2,
+        "emptyPct": 0,
+        "medianMs": 34.1
+      }
+    },
+    "firstErrorInChain": {
+      "tracedErrors": 447,
+      "byStage": {
+        "setup_explicit_stop_before_call": 172,
+        "query_lookup_or_deduction_miss": 111,
+        "setup_not_stored_social_only": 44,
+        "query_all_calls_rejected": 2,
+        "query_wrong_value_or_verdict": 93,
+        "setup_all_calls_rejected": 5,
+        "query_treated_as_statement": 17,
+        "setup_missing_arg_ref": 1,
+        "query_missing_arg_ref": 2
+      },
+      "byTurn": {
+        "turn_0": 155,
+        "turn_3": 50,
+        "turn_1": 54,
+        "turn_2": 88,
+        "turn_4": 69,
+        "turn_5": 21,
+        "turn_6": 7,
+        "turn_10": 2,
+        "turn_8": 1
+      }
+    }
+  },
+  "deductionOff": {
+    "overall": {
+      "total": 605,
+      "right": 122,
+      "wrong": 114,
+      "no_answer": 369,
+      "empty": 0,
+      "rightPct": 20.2,
+      "wrongPct": 18.8,
+      "noAnswerPct": 61,
+      "emptyPct": 0,
+      "medianMs": 40.1
+    },
+    "byKind": {
+      "told_facts_persona": {
+        "total": 55,
+        "right": 33,
+        "wrong": 5,
+        "no_answer": 17,
+        "empty": 0,
+        "rightPct": 60,
+        "wrongPct": 9.1,
+        "noAnswerPct": 30.9,
+        "emptyPct": 0,
+        "medianMs": 29.9
+      },
+      "slot_corrections": {
+        "total": 55,
+        "right": 3,
+        "wrong": 5,
+        "no_answer": 47,
+        "empty": 0,
+        "rightPct": 5.5,
+        "wrongPct": 9.1,
+        "noAnswerPct": 85.5,
+        "emptyPct": 0,
+        "medianMs": 29.9
+      },
+      "kinship_chains": {
+        "total": 55,
+        "right": 14,
+        "wrong": 7,
+        "no_answer": 34,
+        "empty": 0,
+        "rightPct": 25.5,
+        "wrongPct": 12.7,
+        "noAnswerPct": 61.8,
+        "emptyPct": 0,
+        "medianMs": 27.9
+      },
+      "rules_deduction": {
+        "total": 55,
+        "right": 8,
+        "wrong": 4,
+        "no_answer": 43,
+        "empty": 0,
+        "rightPct": 14.5,
+        "wrongPct": 7.3,
+        "noAnswerPct": 78.2,
+        "emptyPct": 0,
+        "medianMs": 49.6
+      },
+      "story_arithmetic": {
+        "total": 55,
+        "right": 0,
+        "wrong": 21,
+        "no_answer": 34,
+        "empty": 0,
+        "rightPct": 0,
+        "wrongPct": 38.2,
+        "noAnswerPct": 61.8,
+        "emptyPct": 0,
+        "medianMs": 37
+      },
+      "time_and_comparisons": {
+        "total": 55,
+        "right": 15,
+        "wrong": 13,
+        "no_answer": 27,
+        "empty": 0,
+        "rightPct": 27.3,
+        "wrongPct": 23.6,
+        "noAnswerPct": 49.1,
+        "emptyPct": 0,
+        "medianMs": 46.5
+      },
+      "moved_objects_and_beliefs": {
+        "total": 55,
+        "right": 17,
+        "wrong": 26,
+        "no_answer": 12,
+        "empty": 0,
+        "rightPct": 30.9,
+        "wrongPct": 47.3,
+        "noAnswerPct": 21.8,
+        "emptyPct": 0,
+        "medianMs": 42.4
+      },
+      "graphs_in_words": {
+        "total": 55,
+        "right": 29,
+        "wrong": 14,
+        "no_answer": 12,
+        "empty": 0,
+        "rightPct": 52.7,
+        "wrongPct": 25.5,
+        "noAnswerPct": 21.8,
+        "emptyPct": 0,
+        "medianMs": 71.8
+      },
+      "spatial_relations": {
+        "total": 55,
+        "right": 1,
+        "wrong": 0,
+        "no_answer": 54,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 0,
+        "noAnswerPct": 98.2,
+        "emptyPct": 0,
+        "medianMs": 47.9
+      },
+      "public_after_told_facts": {
+        "total": 55,
+        "right": 1,
+        "wrong": 2,
+        "no_answer": 52,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 3.6,
+        "noAnswerPct": 94.5,
+        "emptyPct": 0,
+        "medianMs": 39.5
+      },
+      "verbal_lexicon": {
+        "total": 55,
+        "right": 1,
+        "wrong": 17,
+        "no_answer": 37,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 30.9,
+        "noAnswerPct": 67.3,
+        "emptyPct": 0,
+        "medianMs": 46.7
+      }
+    },
+    "firstErrorInChain": {
+      "tracedErrors": 483,
+      "byStage": {
+        "setup_explicit_stop_before_call": 197,
+        "query_lookup_or_deduction_miss": 124,
+        "setup_not_stored_social_only": 50,
+        "query_all_calls_rejected": 2,
+        "query_wrong_value_or_verdict": 84,
+        "setup_all_calls_rejected": 5,
+        "query_treated_as_statement": 17,
+        "query_missing_arg_ref": 3,
+        "setup_missing_arg_ref": 1
+      },
+      "byTurn": {
+        "turn_0": 172,
+        "turn_3": 51,
+        "turn_1": 68,
+        "turn_2": 88,
+        "turn_4": 70,
+        "turn_5": 23,
+        "turn_6": 8,
+        "turn_10": 2,
+        "turn_8": 1
+      }
+    }
+  },
+  "deltaOnMinusOff": {
+    "overallDeltaRightPct": 5.9,
+    "byKind": {
+      "told_facts_persona": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 0
+      },
+      "slot_corrections": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 0
+      },
+      "kinship_chains": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 0
+      },
+      "rules_deduction": {
+        "deltaRightPct": -1.8,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 1.8
+      },
+      "story_arithmetic": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 1.8,
+        "deltaNoAnswerPct": -1.8
+      },
+      "time_and_comparisons": {
+        "deltaRightPct": 1.8,
+        "deltaWrongPct": 3.7,
+        "deltaNoAnswerPct": -5.5
+      },
+      "moved_objects_and_beliefs": {
+        "deltaRightPct": 9.1,
+        "deltaWrongPct": -9.1,
+        "deltaNoAnswerPct": 0
+      },
+      "graphs_in_words": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 0
+      },
+      "spatial_relations": {
+        "deltaRightPct": 3.7,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": -3.7
+      },
+      "public_after_told_facts": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 0
+      },
+      "verbal_lexicon": {
+        "deltaRightPct": 52.7,
+        "deltaWrongPct": -23.6,
+        "deltaNoAnswerPct": -29.1
+      }
+    }
+  },
+  "provenance": {
+    "vsaLLM": "a8c6f488ea09a8eca04ccfa33821da4ded14a047",
+    "sopLlmDataset": "62819f58e6b65838006818146b4a7b990d1070e8",
+    "soplangNlu": "b7f2f6e9fdd2ab8bf94da8ec60aad025d4a1e4c0",
+    "wireVmWebmeet": "9b163c8525bc297a75ecf5d86adf733157b3df5b",
+    "weightsSha256": "83835a1229f034dc25948efd01f685a281f6172511d00634e2c5d68ad21cb14d",
+    "weightsBytes": 6128003,
+    "kbCatalogCap": 32
+  }
+}

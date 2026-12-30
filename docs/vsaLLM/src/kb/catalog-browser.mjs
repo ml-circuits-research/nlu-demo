@@ -62,9 +62,10 @@ function queryCompiledShard(shard, term) {
   }
 
   const [, rawTotal, topIndices] = matchedEntry
-  const total = Math.min(rawTotal, shard.maxFacts ?? 64)
+  const maxLimit = Math.max(Number(shard.maxFacts) || 0, 64)
+  const total = Math.min(rawTotal, maxLimit)
   const records = []
-  for (const fi of topIndices) {
+  for (const fi of topIndices.slice(0, maxLimit)) {
     const row = shard.facts[fi]
     if (!row) continue
     const [id, type, fields, source] = row
@@ -72,7 +73,8 @@ function queryCompiledShard(shard, term) {
   }
   return {
     status: total > 0 && records.length > 0 ? 'found' : 'miss',
-    total,
+    total: records.length,
+    matchedTotal: rawTotal,
     matched,
     domain: shard.domain,
     records
@@ -246,12 +248,15 @@ export function createBrowserCatalog({
     }
 
     if (!records.length && shardFailed) {
-      return {status: 'unavailable', total: 0, matched: '', domain, records: []}
+      return {status: 'unavailable', total: 0, matchedTotal: 0, matched: '', domain, records: []}
     }
     const out = !records.length
-      ? {status: 'miss', total: 0, matched: '', domain, records: []}
-      : {status: 'found', total: records.length, matched: matched || term, domain, records}
-    memo.set(cacheKey, out)
+      ? {status: 'miss', total: 0, matchedTotal: 0, matched: '', domain, records: []}
+      : {status: 'found', total: records.length, matchedTotal: records.length, matched: matched || term, domain, records}
+    // Never memoize a degraded fallback when `shardFailed` is true so transient load failures retry cleanly!
+    if (!shardFailed) {
+      memo.set(cacheKey, out)
+    }
     return out
   }
 

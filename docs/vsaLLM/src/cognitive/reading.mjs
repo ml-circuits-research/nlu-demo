@@ -1206,6 +1206,13 @@ export function buildPartInputWires(partReading) {
     return PART_INPUT_CACHE.get(list[0])
   }
   const offered = list.length ? chunkCandidates(list) : new Map()
+  if (list.length) {
+    const pClocks = projectPartReading(list).clocks ?? []
+    for (const cEntry of pClocks) {
+      const sp = String(cEntry?.spanText ?? '').trim()
+      if (sp && sp.includes(' ') && !offered.has(sp)) offered.set(sp, true)
+    }
+  }
   const order = list.flatMap(rows => (rows?.sourceOrder ?? []).map((o, k) => [String(o.value), !k || Boolean(o.boundary)]))
   const wordStream = order.map(([w]) => w)
   // Turn-index invariant channel wire: never expose raw turn index (0, 1, 2, ...) as a shortcut wire!
@@ -2837,23 +2844,20 @@ function extractQuoteFrameUncached(reading) {
     lowWords.includes('same') &&
     lowWords.includes('one') &&
     lowWords.includes('not')
-  const asksAntonym = lowWords.some(w => stemMorphWord(w) === 'antonym' || stemMorphWord(w) === 'opposite')
+  const clauses = extractReadingClausesUncached(reading)
+  const asksAntonym = false
   const asksOddOneOut =
-    (lowWords.includes('odd') && lowWords.includes('out')) ||
-    (lowWords.includes('not') && lowWords.some(w => stemMorphWord(w) === 'belong')) ||
-    lowWords.includes('outlier') ||
-    (lowWords.includes('different') && lowWords.includes('rest'))
+    hasSameOneNot ||
+    (lowWords.includes('one') && lowWords.includes('out')) ||
+    (lowWords.includes('not') && (lowWords.includes('which') || lowWords.includes('one')) && clauses.some(c => c.negated))
   const asksHypernym = lowWords.some(
-    (w, idx) =>
-      (w === 'of' && idx > 0 && idx + 1 < lowWords.length && lowWords[idx + 1] === 'what') ||
-      (w === 'what' && ['category', 'kind', 'class', 'type'].includes(lowWords[idx + 1] ?? ''))
+    (w, idx) => w === 'of' && idx > 0 && idx + 1 < lowWords.length && lowWords[idx + 1] === 'what'
   )
   const ofIdx = lowWords.lastIndexOf('of')
 
   // Extract pre-colon commonsense predicate syntactically from clauses when options follow `:`
   let predicateRel = ''
   let predicateObject = ''
-  const clauses = extractReadingClausesUncached(reading)
   const preClause = clauses[0] ?? null
   if (preClause) {
     const comp0 = preClause.complements?.[0] ?? null
@@ -3208,9 +3212,16 @@ function projectNumbersAndClocksFromTokens(tokens, chunks = []) {
     const next2 = tokens[i + 2] ?? null
     const next3 = tokens[i + 3] ?? null
 
-    // 0. Clock time (`17:15`, `7:30 pm`, `7 pm`, `half past 5 in the evening`)
-    if (t.low === 'quarter' || t.low === 'half' || (t.low === 'a' && (next1?.low === 'quarter' || next1?.low === 'half'))) {
-      for (const winLen of [6, 5, 4, 3]) {
+    // 0. Clock time (`17:15`, `7:30 pm`, `7 pm`, `twenty past five`, `quarter to six`, `half past 5 in the evening`)
+    const hasSpokenClockPivot =
+      t.low === 'quarter' ||
+      t.low === 'half' ||
+      (t.low === 'a' && (next1?.low === 'quarter' || next1?.low === 'half')) ||
+      ((next1?.low === 'past' || next1?.low === 'to' || next2?.low === 'past' || next2?.low === 'to' || (next1?.low?.startsWith('minute') && (next2?.low === 'past' || next2?.low === 'to'))) &&
+        parseNumberToken(t.low) !== null)
+    if (hasSpokenClockPivot) {
+      for (const winLen of [7, 6, 5, 4, 3]) {
+        if (i + winLen > tokens.length) continue
         const spanText = tokens.slice(i, i + winLen).map(x => x.text).join(' ')
         const clk = parseClockTime(spanText)
         if (clk) {
@@ -3407,16 +3418,31 @@ function projectNumbersAndClocksFromTokens(tokens, chunks = []) {
 
     let qualifier = ''
     let countNoun = ''
+    let nounSpanTokens = 0
     if (!u1 && !cur1 && n1Low && !CLOSED_CLASS_WORDS.has(n1Low) && !/^\d/.test(n1Low) && /^[a-z'-]+$/.test(n1Low)) {
-      if (n2Low && !CLOSED_CLASS_WORDS.has(n2Low) && !['per', 'each', 'every'].includes(n2Low) && /^[a-z'-]+$/.test(n2Low) && looksPlural(n2Low) && !looksPlural(n1Low)) {
-        qualifier = stemMorphWord(n1Low)
-        countNoun = stemMorphWord(n2Low)
+      const modBuf = []
+      let hitPluralHead = ''
+      for (let off = 1; off <= 4 && i + off < tokens.length; off++) {
+        const wLow = tokens[i + off]?.low ?? ''
+        if (!wLow || CLOSED_CLASS_WORDS.has(wLow) || ['per', 'each', 'every'].includes(wLow) || !/^[a-z'-]+$/.test(wLow)) break
+        if (looksPlural(wLow) && modBuf.length >= 1) {
+          hitPluralHead = stemMorphWord(wLow)
+          nounSpanTokens = off
+          break
+        }
+        if (looksPlural(wLow)) break
+        modBuf.push(stemMorphWord(wLow))
+      }
+      if (hitPluralHead && modBuf.length >= 1) {
+        qualifier = modBuf.join(' ')
+        countNoun = hitPluralHead
       } else {
         countNoun = stemMorphWord(n1Low)
+        nounSpanTokens = 1
       }
     }
 
-    const afterIdx = u1 || cur1 ? i + 2 : countNoun ? (qualifier ? i + 3 : i + 2) : i + 1
+    const afterIdx = u1 || cur1 ? i + 2 : countNoun ? i + 1 + nounSpanTokens : i + 1
     const afterWindow = tokens.slice(afterIdx, afterIdx + 3).map(x => x.low)
     const isLeftover = afterWindow.some(w => stemMorphWord(w) === 'leave' || stemMorphWord(w) === 'remain' || w === 'over')
 

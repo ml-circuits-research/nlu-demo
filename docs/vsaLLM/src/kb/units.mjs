@@ -151,7 +151,12 @@ export const COMPARATIVE_TABLE = Object.freeze(
   )
 )
 
-const CLOCK_DAYPARTS = Object.freeze(new Set(['morning', 'afternoon', 'evening', 'night']))
+const CLOCK_DAYPARTS = Object.freeze({
+  morning: 'am',
+  afternoon: 'pm',
+  evening: 'pm',
+  night: 'pm'
+})
 
 const SMALL_NUMBER_NAMES = Object.freeze({
   0: 'zero',
@@ -174,7 +179,7 @@ export function lookupUnit(word) {
   return Object.hasOwn(UNIT_TABLE, k) ? UNIT_TABLE[k] : null
 }
 
-const IRREGULAR_COMPARATIVE_BASES = Object.freeze({
+export const IRREGULAR_COMPARATIVE_BASES = Object.freeze({
   farther: {base: 'far', superlative: false},
   further: {base: 'far', superlative: false},
   farthest: {base: 'far', superlative: true},
@@ -281,37 +286,52 @@ export function parseClockTime(raw) {
       formatted: formatClockMinutes(h * 60, {use12h: true})
     }
   }
-  // Spoken English clock phrases ("a quarter past 5 in the evening", "half past seven", "quarter to 8 in the morning")
+  // Spoken English clock phrases ("twenty past five", "quarter to six", "half past four", "a quarter past 5 in the evening")
   const spoken = s
     .replace(/^(?:a\s+)/, '')
     .replace(/,?\s*please$/i, '')
     .trim()
   const spokenMatch = spoken.match(
-    /^(quarter\s+past|half\s+past|quarter\s+to)\s+([a-z0-9]+)(?:\s+in\s+the\s+([a-z]+)|\s+at\s+([a-z]+))?$/i
+    /^([a-z0-9-]+(?:\s+[a-z0-9-]+)?)\s+(past|to)\s+([a-z0-9-]+)(?:\s+in\s+the\s+([a-z]+)|\s+at\s+([a-z]+))?$/i
   )
-  if (spokenMatch && (!spokenMatch[3] || CLOCK_DAYPARTS.has(spokenMatch[3].toLowerCase())) && (!spokenMatch[4] || CLOCK_DAYPARTS.has(spokenMatch[4].toLowerCase()))) {
-    let h = parseNumberToken(spokenMatch[2])
-    if (h !== null && Number.isInteger(h) && h >= 1 && h <= 23) {
-      const rel = spokenMatch[1].toLowerCase().replace(/\s+/g, ' ')
-      const period = (spokenMatch[3] || spokenMatch[4] || '').toLowerCase()
-      let m = 0
-      if (rel === 'quarter past') m = 15
-      else if (rel === 'half past') m = 30
-      else if (rel === 'quarter to') {
-        m = 45
+  const rawPeriod = (spokenMatch?.[4] || spokenMatch?.[5] || '').toLowerCase()
+  if (spokenMatch && (!rawPeriod || Object.hasOwn(CLOCK_DAYPARTS, rawPeriod))) {
+    let h = parseNumberToken(spokenMatch[3])
+    const rawMin = spokenMatch[1].toLowerCase().replace(/\s+minutes?$/, '').trim()
+    const mBase =
+      rawMin === 'quarter' || rawMin === 'a quarter'
+        ? 15
+        : rawMin === 'half' || rawMin === 'a half'
+          ? 30
+          : parseNumberToken(rawMin)
+    if (
+      h !== null &&
+      Number.isInteger(h) &&
+      h >= 1 &&
+      h <= 23 &&
+      mBase !== null &&
+      Number.isInteger(mBase) &&
+      mBase >= 1 &&
+      mBase <= 59
+    ) {
+      const dir = spokenMatch[2].toLowerCase()
+      let m = mBase
+      if (dir === 'to') {
+        m = 60 - mBase
         h = h === 1 ? 12 : h - 1
       }
-      if ((period === 'afternoon' || period === 'evening' || period === 'night') && h < 12) h += 12
-      if (period === 'morning' && h === 12) h = 0
+      const apTag = rawPeriod ? CLOCK_DAYPARTS[rawPeriod] : ''
+      if (apTag === 'pm' && h < 12) h += 12
+      if (apTag === 'am' && h === 12) h = 0
       return {
         hours: h,
         minutes: m,
         totalMinutes: h * 60 + m,
-        use12h: Boolean(period),
+        use12h: Boolean(rawPeriod),
         zeroPaddedHour: false,
         spoken: true,
         rawSpoken: spoken,
-        formatted: formatClockMinutes(h * 60 + m, {use12h: false, zeroPaddedHour: true})
+        formatted: formatClockMinutes(h * 60 + m, {use12h: false, zeroPaddedHour: false})
       }
     }
   }
@@ -624,7 +644,7 @@ export function parseFractionPhrase(raw) {
     .trim()
     .toLowerCase()
     .replace(/[.,;!?]+$/g, '')
-    .replace(/\s+of$/i, '')
+    .replace(/\s+of(?:\s+(?:them|it|those|these))?$/i, '')
     .trim()
   if (!s) return null
   const slash = s.match(/^(\d+)\s*\/\s*(\d+)$/)
@@ -666,11 +686,19 @@ export function parsePercentagePhrase(raw) {
   return {percent: pct, kind, factor, raw: s}
 }
 
+const MULTIPLIER_WORDS = Object.freeze({
+  twice: 2,
+  double: 2,
+  doubled: 2,
+  thrice: 3,
+  triple: 3,
+  tripled: 3
+})
+
 export function parseMultiplierPhrase(raw) {
   const s = String(raw ?? '').trim().toLowerCase().replace(/[.,;!?]+$/g, '').trim()
   if (!s) return null
-  if (s === 'twice' || s === 'double' || s === 'doubled') return {factor: 2, raw: s}
-  if (s === 'thrice' || s === 'triple' || s === 'tripled') return {factor: 3, raw: s}
+  if (Object.hasOwn(MULTIPLIER_WORDS, s)) return {factor: MULTIPLIER_WORDS[s], raw: s}
   const m = s.match(/^([a-z0-9-]+)\s+times(?:\s+as\s+(?:many|much))?$/i)
   if (m) {
     const n = parseNumberToken(m[1])

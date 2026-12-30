@@ -1,0 +1,799 @@
+{
+  "benchmark": "vsallm-dev",
+  "bannedDatasetsAssertion": "PASS",
+  "deductionOn": {
+    "overall": {
+      "total": 605,
+      "right": 167,
+      "wrong": 84,
+      "no_answer": 354,
+      "empty": 0,
+      "rightPct": 27.6,
+      "wrongPct": 13.9,
+      "noAnswerPct": 58.5,
+      "emptyPct": 0,
+      "medianMs": 74
+    },
+    "byKind": {
+      "told_facts_persona": {
+        "total": 55,
+        "right": 42,
+        "wrong": 1,
+        "no_answer": 12,
+        "empty": 0,
+        "rightPct": 76.4,
+        "wrongPct": 1.8,
+        "noAnswerPct": 21.8,
+        "emptyPct": 0,
+        "medianMs": 66.2
+      },
+      "slot_corrections": {
+        "total": 55,
+        "right": 3,
+        "wrong": 7,
+        "no_answer": 45,
+        "empty": 0,
+        "rightPct": 5.5,
+        "wrongPct": 12.7,
+        "noAnswerPct": 81.8,
+        "emptyPct": 0,
+        "medianMs": 53.9
+      },
+      "kinship_chains": {
+        "total": 55,
+        "right": 14,
+        "wrong": 7,
+        "no_answer": 34,
+        "empty": 0,
+        "rightPct": 25.5,
+        "wrongPct": 12.7,
+        "noAnswerPct": 61.8,
+        "emptyPct": 0,
+        "medianMs": 64.1
+      },
+      "rules_deduction": {
+        "total": 55,
+        "right": 7,
+        "wrong": 2,
+        "no_answer": 46,
+        "empty": 0,
+        "rightPct": 12.7,
+        "wrongPct": 3.6,
+        "noAnswerPct": 83.6,
+        "emptyPct": 0,
+        "medianMs": 122.2
+      },
+      "story_arithmetic": {
+        "total": 55,
+        "right": 1,
+        "wrong": 23,
+        "no_answer": 31,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 41.8,
+        "noAnswerPct": 56.4,
+        "emptyPct": 0,
+        "medianMs": 84.7
+      },
+      "time_and_comparisons": {
+        "total": 55,
+        "right": 16,
+        "wrong": 8,
+        "no_answer": 31,
+        "empty": 0,
+        "rightPct": 29.1,
+        "wrongPct": 14.5,
+        "noAnswerPct": 56.4,
+        "emptyPct": 0,
+        "medianMs": 92.8
+      },
+      "moved_objects_and_beliefs": {
+        "total": 55,
+        "right": 21,
+        "wrong": 18,
+        "no_answer": 16,
+        "empty": 0,
+        "rightPct": 38.2,
+        "wrongPct": 32.7,
+        "noAnswerPct": 29.1,
+        "emptyPct": 0,
+        "medianMs": 88.6
+      },
+      "graphs_in_words": {
+        "total": 55,
+        "right": 29,
+        "wrong": 14,
+        "no_answer": 12,
+        "empty": 0,
+        "rightPct": 52.7,
+        "wrongPct": 25.5,
+        "noAnswerPct": 21.8,
+        "emptyPct": 0,
+        "medianMs": 114
+      },
+      "spatial_relations": {
+        "total": 55,
+        "right": 3,
+        "wrong": 1,
+        "no_answer": 51,
+        "empty": 0,
+        "rightPct": 5.5,
+        "wrongPct": 1.8,
+        "noAnswerPct": 92.7,
+        "emptyPct": 0,
+        "medianMs": 79.9
+      },
+      "public_after_told_facts": {
+        "total": 55,
+        "right": 1,
+        "wrong": 1,
+        "no_answer": 53,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 1.8,
+        "noAnswerPct": 96.4,
+        "emptyPct": 0,
+        "medianMs": 60.4
+      },
+      "verbal_lexicon": {
+        "total": 55,
+        "right": 30,
+        "wrong": 2,
+        "no_answer": 23,
+        "empty": 0,
+        "rightPct": 54.5,
+        "wrongPct": 3.6,
+        "noAnswerPct": 41.8,
+        "emptyPct": 0,
+        "medianMs": 73.6
+      }
+    },
+    "firstErrorInChain": {
+      "tracedErrors": 438,
+      "byStage": {
+        "setup_explicit_stop_before_call": 171,
+        "query_lookup_or_deduction_miss": 109,
+        "setup_not_stored_social_only": 43,
+        "query_all_calls_rejected": 2,
+        "setup_all_calls_rejected": 6,
+        "query_wrong_value_or_verdict": 88,
+        "query_treated_as_statement": 17,
+        "query_missing_arg_ref": 2
+      },
+      "byTurn": {
+        "turn_0": 156,
+        "turn_3": 41,
+        "turn_1": 48,
+        "turn_2": 92,
+        "turn_4": 69,
+        "turn_5": 21,
+        "turn_6": 8,
+        "turn_10": 2,
+        "turn_8": 1
+      }
+    }
+  },
+  "deductionOff": {
+    "overall": {
+      "total": 605,
+      "right": 131,
+      "wrong": 97,
+      "no_answer": 377,
+      "empty": 0,
+      "rightPct": 21.7,
+      "wrongPct": 16,
+      "noAnswerPct": 62.3,
+      "emptyPct": 0,
+      "medianMs": 67
+    },
+    "byKind": {
+      "told_facts_persona": {
+        "total": 55,
+        "right": 42,
+        "wrong": 1,
+        "no_answer": 12,
+        "empty": 0,
+        "rightPct": 76.4,
+        "wrongPct": 1.8,
+        "noAnswerPct": 21.8,
+        "emptyPct": 0,
+        "medianMs": 48.2
+      },
+      "slot_corrections": {
+        "total": 55,
+        "right": 3,
+        "wrong": 7,
+        "no_answer": 45,
+        "empty": 0,
+        "rightPct": 5.5,
+        "wrongPct": 12.7,
+        "noAnswerPct": 81.8,
+        "emptyPct": 0,
+        "medianMs": 68.2
+      },
+      "kinship_chains": {
+        "total": 55,
+        "right": 14,
+        "wrong": 7,
+        "no_answer": 34,
+        "empty": 0,
+        "rightPct": 25.5,
+        "wrongPct": 12.7,
+        "noAnswerPct": 61.8,
+        "emptyPct": 0,
+        "medianMs": 33.3
+      },
+      "rules_deduction": {
+        "total": 55,
+        "right": 8,
+        "wrong": 2,
+        "no_answer": 45,
+        "empty": 0,
+        "rightPct": 14.5,
+        "wrongPct": 3.6,
+        "noAnswerPct": 81.8,
+        "emptyPct": 0,
+        "medianMs": 60.6
+      },
+      "story_arithmetic": {
+        "total": 55,
+        "right": 0,
+        "wrong": 24,
+        "no_answer": 31,
+        "empty": 0,
+        "rightPct": 0,
+        "wrongPct": 43.6,
+        "noAnswerPct": 56.4,
+        "emptyPct": 0,
+        "medianMs": 74.7
+      },
+      "time_and_comparisons": {
+        "total": 55,
+        "right": 15,
+        "wrong": 6,
+        "no_answer": 34,
+        "empty": 0,
+        "rightPct": 27.3,
+        "wrongPct": 10.9,
+        "noAnswerPct": 61.8,
+        "emptyPct": 0,
+        "medianMs": 77.6
+      },
+      "moved_objects_and_beliefs": {
+        "total": 55,
+        "right": 16,
+        "wrong": 22,
+        "no_answer": 17,
+        "empty": 0,
+        "rightPct": 29.1,
+        "wrongPct": 40,
+        "noAnswerPct": 30.9,
+        "emptyPct": 0,
+        "medianMs": 66.8
+      },
+      "graphs_in_words": {
+        "total": 55,
+        "right": 30,
+        "wrong": 12,
+        "no_answer": 13,
+        "empty": 0,
+        "rightPct": 54.5,
+        "wrongPct": 21.8,
+        "noAnswerPct": 23.6,
+        "emptyPct": 0,
+        "medianMs": 145.9
+      },
+      "spatial_relations": {
+        "total": 55,
+        "right": 1,
+        "wrong": 1,
+        "no_answer": 53,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 1.8,
+        "noAnswerPct": 96.4,
+        "emptyPct": 0,
+        "medianMs": 86.6
+      },
+      "public_after_told_facts": {
+        "total": 55,
+        "right": 1,
+        "wrong": 1,
+        "no_answer": 53,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 1.8,
+        "noAnswerPct": 96.4,
+        "emptyPct": 0,
+        "medianMs": 60.1
+      },
+      "verbal_lexicon": {
+        "total": 55,
+        "right": 1,
+        "wrong": 14,
+        "no_answer": 40,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 25.5,
+        "noAnswerPct": 72.7,
+        "emptyPct": 0,
+        "medianMs": 51.9
+      }
+    },
+    "firstErrorInChain": {
+      "tracedErrors": 474,
+      "byStage": {
+        "setup_explicit_stop_before_call": 196,
+        "query_lookup_or_deduction_miss": 121,
+        "setup_not_stored_social_only": 49,
+        "query_all_calls_rejected": 2,
+        "setup_all_calls_rejected": 6,
+        "query_wrong_value_or_verdict": 80,
+        "query_treated_as_statement": 17,
+        "query_missing_arg_ref": 3
+      },
+      "byTurn": {
+        "turn_0": 172,
+        "turn_3": 42,
+        "turn_1": 63,
+        "turn_2": 92,
+        "turn_4": 70,
+        "turn_5": 23,
+        "turn_6": 9,
+        "turn_10": 2,
+        "turn_8": 1
+      }
+    }
+  },
+  "deltaOnMinusOff": {
+    "overallDeltaRightPct": 5.9,
+    "byKind": {
+      "told_facts_persona": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 0
+      },
+      "slot_corrections": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 0
+      },
+      "kinship_chains": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 0
+      },
+      "rules_deduction": {
+        "deltaRightPct": -1.8,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 1.8
+      },
+      "story_arithmetic": {
+        "deltaRightPct": 1.8,
+        "deltaWrongPct": -1.8,
+        "deltaNoAnswerPct": 0
+      },
+      "time_and_comparisons": {
+        "deltaRightPct": 1.8,
+        "deltaWrongPct": 3.6,
+        "deltaNoAnswerPct": -5.4
+      },
+      "moved_objects_and_beliefs": {
+        "deltaRightPct": 9.1,
+        "deltaWrongPct": -7.3,
+        "deltaNoAnswerPct": -1.8
+      },
+      "graphs_in_words": {
+        "deltaRightPct": -1.8,
+        "deltaWrongPct": 3.7,
+        "deltaNoAnswerPct": -1.8
+      },
+      "spatial_relations": {
+        "deltaRightPct": 3.7,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": -3.7
+      },
+      "public_after_told_facts": {
+        "deltaRightPct": 0,
+        "deltaWrongPct": 0,
+        "deltaNoAnswerPct": 0
+      },
+      "verbal_lexicon": {
+        "deltaRightPct": 52.7,
+        "deltaWrongPct": -21.9,
+        "deltaNoAnswerPct": -30.9
+      }
+    }
+  },
+  "provenance": {
+    "vsaLLM": "d407e2fd33e100865cf630f5aa2429f844cf6acf",
+    "sopLlmDataset": "62819f58e6b65838006818146b4a7b990d1070e8",
+    "soplangNlu": "b7f2f6e9fdd2ab8bf94da8ec60aad025d4a1e4c0",
+    "wireVmWebmeet": "9b163c8525bc297a75ecf5d86adf733157b3df5b",
+    "weightsSha256": "83835a1229f034dc25948efd01f685a281f6172511d00634e2c5d68ad21cb14d",
+    "weightsBytes": 6128003,
+    "kbCatalogCap": 64
+  },
+  "guardStats": {
+    "deductionOn": {
+      "checked": 89,
+      "passed": 16,
+      "blocked": 73,
+      "focusInherited": 0
+    },
+    "deductionOff": {
+      "checked": 96,
+      "passed": 16,
+      "blocked": 80,
+      "focusInherited": 0
+    }
+  },
+  "transitionsDeductionOn": {
+    "vsStage1": {
+      "matrix": {
+        "right": {
+          "right": 134,
+          "wrong": 8,
+          "no_answer": 19
+        },
+        "wrong": {
+          "right": 22,
+          "wrong": 69,
+          "no_answer": 189
+        },
+        "no_answer": {
+          "right": 11,
+          "wrong": 7,
+          "no_answer": 146
+        }
+      },
+      "prefixOnlyIdkDiffs": 70,
+      "prefixOnlyReclassifiedWrongToNoAnswer": 48,
+      "counts": {
+        "wrongToRight": 22,
+        "noAnswerToRight": 11,
+        "wrongToNoAnswer": 189,
+        "rightToWrong": 8,
+        "rightToNoAnswer": 19
+      },
+      "gainedFromWrongIds": [
+        "vsallm-dev-told_facts_persona-030",
+        "vsallm-dev-told_facts_persona-031",
+        "vsallm-dev-told_facts_persona-042",
+        "vsallm-dev-told_facts_persona-043",
+        "vsallm-dev-told_facts_persona-047",
+        "vsallm-dev-told_facts_persona-050",
+        "vsallm-dev-told_facts_persona-052",
+        "vsallm-dev-told_facts_persona-055",
+        "vsallm-dev-kinship_chains-038",
+        "vsallm-dev-rules_deduction-007",
+        "vsallm-dev-rules_deduction-011",
+        "vsallm-dev-story_arithmetic-055",
+        "vsallm-dev-time_and_comparisons-008",
+        "vsallm-dev-time_and_comparisons-012",
+        "vsallm-dev-time_and_comparisons-040",
+        "vsallm-dev-moved_objects_and_beliefs-001",
+        "vsallm-dev-moved_objects_and_beliefs-002",
+        "vsallm-dev-graphs_in_words-038",
+        "vsallm-dev-spatial_relations-016",
+        "vsallm-dev-spatial_relations-045",
+        "vsallm-dev-verbal_lexicon-010",
+        "vsallm-dev-verbal_lexicon-030"
+      ],
+      "gainedFromNoAnswerIds": [
+        "vsallm-dev-told_facts_persona-004",
+        "vsallm-dev-told_facts_persona-009",
+        "vsallm-dev-told_facts_persona-011",
+        "vsallm-dev-told_facts_persona-012",
+        "vsallm-dev-told_facts_persona-021",
+        "vsallm-dev-told_facts_persona-025",
+        "vsallm-dev-told_facts_persona-028",
+        "vsallm-dev-told_facts_persona-034",
+        "vsallm-dev-time_and_comparisons-006",
+        "vsallm-dev-verbal_lexicon-036",
+        "vsallm-dev-verbal_lexicon-042"
+      ],
+      "lostRightToWrong": [
+        {
+          "id": "vsallm-dev-moved_objects_and_beliefs-031",
+          "kind": "moved_objects_and_beliefs",
+          "baseReply": "The potato is in the green suitcase.",
+          "newReply": "The potato is in the hall.",
+          "rawVerdictBeforeRender": "found",
+          "abstentionReason": null,
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-moved_objects_and_beliefs-050",
+          "kind": "moved_objects_and_beliefs",
+          "baseReply": "Isla thinks the green pepper is in the green crate.",
+          "newReply": "Isla thinks the green pepper is in the tomato.",
+          "rawVerdictBeforeRender": "found",
+          "abstentionReason": null,
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-moved_objects_and_beliefs-051",
+          "kind": "moved_objects_and_beliefs",
+          "baseReply": "Isla thinks the green pepper is in the green crate.",
+          "newReply": "Isla thinks the green pepper is in the tomato.",
+          "rawVerdictBeforeRender": "found",
+          "abstentionReason": null,
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-moved_objects_and_beliefs-054",
+          "kind": "moved_objects_and_beliefs",
+          "baseReply": "Isabella is in TV (Isabella is in blue bathtub; blue bathtub is in bathtub; Aria moves to envelope; Isabella moves to TV, from what you told me).",
+          "newReply": "Isabella is in TV room (Isabella moves to TV room, from what you told me).",
+          "rawVerdictBeforeRender": "found",
+          "abstentionReason": null,
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-graphs_in_words-023",
+          "kind": "graphs_in_words",
+          "baseReply": "I don't have enough evidence to tell whether there is a path between node 4 and Node 1.",
+          "newReply": "7.",
+          "rawVerdictBeforeRender": "found",
+          "abstentionReason": null,
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-graphs_in_words-042",
+          "kind": "graphs_in_words",
+          "baseReply": "No, Node 4 is not directly connected to node 6.",
+          "newReply": "Not directly; through node 2 → node 3, yes.",
+          "rawVerdictBeforeRender": "found",
+          "abstentionReason": null,
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-graphs_in_words-043",
+          "kind": "graphs_in_words",
+          "baseReply": "No, Node 5 is not directly connected to Node 1.",
+          "newReply": "Not directly; through node 3, yes.",
+          "rawVerdictBeforeRender": "found",
+          "abstentionReason": null,
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-verbal_lexicon-047",
+          "kind": "verbal_lexicon",
+          "baseReply": "working.",
+          "newReply": "I don't know — I don't have enough evidence to determine that about page.",
+          "rawVerdictBeforeRender": "unknown",
+          "abstentionReason": "open_world_unknown",
+          "isIdkPrefixOnly": false
+        }
+      ],
+      "lostRightToNoAnswer": [
+        {
+          "id": "vsallm-dev-slot_corrections-022",
+          "kind": "slot_corrections",
+          "baseReply": "Your booking's schedule is 7 pm.",
+          "newReply": "I don't know — I don't have information about that.",
+          "rawVerdictBeforeRender": "knowledge-get:miss",
+          "abstentionReason": "kb_field_guard_blocked",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-kinship_chains-036",
+          "kind": "kinship_chains",
+          "baseReply": "Great-grandmother.",
+          "newReply": "I don't know — I don't have enough evidence to determine that about Frances.",
+          "rawVerdictBeforeRender": "unknown",
+          "abstentionReason": "open_world_unknown",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-kinship_chains-046",
+          "kind": "kinship_chains",
+          "baseReply": "Sister.",
+          "newReply": "I don't know — I don't have enough evidence to determine that about Elsie.",
+          "rawVerdictBeforeRender": "unknown",
+          "abstentionReason": "open_world_unknown",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-rules_deduction-009",
+          "kind": "rules_deduction",
+          "baseReply": "Yes, tiger is cold.",
+          "newReply": "I don't know — I don't have enough evidence to determine that about tiger.",
+          "rawVerdictBeforeRender": "unknown",
+          "abstentionReason": "open_world_unknown",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-moved_objects_and_beliefs-021",
+          "kind": "moved_objects_and_beliefs",
+          "baseReply": "Sandra is in the office (Mary moves to kitchen; John moves to bedroom; John moves to hallway; Sandra moves to bathroom; Sandra moves to garden; John moves to office; Mary moves to bedroom; Sandra moves to bathroom; Sandra moves to kitchen; Mary moves to hallway; Mary moves to kitchen; Sandra moves to office; Sandra moves to hallway, from what you told me).",
+          "newReply": "I don't know — I don't have enough evidence to determine that about Sandra.",
+          "rawVerdictBeforeRender": "unknown",
+          "abstentionReason": "open_world_unknown",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-moved_objects_and_beliefs-029",
+          "kind": "moved_objects_and_beliefs",
+          "baseReply": "Daniel is in the bathroom (Mary moves to office; Daniel moves to bathroom; Mary moves to hallway; John moves to bedroom; Daniel moves to office, from what you told me).",
+          "newReply": "I don't know — I don't have enough evidence to determine that about apple.",
+          "rawVerdictBeforeRender": "unknown",
+          "abstentionReason": "open_world_unknown",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-spatial_relations-001",
+          "kind": "spatial_relations",
+          "baseReply": "below.",
+          "newReply": "I don't know — I don't have enough evidence to answer that honestly.",
+          "rawVerdictBeforeRender": "dialog:no-answer",
+          "abstentionReason": "dialog_no_answer",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-spatial_relations-007",
+          "kind": "spatial_relations",
+          "baseReply": "below.",
+          "newReply": "I don't know — I don't have enough evidence to answer that honestly.",
+          "rawVerdictBeforeRender": "dialog:no-answer",
+          "abstentionReason": "dialog_no_answer",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-spatial_relations-010",
+          "kind": "spatial_relations",
+          "baseReply": "lower-left.",
+          "newReply": "I don't know — I don't have enough evidence to answer that honestly.",
+          "rawVerdictBeforeRender": "dialog:no-answer",
+          "abstentionReason": "dialog_no_answer",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-spatial_relations-013",
+          "kind": "spatial_relations",
+          "baseReply": "to the left of.",
+          "newReply": "I don't know — I don't have enough evidence to answer that honestly.",
+          "rawVerdictBeforeRender": "dialog:no-answer",
+          "abstentionReason": "dialog_no_answer",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-spatial_relations-022",
+          "kind": "spatial_relations",
+          "baseReply": "below.",
+          "newReply": "I don't know — I don't have enough evidence to answer that honestly.",
+          "rawVerdictBeforeRender": "dialog:no-answer",
+          "abstentionReason": "dialog_no_answer",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-spatial_relations-027",
+          "kind": "spatial_relations",
+          "baseReply": "to the left of.",
+          "newReply": "I don't know — I don't have enough evidence to answer that honestly.",
+          "rawVerdictBeforeRender": "dialog:no-answer",
+          "abstentionReason": "dialog_no_answer",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-spatial_relations-047",
+          "kind": "spatial_relations",
+          "baseReply": "Yes, dimond is in orange dimond.",
+          "newReply": "I don't know — I don't have enough evidence to determine that about dimond.",
+          "rawVerdictBeforeRender": "unknown",
+          "abstentionReason": "open_world_unknown",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-verbal_lexicon-043",
+          "kind": "verbal_lexicon",
+          "baseReply": "can.",
+          "newReply": "I don't know — I don't have information about that.",
+          "rawVerdictBeforeRender": "knowledge-get:miss",
+          "abstentionReason": "kb_field_guard_blocked",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-verbal_lexicon-044",
+          "kind": "verbal_lexicon",
+          "baseReply": "home.",
+          "newReply": "I don't know — I don't have a public record for “commonly” in general.",
+          "rawVerdictBeforeRender": "miss",
+          "abstentionReason": null,
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-verbal_lexicon-048",
+          "kind": "verbal_lexicon",
+          "baseReply": "fun.",
+          "newReply": "Understood.",
+          "rawVerdictBeforeRender": "dialog:plain",
+          "abstentionReason": null,
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-verbal_lexicon-051",
+          "kind": "verbal_lexicon",
+          "baseReply": "check.",
+          "newReply": "I don't know — I don't have enough evidence to determine that about pay bill.",
+          "rawVerdictBeforeRender": "unknown",
+          "abstentionReason": "open_world_unknown",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-verbal_lexicon-052",
+          "kind": "verbal_lexicon",
+          "baseReply": "place.",
+          "newReply": "I don't know — I don't have information about that.",
+          "rawVerdictBeforeRender": "knowledge-get:miss",
+          "abstentionReason": "kb_field_guard_blocked",
+          "isIdkPrefixOnly": false
+        },
+        {
+          "id": "vsallm-dev-verbal_lexicon-055",
+          "kind": "verbal_lexicon",
+          "baseReply": "thinking.",
+          "newReply": "I don't know — I don't have enough evidence to answer that honestly.",
+          "rawVerdictBeforeRender": "dialog:no-answer",
+          "abstentionReason": "dialog_no_answer",
+          "isIdkPrefixOnly": false
+        }
+      ]
+    },
+    "vsStage2C": {
+      "matrix": {
+        "right": {
+          "right": 157,
+          "wrong": 0,
+          "no_answer": 1
+        },
+        "wrong": {
+          "right": 5,
+          "wrong": 76,
+          "no_answer": 18
+        },
+        "no_answer": {
+          "right": 5,
+          "wrong": 8,
+          "no_answer": 335
+        }
+      },
+      "prefixOnlyIdkDiffs": 0,
+      "prefixOnlyReclassifiedWrongToNoAnswer": 0,
+      "counts": {
+        "wrongToRight": 5,
+        "noAnswerToRight": 5,
+        "wrongToNoAnswer": 18,
+        "rightToWrong": 0,
+        "rightToNoAnswer": 1
+      },
+      "gainedFromWrongIds": [
+        "vsallm-dev-told_facts_persona-030",
+        "vsallm-dev-told_facts_persona-031",
+        "vsallm-dev-told_facts_persona-041",
+        "vsallm-dev-told_facts_persona-048",
+        "vsallm-dev-story_arithmetic-055"
+      ],
+      "gainedFromNoAnswerIds": [
+        "vsallm-dev-told_facts_persona-009",
+        "vsallm-dev-told_facts_persona-011",
+        "vsallm-dev-told_facts_persona-012",
+        "vsallm-dev-told_facts_persona-025",
+        "vsallm-dev-told_facts_persona-028"
+      ],
+      "lostRightToWrong": [],
+      "lostRightToNoAnswer": [
+        {
+          "id": "vsallm-dev-moved_objects_and_beliefs-021",
+          "kind": "moved_objects_and_beliefs",
+          "baseReply": "Sandra is in the office (Mary moves to kitchen; journeyed moves to bedroom; journeyed moves to hallway; Sandra moves to bathroom; John moves to back; John moves to office; Mary moves to bedroom; Sandra is at Sandra; Mary moves to kitchen; Sandra moves to office; Sandra moves to hallway, from what you told me).",
+          "newReply": "I don't know — I don't have enough evidence to determine that about Sandra.",
+          "rawVerdictBeforeRender": "unknown",
+          "abstentionReason": "open_world_unknown",
+          "isIdkPrefixOnly": false
+        }
+      ]
+    }
+  }
+}

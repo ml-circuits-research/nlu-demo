@@ -5,7 +5,7 @@
 
 import {wire, atom, str, ref, get} from '../vsa/wires.mjs'
 import {WH_WORDS, ANAPHOR_WORDS} from '../kb/grammar.mjs'
-import {unitDimensionOf} from '../kb/units.mjs'
+import {unitDimensionOf, parseClockTime} from '../kb/units.mjs'
 import {
   extractCoordinatedEndpoints,
   isInterrogativePartReading,
@@ -239,6 +239,7 @@ export async function executeSelectedTool(
     stepNumber = 1,
     turnIndex = 0,
     sessionState,
+    history = [],
     reasonState,
     workingMemory,
     kb,
@@ -354,7 +355,7 @@ export async function executeSelectedTool(
       outcome = await executeKnowledgeFind(call, {kb, resolveWireText, stepNumber, batchStore, reading, sessionState})
       break
     case 'tool.knowledge-get':
-      outcome = await executeKnowledgeGet(call, {kb, batchStore, reading, sessionState})
+      outcome = await executeKnowledgeGet(call, {kb, batchStore, reading, sessionState, history})
       if (outcome?.status === 'found' && outcome.quantity) {
         const valId = `v${stepNumber}`
         outcome.valueId = valId
@@ -420,6 +421,9 @@ export async function executeSelectedTool(
       const rawSubjHint = resolveWireText(call.args?.subject)
       const rawObjHint = resolveWireText(call.args?.object)
       const rawPropHint = call.args?.prop && call.args.prop !== 'arg.none' ? resolveWireText(call.args.prop) : ''
+      if (rawPropHint && kb?.warmComparativeTerm) {
+        await kb.warmComparativeTerm(rawPropHint)
+      }
       const resolvedAssert = await resolveReasonAssertFromClause({
         rel: call.args?.rel,
         polarity: call.args?.polarity,
@@ -436,6 +440,9 @@ export async function executeSelectedTool(
       let subj = resolvedAssert.subject
       const obj = resolvedAssert.object
       const prop = resolvedAssert.prop
+      if (prop && kb?.warmComparativeTerm) {
+        await kb.warmComparativeTerm(prop)
+      }
       if (obj && kb?.classifyValueSemantics) {
         await kb.classifyValueSemantics(obj)
       }
@@ -629,8 +636,36 @@ export async function executeSelectedTool(
       break
     }
     case 'tool.reason-calc': {
-      const opA = resolveCalcOperand(call.args?.a, rs)
-      const opB = resolveCalcOperand(call.args?.b, rs)
+      let opA = resolveCalcOperand(call.args?.a, rs)
+      let opB = resolveCalcOperand(call.args?.b, rs)
+      const calcResolutions = []
+      const calcOpNorm = String(call.args?.op ?? '').replace(/^calcop\./, '')
+      if ((calcOpNorm === 'time_add' || calcOpNorm === 'time_diff') && Array.isArray(reading) && reading.length > 0) {
+        const proj = projectPartReading(reading)
+        if (proj.clocks.length === 1) {
+          const clk = proj.clocks[0].clock
+          const isEventSubjectOfClock = rawOpnd => {
+            if (typeof rawOpnd !== 'string') return false
+            const lowOp = rawOpnd.trim().toLowerCase()
+            if (!lowOp || parseClockTime(lowOp)) return false
+            return proj.clauses.some(
+              cl =>
+                cl.subjectNP &&
+                String(cl.subjectNP.rawText ?? '')
+                  .toLowerCase()
+                  .replace(/^(?:the|a|an)\s+/, '')
+                  .trim() === lowOp
+            )
+          }
+          if (isEventSubjectOfClock(opA)) {
+            calcResolutions.push({slot: 'a', from: String(opA), to: clk.formatted, evidence: 'strong:clause-event-subject-clock'})
+            opA = {isStructuredQuantity: true, value: clk.totalMinutes, amount: clk.totalMinutes, unit: 'clock', scale: 'clock', clockMeta: clk, subject: String(opA)}
+          } else if (isEventSubjectOfClock(opB)) {
+            calcResolutions.push({slot: 'b', from: String(opB), to: clk.formatted, evidence: 'strong:clause-event-subject-clock'})
+            opB = {isStructuredQuantity: true, value: clk.totalMinutes, amount: clk.totalMinutes, unit: 'clock', scale: 'clock', clockMeta: clk, subject: String(opB)}
+          }
+        }
+      }
       const bindingCheck = validateReasonCalcBinding({
         opRaw: call.args?.op,
         rawIdA: call.args?.a,
@@ -720,6 +755,7 @@ export async function executeSelectedTool(
           ...(quantityMeta ? {quantity: quantityMeta} : {}),
           sources: effSources,
           ...(effCitations.length ? {citations: effCitations} : {}),
+          ...(calcResolutions.length ? {resolutions: calcResolutions} : {}),
           origin: 'tool.reason-calc',
           reply: calc.text.endsWith('.') ? calc.text : `${calc.text}.`
         }
@@ -730,7 +766,7 @@ export async function executeSelectedTool(
       outcome = executeReasonRender(call, {reasonState: rs, workingMemory, resolveWireText, turnIndex})
       break
     case 'tool.dialog-say':
-      outcome = executeDialogSay(call, {sessionState, workingMemory, resolveWireText, turnIndex})
+      outcome = executeDialogSay(call, {sessionState, workingMemory, resolveWireText, reading, turnIndex})
       break
     default:
       outcome = {status: 'rejected', reason: 'unsupported-tool:' + call.type, origin: 'executor'}

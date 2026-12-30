@@ -628,10 +628,14 @@ export async function runCognitiveTurn({
     const partFocusBefore = currentState.knowledgeFocus
 
     // Step 2 · Retrieval <-> Step 3 · Deduction
+    const partHistory =
+      pIdx > 0
+        ? [...history, {turn: turnIndex, reading: readResult.parts.slice(0, pIdx).flat(), calls: [], sameTurnPrefix: true}]
+        : history
     const wmStart = performance.now()
     const wm = await buildWorkingMemory({
       sessionState: currentState,
-      history,
+      history: partHistory,
       partReading,
       kb,
       enableDeduction
@@ -717,6 +721,7 @@ export async function runCognitiveTurn({
         stepNumber: stepNum,
         turnIndex,
         sessionState: currentState,
+        history,
         reasonState,
         workingMemory: wm,
         kb,

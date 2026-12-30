@@ -10,6 +10,7 @@
 
 import {CLOSED_COMPARATIVES} from './grammar.mjs'
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
+import {IRREGULAR_COMPARATIVE_BASES} from './units.mjs'
 
 // Closed-class personal attribute slot head nouns ("My hobby is cycling" -> field: 'hobby', owner: self;
 // "My sister's job is nursing" -> field: 'work', owner: 'sister').
@@ -38,6 +39,19 @@ export const PERSONAL_ATTRIBUTE_NOUNS = Object.freeze({
   schedule: 'schedule',
   mood: 'feeling',
   feeling: 'feeling'
+})
+
+export const FAVORITE_ATTRIBUTE_NOUNS = Object.freeze({
+  drink: 'favorite_drink',
+  beverage: 'favorite_drink',
+  color: 'favorite_color',
+  colour: 'favorite_color',
+  food: 'favorite_food',
+  dish: 'favorite_food',
+  meal: 'favorite_food',
+  music: 'favorite_music',
+  song: 'favorite_music',
+  band: 'favorite_music'
 })
 
 export function parseNarrativeTimeAnchor(raw) {
@@ -124,9 +138,9 @@ export function extractComparativeCandidates(rawWord) {
   if (!clean) return []
   const core = clean.replace(/^(?:more|less|most|least)\s+/, '').trim()
   const out = new Set([core, ...lemmatiseWord(core)])
-  if (core === 'further' || core === 'furthest' || core === 'farther' || core === 'farthest') out.add('far')
-  if (core === 'better' || core === 'best') out.add('good')
-  if (core === 'worse' || core === 'worst') out.add('bad')
+  if (Object.hasOwn(IRREGULAR_COMPARATIVE_BASES, core)) {
+    out.add(IRREGULAR_COMPARATIVE_BASES[core].base)
+  }
   if (core.endsWith('ier') || core.endsWith('iest')) {
     const yStem = core.replace(/i(?:er|est)$/, 'y')
     out.add(yStem)
@@ -228,6 +242,10 @@ export function indefiniteArticleFor(rawPhrase) {
   return 'a'
 }
 
+const UNCOUNTABLE_CATEGORY_HEADS = Object.freeze(
+  new Set(['substance', 'matter', 'liquid', 'fluid', 'gas', 'metal', 'furnishing', 'data'])
+)
+
 function isMassNounViaKb(head, {cs = null, isMassFn = null} = {}) {
   if (!head) return false
   if (typeof isMassFn === 'function' && isMassFn(head)) return true
@@ -241,16 +259,7 @@ function isMassNounViaKb(head, {cs = null, isMassFn = null} = {}) {
         if (t.polarity <= 0 || (t.rel !== 'is_a' && t.rel !== 'has_prop')) continue
         const obj = String(t.object ?? '').trim().toLowerCase()
         if (!obj) continue
-        if (
-          obj === 'substance' ||
-          obj === 'matter' ||
-          obj === 'liquid' ||
-          obj === 'fluid' ||
-          obj === 'gas' ||
-          obj === 'metal' ||
-          obj === 'furnishing' ||
-          obj === 'data'
-        ) {
+        if (UNCOUNTABLE_CATEGORY_HEADS.has(obj)) {
           return true
         }
         if (t.rel === 'is_a' && !seen.has(obj)) {

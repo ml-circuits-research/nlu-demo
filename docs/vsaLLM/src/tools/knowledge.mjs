@@ -3,9 +3,64 @@
 // genuine `found` / `miss` / `ambiguous` / `pending` outcomes and Explanatory Coverage guard.
 
 import {CLOSED_CLASS_WORDS} from '../kb/grammar.mjs'
+import {normalizeTerm} from '../kb/commonsense.mjs'
+import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
 import {projectPartReading} from '../cognitive/reading.mjs'
 
 const NO_RELATION_ABSTENTION = "I don't know — I don't have information about that."
+
+export function extractEllipticalFollowUpInfo(proj, entityTerms = []) {
+  if (!proj) return {isElliptical: false, predicateLemmas: []}
+  const entitySet = new Set()
+  for (const raw of entityTerms) {
+    const clean = normalizeTerm(raw)
+    if (!clean) continue
+    entitySet.add(clean)
+    for (const f of lemmatiseWord(clean)) {
+      const nf = normalizeTerm(f)
+      if (nf) entitySet.add(nf)
+    }
+    for (const tok of clean.split(/\s+/)) {
+      if (!tok) continue
+      entitySet.add(tok)
+      for (const f of lemmatiseWord(tok)) {
+        const nf = normalizeTerm(f)
+        if (nf) entitySet.add(nf)
+      }
+    }
+  }
+  const qLemmas = (proj.contentLemmas ?? []).map(normalizeTerm).filter(Boolean)
+  const vLemmas = (proj.verbMentions ?? []).map(v => normalizeTerm(v.lemma)).filter(Boolean)
+  const nonCopulaVerbs = vLemmas.filter(v => v && v !== 'be')
+  const predicateLemmas = [
+    ...qLemmas.filter(l => !entitySet.has(l) && !CLOSED_CLASS_WORDS.has(l)),
+    ...nonCopulaVerbs.filter(l => !entitySet.has(l) && !CLOSED_CLASS_WORDS.has(l))
+  ]
+  const whWords = (proj.sentences ?? []).map(s => s.whWord).filter(Boolean)
+  const hasIncompatibleWh = whWords.some(w => ['where', 'when', 'who', 'why'].includes(w))
+  const isElliptical =
+    predicateLemmas.length === 0 &&
+    nonCopulaVerbs.length === 0 &&
+    !hasIncompatibleWh
+  return {isElliptical, predicateLemmas}
+}
+
+export function findLastResolvedKnowledgeField(sessionState = null, history = []) {
+  if (sessionState?.knowledgeFocus?.field) {
+    return sessionState.knowledgeFocus.field
+  }
+  for (let i = (history?.length ?? 0) - 1; i >= 0; i--) {
+    const ex = history[i]
+    const calls = ex?.calls ?? []
+    const outcomes = ex?.outcomes ?? []
+    for (let j = calls.length - 1; j >= 0; j--) {
+      if (calls[j]?.type === 'tool.knowledge-get' && outcomes[j]?.status === 'found' && calls[j]?.args?.field) {
+        return String(calls[j].args.field)
+      }
+    }
+  }
+  return null
+}
 
 function isFunctionWordOnly(term) {
   const parts = String(term ?? '')
@@ -143,12 +198,14 @@ export async function executeKnowledgeFind(call, {kb, resolveWireText, stepNumbe
   }
 }
 
-export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], sessionState = null}) {
+export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], sessionState = null, history = []}) {
   const rawBatchRef = String(call.args?.batch ?? '')
   const batchRef = rawBatchRef.startsWith('@') ? rawBatchRef.slice(1) : rawBatchRef
-  const field = String(call.args?.field ?? 'kb.other')
+  const requestedField = String(call.args?.field ?? 'kb.other')
+  let field = requestedField
   const direction = String(call.args?.direction ?? 'direction.out')
   const batch = batchStore.get(batchRef)
+  const resolutions = []
 
   if (!batch) {
     return {
@@ -169,16 +226,44 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
     }
   }
 
-  // Relation Guard (`Opus §3.7`): never answer or report an unrelated KB relation (such as `currency` or `habitat`)
-  // when the question is a 1st-person episodic question or its KB-grounded concepts do not match `field`!
+  // Relation Guard (`Opus §3.7` & `Opus §2.2` elliptical follow-up focus inheritance):
   const qCtx = readingQuestionContext(reading)
-  const focusMatchesField = sessionState?.knowledgeFocus?.field === field && !(qCtx.proj?.contentLemmas?.length > 0)
+  const activeFocusField = findLastResolvedKnowledgeField(sessionState, history)
+  const {isElliptical} = extractEllipticalFollowUpInfo(qCtx.proj, [batch.query, batch.matched])
+  let focusInherited = false
+
+  if (isElliptical && activeFocusField) {
+    const verbless = (qCtx.proj?.verbMentions?.length ?? 0) === 0
+    if (
+      field === activeFocusField ||
+      field === 'kb.other' ||
+      (verbless && field !== activeFocusField && kb?.get?.(batch, activeFocusField, direction)?.status === 'found')
+    ) {
+      if (field !== activeFocusField) {
+        resolutions.push({
+          slot: 'field',
+          from: field,
+          to: activeFocusField,
+          evidence: 'strong:elliptical-followup-history-focus-field'
+        })
+        field = activeFocusField
+      }
+      focusInherited = true
+    }
+  }
+
+  const focusMatchesField = focusInherited && activeFocusField === field
   const relationMatchesQuestion =
     !qCtx.proj ||
     focusMatchesField ||
     (typeof kb?.questionMatchesKbField === 'function' ? await kb.questionMatchesKbField(field, qCtx.proj) : true)
 
-  if (batch.episodicBlocked || qCtx.isFirstPersonEpisodic || (qCtx.isQuestion && !relationMatchesQuestion)) {
+  const guardBlocked = Boolean(batch.episodicBlocked || qCtx.isFirstPersonEpisodic || (qCtx.isQuestion && !relationMatchesQuestion))
+  if (qCtx.isQuestion && typeof kb?.recordGuardCheck === 'function') {
+    kb.recordGuardCheck({passed: !guardBlocked, focusInherited})
+  }
+
+  if (guardBlocked) {
     return {
       status: 'miss',
       count: 0,
@@ -186,6 +271,7 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
       field,
       subject: batch.query,
       reason: 'no-matching-kb-relation',
+      guardrailBlocked: true,
       origin: 'tool.knowledge-get',
       reply: NO_RELATION_ABSTENTION
     }
@@ -248,6 +334,7 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
     ...(out.multiHolder ? {multiHolder: true, holders: out.holders} : {}),
     citations: out.citations ?? [],
     ...(out.quantity ? {quantity: out.quantity} : {}),
+    ...(resolutions.length ? {originalHints: {field: requestedField}, resolutions} : {}),
     field,
     subject: batch.query,
     knowledgeFocus: {

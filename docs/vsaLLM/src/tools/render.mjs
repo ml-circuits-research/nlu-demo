@@ -58,43 +58,10 @@ function ensureAbstentionPrefix(text) {
   return `I don't know — ${s}`
 }
 
-function formatUnknownRelationSentence(v, subj, obj) {
+function formatUnknownRelationSentence(_v, subj) {
   const isVisitor = ['visitor', 'user', 'i'].includes(String(subj ?? '').trim().toLowerCase())
   const dispSubj = isVisitor ? 'you' : subj
-  if (!dispSubj || !obj) {
-    return `I don't know — I don't have enough evidence to determine that${dispSubj ? ` about ${dispSubj}` : ''}.`
-  }
-  switch (v.rel) {
-    case 'is_a':
-      return `I don't know — I don't have enough evidence to tell whether ${dispSubj} ${isVisitor ? 'are' : 'is'} ${withIndefiniteArticle(obj)}.`
-    case 'has_prop':
-      return `I don't know — I don't have enough evidence to tell whether ${dispSubj} ${isVisitor ? 'are' : 'is'} ${obj}.`
-    case 'capable_of':
-      return `I don't know — I don't have enough evidence to tell whether ${dispSubj} can ${obj}.`
-    case 'has_part':
-      return `I don't know — I don't have enough evidence to tell whether ${dispSubj} ${isVisitor ? 'have' : 'has'} ${withIndefiniteArticle(obj)}.`
-    case 'at_loc':
-    case 'holds_at':
-      return `I don't know — I don't have enough evidence to tell whether ${subj} is in ${obj}.`
-    case 'moves_to':
-      return `I don't know — I don't have enough evidence to tell whether ${subj} moved to ${obj}.`
-    case 'connected_to':
-      return `I don't know — I don't have enough evidence to tell whether there is a path between ${subj} and ${obj}.`
-    case 'more_than':
-    case 'less_than':
-      return v.prop
-        ? `I don't know — I don't have enough evidence to tell whether ${subj} is ${v.prop} than ${obj}.`
-        : `I don't know — I don't have enough evidence to compare ${subj} and ${obj}.`
-    case 'before':
-    case 'after':
-      return `I don't know — I don't have enough evidence to tell whether ${subj} comes ${v.rel} ${obj}.`
-    case 'used_for':
-      return `I don't know — I don't have enough evidence to tell whether ${subj} is used for ${obj}.`
-    case 'made_of':
-      return `I don't know — I don't have enough evidence to tell whether ${subj} is composed of ${obj}.`
-    default:
-      return `I don't know — I don't have enough evidence to determine that about ${subj} and ${obj}.`
-  }
+  return `I don't know — I don't have enough evidence to determine that${dispSubj && !isVisitor ? ` about ${dispSubj}` : ''}.`
 }
 
 function formatSourceTag(sources = []) {
@@ -265,6 +232,19 @@ export function executeReasonRender(call, {reasonState, workingMemory, resolveWi
 
 function renderWorkingMemoryConclusion(conc, format, focus) {
   const sources = conc.sources ?? []
+  if (conc.twoReadings && (conc.shortAnswer || conc.explanation)) {
+    const reply = format === 'explain' && conc.explanation ? conc.explanation : conc.shortAnswer || conc.explanation
+    return {
+      status: 'found',
+      count: 2,
+      items: [conc],
+      selectedRef: conc.id,
+      sources,
+      focus: focus || conc.subject || '',
+      origin: 'tool.reason-render',
+      reply
+    }
+  }
   if (conc.verdict === 'unknown') {
     return {
       status: 'miss',
@@ -379,7 +359,7 @@ function renderSolverVerdict(v, targetId, format, focus) {
     }
   }
 
-  const stepsText = (v.steps ?? []).map(s => s.replace(/\s*\[[^\]]+\]$/, '')).join('; ')
+  const stepsText = [...new Set((v.steps ?? []).map(s => s.replace(/\s*\[[^\]]+\]$/, '').trim()).filter(Boolean))].join('; ')
   const srcPhrase = formatSourceTag(v.sources)
   const subj = cleanRenderedEntityName(v.displaySubject || v.subject || '')
   const obj = cleanRenderedEntityName(v.displayObject || v.object || '')
