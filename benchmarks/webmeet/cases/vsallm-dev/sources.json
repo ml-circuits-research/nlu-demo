@@ -1,0 +1,212 @@
+{
+  "benchmark": "vsallm-dev",
+  "status": "development-set-failures-are-read",
+  "seed": 20261230,
+  "splitPolicy": "STRICT_TRAIN_ONLY (zero test, validation, val, or dev rows touched)",
+  "bannedDatasetsChecked": [
+    "BATS",
+    "Google analogy set",
+    "SAT analogies",
+    "BIG-bench"
+  ],
+  "excludedNonTrainUpstreams": [
+    {
+      "name": "MC-TACO (CogComp/MCTACO)",
+      "reason": "Official upstream repository publishes only dev_3783.tsv (validation) and test_9442.tsv (test) with zero train split; third-party HF mirror EllieS/mctaco_data relabeled test_9442.tsv as train. Excluded to protect sealed test/validation evaluation; replaced by CogComp's official train split in tasksource/tracie (Ben Zhou et al., ACL 2021)."
+    },
+    {
+      "name": "TimeDial (google-research-datasets/TimeDial)",
+      "reason": "Official upstream repository publishes only test.json with zero train split; third-party HF mirror EllieS/time_dial_hf split test.json 80/20 into train/test. Excluded to protect sealed test evaluation; replaced by Muennighoff/babi Task 14 (qa14_time-reasoning, official train split)."
+    },
+    {
+      "name": "ASDiv (EleutherAI/asdiv)",
+      "reason": "Official upstream corpus has no train split (validation/test only); Kind 5 uses listed genuine train alternates openai/gsm8k (main/train) and MU-NLPC/Calc-mawps (original-splits/train)."
+    }
+  ],
+  "sources": [
+    {
+      "id": "AlekseyKorshuk/persona-chat",
+      "url": "https://huggingface.co/datasets/AlekseyKorshuk/persona-chat",
+      "revision": "498fd0081de41b8833a72e1a126aaf52917e1ddd",
+      "split": "train",
+      "rowsUsedConversations": 110,
+      "rowsUsedFactReading": 20,
+      "license": "CC-BY-4.0 (ParlAI PersonaChat)",
+      "notes": "Verbatim persona sentences from train split used in told_facts_persona (disjoint items) and as told-fact prefixes in public_after_told_facts."
+    },
+    {
+      "id": "nayohan/multi_session_chat",
+      "url": "https://huggingface.co/datasets/nayohan/multi_session_chat",
+      "revision": "78b67491c43823fc169cab827ab3f82805e0235b",
+      "split": "train",
+      "rowsUsedConversations": 0,
+      "rowsUsedFactReading": 0,
+      "license": "CC-BY-NC-4.0 (ParlAI Multi-Session Chat)",
+      "notes": "Verbatim persona1 statements from train split used in told_facts_persona."
+    },
+    {
+      "id": "google-research-datasets/dstc8-schema-guided-dialogue",
+      "url": "https://github.com/google-research-datasets/dstc8-schema-guided-dialogue",
+      "revision": "e852981ae34990f4358979625854259302feaa78",
+      "split": "train",
+      "rowsUsedConversations": 30,
+      "rowsUsedFactReading": 10,
+      "license": "CC-BY-SA-4.0",
+      "notes": "Read strictly from train/dialogues_*.json in local snapshot external-data/schema-guided-dialogue/e852981ae34990f4358979625854259302feaa78."
+    },
+    {
+      "id": "budzianowski/multiwoz (MultiWOZ_2.2)",
+      "url": "https://github.com/budzianowski/multiwoz/tree/fe0c8e65cfcd8462bd33c86e35f21addc84ca82b/data/MultiWOZ_2.2/train",
+      "revision": "fe0c8e65cfcd8462bd33c86e35f21addc84ca82b",
+      "split": "train",
+      "rowsUsedConversations": 25,
+      "rowsUsedFactReading": 10,
+      "license": "Apache-2.0 / MIT",
+      "notes": "Official MultiWOZ 2.2 train/dialogues_001..006.json multi-turn user slot updates."
+    },
+    {
+      "id": "tasksource/clutrr",
+      "url": "https://huggingface.co/datasets/tasksource/clutrr",
+      "revision": "3f0016e8d7bb5887f97bbf17dbe31c6860d4c56d",
+      "split": "train",
+      "rowsUsedConversations": 55,
+      "license": "CC-BY-NC-4.0 (CLUTRR v1)",
+      "notes": "Stratified 2, 3, and 4-hop kinship stories and queries from official train split."
+    },
+    {
+      "id": "tasksource/proofwriter",
+      "url": "https://huggingface.co/datasets/tasksource/proofwriter",
+      "revision": "ee4d22d49b8486786cbc01c0b6f6f6266e56f3bd",
+      "split": "train",
+      "rowsUsedConversations": 37,
+      "license": "CC-BY-4.0 (AllenAI ProofWriter)",
+      "notes": "Open-world assumption (OWA) deductive theories from train split (10 True, 9 False, 18 Unknown)."
+    },
+    {
+      "id": "asaparov/prontoqa",
+      "url": "https://github.com/asaparov/prontoqa",
+      "revision": "0a6412b6fddf46324a1cb96e066dd7b3d89b87d6",
+      "split": "train",
+      "rowsUsedConversations": 18,
+      "license": "Apache-2.0",
+      "notes": "Generated deterministically via official run_experiment.py with fresh disjoint train seeds 20261230 (fictional) and 20261231 (true), disjoint from paper evaluation seed 62471893 (9 True, 9 False)."
+    },
+    {
+      "id": "openai/gsm8k",
+      "url": "https://huggingface.co/datasets/openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "split": "train",
+      "rowsUsedConversations": 30,
+      "license": "MIT",
+      "notes": "Multi-sentence grade-school arithmetic word problems from official main/train split."
+    },
+    {
+      "id": "MU-NLPC/Calc-mawps",
+      "url": "https://huggingface.co/datasets/MU-NLPC/Calc-mawps",
+      "revision": "38c10053efeafd20ab6ff4e08c3ec17de26c19b7",
+      "split": "train",
+      "rowsUsedConversations": 25,
+      "license": "MIT",
+      "notes": "Arithmetic word problems from official original-splits/train split."
+    },
+    {
+      "id": "tasksource/tracie",
+      "url": "https://huggingface.co/datasets/tasksource/tracie",
+      "revision": "4967d8aaa06a4ea97a88bf77071d66be0140bc45",
+      "split": "train",
+      "rowsUsedConversations": 14,
+      "license": "Apache-2.0 (CogComp TRACIE)",
+      "notes": "Official train split temporal event ordering narratives (7 entailment, 7 not-entailment)."
+    },
+    {
+      "id": "Muennighoff/babi",
+      "url": "https://huggingface.co/datasets/Muennighoff/babi",
+      "revision": "1da25875bda08552be0dbb0ec4ee1d37c6f31667",
+      "split": "train",
+      "rowsUsedConversations": 71,
+      "license": "BSD (Facebook bAbI)",
+      "notes": "Strictly train split: Task 14 time-reasoning (14), Task 17 positional comparisons (13), Task 18 size/fit comparisons (14), Tasks 1-3 moved objects (30)."
+    },
+    {
+      "id": "facebookresearch/ToMi",
+      "url": "https://github.com/facebookresearch/ToMi/blob/dea2bca9b366c41cdab0bd717353cc02453e193e/tomi_balanced_story_types.zip",
+      "revision": "dea2bca9b366c41cdab0bd717353cc02453e193e",
+      "split": "train",
+      "rowsUsedConversations": 25,
+      "license": "MIT / BSD (Facebook Research ToMi)",
+      "notes": "Strictly fb_all_train.txt: stratified across first-order belief (8), second-order belief (7), reality (5), and memory (5)."
+    },
+    {
+      "id": "Arthur-Heng/NLGraph",
+      "url": "https://github.com/Arthur-Heng/NLGraph",
+      "revision": "a369f32341c16aaad9d84e7ab835aa3376df1cc3",
+      "split": "train",
+      "rowsUsedConversations": 28,
+      "license": "MIT",
+      "notes": "Official NLGraph connectivity/train.json (16) and shortest_path/train.json (12), programmatically cross-checked with BFS/Dijkstra."
+    },
+    {
+      "id": "baharef/GraphQA",
+      "url": "https://huggingface.co/datasets/baharef/GraphQA",
+      "revision": "ca8b67f4961e4110c949e81d20b829b6af59cad1",
+      "split": "train",
+      "rowsUsedConversations": 27,
+      "license": "CC-BY-4.0 (Google Research GraphQA)",
+      "notes": "Official zero_shot_train splits for reachability (9), edge_existence (9), and shortest_path (9), programmatically cross-checked with BFS."
+    },
+    {
+      "id": "tasksource/stepgame",
+      "url": "https://huggingface.co/datasets/tasksource/stepgame",
+      "revision": "3ba235d4a7056cf8b062a57aa489f7bc14bff229",
+      "split": "train",
+      "rowsUsedConversations": 30,
+      "license": "MIT",
+      "notes": "Multi-hop 2D spatial relation chains from official train split."
+    },
+    {
+      "id": "tasksource/SpaRTUN",
+      "url": "https://huggingface.co/datasets/tasksource/SpaRTUN",
+      "revision": "925d542debb108770fe9802f18252d8bca26e70f",
+      "split": "train",
+      "rowsUsedConversations": 25,
+      "license": "MIT / Academic (SpaRTUN)",
+      "notes": "Unambiguous single-answer spatial reasoning narratives from official train split."
+    },
+    {
+      "id": "google-research-datasets/nq_open",
+      "url": "https://huggingface.co/datasets/google-research-datasets/nq_open",
+      "revision": "5dd9790a83002ad084ddeb7c420dc716852c6f28",
+      "split": "train",
+      "rowsUsedConversations": 28,
+      "license": "CC-BY-SA-3.0",
+      "notes": "Timeless short-answer questions from official nq_open train split placed after 3 told PersonaChat train turns."
+    },
+    {
+      "id": "stanfordnlp/web_questions",
+      "url": "https://huggingface.co/datasets/stanfordnlp/web_questions",
+      "revision": "0e473cbe21d1e91ec18da343644498be6a3f5454",
+      "split": "train",
+      "rowsUsedConversations": 27,
+      "license": "CC-BY-4.0 (Stanford WebQuestions)",
+      "notes": "Timeless entity short-answer questions from official train split placed after 3 told PersonaChat train turns."
+    },
+    {
+      "id": "WordNet 3.1",
+      "url": "file:///home/salboaie/work/sopworlds/external-data/wordnet-3.1/wordnet31.sop.gz",
+      "revision": "wordnet-3.1-princeton",
+      "split": "train",
+      "rowsUsedConversations": 42,
+      "license": "Princeton WordNet License",
+      "notes": "Non-eval lexical graph: 14 non-prefix antonyms, 14 concrete noun hypernyms, and 14 deterministic 3-co-hyponym + 1-disjoint-branch odd-one-out items."
+    },
+    {
+      "id": "ConceptNet 5.7 (/d/conceptnet/4/en)",
+      "url": "file:///home/salboaie/work/sopworlds/sop-llm-dataset/datasets/knowledge/commons-usedfor-v1/sources-000.csv.gz",
+      "revision": "5.7.0",
+      "split": "train",
+      "rowsUsedConversations": 13,
+      "license": "CC-BY-4.0",
+      "notes": "English /d/conceptnet/4/en OMCS assertions across commons-{usedfor,atlocation,madeof,capableof}-v1; zero BATS/Google/SAT/BIG-bench overlap."
+    }
+  ]
+}

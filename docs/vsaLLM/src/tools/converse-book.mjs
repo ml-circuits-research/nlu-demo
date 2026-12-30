@@ -68,21 +68,25 @@ export const FIELD_QUESTIONS = Object.freeze({
   likes: 'What kinds of things do you enjoy?',
   feeling: 'How have you been feeling about it?',
   goal: 'What are you hoping to do next?',
-  stay: 'How did the trips compare?',
-  happiness: 'Which trip did you enjoy more?',
-  schedule: 'When is it scheduled?'
+  stay: 'How long did you stay there?',
+  happiness: 'How did you feel about it?',
+  schedule: 'When is it scheduled?',
+  day: 'Which day is it on?',
+  time: 'What time is it set for?',
+  money: 'How much did it come to?',
+  place: 'Where is it taking place?'
 })
 
 export const MOVE_FOLLOWUPS = Object.freeze({
   more: {
-    travel: 'How did the two trips compare?',
+    travel: 'What stood out to you about being there?',
     work: 'How has that been going lately?',
     hobby: 'What do you enjoy most about it?',
     day: 'How did the rest of it go?',
     default: 'Would you like to tell me more about it?'
   },
   comment: {
-    travel: 'Trips like that often leave very different impressions.',
+    travel: 'Time in a new place often leaves a vivid impression.',
     hobby: 'Having time for something absorbing makes a real difference.',
     work: 'Steady focus goes a long way.',
     default: ''

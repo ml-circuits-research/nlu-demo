@@ -41,7 +41,7 @@ export const REASON_RELS = Object.freeze([
   'is_a', 'has_prop', 'has_part', 'capable_of', 'at_loc', 'made_of', 'used_for',
   'causes', 'same_as', 'antonym_of', 'implies', 'before', 'after', 'during',
   'until', 'moves_to', 'holds_at', 'sees', 'told', 'requires', 'either_or',
-  'more_than', 'less_than'
+  'more_than', 'less_than', 'connected_to'
 ])
 
 export const REASON_MODALITIES = Object.freeze([
@@ -67,15 +67,25 @@ export const REASON_OPS = Object.freeze([
 // Note: proof_graph is strictly excluded per vsaLLM-proposal.md §1 & §3.
 export const REASON_OUTPUTS = Object.freeze(['answer', 'explain'])
 
-export const REASON_CALC_OPS = Object.freeze([
+const LEGACY_REASON_CALC_OPS = Object.freeze([
   'add', 'sub', 'mul', 'div', 'compare', 'time_diff', 'time_add'
+])
+
+export const REASON_CALC_OPS = Object.freeze([
+  ...LEGACY_REASON_CALC_OPS,
+  'min',
+  'max'
 ])
 
 export const CORRECTION_KINDS = Object.freeze(['swap_recent', 'replace', 'retract'])
 export const CONFIRM_DECISIONS = Object.freeze(['accept', 'reject'])
 
 // Conversation-local session fact predicates (zero personality trait axes!).
-const EXTRA_SESSION_FIELDS = ['stay', 'duration', 'schedule', 'event', 'quantity', 'happiness', 'preference', 'location']
+const LEGACY_EXTRA_SESSION_FIELDS = [
+  'stay', 'duration', 'schedule', 'day', 'time', 'event',
+  'quantity', 'money', 'happiness', 'preference', 'location', 'place'
+]
+const EXTRA_SESSION_FIELDS = [...LEGACY_EXTRA_SESSION_FIELDS, 'pet']
 
 const entryValue = x => (typeof x === 'string' ? x : x.value)
 
@@ -152,7 +162,8 @@ const BASE_CLASSES = Object.freeze([
   'wm.referent',
   ...VSA_LLM_OPS,
   'vm.result',
-  'host.rejection'
+  'host.rejection',
+  'value.quantity'
 ])
 
 async function sha256Json(value) {
@@ -169,11 +180,17 @@ export async function compileVsaLlmMenu({
   labels: customLabels = rawLabels
 } = {}) {
   const labels = normalizeDialogueLabels(customLabels)
+  const legacyFields = labels.field.filter(f => f !== 'pet')
+  const appendedFields = labels.field.filter(f => f === 'pet')
+  const appendedCalcOps = REASON_CALC_OPS.filter(v => !LEGACY_REASON_CALC_OPS.includes(v))
+
+  // Keep indices `0..oldConstantsCount-1` invariant for legacy Round-1 archives (`vKNOWN k` seed parity),
+  // appending new Round-2 constants (`field.pet`, `calcop.min`, `calcop.max`) cleanly at the tail!
   const constants = [
     wire('party.user', 'dialog.subject', str('key', 'user'), str('category', 'person')),
     wire('party.assistant', 'dialog.subject', str('key', 'assistant'), str('category', 'person')),
     wire('arg.none', 'talk.none', str('name', 'none')),
-    ...labels.field.map(f => wire('field.' + f, 'dialog.predicate', str('name', f))),
+    ...legacyFields.map(f => wire('field.' + f, 'dialog.predicate', str('name', f))),
     ...labels.act.map(a => wire('act.' + a, 'talk.act', str('name', a))),
     ...labels.topic.map(t =>
       wire('topic.' + t, 'talk.topic', str('name', t), ...(labels.sensitive.has(t) ? [atom('sensitive', 'true')] : []))
@@ -190,13 +207,16 @@ export async function compileVsaLlmMenu({
     ...REASON_KB_DOMAINS.map(v => wire('kbdom.' + v, 'reason.kb', str('name', v))),
     ...REASON_OPS.map(v => wire('rop.' + v, 'reason.op', str('name', v))),
     ...REASON_OUTPUTS.map(v => wire('rout.' + v, 'reason.output', str('name', v))),
-    ...REASON_CALC_OPS.map(v => wire('calcop.' + v, 'reason.calc.op', str('name', v))),
+    ...LEGACY_REASON_CALC_OPS.map(v => wire('calcop.' + v, 'reason.calc.op', str('name', v))),
     ...KNOWLEDGE_SOURCES.map(v => wire(v, 'knowledge.source', str('name', v.slice(10)))),
     ...KNOWLEDGE_FIELDS.map(v => wire(v, 'knowledge.field', str('name', v.slice(3)))),
-    ...KNOWLEDGE_DIRECTIONS.map(v => wire(v, 'frames.direction', str('name', v.slice(10))))
+    ...KNOWLEDGE_DIRECTIONS.map(v => wire(v, 'frames.direction', str('name', v.slice(10)))),
+    ...appendedFields.map(f => wire('field.' + f, 'dialog.predicate', str('name', f))),
+    ...appendedCalcOps.map(v => wire('calcop.' + v, 'reason.calc.op', str('name', v)))
   ]
 
   const refSlot = to => ({kind: ['ref'], to: [to], required: ['true']})
+  const sessionValueSlot = () => ({kind: ['ref'], to: ['session.value'], required: ['true']})
   const optValueSlot = () => ({kind: ['ref'], to: ['opt.value'], required: ['true']})
   const optPredicateSlot = () => ({kind: ['ref'], to: ['opt.predicate'], required: ['true']})
   const aboutTargetSlot = () => ({kind: ['ref'], to: ['dialog.about'], required: ['true']})
@@ -204,13 +224,14 @@ export async function compileVsaLlmMenu({
   const offerTargetSlot = () => ({kind: ['ref'], to: ['session.offer'], required: ['true']})
 
   const bases = Object.fromEntries(BASE_CLASSES.filter(Boolean).map(t => [t, [t]]))
-  bases['vm.value'] = ['vm.value', 'opt.value', 'dialog.about']
+  bases['vm.value'] = ['vm.value', 'session.value', 'opt.value', 'dialog.about']
+  bases['value.quantity'] = ['value.quantity', 'vm.value', 'session.value', 'opt.value', 'reason.target', 'dialog.about']
   bases['dialog.predicate'] = ['dialog.predicate', 'opt.predicate']
   bases['talk.none'] = ['talk.none', 'opt.value', 'opt.predicate', 'dialog.about']
   // Selectable workingMemory wires (@wm.*) for Decision & Execution!
   bases['reason.verdict'] = ['reason.verdict', 'reason.target']
   bases['wm.conclusion'] = ['wm.conclusion', 'reason.target', 'dialog.about']
-  bases['wm.fact'] = ['wm.fact', 'reason.target']
+  bases['wm.fact'] = ['wm.fact', 'reason.target', 'session.value', 'opt.value', 'dialog.about']
   bases['wm.nothing'] = ['wm.nothing', 'reason.target', 'dialog.about']
   bases['wm.doubt'] = ['wm.doubt', 'reason.target', 'dialog.about']
   bases['wm.offer'] = ['wm.offer', 'session.offer', 'dialog.about']
@@ -221,7 +242,7 @@ export async function compileVsaLlmMenu({
       'tool.session-remember': {
         subject: refSlot('dialog.subject'),
         field: refSlot('dialog.predicate'),
-        value: refSlot('vm.value'),
+        value: sessionValueSlot(),
         role: optValueSlot(),
         unit: optValueSlot()
       },

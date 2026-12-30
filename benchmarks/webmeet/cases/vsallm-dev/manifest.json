@@ -1,0 +1,22 @@
+{
+  "set": "vsallm-dev",
+  "status": "development-set-failures-are-read",
+  "files": {
+    "conversations.jsonl": {
+      "sha256": "85db6f0590354f8731f4e0c426251146c840792ebd45e9442dbce93609bdcdc5",
+      "rows": 605
+    },
+    "fact-reading-40.jsonl": {
+      "sha256": "b3fb3faadabb4bc04da7d3a4e6e07f4f9e46a55d004063659189063a40883e93",
+      "rows": 40
+    }
+  },
+  "scripts": {
+    "score-vsallm-dev.mjs": {
+      "sha256": "8e8b2d9fe525abb923bb5e8f04f0073715dc6463f1f859633955a453d956e24e"
+    },
+    "run-qwen3-1.7b.mjs": {
+      "sha256": "6894c20646362b985ae249fadb26928063d9f17ec9cb5fa28956522bb067e7ef"
+    }
+  }
+}

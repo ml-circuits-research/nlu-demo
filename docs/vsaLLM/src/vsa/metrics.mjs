@@ -56,13 +56,17 @@ function wireTextMap(inputWires) {
     if (!w) continue
     if (w.type === 'vm.value') {
       map.set(w.id, String(get(w, 'text') ?? ''))
+    } else if (w.type === 'value.quantity') {
+      const p = w.payload
+      const txt = p
+        ? p.subject || [p.amount, p.unit].filter(Boolean).join(' ')
+        : get(w, 'subject') || get(w, 'summary') || ''
+      if (txt) map.set(w.id, String(txt))
     } else if (w.type?.startsWith('wm.')) {
-      const txt =
-        get(w, 'subject') ||
-        get(w, 'answer') ||
-        get(w, 'spanLabel') ||
-        get(w, 'summary') ||
-        ''
+      const p = w.payload
+      const txt = p
+        ? p.subject || p.owner || p.answer || p.value || p.spanLabel || p.summary || ''
+        : get(w, 'subject') || get(w, 'answer') || get(w, 'spanLabel') || get(w, 'summary') || ''
       if (txt) map.set(w.id, String(txt))
     }
   }

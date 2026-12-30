@@ -5,7 +5,7 @@
 
 import {atomVector} from './encoder.mjs'
 import {allowedPointer} from './contract.mjs'
-import {dot} from './tensors.mjs'
+import {add, dot} from './tensors.mjs'
 
 const peak = x => {
   let j = 0
@@ -18,15 +18,17 @@ const unit = x => {
   return x.map(v => v / size)
 }
 
-export function createCallWriter({config, math}) {
+export function createCallWriter({config, math, manifest = null}) {
   const {mat, ff} = math
   const dim = config.dim
   const invSqrtDim = 1 / Math.sqrt(dim)
   const kind = atomVector('rtype', dim)
   const tools = config.ops.map(o => bind(kind, atomVector('v' + (o || 'STOP'), dim)))
+  const unitTools = tools.map(t => t.map(v => v * invSqrtDim))
   const slots = config.slots.map((keys, o) =>
     keys.map(key => atomVector('r' + JSON.stringify([config.ops[o], key, 'ref', 0]), dim))
   )
+  const successive = manifest?.argConditioning === 'successive'
 
   const codes = new WeakMap()
   const codeOf = key => {
@@ -43,9 +45,13 @@ export function createCallWriter({config, math}) {
     const op = peak(logits)
     const chosen = []
     const scores = []
+    let curCall =
+      successive && slots[op].length > 0
+        ? unit(add(call.slice(), ff('arg_step', unitTools[op])))
+        : call
 
     for (const [i, slot] of slots[op].entries()) {
-      const asked = bind(call, slot)
+      const asked = bind(curCall, slot)
       const near = {}
       let best = -1
       let most = -Infinity
@@ -68,6 +74,10 @@ export function createCallWriter({config, math}) {
         return {op, logits, chosen, scores, missing: i, callVector: call}
       }
       chosen.push(best)
+      if (successive && i + 1 < slots[op].length) {
+        const boundArg = bind(slot, codeOf(keys[best]))
+        curCall = unit(add(curCall.slice(), ff('arg_step', boundArg)))
+      }
     }
     return {op, logits, chosen, scores, callVector: call}
   }

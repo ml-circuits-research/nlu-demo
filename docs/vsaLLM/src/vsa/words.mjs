@@ -164,13 +164,10 @@ export function createWordReader({files, math, manifest}) {
         const semanticText =
           isMention && mentionTokens.length ? mentionTokens[seed(text.toLowerCase()) % mentionTokens.length] : text
         held.set(cell, {places, meaning: meaning(semanticText)})
-      } else if (type.startsWith('wm.')) {
-        // Semantic meaning vector for selectable workingMemory wires (@wm.c*, @wm.f*, @wm.d*, @wm.n*, @wm.offer*)
-        const label =
-          slots.find(([k]) => k === 'summary' || k === 'answer' || k === 'spanLabel' || k === 'subject')?.[2] ?? ''
-        if (label) held.set(cell, {places: [], meaning: meaning(String(label))})
       }
+      // Note (V3): `@wm.*` and `@v*` (`value.quantity`) wires are strictly de-lexicalized template + `ref` wires;
+      // zero concrete open-class WordPiece vectors are injected onto them!
     }
-    return {gone, held, vocabSize: vocab.size}
+    return {gone, held, vocabSize: vocab.size, wireCount: wires.length}
   }
 }

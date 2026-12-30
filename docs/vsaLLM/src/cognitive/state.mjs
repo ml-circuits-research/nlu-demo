@@ -9,6 +9,7 @@ import {KNOWLEDGE_FIELDS, KNOWLEDGE_SOURCES} from '../tools/menu.mjs'
 export function createEmptySessionState() {
   return {
     turnIndex: 0,
+    nextOfferSeq: 1,
     facts: [],
     openQuestion: null,
     pendingOffer: null,
@@ -105,7 +106,8 @@ export function buildSessionStateWires(sessionState, history, labels) {
   const hasQuestion = Boolean(openQ || t.askedQuestion)
   const askedField = openQ?.field ?? (hasQuestion ? t.lastField : null)
   const rs = ensureReasonState(sessionState?.reasonState)
-  const premiseCount = Math.min(Math.max(0, rs.premises.length), 12)
+  const activePremises = rs.premises.filter(p => p && !p.retracted)
+  const premiseCount = Math.min(Math.max(0, activePremises.length), 12)
   const kf = sessionState?.knowledgeFocus ?? null
   const assistantNamed = factsMap.has(factSlotKey('assistant', 'name', ''))
 
@@ -139,8 +141,8 @@ export function buildSessionStateWires(sessionState, history, labels) {
 
   if (kf?.term) pushRegister('register.kf.term', kf.term)
   if (rs.lastSubject) pushRegister('register.reason.subject', rs.lastSubject)
-  for (let i = rs.premises.length - 1, c = 0; i >= 0 && c < 2; i--) {
-    const ps = rs.premises[i]?.rawSubject ?? rs.premises[i]?.subject
+  for (let i = activePremises.length - 1, c = 0; i >= 0 && c < 2; i--) {
+    const ps = activePremises[i]?.rawSubject ?? activePremises[i]?.subject
     if (ps) {
       pushRegister('register.reason.prev' + c, ps)
       c++

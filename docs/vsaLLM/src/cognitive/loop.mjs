@@ -15,16 +15,35 @@ import {readVisitorMessage, buildPartInputWires} from './reading.mjs'
 import {createEmptySessionState, createEmptyHistory, buildSessionStateWires} from './state.mjs'
 import {buildWorkingMemory} from './working-memory.mjs'
 import {executeSelectedTool} from '../tools/executor.mjs'
-import {factSlotKey} from '../tools/session-facts.mjs'
+import {factSlotKey, entityMatchesRole, semanticSlotGroup} from '../tools/session-facts.mjs'
+import {ensureReasonState} from '../tools/reasoning.mjs'
 
 export function encodePartForDecision(config, sessionState, history, partReading, workingMemory) {
   const stateWires = buildSessionStateWires(sessionState, history, config.labels)
   const registerWires = stateWires.filter(w => w.type === 'vm.value')
   const partInput = buildPartInputWires(partReading)
   const summaryWires = workingMemory?.summaryWires ?? []
-  const selectableWmWires = workingMemory?.selectableWires ?? []
+  const rawSelectableWmWires = workingMemory?.selectableWires ?? []
 
-  const encodedInputs = [...summaryWires, ...selectableWmWires, ...partInput.wires]
+  // Ensure every inter-wire `ref` on `@wm.*` resolves within `public ∪ stateWires ∪ partInput ∪ summaryWires ∪ selectableWmWires`
+  const knownIds = new Set([
+    ...(config?.public ?? []).map(w => w.id),
+    ...stateWires.map(w => w.id),
+    ...partInput.wires.map(w => w.id),
+    ...summaryWires.map(w => w.id),
+    ...rawSelectableWmWires.map(w => w.id)
+  ])
+  const selectableWmWires = rawSelectableWmWires.map(w => {
+    if (!w?.slots?.some(([, kind, val]) => kind === 'ref' && !knownIds.has(val))) return w
+    const nextSlots = w.slots.map(s => (s[1] === 'ref' && !knownIds.has(s[2]) ? [s[0], 'ref', 'arg.none'] : s))
+    const cloned = {id: w.id, type: w.type, slots: nextSlots}
+    if (w.payload !== undefined) {
+      Object.defineProperty(cloned, 'payload', {value: w.payload, enumerable: false, configurable: true})
+    }
+    return cloned
+  })
+
+  const encodedInputs = [...partInput.wires, ...summaryWires, ...selectableWmWires]
   const enc = encodeCircuit(config, stateWires, encodedInputs)
   enc.message = {
     wires: [...registerWires, ...encodedInputs],
@@ -39,14 +58,32 @@ export function encodePartForDecision(config, sessionState, history, partReading
     partInput,
     summaryWires,
     selectableWmWires,
-    allVisibleWires: [...registerWires, ...selectableWmWires, ...partInput.wires]
+    allVisibleWires: [...registerWires, ...partInput.wires, ...selectableWmWires]
   }
+}
+
+// Shared per-step wire visibility updater (Astra §3):
+// Used identically across live `runCognitiveTurn` (`loop.mjs`), `replayConversation` (`training/replay-and-pack.mjs`),
+// and `verify-py-js-parity.mjs` so that after EVERY executed call inside a message part, newly emitted
+// `@b*` (`knowledge.batch`), `@v*` (`value.quantity`), and `@verdict.*` (`reason.verdict`) wires are immediately
+// visible to BOTH the VSA encoder/word-reader AND the tool executor for the next step!
+export function appendStepResultWires(encoded, stepWires) {
+  if (!encoded || !Array.isArray(stepWires) || stepWires.length === 0) return encoded
+  encoded.enc.add(stepWires)
+  if (Array.isArray(encoded.enc.message?.wires)) {
+    encoded.enc.message.wires.push(...stepWires)
+  }
+  if (Array.isArray(encoded.allVisibleWires)) {
+    encoded.allVisibleWires.push(...stepWires)
+  }
+  return encoded
 }
 
 // Step 6a: Apply a part's executed tool outcomes to `sessionState` immediately so subsequent parts
 // of the same visitor message (e.g. "Yes. So which was longer?") see the updated facts!
 export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcomes, reasonState, turnIndex}) {
   let facts = [...(prevState?.facts ?? [])]
+  let nextOfferSeq = Number(prevState?.nextOfferSeq ?? 1)
   let pendingOffers = Array.isArray(prevState?.pendingOffers)
     ? [...prevState.pendingOffers]
     : prevState?.pendingOffer
@@ -55,16 +92,52 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
   let openQuestion = prevState?.openQuestion ?? null
   let knowledgeFocus = prevState?.knowledgeFocus ?? null
   let talk = {...(prevState?.talk ?? {})}
+  let effReasonState = reasonState ? ensureReasonState(reasonState) : ensureReasonState(prevState?.reasonState)
   const priorValues = []
   const resolvedQuestions = []
+
+  const retractPremiseIdsInReasonState = idsToRetract => {
+    if (!Array.isArray(idsToRetract) || !idsToRetract.length) return
+    const idSet = new Set(idsToRetract)
+    const nextPremises = effReasonState.premises.filter(p => !idSet.has(p?.id))
+    effReasonState = {
+      ...effReasonState,
+      premises: nextPremises,
+      premiseKeys: nextPremises.map(p => p.key).filter(Boolean)
+    }
+  }
 
   for (let i = 0; i < partOutcomes.length; i++) {
     const call = partCalls[i]
     const out = partOutcomes[i]
     if (!out || out.status === 'rejected') continue
 
+    if (out.nextOfferSeq && Number(out.nextOfferSeq) > nextOfferSeq) {
+      nextOfferSeq = Number(out.nextOfferSeq)
+    }
+
+    if (Array.isArray(out.retractedPremiseIds) && out.retractedPremiseIds.length) {
+      retractPremiseIdsInReasonState(out.retractedPremiseIds)
+    }
+
+    if (Array.isArray(out.retractedFactIds) && out.retractedFactIds.length) {
+      const retractSet = new Set(out.retractedFactIds)
+      facts = facts.map(f => (f && retractSet.has(f.id) ? {...f, retracted: true} : f))
+    }
+
     if (out.committedFact) {
       const cf = out.committedFact
+      // Retract earlier conflicting entries for the same entity (including by alias!) and semantic slot
+      const cfGroup = semanticSlotGroup(cf.field, cf.semanticCategory)
+      facts = facts.map(f => {
+        if (!f || f.retracted || f.subject !== cf.subject) return f
+        const sameGroup = semanticSlotGroup(f.field, f.semanticCategory) === cfGroup || f.field === cf.field
+        if (!sameGroup) return f
+        const sameEntity =
+          (!f.role && !cf.role) ||
+          (f.role && cf.role && (entityMatchesRole(f, cf.role) || entityMatchesRole(cf, f.role)))
+        return sameEntity ? {...f, retracted: true} : f
+      })
       if (cf.previousValue !== null && cf.previousValue !== undefined) {
         priorValues.push({subject: cf.subject, field: cf.field, role: cf.role, before: cf.previousValue, after: cf.value, turn: turnIndex})
       }
@@ -81,28 +154,69 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
       for (const cf of out.committedFacts) {
         const slot = factSlotKey(cf.subject, cf.field, cf.role)
         const old = facts.findLast(f => !f.retracted && factSlotKey(f.subject, f.field, f.role) === slot)
-        if (old) {
-          priorValues.push({subject: cf.subject, field: cf.field, role: cf.role, before: old.value, after: cf.value, turn: turnIndex})
+        const beforeVal = old ? old.value : cf.previousValue ?? null
+        if (beforeVal !== null && beforeVal !== undefined) {
+          priorValues.push({subject: cf.subject, field: cf.field, role: cf.role, before: beforeVal, after: cf.value, turn: turnIndex})
         }
+        facts = facts.map(f => (!f?.retracted && factSlotKey(f.subject, f.field, f.role) === slot ? {...f, retracted: true} : f))
         facts.push(cf)
       }
     }
 
     if (out.closeOffer) {
-      if (out.closedOfferSummary && pendingOffers.length > 1) {
-        pendingOffers = pendingOffers.filter(o => o.summary !== out.closedOfferSummary)
+      const closedId = out.closedOfferId ?? null
+      const closedSummary = out.closedOfferSummary ?? null
+      if (closedId) {
+        pendingOffers = pendingOffers.filter(o => (o.offerId || o.id) !== closedId)
+      } else if (closedSummary && pendingOffers.length > 1) {
+        pendingOffers = pendingOffers.filter(o => o.summary !== closedSummary)
       } else {
         pendingOffers = []
       }
-      if (openQuestion?.kind === 'confirm-correction' && pendingOffers.length === 0) {
-        openQuestion = null
-        talk.askedQuestion = false
+
+      if (closedId || closedSummary) {
+        resolvedQuestions.push({
+          questionId: openQuestion?.id ?? (closedId ? `q.${closedId}` : `q.${turnIndex}`),
+          offerId: closedId,
+          resolvedOption: out.appliedOffer ? out.closedOfferSummary || 'accepted' : 'rejected',
+          turn: turnIndex
+        })
+      }
+
+      // Close ONLY the resolved/cancelled offer's `openQuestion`, promoting any untouched remaining offer's question!
+      if (openQuestion?.kind === 'confirm-correction') {
+        const matchesClosed =
+          !openQuestion.offerId ||
+          (closedId && openQuestion.offerId === closedId) ||
+          pendingOffers.length === 0
+        if (matchesClosed) {
+          if (pendingOffers.length > 0) {
+            const rem = pendingOffers.at(-1)
+            const remId = rem.offerId || rem.id
+            openQuestion = {
+              id: rem.questionId || `q.${remId}`,
+              kind: 'confirm-correction',
+              text: rem.question,
+              offerId: remId,
+              options: [rem.summary],
+              turn: rem.turn ?? turnIndex
+            }
+            talk.askedQuestion = true
+            talk.lastQuestion = rem.question
+          } else {
+            openQuestion = null
+            talk.askedQuestion = false
+          }
+        }
       }
     }
 
     if (out.pendingOffer) {
       const nextOff = out.pendingOffer
-      pendingOffers = pendingOffers.filter(o => o.summary !== nextOff.summary)
+      const nextStableId = nextOff.offerId || nextOff.id
+      pendingOffers = pendingOffers.filter(
+        o => (o.offerId || o.id) !== nextStableId && o.summary !== nextOff.summary
+      )
       pendingOffers.push(nextOff)
     }
     if (out.openQuestion) {
@@ -163,12 +277,13 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
     nextState: {
       ...prevState,
       turnIndex,
+      nextOfferSeq,
       facts,
       pendingOffer,
       pendingOffers,
       openQuestion,
       knowledgeFocus,
-      reasonState,
+      reasonState: effReasonState,
       talk
     },
     priorValues,
@@ -185,12 +300,31 @@ const EXPLICIT_REPLY_OPS = new Set([
 ])
 
 function classifyPartReplies(partCalls, partOutcomes) {
+  // Identify intermediate data-flow steps whose emitted `@v*` or `@verdict.*` handle was consumed as an argument
+  // by a later non-rejected `reason-calc` or `reason-render` in the same part (Astra §3).
+  const consumedHandles = new Set()
+  for (let j = 0; j < partCalls.length; j++) {
+    const c = partCalls[j]
+    const o = partOutcomes[j]
+    if (!c || !o || o.status === 'rejected') continue
+    if (c.type === 'tool.reason-calc' || c.type === 'tool.reason-render') {
+      for (const rawV of Object.values(c.args ?? {})) {
+        if (typeof rawV === 'string' && rawV && rawV !== 'arg.none') {
+          consumedHandles.add(rawV.startsWith('@') ? rawV.slice(1) : rawV)
+        }
+      }
+    }
+  }
+
   const explicit = []
   const receipts = []
   for (let i = 0; i < partOutcomes.length; i++) {
     const call = partCalls[i]
     const out = partOutcomes[i]
     if (!out?.reply || out.status === 'rejected') continue
+    const stepNum = i + 1
+    const producedHandles = [`v${stepNum}`, `verdict.${stepNum}`, out.valueId, out.verdictId].filter(Boolean)
+    if (producedHandles.some(h => consumedHandles.has(h))) continue
     if (EXPLICIT_REPLY_OPS.has(call?.type)) explicit.push(out.reply)
     else receipts.push(out.reply)
   }
@@ -313,7 +447,7 @@ export async function runCognitiveTurn({
           origin: 'policy-decoder'
         }
         const {wires} = await executeSelectedTool(null, {stepNumber: stepNum})
-        encoded.enc.add(wires)
+        appendStepResultWires(encoded, wires)
         partCalls.push(decision.missingSlot)
         partOutcomes.push(rejOutcome)
         partStepTraces.push({
@@ -343,8 +477,8 @@ export async function runCognitiveTurn({
       executionMsTotal += performance.now() - execStart
       reasonState = execRes.reasonState
 
-      // Feed actual typed result/rejection wires back before the next Decision step!
-      encoded.enc.add(execRes.wires)
+      // Feed actual typed result/value/rejection wires back into BOTH encoder and visible-wire pool before next Decision step!
+      appendStepResultWires(encoded, execRes.wires)
 
       // Apply committed state mutations immediately so later steps in the same part see updated session facts
       const stepUpdate = applyPartUpdatesToSessionState(currentState, {
@@ -354,6 +488,7 @@ export async function runCognitiveTurn({
         turnIndex
       })
       currentState = stepUpdate.nextState
+      reasonState = currentState.reasonState
       allPriorValues.push(...stepUpdate.priorValues)
       allResolvedQuestions.push(...(stepUpdate.resolvedQuestions ?? []))
 
@@ -418,7 +553,7 @@ export async function runCognitiveTurn({
         deductionEnabled: wm.deductionEnabled,
         conclusions: wm.conclusions.map(c => ({id: c.id, verdict: c.verdict, subject: c.subject, answer: c.answer, diff: c.diff, unit: c.unit, premises: c.premises})),
         factsCount: wm.facts.length,
-        offers: wm.offers.map(o => ({id: o.id, summary: o.summary, question: o.question})),
+        offers: wm.offers.map(o => ({id: o.id, offerId: o.offerId || o.id, summary: o.summary, question: o.question})),
         doubts: wm.doubts,
         nothings: wm.nothings
       },
@@ -429,13 +564,41 @@ export async function runCognitiveTurn({
 
   const chosenSegments = explicitSegments.length ? explicitSegments : receiptSegments
   const joinedReply = chosenSegments.join(' ').trim()
-  // Never synthesize a fake abstention ("I don't have enough evidence...") on a bare silent STOP!
-  const replyStatus = joinedReply ? 'answered' : 'unanswered'
+
+  const nonRejectedPairs = []
+  for (let i = 0; i < allOutcomes.length; i++) {
+    if (allOutcomes[i] && allOutcomes[i].status !== 'rejected') {
+      nonRejectedPairs.push({call: allCalls[i], out: allOutcomes[i]})
+    }
+  }
+  const policyEmptyStop = nonRejectedPairs.length === 0
+  const stateRecordedWithoutSpeech =
+    !joinedReply &&
+    nonRejectedPairs.some(({call, out}) =>
+      Boolean(
+        out.committedFact ||
+          out.committedFacts?.length ||
+          out.pendingOffer ||
+          out.closeOffer ||
+          ['tool.reason-assert', 'tool.reason-scope', 'tool.reason-kb'].includes(call?.type)
+      )
+    )
+
+  // Opus §3.3: Never return silent "" to the user!
+  // - When state/assertions were recorded without an explicit speech tool -> "Noted."
+  // - When zero non-rejected tools ran (`policyEmptyStop: true`) -> "I'm not sure what you mean." (`replyStatus: 'unanswered'`)
+  const replyStatus = joinedReply
+    ? 'answered'
+    : stateRecordedWithoutSpeech
+      ? 'noted'
+      : 'unanswered'
   const replyText = joinedReply
     ? joinedReply
     : policy.untrained
       ? '[Untrained bootstrap policy: no verbalizing tool selected before STOP.]'
-      : ''
+      : stateRecordedWithoutSpeech
+        ? 'Noted.'
+        : "I'm not sure what you mean."
 
   const turnMetrics = summarizeTurnMetrics(allStepMetrics, {
     reading: readResult.fullReading,
@@ -454,17 +617,22 @@ export async function runCognitiveTurn({
     reading: readResult.fullReading,
     replyText,
     replyStatus,
+    policyEmptyStop,
     calls: allCalls,
     outcomes: allOutcomes.map(o => ({
       status: o.status,
       count: o.count ?? 0,
       origin: o.origin,
       ...(o.selectedRef ? {selectedRef: o.selectedRef} : {}),
+      ...(o.resolvedOfferId ? {resolvedOfferId: o.resolvedOfferId} : {}),
+      ...(o.originalHints ? {originalHints: o.originalHints} : {}),
+      ...(o.resolutions ? {resolutions: o.resolutions} : {}),
       ...(o.reason ? {reason: o.reason} : {})
     })),
     citations: [...allCitations],
     openQuestionAfter: finalState.openQuestion,
     pendingOfferAfter: finalState.pendingOffer,
+    pendingOffersAfter: finalState.pendingOffers ?? [],
     resolvedQuestions: allResolvedQuestions,
     priorValues: allPriorValues,
     partTraces,

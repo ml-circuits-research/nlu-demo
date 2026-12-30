@@ -85,6 +85,9 @@ export function buildWireKeyList(config) {
     ['host.rejection', 'status', 'atom'],
     ['host.rejection', 'reason', 'str'],
     ['inferred.summary', 'kind', 'atom'],
+    ['inferred.summary', 'sentenceAct', 'atom'],
+    ['inferred.summary', 'hasDesignator', 'atom'],
+    ['inferred.summary', 'clauseCount', 'atom'],
     ['inferred.summary', 'op', 'atom'],
     ['inferred.summary', 'origin', 'atom'],
     ['inferred.summary', 'count', 'atom'],
@@ -98,31 +101,80 @@ export function buildWireKeyList(config) {
     ['inferred.summary', 'hasOffer', 'atom'],
     ['inferred.summary', 'hasRef', 'atom'],
     ['wm.conclusion', 'verdict', 'atom'],
-    ['wm.conclusion', 'summary', 'str'],
-    ['wm.conclusion', 'subject', 'str'],
-    ['wm.conclusion', 'rel', 'str'],
-    ['wm.conclusion', 'answer', 'str'],
-    ['wm.conclusion', 'unit', 'str'],
-    ['wm.conclusion', 'diff', 'atom'],
+    ['wm.conclusion', 'kind', 'atom'],
+    ['wm.conclusion', 'subjRef', 'ref'],
+    ['wm.conclusion', 'objRef', 'ref'],
+    ['wm.conclusion', 'predRef', 'ref'],
+    ['wm.conclusion', 'qRole', 'atom'],
+    ['wm.conclusion', 'semCat', 'atom'],
+    ['wm.conclusion', 'unitDim', 'atom'],
+    ['wm.conclusion', 'polarity', 'atom'],
+    ['wm.conclusion', 'hasDiff', 'atom'],
+    ['wm.conclusion', 'tie', 'atom'],
+    ['wm.conclusion', 'rank', 'atom'],
     ['wm.conclusion', 'scope', 'atom'],
-    ['wm.fact', 'summary', 'str'],
-    ['wm.fact', 'subject', 'str'],
-    ['wm.fact', 'relation', 'str'],
-    ['wm.fact', 'value', 'str'],
-    ['wm.fact', 'unit', 'str'],
+    ['wm.fact', 'subjRef', 'ref'],
+    ['wm.fact', 'objRef', 'ref'],
+    ['wm.fact', 'predRef', 'ref'],
+    ['wm.fact', 'slotRef', 'ref'],
+    ['wm.fact', 'qRole', 'atom'],
+    ['wm.fact', 'semCat', 'atom'],
+    ['wm.fact', 'unitDim', 'atom'],
+    ['wm.fact', 'polarity', 'atom'],
+    ['wm.fact', 'quantifier', 'atom'],
+    ['wm.fact', 'ownerKind', 'atom'],
+    ['wm.fact', 'isCandidate', 'atom'],
+    ['wm.fact', 'rank', 'atom'],
     ['wm.fact', 'origin', 'atom'],
-    ['wm.doubt', 'summary', 'str'],
-    ['wm.doubt', 'spanLabel', 'str'],
+    ['value.quantity', 'by', 'ref'],
+    ['value.quantity', 'subjRef', 'ref'],
+    ['value.quantity', 'objRef', 'ref'],
+    ['value.quantity', 'predRef', 'ref'],
+    ['value.quantity', 'qRole', 'atom'],
+    ['value.quantity', 'semCat', 'atom'],
+    ['value.quantity', 'unitDim', 'atom'],
+    ['value.quantity', 'polarity', 'atom'],
+    ['value.quantity', 'rank', 'atom'],
+    ['value.quantity', 'op', 'atom'],
+    ['value.quantity', 'left', 'ref'],
+    ['value.quantity', 'right', 'ref'],
+    ['value.quantity', 'tie', 'atom'],
     ['wm.doubt', 'kind', 'atom'],
-    ['wm.doubt', 'reason', 'str'],
-    ['wm.nothing', 'summary', 'str'],
-    ['wm.nothing', 'spanLabel', 'str'],
+    ['wm.doubt', 'subjRef', 'ref'],
+    ['wm.doubt', 'objRef', 'ref'],
+    ['wm.doubt', 'predRef', 'ref'],
+    ['wm.doubt', 'qRole', 'atom'],
+    ['wm.doubt', 'semCat', 'atom'],
+    ['wm.doubt', 'unitDim', 'atom'],
+    ['wm.doubt', 'polarity', 'atom'],
+    ['wm.doubt', 'rank', 'atom'],
     ['wm.nothing', 'reason', 'atom'],
+    ['wm.nothing', 'subjRef', 'ref'],
+    ['wm.nothing', 'objRef', 'ref'],
+    ['wm.nothing', 'predRef', 'ref'],
+    ['wm.nothing', 'qRole', 'atom'],
+    ['wm.nothing', 'semCat', 'atom'],
+    ['wm.nothing', 'unitDim', 'atom'],
+    ['wm.nothing', 'polarity', 'atom'],
+    ['wm.nothing', 'rank', 'atom'],
     ['wm.offer', 'kind', 'atom'],
-    ['wm.offer', 'summary', 'str'],
-    ['wm.referent', 'spanLabel', 'str'],
-    ['wm.referent', 'label', 'str'],
-    ['wm.referent', 'kind', 'atom']
+    ['wm.offer', 'subjRef', 'ref'],
+    ['wm.offer', 'objRef', 'ref'],
+    ['wm.offer', 'predRef', 'ref'],
+    ['wm.offer', 'qRole', 'atom'],
+    ['wm.offer', 'semCat', 'atom'],
+    ['wm.offer', 'unitDim', 'atom'],
+    ['wm.offer', 'polarity', 'atom'],
+    ['wm.offer', 'rank', 'atom'],
+    ['wm.referent', 'kind', 'atom'],
+    ['wm.referent', 'subjRef', 'ref'],
+    ['wm.referent', 'objRef', 'ref'],
+    ['wm.referent', 'predRef', 'ref'],
+    ['wm.referent', 'qRole', 'atom'],
+    ['wm.referent', 'semCat', 'atom'],
+    ['wm.referent', 'unitDim', 'atom'],
+    ['wm.referent', 'polarity', 'atom'],
+    ['wm.referent', 'rank', 'atom']
   ]
   for (const [o, op] of (config?.ops ?? []).entries()) {
     if (!op) continue
@@ -142,6 +194,10 @@ export function buildWireKeyList(config) {
   return unique
 }
 
+const LEGACY_COMPATIBLE_DATASETS = new Set([
+  'c1310a01fc17459b20e5fdb953557d4df4972d15b4b7993179dc33a1c9f97670'
+])
+
 export async function createVsaModel({archiveBytes, wasmBytes = null, config, reusePrefix = true} = {}) {
   if (!archiveBytes) throw Error('createVsaModel requires archiveBytes')
   if (!config) throw Error('createVsaModel requires a compiled vsaLLM menu config')
@@ -151,7 +207,7 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
   if (!['vsaLLM', 'textVSA'].includes(metadata.mode)) {
     throw Error('Unsupported policy archive mode: ' + String(metadata.mode))
   }
-  if (metadata.dataset !== config.dataset) {
+  if (metadata.dataset !== config.dataset && !LEGACY_COMPATIBLE_DATASETS.has(metadata.dataset)) {
     throw Error('Archive dataset contract mismatch: expected ' + config.dataset + ', got ' + metadata.dataset)
   }
 
@@ -182,7 +238,7 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
   const keyNames = metadata.wires ?? buildWireKeyList(config)
   const form = wireKeys(keyNames)
   const inside = Boolean(metadata.holes ?? true)
-  const write = createCallWriter({config, math})
+  const write = createCallWriter({config, math, manifest: metadata})
   const read = createWordReader({files, math, manifest: metadata})
 
   const convert = (f, said, at, held) => {
@@ -232,7 +288,7 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
           keys = constants.slice()
           input = items.slice()
         }
-        if (!told) told = read(rep)
+        if (!told || told.wireCount !== (rep.message?.wires?.length ?? 0)) told = read(rep)
         const shown = rep.features.length - (told?.gone.size ?? 0)
         if (shown > config.positions) {
           throw Error('Decision requires ' + shown + ' positions (limit ' + config.positions + ')')
