@@ -1,0 +1,822 @@
+{
+  "benchmark": "vsallm-dev",
+  "run": "r34",
+  "status": "seen-development",
+  "profiles": {
+    "proceduralVSA": {
+      "name": "solve-52a347a362e6339b3ea6f65022c7881919ab4ec6ebdb087dfd848705d58a0272",
+      "model": "proceduralVSA",
+      "bytes": 2366898,
+      "sha256": "d0ff348f776245f4bca75a5c004144dceecc4a97cc00b49c8941d659732b39e9",
+      "fitReportSha256": "cf9211649f54c2c00ef66a7ea571d2dc135fb959847fe86a635db31b9024596f",
+      "steps": 200608,
+      "settings": {
+        "seed": 731,
+        "passes": 8,
+        "rate": 0.12,
+        "width": 65536,
+        "blocks": 4
+      },
+      "decisions": 25076,
+      "codeCommit": "0e7bdbaffba76314e1fa23a501b9cbf3ee7c908e",
+      "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+      "batch": "arithmetic-v1",
+      "source": "b11dd050b85ee4327e3c7bf0a4815aea9e03344eb769484939222ea764dcf84f",
+      "manifestSha256": "1a0afecca0f559454ce18e83af1bd6fe95de39fd791eefeae50f53def697e2ff",
+      "train": 1058,
+      "held": 272,
+      "trainerSha256": "8c69d8bfa682661b037b0d53fe9160cc41beb8f827148862b1985dc9609adaf8",
+      "mode": "composition",
+      "chunker": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+      "wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+      "extension": {
+        "codeCommit": "0e7bdbaffba76314e1fa23a501b9cbf3ee7c908e",
+        "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+        "batch": "compositions-v1",
+        "source": "f93c0455f80746117cf1a828ec54c7eacb5bb91114098cec660de38b7b300852",
+        "manifestSha256": "349df976179aacb0021f9dffe4c822612a7112166fd6ae12e8d68b9c9582ddbc",
+        "train": 1829,
+        "held": 459
+      },
+      "useExtension": true
+    },
+    "deductionVSA": {
+      "name": "derive-4aa6c52eb3063ab133ff11631fb970fee6d3ecb80e36dc398264167d7a4a82b5",
+      "model": "deductionVSA",
+      "bytes": 11366,
+      "sha256": "efced409c96e5b0575970e81c3065d4c6a234410fab6db70ccddf3d9a0e07303",
+      "fitReportSha256": "c731ed016df8553b75575680d83c5772d4d9e589a11333215ecd79b1e7b6afc9",
+      "steps": 193912,
+      "settings": {
+        "seed": 731,
+        "passes": 8,
+        "rate": 0.12,
+        "width": 65536,
+        "blocks": 4
+      },
+      "decisions": 24239,
+      "codeCommit": "0e7bdbaffba76314e1fa23a501b9cbf3ee7c908e",
+      "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+      "batch": "relations-v1",
+      "source": "93a6193e467899103c195bd9af509310c14b39f012886a04c45a52927c119e9d",
+      "manifestSha256": "bab0fcad29ff4d7960ab2771d0de353cf33eecb5a3c5ecbc5b76a989318c3556",
+      "train": 1895,
+      "held": 445,
+      "trainerSha256": "deddd85db79f120ba32bb25b802250031078adabc5b68266ba9fa31bffe54371"
+    },
+    "vsaLLM": {
+      "name": "dialogue-dd70b8efd3f91b9f23f254f80c788413e81eaa7c3917a9ab1f6c37520739f5c3",
+      "model": "vsaLLM",
+      "bytes": 5586578,
+      "sha256": "3867ffcf771941f09c94bc91a5b1f0b0cd5ebc30dbb8152b5097697b83622899",
+      "fitReportSha256": "4080b0618254a4ff835da39c7a8995d67e03878759deebe3e4da05db84e16df7",
+      "steps": 666952,
+      "settings": {
+        "seed": 731,
+        "passes": 8,
+        "rate": 0.12,
+        "width": 65536,
+        "blocks": 4
+      },
+      "decisions": 83369,
+      "codeCommit": "4c965ae2e3e1936a801e3bbb2e18d1fa4eccebff",
+      "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+      "batch": "dialogue-v1",
+      "source": "edec31da4ab76f4898fc5e4dbe484e78202da1d8c0fdf4956e962a60097959f4",
+      "manifestSha256": "eaadf3e6cc01d9b9761a96587516c8e3d2730eec0512ab8e5c8d368ebb0be72d",
+      "train": 1456,
+      "held": 383,
+      "trainerSha256": "214a14776befcc0408c2462ea76f09bba22cdffe6898073dbe5192f0b143daeb",
+      "linkReferences": true,
+      "chunker": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+      "wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+      "catalog": {
+        "knowledge/index.json": "a67d34fa80430b380fd7fd88ca33805bd2350390d4b8f99ae17f61d24249b6c1"
+      },
+      "trainingSpecialists": {
+        "proceduralVSA": {
+          "name": "solve-52a347a362e6339b3ea6f65022c7881919ab4ec6ebdb087dfd848705d58a0272",
+          "sha256": "d0ff348f776245f4bca75a5c004144dceecc4a97cc00b49c8941d659732b39e9",
+          "codeCommit": "4c965ae2e3e1936a801e3bbb2e18d1fa4eccebff",
+          "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+          "batch": "arithmetic-v1",
+          "source": "b11dd050b85ee4327e3c7bf0a4815aea9e03344eb769484939222ea764dcf84f",
+          "manifestSha256": "1a0afecca0f559454ce18e83af1bd6fe95de39fd791eefeae50f53def697e2ff",
+          "train": 1058,
+          "held": 272
+        },
+        "deductionVSA": {
+          "name": "derive-4aa6c52eb3063ab133ff11631fb970fee6d3ecb80e36dc398264167d7a4a82b5",
+          "sha256": "efced409c96e5b0575970e81c3065d4c6a234410fab6db70ccddf3d9a0e07303",
+          "codeCommit": "4c965ae2e3e1936a801e3bbb2e18d1fa4eccebff",
+          "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+          "batch": "relations-v1",
+          "source": "93a6193e467899103c195bd9af509310c14b39f012886a04c45a52927c119e9d",
+          "manifestSha256": "bab0fcad29ff4d7960ab2771d0de353cf33eecb5a3c5ecbc5b76a989318c3556",
+          "train": 1895,
+          "held": 445
+        }
+      },
+      "knowledge": {
+        "codeCommit": "4c965ae2e3e1936a801e3bbb2e18d1fa4eccebff",
+        "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+        "batch": "knowledge-v1",
+        "source": "2b70a5623e4321c6040a3f548604f1c43f18df3acb7ded98dfa3a898e2f9157c",
+        "manifestSha256": "8ff85ab38d484f75e2e4d4e2f419fdb2397234bc624b66bfc6eed32adce074ff",
+        "train": 1052,
+        "held": 585
+      },
+      "updates": {
+        "run": "updates-8cefd8b31cd981bc858bd7acb7c7d154b170e4cc8e3cdfc24ab461d682a3d134",
+        "sha256": "25e05b4aca96d7f50bd8a698bf04a949afac7316917d295bf2a685da65167d61",
+        "alignment": "b6667ffc89e00413c11dac3767b3c615c8b3f649baec17ccea07c3c7ce240323",
+        "counts": {
+          "train": {
+            "aligned": 282,
+            "linked": 137
+          },
+          "held": {
+            "aligned": 76,
+            "linked": 39
+          }
+        },
+        "source": {
+          "codeCommit": "4c965ae2e3e1936a801e3bbb2e18d1fa4eccebff",
+          "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+          "batch": "updates-v1",
+          "source": "868630b9de539057465e5e00bcf90a9402648db3706f8f8f8f4a0a35641863f6",
+          "manifestSha256": "3f0ce45ad5e747986e23b665d738b99d69615e62454203649e3f830b46749acf",
+          "train": 7089,
+          "held": 1735
+        },
+        "trainedFrom": {
+          "codeCommit": "0e7bdbaffba76314e1fa23a501b9cbf3ee7c908e",
+          "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+          "batch": "updates-v1",
+          "source": "868630b9de539057465e5e00bcf90a9402648db3706f8f8f8f4a0a35641863f6",
+          "manifestSha256": "3f0ce45ad5e747986e23b665d738b99d69615e62454203649e3f830b46749acf",
+          "train": 7089,
+          "held": 1735
+        },
+        "givenTurns": {
+          "givenLabeledTurns": 4883,
+          "exactTurns": 2921,
+          "conversations": 1735,
+          "exactConversations": 708,
+          "expected": 6607,
+          "proposed": 6492,
+          "visibleAsTokens": 6603,
+          "span": 6146,
+          "roleAndSpan": 4346,
+          "replacements": 564,
+          "replacementAndValue": 347,
+          "extraOrMismatched": 2261,
+          "stops": {
+            "stop": 1353,
+            "end-of-input": 3503,
+            "duplicate-in-turn": 26,
+            "unbound-slot": 1
+          }
+        },
+        "actorRollout": {
+          "aligned": 76,
+          "labeledTurns": 97,
+          "authorized": 95,
+          "labels": 122,
+          "roleAndSpan": 82,
+          "priorLinks": 32,
+          "bothVersions": 26,
+          "unlabeledWrites": 405,
+          "invalid": 1,
+          "finalSupported": 39,
+          "answerWithSupport": 11,
+          "linkedActive": 46,
+          "linkedSuperseded": 2
+        }
+      }
+    },
+    "collections-e5be0f15c3438179fb78cba4e9a065606db1f962c1b111ea07b3d0ab847f2a0f": {
+      "name": "collections-e5be0f15c3438179fb78cba4e9a065606db1f962c1b111ea07b3d0ab847f2a0f",
+      "model": "proceduralVSA",
+      "bytes": 7183,
+      "sha256": "adf337d37ea44717226ddb5530a1e06ecc51ed5cf95838d647edd4541b7d2a75",
+      "fitReportSha256": "857de20db8ed3395a3b8f3dd7fc0f54e009b4e35bb23a248c81c0cf16d545ea4",
+      "steps": 66432,
+      "settings": {
+        "seed": 731,
+        "passes": 8,
+        "rate": 0.12,
+        "width": 65536,
+        "blocks": 4
+      },
+      "decisions": 8304,
+      "codeCommit": "0e7bdbaffba76314e1fa23a501b9cbf3ee7c908e",
+      "datasetCommit": "85a114740904dcbfbd294b8a50cd8e425fcbf698",
+      "batch": "graphs-v1",
+      "source": "caa907636e5bece4944a6520b4ad571c7ea5db55415bdc076c8b43c8a41ed0f7",
+      "manifestSha256": "ef11edb02c690c844d872cfef50dfc1a799cea2c299fb8fbfcb95c2a223f17c7",
+      "train": 1026,
+      "held": 213,
+      "trainerSha256": "93ba04046b23c157dc2437235dd9c651f778bd7816510445952a643d1561b90a",
+      "mode": "collections",
+      "search": {
+        "maxCost": 9,
+        "search": [
+          {
+            "rel": "rel.reachable",
+            "arity": 2,
+            "maxCost": 9,
+            "examples": 279,
+            "groups": 209,
+            "outcomes": 2,
+            "checked": 966,
+            "cost": 8,
+            "matched": 2,
+            "status": "consistent"
+          },
+          {
+            "rel": "rel.min_hops",
+            "arity": 2,
+            "maxCost": 9,
+            "examples": 246,
+            "groups": 156,
+            "outcomes": 4,
+            "checked": 1588,
+            "cost": 9,
+            "matched": 2,
+            "status": "consistent"
+          },
+          {
+            "rel": "rel.neighbor_count",
+            "arity": 1,
+            "maxCost": 9,
+            "examples": 501,
+            "groups": 389,
+            "outcomes": 4,
+            "checked": 9,
+            "cost": 5,
+            "matched": 1,
+            "status": "consistent"
+          }
+        ],
+        "inputRelations": 1,
+        "rows": 1026,
+        "supervised": 1026,
+        "unavailable": 0,
+        "equivalentPlans": 525
+      },
+      "typedOnly": {
+        "input": "isolated typed facts and explicit goal only, no reading, dialogue policy or verdict",
+        "modalUnit": "one training vote per named relation set and ordered goal per task",
+        "modal": {
+          "reach": {
+            "answer": "yes",
+            "tied": [
+              "yes"
+            ],
+            "count": 200,
+            "total": 209
+          },
+          "distance": {
+            "answer": 2,
+            "tied": [
+              2
+            ],
+            "count": 124,
+            "total": 156
+          },
+          "degree": {
+            "answer": 3,
+            "tied": [
+              3
+            ],
+            "count": 158,
+            "total": 389
+          }
+        },
+        "total": {
+          "total": 213,
+          "available": 213,
+          "relation": 213,
+          "method": 213,
+          "bindings": 213,
+          "right": 213,
+          "wrong": 0,
+          "negativeObservation": 3,
+          "abstained": 0,
+          "unanswered": 0,
+          "modalRight": 129
+        },
+        "byTask": {
+          "distance": {
+            "total": 60,
+            "available": 60,
+            "relation": 60,
+            "method": 60,
+            "bindings": 60,
+            "right": 60,
+            "wrong": 0,
+            "negativeObservation": 0,
+            "abstained": 0,
+            "unanswered": 0,
+            "modalRight": 42
+          },
+          "degree": {
+            "total": 102,
+            "available": 102,
+            "relation": 102,
+            "method": 102,
+            "bindings": 102,
+            "right": 102,
+            "wrong": 0,
+            "negativeObservation": 0,
+            "abstained": 0,
+            "unanswered": 0,
+            "modalRight": 39
+          },
+          "reach": {
+            "total": 51,
+            "available": 51,
+            "relation": 51,
+            "method": 51,
+            "bindings": 51,
+            "right": 51,
+            "wrong": 0,
+            "negativeObservation": 3,
+            "abstained": 0,
+            "unanswered": 0,
+            "modalRight": 48
+          }
+        },
+        "byStatus": {
+          "returned": 213
+        },
+        "unique": {
+          "total": 161,
+          "available": 161,
+          "relation": 161,
+          "method": 161,
+          "bindings": 161,
+          "right": 161,
+          "wrong": 0,
+          "negativeObservation": 1,
+          "abstained": 0,
+          "unanswered": 0,
+          "modalRight": 111
+        },
+        "uniqueByTask": {
+          "distance": {
+            "total": 40,
+            "available": 40,
+            "relation": 40,
+            "method": 40,
+            "bindings": 40,
+            "right": 40,
+            "wrong": 0,
+            "negativeObservation": 0,
+            "abstained": 0,
+            "unanswered": 0,
+            "modalRight": 34
+          },
+          "degree": {
+            "total": 82,
+            "available": 82,
+            "relation": 82,
+            "method": 82,
+            "bindings": 82,
+            "right": 82,
+            "wrong": 0,
+            "negativeObservation": 0,
+            "abstained": 0,
+            "unanswered": 0,
+            "modalRight": 39
+          },
+          "reach": {
+            "total": 39,
+            "available": 39,
+            "relation": 39,
+            "method": 39,
+            "bindings": 39,
+            "right": 39,
+            "wrong": 0,
+            "negativeObservation": 1,
+            "abstained": 0,
+            "unanswered": 0,
+            "modalRight": 38
+          }
+        },
+        "unseenGraph": {},
+        "unseenQuery": {
+          "distance": {
+            "total": 3,
+            "available": 3,
+            "relation": 3,
+            "method": 3,
+            "bindings": 3,
+            "right": 3,
+            "wrong": 0,
+            "negativeObservation": 0,
+            "abstained": 0,
+            "unanswered": 0,
+            "modalRight": 0
+          },
+          "reach": {
+            "total": 2,
+            "available": 2,
+            "relation": 2,
+            "method": 2,
+            "bindings": 2,
+            "right": 2,
+            "wrong": 0,
+            "negativeObservation": 0,
+            "abstained": 0,
+            "unanswered": 0,
+            "modalRight": 2
+          }
+        }
+      }
+    }
+  },
+  "inputPolicy": "turns only, fresh session, one final answer",
+  "runtime": "scripts/circuit-runtime.mjs",
+  "casesManifestSha256": "81169854b7febd26d18139e9bb9a7413d2a3aa572a59107ce3912026ea621e1f",
+  "exporterSha256": "c9481dff65a513dd09f0ba43420928caedb1d34ed1248e23e691ef7ff5d8e4a0",
+  "provenanceNote": "Saved scores, no rescoring. Runtime entry hash verified in Git. The companion evaluator at that revision is historical context, not a recorded evaluation checkout.",
+  "segments": {
+    "casesSha256": "85db6f0590354f8731f4e0c426251146c840792ebd45e9442dbce93609bdcdc5",
+    "scorerSha256": "8e8b2d9fe525abb923bb5e8f04f0073715dc6463f1f859633955a453d956e24e",
+    "runtimeSha256": "07f801aaf596bb8f2c334583620312db593bb734f1868ad0aae4c0cb9804d341",
+    "runtimeFileCommit": "6b1d9eca11853aa16f80caee868dca279da35987",
+    "evaluatorAtRuntimeFileCommitSha256": "14dbfec52c2863eb3ac8b45040dce0f1041441715bb0056b7c6711783dc90d0a",
+    "segmented": true,
+    "adapterSha256": "784a7d365f4391d8fb1a45d0882fe1c1a1489ce5d17077a2478350703b004d59",
+    "evaluatorSha256": "14dbfec52c2863eb3ac8b45040dce0f1041441715bb0056b7c6711783dc90d0a",
+    "savedReportSha256": "28015cbcd7300bf8f622c2007a3e2a2774222952b62a4e5f2ead91c27a7d38df",
+    "enableDeduction": true,
+    "enableLinks": true,
+    "linkReferences": true,
+    "deduction": true,
+    "activeProfiles": {
+      "vsaLLM": "dialogue-dd70b8efd3f91b9f23f254f80c788413e81eaa7c3917a9ab1f6c37520739f5c3",
+      "proceduralVSA": "solve-52a347a362e6339b3ea6f65022c7881919ab4ec6ebdb087dfd848705d58a0272",
+      "deductionVSA": "derive-4aa6c52eb3063ab133ff11631fb970fee6d3ecb80e36dc398264167d7a4a82b5",
+      "collections": "collections-e5be0f15c3438179fb78cba4e9a065606db1f962c1b111ea07b3d0ab847f2a0f"
+    },
+    "runtimeIdentity": {
+      "codeCommit": "4c965ae2e3e1936a801e3bbb2e18d1fa4eccebff",
+      "vsaLLM": "3867ffcf771941f09c94bc91a5b1f0b0cd5ebc30dbb8152b5097697b83622899",
+      "chunker": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+      "wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+      "proceduralVSA": "d0ff348f776245f4bca75a5c004144dceecc4a97cc00b49c8941d659732b39e9",
+      "procedureMode": "composition",
+      "deductionVSA": "efced409c96e5b0575970e81c3065d4c6a234410fab6db70ccddf3d9a0e07303",
+      "catalog": {
+        "knowledge/index.json": "a67d34fa80430b380fd7fd88ca33805bd2350390d4b8f99ae17f61d24249b6c1"
+      },
+      "collections": "adf337d37ea44717226ddb5530a1e06ecc51ed5cf95838d647edd4541b7d2a75"
+    },
+    "loadMs": 371.40651199999996,
+    "scheduledTurns": 2509,
+    "completedTurns": 2509,
+    "failedSessions": 0,
+    "overall": {
+      "total": 605,
+      "right": 108,
+      "wrong": 176,
+      "no_answer": 279,
+      "empty": 42,
+      "rightPct": 17.9,
+      "wrongPct": 29.1,
+      "noAnswerPct": 46.1,
+      "emptyPct": 6.9,
+      "medianMs": 2.6
+    },
+    "byKind": {
+      "told_facts_persona": {
+        "total": 55,
+        "right": 16,
+        "wrong": 8,
+        "no_answer": 31,
+        "empty": 0,
+        "rightPct": 29.1,
+        "wrongPct": 14.5,
+        "noAnswerPct": 56.4,
+        "emptyPct": 0,
+        "medianMs": 2
+      },
+      "slot_corrections": {
+        "total": 55,
+        "right": 9,
+        "wrong": 9,
+        "no_answer": 37,
+        "empty": 0,
+        "rightPct": 16.4,
+        "wrongPct": 16.4,
+        "noAnswerPct": 67.3,
+        "emptyPct": 0,
+        "medianMs": 2.6
+      },
+      "kinship_chains": {
+        "total": 55,
+        "right": 0,
+        "wrong": 11,
+        "no_answer": 36,
+        "empty": 8,
+        "rightPct": 0,
+        "wrongPct": 20,
+        "noAnswerPct": 65.5,
+        "emptyPct": 14.5,
+        "medianMs": 2.1
+      },
+      "rules_deduction": {
+        "total": 55,
+        "right": 14,
+        "wrong": 22,
+        "no_answer": 0,
+        "empty": 19,
+        "rightPct": 25.5,
+        "wrongPct": 40,
+        "noAnswerPct": 0,
+        "emptyPct": 34.5,
+        "medianMs": 5.1
+      },
+      "story_arithmetic": {
+        "total": 55,
+        "right": 18,
+        "wrong": 23,
+        "no_answer": 14,
+        "empty": 0,
+        "rightPct": 32.7,
+        "wrongPct": 41.8,
+        "noAnswerPct": 25.5,
+        "emptyPct": 0,
+        "medianMs": 2.9
+      },
+      "time_and_comparisons": {
+        "total": 55,
+        "right": 6,
+        "wrong": 20,
+        "no_answer": 17,
+        "empty": 12,
+        "rightPct": 10.9,
+        "wrongPct": 36.4,
+        "noAnswerPct": 30.9,
+        "emptyPct": 21.8,
+        "medianMs": 2.2
+      },
+      "moved_objects_and_beliefs": {
+        "total": 55,
+        "right": 14,
+        "wrong": 10,
+        "no_answer": 31,
+        "empty": 0,
+        "rightPct": 25.5,
+        "wrongPct": 18.2,
+        "noAnswerPct": 56.4,
+        "emptyPct": 0,
+        "medianMs": 2.1
+      },
+      "graphs_in_words": {
+        "total": 55,
+        "right": 23,
+        "wrong": 30,
+        "no_answer": 2,
+        "empty": 0,
+        "rightPct": 41.8,
+        "wrongPct": 54.5,
+        "noAnswerPct": 3.6,
+        "emptyPct": 0,
+        "medianMs": 3.6
+      },
+      "spatial_relations": {
+        "total": 55,
+        "right": 1,
+        "wrong": 22,
+        "no_answer": 32,
+        "empty": 0,
+        "rightPct": 1.8,
+        "wrongPct": 40,
+        "noAnswerPct": 58.2,
+        "emptyPct": 0,
+        "medianMs": 3.7
+      },
+      "public_after_told_facts": {
+        "total": 55,
+        "right": 1,
+        "wrong": 7,
+        "no_answer": 44,
+        "empty": 3,
+        "rightPct": 1.8,
+        "wrongPct": 12.7,
+        "noAnswerPct": 80,
+        "emptyPct": 5.5,
+        "medianMs": 2.3
+      },
+      "verbal_lexicon": {
+        "total": 55,
+        "right": 6,
+        "wrong": 14,
+        "no_answer": 35,
+        "empty": 0,
+        "rightPct": 10.9,
+        "wrongPct": 25.5,
+        "noAnswerPct": 63.6,
+        "emptyPct": 0,
+        "medianMs": 3.8
+      }
+    },
+    "file": "vsallm-r34-segments.predictions.jsonl.gz",
+    "sha256": "9571c924839d35d59999202d6378199f07a017db501dea56f996fd39a4b037a3",
+    "jsonlSha256": "1715c5a64c5fe600ccf55d73ebde2c18d1271053fa1208325901ee841e9a5ccc",
+    "bytes": 2366378,
+    "rows": 605
+  },
+  "whole": {
+    "casesSha256": "85db6f0590354f8731f4e0c426251146c840792ebd45e9442dbce93609bdcdc5",
+    "scorerSha256": "8e8b2d9fe525abb923bb5e8f04f0073715dc6463f1f859633955a453d956e24e",
+    "runtimeSha256": "07f801aaf596bb8f2c334583620312db593bb734f1868ad0aae4c0cb9804d341",
+    "runtimeFileCommit": "6b1d9eca11853aa16f80caee868dca279da35987",
+    "evaluatorAtRuntimeFileCommitSha256": "14dbfec52c2863eb3ac8b45040dce0f1041441715bb0056b7c6711783dc90d0a",
+    "segmented": false,
+    "evaluatorSha256": "14dbfec52c2863eb3ac8b45040dce0f1041441715bb0056b7c6711783dc90d0a",
+    "savedReportSha256": "74ba9c4f2cdc2a034cebd2287b5fe654a55393e73182a12644a96f59473a780b",
+    "enableDeduction": true,
+    "enableLinks": true,
+    "linkReferences": true,
+    "deduction": true,
+    "activeProfiles": {
+      "vsaLLM": "dialogue-dd70b8efd3f91b9f23f254f80c788413e81eaa7c3917a9ab1f6c37520739f5c3",
+      "proceduralVSA": "solve-52a347a362e6339b3ea6f65022c7881919ab4ec6ebdb087dfd848705d58a0272",
+      "deductionVSA": "derive-4aa6c52eb3063ab133ff11631fb970fee6d3ecb80e36dc398264167d7a4a82b5",
+      "collections": "collections-e5be0f15c3438179fb78cba4e9a065606db1f962c1b111ea07b3d0ab847f2a0f"
+    },
+    "runtimeIdentity": {
+      "codeCommit": "4c965ae2e3e1936a801e3bbb2e18d1fa4eccebff",
+      "vsaLLM": "3867ffcf771941f09c94bc91a5b1f0b0cd5ebc30dbb8152b5097697b83622899",
+      "chunker": "cd2d8b473b8488cc2bf675a1673be5f37fc82f92ca3d7edfc22f5471896ff2cf",
+      "wasm": "de118e0fa0ec18c899c9fa6c5756d50b605c8dad8bf0c86ecf745c41fb044c92",
+      "proceduralVSA": "d0ff348f776245f4bca75a5c004144dceecc4a97cc00b49c8941d659732b39e9",
+      "procedureMode": "composition",
+      "deductionVSA": "efced409c96e5b0575970e81c3065d4c6a234410fab6db70ccddf3d9a0e07303",
+      "catalog": {
+        "knowledge/index.json": "a67d34fa80430b380fd7fd88ca33805bd2350390d4b8f99ae17f61d24249b6c1"
+      },
+      "collections": "adf337d37ea44717226ddb5530a1e06ecc51ed5cf95838d647edd4541b7d2a75"
+    },
+    "loadMs": 338.430303,
+    "scheduledTurns": 2509,
+    "completedTurns": 2509,
+    "failedSessions": 0,
+    "overall": {
+      "total": 605,
+      "right": 96,
+      "wrong": 187,
+      "no_answer": 274,
+      "empty": 48,
+      "rightPct": 15.9,
+      "wrongPct": 30.9,
+      "noAnswerPct": 45.3,
+      "emptyPct": 7.9,
+      "medianMs": 2.4
+    },
+    "byKind": {
+      "told_facts_persona": {
+        "total": 55,
+        "right": 16,
+        "wrong": 8,
+        "no_answer": 31,
+        "empty": 0,
+        "rightPct": 29.1,
+        "wrongPct": 14.5,
+        "noAnswerPct": 56.4,
+        "emptyPct": 0,
+        "medianMs": 1.8
+      },
+      "slot_corrections": {
+        "total": 55,
+        "right": 11,
+        "wrong": 5,
+        "no_answer": 39,
+        "empty": 0,
+        "rightPct": 20,
+        "wrongPct": 9.1,
+        "noAnswerPct": 70.9,
+        "emptyPct": 0,
+        "medianMs": 2.4
+      },
+      "kinship_chains": {
+        "total": 55,
+        "right": 0,
+        "wrong": 11,
+        "no_answer": 36,
+        "empty": 8,
+        "rightPct": 0,
+        "wrongPct": 20,
+        "noAnswerPct": 65.5,
+        "emptyPct": 14.5,
+        "medianMs": 1.8
+      },
+      "rules_deduction": {
+        "total": 55,
+        "right": 11,
+        "wrong": 25,
+        "no_answer": 0,
+        "empty": 19,
+        "rightPct": 20,
+        "wrongPct": 45.5,
+        "noAnswerPct": 0,
+        "emptyPct": 34.5,
+        "medianMs": 4.9
+      },
+      "story_arithmetic": {
+        "total": 55,
+        "right": 18,
+        "wrong": 23,
+        "no_answer": 14,
+        "empty": 0,
+        "rightPct": 32.7,
+        "wrongPct": 41.8,
+        "noAnswerPct": 25.5,
+        "emptyPct": 0,
+        "medianMs": 2.6
+      },
+      "time_and_comparisons": {
+        "total": 55,
+        "right": 6,
+        "wrong": 23,
+        "no_answer": 16,
+        "empty": 10,
+        "rightPct": 10.9,
+        "wrongPct": 41.8,
+        "noAnswerPct": 29.1,
+        "emptyPct": 18.2,
+        "medianMs": 2
+      },
+      "moved_objects_and_beliefs": {
+        "total": 55,
+        "right": 14,
+        "wrong": 13,
+        "no_answer": 28,
+        "empty": 0,
+        "rightPct": 25.5,
+        "wrongPct": 23.6,
+        "noAnswerPct": 50.9,
+        "emptyPct": 0,
+        "medianMs": 1.9
+      },
+      "graphs_in_words": {
+        "total": 55,
+        "right": 13,
+        "wrong": 33,
+        "no_answer": 9,
+        "empty": 0,
+        "rightPct": 23.6,
+        "wrongPct": 60,
+        "noAnswerPct": 16.4,
+        "emptyPct": 0,
+        "medianMs": 3.3
+      },
+      "spatial_relations": {
+        "total": 55,
+        "right": 0,
+        "wrong": 25,
+        "no_answer": 30,
+        "empty": 0,
+        "rightPct": 0,
+        "wrongPct": 45.5,
+        "noAnswerPct": 54.5,
+        "emptyPct": 0,
+        "medianMs": 3.5
+      },
+      "public_after_told_facts": {
+        "total": 55,
+        "right": 1,
+        "wrong": 7,
+        "no_answer": 44,
+        "empty": 3,
+        "rightPct": 1.8,
+        "wrongPct": 12.7,
+        "noAnswerPct": 80,
+        "emptyPct": 5.5,
+        "medianMs": 2.2
+      },
+      "verbal_lexicon": {
+        "total": 55,
+        "right": 6,
+        "wrong": 14,
+        "no_answer": 27,
+        "empty": 8,
+        "rightPct": 10.9,
+        "wrongPct": 25.5,
+        "noAnswerPct": 49.1,
+        "emptyPct": 14.5,
+        "medianMs": 3.4
+      }
+    },
+    "file": "vsallm-r34-whole.predictions.jsonl.gz",
+    "sha256": "add8c4259ba9f8f8780e569697ec60f353424e16a2f91c0ca77aedd7072f447c",
+    "jsonlSha256": "025a56dba98c337e32e6ae5d371dd6a2adfc11d723d3ad167bf96a32aaeacbec",
+    "bytes": 2397746,
+    "rows": 605
+  }
+}
