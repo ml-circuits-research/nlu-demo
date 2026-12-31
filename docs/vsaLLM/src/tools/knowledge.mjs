@@ -89,6 +89,32 @@ export function findLastResolvedKnowledgeField(sessionState = null, history = []
   return null
 }
 
+export function findLastResolvedKnowledgeSchemaSlot(sessionState = null, history = []) {
+  const kf = sessionState?.knowledgeFocus
+  if (Array.isArray(history) && history.length > 0) {
+    const prevEx = history.at(-1)
+    if (prevEx?.sameTurnPrefix) {
+      return kf?.schemaSlot && Number.isFinite(kf.turn) && kf.turn === prevEx.turn ? String(kf.schemaSlot) : null
+    }
+    const calls = prevEx?.calls ?? []
+    const outcomes = prevEx?.outcomes ?? []
+    for (let j = calls.length - 1; j >= 0; j--) {
+      if (calls[j]?.type === 'tool.knowledge-get' && outcomes[j]?.status === 'found') {
+        const slot = outcomes[j]?.knowledgeFocus?.schemaSlot || outcomes[j]?.matchedSchemaSlots?.[0]
+        if (slot) return String(slot)
+      }
+    }
+    return null
+  }
+  if (kf?.schemaSlot) {
+    if (Number.isFinite(sessionState?.turnIndex) && Number.isFinite(kf.turn) && kf.turn < sessionState.turnIndex) {
+      return null
+    }
+    return String(kf.schemaSlot)
+  }
+  return null
+}
+
 function isFunctionWordOnly(term) {
   const parts = String(term ?? '')
     .trim()
@@ -178,9 +204,22 @@ export async function executeKnowledgeFind(call, {kb, resolveWireText, stepNumbe
     }
   }
 
-  const res = await kb.find(query, source)
+  const res = typeof kb.findAcrossDomains === 'function'
+    ? await kb.findAcrossDomains(query, source)
+    : await kb.find(query, source)
+  const resolvedSource = res.source || source
+  const resolvedDomain = res.resolvedDomain || resolvedSource.replace(/^knowledge\./, '')
+  const crossDomainFallback = Boolean(res.crossDomainFallback && resolvedSource !== source)
   const batchId = `batch.t${stepNumber}`
-  const stored = {...res, query, source, batchId}
+  const stored = {
+    ...res,
+    query,
+    source: resolvedSource,
+    requestedSource: source,
+    resolvedDomain,
+    crossDomainFallback,
+    batchId
+  }
   batchStore.set(batchId, stored)
   // Also allow legacy `batch.N` and `@bN` shorthand lookup
   batchStore.set(`batch.${stepNumber}`, stored)
@@ -193,7 +232,10 @@ export async function executeKnowledgeFind(call, {kb, resolveWireText, stepNumbe
       total: 0,
       batchId,
       query,
-      source,
+      source: resolvedSource,
+      requestedSource: source,
+      resolvedDomain,
+      crossDomainFallback,
       origin: 'tool.knowledge-find'
     }
   }
@@ -204,22 +246,34 @@ export async function executeKnowledgeFind(call, {kb, resolveWireText, stepNumbe
       total: 0,
       batchId,
       query,
-      source,
+      source: resolvedSource,
+      requestedSource: source,
+      resolvedDomain,
+      crossDomainFallback,
       origin: 'tool.knowledge-find',
       reply: `I don't know — I don't have a public record for “${query}” in ${source.replace(/^knowledge\./, '')}.`
     }
+  }
+  const resolutions = []
+  if (focusResolved && focusResolved !== rawQuery) {
+    resolutions.push({slot: 'query', from: rawQuery, to: focusResolved, evidence: 'strong:session-knowledge-focus-anaphora'})
+  }
+  if (crossDomainFallback) {
+    resolutions.push({slot: 'source', from: source, to: resolvedSource, evidence: 'strong:cross-domain-kb-priority'})
   }
   return {
     status: 'found',
     count: res.total,
     total: res.total,
     matched: res.matched,
+    minPriority: Number.isFinite(res.minPriority) ? res.minPriority : undefined,
     batchId,
     query,
-    ...(focusResolved && focusResolved !== rawQuery
-      ? {resolutions: [{slot: 'query', from: rawQuery, to: focusResolved, evidence: 'strong:session-knowledge-focus-anaphora'}]}
-      : {}),
-    source,
+    ...(resolutions.length ? {resolutions} : {}),
+    source: resolvedSource,
+    requestedSource: source,
+    resolvedDomain,
+    crossDomainFallback,
     items: res.records,
     origin: 'tool.knowledge-find'
   }
@@ -256,7 +310,7 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
   // Relation Guard (`Opus §3.7` & `Opus §2.2` elliptical follow-up focus inheritance):
   const qCtx = readingQuestionContext(reading)
   const activeFocusField = findLastResolvedKnowledgeField(sessionState, history)
-  const {isElliptical} = extractEllipticalFollowUpInfo(qCtx.proj, [batch.query, batch.matched])
+  const {isElliptical, predicateLemmas} = extractEllipticalFollowUpInfo(qCtx.proj, [batch.query, batch.matched])
   let focusInherited = false
 
   if (isElliptical && activeFocusField) {
@@ -280,10 +334,111 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
   }
 
   const focusMatchesField = focusInherited && activeFocusField === field
+  let schemaSlotCandidateKeys = null
+  let matchedSchemaSlots = null
+  let activeBatch = batch
+
+  const activeSchemaSlot = findLastResolvedKnowledgeSchemaSlot(sessionState, history)
+  if (focusInherited && activeFocusField === 'kb.other' && activeSchemaSlot && !batch.episodicBlocked && !qCtx.isFirstPersonEpisodic) {
+    const hasSlot = recBatch =>
+      (recBatch?.records ?? []).some(r => {
+        const v = r?.fields?.[activeSchemaSlot]
+        return v !== '' && v !== null && v !== undefined
+      })
+    let foundInherited = hasSlot(activeBatch)
+    if (!foundInherited && Array.isArray(batch.alternateHits) && batch.alternateHits.length > 0) {
+      for (const alt of batch.alternateHits) {
+        if (hasSlot(alt)) {
+          const prevSrc = activeBatch.source || ''
+          activeBatch = {...alt, query: batch.query}
+          foundInherited = true
+          if (alt.source && alt.source !== prevSrc) {
+            resolutions.push({
+              slot: 'source',
+              from: prevSrc,
+              to: alt.source,
+              evidence: 'strong:cross-domain-schema-slot-match'
+            })
+          }
+          break
+        }
+      }
+    }
+    if (foundInherited) {
+      schemaSlotCandidateKeys = [activeSchemaSlot]
+      matchedSchemaSlots = [{key: activeSchemaSlot, score: 10, matchType: 'elliptical-followup-schema-slot'}]
+      resolutions.push({
+        slot: 'field',
+        from: requestedField,
+        to: `schema:${activeSchemaSlot}`,
+        evidence: 'strong:elliptical-followup-history-schema-slot'
+      })
+    }
+  }
+
+  if (!schemaSlotCandidateKeys && field === 'kb.other' && qCtx.isQuestion && qCtx.proj && !batch.episodicBlocked && !qCtx.isFirstPersonEpisodic) {
+    if (typeof kb?.matchRecordSchemaSlots === 'function') {
+      let slotMatch = await kb.matchRecordSchemaSlots(activeBatch, qCtx.proj, {
+        entityTerms: [batch.query, batch.matched]
+      })
+      // If the highest-priority domain hit lacked a matching slot (e.g., color `gold` in `basics`
+      // vs chemical element `gold` in `general`), inspect `alternateHits` from cross-domain lookup!
+      if (!slotMatch?.candidateKeys?.length && Array.isArray(batch.alternateHits) && batch.alternateHits.length > 0) {
+        for (const alt of batch.alternateHits) {
+          const altMatch = await kb.matchRecordSchemaSlots(alt, qCtx.proj, {
+            entityTerms: [batch.query, alt.matched]
+          })
+          if (altMatch?.candidateKeys?.length) {
+            slotMatch = altMatch
+            const prevSrc = activeBatch.source || ''
+            activeBatch = {...alt, query: batch.query}
+            if (alt.source && alt.source !== prevSrc) {
+              resolutions.push({
+                slot: 'source',
+                from: prevSrc,
+                to: alt.source,
+                evidence: 'strong:cross-domain-schema-slot-match'
+              })
+            }
+            break
+          }
+        }
+      }
+      if (slotMatch?.candidateKeys?.length) {
+        schemaSlotCandidateKeys = slotMatch.candidateKeys
+        matchedSchemaSlots = slotMatch.matchedSlots
+        resolutions.push({
+          slot: 'field',
+          from: requestedField,
+          to: `schema:${slotMatch.matchedSlots[0].key}`,
+          evidence: `strong:${slotMatch.matchedSlots[0].matchType}`
+        })
+      } else {
+        if (typeof kb?.recordGuardCheck === 'function') {
+          kb.recordGuardCheck({passed: false, focusInherited: false})
+        }
+        return {
+          status: 'miss',
+          count: 0,
+          items: [],
+          field,
+          subject: batch.query,
+          reason: 'no-matching-kb-relation',
+          guardrailBlocked: true,
+          origin: 'tool.knowledge-get',
+          reply: NO_RELATION_ABSTENTION
+        }
+      }
+    }
+  }
+
   const relationMatchesQuestion =
     !qCtx.proj ||
     focusMatchesField ||
-    (typeof kb?.questionMatchesKbField === 'function' ? await kb.questionMatchesKbField(field, qCtx.proj) : true)
+    Boolean(schemaSlotCandidateKeys?.length) ||
+    (typeof kb?.questionMatchesKbField === 'function'
+      ? await kb.questionMatchesKbField(field, qCtx.proj, predicateLemmas)
+      : true)
 
   const guardBlocked = Boolean(batch.episodicBlocked || qCtx.isFirstPersonEpisodic || (qCtx.isQuestion && !relationMatchesQuestion))
   if (qCtx.isQuestion && typeof kb?.recordGuardCheck === 'function') {
@@ -310,7 +465,12 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
     }
   }
 
-  const out = kb.get(batch, field, direction)
+  const out = kb.get(
+    activeBatch,
+    field,
+    direction,
+    schemaSlotCandidateKeys ? {candidateKeys: schemaSlotCandidateKeys, matchedSlots: matchedSchemaSlots} : undefined
+  )
   if (out.status === 'ambiguous') {
     return {
       status: 'ambiguous',
@@ -367,6 +527,7 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
     ...(out.multiHolder ? {multiHolder: true, holders: out.holders} : {}),
     citations: out.citations ?? [],
     ...(out.quantity ? {quantity: out.quantity} : {}),
+    ...(matchedSchemaSlots?.length ? {matchedSchemaSlots: matchedSchemaSlots.map(s => s.key)} : {}),
     ...(resolutions.length ? {originalHints: {field: requestedField}, resolutions} : {}),
     field,
     subject: batch.query,
@@ -377,8 +538,9 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
       queriedTerm: batch.query,
       queriedKind,
       field,
+      ...(schemaSlotCandidateKeys?.[0] ? {schemaSlot: schemaSlotCandidateKeys[0]} : {}),
       value: ansVal,
-      source: batch.source
+      source: activeBatch.source
     },
     origin: 'tool.knowledge-get',
     reply: out.body

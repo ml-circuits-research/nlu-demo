@@ -1241,14 +1241,40 @@ function solveComparative(subject, rel, object, prop, facts, cs, isWhQuestion = 
     const axFacts = compFacts.filter(f => f.args[0] === ax)
     const coverage = new Set(axFacts.map(f => f.meta?.canonicalPremiseId || f.id)).size
     const nodeSet = new Set(axFacts.flatMap(f => [f.args[1], f.args[2]]))
+    const compNodes = new Set(nodeSet)
+    let grew = true
+    while (grew) {
+      grew = false
+      for (const cf of compFacts) {
+        if (compNodes.has(cf.args[1]) || compNodes.has(cf.args[2])) {
+          if (!compNodes.has(cf.args[1])) {
+            compNodes.add(cf.args[1])
+            grew = true
+          }
+          if (!compNodes.has(cf.args[2])) {
+            compNodes.add(cf.args[2])
+            grew = true
+          }
+        }
+      }
+    }
+    const componentPremiseCount = new Set(
+      compFacts
+        .filter(cf => compNodes.has(cf.args[1]) || compNodes.has(cf.args[2]))
+        .map(cf => cf.meta?.canonicalPremiseId || cf.id)
+    ).size
     const hasBothEndpoints = Boolean(s && o && nodeSet.has(s) && nodeSet.has(o))
-    return {ax, coverage, hasBothEndpoints}
+    return {ax, coverage, componentPremiseCount, hasBothEndpoints}
   })
 
   // Open WH comparative extremum query ("Who is younger?", "Who is taller?", "Who is shorter?") via shared Datalog solver (`Opus §2.1`)
   if ((isWhQuestion && (!s || !o)) || (!s && !o)) {
-    const maxCov = Math.max(...scoredAxes.map(x => x.coverage))
-    const topAxes = scoredAxes.filter(x => x.coverage === maxCov)
+    const fullyCoveringAxes = scoredAxes.filter(x => x.coverage >= x.componentPremiseCount && x.coverage > 0)
+    if (!fullyCoveringAxes.length) {
+      return {verdict: 'unknown', polarity: 0, op: 'check', rel, subject: s, object: o, displaySubject: dispS, displayObject: dispO, steps: [], sources: ['session']}
+    }
+    const maxCov = Math.max(...fullyCoveringAxes.map(x => x.coverage))
+    const topAxes = fullyCoveringAxes.filter(x => x.coverage === maxCov)
     const solvedPerAxis = []
     for (const {ax} of topAxes) {
       const wantSign = qComp.signByAxis?.[ax] ?? qComp.sign

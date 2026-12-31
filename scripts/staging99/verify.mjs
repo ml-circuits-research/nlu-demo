@@ -13,7 +13,7 @@ export async function inventory(root){
   async function visit(prefix){
     const entries=await readdir(join(root,prefix),{withFileTypes:true})
     for(const entry of entries){
-      if(!prefix&&entry.name==='vsaLLM')continue
+      if(!prefix&&(entry.name==='vsaLLM'||entry.name==='jsMiniBrain'))continue
       const path=join(prefix,entry.name)
       if(entry.isDirectory())await visit(path)
       else{

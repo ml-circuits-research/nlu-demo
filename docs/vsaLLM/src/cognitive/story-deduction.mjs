@@ -468,12 +468,10 @@ export async function deduceStoryArithmetic({
   }
 
   // --- Structure D: Capacity / Budget Ledger (`90-page notebook; Monday 10, Tuesday twice as many -> a third of remaining = 20`) ---
+  // Restricted strictly to genuine `isHyphenCapacity` or explicit `budget`/`total` capacity frames so possession stories route through `Structure E2`!
   let capacityNum = allStoryNums.find(n => n.isHyphenCapacity) ?? null
   if (!capacityNum && setupSents.length >= 2 && setupSents[0].numbers?.length === 1) {
-    const firstCl = setupSents[0].clauses?.[0]
-    const firstVp = firstCl?.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(firstCl.verbLemma) : null
     if (
-      firstVp?.isPossessionOrKeeping ||
       setupSents[0].contentLemmas?.includes('budget') ||
       setupSents[0].contentLemmas?.includes('total')
     ) {
@@ -571,6 +569,7 @@ export async function deduceStoryArithmetic({
       .split(/\s+/)
       .map(t => t.replace(/^[.,;:!?]+|[.,;:!?]+$/g, ''))
       .filter(Boolean)
+    if (!toks.length || toks.some(t => WH_WORDS.has(t.toLowerCase()))) return ''
     while (
       toks.length > 1 &&
       (LEADING_ART.has(toks[0].toLowerCase()) ||
@@ -588,13 +587,31 @@ export async function deduceStoryArithmetic({
     return low
   }
 
+  const isValidAskedOwner = candOwner => {
+    if (!candOwner) return false
+    const sing = singularNoun(candOwner)
+    if (sing === qAskedItemNoun) return false
+    if (lookupUnit(sing) || lookupUnit(candOwner)) return false
+    return true
+  }
+
   let qAskedOwner = ''
   for (const qCl of qSent.clauses ?? []) {
     const candOwner = normalizeOwnerKey(qCl.subjectNP?.rawText)
-    if (candOwner && singularNoun(candOwner) !== qAskedItemNoun) {
+    if (isValidAskedOwner(candOwner)) {
       qAskedOwner = candOwner
       break
     }
+    for (const qc of qCl.complements ?? []) {
+      if (qc.marker === 'for' || qc.marker === 'with') {
+        const ppOwner = normalizeOwnerKey(qc.expandedText || qc.text)
+        if (isValidAskedOwner(ppOwner)) {
+          qAskedOwner = ppOwner
+          break
+        }
+      }
+    }
+    if (qAskedOwner) break
   }
 
   const consumedNums = new Set()
@@ -1149,7 +1166,12 @@ export async function deduceStoryArithmetic({
     }
   }
 
-  if (!qAskedOwner && matchingItemLedgers.length === 1 && matchingItemLedgers[0].stepCount >= 2 && matchingItemLedgers[0].value >= 0) {
+  if (
+    !qAskedOwner &&
+    matchingItemLedgers.length === 1 &&
+    matchingItemLedgers[0].value >= 0 &&
+    (matchingItemLedgers[0].stepCount >= 2 || (matchingItemLedgers[0].stepCount >= 1 && allLedgers.length >= 2))
+  ) {
     const chosen = matchingItemLedgers[0]
     return makeArithmeticConclusion(chosen.value, chosen.unit, chosen.steps.join(' '), [], chosen.unit ? '' : chosen.itemNoun)
   }

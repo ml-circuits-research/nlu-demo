@@ -60,7 +60,7 @@ import {
   loadCommonsense,
   emptyCommonsense
 } from './commonsense.mjs'
-import {createBrowserCatalog} from './catalog-browser.mjs'
+import {KB_BUCKET_COUNT, fnv1a32, bucketForKey, createBrowserCatalog} from './catalog-browser.mjs'
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
 import {irregular as IRREGULAR_EN_FORMS} from '../vendor/nlu/english-forms.mjs'
 import {looksPlural, baseForms} from '../vendor/nlu/words.mjs'
@@ -109,6 +109,9 @@ export {
   buildCommonsenseIndex,
   loadCommonsense,
   emptyCommonsense,
+  KB_BUCKET_COUNT,
+  fnv1a32,
+  bucketForKey,
   createBrowserCatalog
 }
 
@@ -129,6 +132,14 @@ const OTHER_RECORD_KEYS = Object.freeze([
   'class',
   'covering',
   'group'
+])
+
+export const ENCYCLOPEDIC_DOMAINS = Object.freeze([
+  'knowledge.biography',
+  'knowledge.places',
+  'knowledge.general',
+  'knowledge.basics',
+  'knowledge.taxonomy'
 ])
 
 const KB_FIELD_MAP = Object.freeze({
@@ -314,7 +325,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     if (findCache.has(cacheKey)) return findCache.get(cacheKey)
 
     const res = await cat.find(qClean, source)
-    if (res?.status === 'pending' || res?.status === 'unavailable') {
+    if (res?.status === 'pending' || res?.status === 'unavailable' || res?.degraded) {
       transientFailures++
       return res
     }
@@ -324,7 +335,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     }
     if (cat !== csFallbackCatalog) {
       const fallback = await csFallbackCatalog.find(qClean, source)
-      if (fallback?.status === 'pending' || fallback?.status === 'unavailable') {
+      if (fallback?.status === 'pending' || fallback?.status === 'unavailable' || fallback?.degraded) {
         transientFailures++
         return fallback
       }
@@ -335,6 +346,116 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     }
     findCache.set(cacheKey, res)
     return res
+  }
+
+  // Unified cross-domain encyclopedic lookup priority (task #63):
+  // Queries `preferredSource` first; if it misses OR is `knowledge.general`, also queries
+  // the other encyclopedic domains (`biography`, `places`, `general`, `basics`, `taxonomy`)
+  // and returns the hit with best `(MIN(priority) ASC, exact form match, preferredSource first)`,
+  // recording actual resolved domain transparently in provenance.
+  async function findAcrossDomains(query, preferredSource = 'knowledge.general') {
+    const qClean = String(query ?? '').trim()
+    const normPreferred = String(preferredSource || 'knowledge.general').startsWith('knowledge.')
+      ? String(preferredSource || 'knowledge.general')
+      : `knowledge.${preferredSource}`
+    if (!qClean) {
+      return {
+        status: 'miss',
+        query: '',
+        records: [],
+        requestedSource: normPreferred,
+        source: normPreferred,
+        resolvedDomain: normPreferred.slice(10),
+        crossDomainFallback: false
+      }
+    }
+
+    const qNorm = normalizeTerm(qClean.replace(/^literal\./, '').replace(/_20/g, ' '))
+    const primary = await find(qClean, normPreferred)
+    const primaryIsCsOnly =
+      primary?.status === 'found' &&
+      primary.records?.length > 0 &&
+      primary.records.every(r => String(r.id ?? '').startsWith('cs.'))
+    const primaryMinP = Number.isFinite(primary?.minPriority) ? primary.minPriority : Infinity
+    const shouldExpand =
+      primary?.status === 'miss' ||
+      normPreferred === 'knowledge.general' ||
+      primaryIsCsOnly ||
+      primaryMinP >= 2
+
+    if (!shouldExpand) {
+      const dom = primary?.domain || normPreferred.slice(10)
+      return {
+        ...primary,
+        requestedSource: normPreferred,
+        source: normPreferred,
+        resolvedDomain: dom,
+        crossDomainFallback: false
+      }
+    }
+
+    const candidates = []
+    if (primary?.status === 'found' && primary.records?.length) {
+      candidates.push({source: normPreferred, domain: primary.domain || normPreferred.slice(10), res: primary, orderIdx: -1})
+    }
+
+    let anyTransient = primary?.status === 'pending' || primary?.status === 'unavailable'
+    const otherDomains = ENCYCLOPEDIC_DOMAINS.filter(d => d !== normPreferred)
+    const otherResults = await Promise.all(otherDomains.map(d => find(qClean, d)))
+    for (let i = 0; i < otherDomains.length; i++) {
+      const src = otherDomains[i]
+      const r = otherResults[i]
+      if (r?.status === 'pending' || r?.status === 'unavailable') {
+        anyTransient = true
+        continue
+      }
+      if (r?.status === 'found' && r.records?.length) {
+        candidates.push({source: src, domain: r.domain || src.slice(10), res: r, orderIdx: i})
+      }
+    }
+
+    if (!candidates.length) {
+      const status = anyTransient ? 'pending' : primary?.status || 'miss'
+      return {
+        ...primary,
+        status,
+        requestedSource: normPreferred,
+        source: normPreferred,
+        resolvedDomain: normPreferred.slice(10),
+        crossDomainFallback: false
+      }
+    }
+
+    const rankCandidate = c => {
+      const minP = Number.isFinite(c.res.minPriority) ? c.res.minPriority : 0
+      const exact = normalizeTerm(c.res.matched) === qNorm ? 0 : 1
+      const isPref = c.source === normPreferred ? 0 : 1
+      return [minP, exact, isPref, c.orderIdx]
+    }
+    candidates.sort((a, b) => {
+      const ra = rankCandidate(a)
+      const rb = rankCandidate(b)
+      for (let i = 0; i < ra.length; i++) {
+        if (ra[i] !== rb[i]) return ra[i] - rb[i]
+      }
+      return 0
+    })
+
+    const win = candidates[0]
+    const crossDomainFallback = win.source !== normPreferred
+    const alternateHits = candidates.slice(1).map(c => ({
+      ...c.res,
+      source: c.source,
+      resolvedDomain: c.domain
+    }))
+    return {
+      ...win.res,
+      requestedSource: normPreferred,
+      source: win.source,
+      resolvedDomain: win.domain,
+      crossDomainFallback,
+      ...(alternateHits.length ? {alternateHits} : {})
+    }
   }
 
   // 1. Ordered Cycles directly from `@k.time.cycle` & `@k.time.*` (`next=...`) in `knowledge.basics`
@@ -1365,6 +1486,29 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
           }
         }
       }
+      // Also harvest `opposite` / `near_opposite` from synonym-matched adjective records in `knowledge.language`
+      // (e.g. `hard` -> `k.words.difficult.adjective.1` `{ synonym: 'hard', opposite: 'easy' }` unifies `harder` <-> `easier`!).
+      const langFound = await find(c, 'knowledge.language')
+      if (langFound?.status === 'found' && Array.isArray(langFound.records)) {
+        let synChecked = 0
+        for (const r of langFound.records) {
+          const pos = normalizeTerm(r.fields?.pos)
+          if (pos !== 'adj' && pos !== 'adjective') continue
+          const rWord = normalizeTerm(r.fields?.word)
+          const syns = (Array.isArray(r.fields?.synonym) ? r.fields.synonym : r.fields?.synonym ? [r.fields.synonym] : [])
+            .map(normalizeTerm)
+            .filter(Boolean)
+          if (rWord !== c && !syns.includes(c)) continue
+          registerVerifiedAdjectiveBase(c)
+          for (const oppKey of ['opposite', 'near_opposite']) {
+            for (const opp of Array.isArray(r.fields?.[oppKey]) ? r.fields[oppKey] : r.fields?.[oppKey] ? [r.fields[oppKey]] : []) {
+              const no = normalizeTerm(opp)
+              if (no && no !== c) registerComparativeOpposite(c, no)
+            }
+          }
+          if (++synChecked >= 8) break
+        }
+      }
       for (const csAnt of cs.antonymsOf?.(c) ?? []) {
         const na = normalizeTerm(csAnt)
         if (na && na !== c) registerComparativeOpposite(c, na)
@@ -1623,7 +1767,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     return ans
   }
 
-  function getFieldFromBatch(batchResult, fieldId, direction = 'direction.out') {
+  function getFieldFromBatch(batchResult, fieldId, direction = 'direction.out', opts = {}) {
     if (!batchResult || batchResult.status === 'pending') {
       return {status: 'pending', field: fieldId, values: [], citations: [], body: ''}
     }
@@ -1633,6 +1777,9 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
 
     const normField = fieldId.startsWith('kb.') ? fieldId : 'kb.' + fieldId
     const queryTerm = batchResult.query ?? batchResult.matched ?? ''
+    const explicitSchemaKeys = Array.isArray(opts?.candidateKeys) && opts.candidateKeys.length > 0
+      ? opts.candidateKeys.map(String).filter(Boolean)
+      : null
 
     if (normField === 'kb.currency') {
       const curHit = cs.lookupCurrency(queryTerm, direction)
@@ -1683,7 +1830,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       }
     }
 
-    let candidateKeys = KB_FIELD_MAP[normField] ?? [normField.slice(3)]
+    let candidateKeys = explicitSchemaKeys ?? KB_FIELD_MAP[normField] ?? [normField.slice(3)]
     const normQuery = normalizeTerm(queryTerm) || normalizeTerm(batchResult.matched ?? '')
     let activeRecords = batchResult.records
 
@@ -1711,7 +1858,17 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     //    - When multiple place records share a sovereign country's name (e.g., `"Luxembourg"` country vs `"Luxembourg"` city),
     //      prefer sovereign country records on country-level fields (`kb.population`, `kb.capital`, `kb.currency`, `kb.continent`).
     if (direction !== 'direction.in' && normQuery) {
-      const isPlaceRec = r => Boolean(r.type?.startsWith('k.geo.') || r.type?.startsWith('k.city-records.') || r.type === 'k.places.entry')
+      const isEncyclopediaPlace = r =>
+        r.type === 'k.encyclopedia.entity' &&
+        (batchResult.source === 'knowledge.places' ||
+          Boolean(r.fields?.country || r.fields?.capital || r.fields?.continent || r.fields?.population))
+      const isPlaceRec = r =>
+        Boolean(
+          r.type?.startsWith('k.geo.') ||
+            r.type?.startsWith('k.city-records.') ||
+            r.type === 'k.places.entry' ||
+            isEncyclopediaPlace(r)
+        )
       if (activeRecords.some(isPlaceRec)) {
         const exactNamePlaces = activeRecords.filter(r => {
           if (!isPlaceRec(r)) return true
@@ -1728,7 +1885,12 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
             r.type === 'k.city-records.country' ||
             r.fields?.kind === 'country' ||
             Boolean(r.fields?.capital || r.fields?.capital_source || r.fields?.independent === 'true')
-          const countryRecs = activeRecords.filter(isCountryRecord)
+          let countryRecs = activeRecords.filter(isCountryRecord)
+          if (
+            countryRecs.some(r => r.type === 'k.geo.country' || r.type === 'k.city-records.country')
+          ) {
+            countryRecs = countryRecs.filter(r => !isEncyclopediaPlace(r))
+          }
           if (countryRecs.length > 0) {
             if (normField === 'kb.country') {
               const sovRec = countryRecs.find(r => r.fields?.continent || r.fields?.region || r.fields?.formal) || countryRecs[0]
@@ -1757,15 +1919,16 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
             }
           }
         }
-        // Deduplicate cross-source duplicate city records (`k.geo.city` vs `k.city-records.city`) for the SAME physical city
-        // (same normalized `(name, country)` and non-conflicting coordinates within 0.5°, e.g. Nairobi in Kenya — `Opus §1`),
+        // Deduplicate cross-source duplicate city records (`k.geo.city` vs `k.city-records.city` vs `k.encyclopedia.entity`)
+        // for the SAME physical city (same normalized `(name, country)` and non-conflicting coordinates within 0.5°, e.g. Nairobi in Kenya — `Opus §1`),
         // while keeping genuinely distinct same-named cities (different countries or distant coordinates) separate!
-        const isCityRecord = r => r.type === 'k.geo.city' || r.type === 'k.city-records.city'
-        if (activeRecords.filter(isCityRecord).length > 1) {
+        const isTypedCityRecord = r => r.type === 'k.geo.city' || r.type === 'k.city-records.city'
+        const isCityOrEncPlace = r => isTypedCityRecord(r) || isEncyclopediaPlace(r)
+        if (activeRecords.filter(isCityOrEncPlace).length > 1) {
           const dedupedCities = []
           const seenCityReps = []
           for (const rec of activeRecords) {
-            if (!isCityRecord(rec)) {
+            if (!isTypedCityRecord(rec)) {
               dedupedCities.push(rec)
               continue
             }
@@ -1782,7 +1945,6 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
               return true
             })
             if (existingRep) {
-              // Merge missing fields/source onto primary city record only if primary lacked the requested field
               if (normField === 'kb.population' && (existingRep.rec.fields?.population === undefined || existingRep.rec.fields?.population === '') && rec.fields?.population !== undefined) {
                 dedupedCities[existingRep.idx] = rec
                 existingRep.rec = rec
@@ -1792,7 +1954,19 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
             seenCityReps.push({nm, ctry, lat, lon, hasCoords, rec, idx: dedupedCities.length})
             dedupedCities.push(rec)
           }
-          activeRecords = dedupedCities
+          // If typed geo records resolve `normQuery` to a single unambiguous physical city, collapse cross-source `k.encyclopedia.entity` mirrors of that same city
+          if (seenCityReps.length === 1) {
+            const singleCity = seenCityReps[0]
+            activeRecords = dedupedCities.filter(rec => {
+              if (!isEncyclopediaPlace(rec)) return true
+              const nm = normalizeTerm(rec.fields?.name || queryTerm)
+              const ctry = normalizeTerm(rec.fields?.country || '')
+              if (nm === singleCity.nm && (!ctry || ctry === singleCity.ctry)) return false
+              return true
+            })
+          } else {
+            activeRecords = dedupedCities
+          }
         }
       }
     }
@@ -1887,7 +2061,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         : values.length === 2
           ? `${values[0]} and ${values[1]}`
           : `${values.slice(0, -1).join(', ')} and ${values.at(-1)}`
-    let body = `${subj}: ${joined}.`
+    let body = joined.endsWith('.') ? `${subj}: ${joined}` : `${subj}: ${joined}.`
     if (isMultiEntityHolder && (normField === 'kb.other' || normField === 'kb.population' || normField === 'kb.country')) {
       const desc = [...new Set(holders.map(h => {
         const v0 = normField === 'kb.population' && Number.isFinite(Number(h.values[0]))
@@ -1908,6 +2082,18 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       body = `${articleSubj} ${looksPlural(queryTerm) ? 'have' : 'has'} ${joined} ${legWord}.`
     } else if (normField === 'kb.sound') body = `${articleSubj} ${looksPlural(queryTerm) ? 'make' : 'makes'} a ${joined} sound.`
     else if (normField === 'kb.baby') body = `A young ${queryTerm.toLowerCase()} is called ${withIndefiniteArticle(joined, {cs, isMassFn})}.`
+    else if (explicitSchemaKeys?.length) {
+      const slotLabel = explicitSchemaKeys[0].replace(/_/g, ' ')
+      if (isMultiEntityHolder) {
+        const desc = [...new Set(holders.map(h => {
+          const v0 = h.values.slice(0, 2).join(', ')
+          return h.qualifier && !v0.includes(h.qualifier) ? `${v0} (${h.qualifier})` : v0
+        }))]
+        body = `Multiple records match ${subj} (${slotLabel}): ${desc.join('; ')}.`
+      } else {
+        body = `The ${slotLabel} of ${subj} is ${joined}.`
+      }
+    }
     else if (normField === 'kb.next') body = `${values[0]} comes after ${subj}.`
 
     let quantity = null
@@ -2779,18 +2965,204 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     return null
   }
 
+  // Schema-driven slot matcher for `kb.other`:
+  // Matches typed `syntactic-chunk` question concepts strictly against the matched record's own schema
+  // slot keys (tokenized by `_` / `.`, lemmatized, optionally 1-hop WordNet synonyms) — ZERO hardcoded
+  // open-class word lists and ZERO raw-text second parsers.
+  const SCHEMA_META_KEYS = new Set([
+    'name', 'subject', 'word', 'qid', 'site_links', 'page_id', 'geoname_id',
+    'id', 'derived', 'core.source', 'alt_name', 'yago_type', 'kind', 'description', 'about', 'n'
+  ])
+
+  function expandLemmaForms(raw) {
+    const out = new Set()
+    const clean = normalizeTerm(raw)
+    if (!clean) return out
+    out.add(clean)
+    for (const f of lemmatiseWord(clean)) {
+      const nf = normalizeTerm(f)
+      if (nf) out.add(nf)
+    }
+    for (const bf of baseForms(clean)) {
+      const nbf = normalizeTerm(bf)
+      if (nbf) out.add(nbf)
+    }
+    return out
+  }
+
+  async function matchRecordSchemaSlots(batchResult, proj = null, {entityTerms = []} = {}) {
+    if (!batchResult?.records?.length || !proj) {
+      return {matchedSlots: [], candidateKeys: []}
+    }
+
+    const entityTokens = new Set()
+    for (const raw of entityTerms) {
+      const clean = normalizeTerm(raw)
+      if (!clean) continue
+      for (const tok of clean.split(/\s+/)) {
+        for (const f of expandLemmaForms(tok)) entityTokens.add(f)
+      }
+    }
+
+    const qConceptForms = new Set()
+    const qPrimaryLemmas = new Set()
+    const rawConcepts = [
+      ...(proj.contentLemmas ?? []),
+      ...(proj.verbMentions ?? []).map(v => v?.lemma)
+    ]
+    for (const raw of rawConcepts) {
+      const clean = normalizeTerm(raw)
+      if (!clean || clean === 'be' || grammar.CLOSED_CLASS_WORDS.has(clean)) continue
+      if (entityTokens.has(clean)) continue
+      qPrimaryLemmas.add(clean)
+      for (const f of expandLemmaForms(clean)) {
+        if (!grammar.CLOSED_CLASS_WORDS.has(f)) qConceptForms.add(f)
+      }
+    }
+    if (!qConceptForms.size) {
+      return {matchedSlots: [], candidateKeys: []}
+    }
+
+    // Collect distinct non-meta schema keys actually present (non-empty) on the matched records
+    const keySet = new Set()
+    for (const rec of batchResult.records) {
+      const fields = rec?.fields ?? {}
+      for (const [k, v] of Object.entries(fields)) {
+        if (v === '' || v === null || v === undefined) continue
+        if (SCHEMA_META_KEYS.has(k) || k.endsWith('_source')) continue
+        keySet.add(k)
+      }
+    }
+    if (!keySet.size) {
+      return {matchedSlots: [], candidateKeys: []}
+    }
+
+    const slotInfos = []
+    for (const key of keySet) {
+      const rawTokens = key
+        .split(/[_\-.]+/)
+        .map(t => normalizeTerm(t))
+        .filter(Boolean)
+      const contentTokens = rawTokens.filter(t => !grammar.CLOSED_CLASS_WORDS.has(t))
+      if (!contentTokens.length) continue
+      const tokenForms = contentTokens.map(t => expandLemmaForms(t))
+      const matchedMask = tokenForms.map(forms => {
+        for (const f of forms) {
+          if (qConceptForms.has(f)) return true
+        }
+        return false
+      })
+      const matchedCount = matchedMask.filter(Boolean).length
+      slotInfos.push({
+        key,
+        contentTokens,
+        tokenForms,
+        matchedMask,
+        matchedCount,
+        allMatched: matchedCount === contentTokens.length,
+        headMatched: matchedMask[matchedMask.length - 1]
+      })
+    }
+
+    // Pass 1: exact full-slot matches (all content tokens of the schema key match question concepts)
+    const exactMatches = slotInfos
+      .filter(s => s.allMatched)
+      .sort((a, b) => b.contentTokens.length - a.contentTokens.length || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+    if (exactMatches.length > 0) {
+      const topLen = exactMatches[0].contentTokens.length
+      const winners = exactMatches.filter(s => s.contentTokens.length === topLen)
+      return {
+        matchedSlots: winners.map(w => ({key: w.key, score: 10 + w.contentTokens.length, matchType: 'exact-schema-slot'})),
+        candidateKeys: winners.map(w => w.key)
+      }
+    }
+
+    // Pass 2: multi-token head-noun match ONLY when a single unique schema slot owns that matched head token
+    const headCandidates = slotInfos.filter(s => s.contentTokens.length > 1 && s.headMatched)
+    if (headCandidates.length > 0) {
+      const headGroups = new Map()
+      for (const s of headCandidates) {
+        const headTok = s.contentTokens[s.contentTokens.length - 1]
+        if (!headGroups.has(headTok)) headGroups.set(headTok, [])
+        headGroups.get(headTok).push(s)
+      }
+      // Keep only head tokens owned by a SINGLE slot (reject ambiguous bare `place`/`year`/`date` when multiple slots share it!)
+      const uniqueWinners = []
+      for (const group of headGroups.values()) {
+        if (group.length === 1) uniqueWinners.push(group[0])
+      }
+      if (uniqueWinners.length === 1) {
+        const w = uniqueWinners[0]
+        return {
+          matchedSlots: [{key: w.key, score: 4 + w.matchedCount, matchType: 'head-schema-slot'}],
+          candidateKeys: [w.key]
+        }
+      }
+    }
+
+    // Pass 3: 1-hop WordNet synonym match from question concepts to schema slot tokens
+    const qSynForms = new Set()
+    for (const lem of [...qPrimaryLemmas].slice(0, 6)) {
+      const senses = await lookupWordNetSenses(lem)
+      for (const s of senses.slice(0, 2)) {
+        const syns = Array.isArray(s.fields?.synonym) ? s.fields.synonym : s.fields?.synonym ? [s.fields.synonym] : []
+        for (const syn of syns) {
+          for (const f of expandLemmaForms(syn)) {
+            if (!grammar.CLOSED_CLASS_WORDS.has(f)) qSynForms.add(f)
+          }
+        }
+      }
+    }
+    if (qSynForms.size > 0) {
+      const synMatches = []
+      for (const s of slotInfos) {
+        const headForms = s.tokenForms[s.tokenForms.length - 1]
+        let hit = false
+        for (const f of headForms) {
+          if (qSynForms.has(f)) {
+            hit = true
+            break
+          }
+        }
+        if (hit && (s.contentTokens.length === 1 || s.matchedCount >= 1)) {
+          synMatches.push(s)
+        }
+      }
+      if (synMatches.length === 1) {
+        const w = synMatches[0]
+        return {
+          matchedSlots: [{key: w.key, score: 2, matchType: 'wordnet-synonym-schema-slot'}],
+          candidateKeys: [w.key]
+        }
+      }
+    }
+
+    return {matchedSlots: [], candidateKeys: []}
+  }
+
   // KB-grounded `knowledge-get` field guard (`Opus §3.7`):
   // Verifies that the question's typed content/verb concepts match the requested `KB_FIELD_MAP` schema field
   // strictly via `knowledgeBase` (`k.words.sense` synonyms, 1–2 hop `is_a`/`kind_of`, `k.verbnet`/`k.actions` predicates — ZERO word lists!).
-  async function questionMatchesKbField(fieldId, proj = null) {
+  async function questionMatchesKbField(fieldId, proj = null, predicateLemmas = null) {
     const normField = fieldId.startsWith('kb.') ? fieldId : 'kb.' + fieldId
-    if (normField === 'kb.other') return true
-    const targetKeys = KB_FIELD_MAP[normField]
+    if (normField === 'kb.other') {
+      if (!proj || !Array.isArray(predicateLemmas) || predicateLemmas.length === 0) return true
+    }
+    const targetKeys =
+      normField === 'kb.other'
+        ? OTHER_RECORD_KEYS.filter(k => !['description', 'gloss', 'about'].includes(k))
+        : KB_FIELD_MAP[normField]
     if (!targetKeys || !proj) return true
 
-    const qLemmas = [...new Set((proj.contentLemmas ?? []).map(normalizeTerm).filter(Boolean))]
+    const qLemmas =
+      normField === 'kb.other' && Array.isArray(predicateLemmas)
+        ? [...new Set(predicateLemmas.map(normalizeTerm).filter(Boolean))]
+        : [...new Set((proj.contentLemmas ?? []).map(normalizeTerm).filter(Boolean))]
     const vLemmas = [...new Set((proj.verbMentions ?? []).map(v => normalizeTerm(v.lemma)).filter(Boolean))]
-    const allLemmas = [...new Set([...qLemmas, ...vLemmas])]
+    const allLemmas =
+      normField === 'kb.other' && Array.isArray(predicateLemmas)
+        ? [...new Set([...qLemmas, ...vLemmas.filter(v => v !== 'be')])]
+        : [...new Set([...qLemmas, ...vLemmas])]
     if (!allLemmas.length) return true
 
     const targetSet = new Set()
@@ -2897,6 +3269,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     grammar,
     lexicon,
     find,
+    findAcrossDomains,
     get: getFieldFromBatch,
     lookupCommonsense: (subject, rel = null) => cs.lookup(subject, rel),
     hasTerm: term => cs.hasTerm(term),
@@ -2911,6 +3284,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     arithmeticQueryConceptsOf,
     bookingSubslotConceptsOf,
     isMeasureAttributeTerm,
+    matchRecordSchemaSlots,
     questionMatchesKbField,
     recordGuardCheck,
     guardStats,
