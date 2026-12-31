@@ -523,32 +523,6 @@ export async function deduceStoryArithmetic({
     }
   }
 
-  // --- Structure E: Start-Unknown, Change-Unknown & Multi-Turn Signed Delta Equations via `kb.verbSemanticProfile` ---
-  const nowRecord = [...storyRecords].reverse().find(r => r.hasNowTemporal && r.nums.length >= 1)
-  const hasSomeUnknownStart = storyRecords.some(r => r !== nowRecord && r.hasSomeIndefinite && r.nums.length === 0)
-  if (hasSomeUnknownStart && nowRecord) {
-    const finalVal = nowRecord.nums[0].value
-    const deltaRecs = storyRecords.filter(r => r !== nowRecord && r.nums.length >= 1)
-    if (deltaRecs.length >= 1) {
-      let netDelta = 0
-      for (const dr of deltaRecs) {
-        let deltaSign = 1
-        for (const cl of dr.clauses) {
-          const vp = (cl.verbText || cl.verbLemma) && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(cl.verbText || cl.verbLemma) : null
-          if (vp && vp.polarityDelta !== 0) {
-            deltaSign = vp.polarityDelta
-            break
-          }
-        }
-        for (const dn of dr.nums) netDelta += deltaSign * dn.value
-      }
-      const startVal = finalVal - netDelta
-      if (startVal >= 0) {
-        return makeArithmeticConclusion(startVal, nowRecord.nums[0].unit, `${finalVal} - (${netDelta})`)
-      }
-    }
-  }
-
   // --- Structure E2: Unified Typed Story Operations (`set`, `add`, `remove`, `multiply`, `fraction`)
   //     Keyed by `(ownerKey, itemNoun, unit, timeStep)` (`Opus §2`, `Astra §3`) ---
   const qAskedUnitObj = qCoreLemmas.map(l => lookupUnit(l)).find(Boolean) ?? null
@@ -612,6 +586,69 @@ export async function deduceStoryArithmetic({
       }
     }
     if (qAskedOwner) break
+  }
+
+  // --- Structure E: Start-Unknown, Change-Unknown & Multi-Turn Signed Delta Equations via `kb.verbSemanticProfile` ---
+  // Astra Review 18 §4.4: Filter `nowRecord` and `deltaRecs` by per-clause owner & item/unit (never mix Dan's purchase into Ana's balance!).
+  const recordOwnerOf = r =>
+    (r.clauses ?? []).map(c => normalizeOwnerKey(c.subjectNP?.rawText)).find(Boolean) || ''
+  const distinctOwnersE = new Set(storyRecords.map(recordOwnerOf).filter(Boolean))
+  const nowRecord = [...storyRecords]
+    .reverse()
+    .find(r => {
+      const rOwn = recordOwnerOf(r)
+      return r.hasNowTemporal && r.nums.length >= 1 && (!qAskedOwner || !rOwn || rOwn === qAskedOwner)
+    })
+  const hasSomeUnknownStart = storyRecords.some(r => {
+    const rOwn = recordOwnerOf(r)
+    return (
+      r !== nowRecord &&
+      r.hasSomeIndefinite &&
+      (r.nums.length === 0 || (r.clauses?.length >= 2 && r.clauses[0]?.verbLemma === 'have')) &&
+      (!qAskedOwner || !rOwn || rOwn === qAskedOwner)
+    )
+  })
+  if (hasSomeUnknownStart && nowRecord && (distinctOwnersE.size <= 1 || Boolean(qAskedOwner))) {
+    const targetOwnerE = qAskedOwner || recordOwnerOf(nowRecord) || ''
+    const targetUnitE = nowRecord.nums[0].unit || ''
+    const targetItemE = singularNoun(nowRecord.nums[0].itemNoun || nowRecord.nums[0].countNoun || '')
+    const finalVal = nowRecord.nums[0].value
+    const deltaRecs = storyRecords.filter(r => {
+      if (r === nowRecord || r.nums.length < 1) return false
+      const rOwn = recordOwnerOf(r)
+      return !targetOwnerE || (distinctOwnersE.size <= 1 ? (!rOwn || rOwn === targetOwnerE) : rOwn === targetOwnerE)
+    })
+    if (deltaRecs.length >= 1) {
+      let netDelta = 0
+      let matchedAnyDelta = false
+      for (const dr of deltaRecs) {
+        const nonSetClauses = (dr.clauses ?? []).filter(
+          c => !(c.verbLemma === 'have' && dr.hasSomeIndefinite && c === dr.clauses[0])
+        )
+        let deltaSign = 1
+        for (const cl of nonSetClauses.length ? nonSetClauses : dr.clauses) {
+          const vp =
+            (cl.verbText || cl.verbLemma) && kb?.verbSemanticProfile
+              ? await kb.verbSemanticProfile(cl.verbText || cl.verbLemma)
+              : null
+          if (vp && vp.polarityDelta !== 0) {
+            deltaSign = vp.polarityDelta
+            break
+          }
+        }
+        for (const dn of dr.nums) {
+          const dnItem = singularNoun(dn.itemNoun || dn.countNoun || '')
+          if (targetUnitE && dn.unit && dn.unit !== targetUnitE) continue
+          if (targetItemE && dnItem && dnItem !== targetItemE) continue
+          netDelta += deltaSign * dn.value
+          matchedAnyDelta = true
+        }
+      }
+      const startVal = finalVal - netDelta
+      if (matchedAnyDelta && startVal >= 0) {
+        return makeArithmeticConclusion(startVal, nowRecord.nums[0].unit, `${finalVal} - (${netDelta})`)
+      }
+    }
   }
 
   const consumedNums = new Set()
@@ -882,9 +919,14 @@ export async function deduceStoryArithmetic({
           }
         }
 
-        const toComp = op && op.sign < 0 ? (cl.complements ?? []).find(c => c.marker === 'to' || c.marker === 'for') : null
+        // Astra Review 18 §4.4: `"for"` after a sale introduces a price, NOT a recipient account!
+        const toComp = op && op.sign < 0 ? (cl.complements ?? []).find(c => c.marker === 'to') : null
         const fromComp = op && op.sign > 0 ? (cl.complements ?? []).find(c => c.marker === 'from') : null
-        const counterOwner = normalizeOwnerKey(toComp?.text || fromComp?.text || '')
+        const rawCounterText = String(toComp?.text || fromComp?.text || '').trim()
+        const counterOwner =
+          rawCounterText && !/[\d$€£%]/.test(rawCounterText)
+            ? normalizeOwnerKey(rawCounterText)
+            : ''
 
         if (clNums.length > 0) {
           if (op === null) continue

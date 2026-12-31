@@ -57,6 +57,7 @@ import {
 } from './reading.mjs'
 import {
   activeDeclaredEntities,
+  activeCompleteDeclaredNetwork,
   readUnifiedToldFacts,
   projectPremisesFromToldFacts
 } from './state.mjs'
@@ -191,6 +192,7 @@ function deterministicSortAndAssignIds(items, prefix, keyFn, partSalt, {preserve
 // Step 2a: Retrieve active unified session facts, quantities/stays, reasonState premises, pending offers, open questions, and pronoun referents.
 export async function retrieveFromSession(sessionState, history, partReading, kb = null) {
   const unifiedFacts = unifiedActiveFacts(sessionState, kb)
+  const proj = projectPartReading(partReading)
   const currentFactsMap = activeSessionFacts(sessionState)
   const baseRs = ensureReasonState(sessionState?.reasonState)
   const projectedPremises = sessionState ? projectPremisesFromToldFacts(readUnifiedToldFacts(sessionState)) : baseRs.premises
@@ -276,8 +278,15 @@ export async function retrieveFromSession(sessionState, history, partReading, kb
     }
   }
 
-  // Prepare complete structured `wm.fact` candidates for declarative told statements in `partReading` (Opus §3.1)
-  const rawPreparedCandidates = await extractPreparedFactCandidates(partReading, sessionState, kb)
+  // Prepare complete structured `wm.fact` candidates for declarative told statements in `partReading` (Opus §3.1).
+  // Opus Review 18 §3.3: Do NOT emit visitor personal `hobby`/`quantity` candidates from a part that ends in a question
+  // (e.g. `"I own a bassoon, two oboes, a harp and three lutes. How many musical instruments do I own?"`) unless answering an open question
+  // OR it is a hedged declarative correction (`startsHedgedDeclarative`) OR a booking search constraint (`isBookingSlot`)!
+  const rawPreparedAll = await extractPreparedFactCandidates(partReading, sessionState, kb)
+  const rawPreparedCandidates =
+    proj.isQuestion && !proj.startsHedgedDeclarative && !sessionState?.openQuestion
+      ? rawPreparedAll.filter(c => c.isBookingSlot)
+      : rawPreparedAll
   const preparedFacts = []
   for (const cand of rawPreparedCandidates) {
     const dedupK = `${normKey(cand.owner)}|${normKey(cand.field)}|${normKey(cand.value)}|candidate`
@@ -373,7 +382,6 @@ export async function retrieveFromSession(sessionState, history, partReading, kb
   }
 
   // Resolve shell/anaphoric referents ("one", "which one", "them", "both") against multi-role session entities
-  const proj = projectPartReading(partReading)
   const anaphors = proj.anaphorMentions ?? []
   const roleEntities = [...new Set(facts.filter(f => f.role).map(f => f.role))]
   if (roleEntities.length >= 2 && anaphors.length > 0) {
@@ -433,6 +441,7 @@ export async function retrieveFromSession(sessionState, history, partReading, kb
     offers,
     doubts,
     declaredNodes: activeDeclaredEntities(sessionState, proj.declaredEntities),
+    completeDeclaredNetwork: activeCompleteDeclaredNetwork(sessionState, proj.isCompleteDeclaration),
     queryCandidate: null,
     reasonState: rs,
     rawSessionState: sessionState ?? null,
@@ -1699,8 +1708,31 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
       const vLow = normKey(cl.verbText)
       const vLem = cl.verbLemma
 
-      // Inline `connected_to` ("Lviv is connected to Tampere and Riga", "There is an edge between X and Y", "Node 0 is connected to node 1 with weight 4")
-      if (cl.predicate?.rel === 'connected_to') {
+      // Inline `connected_to` ("Lviv is connected to Tampere and Riga", "Brockhurst is next to Calloway", "There is an edge between X and Y")
+      if (
+        cl.predicate?.rel === 'connected_to' ||
+        (vLem === 'be' &&
+          (cl.predicate?.marker === 'next to' || cl.predicate?.marker === 'adjacent to') &&
+          cl.predicate?.subjectArg &&
+          cl.predicate?.objectArg)
+      ) {
+        if (
+          vLem === 'be' &&
+          (cl.predicate?.marker === 'next to' || cl.predicate?.marker === 'adjacent to')
+        ) {
+          rs = applyReasonAssert(
+            rs,
+            {
+              rel: 'rel.connected_to',
+              polarity: pol,
+              weight: 'wt.all',
+              subject: cl.predicate.subjectArg,
+              object: cl.predicate.objectArg
+            },
+            {cs: kb?.commonsense}
+          ).reason
+          continue
+        }
         let betweenComps = cl.complements.filter(c => c.marker === 'between' || c.coordinatedWith)
         if (betweenComps.length < 2 && cl.betweenEndpoints?.length >= 2) {
           betweenComps = cl.betweenEndpoints.map(text => ({text}))
@@ -1944,11 +1976,14 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
       }
 
       // Inline universal / rule-context verb-phrase rule ("All glassblowers work at night.", "All bakers get up early." — `Opus §3.2`)
-      const inlineVp = extractClauseVerbPhrase(cl)
+      const inlineVp =
+        hasFormalRuleContext && rs.premises.some(p => p?.binaryRel || (Array.isArray(p?.antecedents) && p.antecedents.some(a => a.includes(' '))))
+          ? null
+          : extractClauseVerbPhrase(cl)
       const isNoQVp = /^no\s+/i.test(sRaw)
       const isAllQVp = /^(?:all|every|each|any)\s+/i.test(sRaw)
       const isPluralGenVp = Boolean(cl.subjectNP?.isPlural) && !/^[A-Z]/.test(cl.subjectNP?.rawTokens?.at(-1) || '') && (isAllQVp || isNoQVp)
-      if (inlineVp && (isAllQVp || isNoQVp || isPluralGenVp || rs.premises.some(p => p && !p.retracted && p.rel === 'does_vp'))) {
+      if (inlineVp && !hasFormalRuleContext ? (isAllQVp || isNoQVp || isPluralGenVp) : (inlineVp && (isAllQVp || isNoQVp || isPluralGenVp || rs.premises.some(p => p && !p.retracted && p.rel === 'does_vp')))) {
         const cleanS = sRaw.replace(/^(?:all|every|each|any|no|the|a|an)\s+/i, '').trim()
         if (cleanS) {
           rs = applyReasonAssert(
@@ -2366,6 +2401,15 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
             dst = toPP.text
             break
           }
+          // Opus Review 18 §5.1: `"Is there a way/route/path from Brockhurst to Dunmere?"` via pure `syntactic-chunk` `nominalMentions`
+          const clSentIdx = cl.sentIdx ?? qSent?.sentIdx ?? 0
+          const fromNom = proj.nominalMentions.find(m => m.sentIdx === clSentIdx && m.marker === 'from' && !m.isWh)
+          const toNom = proj.nominalMentions.find(m => m.sentIdx === clSentIdx && m.marker === 'to' && !m.isWh)
+          if (fromNom?.cleanText && toNom?.cleanText) {
+            src = fromNom.cleanText
+            dst = toNom.cleanText
+            break
+          }
         }
       }
       let qHasMotionVerb = false
@@ -2412,7 +2456,8 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
             sessionState: rawSessionState,
             graphObjective: inferredObj,
             explicitStepsUnit: explicitSteps,
-            declaredNodes: retrieved.declaredNodes ?? activeDeclaredEntities(rawSessionState, proj.declaredEntities)
+            declaredNodes: retrieved.declaredNodes ?? activeDeclaredEntities(rawSessionState, proj.declaredEntities),
+            closedWorld: Boolean(retrieved.completeDeclaredNetwork || activeCompleteDeclaredNetwork(rawSessionState, proj.isCompleteDeclaration))
           }
         )
         if (solvedConn.missingWeights) {
@@ -2519,12 +2564,15 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
     }
 
     // 3b-kin. Multi-hop Kinship Deduction ("Who is Clara's grandmother?", "How is Alice related to Clara?", "Is Alice Clara's grandmother?")
-    const hasKinPremises = activePremises.some(
-      p =>
-        (p.prop && lookupKinshipTerm(p.prop)) ||
-        ((p.rawObject || '').includes("'s ") && lookupKinshipTerm((p.rawObject || '').split(/'s\s+/i).at(-1))) ||
-        (/\bof\s+/i.test(p.rawObject || '') && lookupKinshipTerm((p.rawObject || '').split(/\s+of\s+/i)[0]))
-    )
+    const hasKinPremises =
+      activePremises.some(
+        p =>
+          (p.prop && lookupKinshipTerm(p.prop)) ||
+          ((p.rawObject || '').includes("'s ") && lookupKinshipTerm((p.rawObject || '').split(/'s\s+/i).at(-1))) ||
+          (/\bof\s+/i.test(p.rawObject || '') &&
+            lookupKinshipTerm(String(p.rawObject || '').replace(/^(?:the|a|an)\s+/i, '').split(/\s+of\s+/i)[0]))
+      ) ||
+      rs.premises.some(p => p && !p.retracted && p.prop && lookupKinshipTerm(p.prop))
     if (conclusions.length === 0 && hasKinPremises) {
       const qClauses = partClausesAll.filter(
         c =>
@@ -2537,8 +2585,15 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
         const sLow0 = qCl.subjectNP?.rawTokens?.[0]?.toLowerCase() ?? ''
         const compIsWho = qCl.complements.some(c => normKey(c.text) === 'who')
         if (sLow0 === 'who' || compIsWho) {
-          const roleCarrier = sLow0 === 'who' ? qCl.complements[0] : qCl.subjectNP
-          const roleWord = sLow0 === 'who' ? roleCarrier?.text ?? '' : roleCarrier?.rawText ?? ''
+          const roleCarrier =
+            sLow0 === 'who' && qCl.complements[0] && !WH_WORDS.has(normKey(qCl.complements[0].text))
+              ? qCl.complements[0]
+              : qCl.subjectNP && !WH_WORDS.has(sLow0)
+                ? qCl.subjectNP
+                : qCl.complements.find(
+                    c => !WH_WORDS.has(normKey(c.text)) && (c.possessorTokens?.length || c.ofTokens?.length || lookupKinshipTerm(c.text))
+                  )
+          const roleWord = roleCarrier?.text ?? roleCarrier?.rawText ?? ''
           const anchor =
             roleCarrier?.possessorTokens?.join(' ') ||
             roleCarrier?.ofTokens?.join(' ') ||
@@ -2652,6 +2707,97 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
             {cs: kb?.commonsense, isWhQuestion: false, sessionState: rawSessionState}
           )
           emitFromSolved(solvedSp, {kind: 'spatial', fallbackRel: 'spatial', sHint: entA, oHint: entB})
+        }
+      }
+    }
+
+    // 3b-tax. Taxonomic Kind-Count Deduction (`Opus Review 18 §3.3`):
+    // "I own a bassoon, two oboes, a harp and three lutes. How many musical instruments do I own?" -> 7
+    if (conclusions.length === 0 && proj.isQuestion && typeof kb?.isKindOf === 'function') {
+      const hmCl = partClausesAll.find(
+        c =>
+          (c.isQuestion || c.form === 'interrogative') &&
+          (c.complements ?? []).some(comp => /^how\s+many\s+/i.test(String(comp.expandedText || comp.text || '').trim()))
+      )
+      if (hmCl) {
+        const hmComp = hmCl.complements.find(comp =>
+          /^how\s+many\s+/i.test(String(comp.expandedText || comp.text || '').trim())
+        )
+        const rawTargetPlural = String(hmComp.expandedText || hmComp.text || '')
+          .replace(/^how\s+many\s+/i, '')
+          .replace(/\s+(?:do|does|did|are|is|have|has|had|can|will)\b.*$/i, '')
+          .trim()
+        const targetToks = rawTargetPlural.split(/\s+/).filter(Boolean)
+        const singWord = w => (typeof kb?.singularOf === 'function' ? kb.singularOf(w) : w.toLowerCase()) || w.toLowerCase()
+        const targetSing = targetToks.length
+          ? [...targetToks.slice(0, -1).map(w => w.toLowerCase()), singWord(targetToks.at(-1).toLowerCase())]
+              .join(' ')
+              .toLowerCase()
+          : ''
+        if (targetSing && targetSing !== 'item' && targetSing !== 'thing') {
+          const declClauses = inlineSetupClauses.filter(
+            c =>
+              !c.isQuestion &&
+              c.form === 'declarative' &&
+              !c.negated &&
+              !c.isEntityDeclaration &&
+              (c.complements?.length ?? 0) >= 1
+          )
+          const matchedItems = []
+          const seenItemSpan = new Set()
+          for (const dc of declClauses) {
+            if (hmCl.verbLemma && dc.verbLemma && dc.verbLemma !== hmCl.verbLemma) continue
+            for (const comp of dc.complements) {
+              if (comp.marker) continue
+              const cText = String(comp.expandedText || comp.text || '').trim()
+              if (!cText) continue
+              const qParsed = parseQuantityPhrase(cText)
+              let count = 1
+              let nounPhrase = cText
+              if (qParsed && Number.isFinite(qParsed.value) && qParsed.value >= 0) {
+                count = qParsed.value
+                nounPhrase = String(qParsed.countNoun || qParsed.itemNoun || cText).trim()
+              } else {
+                const mIndef = /^(?:a|an)\s+(.+)$/i.exec(cText)
+                if (mIndef) {
+                  count = 1
+                  nounPhrase = mIndef[1].trim()
+                }
+              }
+              const npClean = nounPhrase.replace(/^(?:the|a|an)\s+/i, '').trim()
+              const npToks = npClean.split(/\s+/).filter(Boolean)
+              const headSing = npToks.length ? singWord(npToks.at(-1).toLowerCase()) : ''
+              if (!headSing || headSing === targetSing || CLOSED_CLASS_WORDS.has(headSing)) continue
+              const dedupKey = `${dc.sentIdx ?? 0}|${headSing}|${count}`
+              if (seenItemSpan.has(dedupKey)) continue
+              const isMatch =
+                (await kb.isKindOf(headSing, targetSing)) ||
+                (targetToks.length > 1 && (await kb.isKindOf(npClean, targetSing)))
+              if (isMatch) {
+                seenItemSpan.add(dedupKey)
+                matchedItems.push({label: npClean, head: headSing, count})
+              }
+            }
+          }
+          if (matchedItems.length >= 1) {
+            const total = matchedItems.reduce((s, it) => s + it.count, 0)
+            const breakdown = matchedItems.map(it => `${it.count} ${it.head}`).join(' + ')
+            addConc({
+              id: `wm.c${conclusions.length + 1}`,
+              kind: 'arithmetic',
+              verdict: 'value',
+              subject: hmCl.subjectNP?.rawText || 'visitor',
+              rel: 'count_of',
+              object: rawTargetPlural,
+              answer: String(total),
+              diff: total,
+              scope: 'told',
+              summary: `count ${rawTargetPlural} ${total}`,
+              explanation: `${total} ${rawTargetPlural} (${breakdown}).`,
+              sources: ['session', 'knowledge'],
+              premises: matchedItems.map(it => `${it.count} ${it.label}`)
+            })
+          }
         }
       }
     }

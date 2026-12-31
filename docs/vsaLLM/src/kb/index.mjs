@@ -210,7 +210,7 @@ export const PRICE_POLE_IDS = Object.freeze({
 export const GRAPH_OBJECTIVE_SENSE_IDS = Object.freeze({
   min_weight: ['k.words.weight.noun.1', 'k.words.cost.noun.1', 'k.words.cost.noun.3'],
   direct_edge: ['k.words.directly.adverb.2', 'k.words.adjacent.adjective.3'],
-  reachable_path: ['k.words.path.noun.3', 'k.words.route.noun.1'],
+  reachable_path: ['k.words.path.noun.3', 'k.words.route.noun.1', 'k.words.way.noun.3'],
   neighbor_degree: ['k.words.degree.noun.1', 'k.words.neighbor.noun.2', 'k.words.neighbour.noun.2'],
   step_unit: ['k.words.step.noun.1', 'k.words.step.noun.2']
 })
@@ -399,17 +399,16 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       candidates.push({source: normPreferred, domain: primary.domain || normPreferred.slice(10), res: primary, orderIdx: -1})
     }
 
-    let anyTransient = primary?.status === 'pending' || primary?.status === 'unavailable'
+    let anyTransient = Boolean(primary?.status === 'pending' || primary?.status === 'unavailable' || primary?.degraded)
     const otherDomains = ENCYCLOPEDIC_DOMAINS.filter(d => d !== normPreferred)
     const otherResults = await Promise.all(otherDomains.map(d => find(qClean, d)))
     for (let i = 0; i < otherDomains.length; i++) {
       const src = otherDomains[i]
       const r = otherResults[i]
-      if (r?.status === 'pending' || r?.status === 'unavailable') {
+      if (r?.status === 'pending' || r?.status === 'unavailable' || r?.degraded) {
         anyTransient = true
-        continue
       }
-      if (r?.status === 'found' && r.records?.length) {
+      if (r?.status === 'found' && r.records?.length && r?.status !== 'unavailable') {
         candidates.push({source: src, domain: r.domain || src.slice(10), res: r, orderIdx: i})
       }
     }
@@ -419,6 +418,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       return {
         ...primary,
         status,
+        ...(anyTransient ? {degraded: true} : {}),
         requestedSource: normPreferred,
         source: normPreferred,
         resolvedDomain: normPreferred.slice(10),
@@ -450,6 +450,7 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     }))
     return {
       ...win.res,
+      ...(anyTransient ? {degraded: true} : {}),
       requestedSource: normPreferred,
       source: win.source,
       resolvedDomain: win.domain,
@@ -1880,17 +1881,14 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
           activeRecords = exactNamePlaces
         }
         if (['kb.population', 'kb.capital', 'kb.currency', 'kb.continent', 'kb.country'].includes(normField)) {
-          const isCountryRecord = r =>
+          // Strict sovereign-country guard (Opus Review 18 §2.1):
+          // Only authoritative `k.geo.country` / `k.city-records.country` (or `independent === 'true'`) with exact name match
+          // qualify as a sovereign country. Never let `k.encyclopedia.entity` (e.g. Berlin as state) masquerade as one!
+          const isAuthoritativeCountryRecord = r =>
             r.type === 'k.geo.country' ||
             r.type === 'k.city-records.country' ||
-            r.fields?.kind === 'country' ||
-            Boolean(r.fields?.capital || r.fields?.capital_source || r.fields?.independent === 'true')
-          let countryRecs = activeRecords.filter(isCountryRecord)
-          if (
-            countryRecs.some(r => r.type === 'k.geo.country' || r.type === 'k.city-records.country')
-          ) {
-            countryRecs = countryRecs.filter(r => !isEncyclopediaPlace(r))
-          }
+            r.fields?.independent === 'true'
+          let countryRecs = activeRecords.filter(isAuthoritativeCountryRecord)
           if (countryRecs.length > 0) {
             if (normField === 'kb.country') {
               const sovRec = countryRecs.find(r => r.fields?.continent || r.fields?.region || r.fields?.formal) || countryRecs[0]
@@ -1902,14 +1900,33 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
                   if (srcItem) sovCitations.add(String(srcItem))
                 }
               }
+              // Dual reading for multi-city countries whose capital shares the country's name (e.g. Luxembourg, Djibouti — Opus §2.1)
+              const hasExactCityRec = (batchResult.records ?? []).some(
+                r =>
+                  (r.type === 'k.geo.city' || r.type === 'k.city-records.city') &&
+                  normalizeTerm(r.fields?.name) === normQuery &&
+                  normalizeTerm(r.fields?.country) === normQuery
+              )
+              const hasOtherCityInCountry = (batchResult.records ?? []).some(
+                r =>
+                  (r.type === 'k.geo.city' || r.type === 'k.city-records.city') &&
+                  normalizeTerm(r.fields?.country) === normQuery &&
+                  normalizeTerm(r.fields?.name) &&
+                  normalizeTerm(r.fields?.name) !== normQuery
+              )
+              const dualCityClause =
+                hasExactCityRec && hasOtherCityInCountry
+                  ? `; the city of ${sovName} is its capital.`
+                  : '.'
               return {
                 status: 'found',
                 field: normField,
                 subject: queryTerm,
                 isSovereignCountry: true,
+                ...(hasExactCityRec && hasOtherCityInCountry ? {dualReadingCityCapital: true} : {}),
                 values: [sovName],
                 citations: [...sovCitations],
-                body: sovCont ? `${sovName} is a sovereign country in ${sovCont}.` : `${sovName} is a sovereign country.`
+                body: sovCont ? `${sovName} is a sovereign country in ${sovCont}${dualCityClause}` : `${sovName} is a sovereign country${dualCityClause}`
               }
             }
             activeRecords = countryRecs
@@ -3023,73 +3040,95 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       return {matchedSlots: [], candidateKeys: []}
     }
 
-    // Collect distinct non-meta schema keys actually present (non-empty) on the matched records
-    const keySet = new Set()
+    // Collect distinct non-meta schema keys actually populated on the matched records,
+    // PLUS full known SOPLang schema slots for each matched record's `type` (Astra Review 18 §4.1),
+    // so asking `"place of death"` for Kafka (missing `death_place`, populated `birth_place`) abstains
+    // instead of falling through bare `"place"` into `birth_place`!
+    const populatedKeySet = new Set()
+    const fullSchemaKeySet = new Set()
+    const seenTypes = new Set()
     for (const rec of batchResult.records) {
+      if (rec?.type && !seenTypes.has(rec.type)) {
+        seenTypes.add(rec.type)
+        const schemaKeys = typeof cat?.getTypeSlots === 'function' ? cat.getTypeSlots(rec.type) : []
+        for (const sk of schemaKeys) {
+          if (!SCHEMA_META_KEYS.has(sk) && !sk.endsWith('_source')) fullSchemaKeySet.add(sk)
+        }
+      }
       const fields = rec?.fields ?? {}
       for (const [k, v] of Object.entries(fields)) {
         if (v === '' || v === null || v === undefined) continue
         if (SCHEMA_META_KEYS.has(k) || k.endsWith('_source')) continue
-        keySet.add(k)
+        populatedKeySet.add(k)
+        fullSchemaKeySet.add(k)
       }
     }
-    if (!keySet.size) {
+    if (!populatedKeySet.size && !fullSchemaKeySet.size) {
       return {matchedSlots: [], candidateKeys: []}
     }
 
-    const slotInfos = []
-    for (const key of keySet) {
-      const rawTokens = key
-        .split(/[_\-.]+/)
-        .map(t => normalizeTerm(t))
-        .filter(Boolean)
-      const contentTokens = rawTokens.filter(t => !grammar.CLOSED_CLASS_WORDS.has(t))
-      if (!contentTokens.length) continue
-      const tokenForms = contentTokens.map(t => expandLemmaForms(t))
-      const matchedMask = tokenForms.map(forms => {
-        for (const f of forms) {
-          if (qConceptForms.has(f)) return true
-        }
-        return false
-      })
-      const matchedCount = matchedMask.filter(Boolean).length
-      slotInfos.push({
-        key,
-        contentTokens,
-        tokenForms,
-        matchedMask,
-        matchedCount,
-        allMatched: matchedCount === contentTokens.length,
-        headMatched: matchedMask[matchedMask.length - 1]
-      })
+    const buildSlotInfos = keys => {
+      const infos = []
+      for (const key of keys) {
+        const rawTokens = key
+          .split(/[_\-.]+/)
+          .map(t => normalizeTerm(t))
+          .filter(Boolean)
+        const contentTokens = rawTokens.filter(t => !grammar.CLOSED_CLASS_WORDS.has(t))
+        if (!contentTokens.length) continue
+        const tokenForms = contentTokens.map(t => expandLemmaForms(t))
+        const matchedMask = tokenForms.map(forms => {
+          for (const f of forms) {
+            if (qConceptForms.has(f)) return true
+          }
+          return false
+        })
+        const matchedCount = matchedMask.filter(Boolean).length
+        infos.push({
+          key,
+          contentTokens,
+          tokenForms,
+          matchedMask,
+          matchedCount,
+          allMatched: matchedCount === contentTokens.length,
+          headMatched: matchedMask[matchedMask.length - 1],
+          populated: populatedKeySet.has(key)
+        })
+      }
+      return infos
     }
 
-    // Pass 1: exact full-slot matches (all content tokens of the schema key match question concepts)
-    const exactMatches = slotInfos
+    // Pass 1 (Full SOPLang Schema Check): exact full-slot matches across ALL known slots of the record's type!
+    const allSchemaSlotInfos = buildSlotInfos(fullSchemaKeySet)
+    const exactSchemaMatches = allSchemaSlotInfos
       .filter(s => s.allMatched)
       .sort((a, b) => b.contentTokens.length - a.contentTokens.length || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
-    if (exactMatches.length > 0) {
-      const topLen = exactMatches[0].contentTokens.length
-      const winners = exactMatches.filter(s => s.contentTokens.length === topLen)
+    if (exactSchemaMatches.length > 0) {
+      const topLen = exactSchemaMatches[0].contentTokens.length
+      const topWinners = exactSchemaMatches.filter(s => s.contentTokens.length === topLen)
+      const populatedWinners = topWinners.filter(s => s.populated)
+      if (!populatedWinners.length) {
+        // Explicit qualifier matched a real SOPLang slot (e.g. `death_place`) that is NOT populated on these records!
+        return {matchedSlots: [], candidateKeys: [], missingPopulatedSlot: topWinners[0].key}
+      }
       return {
-        matchedSlots: winners.map(w => ({key: w.key, score: 10 + w.contentTokens.length, matchType: 'exact-schema-slot'})),
-        candidateKeys: winners.map(w => w.key)
+        matchedSlots: populatedWinners.map(w => ({key: w.key, score: 10 + w.contentTokens.length, matchType: 'exact-schema-slot'})),
+        candidateKeys: populatedWinners.map(w => w.key)
       }
     }
 
-    // Pass 2: multi-token head-noun match ONLY when a single unique schema slot owns that matched head token
-    const headCandidates = slotInfos.filter(s => s.contentTokens.length > 1 && s.headMatched)
-    if (headCandidates.length > 0) {
+    // Pass 2: multi-token head-noun match ONLY when a single unique schema slot (populated OR unpopulated) owns that head token!
+    const allHeadCandidates = allSchemaSlotInfos.filter(s => s.contentTokens.length > 1 && s.headMatched)
+    if (allHeadCandidates.length > 0) {
       const headGroups = new Map()
-      for (const s of headCandidates) {
+      for (const s of allHeadCandidates) {
         const headTok = s.contentTokens[s.contentTokens.length - 1]
         if (!headGroups.has(headTok)) headGroups.set(headTok, [])
         headGroups.get(headTok).push(s)
       }
-      // Keep only head tokens owned by a SINGLE slot (reject ambiguous bare `place`/`year`/`date` when multiple slots share it!)
       const uniqueWinners = []
       for (const group of headGroups.values()) {
-        if (group.length === 1) uniqueWinners.push(group[0])
+        if (group.length === 1 && group[0].populated) uniqueWinners.push(group[0])
       }
       if (uniqueWinners.length === 1) {
         const w = uniqueWinners[0]
@@ -3099,6 +3138,8 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         }
       }
     }
+
+    const slotInfos = allSchemaSlotInfos.filter(s => s.populated)
 
     // Pass 3: 1-hop WordNet synonym match from question concepts to schema slot tokens
     const qSynForms = new Set()

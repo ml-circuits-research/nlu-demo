@@ -381,9 +381,11 @@ export function previewProgramOnInput(
         callFrames
       }
     }
+    const isStackOverflow = err instanceof RangeError && /call stack/i.test(String(err.message ?? ''))
+    const isInterrupted = isStackOverflow || err.code === 'step_budget_exceeded' || err.code === 'call_depth_exceeded'
     return {
-      status: err.code === 'step_budget_exceeded' || err.code === 'call_depth_exceeded' ? 'interrupted' : 'runtime_error',
-      errorCode: err.code || 'runtime_error',
+      status: isInterrupted ? 'interrupted' : 'runtime_error',
+      errorCode: isStackOverflow ? 'call_depth_exceeded' : err.code || 'runtime_error',
       errorMessage: err.message || String(err),
       failedNodeId: err.nodeId ?? null,
       holes: [],

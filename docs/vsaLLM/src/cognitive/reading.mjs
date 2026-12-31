@@ -3056,6 +3056,7 @@ function collectSentenceTokenStreams(partReading) {
 export function extractDeclaredEntitiesFromReading(partReading) {
   const declared = []
   const declaredSentIndices = new Set()
+  let isCompleteDeclaration = false
   const addEntity = raw => {
     const clean = String(raw ?? '')
       .replace(/^(?:the|a|an)\s+/i, '')
@@ -3126,6 +3127,13 @@ export function extractDeclaredEntitiesFromReading(partReading) {
             }
           }
           declaredSentIndices.add(s.sentIdx)
+          // Presentational framing ("Here is a network of the towns A, B, C and D.") introduces a complete network
+          // unless hedged as partial ("some of", "including", "partial", "among", "subset").
+          const prefixLow = toks.slice(0, startIdx).map(t => t.low)
+          const hasPartialHedge = prefixLow.some(w =>
+            ['some', 'including', 'partial', 'among', 'subset', 'several', 'few'].includes(w)
+          )
+          if (!hasPartialHedge) isCompleteDeclaration = true
           continue
         }
       }
@@ -3196,7 +3204,7 @@ export function extractDeclaredEntitiesFromReading(partReading) {
     }
   }
 
-  return {declaredEntities: declared, declaredSentIndices}
+  return {declaredEntities: declared, declaredSentIndices, isCompleteDeclaration}
 }
 
 // Project structured numbers, currencies (`$12`), hyphenated capacities (`120-page`), percentages (`80%`),
@@ -3842,6 +3850,7 @@ export function projectPartReading(partReading) {
       contentLemmas: [],
       contentWords: [],
       declaredEntities: [],
+      isCompleteDeclaration: false,
       sentences: [],
       clauses: [],
       numbers: [],
@@ -3857,7 +3866,7 @@ export function projectPartReading(partReading) {
   const sentenceAct = detectSentenceActUncached(partReading)
   const hasDesignator = partHasEntityDesignatorUncached(partReading)
   const clauses = extractReadingClausesUncached(partReading)
-  const {declaredEntities, declaredSentIndices} = extractDeclaredEntitiesFromReading(partReading)
+  const {declaredEntities, declaredSentIndices, isCompleteDeclaration} = extractDeclaredEntitiesFromReading(partReading)
   const rawSents = collectSentenceTokenStreams(partReading)
   const {relationalPair, embeddedClaim} = extractFramingAndRelationalTargetUncached(partReading, clauses)
   const embeddedKinship = extractEmbeddedKinshipRelationsUncached(partReading)
@@ -4173,10 +4182,16 @@ export function projectPartReading(partReading) {
     clauses.some(c => !c.isQuestion && !c.isEntityDeclaration && c.form === 'declarative')
 
   const partSalt = allPartLowTokens.filter(Boolean).join(' ')
-  const hasAnyFarewellCue =
-    sentences.some(s => Boolean(s.hasFarewellCue)) ||
-    allPartLowTokens.some(w => FAREWELL_PARTICLES.has(w)) ||
-    FAREWELL_PHRASES.some(ph => hasPhraseSeq(allPartLowTokens, ph) >= 0)
+  const hasSingleWordFarewell = allPartLowTokens.some(w => FAREWELL_PARTICLES.has(w))
+  const hasMultiWordFarewellPhrase = FAREWELL_PHRASES.some(ph => hasPhraseSeq(allPartLowTokens, ph) >= 0)
+  // Astra Review 18 §4.5: A multi-word phrase like `"take care"` or `"see you"` inside a declarative
+  // clause with an explicit subject (e.g. `"I take care of my father."`, `"I see you in the mirror."`) is NOT a farewell!
+  // Real verbal farewells (`"Take care!"`, `"See you tomorrow!"`) are subjectless imperative clauses.
+  const phraseInsideContentClause =
+    !hasSingleWordFarewell &&
+    hasMultiWordFarewellPhrase &&
+    clauses.some(c => c.form === 'declarative' && Boolean(c.subjectNP?.rawText))
+  const hasAnyFarewellCue = hasSingleWordFarewell || (hasMultiWordFarewellPhrase && !phraseInsideContentClause)
   const farewellIncompatibleReason = hasAnyFarewellCue
     ? isQuestion
       ? 'interrogative_clause_with_farewell'
@@ -4221,6 +4236,7 @@ export function projectPartReading(partReading) {
     quoteFrame: Object.freeze(quoteFrame),
     embeddedKinship: Object.freeze(embeddedKinship),
     declaredEntities: Object.freeze(declaredEntities),
+    isCompleteDeclaration: Boolean(isCompleteDeclaration),
     sentences: Object.freeze(sentences),
     clauses: Object.freeze(clauses),
     numbers: Object.freeze(allNumbers),

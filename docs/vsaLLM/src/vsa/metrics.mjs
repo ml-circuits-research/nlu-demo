@@ -264,7 +264,8 @@ export function computeStepMetrics({
   reading = [],
   focus = null,
   workingMemory = null,
-  dim = 1024
+  dim = 1024,
+  valueEstimate = null
 } = {}) {
   const beta = Math.sqrt(dim)
   const opHead = computeHeadMetrics(logits, {selectedId: String(op), inputWires: null, beta})
@@ -359,6 +360,7 @@ export function computeStepMetrics({
     rolePerplexities,
     explanatoryCoverage: cov.explanatoryCoverage,
     coverageDetail: cov,
+    ...(valueEstimate !== null ? {valueEstimate} : {}),
     stepMdl: {
       opBits: opHead.mdlBits,
       roleBits: Number(roleBitsSum.toFixed(4)),
@@ -404,6 +406,9 @@ export function summarizeTurnMetrics(
   const meanEntropy =
     stepMetricsList.reduce((s, m) => s + (m.cleanupEntropy ?? 0), 0) / stepMetricsList.length
   const totalMdlBits = stepMetricsList.reduce((s, m) => s + (m.stepMdl?.totalBits ?? 0), 0)
+  const valEstList = stepMetricsList
+    .map(m => m.valueEstimate)
+    .filter(v => typeof v === 'number' && Number.isFinite(v))
 
   let turnCov
   if (Array.isArray(partCoverages) && partCoverages.length > 0) {
@@ -438,6 +443,9 @@ export function summarizeTurnMetrics(
     cleanupEntropy: Number(meanEntropy.toFixed(6)),
     explanatoryCoverage: turnCov.explanatoryCoverage,
     coverageDetail: turnCov,
+    ...(valEstList.length
+      ? {meanValueEstimate: Number((valEstList.reduce((a, b) => a + b, 0) / valEstList.length).toFixed(6))}
+      : {}),
     totalMdlBits: Number(totalMdlBits.toFixed(4))
   }
 }

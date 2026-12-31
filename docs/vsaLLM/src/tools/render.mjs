@@ -234,6 +234,16 @@ export function executeReasonRender(call, {reasonState, workingMemory, resolveWi
     }
     const fact = (workingMemory?.facts ?? []).find(f => f.id === targetId)
     if (fact) {
+      // Opus Review 18 §2.3: Never leak a booking slot (`Booking: <name>`) from a `reason-render` turn!
+      if (fact.role === 'booking' || fact.isBookingSlot || String(fact.subject ?? '').toLowerCase() === 'booking') {
+        const altConc = (workingMemory?.conclusions ?? []).find(Boolean)
+        if (altConc) return renderWorkingMemoryConclusion(altConc, format, focus)
+        return {
+          status: 'rejected',
+          reason: 'booking-fact-not-renderable-by-reason-render',
+          origin: 'tool.reason-render'
+        }
+      }
       const neg = fact.polarity === 'neg' ? 'not ' : ''
       const valText =
         fact.numValue !== undefined && fact.unit

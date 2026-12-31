@@ -381,14 +381,18 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
       let slotMatch = await kb.matchRecordSchemaSlots(activeBatch, qCtx.proj, {
         entityTerms: [batch.query, batch.matched]
       })
-      // If the highest-priority domain hit lacked a matching slot (e.g., color `gold` in `basics`
-      // vs chemical element `gold` in `general`), inspect `alternateHits` from cross-domain lookup!
-      if (!slotMatch?.candidateKeys?.length && Array.isArray(batch.alternateHits) && batch.alternateHits.length > 0) {
+      const primaryIsExact = slotMatch?.matchedSlots?.[0]?.matchType === 'exact-schema-slot'
+      // Inspect `alternateHits` from cross-domain lookup whenever the primary domain missed OR had only a non-exact match (Astra §4.1)!
+      if ((!slotMatch?.candidateKeys?.length || !primaryIsExact) && Array.isArray(batch.alternateHits) && batch.alternateHits.length > 0) {
         for (const alt of batch.alternateHits) {
           const altMatch = await kb.matchRecordSchemaSlots(alt, qCtx.proj, {
             entityTerms: [batch.query, alt.matched]
           })
-          if (altMatch?.candidateKeys?.length) {
+          const altIsExact = altMatch?.matchedSlots?.[0]?.matchType === 'exact-schema-slot'
+          if (
+            altMatch?.candidateKeys?.length &&
+            (!slotMatch?.candidateKeys?.length || (!primaryIsExact && altIsExact))
+          ) {
             slotMatch = altMatch
             const prevSrc = activeBatch.source || ''
             activeBatch = {...alt, query: batch.query}
@@ -400,7 +404,7 @@ export async function executeKnowledgeGet(call, {kb, batchStore, reading = [], s
                 evidence: 'strong:cross-domain-schema-slot-match'
               })
             }
-            break
+            if (altIsExact) break
           }
         }
       }

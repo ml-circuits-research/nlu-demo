@@ -241,6 +241,14 @@ export function createBrowserCatalog({
   const inflightBuckets = new Map()
   const memo = new Map()
   const allowedLazyDomains = new Set(supportedDomains)
+  const typeSlotsMap = new Map()
+  const seedTypeSlots = src => {
+    if (!src || typeof src !== 'object') return
+    for (const [tName, list] of Object.entries(src)) {
+      if (Array.isArray(list)) typeSlotsMap.set(tName, [...list])
+    }
+  }
+  seedTypeSlots(manifest?.typeSlots)
 
   const metrics = {
     indexFetches: 0,
@@ -294,6 +302,7 @@ export function createBrowserCatalog({
           const parsed = await res.json()
           if (parsed && typeof parsed === 'object' && parsed.domains) {
             activeManifest = parsed
+            seedTypeSlots(parsed.typeSlots)
           }
         }
       } catch {
@@ -503,12 +512,18 @@ export function createBrowserCatalog({
       const {res: v2Res, failed: bucketFailed} = await queryV2Domain(meta.index, term)
       if (bucketFailed) shardFailed = true
       if (v2Res.status === 'found') {
-        if (!shardFailed) memo.set(cacheKey, v2Res)
+        if (shardFailed) {
+          return {...v2Res, degraded: true}
+        }
+        memo.set(cacheKey, v2Res)
         return v2Res
       }
     } else if (meta.kind === 'v1') {
       const shardRes = queryCompiledV1Shard(meta.shard, term)
       if (shardRes.status === 'found') {
+        if (shardFailed) {
+          return {...shardRes, degraded: true}
+        }
         memo.set(cacheKey, shardRes)
         return shardRes
       }
@@ -611,6 +626,10 @@ export function createBrowserCatalog({
       loadedV2Buckets: [...compiledV2Buckets.keys()]
     }),
     find,
+    getTypeSlots(typeName) {
+      if (typeSlotsMap.has(typeName)) return typeSlotsMap.get(typeName)
+      return activeManifest?.typeSlots?.[typeName] ?? []
+    },
     close() {
       compiledV1Shards.clear()
       compiledV2Indexes.clear()

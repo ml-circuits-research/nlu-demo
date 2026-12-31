@@ -13,6 +13,7 @@ import {
 } from '../cognitive/reading.mjs'
 import {
   activeDeclaredEntities,
+  activeCompleteDeclaredNetwork,
   readUnifiedToldFacts,
   projectPremisesFromToldFacts
 } from '../cognitive/state.mjs'
@@ -396,6 +397,7 @@ export async function executeSelectedTool(
       const assertProj = Array.isArray(reading) && reading.length > 0 ? projectPartReading(reading) : null
       const committedDeclaredEntities =
         assertProj?.declaredEntities?.length > 0 ? [...assertProj.declaredEntities] : []
+      const committedCompleteDeclaration = Boolean(assertProj?.isCompleteDeclaration)
       const committedStorySentences = assertProj
         ? assertProj.sentences.filter(s => !s.isQuestion && !s.isEntityDeclaration && !(s.negatedSpatialEdges?.length > 0))
         : []
@@ -413,6 +415,7 @@ export async function executeSelectedTool(
           count: committedDeclaredEntities.length,
           items: [],
           committedDeclaredEntities,
+          committedCompleteDeclaration,
           origin: 'tool.reason-assert'
         }
         break
@@ -529,6 +532,7 @@ export async function executeSelectedTool(
           duplicate: anyDuplicate && addedPremises.length <= 1,
           items: addedPremises,
           ...(committedDeclaredEntities.length ? {committedDeclaredEntities} : {}),
+          ...(committedCompleteDeclaration ? {committedCompleteDeclaration} : {}),
           ...(committedStorySentences.length ? {committedStorySentences} : {}),
           ...(retractedFactIds.length ? {retractedFactIds} : {}),
           originalHints: {
@@ -585,6 +589,10 @@ export async function executeSelectedTool(
       const declNodes =
         workingMemory?.declaredNodes ??
         activeDeclaredEntities(sessionState, proj.declaredEntities)
+      const isCompleteDecl = Boolean(
+        workingMemory?.completeDeclaredNetwork ||
+        activeCompleteDeclaredNetwork(sessionState, proj.isCompleteDeclaration)
+      )
       let queryReasonState = rs
       if (Array.isArray(resolvedQuery.inlineKinshipPremises) && resolvedQuery.inlineKinshipPremises.length > 0) {
         for (const ikp of resolvedQuery.inlineKinshipPremises) {
@@ -610,7 +618,8 @@ export async function executeSelectedTool(
             ? {
                 graphObjective: resolvedQuery.graphObjective || '',
                 explicitStepsUnit: Boolean(resolvedQuery.explicitStepsUnit),
-                declaredNodes: declNodes
+                declaredNodes: declNodes,
+                closedWorld: isCompleteDecl
               }
             : {}),
           nestedBeliefAgents: resolvedQuery.nestedBeliefAgents ?? null,

@@ -291,7 +291,8 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
           active: true,
           supersededBy: null,
           originTool: call?.type || 'tool.reason-assert',
-          declaredEntities: [...out.committedDeclaredEntities]
+          declaredEntities: [...out.committedDeclaredEntities],
+          isCompleteDeclaration: Boolean(out.committedCompleteDeclaration)
         })
       }
     }

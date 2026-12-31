@@ -873,13 +873,23 @@ async function resolveSyntacticToldFact({
   if (subjInfo.isAssistant && resolvedSubject !== subjectHint) {
     resolutions.push({slot: 'subject', from: subjectHint, to: 'assistant', evidence: 'strong:second-person-possessive-or-pronoun'})
   }
+  const subjLastWord = lower(clause.subjectNP?.rawText ?? '').split(/\s+/).at(-1) || ''
+  const isExplicitNamingContext =
+    resolvedField === 'name' &&
+    !resolvedRole &&
+    (subjInfo.attributeField === 'name' ||
+      ['call', 'name', 'rename'].includes(clause.verbLemma || '') ||
+      (subjLastWord === 'name' && ['be', ''].includes(clause.verbLemma || '')) ||
+      ((subjInfo.isAssistant || resolvedSubject === 'assistant') &&
+        fieldHint === 'name' &&
+        ['call', 'name', 'rename', 'let'].includes(clause.verbLemma || '')))
   if (matchedExisting?.field) {
     // Preserve the exact field name of the slot being corrected so recall on that field sees the update!
     if (resolvedField !== matchedExisting.field) {
       resolutions.push({slot: 'field', from: resolvedField, to: matchedExisting.field, evidence: 'strong:match-corrected-slot-field'})
       resolvedField = matchedExisting.field
     }
-  } else if (sem.category && sem.category !== 'other' && sem.category !== 'unknown') {
+  } else if (!isExplicitNamingContext && sem.category && sem.category !== 'other' && sem.category !== 'unknown') {
     const allowed = new Set(sem.compatibleFields ?? [])
     if (!resolvedField || !allowed.has(resolvedField)) {
       const nextField = sem.field || [...allowed][0] || resolvedField
@@ -895,6 +905,7 @@ async function resolveSyntacticToldFact({
   if (
     resolvedField === 'name' &&
     !resolvedRole &&
+    !isExplicitNamingContext &&
     subjInfo.attributeField !== 'name' &&
     !clause.isFragment &&
     !['be', 'call', 'name'].includes(clause.verbLemma || '')
@@ -1114,10 +1125,20 @@ async function extractBookingSlotCandidatesFromProjection(proj, clauses, kb, ses
     proj.nominalMentions.some(m => ['in', 'near', 'around', 'at'].includes(m.marker) && m.isProper)
   const hasLocAnaphor = proj.anaphorMentions.some(a => a.word === 'there' || a.word === 'here')
   const standaloneSent = proj.sentences.find(s => Boolean(s.standaloneClock))
+  // Opus Review 18 §2.3: Never extract booking slots from entity-declaration / graph-network statements!
+  if ((proj.declaredEntities?.length ?? 0) > 0) return []
+  if (clauses.some(c => c.predicate?.rel === 'connected_to')) return []
+
   const isBookingFrame =
     hasActiveBooking ||
     hasBookingVerb ||
-    hasVenueMention ||
+    (hasVenueMention &&
+      (hasFirstOrSecondPerson ||
+        hasProspectiveCue ||
+        hasFoodOrOriginMention ||
+        hasPriceOrStarMention ||
+        proj.sentenceAct === 'imperative' ||
+        proj.sentences.some(s => s.hasPlease))) ||
     hasIndefiniteSearchTarget ||
     (hasDiningVerb && (proj.clocks.length > 0 || hasCompassAreaMention || hasLocAnaphor)) ||
     (hasFoodOrOriginMention &&
@@ -1635,11 +1656,34 @@ export async function executeSessionRemember(
   {sessionState, workingMemory = null, wireById = null, resolveWireText, turnIndex = 0, reading = [], kb = null}
 ) {
   // Guard against storing interrogative clauses ("How many tortoises do I keep?" must NEVER overwrite "two tortoises")!
-  if (Array.isArray(reading) && reading.length > 0 && isInterrogativePartReading(reading)) {
-    return {
-      status: 'rejected',
-      reason: 'interrogative-clause-cannot-be-stored',
-      origin: 'tool.session-remember'
+  // Opus Review 18 §3.3: Also guard multi-sentence parts that end in a question ("I own a bassoon... How many musical instruments do I own?")
+  // unless responding to an open assistant question.
+  const selectedWmFactEarly =
+    resolveSelectedWmFact(call.args?.value, workingMemory, wireById) ??
+    resolveSelectedWmFact(call.args?.role, workingMemory, wireById)
+  // Opus Review 18 §3.3: Block storing visitor `quantity`/`hobby`/list items inside a question-ending message
+  // (e.g. `"I own a bassoon, two oboes, a harp and three lutes. How many musical instruments do I own?"`),
+  // while still permitting booking slot updates, hedged declarative corrections, and explicit 3rd-person role facts
+  // (`"My aunt Greta is a nurse. What is Greta's job?"`)!
+  const hasExplicitThirdPersonRole =
+    Boolean(call.args?.role && call.args.role !== 'arg.none') &&
+    !['visitor', 'user', 'assistant'].includes(String(resolveWireText(call.args?.role) || '').toLowerCase())
+  if (
+    Array.isArray(reading) &&
+    reading.length > 0 &&
+    !selectedWmFactEarly?.isBookingSlot &&
+    !hasExplicitThirdPersonRole
+  ) {
+    const projGuard = projectPartReading(reading)
+    if (
+      isInterrogativePartReading(reading) ||
+      (projGuard.isQuestion && !projGuard.startsHedgedDeclarative && !sessionState?.openQuestion)
+    ) {
+      return {
+        status: 'rejected',
+        reason: 'interrogative-clause-cannot-be-stored',
+        origin: 'tool.session-remember'
+      }
     }
   }
   const subjectHint = strip(call.args?.subject ?? 'party.user', 'party.') || 'user'

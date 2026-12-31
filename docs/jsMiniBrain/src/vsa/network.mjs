@@ -355,7 +355,7 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
           keys[at] = mat('keys', x)
         }
 
-        const {op, logits, chosen, scores, missing} = write(state, keys, rep)
+        const {op, logits, chosen, scores, missing} = write(state, keys, rep, contextMeta.sampling ?? null)
         const metrics = computeStepMetrics({
           config,
           op,

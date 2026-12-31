@@ -370,6 +370,22 @@ export function addProgramNativeNode(
   return {ok: true, prog: next, createdId: id}
 }
 
+function cloneJsonSafe(val, seen = new WeakSet()) {
+  if (val === null || val === undefined) return val
+  const t = typeof val
+  if (t === 'function') return '[Function]'
+  if (t !== 'object') return val
+  if (seen.has(val)) return '[Circular]'
+  seen.add(val)
+  if (Array.isArray(val)) return val.map(x => cloneJsonSafe(x, seen))
+  const out = {}
+  for (const [k, v] of Object.entries(val)) {
+    if (typeof v === 'function') continue
+    out[k] = cloneJsonSafe(v, seen)
+  }
+  return out
+}
+
 export function cloneProgramGraph(prog) {
   return {
     ...prog,
@@ -377,7 +393,7 @@ export function cloneProgramGraph(prog) {
     params: (prog.params ?? []).map(p => ({...p})),
     nodes: (prog.nodes ?? []).map(n => ({...n, args: {...n.args}})),
     literals: {...(prog.literals ?? {})},
-    lastCheck: prog.lastCheck ? structuredClone(prog.lastCheck) : null
+    lastCheck: prog.lastCheck ? cloneJsonSafe(prog.lastCheck) : null
   }
 }
 

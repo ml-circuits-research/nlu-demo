@@ -62,7 +62,7 @@ function solveGraphConnectivity({factList, declaredEntities, query, dispOf, clos
   }
 
   const bothInGraph = nodes.has(src) && nodes.has(dst)
-  const isCompleteGraphForPath = !capped && ((closedWorld && bothInGraph) || (declaredSet.size >= 2 && declaredSet.has(src) && declaredSet.has(dst)))
+  const isCompleteGraphForPath = !capped && closedWorld && bothInGraph
   const directArc = (adj.get(src) ?? []).find(x => x.to === dst && !blocked.has(`${src}|${dst}`)) || null
   const negDirect = cNeg || null
   const hopRes = shortestGraphPath(adj, null, src, dst, blocked, nodes, false)
@@ -124,7 +124,7 @@ function solveGraphConnectivity({factList, declaredEntities, query, dispOf, clos
     if (explicitPath || query.pred === 'reachable') {
       return {unknown: false, doubts: [], conclusions: [makeConc('dc.reach.yes', 'reachable', [src, dst], [dispSrc, dispDst], 'true', 'yes', {graphMode: 'reachable_path', hopCount: hopRes.hops, path: dispPath, via: dispVia, premiseIds: pIds, ruleId: 'schema.reachable_transitive', proofSteps: steps})]}
     }
-    const isDirectFalse = (closedWorld && !capped) || Boolean(negDirect)
+    const isDirectFalse = (closedWorld && !capped && bothInGraph) || Boolean(negDirect)
     const dirTruth = isDirectFalse ? 'false' : 'unknown'
     const cReach = makeConc('dc.two.reach', 'reachable', [src, dst], [dispSrc, dispDst], 'true', 'yes', {
       twoReadings: true, directTruth: dirTruth, reachableTruth: 'true', hopCount: hopRes.hops,

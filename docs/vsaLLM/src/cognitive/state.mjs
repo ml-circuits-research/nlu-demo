@@ -239,6 +239,15 @@ export function activeDeclaredEntities(sessionState, extraEntities = []) {
   return out
 }
 
+export function activeCompleteDeclaredNetwork(sessionState, inlineComplete = false) {
+  if (inlineComplete) return true
+  for (const tf of readUnifiedToldFacts(sessionState)) {
+    if (tf.active === false || tf.kind !== 'entities') continue
+    if (tf.isCompleteDeclaration) return true
+  }
+  return false
+}
+
 // Encode current `sessionState` and active open question / focus from `history` into typed state wires.
 export function buildSessionStateWires(sessionState, history, labels) {
   const factsMap = activeSessionFacts(sessionState)

@@ -100,6 +100,11 @@ export function buildWireKeyList(config) {
     ['inferred.summary', 'hasDoubt', 'atom'],
     ['inferred.summary', 'hasOffer', 'atom'],
     ['inferred.summary', 'hasRef', 'atom'],
+    ['inferred.summary', 'by', 'ref'],
+    ['inferred.summary', 'targetRef', 'ref'],
+    ['inferred.summary', 'status', 'atom'],
+    ['inferred.summary', 'openResult', 'atom'],
+    ['wm.conclusion', 'by', 'ref'],
     ['wm.conclusion', 'verdict', 'atom'],
     ['wm.conclusion', 'kind', 'atom'],
     ['wm.conclusion', 'subjRef', 'ref'],
@@ -113,6 +118,7 @@ export function buildWireKeyList(config) {
     ['wm.conclusion', 'tie', 'atom'],
     ['wm.conclusion', 'rank', 'atom'],
     ['wm.conclusion', 'scope', 'atom'],
+    ['wm.fact', 'by', 'ref'],
     ['wm.fact', 'subjRef', 'ref'],
     ['wm.fact', 'objRef', 'ref'],
     ['wm.fact', 'predRef', 'ref'],
@@ -139,6 +145,7 @@ export function buildWireKeyList(config) {
     ['value.quantity', 'left', 'ref'],
     ['value.quantity', 'right', 'ref'],
     ['value.quantity', 'tie', 'atom'],
+    ['wm.doubt', 'by', 'ref'],
     ['wm.doubt', 'kind', 'atom'],
     ['wm.doubt', 'subjRef', 'ref'],
     ['wm.doubt', 'objRef', 'ref'],
@@ -148,6 +155,7 @@ export function buildWireKeyList(config) {
     ['wm.doubt', 'unitDim', 'atom'],
     ['wm.doubt', 'polarity', 'atom'],
     ['wm.doubt', 'rank', 'atom'],
+    ['wm.nothing', 'by', 'ref'],
     ['wm.nothing', 'reason', 'atom'],
     ['wm.nothing', 'subjRef', 'ref'],
     ['wm.nothing', 'objRef', 'ref'],
@@ -157,6 +165,7 @@ export function buildWireKeyList(config) {
     ['wm.nothing', 'unitDim', 'atom'],
     ['wm.nothing', 'polarity', 'atom'],
     ['wm.nothing', 'rank', 'atom'],
+    ['wm.offer', 'by', 'ref'],
     ['wm.offer', 'kind', 'atom'],
     ['wm.offer', 'subjRef', 'ref'],
     ['wm.offer', 'objRef', 'ref'],
@@ -221,6 +230,7 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
   const math = await tensorsFor(wasmBytes, tensors, body)
   const {width, mat, row, norm} = math
   const hasPos = Boolean(tensors['pos.weight'])
+  const hasValueHead = Boolean(tensors['value_head.weight'])
   const beginSequence = sequence(math, {context, reusePrefix})
   const cache = new Map()
 
@@ -270,6 +280,8 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
     vocabSize: vocabList.length,
     archiveByteLength,
     untrained: Boolean(metadata.untrained),
+    enableStepWmRefresh: Boolean(metadata.enableStepWmRefresh),
+    hasValueHead,
     begin(contextMeta = {}) {
       let keys
       let input
@@ -353,6 +365,11 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
         }
 
         const {op, logits, chosen, scores, missing} = write(state, keys, rep)
+        let valueEstimate = null
+        if (hasValueHead) {
+          const valLogit = mat('value_head', state)[0]
+          valueEstimate = Number((1 / (1 + Math.exp(-valLogit))).toFixed(6))
+        }
         const metrics = computeStepMetrics({
           config,
           op,
@@ -364,7 +381,8 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
           reading: contextMeta.reading ?? [],
           focus: contextMeta.focus ?? null,
           workingMemory: contextMeta.workingMemory ?? null,
-          dim: config.dim
+          dim: config.dim,
+          valueEstimate
         })
         const latencyMs = Number((performance.now() - t0).toFixed(3))
 
@@ -378,13 +396,20 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
             call: null,
             stop: false,
             missingSlot: {type: config.ops[op], args: partialArgs, slot},
+            ...(valueEstimate !== null ? {valueEstimate} : {}),
             metrics,
             latencyMs
           }
         }
 
         if (op === 0) {
-          return {call: null, stop: true, metrics, latencyMs}
+          return {
+            call: null,
+            stop: true,
+            ...(valueEstimate !== null ? {valueEstimate} : {}),
+            metrics,
+            latencyMs
+          }
         }
         const args = {}
         chosen.forEach((at, i) => {
@@ -393,6 +418,7 @@ export async function createVsaModel({archiveBytes, wasmBytes = null, config, re
         return {
           call: {type: config.ops[op], args},
           stop: false,
+          ...(valueEstimate !== null ? {valueEstimate} : {}),
           metrics,
           latencyMs
         }

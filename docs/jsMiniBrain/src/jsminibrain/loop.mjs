@@ -762,8 +762,29 @@ export async function runJsMiniBrainTurn({
   codeKb = null,
   config,
   enableDeduction = true,
-  maxDecisions = 64
+  maxDecisions = 64,
+  sampling = null,
+  numCandidates = 1,
+  maxRepairRounds = 0,
+  samplingConfig = null
 }) {
+  if (numCandidates > 1 || maxRepairRounds > 0) {
+    return runJsMiniBrainBestOfKTurn({
+      text,
+      examples,
+      sessionState,
+      history,
+      policy,
+      reader,
+      codeKb,
+      config,
+      enableDeduction,
+      maxDecisions,
+      numCandidates,
+      maxRepairRounds,
+      samplingConfig
+    })
+  }
   const t0 = performance.now()
   const reading = readProgrammingRequest(text, reader, {examples})
   let currentState = {
@@ -782,7 +803,8 @@ export async function runJsMiniBrainTurn({
   const encoded = encodeTurnStateForDecision(config, currentState, reading, wm)
   const stepper = policy.begin({
     inputWires: encoded.allVisibleWires,
-    workingMemory: wm
+    workingMemory: wm,
+    sampling
   })
 
   const decisions = []
@@ -898,6 +920,252 @@ export async function runJsMiniBrainTurn({
     sessionState: nextState,
     history: [...history, exchange],
     exchange
+  }
+}
+
+function scoreCandidateOnVisibleExamples(prog, visibleExamples) {
+  if (!prog || findUnfilledHoles(prog).length > 0 || (prog.functions?.length ?? 0) === 0) {
+    return {
+      complete: false,
+      runnable: false,
+      passedAll: false,
+      passedCount: 0,
+      check: null
+    }
+  }
+  if (!visibleExamples.length) {
+    return {
+      complete: true,
+      runnable: true,
+      passedAll: false,
+      passedCount: 0,
+      check: null
+    }
+  }
+  const chk = runProgramChecks(prog, visibleExamples)
+  const results = chk.exampleResults ?? []
+  const interrupted = results.some(
+    r => r.previewStatus === 'interrupted' || r.nativeStatus === 'interrupted'
+  )
+  const mutated = results.some(r => r.mutatedInput)
+  const anyRuntimeErr = results.some(
+    r => r.previewStatus !== 'ok' || r.nativeStatus !== 'ok'
+  )
+  const runnable = results.length > 0 && !interrupted && !anyRuntimeErr
+  return {
+    complete: true,
+    runnable,
+    passedAll:
+      chk.status === 'all_passed' &&
+      chk.passedCount === visibleExamples.length &&
+      !mutated &&
+      !interrupted,
+    passedCount: chk.passedCount ?? 0,
+    check: chk
+  }
+}
+
+function isBetterCandidate(nextScore, nextTurnRes, curScore, curTurnRes) {
+  if (!curScore) return true
+  if (nextScore.passedAll !== curScore.passedAll) return nextScore.passedAll
+  if (nextScore.passedCount !== curScore.passedCount) return nextScore.passedCount > curScore.passedCount
+  if (nextScore.complete !== curScore.complete) return nextScore.complete
+  if (nextScore.runnable !== curScore.runnable) return nextScore.runnable
+  const nextSub = Boolean(nextTurnRes?.sessionState?.submittedCode)
+  const curSub = Boolean(curTurnRes?.sessionState?.submittedCode)
+  if (nextSub !== curSub) return nextSub
+  return false
+}
+
+// Inference-time policy-sampled Best-of-K candidate rollouts + multi-round `tool.js-run-checks` self-repair.
+// Strictly model-integrity-clean: every edit and check is selected by the learned `jsMiniBrain` policy,
+// and candidates are scored EXCLUSIVELY on the visitor's own visible `examples` (`wm.activeExamples`).
+export async function runJsMiniBrainBestOfKTurn({
+  text,
+  examples = [],
+  sessionState,
+  history = [],
+  policy,
+  reader,
+  codeKb = null,
+  config,
+  enableDeduction = true,
+  maxDecisions = 64,
+  numCandidates = 6,
+  maxRepairRounds = 2,
+  samplingConfig = null
+}) {
+  const t0 = performance.now()
+  const baseSeed = (samplingConfig?.seed ?? 1337) >>> 0
+  const temp = samplingConfig?.temperature ?? 0.22
+  const slotTemp = samplingConfig?.slotTemperature ?? 0.08
+  const topK = samplingConfig?.topK ?? 4
+  const slotTopK = samplingConfig?.slotTopK ?? topK
+  const repairMaxDecisions = samplingConfig?.repairMaxDecisions ?? Math.min(24, maxDecisions)
+
+  const makeRng = seedVal => {
+    let a = seedVal >>> 0
+    return () => {
+      a = (a + 0x6d2b79f5) >>> 0
+      let t = Math.imul(a ^ (a >>> 15), 1 | a)
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+    }
+  }
+
+  const totalK = Math.max(1, numCandidates)
+  let bestTurnRes = null
+  let bestScore = null
+  let bestProg = null
+  let candidatesEvaluated = 0
+  const candidatePrograms = []
+  let visibleExamplesCount = Array.isArray(examples) ? examples.length : 0
+
+  for (let k = 0; k < totalK; k++) {
+    const sampling =
+      k === 0
+        ? null
+        : {
+            temperature: temp,
+            slotTemperature: slotTemp,
+            topK,
+            slotTopK,
+            rng: makeRng((baseSeed + k * 9973) >>> 0)
+          }
+    const candRes = await runJsMiniBrainTurn({
+      text,
+      examples,
+      sessionState,
+      history,
+      policy,
+      reader,
+      codeKb,
+      config,
+      enableDeduction,
+      maxDecisions,
+      sampling
+    })
+    candidatesEvaluated++
+    const activeExamples =
+      candRes.sessionState.examples?.length > 0 ? candRes.sessionState.examples : examples
+    visibleExamplesCount = activeExamples.length
+
+    const candProg =
+      candRes.exchange.finalProgram ??
+      candRes.exchange.firstCompleteProgram ??
+      candRes.sessionState.program
+    if (candProg && findUnfilledHoles(candProg).length === 0 && (candProg.functions?.length ?? 0) > 0) {
+      candidatePrograms.push(cloneProgramGraph(candProg))
+    }
+    const candScore = scoreCandidateOnVisibleExamples(candProg, activeExamples)
+
+    if (isBetterCandidate(candScore, candRes, bestScore, bestTurnRes)) {
+      bestTurnRes = candRes
+      bestScore = candScore
+      bestProg = candProg
+    }
+    if (candScore.passedAll && visibleExamplesCount > 0) {
+      break
+    }
+  }
+
+  let repairRoundsUsed = 0
+  if (
+    maxRepairRounds > 0 &&
+    bestTurnRes &&
+    bestScore &&
+    bestScore.complete &&
+    !bestScore.passedAll &&
+    bestScore.check &&
+    visibleExamplesCount > 0
+  ) {
+    const repairExamples =
+      bestTurnRes.sessionState.examples?.length > 0 ? bestTurnRes.sessionState.examples : examples
+    let currentProg = cloneProgramGraph(bestProg)
+    let currentCheck = bestScore.check
+
+    for (let r = 1; r <= maxRepairRounds; r++) {
+      if (currentCheck.status !== 'failed') break
+      repairRoundsUsed++
+      const seededProg = cloneProgramGraph(currentProg)
+      seededProg.lastCheck = currentCheck
+      const repairState = {
+        ...sessionState,
+        program: seededProg,
+        examples: repairExamples,
+        submittedFnId: null,
+        submittedProgram: null,
+        submittedCode: '',
+        submittedInstrumentedCode: '',
+        submittedSop: ''
+      }
+      const repairSampling =
+        r === 1
+          ? null
+          : {
+              temperature: temp * 0.8,
+              slotTemperature: slotTemp,
+              topK,
+              slotTopK,
+              rng: makeRng((baseSeed + 100003 + r * 9973) >>> 0)
+            }
+      const repRes = await runJsMiniBrainTurn({
+        text,
+        examples: repairExamples,
+        sessionState: repairState,
+        history,
+        policy,
+        reader,
+        codeKb,
+        config,
+        enableDeduction,
+        maxDecisions: repairMaxDecisions,
+        sampling: repairSampling
+      })
+      const repProg =
+        repRes.exchange.finalProgram ??
+        repRes.exchange.firstCompleteProgram ??
+        repRes.sessionState.program
+      if (repProg && findUnfilledHoles(repProg).length === 0 && (repProg.functions?.length ?? 0) > 0) {
+        candidatePrograms.push(cloneProgramGraph(repProg))
+      }
+      const repScore = scoreCandidateOnVisibleExamples(repProg, repairExamples)
+
+      if (isBetterCandidate(repScore, repRes, bestScore, bestTurnRes)) {
+        bestTurnRes = repRes
+        bestScore = repScore
+        bestProg = repProg
+        currentProg = cloneProgramGraph(repProg)
+        currentCheck = repScore.check ?? currentCheck
+        if (repScore.passedAll) break
+      } else if (repScore.check?.status === 'failed') {
+        currentProg = cloneProgramGraph(repProg)
+        currentCheck = repScore.check
+      }
+    }
+  }
+
+  const totalElapsedMs = Number((performance.now() - t0).toFixed(2))
+  const searchStats = {
+    numCandidates: totalK,
+    candidatesEvaluated,
+    repairRoundsUsed,
+    visibleExamplesCount,
+    bestVisibleStatus: bestScore?.passedAll
+      ? 'all_passed'
+      : bestScore?.check?.status || (bestScore?.complete ? 'untested' : 'incomplete')
+  }
+  const updatedExchange = {
+    ...bestTurnRes.exchange,
+    elapsedMs: totalElapsedMs,
+    searchStats,
+    // Read-only candidate list for offline oracle@K vs selected@K diagnostics (never influences selection).
+    candidatePrograms
+  }
+  return {
+    ...bestTurnRes,
+    history: [...history, updatedExchange],
+    exchange: updatedExchange
   }
 }
 

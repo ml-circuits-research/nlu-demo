@@ -2,9 +2,2617 @@
   "version": 2,
   "bucketCount": 64,
   "bucketThresholdBytes": 2097152,
+  "monolithicDomains": [
+    "language"
+  ],
+  "typeSlots": {
+    "k.actions.act": [
+      "about",
+      "class",
+      "name",
+      "opposite",
+      "role"
+    ],
+    "k.actions.role": [
+      "about",
+      "act",
+      "holds",
+      "marker",
+      "name",
+      "needed"
+    ],
+    "k.actions.verb": [
+      "act",
+      "after_particle",
+      "attribute",
+      "complement",
+      "gloss",
+      "object",
+      "sense",
+      "separable",
+      "text",
+      "value"
+    ],
+    "k.actions.marking": [
+      "act",
+      "marker",
+      "role",
+      "verb"
+    ],
+    "k.actions.action": [
+      "example",
+      "group",
+      "holds",
+      "money",
+      "name",
+      "object",
+      "opposite",
+      "result",
+      "tool",
+      "undone_by",
+      "where",
+      "who"
+    ],
+    "k.actions.similar": [
+      "action",
+      "name"
+    ],
+    "k.actions.family": [
+      "about",
+      "dimension",
+      "name",
+      "parent"
+    ],
+    "k.actions.member": [
+      "act",
+      "family",
+      "why"
+    ],
+    "k.animals.animal": [
+      "baby",
+      "can",
+      "cannot",
+      "class",
+      "covering",
+      "diet",
+      "drawing",
+      "eats",
+      "group",
+      "habitat",
+      "legs",
+      "name",
+      "sound",
+      "thing"
+    ],
+    "k.animals.class": [
+      "covering",
+      "legs",
+      "name"
+    ],
+    "k.attributes.attribute": [
+      "about",
+      "aspect",
+      "default_key",
+      "default_type",
+      "holds",
+      "name"
+    ],
+    "k.attributes.switch": [
+      "about",
+      "default",
+      "name",
+      "off",
+      "on"
+    ],
+    "k.attributes.found": [
+      "attribute",
+      "covers",
+      "key",
+      "type",
+      "world"
+    ],
+    "k.attributes.kind": [
+      "attribute",
+      "name"
+    ],
+    "k.attributes.thing": [
+      "can",
+      "colour",
+      "kind",
+      "material",
+      "name",
+      "property",
+      "used_for",
+      "wheels"
+    ],
+    "k.attributes.drawn": [
+      "drawn_colour",
+      "drawn_shade",
+      "name"
+    ],
+    "k.attributes.number": [
+      "legs",
+      "name",
+      "price_class",
+      "sense",
+      "sides",
+      "size_about",
+      "speed_about",
+      "speed_class",
+      "weight_about",
+      "weight_class"
+    ],
+    "k.attributes.usage": [
+      "age",
+      "name",
+      "season",
+      "sense",
+      "time",
+      "used_by",
+      "weather"
+    ],
+    "k.attributes.same": [
+      "by_word",
+      "in",
+      "name",
+      "only",
+      "sense",
+      "unsure"
+    ],
+    "k.attributes.aspect": [
+      "about",
+      "name",
+      "shown_in"
+    ],
+    "k.attributes.family": [
+      "about",
+      "by",
+      "name",
+      "type",
+      "world"
+    ],
+    "k.attributes.shows": [
+      "aspect",
+      "by",
+      "family",
+      "key",
+      "type",
+      "world"
+    ],
+    "k.attributes.range": [
+      "basis",
+      "cite",
+      "count",
+      "high",
+      "key",
+      "kind",
+      "low",
+      "median",
+      "own",
+      "type"
+    ],
+    "k.attributes.typical": [
+      "attribute",
+      "of",
+      "weight"
+    ],
+    "k.attributes.narration": [
+      "basis",
+      "form",
+      "key",
+      "narrate",
+      "salience",
+      "type",
+      "why"
+    ],
+    "k.biographies.person": [
+      "average_views_source",
+      "birth_city_source",
+      "birth_country_code3_source",
+      "birth_country_code_source",
+      "birth_country_label_source",
+      "birth_date_precision",
+      "birth_state_source",
+      "birth_year",
+      "birth_year_source",
+      "birthplace",
+      "continent_label_source",
+      "domain",
+      "english_page_views_source",
+      "gender_source",
+      "historical_popularity_index_source",
+      "industry",
+      "l_star_source",
+      "language_count_source",
+      "latitude_source",
+      "longitude_source",
+      "name",
+      "non_english_page_views_source",
+      "occupation",
+      "page_id",
+      "page_view_stddev_source",
+      "total_page_views_source"
+    ],
+    "k.biographies.asset": [
+      "bytes",
+      "digest",
+      "filename"
+    ],
+    "k.body.part": [
+      "about",
+      "amount_about",
+      "child_count",
+      "count",
+      "count_about",
+      "count_per_part",
+      "does",
+      "drawing",
+      "inside",
+      "kind",
+      "length_about",
+      "name",
+      "part_of",
+      "temperature_about",
+      "weight_about"
+    ],
+    "k.body.sense": [
+      "name",
+      "organ"
+    ],
+    "k.city-records.city": [
+      "admin1_code_source",
+      "admin2_code_source",
+      "admin3_code_source",
+      "admin4_code_source",
+      "alternate_names_source",
+      "ascii_name_source",
+      "country",
+      "country_code",
+      "dem_source",
+      "elevation",
+      "elevation_source",
+      "feature_class_source",
+      "feature_code_source",
+      "geoname_id",
+      "latitude_source",
+      "longitude_source",
+      "modified_source",
+      "name",
+      "population",
+      "population_source",
+      "secondary_country_codes_source",
+      "time_zone_source",
+      "timezone"
+    ],
+    "k.city-records.country": [
+      "area_source",
+      "capital_source",
+      "continent_source",
+      "country_code",
+      "currency_code_source",
+      "currency_name_source",
+      "equivalent_fips_source",
+      "fips_source",
+      "geoname_id",
+      "iso3_source",
+      "iso_numeric_source",
+      "languages_source",
+      "name",
+      "neighbours_source",
+      "phone_source",
+      "population_source",
+      "postal_format_source",
+      "postal_regex_source",
+      "tld_source"
+    ],
+    "k.city-records.asset": [
+      "bytes",
+      "digest",
+      "filename"
+    ],
+    "k.commonsense.thing": [
+      "at",
+      "can",
+      "cannot",
+      "has",
+      "part_of",
+      "usually_count"
+    ],
+    "k.commonsense.placed": [
+      "at",
+      "in",
+      "on",
+      "scene",
+      "thing"
+    ],
+    "k.commonsense.lives": [
+      "at",
+      "in"
+    ],
+    "k.encyclopedia.element": [
+      "atomic_number",
+      "atomic_weight",
+      "description",
+      "group_block",
+      "name",
+      "standard_state",
+      "symbol"
+    ],
+    "k.encyclopedia.entity": [
+      "about",
+      "alt_name",
+      "alumni_of",
+      "area",
+      "award",
+      "birth_date",
+      "birth_place",
+      "birth_year",
+      "capital",
+      "continent",
+      "country",
+      "creator",
+      "currency",
+      "death_date",
+      "death_place",
+      "death_year",
+      "demonym",
+      "description",
+      "director",
+      "elevation",
+      "end_date",
+      "field_of_work",
+      "flows_into",
+      "gender",
+      "highest_point",
+      "in_language",
+      "instrument",
+      "kind",
+      "leader",
+      "length",
+      "located_in",
+      "manufacturer",
+      "material",
+      "member_of",
+      "music_by",
+      "name",
+      "named_after",
+      "nationality",
+      "neighbour",
+      "notable_work",
+      "official_language",
+      "owned_by",
+      "parent_taxon",
+      "part_of",
+      "performer",
+      "population",
+      "publisher",
+      "qid",
+      "site_links",
+      "spouse",
+      "start_date",
+      "student_of",
+      "winner",
+      "works_for",
+      "yago_type"
+    ],
+    "k.expect.amount": [
+      "about",
+      "max",
+      "max_factor",
+      "min",
+      "min_factor",
+      "name",
+      "typical"
+    ],
+    "k.expect.scale": [
+      "about",
+      "count_factor",
+      "extent",
+      "order",
+      "size_factor",
+      "step"
+    ],
+    "k.expect.make": [
+      "about",
+      "diagram",
+      "extent",
+      "kinds_max",
+      "kinds_min",
+      "layout",
+      "length",
+      "length_unit",
+      "made_in",
+      "max",
+      "min",
+      "scene",
+      "thing",
+      "typical",
+      "unit",
+      "varies"
+    ],
+    "k.expect.part": [
+      "group",
+      "max",
+      "min",
+      "needed",
+      "of",
+      "part",
+      "role",
+      "shape",
+      "slot",
+      "typical",
+      "where"
+    ],
+    "k.faces.slot": [
+      "h",
+      "mirror",
+      "name",
+      "optional",
+      "style",
+      "w",
+      "x",
+      "y",
+      "z"
+    ],
+    "k.faces.variant": [
+      "age",
+      "feel",
+      "kind",
+      "length",
+      "name",
+      "shape",
+      "size",
+      "slot",
+      "style"
+    ],
+    "k.faces.feature": [
+      "key",
+      "scale"
+    ],
+    "k.faces.part": [
+      "bone",
+      "kind",
+      "name",
+      "of",
+      "slot",
+      "tint"
+    ],
+    "k.faces.point": [
+      "part"
+    ],
+    "k.faces.colour": [
+      "name",
+      "natural",
+      "of",
+      "rgb",
+      "shade"
+    ],
+    "k.faces.preset": [
+      "age",
+      "beard",
+      "body",
+      "bottom",
+      "cheeks",
+      "clothes",
+      "coat",
+      "earrings",
+      "ears",
+      "eye_colour",
+      "eyebrows",
+      "eyes",
+      "glasses",
+      "hair_back",
+      "hair_colour",
+      "hair_front",
+      "hat",
+      "head",
+      "kind",
+      "moustache",
+      "mouth",
+      "name",
+      "neck",
+      "nose",
+      "sex",
+      "shoes",
+      "shoulders",
+      "skin",
+      "style",
+      "top"
+    ],
+    "k.faces.expression": [
+      "cheeks",
+      "eyebrows",
+      "eyes",
+      "mouth",
+      "mouth_alt",
+      "name",
+      "one_eye",
+      "style"
+    ],
+    "k.faces.expression.goal": [
+      "expression",
+      "property",
+      "slot",
+      "value"
+    ],
+    "k.faces.canon": [
+      "about",
+      "brow_above",
+      "eye_gap",
+      "eye_line",
+      "eye_width",
+      "mouth_line",
+      "name",
+      "nose_line",
+      "style"
+    ],
+    "k.faces.frame": [
+      "about",
+      "drawing",
+      "hides",
+      "style"
+    ],
+    "k.faces.bone": [
+      "level",
+      "name",
+      "parent",
+      "style",
+      "x",
+      "y"
+    ],
+    "k.faces.pose": [
+      "about",
+      "drop",
+      "hold_x",
+      "hold_y",
+      "holds",
+      "name",
+      "seat_x",
+      "seat_y",
+      "style"
+    ],
+    "k.faces.turn": [
+      "angle",
+      "bone",
+      "pose",
+      "style"
+    ],
+    "k.faces.trait": [
+      "about",
+      "eye_colour",
+      "hair_colour",
+      "name",
+      "skin",
+      "style"
+    ],
+    "k.faces.trait.part": [
+      "remove",
+      "slot",
+      "style",
+      "trait",
+      "variant"
+    ],
+    "k.food.food": [
+      "botanically",
+      "comes_from",
+      "drawing",
+      "eaten",
+      "grows_on",
+      "kind",
+      "made_of",
+      "name"
+    ],
+    "k.genres.source": [
+      "cite",
+      "doi",
+      "finding",
+      "name",
+      "year"
+    ],
+    "k.genres.move": [
+      "about",
+      "name",
+      "own",
+      "source",
+      "takes"
+    ],
+    "k.genres.register": [
+      "about",
+      "citations",
+      "contractions",
+      "definitions",
+      "direct_speech",
+      "formality",
+      "hedging",
+      "name",
+      "own",
+      "paragraph_max",
+      "paragraph_min",
+      "passive",
+      "person",
+      "person_also",
+      "questions",
+      "sentence_max",
+      "sentence_min",
+      "sentence_typical",
+      "source",
+      "tense",
+      "units",
+      "vocabulary_band"
+    ],
+    "k.genres.genre": [
+      "about",
+      "also_move",
+      "name",
+      "own",
+      "register",
+      "source",
+      "unit"
+    ],
+    "k.genres.part": [
+      "about",
+      "genre",
+      "heading",
+      "layout",
+      "max",
+      "min",
+      "n",
+      "name",
+      "own",
+      "source",
+      "tense"
+    ],
+    "k.genres.step": [
+      "about",
+      "genre",
+      "max",
+      "min",
+      "move",
+      "n",
+      "part",
+      "source",
+      "stage",
+      "tense"
+    ],
+    "k.geo.continent": [
+      "area_about",
+      "name"
+    ],
+    "k.geo.country": [
+      "area",
+      "capital",
+      "code",
+      "code2",
+      "continent",
+      "east",
+      "formal",
+      "independent",
+      "landlocked",
+      "language",
+      "lat",
+      "lon",
+      "name",
+      "neighbour",
+      "north",
+      "political_continent",
+      "population",
+      "recognition",
+      "region",
+      "south",
+      "west"
+    ],
+    "k.geo.city": [
+      "capital_of",
+      "country",
+      "derived",
+      "lat",
+      "lon",
+      "name",
+      "population"
+    ],
+    "k.geo.river": [
+      "continent",
+      "country",
+      "east",
+      "lat",
+      "length_about",
+      "lon",
+      "name",
+      "north",
+      "south",
+      "west"
+    ],
+    "k.geo.mountain": [
+      "continent",
+      "country",
+      "elevation",
+      "lat",
+      "lon",
+      "name"
+    ],
+    "k.geo.range": [
+      "continent",
+      "east",
+      "lat",
+      "lon",
+      "name",
+      "north",
+      "south",
+      "west"
+    ],
+    "k.geo.lake": [
+      "area_about",
+      "continent",
+      "country",
+      "east",
+      "lat",
+      "lon",
+      "name",
+      "north",
+      "south",
+      "west"
+    ],
+    "k.geo.desert": [
+      "area_about",
+      "continent",
+      "east",
+      "lat",
+      "lon",
+      "name",
+      "north",
+      "south",
+      "west"
+    ],
+    "k.geo.sea": [
+      "area_about",
+      "east",
+      "kind",
+      "lat",
+      "lon",
+      "name",
+      "north",
+      "south",
+      "west"
+    ],
+    "k.geo.group": [
+      "as_of",
+      "member",
+      "name"
+    ],
+    "k.geo.island": [
+      "archipelago",
+      "area",
+      "country",
+      "lat",
+      "lon",
+      "name",
+      "wikidata"
+    ],
+    "k.geo.region": [
+      "continent",
+      "east",
+      "lat",
+      "lon",
+      "name",
+      "north",
+      "south",
+      "west",
+      "wikidata"
+    ],
+    "k.kinds.kind": [
+      "derived",
+      "is_a",
+      "kind_of",
+      "name"
+    ],
+    "k.kinds.sensitivity": [
+      "name",
+      "sense",
+      "sensitive"
+    ],
+    "k.kinds.parent": [
+      "dimension",
+      "from",
+      "group",
+      "is_a",
+      "key",
+      "name",
+      "sense",
+      "value"
+    ],
+    "k.kinds.argument": [
+      "about",
+      "example",
+      "live",
+      "name",
+      "sense",
+      "type"
+    ],
+    "k.kinds.relation": [
+      "found",
+      "key",
+      "object",
+      "object_by",
+      "object_sense",
+      "object_type",
+      "scale",
+      "subject",
+      "subject_sense",
+      "type"
+    ],
+    "k.kinds.structure": [
+      "about",
+      "name",
+      "needs",
+      "role"
+    ],
+    "k.kinds.role": [
+      "about",
+      "many",
+      "name",
+      "of",
+      "refers",
+      "required",
+      "structure"
+    ],
+    "k.kinds.constraint": [
+      "about",
+      "by",
+      "kind",
+      "name",
+      "on",
+      "structure",
+      "world"
+    ],
+    "k.kinds.form": [
+      "about",
+      "structure",
+      "world"
+    ],
+    "k.kinds.cast": [
+      "as",
+      "filler",
+      "role",
+      "structure",
+      "world"
+    ],
+    "k.motion.event": [
+      "about",
+      "name"
+    ],
+    "k.motion.field": [
+      "about",
+      "event",
+      "name",
+      "value"
+    ],
+    "k.motion.layer": [
+      "about",
+      "key",
+      "name",
+      "priority"
+    ],
+    "k.motion.rule": [
+      "about",
+      "chance",
+      "during",
+      "emits",
+      "layer",
+      "name",
+      "not_during",
+      "on",
+      "repeat_max",
+      "repeat_min",
+      "until"
+    ],
+    "k.motion.when": [
+      "feature",
+      "key",
+      "not",
+      "of",
+      "rule",
+      "value"
+    ],
+    "k.motion.step": [
+      "about",
+      "back_max",
+      "back_min",
+      "hold_max",
+      "hold_min",
+      "hold_until",
+      "key",
+      "n",
+      "onset_max",
+      "onset_min",
+      "per",
+      "rule",
+      "splitter",
+      "with"
+    ],
+    "k.motion.set": [
+      "key",
+      "rule",
+      "step",
+      "value",
+      "via"
+    ],
+    "k.motion.viseme": [
+      "about",
+      "class",
+      "mouth",
+      "style"
+    ],
+    "k.motion.splitter": [
+      "about",
+      "default",
+      "fold",
+      "ignore_case",
+      "name"
+    ],
+    "k.motion.letters": [
+      "class",
+      "kind",
+      "letter",
+      "max",
+      "min",
+      "name",
+      "splitter"
+    ],
+    "k.music.note": [
+      "accidental",
+      "enharmonic",
+      "letter",
+      "name",
+      "pitch_class"
+    ],
+    "k.music.interval": [
+      "name",
+      "number",
+      "quality",
+      "semitones"
+    ],
+    "k.music.key": [
+      "chord",
+      "enharmonic",
+      "flats",
+      "mode",
+      "name",
+      "parallel",
+      "relative",
+      "scale",
+      "sharps",
+      "signature",
+      "tonic"
+    ],
+    "k.music.scale": [
+      "key",
+      "name",
+      "note",
+      "tonic",
+      "type"
+    ],
+    "k.music.chord": [
+      "name",
+      "note",
+      "quality",
+      "root"
+    ],
+    "k.named.labelled": [
+      "named"
+    ],
+    "k.objects.object": [
+      "name",
+      "variant_of"
+    ],
+    "k.objects.part": [
+      "above",
+      "below",
+      "centered",
+      "inside",
+      "kind",
+      "left_of",
+      "name",
+      "of",
+      "on",
+      "right_of"
+    ],
+    "k.objects.point": [
+      "part"
+    ],
+    "k.objects.skeleton": [
+      "drawings",
+      "h",
+      "n",
+      "of",
+      "part",
+      "spread",
+      "w",
+      "x",
+      "y"
+    ],
+    "k.objects.stand_in": [
+      "colour",
+      "drawing",
+      "material",
+      "name",
+      "scale"
+    ],
+    "k.objects.keyword": [
+      "of",
+      "text"
+    ],
+    "k.parts.whole": [
+      "gloss",
+      "has",
+      "name",
+      "plain"
+    ],
+    "k.parts.inherited": [
+      "from",
+      "has",
+      "name",
+      "plain",
+      "steps"
+    ],
+    "k.parts.usual": [
+      "has",
+      "name",
+      "named"
+    ],
+    "k.parts.called": [
+      "also",
+      "of",
+      "part"
+    ],
+    "k.parts.name": [
+      "name",
+      "of",
+      "slot"
+    ],
+    "k.procedures.method": [
+      "about",
+      "act",
+      "example",
+      "name",
+      "rank",
+      "user_facing",
+      "world"
+    ],
+    "k.procedures.goal": [
+      "by",
+      "default",
+      "from",
+      "kind",
+      "method",
+      "needed",
+      "rel",
+      "role",
+      "value"
+    ],
+    "k.procedures.binding": [
+      "about",
+      "choose",
+      "choose_min",
+      "from",
+      "goal",
+      "history",
+      "key",
+      "live",
+      "method",
+      "name",
+      "step",
+      "together",
+      "upto",
+      "value"
+    ],
+    "k.procedures.match": [
+      "binding",
+      "differs",
+      "equals",
+      "equals_key",
+      "key",
+      "method",
+      "n",
+      "not",
+      "present",
+      "soft",
+      "value"
+    ],
+    "k.procedures.step": [
+      "about",
+      "act",
+      "after",
+      "each",
+      "expand",
+      "method",
+      "n",
+      "optional"
+    ],
+    "k.procedures.arg": [
+      "attribute",
+      "binding",
+      "else_key",
+      "key",
+      "method",
+      "of",
+      "rel",
+      "role",
+      "step",
+      "value"
+    ],
+    "k.procedures.condition": [
+      "attribute",
+      "fact",
+      "method",
+      "n",
+      "other",
+      "step",
+      "thing",
+      "value",
+      "when"
+    ],
+    "k.procedures.howto": [
+      "about",
+      "basis",
+      "cite",
+      "name"
+    ],
+    "k.procedures.howto_step": [
+      "about",
+      "after",
+      "branch",
+      "detail",
+      "howto",
+      "n",
+      "role"
+    ],
+    "k.scenes.thing": [
+      "name",
+      "on",
+      "place",
+      "size"
+    ],
+    "k.scenes.scene": [
+      "drawing",
+      "ground",
+      "happens",
+      "kind",
+      "name",
+      "season",
+      "time",
+      "weather"
+    ],
+    "k.scenes.has": [
+      "count",
+      "drawing",
+      "fills",
+      "on",
+      "scene",
+      "side",
+      "thing",
+      "where"
+    ],
+    "k.scenes.support": [
+      "avoids",
+      "name",
+      "on"
+    ],
+    "k.scenes.surface": [
+      "of",
+      "part",
+      "surface"
+    ],
+    "k.scenes.light": [
+      "name"
+    ],
+    "k.schema-vocabulary.snapshot": [
+      "bytes",
+      "digest",
+      "nodes",
+      "origin",
+      "release",
+      "revision"
+    ],
+    "k.schema-vocabulary.term": [
+      "identifier",
+      "iri",
+      "ordinal"
+    ],
+    "k.schema-vocabulary.value": [
+      "lexical",
+      "mode",
+      "ordinal",
+      "owner",
+      "predicate"
+    ],
+    "k.schema-vocabulary.reference": [
+      "iri",
+      "resolved"
+    ],
+    "k.schema-vocabulary.relation": [
+      "identifier",
+      "ordinal",
+      "predicate",
+      "subject",
+      "target"
+    ],
+    "k.schema-vocabulary.shard": [
+      "bytes",
+      "digest",
+      "filename"
+    ],
+    "k.story.source": [
+      "cite",
+      "doi",
+      "finding",
+      "name",
+      "year"
+    ],
+    "k.story.element": [
+      "about",
+      "arc",
+      "fills",
+      "grammar",
+      "max",
+      "min",
+      "move",
+      "n",
+      "name",
+      "own",
+      "part",
+      "propp",
+      "source"
+    ],
+    "k.story.goal": [
+      "about",
+      "act",
+      "name",
+      "own",
+      "place_kind",
+      "propp",
+      "source",
+      "target"
+    ],
+    "k.story.obstacle": [
+      "about",
+      "blocks",
+      "how",
+      "means",
+      "overcome_by",
+      "own",
+      "source",
+      "thing",
+      "tried_by"
+    ],
+    "k.story.constraint": [
+      "about",
+      "element",
+      "name",
+      "other",
+      "own",
+      "relation",
+      "source",
+      "strength"
+    ],
+    "k.time.ordered": [
+      "cycle",
+      "n",
+      "name",
+      "next"
+    ],
+    "k.time.cycle": [
+      "first",
+      "last",
+      "lasts",
+      "length",
+      "name",
+      "of"
+    ],
+    "k.time.before": [
+      "cycle",
+      "derived",
+      "earlier",
+      "later"
+    ],
+    "k.time.month": [
+      "days",
+      "leap_days",
+      "n",
+      "name",
+      "season_north",
+      "season_south"
+    ],
+    "k.time.weekday": [
+      "n",
+      "name",
+      "weekend"
+    ],
+    "k.time.season": [
+      "n",
+      "name",
+      "next"
+    ],
+    "k.time.season_in": [
+      "derived",
+      "first",
+      "hemisphere",
+      "last",
+      "season"
+    ],
+    "k.time.stage": [
+      "about",
+      "cycle",
+      "is",
+      "n",
+      "name",
+      "next"
+    ],
+    "k.time.part_of_day": [
+      "ends_about",
+      "n",
+      "name",
+      "starts_about"
+    ],
+    "k.time.hour": [
+      "am_pm",
+      "hour12",
+      "n",
+      "name",
+      "part"
+    ],
+    "k.time.clock_phrase": [
+      "minutes",
+      "name"
+    ],
+    "k.time.during": [
+      "derived",
+      "hemisphere",
+      "span",
+      "time"
+    ],
+    "k.time.span": [
+      "cycle",
+      "ends_about",
+      "name",
+      "starts_about",
+      "within"
+    ],
+    "k.time.zone": [
+      "about",
+      "country_code",
+      "lat",
+      "lon",
+      "name",
+      "offset_january",
+      "offset_july",
+      "summer_time"
+    ],
+    "k.time.duration": [
+      "count",
+      "count_about",
+      "name",
+      "unit"
+    ],
+    "k.units.quantity": [
+      "base",
+      "name"
+    ],
+    "k.units.unit": [
+      "factor",
+      "name",
+      "offset",
+      "quantity",
+      "symbol",
+      "system"
+    ],
+    "k.units.measure": [
+      "approximate",
+      "counts",
+      "frame",
+      "key",
+      "ordinal",
+      "plain",
+      "type",
+      "unit",
+      "world"
+    ],
+    "k.units.currency": [
+      "code",
+      "country",
+      "decimals",
+      "minor",
+      "minor_plural",
+      "name",
+      "name_plural",
+      "narrow",
+      "symbol",
+      "unit",
+      "unit_plural"
+    ],
+    "k.values.coloured": [
+      "colour"
+    ],
+    "k.values.scale": [
+      "about",
+      "name",
+      "steps"
+    ],
+    "k.values.step": [
+      "name",
+      "rank",
+      "scale"
+    ],
+    "k.values.comparative": [
+      "degree",
+      "scale",
+      "text",
+      "way"
+    ],
+    "k.values.direction": [
+      "axis",
+      "name",
+      "opposite",
+      "x",
+      "y"
+    ],
+    "k.values.position": [
+      "column",
+      "depth",
+      "name",
+      "row"
+    ],
+    "k.values.set_word": [
+      "about",
+      "manner",
+      "name",
+      "picks"
+    ],
+    "k.values.fill": [
+      "about",
+      "name"
+    ],
+    "k.values.shade": [
+      "lightness",
+      "name",
+      "saturation"
+    ],
+    "k.values.reply": [
+      "name",
+      "opposite"
+    ],
+    "k.verbnet.class": [
+      "effect",
+      "id",
+      "parent",
+      "predicates",
+      "preps",
+      "roles"
+    ],
+    "k.verbnet.member": [
+      "class",
+      "effect",
+      "predicates",
+      "preps",
+      "roles",
+      "wn",
+      "word"
+    ],
+    "k.wearables.place": [
+      "about",
+      "body_part",
+      "face_slot",
+      "h",
+      "name",
+      "pair",
+      "w",
+      "x",
+      "y"
+    ],
+    "k.wearables.wearable": [
+      "covers",
+      "drawing",
+      "face",
+      "face_slot",
+      "figure",
+      "figure_slot",
+      "kind",
+      "layer",
+      "name",
+      "pair",
+      "worn_for",
+      "worn_on"
+    ],
+    "k.words.sense": [
+      "gloss",
+      "instance_of",
+      "is_a",
+      "kind_of",
+      "n",
+      "near_opposite",
+      "opposite",
+      "part_of",
+      "pos",
+      "supersense",
+      "synonym",
+      "usage",
+      "word"
+    ],
+    "k.words.frequency": [
+      "band",
+      "word",
+      "zipf"
+    ],
+    "w.calendar.calendar": [
+      "name",
+      "week_starts",
+      "zone"
+    ],
+    "w.calendar.event": [
+      "about",
+      "calendar",
+      "date",
+      "end",
+      "every",
+      "last_date",
+      "on",
+      "place",
+      "repeat",
+      "repeat_until",
+      "sort",
+      "start",
+      "times",
+      "title"
+    ],
+    "w.calendar.view": [
+      "mode",
+      "month",
+      "year"
+    ],
+    "w.document.document": [
+      "about",
+      "code",
+      "genre",
+      "language",
+      "register",
+      "seed",
+      "title",
+      "topic",
+      "words"
+    ],
+    "w.document.chapter": [
+      "document",
+      "n",
+      "part",
+      "title"
+    ],
+    "w.document.section": [
+      "chapter",
+      "n",
+      "part",
+      "title"
+    ],
+    "w.document.paragraph": [
+      "chapter",
+      "n",
+      "section"
+    ],
+    "w.document.slide": [
+      "document",
+      "layout",
+      "n",
+      "note",
+      "part",
+      "title"
+    ],
+    "w.document.sentence": [
+      "fact",
+      "interest",
+      "move",
+      "n",
+      "paragraph",
+      "slide",
+      "template",
+      "text"
+    ],
+    "w.document.block": [
+      "align",
+      "code",
+      "document",
+      "form",
+      "header",
+      "level",
+      "n",
+      "name",
+      "part",
+      "source",
+      "style",
+      "text"
+    ],
+    "w.document.item": [
+      "block",
+      "checked",
+      "n",
+      "text"
+    ],
+    "w.document.cell": [
+      "block",
+      "column",
+      "row",
+      "text"
+    ],
+    "w.document.mark": [
+      "block",
+      "cell",
+      "colour",
+      "form",
+      "from",
+      "href",
+      "item",
+      "to"
+    ],
+    "w.face.face": [
+      "cause",
+      "clothes",
+      "expression",
+      "eye_colour",
+      "hair_colour",
+      "name",
+      "pose",
+      "preset",
+      "skin",
+      "style"
+    ],
+    "w.face.part": [
+      "colour",
+      "face",
+      "size",
+      "variant",
+      "x",
+      "y"
+    ],
+    "w.face.slot": [
+      "group",
+      "part",
+      "slot"
+    ],
+    "w.lang.en.det": [
+      "before",
+      "definite",
+      "distance",
+      "gender",
+      "in",
+      "kind",
+      "meaning",
+      "note",
+      "number",
+      "person",
+      "register",
+      "text",
+      "value",
+      "variant_of"
+    ],
+    "w.lang.en.pron": [
+      "case",
+      "deictic",
+      "distance",
+      "gender",
+      "in",
+      "number",
+      "person",
+      "refers",
+      "text"
+    ],
+    "w.lang.en.anaphor": [
+      "head",
+      "in",
+      "order",
+      "text"
+    ],
+    "w.lang.en.prep": [
+      "arity",
+      "contain",
+      "in",
+      "inverse",
+      "layout",
+      "note",
+      "rel",
+      "role",
+      "space",
+      "support",
+      "text"
+    ],
+    "w.lang.en.prep.time": [
+      "first_is",
+      "in",
+      "order",
+      "rel",
+      "relation",
+      "second_is",
+      "span",
+      "text"
+    ],
+    "w.lang.en.number": [
+      "kind",
+      "misspelled",
+      "text",
+      "value",
+      "value_about"
+    ],
+    "w.lang.en.ordinal": [
+      "in",
+      "text",
+      "value"
+    ],
+    "w.lang.en.numeral": [
+      "in",
+      "text",
+      "value"
+    ],
+    "w.lang.en.closed": [
+      "class",
+      "from",
+      "text"
+    ],
+    "w.lang.en.arrangement": [
+      "diagram_layout",
+      "direction",
+      "inverse",
+      "layout",
+      "relation",
+      "text"
+    ],
+    "w.lang.en.calc": [
+      "calc",
+      "example",
+      "factor",
+      "form",
+      "kind",
+      "marker",
+      "state",
+      "text"
+    ],
+    "w.lang.en.inflect": [
+      "add",
+      "after",
+      "drop",
+      "exception",
+      "min_length",
+      "op",
+      "order",
+      "replace",
+      "set",
+      "suffix",
+      "unless_is_singular",
+      "unless_suffix"
+    ],
+    "w.lang.en.class": [
+      "about",
+      "alt",
+      "drop",
+      "name",
+      "parent",
+      "pos"
+    ],
+    "w.lang.en.ending": [
+      "alt",
+      "class",
+      "degree",
+      "num",
+      "suffix",
+      "vform"
+    ],
+    "w.lang.en.irregular_form": [
+      "degree",
+      "form",
+      "from",
+      "lemma",
+      "num",
+      "variant",
+      "vform"
+    ],
+    "w.lang.en.irregular": [
+      "plural",
+      "read_only",
+      "register",
+      "singular"
+    ],
+    "w.lang.en.noun.exception": [
+      "kind",
+      "stem",
+      "word"
+    ],
+    "w.lang.en.contraction": [
+      "expands",
+      "text"
+    ],
+    "w.lang.en.contraction.ending": [
+      "documentation",
+      "ending",
+      "word"
+    ],
+    "w.lang.en.cat": [
+      "digits",
+      "doc",
+      "from_key",
+      "from_type",
+      "name",
+      "type"
+    ],
+    "w.lang.en.word": [
+      "cat",
+      "text"
+    ],
+    "w.lang.en.rule": [
+      "agree",
+      "construction",
+      "head",
+      "lhs",
+      "priority",
+      "rhs",
+      "status"
+    ],
+    "w.lang.en.construction": [
+      "about",
+      "asks",
+      "doc",
+      "documentation",
+      "emit",
+      "example",
+      "function",
+      "name",
+      "reading",
+      "set",
+      "status",
+      "thing"
+    ],
+    "w.lang.en.frame": [
+      "act",
+      "after",
+      "example",
+      "mode",
+      "mood",
+      "name",
+      "needs",
+      "priority",
+      "role",
+      "set"
+    ],
+    "w.lang.en.part": [
+      "act",
+      "at",
+      "frame",
+      "is",
+      "lexicon",
+      "listed",
+      "max_words",
+      "optional",
+      "phrase",
+      "quotes",
+      "role",
+      "takes",
+      "word"
+    ],
+    "w.lang.en.role_map": [
+      "act",
+      "act_role",
+      "doc",
+      "frame",
+      "marker",
+      "name",
+      "role",
+      "takes"
+    ],
+    "w.lang.en.mode_map": [
+      "act",
+      "means",
+      "mode"
+    ],
+    "w.lang.en.fixed": [
+      "frame",
+      "role",
+      "value"
+    ],
+    "w.lang.en.phrase": [
+      "doc",
+      "group",
+      "item",
+      "name"
+    ],
+    "w.lang.en.lex": [
+      "doc",
+      "item",
+      "name"
+    ],
+    "w.lang.en.template": [
+      "act",
+      "attribute",
+      "example",
+      "frame",
+      "mode",
+      "name",
+      "needs",
+      "role",
+      "shape",
+      "text"
+    ],
+    "w.lang.en.feeling_reply": [
+      "feeling",
+      "text"
+    ],
+    "w.lang.en.fn": [
+      "at",
+      "text",
+      "view"
+    ],
+    "w.lang.en.count": [
+      "class",
+      "rule",
+      "samples"
+    ],
+    "w.lang.en.reply": [
+      "act",
+      "count",
+      "example",
+      "name",
+      "role",
+      "text"
+    ],
+    "w.lang.en.phrasing": [
+      "form",
+      "frame",
+      "key",
+      "name",
+      "of",
+      "polarity",
+      "role",
+      "text"
+    ],
+    "w.lang.en.discourse": [
+      "move",
+      "name",
+      "register",
+      "slot",
+      "text"
+    ],
+    "w.lang.en.slot": [
+      "about",
+      "element",
+      "name"
+    ],
+    "w.lang.en.onset": [
+      "begins",
+      "sound"
+    ],
+    "w.lang.en.alternation": [
+      "family",
+      "from",
+      "mode",
+      "n",
+      "name",
+      "to"
+    ],
+    "w.lang.en.alternation_family": [
+      "about",
+      "name",
+      "parent"
+    ],
+    "w.lang.en.alternation_case": [
+      "applied",
+      "canonical",
+      "mode",
+      "text"
+    ],
+    "w.lang.en.joiner": [
+      "card_cut",
+      "cut",
+      "kind",
+      "note",
+      "text"
+    ],
+    "w.lang.en.joiner.keep": [
+      "text"
+    ],
+    "w.lang.en.frame_lead": [
+      "text"
+    ],
+    "w.lang.en.correction": [
+      "comma",
+      "text"
+    ],
+    "w.lang.en.correction.lead": [
+      "text"
+    ],
+    "w.lang.en.answer": [
+      "polarity",
+      "text"
+    ],
+    "w.lang.en.wh": [
+      "asks",
+      "case",
+      "in",
+      "of",
+      "text"
+    ],
+    "w.lang.en.aux": [
+      "in",
+      "modal",
+      "negated",
+      "number",
+      "positive",
+      "support",
+      "tense",
+      "text"
+    ],
+    "w.lang.en.neg": [
+      "doc",
+      "ending",
+      "means",
+      "text"
+    ],
+    "w.lang.en.neg.imperative": [
+      "doc",
+      "text"
+    ],
+    "w.lang.en.neg.imperative.skip": [
+      "doc",
+      "text"
+    ],
+    "w.lang.en.imperative.lead": [
+      "doc",
+      "text"
+    ],
+    "w.lang.en.ellipsis.lead": [
+      "order",
+      "text"
+    ],
+    "w.lang.en.ellipsis.trail": [
+      "order",
+      "text"
+    ],
+    "w.lang.en.ellipsis.repeat": [
+      "text"
+    ],
+    "w.lang.en.ellipsis.starter": [
+      "text"
+    ],
+    "w.lang.en.ellipsis.param": [
+      "doc",
+      "max",
+      "min",
+      "name",
+      "value"
+    ],
+    "w.lang.en.coord.sep": [
+      "after_comma",
+      "in",
+      "text"
+    ],
+    "w.lang.en.coord.param": [
+      "digits",
+      "doc",
+      "name",
+      "value",
+      "word"
+    ],
+    "w.lang.en.relpron": [
+      "text"
+    ],
+    "w.lang.en.copula": [
+      "number",
+      "text"
+    ],
+    "w.lang.en.partitive": [
+      "doc",
+      "mode",
+      "text"
+    ],
+    "w.lang.en.other": [
+      "doc",
+      "plural",
+      "text"
+    ],
+    "w.lang.en.choice": [
+      "text"
+    ],
+    "w.lang.en.variant": [
+      "alternation",
+      "canonical",
+      "frame"
+    ],
+    "w.lang.en.skip": [
+      "class",
+      "doc",
+      "text"
+    ],
+    "w.lang.en.cue": [
+      "amount",
+      "attribute",
+      "between",
+      "bound",
+      "example",
+      "lead",
+      "name",
+      "on",
+      "priority",
+      "relation",
+      "step",
+      "takes",
+      "trail",
+      "unit",
+      "value",
+      "want"
+    ],
+    "w.lang.ro.class": [
+      "about",
+      "alt",
+      "drop",
+      "name",
+      "parent",
+      "pos"
+    ],
+    "w.lang.ro.ending": [
+      "alt",
+      "case",
+      "class",
+      "def",
+      "gender",
+      "num",
+      "person",
+      "suffix",
+      "tense"
+    ],
+    "w.lang.ro.irregular": [
+      "case",
+      "def",
+      "form",
+      "gender",
+      "lemma",
+      "num",
+      "person",
+      "tense"
+    ],
+    "w.lang.ro.vowel": [
+      "text"
+    ],
+    "w.lang.ro.fold": [
+      "from",
+      "to"
+    ],
+    "w.lang.ro.split": [
+      "text"
+    ],
+    "w.lang.ro.template": [
+      "act",
+      "shape",
+      "text"
+    ],
+    "w.lang.ro.request": [
+      "act",
+      "count",
+      "example",
+      "name",
+      "role",
+      "shape",
+      "text"
+    ],
+    "w.lang.ro.reply": [
+      "act",
+      "count",
+      "example",
+      "name",
+      "role",
+      "text"
+    ],
+    "w.lang.ro.fill": [
+      "lemma",
+      "role",
+      "template"
+    ],
+    "w.lang.ro.count": [
+      "class",
+      "rule",
+      "samples"
+    ],
+    "w.lang.ro.fn": [
+      "at",
+      "text",
+      "view"
+    ],
+    "w.lang.ro.det": [
+      "case",
+      "def",
+      "distance",
+      "form",
+      "gender",
+      "kind",
+      "lemma",
+      "num",
+      "owner",
+      "person",
+      "polarity",
+      "value"
+    ],
+    "w.lang.ro.pron": [
+      "case",
+      "clitic",
+      "form",
+      "gender",
+      "kind",
+      "lemma",
+      "num",
+      "person",
+      "refers"
+    ],
+    "w.lang.ro.prep": [
+      "case",
+      "form",
+      "inverse",
+      "layout",
+      "lemma",
+      "rel",
+      "space"
+    ],
+    "w.lang.ro.numeral": [
+      "form",
+      "gender",
+      "value",
+      "with_de"
+    ],
+    "w.lang.ro.particle": [
+      "form",
+      "kind",
+      "meaning"
+    ],
+    "w.lang.ro.frame": [
+      "act",
+      "en",
+      "example",
+      "mode",
+      "name",
+      "needs",
+      "priority",
+      "role",
+      "set"
+    ],
+    "w.lang.ro.part": [
+      "act",
+      "at",
+      "frame",
+      "is",
+      "lexicon",
+      "max_words",
+      "optional",
+      "phrase",
+      "role",
+      "takes",
+      "word"
+    ],
+    "w.lang.ro.phrase": [
+      "doc",
+      "item",
+      "name"
+    ],
+    "w.lang.ro.lex": [
+      "doc",
+      "item",
+      "name"
+    ],
+    "w.lang.ro.syntax": [
+      "about",
+      "name"
+    ],
+    "w.list.list": [
+      "about",
+      "budget",
+      "currency",
+      "name",
+      "sort"
+    ],
+    "w.list.item": [
+      "currency",
+      "food",
+      "list",
+      "n",
+      "note",
+      "object",
+      "price",
+      "quantity",
+      "status",
+      "text",
+      "unit"
+    ],
+    "w.map.place": [
+      "colour",
+      "highlight",
+      "name",
+      "sort"
+    ],
+    "w.map.pin": [
+      "colour",
+      "label",
+      "on",
+      "sort"
+    ],
+    "w.map.view": [
+      "centre",
+      "layer",
+      "zoom"
+    ],
+    "w.meetings.calendar": [
+      "code",
+      "colour",
+      "label"
+    ],
+    "w.meetings.person": [
+      "code",
+      "label"
+    ],
+    "w.meetings.room": [
+      "capacity",
+      "code",
+      "label",
+      "location"
+    ],
+    "w.meetings.meeting": [
+      "calendar",
+      "code",
+      "duration",
+      "notes",
+      "participant",
+      "room",
+      "start",
+      "title"
+    ],
+    "w.reader.en.binding": [
+      "cat",
+      "name",
+      "source_id",
+      "source_type",
+      "text_key"
+    ],
+    "w.reader.en.feature": [
+      "binding",
+      "from_key",
+      "key",
+      "value"
+    ],
+    "w.reader.en.filter": [
+      "binding",
+      "key",
+      "value"
+    ],
+    "w.reader.en.rule": [
+      "lhs",
+      "name",
+      "rhs"
+    ],
+    "w.reader.en.map": [
+      "cat",
+      "name",
+      "root",
+      "rule"
+    ],
+    "w.reader.en.node": [
+      "field",
+      "index",
+      "kind",
+      "name",
+      "parent",
+      "value"
+    ],
+    "w.reader.en.step": [
+      "at",
+      "index",
+      "key",
+      "of"
+    ],
+    "w.reader.en.agreement": [
+      "left",
+      "right",
+      "rule"
+    ],
+    "w.reader.en.frames.licence": [
+      "frame_name",
+      "name",
+      "valency",
+      "verb_id",
+      "verb_part"
+    ],
+    "w.reader.en.frames.role": [
+      "act_role",
+      "frame_role",
+      "licence",
+      "name",
+      "part",
+      "path_root",
+      "role_map",
+      "target_mode"
+    ],
+    "w.reader.en.requests.mapping": [
+      "grounded_by",
+      "licence",
+      "name"
+    ],
+    "w.reader.en.requests.component": [
+      "character",
+      "concept",
+      "goal",
+      "grounded_by",
+      "id",
+      "kind",
+      "mapping",
+      "name",
+      "polarity",
+      "role",
+      "target"
+    ],
+    "w.reader.en.requests.metadata": [
+      "mapping",
+      "name",
+      "segment"
+    ],
+    "w.reader.en.requests.relation": [
+      "basis_id",
+      "mapping",
+      "name",
+      "source_id",
+      "value"
+    ],
+    "w.request.request": [
+      "act",
+      "asked",
+      "asked_words",
+      "goes_to",
+      "mode",
+      "mood",
+      "n",
+      "predicate",
+      "question",
+      "refers",
+      "revises",
+      "said",
+      "status",
+      "target",
+      "text",
+      "words",
+      "words_origin"
+    ],
+    "w.request.target": [
+      "code_words",
+      "count",
+      "count_words",
+      "description",
+      "determiner",
+      "family",
+      "family_words",
+      "fill",
+      "ids",
+      "mode",
+      "name",
+      "name_words",
+      "ordinal",
+      "quantifier",
+      "quantity",
+      "request",
+      "sort",
+      "sort_words",
+      "thing"
+    ],
+    "w.request.constraint": [
+      "amount",
+      "attribute",
+      "character",
+      "honoured",
+      "key_words",
+      "max",
+      "measure",
+      "measure_words",
+      "min",
+      "number",
+      "of",
+      "on",
+      "open_value",
+      "operator",
+      "origin",
+      "phase",
+      "relation",
+      "request",
+      "step",
+      "thing",
+      "unit",
+      "value",
+      "want",
+      "why",
+      "words"
+    ],
+    "w.request.intent": [
+      "request",
+      "role",
+      "value",
+      "want",
+      "words"
+    ],
+    "w.request.unread": [
+      "n",
+      "note",
+      "request",
+      "text",
+      "value"
+    ],
+    "w.request.context": [
+      "code",
+      "name",
+      "size",
+      "sort",
+      "text",
+      "y"
+    ],
+    "w.request.previous": [
+      "text"
+    ],
+    "w.request.clock": [
+      "now",
+      "timezone"
+    ],
+    "w.request.lookup": [
+      "antecedent",
+      "constraint",
+      "from",
+      "key",
+      "request",
+      "target",
+      "words"
+    ],
+    "w.request.filler": [
+      "text"
+    ],
+    "w.request.key": [
+      "about",
+      "family",
+      "head",
+      "means",
+      "name",
+      "tab",
+      "value"
+    ],
+    "w.room.room": [
+      "name",
+      "seats"
+    ],
+    "w.tasks.task": [
+      "due",
+      "list",
+      "n",
+      "note",
+      "owner",
+      "reminder",
+      "status",
+      "text"
+    ],
+    "w.text.source": [
+      "document",
+      "revision",
+      "source_id",
+      "text"
+    ],
+    "w.text.span": [
+      "bold",
+      "code",
+      "end",
+      "highlight",
+      "highlight_colour",
+      "italic",
+      "link_target",
+      "source",
+      "start",
+      "strike",
+      "underline",
+      "unit"
+    ]
+  },
   "totalDomains": 7,
-  "totalCompressedBytes": 73687463,
-  "totalUncompressedBytes": 315366121,
+  "totalCompressedBytes": 70026536,
+  "totalUncompressedBytes": 298392991,
   "domains": {
     "places": {
       "version": 2,
@@ -1607,534 +4215,14 @@
       "sha256": "a404c089c6246f60db09113389d4d5c9dd7f63b4f70bb922d29bcefa38848c55"
     },
     "language": {
-      "version": 2,
-      "indexFile": "language.index.json.gz",
-      "indexBytes": 342802,
-      "indexSha256": "b3c9d31df5b95aeb23c057100122564936847cec414d8162beaf052a3c5ab6a2",
-      "bucketCount": 64,
-      "bucketThresholdBytes": 2097152,
-      "totalBucketBytes": 7778060,
-      "avgBucketBytes": 121532,
-      "maxBucketBytes": 133297,
-      "bucketFiles": [
-        {
-          "file": "language-b00.json.gz",
-          "bucket": 0,
-          "facts": 3074,
-          "terms": 1411,
-          "bytes": 133297,
-          "sha256": "8e508a5919fe36af64aa59a7a21da1445171d8cbf35a85e334d0fcc458b770e3"
-        },
-        {
-          "file": "language-b01.json.gz",
-          "bucket": 1,
-          "facts": 2741,
-          "terms": 1359,
-          "bytes": 117942,
-          "sha256": "93c4916b233cccf2246a17c3f1b4c64c4440cd961a102fdfcfcbbdef5e14eefc"
-        },
-        {
-          "file": "language-b02.json.gz",
-          "bucket": 2,
-          "facts": 2470,
-          "terms": 1289,
-          "bytes": 109951,
-          "sha256": "46f5581fc3e5c470136ce2cf6ab41e446e9a3b3327f930acc56f73e212bf0bb3"
-        },
-        {
-          "file": "language-b03.json.gz",
-          "bucket": 3,
-          "facts": 2882,
-          "terms": 1395,
-          "bytes": 125634,
-          "sha256": "8c6f9d26ed20c9b4c220031dc88e59b8b884178cb6e7222f495579da4286e0c1"
-        },
-        {
-          "file": "language-b04.json.gz",
-          "bucket": 4,
-          "facts": 2858,
-          "terms": 1387,
-          "bytes": 125441,
-          "sha256": "06dd8bb49a180e92b6962e831ae6e9c6d0a068c7017cc919cd9a5a592cb8851b"
-        },
-        {
-          "file": "language-b05.json.gz",
-          "bucket": 5,
-          "facts": 2838,
-          "terms": 1355,
-          "bytes": 125045,
-          "sha256": "19f368f26ee8f491f0f554db3ec2a487cb72755a4a8b4ea04ce04a198ad07f43"
-        },
-        {
-          "file": "language-b06.json.gz",
-          "bucket": 6,
-          "facts": 2908,
-          "terms": 1415,
-          "bytes": 126724,
-          "sha256": "ac0a27906be6bb287cd7ad7680f67422b3472662df8d8b5b484a3fcd35eb0f19"
-        },
-        {
-          "file": "language-b07.json.gz",
-          "bucket": 7,
-          "facts": 2880,
-          "terms": 1367,
-          "bytes": 126559,
-          "sha256": "b817edf683a12b384a5890383517faeb2596b1eba9ca27393984b7b1a56138bb"
-        },
-        {
-          "file": "language-b08.json.gz",
-          "bucket": 8,
-          "facts": 2725,
-          "terms": 1329,
-          "bytes": 119217,
-          "sha256": "50eea643da69c3243f06c6532cb57a7874ef02756e1742dc751c053598d9e27a"
-        },
-        {
-          "file": "language-b09.json.gz",
-          "bucket": 9,
-          "facts": 2953,
-          "terms": 1368,
-          "bytes": 129498,
-          "sha256": "9985fba8bdc47dc9ee86f3ac68d3a73c32a9a25b78ca0bf37f8dda31ba8b7ac9"
-        },
-        {
-          "file": "language-b10.json.gz",
-          "bucket": 10,
-          "facts": 2792,
-          "terms": 1294,
-          "bytes": 119210,
-          "sha256": "2f94f5def9d246ddf4ee16b4cda7a9d9712756d5308c6f9a282cd1e258609f1d"
-        },
-        {
-          "file": "language-b11.json.gz",
-          "bucket": 11,
-          "facts": 2655,
-          "terms": 1341,
-          "bytes": 115005,
-          "sha256": "b5fbad100fa69350799a73a221b102f217b80ed8abc2817694f42799f4482d1f"
-        },
-        {
-          "file": "language-b12.json.gz",
-          "bucket": 12,
-          "facts": 2881,
-          "terms": 1362,
-          "bytes": 122092,
-          "sha256": "4d97298b7f8832d774b01eb3c3d5281ea0e886903fbddc89998ac8f12807c554"
-        },
-        {
-          "file": "language-b13.json.gz",
-          "bucket": 13,
-          "facts": 2776,
-          "terms": 1365,
-          "bytes": 121607,
-          "sha256": "f90c3ea22265e4abe7139b4b79deef4933a8f4ed7597df8207aa0ae32c3fdca3"
-        },
-        {
-          "file": "language-b14.json.gz",
-          "bucket": 14,
-          "facts": 2722,
-          "terms": 1359,
-          "bytes": 117647,
-          "sha256": "9483af2c971235717bbe4bbf250142fb0b10f598e21660fc3be4f0d7bcfb4beb"
-        },
-        {
-          "file": "language-b15.json.gz",
-          "bucket": 15,
-          "facts": 2831,
-          "terms": 1340,
-          "bytes": 123985,
-          "sha256": "59aa5c5b596ae1a4cca013d693a80ae0fde3ada0bbe815980c309af9a0b0cccd"
-        },
-        {
-          "file": "language-b16.json.gz",
-          "bucket": 16,
-          "facts": 2799,
-          "terms": 1363,
-          "bytes": 123777,
-          "sha256": "0ea65d5eab024bc38ab233524b0a8d006523184c94e5b29a023f6773eb69cda1"
-        },
-        {
-          "file": "language-b17.json.gz",
-          "bucket": 17,
-          "facts": 2949,
-          "terms": 1379,
-          "bytes": 128446,
-          "sha256": "3957ebfe90f2585847ee869e5cab6fc0dbc1456c9090dead6c9a646cc6077a0a"
-        },
-        {
-          "file": "language-b18.json.gz",
-          "bucket": 18,
-          "facts": 2825,
-          "terms": 1403,
-          "bytes": 122140,
-          "sha256": "9181884b69124a3e1659536d1296b5c258f3a436c217b5bf37c74eb2fd4f5249"
-        },
-        {
-          "file": "language-b19.json.gz",
-          "bucket": 19,
-          "facts": 2748,
-          "terms": 1320,
-          "bytes": 119178,
-          "sha256": "4dd7df7373ced4073a26e7f555e70c7fcbe2603fd992c3cbcb47e5dd689d1fdc"
-        },
-        {
-          "file": "language-b20.json.gz",
-          "bucket": 20,
-          "facts": 2808,
-          "terms": 1348,
-          "bytes": 121849,
-          "sha256": "ace015a259fb05c84ba6ce6872c40c09f80779f6a0c2fbbe6ca95d40d5d009d6"
-        },
-        {
-          "file": "language-b21.json.gz",
-          "bucket": 21,
-          "facts": 2885,
-          "terms": 1350,
-          "bytes": 126048,
-          "sha256": "879a8146e62f7618c071758d9bcd1bcbae59b5aca6d8d43bd8b74ccb5c1af76f"
-        },
-        {
-          "file": "language-b22.json.gz",
-          "bucket": 22,
-          "facts": 2763,
-          "terms": 1365,
-          "bytes": 121442,
-          "sha256": "a082c07afc35f8d3208302fba2398b7eee084d3e768a73ccf5fe61cdd52de989"
-        },
-        {
-          "file": "language-b23.json.gz",
-          "bucket": 23,
-          "facts": 2680,
-          "terms": 1368,
-          "bytes": 117429,
-          "sha256": "bc18a5570b2b9fd246f3796163541125d35506da4238a35bfeeb829d46d4a6d6"
-        },
-        {
-          "file": "language-b24.json.gz",
-          "bucket": 24,
-          "facts": 2953,
-          "terms": 1347,
-          "bytes": 126680,
-          "sha256": "37450d98bad7ff1bebc5d19db7cbfa1e2411f0cc7e578eb3b9bf44654ffc4d66"
-        },
-        {
-          "file": "language-b25.json.gz",
-          "bucket": 25,
-          "facts": 2855,
-          "terms": 1424,
-          "bytes": 127186,
-          "sha256": "a6f8a5c40943c6103f6fb0b5ec7c03bbb8efc64d92d000d3ca3e1d1a5deb4a6d"
-        },
-        {
-          "file": "language-b26.json.gz",
-          "bucket": 26,
-          "facts": 3047,
-          "terms": 1386,
-          "bytes": 131287,
-          "sha256": "f2fe442118d5e42a1ca7216ff75ee2bef5aa972d39de90365a2744c9f7350f97"
-        },
-        {
-          "file": "language-b27.json.gz",
-          "bucket": 27,
-          "facts": 2742,
-          "terms": 1354,
-          "bytes": 118917,
-          "sha256": "718ede84888913704399ef32f68ff757e4f179e009504c3074b9188713fe6c8b"
-        },
-        {
-          "file": "language-b28.json.gz",
-          "bucket": 28,
-          "facts": 2856,
-          "terms": 1347,
-          "bytes": 124260,
-          "sha256": "fcae250f6ae57549abda202078e0da5edd514b2b8762b34bd6ce15aa0c21a142"
-        },
-        {
-          "file": "language-b29.json.gz",
-          "bucket": 29,
-          "facts": 2701,
-          "terms": 1291,
-          "bytes": 117322,
-          "sha256": "04e24e797c3aabc400e2900b645e3dd1695ebe23982898aabcc6d4ce92d82df0"
-        },
-        {
-          "file": "language-b30.json.gz",
-          "bucket": 30,
-          "facts": 2690,
-          "terms": 1316,
-          "bytes": 116233,
-          "sha256": "62634d1e60bb8291ff1dc64e41779fdea7a6bfa94882e4223a3ceae44c624c4b"
-        },
-        {
-          "file": "language-b31.json.gz",
-          "bucket": 31,
-          "facts": 2725,
-          "terms": 1307,
-          "bytes": 118099,
-          "sha256": "fe432ac38eff93dbb05a0b5b6ffd2ce39fac4e0c3b05b97e2218b211aad8902c"
-        },
-        {
-          "file": "language-b32.json.gz",
-          "bucket": 32,
-          "facts": 2885,
-          "terms": 1324,
-          "bytes": 126183,
-          "sha256": "1e4a6d1d1e0dbdc06313d111f9e19bcec2dc2d371b5232ab3f3c8da00e390e87"
-        },
-        {
-          "file": "language-b33.json.gz",
-          "bucket": 33,
-          "facts": 2819,
-          "terms": 1342,
-          "bytes": 124971,
-          "sha256": "4fd89989192634ef54f86c9469a4a232d5dbc5b535fdb82cb07b9581a628d619"
-        },
-        {
-          "file": "language-b34.json.gz",
-          "bucket": 34,
-          "facts": 2651,
-          "terms": 1333,
-          "bytes": 117167,
-          "sha256": "e46b88211f7e4eb65b3b4fe926835aa9a38497c3e06abc89524b8f30111428bd"
-        },
-        {
-          "file": "language-b35.json.gz",
-          "bucket": 35,
-          "facts": 2819,
-          "terms": 1343,
-          "bytes": 123796,
-          "sha256": "179221b1c8ab0a0737379cfa7c05b7a84cebcc9401b296f4e13035562ee65c71"
-        },
-        {
-          "file": "language-b36.json.gz",
-          "bucket": 36,
-          "facts": 2766,
-          "terms": 1334,
-          "bytes": 121184,
-          "sha256": "917c7c7493995ad513c3c4b65a232f80931bba8a548a991dea8b023dc4c837c8"
-        },
-        {
-          "file": "language-b37.json.gz",
-          "bucket": 37,
-          "facts": 2684,
-          "terms": 1371,
-          "bytes": 117528,
-          "sha256": "11955711a28b09332615886f3bcbfb8979121c3f32200814c6dd07e7dbeb2bbc"
-        },
-        {
-          "file": "language-b38.json.gz",
-          "bucket": 38,
-          "facts": 2838,
-          "terms": 1405,
-          "bytes": 125234,
-          "sha256": "016d9e72fdfdae220c719f3d435454a8618e06e7e7140184ed17caf52e632f84"
-        },
-        {
-          "file": "language-b39.json.gz",
-          "bucket": 39,
-          "facts": 2744,
-          "terms": 1284,
-          "bytes": 118759,
-          "sha256": "9861d42254466c50bdb911224bdd6596d1544cd55e3f4bd039704c9a0087fac3"
-        },
-        {
-          "file": "language-b40.json.gz",
-          "bucket": 40,
-          "facts": 2723,
-          "terms": 1361,
-          "bytes": 121283,
-          "sha256": "cf56b009bd92cb62b7dfdf2b8b5e72c9332651a1f27b4f9b29479c60e31f117a"
-        },
-        {
-          "file": "language-b41.json.gz",
-          "bucket": 41,
-          "facts": 2794,
-          "terms": 1306,
-          "bytes": 121584,
-          "sha256": "8b44b0e103f479fb03f6a5c831cb0390626c5d320a0836bdca1c99d8d4f8c413"
-        },
-        {
-          "file": "language-b42.json.gz",
-          "bucket": 42,
-          "facts": 2961,
-          "terms": 1368,
-          "bytes": 128257,
-          "sha256": "8bf0a1df9d2ce5df48861d896037afe1e3c9a5dbb57fdc774f8fa2476875f742"
-        },
-        {
-          "file": "language-b43.json.gz",
-          "bucket": 43,
-          "facts": 2744,
-          "terms": 1380,
-          "bytes": 120580,
-          "sha256": "1069839e232ed59c2c1a636a1cf3a1021aec289b613a9757086a03d189600891"
-        },
-        {
-          "file": "language-b44.json.gz",
-          "bucket": 44,
-          "facts": 2674,
-          "terms": 1320,
-          "bytes": 117368,
-          "sha256": "497e93a14e56de5ea89d84f7840710894907f9d180747d6117a8906c61a54aab"
-        },
-        {
-          "file": "language-b45.json.gz",
-          "bucket": 45,
-          "facts": 2701,
-          "terms": 1316,
-          "bytes": 116350,
-          "sha256": "2f6c988649d991a871dbc3a2945aa861cb45eab9cc9e3e00472b881c5879002c"
-        },
-        {
-          "file": "language-b46.json.gz",
-          "bucket": 46,
-          "facts": 2610,
-          "terms": 1271,
-          "bytes": 112835,
-          "sha256": "8048bafb42203525d25913fc609b436119c2cf4e5fbc6c7f104c98cc11d747b5"
-        },
-        {
-          "file": "language-b47.json.gz",
-          "bucket": 47,
-          "facts": 2975,
-          "terms": 1380,
-          "bytes": 132025,
-          "sha256": "6d6e905792b56246d5634947f3d74afb53dc05de8fa8a13346bc9b5a5ab24f02"
-        },
-        {
-          "file": "language-b48.json.gz",
-          "bucket": 48,
-          "facts": 2912,
-          "terms": 1407,
-          "bytes": 127551,
-          "sha256": "376592bee7d67c3dfb196649c90561481ffaf460adb71a63eaea9de3690d7320"
-        },
-        {
-          "file": "language-b49.json.gz",
-          "bucket": 49,
-          "facts": 2777,
-          "terms": 1353,
-          "bytes": 120983,
-          "sha256": "b0f8810cceb8b0468a475ba04ad044e7ccb1325911e0b9d71770b1dfa371ea46"
-        },
-        {
-          "file": "language-b50.json.gz",
-          "bucket": 50,
-          "facts": 2703,
-          "terms": 1341,
-          "bytes": 117296,
-          "sha256": "d0629742a3cfc46966853daa8768fb65b06eb0880eebaa236182def19b87317c"
-        },
-        {
-          "file": "language-b51.json.gz",
-          "bucket": 51,
-          "facts": 2751,
-          "terms": 1350,
-          "bytes": 120496,
-          "sha256": "955f4ee4f1139406c7109e01601f5ca3e15855b0cd12c65809c79ad61bd6c5b7"
-        },
-        {
-          "file": "language-b52.json.gz",
-          "bucket": 52,
-          "facts": 2781,
-          "terms": 1322,
-          "bytes": 121380,
-          "sha256": "2c4c0eb27ab0ffd60f97bb5d77cf871c26412158fb39ab2ea1f654bcd413ad98"
-        },
-        {
-          "file": "language-b53.json.gz",
-          "bucket": 53,
-          "facts": 2611,
-          "terms": 1267,
-          "bytes": 115895,
-          "sha256": "7ed08f77ce53ba2967e79042d5768d4570f1e87ec8a75311c165c4902c19f0fb"
-        },
-        {
-          "file": "language-b54.json.gz",
-          "bucket": 54,
-          "facts": 2620,
-          "terms": 1304,
-          "bytes": 113734,
-          "sha256": "8c1d1a856728b0dd3e9d84eb267dfcdde5e610eae05d626585fbcb5bc8ee9418"
-        },
-        {
-          "file": "language-b55.json.gz",
-          "bucket": 55,
-          "facts": 2926,
-          "terms": 1401,
-          "bytes": 125885,
-          "sha256": "4b262d1828a1662c900a35b419bc70474da00adb5d0758930caefdcf13a9f363"
-        },
-        {
-          "file": "language-b56.json.gz",
-          "bucket": 56,
-          "facts": 2888,
-          "terms": 1325,
-          "bytes": 127114,
-          "sha256": "075fcadd39e3f22aa1dfe16f29be213d5f1670f95aa5564d0a3263fedb1cdd85"
-        },
-        {
-          "file": "language-b57.json.gz",
-          "bucket": 57,
-          "facts": 2620,
-          "terms": 1307,
-          "bytes": 113577,
-          "sha256": "b7fcec91018e1253d528ae776efd1ae35bf2ee58b890be6e3d3bffed440ec341"
-        },
-        {
-          "file": "language-b58.json.gz",
-          "bucket": 58,
-          "facts": 2668,
-          "terms": 1316,
-          "bytes": 115908,
-          "sha256": "d31d62ee091076ab1c5745a65b3221070d62b4512518f421a5580bc68aede6da"
-        },
-        {
-          "file": "language-b59.json.gz",
-          "bucket": 59,
-          "facts": 2700,
-          "terms": 1322,
-          "bytes": 118215,
-          "sha256": "dfc6d9c12921a7130dd51580ea056e724399f6a42be0c53006f3c4c5fe3dc7e0"
-        },
-        {
-          "file": "language-b60.json.gz",
-          "bucket": 60,
-          "facts": 2674,
-          "terms": 1328,
-          "bytes": 117350,
-          "sha256": "d2f069d9bd18557da419ca6a86fb3eacbb1eadb2cf2344dc2473205140825067"
-        },
-        {
-          "file": "language-b61.json.gz",
-          "bucket": 61,
-          "facts": 2584,
-          "terms": 1291,
-          "bytes": 115236,
-          "sha256": "f410f47d03e88e29348f551fc824f9f70ab988adec6f0728b2dca24095df85d4"
-        },
-        {
-          "file": "language-b62.json.gz",
-          "bucket": 62,
-          "facts": 2845,
-          "terms": 1352,
-          "bytes": 120372,
-          "sha256": "0acc12a359d0ceb8faabd0cd3cedb21a6e28f3ce5d33ef3418b0a158d648e495"
-        },
-        {
-          "file": "language-b63.json.gz",
-          "bucket": 63,
-          "facts": 2783,
-          "terms": 1404,
-          "bytes": 122817,
-          "sha256": "ef93f30d6942ccdf71d3f289ff46530603ee8b4a746ea0da317aec738b39630b"
-        }
-      ],
+      "version": 1,
+      "file": "language.json.gz",
       "facts": 116461,
       "terms": 86232,
       "labels": 0,
-      "uncompressedBytes": 42991011,
-      "bytes": 8120862
+      "uncompressedBytes": 26017881,
+      "bytes": 4459935,
+      "sha256": "cff170e70b6188903e02fb2141e94fec6f69bb2799b56c8b174979e70e43087d"
     },
     "taxonomy": {
       "version": 1,

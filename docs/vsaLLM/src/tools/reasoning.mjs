@@ -1171,12 +1171,27 @@ export function extractClauseVerbPhrase(cl) {
   if (['be', 'have'].includes(cl.verbLemma)) return null
   if (cl.hasAuxCan || cl.predicate?.rel === 'connected_to' || cl.spatialPredicate) return null
   if ((cl.complements ?? []).some(c => c.marker === 'than')) return null
-  if ((cl.complements ?? []).some(c => !c.marker && c.kind === 'nominal')) return null
+  // Keep binary Horn clauses (e.g. `"Every cat that chases a mouse sees a dog"` / `"Jerry chases Tom"`) strictly relational!
+  if (Array.isArray(cl.relativeClauses) && cl.relativeClauses.length > 0) return null
   const tailParts = (cl.complements ?? [])
     .map(c => {
       const m = String(c.marker ?? '').trim()
-      const txt = String(c.expandedText || c.text || '').trim()
-      return m ? `${m} ${txt}`.trim() : txt
+      const rawTxt = String(c.expandedText || c.text || '').trim()
+      // Canonicalize direct-object nominal complements (strip leading articles + singularize plural head)
+      // so `"carry ladders"` and `"carry a ladder"` resolve to the same `does_vp` predicate (`Opus §5.2`)!
+      const normTxt = !m && c.kind === 'nominal'
+        ? rawTxt
+            .replace(/^(?:the|a|an)\s+/i, '')
+            .split(/\s+/)
+            .map((w, idx, arr) => {
+              const wl = w.toLowerCase()
+              if (idx !== arr.length - 1 || wl.length <= 3 || !wl.endsWith('s') || wl.endsWith('ss')) return wl
+              const forms = lemmatiseWord(wl)
+              return forms.length > 1 ? forms[1] : forms[0] || wl
+            })
+            .join(' ')
+        : rawTxt
+      return m ? `${m} ${normTxt}`.trim() : normTxt
     })
     .filter(Boolean)
   const vpText = [cl.verbLemma, ...tailParts].join(' ').replace(/\s+/g, ' ').trim()
@@ -2644,8 +2659,16 @@ export async function resolveReasonQueryFromClause({
     }
   }
 
+  // Project initial-location temporal anchor (`at the beginning` / `initially` / `originally` / `where ... first`)
+  // and 2nd-order epistemic clause subjects strictly from `syntactic-chunk` clauses in `reading` (zero raw `readingWords` forwarding!).
+  const rClauses = extractReadingClauses(reading)
+  const qCl = [...rClauses].reverse().find(c => c.isQuestion || c.form === 'interrogative') || null
+
   // 2. Relational noun + `between X and Y` / `from X to Y` / `of X to Y` ("Is there a path between Granite and Estuary?")
-  if (relationalPair?.endpointA && relationalPair?.endpointB) {
+  const isSpatialOfTo =
+    relationalPair?.pattern === 'of-to' &&
+    Boolean(lookupSpatialRelation(relationalPair.endpointB) || qCl?.spatialPredicate?.spatial?.canonical)
+  if (relationalPair?.endpointA && relationalPair?.endpointB && !isSpatialOfTo) {
     const cleanRel = stripPrefixes(resolvedRel)
     const needsBinaryEndpoints = [
       'connected_to', 'more_than', 'less_than', 'before', 'after', 'same_as', 'antonym_of'
@@ -2725,10 +2748,44 @@ export async function resolveReasonQueryFromClause({
     }
   }
 
-  // Project initial-location temporal anchor (`at the beginning` / `initially` / `originally` / `where ... first`)
-  // and 2nd-order epistemic clause subjects strictly from `syntactic-chunk` clauses in `reading` (zero raw `readingWords` forwarding!).
-  const rClauses = extractReadingClauses(reading)
-  const qCl = [...rClauses].reverse().find(c => c.isQuestion || c.form === 'interrogative') || null
+  const qSpatialPred = qCl?.spatialPredicate?.spatial?.canonical ? qCl.spatialPredicate : null
+  if (qSpatialPred) {
+    const premsEarly = ensureReasonState(reasonState).premises
+    const hasSpatialPrems = premsEarly.some(p => p && !p.retracted && p.prop && lookupSpatialRelation(p.prop))
+    const hasKinPrems = extractKinshipSeedEdges(premsEarly).length > 0
+    if (hasSpatialPrems && !hasKinPrems) {
+      if (stripPrefixes(resolvedRel) !== 'at_loc') {
+        resolutions.push({slot: 'rel', from: resolvedRel, to: 'rel.at_loc', evidence: 'strong:interrogative-spatial-predicate'})
+        resolvedRel = 'rel.at_loc'
+      }
+      if (!resolvedSubject || (await isFramingOrInvalid(resolvedSubject)) || WH_WORDS.has(String(resolvedSubject).toLowerCase())) {
+        const spSubj = canonicalizeSpatialEntity(qCl.subjectNP?.rawText)
+        if (spSubj) {
+          resolutions.push({slot: 'subject', from: resolvedSubject, to: spSubj, evidence: 'strong:interrogative-spatial-subject'})
+          resolvedSubject = spSubj
+        }
+      }
+      const spObj = canonicalizeSpatialEntity(qSpatialPred.object)
+      if (
+        spObj &&
+        (
+          !resolvedObject ||
+          (await isFramingOrInvalid(resolvedObject)) ||
+          sameTerm(resolvedObject, resolvedSubject, cs) ||
+          Boolean(lookupSpatialRelation(resolvedObject))
+        )
+      ) {
+        resolutions.push({slot: 'object', from: resolvedObject, to: spObj, evidence: 'strong:interrogative-spatial-object'})
+        resolvedObject = spObj
+      }
+      const nextProp = proj.sentences.some(s => s.isWhQuestion) ? 'spatial' : qSpatialPred.spatial.canonical
+      if (resolvedProp !== nextProp) {
+        resolutions.push({slot: 'prop', from: resolvedProp, to: nextProp, evidence: 'strong:interrogative-spatial-direction'})
+        resolvedProp = nextProp
+      }
+    }
+  }
+
   const qVerbProf = qCl?.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(qCl.verbLemma) : null
   const rsEnsure = ensureReasonState(reasonState)
   const hasConnPremises = rsEnsure.premises.some(p => p && !p.retracted && p.rel === 'connected_to')
@@ -2738,6 +2795,7 @@ export async function resolveReasonQueryFromClause({
   let inlineKinshipPremises = []
   let graphObjective = ''
   let explicitStepsUnit = false
+  let hasFromToGraphEndpoints = false
 
   for (const p of rsEnsure.premises) {
     if (p && !p.retracted && ['more_than', 'less_than'].includes(p.rel) && p.prop && kb?.warmComparativeTerm) {
@@ -2810,21 +2868,28 @@ export async function resolveReasonQueryFromClause({
     }
   }
 
-  // Motion-verb reachability query over active `connected_to` graph ("Can you travel from Tarvik to Ospra?" — Opus §3.3)
-  if (hasConnPremises && qVerbProf?.isScheduleOrMotion && qCl) {
-    const fromC = qCl.complements.find(c => c.marker === 'from')
-    const toC = qCl.complements.find(c => c.marker === 'to') || qCl.complements.find(c => !c.marker && c.kind === 'nominal')
+  // Motion-verb OR `from`/`to` reachability query over active `connected_to` graph
+  // ("Can you travel from Tarvik to Ospra?", "Is there a way from Brockhurst to Dunmere?" — Opus §3.3 & §5.1)
+  if (hasConnPremises && qCl) {
+    const clSentIdx = qCl.sentIdx ?? 0
+    const fromNom = proj.nominalMentions.find(m => m.sentIdx === clSentIdx && m.marker === 'from' && !m.isWh)
+    const toNom = proj.nominalMentions.find(m => m.sentIdx === clSentIdx && m.marker === 'to' && !m.isWh)
+    const fromC = qCl.complements.find(c => c.marker === 'from') || (fromNom?.cleanText ? {text: fromNom.cleanText} : null)
+    const toC =
+      qCl.complements.find(c => c.marker === 'to') ||
+      (toNom?.cleanText ? {text: toNom.cleanText} : null) ||
+      (qVerbProf?.isScheduleOrMotion ? qCl.complements.find(c => !c.marker && c.kind === 'nominal') : null)
     if (fromC && toC) {
       const fClean = fromC.text.replace(/^(?:the|a|an)\s+/i, '').trim()
       const tClean = toC.text.replace(/^(?:the|a|an)\s+/i, '').trim()
       if (fClean && tClean) {
         if (stripPrefixes(resolvedRel) !== 'connected_to') {
-          resolutions.push({slot: 'rel', from: resolvedRel, to: 'rel.connected_to', evidence: 'strong:motion-verb-from-to-over-graph'})
+          resolutions.push({slot: 'rel', from: resolvedRel, to: 'rel.connected_to', evidence: 'strong:from-to-reachability-over-graph'})
           resolvedRel = 'rel.connected_to'
         }
         resolvedSubject = fClean
         resolvedObject = tClean
-        graphObjective = 'reachable_path'
+        hasFromToGraphEndpoints = true
       }
     }
   }
@@ -2875,6 +2940,9 @@ export async function resolveReasonQueryFromClause({
     } else if (hasWhOrHowMany) {
       graphObjective = hasHowMany ? 'min_hops' : 'shortest_path'
     }
+  }
+  if (!graphObjective && hasFromToGraphEndpoints) {
+    graphObjective = 'reachable_path'
   }
 
   // Opus §3.1: Align comparative & superlative interrogative queries directly to the question sentence's own comparative/superlative

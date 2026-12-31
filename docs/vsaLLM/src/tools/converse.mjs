@@ -90,6 +90,20 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
       farewellGuardTelemetry.allowed++
     }
   }
+  // Opus Review 18 §3.2: An interrogative turn must NEVER be answered with `act.ack` / `act.interest` / `act.plain` ("Got it." / "I see.").
+  if ((act === 'ack' || act === 'interest' || act === 'plain') && Array.isArray(reading) && reading.length > 0) {
+    const proj = projectPartReading(reading)
+    if (proj.isQuestion) {
+      resolutions.push({
+        slot: 'act',
+        from: `act.${act}`,
+        to: 'act.no-answer',
+        evidence: 'strong:interrogative-cannot-be-acknowledgement',
+        reason: 'interrogative_clause'
+      })
+      act = 'no-answer'
+    }
+  }
   const field =
     call.args?.field && call.args.field !== 'arg.none' ? strip(call.args.field, 'field.') : null
   const kind = strip(call.args?.kind ?? 'kind.none', 'kind.')
@@ -173,7 +187,8 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
       count: 0,
       items: [],
       talkUpdate: {act, topic, tone, move: 'none', field: null, askedQuestion: false, lastQuestion: null},
-      ...(resolutions.length ? {resolutions, originalHints: {act: originalActHint, move: originalMoveHint}, farewellGuardActed: true} : {}),
+      ...(resolutions.length ? {resolutions, originalHints: {act: originalActHint, move: originalMoveHint}} : {}),
+    ...(resolutions.some(r => r.evidence === 'strong:non-farewell-request-clause') ? {farewellGuardActed: true} : {}),
       origin: 'tool.dialog-say',
       reply
     }
@@ -243,7 +258,8 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
       lastQuestion,
       askedTurn: askedQuestion ? turnIndex : null
     },
-    ...(resolutions.length ? {resolutions, originalHints: {act: originalActHint, move: originalMoveHint}, farewellGuardActed: true} : {}),
+    ...(resolutions.length ? {resolutions, originalHints: {act: originalActHint, move: originalMoveHint}} : {}),
+    ...(resolutions.some(r => r.evidence === 'strong:non-farewell-request-clause') ? {farewellGuardActed: true} : {}),
     origin: 'tool.dialog-say',
     reply
   }
