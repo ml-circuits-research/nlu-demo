@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>jsMiniBrain · Direct SOPLang Wire Synthesis, Self-Repair &amp; Clean JavaScript Workspace</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>jsMiniBrain</h1>
+      <span class="subtitle">Standalone VSA Policy · Direct SOPLang <code>js-ir</code> Execution · Self-Repair Loop · Clean Human-Readable JS</span>
+    </div>
+    <div class="badges">
+      <span id="status-badge" class="badge pending">Initializing Worker…</span>
+      <span id="asset-badge" class="badge neutral">Policy: —</span>
+      <button id="reset-btn" type="button" class="btn secondary">Reset Project</button>
+    </div>
+  </header>
+
+  <main class="workspace-grid">
+    <!-- Column 1: Preset Gallery + Prompt + Editable Signature & I/O Test Table -->
+    <section class="panel col-left">
+      <div class="panel-header">
+        <h2>1. Preset Gallery, Prompt &amp; I/O Specification</h2>
+      </div>
+
+      <div class="preset-bar" aria-label="Preset programming tasks">
+        <span class="preset-label">Presets:</span>
+        <div id="preset-gallery" class="preset-gallery"></div>
+      </div>
+
+      <div id="chat-log" class="chat-log" aria-live="polite">
+        <div class="empty-hint">
+          Pick a preset above or write a programming request below. Adjust the exported function signature and visible I/O tests so
+          <code>tool.js-run-checks</code> can verify direct SOPLang wire values and self-repair any counterexample.
+        </div>
+      </div>
+
+      <form id="request-form" class="request-form">
+        <div class="sig-editor">
+          <div class="sig-field">
+            <label for="fn-name-input">Export Function</label>
+            <input id="fn-name-input" type="text" value="secondLargest" placeholder="solve" />
+          </div>
+          <div class="sig-field">
+            <label for="fn-params-input">Parameters (comma-separated)</label>
+            <input id="fn-params-input" type="text" value="nums" placeholder="nums" />
+          </div>
+        </div>
+        <label for="request-input" class="sr-only">Programming request</label>
+        <textarea
+          id="request-input"
+          rows="3"
+          placeholder="Example: Write a function returning the second largest distinct number in nums, or null when fewer than two exist."
+          required
+        ></textarea>
+        <div class="form-actions">
+          <button id="send-btn" type="submit" class="btn primary">Synthesize / Repair (VSA Policy)</button>
+        </div>
+      </form>
+
+      <div class="panel-subheader">
+        <h3>Editable I/O Test Table (<code>@ex.*</code>)</h3>
+        <button id="add-example-btn" type="button" class="btn small">+ Add I/O Test</button>
+      </div>
+      <div class="examples-head">
+        <span>Arguments JSON Array</span>
+        <span>Expected Return JSON</span>
+        <span></span>
+      </div>
+      <div id="examples-list" class="examples-list"></div>
+    </section>
+
+    <!-- Column 2: Clean Human-Readable JavaScript + "Run JavaScript Independently" Sandbox -->
+    <section class="panel col-center">
+      <div class="panel-header">
+        <h2>2. Clean Human-Readable JavaScript</h2>
+        <div class="tab-group">
+          <button id="copy-js-btn" type="button" class="btn small">Copy .js</button>
+          <button id="download-js-btn" type="button" class="btn small">Download .mjs</button>
+          <button id="run-independent-btn" type="button" class="btn accent-run">▶ Run JavaScript Independently</button>
+        </div>
+      </div>
+      <textarea
+        id="code-view"
+        class="code-view editable-js"
+        spellcheck="false"
+        aria-label="Clean Human-Readable JavaScript"
+      >// Clean human-readable JavaScript appears here when synthesized or edited.</textarea>
+
+      <div class="panel-subheader">
+        <h3>3. Standalone Worker Sandbox &amp; 3-Way Parity</h3>
+        <div class="badges">
+          <span id="parity-badge" class="badge neutral">SOPLang ↔ JS: —</span>
+          <span id="standalone-badge" class="badge neutral">Standalone JS: —</span>
+        </div>
+      </div>
+      <div id="standalone-view" class="checks-view">
+        <div class="empty-hint">
+          Click <strong>▶ Run JavaScript Independently</strong> to execute the clean JavaScript above inside a dedicated isolated Worker sandbox (zero SOPLang runtime imports) against every row in the I/O Test Table.
+        </div>
+      </div>
+    </section>
+
+    <!-- Column 3: SOPLang Wires & Autonomous Self-Repair Trace -->
+    <section class="panel col-right">
+      <div class="panel-header">
+        <h2>4. SOPLang <code>js-ir</code> Wires &amp; Self-Repair Trace</h2>
+        <div class="tab-group">
+          <button id="tab-wires-btn" type="button" class="tab active">Live Wires &amp; Values</button>
+          <button id="tab-sop-btn" type="button" class="tab">Raw <code>.sop</code></button>
+          <button id="tab-kb-btn" type="button" class="tab"><code>k-js</code> Cards &amp; Step Detail</button>
+        </div>
+      </div>
+
+      <div id="wires-pane" class="inspector-pane">
+        <div id="checks-summary" class="checks-summary">No SOPLang wire execution yet.</div>
+        <div id="wires-table-wrap" class="wires-table-wrap">
+          <div class="empty-hint">Live <code>@fn.*</code>, <code>@var.*</code>, and <code>@node.*</code> wires with direct SOPLang evaluated values appear here.</div>
+        </div>
+      </div>
+
+      <pre id="sop-pane" class="code-view hidden"># Canonical SOPLang js-ir circuit (.sop) appears here.</pre>
+
+      <div id="kb-pane" class="inspector-pane hidden">
+        <div id="kb-cards" class="kb-cards"></div>
+        <pre id="evidence-detail" class="evidence-detail">Select a step below to inspect Reading code spans, retrieved k-js cards, deductions, and tool arguments.</pre>
+      </div>
+
+      <div class="panel-subheader">
+        <h3>Autonomous Synthesis &amp; Self-Repair History (<code>check → repair → submit</code>)</h3>
+      </div>
+      <ol id="decisions-list" class="decisions-list"></ol>
+    </section>
+  </main>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

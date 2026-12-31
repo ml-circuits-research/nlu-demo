@@ -1,0 +1,24 @@
+{
+  "set": "jsminibrain-dev",
+  "status": "development-set-failures-are-read",
+  "sealedMbppTest11To510Touched": 0,
+  "multiPlEUsed": false,
+  "sources": [
+    {
+      "dataset": "mbpp",
+      "upstream": "google-research/google-research (mbpp/mbpp.jsonl)",
+      "split": "pre-split 74-task dev slice from official MBPP train IDs 601..974 (45 implemented in js-ir + 29 feature_not_implemented)",
+      "license": "CC-BY-4.0",
+      "assignedRows": 74,
+      "implementedRows": 45
+    },
+    {
+      "dataset": "apps-intro",
+      "upstream": "codeparrot/apps (train.jsonl introductory callable subset)",
+      "split": "23-task frozen dev slice from official APPS train",
+      "license": "MIT",
+      "assignedRows": 23,
+      "implementedRows": 23
+    }
+  ]
+}

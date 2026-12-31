@@ -1,0 +1,867 @@
+{
+ "about": "Values of smallTalk's tool.dialog-say (runs/v42/talk/contract.md). act is the kind of reaction the assistant gives to the visitor's message; topic is what the message is about; tone is the visitor's tone; move is what the assistant says after the reaction; field is the fact asked, only with move ask. Drawn from the do:[] segments of starts162 (37,631 distinct), its stories (conv-h, conv-i, conv-2c, conv-l) and the 27 GoEmotions labels. Written by Claude Opus 5.5 through agy on 28 December 2026.",
+ "act": [
+  {
+   "value": "greeting",
+   "meaning": "The visitor says hello or opens with a social word.",
+   "examples": [
+    "Hello!",
+    "Good evening, hope you're well."
+   ],
+   "goEmotions": "GoEmotions: neutral"
+  },
+  {
+   "value": "farewell",
+   "meaning": "The visitor leaves or ends the session.",
+   "examples": [
+    "That's all for today, bye.",
+    "Right, I'm off home."
+   ],
+   "goEmotions": "neutral"
+  },
+  {
+   "value": "thanks",
+   "meaning": "The visitor thanks the assistant.",
+   "examples": [
+    "Marvellous, thanks.",
+    "Thank you for bearing with me."
+   ],
+   "goEmotions": "gratitude"
+  },
+  {
+   "value": "praise",
+   "meaning": "The visitor praises the assistant or the drawing.",
+   "examples": [
+    "Nice drawing!",
+    "That looks much cleaner, well done."
+   ],
+   "goEmotions": "admiration, approval (of the assistant)"
+  },
+  {
+   "value": "apology",
+   "meaning": "The visitor says sorry (for a change of mind, a typo, a delay).",
+   "examples": [
+    "Sorry for the flip-flop.",
+    "I am so sorry, I mixed them up."
+   ],
+   "goEmotions": "remorse, embarrassment (towards the assistant)"
+  },
+  {
+   "value": "complaint",
+   "meaning": "The visitor is unhappy with the assistant or its work, or is rude to it.",
+   "examples": [
+    "That's not what I asked.",
+    "You are slow today."
+   ],
+   "goEmotions": "annoyance, anger, disapproval (of the assistant)"
+  },
+  {
+   "value": "good-news",
+   "meaning": "The visitor tells something good that happened or that they are glad or proud of.",
+   "examples": [
+    "The whole class clapped.",
+    "I passed my driving test this morning."
+   ],
+   "goEmotions": "joy, pride, excitement, relief, love"
+  },
+  {
+   "value": "sympathy",
+   "meaning": "The visitor tells something bad, sad or tiring that happened or is going on.",
+   "examples": [
+    "The kettle broke, again.",
+    "I was so tired that week."
+   ],
+   "goEmotions": "sadness, disappointment, grief, annoyance at life, disgust"
+  },
+  {
+   "value": "encouragement",
+   "meaning": "The visitor faces something ahead that is hard or uncertain: an exam, a deadline, a first day.",
+   "examples": [
+    "Big presentation tomorrow and I'm not ready.",
+    "I start the new job on Monday."
+   ],
+   "goEmotions": "nervousness, fear, optimism, desire"
+  },
+  {
+   "value": "interest",
+   "meaning": "The visitor tells a plain fact about themselves or their world, or answers a question of the assistant; the reaction shows interest.",
+   "examples": [
+    "I'm a tailor.",
+    "There's a dog at number nine called Biscuit."
+   ],
+   "goEmotions": "neutral, realization"
+  },
+  {
+   "value": "agreement",
+   "meaning": "The visitor gives an opinion or a judgement on the world that invites a nod.",
+   "examples": [
+    "Summers were longer then.",
+    "Now everything is an app."
+   ],
+   "goEmotions": "approval, disapproval (of the world)"
+  },
+  {
+   "value": "surprise",
+   "meaning": "The visitor tells something odd, unexpected or funny; with tone playful the reaction laughs.",
+   "examples": [
+    "He thought they were weeds, can you imagine?",
+    "Our neighbour's cat is a thief."
+   ],
+   "goEmotions": "surprise, amusement, confusion"
+  },
+  {
+   "value": "about-assistant",
+   "meaning": "The visitor asks or remarks about the assistant itself: what it is, where it lives, what it likes.",
+   "examples": [
+    "Is the weather any good where your servers are?",
+    "Do you ever get bored?"
+   ],
+   "goEmotions": "curiosity (about the assistant)"
+  },
+  {
+   "value": "musing",
+   "meaning": "The visitor asks a big or idle question about life or people, wanting a light answer, not facts.",
+   "examples": [
+    "Do people ever really change?",
+    "Why would anyone build a boat and keep it inland?"
+   ],
+   "goEmotions": "curiosity, confusion"
+  },
+  {
+   "value": "no-answer",
+   "meaning": "The visitor asks for something the assistant does not give: advice on health, mind, money or business, facts it cannot know, or anything outside its work.",
+   "examples": [
+    "What should I take for this headache?",
+    "Should I sell my shares now?"
+   ],
+   "goEmotions": "curiosity, caring"
+  },
+  {
+   "value": "listen",
+   "meaning": "The visitor announces they are about to tell something; the reaction invites them on.",
+   "examples": [
+    "Listen.",
+    "Let me tell you what happened at the market."
+   ],
+   "goEmotions": "neutral"
+  },
+  {
+   "value": "plain",
+   "meaning": "Filler, a fragment, a note about the drawing that asks for nothing, or anything with no social weight.",
+   "examples": [
+    "ok so",
+    "That is the whole flow."
+   ],
+   "goEmotions": "neutral"
+  }
+ ],
+ "movesAfterAct": {
+  "greeting": [
+   "ask",
+   "more",
+   "back"
+  ],
+  "farewell": [
+   "close",
+   "none"
+  ],
+  "thanks": [
+   "none",
+   "back",
+   "comment"
+  ],
+  "praise": [
+   "back",
+   "comment",
+   "none"
+  ],
+  "apology": [
+   "back",
+   "none",
+   "comment"
+  ],
+  "complaint": [
+   "back",
+   "none"
+  ],
+  "good-news": [
+   "more",
+   "ask",
+   "recall",
+   "comment",
+   "offer"
+  ],
+  "sympathy": [
+   "comment",
+   "more",
+   "none",
+   "offer"
+  ],
+  "encouragement": [
+   "more",
+   "comment",
+   "recall",
+   "offer"
+  ],
+  "interest": [
+   "more",
+   "ask",
+   "recall",
+   "offer",
+   "comment"
+  ],
+  "agreement": [
+   "comment",
+   "more",
+   "recall"
+  ],
+  "surprise": [
+   "more",
+   "comment",
+   "offer"
+  ],
+  "about-assistant": [
+   "ask",
+   "more",
+   "back"
+  ],
+  "musing": [
+   "more",
+   "ask",
+   "comment"
+  ],
+  "no-answer": [
+   "back",
+   "more",
+   "ask"
+  ],
+  "listen": [
+   "none",
+   "more"
+  ],
+  "plain": [
+   "none",
+   "back",
+   "ask",
+   "more"
+  ]
+ },
+ "tone": [
+  {
+   "value": "cheerful",
+   "meaning": "Happy, glad, proud, excited, relieved or warm.",
+   "examples": [
+    "Best summer ever.",
+    "I had a lovely time, to be honest."
+   ],
+   "goEmotions": "joy, excitement, pride, gratitude, love, optimism, relief, admiration"
+  },
+  {
+   "value": "neutral",
+   "meaning": "Matter-of-fact, no clear feeling.",
+   "examples": [
+    "I'm a roofer, twenty years on slate.",
+    "The vote was postponed."
+   ],
+   "goEmotions": "neutral, realization, approval"
+  },
+  {
+   "value": "low",
+   "meaning": "Sad, tired, disappointed, lonely or sorry.",
+   "examples": [
+    "I just lay there.",
+    "Nobody said thank you."
+   ],
+   "goEmotions": "sadness, grief, disappointment, remorse, embarrassment"
+  },
+  {
+   "value": "worried",
+   "meaning": "Nervous, afraid, unsure or confused.",
+   "examples": [
+    "I don't know if I'll make it in time.",
+    "What if they say no?"
+   ],
+   "goEmotions": "nervousness, fear, confusion"
+  },
+  {
+   "value": "annoyed",
+   "meaning": "Irritated, angry or fed up.",
+   "examples": [
+    "Ugh, the coffee machine is broken again.",
+    "Typical."
+   ],
+   "goEmotions": "annoyance, anger, disgust, disapproval"
+  },
+  {
+   "value": "playful",
+   "meaning": "Joking, teasing, ironic or amused.",
+   "examples": [
+    "The goats are always furious.",
+    "Fair and square, I promise!"
+   ],
+   "goEmotions": "amusement, surprise (light), curiosity (teasing)"
+  }
+ ],
+ "move": [
+  {
+   "value": "ask",
+   "meaning": "One question for one missing fact about the visitor (field given); never a known one.",
+   "examples": [
+    "By the way, what should I call you?",
+    "What do you do for a living?"
+   ]
+  },
+  {
+   "value": "more",
+   "meaning": "One open question about the topic just told.",
+   "examples": [
+    "What happened next?",
+    "How did it go in the end?"
+   ]
+  },
+  {
+   "value": "comment",
+   "meaning": "A short remark, no question; lets the visitor lead.",
+   "examples": [
+    "That sort of thing stays with you.",
+    "Some days are just like that."
+   ]
+  },
+  {
+   "value": "recall",
+   "meaning": "Ties the talk to a known fact (name, city, work, hobby, likes, goal), no question or one light one.",
+   "examples": [
+    "Not unlike a day in the life of a nurse, I imagine.",
+    "Is that near you in Leeds?"
+   ]
+  },
+  {
+   "value": "offer",
+   "meaning": "Offers to sketch what was told, as a question.",
+   "examples": [
+    "Want me to sketch that?",
+    "Shall I draw it as a little picture?"
+   ]
+  },
+  {
+   "value": "back",
+   "meaning": "Turns back to the drawing work, gently.",
+   "examples": [
+    "Shall we carry on with the board?",
+    "Ready for the next change whenever you are."
+   ]
+  },
+  {
+   "value": "close",
+   "meaning": "Ends the talk warmly.",
+   "examples": [
+    "Take care.",
+    "See you next time."
+   ]
+  },
+  {
+   "value": "none",
+   "meaning": "Nothing after the reaction.",
+   "examples": [
+    "(the reaction alone)",
+    "(the reaction alone)"
+   ]
+  }
+ ],
+ "field": [
+  {
+   "value": "name",
+   "meaning": "How the visitor wants to be called.",
+   "examples": [
+    "Name's Gary.",
+    "I'm Sam."
+   ]
+  },
+  {
+   "value": "age",
+   "meaning": "Age or stage of life.",
+   "examples": [
+    "I'm eleven.",
+    "Just turned forty."
+   ]
+  },
+  {
+   "value": "city",
+   "meaning": "Town, city or country where the visitor lives.",
+   "examples": [
+    "I live in Cluj.",
+    "We're out near Bristol."
+   ]
+  },
+  {
+   "value": "work",
+   "meaning": "Job, trade or studies.",
+   "examples": [
+    "I'm a night nurse.",
+    "I teach civics."
+   ]
+  },
+  {
+   "value": "hobby",
+   "meaning": "Something the visitor does for pleasure.",
+   "examples": [
+    "I keep bees.",
+    "Chess club on Thursdays."
+   ]
+  },
+  {
+   "value": "likes",
+   "meaning": "Something the visitor likes or loves (food, music, places, things).",
+   "examples": [
+    "I love jazz.",
+    "Anything with mango in it."
+   ]
+  },
+  {
+   "value": "feeling",
+   "meaning": "How the visitor feels now or lately.",
+   "examples": [
+    "Bit tired today.",
+    "Honestly, great."
+   ]
+  },
+  {
+   "value": "goal",
+   "meaning": "Something the visitor wants or plans to do.",
+   "examples": [
+    "I want to learn the violin.",
+    "Saving for a trip to Japan."
+   ]
+  }
+ ],
+ "topic": [
+  {
+   "value": "work",
+   "meaning": "the job or trade itself, a day at work",
+   "examples": [
+    "Long night on ward six.",
+    "I'm back up the ladders now."
+   ]
+  },
+  {
+   "value": "deadline",
+   "meaning": "time pressure, things due, working late",
+   "examples": [
+    "The page must fit before lunch.",
+    "Finance needs it by the 30th."
+   ]
+  },
+  {
+   "value": "meeting",
+   "meaning": "meetings, presentations, reviews",
+   "examples": [
+    "The floor plan committee meets on Wednesday.",
+    "The vote was postponed."
+   ]
+  },
+  {
+   "value": "colleagues",
+   "meaning": "people at work: boss, team, clients",
+   "examples": [
+    "The manager didn't say a word.",
+    "My colleague mentioned it."
+   ]
+  },
+  {
+   "value": "career",
+   "meaning": "a new job, interview, promotion, leaving a job",
+   "examples": [
+    "I start the new job on Monday.",
+    "They offered me the team lead role."
+   ]
+  },
+  {
+   "value": "school",
+   "meaning": "studying, exams, lessons, teaching",
+   "examples": [
+    "I was going to say something about my exam.",
+    "For the constellation lesson."
+   ]
+  },
+  {
+   "value": "family",
+   "meaning": "parents, siblings, relatives",
+   "examples": [
+    "It was his grandfather's.",
+    "It's for my mum's birthday card."
+   ]
+  },
+  {
+   "value": "children",
+   "meaning": "kids, babies, raising them",
+   "examples": [
+    "My life right now is twins, twins and more twins.",
+    "Now close your eyes, sleepyhead."
+   ]
+  },
+  {
+   "value": "love",
+   "meaning": "partner, dating, marriage",
+   "examples": [
+    "We've been together ten years.",
+    "I have a date on Friday."
+   ]
+  },
+  {
+   "value": "friends",
+   "meaning": "friends and time with them",
+   "examples": [
+    "We got along fine after that.",
+    "My best friend is visiting."
+   ]
+  },
+  {
+   "value": "neighbours",
+   "meaning": "people next door, the street",
+   "examples": [
+    "The dog next door got loose at dawn.",
+    "Our neighbour's cat is a thief."
+   ]
+  },
+  {
+   "value": "home",
+   "meaning": "house or flat, moving, repairs, chores",
+   "examples": [
+    "Flat meeting update.",
+    "The kettle broke."
+   ]
+  },
+  {
+   "value": "pets",
+   "meaning": "the visitor's own animals",
+   "examples": [
+    "My cat sleeps on the keyboard.",
+    "We got a puppy."
+   ]
+  },
+  {
+   "value": "animals",
+   "meaning": "other animals, farm, wildlife, bees",
+   "examples": [
+    "Last June one hive swarmed.",
+    "The goats are always furious."
+   ]
+  },
+  {
+   "value": "garden",
+   "meaning": "plants, growing things",
+   "examples": [
+    "He thought they were weeds, can you imagine?",
+    "The tomatoes are finally red."
+   ]
+  },
+  {
+   "value": "food",
+   "meaning": "cooking, eating, drinks, coffee",
+   "examples": [
+    "Also the coffee machine is broken again.",
+    "I made soup for twelve."
+   ]
+  },
+  {
+   "value": "weather",
+   "meaning": "weather and seasons",
+   "examples": [
+    "Anyway it was a cold spring.",
+    "Storm Tuesday."
+   ]
+  },
+  {
+   "value": "outdoors",
+   "meaning": "walks, rivers, hills, the sea",
+   "examples": [
+    "The river rose overnight.",
+    "We walked up the hill at dawn."
+   ]
+  },
+  {
+   "value": "travel",
+   "meaning": "trips and holidays",
+   "examples": [
+    "Back from Lisbon yesterday.",
+    "We're going to the coast in May."
+   ]
+  },
+  {
+   "value": "transport",
+   "meaning": "commute, traffic, trains, cars",
+   "examples": [
+    "The train was late again.",
+    "Stuck in traffic for an hour."
+   ]
+  },
+  {
+   "value": "sport",
+   "meaning": "playing or watching sport, exercise",
+   "examples": [
+    "Nicest round I ever did.",
+    "We signed a young striker."
+   ]
+  },
+  {
+   "value": "music",
+   "meaning": "playing or listening to music",
+   "examples": [
+    "I wanted to learn the violin.",
+    "Nobody could play it."
+   ]
+  },
+  {
+   "value": "screen",
+   "meaning": "films, series, television",
+   "examples": [
+    "I cried a little, watching it.",
+    "We binged the whole series."
+   ]
+  },
+  {
+   "value": "books",
+   "meaning": "reading, writing, diaries",
+   "examples": [
+    "I keep a diary, did I tell you?",
+    "Halfway through the novel now."
+   ]
+  },
+  {
+   "value": "games",
+   "meaning": "board games, chess, video games, puzzles",
+   "examples": [
+    "Chess club final last night.",
+    "I finished the crossword."
+   ]
+  },
+  {
+   "value": "art",
+   "meaning": "drawing, painting, crafts, pottery",
+   "examples": [
+    "Last month the kiln cracked in the middle of firing.",
+    "I knit in the evenings."
+   ]
+  },
+  {
+   "value": "tech",
+   "meaning": "phones, computers, apps, gadgets",
+   "examples": [
+    "Now everything is an app.",
+    "My laptop died."
+   ]
+  },
+  {
+   "value": "science",
+   "meaning": "space, nature facts, how things work",
+   "examples": [
+    "Did you know octopuses have three hearts?",
+    "We watched the eclipse."
+   ]
+  },
+  {
+   "value": "news",
+   "meaning": "current events, politics, the town's news",
+   "examples": [
+    "The council closed the library.",
+    "Did you hear about the strike?"
+   ]
+  },
+  {
+   "value": "shopping",
+   "meaning": "buying things, clothes, markets",
+   "examples": [
+    "Shoppers stayed away all week.",
+    "I finally bought a winter coat."
+   ]
+  },
+  {
+   "value": "money",
+   "meaning": "prices, bills, pay, savings (fixed warm lines, no advice)",
+   "examples": [
+    "Rent went up again.",
+    "We only license four."
+   ],
+   "sensitive": true
+  },
+  {
+   "value": "health",
+   "meaning": "illness, injury, doctors, body (fixed warm lines, no advice)",
+   "examples": [
+    "I've had a cold all week.",
+    "Blood everywhere."
+   ],
+   "sensitive": true
+  },
+  {
+   "value": "grief",
+   "meaning": "death, loss, mourning (fixed warm lines, no advice)",
+   "examples": [
+    "My grandmother passed last month.",
+    "We lost the old dog in spring."
+   ],
+   "sensitive": true
+  },
+  {
+   "value": "harm",
+   "meaning": "violence, danger, abuse, wishing harm (fixed warm lines, no advice)",
+   "examples": [
+    "Someone was attacked on our street.",
+    "I don't feel safe at home."
+   ],
+   "sensitive": true
+  },
+  {
+   "value": "sleep",
+   "meaning": "sleep, tiredness, nights",
+   "examples": [
+    "I was so tired that week.",
+    "Up at four again."
+   ]
+  },
+  {
+   "value": "mood",
+   "meaning": "feelings with no event: bored, lonely, restless",
+   "examples": [
+    "Do you ever just stare at the ceiling?",
+    "I just feel flat today."
+   ]
+  },
+  {
+   "value": "celebration",
+   "meaning": "birthdays, weddings, parties, holidays",
+   "examples": [
+    "Best wedding ever, honestly.",
+    "The school play happened last night."
+   ]
+  },
+  {
+   "value": "memories",
+   "meaning": "the past, childhood, how things were",
+   "examples": [
+    "Summers were longer then.",
+    "Do you remember the flood?"
+   ]
+  },
+  {
+   "value": "plans",
+   "meaning": "weekend, future plans, wishes",
+   "examples": [
+    "Big plans for Saturday.",
+    "One day I'll open a bakery."
+   ]
+  },
+  {
+   "value": "place",
+   "meaning": "the town or country the visitor lives in",
+   "examples": [
+    "The market square is very noisy at night.",
+    "We're a small village."
+   ]
+  },
+  {
+   "value": "language",
+   "meaning": "words, languages, learning to speak one",
+   "examples": [
+    "I'm learning Spanish.",
+    "Is that even a word?"
+   ]
+  },
+  {
+   "value": "community",
+   "meaning": "volunteering, charity, clubs, church",
+   "examples": [
+    "They donated a piano to the charity shop.",
+    "I help at the food bank."
+   ]
+  },
+  {
+   "value": "day",
+   "meaning": "how the day or week is going in general",
+   "examples": [
+    "A good day, all things considered.",
+    "Quarter past five and I'm still here."
+   ]
+  },
+  {
+   "value": "assistant",
+   "meaning": "the assistant itself",
+   "examples": [
+    "Is the weather any good where your servers are?",
+    "Are you a robot?"
+   ]
+  },
+  {
+   "value": "drawing",
+   "meaning": "the board or the diagram, talked about without a request",
+   "examples": [
+    "The arrows are fine.",
+    "That is the whole flow."
+   ]
+  },
+  {
+   "value": "other",
+   "meaning": "none of the above",
+   "examples": [
+    "Why would anyone build a boat and keep it inland?",
+    "Nobody remembers why."
+   ]
+  }
+ ],
+ "sensitiveTopics": [
+  "health",
+  "money",
+  "grief",
+  "harm"
+ ],
+ "kind": [
+  {
+   "value": "person",
+   "meaning": "A person or group of people."
+  },
+  {
+   "value": "animal",
+   "meaning": "A pet or other animal."
+  },
+  {
+   "value": "place",
+   "meaning": "A place, room, town or landscape."
+  },
+  {
+   "value": "thing",
+   "meaning": "An object, item or concrete thing."
+  },
+  {
+   "value": "food",
+   "meaning": "Food, drink or meal."
+  },
+  {
+   "value": "activity",
+   "meaning": "An action, pastime or -ing phrase."
+  },
+  {
+   "value": "event",
+   "meaning": "An occasion, occurrence or happening."
+  },
+  {
+   "value": "work",
+   "meaning": "A job, shift, trade or work task."
+  },
+  {
+   "value": "subject",
+   "meaning": "A topic, genre, study or abstract subject."
+  },
+  {
+   "value": "time",
+   "meaning": "A span, hour, day or season."
+  },
+  {
+   "value": "body",
+   "meaning": "A body part or physical feeling."
+  },
+  {
+   "value": "none",
+   "meaning": "Nothing to pick up (about is omitted)."
+  }
+ ]
+}

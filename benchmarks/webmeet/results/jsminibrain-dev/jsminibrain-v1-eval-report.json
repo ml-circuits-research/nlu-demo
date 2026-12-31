@@ -1,0 +1,1437 @@
+{
+  "evaluation": "jsMiniBrain v1 — True End-to-End Free-Run & Execution-Feedback Repair Evaluation (jsMiniBrain.md §5 & §8)",
+  "timestamp": "2026-12-30T22:01:48.847Z",
+  "fitJobId": "gpu-a2f2a8eb4522",
+  "leakVerification": {
+    "sealedMbppTest11To510Touched": 0,
+    "multiPlEUsedInTrainingOrKb": false,
+    "checkBatchTrainVsDev": "ok",
+    "checkBatchTrainVsWebmeet": "ok",
+    "trainDevProblemBody5GramOverlaps": 0
+  },
+  "selectedCheckpointOnDev": "best",
+  "checkpoints": {
+    "best": {
+      "label": "best",
+      "archivePath": "/home/salboaie/work/sopworlds/.worktrees/vsallm-jsminibrain/runs/fits/jsminibrain-v1-best.zip",
+      "archiveBytes": 4013768,
+      "archiveSha256": "856d3519d7ac47d224737149f7b8358f336fc7616a5a02925a0b4f987c48177b",
+      "coldStartMs": 232.68,
+      "settings": {
+        "withExamples": true,
+        "withCodeKb": true,
+        "maxDecisions": 48,
+        "wasmAccelerated": true
+      },
+      "overall": {
+        "assignedTasksTotal": 97,
+        "implementedTasksTotal": 57,
+        "featureNotImplementedCount": 40,
+        "firstCompleteAttemptPassed": 0,
+        "firstCompleteAttemptPctOfImplemented": 0,
+        "firstCompleteAttemptPctOfAllAssigned": 0,
+        "finalSubmittedPassed": 0,
+        "finalSubmittedPctOfImplemented": 0,
+        "finalSubmittedPctOfAllAssigned": 0,
+        "finalAnyCompletePassed": 0,
+        "finalAnyCompletePctOfImplemented": 0,
+        "runnableProgramCount": 40,
+        "runnableProgramPctOfImplemented": 70.18,
+        "autonomousFixesDuringConstruction": 0,
+        "regressionsDuringConstruction": 0,
+        "toolRejectionRatePct": 3.49,
+        "totalToolSteps": 1090,
+        "totalRejectedSteps": 38,
+        "previewNativeDisagreements": 0
+      },
+      "byDataset": {
+        "mbppDev": {
+          "assignedTotal": 74,
+          "implementedTotal": 34,
+          "featureNotImplemented": 40,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 26,
+          "firstAttemptPctOfAssigned74": 0,
+          "firstAttemptPctOfImplemented34": 0,
+          "finalSubmittedPctOfAssigned74": 0,
+          "finalSubmittedPctOfImplemented34": 0
+        },
+        "appsIntroDev": {
+          "assignedTotal": 23,
+          "implementedTotal": 23,
+          "featureNotImplemented": 0,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 14,
+          "firstAttemptPct": 0,
+          "finalSubmittedPct": 0
+        }
+      },
+      "heldOutRepairSuite": {
+        "episodesTotal": 58,
+        "ranChecksFirstCount": 57,
+        "ranChecksFirstPct": 98.28,
+        "repairedPassVisibleCount": 49,
+        "repairedPassVisiblePct": 84.48,
+        "repairedAndSubmittedPassAllTestsCount": 49,
+        "repairedAndSubmittedPassAllTestsPct": 84.48,
+        "repairedAnyCompletePassAllTestsCount": 49,
+        "repairedAnyCompletePassAllTestsPct": 84.48,
+        "byMutationKind": {
+          "replace-op": {
+            "total": 48,
+            "repairedPassAll": 41
+          },
+          "replace-arg": {
+            "total": 5,
+            "repairedPassAll": 4
+          },
+          "other": {
+            "total": 5,
+            "repairedPassAll": 4
+          }
+        }
+      },
+      "failureBreakdown": {
+        "verified_success": 0,
+        "feature_not_implemented": 40,
+        "wrong_operation": 48,
+        "wrong_argument_binding": 5,
+        "execution_interrupted": 4
+      },
+      "decisionsPerTask": {
+        "count": 57,
+        "median": 19,
+        "p90": 33,
+        "mean": 19.895
+      },
+      "decisionLatencyCpu": {
+        "count": 1424,
+        "medianMs": 24.013,
+        "p90Ms": 61.957,
+        "meanMs": 29.196
+      },
+      "taskLatencyCpu": {
+        "count": 57,
+        "medianMs": 320.78,
+        "p90Ms": 1101.81,
+        "meanMs": 518.678
+      },
+      "sampleSuccesses": [],
+      "sampleFailures": [
+        {
+          "id": "mbpp-604",
+          "dataset": "mbpp",
+          "decisions": 13,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-611",
+          "dataset": "mbpp",
+          "decisions": 23,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 10,
+          "firstErrorDetail": "chose op.return instead of op.agg_max"
+        },
+        {
+          "id": "mbpp-616",
+          "dataset": "mbpp",
+          "decisions": 21,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 6,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-node-add"
+        },
+        {
+          "id": "mbpp-621",
+          "dataset": "mbpp",
+          "decisions": 21,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 13,
+          "firstErrorDetail": "chose op.combine_append instead of op.str_is_digit"
+        },
+        {
+          "id": "mbpp-626",
+          "dataset": "mbpp",
+          "decisions": 25,
+          "stopReason": "repeated_rejection",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-633",
+          "dataset": "mbpp",
+          "decisions": 33,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_argument_binding",
+          "firstErrorStep": 10,
+          "firstErrorDetail": "tool.js-node-add.a: bound var.2 instead of const.0"
+        },
+        {
+          "id": "mbpp-634",
+          "dataset": "mbpp",
+          "decisions": 19,
+          "stopReason": "repeated_rejection",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 3,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-646",
+          "dataset": "mbpp",
+          "decisions": 36,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-654",
+          "dataset": "mbpp",
+          "decisions": 9,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 4,
+          "firstErrorDetail": "chose op.arith_mul instead of op.arith_add"
+        },
+        {
+          "id": "mbpp-658",
+          "dataset": "mbpp",
+          "decisions": 13,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 5,
+          "firstErrorDetail": "chose tool.js-node-add instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-659",
+          "dataset": "mbpp",
+          "decisions": 15,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 3,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-fn-def"
+        },
+        {
+          "id": "mbpp-660",
+          "dataset": "mbpp",
+          "decisions": 19,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 6,
+          "firstErrorDetail": "chose op.arith_add instead of op.cmp_neq"
+        }
+      ]
+    },
+    "last": {
+      "label": "last",
+      "archivePath": "/home/salboaie/work/sopworlds/.worktrees/vsallm-jsminibrain/runs/fits/jsminibrain-v1-last.zip",
+      "archiveBytes": 4014267,
+      "archiveSha256": "7b5f75ff48dac696e1ac9ed7be5575d1762d9929c0b35f3010aa74c96b66b754",
+      "coldStartMs": 228.13,
+      "settings": {
+        "withExamples": true,
+        "withCodeKb": true,
+        "maxDecisions": 48,
+        "wasmAccelerated": true
+      },
+      "overall": {
+        "assignedTasksTotal": 97,
+        "implementedTasksTotal": 57,
+        "featureNotImplementedCount": 40,
+        "firstCompleteAttemptPassed": 0,
+        "firstCompleteAttemptPctOfImplemented": 0,
+        "firstCompleteAttemptPctOfAllAssigned": 0,
+        "finalSubmittedPassed": 0,
+        "finalSubmittedPctOfImplemented": 0,
+        "finalSubmittedPctOfAllAssigned": 0,
+        "finalAnyCompletePassed": 0,
+        "finalAnyCompletePctOfImplemented": 0,
+        "runnableProgramCount": 44,
+        "runnableProgramPctOfImplemented": 77.19,
+        "autonomousFixesDuringConstruction": 0,
+        "regressionsDuringConstruction": 0,
+        "toolRejectionRatePct": 1.72,
+        "totalToolSteps": 929,
+        "totalRejectedSteps": 16,
+        "previewNativeDisagreements": 0
+      },
+      "byDataset": {
+        "mbppDev": {
+          "assignedTotal": 74,
+          "implementedTotal": 34,
+          "featureNotImplemented": 40,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 26,
+          "firstAttemptPctOfAssigned74": 0,
+          "firstAttemptPctOfImplemented34": 0,
+          "finalSubmittedPctOfAssigned74": 0,
+          "finalSubmittedPctOfImplemented34": 0
+        },
+        "appsIntroDev": {
+          "assignedTotal": 23,
+          "implementedTotal": 23,
+          "featureNotImplemented": 0,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 18,
+          "firstAttemptPct": 0,
+          "finalSubmittedPct": 0
+        }
+      },
+      "heldOutRepairSuite": {
+        "episodesTotal": 58,
+        "ranChecksFirstCount": 58,
+        "ranChecksFirstPct": 100,
+        "repairedPassVisibleCount": 43,
+        "repairedPassVisiblePct": 74.14,
+        "repairedAndSubmittedPassAllTestsCount": 43,
+        "repairedAndSubmittedPassAllTestsPct": 74.14,
+        "repairedAnyCompletePassAllTestsCount": 43,
+        "repairedAnyCompletePassAllTestsPct": 74.14,
+        "byMutationKind": {
+          "replace-op": {
+            "total": 48,
+            "repairedPassAll": 36
+          },
+          "replace-arg": {
+            "total": 5,
+            "repairedPassAll": 4
+          },
+          "other": {
+            "total": 5,
+            "repairedPassAll": 3
+          }
+        }
+      },
+      "failureBreakdown": {
+        "verified_success": 0,
+        "feature_not_implemented": 40,
+        "wrong_operation": 50,
+        "wrong_argument_binding": 5,
+        "execution_interrupted": 2
+      },
+      "decisionsPerTask": {
+        "count": 57,
+        "median": 15,
+        "p90": 27.4,
+        "mean": 17.211
+      },
+      "decisionLatencyCpu": {
+        "count": 1271,
+        "medianMs": 24.696,
+        "p90Ms": 63.261,
+        "meanMs": 30.044
+      },
+      "taskLatencyCpu": {
+        "count": 57,
+        "medianMs": 305.48,
+        "p90Ms": 877.16,
+        "meanMs": 453.592
+      },
+      "sampleSuccesses": [],
+      "sampleFailures": [
+        {
+          "id": "mbpp-604",
+          "dataset": "mbpp",
+          "decisions": 13,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-611",
+          "dataset": "mbpp",
+          "decisions": 20,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 10,
+          "firstErrorDetail": "chose op.agg_sum instead of op.agg_max"
+        },
+        {
+          "id": "mbpp-616",
+          "dataset": "mbpp",
+          "decisions": 21,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 11,
+          "firstErrorDetail": "chose op.select_at instead of op.arith_mod"
+        },
+        {
+          "id": "mbpp-621",
+          "dataset": "mbpp",
+          "decisions": 26,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 6,
+          "firstErrorDetail": "chose tool.js-node-add instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-626",
+          "dataset": "mbpp",
+          "decisions": 18,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "1/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-633",
+          "dataset": "mbpp",
+          "decisions": 23,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 3,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-fn-def"
+        },
+        {
+          "id": "mbpp-634",
+          "dataset": "mbpp",
+          "decisions": 18,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_argument_binding",
+          "firstErrorStep": 10,
+          "firstErrorDetail": "tool.js-node-add.a: bound var.3 instead of const.2"
+        },
+        {
+          "id": "mbpp-646",
+          "dataset": "mbpp",
+          "decisions": 21,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-654",
+          "dataset": "mbpp",
+          "decisions": 8,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 4,
+          "firstErrorDetail": "chose op.arith_mul instead of op.arith_add"
+        },
+        {
+          "id": "mbpp-658",
+          "dataset": "mbpp",
+          "decisions": 12,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 5,
+          "firstErrorDetail": "chose tool.js-node-add instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-659",
+          "dataset": "mbpp",
+          "decisions": 15,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 3,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-fn-def"
+        },
+        {
+          "id": "mbpp-660",
+          "dataset": "mbpp",
+          "decisions": 48,
+          "stopReason": "host_limit",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 6,
+          "firstErrorDetail": "chose op.arith_sub instead of op.cmp_neq"
+        }
+      ]
+    },
+    "soup": {
+      "label": "soup",
+      "archivePath": "/home/salboaie/work/sopworlds/.worktrees/vsallm-jsminibrain/runs/fits/jsminibrain-v1-soup.zip",
+      "archiveBytes": 4020214,
+      "archiveSha256": "52886fd2558c994f39feb8327706962d50cf75be86f8e4cf19d3cd17d1730f57",
+      "coldStartMs": 200.01,
+      "settings": {
+        "withExamples": true,
+        "withCodeKb": true,
+        "maxDecisions": 48,
+        "wasmAccelerated": true
+      },
+      "overall": {
+        "assignedTasksTotal": 97,
+        "implementedTasksTotal": 57,
+        "featureNotImplementedCount": 40,
+        "firstCompleteAttemptPassed": 0,
+        "firstCompleteAttemptPctOfImplemented": 0,
+        "firstCompleteAttemptPctOfAllAssigned": 0,
+        "finalSubmittedPassed": 0,
+        "finalSubmittedPctOfImplemented": 0,
+        "finalSubmittedPctOfAllAssigned": 0,
+        "finalAnyCompletePassed": 0,
+        "finalAnyCompletePctOfImplemented": 0,
+        "runnableProgramCount": 50,
+        "runnableProgramPctOfImplemented": 87.72,
+        "autonomousFixesDuringConstruction": 0,
+        "regressionsDuringConstruction": 0,
+        "toolRejectionRatePct": 0,
+        "totalToolSteps": 1163,
+        "totalRejectedSteps": 0,
+        "previewNativeDisagreements": 0
+      },
+      "byDataset": {
+        "mbppDev": {
+          "assignedTotal": 74,
+          "implementedTotal": 34,
+          "featureNotImplemented": 40,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 30,
+          "firstAttemptPctOfAssigned74": 0,
+          "firstAttemptPctOfImplemented34": 0,
+          "finalSubmittedPctOfAssigned74": 0,
+          "finalSubmittedPctOfImplemented34": 0
+        },
+        "appsIntroDev": {
+          "assignedTotal": 23,
+          "implementedTotal": 23,
+          "featureNotImplemented": 0,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 20,
+          "firstAttemptPct": 0,
+          "finalSubmittedPct": 0
+        }
+      },
+      "heldOutRepairSuite": {
+        "episodesTotal": 58,
+        "ranChecksFirstCount": 58,
+        "ranChecksFirstPct": 100,
+        "repairedPassVisibleCount": 46,
+        "repairedPassVisiblePct": 79.31,
+        "repairedAndSubmittedPassAllTestsCount": 46,
+        "repairedAndSubmittedPassAllTestsPct": 79.31,
+        "repairedAnyCompletePassAllTestsCount": 46,
+        "repairedAnyCompletePassAllTestsPct": 79.31,
+        "byMutationKind": {
+          "replace-op": {
+            "total": 48,
+            "repairedPassAll": 39
+          },
+          "replace-arg": {
+            "total": 5,
+            "repairedPassAll": 4
+          },
+          "other": {
+            "total": 5,
+            "repairedPassAll": 3
+          }
+        }
+      },
+      "failureBreakdown": {
+        "verified_success": 0,
+        "feature_not_implemented": 40,
+        "wrong_operation": 54,
+        "wrong_argument_binding": 3
+      },
+      "decisionsPerTask": {
+        "count": 57,
+        "median": 13,
+        "p90": 43.2,
+        "mean": 21.298
+      },
+      "decisionLatencyCpu": {
+        "count": 1504,
+        "medianMs": 29.211,
+        "p90Ms": 83.318,
+        "meanMs": 37.916
+      },
+      "taskLatencyCpu": {
+        "count": 57,
+        "medianMs": 285.87,
+        "p90Ms": 2374.182,
+        "meanMs": 786.538
+      },
+      "sampleSuccesses": [],
+      "sampleFailures": [
+        {
+          "id": "mbpp-604",
+          "dataset": "mbpp",
+          "decisions": 39,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-611",
+          "dataset": "mbpp",
+          "decisions": 33,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-fn-def"
+        },
+        {
+          "id": "mbpp-616",
+          "dataset": "mbpp",
+          "decisions": 23,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 6,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-node-add"
+        },
+        {
+          "id": "mbpp-621",
+          "dataset": "mbpp",
+          "decisions": 30,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-fn-def"
+        },
+        {
+          "id": "mbpp-626",
+          "dataset": "mbpp",
+          "decisions": 14,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "1/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-633",
+          "dataset": "mbpp",
+          "decisions": 20,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 3,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-fn-def"
+        },
+        {
+          "id": "mbpp-634",
+          "dataset": "mbpp",
+          "decisions": 37,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-fn-def"
+        },
+        {
+          "id": "mbpp-646",
+          "dataset": "mbpp",
+          "decisions": 9,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 4,
+          "firstErrorDetail": "chose op.arith_mul instead of op.arith_sub"
+        },
+        {
+          "id": "mbpp-654",
+          "dataset": "mbpp",
+          "decisions": 8,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 4,
+          "firstErrorDetail": "chose op.arith_mul instead of op.arith_add"
+        },
+        {
+          "id": "mbpp-658",
+          "dataset": "mbpp",
+          "decisions": 13,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 5,
+          "firstErrorDetail": "chose tool.js-node-add instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-659",
+          "dataset": "mbpp",
+          "decisions": 12,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 3,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-fn-def"
+        },
+        {
+          "id": "mbpp-660",
+          "dataset": "mbpp",
+          "decisions": 48,
+          "stopReason": "host_limit",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_argument_binding",
+          "firstErrorStep": 4,
+          "firstErrorDetail": "tool.js-param-add.hint: bound spec.in4 instead of spec.in3"
+        }
+      ]
+    }
+  },
+  "ablationsOnSelectedCheckpoint": {
+    "withoutKJsCatalogue": {
+      "label": "best_no_kb",
+      "archivePath": "/home/salboaie/work/sopworlds/.worktrees/vsallm-jsminibrain/runs/fits/jsminibrain-v1-best.zip",
+      "archiveBytes": 4013768,
+      "archiveSha256": "856d3519d7ac47d224737149f7b8358f336fc7616a5a02925a0b4f987c48177b",
+      "coldStartMs": 242.84,
+      "settings": {
+        "withExamples": true,
+        "withCodeKb": false,
+        "maxDecisions": 48,
+        "wasmAccelerated": true
+      },
+      "overall": {
+        "assignedTasksTotal": 97,
+        "implementedTasksTotal": 57,
+        "featureNotImplementedCount": 40,
+        "firstCompleteAttemptPassed": 0,
+        "firstCompleteAttemptPctOfImplemented": 0,
+        "firstCompleteAttemptPctOfAllAssigned": 0,
+        "finalSubmittedPassed": 0,
+        "finalSubmittedPctOfImplemented": 0,
+        "finalSubmittedPctOfAllAssigned": 0,
+        "finalAnyCompletePassed": 0,
+        "finalAnyCompletePctOfImplemented": 0,
+        "runnableProgramCount": 36,
+        "runnableProgramPctOfImplemented": 63.16,
+        "autonomousFixesDuringConstruction": 0,
+        "regressionsDuringConstruction": 0,
+        "toolRejectionRatePct": 4.39,
+        "totalToolSteps": 1163,
+        "totalRejectedSteps": 51,
+        "previewNativeDisagreements": 0
+      },
+      "byDataset": {
+        "mbppDev": {
+          "assignedTotal": 74,
+          "implementedTotal": 34,
+          "featureNotImplemented": 40,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 23,
+          "firstAttemptPctOfAssigned74": 0,
+          "firstAttemptPctOfImplemented34": 0,
+          "finalSubmittedPctOfAssigned74": 0,
+          "finalSubmittedPctOfImplemented34": 0
+        },
+        "appsIntroDev": {
+          "assignedTotal": 23,
+          "implementedTotal": 23,
+          "featureNotImplemented": 0,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 13,
+          "firstAttemptPct": 0,
+          "finalSubmittedPct": 0
+        }
+      },
+      "heldOutRepairSuite": {
+        "episodesTotal": 58,
+        "ranChecksFirstCount": 57,
+        "ranChecksFirstPct": 98.28,
+        "repairedPassVisibleCount": 49,
+        "repairedPassVisiblePct": 84.48,
+        "repairedAndSubmittedPassAllTestsCount": 49,
+        "repairedAndSubmittedPassAllTestsPct": 84.48,
+        "repairedAnyCompletePassAllTestsCount": 49,
+        "repairedAnyCompletePassAllTestsPct": 84.48,
+        "byMutationKind": {
+          "replace-op": {
+            "total": 48,
+            "repairedPassAll": 41
+          },
+          "replace-arg": {
+            "total": 5,
+            "repairedPassAll": 4
+          },
+          "other": {
+            "total": 5,
+            "repairedPassAll": 4
+          }
+        }
+      },
+      "failureBreakdown": {
+        "verified_success": 0,
+        "feature_not_implemented": 40,
+        "wrong_operation": 47,
+        "wrong_argument_binding": 5,
+        "execution_interrupted": 5
+      },
+      "decisionsPerTask": {
+        "count": 57,
+        "median": 20,
+        "p90": 33,
+        "mean": 21.123
+      },
+      "decisionLatencyCpu": {
+        "count": 1494,
+        "medianMs": 23.049,
+        "p90Ms": 58.678,
+        "meanMs": 28.47
+      },
+      "taskLatencyCpu": {
+        "count": 57,
+        "medianMs": 426.27,
+        "p90Ms": 999.624,
+        "meanMs": 558.894
+      },
+      "sampleSuccesses": [],
+      "sampleFailures": [
+        {
+          "id": "mbpp-604",
+          "dataset": "mbpp",
+          "decisions": 20,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-611",
+          "dataset": "mbpp",
+          "decisions": 23,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 10,
+          "firstErrorDetail": "chose op.return instead of op.agg_max"
+        },
+        {
+          "id": "mbpp-616",
+          "dataset": "mbpp",
+          "decisions": 21,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 6,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-node-add"
+        },
+        {
+          "id": "mbpp-621",
+          "dataset": "mbpp",
+          "decisions": 21,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 13,
+          "firstErrorDetail": "chose op.combine_append instead of op.str_is_digit"
+        },
+        {
+          "id": "mbpp-626",
+          "dataset": "mbpp",
+          "decisions": 21,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-633",
+          "dataset": "mbpp",
+          "decisions": 31,
+          "stopReason": "repeated_rejection",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_argument_binding",
+          "firstErrorStep": 7,
+          "firstErrorDetail": "tool.js-param-add.fn: bound fn.3 instead of fn.2"
+        },
+        {
+          "id": "mbpp-634",
+          "dataset": "mbpp",
+          "decisions": 24,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 3,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-646",
+          "dataset": "mbpp",
+          "decisions": 30,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "execution_interrupted",
+          "firstErrorStep": null,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-654",
+          "dataset": "mbpp",
+          "decisions": 9,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 4,
+          "firstErrorDetail": "chose op.arith_mul instead of op.arith_add"
+        },
+        {
+          "id": "mbpp-658",
+          "dataset": "mbpp",
+          "decisions": 13,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 5,
+          "firstErrorDetail": "chose tool.js-node-add instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-659",
+          "dataset": "mbpp",
+          "decisions": 25,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 8,
+          "firstErrorDetail": "chose tool.js-node-add instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-660",
+          "dataset": "mbpp",
+          "decisions": 16,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 6,
+          "firstErrorDetail": "chose op.arith_add instead of op.cmp_neq"
+        }
+      ]
+    },
+    "withoutVisibleExamplesOrPreviewFeedback": {
+      "label": "best_no_examples_no_preview",
+      "archivePath": "/home/salboaie/work/sopworlds/.worktrees/vsallm-jsminibrain/runs/fits/jsminibrain-v1-best.zip",
+      "archiveBytes": 4013768,
+      "archiveSha256": "856d3519d7ac47d224737149f7b8358f336fc7616a5a02925a0b4f987c48177b",
+      "coldStartMs": 219.27,
+      "settings": {
+        "withExamples": false,
+        "withCodeKb": true,
+        "maxDecisions": 48,
+        "wasmAccelerated": true
+      },
+      "overall": {
+        "assignedTasksTotal": 97,
+        "implementedTasksTotal": 57,
+        "featureNotImplementedCount": 40,
+        "firstCompleteAttemptPassed": 0,
+        "firstCompleteAttemptPctOfImplemented": 0,
+        "firstCompleteAttemptPctOfAllAssigned": 0,
+        "finalSubmittedPassed": 0,
+        "finalSubmittedPctOfImplemented": 0,
+        "finalSubmittedPctOfAllAssigned": 0,
+        "finalAnyCompletePassed": 0,
+        "finalAnyCompletePctOfImplemented": 0,
+        "runnableProgramCount": 18,
+        "runnableProgramPctOfImplemented": 31.58,
+        "autonomousFixesDuringConstruction": 0,
+        "regressionsDuringConstruction": 0,
+        "toolRejectionRatePct": 1.41,
+        "totalToolSteps": 355,
+        "totalRejectedSteps": 5,
+        "previewNativeDisagreements": 0
+      },
+      "byDataset": {
+        "mbppDev": {
+          "assignedTotal": 74,
+          "implementedTotal": 34,
+          "featureNotImplemented": 40,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 7,
+          "firstAttemptPctOfAssigned74": 0,
+          "firstAttemptPctOfImplemented34": 0,
+          "finalSubmittedPctOfAssigned74": 0,
+          "finalSubmittedPctOfImplemented34": 0
+        },
+        "appsIntroDev": {
+          "assignedTotal": 23,
+          "implementedTotal": 23,
+          "featureNotImplemented": 0,
+          "firstAttemptPassed": 0,
+          "finalSubmittedPassed": 0,
+          "finalAnyCompletePassed": 0,
+          "runnableCount": 11,
+          "firstAttemptPct": 0,
+          "finalSubmittedPct": 0
+        }
+      },
+      "heldOutRepairSuite": {
+        "episodesTotal": 58,
+        "ranChecksFirstCount": 58,
+        "ranChecksFirstPct": 100,
+        "repairedPassVisibleCount": 48,
+        "repairedPassVisiblePct": 82.76,
+        "repairedAndSubmittedPassAllTestsCount": 48,
+        "repairedAndSubmittedPassAllTestsPct": 82.76,
+        "repairedAnyCompletePassAllTestsCount": 48,
+        "repairedAnyCompletePassAllTestsPct": 82.76,
+        "byMutationKind": {
+          "replace-op": {
+            "total": 48,
+            "repairedPassAll": 41
+          },
+          "replace-arg": {
+            "total": 5,
+            "repairedPassAll": 4
+          },
+          "other": {
+            "total": 5,
+            "repairedPassAll": 3
+          }
+        }
+      },
+      "failureBreakdown": {
+        "verified_success": 0,
+        "feature_not_implemented": 40,
+        "premature_stop": 33,
+        "wrong_operation": 18,
+        "wrong_argument_binding": 6
+      },
+      "decisionsPerTask": {
+        "count": 57,
+        "median": 2,
+        "p90": 16,
+        "mean": 7.211
+      },
+      "decisionLatencyCpu": {
+        "count": 699,
+        "medianMs": 18.976,
+        "p90Ms": 57.793,
+        "meanMs": 24.748
+      },
+      "taskLatencyCpu": {
+        "count": 57,
+        "medianMs": 67.71,
+        "p90Ms": 249.252,
+        "meanMs": 106.722
+      },
+      "sampleSuccesses": [],
+      "sampleFailures": [
+        {
+          "id": "mbpp-604",
+          "dataset": "mbpp",
+          "decisions": 2,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 2,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-611",
+          "dataset": "mbpp",
+          "decisions": 5,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 5,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-616",
+          "dataset": "mbpp",
+          "decisions": 2,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 2,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-621",
+          "dataset": "mbpp",
+          "decisions": 2,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 2,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-626",
+          "dataset": "mbpp",
+          "decisions": 2,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 2,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-633",
+          "dataset": "mbpp",
+          "decisions": 2,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 2,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-634",
+          "dataset": "mbpp",
+          "decisions": 2,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 2,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-646",
+          "dataset": "mbpp",
+          "decisions": 15,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-fn-def instead of tool.js-param-add"
+        },
+        {
+          "id": "mbpp-654",
+          "dataset": "mbpp",
+          "decisions": 2,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 2,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-658",
+          "dataset": "mbpp",
+          "decisions": 2,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 2,
+          "firstErrorDetail": null
+        },
+        {
+          "id": "mbpp-659",
+          "dataset": "mbpp",
+          "decisions": 7,
+          "stopReason": "policy_stop",
+          "submitted": true,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "wrong_operation",
+          "firstErrorStep": 2,
+          "firstErrorDetail": "chose tool.js-param-add instead of tool.js-fn-def"
+        },
+        {
+          "id": "mbpp-660",
+          "dataset": "mbpp",
+          "decisions": 2,
+          "stopReason": "policy_stop",
+          "submitted": false,
+          "firstAttemptPassed": false,
+          "finalSubmittedPassed": false,
+          "finalAnyCompletePassed": false,
+          "passedTests": "0/3",
+          "outcome": "premature_stop",
+          "firstErrorStep": 2,
+          "firstErrorDetail": null
+        }
+      ]
+    }
+  },
+  "pureJsFloat32CpuSample": {
+    "sampleTasks": 10,
+    "coldStartMs": 284.15,
+    "decisionLatencyCpu": {
+      "count": 213,
+      "medianMs": 171.429,
+      "p90Ms": 378.261,
+      "meanMs": 191.411
+    },
+    "taskLatencyCpu": {
+      "count": 10,
+      "medianMs": 3569.165,
+      "p90Ms": 8943.022,
+      "meanMs": 4089.268
+    }
+  }
+}

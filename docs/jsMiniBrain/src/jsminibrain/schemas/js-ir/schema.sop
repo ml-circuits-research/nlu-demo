@@ -1,0 +1,225 @@
+# js-ir: Formal closed SOPLang intermediate representation and Cognitive Architecture wire schema for jsMiniBrain.
+# Covers program & module structure (`module`, `fn`, `param`, `const_prim`, `literal`, `node`, `native`, `return`),
+# request & specification wires from Reading (`code_span`, `spec_in`, `spec_out`, `spec_constraint`, `spec_ex`),
+# execution feedback & workingMemory wires (`check`, `trace`, `mismatch`, `wm_deduction`, `wm_doubt`, `wm_summary`),
+# and structural edit / check / repair tool call wires (`tool_*`).
+#
+# Dialect bridge note (`AGENTS.md` SOPLang schema discipline):
+#   `soplang-nlu/schemas/core/schema.sop` requires a single-token hyphenated module namespace (`js-ir.<type>`),
+#   which maps 1-to-1 to the dotted runtime/wirevm wire names (`js.module`, `js.fn`, `js.param`, `js.const`,
+#   `js.literal`, `js.node`, `js.native`, `js.return`, `code.span`, `spec.in`, `spec.out`, `spec.cond`, `spec.ex`,
+#   `js.check`, `js.trace`, `js.mismatch`, `wm.js.*`, `tool.js-*`).
+# sources: jsMiniBrain.md Revision 4 (30 December 2026); hand-core 1
+# license: MIT
+
+@js-ir core.module name=js-ir version=2 exports=module exports=fn exports=param exports=const_prim exports=literal exports=node exports=native exports=return exports=code_span exports=spec_in exports=spec_out exports=spec_constraint exports=spec_ex exports=check exports=trace exports=mismatch exports=wm_deduction exports=wm_doubt exports=wm_summary exports=wm_state exports=tool_fn_def exports=tool_param_add exports=tool_literal_add exports=tool_node_add exports=tool_native_add exports=tool_bind_arg exports=tool_replace_arg exports=tool_replace_op exports=tool_wrap_branch exports=tool_delete_node exports=tool_knowledge_find exports=tool_knowledge_get exports=tool_run_checks exports=tool_ask exports=tool_submit
+
+# Abstract base types for static reference checking across values and inquiry targets.
+@js-ir.about_ref core.type of=js-ir.about_ref closed=true
+@js-ir.value core.type of=js-ir.value extends=js-ir.about_ref closed=true
+
+# 1. Program & module structure wires
+@js-ir.module core.type of=js-ir.module closed=true content=path
+@js-ir.module.path core.slot of=js-ir.module key=path kind=string required=true present=true
+@js-ir.module.revision core.slot of=js-ir.module key=revision kind=integer required=true present=true
+
+@js-ir.fn core.type of=js-ir.fn extends=js-ir.value closed=true content=export_name
+@js-ir.fn.module core.slot of=js-ir.fn key=module kind=ref type=js-ir.module required=true present=true
+@js-ir.fn.kind core.slot of=js-ir.fn key=kind enum=entry enum=helper required=true present=true
+@js-ir.fn.return_type core.slot of=js-ir.fn key=return_type kind=atom required=true present=true
+@js-ir.fn.export_name core.slot of=js-ir.fn key=export_name kind=string required=true present=true
+
+@js-ir.param core.type of=js-ir.param extends=js-ir.value closed=true content=ptype
+@js-ir.param.fn core.slot of=js-ir.param key=fn kind=ref type=js-ir.fn required=true present=true
+@js-ir.param.index core.slot of=js-ir.param key=index kind=integer required=true present=true
+@js-ir.param.ptype core.slot of=js-ir.param key=ptype kind=atom required=true present=true
+@js-ir.param.hint_name core.slot of=js-ir.param key=hint_name kind=string
+
+@js-ir.const_prim core.type of=js-ir.const_prim extends=js-ir.value closed=true content=cname
+@js-ir.const_prim.cname core.slot of=js-ir.const_prim key=cname kind=atom kind=integer kind=decimal required=true present=true
+@js-ir.const_prim.ptype core.slot of=js-ir.const_prim key=ptype kind=atom required=true present=true
+
+@js-ir.literal core.type of=js-ir.literal extends=js-ir.value closed=true content=raw
+@js-ir.literal.ptype core.slot of=js-ir.literal key=ptype kind=atom required=true present=true
+@js-ir.literal.encoding core.slot of=js-ir.literal key=encoding enum=json enum=bigint enum=string enum=ident required=true present=true
+@js-ir.literal.raw core.slot of=js-ir.literal key=raw kind=string required=true present=true
+@js-ir.literal.origin_span core.slot of=js-ir.literal key=origin_span kind=ref type=js-ir.code_span
+
+@js-ir.node core.type of=js-ir.node extends=js-ir.value closed=true content=op
+@js-ir.node.fn core.slot of=js-ir.node key=fn kind=ref type=js-ir.fn required=true present=true
+@js-ir.node.op core.slot of=js-ir.node key=op kind=atom required=true present=true
+@js-ir.node.family core.slot of=js-ir.node key=family enum=select enum=transform enum=filter enum=aggregate enum=group enum=order enum=combine enum=compute enum=branch enum=iterate required=true present=true
+@js-ir.node.out_type core.slot of=js-ir.node key=out_type kind=atom required=true present=true
+@js-ir.node.a core.slot of=js-ir.node key=a kind=ref type=js-ir.value
+@js-ir.node.b core.slot of=js-ir.node key=b kind=ref type=js-ir.value
+@js-ir.node.c core.slot of=js-ir.node key=c kind=ref type=js-ir.value
+
+@js-ir.native core.type of=js-ir.native extends=js-ir.value closed=true content=source_code
+@js-ir.native.fn core.slot of=js-ir.native key=fn kind=ref type=js-ir.fn required=true present=true
+@js-ir.native.syntax_kind core.slot of=js-ir.native key=syntax_kind kind=atom required=true present=true
+@js-ir.native.source_code core.slot of=js-ir.native key=source_code kind=string required=true present=true
+@js-ir.native.source_range core.slot of=js-ir.native key=source_range kind=string
+@js-ir.native.requires_native core.slot of=js-ir.native key=requires_native enum=true enum=false required=true present=true
+@js-ir.native.a core.slot of=js-ir.native key=a kind=ref type=js-ir.value
+@js-ir.native.b core.slot of=js-ir.native key=b kind=ref type=js-ir.value
+
+@js-ir.return core.type of=js-ir.return closed=true content=value
+@js-ir.return.fn core.slot of=js-ir.return key=fn kind=ref type=js-ir.fn required=true present=true
+@js-ir.return.value core.slot of=js-ir.return key=value kind=ref type=js-ir.value required=true present=true
+
+# 2. Request & specification wires from Reading (`syntacticChunker` + code/literal span anchors)
+@js-ir.code_span core.type of=js-ir.code_span extends=js-ir.value closed=true content=raw_text
+@js-ir.code_span.kind core.slot of=js-ir.code_span key=kind kind=atom required=true present=true
+@js-ir.code_span.sub_kind core.slot of=js-ir.code_span key=sub_kind kind=atom required=true present=true
+@js-ir.code_span.role core.slot of=js-ir.code_span key=role kind=string required=true present=true
+@js-ir.code_span.excluded core.slot of=js-ir.code_span key=excluded enum=true enum=false required=true present=true
+@js-ir.code_span.start core.slot of=js-ir.code_span key=start kind=integer required=true present=true
+@js-ir.code_span.end core.slot of=js-ir.code_span key=end kind=integer required=true present=true
+@js-ir.code_span.raw_text core.slot of=js-ir.code_span key=raw_text kind=string required=true present=true
+
+@js-ir.spec_in core.type of=js-ir.spec_in extends=js-ir.about_ref closed=true content=ptype
+@js-ir.spec_in.index core.slot of=js-ir.spec_in key=index kind=integer required=true present=true
+@js-ir.spec_in.ptype core.slot of=js-ir.spec_in key=ptype kind=atom required=true present=true
+@js-ir.spec_in.unit core.slot of=js-ir.spec_in key=unit kind=atom
+
+@js-ir.spec_out core.type of=js-ir.spec_out extends=js-ir.about_ref closed=true content=ptype
+@js-ir.spec_out.ptype core.slot of=js-ir.spec_out key=ptype kind=atom required=true present=true
+@js-ir.spec_out.unit core.slot of=js-ir.spec_out key=unit kind=atom
+
+@js-ir.spec_constraint core.type of=js-ir.spec_constraint extends=js-ir.about_ref closed=true content=polarity
+@js-ir.spec_constraint.polarity core.slot of=js-ir.spec_constraint key=polarity enum=neg enum=exclusive enum=preserve enum=pos required=true present=true
+@js-ir.spec_constraint.target_span core.slot of=js-ir.spec_constraint key=target_span kind=ref type=js-ir.code_span
+
+@js-ir.spec_ex core.type of=js-ir.spec_ex extends=js-ir.about_ref closed=true content=inputs_json
+@js-ir.spec_ex.origin core.slot of=js-ir.spec_ex key=origin enum=inline enum=editor enum=dataset required=true present=true
+@js-ir.spec_ex.arity core.slot of=js-ir.spec_ex key=arity kind=integer required=true present=true
+@js-ir.spec_ex.out_type core.slot of=js-ir.spec_ex key=out_type kind=atom required=true present=true
+@js-ir.spec_ex.inputs_json core.slot of=js-ir.spec_ex key=inputs_json kind=string required=true present=true
+@js-ir.spec_ex.expected_json core.slot of=js-ir.spec_ex key=expected_json kind=string required=true present=true
+
+# 3. Execution feedback & workingMemory wires
+@js-ir.check core.type of=js-ir.check extends=js-ir.about_ref closed=true content=status
+@js-ir.check.status core.slot of=js-ir.check key=status kind=atom required=true present=true
+@js-ir.check.passed core.slot of=js-ir.check key=passed kind=integer required=true present=true
+@js-ir.check.failed core.slot of=js-ir.check key=failed kind=integer required=true present=true
+@js-ir.check.parity core.slot of=js-ir.check key=parity enum=match enum=diverged required=true present=true
+
+@js-ir.trace core.type of=js-ir.trace extends=js-ir.about_ref closed=true content=observed_json
+@js-ir.trace.node core.slot of=js-ir.trace key=node kind=ref type=js-ir.value required=true present=true
+@js-ir.trace.example core.slot of=js-ir.trace key=example kind=ref type=js-ir.spec_ex
+@js-ir.trace.vtype core.slot of=js-ir.trace key=vtype kind=atom required=true present=true
+@js-ir.trace.relation_to_expected core.slot of=js-ir.trace key=relation_to_expected kind=atom required=true present=true
+@js-ir.trace.observed_json core.slot of=js-ir.trace key=observed_json kind=string required=true present=true
+
+@js-ir.mismatch core.type of=js-ir.mismatch extends=js-ir.about_ref closed=true content=actual_json
+@js-ir.mismatch.node core.slot of=js-ir.mismatch key=node kind=ref type=js-ir.return
+@js-ir.mismatch.example core.slot of=js-ir.mismatch key=example kind=ref type=js-ir.spec_ex
+@js-ir.mismatch.kind core.slot of=js-ir.mismatch key=kind kind=atom required=true present=true
+@js-ir.mismatch.actual_sign core.slot of=js-ir.mismatch key=actual_sign kind=atom required=true present=true
+@js-ir.mismatch.order_hint core.slot of=js-ir.mismatch key=order_hint kind=atom required=true present=true
+@js-ir.mismatch.actual_json core.slot of=js-ir.mismatch key=actual_json kind=string required=true present=true
+@js-ir.mismatch.expected_json core.slot of=js-ir.mismatch key=expected_json kind=string required=true present=true
+
+@js-ir.wm_deduction core.type of=js-ir.wm_deduction extends=js-ir.about_ref closed=true content=kind
+@js-ir.wm_deduction.kind core.slot of=js-ir.wm_deduction key=kind kind=atom required=true present=true
+@js-ir.wm_deduction.actual_unit core.slot of=js-ir.wm_deduction key=actual_unit kind=atom required=true present=true
+@js-ir.wm_deduction.required_unit core.slot of=js-ir.wm_deduction key=required_unit kind=atom required=true present=true
+
+@js-ir.wm_doubt core.type of=js-ir.wm_doubt extends=js-ir.about_ref closed=true content=group
+@js-ir.wm_doubt.group core.slot of=js-ir.wm_doubt key=group kind=atom required=true present=true
+@js-ir.wm_doubt.candidate_count core.slot of=js-ir.wm_doubt key=candidate_count kind=integer required=true present=true
+
+@js-ir.wm_summary core.type of=js-ir.wm_summary closed=true content=check_status
+@js-ir.wm_summary.has_program core.slot of=js-ir.wm_summary key=has_program enum=true enum=false required=true present=true
+@js-ir.wm_summary.fn_count core.slot of=js-ir.wm_summary key=fn_count kind=integer required=true present=true
+@js-ir.wm_summary.hole_count core.slot of=js-ir.wm_summary key=hole_count kind=integer required=true present=true
+@js-ir.wm_summary.example_count core.slot of=js-ir.wm_summary key=example_count kind=integer required=true present=true
+@js-ir.wm_summary.check_status core.slot of=js-ir.wm_summary key=check_status kind=atom required=true present=true
+@js-ir.wm_summary.has_ambiguity core.slot of=js-ir.wm_summary key=has_ambiguity enum=true enum=false required=true present=true
+@js-ir.wm_summary.has_unit_mismatch core.slot of=js-ir.wm_summary key=has_unit_mismatch enum=true enum=false required=true present=true
+@js-ir.wm_summary.phase core.slot of=js-ir.wm_summary key=phase kind=atom
+@js-ir.wm_summary.param_progress core.slot of=js-ir.wm_summary key=param_progress kind=atom
+@js-ir.wm_summary.has_return core.slot of=js-ir.wm_summary key=has_return enum=true enum=false
+@js-ir.wm_summary.counterexample_kind core.slot of=js-ir.wm_summary key=counterexample_kind kind=atom
+
+@js-ir.wm_state core.type of=js-ir.wm_state closed=true content=phase
+@js-ir.wm_state.phase core.slot of=js-ir.wm_state key=phase kind=atom required=true present=true
+@js-ir.wm_state.has_fn_def core.slot of=js-ir.wm_state key=has_fn_def enum=true enum=false required=true present=true
+@js-ir.wm_state.param_progress core.slot of=js-ir.wm_state key=param_progress kind=atom required=true present=true
+@js-ir.wm_state.next_param_spec core.slot of=js-ir.wm_state key=next_param_spec kind=ref type=js-ir.about_ref
+@js-ir.wm_state.expected_param_type core.slot of=js-ir.wm_state key=expected_param_type kind=atom required=true present=true
+@js-ir.wm_state.expected_return_type core.slot of=js-ir.wm_state key=expected_return_type kind=atom required=true present=true
+@js-ir.wm_state.active_fn core.slot of=js-ir.wm_state key=active_fn kind=ref type=js-ir.fn
+@js-ir.wm_state.open_helper_fn core.slot of=js-ir.wm_state key=open_helper_fn kind=ref type=js-ir.fn
+@js-ir.wm_state.has_return core.slot of=js-ir.wm_state key=has_return enum=true enum=false required=true present=true
+@js-ir.wm_state.last_check_status core.slot of=js-ir.wm_state key=last_check_status kind=atom required=true present=true
+@js-ir.wm_state.counterexample_kind core.slot of=js-ir.wm_state key=counterexample_kind kind=atom required=true present=true
+@js-ir.wm_state.is_submitted core.slot of=js-ir.wm_state key=is_submitted enum=true enum=false required=true present=true
+
+# 4. Edit, check, and repair tool call wires (`tool.js-*`)
+@js-ir.tool_fn_def core.type of=js-ir.tool_fn_def closed=true content=kind
+@js-ir.tool_fn_def.kind core.slot of=js-ir.tool_fn_def key=kind enum=entry enum=helper required=true present=true
+@js-ir.tool_fn_def.return_type core.slot of=js-ir.tool_fn_def key=return_type kind=atom required=true present=true
+
+@js-ir.tool_param_add core.type of=js-ir.tool_param_add closed=true content=ptype
+@js-ir.tool_param_add.fn core.slot of=js-ir.tool_param_add key=fn kind=ref type=js-ir.fn required=true present=true
+@js-ir.tool_param_add.ptype core.slot of=js-ir.tool_param_add key=ptype kind=atom required=true present=true
+@js-ir.tool_param_add.hint core.slot of=js-ir.tool_param_add key=hint kind=ref type=js-ir.about_ref
+
+@js-ir.tool_literal_add core.type of=js-ir.tool_literal_add closed=true content=ptype
+@js-ir.tool_literal_add.source core.slot of=js-ir.tool_literal_add key=source kind=ref type=js-ir.code_span required=true present=true
+@js-ir.tool_literal_add.ptype core.slot of=js-ir.tool_literal_add key=ptype kind=atom required=true present=true
+
+@js-ir.tool_node_add core.type of=js-ir.tool_node_add closed=true content=op
+@js-ir.tool_node_add.fn core.slot of=js-ir.tool_node_add key=fn kind=ref type=js-ir.fn required=true present=true
+@js-ir.tool_node_add.op core.slot of=js-ir.tool_node_add key=op kind=atom required=true present=true
+@js-ir.tool_node_add.a core.slot of=js-ir.tool_node_add key=a kind=ref type=js-ir.value
+@js-ir.tool_node_add.b core.slot of=js-ir.tool_node_add key=b kind=ref type=js-ir.value
+@js-ir.tool_node_add.c core.slot of=js-ir.tool_node_add key=c kind=ref type=js-ir.value
+
+@js-ir.tool_native_add core.type of=js-ir.tool_native_add closed=true content=source_code
+@js-ir.tool_native_add.fn core.slot of=js-ir.tool_native_add key=fn kind=ref type=js-ir.fn required=true present=true
+@js-ir.tool_native_add.syntax_kind core.slot of=js-ir.tool_native_add key=syntax_kind kind=atom required=true present=true
+@js-ir.tool_native_add.source_code core.slot of=js-ir.tool_native_add key=source_code kind=string required=true present=true
+@js-ir.tool_native_add.a core.slot of=js-ir.tool_native_add key=a kind=ref type=js-ir.value
+@js-ir.tool_native_add.b core.slot of=js-ir.tool_native_add key=b kind=ref type=js-ir.value
+
+@js-ir.tool_bind_arg core.type of=js-ir.tool_bind_arg closed=true content=slot
+@js-ir.tool_bind_arg.target core.slot of=js-ir.tool_bind_arg key=target kind=ref type=js-ir.node required=true present=true
+@js-ir.tool_bind_arg.slot core.slot of=js-ir.tool_bind_arg key=slot enum=a enum=b enum=c required=true present=true
+@js-ir.tool_bind_arg.value core.slot of=js-ir.tool_bind_arg key=value kind=ref type=js-ir.value required=true present=true
+
+@js-ir.tool_replace_arg core.type of=js-ir.tool_replace_arg closed=true content=slot
+@js-ir.tool_replace_arg.target core.slot of=js-ir.tool_replace_arg key=target kind=ref type=js-ir.value required=true present=true
+@js-ir.tool_replace_arg.slot core.slot of=js-ir.tool_replace_arg key=slot enum=a enum=b enum=c required=true present=true
+@js-ir.tool_replace_arg.value core.slot of=js-ir.tool_replace_arg key=value kind=ref type=js-ir.value required=true present=true
+
+@js-ir.tool_replace_op core.type of=js-ir.tool_replace_op closed=true content=op
+@js-ir.tool_replace_op.target core.slot of=js-ir.tool_replace_op key=target kind=ref type=js-ir.node required=true present=true
+@js-ir.tool_replace_op.op core.slot of=js-ir.tool_replace_op key=op kind=atom required=true present=true
+
+@js-ir.tool_wrap_branch core.type of=js-ir.tool_wrap_branch closed=true content=target
+@js-ir.tool_wrap_branch.target core.slot of=js-ir.tool_wrap_branch key=target kind=ref type=js-ir.value required=true present=true
+@js-ir.tool_wrap_branch.cond core.slot of=js-ir.tool_wrap_branch key=cond kind=ref type=js-ir.value required=true present=true
+@js-ir.tool_wrap_branch.when_true core.slot of=js-ir.tool_wrap_branch key=when_true kind=ref type=js-ir.value required=true present=true
+@js-ir.tool_wrap_branch.when_false core.slot of=js-ir.tool_wrap_branch key=when_false kind=ref type=js-ir.value required=true present=true
+
+@js-ir.tool_delete_node core.type of=js-ir.tool_delete_node closed=true content=target
+@js-ir.tool_delete_node.target core.slot of=js-ir.tool_delete_node key=target kind=ref type=js-ir.value required=true present=true
+
+@js-ir.tool_knowledge_find core.type of=js-ir.tool_knowledge_find closed=true content=domain
+@js-ir.tool_knowledge_find.query core.slot of=js-ir.tool_knowledge_find key=query kind=atom kind=string required=true present=true
+@js-ir.tool_knowledge_find.domain core.slot of=js-ir.tool_knowledge_find key=domain kind=atom required=true present=true
+
+@js-ir.tool_knowledge_get core.type of=js-ir.tool_knowledge_get closed=true content=record_id
+@js-ir.tool_knowledge_get.record_id core.slot of=js-ir.tool_knowledge_get key=record_id kind=atom kind=string required=true present=true
+
+@js-ir.tool_run_checks core.type of=js-ir.tool_run_checks closed=true content=fn
+@js-ir.tool_run_checks.fn core.slot of=js-ir.tool_run_checks key=fn kind=ref type=js-ir.fn required=true present=true
+
+@js-ir.tool_ask core.type of=js-ir.tool_ask closed=true content=kind
+@js-ir.tool_ask.kind core.slot of=js-ir.tool_ask key=kind kind=atom required=true present=true
+@js-ir.tool_ask.about core.slot of=js-ir.tool_ask key=about kind=ref type=js-ir.about_ref
+
+@js-ir.tool_submit core.type of=js-ir.tool_submit closed=true content=fn
+@js-ir.tool_submit.fn core.slot of=js-ir.tool_submit key=fn kind=ref type=js-ir.fn required=true present=true

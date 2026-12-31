@@ -1,0 +1,54 @@
+# k-js: Sourced JavaScript, algorithm-invariant, and mathematical-unit catalogue for jsMiniBrain.
+# Note on module naming dialect: uses `k-js` (`[a-z0-9_-]+`) so `soplang-nlu/lib/schema.mjs` (`checkSchema` /
+# `checkCircuit` against `schemas/core/schema.sop`) validates with 0 findings; corresponds 1-to-1 to `k.js` in the
+# dotted `wirevm.sop` catalog convention (`AGENTS.md` SOPLang schema discipline).
+# Strictly zero request-to-program mappings, zero prepared edit sequences, and zero MultiPL-E content.
+# sources: TypeScript built-in lib.es2022.d.ts declarations (Microsoft, Apache-2.0); NetworkX algorithm reference invariants (NetworkX developers, BSD-3-Clause); Princeton WordNet 3.1 sense anchors (`k.words.*`); standard SI/mathematical identities (CC0-1.0)
+# license: CC0-1.0 (schema); per-record `license` & `source` slots preserve Apache-2.0 / BSD-3-Clause / WordNet-3.1 provenance
+
+@k-js core.module name=k-js version=1 exports=concept exports=signature exports=algorithm exports=formula
+
+@k-js.concept core.type of=k-js.concept closed=true content=name
+@k-js.concept.name core.slot of=k-js.concept key=name kind=atom kind=string required=true present=true
+@k-js.concept.word_sense core.slot of=k-js.concept key=word_sense kind=atom many=true
+@k-js.concept.domain core.slot of=k-js.concept key=domain enum=collection enum=string enum=number enum=math enum=graph enum=record enum=control required=true present=true
+@k-js.concept.input_type core.slot of=k-js.concept key=input_type kind=atom required=true present=true
+@k-js.concept.output_type core.slot of=k-js.concept key=output_type kind=atom required=true present=true
+@k-js.concept.ambiguity_group core.slot of=k-js.concept key=ambiguity_group kind=atom
+@k-js.concept.source core.slot of=k-js.concept key=source kind=string required=true present=true
+@k-js.concept.license core.slot of=k-js.concept key=license kind=atom kind=string required=true present=true
+
+@k-js.signature core.type of=k-js.signature closed=true content=api
+@k-js.signature.api core.slot of=k-js.signature key=api kind=string required=true present=true
+@k-js.signature.concept core.slot of=k-js.signature key=concept kind=ref type=k-js.concept required=true present=true
+@k-js.signature.owner_type core.slot of=k-js.signature key=owner_type kind=atom required=true present=true
+@k-js.signature.param_types core.slot of=k-js.signature key=param_types kind=atom many=true
+@k-js.signature.param_roles core.slot of=k-js.signature key=param_roles kind=atom many=true
+@k-js.signature.return_type core.slot of=k-js.signature key=return_type kind=atom required=true present=true
+@k-js.signature.mutates core.slot of=k-js.signature key=mutates enum=true enum=false required=true present=true
+@k-js.signature.input_unit core.slot of=k-js.signature key=input_unit kind=atom
+@k-js.signature.output_unit core.slot of=k-js.signature key=output_unit kind=atom
+@k-js.signature.version core.slot of=k-js.signature key=version kind=atom required=true present=true
+@k-js.signature.source core.slot of=k-js.signature key=source kind=string required=true present=true
+@k-js.signature.license core.slot of=k-js.signature key=license kind=atom kind=string required=true present=true
+
+@k-js.algorithm core.type of=k-js.algorithm closed=true content=name
+@k-js.algorithm.name core.slot of=k-js.algorithm key=name kind=atom required=true present=true
+@k-js.algorithm.concept core.slot of=k-js.algorithm key=concept kind=ref type=k-js.concept required=true present=true
+@k-js.algorithm.requires_property core.slot of=k-js.algorithm key=requires_property kind=atom required=true present=true
+@k-js.algorithm.establishes_property core.slot of=k-js.algorithm key=establishes_property kind=atom required=true present=true
+@k-js.algorithm.failure_condition core.slot of=k-js.algorithm key=failure_condition kind=atom required=true present=true
+@k-js.algorithm.complexity core.slot of=k-js.algorithm key=complexity kind=string required=true present=true
+@k-js.algorithm.source core.slot of=k-js.algorithm key=source kind=string required=true present=true
+@k-js.algorithm.license core.slot of=k-js.algorithm key=license kind=atom kind=string required=true present=true
+
+@k-js.formula core.type of=k-js.formula closed=true content=name
+@k-js.formula.name core.slot of=k-js.formula key=name kind=atom required=true present=true
+@k-js.formula.concept core.slot of=k-js.formula key=concept kind=ref type=k-js.concept required=true present=true
+@k-js.formula.input_unit core.slot of=k-js.formula key=input_unit kind=atom required=true present=true
+@k-js.formula.output_unit core.slot of=k-js.formula key=output_unit kind=atom required=true present=true
+@k-js.formula.constant_name core.slot of=k-js.formula key=constant_name kind=atom
+@k-js.formula.constant_approx core.slot of=k-js.formula key=constant_approx kind=decimal kind=integer
+@k-js.formula.assumptions core.slot of=k-js.formula key=assumptions kind=string required=true present=true
+@k-js.formula.source core.slot of=k-js.formula key=source kind=string required=true present=true
+@k-js.formula.license core.slot of=k-js.formula key=license kind=atom kind=string required=true present=true
