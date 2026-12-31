@@ -4,6 +4,7 @@
 // Every file comes from the pinned commits below, never from a working tree. Derived from scripts/candidate/stage.mjs,
 // which stages the same thing from HEAD for the review.
 import {installLanguage} from './language.mjs'
+import {installDemoNav} from '../demo-nav.mjs'
 import assert from 'node:assert/strict'
 import {execFileSync,spawn} from 'node:child_process'
 import {once} from 'node:events'
@@ -1156,6 +1157,7 @@ await update(join(docs,'chat.css'),s=>s+
   '\n.brand{white-space:nowrap}\n'+
   '@media(max-width:760px){header{padding:0 10px}nav{gap:10px}header a{font-size:.82rem}.brand{font-size:.92rem;gap:6px}}\n'+
   '@media(max-width:380px){.brand,.drawing header .brand{font-size:.84rem;gap:5px}nav,.drawing header nav{gap:8px}header a,.drawing header nav a{font-size:.78rem}}\n')
+installDemoNav(docs,'Diagrams')
 // board.mjs first: it names properties.mjs, and chat.mjs names board.mjs.
 await refresh(docs,['board.mjs','chat-preferences.mjs','model-comparison/app.mjs','model-comparison/index.html','settings.mjs','settings.html',
   'session.mjs','worker.mjs','chat.mjs','index.html','guide.html','specifications.html'])

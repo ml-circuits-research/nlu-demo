@@ -6,10 +6,16 @@
   <link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./chat.css?v=55cdc77b98f5d3c3">
   <script type="module" src="./chat.mjs?v=dee8497793ed47b1"></script>
   <link rel="stylesheet" href="./profile.css?v=51ac7ad86b655a7f">
+  <link rel="stylesheet" href="./demo-nav.css?v=e2602031980f0317">
 </head>
 <body class="drawing">
 <header>
   <a class="brand" href="./"><img src="./mark.svg" alt="" width="30" height="30">AI Agents without LLMs</a>
+  <nav class="demo-nav" aria-label="Demos">
+    <a href="./" title="Draw diagrams and chat" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v6H3zM14 15h7v6h-7zM10 6h7v6m-3-3 3 3 3-3"/></svg>Diagrams</a>
+    <a href="./vsaLLM/" title="Try conversation and reasoning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM7 9h9M7 13h5"/></svg>vsaLLM</a>
+    <a href="./jsMiniBrain/" title="Generate and repair JavaScript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 4l-4 16"/></svg>jsMiniBrain</a>
+  </nav>
   <nav><a href="./model-comparison/" id="comparison" hidden>Compare models</a><a href="./guide.html">Guide</a><a id="open-settings" href="./settings.html" aria-haspopup="dialog">Settings</a></nav>
 </header>
 <main class="workspace">

@@ -1,0 +1,52 @@
+.demo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 4px;
+  padding: 5px 0;
+  color: var(--text, var(--deep));
+}
+.demo-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  min-height: 36px;
+  border-radius: 9px;
+  color: inherit;
+  font: 550 14px/1.2 system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.demo-nav svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.demo-nav a:hover { background: color-mix(in srgb, currentColor 7%, transparent) }
+.demo-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 1px }
+.demo-nav a[aria-current] {
+  background: var(--mint, color-mix(in srgb, var(--accent) 16%, transparent));
+  font-weight: 700;
+}
+.shell .demo-nav, body > .demo-nav { border-bottom: 1px solid var(--border) }
+.shell .new-chat-btn { white-space: nowrap }
+@media (max-width: 1050px) {
+  .drawing header { height: 94px; flex-wrap: wrap; gap: 0; padding-top: 4px }
+  .drawing .workspace { height: calc(100dvh - 94px) }
+  .drawing header .demo-nav { order: 1; flex-basis: 100%; gap: 4px }
+}
+@media (max-width: 590px) {
+  .drawing header .brand { font-size: 0; gap: 0 }
+  .drawing header .demo-nav a, .demo-nav a { padding: 0 9px; gap: 5px; font-size: 13px }
+}
+@media (max-width: 380px) {
+  .demo-nav svg { display: none }
+  .drawing header .demo-nav a, .demo-nav a { padding: 0 8px }
+}

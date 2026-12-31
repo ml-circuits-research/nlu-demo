@@ -9,7 +9,8 @@ import {inventory} from '../staging99/release.mjs'
 const pages=resolve(import.meta.dirname,'../../docs')
 // The build that was checked, the site it replaces, and the archive of the policy.
 const version='b6037059d6701cd8'
-const site='0255299aa3c1350182e0301a8bfcf1de79d8954d3a9d47ad75853099c1b9ec01'
+const beforeNavigation='0255299aa3c1350182e0301a8bfcf1de79d8954d3a9d47ad75853099c1b9ec01'
+const site='8610c3ced71037bb6c6c79f79422f577fb2e2bfd5f81ed5de9c614d78737fa2d'
 const baseline='b2b5a34caa5f99f11684037df1fdce7c03e2a593562d0c384d9450819a2d938d'
 const sources='dad38ce0df8f5f1fe50ffca1c1fc6672bb3cccb2f5d5ce6a37ae34b597e54122'
 const weights='596a89a0a11468824915410b1b29bd84b4a35633be88fd56728f1d6d024d9643'
@@ -52,8 +53,9 @@ export async function activate(stage,preview){
     return
   }
   const earlier=digest(current)===previous.site
-  assert(earlier||digest(current)===baseline,'Refusing to replace a modified Pages checkout')
-  const retired=(earlier?previous.retired:report.retired).map(path=>join('model-comparison',path))
+  const menuOnly=digest(current)===beforeNavigation
+  assert(menuOnly||earlier||digest(current)===baseline,'Refusing to replace a modified Pages checkout')
+  const retired=menuOnly?[]:(earlier?previous.retired:report.retired).map(path=>join('model-comparison',path))
   const touched=Object.keys(report.files).filter(k=>report.files[k]!==current[k])
   for(const k of Object.keys(current))if(!Object.hasOwn(report.files,k))
     assert(retired.some(r=>k===r||k.startsWith(r+'/')),k)
